@@ -30,7 +30,10 @@ if (!empty($model->id)) {
 
         <div class="is__review-section has-margin-top-20">
             
-                <div class="is__review-section--title"><span class="text">DOCUMENTS</span></div>
+                <div class="is__review-section--title">
+                    <span class="text">DOCUMENTS</span>
+                    <a class="icon" href="<?=\yii\helpers\Url::toRoute(['subject-expert/upload-document', 'guid' => $model->guid])?>"><span class="fa fa-pencil"></span></a>
+                </div>
                 <?php if (!empty($documents)): ?>
                     <ul class="is__review-section__img-wrap">
                         <?php foreach ($documents as $value): ?>

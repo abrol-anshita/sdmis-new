@@ -289,7 +289,6 @@ echo Html::activeHiddenInput($model, 'guid');
                         </div>
                         <?php if (empty($disableClassP1) && $model->form_step != SubjectExpertForm::FORM_STEP_4): ?>
                         <div class="is__review-section">
-                            <div class="is__review-section--title"><span class="text">Payment Gateways</span></div>
                             <div class="row mt-2">
                                 <div class="col-12">
                                     <div class="is__form__sub-head bg-warning">

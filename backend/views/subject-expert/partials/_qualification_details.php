@@ -16,7 +16,10 @@ $subjectExpertQualification = \common\models\SubjectExpertQualification::findByS
 ?>
 <?php if(!empty($subjectExpertQualification)): ?>
     <div class="clearfix"></div>
-    <div class="is__review-section--title has-margin-top-10"><span class="text">Qualification Details </span></div>
+    <div class="is__review-section--title has-margin-top-10">
+        <span class="text">Qualification Details </span>
+        <a class="icon" href="<?=\yii\helpers\Url::toRoute(['subject-expert/other-details', 'guid' => $model->guid])?>"><span class="fa fa-pencil"></span></a>
+    </div>
     <?php foreach($subjectExpertQualification as $qualification): ?> 
         <ul class="is__review-section__list">
             <li>

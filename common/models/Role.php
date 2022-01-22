@@ -51,7 +51,7 @@ class Role extends BaseRole
     const ROLE_COORDINATOR = 36;
     const ROLE_ACCOUNTS_MAKER = 37;
     const ROLE_PROJECT_MANAGER = 38;
-    const ROLE_TMA_EVALUATOR = 39;
+    const ROLE_SUBJECT_EXPERT = 39;
     
     
     const RESERVED_ROLE = [

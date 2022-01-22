@@ -154,6 +154,9 @@ class SubjectExpert extends BaseSubjectExpert implements IdentityInterface
         if (isset($params['id'])) {
             $modelAQ->andWhere($tableName . '.id =:id', [':id' => $params['id']]);
         }
+        if (isset($params['applicationId'])) {
+            $modelAQ->andWhere($tableName . '.application_id =:applicationId', [':applicationId' => $params['applicationId']]);
+        }
 
         if (isset($params['userId'])) {
             $modelAQ->andWhere($tableName . '.user_id =:userId', [':userId' => $params['userId']]);
@@ -248,7 +251,7 @@ class SubjectExpert extends BaseSubjectExpert implements IdentityInterface
 
         $userModel = new \common\models\User();
         $userModel->saveUser([
-            'role_id' => \common\models\Role::ROLE_TMA_EVALUATOR,
+            'role_id' => \common\models\Role::ROLE_SUBJECT_EXPERT,
             'firstname' => $subjectExpertData['name'],
             'lastname' => '',
             'email' => $subjectExpertData['email'],

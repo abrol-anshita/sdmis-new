@@ -3,6 +3,28 @@ var SubjectExpertController = (function ($) {
         createUpdate: function () {
             SubjectExpertController.CreateUpdate.init();
         },
+        updateSubjectCodeCourse: function(ele) {
+            var subjectCodeEle = $(ele).closest('.row').find('.subject-code');
+            subjectCodeEle.html('');
+            var subjectCodeString = $(ele).val();
+            console.log(subjectCodeString);
+            if (subjectCodeString != '') {
+                var subjectCodeArr = subjectCodeString.split('|');
+                console.log(subjectCodeArr);
+                if (subjectCodeArr.length > 0) {
+                    subjectCodeArr.map((scStr) => {
+                        let scStrArr = scStr.split('-');
+                        console.log(scStrArr[0]);
+                        console.log(scStrArr[1]);
+                        // console.log($(ele).closest('.row').length);
+                        // console.log($(ele).closest('.row').find('.subject-code').length);
+                        subjectCodeEle.append('<option value="'+scStrArr[0]+'" selected>'+scStrArr[1]+'</option>');
+                        subjectCodeEle.trigger("chosen:updated");
+                        // console.log($(ele).closest('.row').find('.subject-code').html());
+                    })
+                }
+            }
+        },
         otpClock: function () {
             if ($('#clockdiv').length > 0) {
                 // 10 minutes from now
@@ -297,25 +319,39 @@ SubjectExpertController.CreateUpdate = (function ($) {
 
             var addForm = true;
             var divClone = $("#template-subject").clone();
-            divClone.find('.row').append('<div class="col-12 col-md-3 col-lg-3"><span style="margin: 15%" class="button grey small deleteRow" onclick="$(this).closest(\'.row\').remove();">Delete</span></div>');
+            divClone.find('.row').append('<div class="col-12 col-md-2 col-lg-2"><span style="margin: 15%" class="button grey small deleteRow" onclick="$(this).closest(\'.row\').remove();">Delete</span></div>');
             var divData = divClone.html();
             var formNo = $("#template-subject").clone().data("form");
             var newFormNo = formNo + 1;
+            if ($('#subject-form-container').find('.row').length > 2) {
+                alert('Maximum 3 subjects allowed');
+                return false;
+            }
             $("#template-subject").attr("data-form", newFormNo);
             $(".subject-data").append(divData);
             $(".subject-data").children("#subjectRow_0").attr("id", "subjectRow" + newFormNo);
+            $("#subjectRow" + newFormNo).find("#subject_name-input").attr("id", "subject_name-input" + newFormNo);
             $("#subjectRow" + newFormNo).find("#subject_code-input").attr("id", "subject_code-input" + newFormNo);
             $("#subjectRow" + newFormNo).find("#medium_code-input").attr("id", "medium_code-input" + newFormNo);
             
-            $("#subject_code-input" + newFormNo).attr("name", "SubjectExpertForm[subjects]["+ newFormNo  +"][subject_code]");
-            $("#medium_code-input" + newFormNo).attr("name", "SubjectExpertForm[subjects]["+ newFormNo  +"][medium_code]");
+            $("#subject_name-input" + newFormNo).attr("name", "SubjectExpertForm[subjects]["+ newFormNo  +"][subject_name]");
+            $("#subject_code-input" + newFormNo).attr("name", "SubjectExpertForm[subjects]["+ newFormNo  +"][subject_code][]");
+            $("#subject_code-input" + newFormNo).closest('div').find('input').attr("name", "SubjectExpertForm[subjects]["+ newFormNo  +"][subject_code][]");
+            $("#medium_code-input" + newFormNo).attr("name", "SubjectExpertForm[subjects]["+ newFormNo  +"][medium_code][]");
+            $("#medium_code-input" + newFormNo).closest('div').find('input').attr("name", "SubjectExpertForm[subjects]["+ newFormNo  +"][medium_code][]");
             
             $("#subjectRow" + newFormNo).find("select").addClass("chosen-select" + newFormNo);
+            // $("#subjectRow" + newFormNo).find(".chosen-select").chosen('destroy');
             $("#subjectRow" + newFormNo).find("select").removeClass("chosen-select");
             $("#subjectRow" + newFormNo).find(".chosen-container-single").remove();
-            $(".chosen-select" + newFormNo).chosen();
-            $("#subjectRow" + newFormNo).find("#subject_input_chosen").attr("id", "subject_input" + newFormNo + "_chosen");
-            $(".chosen-select" + newFormNo).trigger("chosen");
+            $("#subjectRow" + newFormNo).find(".chosen-container-multi").remove();
+            // $("#subjectRow" + newFormNo).find(".chosen-select" + newFormNo).chosen('destroy');
+            $("#subjectRow" + newFormNo).find(".chosen-select" + newFormNo).chosen();
+            $("#subjectRow" + newFormNo).find("#subject_name_input_chosen").attr("id", "subject_name_input" + newFormNo + "_chosen");
+            $("#subjectRow" + newFormNo).find("#subject_code_input_chosen").attr("id", "subject_code_input" + newFormNo + "_chosen");
+            $("#subjectRow" + newFormNo).find("#medium_code_input_chosen").attr("id", "medium_code_input" + newFormNo + "_chosen");
+            $("#subjectRow" + newFormNo).find(".chosen-select" + newFormNo).trigger("chosen:updated");
+            $("#subject_name-input").trigger('change');
             return;
         });
 
@@ -381,8 +417,7 @@ SubjectExpertController.CreateUpdate = (function ($) {
             });
             
             return;
-        });
-
+        });        
 
         function getSendOtp() {
             $("#GenerateOTP").on("click", function(e) {
@@ -602,11 +637,8 @@ SubjectExpertController.CreateUpdate = (function ($) {
                                 alert(data.message);
                             }
                         }
-                    });
-        
+                    });        
                 });
-
-
             });
         };
 
@@ -638,14 +670,8 @@ SubjectExpertController.CreateUpdate = (function ($) {
                     $().General_ShowErrorMessage({message: jqXHR.responseText});
                 },
             });
-        }
-        ;
-
-
-
-    };
-
-    
+        };
+    };   
 
     return {
         init: function () {

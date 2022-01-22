@@ -3,7 +3,10 @@ $subjectExpertAddress = \common\models\SubjectExpertAddress::getSubjectExpertAdd
 ?>
 <?php if(!empty($subjectExpertAddress) && !empty($subjectExpertAddress['permanentAddress'])): ?>
     <div class="clearfix"></div>
-    <div class="is__review-section--title has-margin-top-10"><span class="text">Permanent Address Details </span></div> 
+    <div class="is__review-section--title has-margin-top-10">
+        <span class="text">Permanent Address Details </span>
+        <a class="icon" href="<?=\yii\helpers\Url::toRoute(['subject-expert/basic-details', 'guid' => $model->guid])?>"><span class="fa fa-pencil"></span></a>
+    </div> 
     <ul class="is__review-section__list">
         <li>
             <span class="is__review-section__list--field">House / Flat No</span>

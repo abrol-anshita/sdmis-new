@@ -43,7 +43,7 @@ if ($model->id > 0) {
     }
 }
 
-$disbled = $profile && !empty($model->guid) ? true : false;
+$disbled = !empty($model->guid) ? true : false;
 ?>
 <?php
 $form = ActiveForm::begin([

@@ -1,17 +1,24 @@
 <?php
 $searchParams = Yii::$app->request->queryParams;
 $form = \yii\bootstrap\ActiveForm::begin([
-            'id' => 'userSearchForm',
-            'action' => \yii\helpers\Url::toRoute(['user/index']),
+            'id' => 'SubjectExpertSearchSearchForm',
+            'action' => \yii\helpers\Url::toRoute(['subject-expert/index']),
             'method' => 'GET',
         ]);
 ?>
-<div class="filters-wrapper" <?= (isset($searchParams['UserSearch']) && !empty($searchParams['UserSearch'])) ? "style='display:block;'": "" ?>>
+<div class="filters-wrapper" <?= (isset($searchParams['SubjectExpertSearch']) && !empty($searchParams['SubjectExpertSearch'])) ? "style='display:block;'": "" ?>>
     <ul>
         <li>
             <?=
             $form->field($model, 'search')->textInput([
-                'placeholder' => 'Username/Name'
+                'placeholder' => 'Name'
+            ])->label(FALSE)
+            ?>
+        </li>
+        <li>
+            <?=
+            $form->field($model, 'applicationNo')->textInput([
+                'placeholder' => 'Application No'
             ])->label(FALSE)
             ?>
         </li>
@@ -24,19 +31,17 @@ $form = \yii\bootstrap\ActiveForm::begin([
         </li>
         <li>
             <?=
-                $form->field($model, 'role_id', [
-                    'template' => "{label}\n{input}\n{hint}\n{error}",
-                ])
-                ->dropDownList(common\models\Role::rolesArr(), ['class' => 'chzn-select', 'prompt' => 'Select Role']
-                )->label(FALSE);
+            $form->field($model, 'mobile')->textInput([
+                'placeholder' => 'Mobile'
+            ])->label(FALSE)
             ?>
-        </li>
+        </li>        
         <li>
             <?=
                 $form->field($model, 'status', [
                     'template' => "{label}\n{input}\n{hint}\n{error}",
                 ])
-                ->dropDownList([0 => 'Inactive', 10 => 'Active'], ['class' => 'chzn-select', 'prompt' => 'Select Status']
+                ->dropDownList([0 => 'Inactive', 1 => 'Active'], ['class' => 'chzn-select', 'prompt' => 'Select Status']
                 )->label(FALSE);
             ?>
         </li>

@@ -5,7 +5,10 @@ $subjectExpertEmployment = \common\models\SubjectExpertEmployment::findBySubject
 ?>
 <?php if(!empty($subjectExpertEmployment)): ?>
     <div class="clearfix"></div>
-    <div class="is__review-section--title has-margin-top-10"><span class="text">Employment Details </span></div>
+    <div class="is__review-section--title has-margin-top-10">
+        <span class="text">Employment Details </span>
+        <a class="icon" href="<?=\yii\helpers\Url::toRoute(['subject-expert/other-details', 'guid' => $model->guid])?>"><span class="fa fa-pencil"></span></a>
+    </div>
     <?php foreach($subjectExpertEmployment as $employment): ?>
         <ul class="is__review-section__list">
             <li>
