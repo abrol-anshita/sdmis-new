@@ -80,7 +80,7 @@ $this->title = 'Subject Wise Tma Data Status';
                                             </ul>
                                         </form>
                                     </div>
-                                    <div class="table-responsive" style="width: 100%;">
+                                    <div class="table-responsive scrolling" style="width: 99%;">
                                         <table class="table-customized table-bordered table table-striped">
                                             <thead>
                                                 <tr>
@@ -92,7 +92,7 @@ $this->title = 'Subject Wise Tma Data Status';
                                                     <?php if (Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasAdminRole()) { ?>
                                                         <th>AI NAME</th>
                                                     <?php } ?>
-                                                    <th>SUBJECT CODE</th>
+                                                    
                                                     <th>SUBJECT NAME</th>
                                                     <th>TOTAL STUDENTS</th>
                                                     
@@ -118,8 +118,7 @@ $this->title = 'Subject Wise Tma Data Status';
                                                             <?php if (Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasAdminRole()) { ?>
                                                             <td><?= $record['AICode']. "-" . $record['AIName']; ?></td>
                                                             <?php } ?>
-                                                            <td align="right"><?= $record['subject_code']; ?></td>
-                                                            <td align="left"><?= $record['SubName']; ?></td>
+                                                            <td><a target="_blank" style="color:#0000FF" href="/auth/student-tma-subject-wise?<?= empty($queryString) ? '' : $queryString.'&' ?>subjectCode=<?= $record['subject_code'] ?>&regionalCode=<?= $record['RCCode'] ?>&studyCenterCode=<?= $record['AICode'] ?>"><?= $record['subject_code'] . "-" . $record['SubName']; ?></a></td>
                                                             <td align="right"><?= $record['TotStudents']; ?></td>
                                                         
                                                             
@@ -130,7 +129,7 @@ $this->title = 'Subject Wise Tma Data Status';
                                                     ?>
                                                     
                                                     <tr>
-                                                        <td colspan="3" align="center" class="total-highlight"><strong>TOTAL</strong></td>
+                                                        <td colspan="2" align="center" class="total-highlight"><strong>TOTAL</strong></td>
                                                         <?php if (Yii::$app->user->hasAdminRole()) { ?>
                                                         <td align="right" class="total-highlight"></td>
                                                         <?php } ?>
@@ -144,7 +143,7 @@ $this->title = 'Subject Wise Tma Data Status';
                                                     </tr>
                                                 <?php else: ?>
                                                     <tr>
-                                                        <td colspan="6" align="center" class="total-highlight"><strong>No Record Found!</strong></td>
+                                                        <td colspan="5" align="center" class="total-highlight"><strong>No Record Found!</strong></td>
                                                     </tr>
                                                 <?php endif; ?>
                                             </tbody>
