@@ -4,7 +4,10 @@ $subjectExpertSubject = \common\models\SubjectExpertDetail::findBySubjectExpertI
 ?>
 <?php if(!empty($subjectExpertSubject)): ?>
     <div class="clearfix"></div>
-    <div class="is__review-section--title has-margin-top-10"><span class="text">Subject Details </span></div>
+    <div class="is__review-section--title has-margin-top-10">
+        <span class="text">Subject Details </span>
+        <a class="icon" href="<?=\yii\helpers\Url::toRoute(['subject-expert/other-details', 'guid' => $model->guid])?>"><span class="fa fa-pencil"></span></a>
+    </div>
     <?php foreach($subjectExpertSubject as $subject): ?> 
         <ul class="is__review-section__list">
             <li>
@@ -15,8 +18,6 @@ $subjectExpertSubject = \common\models\SubjectExpertDetail::findBySubjectExpertI
                 <span class="is__review-section__list--field">Medium Code</span>
                 <span class="is__review-section__list--detail"><?= \common\models\Medium::getName($subject['medium_code']) ?></span>
             </li>
-            
-
         </ul>
     <?php endforeach; ?>
 <?php endif; ?>

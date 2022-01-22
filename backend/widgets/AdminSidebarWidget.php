@@ -1639,7 +1639,7 @@ class AdminSidebarWidget extends Widget
                     ],
                     [
                         'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/subject-expert/create']),
+                        'url' => Url::toRoute(['/subject-expert/basic-details']),
                         'name' => 'Add',
                     ]
                 ],

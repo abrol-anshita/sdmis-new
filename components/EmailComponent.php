@@ -951,7 +951,7 @@ class EmailComponent extends \yii\base\Component
             'username' => $userModel->username,
             'password' => $userModel->password,
             'staticPath' => Yii::$app->params['staticHttpPath'],
-            'siteUrl' => Yii::$app->params['adminDomain'],
+            'siteUrl' => \yii\helpers\Url::base(true),
             'content' => $templateModel['template'],
         ];
         $emailParams = [

@@ -94,11 +94,145 @@ class SubjectExpertController extends AdminController
             if (!$subjectExpertModel) {
                 throw new \components\exceptions\AppException(Yii::t('app', 'Not a valid id'));
             }
-            $model->setScenario(SubjectExpertForm::SCENARIO_UPDATE);
+            // $model->setScenario(SubjectExpertForm::SCENARIO_UPDATE);
             $model->loadSubjectExpertDetail($subjectExpertModel->id);
             // echo '<pre>'; print_r($model);die;
         }
         return $this->render('create', ['model' => $model]);
+    }
+
+    public function actionBasicDetails($guid = '')
+    {
+        $model = new SubjectExpertForm;
+        $model->setScenario(SubjectExpertForm::SCENARIO_BASIC_DETAILS);
+        if (!empty($guid)) {
+            $subjectExpertModel = $this->findByModel($guid);
+            if (!$subjectExpertModel) {
+                throw new \components\exceptions\AppException(Yii::t('app', 'Not a valid id'));
+            }            
+            $model->loadSubjectExpertDetail($subjectExpertModel);
+        }
+
+        if (Yii::$app->request->isPost) {
+            $post = Yii::$app->request->post();
+           
+            $model->form_step = ($model->form_step < SubjectExpertForm::FORM_STEP_1) ? SubjectExpertForm::FORM_STEP_1 : $model->form_step;
+            if ($model->load($post) && $model->validate() && $model->saveBasicDetails($guid)) {
+                $this->setSuccessMessage('Basic details saved successfully!');
+                return $this->redirect(['other-details', 'guid' => $model->guid]);
+            }
+            $this->setErrorMessage(\components\Helper::convertModelErrorsToString($model->getErrors()));
+        }
+
+        return $this->render('subject-expert-form', [
+            'model' => $model,
+        ]);
+
+    }
+
+    public function actionOtherDetails($guid)
+    {
+        $subjectExpertModel = $this->findByModel($guid);
+        if (!$subjectExpertModel) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'Not a valid id'));
+        }        
+
+        if ($subjectExpertModel->form_step < SubjectExpertForm::FORM_STEP_1) {
+            return $this->redirect(\yii\helpers\Url::toRoute(['basic-details', 'guid' => $guid]));
+        }
+
+        $model = new SubjectExpertForm();
+        $model->loadSubjectExpertDetail($subjectExpertModel);
+        $model->setScenario(SubjectExpertForm::SCENARIO_OTHER_DETAILS);
+        if (Yii::$app->request->isPost) {
+            // echo '<pre>'; print_r(Yii::$app->request->post()); die;
+            $model->form_step = ($model->form_step < SubjectExpertForm::FORM_STEP_2) ? SubjectExpertForm::FORM_STEP_2 : $model->form_step;
+            $model->load(Yii::$app->request->post());
+            // echo '<pre>'; print_r($model);die;
+            if ($model->load(Yii::$app->request->post()) && $model->validate() && $model->saveOtherDetails($guid)) {
+                $this->setSuccessMessage('Other details saved successfully!');
+                return $this->redirect(['upload-document', 'guid' => $guid]);
+            }
+            $this->setErrorMessage(\components\Helper::convertModelErrorsToString($model->getErrors()));
+        }
+
+        return $this->render('subject-expert-form', [
+            'model' => $model,
+        ]);
+    }
+
+    public function actionUploadDocument($guid)
+    {
+        $model = new SubjectExpertForm();
+        $model->setScenario(SubjectExpertForm::SCENARIO_UPLOAD_DOCUMENT);
+        $subjectExpertModel = $this->findByModel($guid);
+        if (!$subjectExpertModel) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'Not a valid id'));
+        }            
+        $model->loadSubjectExpertDetail($subjectExpertModel);
+        if ($subjectExpertModel->form_step < SubjectExpertForm::FORM_STEP_2) {
+            return $this->redirect(\yii\helpers\Url::toRoute(['subject-expert/other-details', 'guid' => $guid]));
+        }
+        if (Yii::$app->request->isPost) {
+            $subjectExpertModel->form_step = ($model->form_step < SubjectExpertForm::FORM_STEP_3) ? SubjectExpertForm::FORM_STEP_3 : $model->form_step;
+            $model->profile_media = UploadedFile::getInstance($model, 'profile_media');
+            $model->aadhaar_media = UploadedFile::getInstance($model, 'aadhaar_media');
+            $model->document_media = UploadedFile::getInstance($model, 'document_media');
+            $model->employment_media = UploadedFile::getInstance($model, 'employment_media');
+
+            if ($subjectExpertModel->validate() && $subjectExpertModel->save() && $model->uploadDocuments($model->id)) {
+                return $this->redirect(\yii\helpers\Url::toRoute(['review', 'guid' => $guid]));
+            }
+            $this->setErrorMessage(\components\Helper::convertModelErrorsToString($model->getErrors()));
+
+        }
+
+        return $this->render('subject-expert-form', [
+            'model' => $model,
+        ]);
+    }
+
+    public function actionReview($guid)
+    {
+        $model = new SubjectExpertForm();
+        $model->setScenario(SubjectExpertForm::SCENARIO_REVIEW);
+        $subjectExpertModel = $this->findByModel($guid);
+        if (!$subjectExpertModel) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'Not a valid id'));
+        }
+        if ($subjectExpertModel->form_step < SubjectExpertForm::FORM_STEP_3) {
+            return $this->redirect(\yii\helpers\Url::toRoute(['subject-expert/upload-document', 'guid' => $guid]));
+        }
+        $model->loadSubjectExpertDetail($subjectExpertModel);
+        if (Yii::$app->request->isPost) {
+            $postData = Yii::$app->request->post();
+            if (!empty($postData['accept'])) {
+                if ($model->form_step < SubjectExpertForm::FORM_STEP_4) {
+                    $subjectExpertModel->form_step = SubjectExpertForm::FORM_STEP_4;
+                    if (empty($subjectExpertModel->application_no)) {
+                        $subjectExpertModel->application_no = $subjectExpertModel->createApplicationNo();
+                    }                    
+                    $subjectExpertModel->saveSubjectExpertYear();
+                    $subjectExpertModel->application_status = SubjectExpert::STATUS_APPROVED;
+                    $subjectExpertModel->status = SubjectExpert::STATUS_APPROVED;
+                    $userModel = \common\models\User::findById($subjectExpertModel->user_id, ['resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
+                    $userModel->password = $userModel->mobile;
+                    Yii::$app->email->sendSubjectExpertRegistrationSuccessEmail($userModel);
+                }
+                
+                if ($subjectExpertModel->save()) {
+                    return $this->redirect(\yii\helpers\Url::toRoute(['index']));
+                } else {
+                    $this->setErrorMessage(\components\Helper::convertModelErrorsToString($subjectExpertModel->getErrors()));
+                }
+                $this->setErrorMessage("Invalid Submision !");
+            }
+            $this->setErrorMessage("Please accept the form");
+        }
+
+        return $this->render('view_details', [
+            'model' => $subjectExpertModel,
+        ]);
     }
     
     public function actionDelete($guid)

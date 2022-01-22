@@ -1,5 +1,4 @@
 <?php
-
 $this->title = (isset($model->id) && $model->id > 0) ? "Edit Subject Expert" : "Create Subject Expert";
 $this->registerJs("SubjectExpertController.createUpdate()");
 ?>

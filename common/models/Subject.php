@@ -2,8 +2,8 @@
 
 namespace common\models;
 
-use Yii;
 use common\models\base\Subject as BaseSubject;
+use Yii;
 use yii\helpers\ArrayHelper;
 
 /**
@@ -23,15 +23,15 @@ class Subject extends BaseSubject
     const IS_TOC_YES = 1;
     const IS_TOC_NO = 0;
 
-    public function rules() 
+    public function rules()
     {
         $baseRules = parent::rules();
         $myRules = [
-            ['tma_min_marks','validateTMA'],
+            ['tma_min_marks', 'validateTMA'],
         ];
         return \yii\helpers\ArrayHelper::merge($baseRules, $myRules);
     }
-    
+
     /**
      * @inheritdoc
      */
@@ -47,7 +47,7 @@ class Subject extends BaseSubject
             ],
             [
                 'class' => \components\behaviors\PurifyStringBehavior::className(),
-                'attributes' => ['name']
+                'attributes' => ['name'],
             ],
             [
                 'class' => \components\behaviors\PurifyValidateBehavior::className(),
@@ -57,19 +57,19 @@ class Subject extends BaseSubject
                     ],
                     \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => [
                         'name' => 'cleanEncodeUTF8',
-                    ]
-                ]
+                    ],
+                ],
             ],
-            \components\behaviors\GuidBehavior::className()
+            \components\behaviors\GuidBehavior::className(),
         ];
     }
-    
+
     public function afterSave($insert, $changedAttributes)
     {
         (new caching\ModelCache(self::className(), ['forceCache' => true]))->removeModelCache();
         return parent::afterSave($insert, $changedAttributes);
     }
-    
+
     private static function findByParams($params = [])
     {
         $modelAQ = self::find();
@@ -77,60 +77,78 @@ class Subject extends BaseSubject
 
         if (isset($params['selectCols']) && !empty($params['selectCols'])) {
             $modelAQ->select($params['selectCols']);
-        }
-        else {
-            $modelAQ->select($tableName.'.*');
+        } else {
+            $modelAQ->select($tableName . '.*');
         }
 
-        if (isset($params['code'])) {
-            $modelAQ->andWhere($tableName.'.code =:code', [':code' => $params['code']]);
+        if (isset($params['code'])) {            
+            if (is_array($params['code'])) {
+                $modelAQ->andWhere(['in', $tableName . '.code', $params['code']]);
+            } else {
+                $modelAQ->andWhere($tableName . '.code =:code', [':code' => $params['code']]);
+            }
         }
 
         if (isset($params['guid'])) {
-            $modelAQ->andWhere($tableName.'.guid =:guid', [':guid' => $params['guid']]);
-        }
-        
-        if(isset($params['courseCode'])){
-            $modelAQ->andWhere($tableName.'.course_code =:courseCode', [':courseCode' => $params['courseCode']]);
+            $modelAQ->andWhere($tableName . '.guid =:guid', [':guid' => $params['guid']]);
         }
 
-        if(isset($params['onDemand'])){
-            $modelAQ->andWhere($tableName.'.on_demand =:onDemand', [':onDemand' => $params['onDemand']]);
-        }
-        
-        if(isset($params['isPractical'])){
-            $modelAQ->andWhere($tableName.'.is_practical =:isPractical', [':isPractical' => $params['isPractical']]);
+        if (isset($params['courseCode'])) {
+
         }
 
-        if(isset($params['isvocational'])){
-            $modelAQ->andWhere($tableName.'.is_vocational =:isvocational', [':isvocational' => $params['isvocational']]);
+        if (isset($params['courseCode'])) {
+            if (is_array($params['courseCode'])) {
+                $modelAQ->andWhere(['in', $tableName . '.course_code', $params['courseCode']]);
+            } else {
+                $modelAQ->andWhere($tableName . '.course_code =:courseCode', [':courseCode' => $params['courseCode']]);
+            }
         }
 
-        if(isset($params['isLanguage'])){
-            $modelAQ->andWhere($tableName.'.is_language =:isLanguage', [':isLanguage' => $params['isLanguage']]);
+        if (isset($params['onDemand'])) {
+            $modelAQ->andWhere($tableName . '.on_demand =:onDemand', [':onDemand' => $params['onDemand']]);
         }
-        
-        if(isset($params['isPilot'])){
-            $modelAQ->andWhere($tableName.'.is_pilot =:isPilot', [':isPilot' => $params['isPilot']]);
+
+        if (isset($params['isPractical'])) {
+            $modelAQ->andWhere($tableName . '.is_practical =:isPractical', [':isPractical' => $params['isPractical']]);
         }
-        
-        if(isset($params['tradeId'])){
-            $modelAQ->andWhere($tableName.'.trade_id =:tradeId', [':tradeId' => $params['tradeId']]);
+
+        if (isset($params['isvocational'])) {
+            $modelAQ->andWhere($tableName . '.is_vocational =:isvocational', [':isvocational' => $params['isvocational']]);
         }
-        
-        if(isset($params['tradeIsNull'])){
-            $modelAQ->andWhere($tableName.'.trade_id IS NULL');
+
+        if (isset($params['isLanguage'])) {
+            $modelAQ->andWhere($tableName . '.is_language =:isLanguage', [':isLanguage' => $params['isLanguage']]);
         }
-        
-        if(isset($params['isItiToc'])){
-            $modelAQ->andWhere($tableName.'.is_iti_toc =:isItiToc', [':isItiToc' => $params['isItiToc']]);
+
+        if (isset($params['isPilot'])) {
+            $modelAQ->andWhere($tableName . '.is_pilot =:isPilot', [':isPilot' => $params['isPilot']]);
         }
-        if(isset($params['isToc'])){
-            $modelAQ->andWhere($tableName.'.is_toc =:isToc', [':isToc' => $params['isToc']]);
+
+        if (isset($params['tradeId'])) {
+            $modelAQ->andWhere($tableName . '.trade_id =:tradeId', [':tradeId' => $params['tradeId']]);
         }
+
+        if (isset($params['tradeIsNull'])) {
+            $modelAQ->andWhere($tableName . '.trade_id IS NULL');
+        }
+
+        if (isset($params['isItiToc'])) {
+            $modelAQ->andWhere($tableName . '.is_iti_toc =:isItiToc', [':isItiToc' => $params['isItiToc']]);
+        }
+        if (isset($params['isToc'])) {
+            $modelAQ->andWhere($tableName . '.is_toc =:isToc', [':isToc' => $params['isToc']]);
+        }
+
+        if (isset($params['isSecSrSecOnly'])) {
+            $modelAQ->andWhere($tableName . '.code between 201 and 399');
+        }
+
+        // echo $modelAQ->createCommand()->getRawSql();die;
+
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
-    
+
     public static function findByCode($code, $params = [])
     {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['code' => $code], $params));
@@ -140,51 +158,99 @@ class Subject extends BaseSubject
     {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['guid' => $guid], $params));
     }
-    
+
     public static function findByCourseCode($courseCode, $params = [])
     {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['courseCode' => $courseCode], $params));
     }
 
-    public static function getSubjectDropdown($courseCode = NULL, $options = [])
+    public static function getSubjectDropdown($courseCode = null, $options = [])
     {
         $params = [
-            'forceCache' => TRUE,
+            'forceCache' => true,
             'isDeleted' => caching\ModelCache::IS_DELETED_NO,
             'status' => caching\ModelCache::IS_ACTIVE_YES,
-            'resultCount' => caching\ModelCache::RETURN_ALL
+            'resultCount' => caching\ModelCache::RETURN_ALL,
         ];
-        if(!empty($courseCode)){
+        if (!empty($courseCode)) {
             $params['courseCode'] = $courseCode;
         }
-        if(isset($options['onDemand'])){
+        if (isset($options['onDemand'])) {
             $params['onDemand'] = $options['onDemand'];
         }
-        if(!empty($options['isPractical'])){
+        if (!empty($options['isPractical'])) {
             $params['isPractical'] = $options['isPractical'];
         }
-        if(!empty($options['isPilot'])){
+        if (!empty($options['isPilot'])) {
             $params['isPilot'] = $options['isPilot'];
         }
-        if(!empty($options['tradeId'])){
+        if (!empty($options['tradeId'])) {
             $params['tradeId'] = $options['tradeId'];
         }
-        if(!empty($options['isItiToc'])){
+        if (!empty($options['isItiToc'])) {
             $params['isItiToc'] = $options['isItiToc'];
         }
-        if(!empty($options['isToc'])){
+        if (!empty($options['isToc'])) {
             $params['isToc'] = $options['isToc'];
         }
-        if(!empty($options['tradeIsNull'])){
+        if (!empty($options['tradeIsNull'])) {
             $params['tradeIsNull'] = 1;
         }
 
         $subjects = self::findByParams($params);
         $subjectArr = [];
-        foreach($subjects as $list) {
-            $subjectArr[$list['code']] = $list['code']. '-'.$list['name'];
+        foreach ($subjects as $list) {
+            $subjectArr[$list['code']] = $list['code'] . '-' . $list['name'];
         }
         return $subjectArr;
+    }
+
+    public static function getSubjectExpertDropdown($courseCode = null, $options = [])
+    {
+
+        $params = [
+            'forceCache' => true,
+            'isDeleted' => caching\ModelCache::IS_DELETED_NO,
+            'status' => caching\ModelCache::IS_ACTIVE_YES,
+            'resultCount' => caching\ModelCache::RETURN_ALL,
+            'courseCode' => [Course::SECONDARY, Course::SENIOR_SECONDARY]
+        ];
+
+        $params['isSecSrSecOnly'] = true;
+        $params['selectCols'] = array('subject.code', 'subject.name', 'subject.course_code');
+
+        $subjects = self::findByParams(\yii\helpers\ArrayHelper::merge($options, $params));
+
+        $subjectArr = [];
+        $courseNameArr = [
+            Course::SECONDARY => 'Secondary',
+            Course::SENIOR_SECONDARY => 'SrSecondary',
+        ];
+        foreach ($subjects as $list) {
+            $name = trim($list['name']);
+            if (!isset($subjectArr[$name])) {
+                $subjectArr[$name] = $list['code'] . '-' . $courseNameArr[$list['course_code']];
+            } else {
+                $subjectArr[$name] .= '|' . $list['code'] . '-' . $courseNameArr[$list['course_code']];
+            }
+        }
+        $subjectArr = array_flip($subjectArr);
+        // echo '<pre>';
+        // print_r($subjectArr);die;
+        return $subjectArr;
+    }
+
+    public static function parseSujectCodeCourseStr($subjectCodeCourseStr = '') {
+        if (!$subjectCodeCourseStr) {
+            return [];
+        }
+        $subjectCodeCourseArr = [];
+        $tempArr = explode('|', $subjectCodeCourseStr);
+        foreach($tempArr as $tempStr) {
+            $tempArr2 = explode('-', $tempStr);
+            $subjectCodeCourseArr[$tempArr2[0]] = $tempArr2[1];
+        }
+        return $subjectCodeCourseArr;
     }
 
     public static function getLanguageSubject($params = [])
@@ -195,15 +261,15 @@ class Subject extends BaseSubject
             'resultCount' => caching\ModelCache::RETURN_ALL,
             // 'isPractical' => 0,
             'isLanguage' => 1,
-            'selectCols' => $selectCols
+            'selectCols' => $selectCols,
         ];
         $languageSubjectList = self::findByParams(ArrayHelper::merge($queryParams, $params));
         $subjects = [];
         foreach ($languageSubjectList as $subject) {
-            $subjects[$subject['code']] = $subject['code'] . '-' . $subject['name'] ;
+            $subjects[$subject['code']] = $subject['code'] . '-' . $subject['name'];
         }
         return $subjects;
-        
+
     }
 
     public static function getMediumSubject($params = [])
@@ -214,30 +280,30 @@ class Subject extends BaseSubject
             'resultCount' => caching\ModelCache::RETURN_ALL,
             // 'isPractical' => 0,
             'isLanguage' => 0,
-            'selectCols' => $selectCols
+            'selectCols' => $selectCols,
         ];
-        
+
         $mediumSubjects = self::findByParams(ArrayHelper::merge($queryParams, $params));
         $subjects = [];
         foreach ($mediumSubjects as $subject) {
-            $subjects[$subject['code']] = $subject['code'] . '-' . $subject['name'] ;
+            $subjects[$subject['code']] = $subject['code'] . '-' . $subject['name'];
         }
         return $subjects;
-        
+
     }
-    
+
     public static function getExistingLearnerSubject($params = [])
     {
-        $subjects = self::getSubjectDropdown($params['courseCode'],[
-            'onDemand' => 1
+        $subjects = self::getSubjectDropdown($params['courseCode'], [
+            'onDemand' => 1,
         ]);
         $studentSubjects = \common\models\ExistingStudent::getSubjects($params['enrollmentNo']);
         $list = [];
-        if(empty($studentSubjects)){
+        if (empty($studentSubjects)) {
             return $list;
         }
         foreach ($studentSubjects as $value) {
-            if(array_key_exists($value, $subjects)){
+            if (array_key_exists($value, $subjects)) {
                 $list[$value] = $subjects[$value];
                 //StudentSubject::AddExistingSubjects($params['studentId'],$value);
             }
@@ -248,28 +314,27 @@ class Subject extends BaseSubject
     public static function getName($code)
     {
         $data = self::findByCode($code);
-        if(!empty($data)){
+        if (!empty($data)) {
             return $data['name'];
         }
         return '';
     }
-    
+
     public function validateTMA()
     {
-        if($this->tma_min_marks > $this->tma_max_marks){
-            $this->addError('tma_passing','TMA Minimum Marks cannot be greater than TMA Maximum Marks');
+        if ($this->tma_min_marks > $this->tma_max_marks) {
+            $this->addError('tma_passing', 'TMA Minimum Marks cannot be greater than TMA Maximum Marks');
         }
     }
 
-    public static  function getExamSubjectDropdown($result)
+    public static function getExamSubjectDropdown($result)
     {
         $subject = [];
-        if(!empty($result)){
-            foreach($result as $list) {
-                $subject[$list['subject_code']] = $list['subject_code']."-".$list['name'];
+        if (!empty($result)) {
+            foreach ($result as $list) {
+                $subject[$list['subject_code']] = $list['subject_code'] . "-" . $list['name'];
             }
-        }
-        else{
+        } else {
             throw new \components\exceptions\AppException(Yii::t('app', 'No Subject exist for this selection'));
         }
         return $subject;
@@ -279,13 +344,13 @@ class Subject extends BaseSubject
     {
         $queryParams = [
             'isDeleted' => caching\ModelCache::IS_DELETED_NO,
-            'resultCount' => caching\ModelCache::RETURN_ALL
+            'resultCount' => caching\ModelCache::RETURN_ALL,
         ];
-        $courses = self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams,$params));
-        
+        $courses = self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
+
         $subject = [];
-        foreach($courses as $list) {
-            $subject[$list['code']] = $list['code']."-".$list['name'];
+        foreach ($courses as $list) {
+            $subject[$list['code']] = $list['code'] . "-" . $list['name'];
         }
         return $subject;
     }
