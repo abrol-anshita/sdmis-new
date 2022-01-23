@@ -399,7 +399,7 @@ class SubjectExpertForm extends Model
         $this->date_of_birth = $subjectExpertModel->date_of_birth;
         $this->gender = $subjectExpertModel->gender;
         $this->email = $subjectExpertModel->user->email;
-        $this->mobile = $subjectExpertModel->user->mobile;
+        $this->mobile = (string) $subjectExpertModel->user->mobile;
         $this->retirement_date = $subjectExpertModel->retirement_date;
         $this->experience_year = $subjectExpertModel->experience_year;
         $this->aadhaar_no = (string) $subjectExpertModel->aadhaar_no;

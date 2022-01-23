@@ -148,8 +148,8 @@ class SubjectExpertController extends AdminController
             // echo '<pre>'; print_r(Yii::$app->request->post()); die;
             $model->form_step = ($model->form_step < SubjectExpertForm::FORM_STEP_2) ? SubjectExpertForm::FORM_STEP_2 : $model->form_step;
             $model->load(Yii::$app->request->post());
-            // echo '<pre>'; print_r($model);die;
-            if ($model->load(Yii::$app->request->post()) && $model->validate() && $model->saveOtherDetails($guid)) {
+            // echo '<pre>'; print_r($model);die; && $model->validate()
+            if ($model->load(Yii::$app->request->post()) && $model->saveOtherDetails($guid)) {
                 $this->setSuccessMessage('Other details saved successfully!');
                 return $this->redirect(['upload-document', 'guid' => $guid]);
             }
