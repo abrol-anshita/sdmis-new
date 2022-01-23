@@ -45,7 +45,7 @@ class TmaController extends AppController
         //$studentSubject = \common\models\StudentSubject::getStudentSubject($this->_studentModel->id);
         //print_r($studentSubject);die;
         $params = [
-            'inTmaReceived' => [StudentSubject::TMA_NOT_RECEIVE, StudentSubject::TMA_FEE_RECEIVED],
+            'inTmaReceived' => [null,StudentSubject::TMA_NOT_RECEIVE, StudentSubject::TMA_FEE_RECEIVED],
             'studentId' => $this->_studentModel->id,
             'academicYearCode' => \common\models\AcademicYear::getActiveAcademicYearCode(\common\models\Stream::STREAM_1CODE),
             'isVerified' => \common\models\Tma::IS_VERIFIED_YES,
