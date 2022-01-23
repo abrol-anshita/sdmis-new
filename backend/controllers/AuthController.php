@@ -873,4 +873,121 @@ class AuthController extends AdminController
         ]);
     }
 
+    public function actionTmaReportSubjectWise()
+    {
+        $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
+
+        $studyCenterCode = null;
+        $regionalCenterCode = null;
+        if (Yii::$app->user->hasStudyCenterRole()) {
+            if ($userConnectionModel == NULL || empty($userConnectionModel['study_center_id'])) {
+                throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+            }
+    
+            $studyCenterId = $userConnectionModel['study_center_id'];
+            $studyCenterModel = \common\models\StudyCenter::findById($studyCenterId);
+            //print_r($studyCenterModel);die;
+            $studyCenterCode = $studyCenterModel['code'];
+        }
+
+        if (Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole()) {
+            if ($userConnectionModel == NULL || empty($userConnectionModel['regional_code'])) {
+                throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+            }
+
+            $regionalCenterCode = $userConnectionModel['regional_code'];
+            
+        }
+
+        $queryParams = Yii::$app->request->queryParams;
+        $params = [];
+
+        if (isset($queryParams['regionalCode']) && !empty($queryParams['regionalCode'])) {
+            $regionalCenterCode = $queryParams['regionalCode'];
+        }
+
+        if (isset($queryParams['studyCenterCode']) && !empty($queryParams['studyCenterCode'])) {
+            $studyCenterCode = $queryParams['studyCenterCode'];
+        }
+        
+        if (isset($queryParams['subjectCode']) && !empty($queryParams['subjectCode'])) {
+            $params['subjectCode'] = $queryParams['subjectCode'];
+        }
+
+        if (isset($queryParams['SubName']) && !empty($queryParams['SubName'])) {
+            $params['SubName'] = $queryParams['SubName'];
+        }
+
+        if (isset($queryParams['studyCenterName']) && !empty($queryParams['studyCenterName'])) {
+            $params['studyCenterName'] = $queryParams['studyCenterName'];
+        }
+
+        if (isset($queryParams['RCName']) && !empty($queryParams['RCName'])) {
+            $params['RCName'] = $queryParams['RCName'];
+        }
+
+        $params['forceCache'] = true;
+        $params['cacheTime'] = \common\components\caching\base\Cache::CACHE_FOR_1HR;
+
+        
+        $records = \common\models\Student::getTmaReportSubjectWise($studyCenterCode, $regionalCenterCode, $params);
+        // echo "<pre>";
+        // print_r($records);die;
+        return $this->render('subject-wise-tma-report.php', [
+                    'records' =>  $records
+        ]);
+    }
+
+    public function actionStudentTmaSubjectWise($subjectCode, $regionalCode = null, $studyCenterCode = null)
+    {
+        
+        $queryParams = Yii::$app->request->queryParams;
+        $params = [];
+
+        if (isset($queryParams['regionalCode']) && !empty($queryParams['regionalCode'])) {
+            $regionalCode = $queryParams['regionalCode'];
+        }
+
+        if (isset($queryParams['studyCenterCode']) && !empty($queryParams['studyCenterCode'])) {
+            $studyCenterCode = $queryParams['studyCenterCode'];
+        }
+        
+        if (isset($queryParams['subjectCode']) && !empty($queryParams['subjectCode'])) {
+            $params['subjectCode'] = $queryParams['subjectCode'];
+        }
+
+        if (isset($queryParams['SubName']) && !empty($queryParams['SubName'])) {
+            $params['SubName'] = $queryParams['SubName'];
+        }
+
+        if (isset($queryParams['studyCenterName']) && !empty($queryParams['studyCenterName'])) {
+            $params['studyCenterName'] = $queryParams['studyCenterName'];
+        }
+
+        if (isset($queryParams['RCName']) && !empty($queryParams['RCName'])) {
+            $params['RCName'] = $queryParams['RCName'];
+        }
+
+        if (isset($queryParams['EnrolNo']) && !empty($queryParams['EnrolNo'])) {
+            $params['EnrollORRef'] = $queryParams['EnrolNo'];
+        }
+
+        if (isset($queryParams['StuName']) && !empty($queryParams['StuName'])) {
+            $params['studentName'] = $queryParams['StuName'];
+        }
+
+
+        
+        $params['forceCache'] = true;
+        $params['cacheTime'] = \common\components\caching\base\Cache::CACHE_FOR_1HR;
+
+        
+        $records = \common\models\Student::getStudentTmaSubjectWise($subjectCode, $regionalCode, $studyCenterCode, $params);
+        // echo "<pre>";
+        // print_r($records);die;
+        return $this->render('student-tma-subject-wise.php', [
+                    'records' =>  $records
+        ]);
+    }
+
 }

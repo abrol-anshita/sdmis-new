@@ -20,6 +20,10 @@ class SubjectExpertSearch extends SubjectExpert
     public $status;
     public $regionalCenterCode;
     public $studyCenterId;
+    public $application_no;
+    public $mobile;
+    public $subject_code;
+    public $medium_code;
 
     /**
      * @inheritdoc
@@ -34,7 +38,8 @@ class SubjectExpertSearch extends SubjectExpert
     {
         return [
             [['search', 'email'], 'string'],
-            [['role_id', 'status'], 'integer'],
+            [['role_id', 'status','studyCenterId','regionalCenterCode','subject_code','medium_code'], 'integer'],
+            [['application_no','mobile'], 'safe']
         ];
     }
 
@@ -50,14 +55,19 @@ class SubjectExpertSearch extends SubjectExpert
         $query = SubjectExpert::find()
                 ->innerJoin('user', 'user.id = subject_expert.user_id')
                 ->innerJoin('role', 'role.id = user.role_id')
+                ->leftJoin('regional', 'regional.code = subject_expert.regional_code')
+                ->leftJoin('study_center', 'study_center.id = subject_expert.study_center_id')
+                ->leftJoin('subject_expert_detail', 'subject_expert_detail.subject_expert_id = subject_expert.id')
+                ->leftJoin('subject', 'subject.code = subject_expert_detail.subject_code')
+                ->leftJoin('medium', 'medium.code = subject_expert_detail.medium_code')
                 // ->select(['user.*'])
                 ->where('user.is_deleted = :isDeleted', [':isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO]);
         
-        if ($this->regionalCenterCode) {
+        if (!empty($this->regionalCenterCode)) {
             $query->andWhere('subject_expert.regional_code = :regionalCenterCode', [':regionalCenterCode' => $this->regionalCenterCode]);
         }
 
-        if ($this->studyCenterId) {
+        if (!empty($this->studyCenterId)) {
             $query->andWhere('subject_expert.study_center_id = :studyCenterId', [':studyCenterId' => $this->studyCenterId]);
         }
     
@@ -78,9 +88,15 @@ class SubjectExpertSearch extends SubjectExpert
 
         $this->load($params);
         $query->andFilterWhere([
-            'status' => $this->status,
-            'role_id' => $this->role_id,
-            'email' => $this->email
+            'user.status' => $this->status,
+            'user.mobile' => $this->mobile,
+            'regional.code' => $this->regionalCenterCode,
+            'study_center.id' => $this->studyCenterId,
+            'subject.code' => $this->subject_code,
+            'medium.code' => $this->medium_code,
+            'application_no' => $this->application_no,
+            'email' => $this->email,
+            
         ]);
 
         $query->andFilterWhere(['or',

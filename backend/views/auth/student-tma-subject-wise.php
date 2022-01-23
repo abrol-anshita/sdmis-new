@@ -8,8 +8,6 @@ foreach ($queryParam as $key => $value) {
 }
 $queryString =  substr($queryString, 0, -1);
 
-$regionalCentre = \common\models\Regional::getRegionalCenterDropdown();
-
 $this->title = 'Subject Wise Tma Data Status';
 ?>
 <div class="page-main-content">
@@ -34,42 +32,55 @@ $this->title = 'Subject Wise Tma Data Status';
                                         
                                     </div>
                                     <div class="filters">
-                                        <form action="<?= \yii\helpers\Url::toRoute(['modules/study-center/tma-report-subject-wise']) ?>" method="get" id="subject-wise-report">
-                                            
+                                        <?php
+                                            $route = ['/auth/student-tma-subject-wise'];
+                                            if(!empty($queryParam['regionalCode'])) {
+                                                $route['regionalCode'] = $queryParam['regionalCode'];
+                                            }
+                                            if(!empty($queryParam['studyCenterCode'])) {
+                                                $route['studyCenterCode'] = $queryParam['studyCenterCode'];
+                                            }
+                                            if(!empty($queryParam['subjectCode'])) {
+                                                $route['subjectCode'] = $queryParam['subjectCode'];
+                                            }
+                                        ?> 
+                                        <form action="<?= \yii\helpers\Url::toRoute(['/auth/student-tma-subject-wise']) ?>" method="get" id="subject-wise-report">
+                                            <input type="hidden" name="regionalCode" value="<?= !empty($queryParam['regionalCode']) ? $queryParam['regionalCode'] : "" ?>" >
+                                            <input type="hidden" name="studyCenterCode" value="<?= !empty($queryParam['studyCenterCode']) ? $queryParam['studyCenterCode'] : "" ?>" >
+                                            <input type="hidden" name="subjectCode" value="<?= !empty($queryParam['subjectCode']) ? $queryParam['subjectCode'] : "" ?>" >
                                             <ul>
-                                            <div class="col-md-6 col-sm-6 col-xs-6">
+                                            
+                                            
+                                            <div class="col-md-3 col-sm-3 col-xs-3">
                                                 <li>
                                                     <div class="form-group">
-                                                    <input type="text" value="<?=!empty($queryParam['SubName']) ? $queryParam['SubName']:''?>" name="SubName" placeholder="Subject Name">
+                                                    <input type="text" value="<?=!empty($queryParam['EnrolNo']) ? $queryParam['EnrolNo']:''?>" name="EnrolNo" placeholder="Enrollment No">
                                                     </div>
                                                 </li>
                                             </div>
-                                                <div class="col-md-2 col-sm-2 col-xs-2">
-                                                <?php
-                                                    $route = ['modules/study-center/tma-report-subject-wise'];
-                                                    
-                                                ?> 
+                                            <div class="col-md-3 col-sm-3 col-xs-3">
+                                                <li>
+                                                    <div class="form-group">
+                                                    <input type="text" value="<?=!empty($queryParam['StuName']) ? $queryParam['StuName']:''?>" name="StuName" placeholder="Student Name">
+                                                    </div>
+                                                </li>
+                                            </div>
+                                            <div class="col-md-2 col-sm-2 col-xs-2">
                                                 <li class="action-btn" style="float: right;"><input type="submit" value="Search" class="btn button" /></li>
-                                                </div>
-                                                <div class="col-md-4 col-sm-4 col-xs-4">
+                                            </div>
+                                            <div class="col-md-1 col-sm-1 col-xs-1">
                                                 <li class="action-btn"><a href="<?= \yii\helpers\Url::toRoute($route) ?>" class="btn button blue">Reset</a></li>
-                                                </div>
+                                            </div>
                                             </ul>
                                         </form>
                                     </div>
-                                    <div class="table-responsive" style="width: 100%;">
+                                    <div class="table-responsive scrolling" style="width: 99%;">
                                         <table class="table-customized table-bordered table table-striped">
                                             <thead>
                                                 <tr>
                                                     <th>SR NO.</th>
-                                                    <!-- <th>REGIONAL CENTRE</th>
-                                                    <th>AI NAME</th> -->
-                                                    <th>SUBJECT CODE</th>
-                                                    <th>SUBJECT NAME</th>
-                                                    <th>TOTAL STUDENTS</th>
-                                                    
-                                                    
-                                                    
+                                                    <th>ENROLLMENT NO.</th>
+                                                    <th>NAME</th>
                                                 </tr>
                                             </thead>
                                             <tbody>
@@ -79,34 +90,25 @@ $this->title = 'Subject Wise Tma Data Status';
                                                     $count = 1;
                                                     $grandTotal = [];
                                                     foreach ($records as $key => $record):
-                                                        $grandTotal['TotStudents'] = (isset($grandTotal['TotStudents'])) ? $grandTotal['TotStudents'] + $record['TotStudents'] : $record['TotStudents'];
+                                                        // $grandTotal['TotStudents'] = (isset($grandTotal['TotStudents'])) ? $grandTotal['TotStudents'] + $record['TotStudents'] : $record['TotStudents'];
                                                         
                                                         ?>
                                                         <tr>
                                                             <td align="right"><?= $count++; ?></td>
-                                                            <!-- <td></?= $record['RCCode']. "-" . $record['RCName']; ?></td>
-                                                            <td></?= $record['AICode']. "-" . $record['AIName']; ?></td> -->
-                                                            <td align="right"><?= $record['subject_code']; ?></td>
-                                                            <td align="right"><?= $record['SubName']; ?></td>
-                                                            <td align="right"><?= $record['TotStudents']; ?></td>
-                                                        
-                                                            
-                                                            
+                                                            <td><?= $record['EnrolNo']; ?></td>
+                                                            <td><?= $record['StuName']; ?></td>
                                                         </tr>
                                                         <?php
                                                     endforeach;
                                                     ?>
                                                     
-                                                    <tr>
-                                                        <td colspan="3" align="center" class="total-highlight"><strong>TOTAL</strong></td>
-                                                        <td align="right" class="total-highlight"><?= $grandTotal['TotStudents'] ?></td>
-                                                        
-                                                        
-                                                        
-                                                    </tr>
+                                                    <!-- <tr>
+                                                        <td colspan="2" align="center" class="total-highlight"><strong>TOTAL</strong></td>
+                                                        <td class="total-highlight"></?= $grandTotal['TotStudents'] ?></td>
+                                                    </tr> -->
                                                 <?php else: ?>
                                                     <tr>
-                                                        <td colspan="6" align="center" class="total-highlight"><strong>No Record Found!</strong></td>
+                                                        <td colspan="3" align="center" class="total-highlight"><strong>No Record Found!</strong></td>
                                                     </tr>
                                                 <?php endif; ?>
                                             </tbody>

@@ -37,10 +37,10 @@ use Yii;
  * @property StudyCenter $studyCenter
  * @property SubjectExpertAddress[] $subjectExpertAddresses
  * @property SubjectExpertApplication[] $subjectExpertApplications
+ * @property SubjectExpertDetail[] $subjectExpertDetails
  * @property SubjectExpertDocument[] $subjectExpertDocuments
  * @property SubjectExpertEmployment[] $subjectExpertEmployments
  * @property SubjectExpertQualification[] $subjectExpertQualifications
- * @property SubjectExpertSubject[] $subjectExpertSubjects
  * @property SubjectExpertYear[] $subjectExpertYears
  * @property User $user
  */
@@ -159,6 +159,16 @@ class SubjectExpert extends \yii\db\ActiveRecord
     }
 
     /**
+     * Gets query for [[SubjectExpertDetails]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getSubjectExpertDetails()
+    {
+        return $this->hasMany(SubjectExpertDetail::className(), ['subject_expert_id' => 'id']);
+    }
+
+    /**
      * Gets query for [[SubjectExpertDocuments]].
      *
      * @return \yii\db\ActiveQuery
@@ -186,16 +196,6 @@ class SubjectExpert extends \yii\db\ActiveRecord
     public function getSubjectExpertQualifications()
     {
         return $this->hasMany(SubjectExpertQualification::className(), ['subject_expert_id' => 'id']);
-    }
-
-    /**
-     * Gets query for [[SubjectExpertSubjects]].
-     *
-     * @return \yii\db\ActiveQuery
-     */
-    public function getSubjectExpertSubjects()
-    {
-        return $this->hasMany(SubjectExpertSubject::className(), ['subject_expert_id' => 'id']);
     }
 
     /**

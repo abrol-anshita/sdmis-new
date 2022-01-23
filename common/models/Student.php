@@ -478,6 +478,10 @@ class Student extends BaseStudent implements IdentityInterface
         if (isset($params['joinRegional'])) {
             $modelAQ->{$params['joinRegional']}('regional', 'regional.code = student.regional_code');
 
+            if (isset($params['RCName'])) {
+                $modelAQ->andWhere('regional.name =:RCName', [':RCName' => $params['RCName']]);
+            }
+
             if (isset($params['joinStateByRegional'])) {
                 $modelAQ->{$params['joinStateByRegional']}('state regionalState', 'regionalState.code = regional.state_code');
 
@@ -769,7 +773,9 @@ class Student extends BaseStudent implements IdentityInterface
             throw new \components\exceptions\AppException('Student dob parameter empty case.');
         }
       
-        // print_R($rawSql);die;
+        // if (isset($params['printQ'])) {
+        //     print_R($rawSql);die;
+        // }
        
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
@@ -3939,7 +3945,7 @@ class Student extends BaseStudent implements IdentityInterface
         return $records;
     }
 
-    public static function getTmaReportAiWise($studyCenterCode, $params = [])
+    public static function getTmaReportSubjectWise($studyCenterCode = null, $regionalCode = null, $params = [])
     {
         
         $queryParams = [
@@ -3954,7 +3960,6 @@ class Student extends BaseStudent implements IdentityInterface
                 new \yii\db\Expression("count(student_subject.student_id) TotStudents"),
                 
             ],
-            'studyCenterCode' => $studyCenterCode,
             'joinStudentSubject' => 'innerjoin',
             'joinStudyCenter' => 'innerJoin',
             'joinRegional' => 'innerjoin',
@@ -3964,8 +3969,50 @@ class Student extends BaseStudent implements IdentityInterface
             'resultCount' => caching\ModelCache::RETURN_ALL
         ];
 
+        if(!empty($studyCenterCode)){
+            $queryParams['studyCenterCode'] = $studyCenterCode;
+        }
+        if(!empty($regionalCode)){
+            $queryParams['regionalCode'] = $regionalCode;
+        }
+
         $records = self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
         
         return $records;
     }
+    
+    public static function getStudentTmaSubjectWise($subjectCode = null , $regionalCode = null, $studyCenterCode = null, $params = [])
+    {
+        
+        $queryParams = [
+            'selectCols' => [
+                new \yii\db\Expression('DISTINCT student.enrollment_no EnrolNo'),
+                'student.name StuName',
+                'student_subject.subject_code',
+                'subject.name SubName'
+              
+            ],
+            'subjectCode' => $subjectCode,
+            'joinStudentSubject' => 'innerjoin',
+            'joinSubject' => 'innerjoin',
+            'joinStudyCenter' => 'innerJoin',
+            'joinRegional' => 'innerjoin',
+            // 'printQ' => 1,
+            'studentSubjectTmaRecieved' => \common\models\StudentSubject::TMA_UPLOADED_ONLINE,
+            'groupBy' => ['student.enrollment_no', 'student.name','regional.code', 'study_center.code', 'student_subject.subject_code'],
+            'resultCount' => caching\ModelCache::RETURN_ALL
+        ];
+
+        if(!empty($studyCenterCode)){
+            $queryParams['studyCenterCode'] = $studyCenterCode;
+        }
+        if(!empty($regionalCode)){
+            $queryParams['regionalCode'] = $regionalCode;
+        }
+
+        $records = self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
+        
+        return $records;
+    }
+
 }
