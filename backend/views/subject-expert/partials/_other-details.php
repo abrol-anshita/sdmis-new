@@ -12,7 +12,7 @@ use common\models\MstUniversity;
 use common\models\Subject;
 use common\models\Medium;
 
-$subjectCount = 1;
+$subjectCount = 0;
 $qualificationCount = 1;
 $employmentCount = 1;
 if(!empty($model->subjects)){

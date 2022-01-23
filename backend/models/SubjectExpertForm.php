@@ -446,11 +446,11 @@ class SubjectExpertForm extends Model
                     'subject_code' => $subjectCodes,
                     'medium_code' => $subjectMediums,
                 ];
-            }
-            // echo '<pre>'; print_r($this->subjects);die;
+            }            
             // die;
             // $this->subjects = $subjects;
         }
+        // echo '<pre>'; print_r($subjects);die;
     }
 
     public function loadAddressData()
