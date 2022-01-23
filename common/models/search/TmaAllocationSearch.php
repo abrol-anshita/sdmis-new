@@ -50,11 +50,11 @@ class TmaAllocationSearch extends \common\models\StudentSubject
      */
     public function search($params, $dataArr = null)
     {
-        $academicCode = \common\models\AcademicYear::getActiveAcademicYearCode(\common\models\Stream::STREAM_1CODE);
+       // $academicCode = \common\models\AcademicYear::getActiveAcademicYearCode(\common\models\Stream::STREAM_1CODE);
         
          $query = StudentSubject::find()
                 ->select( new \yii\db\Expression("COUNT(student_subject.student_id) as total_students")
-                        . ', student_subject.subject_code, student_subject.tma_medium_code,student_subject.tma_allocation_status'
+                        . ', student_subject.subject_code, student_subject.tma_medium_code,student_subject.tma_allocation_status, t.totTeachers as total_teachers'
                         )
                  ->where('student_subject.tma_evaluation_status = :evalStatus', [':evalStatus' => StudentSubject::TMA_EVALUATION_STATUS_PENDING])
                  ->andWhere(['IN', 'student_subject.tma_received', [StudentSubject::TMA_UPLOADED_ONLINE, StudentSubject::TMA_UPLOADED_ONLINE_WITH_LATE_FEE]])
@@ -67,8 +67,6 @@ class TmaAllocationSearch extends \common\models\StudentSubject
                 ->select( new \yii\db\Expression("COUNT(subject_expert_detail.subject_expert_id) as totTeachers")
                         . ', subject_expert_detail.subject_code, subject_expert_detail.medium_code'
                         )
-                 ->where('student_subject.tma_evaluation_status = :evalStatus', [':evalStatus' => StudentSubject::TMA_EVALUATION_STATUS_PENDING])
-                 ->andWhere(['IN', 'student_subject.tma_received', [StudentSubject::TMA_UPLOADED_ONLINE, StudentSubject::TMA_UPLOADED_ONLINE_WITH_LATE_FEE]])
                 
                 ->innerJoin('subject_expert', 'subject_expert.id = subject_expert_detail.subject_expert_id');
 
@@ -81,8 +79,8 @@ class TmaAllocationSearch extends \common\models\StudentSubject
             $query->select($params['selectCols']);
         }
 
-         $query->leftJoin(['t' => $query2], 't.subject_code = student_subject.subject_code,t.medium_code = student_subject.tma_medium_code ');
-        $query->groupBy('student_subject.subject_code, student_subject.medium_code');
+         $query->leftJoin(['t' => $query2], 't.subject_code = student_subject.subject_code and t.medium_code = student_subject.tma_medium_code ');
+        $query->groupBy('student_subject.subject_code, student_subject.tma_medium_code');
 
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
@@ -126,7 +124,7 @@ class TmaAllocationSearch extends \common\models\StudentSubject
             return $query->asArray()->all();
         }
         //  echo "hi";exit;
-        echo $query->createCommand()->rawSql;exit;
+        //echo $query->createCommand()->rawSql;exit;
         return $dataProvider;
     }
 

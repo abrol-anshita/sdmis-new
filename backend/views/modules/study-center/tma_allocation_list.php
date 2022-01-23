@@ -9,7 +9,7 @@ $this->title = 'TMA Allocation Manager';
 $this->params['breadcrumbs'][] = ['label' => $this->title];
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
 
-$this->registerJs('PcpController.batchScreen();');
+$this->registerJs('TmaAllocationController.createUpdate();');
 ?>
 <div class="page__bar">
 <div class="container">
@@ -37,7 +37,7 @@ $this->registerJs('PcpController.batchScreen();');
                                         <div class="section-head__optionSets--filter" style="flex:none;"><i class="fa fa-search"></i>&nbsp;&nbsp;Search <i class="icon fa fa-angle-down"></i></div>
                                     </div>
                                 </div>
-                                <?= $this->render('/modules/study-center/partials/_search-form.php', ['model' => $searchModel, 'url' => 'modules/study-center/batch']) ?>
+                                
                             </div>
                             <?php Pjax::begin(['id' => 'tmaAllocationList']); ?>
                             <?php
@@ -73,34 +73,41 @@ $this->registerJs('PcpController.batchScreen();');
                                                 'filter' => false,
                                                 'format' => 'raw',
                                                 'value'=>function($model){
-                                                    $calendarUrl = Url::toRoute(['modules/study-center/add-pcp-calendar', 'guid' => $model->guid]);
-                                                    $studentUrl = Url::toRoute(['modules/study-center/add-pcp-student', 'guid' => $model->guid]);
-                                                    $deleteUrl = yii\helpers\Url::toRoute(['modules/study-center/pcp-batch-delete', 'guid' => $model->guid]);
-                                                    return '<a data-url='.$calendarUrl.' class="createCalendarClass button blue small" href="javascript:;">Time Table</a>'
-                                                            . '<a data-url='.$studentUrl.' class="addStudentClass button blue small has-margin-left-10" href="javascript:;">Manage Student</a>'
-                                                            . '<a class="deleteRecord button blue small has-margin-left-10" href='.$deleteUrl.'>Delete</a>';
+                                                    if($model->tma_allocation_status == \common\models\StudentSubject:: TMA_ALLOCATION_STATUS_PENDING && $model->total_teachers > 0){
+                                                        $allocationUrl = Url::toRoute(['modules/study-center/allocate-tma', 'subject_code' => $model->subject_code, 'medium_code' => $model->tma_medium_code]);
+                                                        return '<a data-url='.$allocationUrl.' class="tmaAllocationClass button blue small" href="javascript:;">Allocate</a>';
+                                                    }
+                                                    if($model->tma_allocation_status == \common\models\StudentSubject:: TMA_ALLOCATION_STATUS_ALLOCATED && $model->total_teachers > 0){
+                                                        $allocationUrl = Url::toRoute(['modules/study-center/allocate-tma', 'subject_code' => $model->subject_code, 'medium_code' => $model->tma_medium_code]);
+                                                        return '<a data-url='.$allocationUrl.' class="tmaAllocationClass button blue small" href="javascript:;">Re-Allocate</a>';
+                                                    }
+                            
+                                                    if( $model->total_teachers == 0 || empty($model->total_teachers)){
+                                                        $url = yii\helpers\Url::toRoute(['modules/study-center/pcp-batch-delete', 'guid' => $model->guid]);
+                                                        $url = Url::toRoute(['modules/study-center/allocate-tma', 'subject_code' => $model->subject_code, 'medium_code' => $model->tma_medium_code]);
+                                                        return '<a href='.$url.' class=" button blue small" href="javascript:;">Add Expert</a>';
+                                                    }
                                                 }
                                             ],
                                             
                                             [
                                                 'attribute' => 'subject_code',
-                                                'label'=>'Block',
+                                                'label'=>'Subject',
                                                 'sortLinkOptions' => ['class' => 'sort'],
                                                 'value'=>function($model){
                                                     return $model->subjectCode->name;
                                                 }
                                             ],
                                             [
-                                                'attribute' => 'medium_code',
-                                                'label'=>'Course',
+                                                'attribute' => 'tma_medium_code',
+                                                'label'=>'Medium',
                                                 'sortLinkOptions' => ['class' => 'sort'],
                                                 'value'=>function($model){
-                                                return $model->mediumCode->name;
+                                                return $model->tmaMediumCode->name;
                                              
                                                 }
                                             ],
                                            
-                                            
                                             [
                                                 'attribute' => 'total_students',
                                                 'label' => 'Students Count',
@@ -108,6 +115,15 @@ $this->registerJs('PcpController.batchScreen();');
                                                 'sortLinkOptions' => ['class' => 'sort'],
                                                 'value' => function ($model) {
                                                     return $model->total_students;
+                                                },
+                                            ],
+                                            [
+                                                'attribute' => 'total_teachers',
+                                                'label' => 'Teachers Count',
+                                                'filter' => false,
+                                                'sortLinkOptions' => ['class' => 'sort'],
+                                                'value' => function ($model) {
+                                                    return isset($model->total_teachers)? $model->total_teachers : 0;
                                                 },
                                             ],
                                         ],

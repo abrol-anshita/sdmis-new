@@ -887,7 +887,7 @@ class StudyCenterController extends StudentController
             $model->study_center_id = $this->studyCenterId;
             $dataProvider = $model->search(\Yii::$app->request->queryParams);
            
-            return $this->render('batch', [
+            return $this->render('tma_allocation_list', [
                 'searchModel' => $model,
                 'dataProvider' => $dataProvider
             ]);
@@ -895,6 +895,15 @@ class StudyCenterController extends StudentController
         catch (\Exception $ex) { 
             throw new \components\exceptions\AppException($ex->getMessage());
         }
+    }
+    
+      /**
+     * student count for pcp screen
+     * @return type
+     */
+    public function actionAllocateTma($subject_code, $medium_code)
+    {
+         
     }
     
 }

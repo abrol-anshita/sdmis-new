@@ -65,6 +65,9 @@ class StudentSubject extends BaseStudentSubject
     const IS_TMA_CHECKED_YES = 1;
     const IS_TMA_CHECKED_NO = 0;
     
+    public $total_students;
+    public $total_teachers;
+    
     /**
      * @inheritdoc
      */

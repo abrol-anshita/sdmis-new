@@ -96,6 +96,7 @@ module.exports = function (grunt) {
                         "backend/web/static/dev/js/report/account.js",
                         "backend/web/static/dev/js/study-center/study-center.js",
                         "backend/web/static/dev/js/study-center/pcp.js",
+                        "backend/web/static/dev/js/study-center/tma-allocation.js",
                         "backend/web/static/dev/js/study-center/ai.js",
                         "backend/web/static/dev/js/tma/tma.js",
                         "backend/web/static/dev/js/obe-result/obe-result.js",
