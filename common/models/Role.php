@@ -210,7 +210,7 @@ class Role extends BaseRole
             self::ROLE_COORDINATOR => "Co-ordinator",
             self::ROLE_ACCOUNTS_MAKER => "Accounts Maker",
             self::ROLE_PROJECT_MANAGER => "Project Manager",
-            self::ROLE_TMA_EVALUATOR => "Tma Evaluator",
+            self::ROLE_SUBJECT_EXPERT => "Tma Evaluator",
         ];
     }
     
