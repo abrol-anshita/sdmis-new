@@ -21,11 +21,11 @@ $subjectExpertEmployment = \common\models\SubjectExpertEmployment::findBySubject
             </li>
             <li>
                 <span class="is__review-section__list--field">Start Date</span>
-                <span class="is__review-section__list--detail"><?= $employment['start_date'] ?></span>
+                <span class="is__review-section__list--detail"><?= date('d-m-Y', strtotime($employment['start_date'])) ?></span>
             </li>
             <li>
                 <span class="is__review-section__list--field">End Date</span>
-                <span class="is__review-section__list--detail"><?= $employment['end_date'] ?></span>
+                <span class="is__review-section__list--detail"><?= date('d-m-Y', strtotime($employment['end_date'])) ?></span>
             </li>
 
         </ul>

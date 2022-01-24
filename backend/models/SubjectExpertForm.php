@@ -133,7 +133,9 @@ class SubjectExpertForm extends Model
                     'password' => $this->mobile,
                 ]);
                 if (!$userCreated) {
-                    throw new \components\exceptions\AppException(\components\Helper::convertModelErrorsToString($userModel->getErrors()));
+                    $this->addError('name', \components\Helper::convertModelErrorsToString($userModel->getErrors()));
+                    return FALSE;
+                    // throw new \components\exceptions\AppException(\components\Helper::convertModelErrorsToString($userModel->getErrors()));
                 }
             } else {
                 $subjectExpertModel->isNewRecord = false;
@@ -186,20 +188,26 @@ class SubjectExpertForm extends Model
                             $subjectExpertTypeModel->subject_expert_id = $subjectExpertId;
                             $subjectExpertTypeModel->type = $subjectExpertType;
                             if (!$subjectExpertTypeModel->save()) {
-                                throw new \components\exceptions\AppException("Sorry, SubjectExpert cannot be save -");
+                                $this->addError('name', \components\Helper::convertModelErrorsToString($subjectExpertTypeModel->getErrors()));
+                                return FALSE;
+                                // throw new \components\exceptions\AppException("Sorry, SubjectExpert cannot be save -");
                             }
                         }
                     }
                     $this->saveAddress($subjectExpertId);
                 }
             } else {
-                throw new \components\exceptions\AppException(\components\Helper::convertModelErrorsToString($subjectExpertModel->getErrors()));
+                $this->addError('name', \components\Helper::convertModelErrorsToString($subjectExpertModel->getErrors()));
+                return FALSE;
+                // throw new \components\exceptions\AppException(\components\Helper::convertModelErrorsToString($subjectExpertModel->getErrors()));
             }
             $transaction->commit();
 
         } catch (\Exception$ex) {
             $transaction->rollBack();
-            throw new \components\exceptions\AppException($ex->getMessage());
+            $this->addError('name', $ex->getMessage());
+            return FALSE;
+            // throw new \components\exceptions\AppException($ex->getMessage());
         }
         return true;
     }
@@ -210,7 +218,9 @@ class SubjectExpertForm extends Model
         try {
             $subjectExpertModel = SubjectExpert::findByGuid($guid, ['resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
             if (!$subjectExpertModel) {
-                throw new \components\exceptions\AppException('Not a valid guid');
+                $this->addError('name', 'Not a valid guid');
+                return FALSE;
+                // throw new \components\exceptions\AppException('Not a valid guid');
             }
 
             if (\yii\helpers\ArrayHelper::isIn($this->getScenario(), [self::SCENARIO_OTHER_DETAILS])) {                
@@ -224,8 +234,10 @@ class SubjectExpertForm extends Model
                     $subjects = $this->subjects;
                     $subjectAdded = [];
                     foreach ($subjects as $subject) {
-                        if (in_array($subject['subject_name'], $subjectAdded)) {                            
-                            throw new \components\exceptions\AppException('Same subject can not be added at the same time');
+                        if (in_array($subject['subject_name'], $subjectAdded)) {
+                            $this->addError('name', 'Same subject can not be added at the same time');
+                            return FALSE;
+                            // throw new \components\exceptions\AppException('Same subject can not be added at the same time');
                         }
                         $subjectAdded[] = $subject['subject_name'];
                         foreach($subject['subject_code'] as $subjectCode) {
@@ -237,7 +249,9 @@ class SubjectExpertForm extends Model
                                         $subjectsModel->subject_code = $subjectCode;
                                         $subjectsModel->medium_code = $mediumCode;
                                         if (!$subjectsModel->save(false)) {
-                                            throw new \components\exceptions\AppException(\components\Helper::convertModelErrorsToString($subjectsModel->getErrors()));
+                                            $this->addError('name', \components\Helper::convertModelErrorsToString($subjectsModel->getErrors()));
+                                            return false;
+                                            // throw new \components\exceptions\AppException(\components\Helper::convertModelErrorsToString($subjectsModel->getErrors()));
                                         }
                                     }                                    
                                 }
@@ -262,7 +276,9 @@ class SubjectExpertForm extends Model
                         $qualificationModel->subject = $qualification['subject'];
 
                         if (!$qualificationModel->save(false)) {
-                            throw new \components\exceptions\AppException(\components\Helper::convertModelErrorsToString($qualificationModel->getErrors()));
+                            $this->addError('name', \components\Helper::convertModelErrorsToString($qualificationModel->getErrors()));
+                            return false;
+                            // throw new \components\exceptions\AppException(\components\Helper::convertModelErrorsToString($qualificationModel->getErrors()));
                         }
                     }
                 }
@@ -280,11 +296,13 @@ class SubjectExpertForm extends Model
                         $employmentModel->subject_expert_id = $subjectExpertModel->id;
                         $employmentModel->office_name = $employment['office_name'];
                         $employmentModel->designation = $employment['designation'];
-                        $employmentModel->start_date = $employment['start_date'];
-                        $employmentModel->end_date = $employment['end_date'];
+                        $employmentModel->start_date = date('Y-m-d', strtotime($employment['start_date']));
+                        $employmentModel->end_date = date('Y-m-d', strtotime($employment['end_date']));
 
                         if (!$employmentModel->save()) {
-                            throw new \components\exceptions\AppException(\components\Helper::convertModelErrorsToString($employmentModel->getErrors()));
+                            $this->addError('name', \components\Helper::convertModelErrorsToString($employmentModel->getErrors()));
+                            return false;
+                            // throw new \components\exceptions\AppException(\components\Helper::convertModelErrorsToString($employmentModel->getErrors()));
                         }
                     }
                 }
@@ -298,9 +316,11 @@ class SubjectExpertForm extends Model
             
             $transaction->commit();
 
-        } catch (\Exception$ex) {
+        } catch (\Exception $ex) {
             $transaction->rollBack();
-            throw new \components\exceptions\AppException($ex->getMessage());
+            $this->addError('name', $ex->getMessage());
+            return false;
+            // throw new \components\exceptions\AppException($ex->getMessage());
         }
         return true;
     }
