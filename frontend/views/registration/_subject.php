@@ -472,6 +472,19 @@ $form = ActiveForm::begin([
                                     </div>
                                     <div id="iti-admission" data-itiadmission="<?= $studentModel->is_special_category == Student::SPECIAL_CATEGORY_ITI ? 1 : 0 ?>"> 
                                     </div>
+                                    <?php if($studentModel->course_code == common\models\Course::SECONDARY): ?>
+                                        <div class="col-12 col-md-4">
+                                            <?=
+                                                    $form->field($model, "subjects[]", [
+                                                        'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
+                                                        'labelOptions' => ['class' => 'is__form__label ']])
+                                                    ->dropDownList(common\models\Subject::getSubjectDropdown(common\models\Course::SECONDARY, [
+                                                        'isvocational' => common\models\Subject::IS_VOCATIONAL_YES
+                                                    ]), ['class' => 'main__subject chzn-search', 'max_selected_options' => 1, 'prompt' => 'Select Subject'])
+                                                    ->label('<span class="is__form__label--title">Vocational Subject (Maximum Subject 1)</span>');
+                                            ?>
+                                        </div>
+                                    <?php endif;?>
                                     <?php if ($studentModel->stream_code < Stream::STREAM_3CODE && $studentModel->is_special_category !== Student::SPECIAL_CATEGORY_ITI) { ?>
                                         <div class="row">
                                             <?php
