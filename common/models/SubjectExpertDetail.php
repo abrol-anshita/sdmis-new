@@ -60,6 +60,14 @@ class SubjectExpertDetail extends BaseSubjectExpertDetail
         if (isset($params['id'])) {
             $modelAQ->andWhere($tableName . '.id =:id', [':id' => $params['id']]);
         }
+        
+        if (isset($params['mediumCode'])) {
+            $modelAQ->andWhere($tableName . '.medium_code=:mediumCode', [':mediumCode' => $params['mediumCode']]);
+        }
+        
+        if (isset($params['subjectCode'])) {
+            $modelAQ->andWhere($tableName . '.subject_code=:subjectCode', [':subjectCode' => $params['subjectCode']]);
+        }
 
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
@@ -72,5 +80,10 @@ class SubjectExpertDetail extends BaseSubjectExpertDetail
     public static function findBySubjectExpertId($subjectExpertId, $params = [])
     {
         return self:: findByParams(\yii\helpers\ArrayHelper::merge(['subjectExpertId' => $subjectExpertId], $params));
+    }
+    
+    public static function findByKeys($params = [])
+    {
+        return self::findByParams($params);
     }
 }
