@@ -38,16 +38,26 @@ $form = ActiveForm::begin([
                                 <div class="is__form white--bg">
                                     <div class="row"> 
                                         <div class="col-12 ">
-                                            <?php 
+                                            <div class="is__form__sub-head">
+                                                <div class="is__form__sub-head--title">
+                                                    <?php if(!empty($eserviceModel['description'])):?>
+                                                        (Note: <?= ($eserviceModel['description']); ?>)
+                                                    <?php endif;?>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-12 ">
+                                            <!-- </?php 
                                                 if($eserviceid ==  \common\models\Eservice::REVISED_MARK_SHEET){
                                                     echo " (Note: The original marksheet (previous) is to be submitted to RC/NIOS HQ before getting the revised marksheet.)";
                                                 }
-                                            ?>
-                                            <?php 
+                                            ?> -->
+                                            <!-- </?php 
                                                 if($eserviceid ==  \common\models\Eservice::MARK_SHEET){
                                                     echo " (Note: Please upload the affidavit of Rs 10                                                    .)";
                                                 }
-                                            ?>
+                                            ?> -->
+                                            
                                             <?=
                                                     $form->field($model, 'document_type', [
                                                         'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",

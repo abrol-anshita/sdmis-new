@@ -58,7 +58,15 @@ $form = ActiveForm::begin([
                 )->label('Select Validation Type');
         ?>
     </div>
-    
+    <div class="col-md-6 col-sm-6 col-xs-12">
+        <?=
+            $form->field($model, 'description')->textarea([
+                'autofocus' => true,
+                'class' => 'c9n-ippt',
+                'placeholder' => 'Remarks'
+            ]);
+        ?>
+    </div>
     <div class="col-md-6 col-sm-6 col-xs-12">
         <?=
                 $form->field($model, 'is_active', [

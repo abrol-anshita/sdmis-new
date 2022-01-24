@@ -93,6 +93,15 @@ $form = ActiveForm::begin([
                                 <div class="is__form white--bg">
                                     <?php if(Yii::$app->student->identity->is_special_category != \common\models\Student::SPECIAL_CATEGORY_NEPIA){ ?>
                                         <div class="row">
+                                            <div class="col-12 ">
+                                                <div class="is__form__sub-head">
+                                                    <div class="is__form__sub-head--title">
+                                                        <?php if(!empty($eserviceModel['description'])):?>
+                                                            (Note: <?= ($eserviceModel['description']); ?>)
+                                                        <?php endif;?>
+                                                    </div>
+                                                </div>
+                                            </div>
                                             <div class="col-12">
                                                 <?=
                                                         $form->field($model, 'correction_type', [

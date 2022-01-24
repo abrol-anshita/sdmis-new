@@ -8,7 +8,7 @@ $this->registerJs('EserviceController.createUpdate();');
 $this->title = $title;
 $previousQualStatus = frontend\models\RegistrationForm::getPreviousQualificationStatus(); 
 if(Yii::$app->student->identity->is_special_category == \common\models\Student::SPECIAL_CATEGORY_ITI){
-   $previousQualStatus = RegistrationForm::getPreviousQualificationStatusITI(); 
+   $previousQualStatus = frontend\models\RegistrationForm::getPreviousQualificationStatusITI(); 
 }
 ?>
 <?php
@@ -42,6 +42,15 @@ $form = ActiveForm::begin([
                             <div class="card-body">
                                 <div class="is__form white--bg">
                                     <div class="row"> 
+                                        <div class="col-12 ">
+                                            <div class="is__form__sub-head">
+                                                <div class="is__form__sub-head--title">
+                                                    <?php if(!empty($eserviceModel['description'])):?>
+                                                        (Note: <?= ($eserviceModel['description']); ?>)
+                                                    <?php endif;?>
+                                                </div>
+                                            </div>
+                                        </div>
                                         <div class="col-12">
                                             <?php 
                                                 if($type == common\models\Eservice::STUDY_MEDIUM_CHANGE){
