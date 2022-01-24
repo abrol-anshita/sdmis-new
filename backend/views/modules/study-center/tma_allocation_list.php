@@ -73,18 +73,13 @@ $this->registerJs('TmaAllocationController.createUpdate();');
                                                 'filter' => false,
                                                 'format' => 'raw',
                                                 'value'=>function($model){
-                                                    if($model->tma_allocation_status == \common\models\StudentSubject:: TMA_ALLOCATION_STATUS_PENDING && $model->total_teachers > 0){
-                                                        $allocationUrl = Url::toRoute(['modules/study-center/allocate-tma', 'subject_code' => $model->subject_code, 'medium_code' => $model->tma_medium_code]);
+                                                    if($model->total_teachers > 0){
+                                                        $allocationUrl = Url::toRoute(['modules/study-center/allocate-tma', 'subjectCode' => $model->subject_code, 'mediumCode' => $model->tma_medium_code]);
                                                         return '<a data-url='.$allocationUrl.' class="tmaAllocationClass button blue small" href="javascript:;">Allocate</a>';
-                                                    }
-                                                    if($model->tma_allocation_status == \common\models\StudentSubject:: TMA_ALLOCATION_STATUS_ALLOCATED && $model->total_teachers > 0){
-                                                        $allocationUrl = Url::toRoute(['modules/study-center/allocate-tma', 'subject_code' => $model->subject_code, 'medium_code' => $model->tma_medium_code]);
-                                                        return '<a data-url='.$allocationUrl.' class="tmaAllocationClass button blue small" href="javascript:;">Re-Allocate</a>';
                                                     }
                             
                                                     if( $model->total_teachers == 0 || empty($model->total_teachers)){
-                                                        $url = yii\helpers\Url::toRoute(['modules/study-center/pcp-batch-delete', 'guid' => $model->guid]);
-                                                        $url = Url::toRoute(['modules/study-center/allocate-tma', 'subject_code' => $model->subject_code, 'medium_code' => $model->tma_medium_code]);
+                                                        $url = Url::toRoute(['/subject-expert/create']);
                                                         return '<a href='.$url.' class=" button blue small" href="javascript:;">Add Expert</a>';
                                                     }
                                                 }
@@ -95,7 +90,7 @@ $this->registerJs('TmaAllocationController.createUpdate();');
                                                 'label'=>'Subject',
                                                 'sortLinkOptions' => ['class' => 'sort'],
                                                 'value'=>function($model){
-                                                    return $model->subjectCode->name;
+                                                    return $model->subject_code . ' - ' . $model->subjectCode->name;
                                                 }
                                             ],
                                             [

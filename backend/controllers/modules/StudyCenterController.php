@@ -897,13 +897,29 @@ class StudyCenterController extends StudentController
         }
     }
     
-      /**
-     * student count for pcp screen
-     * @return type
-     */
-    public function actionAllocateTma($subject_code, $medium_code)
+   /**
+    * Allocate TMA Evaluator
+    * @param type $subject_code
+    * @param type $medium_code
+    */
+    public function actionAllocateTma($subjectCode, $mediumCode)
     {
-         
+        $params['subjectCode'] = $subjectCode;
+        $params['mediumCode'] = $mediumCode;
+        $subjectExpertRecords = $this->getStudyCenterSubjectExperts($params) ;
+       $teachersCount = count($subjectExpertRecords);
+       print_r($subjectExpertRecords);exit;
+    }
+    
+    public function getStudyCenterSubjectExperts($params){
+        $queryParams = [];
+        $queryParams['resultFormat'] = ModelCache::RETURN_TYPE_OBJECT;
+        $queryParams['resultCount'] = ModelCache::RETURN_ALL;
+        $queryParams['joinWithSubjectExpert'] = 'innerJoin';
+        $queryParams['studyCentreId'] = $this->studyCenterId;
+        $queryParams = \yii\helpers\ArrayHelper::merge($queryParams, $params);
+        $records = \common\models\SubjectExpertDetail::findByKeys($queryParams);
+        return $records;
     }
     
 }

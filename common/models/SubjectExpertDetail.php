@@ -68,6 +68,14 @@ class SubjectExpertDetail extends BaseSubjectExpertDetail
         if (isset($params['subjectCode'])) {
             $modelAQ->andWhere($tableName . '.subject_code=:subjectCode', [':subjectCode' => $params['subjectCode']]);
         }
+        
+        if (isset($params['joinWithSubjectExpert']) && in_array($params['joinWithSubjectExpert'], ['innerJoin', 'leftJoin', 'rightJoin'])) {
+            $modelAQ->{$params['joinWithSubjectExpert']}('subject_expert', 'subject_expert.id = subject_expert_detail.subject_expert_id');
+            
+            if (isset($params['studyCentreId'])) {
+                $modelAQ->andWhere('subject_expert' . '.study_center_id=:studyCentreId', [':studyCentreId' => $params['studyCentreId']]);
+            }
+        }
 
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
