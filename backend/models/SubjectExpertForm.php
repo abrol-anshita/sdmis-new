@@ -282,7 +282,7 @@ class SubjectExpertForm extends Model
 
             if ($subjectExpertModel->form_step < self::FORM_STEP_2) {
                 $subjectExpertModel->form_step = self::FORM_STEP_2;                
-                // $subjectExpertModel->save(true, ['form_step']);
+                $subjectExpertModel->save(true, ['form_step']);
             }
             
             $transaction->commit();

@@ -57,7 +57,7 @@ class SubjectExpertController extends AdminController
     {        
         $model = new \backend\models\SubjectExpertForm;
         if ($guid) {            
-            $model->setScenario(SubjectExpertForm::SCENARIO_UPDATE);
+            // $model->setScenario(SubjectExpertForm::SCENARIO_UPDATE);
         }
         
         if (Yii::$app->request->isPost) {
