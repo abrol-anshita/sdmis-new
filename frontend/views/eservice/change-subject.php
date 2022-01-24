@@ -190,7 +190,15 @@ foreach($subjects as $key => $val){
                          <div id="collapseThree" class="collapse show" aria-labelledby="headingThree" data-parent="#accordion">
                             <div class="card-body">
                                 <div class="is__form white--bg">
-
+                                    <div class="col-12 ">
+                                        <div class="is__form__sub-head">
+                                            <div class="is__form__sub-head--title">
+                                                <?php if(!empty($eserviceModel['description'])):?>
+                                                    (Note: <?= ($eserviceModel['description']); ?>)
+                                                <?php endif;?>
+                                            </div>
+                                        </div>
+                                    </div>
                                     <div class="data--table">
                                         <table class="table table-bordered table-responsive"> 
                                             <tbody>

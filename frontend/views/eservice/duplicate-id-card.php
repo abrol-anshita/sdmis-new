@@ -38,6 +38,15 @@ $form = ActiveForm::begin([
                                 <div class="is__form white--bg">
                                     <div class="row"> 
                                         <div class="col-12 ">
+                                            <div class="is__form__sub-head">
+                                                <div class="is__form__sub-head--title">
+                                                    <?php if(!empty($eserviceModel['description'])):?>
+                                                        (Note: <?= ($eserviceModel['description']); ?>)
+                                                    <?php endif;?>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-12 ">
                                             <?=
                                                     $form->field($model, 'document_type', [
                                                         'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",

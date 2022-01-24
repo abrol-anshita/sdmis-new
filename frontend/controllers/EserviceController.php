@@ -180,7 +180,8 @@ class EserviceController extends AppController
                     'subjects' => $studentSubjects,
                     'registeredSubjects' => $registeredSubjects,
                     'mobile_no' => $mobileNo,
-                    'email' => $email
+                    'email' => $email,
+                    'eserviceModel' => $eserviceModel
         ]);
     }
     
@@ -317,6 +318,7 @@ class EserviceController extends AppController
                     'model' => $model,
                     'guid' => $guid,
                     'eserviceid' => $eserviceModel['id'],
+                    'eserviceModel' => $eserviceModel
         ]);
     }
 
@@ -550,7 +552,8 @@ class EserviceController extends AppController
                     'previous_name' => $previous_name,
                     'documentLabel' => $label,
                     'mobile_no' => $mobile_no,
-                    'email' => $email
+                    'email' => $email,
+                    'eserviceModel' => $eserviceModel
                     
         ]);
     }
@@ -702,7 +705,8 @@ class EserviceController extends AppController
                     'title' => $eserviceModel['title'],
                     'previous_detail' => $previous_detail,
                     'prev_qual_status' => $previous_qualification_status,
-                    'type' => $type
+                    'type' => $type,
+                    'eserviceModel' => $eserviceModel
         ]);
     }
     
@@ -780,7 +784,8 @@ class EserviceController extends AppController
                     'guid' => $guid, 
                     'title' => $eserviceModel['title'],
                     'previous_detail' => $previous_detail,
-                    'type' => $type
+                    'type' => $type,
+                    'eserviceModel' => $eserviceModel
         ]);
     }
     
@@ -918,6 +923,7 @@ class EserviceController extends AppController
                     'guid' => $guid, 
                     'title' => $title,
                     'studentDocuments' => $studentDocuments,
+                    'eserviceModel' => $eserviceModel
         ]);
     }
 
@@ -998,6 +1004,7 @@ class EserviceController extends AppController
                     'guid' => $guid, 
                     'title' => $title,
                     'studentDocuments' => $studentDocuments,
+                    'eserviceModel' => $eserviceModel
         ]);
     }
     
@@ -1096,7 +1103,8 @@ class EserviceController extends AppController
                     'endDate' => $endDate,
                     'documentLabel' => $label,
                     'mobile_no' => $mobileNo,
-                     'email'=> $email
+                    'email'=> $email,
+                    'eserviceModel' => $eserviceModel
         ]);
     }
     
@@ -1179,7 +1187,8 @@ class EserviceController extends AppController
                     'guid' => $guid, 
                     'title' => $title,
                     'mobile_no' => $mobile_no,
-                    'email'=> $email
+                    'email'=> $email,
+                    'eserviceModel' => $eserviceModel
         ]);
     }
     
@@ -1416,7 +1425,8 @@ class EserviceController extends AppController
                     'eligibleSubjects' => $eligibleSubjects,
                     'model' => $model,
                     'mobile_no' => $mobileNo,
-                    'email' => $email
+                    'email' => $email,
+                    'eserviceModel' => $eserviceModel
         ]);
     }
     
@@ -1583,14 +1593,15 @@ class EserviceController extends AppController
                     'registeredSubjects' => $registeredSubjects,
                     'mobile_no' => $mobileNo,
                     'email' => $email,
-                    'rejectedToc' => $rejectedToc
+                    'rejectedToc' => $rejectedToc,
+                    'eserviceModel' => $eserviceModel
         ]);
     }
     
     
     public function actionDuplicateIdCard($guid)
     {
-        $serviceModel = $this->_validateEservice($guid,[Eservice::IDENTITY_CARD]);
+        $eserviceModel = $this->_validateEservice($guid,[Eservice::IDENTITY_CARD]);
         
         $applicationStatus = Yii::$app->student->identity->application_status;
         if ($applicationStatus != \common\models\Student::APPLICATION_STATUS_APPROVED) {
@@ -1655,7 +1666,8 @@ class EserviceController extends AppController
         }
         return $this->render('duplicate-id-card', [
                     'model' => $model,
-                    'guid' => $guid
+                    'guid' => $guid,
+                    'eserviceModel' => $eserviceModel
         ]);
     }
     
@@ -1780,7 +1792,8 @@ class EserviceController extends AppController
         return $this->render('change-address', [
                     'model' => $model,
                     'guid' => $guid,
-                    'title' => $title
+                    'title' => $title,
+                    'eserviceModel' => $eserviceModel
         ]);
     }
     
@@ -1856,7 +1869,8 @@ class EserviceController extends AppController
         return $this->render('divyang', [
                     'model' => $model,
                     'guid' => $guid,
-                    'title' => $title
+                    'title' => $title,
+                    'eserviceModel' => $eserviceModel
         ]);
     }
     
@@ -2040,7 +2054,8 @@ class EserviceController extends AppController
                     'guid' => $guid, 
                     'title' => $eserviceModel['title'],
                     'previous_detail' => $previous_detail,
-                    'type' => $type
+                    'type' => $type,
+                    'eserviceModel' => $eserviceModel
         ]);
     }
     
@@ -2114,7 +2129,8 @@ class EserviceController extends AppController
                     'model' => $model,
                     'guid' => $guid, 
                     'title' => $title,
-                    'address' => $correspondenceAddress
+                    'address' => $correspondenceAddress,
+                    'eserviceModel' => $eserviceModel
         ]);
     }
     
@@ -2192,7 +2208,8 @@ class EserviceController extends AppController
             }
         }
         return $this->render('change-mobile-number', [
-                    'mobile_no' => $mobileNo
+                    'mobile_no' => $mobileNo,
+                    'eserviceModel' => $eserviceModel
         ]);
     }
     
@@ -2275,7 +2292,8 @@ class EserviceController extends AppController
                     'tocSubjects' => $tocSubjects,
                     'model' => $model,
                     'student' => $student,
-                    'eserviceFees' => $eserviceFees
+                    'eserviceFees' => $eserviceFees,
+                    'eserviceModel' => $eserviceModel
         ]);
     }
 
