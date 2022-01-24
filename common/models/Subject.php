@@ -22,6 +22,8 @@ class Subject extends BaseSubject
     const IS_PILOT_NO = 0;
     const IS_TOC_YES = 1;
     const IS_TOC_NO = 0;
+    const IS_VOCATIONAL_NO = 0;
+    CONST IS_VOCATIONAL_YES = 1;
 
     public function rules()
     {
@@ -195,6 +197,9 @@ class Subject extends BaseSubject
         }
         if (!empty($options['tradeIsNull'])) {
             $params['tradeIsNull'] = 1;
+        }
+        if (isset($options['isvocational'])) {
+            $params['isvocational'] = $options['isvocational'];
         }
 
         $subjects = self::findByParams($params);
