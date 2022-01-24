@@ -9,16 +9,14 @@ use Yii;
  *
  * @property int $id
  * @property int $subject_expert_id
- * @property int $qualification_degree_id
- * @property int $board_university_id
  * @property int|null $division
  * @property string|null $subject
  * @property string|null $remarks
  * @property int|null $created_on
  * @property int|null $modified_on
+ * @property string|null $board_university
+ * @property string|null $qualification_degree
  *
- * @property MstUniversity $boardUniversity
- * @property MstQualification $qualificationDegree
  * @property SubjectExpert $subjectExpert
  */
 class SubjectExpertQualification extends \yii\db\ActiveRecord
@@ -37,12 +35,10 @@ class SubjectExpertQualification extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [['subject_expert_id', 'qualification_degree_id', 'board_university_id'], 'required'],
-            [['subject_expert_id', 'qualification_degree_id', 'board_university_id', 'division', 'created_on', 'modified_on'], 'integer'],
-            [['subject', 'remarks'], 'string', 'max' => 255],
-            [['qualification_degree_id'], 'exist', 'skipOnError' => true, 'targetClass' => MstQualification::className(), 'targetAttribute' => ['qualification_degree_id' => 'id']],
+            [['subject_expert_id'], 'required'],
+            [['subject_expert_id', 'division', 'created_on', 'modified_on'], 'integer'],
+            [['subject', 'remarks', 'board_university', 'qualification_degree'], 'string', 'max' => 255],
             [['subject_expert_id'], 'exist', 'skipOnError' => true, 'targetClass' => SubjectExpert::className(), 'targetAttribute' => ['subject_expert_id' => 'id']],
-            [['board_university_id'], 'exist', 'skipOnError' => true, 'targetClass' => MstUniversity::className(), 'targetAttribute' => ['board_university_id' => 'id']],
         ];
     }
 
@@ -54,34 +50,14 @@ class SubjectExpertQualification extends \yii\db\ActiveRecord
         return [
             'id' => 'ID',
             'subject_expert_id' => 'Subject Expert ID',
-            'qualification_degree_id' => 'Qualification Degree ID',
-            'board_university_id' => 'Board University ID',
             'division' => 'Division',
             'subject' => 'Subject',
             'remarks' => 'Remarks',
             'created_on' => 'Created On',
             'modified_on' => 'Modified On',
+            'board_university' => 'Board University',
+            'qualification_degree' => 'Qualification Degree',
         ];
-    }
-
-    /**
-     * Gets query for [[BoardUniversity]].
-     *
-     * @return \yii\db\ActiveQuery
-     */
-    public function getBoardUniversity()
-    {
-        return $this->hasOne(MstUniversity::className(), ['id' => 'board_university_id']);
-    }
-
-    /**
-     * Gets query for [[QualificationDegree]].
-     *
-     * @return \yii\db\ActiveQuery
-     */
-    public function getQualificationDegree()
-    {
-        return $this->hasOne(MstQualification::className(), ['id' => 'qualification_degree_id']);
     }
 
     /**

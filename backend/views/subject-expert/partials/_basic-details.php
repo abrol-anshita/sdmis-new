@@ -77,7 +77,7 @@ $form = ActiveForm::begin([
         <?=
                 $form->field($model, 'date_of_birth', [
                     'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']])
-                ->textInput(['maxlength' => true, 'class' => 'date_of_birth form-control is__form__field', 'placeholder' => 'yyyy-mm-dd'])
+                ->textInput(['maxlength' => true, 'class' => 'date_of_birth form-control is__form__field', 'placeholder' => 'dd-mm-yyyy'])
                 ->label('<span class="is__form__label--title">Date of Birth</span>');
         ?>
     </div>
@@ -139,7 +139,7 @@ $form = ActiveForm::begin([
         <?=
             $form->field($model, 'retirement_date', [
                 'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']])
-            ->textInput(['maxlength' => true, 'class' => 'retirement_date form-control is__form__field extension__date', 'placeholder' => 'yyyy-mm-dd'])
+            ->textInput(['maxlength' => true, 'class' => 'retirement_date form-control is__form__field extension__date', 'placeholder' => 'dd-mm-yyyy'])
             ->label('<span class="is__form__label--title">Retirement Date</span>');
         ?>
     </div>

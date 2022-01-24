@@ -54,7 +54,9 @@ $form = ActiveForm::begin([
             ->label("<p class='mb-0' aria-hidden='true'>Upload Profile Photo</p>");
         ?>
         <a style="font-size:12px;color:#56bdea;" href="<?= !empty($documents[SubjectExpertDocument::TYPE_PHOTO]['url']) ? $documents[SubjectExpertDocument::TYPE_PHOTO]['url'] : "javascript:;" ?>" target="_blank">
-        <img width="100%" src="<?= !empty($documents[SubjectExpertDocument::TYPE_PHOTO]['url']) ? $documents[SubjectExpertDocument::TYPE_PHOTO]['url'] : "javascript:;" ?>">
+        <?php if(!empty($documents[SubjectExpertDocument::TYPE_PHOTO]['url'])): ?>
+            <img width="100%" src="<?= !empty($documents[SubjectExpertDocument::TYPE_PHOTO]['url']) ? $documents[SubjectExpertDocument::TYPE_PHOTO]['url'] : "javascript:;" ?>">
+        <?php endif; ?>
         <?= !empty($documents[SubjectExpertDocument::TYPE_PHOTO]['name']) ? $documents[SubjectExpertDocument::TYPE_PHOTO]['name'] : "" ?></a>
     </div>
     <div class="col-12 col-md-3">        
@@ -68,7 +70,9 @@ $form = ActiveForm::begin([
             ->label("<p class='mb-0' aria-hidden='true'>Upload Aadhaar Photo</p>");
         ?>
         <a style="font-size:12px;color:#56bdea;" href="<?= !empty($documents[SubjectExpertDocument::TYPE_AADHAAR]['url']) ? $documents[SubjectExpertDocument::TYPE_AADHAAR]['url'] : "javascript:;" ?>" target="_blank">
-        <img width="100%" src="<?= !empty($documents[SubjectExpertDocument::TYPE_AADHAAR]['url']) ? $documents[SubjectExpertDocument::TYPE_AADHAAR]['url'] : "javascript:;" ?>">
+        <?php if(!empty($documents[SubjectExpertDocument::TYPE_AADHAAR]['url'])): ?>
+            <img width="100%" src="<?= !empty($documents[SubjectExpertDocument::TYPE_AADHAAR]['url']) ? $documents[SubjectExpertDocument::TYPE_AADHAAR]['url'] : "javascript:;" ?>">
+        <?php endif; ?>
         <?= !empty($documents[SubjectExpertDocument::TYPE_AADHAAR]['name']) ? $documents[SubjectExpertDocument::TYPE_AADHAAR]['name'] : "" ?></a>
     </div>
     <div class="col-12 col-md-3">        
@@ -82,7 +86,9 @@ $form = ActiveForm::begin([
             ->label("<p class='mb-0' aria-hidden='true'>Highest Qualification Document</p>");
         ?>
         <a style="font-size:12px;color:#56bdea;" href="<?= !empty($documents[SubjectExpertDocument::TYPE_DOCUMENT]['url']) ? $documents[SubjectExpertDocument::TYPE_DOCUMENT]['url'] : "javascript:;" ?>" target="_blank">
-        <img width="100%" src="<?= !empty($documents[SubjectExpertDocument::TYPE_DOCUMENT]['url']) ? $documents[SubjectExpertDocument::TYPE_DOCUMENT]['url'] : "javascript:;" ?>">
+        <?php if(!empty($documents[SubjectExpertDocument::TYPE_DOCUMENT]['url'])): ?>
+            <img width="100%" src="<?= !empty($documents[SubjectExpertDocument::TYPE_DOCUMENT]['url']) ? $documents[SubjectExpertDocument::TYPE_DOCUMENT]['url'] : "javascript:;" ?>">
+        <?php endif; ?>
         <?= !empty($documents[SubjectExpertDocument::TYPE_DOCUMENT]['name']) ? $documents[SubjectExpertDocument::TYPE_DOCUMENT]['name'] : "" ?></a>
     </div>
     <div class="col-12 col-md-3">        
@@ -94,9 +100,11 @@ $form = ActiveForm::begin([
                 ])
                 ->fileInput(['class' => ' file-upload-field'])
             ->label("<p class='mb-0' aria-hidden='true'>Employment Certificate / Experience Certificate</p>");
-        ?>
-        <a style="font-size:12px;color:#56bdea;" href="<?= !empty($documents[SubjectExpertDocument::TYPE_EMPLOYMENT]['url']) ? $documents[SubjectExpertDocument::TYPE_EMPLOYMENT]['url'] : "javascript:;" ?>" target="_blank">
-        <img width="100%" src="<?= !empty($documents[SubjectExpertDocument::TYPE_EMPLOYMENT]['url']) ? $documents[SubjectExpertDocument::TYPE_EMPLOYMENT]['url'] : "javascript:;" ?>">
+        ?>        
+        <a style="font-size:12px;color:#56bdea;" href="<?= !empty($documents[SubjectExpertDocument::TYPE_EMPLOYMENT]['url']) ? $documents[SubjectExpertDocument::TYPE_EMPLOYMENT]['url'] : "javascript:;" ?>" target="_blank">        
+        <?php if(!empty($documents[SubjectExpertDocument::TYPE_EMPLOYMENT]['url'])): ?>
+            <img width="100%" src="<?=$documents[SubjectExpertDocument::TYPE_EMPLOYMENT]['url']?>">
+        <?php endif; ?>
         <?= !empty($documents[SubjectExpertDocument::TYPE_EMPLOYMENT]['name']) ? $documents[SubjectExpertDocument::TYPE_EMPLOYMENT]['name'] : "" ?></a>
     </div>
 </div>

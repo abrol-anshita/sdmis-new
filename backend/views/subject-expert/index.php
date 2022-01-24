@@ -175,7 +175,7 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                                         ]).'</li>';
                                                     },
                                                     'update' => function ($url, $model, $key) {
-                                                        return '<li>'.Html::a('<i class="fa fa-pencil"></i> update', yii\helpers\Url::toRoute(['subject-expert/create', 'guid' => $model->guid]), [
+                                                        return '<li>'.Html::a('<i class="fa fa-pencil"></i> update', yii\helpers\Url::toRoute(['subject-expert/basic-details', 'guid' => $model->guid]), [
                                                                     'title' => Yii::t('yii', 'Update'),
 //                                                                    'class' => 'update'
                                                         ]).'</li>';
@@ -193,7 +193,7 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                                         ]).'</li>';
                                                     },
                                                     'delete' => function ($url, $model, $key) {
-                                                        return '<li>'.Html::a('<i class="fa fa-trash"></i> Delete', yii\helpers\Url::toRoute(['user/delete', 'guid' => $model->guid]), [
+                                                        return '<li>'.Html::a('<i class="fa fa-trash"></i> Delete', yii\helpers\Url::toRoute(['subject-expert/delete', 'guid' => $model->guid]), [
                                                                     'title' => Yii::t('yii', 'Delete'),
 //                                                                    'data-confirm' => Yii::t('yii', 'Are you sure to delete this record?'),
 //                                                                    'data-method' => 'post',

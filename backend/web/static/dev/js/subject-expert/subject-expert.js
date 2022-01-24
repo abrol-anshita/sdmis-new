@@ -143,19 +143,19 @@ SubjectExpertController.CreateUpdate = (function ($) {
             }
         });
         $(".from__date").datepicker({
-            format: 'yyyy-mm-dd',
+            format: 'dd-mm-yyyy',
             autoclose: true
         });
 
         $(".to__date").datepicker({
-            format: 'yyyy-mm-dd',
+            format: 'dd-mm-yyyy',
             autoclose: true
         });
         
 
         $(".date_of_birth, .extension__date").datepicker({
             // format: 'dd-mm-yyyy',
-            format: 'yyyy-mm-dd',
+            format: 'dd-mm-yyyy',
             autoclose: true
         });
 
@@ -402,11 +402,11 @@ SubjectExpertController.CreateUpdate = (function ($) {
             $("#rowEmp" + newFormNo).find("#start_date-input").attr("name", "SubjectExpertForm[employments]["+ newFormNo  +"][start_date]");
             $("#rowEmp" + newFormNo).find("#end_date-input").attr("name", "SubjectExpertForm[employments]["+ newFormNo  +"][end_date]");
             $(".from__date").datetimepicker({
-                format: 'YYYY-MM-DD',
+                format: 'dd-mm-yyyy',
             });
     
             $(".to__date").datetimepicker({
-                format: 'YYYY-MM-DD',
+                format: 'dd-mm-yyyy',
             });
             
             return;

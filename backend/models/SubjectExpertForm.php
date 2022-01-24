@@ -92,9 +92,9 @@ class SubjectExpertForm extends Model
             [['subjects'], 'safe'],
             [['qualifications'], 'safe'],
             [['employments', 'type'], 'safe'],
-            [['date_of_birth', 'retirement_date'], 'date', 'format' => 'php:Y-m-d'],
-            [['date_of_birth', 'retirement_date'], 'compare', 'compareValue' => date("Y-m-d"), 'operator' => '<', 'message' => 'Date cannot be greater then today'],
-            [['date_of_birth'], 'compare', 'compareValue' => date('Y-m-d', strtotime(' -65 year')), 'operator' => '>', 'message' => 'Age cannot be greater then 65'],
+            [['date_of_birth', 'retirement_date'], 'date', 'format' => 'php:d-m-Y'],
+            // [['date_of_birth', 'retirement_date'], 'compare', 'compareValue' => date("d-m-Y"), 'operator' => '<', 'message' => 'Date cannot be greater then today'],
+            // [['date_of_birth'], 'compare', 'compareValue' => date('d-m-Y', strtotime(' -65 year')), 'operator' => '>', 'message' => 'Age cannot be greater then 65'],
 
         ];
     }
@@ -112,6 +112,13 @@ class SubjectExpertForm extends Model
 
             // echo '<pre>'; print_r($subjectExpertModel);die;
             if (empty($subjectExpertModel)) {
+                $emailExistsAlready = User::find()
+                        ->where('email=:email', [':email' => $this->email])
+                        ->exists();
+                if ($emailExistsAlready) {
+                    $this->addError('email', 'Email already exists. Please provide another email.');
+                    return FALSE;
+                }
                 $subjectExpertModel = new SubjectExpert();
                 $subjectExpertModel->isNewRecord = true;
                 $subjectExpertModel->form_step = self::FORM_STEP_1;
@@ -142,6 +149,10 @@ class SubjectExpertForm extends Model
             $subjectExpertModel->application_status = SubjectExpert::STATUS_PENDING;
             $subjectExpertModel->status = SubjectExpert::STATUS_PENDING;            
             $subjectExpertModel->created_by = Yii::$app->user->id;
+            $subjectExpertModel->date_of_birth = date('Y-m-d', strtotime($this->date_of_birth));
+            if (!empty($this->retirement_date)) {
+                $subjectExpertModel->retirement_date = date('Y-m-d', strtotime($this->retirement_date));
+            }
             if ($subjectExpertModel->isNewRecord) {
                 if (Yii::$app->user->hasRegionalCenterRole()) {
                     $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
@@ -245,8 +256,8 @@ class SubjectExpertForm extends Model
                     foreach ($qualifications as $qualification) {
                         $qualificationModel = new SubjectExpertQualification;
                         $qualificationModel->subject_expert_id = $subjectExpertModel->id;
-                        $qualificationModel->qualification_degree_id = $qualification["qualification_degree_id"];
-                        $qualificationModel->board_university_id = $qualification['board_university_id'];
+                        $qualificationModel->qualification_degree = $qualification["qualification_degree"];
+                        $qualificationModel->board_university = $qualification['board_university'];
                         $qualificationModel->division = $qualification['division'];
                         $qualificationModel->subject = $qualification['subject'];
 
@@ -396,11 +407,15 @@ class SubjectExpertForm extends Model
         $this->guid = $subjectExpertModel->guid;
         $this->name = $subjectExpertModel->name;
         $this->designation = $subjectExpertModel->designation;
-        $this->date_of_birth = $subjectExpertModel->date_of_birth;
+        // $this->date_of_birth = $subjectExpertModel->date_of_birth;
+        $this->date_of_birth = date('d-m-Y', strtotime($subjectExpertModel->date_of_birth));
+        if (!empty($subjectExpertModel->retirement_date)) {
+            $this->retirement_date = date('d-m-Y', strtotime($subjectExpertModel->retirement_date));
+        }        
         $this->gender = $subjectExpertModel->gender;
         $this->email = $subjectExpertModel->user->email;
         $this->mobile = (string) $subjectExpertModel->user->mobile;
-        $this->retirement_date = $subjectExpertModel->retirement_date;
+        // $this->retirement_date = $subjectExpertModel->retirement_date;
         $this->experience_year = $subjectExpertModel->experience_year;
         $this->aadhaar_no = (string) $subjectExpertModel->aadhaar_no;
         $this->level = $subjectExpertModel->level;
