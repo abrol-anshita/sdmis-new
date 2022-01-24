@@ -28,11 +28,14 @@ use Yii;
  * @property int|null $same_as_permanent
  * @property int $form_step
  * @property int $status
+ * @property int $is_deleted
  * @property int|null $created_on
  * @property int|null $modified_on
  * @property int|null $created_by
+ * @property int|null $modified_by
  *
  * @property User $createdBy
+ * @property User $modifiedBy
  * @property Regional $regionalCode
  * @property StudyCenter $studyCenter
  * @property SubjectExpertAddress[] $subjectExpertAddresses
@@ -41,6 +44,7 @@ use Yii;
  * @property SubjectExpertDocument[] $subjectExpertDocuments
  * @property SubjectExpertEmployment[] $subjectExpertEmployments
  * @property SubjectExpertQualification[] $subjectExpertQualifications
+ * @property SubjectExpertSubject[] $subjectExpertSubjects
  * @property SubjectExpertYear[] $subjectExpertYears
  * @property User $user
  */
@@ -61,7 +65,7 @@ class SubjectExpert extends \yii\db\ActiveRecord
     {
         return [
             [['user_id', 'guid', 'name', 'designation', 'date_of_birth', 'gender'], 'required'],
-            [['user_id', 'regional_code', 'study_center_id', 'gender', 'level', 'aadhaar_no', 'is_working', 'experience_year', 'application_status', 'is_email_verified', 'is_mobile_verified', 'same_as_permanent', 'form_step', 'status', 'created_on', 'modified_on', 'created_by'], 'integer'],
+            [['user_id', 'regional_code', 'study_center_id', 'gender', 'level', 'aadhaar_no', 'is_working', 'experience_year', 'application_status', 'is_email_verified', 'is_mobile_verified', 'same_as_permanent', 'form_step', 'status', 'is_deleted', 'created_on', 'modified_on', 'created_by', 'modified_by'], 'integer'],
             [['date_of_birth', 'retirement_date'], 'safe'],
             [['guid'], 'string', 'max' => 36],
             [['application_no'], 'string', 'max' => 16],
@@ -71,6 +75,7 @@ class SubjectExpert extends \yii\db\ActiveRecord
             [['user_id'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['user_id' => 'id']],
             [['regional_code'], 'exist', 'skipOnError' => true, 'targetClass' => Regional::className(), 'targetAttribute' => ['regional_code' => 'code']],
             [['created_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['created_by' => 'id']],
+            [['modified_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['modified_by' => 'id']],
             [['study_center_id'], 'exist', 'skipOnError' => true, 'targetClass' => StudyCenter::className(), 'targetAttribute' => ['study_center_id' => 'id']],
         ];
     }
@@ -102,9 +107,11 @@ class SubjectExpert extends \yii\db\ActiveRecord
             'same_as_permanent' => 'Same As Permanent',
             'form_step' => 'Form Step',
             'status' => 'Status',
+            'is_deleted' => 'Is Deleted',
             'created_on' => 'Created On',
             'modified_on' => 'Modified On',
             'created_by' => 'Created By',
+            'modified_by' => 'Modified By',
         ];
     }
 
@@ -116,6 +123,16 @@ class SubjectExpert extends \yii\db\ActiveRecord
     public function getCreatedBy()
     {
         return $this->hasOne(User::className(), ['id' => 'created_by']);
+    }
+
+    /**
+     * Gets query for [[ModifiedBy]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getModifiedBy()
+    {
+        return $this->hasOne(User::className(), ['id' => 'modified_by']);
     }
 
     /**
@@ -196,6 +213,16 @@ class SubjectExpert extends \yii\db\ActiveRecord
     public function getSubjectExpertQualifications()
     {
         return $this->hasMany(SubjectExpertQualification::className(), ['subject_expert_id' => 'id']);
+    }
+
+    /**
+     * Gets query for [[SubjectExpertSubjects]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getSubjectExpertSubjects()
+    {
+        return $this->hasMany(SubjectExpertSubject::className(), ['subject_expert_id' => 'id']);
     }
 
     /**

@@ -5,12 +5,8 @@ use common\models\MstQualification;
 use common\models\SubjectExpertQualification;
 
 $memberQualifications = [];
-$universityArr = [];
-$degreeArr = [];
 if(!empty($model)){
     $memberQualifications = SubjectExpertQualification::findBySubjectExpertId($model->id, ['resultCount' => ModelCache::RETURN_ALL]);
-    $universityArr = MstUniversity::getUniversityDropdown();
-    $degreeArr = MstQualification::getQualificationDropdown();
 }
 $subjectExpertQualification = \common\models\SubjectExpertQualification::findBySubjectExpertId($model->id, ['resultCount' => ModelCache::RETURN_ALL]);
 ?>
@@ -24,11 +20,11 @@ $subjectExpertQualification = \common\models\SubjectExpertQualification::findByS
         <ul class="is__review-section__list">
             <li>
                 <span class="is__review-section__list--field">Board/University</span>
-                <span class="is__review-section__list--detail"><?=$universityArr[$qualification['board_university_id']] ?></span>
+                <span class="is__review-section__list--detail"><?=$qualification['board_university'] ?></span>
             </li>
             <li>
                 <span class="is__review-section__list--field">Qualification Degree</span>
-                <span class="is__review-section__list--detail"><?= $degreeArr[$qualification['qualification_degree_id']] ?></span>
+                <span class="is__review-section__list--detail"><?= $qualification['qualification_degree'] ?></span>
             </li>
             <li>
                 <span class="is__review-section__list--field">Division</span>
@@ -38,7 +34,6 @@ $subjectExpertQualification = \common\models\SubjectExpertQualification::findByS
                 <span class="is__review-section__list--field">Subjects</span>
                 <span class="is__review-section__list--detail"><?= $qualification['subject'] ? $qualification['subject'] : 'Nil' ?></span>
             </li>
-
         </ul>
     <?php endforeach; ?>
 <?php endif; ?>

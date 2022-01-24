@@ -67,7 +67,7 @@ if ($this->context->action->id == SubjectExpertForm::SCENARIO_REVIEW && $model->
                 </li>
                 <li>
                     <span class="is__review-section__list--field">Date Of Birth</span>
-                    <span class="is__review-section__list--detail"><?= \components\Helper::mask(date('d-m-Y', strtotime($model->date_of_birth))) ?></span>
+                    <span class="is__review-section__list--detail"><?= date('d-m-Y', strtotime($model->date_of_birth)) ?></span>
                 </li>
                 <li>
                     <span class="is__review-section__list--field">Gender</span>
@@ -97,11 +97,11 @@ if ($this->context->action->id == SubjectExpertForm::SCENARIO_REVIEW && $model->
                 </li>                
                 <li>
                     <span class="is__review-section__list--field">Aadhaar No</span>
-                    <span class="is__review-section__list--detail"><?= $model->aadhaar_no; ?></span>
+                    <span class="is__review-section__list--detail"><?= \components\Helper::mask($model->aadhaar_no); ?></span>
                 </li>
                 <li>
                     <span class="is__review-section__list--field">Retirement Date</span>
-                    <span class="is__review-section__list--detail"><?= !empty($model->retirement_date) ? $model->retirement_date : "-"; ?></span>
+                    <span class="is__review-section__list--detail"><?= !empty($model->retirement_date) ? date('d-m-Y', strtotime($model->retirement_date)) : "-"; ?></span>
                 </li>                
             </ul>           
             <?= $this->render('partials/_parmanent_address.php', ['model' => $model]) ?>

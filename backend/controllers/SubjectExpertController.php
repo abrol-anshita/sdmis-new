@@ -243,12 +243,16 @@ class SubjectExpertController extends AdminController
             if ($model->id === Yii::$app->user->id) {
                 throw new \components\exceptions\AppException(Yii::t('app', 'self.account.delete'));
             }
+
+            $model->user->is_deleted = ModelCache::IS_DELETED_YES;
+            $model->user->modified_by = Yii::$app->user->id;
+            $model->user->save(TRUE, ['is_deleted', 'modified_by']);
             
             $model->is_deleted = ModelCache::IS_DELETED_YES;
             $model->modified_by = Yii::$app->user->id;
             $model->save(TRUE, ['is_deleted', 'modified_by']);
             $this->setSuccessMessage(Yii::t('app', 'success.delete', ['title' => 'SubjectExpert']));
-            return $this->redirect(\yii\helpers\Url::toRoute(['subject-expet/index']));
+            return $this->redirect(\yii\helpers\Url::toRoute(['subject-expert/index']));
         }
         catch (\Exception $ex) {
             throw new \components\exceptions\AppException($ex->getMessage());

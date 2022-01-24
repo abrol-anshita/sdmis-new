@@ -184,22 +184,22 @@ $form = ActiveForm::begin([
     <div class="col-md-12 col-sm-12 col-xs-12">
         <div class="is__form white--bg">
             <div class="qualification-div" id="template-university" data-form= <?=$qualificationCount - 1?>>
-                <div class="row" id="row_0"> 
+                <div class="row" id="row_0">                    
                     <div class="col-12 col-md-3 col-lg-3">
                         <?=
-                            $form->field($model, 'qualifications[0][board_university_id]', [
+                            $form->field($model, 'qualifications[0][board_university]', [
                                 'template' => "{label}\n <div class=''>{input} </div> \n{hint}\n{error}",
                                 'labelOptions' => ['class' => 'is__form__label']])
-                            ->dropDownList(MstUniversity::getUniversityDropdown(), ['class' => 'chzn-select chznSearchSingle university-form', 'prompt' => 'Select University', 'id'=> 'university-input'])
+                                ->textInput(['maxlength' => true, 'class' => 'form-control is__form__field', 'placeholder' => 'University', 'id' => 'university-input'])
                             ->label('<span class="is__form__label--title">University</span>');
                         ?>
                     </div>
                     <div class="col-12 col-md-3 col-lg-3">
                         <?=
-                            $form->field($model, 'qualifications[0][qualification_degree_id]', [
+                            $form->field($model, 'qualifications[0][qualification_degree]', [
                                 'template' => "{label}\n <div class=''>{input} </div> \n{hint}\n{error}",
                                 'labelOptions' => ['class' => 'is__form__label']])
-                            ->dropDownList(MstQualification::getQualificationDropdown(), ['class' => 'chzn-select chznSearchSingle', 'prompt' => 'Select Course', 'id' => 'degree-input'])
+                                ->textInput(['maxlength' => true, 'class' => 'form-control is__form__field', 'placeholder' => 'Degree', 'id' => 'degree-input'])
                             ->label('<span class="is__form__label--title">Degree</span>');
                         ?>
                     </div>
@@ -227,18 +227,18 @@ $form = ActiveForm::begin([
                 <?php
                     if($qualificationCount > 1) : 
                         for($i = 1; $i < $qualificationCount; $i++) : 
-                            $universityString = 'qualifications['. $i .'][board_university_id]';
-                            $degreeString = 'qualifications['. $i .'][qualification_degree_id]';
+                            $universityString = 'qualifications['. $i .'][board_university]';
+                            $degreeString = 'qualifications['. $i .'][qualification_degree]';
                             $divisionString = 'qualifications['. $i .'][division]';
                             $subjectString = 'qualifications['. $i .'][subject]';
                 ?>
-                <div  class="row" id="row<?=$i ?>">
+                <div  class="row" id="row<?=$i ?>">                   
                     <div class="col-12 col-md-3 col-lg-3">
                         <?=
                             $form->field($model, $universityString, [
                                 'template' => "{label}\n <div class=''>{input} </div> \n{hint}\n{error}",
                                 'labelOptions' => ['class' => 'is__form__label']])
-                            ->dropDownList(MstUniversity::getUniversityDropdown(), ['class' => 'chzn-select chznSearchSingle university-form', 'prompt' => 'Select University', 'id'=> 'university-input'])
+                                ->textInput(['maxlength' => true, 'class' => 'form-control is__form__field', 'placeholder' => 'University', 'id' => 'university-input'])
                             ->label('<span class="is__form__label--title">University</span>');
                         ?>
                     </div>
@@ -247,7 +247,7 @@ $form = ActiveForm::begin([
                             $form->field($model, $degreeString, [
                                 'template' => "{label}\n <div class=''>{input} </div> \n{hint}\n{error}",
                                 'labelOptions' => ['class' => 'is__form__label']])
-                            ->dropDownList(MstQualification::getQualificationDropdown(), ['class' => 'chzn-select chznSearchSingle', 'prompt' => 'Select Course', 'id' => 'degree-input'])
+                                ->textInput(['maxlength' => true, 'class' => 'form-control is__form__field', 'placeholder' => 'Degree', 'id' => 'degree-input'])
                             ->label('<span class="is__form__label--title">Degree</span>');
                         ?>
                     </div>
