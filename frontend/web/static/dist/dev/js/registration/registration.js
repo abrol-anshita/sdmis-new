@@ -1809,6 +1809,21 @@ RegistrationController.CreateUpdate = (function ($) {
         $('#registrationform-is_toc').trigger("change");
                
         $('#SubjectDetailForm').on('beforeSubmit', function () {
+            // Vocational subject is required
+            var vocationalSub = $('.js-vocationalSection');
+            if(vocationalSub.length){
+                var vocError = 'Vocational subject is required';
+                vocationalSub.find('.form-group').removeClass('has-error');
+                var valueVoc = (vocationalSub.find('select').find("option:selected").val() || false);
+                if(!valueVoc){
+                    vocationalSub.find('.form-group').addClass('has-error');
+                    vocationalSub.find('.form-group').find('p.help-block').html(vocError);
+                    // Vocational subject is required
+                    bootbox.alert(vocError);
+                    return false;
+                }
+            }
+
             var tocCount = 0;
             var subjectCount = 0;
             var subjectCountsingle = 0;
