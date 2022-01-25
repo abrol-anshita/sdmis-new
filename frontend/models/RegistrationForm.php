@@ -2000,7 +2000,7 @@ class RegistrationForm extends \yii\base\Model
         }
 
         if (!empty($this->subjects)) {
-            foreach ($this->subjects as $subjects) {
+            foreach ($this->subjects as $courseGroupId =>$subjects) {
                 if (empty($subjects)) {
                     if($courseGroupId  == \common\models\CourseGroup::SEC_VOCATIONAL_GROUP ){
                         $this->addError("subjects[$courseGroupId]", 'Vocational subject is required.');
