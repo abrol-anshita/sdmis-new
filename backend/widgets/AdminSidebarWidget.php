@@ -88,6 +88,8 @@ class AdminSidebarWidget extends Widget
             $this->studentEserviceEvalVerifierMenu();
         } elseif (Yii::$app->user->hasProjectManagerRole()) {
             $this->projectManagerMenu();
+        } else if (Yii::$app->user->hasSubjectExpertRole()) {
+            $this->subjectExpertMenu();
         }
 
     }
@@ -856,11 +858,23 @@ class AdminSidebarWidget extends Widget
                   
                 ],
             ],
-            // 'subject-expert' => [
-            //     'icon' => 'fa fa-user',
-            //     'url' => Url::toRoute(['/subject-expert/index']),
-            //     'name' => 'Subject Expert',
-            // ]
+            'subject-expert' => [
+                'icon' => 'fa fa-user',
+                'url' => 'javascript:void(0)',
+                'name' => 'Subject Expert',
+                'children' => [
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/subject-expert/index']),
+                        'name' => 'Summary',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/subject-expert/basic-details']),
+                        'name' => 'Add',
+                    ]
+                ],
+            ]
         ];
     }
 
@@ -2350,11 +2364,23 @@ class AdminSidebarWidget extends Widget
                 'url' => Url::toRoute(['/modules/study-center/renewal']),
                 'name' => 'Renew Fees',
             ],
-            // 'subject-expert' => [
-            //     'icon' => 'fa fa-user',
-            //     'url' => Url::toRoute(['/subject-expert/index']),
-            //     'name' => 'Subject Expert',
-            // ]
+            'subject-expert' => [
+                'icon' => 'fa fa-user',
+                'url' => 'javascript:void(0)',
+                'name' => 'Subject Expert',
+                'children' => [
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/subject-expert/index']),
+                        'name' => 'Summary',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/subject-expert/basic-details']),
+                        'name' => 'Add',
+                    ]
+                ],
+            ]
         ];
         if (Yii::$app->user->hasOoscManagerRole()) {
             $this->menu['bulk_transaction'] = [
@@ -2618,6 +2644,52 @@ class AdminSidebarWidget extends Widget
                     ],
                 ],
             ],
+        ];
+    }
+
+    public function subjectExpertMenu()
+    {
+        $this->menu = [
+            'dashboard' => [
+                'icon' => 'fa fa-tachometer',
+                'url' => Url::toRoute(['/home/index']),
+                'name' => 'Dashboard',
+            ],
+            'student' => [
+                'icon' => 'fa fa-graduation-cap',
+                'url' => 'javascript:void()',
+                'name' => 'Student Manager',
+                'children' => [
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/modules/subject-expert/index']),
+                        'name' => 'Summary',
+                    ]
+                ],
+            ],
+            'TMA Marking' => [
+                'icon' => 'fa fa-graduation-cap',
+                'url' => 'javascript:void()',
+                'name' => 'TMA Marking',
+                'children' => [
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/modules/project-manager/tma-list']),
+                        'name' => 'Current Session Students',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/modules/project-manager/tma-archived-list']),
+                        'name' => 'Previous Year Students',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/modules/project-manager/tma-late-fee-list']),
+                        'name' => 'Late Fee Students',
+                    ],
+
+                ],
+            ]
         ];
     }
 
