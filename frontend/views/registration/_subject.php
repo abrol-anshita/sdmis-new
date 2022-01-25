@@ -480,14 +480,16 @@ $form = ActiveForm::begin([
                                                 foreach ($courseGroups as $CourseGroupId => $courseGroup) {
 
                                                     if (!in_array($CourseGroupId, [CourseGroup::SECONDARY_PARENT_GROUP, CourseGroup::SR_SECONDARY_PARENT_GROUP, CourseGroup::SEC_ITI_GROUP, CourseGroup::SR_SEC_ITI_GROUP, CourseGroup::SEC_ODE_GROUP, CourseGroup::SR_SEC_ODE_GROUP])) {
-                                                        $required = $CourseGroupId == \common\models\CourseGroup::SEC_VOCATIONAL_GROUP ? 'required' : '';
+                                                        
                                                         $labelRequiredClass = $CourseGroupId == \common\models\CourseGroup::SEC_VOCATIONAL_GROUP ? 'is__form__label__required' : '';
+
+                                                        $vocationalInputDivClass = $CourseGroupId == \common\models\CourseGroup::SEC_VOCATIONAL_GROUP ? 'js-vocationalSection' : '';
 
                                                         $htmlParams = [
                                                             'class' => 'main__subject_single chzn-search',
                                                             'data-maxLimit' => $courseGroup['maxLimit'],
                                                             'prompt' => 'Select Subject',
-                                                            'required' => $required
+                                                            
                                                         ];
                                                         if ($courseGroup['maxLimit'] > 1) {
                                                             $htmlParams = [
@@ -497,7 +499,7 @@ $form = ActiveForm::begin([
                                                             ];
                                                         }
                                                         ?>
-                                                        <div class="col-12 col-md-4">
+                                                        <div class="col-12 col-md-4 <?= $vocationalInputDivClass?>">
                                                             <?=
                                                                     $form->field($model, "subjects[$CourseGroupId]", [
                                                                         'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
