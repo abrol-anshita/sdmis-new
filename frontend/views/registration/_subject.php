@@ -478,7 +478,8 @@ $form = ActiveForm::begin([
                                             <?php
                                             if (!empty($courseGroups)) {
                                                 foreach ($courseGroups as $CourseGroupId => $courseGroup) {
-
+                                                    $required = '';
+                                                    $labelRequiredClass = '';
                                                     if (!in_array($CourseGroupId, [CourseGroup::SECONDARY_PARENT_GROUP, CourseGroup::SR_SECONDARY_PARENT_GROUP, CourseGroup::SEC_ITI_GROUP, CourseGroup::SR_SEC_ITI_GROUP, CourseGroup::SEC_ODE_GROUP, CourseGroup::SR_SEC_ODE_GROUP])) {
                                                         $required = $CourseGroupId == \common\models\CourseGroup::SEC_VOCATIONAL_GROUP ? 'required' : '';
                                                         $labelRequiredClass = $CourseGroupId == \common\models\CourseGroup::SEC_VOCATIONAL_GROUP ? 'is__form__label__required' : '';
