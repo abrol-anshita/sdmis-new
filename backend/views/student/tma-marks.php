@@ -35,7 +35,6 @@ if(Yii::$app->user->hasSubjectExpertRole()){
         <?=
         $form->field($model, 'tma_q1_mark')->textInput([
             'type' => 'number',
-            
             'readonly' => $readonly,
             'class' => 'c9n-ippt',
             'placeholder' => 'Tma Question 1'
@@ -46,7 +45,6 @@ if(Yii::$app->user->hasSubjectExpertRole()){
         <?=
             $form->field($model, 'tma_q2_mark')->textInput([
                 'type' => 'number',
-                
                 'readonly' => $readonly,
                 'class' => 'c9n-ippt',
                 'placeholder' => 'Tma Question 2'
@@ -57,7 +55,6 @@ if(Yii::$app->user->hasSubjectExpertRole()){
         <?=
             $form->field($model, 'tma_q3_mark')->textInput([
                 'type' => 'number',
-                
                 'readonly' => $readonly,
                 'class' => 'c9n-ippt',
                 'placeholder' => 'Tma Question 3'
@@ -69,7 +66,7 @@ if(Yii::$app->user->hasSubjectExpertRole()){
     <div class="col-md-4 col-sm-4 col-xs-12">
         <?=
         $form->field($model, 'tma_q4_mark')->textInput([
-            
+            'type' => 'number',
             'readonly' => $readonly,
             'class' => 'c9n-ippt',
             'placeholder' => 'Tma Question 4'
@@ -80,7 +77,6 @@ if(Yii::$app->user->hasSubjectExpertRole()){
         <?=
             $form->field($model, 'tma_q5_mark')->textInput([
                 'type' => 'number',
-                
                 'readonly' => $readonly,
                 'class' => 'c9n-ippt',
                 'placeholder' => 'Tma Question 5'
@@ -91,7 +87,6 @@ if(Yii::$app->user->hasSubjectExpertRole()){
         <?=
             $form->field($model, 'tma_q6_mark')->textInput([
                 'type' => 'number',
-                
                 'readonly' => $readonly,
                 'class' => 'c9n-ippt',
                 'placeholder' => 'Tma Question 6'
@@ -103,7 +98,7 @@ if(Yii::$app->user->hasSubjectExpertRole()){
     <div class="col-md-4 col-sm-4 col-xs-12">
         <?=
             $form->field($model, 'tma_marks')->textInput([
-                
+                'type' => 'number',
                 'readonly' => $readonly,
                 'class' => 'c9n-ippt',
                 'placeholder' => 'Tma Total Marks',
