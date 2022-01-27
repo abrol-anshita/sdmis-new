@@ -28,6 +28,7 @@ class StudentController extends \backend\controllers\AdminController
     protected $studyCenterId = NULL;
     protected $verifierId = NULL;
     protected $approverId = NULL;
+    protected $subjectExpertId = NULL;
 
     protected $paid = FALSE;
     protected $approved = FALSE;

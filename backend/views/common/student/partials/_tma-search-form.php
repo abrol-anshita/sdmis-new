@@ -167,7 +167,7 @@ $academicYearList = \common\models\AcademicYear::getAllAcademicYears([
             $print_class = 'tma_late_report';
         }?>
 
-        <?php if($export){ ?>
+        <?php if($export && !Yii::$app->user->hasSubjectExpertRole()){ ?>
         <li class="action-button">
             <?= \yii\helpers\Html::submitButton('Export', ["class" => "button blue small $export_class"]) ?>
         </li>

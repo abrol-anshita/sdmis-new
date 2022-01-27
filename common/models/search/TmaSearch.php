@@ -33,6 +33,7 @@ class TmaSearch extends StudentSubject
     public $is_tma_checked;
     public $current_year;
     public $current_block;
+    public $subject_expert_id;
 
     /**
      * @inheritdoc
@@ -208,6 +209,57 @@ class TmaSearch extends StudentSubject
         if ($dataArr) {
             return $query->asArray()->all();
         }
+    //echo $query->createCommand()->rawSql;
+    //exit;
+        return $dataProvider;
+    }
+    
+    public function subject_expert_search($params, $options = [], $dataArr = false)
+    {
+        $query = StudentSubject::find()
+                ->select('student_subject.student_id,'
+                        . ' student_subject.subject_code, student_subject.tma_marks,student_subject.tma_revised_marks,student_subject.tma_media_id, student_subject.is_tma_checked,'
+                        . '  student_subject.tma_status, student.guid as studentGuid')
+                ->where('student.is_deleted = :isDeleted', [':isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO])
+                ->andWhere('student.application_status = :applicationStatus', [':applicationStatus' => Student::APPLICATION_STATUS_APPROVED])
+                ->andWhere('student.stream_code = :streamCode', [':streamCode' => \common\models\Stream::STREAM_1CODE])
+                ->andWhere('student_subject.is_transfer_of_credit = :toc', [':toc' => \common\models\StudentSubject::IS_TOC_NO])
+                ->andWhere('student_subject.subject_expert_id = :subjectExpert', [':subjectExpert' => $this->subject_expert_id])
+                ->innerJoin('student', 'student.id = student_subject.student_id');
+
+
+        
+        // add conditions that should always apply here
+
+        $dataProvider = new ActiveDataProvider([
+            'query' => $query,
+            'sort' => [
+                'attributes' => [
+                    'student_id', 'name', 'academic_year_code', 'course_code', 'enrollment_no',
+                    'reference_no', 'father_name', 'mother_name', 'tma_marks', 'subject_name', 'subject_code', 'tma_revised_marks', 'maximum_marks', 'tma_status'
+                ],
+                'defaultOrder' => [ 'enrollment_no' => SORT_DESC, 'subject_code' => SORT_ASC],
+            ],
+            'pagination' => [
+                'pageSize' => Yii::$app->params['paginationLimit']
+            ]
+        ]);
+
+        $this->load($params);
+        // grid filtering conditions
+
+        $query->andFilterWhere(['like', 'student.course_code', $this->course_code])
+                ->andFilterWhere(['student.enrollment_no' => $this->enrollment_no])
+                ->andFilterWhere(['student.reference_no' => $this->reference_no])
+                ->andFilterWhere(['like', 'student.name', $this->name])
+                ->andFilterWhere(['like', 'student.father_name', $this->father_name])
+                ->andFilterWhere(['like', 'student.mother_name', $this->mother_name])
+                ->andFilterWhere(['student.academic_year_code' => $this->academic_year_code])
+                ->andFilterWhere(['student.block_code' => $this->block_code])
+                ->andFilterWhere(['student_subject.subject_code' => $this->subject_code])
+                ->andFilterWhere(['student_subject.tma_status' => $this->tma_status]);
+
+
     //echo $query->createCommand()->rawSql;
     //exit;
         return $dataProvider;

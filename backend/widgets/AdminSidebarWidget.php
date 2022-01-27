@@ -2655,18 +2655,7 @@ class AdminSidebarWidget extends Widget
                 'url' => Url::toRoute(['/home/index']),
                 'name' => 'Dashboard',
             ],
-            'student' => [
-                'icon' => 'fa fa-graduation-cap',
-                'url' => 'javascript:void()',
-                'name' => 'Student Manager',
-                'children' => [
-                    [
-                        'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/modules/subject-expert/index']),
-                        'name' => 'Summary',
-                    ]
-                ],
-            ],
+            
             'TMA Marking' => [
                 'icon' => 'fa fa-graduation-cap',
                 'url' => 'javascript:void()',
@@ -2674,18 +2663,8 @@ class AdminSidebarWidget extends Widget
                 'children' => [
                     [
                         'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/modules/project-manager/tma-list']),
-                        'name' => 'Current Session Students',
-                    ],
-                    [
-                        'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/modules/project-manager/tma-archived-list']),
-                        'name' => 'Previous Year Students',
-                    ],
-                    [
-                        'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/modules/project-manager/tma-late-fee-list']),
-                        'name' => 'Late Fee Students',
+                        'url' => Url::toRoute(['/modules/subject-expert/tma-listing']),
+                        'name' => 'TMA Listing',
                     ],
 
                 ],
