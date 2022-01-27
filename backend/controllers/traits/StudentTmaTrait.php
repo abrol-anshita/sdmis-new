@@ -527,5 +527,50 @@ trait StudentTmaTrait
         }
         return $entryOpen;
     }
+
+    public function actionTmaMarks($studentId, $subjectCode)
+    {
+        $model = $this->findByStudentSubjectModel($studentId, $subjectCode);
+        $mediaId = $model->tma_media_id;
+        if(empty($mediaId)){
+            throw new \components\exceptions\AppException("Oops! Tma Not Uploaded By Student.");
+        }
+        if (Yii::$app->request->isPost) {
+            $postData = Yii::$app->request->post();
+            $model->created_by = Yii::$app->user->id;
+            $model->modified_by = Yii::$app->user->id;
+            if ($model->load($postData) && $model->validate()) {
+                $model->tma_q1_mark = empty($model->tma_q1_mark) ? Null : $model->tma_q1_mark;
+                $model->tma_q2_mark = empty($model->tma_q2_mark) ? Null : $model->tma_q2_mark;
+                $model->tma_q3_mark = empty($model->tma_q3_mark) ? Null : $model->tma_q3_mark;
+                $model->tma_q4_mark = empty($model->tma_q4_mark) ? Null : $model->tma_q4_mark;
+                $model->tma_q5_mark = empty($model->tma_q5_mark) ? Null : $model->tma_q5_mark;
+                $model->tma_q6_mark = empty($model->tma_q6_mark) ? Null : $model->tma_q6_mark;
+                $model->tma_marks = empty($model->tma_marks) ? Null : $model->tma_marks;
+                if($model->save()){
+                    $this->setSuccessMessage('Tma Marks Saved Successfully.');
+                    return $this->redirect(\yii\helpers\Url::toRoute(['/student-subject-tma-log/index']));
+                }
+            }
+            $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
+        }
+        
+        return $this->render('tma-marks', ['model' => $model]);
+                    
+        
+    }
+
+    private function findByStudentSubjectModel($studentId, $subjectCode)
+    {
+        $model = \common\models\StudentSubject::findByStudentId($studentId, [
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+                    'subjectCode' => $subjectCode,
+                    
+        ]);
+        if ($model === NULL) {
+            throw new \components\exceptions\AppException("Oops! You are trying to access student subject doesn't exist or deleted.");
+        }
+        return $model;
+    }
     
 }
