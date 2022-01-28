@@ -1788,8 +1788,13 @@ var CommonStudentController = (function ($) {
                 return false;
             }
             var userType = 'study-center';
+            var action = 'bulk-payment';
             if (type == 'pmBulkPayment') {
                 userType = 'project-manager';
+            }
+            if (type == 'pmBulkPaymentExamFee') {
+                userType = 'project-manager';
+                action = 'bulk-payment-exam-fee';
             }
             bootbox.confirm({
                 title: "Confirm",
@@ -1807,7 +1812,7 @@ var CommonStudentController = (function ($) {
                 },
                 callback: function (result) {
                     if (result == true) {
-                        var url = baseHttpPath + '/modules/' + userType + '/bulk-payment';
+                        var url = baseHttpPath + '/modules/' + userType + '/' + action;
                         
                         var mapForm = document.createElement("form");
                         mapForm.method = "POST"; // or "post" if appropriate
@@ -1880,7 +1885,7 @@ CommonStudentController.Listing = (function ($) {
             else if (selected === 'downloadAddress') {
                 CommonStudentController.downloadAddress(students, selected);
                 
-            }else if(selected === 'bulkPayment' || selected == 'pmBulkPayment'){
+            }else if(selected === 'bulkPayment' || selected == 'pmBulkPayment' || selected == 'pmBulkPaymentExamFee'){
                 CommonStudentController.bulkPayment(students, selected);
             }
             

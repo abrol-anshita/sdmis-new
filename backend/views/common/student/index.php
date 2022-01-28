@@ -82,13 +82,14 @@ if (Yii::$app->user->hasStudyCenterRole()) {
             . "</div>"
             . "<a href='javascript:;' class='button small grey triggerAction'>Apply</a>";
 }
-if (Yii::$app->user->hasProjectManagerRole() && Yii::$app->controller->action->id == 'unpaid') {
+if (Yii::$app->user->hasProjectManagerRole()) {
     $actionDropdown = "<div class='cog-select'>"
             . "<select class='chzn-select selectAction'>"
-            . "<option value='pmBulkPayment'>Bulk Payment</option>";
-            $actionDropdown .= "</select>"
-            . "</div>"
-            . "<a href='javascript:;' class='button small grey triggerAction'>Apply</a>";
+            . "<option value='pmBulkPaymentExamFee'>Bulk Payment Exam Fee</option>";
+    if (Yii::$app->controller->action->id == 'unpaid') {
+        $actionDropdown .= "<option value='pmBulkPayment'>Bulk Payment Admission</option>";
+    }    
+    $actionDropdown .= "</select></div><a href='javascript:;' class='button small grey triggerAction'>Apply</a>";
 }
 $this->registerJs('CommonStudentController.listing();');
 ?>
