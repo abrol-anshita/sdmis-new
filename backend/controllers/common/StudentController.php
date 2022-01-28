@@ -85,6 +85,10 @@ class StudentController extends \backend\controllers\AdminController
         if (Yii::$app->user->hasNodalCenterRole()) {
             $allowActions = ['bulk-id-card', 'qrcode','call-student'];
         }
+
+        if (Yii::$app->user->hasSubjectExpertRole()) {
+            $allowActions = ['tma-marks'];
+        }
         
         if (Yii::$app->user->hasNodalCenterRole() || Yii::$app->user->hasStudyCenterRole()) {
             $allowActions[] = 'send-email';

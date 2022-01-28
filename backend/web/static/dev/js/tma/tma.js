@@ -65,6 +65,32 @@ var TmaController = (function ($) {
                 
             });
         },
+        tmaCheckBox: function () {
+            $(".js-tmaChecked").on('click', function (e) {
+                //alert('sdfg');
+                var elem = $(".js-tmaMarkingContainer");
+                if(this.checked) {
+                    elem.removeClass('hide');
+                    elem.find('input').first().focus();
+                }else{
+                    elem.addClass('hide');
+                }
+            });
+        },
+
+        tmaMarksTotal: function () {
+            $(".js-calc").on('keyup', function (e) {
+                var totalSum = 0;
+                $(".js-calc").each(function(index,item) {
+                    var item = $(this);
+                    var itemValue = item.val();
+                    if(itemValue){
+                        totalSum += parseInt(itemValue);
+                    }
+                });
+                $('.js-totalTmaMarks').val(totalSum);
+            });
+        },
         tmaChecked: function () {
             $('.checkTma').on('click', function (e) {
                 e.preventDefault();
@@ -462,6 +488,8 @@ TmaController.CreateUpdate = (function ($) {
         TmaController.printReport();
         TmaController.updateStatus();
         TmaController.tmaChecked();
+        TmaController.tmaCheckBox();
+        TmaController.tmaMarksTotal();
     };
     return {
         init: function () {

@@ -55,6 +55,9 @@ class StudentSubject extends BaseStudentSubject
     
     const IS_TMA_CHECKED_YES = 1;
     const IS_TMA_CHECKED_NO = 0;
+
+    const IS_TMA_EVALUATED_YES = 1;
+    const IS_TMA_EVALUATED_NO = 0;
     
     /**
      * @inheritdoc
@@ -93,6 +96,10 @@ class StudentSubject extends BaseStudentSubject
         
         if (isset($params['isTma'])) {
             $modelAQ->andWhere($tableName . '.is_tma =:isTma', [':isTma' => $params['isTma']]);
+        }
+
+        if (isset($params['isTmaEvaluated'])) {
+            $modelAQ->andWhere($tableName . '.tma_evaluation_status =:isTmaEvaluated', [':isTmaEvaluated' => $params['isTmaEvaluated']]);
         }
         
         if (isset($params['courseGroupId'])) {
