@@ -22,6 +22,7 @@ class StudentFee extends BaseStudentFee
     const MODULE_RECHECK_FEE = 'RECHECK_FEE';
     const MODULE_TMA_FEE = 'TMA_FEE';
     const BULK_PAYMENT = 'BULK_PAYMENT';
+    const BULK_PAYMENT_EXAM_FEE = 'BULK_PAYMENT_EXAM_FEE';
     const MODULE_VIRTUAL_REGISTRATION = 'VIRTUAL_REGISTRATION';
 
     const STATUS_PAID = 1;
@@ -80,8 +81,12 @@ class StudentFee extends BaseStudentFee
             $modelAQ->select($tableName . '.*');
         }
 
-        if (isset($params['id'])) {
-            $modelAQ->andWhere($tableName . '.id =:id', [':id' => $params['id']]);
+        if (isset($params['id'])) {            
+            if (is_array($params['id'])) {
+                $modelAQ->andWhere(['IN', $tableName . '.id', $params['id']]);
+            } else {
+                $modelAQ->andWhere($tableName . '.id =:id', [':id' => $params['id']]);
+            }
         }
 
         if (isset($params['studentId'])) {
@@ -1174,6 +1179,105 @@ class StudentFee extends BaseStudentFee
             }
             return $model->id;
         }
+    }
+
+    public static function getStudentExamFeeForAllEligibleSubjects($studentId, $params = []) {
+        $activeExamBlock = BlockDate::getActiveExamBlock(Stream::STREAM_1CODE);
+        $studentModel = Student::findById($studentId, [
+            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+        ]);
+        $examSubjects = StudentExamSubject::findByStudentId($studentId, [
+            'academicYearCode' => $activeExamBlock['academicYearCode'],
+            'blockCode' => $activeExamBlock['blockCode'],
+            'resultCount' => ModelCache::RETURN_ALL,
+        ]);
+        $existingLearnerSubjects = [];
+        if ($studentModel->existing_learner == Student::IS_EXISTING_LEARNER_YES) {
+            $existingLearnerSubjects = ExistingStudent::getValidSubjects($studentModel->enrollment_no);
+        }
+        $studentSubjects = StudentSubject::getStudentSubject($studentId, [
+            'notResultBlocked' => true,
+            'notToc' => true,
+        ]);
+
+        $studentSubjectsResult = StudentSubject::getSubjectResult($studentId, [
+            'notResultBlocked' => true,
+            'notToc' => true,
+            'resultStatus' => StudentSubject::IS_RESULT_PASS,
+            'resultCount' => ModelCache::RETURN_ALL,
+        ]);
+        $examSubjects = \yii\helpers\ArrayHelper::getColumn($examSubjects, 'subject_code');
+        $examFeeStatusPaid = StudentFee::checkStudentFeeStatus([
+            'studentId' => $studentId,
+            'module' => StudentFee::MODULE_EXAM_FEE,
+        ]);
+        $paidSubjects = [];
+        if ($examFeeStatusPaid) {
+            foreach ($examSubjects as $key => $examSubject) {
+                $paidSubjects[$examSubject] = $studentSubjects[$examSubject];
+                unset($studentSubjects[$examSubject]);
+            }
+        }
+
+        $selectedSubjects = [];
+        foreach ($studentSubjects as $key => $studentSubject) {
+            if(!empty($existingLearnerSubjects)) {
+                if((empty($existingLearnerSubjects[$key]) || $existingLearnerSubjects[$key] != 'S') && $existingLearnerSubjects[$key] != 'BA') {
+                    $selectedSubjects[] = $key;
+                }
+            } else {
+                $selectedSubjects[] = $key;
+            }
+        }
+
+        if (empty($selectedSubjects)) {
+            return false;
+            // throw new \components\exceptions\AppException('Please select atleast one subject.');
+        }
+        $totalSelectedSubject = count($selectedSubjects);
+        if (!empty($examSubjects)) {
+            $totalSelectedSubject += count($examSubjects);
+        }
+
+        if ($studentModel->course_code == \common\models\Course::SENIOR_SECONDARY) {
+            $year = $activeExamBlock['academicYearCode'] - $studentModel->x_passing_year;
+            if ($year < Student::YEAR_GAP && $totalSelectedSubject > StudentSubject::MAX_EXAM_SUBJECT_2018) {
+                throw new \components\exceptions\AppException('You can select ' . StudentSubject::MAX_EXAM_SUBJECT_2018 . ' subjects only.');
+            }
+        }
+        $selectedCourseGroups = [];
+        $examSubjectGroups = StudentExamSubject::getExamSubjectGroups();
+        foreach ($selectedSubjects as $selectedSubject) {
+            foreach ($examSubjectGroups as $key => $examSubjectGroup) {
+                if (in_array($selectedSubject, $examSubjectGroup)) {
+                    $selectedCourseGroups[$selectedSubject] = $key;
+                }
+            }
+        }
+        if (!empty($selectedCourseGroups)) {
+            $duplicate_subjects = [];
+            foreach ($selectedCourseGroups as $key => $value) {
+                $duplicate_subjects[$value][] = $key;
+            }
+            if (!empty($duplicate_subjects)) {
+                $message = '';
+                foreach ($duplicate_subjects as $key => $value) {
+                    if (count($value) >= 2) {
+                        foreach ($value as $val) {
+                            $message .= \common\models\Subject::getName($val) . ', ';
+                        }
+                        return false;
+                        // throw new \components\exceptions\AppException($message . '  has exams on same day. You can select only one of them.');
+                    }
+                }
+            }
+        }
+        $studentFeeId = self::calculateExamFee($studentId, [
+            'selectedSubjects' => $selectedSubjects,
+            'activeExamBlock' => $activeExamBlock,
+        ]);
+
+        return $studentFeeId;        
     }
 
     public static function calculateVirutalRegistrationFee($studentId, $params = [])

@@ -56,12 +56,12 @@ $accountHead = common\models\AccountHead::getAccountHeadTitleDropdown();
                                     'filter' => false,
                                     'sortLinkOptions' => ['class' => 'sort'],
                                     'value' => function($model) {
-                                if ($model->transaction_id != null) {
-                                    return $model->transaction_id;
-                                } else {
-                                    return '';
-                                }
-                            }
+                                        if ($model->transaction_id != null) {
+                                            return $model->transaction_id;
+                                        } else {
+                                            return '';
+                                        }
+                                    }
                                 ],
                                 [
                                     'attribute' => 'gateway_id',
@@ -69,12 +69,12 @@ $accountHead = common\models\AccountHead::getAccountHeadTitleDropdown();
                                     'filter' => false,
                                     'sortLinkOptions' => ['class' => 'sort'],
                                     'value' => function($model) {
-                                if ($model->gateway_id != null) {
-                                    return $model->gateway_id;
-                                } else {
-                                    return '';
-                                }
-                            }
+                                        if ($model->gateway_id != null) {
+                                            return $model->gateway_id;
+                                        } else {
+                                            return '';
+                                        }
+                                    }
                                 ],
                                 [
                                     'attribute' => 'status',
@@ -109,8 +109,8 @@ $accountHead = common\models\AccountHead::getAccountHeadTitleDropdown();
                                     'filter' => false,
                                     'sortLinkOptions' => ['class' => 'sort'],
                                     'value' => function($model) {
-                                return date('d-m-Y H:i:s', $model->created_on);
-                            }
+                                        return date('d-m-Y H:i:s', $model->created_on);
+                                    }
                                 ],
                                 [
                                     'attribute' => 'type',
@@ -118,8 +118,8 @@ $accountHead = common\models\AccountHead::getAccountHeadTitleDropdown();
                                     'filter' => false,
                                     'sortLinkOptions' => ['class' => 'sort'],
                                     'value' => function($model) {
-                                return $model->type;
-                            }
+                                        return $model->type;
+                                    }
                                 ],
                                 [
                                     'attribute' => 'bank_type',
@@ -127,12 +127,12 @@ $accountHead = common\models\AccountHead::getAccountHeadTitleDropdown();
                                     'filter' => false,
                                     'sortLinkOptions' => ['class' => 'sort'],
                                     'value' => function($model) {
-                                if ($model->bank_type != null) {
-                                    return $model->bank_type;
-                                } else {
-                                    return '';
-                                }
-                            }
+                                    if ($model->bank_type != null) {
+                                            return $model->bank_type;
+                                        } else {
+                                            return '';
+                                        }
+                                    }
                                 ],
                                 [
                                     'attribute' => 'amount',
@@ -146,20 +146,20 @@ $accountHead = common\models\AccountHead::getAccountHeadTitleDropdown();
                                     'buttons' => [
                                         'view' => function ($url, $model, $key) {
                                             return Html::a('<i class="fa fa-eye"></i>', Url::toRoute(['view-details', 'id' => $model->id]), [
-                                                        'title' => Yii::t('yii', 'View Details'),
-                                                        'data-pjax' => '0',
-                                                        'class' => 'update'
-                                            ]);
-                                        },
+                                                            'title' => Yii::t('yii', 'View Details'),
+                                                            'data-pjax' => '0',
+                                                            'class' => 'update'
+                                                ]);
+                                            },
                                         'transaction' => function ($url, $model, $key) {
                                             return Html::a('<i class="fa fa-undo"></i>', 'javascript:void(0);', [
-                                                        'title' => Yii::t('yii', 'check Payment'),
-                                                        'data-url' => Url::toRoute(['bulk-transaction/scheduler']),
-                                                        'class' => 'view bulkScheduler',
-                                                        'data-id' => $model->id,
-                                                        'type' => 'POST',
-                                            ]);
-                                        },
+                                                            'title' => Yii::t('yii', 'Check Payment'),
+                                                            'data-url' => Url::toRoute(['bulk-transaction/scheduler']),
+                                                            'class' => 'view bulkScheduler',
+                                                            'data-id' => $model->id,
+                                                            'type' => 'POST',
+                                                ]);
+                                            },
                                             ],
                                             'headerOptions' => [
                                                 'width' => '15%',
@@ -176,7 +176,6 @@ $accountHead = common\models\AccountHead::getAccountHeadTitleDropdown();
                                         ],
                                     ],
                         ]);
-
                         $gridView->end();
                         ?>
                         </div>

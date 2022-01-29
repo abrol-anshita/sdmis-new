@@ -21,6 +21,7 @@ class PayuController extends BasePaymentController
         $this->paymentMethod = Yii::$app->request->post('paymentMethod');
         $this->postParams = Yii::$app->request->post();
         $this->students = !empty($this->postParams['students']) ? explode(',', $this->postParams['students']) : NULL;
+        $this->studentFeeIds = !empty($this->postParams['studentFeeIds']) ? explode(',', $this->postParams['studentFeeIds']) : NULL;
         
         if (empty($this->paymentMethod) && \yii\helpers\ArrayHelper::isIn($action->id, ['bulk-payment'])) {
             throw new AppException('Before payment please select a payment method.');
@@ -34,6 +35,11 @@ class PayuController extends BasePaymentController
     public function actionBulkPayment()
     {
         $this->appModule = StudentFee::BULK_PAYMENT;
+        return parent::actionRequest();
+    }
+
+    public function actionBulkPaymentExamFee() {
+        $this->appModule = StudentFee::BULK_PAYMENT_EXAM_FEE;
         return parent::actionRequest();
     }
 

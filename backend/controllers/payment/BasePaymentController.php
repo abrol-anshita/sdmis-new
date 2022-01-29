@@ -28,6 +28,7 @@ class BasePaymentController extends \backend\controllers\AdminController
     protected $paymentMethod = null;
     protected $postParams = null;
     protected $students = null;
+    protected $studentFeeIds = null;
     protected $studyCentreId = null;
     private $obj;
     private $sessionKey = '_payment';
@@ -67,6 +68,11 @@ class BasePaymentController extends \backend\controllers\AdminController
         if ($this->appModule === StudentFee::BULK_PAYMENT) {
             $this->_validateAdmission();
             $totalFee = $this->getStudentFeeAmount();
+            $this->__initTransaction($totalFee, $this->appModule);
+        }
+        if ($this->appModule === StudentFee::BULK_PAYMENT_EXAM_FEE) {
+            $this->_validateAdmission();
+            $totalFee = $this->getStudentFeeAmountByStudentId();
             $this->__initTransaction($totalFee, $this->appModule);
         }
     }
@@ -152,6 +158,10 @@ class BasePaymentController extends \backend\controllers\AdminController
             $this->addUpdateBulkTransationDetail($transactionId);
         }
 
+        if($this->appModule == StudentFee::BULK_PAYMENT_EXAM_FEE){
+            $this->addUpdateBulkTransationDetail($transactionId);
+        }
+
         // (new \common\models\TransactionDetail)->createTransactionDetails($detailParams);
         // clear session information
         $this->clearTransaction();
@@ -195,11 +205,9 @@ class BasePaymentController extends \backend\controllers\AdminController
                 $this->setSuccessMessage('Payment has been recieved successfully.');
                 $transStatus = BulkTransaction::TYPE_STATUS_PAID;
                 $transactionModel->is_consumed = BulkTransaction::IS_CONSUMED_YES;
-            }
-            else {
+            } else {
                 $this->setErrorMessage('Payment declined by gateway due to cancelation or some error. please try again.');
             }
-
             
             $transactionModel->status = $transStatus;
             if ($this->integration == self::GATEWAY_PAYU) {
@@ -327,11 +335,29 @@ class BasePaymentController extends \backend\controllers\AdminController
 
     protected function getStudentFeeAmount()
     {
+        $studentFeeModels = [];
         $studentFeeModels = StudentFee::findByAccountHeadCode(AccountHead::TYPE_REGISTRATION, [
             'studentId' => $this->students,
             'payStatus' => StudentFee::STATUS_UNPAID,
             'resultCount' => ModelCache::RETURN_ALL
         ]);
+        
+        $totalFee = 0;
+        foreach ($studentFeeModels as $key => $studentFeeModel) {
+            $totalFee += $studentFeeModel['total_fee'];
+        }
+
+        return $totalFee;
+    }  
+    
+    protected function getStudentFeeAmountByStudentId()
+    {
+        $studentFeeModels = [];
+        $studentFeeModels = StudentFee::findById($this->studentFeeIds, [            
+            'payStatus' => StudentFee::STATUS_UNPAID,
+            'resultCount' => ModelCache::RETURN_ALL
+        ]);
+        // print_r($studentFeeModels);die;
         
         $totalFee = 0;
         foreach ($studentFeeModels as $key => $studentFeeModel) {
@@ -350,14 +376,23 @@ class BasePaymentController extends \backend\controllers\AdminController
         return $studentFee;
     }
     
-    protected function addUpdateBulkTransationDetail($bulkTransactionId)
+    protected function addUpdateBulkTransationDetail($bulkTransactionId, $isExamFee = false)
     {
         try{
-            $studentFeeModels = StudentFee::findByAccountHeadCode(AccountHead::TYPE_REGISTRATION, [
-                'studentId' => $this->students,
-                'payStatus' => StudentFee::STATUS_UNPAID,
-                'resultCount' => ModelCache::RETURN_ALL
-            ]);
+            $studentFeeModels = [];
+            if ($isExamFee) {
+                $studentFeeModels = StudentFee::findByAccountHeadCode(AccountHead::TYPE_REGISTRATION, [
+                    'studentId' => $this->students,
+                    'payStatus' => StudentFee::STATUS_UNPAID,
+                    'resultCount' => ModelCache::RETURN_ALL
+                ]);
+            } else {
+                $studentFeeModels = StudentFee::findById($this->studentFeeIds, [
+                    'payStatus' => StudentFee::STATUS_UNPAID,
+                    'resultCount' => ModelCache::RETURN_ALL
+                ]);
+            }
+            
             
             foreach ($studentFeeModels as $key => $studentFeeModel) {
                 $bulkTransactionDetail = new BulkTransactionDetail;

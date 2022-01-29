@@ -1872,6 +1872,28 @@ class StudentController extends \backend\controllers\AdminController
 //        pr($students);
         return $this->render('bulk-payment', ['students' => $students]);
     }
+
+    public function actionBulkPaymentExamFee()
+    {
+        $postParams = Yii::$app->request->post();
+        
+        if(empty($postParams['students'])){
+            throw new \components\exceptions\AppException('You have not selected any students for bulk payment');
+        }
+        $students = explode(',', $postParams['students']);
+        $studentFeeIds = [];
+        foreach ($students as $key => $studentId) {
+            $studentFeeId = StudentFee::getStudentExamFeeForAllEligibleSubjects($studentId);
+            if (!$studentFeeId) {
+                continue;
+            }
+            $studentFeeIds[] = $studentFeeId;
+        }
+        if (!count($studentFeeIds)) {
+            throw new \components\exceptions\AppException('No exam fee pending for these students');
+        }
+        return $this->render('bulk-payment-exam-fee', ['students' => $students, 'studentFeeIds' => $studentFeeIds]);
+    }
     
     public function actionSchedule($transactionId)
     {

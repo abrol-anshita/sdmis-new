@@ -2,23 +2,22 @@
 
 namespace frontend\controllers;
 
-use Yii;
+use common\models\AcademicYear;
+use common\models\Block;
+use common\models\caching\ModelCache;
+use common\models\ExistingStudent;
+use common\models\search\VideoGallerySearch;
+use common\models\Stream;
 use common\models\Student;
 use common\models\StudentExamSubject;
-use common\models\caching\ModelCache;
-use common\models\StudentSubject;
-use frontend\models\ExamFeeForm;
 use common\models\StudentFee;
-use common\models\ExamBlockDate;
-use common\models\ExistingStudent;
-use common\models\Stream;
-use common\models\Block;
-use common\models\AcademicYear;
-use common\models\Subject;
 use common\models\StudentRecheckSubject;
-use common\models\search\VideoGallerySearch;
-use yii\web\UploadedFile;
+use common\models\StudentSubject;
+use common\models\Subject;
 use common\models\Transaction;
+use frontend\models\ExamFeeForm;
+use Yii;
+use yii\web\UploadedFile;
 
 /**
  * Description of HomeController
@@ -29,32 +28,32 @@ class HomeController extends AppController
 {
 
     private $studentId = 0;
-    private $_studentModel = NULL;
+    private $_studentModel = null;
     use \frontend\controllers\traits\MigrateStudentTrait;
-    
+
     /**
      * {@inheritdoc}
      */
     public function behaviors()
     {
         return \yii\helpers\ArrayHelper::merge(parent::behaviors(), [
-                    'access' => [
-                        'class' => \components\behaviors\AccessControl::className(),
-                        'only' => ['dashboard', 'print-form', 'fees', 'payment-receipt', 'view-exam-fee', 'pay-exam-fee'],
-                        'rules' => [
-                            [
-                                'actions' => ['fees', 'view-exam-fee', 'pay-exam-fee'],
-                                'allow' => true,
-                                'roles' => ['?'],
-                            ],
-                            [
-                                'actions' => ['dashboard', 'print-form', 'payment-receipt', 'fees', 'notification'
-                                    , 'view-exam-fee', 'pay-exam-fee', 'generate-reference-no', 'payment-scheduler', 'push-bleap-data'],
-                                'allow' => true,
-                                'roles' => ['@'],
-                            ],
-                        ],
+            'access' => [
+                'class' => \components\behaviors\AccessControl::className(),
+                'only' => ['dashboard', 'print-form', 'fees', 'payment-receipt', 'view-exam-fee', 'pay-exam-fee'],
+                'rules' => [
+                    [
+                        'actions' => ['fees', 'view-exam-fee', 'pay-exam-fee'],
+                        'allow' => true,
+                        'roles' => ['?'],
                     ],
+                    [
+                        'actions' => ['dashboard', 'print-form', 'payment-receipt', 'fees', 'notification'
+                            , 'view-exam-fee', 'pay-exam-fee', 'generate-reference-no', 'payment-scheduler', 'push-bleap-data'],
+                        'allow' => true,
+                        'roles' => ['@'],
+                    ],
+                ],
+            ],
         ]);
     }
 
@@ -78,14 +77,14 @@ class HomeController extends AppController
         $this->sendMessage();
         return $this->render('dashboard');
     }
-    
+
     private function sendMessage()
     {
         $studentEservice = \common\models\StudentEservice::findByStudentId($this->studentId, [
             'eserviceId' => \common\models\Eservice::CHANGE_STREAM,
-            'existOnly' => true
+            'existOnly' => true,
         ]);
-        if($studentEservice && empty($this->_studentModel->reference_no)){
+        if ($studentEservice && empty($this->_studentModel->reference_no)) {
             $this->setErrorMessage('Dear learner as you have applied for change of stream your previous form data has been cleared. So please fill your form correctly again.');
         }
     }
@@ -101,19 +100,19 @@ class HomeController extends AppController
         $studentDocuments = \yii\helpers\ArrayHelper::map(\common\models\StudentDocument::getDocuments($this->studentId), 'type', 'cdn_path');
         $studentFees = \common\models\StudentFee::getStudentFees($this->studentId);
         $studentPreviousSubjects = \common\models\StudentPreviousSubject::findByStudentId($this->studentId, [
-                    'resultCount' => \common\models\caching\ModelCache::RETURN_ALL
+            'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
         ]);
         $studentAddress = \common\models\StudentAddress::getStudentAddress($this->studentId);
         $studentTransaction = \common\models\Transaction::getAllSuccessfulTransaction($this->studentId);
         return $this->renderAjax('_print-form', [
-                    'subjects' => $subjects,
-                    'studentPreviousSubjects' => $studentPreviousSubjects,
-                    'studentStudyCentes' => $studentStudyCentes,
-                    'studentExamCentes' => $studentExamCentes,
-                    'studentDocuments' => $studentDocuments,
-                    'studentFees' => $studentFees,
-                    'studentAddress' => $studentAddress,
-                    'studentTransaction' => $studentTransaction
+            'subjects' => $subjects,
+            'studentPreviousSubjects' => $studentPreviousSubjects,
+            'studentStudyCentes' => $studentStudyCentes,
+            'studentExamCentes' => $studentExamCentes,
+            'studentDocuments' => $studentDocuments,
+            'studentFees' => $studentFees,
+            'studentAddress' => $studentAddress,
+            'studentTransaction' => $studentTransaction,
         ]);
     }
 
@@ -126,20 +125,20 @@ class HomeController extends AppController
 
         $paymentDetails = \common\models\Transaction::findById($transactionId, [
             'selectCols' => ['transaction.*', 'student_fee.module'],
-            'joinStudentFee' => 'leftJoin'
+            'joinStudentFee' => 'leftJoin',
         ]);
-        if(empty($paymentDetails)){
+        if (empty($paymentDetails)) {
             throw new \components\exceptions\AppException('No paid data found !!');
         }
         $responseMode = json_decode($paymentDetails['response'], true);
-        if(!empty($responseMode['mode'])){
+        if (!empty($responseMode['mode'])) {
             $paymentDetails['payment_mode'] = \common\models\Transaction::getPaymentModeName($responseMode['mode']);
-        }else{
+        } else {
             $paymentDetails['payment_mode'] = $paymentDetails['type'];
         }
         return $this->renderPartial('@common/views/receipt/payment-receipt', [
             'paymentDetails' => $paymentDetails,
-            'studentModel' => $this->_studentModel
+            'studentModel' => $this->_studentModel,
         ]);
     }
 
@@ -152,7 +151,7 @@ class HomeController extends AppController
     {
         $comments = \common\models\Notification::getStudentAllOtherComments($this->_studentModel->id);
         return $this->render('notification', [
-                    'comments' => $comments
+            'comments' => $comments,
         ]);
     }
 
@@ -160,40 +159,40 @@ class HomeController extends AppController
     {
         $regionalCenters = \common\models\Regional::find()->asArray()->all();
         return $this->render('regional-center', [
-                    'regionalCenters' => $regionalCenters
+            'regionalCenters' => $regionalCenters,
         ]);
     }
-    
+
     public function actionGenerateReferencNo()
     {
-        if(!empty($this->_studentModel->reference_no)){
+        if (!empty($this->_studentModel->reference_no)) {
             return false;
         }
         $studentModel = Student::findById($this->studentId, [
-            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
         ]);
-        
+
         $studentModel->pay_status = 1;
         $studentModel->save(true, ['pay_status']);
-        
+
         Student::generateReferenceNumber($this->studentId);
         $this->setSuccessMessage('Reference No has been generated successfully.');
         return $this->redirect(['dashboard']);
     }
 
-     public function actionFinalSubmit()
+    public function actionFinalSubmit()
     {
         $studentModel = Student::findById($this->studentId, [
-            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
         ]);
-        
+
         $studentModel->form_step = Student::FORM_STEP_FINAL_SUBMITTED;
         $studentModel->save(true, ['form_step']);
-        
+
         $this->setSuccessMessage('Form has been has been submitted successfully.');
         return $this->redirect(['dashboard']);
     }
-    
+
     public function actionFirst()
     {
         return $this->render('first');
@@ -230,14 +229,14 @@ class HomeController extends AppController
         if ($payStatus == \common\models\Student::PAY_STATUS_UNPAID) {
             throw new \components\exceptions\AppException('You are not allowed to access this url. ', 403);
         }
-        
+
         $applicationStatus = $this->_studentModel->application_status;
-        if ($applicationStatus == \common\models\Student::APPLICATION_STATUS_REJECTED || $applicationStatus == \common\models\Student::APPLICATION_PERMANENTLY_REJECTED ) {
+        if ($applicationStatus == \common\models\Student::APPLICATION_STATUS_REJECTED || $applicationStatus == \common\models\Student::APPLICATION_PERMANENTLY_REJECTED) {
             throw new \components\exceptions\AppException('You are not allowed to access this url. ', 403);
         }
         $eservices = \common\models\Eservice::getAllEservices();
         return $this->render('e-service', [
-                    'eservices' => $eservices
+            'eservices' => $eservices,
         ]);
     }
 
@@ -305,8 +304,8 @@ class HomeController extends AppController
     {
         return $this->render('fee-related-queries');
     }
-	
-	public function actionFakeWebsiteLists()
+
+    public function actionFakeWebsiteLists()
     {
         return $this->render('fake-website-lists');
     }
@@ -320,18 +319,17 @@ class HomeController extends AppController
     {
         return $this->render('faqs');
     }
-	
+
     public function actionVideoGallery()
     {
         $searchModel = new VideoGallerySearch;
         $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
-        
+
         return $this->render('video-gallery', [
             'dataProvider' => $dataProvider,
-            'model' => $searchModel
+            'model' => $searchModel,
         ]);
     }
-
 
     public function actionProDetail()
     {
@@ -387,8 +385,8 @@ class HomeController extends AppController
     {
         $paymentDetails = \common\models\Transaction::getAllSuccessfulTransaction($this->_studentModel->id);
         return $this->render('payment-history', [
-                    'paymentDetails' => $paymentDetails,
-                    'studentModel' => $this->_studentModel
+            'paymentDetails' => $paymentDetails,
+            'studentModel' => $this->_studentModel,
         ]);
     }
 
@@ -398,15 +396,15 @@ class HomeController extends AppController
         if ($payStatus == \common\models\Student::PAY_STATUS_UNPAID) {
             throw new \components\exceptions\AppException('You are not allowed to access this url.', 403);
         }
-        
+
         $applicationStatus = $this->_studentModel->application_status;
-        if ($applicationStatus == \common\models\Student::APPLICATION_STATUS_REJECTED || $applicationStatus == \common\models\Student::APPLICATION_PERMANENTLY_REJECTED ) {
+        if ($applicationStatus == \common\models\Student::APPLICATION_STATUS_REJECTED || $applicationStatus == \common\models\Student::APPLICATION_PERMANENTLY_REJECTED) {
             throw new \components\exceptions\AppException('You are not allowed to access this url.', 403);
         }
         $studentId = $this->studentId;
         $eservices = \common\models\StudentEservice::getStudentEservices($studentId);
         return $this->render('student-eservices', [
-                    'eservices' => $eservices
+            'eservices' => $eservices,
         ]);
     }
 
@@ -414,17 +412,17 @@ class HomeController extends AppController
     {
         $feeId = Yii::$app->security->validateData($feeId, Yii::$app->params['hashKey']);
         $studentModel = Student::findByGuid($guid, [
-                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
         ]);
-        
+
         if (empty($studentModel)) {
             throw new \components\exceptions\AppException('No student found!!');
         }
-        
+
         if ($studentModel->is_exam_fee == Student::EXAM_FEE_BLOCKED) {
             throw new \components\exceptions\AppException('You are not eligible to pay exam fee');
         }
-        
+
         $studentId = $studentModel->id;
 //        $result = StudentRecheckSubject::getResult($studentModel->enrollment_no, true, false);
 //        if (empty($result['data']) && empty($studentModel->test_enrollment_no)) {
@@ -439,7 +437,7 @@ class HomeController extends AppController
             throw new \components\exceptions\AppException('Oops!! No active exam block found');
         }
         $studentFeeModel = StudentFee::findById($feeId, [
-                    'studentId' => $studentModel->id
+            'studentId' => $studentModel->id,
         ]);
         if (empty($studentFeeModel) || empty($studentFeeModel['other_details'])) {
             throw new \components\exceptions\AppException('No selected subjects not found');
@@ -451,10 +449,10 @@ class HomeController extends AppController
         }
         $fee = StudentFee::getStudentExamFee($feeId);
         return $this->render('partials/exam/_view_exam_fee', [
-                    'examSubjects' => $examSubjects,
-                    'studentModel' => $studentModel,
-                    'fee' => $fee,
-                    'studentFeeModel' => $studentFeeModel
+            'examSubjects' => $examSubjects,
+            'studentModel' => $studentModel,
+            'fee' => $fee,
+            'studentFeeModel' => $studentFeeModel,
         ]);
     }
 
@@ -465,34 +463,34 @@ class HomeController extends AppController
         if (empty($activeExamBlock)) {
             throw new \components\exceptions\AppException('Oops!! No active exam block found');
         }
-        
+
         $studentModel = Student::findByGuid($guid, [
-                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
         ]);
 
         if (empty($studentModel)) {
             throw new \components\exceptions\AppException('No student found!!');
         }
-        
+
         if ($studentModel->is_exam_fee == Student::EXAM_FEE_BLOCKED) {
             throw new \components\exceptions\AppException('You are not eligible to pay exam fee');
         }
 
         $studentId = $studentModel->id;
-        
+
 //        $result = StudentRecheckSubject::getResult($studentModel->enrollment_no, true, false);
 //        if (empty($result['data']) && empty($studentModel->test_enrollment_no)) {
 //            throw new \components\exceptions\AppException("No Public Exam Result with RW Case found with enrollment no {$studentModel->enrollment_no}!!");
 //        }
-        
+
         if (!StudentExamSubject::hasPaymentAccess($studentId)) {
             throw new \components\exceptions\AppException('Oops!! You are not authorised to perform this action');
         }
 
         $examSubjects = StudentExamSubject::findByStudentId($studentId, [
-                    'academicYearCode' => $activeExamBlock['academicYearCode'],
-                    'blockCode' => $activeExamBlock['blockCode'],
-                    'resultCount' => ModelCache::RETURN_ALL,
+            'academicYearCode' => $activeExamBlock['academicYearCode'],
+            'blockCode' => $activeExamBlock['blockCode'],
+            'resultCount' => ModelCache::RETURN_ALL,
         ]);
         $existingLearnerSubjects = [];
         if ($studentModel->existing_learner == Student::IS_EXISTING_LEARNER_YES) {
@@ -500,19 +498,19 @@ class HomeController extends AppController
         }
         $studentSubjects = StudentSubject::getStudentSubject($studentId, [
             'notResultBlocked' => true,
-            'notToc' => true
+            'notToc' => true,
         ]);
-        
+
         $studentSubjectsResult = StudentSubject::getSubjectResult($studentId, [
             'notResultBlocked' => true,
             'notToc' => true,
             'resultStatus' => StudentSubject::IS_RESULT_PASS,
-            'resultCount' => ModelCache::RETURN_ALL
+            'resultCount' => ModelCache::RETURN_ALL,
         ]);
         $examSubjects = \yii\helpers\ArrayHelper::getColumn($examSubjects, 'subject_code');
         $examFeeStatusPaid = StudentFee::checkStudentFeeStatus([
-                    'studentId' => $studentId,
-                    'module' => StudentFee::MODULE_EXAM_FEE
+            'studentId' => $studentId,
+            'module' => StudentFee::MODULE_EXAM_FEE,
         ]);
         $paidSubjects = [];
         if ($examFeeStatusPaid) {
@@ -536,21 +534,15 @@ class HomeController extends AppController
                 throw new \components\exceptions\AppException('Please select atleast one subject.');
             }
             $totalSelectedSubject = count($selectedSubjects);
-            if(!empty($examSubjects)){
+            if (!empty($examSubjects)) {
                 $totalSelectedSubject += count($examSubjects);
             }
-            
-            if($studentModel->course_code == \common\models\Course::SENIOR_SECONDARY){
+
+            if ($studentModel->course_code == \common\models\Course::SENIOR_SECONDARY) {
                 $year = $activeExamBlock['academicYearCode'] - $studentModel->x_passing_year;
                 if ($year < Student::YEAR_GAP && $totalSelectedSubject > StudentSubject::MAX_EXAM_SUBJECT_2018) {
                     throw new \components\exceptions\AppException('You can select ' . StudentSubject::MAX_EXAM_SUBJECT_2018 . ' subjects only.');
                 }
-//                if (!empty($studentModel->x_passing_month) 
-//                        && $year == Student::YEAR_GAP 
-//                        && $studentModel->x_passing_month > $activeExamBlock['blockCode'] 
-//                        && $totalSelectedSubject > StudentSubject::MAX_EXAM_SUBJECT_2018) {
-//                    throw new \components\exceptions\AppException('You can select ' . StudentSubject::MAX_EXAM_SUBJECT_2018 . ' subjects only.');
-//                } 
             }
             $selectedCourseGroups = [];
             $examSubjectGroups = StudentExamSubject::getExamSubjectGroups();
@@ -579,21 +571,21 @@ class HomeController extends AppController
                 }
             }
             $studentFeeId = StudentFee::calculateExamFee($studentId, [
-                        'selectedSubjects' => $selectedSubjects,
-                        'activeExamBlock' => $activeExamBlock
+                'selectedSubjects' => $selectedSubjects,
+                'activeExamBlock' => $activeExamBlock,
             ]);
 
             return $this->redirect(['view-exam-fee', 'guid' => $guid, 'feeId' => Yii::$app->security->hashData($studentFeeId, Yii::$app->params['hashKey'])]);
         }
         return $this->render('partials/exam/_exam_fee_form', [
-                    'model' => $model,
-                    'examSubjects' => $examSubjects,
-                    'studentSubjects' => $studentSubjects,
-                    'studentModel' => $studentModel,
-                    'existingLearnerSubjects' => $existingLearnerSubjects,
-                    'examFeeStatusPaid' => $examFeeStatusPaid,
-                    'paidSubjects' => $paidSubjects,
-                    'studentSubjectsResult' => $studentSubjectsResult
+            'model' => $model,
+            'examSubjects' => $examSubjects,
+            'studentSubjects' => $studentSubjects,
+            'studentModel' => $studentModel,
+            'existingLearnerSubjects' => $existingLearnerSubjects,
+            'examFeeStatusPaid' => $examFeeStatusPaid,
+            'paidSubjects' => $paidSubjects,
+            'studentSubjectsResult' => $studentSubjectsResult,
         ]);
     }
 
@@ -602,40 +594,40 @@ class HomeController extends AppController
 //        throw new \components\exceptions\AppException('Recheck/Re-evaluation process is Now Closed');
         $feeId = Yii::$app->security->validateData($feeId, Yii::$app->params['hashKey']);
         $studentModel = Student::findByGuid($guid, [
-                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
         ]);
 
         if (empty($studentModel)) {
             throw new \components\exceptions\AppException('No student found!!');
         }
-        
+
         $result = StudentRecheckSubject::getResult($studentModel->enrollment_no, false, true);
         if (empty($result['data'])) {
             throw new \components\exceptions\AppException("No exam result found with enrollment no {$studentModel->enrollment_no}!!");
         }
-        
+
         $studentId = $studentModel->id;
-        
+
         $studentFeeModel = StudentFee::findById($feeId);
-        if(empty($studentFeeModel) || empty($studentFeeModel['other_details'])){
+        if (empty($studentFeeModel) || empty($studentFeeModel['other_details'])) {
             throw new \components\exceptions\AppException('Oops!! something went wrong while calculating fee.');
         }
-        
+
         $recheckSubjects = \yii\helpers\Json::decode($studentFeeModel['other_details']);
         if (empty($recheckSubjects)) {
             return $this->redirect(['pay-recheck-fee', 'guid' => $guid]);
         }
-        
+
         $subjectList = [];
         foreach ($recheckSubjects['submittedSubjects'] as $subjectCode => $type) {
             $subjectList[$type][] = Subject::getName($subjectCode) . '(' . $subjectCode . ')';
         }
 
         return $this->render('recheck/_view_recheck_fee', [
-                    'subjectList' => $subjectList,
-                    'studentModel' => $studentModel,
-                    'studentFeeModel' => $studentFeeModel,
-                    'feeId' => $studentFeeModel['id'],
+            'subjectList' => $subjectList,
+            'studentModel' => $studentModel,
+            'studentFeeModel' => $studentFeeModel,
+            'feeId' => $studentFeeModel['id'],
         ]);
     }
 
@@ -643,7 +635,7 @@ class HomeController extends AppController
     {
 //        throw new \components\exceptions\AppException('Recheck/Re-evaluation process is Now Closed');
         $studentModel = Student::findByGuid($guid, [
-                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
         ]);
 
         if (empty($studentModel)) {
@@ -651,25 +643,24 @@ class HomeController extends AppController
         }
 
         $studentId = $studentModel->id;
-        
+
         $streamCode = \common\models\Stream::STREAM_1CODE;
         if ($studentModel->course_code == \common\models\Course::SECONDARY) {
             $streamCode = \common\models\Stream::STREAM_3CODE;
-        }
-        else {
+        } else {
             $streamCode = \common\models\Stream::STREAM_4CODE;
         }
-        
+
         $result = \common\models\StudentRecheckSubject::getResult($studentModel->enrollment_no, false, true);
         if (empty($result['data'])) {
             throw new \components\exceptions\AppException("No exam result found with enrollment no {$studentModel->enrollment_no}!!");
         }
-        
-        if(empty($result['data']['year'])){
+
+        if (empty($result['data']['year'])) {
             throw new \components\exceptions\AppException("Year not found in result data !!");
         }
-        
-        if(empty($result['data']['account_sub_head'])){
+
+        if (empty($result['data']['account_sub_head'])) {
             throw new \components\exceptions\AppException("Sub Head not found in result data !!");
         }
 
@@ -678,39 +669,39 @@ class HomeController extends AppController
             'module' => StudentFee::MODULE_RECHECK_FEE,
             'accountHead' => \common\models\AccountHead::TYPE_RESULT,
             'accountSubHead' => $result['data']['account_sub_head'],
-            'payStatus' => StudentFee::STATUS_UNPAID
+            'payStatus' => StudentFee::STATUS_UNPAID,
         ]);
         $recheckSubjects = [];
-        if(!empty($studentFeeModel) && !empty($studentFeeModel['other_details'])){
+        if (!empty($studentFeeModel) && !empty($studentFeeModel['other_details'])) {
             $submittedSubjects = \yii\helpers\Json::decode($studentFeeModel['other_details']);
-            if(!empty($submittedSubjects['submittedSubjects'])){
+            if (!empty($submittedSubjects['submittedSubjects'])) {
                 foreach ($submittedSubjects['submittedSubjects'] as $subjectCode => $type) {
                     $recheckSubjects[$subjectCode] = $type;
                 }
             }
         }
-        
+
         $paidFeeModels = StudentFee::findByStudentId($studentId, [
             'academicYearCode' => AcademicYear::getActiveAcademicYearCode($streamCode),
             'module' => StudentFee::MODULE_RECHECK_FEE,
             'accountHead' => \common\models\AccountHead::TYPE_RESULT,
             'accountSubHead' => $result['data']['account_sub_head'],
             'payStatus' => StudentFee::STATUS_PAID,
-            'resultCount' => ModelCache::RETURN_ALL
+            'resultCount' => ModelCache::RETURN_ALL,
         ]);
-        
+
         $paidSubjects = [];
-        if(!empty($paidFeeModels)){
+        if (!empty($paidFeeModels)) {
             foreach ($paidFeeModels as $key => $paidFeeModel) {
                 $submittedSubjects = \yii\helpers\Json::decode($paidFeeModel['other_details']);
-                if(!empty($submittedSubjects['submittedSubjects'])){
+                if (!empty($submittedSubjects['submittedSubjects'])) {
                     foreach ($submittedSubjects['submittedSubjects'] as $subjectCode => $type) {
                         $paidSubjects[] = $subjectCode;
                     }
-                } 
+                }
             }
         }
-        
+
         if (Yii::$app->request->isPost) {
             $postData = Yii::$app->request->post();
             $submittedSubjects = !empty($postData['type']) ? $postData['type'] : [];
@@ -721,79 +712,79 @@ class HomeController extends AppController
             $studentFeeId = StudentFee::calculateOnDemandRecheckFee($studentId, [
                 'accountSubHead' => $result['data']['account_sub_head'],
                 'examYear' => $result['data']['year'],
-                'submittedSubjects' => $submittedSubjects
+                'submittedSubjects' => $submittedSubjects,
             ]);
 
             return $this->redirect(['view-recheck-fee', 'guid' => $guid, 'feeId' => Yii::$app->security->hashData($studentFeeId, Yii::$app->params['hashKey'])]);
         }
         return $this->render('recheck/_recheck_fee_form', [
-                    'recheckSubjects' => $recheckSubjects,
-                    'studentModel' => $studentModel,
-                    'result' => $result['data'],
-                    'paidSubjects' => $paidSubjects
+            'recheckSubjects' => $recheckSubjects,
+            'studentModel' => $studentModel,
+            'result' => $result['data'],
+            'paidSubjects' => $paidSubjects,
         ]);
     }
-    
+
     public function actionViewPublicExamRecheck($guid, $feeId)
     {
-       // throw new \components\exceptions\AppException('Recheck/Re-evaluation of public exam is now closed!!');
+        // throw new \components\exceptions\AppException('Recheck/Re-evaluation of public exam is now closed!!');
         $feeId = Yii::$app->security->validateData($feeId, Yii::$app->params['hashKey']);
-        if(empty($feeId)){
+        if (empty($feeId)) {
             throw new \components\exceptions\AppException('Oops something went wrong while calculating the public exam recheck/re-evaluation fee');
         }
-        
+
         $studentModel = Student::findByGuid($guid, [
-                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
         ]);
         if (empty($studentModel)) {
             throw new \components\exceptions\AppException('No student found!!');
         }
-        
+
         $result = StudentRecheckSubject::getResult($studentModel->enrollment_no, true, false);
         if (empty($result['data'])) {
             throw new \components\exceptions\AppException("No public exam result found with enrollment no {$studentModel->enrollment_no}!!");
         }
-        if(empty($result['data']['account_sub_head'])){
+        if (empty($result['data']['account_sub_head'])) {
             throw new \components\exceptions\AppException("Account Sub Head is missing in the result enrollment no {$studentModel->enrollment_no}!!");
         }
-        
+
         $accountSubHead = $result['data']['account_sub_head'];
         $isAccountHeadExist = \common\models\AccountHead::findByCode($accountSubHead, [
-            'existOnly' => true
+            'existOnly' => true,
         ]);
-        if(!$isAccountHeadExist){
+        if (!$isAccountHeadExist) {
             throw new \components\exceptions\AppException("Invalid account head/subhead");
         }
-        
+
         $studentId = $studentModel->id;
         $blockCode = Block::getActiveBlock(Stream::STREAM_1CODE);
         $academicYearCode = AcademicYear::getActiveAcademicYearCode(Stream::STREAM_1CODE);
-        
-        if(empty($blockCode) || empty($academicYearCode)){
+
+        if (empty($blockCode) || empty($academicYearCode)) {
             throw new \components\exceptions\AppException("Oops!! no active public exam block or academic year found");
         }
-        
+
         $studentFeeModel = StudentFee::findById($feeId);
-        if(empty($studentFeeModel) || empty($studentFeeModel['other_details'])){
+        if (empty($studentFeeModel) || empty($studentFeeModel['other_details'])) {
             throw new \components\exceptions\AppException('Oops!! something went wrong while calculating fee.');
         }
-        
+
         $recheckSubjects = \yii\helpers\Json::decode($studentFeeModel['other_details']);
         if (empty($recheckSubjects)) {
             return $this->redirect(['pay-public-exam-recheck', 'guid' => $guid]);
         }
-        
+
         $subjectList = [];
         foreach ($recheckSubjects['submittedSubjects'] as $subjectCode => $type) {
             $subjectList[$type][] = Subject::getName($subjectCode) . '(' . $subjectCode . ')';
         }
 
         return $this->render('recheck/_view_recheck_fee', [
-                    'subjectList' => $subjectList,
-                    'studentModel' => $studentModel,
-                    'studentFeeModel' => $studentFeeModel,
-                    'feeId' => $feeId,
-                    'type' => Student::PE_RECHECK_REGISRTATION,
+            'subjectList' => $subjectList,
+            'studentModel' => $studentModel,
+            'studentFeeModel' => $studentFeeModel,
+            'feeId' => $feeId,
+            'type' => Student::PE_RECHECK_REGISRTATION,
         ]);
     }
 
@@ -801,7 +792,7 @@ class HomeController extends AppController
     {
         //throw new \components\exceptions\AppException('Recheck/Re-evaluation of public exam is now closed!!');
         $studentModel = Student::findByGuid($guid, [
-                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
         ]);
 
         if (empty($studentModel)) {
@@ -811,51 +802,51 @@ class HomeController extends AppController
         $studentId = $studentModel->id;
         $blockCode = Block::getActiveBlock(Stream::STREAM_1CODE);
         $academicYearCode = AcademicYear::getActiveAcademicYearCode(Stream::STREAM_1CODE);
-        
-        if(empty($blockCode) || empty($academicYearCode)){
+
+        if (empty($blockCode) || empty($academicYearCode)) {
             throw new \components\exceptions\AppException("Oops!! no active public exam block or academic year found");
         }
-        
+
         $result = StudentRecheckSubject::getResult($studentModel->enrollment_no, true, false);
         if (empty($result['data'])) {
             throw new \components\exceptions\AppException("No public exam result found with enrollment no {$studentModel->enrollment_no}!!");
         }
-        
+
         $studentFeeModel = StudentFee::findByStudentId($studentId, [
             'academicYearCode' => $academicYearCode,
             'module' => StudentFee::MODULE_RECHECK_FEE,
             'accountHead' => \common\models\AccountHead::TYPE_RESULT,
             'accountSubHead' => $result['data']['account_sub_head'],
-            'payStatus' => StudentFee::STATUS_UNPAID
+            'payStatus' => StudentFee::STATUS_UNPAID,
         ]);
         $recheckSubjects = [];
-        if(!empty($studentFeeModel) && !empty($studentFeeModel['other_details'])){
+        if (!empty($studentFeeModel) && !empty($studentFeeModel['other_details'])) {
             $submittedSubjects = \yii\helpers\Json::decode($studentFeeModel['other_details']);
-            if(!empty($submittedSubjects['submittedSubjects'])){
+            if (!empty($submittedSubjects['submittedSubjects'])) {
                 foreach ($submittedSubjects['submittedSubjects'] as $subjectCode => $type) {
                     $recheckSubjects[$subjectCode] = $type;
                 }
             }
         }
-        
+
         $paidFeeModels = StudentFee::findByStudentId($studentId, [
             'academicYearCode' => $academicYearCode,
             'module' => StudentFee::MODULE_RECHECK_FEE,
             'accountHead' => \common\models\AccountHead::TYPE_RESULT,
             'accountSubHead' => $result['data']['account_sub_head'],
             'payStatus' => StudentFee::STATUS_PAID,
-            'resultCount' => ModelCache::RETURN_ALL
+            'resultCount' => ModelCache::RETURN_ALL,
         ]);
-        
+
         $paidSubjects = [];
-        if(!empty($paidFeeModels)){
+        if (!empty($paidFeeModels)) {
             foreach ($paidFeeModels as $key => $paidFeeModel) {
                 $submittedSubjects = \yii\helpers\Json::decode($paidFeeModel['other_details']);
-                if(!empty($submittedSubjects['submittedSubjects'])){
+                if (!empty($submittedSubjects['submittedSubjects'])) {
                     foreach ($submittedSubjects['submittedSubjects'] as $subjectCode => $type) {
                         $paidSubjects[] = $subjectCode;
                     }
-                } 
+                }
             }
         }
 
@@ -865,21 +856,21 @@ class HomeController extends AppController
             if (empty($submittedSubjects)) {
                 throw new \components\exceptions\AppException('Please select atleast one subject.');
             }
-            
+
             $studentFeeId = StudentFee::calculatePublicExamRecheckFee($studentId, [
                 'accountSubHead' => $result['data']['account_sub_head'],
                 'examYear' => $result['data']['year'],
-                'submittedSubjects' => $submittedSubjects
+                'submittedSubjects' => $submittedSubjects,
             ]);
-            
+
             return $this->redirect(['view-public-exam-recheck', 'guid' => $guid, 'feeId' => Yii::$app->security->hashData($studentFeeId, Yii::$app->params['hashKey'])]);
         }
         return $this->render('recheck/_recheck_fee_form', [
-                    'recheckSubjects' => $recheckSubjects,
-                    'paidSubjects' => $paidSubjects,
-                    'studentModel' => $studentModel,
-                    'result' => $result['data'],
-                    'type' => Student::PE_RECHECK_REGISRTATION,
+            'recheckSubjects' => $recheckSubjects,
+            'paidSubjects' => $paidSubjects,
+            'studentModel' => $studentModel,
+            'result' => $result['data'],
+            'type' => Student::PE_RECHECK_REGISRTATION,
         ]);
     }
 
@@ -900,11 +891,10 @@ class HomeController extends AppController
         $streamCode = \common\models\Stream::STREAM_1CODE;
         if ($studentModel['course_code'] == \common\models\Course::SECONDARY) {
             $streamCode = \common\models\Stream::STREAM_3CODE;
-        }
-        else {
+        } else {
             $streamCode = \common\models\Stream::STREAM_4CODE;
         }
-        
+
         $studentFeeModels = StudentFee::findByStudentId($studentId, [
             'academicYearCode' => AcademicYear::getActiveAcademicYearCode($streamCode),
             'module' => StudentFee::MODULE_RECHECK_FEE,
@@ -914,19 +904,19 @@ class HomeController extends AppController
             'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
         ]);
 
-        if(!empty($studentFeeModels)){
+        if (!empty($studentFeeModels)) {
             foreach ($studentFeeModels as $key => $studentFeeModel) {
-                $studentFeeModel->other_details = NULL;
+                $studentFeeModel->other_details = null;
                 $studentFeeModel->total_fee = 0;
                 $studentFeeModel->save(true, ['other_details', 'total_fee']);
             }
         }
-        
+
         return \components\Helper::outputJsonResponse([
-                    'status' => 1
+            'status' => 1,
         ]);
     }
-    
+
     public function actionResetPublicExamRecheck($guid)
     {
         if (!Yii::$app->request->isAjax) {
@@ -943,11 +933,11 @@ class HomeController extends AppController
         $studentId = $studentModel['id'];
         $blockCode = Block::getActiveBlock(Stream::STREAM_1CODE);
         $academicYearCode = AcademicYear::getActiveAcademicYearCode(Stream::STREAM_1CODE);
-        
-        if(empty($blockCode) || empty($academicYearCode)){
+
+        if (empty($blockCode) || empty($academicYearCode)) {
             throw new \components\exceptions\AppException("Oops!! no active public exam block or academic year found");
         }
-        
+
         $studentFeeModels = StudentFee::findByStudentId($studentId, [
             'academicYearCode' => $academicYearCode,
             'module' => StudentFee::MODULE_RECHECK_FEE,
@@ -957,20 +947,20 @@ class HomeController extends AppController
             'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
         ]);
 
-        if(!empty($studentFeeModels)){
+        if (!empty($studentFeeModels)) {
             foreach ($studentFeeModels as $key => $studentFeeModel) {
-                $studentFeeModel->other_details = NULL;
+                $studentFeeModel->other_details = null;
                 $studentFeeModel->total_fee = 0;
                 $studentFeeModel->save(true, ['other_details', 'total_fee']);
             }
         }
         return \components\Helper::outputJsonResponse([
-                    'status' => 1
+            'status' => 1,
         ]);
     }
 
     public function actionViewTmaFee($guid, $feeId)
-    {        
+    {
         $activeTmaFee = \common\models\BlockDate::getActiveTmaFee(\common\models\Stream::STREAM_1CODE);
         if (!$activeTmaFee) {
             throw new \components\exceptions\AppException('TMA Fee has been closed !!');
@@ -979,7 +969,7 @@ class HomeController extends AppController
         $feeId = Yii::$app->security->validateData($feeId, Yii::$app->params['hashKey']);
 
         $studentModel = Student::findByGuid($guid, [
-                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
         ]);
         if (empty($studentModel)) {
             throw new \components\exceptions\AppException('No student found!!');
@@ -992,7 +982,7 @@ class HomeController extends AppController
         }
 
         $studentFeeModel = StudentFee::findById($feeId, [
-                    'studentId' => $studentModel->id
+            'studentId' => $studentModel->id,
         ]);
         if (empty($studentFeeModel) || empty($studentFeeModel['other_details'])) {
             throw new \components\exceptions\AppException('No selected subjects not found');
@@ -1006,21 +996,21 @@ class HomeController extends AppController
 
         $fee = StudentFee::getStudentTmaFee($feeId);
         return $this->render('tma/_view_tma_fee', [
-                    'tmaSubjects' => $tmaSubjects,
-                    'studentModel' => $studentModel,
-                    'fee' => $fee,
-                    'studentFeeModel' => $studentFeeModel
+            'tmaSubjects' => $tmaSubjects,
+            'studentModel' => $studentModel,
+            'fee' => $fee,
+            'studentFeeModel' => $studentFeeModel,
         ]);
     }
 
     public function actionPayTmaFee($guid)
-    {        
+    {
         $activeTmaFee = \common\models\BlockDate::getActiveTmaFee(\common\models\Stream::STREAM_1CODE);
         if (!$activeTmaFee) {
             throw new \components\exceptions\AppException('TMA Fee has been closed !!');
         }
         $studentModel = Student::findByGuid($guid, [
-                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
         ]);
 
         if (empty($studentModel)) {
@@ -1034,27 +1024,27 @@ class HomeController extends AppController
         }
 
         $tmaFeeStatusPaid = StudentFee::checkStudentFeeStatus([
-                    'studentId' => $studentId,
-                    'module' => StudentFee::MODULE_TMA_FEE
+            'studentId' => $studentId,
+            'module' => StudentFee::MODULE_TMA_FEE,
         ]);
         $tmaSubjects = [];
         if ($tmaFeeStatusPaid) {
             $tmaSubjects = \common\models\StudentSubject::findByStudentId($studentId, [
-                        'isTma' => StudentSubject::IS_TMA_YES,
-                        'resultCount' => ModelCache::RETURN_ALL
+                'isTma' => StudentSubject::IS_TMA_YES,
+                'resultCount' => ModelCache::RETURN_ALL,
             ]);
             $tmaSubjects = \yii\helpers\ArrayHelper::getColumn($tmaSubjects, 'subject_code');
         }
-        
+
         $studentSubjects = \common\models\StudentSubject::findByStudentId($studentId, [
-                    'selectCols' => [
-                        'student_subject.*',
-                        'subject.name'
-                    ],
-                    'joinWithSubject' => 'innerJoin',
-                    'isTma' => StudentSubject::IS_TMA_NO,
-                    'notToc' => true,
-                    'resultCount' => ModelCache::RETURN_ALL
+            'selectCols' => [
+                'student_subject.*',
+                'subject.name',
+            ],
+            'joinWithSubject' => 'innerJoin',
+            'isTma' => StudentSubject::IS_TMA_NO,
+            'notToc' => true,
+            'resultCount' => ModelCache::RETURN_ALL,
         ]);
 
         if (Yii::$app->request->isPost) {
@@ -1062,7 +1052,7 @@ class HomeController extends AppController
             if (empty($postData['TmaFeeForm'])) {
                 throw new \components\exceptions\AppException('Please select atleast one subject.');
             }
-            
+
             if (empty($postData['TmaFeeForm']['declaration'])) {
                 throw new \components\exceptions\AppException('Please select declaration check box');
             }
@@ -1072,36 +1062,36 @@ class HomeController extends AppController
                 throw new \components\exceptions\AppException('Please select atleast one subject.');
             }
             $studentFeeId = StudentFee::calculateTmaFee($studentId, [
-                        'studentId' => $studentId,
-                        'selectedSubjects' => $selectedSubjects
+                'studentId' => $studentId,
+                'selectedSubjects' => $selectedSubjects,
             ]);
 
             return $this->redirect(['view-tma-fee', 'guid' => $guid, 'feeId' => Yii::$app->security->hashData($studentFeeId, Yii::$app->params['hashKey'])]);
         }
         return $this->render('tma/_tma_fee_form', [
-                    'tmaSubjects' => $tmaSubjects,
-                    'studentModel' => $studentModel,
-                    'studentSubjects' => $studentSubjects
+            'tmaSubjects' => $tmaSubjects,
+            'studentModel' => $studentModel,
+            'studentSubjects' => $studentSubjects,
         ]);
     }
-    
+
     public function actionViewPcpDetail()
     {
         //$model = \common\models\PcpBatchStudent::findByStudentId(565601, ['resultCount' => ModelCache::RETURN_ALL, 'resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
         $model = \common\models\PcpBatchStudent::findByStudentId($this->studentId, ['resultCount' => ModelCache::RETURN_ALL, 'resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
-        
+
         return $this->render('pcp-detail', [
             'pcpModel' => $model,
         ]);
     }
-    
+
     public function actionCheckEserviceStatus()
     {
         $model = new \frontend\models\CheckStatus();
         $studentEservices = '';
         $msgtext = '';
         if (Yii::$app->request->isPost && $model->load(Yii::$app->request->post()) && $model->validate() &&
-                $model->validateForm()) {
+            $model->validateForm()) {
 
             $params = [];
             $studentData = [];
@@ -1123,49 +1113,49 @@ class HomeController extends AppController
 
             $studentEservices = \common\models\StudentEservice::findByStudentId($studentModel['id'], [
                 'resultCount' => ModelCache::RETURN_ALL,
-                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
-            
+                'resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
+
             $msgtext = 'No Data found';
-           
+
         }
         return $this->render('check-eservice-status', [
-                    'model' => $model,
-                    'studentEservices' => $studentEservices,
-                    'msgtext' => $msgtext,
+            'model' => $model,
+            'studentEservices' => $studentEservices,
+            'msgtext' => $msgtext,
         ]);
     }
-    
+
     public function actionPrintEserviceReceipt($guid)
     {
         $paymentDetails = \common\models\StudentEservice::getTransactionDetails($guid);
         return $this->renderPartial('eservice-print-receipt', ['paymentDetails' => $paymentDetails]);
     }
-    
+
     public function actionOdeConsent()
     {
-        if(date('Y-m-d H:i:s') > Student::ODE_CONSENT_END_DATE){
+        if (date('Y-m-d H:i:s') > Student::ODE_CONSENT_END_DATE) {
             throw new \components\exceptions\AppException('Consent for On Demand Exam (Theory) is closed !!');
         }
-        
+
         $studentModel = Student::findByGuid($this->_studentModel->guid, [
-                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
         ]);
 
         if (empty($studentModel)) {
             throw new \components\exceptions\AppException('No student found!!');
         }
-        
+
         $studentExamSubjects = \common\models\StudentExamSubjectApril20::findByStudentId($studentModel->id, [
             'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
-            'resultCount' => ModelCache::RETURN_ALL
+            'resultCount' => ModelCache::RETURN_ALL,
         ]);
-        
+
         if (empty($studentExamSubjects)) {
             throw new \components\exceptions\AppException("You are not allowed to give ODE consent.");
         }
-        $examCentreCode = NULL;
+        $examCentreCode = null;
         foreach ($studentExamSubjects as $studentExamSubject) {
-            if(!empty($studentExamSubject->regional_centre_code)){
+            if (!empty($studentExamSubject->regional_centre_code)) {
                 $examCentreCode = $studentExamSubject->regional_centre_code;
                 break;
             }
@@ -1173,21 +1163,21 @@ class HomeController extends AppController
 
         $model = new \frontend\models\OdeConsentForm;
         $model->regional_centre_code = $examCentreCode;
-        
+
         if (Yii::$app->request->isPost) {
             $postData = Yii::$app->request->post();
             $model->load($postData);
             $model->score_sheet = UploadedFile::getInstance($model, 'score_sheet');
             $model->student_id = $studentModel->id;
-            
-            if($model->is_nta == \frontend\models\OdeConsentForm::IS_NTA_YES && empty($model->score_sheet)){
+
+            if ($model->is_nta == \frontend\models\OdeConsentForm::IS_NTA_YES && empty($model->score_sheet)) {
                 throw new \components\exceptions\AppException('Please upload your NEET/JEE score sheet.');
             }
-            
+
             if (empty($postData['OdeForm']['subject'])) {
                 throw new \components\exceptions\AppException('Please select atleast one subject.');
             }
-            
+
             if (empty($model->regional_centre_code)) {
                 throw new \components\exceptions\AppException('Please select one exam centre');
             }
@@ -1199,82 +1189,82 @@ class HomeController extends AppController
             if (empty($selectedSubjects)) {
                 throw new \components\exceptions\AppException('Please select atleast one subject.');
             }
-            
-            foreach($studentExamSubjects as $studentExamSubject){
-                if(in_array($studentExamSubject->subject_code, $selectedSubjects)){
+
+            foreach ($studentExamSubjects as $studentExamSubject) {
+                if (in_array($studentExamSubject->subject_code, $selectedSubjects)) {
                     $studentExamSubject->is_consent = \common\models\StudentExamSubjectApril20::IS_CONSENT_YES;
                     $studentExamSubject->regional_centre_code = $model->regional_centre_code;
-                }else{
+                } else {
                     $studentExamSubject->is_consent = \common\models\StudentExamSubjectApril20::IS_CONSENT_NO;
-                    $studentExamSubject->regional_centre_code = NULL;
+                    $studentExamSubject->regional_centre_code = null;
                 }
-                
-                if($studentExamSubject->save(true, ['is_consent', 'regional_centre_code'])){
+
+                if ($studentExamSubject->save(true, ['is_consent', 'regional_centre_code'])) {
                     $model->save();
                 }
             }
-            
+
             $this->setSuccessMessage('Your consent for the subjects have been saved successfully');
-            
+
             return $this->redirect(['dashboard']);
         }
-        
+
         return $this->render('ode/_consent_form', [
-                    'studentExamSubjects' => $studentExamSubjects,
-                    'studentModel' => $studentModel,
-                    'examCentreCode' => $examCentreCode,
-                    'model' => $model
+            'studentExamSubjects' => $studentExamSubjects,
+            'studentModel' => $studentModel,
+            'examCentreCode' => $examCentreCode,
+            'model' => $model,
         ]);
     }
-    
+
     public function actionOdeConsentInstructions()
     {
         $studentExamSubjects = \common\models\StudentExamSubjectApril20::findByStudentId($this->_studentModel->id, [
             'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
-            'resultCount' => ModelCache::RETURN_ALL
+            'resultCount' => ModelCache::RETURN_ALL,
         ]);
         $isConsent = false;
         foreach ($studentExamSubjects as $studentExamSubject) {
-            if(!empty($studentExamSubject->is_consent)){
+            if (!empty($studentExamSubject->is_consent)) {
                 $isConsent = true;
                 break;
             }
         }
 
         return $this->render('ode/_instructions', [
-            'isConsent' => $isConsent
+            'isConsent' => $isConsent,
         ]);
     }
-    
+
     public function actionPaymentScheduler($transactionId)
     {
         $transactionId = Yii::$app->security->validateData($transactionId, Yii::$app->params['hashKey']);
         if (!$transactionId) {
             throw new \components\exceptions\AppException('Invalid payment details');
         }
-        
+
         $transactionModel = Transaction::findById($transactionId, [
-            'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
+            'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT,
         ]);
 
-        if(empty($transactionModel)){
+        if (empty($transactionModel)) {
             throw new \components\exceptions\AppException("Invalid Transaction");
         }
-        
-        try{
+
+        try {
             $transactionObj = new Transaction();
             $result = $transactionObj->processScheduler($transactionModel->id, $transactionModel->type);
-            if($result == true){
+            if ($result == true) {
                 $this->setSuccessMessage('Transaction has been updated successfully');
-            }else{
+            } else {
                 $this->setErrorMessage($transactionObj->schedulerJobError);
             }
-            
+
             return $this->redirect(Yii::$app->request->referrer);
-        } catch (\Exception $ex) {
+        } catch (\Exception$ex) {
             throw new \components\exceptions\AppException($ex->getMessage());
         }
-        
+
     }
 
     public function actionReceiveResponse()
@@ -1294,14 +1284,14 @@ class HomeController extends AppController
 
         return \components\Helper::outputJsonResponse([
             'status' => 1,
-            'html' => $html
+            'html' => $html,
         ]);
 
     }
 
     public function actionPushBleapData()
     {
-        if (!in_array(Yii::$app->student->identity->course_code,[\common\models\Course::SECONDARY, \common\models\Course::SENIOR_SECONDARY])) {
+        if (!in_array(Yii::$app->student->identity->course_code, [\common\models\Course::SECONDARY, \common\models\Course::SENIOR_SECONDARY])) {
             throw new \components\exceptions\AppException('Invalid course');
         }
         // Yii::$app->bleapApi->registerStudent(Yii::$app->student->id);
@@ -1316,7 +1306,7 @@ class HomeController extends AppController
             // throw new \components\exceptions\AppException('Oops!! No active exam block found');
         }
         $studentModel = Student::findById(Yii::$app->student->id, [
-                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
         ]);
 
         if (empty($studentModel)) {
@@ -1330,22 +1320,22 @@ class HomeController extends AppController
         if (empty($studentModel->reference_no)) {
             throw new \components\exceptions\AppException('Student reference no can not be empty');
         }
-        
+
         if ($studentModel->vos_pay_status == Student::VOS_PAY_STATUS_PAID) {
             throw new \components\exceptions\AppException('Fee is already paid');
         }
 
-        $studentId = $studentModel->id;        
-        
+        $studentId = $studentModel->id;
+
         $model = new ExamFeeForm;
-        
+
         $feeId = StudentFee::calculateVirutalRegistrationFee($studentId, []);
 
         return $this->render('virtual/_registration_form', [
             'model' => $model,
             'studentModel' => $studentModel,
-            'feeId' => $feeId
+            'feeId' => $feeId,
         ]);
     }
-    
+
 }
