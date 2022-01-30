@@ -1184,8 +1184,12 @@ class StudentFee extends BaseStudentFee
     public static function getStudentExamFeeForAllEligibleSubjects($studentId, $params = []) {
         $activeExamBlock = BlockDate::getActiveExamBlock(Stream::STREAM_1CODE);
         $studentModel = Student::findById($studentId, [
+            'applicationStatus' => Student::APPLICATION_STATUS_APPROVED,
             'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
         ]);
+        if (!$studentModel) {
+            return false;
+        }
         $examSubjects = StudentExamSubject::findByStudentId($studentId, [
             'academicYearCode' => $activeExamBlock['academicYearCode'],
             'blockCode' => $activeExamBlock['blockCode'],
@@ -1266,7 +1270,7 @@ class StudentFee extends BaseStudentFee
                         foreach ($value as $val) {
                             $message .= \common\models\Subject::getName($val) . ', ';
                         }
-                        return false;
+                        // return false;
                         // throw new \components\exceptions\AppException($message . '  has exams on same day. You can select only one of them.');
                     }
                 }

@@ -42,4 +42,9 @@ class ProjectManagerController extends StudentController
         $this->paid = true;
         return parent::actionIndex();
     }
+
+    public function actionApproved() {
+        $this->approved = true;
+        return parent::actionIndex();
+    }
 }

@@ -364,6 +364,9 @@ class StudentSearch extends \common\models\Student
             if ($this->unpaid) {
                 $query->andWhere('student.pay_status = :payStatus', [':payStatus' => Student::PAY_STATUS_UNPAID]);
             }
+            if ($this->approved) {
+                $query->andWhere(['IN', 'student.application_status', [Student::APPLICATION_STATUS_APPROVED, Student::APPLICATION_STATUS_PROVISIONAL_APPROVED]]);
+            }
         }
 
         if ($this->ooscUnpaid == true) {

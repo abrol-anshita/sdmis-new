@@ -84,8 +84,10 @@ if (Yii::$app->user->hasStudyCenterRole()) {
 }
 if (Yii::$app->user->hasProjectManagerRole()) {
     $actionDropdown = "<div class='cog-select'>"
-            . "<select class='chzn-select selectAction'>"
-            . "<option value='pmBulkPaymentExamFee'>Bulk Payment Exam Fee</option>";
+            . "<select class='chzn-select selectAction'>";
+    if (Yii::$app->controller->action->id == 'approved') {
+        $actionDropdown .= "<option value='pmBulkPaymentExamFee'>Bulk Payment Exam Fee</option>";
+    }
     if (Yii::$app->controller->action->id == 'unpaid') {
         $actionDropdown .= "<option value='pmBulkPayment'>Bulk Payment Admission</option>";
     }    
