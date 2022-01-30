@@ -2576,6 +2576,11 @@ class AdminSidebarWidget extends Widget
                     ],
                     [
                         'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/modules/project-manager/approved']),
+                        'name' => 'Approved',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/modules/project-manager/unpaid']),
                         'name' => 'Unpaid',
                     ],
