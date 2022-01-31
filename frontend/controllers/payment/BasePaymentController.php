@@ -603,6 +603,9 @@ class BasePaymentController extends \frontend\controllers\AppController
 
     protected function getPublicExmaFeeData()
     {
+        if(!isset($this->postParams['feeId']) || empty($this->postParams['feeId'])){
+              throw new AppException('Sorry, No exam fees details found.');
+        }
         $studentFee = StudentFee::getStudentExamFee($this->postParams['feeId']);
         if (empty($studentFee)) {
             throw new AppException('Sorry, No exam fees details found.');
