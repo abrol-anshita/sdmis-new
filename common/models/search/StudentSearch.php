@@ -553,7 +553,7 @@ class StudentSearch extends \common\models\Student
         }
         
 
-        if(isset($this->is_deleted)) {
+        if(isset($this->is_deleted) && $this->is_deleted == \common\models\caching\ModelCache::IS_DELETED_YES) {
             $query->andWhere('student.is_deleted = :isDeleted', [':isDeleted' => $this->is_deleted ]); 
         }
 
