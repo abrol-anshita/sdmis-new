@@ -163,6 +163,12 @@ class SubjectExpertForm extends Model
                 if (Yii::$app->user->hasStudyCenterRole()) {
                     $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
                     $subjectExpertModel->study_center_id = $userConnectionModel['study_center_id'];
+                    if ($userConnectionModel['study_center_id']) {
+                        $studyCenterModel = \common\models\StudyCenter::findById($userConnectionModel['study_center_id']);
+                        if ($studyCenterModel) {
+                            $subjectExpertModel->regional_code = $studyCenterModel['regional_center_code'];
+                        }
+                    }
                 }
                 $subjectExpertModel->is_mobile_verified = 1;
                 $subjectExpertModel->is_email_verified = 1;
