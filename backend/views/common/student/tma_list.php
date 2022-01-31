@@ -108,6 +108,20 @@ $actionDropdown = "<div class='cog-select'>"
                             }
                         ],
                         [
+                            'attribute' => 'tma_media_id',
+                            'label' => 'TMA File',
+                            'format' => 'raw',
+                            'filter' => false,
+                            'sortLinkOptions' => ['class' => 'sort'],
+                            'value' => function ($model) {
+                                if ($model->tma_media_id && !empty($model->tmaMedia)) {
+                                    return Html::a('<i class="fa fa-file-pdf-o"></i>', yii\helpers\Url::toRoute(['/student/tma-marks', 'studentId' => $model->student_id, 'subjectCode' => $model->subject_code]),['class' => 'media', 'title' => $model->tmaMedia->filename, 
+                                    ]);
+                                    // return Html::a("<span class='fa fa-file-pdf-o'><span class='title'></span>", Yii::$app->amazons3->getPrivateMediaUrl($model->media->cdn_path), ['class' => 'media', 'title' => $model->media->filename, 'data-fancybox' => '']);
+                                }
+                            },
+                        ],
+                        [
                             'attribute' => 'marks',
                             'format' => 'raw',
                             'visible' => Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasStudyCenterRole() || Yii::$app->user->hasRcExaminationRole() || 

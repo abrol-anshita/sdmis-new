@@ -2,10 +2,12 @@
 
 use yii\helpers\Html;
 use yii\grid\GridView;
+use \yii\helpers\Url;
 
 $this->title = 'TMA Upload By Student Activity';
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
 
+Yii::$app->session->set('backUrl', Url::current([], TRUE));
 ?>
 <?= $this->render('/layouts/partials/_breadcrumb.php') ?>
 <div class="page-main-content">
