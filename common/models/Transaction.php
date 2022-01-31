@@ -403,6 +403,9 @@ class Transaction extends BaseTransaction
     
     public static function getAllSuccessfulTransaction($studentId, $params = [])
     {
+        if(empty($studentId)){
+           return []; 
+        }
         $queryParams = [
             'selectCols' => ['transaction.*', 'student_fee.module', 'student_fee.other_details'],
             'payStatus' => [self::TYPE_STATUS_PAID, self::TYPE_STATUS_FAILED],
