@@ -773,7 +773,7 @@ class Student extends BaseStudent implements IdentityInterface
             throw new \components\exceptions\AppException('Student dob parameter empty case.');
         }
         $string = "SELECT `student`.* FROM `student` WHERE (student.date_of_birth ='1970-01-01') AND (student.is_delete";
-        if (str_contains($rawSql, $string)) {
+        if (strpos($rawSql, $string) !== false) {
              throw new \components\exceptions\AppException('Student dob parameter empty case.');
         }
       
