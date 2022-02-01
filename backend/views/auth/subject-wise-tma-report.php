@@ -1,5 +1,6 @@
 <?php
-
+use yii\helpers\Html;
+use yii\widgets\LinkPager;
 $queryParam = Yii::$app->request->queryParams;
 $queryString = "";
 
@@ -9,6 +10,12 @@ foreach ($queryParam as $key => $value) {
 $queryString =  substr($queryString, 0, -1);
 
 $this->title = 'Subject Wise Tma Data Status';
+
+$rcList = \common\models\Regional::getRegionalCenterDropdown();
+
+$studyCenterList = \common\models\StudyCenter::getStudyCenterDropdown([],true);
+
+$subject = \common\models\Subject::getAllSubjectDropdown();
 ?>
 <div class="page-main-content">
     <section class="container" >
@@ -37,36 +44,66 @@ $this->title = 'Subject Wise Tma Data Status';
                                             <ul>
                                             <?php if (Yii::$app->user->hasAdminRole()) { ?>
                                             <div class="col-md-3 col-sm-3 col-xs-3">
+                                                <!-- <li>
+                                                    <div class="form-group">
+                                                    <input type="text" value="</?=!empty($queryParam['RCName']) ? $queryParam['RCName']:''?>" name="RCName" placeholder="RC Name">
+                                                    </div>
+                                                </li> -->
                                                 <li>
                                                     <div class="form-group">
-                                                    <input type="text" value="<?=!empty($queryParam['RCName']) ? $queryParam['RCName']:''?>" name="RCName" placeholder="RC Name">
+                                                        <select name="regionalCode" class="form-control">
+                                                            <option value="">All Regional</option>
+                                                            <?php foreach ($rcList as $code => $rcName): ?>
+                                                                <option value="<?= $code ?>" <?= (isset($queryParams['regionalCode']) && $queryParams['regionalCode'] == $code) ? 'selected' : '' ?>><?= $code.'-'.$rcName ?></option>
+                                                            <?php endforeach; ?>
+                                                        </select>                
                                                     </div>
                                                 </li>
                                             </div>
                                             <?php } ?>
                                             <?php if (Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasAdminRole()) { ?>
                                             <div class="col-md-3 col-sm-3 col-xs-3">
+                                                <!-- <li>
+                                                    <div class="form-group">
+                                                    <input type="text" value="</?=!empty($queryParam['studyCenterName']) ? $queryParam['studyCenterName']:''?>" name="studyCenterName" placeholder="AI Name">
+                                                    </div>
+                                                </li> -->
                                                 <li>
                                                     <div class="form-group">
-                                                    <input type="text" value="<?=!empty($queryParam['studyCenterName']) ? $queryParam['studyCenterName']:''?>" name="studyCenterName" placeholder="AI Name">
+                                                        <select name="studyCenterCode" class="form-control">
+                                                            <option value="">Study Center</option>
+                                                            <?php foreach ($studyCenterList as $code => $studyCenterName): ?>
+                                                                <option value="<?= $code ?>" <?= (isset($queryParams['studyCenterCode']) && $queryParams['studyCenterCode'] == $code) ? 'selected' : '' ?>><?= $studyCenterName ?></option>
+                                                            <?php endforeach; ?>
+                                                        </select>                
                                                     </div>
                                                 </li>
                                             </div>
                                             <?php } ?>
                                             <div class="col-md-3 col-sm-3 col-xs-3">
+                                                <!-- <li>
+                                                    <div class="form-group">
+                                                    <input type="text" value="</?=!empty($queryParam['subjectCode']) ? $queryParam['subjectCode']:''?>" name="subjectCode" placeholder="Subject Code">
+                                                    </div>
+                                                </li> -->
                                                 <li>
                                                     <div class="form-group">
-                                                    <input type="text" value="<?=!empty($queryParam['subjectCode']) ? $queryParam['subjectCode']:''?>" name="subjectCode" placeholder="Subject Code">
+                                                        <select name="subjectCode" class="form-control">
+                                                            <option value="">Subjects</option>
+                                                            <?php foreach ($subject as $code => $subjectName): ?>
+                                                                <option value="<?= $code ?>" <?= (isset($queryParams['subjectCode']) && $queryParams['subjectCode'] == $code) ? 'selected' : '' ?>><?= $code.'-'.$subjectName ?></option>
+                                                            <?php endforeach; ?>
+                                                        </select>                
                                                     </div>
                                                 </li>
                                             </div>
-                                            <div class="col-md-3 col-sm-3 col-xs-3">
+                                            <!-- <div class="col-md-3 col-sm-3 col-xs-3">
                                                 <li>
                                                     <div class="form-group">
-                                                    <input type="text" value="<?=!empty($queryParam['SubName']) ? $queryParam['SubName']:''?>" name="SubName" placeholder="Subject Name">
+                                                    <input type="text" value="</?=!empty($queryParam['SubName']) ? $queryParam['SubName']:''?>" name="SubName" placeholder="Subject Name">
                                                     </div>
                                                 </li>
-                                            </div>
+                                            </div> -->
                                             <div class="col-md-2 col-sm-2 col-xs-2">
                                                 <?php
                                                     $route = ['/auth/tma-report-subject-wise'];
@@ -148,6 +185,11 @@ $this->title = 'Subject Wise Tma Data Status';
                                                 <?php endif; ?>
                                             </tbody>
                                         </table>
+                                        <div class="grid__results-pagination">
+                                            <div class="c-pagination">
+                                                <?= LinkPager::widget(['pagination' => $pages, 'linkOptions' => ['class' => 'page-link'], 'prevPageLabel' => 'Previous', 'nextPageLabel' => 'Next']) ?>
+                                            </div>
+                                        </div>  
                                     </div>
                                 </div>
                             </section>

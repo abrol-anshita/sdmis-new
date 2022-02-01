@@ -672,7 +672,7 @@ class StudyCenter extends BaseStudyCenter {
      * @param type $params
      * @return type
      */
-    public static function getStudyCenterDropdown($params = [])
+    public static function getStudyCenterDropdown($params = [], $sendByCode = false)
     {
         $queryParams = [
             'selectCols' => [
@@ -689,11 +689,15 @@ class StudyCenter extends BaseStudyCenter {
         $list = [];
         if ($studyCenterModel !== NULL) {
             foreach ($studyCenterModel as $studyCenter) {
-                if (isset($params['groupByCode'])) {
-                    $list[$studyCenter['id']] = isset($studyCenter['code']) ? $studyCenter['code'] : '';
-                }
-                else {
-                    $list[$studyCenter['id']] = $studyCenter['code'].'-'.$studyCenter['name'];
+                if($sendByCode){
+                    $list[$studyCenter['code']] = $studyCenter['code'].'-'.$studyCenter['name'];
+                } else {
+                    if (isset($params['groupByCode'])) {
+                        $list[$studyCenter['id']] = isset($studyCenter['code']) ? $studyCenter['code'] : '';
+                    }
+                    else {
+                        $list[$studyCenter['id']] = $studyCenter['code'].'-'.$studyCenter['name'];
+                    }
                 }
             }
         }

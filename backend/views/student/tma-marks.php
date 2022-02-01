@@ -152,15 +152,24 @@ $this->registerJs('TmaController.createUpdate()');
                 ])->label("Tma Total Marks");
             ?>
         </div>
-        
-        
+        <?php if(Yii::$app->user->hasSubjectExpertRole()) : ?>
+            <div class="col-md-4 col-sm-4 col-xs-12">
+                <?=
+                    $form->field($model, 'tma_comments')->textArea([
+                        
+                        'class' => 'c9n-ippt js-totalTmaMarks',
+                        'placeholder' => 'Tma Comments',
+                    ])->label("Tma Comments");
+                ?>
+            </div>
+        <?php endif; ?>
     </div>
     <?php if(Yii::$app->user->hasSubjectExpertRole() && $model->tma_evaluation_status == \common\models\StudentSubject::IS_TMA_EVALUATED_NO) : ?>
         <div class="row">
             <div class="col-md-12 col-xs-12">
                 <div class="form-group">
                     <div class="grouping equal-button grouping__leftAligned">
-                        <?= Html::submitButton('Submit', ['class' => 'button blue small', 'name' => 'button']) ?>
+                        <?= Html::submitButton('Submit', ['class' => 'button blue small js-confirmSubmitMarks', 'name' => 'button']) ?>
                         
                     </div>
                 </div>
