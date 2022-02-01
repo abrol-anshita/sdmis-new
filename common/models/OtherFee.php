@@ -331,6 +331,7 @@ class OtherFee extends BaseOtherFee
         $studyCenterModel = StudyCenter::findById($params['studyCenterId'], [
                     'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
         ]);
+        
         if (!empty($studyCenterModel) && $otherFeesModel->module != OtherFee::MODULE_SHORT_FEE) {
             $studyCenterModel->renewal_required = 0;
             $studyCenterModel->save(TRUE, ['renewal_required']);
@@ -339,7 +340,7 @@ class OtherFee extends BaseOtherFee
         return TRUE;
     }
     
-    public static function calculateRenewalFees($isForeignAI) 
+    public static function calculateRenewalFees($isForeignAI = false) 
     {
         $renewalFee = OtherFeeDetail::STUDY_CENTER_RENEWAL_FEES;
         $onlineFee = OtherFeeDetail::ONLINE_FEES;

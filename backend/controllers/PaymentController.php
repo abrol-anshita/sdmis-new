@@ -56,17 +56,19 @@ class PaymentController extends HomeController
         $this->enableCsrfValidation = FALSE;
         $parentAction = parent::beforeAction($action);
         
-        $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
-        if ($userConnectionModel == NULL || empty($userConnectionModel['study_center_id'])) {
-            //throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
-        }
+        if (Yii::$app->controller->action->id == 'payu-payment') {
+            $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
+            if ($userConnectionModel == NULL || empty($userConnectionModel['study_center_id'])) {
+                //throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+            }
 
-        if(isset($userConnectionModel) && !empty($userConnectionModel['study_center_id'])){
-            $this->studyCenterId = $userConnectionModel['study_center_id'];
-            $this->_studyCenterModel = StudyCenter::findById($this->studyCenterId, [
-                        'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
-            ]);
-        }
+            if(isset($userConnectionModel) && !empty($userConnectionModel['study_center_id'])){
+                $this->studyCenterId = $userConnectionModel['study_center_id'];
+                $this->_studyCenterModel = StudyCenter::findById($this->studyCenterId, [
+                            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+                ]);
+            }
+        }        
         
         return $parentAction;
     }
@@ -113,6 +115,7 @@ class PaymentController extends HomeController
                 'productinfo' => !empty($params['isShortFee']) ? \common\models\OtherFee::MODULE_SHORT_FEE : \common\models\OtherFee::MODULE_RENEWAL,
                 'firstname' => preg_replace("/[^A-Za-z0-9. ]/", '', $this->_studyCenterModel->name),
                 'udf1' => $this->_studyCenterModel->code,
+                'udf2' => $paymentMethod,
                // 'udf2' => $this->_studentModel->course_code,
                // 'udf3' => $this->_studentModel->father_name
         ];
@@ -140,7 +143,7 @@ class PaymentController extends HomeController
             throw new \components\exceptions\AppException("Sorry, While processing payment has been raise error. Please try again.");
         }
 
-        Yii::$app->session->set($orderId, $transactionId);
+        // Yii::$app->session->set($orderId, $transactionId);
 
         return $this->renderPartial('payu-redirect', [
                     'action' => Yii::$app->params['payu']['url'] . '/_payment',
@@ -159,14 +162,23 @@ class PaymentController extends HomeController
         if (empty($params)) {
             throw new AppException("Oops! We are unable to process this payment due to invalid response from payment gateway.");
         }
-
-        $session = Yii::$app->session;
-        $payuSessionKey = $params["txnid"];
-        if (!$session->has($payuSessionKey)) {
-            throw new AppException("Oops! We are unable to process this payment due to invalid response from payment gateway.");
+        $paymentMethod = $params['udf2'] ?? '';
+        if (!$paymentMethod) {
+            throw new AppException("Oops! We are unable to process this payment due to get invalid response from payment gateway.");
+        }        
+        $this->_setPayuConfig($paymentMethod);
+        if(!$this->payuObj->validateHash($params)) {
+            throw new AppException("Oops! We are unable to process this payment due to get invalid response from payment gateway.");
         }
 
-        $transactionId = $session->get($payuSessionKey);
+        // $session = Yii::$app->session;
+        // $payuSessionKey = $params["txnid"];
+        // if (!$session->has($payuSessionKey)) {
+        //     throw new AppException("Oops! We are unable to process this payment due to invalid response from payment gateway.");
+        // }
+
+        // $transactionId = $session->get($payuSessionKey);
+        $transactionId = $params['txnid'] ?? '';
         if (empty($transactionId)) {
             throw new AppException("Oops! We are unable to process this payment due to invalid response from payment gateway.");
         }
@@ -186,7 +198,7 @@ class PaymentController extends HomeController
                 $status = OtherTransaction::TYPE_STATUS_PAID;
             }
 
-            $transactionModel = OtherTransaction::findById($transactionId, [
+            $transactionModel = OtherTransaction::findByTransactionId($transactionId, [
                         'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
             ]);
 
@@ -201,21 +213,19 @@ class PaymentController extends HomeController
             $transactionModel->response = \yii\helpers\Json::encode($params);
             if ($transactionModel->save() && $params['status'] == self::PAYMENT_SUCCESS) {
                 OtherFee::processAfterSuccessfullPayment([
-                    'studyCenterId' => $this->studyCenterId, 
+                    // 'studyCenterId' => $this->studyCenterId, 
+                    'studyCenterId' => $transactionModel->reference_id, 
                     'otherFeeId' => $transactionModel->other_fees_id
                 ]);
             }
             $transaction->commit();
-            if($params['status'] == self::PAYMENT_SUCCESS){
-                //Student::generateReferenceNumberAndSendEmail($this->studentId);
-                //Student::setPartAdmission($this->studentId);
-            }
-            $session->setFlash($message['type'], $message['message']);
-            $session->remove($payuSessionKey);
+            
+            // $session->setFlash($message['type'], $message['message']);
+            // $session->remove($payuSessionKey);
         }
         catch (Exception $ex) {
             $transaction->rollBack();
-            $session->remove($payuSessionKey);
+            // $session->remove($payuSessionKey);
             throw new \components\exceptions\AppException("Oops! During payment gateway raise error. Please find below error :<br/><br/>" . $ex->getMessage());
         }
 
@@ -237,13 +247,23 @@ class PaymentController extends HomeController
             throw new AppException("Oops! We are unable to process this payment due to get invalid response from payment gateway.");
         }
         
-        $session = Yii::$app->session;
-        $payuSessionKey = $params["txnid"];
-        if (!$session->has($payuSessionKey)) {
+        $paymentMethod = $params['udf2'] ?? '';
+        if (!$paymentMethod) {
+            throw new AppException("Oops! We are unable to process this payment due to get invalid response from payment gateway.");
+        }        
+        $this->_setPayuConfig($paymentMethod);
+        if(!$this->payuObj->validateHash($params)) {
             throw new AppException("Oops! We are unable to process this payment due to get invalid response from payment gateway.");
         }
+        
+        // $session = Yii::$app->session;
+        // $payuSessionKey = $params["txnid"];
+        // if (!$session->has($payuSessionKey)) {
+        //     throw new AppException("Oops! We are unable to process this payment due to get invalid response from payment gateway.");
+        // }
 
-        $transactionId = $session->get($payuSessionKey);
+        $transactionId = $params['txnid'] ?? '';
+        
         if (empty($transactionId)) {
             throw new AppException("Oops! We are unable to process this payment due to get invalid response from payment gateway.");
         }
@@ -258,10 +278,15 @@ class PaymentController extends HomeController
             ];
             
             $status = OtherTransaction::TYPE_STATUS_FAILED;
-            $transactionModel = OtherTransaction::findById($transactionId, [
+            $transactionModel = OtherTransaction::findByTransactionId($transactionId, [
                         'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
             ]);
             
+            if (!$transactionModel) {
+                throw new AppException("Oops! We are unable to process this payment due to get invalid transaction id response from payment gateway.");
+            }
+
+            // print_r($transactionModel);die;
             $transactionModel->response_amount = $params['amount'];
             $transactionModel->status = $status;
             $transactionModel->response = \yii\helpers\Json::encode($params);
@@ -271,11 +296,11 @@ class PaymentController extends HomeController
 
             $transaction->commit();
             Yii::$app->session->setFlash($message['type'], $message['message']);
-            $session->remove($payuSessionKey);
+            // $session->remove($payuSessionKey);
         }
         catch (\Exception $ex) {
             $transaction->rollBack();
-            $session->remove($payuSessionKey);
+            // $session->remove($payuSessionKey);
             throw new \components\exceptions\AppException("Oops! During payment gateway raise error. Please find below error :<br/><br/>" . $ex->getMessage());
         }
 
