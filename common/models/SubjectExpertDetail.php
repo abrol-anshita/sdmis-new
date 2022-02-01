@@ -58,6 +58,22 @@ class SubjectExpertDetail extends BaseSubjectExpertDetail
         if (isset($params['id'])) {
             $modelAQ->andWhere($tableName . '.id =:id', [':id' => $params['id']]);
         }
+        
+        if (isset($params['mediumCode'])) {
+            $modelAQ->andWhere($tableName . '.medium_code=:mediumCode', [':mediumCode' => $params['mediumCode']]);
+        }
+        
+        if (isset($params['subjectCode'])) {
+            $modelAQ->andWhere($tableName . '.subject_code=:subjectCode', [':subjectCode' => $params['subjectCode']]);
+        }
+        
+        if (isset($params['joinWithSubjectExpert']) && in_array($params['joinWithSubjectExpert'], ['innerJoin', 'leftJoin', 'rightJoin'])) {
+            $modelAQ->{$params['joinWithSubjectExpert']}('subject_expert', 'subject_expert.id = subject_expert_detail.subject_expert_id');
+            
+            if (isset($params['studyCentreId'])) {
+                $modelAQ->andWhere('subject_expert' . '.study_center_id=:studyCentreId', [':studyCentreId' => $params['studyCentreId']]);
+            }
+        }
 
         if (isset($params['joinSubject'])) {
             $modelAQ->innerJoin('subject', 'subject.code = ' . $tableName . '.subject_code ');
@@ -81,4 +97,11 @@ class SubjectExpertDetail extends BaseSubjectExpertDetail
     {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['subjectExpertId' => $subjectExpertId], $params));
     }
+
+    
+    public static function findByKeys($params = [])
+    {
+        return self::findByParams($params);
+    }
 }
+

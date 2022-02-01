@@ -51,6 +51,15 @@ class StudentSubject extends BaseStudentSubject
     const TMA_FEE_RECEIVED = 3;
     const TMA_UPLOADED_ONLINE = 4;
     const TMA_UPLOADED_ONLINE_WITH_LATE_FEE = 5;
+    
+    const TMA_ALLOCATION_STATUS_PENDING = 0;
+    const TMA_ALLOCATION_STATUS_ALLOCATED = 1;
+    const TMA_ALLOCATION_STATUS_REALLOCATED = 2;
+    
+    const TMA_EVALUATION_STATUS_PENDING = 0;
+    const TMA_EVALUATION_STATUS_COMPLETED = 1;
+  
+    
     const TMA_MARKS_NOT_ENTERED = 0;
     
     const IS_TMA_CHECKED_YES = 1;
@@ -58,6 +67,9 @@ class StudentSubject extends BaseStudentSubject
 
     const IS_TMA_EVALUATED_YES = 1;
     const IS_TMA_EVALUATED_NO = 0;
+    
+    public $total_students;
+    public $total_teachers;
     
     /**
      * @inheritdoc
@@ -249,7 +261,7 @@ class StudentSubject extends BaseStudentSubject
     }
     
     /**
-     * save record
+     * save record**
      * @param type $data
      * @return boolean
      * @throws \Exception
@@ -530,5 +542,41 @@ class StudentSubject extends BaseStudentSubject
             self::IS_TMA_CHECKED_NO => 'TMA Not Checked',
             
         ];
+    }
+    
+    public static function getTmaSubjectWise($studyCenterCode = null, $regionalCode = null, $params = [])
+    {
+        
+        $queryParams = [
+            'selectCols' => [
+                new \yii\db\Expression('DISTINCT regional.code RCCode'),
+                'regional.name RCName',
+                'study_center.code AICode',
+                'study_center.name AIName',
+                'student_subject.subject_code',
+                'subject.name SubName',
+                
+                new \yii\db\Expression("count(student_subject.student_id) TotStudents"),
+                
+            ],
+            'joinStudentSubject' => 'innerjoin',
+            'joinStudyCenter' => 'innerJoin',
+            'joinRegional' => 'innerjoin',
+            'joinSubject' => 'innerjoin',
+            'studentSubjectTmaRecieved' => \common\models\StudentSubject::TMA_UPLOADED_ONLINE,
+            'groupBy' => ['regional.code', 'study_center.code', 'student_subject.subject_code', 'subject.name'],
+            'resultCount' => caching\ModelCache::RETURN_ALL
+        ];
+
+        if(!empty($studyCenterCode)){
+            $queryParams['studyCenterCode'] = $studyCenterCode;
+        }
+        if(!empty($regionalCode)){
+            $queryParams['regionalCode'] = $regionalCode;
+        }
+
+        $records = self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
+        
+        return $records;
     }
 }

@@ -876,4 +876,50 @@ class StudyCenterController extends StudentController
         ]);
     }
     
+     /**
+     * student count for pcp screen
+     * @return type
+     */
+    public function actionTmaStudentSubjectList()
+    {
+         try {
+            $model = new \common\models\search\TmaAllocationSearch;
+            $model->study_center_id = $this->studyCenterId;
+            $dataProvider = $model->search(\Yii::$app->request->queryParams);
+           
+            return $this->render('tma_allocation_list', [
+                'searchModel' => $model,
+                'dataProvider' => $dataProvider
+            ]);
+        }
+        catch (\Exception $ex) { 
+            throw new \components\exceptions\AppException($ex->getMessage());
+        }
+    }
+    
+   /**
+    * Allocate TMA Evaluator
+    * @param type $subject_code
+    * @param type $medium_code
+    */
+    public function actionAllocateTma($subjectCode, $mediumCode)
+    {
+        $params['subjectCode'] = $subjectCode;
+        $params['mediumCode'] = $mediumCode;
+        $subjectExpertRecords = $this->getStudyCenterSubjectExperts($params) ;
+       $teachersCount = count($subjectExpertRecords);
+       print_r($subjectExpertRecords);exit;
+    }
+    
+    public function getStudyCenterSubjectExperts($params){
+        $queryParams = [];
+        $queryParams['resultFormat'] = ModelCache::RETURN_TYPE_OBJECT;
+        $queryParams['resultCount'] = ModelCache::RETURN_ALL;
+        $queryParams['joinWithSubjectExpert'] = 'innerJoin';
+        $queryParams['studyCentreId'] = $this->studyCenterId;
+        $queryParams = \yii\helpers\ArrayHelper::merge($queryParams, $params);
+        $records = \common\models\SubjectExpertDetail::findByKeys($queryParams);
+        return $records;
+    }
+    
 }
