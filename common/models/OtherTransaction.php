@@ -210,6 +210,11 @@ class OtherTransaction extends BaseOtherTransaction
     {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['id' => $id], $params));
     }
+
+    public static function findByTransactionId($transactionId, $params = [])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['transactionId' => $transactionId], $params));
+    }
     
     public static function findByReferenceId($referencetId, $params = [])
     {
