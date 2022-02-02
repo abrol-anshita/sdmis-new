@@ -114,6 +114,10 @@ class StudentSubject extends BaseStudentSubject
             $modelAQ->andWhere($tableName . '.tma_evaluation_status =:isTmaEvaluated', [':isTmaEvaluated' => $params['isTmaEvaluated']]);
         }
         
+        if (isset($params['isTmaAllocated'])) {
+            $modelAQ->andWhere($tableName . '.tma_allocation_status =:isTmaAllocated', [':isTmaAllocated' => $params['isTmaAllocated']]);
+        }
+        
         if (isset($params['courseGroupId'])) {
             $modelAQ->andWhere($tableName . '.course_group_id =:courseGroupId', [':courseGroupId' => $params['courseGroupId']]);
         }
@@ -169,6 +173,14 @@ class StudentSubject extends BaseStudentSubject
             $modelAQ->andWhere($tableName . ".tma_received IS NULL OR " . $tableName . ".tma_received = 0");
         }
         
+        if (isset($params['joinWithStudent']) && in_array($params['joinWithStudent'], ['innerJoin', 'leftJoin', 'rightJoin'])) {
+            $modelAQ->{$params['joinWithStudent']}('student', 'student.id = student_subject.student_id');
+
+            if (isset($params['studyCenterId'])) {
+                $modelAQ->andWhere('student.study_center_id =:studyCenterId', [':studyCenterId' => $params['studyCenterId']]);
+            }
+        }
+        
         $rawSql = $modelAQ->createCommand()->getRawSql();
         if($rawSql == 'SELECT `student_subject`.* FROM `student_subject`'){
             throw new \components\exceptions\AppException('Student Subject Model parameter empty case.');
@@ -180,6 +192,11 @@ class StudentSubject extends BaseStudentSubject
     public static function findByStudentId($studentId, $params = [])
     {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['studentId' => $studentId], $params));
+    }
+    
+    public static function findByStudyCenterId($studyCentreId, $params = [])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['studyCentreId' => $studyCentreId], $params));
     }
     
     public static function getStudentSubject($studentId, $params = [])
@@ -578,5 +595,27 @@ class StudentSubject extends BaseStudentSubject
         $records = self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
         
         return $records;
+    }
+    
+    public static function getTmaUploaded($params = null){
+        $queryParams = [
+            'selectCols' => [
+               'student_subject.id',
+                'student_subject.student_id',
+                'student_subject.tma_medium_code',
+                'student_subject.subject_code',
+                'subject.name SubName',
+                
+                new \yii\db\Expression("count(student_subject.student_id) TotStudents"),
+                
+            ],
+            'joinStudentSubject' => 'innerjoin',
+            'joinStudyCenter' => 'innerJoin',
+            'joinRegional' => 'innerjoin',
+            'joinSubject' => 'innerjoin',
+            'studentSubjectTmaRecieved' => \common\models\StudentSubject::TMA_UPLOADED_ONLINE,
+            'groupBy' => ['regional.code', 'study_center.code', 'student_subject.subject_code', 'subject.name'],
+            'resultCount' => caching\ModelCache::RETURN_ALL
+        ];
     }
 }

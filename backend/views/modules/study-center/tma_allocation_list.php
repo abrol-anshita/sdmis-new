@@ -32,7 +32,7 @@ $this->registerJs('TmaAllocationController.createUpdate();');
                         <div class="table__structure">
                             <div class="table__structure__head">
                                 <div class="section-head">
-                                    <div class="section-head--title">PCP Batch</div>
+                                    <div class="section-head--title">Unallocated TMA List</div>
                                     <div class="section-head__optionSets">
                                         <div class="section-head__optionSets--filter" style="flex:none;"><i class="fa fa-search"></i>&nbsp;&nbsp;Search <i class="icon fa fa-angle-down"></i></div>
                                     </div>
@@ -65,7 +65,7 @@ $this->registerJs('TmaAllocationController.createUpdate();');
                                                 'filter' => false,
                                                 'visible' => (!\Yii::$app->user->hasStudyCenterRole()),
                                                 'value' => function ($model) {
-                                                    return $model->studyCenter->name;
+                                                   return !empty($model->studyCenter->name)?$model->studyCenter->name : '';
                                                 },
                                             ],
                                             [
@@ -90,7 +90,7 @@ $this->registerJs('TmaAllocationController.createUpdate();');
                                                 'label'=>'Subject',
                                                 'sortLinkOptions' => ['class' => 'sort'],
                                                 'value'=>function($model){
-                                                    return $model->subject_code . ' - ' . $model->subjectCode->name;
+                                                   return $model->subject_code . ' - ' . $model->subjectCode->name;
                                                 }
                                             ],
                                             [
@@ -98,7 +98,7 @@ $this->registerJs('TmaAllocationController.createUpdate();');
                                                 'label'=>'Medium',
                                                 'sortLinkOptions' => ['class' => 'sort'],
                                                 'value'=>function($model){
-                                                return $model->tmaMediumCode->name;
+                                                return !empty($model->tmaMediumCode->name)? $model->tmaMediumCode->name : '';
                                              
                                                 }
                                             ],
