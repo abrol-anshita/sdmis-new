@@ -2,6 +2,7 @@
 use common\models\StudentSubject;
 use common\models\Student;
 use common\models\Stream;
+use yii\helpers\Html;
 
 $url = 'student';
 if (Yii::$app->user->hasMakerRole()) {
@@ -34,6 +35,9 @@ $studentSubjects = StudentSubject::findByStudentId($model->id, $subjectParams);
                            
                             <th>TMA Status/Marks</th>
                             <?php endif; ?>
+                            <?php if(!empty($subject->tma_media_id)) :?>
+                            <th>TMA File</th>
+                            <?php endif; ?>
                         </tr>
                     </thead>
                     <tbody>
@@ -62,6 +66,13 @@ $studentSubjects = StudentSubject::findByStudentId($model->id, $subjectParams);
                                         StudentSubject::getTmsStatus()[$subject->tma_received] : 
                                         $subject->tma_marks; ?>
                                     </td>
+                                    <?php
+                                        $urlTma = Html::a('<i class="fa fa-file-pdf-o"></i>', yii\helpers\Url::toRoute(['/student/tma-marks', 'studentId' => $model->id, 'subjectCode' => $subject->subject_code]),['class' => 'media',
+                                    ]);
+                                    ?>
+                                        <?php if(!empty($subject->tma_media_id)) :?>
+                                            <td><?= $urlTma ;?></td>
+                                        <?php endif; ?>
                                     <?php endif; ?>
                                     <?php if ((Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole())
                                             && $subject->result != StudentSubject::IS_RESULT_PASS

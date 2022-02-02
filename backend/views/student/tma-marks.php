@@ -72,7 +72,11 @@ $this->registerJs('TmaController.createUpdate()');
     <div class="checkbox pull-left field-RememberMe">
         <label>
             <input id="declaration" class="js-tmaChecked" name="tma_marking_checkbox" value="1" type="checkbox">
+            <?php if(Yii::$app->user->hasSubjectExpertRole() ) { ?>
+            <span for="RememberMe">I agree, I have read whole TMA file.</span>
+            <?php } else { ?>
             <span for="RememberMe">Click here to open Marking menu.</span>
+            <?php } ?>
         </label>
     </div>
 </div>

@@ -11,6 +11,7 @@ use common\models\Eservice;
 use common\models\StudentEservice;
 use common\models\MstEvent;
 use common\models\AcademicYear;
+use yii\helpers\Html;
 
 $icardFlag = true;
 $studentModel = Yii::$app->student->identity;
@@ -747,17 +748,20 @@ $this->title = 'Dashboard';
                     <div class="centre__content">
                         <h1 class="title">TMA Status</h1>
                         <table class="table">
+                            <?php $subjects = \common\models\StudentSubject::findByStudentId(Yii::$app->student->identity->id, [
+                                'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
+                                'notToc' => 1
+                            ]); ?>
                             <thead>
                               <tr>
                                 <th scope="col">#</th>
                                 <th scope="col">Subject Name</th>
                                 <th scope="col">Status/Marks</th>
+                                <th scope="col">TMA File</th>
+                                
                               </tr>
                             </thead>
-                            <?php $subjects = \common\models\StudentSubject::findByStudentId(Yii::$app->student->identity->id, [
-                                'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
-                                'notToc' => 1
-                            ]); ?>
+                            
                             <tbody>
                             <?php if(!empty($subjects)): ?>
                                  <?php foreach($subjects as $key => $subject): ?>
@@ -791,6 +795,13 @@ $this->title = 'Dashboard';
                                             }
                                             echo empty($subject['tma_marks']) ? $status : $subject['tma_marks']; ?>
                                         </td>
+                                        <?php
+                                            $urlTma = Html::a('<i class="fa fa-file-pdf-o"></i>', yii\helpers\Url::toRoute(['/home/tma-marks', 'studentId' => Yii::$app->student->identity->id, 'subjectCode' => $subject['subject_code']]),['class' => 'media',
+                                        ]);
+                                        ?>
+                                        <?php if(!empty($subject['tma_media_id'])) :?>
+                                            <td><?= $urlTma ;?></td>
+                                        <?php endif; ?>
 <!--                                        <td><?= empty($subject['tma_marks']) ? 'Not Submitted' : 'Submitted';?></td>-->
                                     </tr>
                                  <?php endforeach;?>   

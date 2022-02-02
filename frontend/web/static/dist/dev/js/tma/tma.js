@@ -14,6 +14,18 @@ var TmaController = (function ($) {
                 }
             });
         },
+        tmaCheckBox: function () {
+            $(".js-tmaChecked").on('click', function (e) {
+                //alert('sdfg');
+                var elem = $(".js-tmaMarkingContainer");
+                if(this.checked) {
+                    elem.removeClass('hide');
+                    elem.find('input').first().focus();
+                }else{
+                    elem.addClass('hide');
+                }
+            });
+        },
     };
 }(jQuery));
 
@@ -21,6 +33,7 @@ TmaController.CreateUpdate = (function ($) {
     var attachEvents = function () {
        
         TmaController.changeMediumDownload();
+        TmaController.tmaCheckBox();
     };
     return {
         init: function () {

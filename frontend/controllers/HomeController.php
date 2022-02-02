@@ -1338,4 +1338,29 @@ class HomeController extends AppController
         ]);
     }
 
+    public function actionTmaMarks($studentId, $subjectCode)
+    {
+        $model = $this->findByStudentSubjectModel($studentId, $subjectCode);
+        $mediaId = $model->tma_media_id;
+        if(empty($mediaId)){
+            throw new \components\exceptions\AppException("Oops! Tma Not Uploaded By Student.");
+        }
+        
+        return $this->render('tma-marks', ['model' => $model]);
+        
+    }
+
+    private function findByStudentSubjectModel($studentId, $subjectCode)
+    {
+        $model = \common\models\StudentSubject::findByStudentId($studentId, [
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+                    'subjectCode' => $subjectCode,
+                    
+        ]);
+        if ($model === NULL) {
+            throw new \components\exceptions\AppException("Oops! You are trying to access student subject doesn't exist or deleted.");
+        }
+        return $model;
+    }
+
 }
