@@ -80,7 +80,7 @@ $this->registerJs('TmaController.createUpdate()');
                                     'sortLinkOptions' => ['class' => 'sort'],
                                     'value' => function ($model) {
                                         if ($model->media_id && !empty($model->media)) {
-                                            return Html::a("<span class='fa fa-file-pdf-o'><span class='title'></span>", Yii::$app->amazons3->getPrivateMediaUrl($model->media->cdn_path), ['class' => 'media', 'title' => $model->media->filename, 'data-fancybox' => '']);
+                                            return Html::a("<span class='fa fa-file-pdf-o'><span class='title'></span>", Yii::$app->amazons3->getPrivateMediaUrl($model->media->cdn_path).'#toolbar=0', ['class' => 'media', 'title' => $model->media->filename, 'data-fancybox' => '']);
                                         }
                                         return "-";
                                     },

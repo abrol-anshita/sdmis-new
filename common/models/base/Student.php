@@ -151,6 +151,7 @@ use Yii;
  * @property ListType $extraCurricular
  * @property ListType $fatherEducationalQualification
  * @property ListType $geographicalArea
+ * @property LogSubjectExpertAssignment[] $logSubjectExpertAssignments
  * @property LogUserActivity[] $logUserActivities
  * @property Medium $mediumCode
  * @property ListType $motherEducationalQualification
@@ -243,7 +244,6 @@ class Student extends \yii\db\ActiveRecord
             [['enrollment_no'], 'unique'],
             [['guid'], 'unique'],
             [['email'], 'unique'],
-            [['pcp_centre_id'], 'exist', 'skipOnError' => true, 'targetClass' => StudyCenter::className(), 'targetAttribute' => ['pcp_centre_id' => 'id']],
             [['study_center_id'], 'exist', 'skipOnError' => true, 'targetClass' => StudyCenter::className(), 'targetAttribute' => ['study_center_id' => 'id']],
             [['residence_place_id'], 'exist', 'skipOnError' => true, 'targetClass' => ListType::className(), 'targetAttribute' => ['residence_place_id' => 'id']],
             [['academic_year_code'], 'exist', 'skipOnError' => true, 'targetClass' => AcademicYear::className(), 'targetAttribute' => ['academic_year_code' => 'code']],
@@ -267,6 +267,7 @@ class Student extends \yii\db\ActiveRecord
             [['nationality_id'], 'exist', 'skipOnError' => true, 'targetClass' => ListType::className(), 'targetAttribute' => ['nationality_id' => 'id']],
             [['orphan_id'], 'exist', 'skipOnError' => true, 'targetClass' => ListType::className(), 'targetAttribute' => ['orphan_id' => 'id']],
             [['parent_child_id'], 'exist', 'skipOnError' => true, 'targetClass' => Student::className(), 'targetAttribute' => ['parent_child_id' => 'id']],
+            [['pcp_centre_id'], 'exist', 'skipOnError' => true, 'targetClass' => StudyCenter::className(), 'targetAttribute' => ['pcp_centre_id' => 'id']],
             [['previous_board'], 'exist', 'skipOnError' => true, 'targetClass' => Board::className(), 'targetAttribute' => ['previous_board' => 'code']],
             [['previous_qualification_id'], 'exist', 'skipOnError' => true, 'targetClass' => ListType::className(), 'targetAttribute' => ['previous_qualification_id' => 'id']],
             [['regional_code'], 'exist', 'skipOnError' => true, 'targetClass' => Regional::className(), 'targetAttribute' => ['regional_code' => 'code']],
@@ -613,6 +614,16 @@ class Student extends \yii\db\ActiveRecord
     public function getGeographicalArea()
     {
         return $this->hasOne(ListType::className(), ['id' => 'geographical_area_id']);
+    }
+
+    /**
+     * Gets query for [[LogSubjectExpertAssignments]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getLogSubjectExpertAssignments()
+    {
+        return $this->hasMany(LogSubjectExpertAssignment::className(), ['student_id' => 'id']);
     }
 
     /**

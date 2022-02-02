@@ -44,6 +44,8 @@ class SubjectExpertController extends AdminController
     public function actionIndex()
     {
         $searchModel = new \common\models\search\SubjectExpertSearch;
+        $searchModel->groupBySubjectExpertId = true; // turning option to group by
+
         $searchModel->regionalCenterCode = $this->regionalCenterCode;
         $searchModel->studyCenterId = $this->studyCenterId;
         $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);

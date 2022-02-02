@@ -25,6 +25,8 @@ class SubjectExpertSearch extends SubjectExpert
     public $subject_code;
     public $medium_code;
 
+    public $groupBySubjectExpertId = false; // option to turn group by subject expert id on/off
+
     /**
      * @inheritdoc
      */
@@ -52,8 +54,24 @@ class SubjectExpertSearch extends SubjectExpert
      */
     public function search($params)
     {
-        $query = SubjectExpert::find()
-                ->innerJoin('user', 'user.id = subject_expert.user_id')
+        $query = SubjectExpert::find();
+        $dataProvider = new ActiveDataProvider([
+            'query' => $query,
+            'pagination' => [
+                'pageSize' => Yii::$app->params['paginationLimit']
+            ],
+             'sort' => [
+                'attributes' => [
+                    'email', 'firstname','username', 'role','status',
+                    'role_id' => [
+                        'asc' => ['role.name' => SORT_ASC],
+                        'desc' => ['role.name' => SORT_DESC],
+                    ], 
+            ]]
+        ]);
+        $this->load($params);
+
+        $query->innerJoin('user', 'user.id = subject_expert.user_id')
                 ->innerJoin('role', 'role.id = user.role_id')
                 ->leftJoin('regional', 'regional.code = subject_expert.regional_code')
                 ->leftJoin('study_center', 'study_center.id = subject_expert.study_center_id')
@@ -71,22 +89,6 @@ class SubjectExpertSearch extends SubjectExpert
             $query->andWhere('subject_expert.study_center_id = :studyCenterId', [':studyCenterId' => $this->studyCenterId]);
         }
     
-        $dataProvider = new ActiveDataProvider([
-            'query' => $query,
-            'pagination' => [
-                'pageSize' => Yii::$app->params['paginationLimit']
-            ],
-             'sort' => [
-                'attributes' => [
-                    'email', 'firstname','username', 'role','status',
-                    'role_id' => [
-                        'asc' => ['role.name' => SORT_ASC],
-                        'desc' => ['role.name' => SORT_DESC],
-                    ], 
-            ]]
-        ]);
-
-        $this->load($params);
         $query->andFilterWhere([
             'subject_expert.status' => $this->status,
             'user.mobile' => $this->mobile,
@@ -95,7 +97,7 @@ class SubjectExpertSearch extends SubjectExpert
             'subject.code' => $this->subject_code,
             'medium.code' => $this->medium_code,
             'application_no' => $this->application_no,
-            'email' => $this->email,
+            'user.email' => $this->email,
             
         ]);
 
@@ -104,7 +106,10 @@ class SubjectExpertSearch extends SubjectExpert
             ['like', 'user.lastname', $this->search],
             ['like', 'user.username', $this->search]
         ]);
-
+        if($this->groupBySubjectExpertId){
+            $query->groupBy('subject_expert.id');
+        }
+        //echo $query->createCommand()->rawSql; die;
         return $dataProvider;
     }
 
