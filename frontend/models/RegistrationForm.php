@@ -1999,28 +1999,6 @@ class RegistrationForm extends \yii\base\Model
             $tocCount[] = $this->previous_subject7;
         }
 
-        if (!empty($this->subjects)) {
-            foreach ($this->subjects as $courseGroupId =>$subjects) {
-                if (empty($subjects)) {
-                    if($courseGroupId  == \common\models\CourseGroup::SEC_VOCATIONAL_GROUP ){
-                        $this->addError("subjects[$courseGroupId]", 'Vocational subject is required.');
-                        return false;
-                    }
-                    continue;
-                }
-                if (!is_array($subjects)) {
-                    $mainSubjectCount[] = $subjects;
-                }
-                else {
-                    foreach ($subjects as $subjectCode) {
-                        if (!empty($subjectCode)) {
-                            $mainSubjectCount[] = $subjectCode;
-                        }
-                    }
-                }
-            }
-        }
-
         if(!empty($this->itl_language)){
             $mainSubjectCount[] = $this->itl_language;
         }
@@ -2044,6 +2022,29 @@ class RegistrationForm extends \yii\base\Model
                 }
             }
         }
+
+        if (!empty($this->subjects)) {
+            foreach ($this->subjects as $courseGroupId =>$subjects) {
+                if (empty($subjects)) {
+                    if($courseGroupId  == \common\models\CourseGroup::SEC_VOCATIONAL_GROUP && ($studentModel->part_admission == Student::IS_PART_ADMISSION_NO) && $courseModel['maximum_subjects'] > 5){
+                        $this->addError("subjects[$courseGroupId]", 'Vocational subject is required.');
+                        return false;
+                    }
+                    continue;
+                }
+                if (!is_array($subjects)) {
+                    $mainSubjectCount[] = $subjects;
+                }
+                else {
+                    foreach ($subjects as $subjectCode) {
+                        if (!empty($subjectCode)) {
+                            $mainSubjectCount[] = $subjectCode;
+                        }
+                    }
+                }
+            }
+        }
+       
         if (!empty(array_intersect($mainSubjectCount, $tocCount))) {
             throw new \components\exceptions\AppException('TOC subjects and main subjects can\'t be the same. Please choose different subjects for TOC');
         }
