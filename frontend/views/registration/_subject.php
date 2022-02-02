@@ -482,9 +482,9 @@ $form = ActiveForm::begin([
                                                     $labelRequiredClass = '';
                                                     if (!in_array($CourseGroupId, [CourseGroup::SECONDARY_PARENT_GROUP, CourseGroup::SR_SECONDARY_PARENT_GROUP, CourseGroup::SEC_ITI_GROUP, CourseGroup::SR_SEC_ITI_GROUP, CourseGroup::SEC_ODE_GROUP, CourseGroup::SR_SEC_ODE_GROUP])) {
                                                         
-                                                        $labelRequiredClass = $CourseGroupId == \common\models\CourseGroup::SEC_VOCATIONAL_GROUP ? 'is__form__label__required' : '';
+                                                        $labelRequiredClass = ($CourseGroupId == \common\models\CourseGroup::SEC_VOCATIONAL_GROUP) && ($studentModel->part_admission == Student::IS_PART_ADMISSION_NO) && ($courseModel['maximum_subjects'] > 5)? 'is__form__label__required' : '';
 
-                                                        $vocationalInputDivClass = $CourseGroupId == \common\models\CourseGroup::SEC_VOCATIONAL_GROUP ? 'js-vocationalSection' : '';
+                                                        $vocationalInputDivClass =  $labelRequiredClass ? 'js-vocationalSection' : '';
 
                                                         $htmlParams = [
                                                             'class' => 'main__subject_single chzn-search',

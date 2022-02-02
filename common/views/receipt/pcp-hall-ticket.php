@@ -232,7 +232,7 @@ table.dataview th.dataview-head span.edit-bt {
                     <tr>
                       <td valign="top" style="width:25%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt;">Study Address</td>
                       <td valign="top"  align="left" style="width:4%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt;"> :</td>
-                      <td valign="top"  style="width:71%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt; text-transform:uppercase;"><?= ($modal->studyCenter->address1 ? $modal->studyCenter->address1: '-').','.($modal->studyCenter->address2 ? $modal->studyCenter->address2 : '').','.($modal->studyCenter->address3 ? $modal->studyCenter->address3 : ''); ?></td>
+                      <td valign="top"  style="width:71%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt; text-transform:uppercase;"><?= ($modal->studyCenter->address1).''.($modal->studyCenter->address2 ? $modal->studyCenter->address2 : '').''.($modal->studyCenter->address3 ? $modal->studyCenter->address3 : '').''.($modal->studyCenter->districtCode->name).''.($modal->studyCenter->stateCode->name); ?></td>
                     </tr>
                     <tr>
                       <td valign="top" colspan="3"><div style="height:3mm"></div></td>
@@ -248,7 +248,7 @@ table.dataview th.dataview-head span.edit-bt {
                     <tr>
                       <td valign="top" style="width:25%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt;">PCP Address</td>
                       <td valign="top"  align="left" style="width:4%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt;"> :</td>
-                      <td valign="top"  style="width:71%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt; text-transform:uppercase;"><?= ($modal->pcpCentre->address1 ? $modal->pcpCentre->address1:'-').','.($modal->pcpCentre->address2 ? $modal->pcpCentre->address2 : '').','.($modal->pcpCentre->address3 ? $modal->pcpCentre->address3 : ''); ?></td>
+                      <td valign="top"  style="width:71%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt; text-transform:uppercase;"><?= ($modal->pcpCentre->address1).''.($modal->pcpCentre->address2 ? $modal->pcpCentre->address2 : '').''.($modal->pcpCentre->address3 ? $modal->pcpCentre->address3 : '').''.($modal->pcpCentre->districtCode->name).''.($modal->pcpCentre->stateCode->name); ?></td>
                     </tr>
                     
                   </table></td>

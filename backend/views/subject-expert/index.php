@@ -7,7 +7,7 @@ use \yii\helpers\Url;
 
 Yii::$app->session->set('backUrl', Url::current([], TRUE));
 
-$this->title = 'SubjectExpert Manager';
+$this->title = 'Subject Expert Manager';
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
 // echo '<pre>'; print_r($dataProvider);die;
 ?>
