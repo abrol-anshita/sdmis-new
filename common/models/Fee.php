@@ -65,6 +65,10 @@ class Fee extends BaseFee
             $modelAQ->andWhere($tableName.'.admission_type =:admissionType', [':admissionType' => $params['admissionType']]);
         }
 
+        if (isset($params['categoryId'])) {
+            $modelAQ->andWhere($tableName.'.category_id =:categoryId', [':categoryId' => $params['categoryId']]);
+        }
+
         // echo $modelAQ->createCommand()->getRawSql();die;
 
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);

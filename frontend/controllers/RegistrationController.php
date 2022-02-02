@@ -459,7 +459,8 @@ class RegistrationController extends AppController
     }
 
     public function actionReview()
-    {
+    {        
+        Yii::$app->db->createCommand("SET SESSION sql_mode=(SELECT REPLACE(@@sql_mode,'ONLY_FULL_GROUP_BY',''))")->execute();
         $token = null;
         $aiUserInfo = $this->_validateAiRegistration();
         if (!empty($aiUserInfo) && !empty($this->_studentModel)) {
