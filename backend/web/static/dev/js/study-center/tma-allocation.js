@@ -35,8 +35,7 @@ var TmaAllocationController = (function ($) {
                                 dataType: 'json',
                                 
                                 success: function (data) {
-                                    alert(data);
-                                    if (data.status == "1") {
+                                    if (data.success == "1") {
                                        $.fn.General_ShowErrorMessage({
                                                 title: 'Message',
                                                 message: 'TMA Allocated successfully.',
