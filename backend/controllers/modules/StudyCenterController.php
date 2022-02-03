@@ -904,41 +904,47 @@ class StudyCenterController extends StudentController
     */
     public function actionAllocateTma($subjectCode, $mediumCode)
     {
-        $params['subjectCode'] = $subjectCode;
-        $params['mediumCode'] = $mediumCode;
-        $subjectExperts = $this->_getStudyCenterSubjectExperts($params) ;
-        $teachersCount = count($subjectExperts);
-        $studentSubjects = $this->_getTmaUploaded($params);
-        $studentsCount = count($studentSubjects);
-        $n = 0;
-        while($n < $studentsCount){
-            foreach($subjectExperts as $se){
-                $allocate[$n]['student_id'] = $studentSubjects[$n]['student_id'];
-                $allocate[$n]['subject_code'] = $studentSubjects[$n]['subject_code'];
-                $allocate[$n]['subject_expert_id'] = $se['subject_expert_id'];
-                $allocate[$n]['subject_expert_detail_id'] = $se['id'];
-                $n = $n + 1;
-                if($n == $studentsCount){
-                    break;
+        try {
+            $params['subjectCode'] = $subjectCode;
+            $params['mediumCode'] = $mediumCode;
+            $subjectExperts = $this->_getStudyCenterSubjectExperts($params) ;
+            $teachersCount = count($subjectExperts);
+            $studentSubjects = $this->_getTmaUploaded($params);
+            $studentsCount = count($studentSubjects);
+            $n = 0;
+            while($n < $studentsCount){
+                foreach($subjectExperts as $se){
+                    $allocate[$n]['student_id'] = $studentSubjects[$n]['student_id'];
+                    $allocate[$n]['subject_code'] = $studentSubjects[$n]['subject_code'];
+                    $allocate[$n]['subject_expert_id'] = $se['subject_expert_id'];
+                    $allocate[$n]['subject_expert_detail_id'] = $se['id'];
+                    $n = $n + 1;
+                    if($n == $studentsCount){
+                        break;
+                    }
                 }
             }
-        }
-       
-        foreach ($allocate as $key => $val) {
-            $studentSubject = self::findByParams([
-                'studentId' => $val['student_id'],
-                'subjectCode' => $val['subject_code'],
-                'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
-            ]);
-            print_r($studentSubject);exit;
-            if(!empty($studentSubject) && $studentSubject->tma_evaluation_status == \common\models\StudentSubject::TMA_EVALUATION_STATUS_PENDING){
+
+            foreach ($allocate as $key => $val) {
+                $studentSubject = \common\models\StudentSubject::findByKeys([
+                    'studentId' => $val['student_id'],
+                    'subjectCode' => $val['subject_code'],
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+                ]);
                
-                $studentSubject->subject_expert_id = $val['subject_expert_id'];
-                $studentSubject->subject_expert_detail_id = $val['subject_expert_detail_id'];
-                
-                $studentSubject->tma_allocation_status = \common\models\StudentSubject::TMA_ALLOCATION_STATUS_ALLOCATED;
-                $studentSubject->save(true, ['is_tma', 'tma_received','tma_allocation_status']);
+                if(!empty($studentSubject) && $studentSubject->tma_evaluation_status == \common\models\StudentSubject::TMA_EVALUATION_STATUS_PENDING){
+
+                    $studentSubject->subject_expert_id = $val['subject_expert_id'];
+                    $studentSubject->subject_expert_detail_id = $val['subject_expert_detail_id'];
+
+                    $studentSubject->tma_allocation_status = \common\models\StudentSubject::TMA_ALLOCATION_STATUS_ALLOCATED;
+                   // $studentSubject->save(true, ['is_tma', 'tma_received','tma_allocation_status']);
+                }
             }
+            return \components\Helper::outputJsonResponse(['success' => 1]);
+        }
+        catch (\Exception $ex) {
+            throw new  \components\exceptions\AppException("Invalid request.");
         }
        
     }

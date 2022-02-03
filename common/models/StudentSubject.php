@@ -199,6 +199,11 @@ class StudentSubject extends BaseStudentSubject
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['studyCentreId' => $studyCentreId], $params));
     }
     
+    public static function findByKeys($params = [])
+    {
+        return self::findByParams($params);
+    }
+    
     public static function getStudentSubject($studentId, $params = [])
     {
         $query =  self::find()
