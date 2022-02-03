@@ -435,6 +435,9 @@ use common\models\Student;
 <?php endif; ?>
                                         </ul>
                                     </li>
+                                    <li class="">
+                                        <a href="https://nios.ac.in/student-information-section/question-paper-of-previous-year-examination-academic.aspx"> Previous Year Question Papers</a> 
+                                    </li>
                                 </ul>
                             </li>  
                             <li class="dropdown">
@@ -539,9 +542,6 @@ use common\models\Student;
                                         <a href="<?= Url::toRoute(['/home/query-related']); ?>" target="_blank"> 
                                             For Books / Study Material
                                         </a> 
-                                    </li>
-                                    <li class="">
-                                        <a href="https://nios.ac.in/student-information-section/question-paper-of-previous-year-examination-academic.aspx"> Previous Year Question Papers</a> 
                                     </li>
                                     <li class="">
                                         <a href="Javascript:;"> Learner Support Centre</a> 
