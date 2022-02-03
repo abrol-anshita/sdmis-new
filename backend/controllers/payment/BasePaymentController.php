@@ -380,14 +380,15 @@ class BasePaymentController extends \backend\controllers\AdminController
     {
         try{
             $studentFeeModels = [];
-            if ($isExamFee) {
-                $studentFeeModels = StudentFee::findByAccountHeadCode(AccountHead::TYPE_REGISTRATION, [
-                    'studentId' => $this->students,
+            if ($isExamFee && count($this->studentFeeIds) > 0) {
+                $studentFeeModels = StudentFee::findById($this->studentFeeIds, [
                     'payStatus' => StudentFee::STATUS_UNPAID,
                     'resultCount' => ModelCache::RETURN_ALL
                 ]);
-            } else {
-                $studentFeeModels = StudentFee::findById($this->studentFeeIds, [
+                
+            } elseif(count($this->students) > 0) {
+                $studentFeeModels = StudentFee::findByAccountHeadCode(AccountHead::TYPE_REGISTRATION, [
+                    'studentId' => $this->students,
                     'payStatus' => StudentFee::STATUS_UNPAID,
                     'resultCount' => ModelCache::RETURN_ALL
                 ]);
