@@ -541,6 +541,9 @@ use common\models\Student;
                                         </a> 
                                     </li>
                                     <li class="">
+                                        <a href="https://nios.ac.in/student-information-section/question-paper-of-previous-year-examination-academic.aspx"> Previous Year Question Papers</a> 
+                                    </li>
+                                    <li class="">
                                         <a href="Javascript:;"> Learner Support Centre</a> 
                                     </li>
                                 </ul>
