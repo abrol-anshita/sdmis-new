@@ -150,6 +150,32 @@ var TmaController = (function ($) {
                 });
             });
         },
+        confirmSubmitMarks: function () {
+            $('.js-confirmSubmitMarks').off().on('click', function (event) {
+                event.preventDefault();
+                bootbox.confirm({
+                    title: "Confirm",
+                    message: 'Do you really want to submit tma marks?',
+                    className: "modal__wrapper",
+                    buttons: {
+                        confirm: {
+                            label: 'Yes',
+                            className: 'button blue small'
+                        },
+                        cancel: {
+                            label: 'Cancel',
+                            className: 'button grey small'
+                        }
+                    },
+                    callback: function (result) {
+                        if (result == true) {
+                            $( "#tmaMarksForm" ).submit();
+                        }
+                    }
+                });
+            });
+           
+        },
         changeStudyCenter: function () {
             $('.regionalCenter').on('change', function (e) {
                 e.preventDefault();
@@ -490,6 +516,7 @@ TmaController.CreateUpdate = (function ($) {
         TmaController.tmaChecked();
         TmaController.tmaCheckBox();
         TmaController.tmaMarksTotal();
+        TmaController.confirmSubmitMarks();
     };
     return {
         init: function () {

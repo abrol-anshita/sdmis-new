@@ -929,12 +929,24 @@ class AuthController extends AdminController
         $params['forceCache'] = true;
         $params['cacheTime'] = \common\components\caching\base\Cache::CACHE_FOR_1HR;
 
+        // if(!isset($this->subject_code) || empty($this->subject_code)) {
+        //     $pages = new \yii\data\Pagination(['totalCount' => 0, 'pageSize' => 1]);
+        // }
+
+        $recordCountParams = $params;
+        $recordCountParams['countOnly'] = true;
+        $recordCountAll = \common\models\Student::getTmaReportSubjectWise($studyCenterCode, $regionalCenterCode, $recordCountParams);
+        $pages = new \yii\data\Pagination(['totalCount' => $recordCountAll, 'pageSize' => \Yii::$app->params['paginationLimit']]);
+
+        $params['offset'] = $pages->offset; 
+        $params['limit'] = $pages->limit;
         
         $records = \common\models\Student::getTmaReportSubjectWise($studyCenterCode, $regionalCenterCode, $params);
         // echo "<pre>";
         // print_r($records);die;
         return $this->render('subject-wise-tma-report.php', [
-                    'records' =>  $records
+                    'records' =>  $records,
+                    'pages' =>  $pages
         ]);
     }
 

@@ -201,6 +201,9 @@ class Subject extends BaseSubject
         if (isset($options['isvocational'])) {
             $params['isvocational'] = $options['isvocational'];
         }
+        if (isset($options['isSecSrSecOnly'])) {
+            $params['isSecSrSecOnly'] = $options['isSecSrSecOnly'];
+        }
 
         $subjects = self::findByParams($params);
         $subjectArr = [];

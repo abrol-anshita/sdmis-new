@@ -30,6 +30,7 @@ class CourseGroup extends BaseCourseGroup
     const SR_SEC_ITI_GROUP = 26;
 
     const SEC_VOCATIONAL_GROUP = 27;
+    const SR_SEC_VOCATIONAL_GROUP = 28;
 
 
     public function rules()

@@ -7,7 +7,7 @@ use \yii\helpers\Url;
 
 Yii::$app->session->set('backUrl', Url::current([], TRUE));
 
-$this->title = 'SubjectExpert Manager';
+$this->title = 'Subject Expert Manager';
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
 // echo '<pre>'; print_r($dataProvider);die;
 ?>
@@ -81,7 +81,7 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                                 'filter' => false,
                                                 'sortLinkOptions' => ['class' => 'sort'],
                                                 'value' => function ($model) {
-                                                   return !empty($model->study_center_id) ? $model->studyCenter->name : '-';
+                                                   return !empty($model->study_center_id) ? $model->studyCenter->code.'-'.$model->studyCenter->name : '-';
                                                 },
                                             ],
                                             [

@@ -45,7 +45,7 @@ if (!empty($model->id)) {
                                 <div class="content-section">
                                     
                                     <div class="content-section--title">
-                                        <?= \common\models\StudentDocument::getTypeName($value['type']) ?>
+                                        <?= \common\models\SubjectExpertDocument::getTypeName($value['type']) ?>
                                         <small>
                                             Doc Upload/Re-upload On:<?= (!empty($value['created_on']) && $value['created_on'] <= time()) ? '(' . date('d-F-Y h:i A', $value['created_on']) . ')' : '' ?>
                                         </small>

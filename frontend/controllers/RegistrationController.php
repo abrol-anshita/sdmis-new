@@ -281,6 +281,7 @@ class RegistrationController extends AppController
         else {
             $model->not_stream_one = 0;
         }
+        $courseModel = \common\models\Course::findByCode($this->_studentModel->course_code);
         $model->scenario = RegistrationForm::SCENARIO_FOURTH_STEP;
         if (Yii::$app->request->isPost) {
             $model->load(Yii::$app->request->post());
@@ -291,7 +292,7 @@ class RegistrationController extends AppController
             }
             $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
         }
-        return $this->render('_subject', ['model' => $model, 'token'=> $token]);
+        return $this->render('_subject', ['model' => $model, 'token'=> $token, 'courseModel'=>$courseModel]);
     }
 
     public function actionResolve()

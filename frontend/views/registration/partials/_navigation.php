@@ -435,6 +435,9 @@ use common\models\Student;
 <?php endif; ?>
                                         </ul>
                                     </li>
+                                    <li class="">
+                                        <a href="https://nios.ac.in/student-information-section/question-paper-of-previous-year-examination-academic.aspx" target="_blank"> Previous Year Question Papers</a> 
+                                    </li>
                                 </ul>
                             </li>  
                             <li class="dropdown">

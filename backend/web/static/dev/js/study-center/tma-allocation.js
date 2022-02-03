@@ -7,43 +7,97 @@ var TmaAllocationController = (function ($) {
         allocate: function () {
             
             $('.tmaAllocationClass').on('click', function (e) {
-                alert("clicked");
                 e.preventDefault();
                 var elem = $(this);
                 var url = elem.data('url');
                 if (typeof url === 'undefined' || url === "") {
                     return;
                 }
-
-                $.ajax({
-                    url: url,
-                    type: "GET",
-                    dataType: 'json',
-                    success: function (data) {
-                        if (data.success == '1') {
-                            var $modal = $('#ShowModal');
-                            $modal.html(data.template);
-                            $modal.modal('show');
-                            $(".chzn-select").chosen({width: '100%', disable_search: true});
-
-                            $('#createCalendarForm').unbind().on('submit', function(e){
-                                e.preventDefault();
-                                var message = 'Batch Save Successfully!';
-                                sectionAjaxForm($(this), $modal, message);
-                                return false;
-                            });
+                 bootbox.confirm({
+                    title: "Allocate TMA",
+                    message: 'Are You sure You want To allocate TMA to Subject Expert?',
+                    className: "modal__wrapper",
+                    buttons: {
+                        confirm: {
+                            label: 'Allocate',
+                            className: 'button blue small'
+                        },
+                        cancel: {
+                            label: 'Cancel',
+                            className: 'button grey small'
                         }
                     },
-                    error: function (jqXHR, textStatus, errorThrown) {
-                        elem.find('.fa').removeClass('fa-spin fa-spinner').addClass('fa-book');
-                    },
-                    beforeSend: function (jqXHR, settings) {
-                        elem.find('.fa').addClass('fa-spin fa-spinner').removeClass('fa-book');
-                    },
-                    complete: function (jqXHR, textStatus) {
-                        elem.find('.fa').removeClass('fa-spin fa-spinner').addClass('fa-book');
+                    callback: function (result) {
+                        if (result == true) {
+                            $.ajax({
+                                url: url,
+                                type: "GET",
+                                dataType: 'json',
+                                
+                                success: function (data) {
+                                    alert(data);
+                                    if (data.status == "1") {
+                                       $.fn.General_ShowErrorMessage({
+                                                title: 'Message',
+                                                message: 'TMA Allocated successfully.',
+                                                eventCallback: function() {
+                                                    window.location = window.location;
+                                                }
+                                            });
+                                    } else {
+                                       $.fn.General_ShowErrorMessage({
+                                                title: 'Message',
+                                                message: 'Failed to allocate TMA',
+                                                eventCallback: function() {
+                                                    window.location = window.location;
+                                                }
+                                            });
+                                    }
+                                },
+                                error: function (jqXHR, textStatus, errorThrown) {
+                                    elem.find('.fa').removeClass('fa-spin fa-spinner').addClass('fa-book');
+                                },
+                                beforeSend: function (jqXHR, settings) {
+                                    elem.find('.fa').addClass('fa-spin fa-spinner').removeClass('fa-book');
+                                },
+                                complete: function (jqXHR, textStatus) {
+                                    elem.find('.fa').removeClass('fa-spin fa-spinner').addClass('fa-book');
+                                }
+                            });
+                            
+                        }
                     }
                 });
+
+//                $.ajax({
+//                    url: url,
+//                    type: "GET",
+//                    dataType: 'json',
+//                    success: function (data) {
+//                        if (data.success == '1') {
+//                            var $modal = $('#ShowModal');
+//                            $modal.html(data.template);
+//                            $modal.modal('show');
+//                            $(".chzn-select").chosen({width: '100%', disable_search: true});
+//
+//                            $('#createCalendarForm').unbind().on('submit', function(e){
+//                                e.preventDefault();
+//                                var message = 'Batch Save Successfully!';
+//                                sectionAjaxForm($(this), $modal, message);
+//                                return false;
+//                            });
+//                        }
+//                    },
+//                    error: function (jqXHR, textStatus, errorThrown) {
+//                        elem.find('.fa').removeClass('fa-spin fa-spinner').addClass('fa-book');
+//                    },
+//                    beforeSend: function (jqXHR, settings) {
+//                        elem.find('.fa').addClass('fa-spin fa-spinner').removeClass('fa-book');
+//                    },
+//                    complete: function (jqXHR, textStatus) {
+//                        elem.find('.fa').removeClass('fa-spin fa-spinner').addClass('fa-book');
+//                    }
+//                });
             });
         },
        

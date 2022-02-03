@@ -904,14 +904,52 @@ class StudyCenterController extends StudentController
     */
     public function actionAllocateTma($subjectCode, $mediumCode)
     {
-        $params['subjectCode'] = $subjectCode;
-        $params['mediumCode'] = $mediumCode;
-        $subjectExpertRecords = $this->getStudyCenterSubjectExperts($params) ;
-       $teachersCount = count($subjectExpertRecords);
-       print_r($subjectExpertRecords);exit;
+        try {
+            $params['subjectCode'] = $subjectCode;
+            $params['mediumCode'] = $mediumCode;
+            $subjectExperts = $this->_getStudyCenterSubjectExperts($params) ;
+            $teachersCount = count($subjectExperts);
+            $studentSubjects = $this->_getTmaUploaded($params);
+            $studentsCount = count($studentSubjects);
+            $n = 0;
+            while($n < $studentsCount){
+                foreach($subjectExperts as $se){
+                    $allocate[$n]['student_id'] = $studentSubjects[$n]['student_id'];
+                    $allocate[$n]['subject_code'] = $studentSubjects[$n]['subject_code'];
+                    $allocate[$n]['subject_expert_id'] = $se['subject_expert_id'];
+                    $allocate[$n]['subject_expert_detail_id'] = $se['id'];
+                    $n = $n + 1;
+                    if($n == $studentsCount){
+                        break;
+                    }
+                }
+            }
+
+            foreach ($allocate as $key => $val) {
+                $studentSubject = \common\models\StudentSubject::findByKeys([
+                    'studentId' => $val['student_id'],
+                    'subjectCode' => $val['subject_code'],
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+                ]);
+               
+                if(!empty($studentSubject) && $studentSubject->tma_evaluation_status == \common\models\StudentSubject::TMA_EVALUATION_STATUS_PENDING){
+
+                    $studentSubject->subject_expert_id = $val['subject_expert_id'];
+                    $studentSubject->subject_expert_detail_id = $val['subject_expert_detail_id'];
+
+                    $studentSubject->tma_allocation_status = \common\models\StudentSubject::TMA_ALLOCATION_STATUS_ALLOCATED;
+                   // $studentSubject->save(true, ['is_tma', 'tma_received','tma_allocation_status']);
+                }
+            }
+            return \components\Helper::outputJsonResponse(['success' => 1]);
+        }
+        catch (\Exception $ex) {
+            throw new  \components\exceptions\AppException("Invalid request.");
+        }
+       
     }
     
-    public function getStudyCenterSubjectExperts($params){
+    private function _getStudyCenterSubjectExperts($params){
         $queryParams = [];
         $queryParams['resultFormat'] = ModelCache::RETURN_TYPE_OBJECT;
         $queryParams['resultCount'] = ModelCache::RETURN_ALL;
@@ -920,6 +958,23 @@ class StudyCenterController extends StudentController
         $queryParams = \yii\helpers\ArrayHelper::merge($queryParams, $params);
         $records = \common\models\SubjectExpertDetail::findByKeys($queryParams);
         return $records;
+    }
+    
+    private function _getTmaUploaded($params){
+        $queryParams = [
+           'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
+           'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT,
+           'selectCols' => ['student_id','subject_code','tma_medium_code','tma_evaluation_status','tma_allocation_status'],
+           'subjectCode' => $params['subjectCode'],
+           'tmaMediumCode' => $params['mediumCode'],
+           'joinWithStudent' => 'innerJoin',
+           'studyCenterId' => $this->studyCenterId,
+           'inTmaReceived' => [\common\models\StudentSubject::TMA_UPLOADED_ONLINE, \common\models\StudentSubject::TMA_UPLOADED_ONLINE_WITH_LATE_FEE],
+           'isTmaAllocated' => \common\models\StudentSubject::TMA_ALLOCATION_STATUS_PENDING
+        ];
+       
+        $studentSubjects = \common\models\StudentSubject::findByStudyCenterId($this->studyCenterId, $queryParams);
+        return $studentSubjects;
     }
     
 }

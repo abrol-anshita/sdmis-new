@@ -35,6 +35,8 @@ class TmaSearch extends StudentSubject
     public $current_block;
     public $subject_expert_id;
 
+    public $is_pcp_student = 0; // for searching students with pcp centre id as current centre user 
+
     /**
      * @inheritdoc
      */
@@ -42,7 +44,7 @@ class TmaSearch extends StudentSubject
     {
         return [
             [['name', 'created_on', 'reference_no', 'enrollment_no', 'subject_name', 'father_name', 'mother_name', 'reference_no'], 'string'],
-            [['academic_year_code', 'application_status', 'stream_code', 'course_code', 'subject_code', 'block_code', 'regional_code', 'study_center_id', 'tma_status','is_tma_checked'], 'integer'],
+            [['academic_year_code', 'application_status', 'stream_code', 'course_code', 'subject_code', 'block_code', 'regional_code', 'study_center_id','is_pcp_student', 'tma_status','is_tma_checked'], 'integer'],
         ];
     }
 
@@ -125,6 +127,7 @@ class TmaSearch extends StudentSubject
             if (!empty($this->regional_code)) {
                 $query->andWhere('student.regional_code =:regionalCode', [':regionalCode' => $this->regional_code]);
             }
+
             if (!empty($this->study_center_id)) {
                 $query->andWhere('student.study_center_id =:studyCenterId', [':studyCenterId' => $this->study_center_id]);
             }
@@ -169,8 +172,11 @@ class TmaSearch extends StudentSubject
         }
 
         if (Yii::$app->user->hasStudyCenterRole()) {
-           
-            $query->andWhere('student.study_center_id =:studyCenterId AND student.study_center_id IS NOT NULL', [':studyCenterId' => $this->study_center_id]);
+           if($this->is_pcp_student){
+               $query->andWhere('student.pcp_centre_id =:pcpCentreId', [':pcpCentreId' => $this->study_center_id]);
+           } else {
+               $query->andWhere('student.study_center_id =:studyCenterId AND student.study_center_id IS NOT NULL', [':studyCenterId' => $this->study_center_id]);
+           }
             if ($this->tma_received_status) {
               // $query->innerJoin('student_subject_tma_log', 'student_subject_tma_log.student_id = student_subject.student_id');
               // $query->andWhere('student_subject_tma_log.subject_code =student_subject.subject_code'); 
@@ -209,8 +215,8 @@ class TmaSearch extends StudentSubject
         if ($dataArr) {
             return $query->asArray()->all();
         }
-    //echo $query->createCommand()->rawSql;
-    //exit;
+    // echo $query->createCommand()->rawSql;
+    // exit;
         return $dataProvider;
     }
     
