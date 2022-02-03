@@ -141,6 +141,18 @@ $academicYearList = \common\models\AcademicYear::getAllAcademicYears([
                 )->label(FALSE);
             ?>
         </li>
+        <?php if (Yii::$app->user->hasStudyCenterRole()): ?>
+        <li>
+            <?=
+                $form->field($model, 'isPcpStudent', [
+                    'template' => "{label}\n{input}\n{hint}\n{error}",
+                ])
+                ->dropDownList(
+                        [ 0 => 'Self', 1 => 'Others'], ['class' => 'chzn-select', 'prompt' => 'Select Center Students']
+                )->label(FALSE);
+            ?>
+        </li>
+        <?php endif; ?>
         <?php if (Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasAdminRole()): ?>
             <li>
                 <?=
