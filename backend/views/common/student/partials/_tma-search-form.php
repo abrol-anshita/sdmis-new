@@ -144,11 +144,11 @@ $academicYearList = \common\models\AcademicYear::getAllAcademicYears([
         <?php if (Yii::$app->user->hasStudyCenterRole()): ?>
         <li>
             <?=
-                $form->field($model, 'isPcpStudent', [
+                $form->field($model, 'is_pcp_student', [
                     'template' => "{label}\n{input}\n{hint}\n{error}",
                 ])
                 ->dropDownList(
-                        [ 0 => 'Self', 1 => 'Others'], ['class' => 'chzn-select', 'prompt' => 'Select Center Students']
+                        [ 0 => 'Self', 1 => 'Mapped'], ['class' => 'chzn-select', 'prompt' => 'Select Student Type']
                 )->label(FALSE);
             ?>
         </li>

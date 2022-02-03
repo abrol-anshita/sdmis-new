@@ -35,7 +35,7 @@ class TmaSearch extends StudentSubject
     public $current_block;
     public $subject_expert_id;
 
-    public $isPcpStudent=0; // for searching students with pcp centre id as current centre user 
+    public $is_pcp_student = 0; // for searching students with pcp centre id as current centre user 
 
     /**
      * @inheritdoc
@@ -44,7 +44,7 @@ class TmaSearch extends StudentSubject
     {
         return [
             [['name', 'created_on', 'reference_no', 'enrollment_no', 'subject_name', 'father_name', 'mother_name', 'reference_no'], 'string'],
-            [['academic_year_code', 'application_status', 'stream_code', 'course_code', 'subject_code', 'block_code', 'regional_code', 'study_center_id','isPcpStudent', 'tma_status','is_tma_checked'], 'integer'],
+            [['academic_year_code', 'application_status', 'stream_code', 'course_code', 'subject_code', 'block_code', 'regional_code', 'study_center_id','is_pcp_student', 'tma_status','is_tma_checked'], 'integer'],
         ];
     }
 
@@ -172,7 +172,7 @@ class TmaSearch extends StudentSubject
         }
 
         if (Yii::$app->user->hasStudyCenterRole()) {
-           if($this->isPcpStudent){
+           if($this->is_pcp_student){
                $query->andWhere('student.pcp_centre_id =:pcpCentreId', [':pcpCentreId' => $this->study_center_id]);
            } else {
                $query->andWhere('student.study_center_id =:studyCenterId AND student.study_center_id IS NOT NULL', [':studyCenterId' => $this->study_center_id]);
