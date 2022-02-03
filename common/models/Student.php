@@ -614,6 +614,10 @@ class Student extends BaseStudent implements IdentityInterface
         if (isset($params['studyCenterId'])) {
             $modelAQ->andWhere($tableName . '.study_center_id =:studyCenterId', [':studyCenterId' => $params['studyCenterId']]);
         }
+
+        if (isset($params['pcpCentreId'])) {
+            $modelAQ->andWhere($tableName . '.pcp_centre_id =:pcpCentreId', [':pcpCentreId' => $params['pcpCentreId']]);
+        }
         
         if (isset($params['inStudyCentreIds'])) {
             $modelAQ->andWhere(['IN', $tableName . '.study_center_id', $params['inStudyCentreIds']]);
