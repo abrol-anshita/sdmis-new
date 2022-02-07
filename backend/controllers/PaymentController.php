@@ -22,7 +22,7 @@ class PaymentController extends HomeController
     private $_studyCenterModel = NULL;
     const PAYMENT_SUCCESS = 'success';
     
-     public function behaviors()
+    public function behaviors()
     {
         return [
 //            'access' => [
@@ -69,7 +69,6 @@ class PaymentController extends HomeController
                 ]);
             }
         }        
-        
         return $parentAction;
     }
     

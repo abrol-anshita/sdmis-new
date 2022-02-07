@@ -374,11 +374,11 @@ RegistrationController.CreateUpdate = (function ($) {
         $(document).ready(function(){
            var validateOtp = $('#collapseOne').data('validate-otp');
            if(!validateOtp){
-                $('.field-registrationform-email').addClass('d-none');
-                $('#registrationform-email').attr('aria-required', false);
+                // $('.field-registrationform-email').addClass('d-none');
+                // $('#registrationform-email').attr('aria-required', false);
                 
-                $('.field-registrationform-mobile_no').addClass('d-none');
-                $('#registrationform-mobile_no').attr('required', false); ;
+                // $('.field-registrationform-mobile_no').addClass('d-none');
+                // $('#registrationform-mobile_no').attr('required', false); ;
                 
                 $('#registrationform-email_verified').val(2);
                 $('#registrationform-mobile_verified').val(2);

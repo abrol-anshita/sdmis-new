@@ -284,9 +284,8 @@ class StudentFee extends BaseStudentFee
 
         $query = "select student_exam_ondemand.exam_center_code, regional_code from student_exam_ondemand
                     inner join exam_center on exam_center.code = student_exam_ondemand.exam_center_code
-                     where student_id = {$studentModel->id} group by regional_code
-                    order by id desc";
-
+                     where student_id = {$studentModel->id}";// group by regional_code order by id desc";
+        
         $rcDetail = Yii::$app->db->createCommand($query)->queryAll();
         $rcChangeCount = 0;
         if (!empty($rcDetail)) {
