@@ -18,6 +18,7 @@ $this->title = 'Digital Library';
                                         <div class="fees__wrapper__block">
                                             <div class="table-responsive">
                                                Put banner image here
+                                               
                                             </div>
                                         </div>
                                     </div>
