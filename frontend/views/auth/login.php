@@ -66,11 +66,11 @@ $this->registerJs("AuthController.authenticate()");
         <div class="col-12 col-md-1">
         </div>
         <div class="col-12 col-md-10">
-            <?= \yii\bootstrap\Html::a('Online Course Material', 'https://nios.ac.in/online-course-material.aspx',['class' => 'button button--small button--radius blue mt-3', 'target'=>'_blank']); ?>
+            <?= \yii\bootstrap\Html::a('Online Course Material', 'https://nios.ac.in/online-course-material.aspx',['class' => 'button button--small button--radius grey mt-3', 'target'=>'_blank']); ?>
         
-            <?= \yii\bootstrap\Html::a('Tutor Marked Assignment', 'https://nios.ac.in/student-information-section/tutor-mark-assignment-status.aspx',['class' => 'button button--small button--radius blue mt-3', 'target'=>'_blank']); ?>
+            <?= \yii\bootstrap\Html::a('Tutor Marked Assignment', 'https://nios.ac.in/student-information-section/tutor-mark-assignment-status.aspx',['class' => 'button button--small button--radius mt-3', 'style' =>'background:#acbd23 ; box-shadow: 0 4px 0 0 #8e9d1c; color: #fff;','target'=>'_blank']); ?>
         
-            <?= \yii\bootstrap\Html::a('Result (Secondary, Senior Secondary and OBE Courses)', 'https://results.nios.ac.in/',['class' => 'button button--small button--radius blue mt-3', 'target'=>'_blank']); ?>
+            <?= \yii\bootstrap\Html::a('Result (Secondary, Senior Secondary and OBE Courses)', 'https://results.nios.ac.in/',['class' => 'button button--small button--radius mt-3','style' =>'background:#42a529 ; box-shadow: 0 4px 0 0 #2f8319; color: #fff;', 'target'=>'_blank']); ?>
         </div>
         <div class="col-12 col-md-1">
         </div>
