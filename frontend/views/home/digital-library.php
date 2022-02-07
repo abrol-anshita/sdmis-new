@@ -17,7 +17,7 @@ $this->title = 'Digital Library';
                                     <div class="document__wrapper fees__wrapper">
                                         <div class="fees__wrapper__block">
                                             <div class="table-responsive">
-                                               
+                                                <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/NIOSBanner_DigitalLibrary.jpg" class="imagepreview" style="width: 100%;" > 
 
                                             </div>
                                         </div>

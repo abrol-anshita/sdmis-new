@@ -23,7 +23,8 @@ $actionDropdown = "<div class='cog-select'>"
         . "</div>"
         . "<a href='javascript:;' class='button small grey triggerAction'>Apply</a>";
 
-$mappedDropdown = "<a href='javascript:;' class='button small grey js-mappedStudents'>Mapped Students</a>";
+$mappedButtonText = $searchModel->is_pcp_student == 1 ? 'Self Student': 'Mapped Student';
+$mappedDropdown = "<a href='javascript:;' class='button js-mappedStudents' style= 'background:#23c3bb; color: #fff;'>$mappedButtonText</a>";
 }
 
 ?>
@@ -51,7 +52,7 @@ $mappedDropdown = "<a href='javascript:;' class='button small grey js-mappedStud
                     ],
                     'dataProvider' => $dataProvider,
                     'summary' => "<div class='summary'>Showing <b>{begin} - {end}</b> of <b>{totalCount}</b> items.</div>",
-                    'layout' => "<div class='table--additionalOptions'><div class='select-section'>$actionDropdown $mappedDropdown</div></div><div class='table-responsive scrolling $noDataClass'>{items}</div>\n<div class='table__bottom-section'><div class='summary'>{summary}</div>\n<div class='table__bottom-section--pagination'>{pager}</div></div>",
+                    'layout' => "<div class='table--additionalOptions'><div class='select-section'>$actionDropdown </div>$mappedDropdown</div><div class='table-responsive scrolling $noDataClass'>{items}</div>\n<div class='table__bottom-section'><div class='summary'>{summary}</div>\n<div class='table__bottom-section--pagination'>{pager}</div></div>",
                     'filterSelector' => "input[name='ListTypeSearch[name]'],input[name='ListTypeSearch[type]']",
                     'emptyTextOptions' => ['class' => 'empty text-center'],
                     'pager' => [
