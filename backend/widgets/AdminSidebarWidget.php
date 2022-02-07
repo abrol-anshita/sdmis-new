@@ -874,7 +874,21 @@ class AdminSidebarWidget extends Widget
                         'name' => 'Add',
                     ]
                 ],
-            ]
+            ],
+            'report' => [
+                'icon' => 'fa fa-graduation-cap',
+                'url' => 'javascript:void()',
+                'name' => 'Report Manager',
+                'children' => [
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/auth/subject-expert-subject-and-medium-wise']),
+                        'name' => 'Subject Expert Report',
+                        'target' => '_blank',
+                    ],
+                    
+                ],
+            ],
         ];
     }
 
@@ -2317,11 +2331,31 @@ class AdminSidebarWidget extends Widget
                     ],
                 ],
             ],
-            'tmareport' => [
-                'icon' => 'fa fa-list',
-                'url' => Url::toRoute(['/auth/tma-report-subject-wise']),
-                'name' => 'Tma Report Subject Wise',
+            'report' => [
+                'icon' => 'fa fa-graduation-cap',
+                'url' => 'javascript:void()',
+                'name' => 'Report Manager',
+                'children' => [
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/auth/tma-report-subject-wise']),
+                        'name' => 'Tma Report Subject Wise',
+                        'target' => '_blank',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/auth/subject-expert-subject-and-medium-wise']),
+                        'name' => 'Subject Expert Report',
+                        'target' => '_blank',
+                    ],
+                    
+                ],
             ],
+            // 'tmareport' => [
+            //     'icon' => 'fa fa-list',
+            //     'url' => Url::toRoute(['/auth/tma-report-subject-wise']),
+            //     'name' => 'Tma Report Subject Wise',
+            // ],
             'studymaterial' => [
                 'icon' => 'fa fa-tachometer',
                 'url' => Url::toRoute(['/modules/study-center/study-material-dispatch']),

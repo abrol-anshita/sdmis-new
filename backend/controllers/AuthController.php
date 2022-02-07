@@ -1047,7 +1047,7 @@ class AuthController extends AdminController
             $params['mediumCode'] = $queryParams['mediumCode'];
         }
 
-        if (isset($queryParams['isActive'])) {
+        if (isset($queryParams['isActive']) && ( $queryParams['isActive'] == '0' || $queryParams['isActive'] == '1' )) {
             $params['isActive'] = $queryParams['isActive'];
         }
 
