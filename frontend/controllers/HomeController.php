@@ -1363,4 +1363,9 @@ class HomeController extends AppController
         return $model;
     }
 
+    public function actionDigitalLibrary()
+    {
+        return $this->render('digital-library');
+    }
+
 }
