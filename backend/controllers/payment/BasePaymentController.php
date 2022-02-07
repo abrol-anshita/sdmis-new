@@ -18,7 +18,7 @@ use common\models\Transaction;
  *
  * @author Nitish
  */
-class BasePaymentController extends \backend\controllers\AdminController
+class BasePaymentController extends \backend\controllers\HomeController
 {
 
     protected $userId = null;
@@ -102,6 +102,7 @@ class BasePaymentController extends \backend\controllers\AdminController
 
     public function actionFailed($postParams = null)
     {       
+        // echo '<pre>'; print_r($postParams);die;
         $responseTransactionId = null;
         $sessionTransaction = $this->getTransaction();
         try {
@@ -380,19 +381,19 @@ class BasePaymentController extends \backend\controllers\AdminController
     {
         try{
             $studentFeeModels = [];
-            if ($isExamFee) {
+            if ($isExamFee && count($this->studentFeeIds) > 0) {
+                $studentFeeModels = StudentFee::findById($this->studentFeeIds, [
+                    'payStatus' => StudentFee::STATUS_UNPAID,
+                    'resultCount' => ModelCache::RETURN_ALL
+                ]);
+                
+            } elseif(count($this->students) > 0) {
                 $studentFeeModels = StudentFee::findByAccountHeadCode(AccountHead::TYPE_REGISTRATION, [
                     'studentId' => $this->students,
                     'payStatus' => StudentFee::STATUS_UNPAID,
                     'resultCount' => ModelCache::RETURN_ALL
                 ]);
-            } else {
-                $studentFeeModels = StudentFee::findById($this->studentFeeIds, [
-                    'payStatus' => StudentFee::STATUS_UNPAID,
-                    'resultCount' => ModelCache::RETURN_ALL
-                ]);
             }
-            
             
             foreach ($studentFeeModels as $key => $studentFeeModel) {
                 $bulkTransactionDetail = new BulkTransactionDetail;
