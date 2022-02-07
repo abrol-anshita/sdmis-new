@@ -1002,4 +1002,73 @@ class AuthController extends AdminController
         ]);
     }
 
+    public function actionSubjectExpertSubjectAndMediumWise()
+    {
+        $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
+
+        $studyCenterCode = null;
+        $regionalCenterCode = null;
+        if (Yii::$app->user->hasStudyCenterRole()) {
+            if ($userConnectionModel == NULL || empty($userConnectionModel['study_center_id'])) {
+                throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+            }
+    
+            $studyCenterId = $userConnectionModel['study_center_id'];
+            $studyCenterModel = \common\models\StudyCenter::findById($studyCenterId);
+            //print_r($studyCenterModel);die;
+            $studyCenterCode = $studyCenterModel['code'];
+        }
+
+        if (Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole()) {
+            if ($userConnectionModel == NULL || empty($userConnectionModel['regional_code'])) {
+                throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+            }
+
+            $regionalCenterCode = $userConnectionModel['regional_code'];
+            
+        }
+        
+        $queryParams = Yii::$app->request->queryParams;
+        $params = [];
+
+        if (isset($queryParams['regionalCode']) && !empty($queryParams['regionalCode'])) {
+            $regionalCenterCode = $queryParams['regionalCode'];
+        }
+
+        if (isset($queryParams['studyCenterCode']) && !empty($queryParams['studyCenterCode'])) {
+            $studyCenterCode = $queryParams['studyCenterCode'];
+        }
+
+        if (isset($queryParams['subjectCode']) && !empty($queryParams['subjectCode'])) {
+            $params['subjectCode'] = $queryParams['subjectCode'];
+        }
+
+        if (isset($queryParams['mediumCode']) && !empty($queryParams['mediumCode'])) {
+            $params['mediumCode'] = $queryParams['mediumCode'];
+        }
+
+        if (isset($queryParams['isActive']) && ( $queryParams['isActive'] == '0' || $queryParams['isActive'] == '1' )) {
+            $params['isActive'] = $queryParams['isActive'];
+        }
+
+        $params['forceCache'] = true;
+        $params['cacheTime'] = \common\components\caching\base\Cache::CACHE_FOR_1HR;
+
+        $recordCountParams = $params;
+        $recordCountParams['countOnly'] = true;
+        $recordCountAll = \common\models\SubjectExpert::getSubjectExpertSubjecAndMediumtWise($studyCenterCode, $regionalCenterCode, $recordCountParams);
+        $pages = new \yii\data\Pagination(['totalCount' => $recordCountAll, 'pageSize' => \Yii::$app->params['paginationLimit']]);
+
+        $params['offset'] = $pages->offset; 
+        $params['limit'] = $pages->limit;
+
+        $records = \common\models\SubjectExpert::getSubjectExpertSubjecAndMediumtWise($studyCenterCode, $regionalCenterCode, $params);
+        // echo "<pre>";
+        // print_r($records);die;
+        return $this->render('subject-expert-subject-and-medium-wise.php', [
+                    'records' =>  $records,
+                    'pages' =>  $pages
+        ]);
+    }
+
 }

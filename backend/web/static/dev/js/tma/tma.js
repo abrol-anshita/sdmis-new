@@ -78,6 +78,15 @@ var TmaController = (function ($) {
             });
         },
 
+        mappedButton: function () {
+            $(".js-mappedStudents").on('click', function (e) {
+                //alert('sdfg');
+                var elem = $(".js-mappedStudentSearch");
+                elem.val(1);
+                $('#TmaSearchForm').submit();
+            });
+        },
+
         tmaMarksTotal: function () {
             $(".js-calc").on('keyup', function (e) {
                 var totalSum = 0;
@@ -517,6 +526,7 @@ TmaController.CreateUpdate = (function ($) {
         TmaController.tmaCheckBox();
         TmaController.tmaMarksTotal();
         TmaController.confirmSubmitMarks();
+        TmaController.mappedButton();
     };
     return {
         init: function () {

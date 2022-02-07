@@ -13,6 +13,7 @@ $actionUrl = '';
 Yii::$app->session->set('summaryUrl', Url::current([], TRUE));
 Yii::$app->session->set('backUrl', Url::current([], TRUE));
 $actionDropdown = '';
+$mappedDropdown ='';
 if(Yii::$app->user->hasRcExaminationRole() || Yii::$app->user->hasStudyCenterRole()){
 $role = '';
 $actionDropdown = "<div class='cog-select'>"
@@ -21,6 +22,7 @@ $actionDropdown = "<div class='cog-select'>"
         . "</select>"
         . "</div>"
         . "<a href='javascript:;' class='button small grey triggerAction'>Apply</a>";
+$mappedDropdown = "<a href='javascript:;' class='button small grey js-mappedStudents'>Mapped Students</a>";
 }
 
 ?>
@@ -48,7 +50,7 @@ $actionDropdown = "<div class='cog-select'>"
                     ],
                     'dataProvider' => $dataProvider,
                     'summary' => "<div class='summary'>Showing <b>{begin} - {end}</b> of <b>{totalCount}</b> items.</div>",
-                    'layout' => "<div class='table--additionalOptions'><div class='select-section'>$actionDropdown</div></div><div class='table-responsive scrolling $noDataClass'>{items}</div>\n<div class='table__bottom-section'><div class='summary'>{summary}</div>\n<div class='table__bottom-section--pagination'>{pager}</div></div>",
+                    'layout' => "<div class='table--additionalOptions'><div class='select-section'>$actionDropdown $mappedDropdown</div></div><div class='table-responsive scrolling $noDataClass'>{items}</div>\n<div class='table__bottom-section'><div class='summary'>{summary}</div>\n<div class='table__bottom-section--pagination'>{pager}</div></div>",
                     'filterSelector' => "input[name='ListTypeSearch[name]'],input[name='ListTypeSearch[type]']",
                     'emptyTextOptions' => ['class' => 'empty text-center'],
                     'pager' => [

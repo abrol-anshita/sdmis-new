@@ -178,6 +178,55 @@ class SubjectExpert extends BaseSubjectExpert implements IdentityInterface
             $modelAQ->andWhere(['or', ['like', 'name', $params['search']], ['like', 'email', $params['search']]]);
         }
 
+        if (isset($params['regionalCode'])) {
+            $modelAQ->andWhere($tableName . '.regional_code =:regionalCode', [':regionalCode' => $params['regionalCode']]);
+        }
+
+        if (isset($params['joinRegional'])) {
+            $modelAQ->{$params['joinRegional']}('regional', 'regional.code = subject_expert.regional_code');
+        }
+
+        if (isset($params['joinSubjectExpertDetail'])) {
+            $modelAQ->{$params['joinSubjectExpertDetail']}('subject_expert_detail', 'subject_expert_detail.subject_expert_id = subject_expert.id');
+        
+            if (isset($params['joinSubjectBySubjectExpertDetail'])) {
+                $modelAQ->{$params['joinSubjectBySubjectExpertDetail']}('subject', 'subject.code = subject_expert_detail.subject_code');
+
+                if (isset($params['subjectCode'])) {
+                    $modelAQ->andWhere('subject_expert_detail.subject_code = :subjectCode', [':subjectCode' => $params['subjectCode']]);
+                }
+            }
+
+            if (isset($params['joinMediumBySubjectExpertDetail'])) {
+                $modelAQ->{$params['joinMediumBySubjectExpertDetail']}('medium', 'medium.code = subject_expert_detail.medium_code');
+
+                if (isset($params['mediumCode'])) {
+                    $modelAQ->andWhere('subject_expert_detail.medium_code = :mediumCode', [':mediumCode' => $params['mediumCode']]);
+                }
+            }
+        }
+
+        if (isset($params['joinStudyCenter'])) {
+            $modelAQ->{$params['joinStudyCenter']}('study_center', 'study_center.id = subject_expert.study_center_id AND study_center.category = 1');
+        
+            if (isset($params['studyCenterCode'])) {
+                $modelAQ->andWhere('study_center.code =:studyCenterCode', [':studyCenterCode' => $params['studyCenterCode']]);
+            }
+
+            if (isset($params['isActive'])) {
+                $modelAQ->andWhere('study_center.is_active =:isActive', [':isActive' => $params['isActive']]);
+            }
+            
+            if (isset($params['joinStateByStudyCenter'])) {
+                $modelAQ->{$params['joinStateByStudyCenter']}('state', 'state.code = study_center.state_code');
+            }
+
+            if (isset($params['joinDistrictByStudyCenter'])) {
+                $modelAQ->{$params['joinDistrictByStudyCenter']}('district', 'district.code = study_center.district_code');
+            }
+
+        }
+
         // echo $modelAQ->createCommand()->rawSql; die;
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
@@ -360,6 +409,51 @@ class SubjectExpert extends BaseSubjectExpert implements IdentityInterface
         }
 
         return true;
+    }
+
+    public static function getSubjectExpertSubjecAndMediumtWise($studyCenterCode = null, $regionalCenterCode = null, $params = [])
+    {
+        
+        $queryParams = [
+            'selectCols' => [
+                new \yii\db\Expression("DISTINCT regional_code, CONCAT(regional_code,' - ',regional.name) RCName"),
+                new \yii\db\Expression("CONCAT(study_center.code,' - ',study_center.name) AIName"),
+                'district.name DistName',
+                'state.name StateName',
+                new \yii\db\Expression("CASE WHEN study_center.is_active = 1 THEN 'Active' WHEN study_center.is_active = 0 THEN 'InActive' END AIStatus"),
+                new \yii\db\Expression("GROUP_CONCAT(DISTINCT subject.name) Subjects"),
+                new \yii\db\Expression("GROUP_CONCAT(DISTINCT medium.name) SubMedium"),
+                new \yii\db\Expression("COUNT(DISTINCT subject_expert.id) TotSubExpert")
+            ],
+            'joinRegional' => 'innerjoin',
+            'joinStudyCenter' => 'leftjoin',
+            'joinSubjectExpertDetail' => 'innerjoin',
+            'joinMediumBySubjectExpertDetail' => 'innerjoin',
+            'joinSubjectBySubjectExpertDetail' => 'innerjoin',
+            'joinStateByStudyCenter' => 'innerjoin',
+            'joinDistrictByStudyCenter' => 'innerjoin',
+
+            // 'printQ' => 1,
+            'groupBy' => [
+                new \yii\db\Expression("regional_code, CONCAT(regional_code,' - ',regional.name)"), 
+                new \yii\db\Expression("CONCAT(study_center.code,' - ',study_center.name)"),
+                'district.name', 
+                'state.name', 
+                new \yii\db\Expression("CASE WHEN study_center.is_active = 1 THEN 'Active' WHEN study_center.is_active = 0 THEN 'InActive' END")
+            ],
+            'resultCount' => caching\ModelCache::RETURN_ALL
+        ];
+
+        if(!empty($studyCenterCode)){
+            $queryParams['studyCenterCode'] = $studyCenterCode;
+        }
+        if(!empty($regionalCenterCode)){
+            $queryParams['regionalCode'] = $regionalCenterCode;
+        }
+
+        $records = self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
+        
+        return $records;
     }
     
 }
