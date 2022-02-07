@@ -142,17 +142,17 @@ $academicYearList = \common\models\AcademicYear::getAllAcademicYears([
             ?>
         </li>
         <?php if (Yii::$app->user->hasStudyCenterRole()): ?>
-        <!-- <li>
-            <//?=
+        <li>
+            <?=
                 $form->field($model, 'is_pcp_student', [
                     'template' => "{label}\n{input}\n{hint}\n{error}",
                 ])
                 ->dropDownList(
-                        [ 0 => 'Self', 1 => 'Mapped'], ['class' => 'chzn-select', 'prompt' => 'Select Student Type']
+                        [ 0 => 'Self', 1 => 'Mapped'], ['class' => 'chzn-select js-mappedStudentSearch', 'prompt' => 'Select Student Type']
                 )->label(FALSE);
             ?>
-        </li> -->
-        <?= $form->field($model, 'is_pcp_student')->hiddenInput(['class'=>'js-mappedStudentSearch','value' => 0])->label(false); ?>
+        </li>
+        <!-- <//?= $form->field($model, 'is_pcp_student')->hiddenInput(['class'=>'js-mappedStudentSearch','value' => 0])->label(false); ?> -->
         <?php endif; ?>
         <?php if (Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasAdminRole()): ?>
             <li>

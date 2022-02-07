@@ -81,8 +81,13 @@ var TmaController = (function ($) {
         mappedButton: function () {
             $(".js-mappedStudents").on('click', function (e) {
                 //alert('sdfg');
+                // var button = $(this);
                 var elem = $(".js-mappedStudentSearch");
-                elem.val(1);
+                if(elem.val() == 1) {
+                    elem.val(0);
+                }else{
+                    elem.val(1);
+                }
                 $('#TmaSearchForm').submit();
             });
         },
