@@ -504,7 +504,11 @@ use common\models\Student;
                             <li class="dropdown">
                                 <a href="javascript:;">Important Links</a>
                                 <ul class="sub-menu">  
-                                   
+                                    <li class="">
+                                        <a href="<?= Url::toRoute(['/home/digital-library']); ?>" target="_blank"> 
+                                            Digital Library
+                                        </a> 
+                                    </li>
                                     <li class="">
                                         <a href="<?= Url::toRoute(['/home/video-gallery']); ?>" target="_blank"> 
                                             Course Video Gallery
@@ -541,11 +545,6 @@ use common\models\Student;
                                     <li class="">
                                         <a href="<?= Url::toRoute(['/home/query-related']); ?>" target="_blank"> 
                                             For Books / Study Material
-                                        </a> 
-                                    </li>
-                                    <li class="">
-                                        <a href="<?= Url::toRoute(['/home/digital-library']); ?>" target="_blank"> 
-                                            Digital Library
                                         </a> 
                                     </li>
                                     <li class="">
