@@ -544,6 +544,11 @@ use common\models\Student;
                                         </a> 
                                     </li>
                                     <li class="">
+                                        <a href="<?= Url::toRoute(['/home/digital-library']); ?>" target="_blank"> 
+                                            Digital Library
+                                        </a> 
+                                    </li>
+                                    <li class="">
                                         <a href="Javascript:;"> Learner Support Centre</a> 
                                     </li>
                                 </ul>
