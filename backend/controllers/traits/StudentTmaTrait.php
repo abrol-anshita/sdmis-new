@@ -511,8 +511,8 @@ trait StudentTmaTrait
     }
     
     private function _checkEntryOpen(){
-        $entryOpen = true;
-        if (Yii::$app->user->hasStudyCenterRole() || Yii::$app->user->hasProjectManagerRole())
+        $entryOpen = '';
+        if (Yii::$app->user->hasStudyCenterRole() || Yii::$app->user->hasProjectManagerRole() || Yii::$app->user->hasAdminRole())
         {       
             $entryOpen = \common\models\BlockDate::getAITmaMarkSession(\common\models\Stream::STREAM_1CODE);
         }
