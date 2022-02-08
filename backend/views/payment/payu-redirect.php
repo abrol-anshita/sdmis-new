@@ -14,3 +14,4 @@
 <script>
 	document.f1.submit();
 </script>
+<?php die; ?>
