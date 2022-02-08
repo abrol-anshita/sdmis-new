@@ -29,11 +29,10 @@ use Yii;
  * @property int|null $tma_q4_mark
  * @property int|null $tma_q5_mark
  * @property int|null $tma_q6_mark
- * @property int|null $tma_allocation_status
- * @property int|null $tma_evaluation_status
+ * @property int $tma_allocation_status
+ * @property int $tma_evaluation_status
  * @property int|null $subject_expert_id
  * @property int|null $subject_expert_detail_id
- * @property string|null $tma_comments
  * @property int|null $created_on
  * @property int|null $modified_on
  * @property int|null $created_by
@@ -66,7 +65,6 @@ class StudentSubject extends \yii\db\ActiveRecord
             [['student_id', 'subject_code', 'course_group_id'], 'required'],
             [['student_id', 'subject_code', 'result', 'course_group_id', 'is_tma', 'is_transfer_of_credit', 'transfer_of_credit_status', 'tma_media_id', 'tma_marks', 'tma_revised_marks', 'is_tma_checked', 'tma_status', 'tma_received', 'tma_medium_code', 'tma_q1_mark', 'tma_q2_mark', 'tma_q3_mark', 'tma_q4_mark', 'tma_q5_mark', 'tma_q6_mark', 'tma_allocation_status', 'tma_evaluation_status', 'subject_expert_id', 'subject_expert_detail_id', 'created_on', 'modified_on', 'created_by', 'modified_by'], 'integer'],
             [['transfer_of_credit_theory_mark', 'transfer_of_credit_practical_mark'], 'number'],
-            [['tma_comments'], 'string', 'max' => 500],
             [['student_id', 'subject_code'], 'unique', 'targetAttribute' => ['student_id', 'subject_code']],
             [['course_group_id'], 'exist', 'skipOnError' => true, 'targetClass' => CourseGroup::className(), 'targetAttribute' => ['course_group_id' => 'id']],
             [['student_id'], 'exist', 'skipOnError' => true, 'targetClass' => Student::className(), 'targetAttribute' => ['student_id' => 'id']],
@@ -110,7 +108,6 @@ class StudentSubject extends \yii\db\ActiveRecord
             'tma_evaluation_status' => 'Tma Evaluation Status',
             'subject_expert_id' => 'Subject Expert ID',
             'subject_expert_detail_id' => 'Subject Expert Detail ID',
-            'tma_comments' => 'Tma Comments',
             'created_on' => 'Created On',
             'modified_on' => 'Modified On',
             'created_by' => 'Created By',

@@ -18,7 +18,7 @@ use common\models\Transaction;
  *
  * @author Nitish
  */
-class BasePaymentController extends \backend\controllers\AdminController
+class BasePaymentController extends \backend\controllers\HomeController
 {
 
     protected $userId = null;
@@ -102,6 +102,7 @@ class BasePaymentController extends \backend\controllers\AdminController
 
     public function actionFailed($postParams = null)
     {       
+        // echo '<pre>'; print_r($postParams);die;
         $responseTransactionId = null;
         $sessionTransaction = $this->getTransaction();
         try {
@@ -393,7 +394,6 @@ class BasePaymentController extends \backend\controllers\AdminController
                     'resultCount' => ModelCache::RETURN_ALL
                 ]);
             }
-            
             
             foreach ($studentFeeModels as $key => $studentFeeModel) {
                 $bulkTransactionDetail = new BulkTransactionDetail;

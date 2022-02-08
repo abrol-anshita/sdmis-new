@@ -296,7 +296,7 @@ $form = ActiveForm::begin([
                                             <?php } ?>
                                             <?= $form->field($model, 'isBirthCertificateUpload')->hiddenInput()->label(false); ?>
                                         </div>
-                                        <?php if (Yii::$app->student->identity->is_special_category != Student::SPECIAL_CATEGORY_ITI): ?>
+                                        <?php if (!in_array(Yii::$app->student->identity->is_special_category, [Student::SPECIAL_CATEGORY_ITI, Student::SPECIAL_CATEGORY_OOSC])): ?>
                                             <div class="col-12 document__withdata">
                                                 <?php
                                                 if ($isEligible && !in_array(Yii::$app->student->identity->application_status, $studentAppStatus) &&
@@ -351,7 +351,7 @@ $form = ActiveForm::begin([
                                                 <?= $form->field($model, 'isPrevMarksheetUpload')->hiddenInput()->label(false); ?>
                                             </div>
                                         <?php endif; ?>
-
+                                        <?php if (Yii::$app->student->identity->is_special_category !== Student::SPECIAL_CATEGORY_OOSC): ?>
                                         <div class="col-12 document__withdata">
                                             <?php
                                             if ($isEligible && !in_array(Yii::$app->student->identity->application_status, $studentAppStatus) &&
@@ -405,6 +405,7 @@ $form = ActiveForm::begin([
                                             <?php } ?>
                                             <?= $form->field($model, 'isPreviousQualUpload')->hiddenInput()->label(false); ?>
                                         </div>
+                                        <?php endif; ?>
                                         <div class="col-12 document__withdata">
                                             <?php
                                             if ($isEligible && !in_array(Yii::$app->student->identity->application_status, $studentAppStatus) &&
@@ -559,6 +560,7 @@ $form = ActiveForm::begin([
                                             <?php } ?>
                                             <?= $form->field($model, 'isDisabilityUpload')->hiddenInput()->label(false); ?>
                                         </div>
+                                        <?php if (Yii::$app->student->identity->is_special_category !== Student::SPECIAL_CATEGORY_OOSC): ?>
                                         <div class="col-12 document__withdata">
                                             <?php
                                             if ($isEligible && !in_array(Yii::$app->student->identity->application_status, $studentAppStatus) &&
@@ -609,6 +611,7 @@ $form = ActiveForm::begin([
                                             <?php } ?>
                                             <?= $form->field($model, 'isExServicemanUpload')->hiddenInput()->label(false); ?>
                                         </div>
+                                        <?php endif; ?>
                                         <div class="col-12 document__withdata">
                                             <?php
                                             if ($isEligible && !in_array(Yii::$app->student->identity->application_status, $studentAppStatus) &&

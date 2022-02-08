@@ -9,23 +9,26 @@ use Yii;
  *
  * @property int $id
  * @property string $guid
- * @property int $admission_type
+ * @property int|null $admission_type
  * @property int $academic_year_code
  * @property int $stream_code
+ * @property int $category_id
  * @property int $course_code
+ * @property int|null $country_code
  * @property int $is_active
  * @property int $is_deleted
- * @property int $created_on
+ * @property int|null $created_on
  * @property int $created_by
- * @property int $modified_on
- * @property int $modified_by
+ * @property int|null $modified_on
+ * @property int|null $modified_by
  *
  * @property AcademicYear $academicYearCode
+ * @property Country $countryCode
  * @property Course $courseCode
  * @property User $createdBy
+ * @property FeeDetail[] $feeDetails
  * @property User $modifiedBy
  * @property Stream $streamCode
- * @property FeeDetail[] $feeDetails
  */
 class Fee extends \yii\db\ActiveRecord
 {
@@ -44,11 +47,12 @@ class Fee extends \yii\db\ActiveRecord
     {
         return [
             [['guid', 'academic_year_code', 'stream_code', 'course_code', 'created_by'], 'required'],
-            [['admission_type', 'academic_year_code', 'stream_code', 'course_code', 'is_active', 'is_deleted', 'created_on', 'created_by', 'modified_on', 'modified_by'], 'integer'],
+            [['admission_type', 'academic_year_code', 'stream_code', 'category_id', 'course_code', 'country_code', 'is_active', 'is_deleted', 'created_on', 'created_by', 'modified_on', 'modified_by'], 'integer'],
             [['guid'], 'string', 'max' => 40],
             [['guid'], 'unique'],
-            [['academic_year_code', 'stream_code', 'course_code', 'admission_type'], 'unique', 'targetAttribute' => ['academic_year_code', 'stream_code', 'course_code', 'admission_type']],
+            [['academic_year_code', 'stream_code', 'course_code', 'country_code'], 'unique', 'targetAttribute' => ['academic_year_code', 'stream_code', 'course_code', 'country_code']],
             [['academic_year_code'], 'exist', 'skipOnError' => true, 'targetClass' => AcademicYear::className(), 'targetAttribute' => ['academic_year_code' => 'code']],
+            [['country_code'], 'exist', 'skipOnError' => true, 'targetClass' => Country::className(), 'targetAttribute' => ['country_code' => 'code']],
             [['course_code'], 'exist', 'skipOnError' => true, 'targetClass' => Course::className(), 'targetAttribute' => ['course_code' => 'code']],
             [['created_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['created_by' => 'id']],
             [['modified_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['modified_by' => 'id']],
@@ -62,22 +66,26 @@ class Fee extends \yii\db\ActiveRecord
     public function attributeLabels()
     {
         return [
-            'id' => Yii::t('app', 'ID'),
-            'guid' => Yii::t('app', 'Guid'),
-            'admission_type' => Yii::t('app', 'Admission Type'),
-            'academic_year_code' => Yii::t('app', 'Academic Year Code'),
-            'stream_code' => Yii::t('app', 'Stream Code'),
-            'course_code' => Yii::t('app', 'Course Code'),
-            'is_active' => Yii::t('app', 'Is Active'),
-            'is_deleted' => Yii::t('app', 'Is Deleted'),
-            'created_on' => Yii::t('app', 'Created On'),
-            'created_by' => Yii::t('app', 'Created By'),
-            'modified_on' => Yii::t('app', 'Modified On'),
-            'modified_by' => Yii::t('app', 'Modified By'),
+            'id' => 'ID',
+            'guid' => 'Guid',
+            'admission_type' => 'Admission Type',
+            'academic_year_code' => 'Academic Year Code',
+            'stream_code' => 'Stream Code',
+            'category_id' => 'Category ID',
+            'course_code' => 'Course Code',
+            'country_code' => 'Country Code',
+            'is_active' => 'Is Active',
+            'is_deleted' => 'Is Deleted',
+            'created_on' => 'Created On',
+            'created_by' => 'Created By',
+            'modified_on' => 'Modified On',
+            'modified_by' => 'Modified By',
         ];
     }
 
     /**
+     * Gets query for [[AcademicYearCode]].
+     *
      * @return \yii\db\ActiveQuery
      */
     public function getAcademicYearCode()
@@ -86,6 +94,18 @@ class Fee extends \yii\db\ActiveRecord
     }
 
     /**
+     * Gets query for [[CountryCode]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getCountryCode()
+    {
+        return $this->hasOne(Country::className(), ['code' => 'country_code']);
+    }
+
+    /**
+     * Gets query for [[CourseCode]].
+     *
      * @return \yii\db\ActiveQuery
      */
     public function getCourseCode()
@@ -94,6 +114,8 @@ class Fee extends \yii\db\ActiveRecord
     }
 
     /**
+     * Gets query for [[CreatedBy]].
+     *
      * @return \yii\db\ActiveQuery
      */
     public function getCreatedBy()
@@ -102,6 +124,18 @@ class Fee extends \yii\db\ActiveRecord
     }
 
     /**
+     * Gets query for [[FeeDetails]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getFeeDetails()
+    {
+        return $this->hasMany(FeeDetail::className(), ['fee_id' => 'id']);
+    }
+
+    /**
+     * Gets query for [[ModifiedBy]].
+     *
      * @return \yii\db\ActiveQuery
      */
     public function getModifiedBy()
@@ -110,18 +144,12 @@ class Fee extends \yii\db\ActiveRecord
     }
 
     /**
+     * Gets query for [[StreamCode]].
+     *
      * @return \yii\db\ActiveQuery
      */
     public function getStreamCode()
     {
         return $this->hasOne(Stream::className(), ['code' => 'stream_code']);
-    }
-
-    /**
-     * @return \yii\db\ActiveQuery
-     */
-    public function getFeeDetails()
-    {
-        return $this->hasMany(FeeDetail::className(), ['fee_id' => 'id']);
     }
 }

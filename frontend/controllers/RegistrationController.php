@@ -156,8 +156,7 @@ class RegistrationController extends AppController
         }
         if (!Yii::$app->student->isGuest && $this->_studentModel->pay_status == Student::PAY_STATUS_PAID && !Student::isAppliedForChange($this->_studentModel->id)) {
             throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
-        }
-        
+        }        
         
         $model = new \frontend\models\RegistrationForm;
         $skipOtpCategories = $model->checkSkipOtp();
@@ -198,14 +197,13 @@ class RegistrationController extends AppController
             $model->load(Yii::$app->request->post());
             if (empty($model->guid)) {
                 if($model->validate_otp == 0){
-                    $model->mobile_no = Student::generateMobileNumber($model->is_special_category);
-                    //$model->mobile_no = '1111111110';
-                    $model->email = $model->mobile_no.'@nios.ac.in';
+                    // $model->mobile_no = Student::generateMobileNumber($model->is_special_category);
+                    // //$model->mobile_no = '1111111110';
+                    // $model->email = $model->mobile_no.'@nios.ac.in';
                 }
             }
             if ($model->validate() && $model->validateBasicDetail()) {
-                $model->postBasicDetails();
-               
+                $model->postBasicDetails();               
 //                if (!Yii::$app->student->isGuest && $this->_studentModel->pay_status == Student::PAY_STATUS_PAID && Student::isAppliedForChange($this->_studentModel->id)) {
 //                    return $this->redirect(['review']);
 //                }
@@ -460,7 +458,8 @@ class RegistrationController extends AppController
     }
 
     public function actionReview()
-    {
+    {        
+        Yii::$app->db->createCommand("SET SESSION sql_mode=(SELECT REPLACE(@@sql_mode,'ONLY_FULL_GROUP_BY',''))")->execute();
         $token = null;
         $aiUserInfo = $this->_validateAiRegistration();
         if (!empty($aiUserInfo) && !empty($this->_studentModel)) {

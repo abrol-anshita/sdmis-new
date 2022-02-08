@@ -229,24 +229,35 @@ class StudentFee extends BaseStudentFee
             throw new \components\exceptions\AppException('No Student Found with the given Id', 404);
         }
 
-        $fees = \common\models\Fee::findByKeys([
+        $feeParams = [
             'academicYearCode' => $studentModel->academic_year_code,
             'streamCode' => $studentModel->stream_code,
             'courseCode' => $studentModel->course_code,
-        ]);
+        ];
         if ($studentModel->existing_learner == Student::IS_EXISTING_LEARNER_YES) {
             if ($studentModel->course_code == Course::SECONDARY) {
                 $streamCode = Stream::STREAM_3CODE;
             } else {
                 $streamCode = Stream::STREAM_4CODE;
             }
-            $fees = \common\models\Fee::findByKeys([
+            $feeParams = [
                 'academicYearCode' => $studentModel->academic_year_code,
                 'streamCode' => $streamCode,
                 'courseCode' => $studentModel->course_code,
                 'admissionType' => $studentModel->admission_type,
-            ]);
+            ];
         }
+        if ($studentModel->is_special_category == Student::SPECIAL_CATEGORY_OOSC) {
+            $feeParams = [
+                'academicYearCode' => $studentModel->academic_year_code,
+                'streamCode' => $studentModel->stream_code,
+                'courseCode' => $studentModel->course_code,
+                'admissionType' => $studentModel->admission_type,
+                'categoryId' => $studentModel->is_special_category
+            ];
+        }
+
+        $fees = \common\models\Fee::findByKeys($feeParams);
 
         if (empty($fees)) {
             throw new \components\exceptions\AppException('Fees data Not found !!');
@@ -255,6 +266,8 @@ class StudentFee extends BaseStudentFee
         $feeDetail = \common\models\FeeDetail::findByFeeId($fees['id'], [
             'resultCount' => 'all',
         ]);
+
+        // echo '<pre>'; print_r($feeDetail);die;
 
         if (empty($feeDetail)) {
             throw new \components\exceptions\AppException('Fees Detail data Not found !!');
@@ -284,9 +297,8 @@ class StudentFee extends BaseStudentFee
 
         $query = "select student_exam_ondemand.exam_center_code, regional_code from student_exam_ondemand
                     inner join exam_center on exam_center.code = student_exam_ondemand.exam_center_code
-                     where student_id = {$studentModel->id} group by regional_code
-                    order by id desc";
-
+                     where student_id = {$studentModel->id}";// group by regional_code order by id desc";
+        
         $rcDetail = Yii::$app->db->createCommand($query)->queryAll();
         $rcChangeCount = 0;
         if (!empty($rcDetail)) {
@@ -321,7 +333,25 @@ class StudentFee extends BaseStudentFee
         if ($studentModel->is_special_category == Student::SPECIAL_CATEGORY_ITI) {
             $changeSubjectCount = 0;
         }
-        if ($studentModel->stream_code == Stream::STREAM_1CODE && $studentModel->existing_learner == Student::IS_EXISTING_LEARNER_NO) {
+
+        if ($studentModel->is_special_category == Student::SPECIAL_CATEGORY_OOSC) {
+            foreach ($feeDetail as $value) {
+                if ($value['fee_type'] == FeeDetail::TYPE_OOSC_REGISTRATION_FEE) {
+                    $list[$value['fee_type']][] = $amount = $value['amount'];
+                    $list[$value['fee_type']][] = $value['amount'];
+                    $list[$value['fee_type']][] = 1;
+                    $totalFees += $amount;
+                }
+                if ($value['fee_type'] == FeeDetail::APPLICATION_FORM_FEE) {
+                    $list[$value['fee_type']][] = $amount = $value['amount'];
+                    $list[$value['fee_type']][] = $value['amount'];
+                    $list[$value['fee_type']][] = 1;
+                    $totalFees += $amount;
+                }
+            }
+            $list['totalFees'] = $totalFees;
+            return self::addFees($list, $studentModel);
+        } elseif ($studentModel->stream_code == Stream::STREAM_1CODE && $studentModel->existing_learner == Student::IS_EXISTING_LEARNER_NO) {
             if ($studentModel->part_admission == Student::IS_PART_ADMISSION_YES || $mainSubjectsCount < 5) {
                 foreach ($feeDetail as $value) {
                     if ($value['fee_type'] == FeeDetail::PART_ADMISSION_REGISTRATION_FEE_PER_SUBJECT) {

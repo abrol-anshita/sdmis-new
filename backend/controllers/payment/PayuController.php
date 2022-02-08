@@ -56,6 +56,7 @@ class PayuController extends BasePaymentController
     public function actionFailed($postParams = null)
     {
         $postParams = Yii::$app->request->post();
+        // print_r($postParams);die;
         if (empty($postParams)) {
             throw new AppException("Oops! We are unable to process this payment due to invalid response from payment gateway.");
         }
