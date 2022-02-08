@@ -64,8 +64,9 @@ $form = ActiveForm::begin([
         <?=
         $form->field($model, 'mobile')->textInput([
             'autofocus' => true,
+            'maxlength' => 10,
             'class' => 'c9n-ippt',
-            'placeholder' => 'MObile',
+            'placeholder' => 'Mobile',
             'disabled' => $disbled
         ])
         ?>

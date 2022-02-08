@@ -1948,8 +1948,23 @@ class AdminSidebarWidget extends Widget
                   
                 ],
             ],
-          
-            
+            'subject-expert' => [
+                'icon' => 'fa fa-user',
+                'url' => 'javascript:void(0)',
+                'name' => 'Subject Expert',
+                'children' => [
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/subject-expert/index']),
+                        'name' => 'Summary',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/subject-expert/basic-details']),
+                        'name' => 'Add',
+                    ]
+                ],
+            ]
         ];
 //        $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
         //        if(!empty($userConnectionModel) && !empty($userConnectionModel['regional_code']) &&
@@ -2133,6 +2148,23 @@ class AdminSidebarWidget extends Widget
                 'url' => Url::toRoute(['/auth/tma-report-subject-wise']),
                 'name' => 'TMA Report Subject Wise',
             ],
+            'subject-expert' => [
+                'icon' => 'fa fa-user',
+                'url' => 'javascript:void(0)',
+                'name' => 'Subject Expert',
+                'children' => [
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/subject-expert/index']),
+                        'name' => 'Summary',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/subject-expert/basic-details']),
+                        'name' => 'Add',
+                    ]
+                ],
+            ]
 //            'public-exam-attendance' => [
             //                'icon' => 'fa fa-list',
             //                'url' => Url::toRoute(['/modules/regional/public-exam-center']),

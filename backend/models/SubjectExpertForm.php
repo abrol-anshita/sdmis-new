@@ -156,7 +156,7 @@ class SubjectExpertForm extends Model
                 $subjectExpertModel->retirement_date = date('Y-m-d', strtotime($this->retirement_date));
             }
             if ($subjectExpertModel->isNewRecord) {
-                if (Yii::$app->user->hasRegionalCenterRole()) {
+                if (Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasVerifierRole()) {
                     $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
                     $subjectExpertModel->regional_code = $userConnectionModel['regional_code'];
                 }
