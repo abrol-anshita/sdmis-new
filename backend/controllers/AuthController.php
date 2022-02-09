@@ -1071,4 +1071,32 @@ class AuthController extends AdminController
         ]);
     }
 
+    public function actionTmaStatusReport()
+    {
+        
+
+        if (isset($queryParams['inTmaReceived']) && !empty($queryParams['inTmaReceived'])) {
+            $params['inTmaReceived'] = $queryParams['inTmaReceived'];
+        }
+
+        if (isset($queryParams['isTmaEvaluated']) && !empty($queryParams['isTmaEvaluated'])) {
+            $params['isTmaEvaluated'] = $queryParams['isTmaEvaluated'];
+        }
+
+        $this->layout = 'public-report';
+        $queryParams = Yii::$app->request->queryParams;
+        $params = [];
+
+        $params['forceCache'] = true;
+        $params['cacheTime'] = \common\components\caching\base\Cache::CACHE_FOR_1HR;
+
+        $records = \common\models\StudentSubject::getTmaStatus($params);
+        // echo "<pre>";
+        // print_r($records);die;
+        return $this->render('tma-status-report.php', [
+                    'records' =>  $records
+                    
+        ]);
+    }
+
 }
