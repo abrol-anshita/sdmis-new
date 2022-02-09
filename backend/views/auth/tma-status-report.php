@@ -10,9 +10,9 @@ $this->title = "Tma Status Report";
             <div class="body-content__wrapper">
                 <h1 class="main-title">RC Wise Tma Status Report</h1>
                 <div class="filters">
-                    
+                    <?= $this->render('partials/_tma_status_search-form')?>
                 </div>
-                <div class="table-responsive withFixHeight">
+                <div class="table-responsive scrolling withFixHeight">
                     <table class="table-customized table-bordered table table-striped">
                         <thead>
                             <tr>
@@ -27,6 +27,9 @@ $this->title = "Tma Status Report";
                                 <th>Tma Uploaded Online With Late Fee</th>
                                 <th>Tma Not Evaluated</th>
                                 <th>Tma Evaluated</th>
+                                <th>Tma Allocation Pending</th>
+                                <th>Tma Allocated</th>
+                                <th>Tma Re-Allocated</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -42,6 +45,9 @@ $this->title = "Tma Status Report";
                                 $tmaUploadedOnlineWithLateFee = 0;
                                 $tmaNotEvaluated = 0;
                                 $tmaEvaluated = 0;
+                                $tmaAllocationPending = 0;
+                                $tmaAllocated = 0;
+                                $tmaReAllocated = 0;
                                 foreach ($records as $key => $record):
                                     $totalStudents += $record['totalStudents'];
                                     $tmaNotReceived += $record['tmaNotReceived'];
@@ -52,6 +58,9 @@ $this->title = "Tma Status Report";
                                     $tmaUploadedOnlineWithLateFee += $record['tmaUploadedOnlineWithLateFee'];
                                     $tmaNotEvaluated += $record['tmaNotEvaluated'];
                                     $tmaEvaluated += $record['tmaEvaluated'];
+                                    $tmaAllocationPending += $record['tmaAllocationPending'];
+                                    $tmaAllocated += $record['tmaAllocated'];
+                                    $tmaReAllocated += $record['tmaReAllocated'];
                                     ?>
                                     <tr >
                                         <td align="right"><?= $count++; ?></td>
@@ -65,6 +74,9 @@ $this->title = "Tma Status Report";
                                         <td><?= $record['tmaUploadedOnlineWithLateFee']; ?></td>
                                         <td><?= $record['tmaNotEvaluated']; ?></td>
                                         <td><?= $record['tmaEvaluated']; ?></td>
+                                        <td><?= $record['tmaAllocationPending']; ?></td>
+                                        <td><?= $record['tmaAllocated']; ?></td>
+                                        <td><?= $record['tmaReAllocated']; ?></td>
                                     </tr>
                                     <?php
                                 endforeach; ?>
@@ -80,7 +92,14 @@ $this->title = "Tma Status Report";
                                         <td><?= $tmaUploadedOnlineWithLateFee; ?></td>
                                         <td><?= $tmaNotEvaluated; ?></td>
                                         <td><?= $tmaEvaluated; ?></td>
+                                        <td><?= $tmaAllocationPending; ?></td>
+                                        <td><?= $tmaAllocated; ?></td>
+                                        <td><?= $tmaReAllocated; ?></td>
                                     </tr>
+                            <?php else: ?>
+                                <tr>
+                                    <td colspan="14" align="center" class="total-highlight"><strong>No Record Found!</strong></td>
+                                </tr>
                             <?php endif;
                             ?>
                         </tbody>

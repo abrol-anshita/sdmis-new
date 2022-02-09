@@ -179,6 +179,10 @@ class StudentSubject extends BaseStudentSubject
             if (isset($params['studyCenterId'])) {
                 $modelAQ->andWhere('student.study_center_id =:studyCenterId', [':studyCenterId' => $params['studyCenterId']]);
             }
+
+            if (isset($params['regionalCode'])) {
+                $modelAQ->andWhere('student.regional_code =:regionalCode', [':regionalCode' => $params['regionalCode']]);
+            }
         }
 
         if (isset($params['joinRegional'])) {
@@ -562,6 +566,25 @@ class StudentSubject extends BaseStudentSubject
         ];
     }
 
+    public static function getTmaReceivedStatus(){
+        return [
+            self::TMA_NOT_RECEIVE => 'TMA Not Received',
+            self::TMA_RECEIVE_AI => 'TMA Received By AI',
+            self::TMA_RECEIVE_RC => 'TMA Received By RC',
+            self::TMA_FEE_RECEIVED => 'TMA Late Fee Received',
+            self::TMA_UPLOADED_ONLINE => 'TMA Uploaded Online',
+            self::TMA_UPLOADED_ONLINE_WITH_LATE_FEE => 'TMA Uploaded Online With Late Fee'
+        ]; 
+    }
+
+    public static function getTmaAllocatedStatus(){
+        return [
+            self::TMA_ALLOCATION_STATUS_PENDING => 'TMA Allocation Pending',
+            self::TMA_ALLOCATION_STATUS_ALLOCATED => 'TMA Allocated',
+            self::TMA_ALLOCATION_STATUS_REALLOCATED => 'TMA Re-Allocated'
+            
+        ]; 
+    }
     public static function getIsTmaChecked()
     {
         return [
@@ -644,14 +667,17 @@ class StudentSubject extends BaseStudentSubject
                 new \yii\db\Expression('DISTINCT regional.code RCCode'),
                 'regional.name RCName',
                 new \yii\db\Expression("COUNT(student_subject.`student_id`) totalStudents"),
-                new \yii\db\Expression("COUNT(CASE WHEN student_subject.`tma_received` =0 THEN student_subject.`student_id` END) tmaNotReceived"),
+                new \yii\db\Expression("COUNT(CASE WHEN student_subject.`tma_received` =0 OR student_subject.`tma_received` is NULL THEN student_subject.`student_id` END) tmaNotReceived"),
                 new \yii\db\Expression("COUNT(CASE WHEN student_subject.`tma_received` =1 THEN student_subject.`student_id` END) tmaReceivedAI"),
                 new \yii\db\Expression("COUNT(CASE WHEN student_subject.`tma_received` =2 THEN student_subject.`student_id` END) tmaReceivedRC"),
                 new \yii\db\Expression("COUNT(CASE WHEN student_subject.`tma_received` =4 THEN student_subject.`student_id` END) tmaUploadedOnline"),
                 new \yii\db\Expression("COUNT(CASE WHEN student_subject.`tma_received` =3 THEN student_subject.`student_id` END) tmaFeeReceived"),
                 new \yii\db\Expression("COUNT(CASE WHEN student_subject.`tma_received` =5 THEN student_subject.`student_id` END) tmaUploadedOnlineWithLateFee"),
                 new \yii\db\Expression("COUNT(CASE WHEN student_subject.`tma_evaluation_status` =0 THEN student_subject.`student_id` END) tmaNotEvaluated"),
-                new \yii\db\Expression("COUNT(CASE WHEN student_subject.`tma_evaluation_status` =1 THEN student_subject.`student_id` END) tmaEvaluated")
+                new \yii\db\Expression("COUNT(CASE WHEN student_subject.`tma_evaluation_status` =1 THEN student_subject.`student_id` END) tmaEvaluated"),
+                new \yii\db\Expression("COUNT(CASE WHEN student_subject.`tma_allocation_status` =0 THEN student_subject.`student_id` END) tmaAllocationPending"),
+                new \yii\db\Expression("COUNT(CASE WHEN student_subject.`tma_allocation_status` =1 THEN student_subject.`student_id` END) tmaAllocated"),
+                new \yii\db\Expression("COUNT(CASE WHEN student_subject.`tma_allocation_status` =2 THEN student_subject.`student_id` END) tmaReAllocated")
                 
             ],
             'joinWithStudent' => 'innerJoin',
@@ -660,13 +686,6 @@ class StudentSubject extends BaseStudentSubject
              //'printQ' => 1,
             'resultCount' => caching\ModelCache::RETURN_ALL
         ];
-
-        if(!empty($inTmaReceived)){
-            $queryParams['inTmaReceived'] = $inTmaReceived;
-        }
-        if(!empty($isTmaEvaluated)){
-            $queryParams['isTmaEvaluated'] = $isTmaEvaluated;
-        }
 
         $records = self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
         
