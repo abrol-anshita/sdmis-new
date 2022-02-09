@@ -14,7 +14,7 @@ $studentFeeModels = StudentFee::findById($studentFeeIds, ['resultFormat' => Mode
 
 $form = ActiveForm::begin([
             'id' => 'ReviewDetailForm',
-            'action' => Url::toRoute('payment/payu/bulk-payment-exam-fee'),
+            'action' => Url::toRoute('payment/bulk-payment-exam-fee'),
             'options' => [
                 'class' => 'widget__wrapper-searchFilter',
                 'autocomplete' => 'off'

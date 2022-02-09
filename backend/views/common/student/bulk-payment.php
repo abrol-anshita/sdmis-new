@@ -22,7 +22,7 @@ $studentFeeModels = StudentFee::findByAccountHeadCode(AccountHead::TYPE_REGISTRA
 <?php
 $form = ActiveForm::begin([
             'id' => 'ReviewDetailForm',
-            'action' => Url::toRoute('payment/payu/bulk-payment'),
+            'action' => Url::toRoute('payment/bulk-payment'),
             'options' => [
                 'class' => 'widget__wrapper-searchFilter',
                 'autocomplete' => 'off'
