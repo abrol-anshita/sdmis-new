@@ -1071,4 +1071,41 @@ class AuthController extends AdminController
         ]);
     }
 
+    public function actionTmaStatusReport()
+    {
+        $this->layout = 'public-report';
+        $queryParams = Yii::$app->request->queryParams;
+        $params = [];
+        
+        if (isset($queryParams['regionalCode']) && !empty($queryParams['regionalCode'])) {
+            $params['regionalCode'] = $queryParams['regionalCode'];
+        }
+
+        if (isset($queryParams['inTmaReceived']) && in_array($queryParams['inTmaReceived'],['0','1','2','3','4','5'])) {
+            if($queryParams['inTmaReceived'] == '0'){
+                $params['isNullTMAReceived'] = true;
+            } else {
+                $params['inTmaReceived'] = $queryParams['inTmaReceived'];
+            }
+        }
+
+        if (isset($queryParams['isTmaEvaluated']) && ( $queryParams['isTmaEvaluated'] == '0' || $queryParams['isTmaEvaluated'] == '1' )) {
+            $params['isTmaEvaluated'] = $queryParams['isTmaEvaluated'];
+        }
+        if (isset($queryParams['isTmaAllocated']) && ( $queryParams['isTmaAllocated'] == '0' || $queryParams['isTmaAllocated'] == '1' || $queryParams['isTmaAllocated'] == '2')) {
+            $params['isTmaAllocated'] = $queryParams['isTmaAllocated'];
+        }
+
+        $params['forceCache'] = true;
+        $params['cacheTime'] = \common\components\caching\base\Cache::CACHE_FOR_1HR;
+
+        $records = \common\models\StudentSubject::getTmaStatus($params);
+        // echo "<pre>";
+        // print_r($records);die;
+        return $this->render('tma-status-report.php', [
+                    'records' =>  $records
+                    
+        ]);
+    }
+
 }
