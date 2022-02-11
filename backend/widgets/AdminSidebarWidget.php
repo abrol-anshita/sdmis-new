@@ -1934,6 +1934,11 @@ class AdminSidebarWidget extends Widget
                         'url' => Url::toRoute(['/report/public-exam/exam-fee-report']),
                         'name' => 'Public Exam Report',
                     ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/auth/tma-report-subject-wise']),
+                        'name' => 'TMA Report Subject Wise',
+                    ],
                 ],
             ],
             'pcp-allocation' => [
