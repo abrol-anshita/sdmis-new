@@ -191,7 +191,7 @@ class StudentExamSubject extends BaseStudentExamSubject
         ];
     }
 
-    public static function getAcademicYearArr()
+    public static function getAcademicYearArr($currentCode = null)
     {
         $params = [
             'distinct' => true,
@@ -205,7 +205,10 @@ class StudentExamSubject extends BaseStudentExamSubject
         ];
         $data = self::findByParams($params);
         $academicArr = [];
-        $allAcademicYear = AcademicYear::getAllAcademicYears(['streamCode' => Stream::STREAM_1CODE]);
+        $allAcademicYear = AcademicYear::getAllAcademicYears(['streamCode' => Stream::STREAM_1CODE], $currentCode);
+        // echo "<pre>";
+        // print_r($allAcademicYear);
+        // die;
         if(empty($data)){
             return $academicArr;
         }

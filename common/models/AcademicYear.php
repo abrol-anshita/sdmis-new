@@ -175,12 +175,16 @@ class AcademicYear extends BaseAcademicYear
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['code' => $code], $params));
     }
     
-    public static function getAllAcademicYears($params = [])
+    public static function getAllAcademicYears($params = [], $currentCode = null)
     {
-        $params['currentCode'] = AcademicYear::getActiveAcademicYearCode($params['streamCode']);
+        if($currentCode){
+            $params['currentCode'] = $currentCode;
+        } else {
+            $params['currentCode'] = AcademicYear::getActiveAcademicYearCode($params['streamCode']);
         
-        if(isset($params['currentActive']) && $params['currentActive'] == true){
-           $params['currentCode'] = AcademicYear::getActiveAcademicYearCode(Stream::STREAM_1CODE); 
+            if(isset($params['currentActive']) && $params['currentActive'] == true){
+            $params['currentCode'] = AcademicYear::getActiveAcademicYearCode(Stream::STREAM_1CODE); 
+            }
         }
         $academicYearModel = self::findByParams(\yii\helpers\ArrayHelper::merge([
                             'isDeleted' => caching\ModelCache::IS_DELETED_NO,
