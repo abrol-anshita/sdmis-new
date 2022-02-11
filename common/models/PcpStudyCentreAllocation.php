@@ -224,7 +224,7 @@ class PcpStudyCentreAllocation extends BasePcpStudyCentreAllocation
          return $records;
     }
 
-    public static function getMergedPcpCentre($params){
+    public static function getMergedPcpCentre($regionalCenterCode = null, $params){
 
         $queryParams = [
             'selectCols' => [
@@ -252,6 +252,10 @@ class PcpStudyCentreAllocation extends BasePcpStudyCentreAllocation
             ],
             'resultCount' => caching\ModelCache::RETURN_ALL
         ];
+
+        if(!empty($regionalCenterCode)){
+            $queryParams['regionalCode'] = $regionalCenterCode;
+        }
 
         $records = self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
         

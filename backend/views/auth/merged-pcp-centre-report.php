@@ -42,7 +42,7 @@ $course = \common\models\Course::getCourseDropdown();
                                         <form action="<?= \yii\helpers\Url::toRoute(['/auth/merged-pcp-centre-report']) ?>" method="get" id="subject-wise-report">
                                             
                                             <ul>
-                                            
+                                            <?php if (Yii::$app->user->hasAdminRole()) { ?>
                                             <div class="col-md-3 col-sm-3 col-xs-3">
                                                 
                                                 <li>
@@ -56,7 +56,7 @@ $course = \common\models\Course::getCourseDropdown();
                                                     </div>
                                                 </li>
                                             </div>
-                                            
+                                            <?php } ?>
                                             <div class="col-md-3 col-sm-3 col-xs-3">
                                                 
                                                 <li>
@@ -103,7 +103,9 @@ $course = \common\models\Course::getCourseDropdown();
                                             <thead>
                                                 <tr>
                                                     <th>SR NO.</th>
+                                                    <?php if (Yii::$app->user->hasAdminRole()) { ?>
                                                     <th>REGIONAL CENTRE</th>
+                                                    <?php } ?>
                                                     <th>AI NAME</th>
                                                     <th>COURSE NAME</th>
                                                     <th>TOTAL MERGED/MAPPED CENTER</th>
@@ -124,7 +126,9 @@ $course = \common\models\Course::getCourseDropdown();
                                                         ?>
                                                         <tr>
                                                             <td align="right"><?= $count++; ?></td>
+                                                            <?php if (Yii::$app->user->hasAdminRole()) { ?>
                                                             <td><?=  $record['RCName']; ?></td>
+                                                            <?php } ?>
                                                             <td><a target="_blank" style="color:#0000FF" href="/auth/merged-pcp-centre-name-report?<?= empty($queryString) ? '' : $queryString.'&' ?>studyCenterCode=<?= $record['AICode'] ?>&courseCode=<?= $record['CCode'] ?>&aiName=<?= $record['AIName'] ?>"><?=  $record['AIName']; ?></a></td>
                                                             <td><?= $record['CourseName']; ?></td>
                                                             <td align="right"><?= $record['MergedMappedCenter']; ?></td>
@@ -138,7 +142,9 @@ $course = \common\models\Course::getCourseDropdown();
                                                     
                                                     <tr>
                                                         <td colspan="2" align="center" class="total-highlight"><strong>TOTAL</strong></td>
+                                                        <?php if (Yii::$app->user->hasAdminRole()) { ?>
                                                         <td align="right" class="total-highlight"></td>
+                                                        <?php } ?>
                                                         <td align="right" class="total-highlight"></td>
                                                         
                                                         <td align="right" class="total-highlight"><?= $grandTotal['MergedMappedCenter'] ?></td>
