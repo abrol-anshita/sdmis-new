@@ -125,7 +125,7 @@ $course = \common\models\Course::getCourseDropdown();
                                                         <tr>
                                                             <td align="right"><?= $count++; ?></td>
                                                             <td><?=  $record['RCName']; ?></td>
-                                                            <td><a target="_blank" style="color:#0000FF" href="/auth/merged-pcp-centre-name-report?<?= empty($queryString) ? '' : $queryString.'&' ?>studyCenterCode=<?= $record['AICode'] ?>&courseCode=<?= $record['CCode'] ?>"><?=  $record['AIName']; ?></a></td>
+                                                            <td><a target="_blank" style="color:#0000FF" href="/auth/merged-pcp-centre-name-report?<?= empty($queryString) ? '' : $queryString.'&' ?>studyCenterCode=<?= $record['AICode'] ?>&courseCode=<?= $record['CCode'] ?>&aiName=<?= $record['AIName'] ?>"><?=  $record['AIName']; ?></a></td>
                                                             <td><?= $record['CourseName']; ?></td>
                                                             <td align="right"><?= $record['MergedMappedCenter']; ?></td>
                                                         

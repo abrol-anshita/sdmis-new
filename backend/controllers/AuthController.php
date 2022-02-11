@@ -1110,7 +1110,7 @@ class AuthController extends AdminController
         ]);
     }
 
-    public function actionMergedPcpCentreNameReport($studyCenterCode, $courseCode){
+    public function actionMergedPcpCentreNameReport($studyCenterCode, $courseCode, $aiName){
 
         $queryParams = Yii::$app->request->queryParams;
         $params = [];
@@ -1131,7 +1131,8 @@ class AuthController extends AdminController
         // print_r($records);die;
         return $this->render('merged-pcp-centre-name-report.php', [
                     'records' =>  $records,
-                    'pages' =>  $pages
+                    'pages' =>  $pages,
+                    'aiName' => $aiName
         ]);
     }
 
