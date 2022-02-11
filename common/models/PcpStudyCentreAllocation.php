@@ -264,8 +264,8 @@ class PcpStudyCentreAllocation extends BasePcpStudyCentreAllocation
             'selectCols' => [
                 new \yii\db\Expression("CONCAT( study_center.regional_center_code, ' - ', regional.name ) RCName"),
                 new \yii\db\Expression("CONCAT( study_center.code, ' - ', study_center.name ) AIName"),
-                new \yii\db\Expression("CONCAT( study_center.address1, '', study_center.address2, '', study_center.address3) Address")
-                
+                new \yii\db\Expression("CONCAT( study_center.address1, '', study_center.address2, '', study_center.address3) Address"),
+                'course.name CourseName'
             ],
             'pcpStudyCenterCode' => $pcpStudyCenterCode,
             'courseCode'=> $courseCode,
