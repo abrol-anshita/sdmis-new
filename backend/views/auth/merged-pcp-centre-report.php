@@ -9,7 +9,7 @@ foreach ($queryParam as $key => $value) {
 }
 $queryString =  substr($queryString, 0, -1);
 
-$this->title = 'Merged PCP Center Report';
+$this->title = 'Merged/Mapped PCP Center Report';
 
 $rcList = \common\models\Regional::getRegionalCenterDropdown();
 
@@ -106,7 +106,7 @@ $course = \common\models\Course::getCourseDropdown();
                                                     <th>REGIONAL CENTRE</th>
                                                     <th>AI NAME</th>
                                                     <th>COURSE NAME</th>
-                                                    <th>TOTAL MERGED CENTER</th>
+                                                    <th>TOTAL MERGED/MAPPED CENTER</th>
                                                     
                                                     
                                                     
