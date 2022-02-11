@@ -9,7 +9,7 @@ foreach ($queryParam as $key => $value) {
 }
 $queryString =  substr($queryString, 0, -1);
 
-$this->title = 'Merged/Mapped PCP Center Name Report'." - ".$aiName;
+$this->title = 'Merged/Mapped PCP Center Name Report'." - [".$aiName ."]";
 
 
 $studyCenterList = \common\models\StudyCenter::getStudyCenterDropdown([],true);
