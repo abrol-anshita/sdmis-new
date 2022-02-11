@@ -1620,6 +1620,12 @@ class AdminSidebarWidget extends Widget
                         'name' => 'Subject Expert Report',
                         'target' => '_blank',
                     ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/auth/merged-pcp-centre-report']),
+                        'name' => 'Mapped Center Report',
+                        'target' => '_blank',
+                    ],
 //                    [
 //                        'icon' => 'fa fa-angle-double-right',
 //                        'url' => Url::toRoute(['/report/notification/pcp-centre']),

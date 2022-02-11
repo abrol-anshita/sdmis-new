@@ -1071,4 +1071,43 @@ class AuthController extends AdminController
         ]);
     }
 
+    
+    public function actionMergedPcpCentreReport()
+    {
+        
+        $queryParams = Yii::$app->request->queryParams;
+        $params = [];
+
+        if (isset($queryParams['regionalCode']) && !empty($queryParams['regionalCode'])) {
+            $params['regionalCode'] = $queryParams['regionalCode'];
+        }
+
+        if (isset($queryParams['studyCenterCode']) && !empty($queryParams['studyCenterCode'])) {
+            $params['studyCenterCode'] = $queryParams['studyCenterCode'];
+        }
+
+        if (isset($queryParams['courseCode']) && !empty($queryParams['courseCode'])) {
+            $params['courseCode'] = $queryParams['courseCode'];
+        }
+
+        $params['forceCache'] = true;
+        $params['cacheTime'] = \common\components\caching\base\Cache::CACHE_FOR_1HR;
+
+        $recordCountParams = $params;
+        $recordCountParams['countOnly'] = true;
+        $recordCountAll = \common\models\PcpStudyCentreAllocation::getMergedPcpCentre($recordCountParams);
+        $pages = new \yii\data\Pagination(['totalCount' => $recordCountAll, 'pageSize' => \Yii::$app->params['paginationLimit']]);
+
+        $params['offset'] = $pages->offset; 
+        $params['limit'] = $pages->limit;
+
+        $records = \common\models\PcpStudyCentreAllocation::getMergedPcpCentre($params);
+        // echo "<pre>";
+        // print_r($records);die;
+        return $this->render('merged-pcp-centre-report.php', [
+                    'records' =>  $records,
+                    'pages' =>  $pages
+        ]);
+    }
+
 }

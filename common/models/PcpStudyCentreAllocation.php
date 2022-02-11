@@ -77,15 +77,31 @@ class PcpStudyCentreAllocation extends BasePcpStudyCentreAllocation
             $modelAQ->{$params['joinStudyCentre']}('study_center', 'study_center.id = pcp_study_centre_allocation.study_centre_id');
         }
 
+        if (isset($params['joinCourse'])) {
+            $modelAQ->{$params['joinCourse']}('course', 'course.code = pcp_study_centre_allocation.course_code');
+        }
+
         if (isset($params['joinPcpCentre'])) {
             $modelAQ->{$params['joinPcpCentre']}('study_center', 'study_center.id = pcp_study_centre_allocation.pcp_centre_id');
+
+            if (isset($params['studyCenterCode'])) {
+                $modelAQ->andWhere('study_center.code =:studyCenterCode', [':studyCenterCode' => $params['studyCenterCode']]);
+            }
+
+            if (isset($params['joinRegional'])) {
+                $modelAQ->{$params['joinRegional']}('regional', 'regional.code = study_center.regional_center_code');
+
+                if (isset($params['regionalCode'])) {
+                    $modelAQ->andWhere('study_center.regional_center_code =:regionalCode', [':regionalCode' => $params['regionalCode']]);
+                }
+            }
         }
         
         if (isset($params['notStudyCentreId'])) {
                 $modelAQ->andWhere($tableName.'.study_centre_id !=:notStudyCentreId', [':notStudyCentreId' => $params['notStudyCentreId']]);
         }
             
-        //echo $modelAQ->createCommand()->getRawSql();exit;
+        // echo $modelAQ->createCommand()->getRawSql();exit;
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
 
@@ -189,6 +205,38 @@ class PcpStudyCentreAllocation extends BasePcpStudyCentreAllocation
         //echo $query;exit;
          $records = Yii::$app->db->createCommand($query)->queryAll();
          return $records;
+    }
+
+    public static function getMergedPcpCentre($params){
+
+        $queryParams = [
+            'selectCols' => [
+                new \yii\db\Expression("CONCAT( regional_center_code, ' - ', regional.name ) RCName"),
+                new \yii\db\Expression("CONCAT( study_center.code, ' - ', study_center.name ) AIName"),
+                'course.name CourseName',
+                new \yii\db\Expression("COUNT( pcp_study_centre_allocation.pcp_centre_id ) MergedMappedCenter")
+                
+            ],
+            'joinRegional' => 'innerjoin',
+            'joinPcpCentre' => 'innerjoin',
+            'joinCourse' => 'innerjoin',
+            
+            // 'printQ' => 1,
+            'groupBy' => [
+                'pcp_study_centre_allocation.course_code', 
+                'pcp_study_centre_allocation.pcp_centre_id'
+                
+            ],
+            'orderBy'=>[
+                new \yii\db\Expression('RCName'),
+                new \yii\db\Expression('AIName')
+            ],
+            'resultCount' => caching\ModelCache::RETURN_ALL
+        ];
+
+        $records = self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
+        
+        return $records;
     }
 
 }
