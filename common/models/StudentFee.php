@@ -1154,16 +1154,17 @@ class StudentFee extends BaseStudentFee
                         } else {
                             $list[FeeDetail::PUBLIC_EXAM_LATE_FEE][] = $amount = FeeDetail::PUBLIC_EXAM_LATE_FEE_CONSOLIDATED_FOREIGN;
                         }
-
-                        $list[FeeDetail::PUBLIC_EXAM_LATE_FEE][] = $studentModel->admission_type == Student::ADMISSION_TYPE_DOMESTIC ? FeeDetail::PUBLIC_EXAM_LATE_FEE_CONSOLIDATED : FeeDetail::PUBLIC_EXAM_LATE_FEE_CONSOLIDATED_FOREIGN;
+                      //  $list[FeeDetail::PUBLIC_EXAM_LATE_FEE][] = $studentModel->admission_type == Student::ADMISSION_TYPE_DOMESTIC ? FeeDetail::PUBLIC_EXAM_LATE_FEE_CONSOLIDATED : FeeDetail::PUBLIC_EXAM_LATE_FEE_CONSOLIDATED_FOREIGN;
                         $list[FeeDetail::PUBLIC_EXAM_LATE_FEE][] = 1;
                         $totalFees += $amount;
                         $lateFees = $amount;
+                      
                     }
                 }
+                 
             }
         }
-        // print_r($list);exit;
+        
         $list['totalFees'] = $totalFees;
         return self::addExamFees($list, $studentModel, $params);
     }
