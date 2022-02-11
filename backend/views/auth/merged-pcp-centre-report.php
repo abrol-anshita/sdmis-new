@@ -9,7 +9,7 @@ foreach ($queryParam as $key => $value) {
 }
 $queryString =  substr($queryString, 0, -1);
 
-$this->title = 'Merged Pcp Center Report';
+$this->title = 'Merged PCP Center Report';
 
 $rcList = \common\models\Regional::getRegionalCenterDropdown();
 
@@ -42,13 +42,9 @@ $course = \common\models\Course::getCourseDropdown();
                                         <form action="<?= \yii\helpers\Url::toRoute(['/auth/merged-pcp-centre-report']) ?>" method="get" id="subject-wise-report">
                                             
                                             <ul>
-                                            <?php if (Yii::$app->user->hasAdminRole()) { ?>
+                                            
                                             <div class="col-md-3 col-sm-3 col-xs-3">
-                                                <!-- <li>
-                                                    <div class="form-group">
-                                                    <input type="text" value="</?=!empty($queryParam['RCName']) ? $queryParam['RCName']:''?>" name="RCName" placeholder="RC Name">
-                                                    </div>
-                                                </li> -->
+                                                
                                                 <li>
                                                     <div class="form-group">
                                                         <select name="regionalCode" class="form-control">
@@ -60,14 +56,9 @@ $course = \common\models\Course::getCourseDropdown();
                                                     </div>
                                                 </li>
                                             </div>
-                                            <?php } ?>
-                                            <?php if (Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasAdminRole()) { ?>
+                                            
                                             <div class="col-md-3 col-sm-3 col-xs-3">
-                                                <!-- <li>
-                                                    <div class="form-group">
-                                                    <input type="text" value="</?=!empty($queryParam['studyCenterName']) ? $queryParam['studyCenterName']:''?>" name="studyCenterName" placeholder="AI Name">
-                                                    </div>
-                                                </li> -->
+                                                
                                                 <li>
                                                     <div class="form-group">
                                                         <select name="studyCenterCode" class="form-control">
@@ -79,13 +70,9 @@ $course = \common\models\Course::getCourseDropdown();
                                                     </div>
                                                 </li>
                                             </div>
-                                            <?php } ?>
+                                            
                                             <div class="col-md-3 col-sm-3 col-xs-3">
-                                                <!-- <li>
-                                                    <div class="form-group">
-                                                    <input type="text" value="</?=!empty($queryParam['subjectCode']) ? $queryParam['subjectCode']:''?>" name="subjectCode" placeholder="Subject Code">
-                                                    </div>
-                                                </li> -->
+                                                
                                                 <li>
                                                     <div class="form-group">
                                                         <select name="courseCode" class="form-control">
@@ -97,13 +84,7 @@ $course = \common\models\Course::getCourseDropdown();
                                                     </div>
                                                 </li>
                                             </div>
-                                            <!-- <div class="col-md-3 col-sm-3 col-xs-3">
-                                                <li>
-                                                    <div class="form-group">
-                                                    <input type="text" value="</?=!empty($queryParam['SubName']) ? $queryParam['SubName']:''?>" name="SubName" placeholder="Subject Name">
-                                                    </div>
-                                                </li>
-                                            </div> -->
+                                            
                                             <div class="col-md-2 col-sm-2 col-xs-2">
                                                 <?php
                                                     $route = ['/auth/merged-pcp-centre-report'];
@@ -122,16 +103,10 @@ $course = \common\models\Course::getCourseDropdown();
                                             <thead>
                                                 <tr>
                                                     <th>SR NO.</th>
-                                                    <?php if (Yii::$app->user->hasAdminRole()) { ?>
-                                                        <th>REGIONAL CENTRE</th>
-                                                    <?php } ?>
-
-                                                    <?php if (Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasAdminRole()) { ?>
-                                                        <th>AI NAME</th>
-                                                    <?php } ?>
-                                                    
-                                                    <th>Course NAME</th>
-                                                    <th>TOTAL MAPPED CENTER</th>
+                                                    <th>REGIONAL CENTRE</th>
+                                                    <th>AI NAME</th>
+                                                    <th>COURSE NAME</th>
+                                                    <th>TOTAL MERGED CENTER</th>
                                                     
                                                     
                                                     
@@ -149,12 +124,8 @@ $course = \common\models\Course::getCourseDropdown();
                                                         ?>
                                                         <tr>
                                                             <td align="right"><?= $count++; ?></td>
-                                                            <?php if (Yii::$app->user->hasAdminRole()) { ?>
                                                             <td><?=  $record['RCName']; ?></td>
-                                                            <?php } ?>
-                                                            <?php if (Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasAdminRole()) { ?>
-                                                            <td><?=  $record['AIName']; ?></td>
-                                                            <?php } ?>
+                                                            <td><a target="_blank" style="color:#0000FF" href="/auth/merged-pcp-centre-name-report?<?= empty($queryString) ? '' : $queryString.'&' ?>studyCenterCode=<?= $record['AICode'] ?>&courseCode=<?= $record['CCode'] ?>"><?=  $record['AIName']; ?></a></td>
                                                             <td><?= $record['CourseName']; ?></td>
                                                             <td align="right"><?= $record['MergedMappedCenter']; ?></td>
                                                         
@@ -167,12 +138,9 @@ $course = \common\models\Course::getCourseDropdown();
                                                     
                                                     <tr>
                                                         <td colspan="2" align="center" class="total-highlight"><strong>TOTAL</strong></td>
-                                                        <?php if (Yii::$app->user->hasAdminRole()) { ?>
                                                         <td align="right" class="total-highlight"></td>
-                                                        <?php } ?>
-                                                        <?php if (Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasAdminRole()) { ?>
                                                         <td align="right" class="total-highlight"></td>
-                                                        <?php } ?>
+                                                        
                                                         <td align="right" class="total-highlight"><?= $grandTotal['MergedMappedCenter'] ?></td>
                                                         
                                                         

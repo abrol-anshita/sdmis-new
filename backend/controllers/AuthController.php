@@ -1110,4 +1110,29 @@ class AuthController extends AdminController
         ]);
     }
 
+    public function actionMergedPcpCentreNameReport($studyCenterCode, $courseCode){
+
+        $queryParams = Yii::$app->request->queryParams;
+        $params = [];
+
+        $params['forceCache'] = true;
+        $params['cacheTime'] = \common\components\caching\base\Cache::CACHE_FOR_1HR;
+
+        $recordCountParams = $params;
+        $recordCountParams['countOnly'] = true;
+        $recordCountAll = \common\models\PcpStudyCentreAllocation::getMergedPcpCentreName($studyCenterCode, $courseCode, $recordCountParams);
+        $pages = new \yii\data\Pagination(['totalCount' => $recordCountAll, 'pageSize' => \Yii::$app->params['paginationLimit']]);
+
+        $params['offset'] = $pages->offset; 
+        $params['limit'] = $pages->limit;
+
+        $records = \common\models\PcpStudyCentreAllocation::getMergedPcpCentreName($studyCenterCode, $courseCode,$params);
+        // echo "<pre>";
+        // print_r($records);die;
+        return $this->render('merged-pcp-centre-name-report.php', [
+                    'records' =>  $records,
+                    'pages' =>  $pages
+        ]);
+    }
+
 }
