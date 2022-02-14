@@ -1071,6 +1071,62 @@ class AuthController extends AdminController
         ]);
     }
 
+    public function actionSubjectExpertNameReport($studyCenterCode = null)
+    {
+        $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
+
+        $studyCenterCode = null;
+        
+        if (Yii::$app->user->hasStudyCenterRole()) {
+            if ($userConnectionModel == NULL || empty($userConnectionModel['study_center_id'])) {
+                throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+            }
+    
+            $studyCenterId = $userConnectionModel['study_center_id'];
+            $studyCenterModel = \common\models\StudyCenter::findById($studyCenterId);
+            //print_r($studyCenterModel);die;
+            $studyCenterCode = $studyCenterModel['code'];
+        }
+
+        $queryParams = Yii::$app->request->queryParams;
+        $params = [];
+
+        if (isset($queryParams['studyCenterCode']) && !empty($queryParams['studyCenterCode'])) {
+            $studyCenterCode = $queryParams['studyCenterCode'];
+        }
+        
+        if (isset($queryParams['subjectCode']) && !empty($queryParams['subjectCode'])) {
+            $params['subjectCode'] = $queryParams['subjectCode'];
+        }
+
+        if (isset($queryParams['mediumCode']) && !empty($queryParams['mediumCode'])) {
+            $params['mediumCode'] = $queryParams['mediumCode'];
+        }
+
+        if (isset($queryParams['isActive']) && ( $queryParams['isActive'] == '0' || $queryParams['isActive'] == '1' )) {
+            $params['isActive'] = $queryParams['isActive'];
+        }
+
+        $params['forceCache'] = true;
+        $params['cacheTime'] = \common\components\caching\base\Cache::CACHE_FOR_1HR;
+
+        $recordCountParams = $params;
+        $recordCountParams['countOnly'] = true;
+        $recordCountAll = \common\models\SubjectExpert::getSubjectExpertNameSubjectWise($studyCenterCode, $recordCountParams);
+        $pages = new \yii\data\Pagination(['totalCount' => $recordCountAll, 'pageSize' => \Yii::$app->params['paginationLimit']]);
+
+        $params['offset'] = $pages->offset; 
+        $params['limit'] = $pages->limit;
+
+        $records = \common\models\SubjectExpert::getSubjectExpertNameSubjectWise($studyCenterCode, $params);
+        // echo "<pre>";
+        // print_r($records);die;
+        return $this->render('subject-expert-name.php', [
+                    'records' =>  $records,
+                    'pages' =>  $pages
+        ]);
+    }
+
     public function actionTmaStatusReport()
     {
         $this->layout = 'public-report';
