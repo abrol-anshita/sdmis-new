@@ -143,13 +143,17 @@ $status = \common\models\StudyCenter::getStatusDropDown();
                                                     <?php if (Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasAdminRole()) { ?>
                                                         <th>AI NAME</th>
                                                     <?php } ?>
-                                                    
+                                                    <?php if (Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole()) { ?>
                                                     <th>DISTRICT NAME</th>
                                                     <th>STATE NAME</th>
-                                                    <th>AI STATUS</th>
+                                                    <?php } ?>
+                                                    
+                                                    <th>TOTAL SUBJECT EXPERTS</th>
                                                     <th>SUBJECTS NAME</th>
                                                     <th>SUBJECTS MEDIUM NAME</th>
-                                                    <th>TOTAL SUBJECT EXPERTS</th>
+                                                    <?php if (Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole()) { ?>
+                                                    <th>AI STATUS</th>
+                                                    <?php } ?>
                                                 </tr>
                                             </thead>
                                             <tbody>
@@ -168,27 +172,36 @@ $status = \common\models\StudyCenter::getStatusDropDown();
                                                             <td><?= $record['RCName']; ?></td>
                                                             <?php } ?>
                                                             <?php if (Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasAdminRole()) { ?>
-                                                            <td><?= $record['AIName']; ?></td>
+                                                            <td><a target="_blank" style="color:#0000FF" href="/auth/subject-expert-name-report?<?= empty($queryString) ? '' : $queryString.'&' ?>studyCenterCode=<?= $record['AICode'] ?>"><?= $record['AIName']; ?></a></td>
                                                             <?php } ?>
+                                                            <?php if (Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole()) { ?>
                                                             <td><?= $record['DistName']; ?></td>
                                                             <td><?= $record['StateName']; ?></td>
-                                                            <td><?= $record['AIStatus']; ?></td>
+                                                            <?php } ?>
+                                                            <td align="right"><?= $record['TotSubExpert']; ?></td>
                                                             <td><?= $record['Subjects']; ?></td>
                                                             <td><?= $record['SubMedium']; ?></td>
-                                                            <td align="right"><?= $record['TotSubExpert']; ?></td>
+                                                            <?php if (Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole()) { ?>
+                                                            <td><?= $record['AIStatus']; ?></td>
+                                                            <?php } ?>
                                                         </tr>
                                                         <?php endforeach;
                                                     ?>
                                                     
                                                     <tr>
-                                                        <td colspan="6" align="center" class="total-highlight"><strong>TOTAL</strong></td>
+                                                        
+                                                        <td align="right" class="total-highlight"></td>
                                                         <?php if (Yii::$app->user->hasAdminRole()) { ?>
                                                         <td align="right" class="total-highlight"></td>
                                                         <?php } ?>
                                                         <?php if (Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasAdminRole()) { ?>
-                                                        <td align="right" class="total-highlight"></td>
+                                                        <td align="center" class="total-highlight">TOTAL</td>
+                                                        <?php } ?>
+                                                        <?php if (Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole()) { ?>
+                                                        <td colspan="2" align="center" class="total-highlight"></td>
                                                         <?php } ?>
                                                         <td align="right" class="total-highlight"><?= $grandTotal['TotSubExpert'] ?></td>
+                                                        <td colspan="2" align="center" class="total-highlight"></td>
                                                     </tr>
                                                 <?php else: ?>
                                                     <tr>

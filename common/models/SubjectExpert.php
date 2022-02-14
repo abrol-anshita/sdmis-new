@@ -418,6 +418,7 @@ class SubjectExpert extends BaseSubjectExpert implements IdentityInterface
             'selectCols' => [
                 new \yii\db\Expression("DISTINCT regional_code, CONCAT(regional_code,' - ',regional.name) RCName"),
                 new \yii\db\Expression("CONCAT(study_center.code,' - ',study_center.name) AIName"),
+                'study_center.code AICode',
                 'district.name DistName',
                 'state.name StateName',
                 new \yii\db\Expression("CASE WHEN study_center.is_active = 1 THEN 'Active' WHEN study_center.is_active = 0 THEN 'InActive' END AIStatus"),
@@ -450,6 +451,45 @@ class SubjectExpert extends BaseSubjectExpert implements IdentityInterface
         if(!empty($regionalCenterCode)){
             $queryParams['regionalCode'] = $regionalCenterCode;
         }
+
+        $records = self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
+        
+        return $records;
+    }
+
+    public static function getSubjectExpertNameSubjectWise($studyCenterCode = null, $params = [])
+    {
+        
+        $queryParams = [
+            'selectCols' => [
+                
+                new \yii\db\Expression("CONCAT( study_center.code, ' - ', study_center.name ) AIName"),
+                'district.name DistName',
+                'state.name StateName',
+                'subject_expert.name SubjectExpertName',
+                new \yii\db\Expression("GROUP_CONCAT(DISTINCT subject.code, ' - ', subject.name) Subjects"),
+                new \yii\db\Expression("GROUP_CONCAT(DISTINCT medium.name) SubjectMediumName"),
+                new \yii\db\Expression("CASE WHEN study_center.is_active = 1 THEN 'Active' WHEN study_center.is_active = 0 THEN 'InActive' END AIStatus")
+            ],
+            'studyCenterCode' => $studyCenterCode,
+            'joinRegional' => 'innerjoin',
+            'joinStudyCenter' => 'leftjoin',
+            'joinSubjectExpertDetail' => 'innerjoin',
+            'joinMediumBySubjectExpertDetail' => 'innerjoin',
+            'joinSubjectBySubjectExpertDetail' => 'innerjoin',
+            'joinStateByStudyCenter' => 'innerjoin',
+            'joinDistrictByStudyCenter' => 'innerjoin',
+
+            // 'printQ' => 1,
+            'groupBy' => [
+                new \yii\db\Expression("SubjectExpertName")
+            ],
+
+            'orderBy' => [
+                new \yii\db\Expression("SubjectExpertName")
+            ],
+            'resultCount' => caching\ModelCache::RETURN_ALL
+        ];
 
         $records = self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
         

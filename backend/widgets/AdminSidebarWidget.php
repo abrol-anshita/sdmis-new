@@ -2382,7 +2382,7 @@ class AdminSidebarWidget extends Widget
                     ],
                     [
                         'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/auth/subject-expert-subject-and-medium-wise']),
+                        'url' => Url::toRoute(['/auth/subject-expert-name-report']),
                         'name' => 'Subject Expert Report',
                         'target' => '_blank',
                     ],
