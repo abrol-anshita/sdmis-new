@@ -1052,6 +1052,7 @@ class StudentFee extends BaseStudentFee
 
     public static function calculateExamFee($studentId, $params = [])
     {
+        $excludeLateFee = $params['excludeLateFee'] ?? false;
         $studentModel = Student::findById($studentId, [
             'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
         ]);
@@ -1099,7 +1100,7 @@ class StudentFee extends BaseStudentFee
         $list = [];
         $lateFees = 0;
 
-        if ($studentModel->is_exam_fee == Student::EXAM_FEE_ELIGIBLE) {
+        if (!$excludeLateFee && $studentModel->is_exam_fee == Student::EXAM_FEE_ELIGIBLE) {
             $lateDays = self::_calculateExamFeeLateDays();
         }
         // Late fee exemption of studentnts of jammu and kashmir;
@@ -1313,6 +1314,7 @@ class StudentFee extends BaseStudentFee
         $studentFeeId = self::calculateExamFee($studentId, [
             'selectedSubjects' => $selectedSubjects,
             'activeExamBlock' => $activeExamBlock,
+            'excludeLateFee' => true
         ]);
 
         return $studentFeeId;        
