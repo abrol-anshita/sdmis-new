@@ -164,12 +164,27 @@ var TmaController = (function ($) {
                 });
             });
         },
+        tmaCommentRequired: function () {
+            $('#tmaMarksForm').on('beforeSubmit', function () {
+                //alert('asdf');die;
+                // Tma Comments is required
+                var tmaComment = $('.js-tmaComments');
+                if(tmaComment.val().trim() == '' ){
+                    var tmaError = 'Tma Comments is required';
+                    
+                        // Tma Comments is required
+                        bootbox.alert(tmaError);
+                        return false;
+                    
+                }    
+            });
+        },
         confirmSubmitMarks: function () {
             $('.js-confirmSubmitMarks').off().on('click', function (event) {
                 event.preventDefault();
                 bootbox.confirm({
                     title: "Confirm",
-                    message: 'Do you really want to submit tma marks?',
+                    message: 'Do you really want to submit tma marks? <br>Note: Once submitted can not be edited again',
                     className: "modal__wrapper",
                     buttons: {
                         confirm: {
@@ -532,6 +547,7 @@ TmaController.CreateUpdate = (function ($) {
         TmaController.tmaMarksTotal();
         TmaController.confirmSubmitMarks();
         TmaController.mappedButton();
+        TmaController.tmaCommentRequired();
     };
     return {
         init: function () {

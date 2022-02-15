@@ -12,6 +12,7 @@ $this->registerJs('TmaController.createUpdate()');
         </div> 
     <?php endif; ?> 
     <div class="col-lg-12">
+    <?= $this->render('/layouts/partials/flash-message.php') ?>
         <div class="table-responsive scrolling ">
             <table class="table table-bordered">
                 <thead>
@@ -156,17 +157,18 @@ $this->registerJs('TmaController.createUpdate()');
                 ])->label("Tma Total Marks");
             ?>
         </div>
-        <?php if(Yii::$app->user->hasSubjectExpertRole()) : ?>
-            <div class="col-md-4 col-sm-4 col-xs-12">
-                <?=
-                    $form->field($model, 'tma_comments')->textArea([
-                        
-                        'class' => 'c9n-ippt js-totalTmaMarks',
-                        'placeholder' => 'Tma Comments',
-                    ])->label("Tma Comments");
-                ?>
-            </div>
-        <?php endif; ?>
+        
+        <div class="col-md-4 col-sm-4 col-xs-12">
+            <?=
+                $form->field($model, 'tma_comments')->textArea([
+                    'readonly' => $readonly,
+                    'required' => true,
+                    'class' => 'c9n-ippt js-tmaComments',
+                    'placeholder' => 'Tma Comments',
+                ])->label("Tma Comments");
+            ?>
+        </div>
+        
     </div>
     <?php if(Yii::$app->user->hasSubjectExpertRole() && $model->tma_evaluation_status == \common\models\StudentSubject::IS_TMA_EVALUATED_NO) : ?>
         <div class="row">

@@ -547,13 +547,18 @@ trait StudentTmaTrait
                 $model->tma_q5_mark = empty($model->tma_q5_mark) ? Null : $model->tma_q5_mark;
                 $model->tma_q6_mark = empty($model->tma_q6_mark) ? Null : $model->tma_q6_mark;
                 $model->tma_marks = empty($model->tma_marks) ? Null : $model->tma_marks;
+                $model->tma_comments = $model->tma_comments;
+                if(empty($model->tma_comments)){
+                    throw new \components\exceptions\AppException('TMA Comments Required');
+                }
                 $model->tma_evaluation_status = \common\models\StudentSubject::IS_TMA_EVALUATED_YES;
                 if($model->save()){
                     $this->setSuccessMessage('Tma Marks Saved Successfully.');
-                    return $this->redirect(\yii\helpers\Url::toRoute(['/student-subject-tma-log/index']));
                 }
+            }else{
+                $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
             }
-            $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
+            
         }
         
         return $this->render('tma-marks', ['model' => $model]);

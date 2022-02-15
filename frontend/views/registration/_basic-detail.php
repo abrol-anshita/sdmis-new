@@ -698,7 +698,7 @@ $form = ActiveForm::begin([
                                                 <div class="checkbox pull-left field-RememberMe">
                                                     <label>
                                                         <input id="declaration" name="registrationform_is_self_certificate" value="1" type="checkbox" <?= $model->form_step >= 1 ? 'checked="checked"' : ''?>>
-                                                        <span for="RememberMe">I, the deponent, do hereby solemnly declare and verify that the contents of the above declaration are true to the best of my knowledge and belief, and nothing material has been concealed or suppressed therefrom. This electronic self declaration has been given with reference to IT Act 2000 and is admissible under The Indian Evidence Act 1872.</span>
+                                                        <span for="RememberMe">I, the deponent, do hereby solemnly declare and verify that the contents of the above declaration are true to the best of my knowledge and belief, and nothing material has been concealed or suppressed by me.</span>
                                                     </label>
                                                 </div>
                                             </div>
