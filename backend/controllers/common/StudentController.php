@@ -1886,13 +1886,15 @@ class StudentController extends \backend\controllers\AdminController
         }
         $students = explode(',', $postParams['students']);
         $studentFeeIds = [];
-        foreach ($students as $key => $studentId) {
-            $studentFeeId = StudentFee::getStudentExamFeeForAllEligibleSubjects($studentId);
-            if (!$studentFeeId) {
-                continue;
+        if (is_array($students)) {
+            foreach ($students as $key => $studentId) {
+                $studentFeeId = StudentFee::getStudentExamFeeForAllEligibleSubjects($studentId);
+                if (!$studentFeeId) {
+                    continue;
+                }
+                $studentFeeIds[] = $studentFeeId;
             }
-            $studentFeeIds[] = $studentFeeId;
-        }
+        }        
         if (!count($studentFeeIds)) {
             throw new \components\exceptions\AppException('No exam fee pending for these students');
         }

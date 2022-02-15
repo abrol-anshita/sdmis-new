@@ -21,7 +21,7 @@ $form = ActiveForm::begin([
             ],
         ]);
 ?>
-<?php if (count($studentFeeIds) > 0): ?>
+<?php if (count($studentFeeModels) > 0): ?>
     <section class="widget__wrapper">
         <div class="is__review-container">
             <div class="fullwidth">
