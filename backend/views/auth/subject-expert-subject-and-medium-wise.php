@@ -9,7 +9,7 @@ foreach ($queryParam as $key => $value) {
 }
 $queryString =  substr($queryString, 0, -1);
 
-$this->title = 'Subject Wise Tma Data Status';
+$this->title = 'Subject Expert Report';
 
 $rcList = \common\models\Regional::getRegionalCenterDropdown();
 
