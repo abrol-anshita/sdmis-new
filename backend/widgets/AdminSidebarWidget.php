@@ -886,6 +886,18 @@ class AdminSidebarWidget extends Widget
                         'name' => 'Subject Expert Report',
                         'target' => '_blank',
                     ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/auth/tma-report-subject-wise']),
+                        'name' => 'TMA Report Subject Wise',
+                        'target' => '_blank',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/auth/merged-pcp-centre-report']),
+                        'name' => 'Mapped Center Report',
+                        'target' => '_blank',
+                    ],
                     
                 ],
             ],
@@ -1625,6 +1637,12 @@ class AdminSidebarWidget extends Widget
                         'url' => Url::toRoute(['/auth/tma-status-report']),
                         'name' => 'Tma Status Report',
                         'target' => '_blank',
+					],
+					[
+						'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/auth/merged-pcp-centre-report']),
+                        'name' => 'Mapped Center Report',
+                        'target' => '_blank',
                     ],
 //                    [
 //                        'icon' => 'fa fa-angle-double-right',
@@ -1934,6 +1952,16 @@ class AdminSidebarWidget extends Widget
                         'url' => Url::toRoute(['/report/public-exam/exam-fee-report']),
                         'name' => 'Public Exam Report',
                     ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/auth/tma-report-subject-wise']),
+                        'name' => 'TMA Report Subject Wise',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/auth/merged-pcp-centre-report']),
+                        'name' => 'Mapped Center Report',
+                    ],
                 ],
             ],
             'pcp-allocation' => [
@@ -2148,12 +2176,25 @@ class AdminSidebarWidget extends Widget
                 'url' => Url::toRoute(['/modules/eservice-verifier']),
                 'name' => 'Student E-Services',
             ],
-
-            'rc-wise-tma-received-not-marked' => [
-                'icon' => 'fa fa-angle-double-right',
-                'url' => Url::toRoute(['/auth/tma-report-subject-wise']),
-                'name' => 'TMA Report Subject Wise',
+            'report' => [
+                'icon' => 'fa fa-bar-chart',
+                'url' => 'javascript:void()',
+                'name' => 'Reports',
+                'children' => [
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/auth/tma-report-subject-wise']),
+                        'name' => 'TMA Report Subject Wise',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/auth/merged-pcp-centre-report']),
+                        'name' => 'Mapped Center Report',
+                    ],
+                ],
             ],
+
+            
             'subject-expert' => [
                 'icon' => 'fa fa-user',
                 'url' => 'javascript:void(0)',

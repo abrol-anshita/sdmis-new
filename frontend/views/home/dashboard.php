@@ -758,7 +758,7 @@ $this->title = 'Dashboard';
                                 <th scope="col">Subject Name</th>
                                 <th scope="col">Status/Marks</th>
                                 <th scope="col">TMA File</th>
-                                
+                                <th scope="col">TMA Comments</th>
                               </tr>
                             </thead>
                             
@@ -802,6 +802,7 @@ $this->title = 'Dashboard';
                                         <?php if(!empty($subject['tma_media_id'])) :?>
                                             <td><?= $urlTma ;?></td>
                                         <?php endif; ?>
+                                        <td><?= $subject['tma_comments'] ;?></td>
 <!--                                        <td><?= empty($subject['tma_marks']) ? 'Not Submitted' : 'Submitted';?></td>-->
                                     </tr>
                                  <?php endforeach;?>   
