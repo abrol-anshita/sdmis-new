@@ -756,5 +756,27 @@ class StudyCenterController extends AdminController
                 
         ]); 
    }
+
+   public function actionActiveInactiveStudyCenter($guid)
+    {
+        if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasStudyCenterAccrediationRole()) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+
+        $model = StudyCenter::findByGuid($guid, [
+            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+        ]);
+
+            
+        $status = ($model->is_active == 1) ? 0 : 1;
+        $model->is_active = $status;
+        $model->save(TRUE, ['is_active']);
+
+        $this->setSuccessMessage('Study Center Get Inactive successfully.');
+        // return \components\Helper::outputJsonResponse(['success' => 1, 'status' => $status]);
+        // study-center/index
+        return $this->redirect(\yii\helpers\Url::toRoute(['study-center/index']));
+
+   }
     
 }
