@@ -1341,9 +1341,9 @@ class HomeController extends AppController
     public function actionTmaMarks($studentId, $subjectCode)
     {
         $model = $this->findByStudentSubjectModel($studentId, $subjectCode);
-        $mediaId = $model->tma_media_id;
-        if(empty($mediaId)){
-            throw new \components\exceptions\AppException("Oops! Tma Not Uploaded By Student.");
+         
+        if($model->tma_evaluation_status == \common\models\StudentSubject::IS_TMA_EVALUATED_NO){
+            throw new \components\exceptions\AppException("Oops! Tma Not Evaluated Yet.");
         }
         
         return $this->render('tma-marks', ['model' => $model]);

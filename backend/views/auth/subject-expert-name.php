@@ -15,7 +15,7 @@ $rcList = \common\models\Regional::getRegionalCenterDropdown();
 
 $studyCenterList = \common\models\StudyCenter::getStudyCenterDropdown([],true);
 
-$subject = \common\models\Subject::getAllSubjectDropdown();
+$subject = \common\models\Subject::getSubjectDropdown(null,['isSecSrSecOnly'=>true]);
 
 $medium = \common\models\Medium::getStudyMediumDropdown();
 

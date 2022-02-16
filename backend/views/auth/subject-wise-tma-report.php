@@ -16,6 +16,8 @@ $rcList = \common\models\Regional::getRegionalCenterDropdown();
 $studyCenterList = \common\models\StudyCenter::getStudyCenterDropdown([],true);
 
 $subject = \common\models\Subject::getSubjectDropdown(null,['isSecSrSecOnly'=>true]);
+
+$this->registerJs('CommonStudentController.listing();');
 ?>
 <div class="page-main-content">
     <section class="container" >
@@ -51,7 +53,7 @@ $subject = \common\models\Subject::getSubjectDropdown(null,['isSecSrSecOnly'=>tr
                                                 </li> -->
                                                 <li>
                                                     <div class="form-group">
-                                                        <select name="regionalCode" class="form-control">
+                                                        <select name="regionalCode" class="form-control chzn-select regionalCenter">
                                                             <option value="">All Regional</option>
                                                             <?php foreach ($rcList as $code => $rcName): ?>
                                                                 <option value="<?= $code ?>" <?= (isset($queryParams['regionalCode']) && $queryParams['regionalCode'] == $code) ? 'selected' : '' ?>><?= $code.'-'.$rcName ?></option>
@@ -70,8 +72,8 @@ $subject = \common\models\Subject::getSubjectDropdown(null,['isSecSrSecOnly'=>tr
                                                 </li> -->
                                                 <li>
                                                     <div class="form-group">
-                                                        <select name="studyCenterCode" class="form-control">
-                                                            <option value="">Study Center</option>
+                                                        <select name="studyCenterCode" class="form-control chzn-select dropdownStudyCenter">
+                                                            <option value="">Study Centre</option>
                                                             <?php foreach ($studyCenterList as $code => $studyCenterName): ?>
                                                                 <option value="<?= $code ?>" <?= (isset($queryParams['studyCenterCode']) && $queryParams['studyCenterCode'] == $code) ? 'selected' : '' ?>><?= $studyCenterName ?></option>
                                                             <?php endforeach; ?>
@@ -88,7 +90,7 @@ $subject = \common\models\Subject::getSubjectDropdown(null,['isSecSrSecOnly'=>tr
                                                 </li> -->
                                                 <li>
                                                     <div class="form-group">
-                                                        <select name="subjectCode" class="form-control">
+                                                        <select name="subjectCode" class="form-control chzn-select">
                                                             <option value="">Subjects</option>
                                                             <?php foreach ($subject as $code => $subjectName): ?>
                                                                 <option value="<?= $code ?>" <?= (isset($queryParams['subjectCode']) && $queryParams['subjectCode'] == $code) ? 'selected' : '' ?>><?= $code.'-'.$subjectName ?></option>
