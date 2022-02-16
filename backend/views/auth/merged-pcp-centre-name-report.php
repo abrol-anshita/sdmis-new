@@ -47,7 +47,7 @@ $studyCenterList = \common\models\StudyCenter::getStudyCenterDropdown([],true);
                                                 <li>
                                                     <div class="form-group">
                                                         <select name="studyCenterCode" class="form-control">
-                                                            <option value="">Study Center</option>
+                                                            <option value="">Study Centre</option>
                                                             </?php foreach ($studyCenterList as $code => $studyCenterName): ?>
                                                                 <option value="</?= $code ?>" </?= (isset($queryParams['studyCenterCode']) && $queryParams['studyCenterCode'] == $code) ? 'selected' : '' ?>></?= $studyCenterName ?></option>
                                                             </?php endforeach; ?>
