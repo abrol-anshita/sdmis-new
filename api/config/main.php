@@ -20,6 +20,10 @@ return [
         'v1' => [
             'basePath' => '@app/modules/v1',
             'class' => 'api\modules\v1\Module'
+        ],
+        'ai' => [
+            'basePath' => '@app/modules/ai',
+            'class' => 'api\modules\ai\Module'
         ]
     ],
     'components' => [

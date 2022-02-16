@@ -94,6 +94,8 @@ class StudyCenterController extends StudentController
      */
     public function actionPcpScheduleStudentCount()
     {
+        Yii::$app->db->createCommand("SET SESSION sql_mode=(SELECT REPLACE(@@sql_mode,'ONLY_FULL_GROUP_BY',''))")->execute();
+
         $studyCenterModel = StudyCenter::findById($this->studyCenterId);
         
         $params = [
@@ -122,6 +124,7 @@ class StudyCenterController extends StudentController
            
            
         }
+        // print_r($totalStudents);die;
         
 //        $params = [
 //            'inStudyCentreIds' => $nonFunctionalCentres,
@@ -582,7 +585,7 @@ class StudyCenterController extends StudentController
         $model = new \backend\models\PcpBatchForm;
         $model->created_by = Yii::$app->user->id;
         $model->modified_by = Yii::$app->user->id;
-        
+
         $params = \Yii::$app->request->queryParams;
         $model->study_center_id = (isset($params['study_center_id'])) ? $params['study_center_id'] : null;
         $model->academic_year_code = (isset($params['academic_year_code'])) ? $params['academic_year_code'] : null;
