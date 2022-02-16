@@ -1222,6 +1222,9 @@ class StudentFee extends BaseStudentFee
         if (!$studentModel) {
             return false;
         }
+        if ($studentModel->stream_code !== Stream::STREAM_1CODE || !in_array($studentModel->course_code, [Course::SECONDARY, Course::SENIOR_SECONDARY]) ) {
+            return false;
+        }
         $examSubjects = StudentExamSubject::findByStudentId($studentId, [
             'academicYearCode' => $activeExamBlock['academicYearCode'],
             'blockCode' => $activeExamBlock['blockCode'],
