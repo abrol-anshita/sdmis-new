@@ -8,7 +8,7 @@ foreach ($queryParam as $key => $value) {
 }
 $queryString =  substr($queryString, 0, -1);
 
-$this->title = 'Subject Wise Tma Data Status';
+$this->title = 'Subject Wise TMA Uploaded Status';
 ?>
 <div class="page-main-content">
     <section class="container" >

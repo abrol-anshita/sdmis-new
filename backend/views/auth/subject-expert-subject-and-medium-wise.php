@@ -9,17 +9,19 @@ foreach ($queryParam as $key => $value) {
 }
 $queryString =  substr($queryString, 0, -1);
 
-$this->title = 'Subject Wise Tma Data Status';
+$this->title = 'Subject Expert Report';
 
 $rcList = \common\models\Regional::getRegionalCenterDropdown();
 
 $studyCenterList = \common\models\StudyCenter::getStudyCenterDropdown([],true);
 
-$subject = \common\models\Subject::getAllSubjectDropdown();
+$subject = \common\models\Subject::getSubjectDropdown(null,['isSecSrSecOnly'=>true]);
 
 $medium = \common\models\Medium::getStudyMediumDropdown();
 
 $status = \common\models\StudyCenter::getStatusDropDown();
+
+$this->registerJs('CommonStudentController.listing();');
 ?>
 <div class="page-main-content">
     <section class="container" >
@@ -55,7 +57,7 @@ $status = \common\models\StudyCenter::getStatusDropDown();
                                                 </li> -->
                                                 <li>
                                                     <div class="form-group">
-                                                        <select name="regionalCode" class="form-control">
+                                                        <select name="regionalCode" class="form-control chzn-select regionalCenter">
                                                             <option value="">All Regional</option>
                                                             <?php foreach ($rcList as $code => $rcName): ?>
                                                                 <option value="<?= $code ?>" <?= (isset($queryParams['regionalCode']) && $queryParams['regionalCode'] == $code) ? 'selected' : '' ?>><?= $code.'-'.$rcName ?></option>
@@ -70,7 +72,7 @@ $status = \common\models\StudyCenter::getStatusDropDown();
                                                 
                                                 <li>
                                                     <div class="form-group">
-                                                        <select name="studyCenterCode" class="form-control">
+                                                        <select name="studyCenterCode" class="form-control chzn-select dropdownStudyCenter">
                                                             <option value="">Study Center</option>
                                                             <?php foreach ($studyCenterList as $code => $studyCenterName): ?>
                                                                 <option value="<?= $code ?>" <?= (isset($queryParams['studyCenterCode']) && $queryParams['studyCenterCode'] == $code) ? 'selected' : '' ?>><?= $studyCenterName ?></option>
@@ -83,7 +85,7 @@ $status = \common\models\StudyCenter::getStatusDropDown();
                                             <div class="col-md-3 col-sm-3 col-xs-3">
                                                 <li>
                                                     <div class="form-group">
-                                                        <select name="subjectCode" class="form-control">
+                                                        <select name="subjectCode" class="form-control chzn-select">
                                                             <option value="">Subject Name</option>
                                                             <?php foreach ($subject as $code => $subjectName): ?>
                                                                 <option value="<?= $code ?>" <?= (isset($queryParams['subjectCode']) && $queryParams['subjectCode'] == $code) ? 'selected' : '' ?>><?= $subjectName ?></option>
@@ -95,7 +97,7 @@ $status = \common\models\StudyCenter::getStatusDropDown();
                                             <div class="col-md-3 col-sm-3 col-xs-3">
                                                 <li>
                                                     <div class="form-group">
-                                                        <select name="mediumCode" class="form-control">
+                                                        <select name="mediumCode" class="form-control chzn-select">
                                                             <option value="">Medium Name</option>
                                                             <?php foreach ($medium as $code => $mediumName): ?>
                                                                 <option value="<?= $code ?>" <?= (isset($queryParams['mediumCode']) && $queryParams['mediumCode'] == $code) ? 'selected' : '' ?>><?= $mediumName ?></option>
@@ -108,7 +110,7 @@ $status = \common\models\StudyCenter::getStatusDropDown();
                                             <div class="col-md-3 col-sm-3 col-xs-3">
                                                 <li>
                                                     <div class="form-group">
-                                                        <select name="isActive" class="form-control">
+                                                        <select name="isActive" class="form-control chzn-select">
                                                             <option value="">AI Status</option>
                                                             <?php foreach ($status as $code => $statusName): ?>
                                                                 <option value="<?= $code ?>" <?= (isset($queryParams['isActive']) && $queryParams['isActive'] == $code) ? 'selected' : '' ?>><?= $statusName ?></option>

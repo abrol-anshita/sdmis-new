@@ -82,7 +82,7 @@ $studentData = Yii::$app->student->identity;
                 <?php if (count($comments) > 0): ?>
                     <h5 class="dropdown-header">Notifications</h5>
                     <?php foreach (array_slice($comments, 0, 3) as $key => $comment) { ?>
-                        <a class="dropdown-item" href="javascript:;"><?= $comment['message'] ?><span class="date"><?= date('D M d Y H:i A', $comment['created_on']); ?></span></a>
+                        <a class="dropdown-item" href="javascript:;"><?= components\Helper::shortStr($comment['message'], $len = 80, FALSE, TRUE) ?><span class="date"><?= date('D M d Y H:i A', $comment['created_on']); ?></span></a>
                     <?php } ?>
                     <a class="dropdown-item all--notify" href="<?= \yii\helpers\Url::toRoute(['/home/notification']) ?>">View All</a>    
                 <?php endif; ?>

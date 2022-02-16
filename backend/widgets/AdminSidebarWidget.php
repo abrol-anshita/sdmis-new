@@ -1962,6 +1962,12 @@ class AdminSidebarWidget extends Widget
                         'url' => Url::toRoute(['/auth/merged-pcp-centre-report']),
                         'name' => 'Mapped Center Report',
                     ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/auth/subject-expert-subject-and-medium-wise']),
+                        'name' => 'Subject Expert Report',
+                        'target' => '_blank',
+                    ],
                 ],
             ],
             'pcp-allocation' => [
@@ -2190,6 +2196,12 @@ class AdminSidebarWidget extends Widget
                         'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/auth/merged-pcp-centre-report']),
                         'name' => 'Mapped Center Report',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/auth/subject-expert-subject-and-medium-wise']),
+                        'name' => 'Subject Expert Report',
+                        'target' => '_blank',
                     ],
                 ],
             ],

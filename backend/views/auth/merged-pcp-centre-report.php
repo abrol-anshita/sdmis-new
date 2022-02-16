@@ -9,13 +9,15 @@ foreach ($queryParam as $key => $value) {
 }
 $queryString =  substr($queryString, 0, -1);
 
-$this->title = 'Merged/Mapped PCP Center Report';
+$this->title = 'Merged/Mapped PCP Centre Report';
 
 $rcList = \common\models\Regional::getRegionalCenterDropdown();
 
 $studyCenterList = \common\models\StudyCenter::getStudyCenterDropdown([],true);
 
 $course = \common\models\Course::getCourseDropdown();
+
+$this->registerJs('CommonStudentController.listing();');
 ?>
 <div class="page-main-content">
     <section class="container" >
@@ -47,7 +49,7 @@ $course = \common\models\Course::getCourseDropdown();
                                                 
                                                 <li>
                                                     <div class="form-group">
-                                                        <select name="regionalCode" class="form-control">
+                                                        <select name="regionalCode" class="form-control chzn-select regionalCenter">
                                                             <option value="">All Regional</option>
                                                             <?php foreach ($rcList as $code => $rcName): ?>
                                                                 <option value="<?= $code ?>" <?= (isset($queryParams['regionalCode']) && $queryParams['regionalCode'] == $code) ? 'selected' : '' ?>><?= $code.'-'.$rcName ?></option>
@@ -61,8 +63,8 @@ $course = \common\models\Course::getCourseDropdown();
                                                 
                                                 <li>
                                                     <div class="form-group">
-                                                        <select name="studyCenterCode" class="form-control">
-                                                            <option value="">Study Center</option>
+                                                        <select name="studyCenterCode" class="form-control chzn-select dropdownStudyCenter">
+                                                            <option value="">Study Centre</option>
                                                             <?php foreach ($studyCenterList as $code => $studyCenterName): ?>
                                                                 <option value="<?= $code ?>" <?= (isset($queryParams['studyCenterCode']) && $queryParams['studyCenterCode'] == $code) ? 'selected' : '' ?>><?= $studyCenterName ?></option>
                                                             <?php endforeach; ?>
@@ -75,7 +77,7 @@ $course = \common\models\Course::getCourseDropdown();
                                                 
                                                 <li>
                                                     <div class="form-group">
-                                                        <select name="courseCode" class="form-control">
+                                                        <select name="courseCode" class="form-control chzn-select">
                                                             <option value="">Course</option>
                                                             <?php foreach ($course as $code => $courseName): ?>
                                                                 <option value="<?= $code ?>" <?= (isset($queryParams['courseCode']) && $queryParams['courseCode'] == $code) ? 'selected' : '' ?>><?= $code.'-'.$courseName ?></option>
