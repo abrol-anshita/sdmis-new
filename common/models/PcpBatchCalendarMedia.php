@@ -15,6 +15,8 @@ class PcpBatchCalendarMedia extends BasePcpBatchCalendarMedia
     
     const TYPE_IMAGE = 1;
     const TYPE_VIDEO = 2;
+    const STATUS_ACTIVE = 1;
+    const STATUS_INACTIVE = 0;
     
     private static function findByParams($params = [])
     {
@@ -30,9 +32,7 @@ class PcpBatchCalendarMedia extends BasePcpBatchCalendarMedia
         
         if (isset($params['id'])) {
             $modelAQ->andWhere($tableName . '.id =:id', [':id' => $params['id']]);
-        }arams['type']) || empty($requestedParams['type'])) {
-            return $this->failedResponse('ERR015', "Type cannot be empty");
-        }        
+        }
 
         if (isset($params['pcpCalendarId'])) {
             $modelAQ->andWhere($tableName . '.pcp_calendar_id =:pcpCalendarId', [':pcpCalendarId' => $params['pcpCalendarId']]);
@@ -42,9 +42,7 @@ class PcpBatchCalendarMedia extends BasePcpBatchCalendarMedia
             $modelAQ->andWhere($tableName . '.pcp_batch_id =:pcpBatchId', [':pcpBatchId' => $params['studentId']]);
         }
         
-        if (isset($params['type'])) {arams['type']) || empty($requestedParams['type'])) {
-            return $this->failedResponse('ERR015', "Type cannot be empty");
-        }        
+        if (isset($params['type'])) {        
             $modelAQ->andWhere($tableName . '.type =:type', [':type' => $params['type']]);
         }
         
@@ -65,9 +63,7 @@ class PcpBatchCalendarMedia extends BasePcpBatchCalendarMedia
         
         if (isset($params['modifiedDate'])) {
             $modelAQ->andWhere($tableName . '.modified_date =:modifiedDate', [':modifiedDate' => $params['modifiedDate']]);
-        }arams['type']) || empty($requestedParams['type'])) {
-            return $this->failedResponse('ERR015', "Type cannot be empty");
-        }        
+        }       
         
         $rawSql = $modelAQ->createCommand()->getRawSql();
         if($rawSql == 'SELECT `pcp_batch_calendar_media`.* FROM `pcp_batch_calendar_media`'){
@@ -212,159 +208,4 @@ class PcpBatchCalendarMedia extends BasePcpBatchCalendarMedia
         return 0;
     }
     
-    public static function getPcpBatchCalendarMediaComment($studentId = NULL)
-    {
-        $data = [];
-        if(empty($studentId)){
-           return $data;
-        }
-
-        $studentModel = self::findByStudentId($studentId, [
-            'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
-            'rejectedOnly' => true
-        ]);
-        
-        if(empty($studentModel)){
-           return $data;
-        }
-
-        foreach($studentModel as $value){
-            $comments = \common\models\Notification::getPcpBatchCalendarMediaComments($studentId, [
-                'studentDocumentId' => $value['id']
-            ]);
-            if(array_key_exists($value['id'], $comments)){
-                $data[$value['type']] = $comments[$value['id']];
-            }else{
-                $data[$value['type']] = '';
-            }
-        }
-        
-        return $data;
-    }
-
-    public static function getStudentPhotoForAttendance($studentId = NULL, $options = [], $getDefaultPhoto = true)
-    {
-        $data = [];
-        if(empty($studentId)){
-           return \Yii::$app->params['student.default.photo'];
-        }
-        
-        $params['resultCount'] = \common\models\caching\ModelCache::RETURN_ONE;
-        $params['resultFormat'] = \common\models\caching\ModelCache::RETURN_TYPE_OBJECT;
-        $studentModel = Student::findById($studentId, $params);
-
-        $options['resultCount'] = \common\models\caching\ModelCache::RETURN_ONE;
-        $options['resultFormat'] = \common\models\caching\ModelCache::RETURN_TYPE_OBJECT;
-        $studentDocumentModel = self::findByStudentId($studentId, $options);
-        
-        if(!empty($studentDocumentModel)){
-            return !empty($options['returnPrivateUrl']) ? $studentDocumentModel->media->cdn_path : Yii::$app->amazons3->getPrivateMediaUrl($studentDocumentModel->media->cdn_path);
-        }
-        
-        if($options['type'] == self::PHOTO) {
-        
-            //if(!empty($studentModel->existing_learner)) {
-                $dir = ($studentModel->course_code == Course::SECONDARY) ? \Yii::$app->params['existing_learner.s3.sec_photo'].'/' : \Yii::$app->params['existing_learner.s3.sr_sec_photo'].'/';
-                $privatePhotoUrl =  \Yii::$app->params['existing_learner.s3.uri'] . $dir.trim(strtolower($studentModel->enrollment_no)).'.jpg';
-
-                $photoUrl = Yii::$app->amazons3->getPrivateMediaUrl($privatePhotoUrl, true);
-
-                $header_response = get_headers($photoUrl, 1); 
-                if ( $getDefaultPhoto && strpos( $header_response[0], "200" ) != true ){
-                    return false;
-                }
-                
-                return !empty($options['returnPrivateUrl']) ? $privatePhotoUrl : $photoUrl;
-            //}
-        }
-        
-        if($options['type'] == self::SIGNATURE) {            
-            return false;
-        }
-        
-        return false;
-    }
-    
-    public static function getDocumentStatus($studentId)
-    {
-        //Yii::$app->cache->executeCommand('FLUSHALL');
-        $data = \common\models\PcpBatchCalendarMedia::getDocuments($studentId);
-        $dataStatus = \yii\helpers\ArrayHelper::map($data, 'type', 'is_approved');
-        $list = [];
-        $types = self::getType();
-        
-        foreach ($types as $key => $value) {
-            if(array_key_exists($key, $dataStatus)){
-                $list[$key] = $dataStatus[$key];
-            }else{
-                $list[$key] = '0';
-            }
-        }
-        return $list;
-        
-    }
-    
-    /**
-     * 
-     * @param type $studentId
-     * @param type $options
-     * @return string
-     */
-    public static function getStudentPhotoForPublicExamAttendance($options = [])
-    {
-        $enrollmentNo = (isset($options['enrollmentNo'])) ? $options['enrollmentNo'] : '';
-        if(empty($enrollmentNo)){
-           return \Yii::$app->params['student.default.photo'];
-        }
-        
-        $studentPhoto = '';
-        $studentModel = \common\models\Student::findByEnrollment($enrollmentNo);
-        
-        if ($studentModel !== NULL) {
-            $params = [
-                'selectCols' => ['media.cdn_path'],
-                'type' => \common\models\PcpBatchCalendarMedia::PHOTO,
-                'joinMedia' => 'innerJoin',
-            ];
-            $documentModel = \common\models\PcpBatchCalendarMedia::findByStudentId($studentModel['id'], $params);
-            if($documentModel !== NULL) {
-                $studentPhoto =  $documentModel['cdn_path'];
-            }
-        }
-        
-        if(!$studentPhoto) {
-            if($options['courseCode'] == Course::SECONDARY) {
-               $studentPhoto = Yii::$app->params['existing_learner.s3.uri']. Yii::$app->params['existing_learner.s3.sec_photo'].'/'.strtolower($enrollmentNo).'.jpg'; 
-            }
-            else {
-               $studentPhoto = Yii::$app->params['existing_learner.s3.uri']. Yii::$app->params['existing_learner.s3.sr_sec_photo'].'/'.strtolower($enrollmentNo).'.jpg'; 
-            }
-        }
-        
-        $header_response = get_headers($studentPhoto, 1); 
-
-        if ( strpos( $header_response[0], "200" ) != true ){
-            $studentPhoto = Yii::$app->params['staticHttpPath'].'/dist/images/avatar.png';
-        }
-       
-        return $studentPhoto;
-    }
-    
-    public static function getExistingStudentPhoto($enrollmentNo, $params = [], $getDefaultPhoto = true)
-    {
-        $existingStudentModel = \common\models\ExistingStudent::findByEnrollmentNo($enrollmentNo);
-        $dir = ($existingStudentModel['COURSE'] == \common\models\ExistingStudent::SECONDARY) ? \Yii::$app->params['existing_learner.s3.sec_photo'].'/' : \Yii::$app->params['existing_learner.s3.sr_sec_photo'].'/';
-        $photoUrl =  \Yii::$app->params['existing_learner.s3.uri'] . $dir.trim(strtolower($enrollmentNo)).'.jpg';
-        
-        Yii::$app->amazons3->bucket = Yii::$app->params['existing_learner.bucket'];
-        $photoUrl = Yii::$app->amazons3->getPrivateMediaUrl($photoUrl, true);
-        
-        $header_response = get_headers($photoUrl, 1);
-        
-        if ( $getDefaultPhoto && strpos( $header_response[0], "200" ) != true ){
-            return \Yii::$app->params['student.default.photo'];
-        }
-
-        return $photoUrl;
-    }
 }

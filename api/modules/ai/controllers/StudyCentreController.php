@@ -24,8 +24,6 @@ use common\models\PcpBatchCalendarMedia;
  */
 class StudyCentreController extends BaseApiController
 {
-    public $extensions = ['mp4', 'avi', 'jpg', 'png'];
-
     public function actionDashboard()
     {
         $studyCenterModel = Yii::$app->session->get('studyCenterModel');
@@ -108,58 +106,5 @@ class StudyCentreController extends BaseApiController
             ],
             'Login successfully'
         );
-    }
-
-    public function actionUpload()
-    {
-        if (!Yii::$app->request->isPost) {
-            return $this->failedResponse('ERR001');
-        }
-        $requestedParams = Yii::$app->request->post();
-        if (!isset($requestedParams['type']) || empty($requestedParams['type'])) {
-            return $this->failedResponse('ERR015', "Type cannot be empty");
-        }
-        // print_r($_POST);die;
-        $file = \yii\web\UploadedFile::getInstanceByName('file');
-        // var_dump($file);die;
-        if (!isset($file) || empty($file)) {
-            return $this->failedResponse('ERR013', "File cannot be empty");
-        }
-        $fileName = time() . '_' . $file->name;
-        // $studentId = $requestedParams['student_id'];
-        $filePath = \Yii::getAlias('@api/web') . \Yii::$app->params['upload.baseHttpPath.relative'] . '/' . \Yii::$app->params['upload.dir.tempFolderName'] . '/' . $fileName;
-
-        $extension = $file->extension;
-        if (!\yii\helpers\ArrayHelper::isIn($extension, $this->extensions)) {
-            return $this->failedResponse('ERR016', "Only MP4 or AVI is valid");
-        }
-
-        //saving the file to temporary folder
-        if ($file->saveAs($filePath)) {
-            $options = [
-                'ProcessLocalFile' => true,
-                'RenameFile' => true,
-                'type' => $requestedParams['type']
-            ];
-            $filePath = \Yii::getAlias('@api/web') . \Yii::$app->params['upload.baseHttpPath.relative'] . '/' . \Yii::$app->params['upload.dir.tempFolderName'] . '/' . $fileName;
-            $model = new \common\models\Media;
-            $awsResponse = $model->processLocalFileAndCreateNewMedia($filePath, $options);
-            
-            if (!empty($awsResponse)) {
-                $awsResponse['cdnPath'] = Yii::$app->amazons3->getPrivateMediaUrl($awsResponse['cdnPath']);
-                return $this->successReponse(
-                    $this->statusCode,
-                    [
-                        'media_id' => $awsResponse['orig'],
-                        'media_type' => $awsResponse['media_type'],
-                        'cdn_path' => $awsResponse['cdnPath']
-                    ],
-                    'Uploaded successfully'
-                );
-            }
-            return $this->failedResponse('ERR041');
-        } else {
-            return $this->failedResponse('ERR041');
-        }
     }
 }
