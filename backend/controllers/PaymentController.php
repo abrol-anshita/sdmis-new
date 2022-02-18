@@ -398,7 +398,16 @@ class PaymentController extends HomeController
 
     public function actionBulkPaymentExamFee()
     {
+        // $this->appModule = StudentFee::BULK_PAYMENT_EXAM_FEE;
+        $this->integration = self::GATEWAY_PAYU;
         $this->appModule = StudentFee::BULK_PAYMENT_EXAM_FEE;
+        $this->paymentMethod = Yii::$app->request->post('paymentMethod');
+        $this->postParams = Yii::$app->request->post();
+        $this->students = !empty($this->postParams['students']) ? explode(',', $this->postParams['students']) : null;
+        $this->studentFeeIds = !empty($this->postParams['studentFeeIds']) ? explode(',', $this->postParams['studentFeeIds']) : null;
+        $this->userId = Yii::$app->user->identity->id;
+        $this->_userModel = Yii::$app->user->identity;
+        $userConnectionModel = UserConnection::findByUserId($this->userId);
         return $this->actionRequest();
     }
 
@@ -489,7 +498,7 @@ class PaymentController extends HomeController
         }
 
         if ($this->appModule == StudentFee::BULK_PAYMENT_EXAM_FEE) {
-            $this->addUpdateBulkTransationDetail($transactionId);
+            $this->addUpdateBulkTransationDetail($transactionId, true);
         }
 
         // (new \common\models\TransactionDetail)->createTransactionDetails($detailParams);
@@ -505,7 +514,7 @@ class PaymentController extends HomeController
             $hash = $this->payuObj->hashSalt($requestedParams);
 
             $requestedParams['hash'] = $hash;
-            $requestedParams['surl'] = Yii::$app->params['rootHttpPath'] . '/payment/payu/success';
+            $requestedParams['surl'] = Yii::$app->params['rootHttpPath'] . '/payment/bulk-payment-success';
             $requestedParams['furl'] = Yii::$app->params['rootHttpPath'] . '/payment/bulk-payment-failed';
 
             return $this->renderPartial('payu-redirect', [
@@ -518,6 +527,7 @@ class PaymentController extends HomeController
     public function actionBulkPaymentSuccess()
     {
         $postParams = Yii::$app->request->post();
+        
         if (empty($postParams)) {
             throw new AppException("Oops! We are unable to process this payment due to invalid response from payment gateway.");
         }
@@ -551,7 +561,7 @@ class PaymentController extends HomeController
             $this->__responseTransaction($postParams);
         }
         catch (\Exception $ex) {
-            echo $ex->getMessage();die;
+            // echo $ex->getMessage();die;
             throw new AppException("Oops! We are unable to process this payment due to invalid response from payment gateway.");
         }
 

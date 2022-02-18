@@ -1066,7 +1066,6 @@ class StudentFee extends BaseStudentFee
             'courseCode' => $studentModel->course_code,
             'admissionType' => $studentModel->admission_type,
         ]);
-
         if (empty($fees)) {
             throw new \components\exceptions\AppException('Fees data Not found !!');
         }
@@ -1155,7 +1154,7 @@ class StudentFee extends BaseStudentFee
                         } else {
                             $list[FeeDetail::PUBLIC_EXAM_LATE_FEE][] = $amount = FeeDetail::PUBLIC_EXAM_LATE_FEE_CONSOLIDATED_FOREIGN;
                         }
-                      //  $list[FeeDetail::PUBLIC_EXAM_LATE_FEE][] = $studentModel->admission_type == Student::ADMISSION_TYPE_DOMESTIC ? FeeDetail::PUBLIC_EXAM_LATE_FEE_CONSOLIDATED : FeeDetail::PUBLIC_EXAM_LATE_FEE_CONSOLIDATED_FOREIGN;
+                        $list[FeeDetail::PUBLIC_EXAM_LATE_FEE][] = $studentModel->admission_type == Student::ADMISSION_TYPE_DOMESTIC ? FeeDetail::PUBLIC_EXAM_LATE_FEE_CONSOLIDATED : FeeDetail::PUBLIC_EXAM_LATE_FEE_CONSOLIDATED_FOREIGN;
                         $list[FeeDetail::PUBLIC_EXAM_LATE_FEE][] = 1;
                         $totalFees += $amount;
                         $lateFees = $amount;
@@ -1165,7 +1164,6 @@ class StudentFee extends BaseStudentFee
                  
             }
         }
-        
         $list['totalFees'] = $totalFees;
         return self::addExamFees($list, $studentModel, $params);
     }
@@ -1220,6 +1218,9 @@ class StudentFee extends BaseStudentFee
             'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
         ]);
         if (!$studentModel) {
+            return false;
+        }
+        if ($studentModel->stream_code !== Stream::STREAM_1CODE || !in_array($studentModel->course_code, [Course::SECONDARY, Course::SENIOR_SECONDARY]) ) {
             return false;
         }
         $examSubjects = StudentExamSubject::findByStudentId($studentId, [

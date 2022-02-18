@@ -9,7 +9,7 @@ foreach ($queryParam as $key => $value) {
 }
 $queryString =  substr($queryString, 0, -1);
 
-$this->title = 'Merged/Mapped PCP Center Name Report'." - [".$aiName ."] - [Course - ".$records[0]['CourseName']."]";
+$this->title = 'Merged/Mapped PCP Centre Name Report'." - [".$aiName ."] - [Course - ".$records[0]['CourseName']."]";
 
 
 $studyCenterList = \common\models\StudyCenter::getStudyCenterDropdown([],true);
@@ -47,7 +47,7 @@ $studyCenterList = \common\models\StudyCenter::getStudyCenterDropdown([],true);
                                                 <li>
                                                     <div class="form-group">
                                                         <select name="studyCenterCode" class="form-control">
-                                                            <option value="">Study Center</option>
+                                                            <option value="">Study Centre</option>
                                                             </?php foreach ($studyCenterList as $code => $studyCenterName): ?>
                                                                 <option value="</?= $code ?>" </?= (isset($queryParams['studyCenterCode']) && $queryParams['studyCenterCode'] == $code) ? 'selected' : '' ?>></?= $studyCenterName ?></option>
                                                             </?php endforeach; ?>

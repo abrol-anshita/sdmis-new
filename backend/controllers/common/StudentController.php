@@ -1886,17 +1886,21 @@ class StudentController extends \backend\controllers\AdminController
         }
         $students = explode(',', $postParams['students']);
         $studentFeeIds = [];
-        foreach ($students as $key => $studentId) {
-            $studentFeeId = StudentFee::getStudentExamFeeForAllEligibleSubjects($studentId);
-            if (!$studentFeeId) {
-                continue;
+        $validStudents = [];
+        if (is_array($students)) {
+            foreach ($students as $key => $studentId) {
+                $studentFeeId = StudentFee::getStudentExamFeeForAllEligibleSubjects($studentId);
+                if (!$studentFeeId) {
+                    continue;
+                }
+                $studentFeeIds[] = $studentFeeId;
+                $validStudents[] = $studentId;
             }
-            $studentFeeIds[] = $studentFeeId;
-        }
+        }        
         if (!count($studentFeeIds)) {
             throw new \components\exceptions\AppException('No exam fee pending for these students');
         }
-        return $this->render('bulk-payment-exam-fee', ['students' => $students, 'studentFeeIds' => $studentFeeIds]);
+        return $this->render('bulk-payment-exam-fee', ['students' => $validStudents, 'studentFeeIds' => $studentFeeIds]);
     }
     
     public function actionSchedule($transactionId)

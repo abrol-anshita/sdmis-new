@@ -9,13 +9,13 @@ foreach ($queryParam as $key => $value) {
 }
 $queryString =  substr($queryString, 0, -1);
 
-$this->title = 'Subject Wise Tma Data Status';
+$this->title = 'Subject Expert Report';
 
 $rcList = \common\models\Regional::getRegionalCenterDropdown();
 
 $studyCenterList = \common\models\StudyCenter::getStudyCenterDropdown([],true);
 
-$subject = \common\models\Subject::getAllSubjectDropdown();
+$subject = \common\models\Subject::getSubjectDropdown(null,['isSecSrSecOnly'=>true]);
 
 $medium = \common\models\Medium::getStudyMediumDropdown();
 
