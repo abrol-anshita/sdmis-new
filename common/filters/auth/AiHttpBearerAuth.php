@@ -92,10 +92,10 @@ class AiHttpBearerAuth extends HttpBearerAuth {
             $respArr = json_decode($response, true);
             if (is_array($respArr) && isset($respArr['data'])) {
                 $data = $respArr['data'];
-                $securityComponent = new \common\components\SecurityComponent;
-                $securityComponent->setIV(Yii::$app->params['security-iv-ai']);
-                $securityComponent->setKey(Yii::$app->params['security-key-ai']);
-                $decodedDataStr = $securityComponent->decrypt($data);
+                // var_dump($data);die;                
+                Yii::$app->webserviceSecure->setIV(Yii::$app->params['security-iv-ai']);
+                Yii::$app->webserviceSecure->setKey(Yii::$app->params['security-key-ai']);
+                $decodedDataStr = Yii::$app->webserviceSecure->decrypt($data);
                 // echo $response;
                 if ($decodedDataStr) {
                     $decodedData = json_decode($decodedDataStr, true);

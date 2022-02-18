@@ -265,6 +265,7 @@ class FileuploadBehavior extends Behavior
      */
     public function uploadFiletoS3($localFilePath, $s3PathUniqueKey)
     {
+        // echo $localFilePath;die;
         $s3Result = \Yii::$app->amazons3->uploadFile($s3PathUniqueKey, $localFilePath);
         if ($s3Result === false) {
             throw new AppException("Oops! While saving file to remote CDN occur error. error:" . \Yii::$app->amazons3->error);

@@ -30,7 +30,9 @@ class PcpBatchCalendarMedia extends BasePcpBatchCalendarMedia
         
         if (isset($params['id'])) {
             $modelAQ->andWhere($tableName . '.id =:id', [':id' => $params['id']]);
-        }
+        }arams['type']) || empty($requestedParams['type'])) {
+            return $this->failedResponse('ERR015', "Type cannot be empty");
+        }        
 
         if (isset($params['pcpCalendarId'])) {
             $modelAQ->andWhere($tableName . '.pcp_calendar_id =:pcpCalendarId', [':pcpCalendarId' => $params['pcpCalendarId']]);
@@ -40,7 +42,9 @@ class PcpBatchCalendarMedia extends BasePcpBatchCalendarMedia
             $modelAQ->andWhere($tableName . '.pcp_batch_id =:pcpBatchId', [':pcpBatchId' => $params['studentId']]);
         }
         
-        if (isset($params['type'])) {
+        if (isset($params['type'])) {arams['type']) || empty($requestedParams['type'])) {
+            return $this->failedResponse('ERR015', "Type cannot be empty");
+        }        
             $modelAQ->andWhere($tableName . '.type =:type', [':type' => $params['type']]);
         }
         
@@ -61,7 +65,9 @@ class PcpBatchCalendarMedia extends BasePcpBatchCalendarMedia
         
         if (isset($params['modifiedDate'])) {
             $modelAQ->andWhere($tableName . '.modified_date =:modifiedDate', [':modifiedDate' => $params['modifiedDate']]);
-        }
+        }arams['type']) || empty($requestedParams['type'])) {
+            return $this->failedResponse('ERR015', "Type cannot be empty");
+        }        
         
         $rawSql = $modelAQ->createCommand()->getRawSql();
         if($rawSql == 'SELECT `pcp_batch_calendar_media`.* FROM `pcp_batch_calendar_media`'){
