@@ -33,6 +33,7 @@ class PcpAllocationController extends AdminController {
     }
 
     public function actionIndex() {
+        Yii::$app->db->createCommand("SET SESSION sql_mode=(SELECT REPLACE(@@sql_mode,'ONLY_FULL_GROUP_BY',''))")->execute();
         //if(!Yii::$app->user->hasAdminRole()){
         $blockDateData = \common\models\Block::getActiveBlockDate(Stream::STREAM_1CODE);
 

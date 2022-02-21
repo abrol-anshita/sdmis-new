@@ -20,6 +20,14 @@ class SecurityComponent extends \yii\base\Component
         $this->key = Yii::$app->params['security-key'];
         parent::init();
     }
+
+    public function setIV($iv) {
+        $this->iv = $iv;
+    }
+
+    public function setKey($key) {
+        $this->key = $key;
+    }
     
     /**
      * @param string $str

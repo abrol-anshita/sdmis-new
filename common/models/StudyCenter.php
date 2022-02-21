@@ -371,7 +371,7 @@ class StudyCenter extends BaseStudyCenter {
             $modelAQ->andWhere(self::tableName() . '.study_center_type =:isOoscCenter', [':isOoscCenter' => self::TYPE_OOSC]);
         }
         
-        //var_dump($modelAQ->createCommand()->getRawSql());die;
+        // var_dump($modelAQ->createCommand()->getRawSql());die;
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
 

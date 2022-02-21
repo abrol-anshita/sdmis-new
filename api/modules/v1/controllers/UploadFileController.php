@@ -12,7 +12,7 @@ use Yii;
  */
 class UploadFileController extends BaseApiController {
 
-    public $extensions = ['mp4', 'avi', 'jpg', 'png'];  
+    public $extensions = ['mp4', 'avi', 'jpg', 'png'];
     
     public function beforeAction($action) {
         $this->postType = FALSE;

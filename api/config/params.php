@@ -1,9 +1,11 @@
 <?php
 return [
-   'AwsLambdaAuthCode' => 'AopU67QP468LJSAMWxMx65TeF35446sc09B89YTw',
-   'mobile.api.token' => 'U8IlOg6elW7C8dBaarZQm92setv4WDcd9VCPPALL',
-   'hashKey' => "27kozQaXwGuNJ35t",
+    'AwsLambdaAuthCode' => 'AopU67QP468LJSAMWxMx65TeF35446sc09B89YTw',
+    'mobile.api.token' => 'U8IlOg6elW7C8dBaarZQm92setv4WDcd9VCPPALL',
+    'hashKey' => "27kozQaXwGuNJ35t",
     'security-iv' => 'appsec7539508624',
     'security-key' => '7413690528pprrbb7413690528secapp',
-    'X-Mpdd-Token' => 'U8IlOg6elW7C8dBaarZQm92setv4WDcd9VCPPALL'
+    'X-Mpdd-Token' => 'U8IlOg6elW7C8dBaarZQm92setv4WDcd9VCPPALL',
+    'security-iv-ai' => 'niosav7539508521',
+    'security-key-ai' => '7413690528niosav7413690528niosav',
 ];
