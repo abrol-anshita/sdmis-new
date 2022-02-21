@@ -757,7 +757,7 @@ $this->title = 'Dashboard';
                                 <th scope="col">#</th>
                                 <th scope="col">Subject Name</th>
                                 <th scope="col">Status/Marks</th>
-                                <th scope="col">Question Wise Marks</th>
+                                <th scope="col">View Tma</th>
                                 <th scope="col">TMA Comments</th>
                               </tr>
                             </thead>
