@@ -85,6 +85,7 @@ class MediaController extends BaseApiController
             return $this->failedResponse('ERR001');
         }
         $requestedParams = Yii::$app->request->post();
+
         if (!isset($requestedParams['pcp_calendar_id']) || empty($requestedParams['pcp_calendar_id'])) {
             return $this->failedResponse('ERR015', "Id cannot be empty");
         }
@@ -98,13 +99,13 @@ class MediaController extends BaseApiController
         }
 
         $mediaArr = $requestedParams['media'] ?? [];
-        
+
         if (!is_array($mediaArr) || count($mediaArr) == 0) {
             return $this->failedResponse('ERR016', "Media cannot be empty");
         }
         $transaction = \Yii::$app->db->beginTransaction();
         try {
-            foreach($mediaArr as $mk => $media) {
+            foreach ($mediaArr as $mk => $media) {
                 if (!is_array($media) || count($media) == 0) {
                     $media_id = $media['media_id'] ?? '';
                     if (!$media_id) {
@@ -113,7 +114,7 @@ class MediaController extends BaseApiController
                     $mediaModel = Media::findById($media_id);
                     if (!$mediaModel) {
                         return $this->failedResponse('ERR016', "Id is not valid");
-                    }                    
+                    }
 
                     $pcpBatchCalendarMediaModel = new PcpBatchCalendarMedia();
                     $pcpBatchCalendarMediaModel->media_id = $media_id;
@@ -121,7 +122,7 @@ class MediaController extends BaseApiController
                     $pcpBatchCalendarMediaModel->pcp_calendar_id = $pcpCalendarModel['pcp_calendar_id'];
                     if ($mediaModel['type'] == Media::TYPE_IMAGE) {
                         $pcpBatchCalendarMediaModel->type = PcpBatchCalendarMedia::TYPE_IMAGE;
-                    } else if($mediaModel['type'] == Media::TYPE_VIDEO) {
+                    } else if ($mediaModel['type'] == Media::TYPE_VIDEO) {
                         $pcpBatchCalendarMediaModel->type = PcpBatchCalendarMedia::TYPE_VIDEO;
                     }
                     $pcpBatchCalendarMediaModel->status = PcpBatchCalendarMedia::STATUS_ACTIVE;
@@ -131,13 +132,11 @@ class MediaController extends BaseApiController
             $transaction->commit();
             return $this->successReponse(
                 $this->statusCode,
-                [],
-                'Media updated successfully'
+                ['msg' => 'Media updated successfully']
             );
-        } catch(Exception $e) {
+        } catch (Exception $e) {
             $transaction->rollBack();
             return $this->failedResponse('ERR041', "Media not updated");
-        }       
-
+        }
     }
 }

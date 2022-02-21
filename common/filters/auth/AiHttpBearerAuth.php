@@ -10,7 +10,8 @@ use yii\filters\auth\HttpBearerAuth;
  *
  * @author Pawan Kumar
  */
-class AiHttpBearerAuth extends HttpBearerAuth {
+class AiHttpBearerAuth extends HttpBearerAuth
+{
 
     /**
      * @inheritdoc
@@ -19,7 +20,8 @@ class AiHttpBearerAuth extends HttpBearerAuth {
     public $authenticate = [];
     private $securityComponent = '';
 
-    public function authenticate($user, $request, $response) {
+    public function authenticate($user, $request, $response)
+    {
         $authHeader = $request->getHeaders()->get('Authorization');
         if ($authHeader == null && isset($_SERVER['REDIRECT_HTTP_AUTHORIZATION']) && $_SERVER['REDIRECT_HTTP_AUTHORIZATION'] != "") {
             $authHeader = $_SERVER['REDIRECT_HTTP_AUTHORIZATION'];
@@ -28,45 +30,46 @@ class AiHttpBearerAuth extends HttpBearerAuth {
         $languageHeader = strtolower(\Yii::$app->request->getHeaders()->get('Language'));
 
         if (isset($this->authenticate['basicAuthorization']) && $this->authenticate['basicAuthorization']) {
-            
+
             // for not login actions
-            if(isset($this->authenticate['userAuth']) && !$this->authenticate['userAuth'] && empty($authHeader)){
+            if (isset($this->authenticate['userAuth']) && !$this->authenticate['userAuth'] && empty($authHeader)) {
                 return TRUE;
             }
 
             $this->_validateToken($authHeader);
-            
+
             if (!preg_match('/^Bearer\s+(.*?)$/', $authHeader, $matches) || $authHeader === null) {
                 $this->handleFailure('ERR048');
             }
 
-            
+
 
             // $studentModel = \common\models\Student::findByVerificationToken($matches[1]);
 
             // if ($studentModel === null) {
             //     $this->handleFailure('ERR049');
             // }
-           
+
             // $this->model['studentModel'] = $studentModel;
             // $this->model['verificationToken'] = $studentModel->auth_token;
         }
 
-//        if (isset($this->authenticate['languageAuthorization']) && $this->authenticate['languageAuthorization']) {
-//
-//            if ($languageHeader == NULL) {
-//                $this->handleFailure('ERR053');
-//            }
-//        }
+        //        if (isset($this->authenticate['languageAuthorization']) && $this->authenticate['languageAuthorization']) {
+        //
+        //            if ($languageHeader == NULL) {
+        //                $this->handleFailure('ERR053');
+        //            }
+        //        }
 
         return $this->model;
     }
 
-    private function _validateToken($bearerToken) {
+    private function _validateToken($bearerToken)
+    {
         $curl = curl_init();
 
         curl_setopt_array($curl, array(
-            CURLOPT_URL => "http://api.examcentre.com/eaccr/study-centre/details",
+            CURLOPT_URL => Yii::$app->params['examcentre-api-url'] . "eaccr/study-centre/details",
             CURLOPT_RETURNTRANSFER => true,
             CURLOPT_ENCODING => "",
             CURLOPT_MAXREDIRS => 10,
@@ -82,13 +85,13 @@ class AiHttpBearerAuth extends HttpBearerAuth {
 
         $response = curl_exec($curl);
         $err = curl_error($curl);
+        // var_dump($response);die;
 
         curl_close($curl);
 
         if ($err) {
             $this->handleFailure('ERR048');
-        }
-        else {
+        } else {
             $respArr = json_decode($response, true);
             if (is_array($respArr) && isset($respArr['data'])) {
                 $data = $respArr['data'];
@@ -104,14 +107,17 @@ class AiHttpBearerAuth extends HttpBearerAuth {
                         $studyCenterModel = \common\models\StudyCenter::findByCode($ai_code);
                         if ($studyCenterModel) {
                             Yii::$app->session->set('studyCenterModel', $studyCenterModel);
+                            return true;
                         }
-                    }                    
+                    }
                 }
             }
         }
+        $this->handleFailure('ERR048');
     }
 
-    public function handleFailure($code) {
+    public function handleFailure($code)
+    {
         header('Content-Type: application/json');
         try {
             throw new \yii\web\UnauthorizedHttpException($code);
@@ -122,5 +128,4 @@ class AiHttpBearerAuth extends HttpBearerAuth {
             exit;
         }
     }
-
 }

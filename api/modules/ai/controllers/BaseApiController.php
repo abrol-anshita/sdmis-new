@@ -51,6 +51,8 @@ class BaseApiController extends \yii\rest\Controller
 
     public function beforeAction($action)
     {
+        Yii::$app->webserviceSecure->setIV(Yii::$app->params['security-iv-ai']);
+        Yii::$app->webserviceSecure->setKey(Yii::$app->params['security-key-ai']);
         // die('sdf');
         //   echo $this->encryption(['username' => 'anshitaabrol@gmail.com', 'password' => 'Ansh@123']);die;
         //echo $this->encryption(['enrollment_no' => '0234569871', 'date_of_birth' => '2014-03-22']);die;
@@ -77,7 +79,7 @@ class BaseApiController extends \yii\rest\Controller
             $contentType = $headers->get('content-type');
             // var_dump($contentType);die;
             if (!in_array($contentType, $this->postType)) {
-                // throw new \components\exceptions\AppException('Content Type Should be ' . json_encode($this->postType));
+                throw new \components\exceptions\AppException('Content Type Should be ' . json_encode($this->postType));
             }
         }
 
@@ -93,8 +95,9 @@ class BaseApiController extends \yii\rest\Controller
                 return false;
             }
             // echo $this->encryption(['username' => 'anshitaabrol@gmail.com', 'password' => 'Ansh@123']);die;
-            //echo $this->encryption(['enrollment_no' => '0234569871', 'date_of_birth' => '2014-03-22']);die;
+            //echo $this->encryption(['enrollment_no' => '0234569871', 'date_of_birth' => '2014-03-22']);die;            
             $postdata = $this->decryption($string);
+            
             Yii::$app->request->setBodyParams($postdata);
         }
         return parent::beforeAction($action);
