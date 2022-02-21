@@ -8,4 +8,5 @@ return [
     'X-Mpdd-Token' => 'U8IlOg6elW7C8dBaarZQm92setv4WDcd9VCPPALL',
     'security-iv-ai' => 'niosav7539508521',
     'security-key-ai' => '7413690528niosav7413690528niosav',
+    'examcentre-api-url' => 'https://sdmisapi.nios.ac.in/'
 ];

@@ -23,7 +23,8 @@ class BaseApiController extends \yii\rest\Controller
     protected $authentication = TRUE;   // disable authentication for particular action
     protected $basicAuthorization = true;
     protected $languageAuthorization = true;
-    protected $postType = ['application/json', 'application/x-www-form-urlencoded', 'multipart/form-data'];
+    protected $postTypeJson = 'application/json';
+    protected $postTypeMultipart = 'multipart/form-data';
     protected $roleDetails = TRUE;
     protected $userAuth = TRUE;
     public $error_code1 = "ERR001";
@@ -31,6 +32,9 @@ class BaseApiController extends \yii\rest\Controller
     public $error_code3 = "ERR003";
     public $error_code4 = "ERR004";
     public $error_code5 = "ERR005";
+    public $error_code6 = "ERR006";
+    public $error_code7 = "ERR007";
+    public $error_code8 = "ERR008";
 
     public function behaviors()
     {
@@ -51,6 +55,8 @@ class BaseApiController extends \yii\rest\Controller
 
     public function beforeAction($action)
     {
+        Yii::$app->webserviceSecure->setIV(Yii::$app->params['security-iv-ai']);
+        Yii::$app->webserviceSecure->setKey(Yii::$app->params['security-key-ai']);
         // die('sdf');
         //   echo $this->encryption(['username' => 'anshitaabrol@gmail.com', 'password' => 'Ansh@123']);die;
         //echo $this->encryption(['enrollment_no' => '0234569871', 'date_of_birth' => '2014-03-22']);die;
@@ -69,15 +75,15 @@ class BaseApiController extends \yii\rest\Controller
         //        
         // check request methods for all webservices
         if (!in_array(Yii::$app->request->method, ['GET', 'POST'])) {
-            throw new \components\exceptions\AppException('Request Method is Invalid');
+            $this->failedResponse($this->error_code6, 'Request Method is Invalid');
         }
 
-        if ($this->postType && Yii::$app->request->isPost) {
+        if (Yii::$app->request->isPost) {
             $headers = Yii::$app->request->headers;
-            $contentType = $headers->get('content-type');
+            $contentType = strtolower($headers->get('content-type'));
             // var_dump($contentType);die;
-            if (!in_array($contentType, $this->postType)) {
-                // throw new \components\exceptions\AppException('Content Type Should be ' . json_encode($this->postType));
+            if ($contentType != $this->postTypeJson && strpos($contentType, $this->postTypeMultipart) === false) {
+                $this->failedResponse($this->error_code7, 'Content Type Should be ' . ($this->postTypeJson . ' or ' . $this->postTypeMultipart));
             }
         }
 
@@ -93,8 +99,9 @@ class BaseApiController extends \yii\rest\Controller
                 return false;
             }
             // echo $this->encryption(['username' => 'anshitaabrol@gmail.com', 'password' => 'Ansh@123']);die;
-            //echo $this->encryption(['enrollment_no' => '0234569871', 'date_of_birth' => '2014-03-22']);die;
+            //echo $this->encryption(['enrollment_no' => '0234569871', 'date_of_birth' => '2014-03-22']);die;            
             $postdata = $this->decryption($string);
+
             Yii::$app->request->setBodyParams($postdata);
         }
         return parent::beforeAction($action);
