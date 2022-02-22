@@ -75,12 +75,12 @@ $this->registerJs('TmaAllocationController.createUpdate();');
                                                 'value'=>function($model){
                                                     if($model->total_teachers > 0){
                                                         $allocationUrl = Url::toRoute(['modules/study-center/allocate-tma', 'subjectCode' => $model->subject_code, 'mediumCode' => $model->tma_medium_code]);
-                                                        return '<a data-url='.$allocationUrl.' class="tmaAllocationClass button red small" href="javascript:;">Allocate</a>';
+                                                        return '<a data-url='.$allocationUrl.' class="tmaAllocationClass button blue small" href="javascript:;">Allocate</a>';
                                                     }
                             
                                                     if( $model->total_teachers == 0 || empty($model->total_teachers)){
                                                         $url = Url::toRoute(['/subject-expert/create']);
-                                                        return '<a href='.$url.' class=" button blue small" href="javascript:;">Add Expert</a>';
+                                                        return '<a href='.$url.' class=" button red small" href="javascript:;">Add Expert</a>';
                                                     }
                                                 }
                                             ],
