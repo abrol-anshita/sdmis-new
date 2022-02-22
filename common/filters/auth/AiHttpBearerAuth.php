@@ -27,6 +27,16 @@ class AiHttpBearerAuth extends HttpBearerAuth
             $authHeader = $_SERVER['REDIRECT_HTTP_AUTHORIZATION'];
         }
 
+        echo '<pre>'; 
+        print_r($_SERVER);
+        if (function_exists('getallheaders')) {
+            print_r(getallheaders());
+        } elseif (function_exists('http_get_request_headers')) {
+            print_r(http_get_request_headers());
+        }
+        print_r($request->getHeaders());
+        die;
+
         $languageHeader = strtolower(\Yii::$app->request->getHeaders()->get('Language'));
 
         if (isset($this->authenticate['basicAuthorization']) && $this->authenticate['basicAuthorization']) {
