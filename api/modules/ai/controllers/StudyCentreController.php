@@ -68,6 +68,7 @@ class StudyCentreController extends BaseApiController
                 $pcpBatchCalendarMedia = PcpBatchCalendarMedia::findByPcpCalendarId($pcpCalendar['id'], [
                     'selectCols' => ['pcp_batch_calendar_media.*',  'media.id AS mediaId', 'media.filename', 'media.cdn_path', 'media.media_type'],
                     'joinMedia' => 'innerJoin',
+                    'isDeleted' => PcpBatchCalendarMedia::IS_DELETED_NO,
                     'resultCount' => ModelCache::RETURN_ALL
                 ]);
                 // print_r($pcpBatchCalendarMedia);die;
@@ -75,7 +76,7 @@ class StudyCentreController extends BaseApiController
                     $batchData[$bk]['calendars'][$pk]['media'][$pmk] = [
                         'media_id' => $media['media_id'],
                         'media_type' => PcpBatchCalendarMedia::getTypeName($media['type']),
-                        // 'cdn_path' => Yii::$app->amazons3->getPrivateMediaUrl($media['cdn_path'])
+                        'cdn_path' => Yii::$app->amazons3->getPrivateMediaUrl($media['cdn_path'])
                     ];
                 }
             }

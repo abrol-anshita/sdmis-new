@@ -19,6 +19,22 @@ class PcpBatchCalendarMedia extends BasePcpBatchCalendarMedia
     const STATUS_INACTIVE = 0;
     const IS_DELETED_YES = 1;
     const IS_DELETED_NO = 0;
+
+    /**
+     * @inheritdoc
+     */
+    public function behaviors()
+    {
+        return [
+            [
+                'class' => \yii\behaviors\TimestampBehavior::className(),
+                'attributes' => [
+                    \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => ['modified_on', 'created_on'],
+                    \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => ['modified_on'],
+                ],
+            ]
+        ];
+    }
     
     private static function findByParams($params = [])
     {
@@ -50,7 +66,11 @@ class PcpBatchCalendarMedia extends BasePcpBatchCalendarMedia
         
         if (isset($params['mediaId'])) {
             $modelAQ->andWhere($tableName . '.media_id =:mediaId', [':mediaId' => $params['mediaId']]);
-        }        
+        }
+        
+        if (isset($params['isDeleted'])) {
+            $modelAQ->andWhere($tableName . '.is_deleted =:isDeleted', [':isDeleted' => $params['isDeleted']]);
+        }
         
         if (isset($params['joinMedia'])) {
             $modelAQ->innerJoin('media', 'media.id = pcp_batch_calendar_media.media_id');
@@ -71,6 +91,8 @@ class PcpBatchCalendarMedia extends BasePcpBatchCalendarMedia
         if($rawSql == 'SELECT `pcp_batch_calendar_media`.* FROM `pcp_batch_calendar_media`'){
             throw new \components\exceptions\AppException('Student Document Model parameter empty case.');
         }
+
+        // echo $rawSql;die;
 
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
