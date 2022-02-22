@@ -19,9 +19,10 @@ $this->title = 'For any query related Books / Study Material contact';
                                                 <table class="table table-bordered table-responsive"> 
                                                     <tbody>
                                                         <tr>
-                                                            <td class="text-center"><strong>National Institute of Open Schooling</strong>
-                                                                <br>Material Distribution Unit<br>
-                                                                4B, Central Wareshousing Corporation<br>Rana Pratap Bagh, Opp. State Bank Colony,<br>G.T. Karnal Road New Delhi - 110 033
+                                                            <td class="text-center"> <br>Material Distribution Unit<br>
+                                                                <strong>National Institute of Open Schooling</strong><br>
+                                                               
+                                                                Central Wareshousing Corporation<br>Mohan Nagar, Sahibabad-1,<br>Ghaziabad, Uttar Pradesh
                                                                 <br>E-mail:mpdd@nios.ac.in<br>Phone: 011-27416329, 27462690
                                                             </td> 
                                                         </tr> 
