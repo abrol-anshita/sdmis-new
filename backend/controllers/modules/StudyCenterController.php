@@ -939,9 +939,8 @@ class StudyCenterController extends StudentController
 
                     $studentSubject->subject_expert_id = $val['subject_expert_id'];
                     $studentSubject->subject_expert_detail_id = $val['subject_expert_detail_id'];
-
                     $studentSubject->tma_allocation_status = \common\models\StudentSubject::TMA_ALLOCATION_STATUS_ALLOCATED;
-                    $studentSubject->save(true, ['is_tma', 'tma_received','tma_allocation_status']);
+                    $studentSubject->save(true, ['subject_expert_id', 'subject_expert_detail_id','tma_allocation_status']);
                 }
             }
             return \components\Helper::outputJsonResponse(['success' => 1]);
