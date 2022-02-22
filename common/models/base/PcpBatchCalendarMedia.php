@@ -8,10 +8,11 @@ use Yii;
  * This is the model class for table "pcp_batch_calendar_media".
  *
  * @property int $id
- * @property int|null $pcp_batch_id
- * @property int|null $pcp_calendar_id
- * @property int|null $media_id
- * @property int|null $type
+ * @property int $pcp_batch_id
+ * @property int $pcp_calendar_id
+ * @property int $media_id
+ * @property int $type
+ * @property int|null $is_deleted
  * @property int|null $status
  * @property int|null $created_by
  * @property int|null $modified_by
@@ -22,7 +23,7 @@ use Yii;
  * @property Media $media
  * @property User $modifiedBy
  * @property PcpBatch $pcpBatch
- * @property PcpCalendar $pcpBatch0
+ * @property PcpCalendar $pcpCalendar
  */
 class PcpBatchCalendarMedia extends \yii\db\ActiveRecord
 {
@@ -40,9 +41,10 @@ class PcpBatchCalendarMedia extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [['pcp_batch_id', 'pcp_calendar_id', 'media_id', 'type', 'status', 'created_by', 'modified_by', 'created_on', 'modified_on'], 'integer'],
+            [['pcp_batch_id', 'pcp_calendar_id', 'media_id', 'type'], 'required'],
+            [['pcp_batch_id', 'pcp_calendar_id', 'media_id', 'type', 'is_deleted', 'status', 'created_by', 'modified_by', 'created_on', 'modified_on'], 'integer'],
             [['pcp_batch_id'], 'exist', 'skipOnError' => true, 'targetClass' => PcpBatch::className(), 'targetAttribute' => ['pcp_batch_id' => 'id']],
-            [['pcp_batch_id'], 'exist', 'skipOnError' => true, 'targetClass' => PcpCalendar::className(), 'targetAttribute' => ['pcp_batch_id' => 'id']],
+            [['pcp_calendar_id'], 'exist', 'skipOnError' => true, 'targetClass' => PcpCalendar::className(), 'targetAttribute' => ['pcp_calendar_id' => 'id']],
             [['created_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['created_by' => 'id']],
             [['media_id'], 'exist', 'skipOnError' => true, 'targetClass' => Media::className(), 'targetAttribute' => ['media_id' => 'id']],
             [['modified_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['modified_by' => 'id']],
@@ -60,6 +62,7 @@ class PcpBatchCalendarMedia extends \yii\db\ActiveRecord
             'pcp_calendar_id' => 'Pcp Calendar ID',
             'media_id' => 'Media ID',
             'type' => 'Type',
+            'is_deleted' => 'Is Deleted',
             'status' => 'Status',
             'created_by' => 'Created By',
             'modified_by' => 'Modified By',
@@ -109,12 +112,12 @@ class PcpBatchCalendarMedia extends \yii\db\ActiveRecord
     }
 
     /**
-     * Gets query for [[PcpBatch0]].
+     * Gets query for [[PcpCalendar]].
      *
      * @return \yii\db\ActiveQuery
      */
-    public function getPcpBatch0()
+    public function getPcpCalendar()
     {
-        return $this->hasOne(PcpCalendar::className(), ['id' => 'pcp_batch_id']);
+        return $this->hasOne(PcpCalendar::className(), ['id' => 'pcp_calendar_id']);
     }
 }

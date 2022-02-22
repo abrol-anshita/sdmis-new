@@ -107,27 +107,98 @@ class MediaController extends BaseApiController
         try {
             foreach ($mediaArr as $mk => $media) {
                 if (!is_array($media) || count($media) == 0) {
-                    $media_id = $media['media_id'] ?? '';
-                    if (!$media_id) {
-                        return $this->failedResponse('ERR016', "Id is not valid");
-                    }
-                    $mediaModel = Media::findById($media_id);
-                    if (!$mediaModel) {
-                        return $this->failedResponse('ERR016', "Id is not valid");
-                    }
-
-                    $pcpBatchCalendarMediaModel = new PcpBatchCalendarMedia();
-                    $pcpBatchCalendarMediaModel->media_id = $media_id;
-                    $pcpBatchCalendarMediaModel->pcp_batch_id = $pcpCalendarModel['pcp_batch_id'];
-                    $pcpBatchCalendarMediaModel->pcp_calendar_id = $pcpCalendarModel['pcp_calendar_id'];
-                    if ($mediaModel['type'] == Media::TYPE_IMAGE) {
-                        $pcpBatchCalendarMediaModel->type = PcpBatchCalendarMedia::TYPE_IMAGE;
-                    } else if ($mediaModel['type'] == Media::TYPE_VIDEO) {
-                        $pcpBatchCalendarMediaModel->type = PcpBatchCalendarMedia::TYPE_VIDEO;
-                    }
-                    $pcpBatchCalendarMediaModel->status = PcpBatchCalendarMedia::STATUS_ACTIVE;
-                    $pcpBatchCalendarMediaModel->save();
+                    return $this->failedResponse('ERR016', "Id is not valid");
                 }
+
+                $media_id = $media['media_id'] ?? '';
+                if (!$media_id) {
+                    return $this->failedResponse('ERR016', "Id is not valid");
+                }
+                $mediaModel = Media::findById($media_id);
+                if (!$mediaModel) {
+                    return $this->failedResponse('ERR016', "Id is not valid");
+                }
+
+                $pcpMediaParams = [
+                    'pcpCalendarId' => $pcpCalendarModel['id'],
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+                ];
+
+                $pcpBatchCalendarMediaModel = PcpBatchCalendarMedia::findByMediaId($media_id, $pcpMediaParams);
+                if (!$pcpBatchCalendarMediaModel) {
+                    $pcpBatchCalendarMediaModel = new PcpBatchCalendarMedia();
+                }
+                
+                $pcpBatchCalendarMediaModel->media_id = $media_id;
+                $pcpBatchCalendarMediaModel->pcp_batch_id = $pcpCalendarModel['pcp_batch_id'];
+                $pcpBatchCalendarMediaModel->pcp_calendar_id = $pcpCalendarModel['id'];
+                if ($mediaModel['media_type'] == Media::TYPE_IMAGE) {
+                    $pcpBatchCalendarMediaModel->type = PcpBatchCalendarMedia::TYPE_IMAGE;
+                } else if ($mediaModel['media_type'] == Media::TYPE_VIDEO) {
+                    $pcpBatchCalendarMediaModel->type = PcpBatchCalendarMedia::TYPE_VIDEO;
+                }
+                $pcpBatchCalendarMediaModel->is_deleted = PcpBatchCalendarMedia::IS_DELETED_NO;
+                $pcpBatchCalendarMediaModel->status = PcpBatchCalendarMedia::STATUS_ACTIVE;
+                $pcpBatchCalendarMediaModel->save();
+            }
+            $transaction->commit();
+            return $this->successReponse(
+                $this->statusCode,
+                ['msg' => 'Media updated successfully']
+            );
+        } catch (Exception $e) {
+            $transaction->rollBack();
+            return $this->failedResponse('ERR041', "Media not updated");
+        }
+    }
+
+    public function actionDelete()
+    {
+        if (!Yii::$app->request->isPost) {
+            return $this->failedResponse('ERR001');
+        }
+        $requestedParams = Yii::$app->request->post();
+
+        if (!isset($requestedParams['pcp_calendar_id']) || empty($requestedParams['pcp_calendar_id'])) {
+            return $this->failedResponse('ERR015', "Id cannot be empty");
+        }
+
+        $pcp_calendar_id = $requestedParams['pcp_calendar_id'];
+
+        $pcpCalendarModel = PcpCalendar::findByGuid($pcp_calendar_id);
+
+        if (!$pcpCalendarModel) {
+            return $this->failedResponse('ERR015', "Id is not valid");
+        }
+        
+        $mediaArr = $requestedParams['media'] ?? [];
+
+        if (!is_array($mediaArr) || count($mediaArr) == 0) {
+            return $this->failedResponse('ERR016', "Media cannot be empty");
+        }
+        $transaction = \Yii::$app->db->beginTransaction();
+        try {
+            foreach ($mediaArr as $mk => $media) {
+                if (!is_array($media) || count($media) == 0) {
+                    return $this->failedResponse('ERR016', "Id is not valid");
+                }
+                $media_id = $media['media_id'] ?? '';
+                if (!$media_id) {
+                    return $this->failedResponse('ERR016', "Id is not valid");
+                }
+
+                $pcpMediaParams = [
+                    'pcpCalendarId' => $pcpCalendarModel['id'],
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+                ];
+
+                $pcpBatchCalendarMediaModel = PcpBatchCalendarMedia::findByMediaId($media_id, $pcpMediaParams);
+                if (!$pcpBatchCalendarMediaModel) {
+                    return $this->failedResponse('ERR016', "Id is not valid");
+                }
+                $pcpBatchCalendarMediaModel->is_deleted = PcpBatchCalendarMedia::IS_DELETED_YES;
+                $pcpBatchCalendarMediaModel->status = PcpBatchCalendarMedia::STATUS_INACTIVE;
+                $pcpBatchCalendarMediaModel->save(true, ['is_deleted', 'status']);
             }
             $transaction->commit();
             return $this->successReponse(

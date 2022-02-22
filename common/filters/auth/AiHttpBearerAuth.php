@@ -22,37 +22,25 @@ class AiHttpBearerAuth extends HttpBearerAuth
 
     public function authenticate($user, $request, $response)
     {
-        $authHeader = $request->getHeaders()->get('Authorization');
-        if ($authHeader == null && isset($_SERVER['REDIRECT_HTTP_AUTHORIZATION']) && $_SERVER['REDIRECT_HTTP_AUTHORIZATION'] != "") {
+        $authToken = $request->getHeaders()->get('authToken');
+        if ($authToken == null && isset($_SERVER['REDIRECT_HTTP_AUTHORIZATION']) && $_SERVER['REDIRECT_HTTP_AUTHORIZATION'] != "") {
             $authHeader = $_SERVER['REDIRECT_HTTP_AUTHORIZATION'];
         }
-
-        echo '<pre>'; 
-        print_r($_SERVER);
-        if (function_exists('getallheaders')) {
-            print_r(getallheaders());
-        } elseif (function_exists('http_get_request_headers')) {
-            print_r(http_get_request_headers());
-        }
-        print_r($request->getHeaders());
-        die;
 
         $languageHeader = strtolower(\Yii::$app->request->getHeaders()->get('Language'));
 
         if (isset($this->authenticate['basicAuthorization']) && $this->authenticate['basicAuthorization']) {
 
             // for not login actions
-            if (isset($this->authenticate['userAuth']) && !$this->authenticate['userAuth'] && empty($authHeader)) {
+            if (isset($this->authenticate['userAuth']) && !$this->authenticate['userAuth'] && empty($authToken)) {
                 return TRUE;
             }
 
-            $this->_validateToken($authHeader);
+            $this->_validateToken($authToken);
 
-            if (!preg_match('/^Bearer\s+(.*?)$/', $authHeader, $matches) || $authHeader === null) {
-                $this->handleFailure('ERR048');
-            }
-
-
+            // if (!preg_match('/^Bearer\s+(.*?)$/', $authHeader, $matches) || $authHeader === null) {
+            //     $this->handleFailure('ERR048');
+            // }
 
             // $studentModel = \common\models\Student::findByVerificationToken($matches[1]);
 
@@ -74,7 +62,7 @@ class AiHttpBearerAuth extends HttpBearerAuth
         return $this->model;
     }
 
-    private function _validateToken($bearerToken)
+    private function _validateToken($authToken)
     {
         $curl = curl_init();
 
@@ -87,7 +75,7 @@ class AiHttpBearerAuth extends HttpBearerAuth
             CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
             CURLOPT_CUSTOMREQUEST => "GET",
             CURLOPT_HTTPHEADER => array(
-                "Authorization: " . $bearerToken, //Bearer eszuVrS-1d8qPm5_q4bKJJYn-zG376hJ
+                "authToken: " . $authToken, //Bearer eszuVrS-1d8qPm5_q4bKJJYn-zG376hJ
                 "Cache-Control: no-cache",
                 "Content-Type: application/json"
             ),
