@@ -17,6 +17,8 @@ class PcpBatchCalendarMedia extends BasePcpBatchCalendarMedia
     const TYPE_VIDEO = 2;
     const STATUS_ACTIVE = 1;
     const STATUS_INACTIVE = 0;
+    const IS_DELETED_YES = 1;
+    const IS_DELETED_NO = 0;
     
     private static function findByParams($params = [])
     {
@@ -73,91 +75,22 @@ class PcpBatchCalendarMedia extends BasePcpBatchCalendarMedia
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
 
-    public static function findByStudentId($studentId, $params = [])
+    public static function findByMediaId($mediaId, $params = [])
     {
-        return self::findByParams(\yii\helpers\ArrayHelper::merge(['studentId' => $studentId], $params));
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['mediaId' => $mediaId], $params));
     }
 
     public static function findByPcpCalendarId($pcpCalendarId, $params = []) {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['pcpCalendarId' => $pcpCalendarId], $params));
-    }
+    }    
+  
     
-    public static function SaveDocument($studentId, $type, $mediaId)
-    {
-        $studentModel = Student::findById($studentId);
-        
-        $model = self::findByStudentId($studentId, [
-            'type' => $type,
-            'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT,
-        ]);
-        if(empty($model)){
-            $model = new \common\models\PcpBatchCalendarMedia();
-            $model->student_id = $studentId;
-            $model->type = $type;
-            if($studentModel['application_status'] == Student::APPLICATION_STATUS_DOC_REQUIRED){
-                $model->is_approved = self::IS_RE_UPLOADED;
-            }else{
-                $model->is_approved = self::IS_APPROVED_NO;
-            }
-        }else{
-            if($model->is_approved == self::IS_REJECTED_YES || $model->is_approved == self::IS_RE_UPLOADED || $model->is_approved == self::IS_APPROVED_NO){
-                $model->is_approved = self::IS_RE_UPLOADED;
-            }
-        }
-        $model->media_id = $mediaId;
-        if($model->save()){
-            return true;
-        }
-        return false;
-    }
-    
-     public static function saveVideo($studentId, $mediaId)
-    {
-        $studentModel = Student::findById($studentId);
-        $model = new \common\models\PcpBatchCalendarMedia();
-        $model->student_id = $studentId;
-        $model->type = PcpBatchCalendarMedia::APP_VIDEO;
-        $model->is_approved = self::IS_APPROVED_NO;
-        $model->media_id = $mediaId;
-        if($model->save()){
-            return true;
-        }
-        return false;
-    }
-    
-    public static function isRejectedDocument($studentId, $params = [])
-    {
-        $params['rejectedOnly'] = TRUE;
-        $params['existOnly'] = TRUE;
-        return self::findByParams(\yii\helpers\ArrayHelper::merge(['studentId' => $studentId], $params));   
-    }
-    
-    public static function isReUploadedDocument($studentId, $params = [])
-    {
-        $params['reUploadedOnly'] = TRUE;
-        $params['existOnly'] = TRUE;
-        return self::findByParams(\yii\helpers\ArrayHelper::merge(['studentId' => $studentId], $params));   
-    }
-    
-    public static function isAllDocumentPending($studentId)
-    {
-        $total = self::findByParams(\yii\helpers\ArrayHelper::merge(['studentId' => $studentId], ['countOnly' => TRUE]));
-        $pending = self::findByParams(\yii\helpers\ArrayHelper::merge(['studentId' => $studentId], ['pendingOnly' => TRUE, 'countOnly' => TRUE]));
-        return ($total == $pending) ? TRUE : FALSE;
-    }
-
-    public static function checkPendingOrRejectedDoc($studentId, $params =[])
-    {
-        $params['isPendingOrRejectedOrReUploadedDoc'] =  TRUE;
-        return self::findByParams(\yii\helpers\ArrayHelper::merge(['studentId' => $studentId], $params));
-    }
-    
-    public static function getDocuments($studentId, $params = [])
+    public static function getDocuments($pcpCalendarId, $params = [])
     {
         $queryParams = [
             'selectCols' => 'pcp_batch_calendar_media.*, media.cdn_path, media.id AS mediaId, media.created_on',
             'leftJoinMedia' => TRUE,
-            'studentId' => $studentId,
+            'pcpCalendarId' => $pcpCalendarId,
             'resultCount' => caching\ModelCache::RETURN_ALL,
             'orderBy' => [
                 'pcp_batch_calendar_media.type' => SORT_ASC
@@ -197,9 +130,9 @@ class PcpBatchCalendarMedia extends BasePcpBatchCalendarMedia
         return 'Invalid Value';
     }
 
-    public static function getDocumentCount($studentId)
+    public static function getDocumentCount($pcpCalendarId)
     {
-        $count = self::findByStudentId($studentId, [
+        $count = self::findByPcpCalendarId($pcpCalendarId, [
             'countOnly' => 1
         ]);
         if(!empty($count) && $count > 0){
