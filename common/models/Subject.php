@@ -146,6 +146,14 @@ class Subject extends BaseSubject
             $modelAQ->andWhere($tableName . '.code between 201 and 399');
         }
 
+        if (isset($params['isSubjectExpertSubjectOnly'])) {
+            $modelAQ->{$params['isSubjectExpertSubjectOnly']}('subject_expert_detail', 'subject_expert_detail.subject_code = subject.code');
+
+            if (isset($params['subjectExpertId'])) {
+                $modelAQ->andWhere('subject_expert_detail.subject_expert_id =:subjectExpertId', [':subjectExpertId' => $params['subjectExpertId']]);
+            }
+        }
+
         // echo $modelAQ->createCommand()->getRawSql();die;
 
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
@@ -203,6 +211,14 @@ class Subject extends BaseSubject
         }
         if (isset($options['isSecSrSecOnly'])) {
             $params['isSecSrSecOnly'] = $options['isSecSrSecOnly'];
+        }
+
+        if (isset($options['isSubjectExpertSubjectOnly'])) {
+            $params['isSubjectExpertSubjectOnly'] = $options['isSubjectExpertSubjectOnly'];
+        }
+
+        if (isset($options['subjectExpertId'])) {
+            $params['subjectExpertId'] = $options['subjectExpertId'];
         }
 
         $subjects = self::findByParams($params);

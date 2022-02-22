@@ -80,7 +80,7 @@ $this->registerJs('TmaAllocationController.createUpdate();');
                             
                                                     if( $model->total_teachers == 0 || empty($model->total_teachers)){
                                                         $url = Url::toRoute(['/subject-expert/create']);
-                                                        return '<a href='.$url.' class=" button blue small" href="javascript:;">Add Expert</a>';
+                                                        return '<a href='.$url.' class=" button red small" href="javascript:;">Add Expert</a>';
                                                     }
                                                 }
                                             ],

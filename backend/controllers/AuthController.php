@@ -504,10 +504,12 @@ class AuthController extends AdminController
         }
 
         if (isset($queryParams['academicYearCode']) && !empty($queryParams['academicYearCode'])) {
+            $params['joinStudentExamSubject'] = 'innerJoin';
             $params['studentExamSubjectYear'] = $queryParams['academicYearCode'];
         }
 
         if (isset($queryParams['blockCode']) && !empty($queryParams['blockCode'])) {
+            $params['joinStudentExamSubject'] = 'innerJoin';
             $params['studentExamSubjectBlock'] = $queryParams['blockCode'];
         }
         

@@ -136,8 +136,11 @@ $academicYearList = \common\models\AcademicYear::getAllAcademicYears([
                 $form->field($model, 'subject_code', [
                     'template' => "{label}\n{input}\n{hint}\n{error}",
                 ])
-                ->dropDownList(common\models\Subject::getSubjectDropdown([
-                        ]), ['class' => 'chzn-select dropdownSubject', 'prompt' => 'Select Subject']
+                ->dropDownList(common\models\Subject::getSubjectDropdown(
+                    null,[
+                        'isSubjectExpertSubjectOnly'=>'innerJoin',
+                        'subjectExpertId'=> $model->subject_expert_id,
+                    ]), ['class' => 'chzn-select dropdownSubject', 'prompt' => 'Select Subject']
                 )->label(FALSE);
             ?>
         </li>
