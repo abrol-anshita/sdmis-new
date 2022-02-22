@@ -36,7 +36,7 @@ use yii\helpers\Url;
                                 <span class="icon fa fa-user-circle"></span>
                                 <div class="title">Student Login</div>
                             </a>
-                            <?php } elseif(!Yii::$app->user->isGuest) { ?>
+                            <?php } elseif(!Yii::$app->user->isGuest && Yii::$app->user->hasSubjectExpertRole()) { ?>
                             <div class="user-info user-info--loggedIn dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                                 <div class="user-image image-covered" style="background-image: url('<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/avatar.png')"></div>
                                 <div class="title"><?= Yii::$app->user->identity->firstname; ?></div>
@@ -46,7 +46,7 @@ use yii\helpers\Url;
                                 <?= Html::a('<span class="fa fa-key"></span> Change Password', ['/subject-expert-auth/change-password']) ?>
                                 <?= Html::a('<span class="fa fa-sign-out"></span> Logout', ['/subject-expert/logout'], ['data-method' => 'POST', 'data-params' => []]) ?>
                             </div>
-                            <?php } else { ?>
+                            <?php }  elseif(!Yii::$app->student->isGuest) { ?>
                             <div class="user-info user-info--loggedIn dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                                 <div class="user-image image-covered" style="background-image: url('<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/avatar.png')"></div>
                                 <div class="title"><?= Yii::$app->student->identity->name; ?></div>
