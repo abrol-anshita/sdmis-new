@@ -1,10 +1,10 @@
 <?php
 use yii\helpers\Html;
 use yii\widgets\LinkPager;
-$queryParam = Yii::$app->request->queryParams;
+$queryParams = Yii::$app->request->queryParams;
 $queryString = "";
 
-foreach ($queryParam as $key => $value) {
+foreach ($queryParams as $key => $value) {
     $queryString .= $key . "=" . $value . "&";
 }
 $queryString =  substr($queryString, 0, -1);
@@ -13,7 +13,13 @@ $this->title = 'Subject Wise TMA Uploaded Status';
 
 $rcList = \common\models\Regional::getRegionalCenterDropdown();
 
-$studyCenterList = \common\models\StudyCenter::getStudyCenterDropdown([],true);
+$studyCenterDropdownParams = [];
+if(!empty($queryParams['regionalCode'])){
+    $studyCenterDropdownParams = [
+        'regionalCenterCode' => $queryParams['regionalCode']
+    ];
+}
+$studyCenterList = \common\models\StudyCenter::getStudyCenterDropdown($studyCenterDropdownParams);
 
 $subject = \common\models\Subject::getSubjectDropdown(null,['isSecSrSecOnly'=>true]);
 
@@ -130,7 +136,7 @@ $this->registerJs('CommonStudentController.listing();');
                                                     <?php } ?>
                                                     
                                                     <th>SUBJECT NAME</th>
-                                                    <th>MEDIUM NAME</th>
+                                                    <th>SUBJECT MEDIUM NAME</th>
                                                     <th>TOTAL STUDENTS</th>
                                                     <th>TOTAL SUBJECT EXPERT</th>
                                                     

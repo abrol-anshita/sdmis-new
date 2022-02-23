@@ -707,7 +707,7 @@ class StudentSubject extends BaseStudentSubject
             ->innerJoin('medium', 'medium.code = student_subject.tma_medium_code');       
          
         $query2 = SubjectExpertDetail::find()
-            ->select( new \yii\db\Expression("COUNT(subject_expert_detail.subject_expert_id) as totTeachers")
+            ->select( new \yii\db\Expression("COUNT(distinct subject_expert_detail.subject_expert_id) as totTeachers")
                     . ', subject_expert_detail.subject_code, subject_expert_detail.medium_code'
                     )
             
@@ -716,7 +716,7 @@ class StudentSubject extends BaseStudentSubject
         if (!empty($studyCenterCode)) {
             $query2->andWhere('subject_expert.study_center_id =:studyCenterId AND subject_expert.study_center_id IS NOT NULL', [':studyCenterId' => $studyCenterCode]);
         }
-        $query2->groupBy('subject_expert_detail.subject_code, subject_expert_detail.medium_code');
+        $query2->groupBy('subject_expert_detail.subject_code, subject_expert_detail.medium_code, subject_expert_detail.subject_expert_id');
         $query->leftJoin(['t' => $query2], 't.subject_code = student_subject.subject_code and t.medium_code = student_subject.tma_medium_code ');
         $query->groupBy('student_subject.subject_code, student_subject.tma_medium_code');
 
