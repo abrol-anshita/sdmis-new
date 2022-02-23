@@ -2443,6 +2443,11 @@ class AdminSidebarWidget extends Widget
                         'url' => Url::toRoute(['/modules/study-center/tma-late-fee-list']),
                         'name' => 'Late Fee Students',
                     ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/modules/study-center/tma-student-subject-list']),
+                        'name' => 'TMA Allocation',
+                    ],
                 ],
             ],
             'report' => [
