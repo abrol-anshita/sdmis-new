@@ -103,7 +103,20 @@ class StudyCentreController extends BaseApiController
                     'no_of_student' => $tmaRecievedNoOfStudents['total'],
                     'no_of_subject' => $tmaRecievedNoOfSubjects['total'],
                 ],
-                'batches' => $batchData
+                'media_list' => [
+                    [
+                        'name' => 'PCP Media',
+                        'description' => 'Upload media for pcp batch',
+                        'icon' => Yii::$app->params['staticHttpPath'].'/app-icons/pcp.svg',
+                        'batches' => $batchData
+                    ],
+                    [
+                        'name' => 'Practical Media',
+                        'description' => 'Upload media for practicals',
+                        'icon' => Yii::$app->params['staticHttpPath'].'/app-icons/pcp.svg',
+                        'batches' => []
+                    ]                   
+                ]
             ],
             'Login successfully'
         );
