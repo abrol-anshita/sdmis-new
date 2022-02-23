@@ -57,6 +57,7 @@ class TmaAllocationSearch extends \common\models\StudentSubject
                         . ', student_subject.subject_code, student_subject.tma_medium_code,student_subject.tma_allocation_status, t.totTeachers as total_teachers'
                         )
                  ->where('student_subject.tma_evaluation_status = :evalStatus', [':evalStatus' => StudentSubject::TMA_EVALUATION_STATUS_PENDING])
+                 ->where('student_subject.tma_allocation_status = :allocStatus', [':allocStatus' => StudentSubject::TMA_ALLOCATION_STATUS_PENDING])
                  ->andWhere(['IN', 'student_subject.tma_received', [StudentSubject::TMA_UPLOADED_ONLINE, StudentSubject::TMA_UPLOADED_ONLINE_WITH_LATE_FEE]])
                 
                 ->innerJoin('student', 'student.id = student_subject.student_id');
