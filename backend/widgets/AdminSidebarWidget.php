@@ -898,7 +898,12 @@ class AdminSidebarWidget extends Widget
                         'name' => 'Mapped Center Report',
                         'target' => '_blank',
                     ],
-                    
+                    [
+						'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/auth/student-and-subject-expert-report']),
+                        'name' => 'Student And Subject Expert Report Subject Wise',
+                        'target' => '_blank',
+                    ],
                 ],
             ],
         ];
@@ -1644,6 +1649,12 @@ class AdminSidebarWidget extends Widget
                         'name' => 'Mapped Center Report',
                         'target' => '_blank',
                     ],
+                    [
+						'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/auth/student-and-subject-expert-report']),
+                        'name' => 'Student And Subject Expert Report Subject Wise',
+                        'target' => '_blank',
+                    ],
 //                    [
 //                        'icon' => 'fa fa-angle-double-right',
 //                        'url' => Url::toRoute(['/report/notification/pcp-centre']),
@@ -1968,6 +1979,12 @@ class AdminSidebarWidget extends Widget
                         'name' => 'Subject Expert Report',
                         'target' => '_blank',
                     ],
+                    [
+						'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/auth/student-and-subject-expert-report']),
+                        'name' => 'Student And Subject Expert Report Subject Wise',
+                        'target' => '_blank',
+                    ],
                 ],
             ],
             'pcp-allocation' => [
@@ -2201,6 +2218,12 @@ class AdminSidebarWidget extends Widget
                         'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/auth/subject-expert-subject-and-medium-wise']),
                         'name' => 'Subject Expert Report',
+                        'target' => '_blank',
+                    ],
+                    [
+						'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/auth/student-and-subject-expert-report']),
+                        'name' => 'Student And Subject Expert Report Subject Wise',
                         'target' => '_blank',
                     ],
                 ],

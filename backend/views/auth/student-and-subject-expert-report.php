@@ -14,9 +14,9 @@ $this->title = 'Subject Wise TMA Uploaded Status';
 $rcList = \common\models\Regional::getRegionalCenterDropdown();
 
 $studyCenterDropdownParams = [];
-if(!empty($queryParams['regionalCode'])){
+if(!empty($regionalCenterCode)){
     $studyCenterDropdownParams = [
-        'regionalCenterCode' => $queryParams['regionalCode']
+        'regionalCenterCode' => $regionalCenterCode
     ];
 }
 $studyCenterList = \common\models\StudyCenter::getStudyCenterDropdown($studyCenterDropdownParams);
@@ -58,7 +58,7 @@ $this->registerJs('CommonStudentController.listing();');
                                                 <li>
                                                     <div class="form-group">
                                                         <select name="regionalCode" class="form-control chzn-select regionalCenter">
-                                                            <option value="">All Regional</option>
+                                                            <option value="" >All Regional</option>
                                                             <?php foreach ($rcList as $code => $rcName): ?>
                                                                 <option value="<?= $code ?>" <?= (isset($queryParams['regionalCode']) && $queryParams['regionalCode'] == $code) ? 'selected' : '' ?>><?= $code.'-'.$rcName ?></option>
                                                             <?php endforeach; ?>
@@ -73,7 +73,7 @@ $this->registerJs('CommonStudentController.listing();');
                                                 <li>
                                                     <div class="form-group">
                                                         <select name="studyCenterCode" class="form-control chzn-select dropdownStudyCenter">
-                                                            <option value="">Study Centre</option>
+                                                            <option value="" >Study Centre</option>
                                                             <?php foreach ($studyCenterList as $code => $studyCenterName): ?>
                                                                 <option value="<?= $code ?>" <?= (isset($queryParams['studyCenterCode']) && $queryParams['studyCenterCode'] == $code) ? 'selected' : '' ?>><?= $studyCenterName ?></option>
                                                             <?php endforeach; ?>

@@ -1290,7 +1290,17 @@ class AuthController extends AdminController
             $params['tmaMediumCode'] = $queryParams['tmaMediumCode'];
         }
         $records = [];
-        if(!empty($regionalCenterCode) || !empty($studyCenterCode)){
+
+        if(!empty($queryParams) ){
+            if(empty($regionalCenterCode)){
+                throw new \components\exceptions\AppException("Select a Regional Center.");
+            } 
+            if(empty($studyCenterCode)){
+                throw new \components\exceptions\AppException("Select a Study Center.");
+            }
+            
+        }
+        if(( !empty($regionalCenterCode) && !empty($studyCenterCode))){
             $recordCountParams = $params;
             $recordCountParams['countOnly'] = true;
             $recordCountAll = \common\models\StudentSubject::getStudentAndSubjectExpertData($regionalCenterCode, $studyCenterCode, $recordCountParams);
@@ -1307,6 +1317,7 @@ class AuthController extends AdminController
         // print_r($records);die;
         return $this->render('student-and-subject-expert-report.php', [
                     'records' =>  $records,
+                    'regionalCenterCode' => $regionalCenterCode
                     // 'pages' =>  $pages
         ]);
     }
