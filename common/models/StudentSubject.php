@@ -691,4 +691,58 @@ class StudentSubject extends BaseStudentSubject
         
         return $records;
     }
+
+    public static function getStudentAndSubjectExpertData($regionalCenterCode = null, $studyCenterCode = null, $params = null){
+        
+
+        $query = StudentSubject::find()
+            ->select( new \yii\db\Expression("COUNT(student_subject.student_id) as TotStudents")
+                    . ', regional.code as RCCode, regional.name as RCName, study_center.code as AICode, study_center.name as AIName, student_subject.subject_code SubCode, subject.name SubName, student_subject.tma_medium_code MedCode, medium.name MedName, t.totTeachers as total_teachers'
+                    )
+                ->where('student_subject.tma_evaluation_status = :evalStatus', [':evalStatus' => StudentSubject::TMA_EVALUATION_STATUS_PENDING])
+                ->andWhere(['IN', 'student_subject.tma_received', [StudentSubject::TMA_UPLOADED_ONLINE, StudentSubject::TMA_UPLOADED_ONLINE_WITH_LATE_FEE]])
+            
+            ->innerJoin('student', 'student.id = student_subject.student_id')
+            ->innerJoin('subject', 'subject.code = student_subject.subject_code')
+            ->innerJoin('medium', 'medium.code = student_subject.tma_medium_code');       
+         
+        $query2 = SubjectExpertDetail::find()
+            ->select( new \yii\db\Expression("COUNT(subject_expert_detail.subject_expert_id) as totTeachers")
+                    . ', subject_expert_detail.subject_code, subject_expert_detail.medium_code'
+                    )
+            
+            ->innerJoin('subject_expert', 'subject_expert.id = subject_expert_detail.subject_expert_id');
+
+        if (!empty($studyCenterCode)) {
+            $query2->andWhere('subject_expert.study_center_id =:studyCenterId AND subject_expert.study_center_id IS NOT NULL', [':studyCenterId' => $studyCenterCode]);
+        }
+        $query2->groupBy('subject_expert_detail.subject_code, subject_expert_detail.medium_code');
+        $query->leftJoin(['t' => $query2], 't.subject_code = student_subject.subject_code and t.medium_code = student_subject.tma_medium_code ');
+        $query->groupBy('student_subject.subject_code, student_subject.tma_medium_code');
+
+        
+        if (!empty($regionalCenterCode)) {
+            $query->andWhere('student.regional_code =:regionalCode AND student.regional_code IS NOT NULL', [':regionalCode' => $regionalCenterCode]);
+            $query->innerJoin('regional', 'regional.code = student.regional_code');
+        }
+
+        if (!empty($studyCenterCode)) {
+            $query->andWhere('student.study_center_id =:studyCenterId AND student.study_center_id IS NOT NULL', [':studyCenterId' => $studyCenterCode]);
+            $query->innerJoin('study_center', 'study_center.id = student.study_center_id');
+        }
+        
+        if (isset($params['subjectCode']) && !empty($params['subjectCode'])) {
+            $query->andWhere('student_subject.subject_code =:subjectCode', [':subjectCode' => $params['subjectCode']]);
+        }
+        if(isset($params['tmaMediumCode']) && !empty($params['tmaMediumCode'])){
+            $query->andWhere('student_subject.tma_medium_code =:tmaMediumCode', [':tmaMediumCode' => $params['tmaMediumCode']]);
+        }
+        
+        $records = $query->asArray()->all();
+        
+
+        //echo $query->createCommand()->rawSql;exit;
+        
+        return $records;
+    }
 }
