@@ -183,6 +183,7 @@ class MediaController extends BaseApiController
                     return $this->failedResponse('ERR016', "Id is not valid");
                 }
                 $media_id = $media['media_id'] ?? '';
+
                 if (!$media_id) {
                     return $this->failedResponse('ERR016', "Id is not valid");
                 }
@@ -196,9 +197,18 @@ class MediaController extends BaseApiController
                 if (!$pcpBatchCalendarMediaModel) {
                     return $this->failedResponse('ERR016', "Id is not valid");
                 }
-                $pcpBatchCalendarMediaModel->is_deleted = PcpBatchCalendarMedia::IS_DELETED_YES;
-                $pcpBatchCalendarMediaModel->status = PcpBatchCalendarMedia::STATUS_INACTIVE;
-                $pcpBatchCalendarMediaModel->save(true, ['is_deleted', 'status']);
+                $pcpBatchCalendarMediaModel->delete();
+
+                $mediaModel = Media::findById($media_id, ['resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
+                if (!$mediaModel) {
+                    return $this->failedResponse('ERR016', "Id is not valid");
+                }
+
+                $mediaModel->delete();
+
+                // $pcpBatchCalendarMediaModel->is_deleted = PcpBatchCalendarMedia::IS_DELETED_YES;
+                // $pcpBatchCalendarMediaModel->status = PcpBatchCalendarMedia::STATUS_INACTIVE;
+                // $pcpBatchCalendarMediaModel->save(true, ['is_deleted', 'status']);
             }
             $transaction->commit();
             return $this->successReponse(
