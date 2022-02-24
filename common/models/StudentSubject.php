@@ -70,6 +70,8 @@ class StudentSubject extends BaseStudentSubject
     
     public $total_students;
     public $total_teachers;
+    public $allocated_students;
+    public $unallocated_students;
     
     /**
      * @inheritdoc

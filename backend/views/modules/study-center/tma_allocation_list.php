@@ -32,7 +32,7 @@ $this->registerJs('TmaAllocationController.createUpdate();');
                         <div class="table__structure">
                             <div class="table__structure__head">
                                 <div class="section-head">
-                                    <div class="section-head--title">Unallocated TMA List</div>
+                                    <div class="section-head--title"> TMA Allocation List</div>
                                     <div class="section-head__optionSets">
                                         <div class="section-head__optionSets--filter" style="flex:none;"><i class="fa fa-search"></i>&nbsp;&nbsp;Search <i class="icon fa fa-angle-down"></i></div>
                                     </div>
@@ -73,14 +73,17 @@ $this->registerJs('TmaAllocationController.createUpdate();');
                                                 'filter' => false,
                                                 'format' => 'raw',
                                                 'value'=>function($model){
-                                                    if($model->total_teachers > 0){
+                                                    if($model->total_teachers > 0 && $model->unallocated_students > 0){
                                                         $allocationUrl = Url::toRoute(['modules/study-center/allocate-tma', 'subjectCode' => $model->subject_code, 'mediumCode' => $model->tma_medium_code]);
                                                         return '<a data-url='.$allocationUrl.' class="tmaAllocationClass button blue small" href="javascript:;">Allocate</a>';
                                                     }
                             
-                                                    if( $model->total_teachers == 0 || empty($model->total_teachers)){
+                                                   else if( $model->total_teachers == 0 || empty($model->total_teachers)){
                                                         $url = Url::toRoute(['/subject-expert/create']);
                                                         return '<a href='.$url.' class=" button red small" href="javascript:;">Add Expert</a>';
+                                                    }
+                                                    elseif($model->allocated_students == $model->total_students){
+                                                        return '<a  class=" button green small" href="javascript:;">All Allocated</a>';
                                                     }
                                                 }
                                             ],
@@ -105,17 +108,32 @@ $this->registerJs('TmaAllocationController.createUpdate();');
                                            
                                             [
                                                 'attribute' => 'total_students',
-                                                'label' => 'Students Count',
-                                                'filter' => false,
+                                                'label' => 'Total Students',
+                                //                'filter' => false,
                                                 'sortLinkOptions' => ['class' => 'sort'],
                                                 'value' => function ($model) {
                                                     return $model->total_students;
                                                 },
                                             ],
                                             [
+                                                'attribute' => 'allocated_students',
+                                                'label' => 'Allocated Studemts',
+                                                'sortLinkOptions' => ['class' => 'sort'],
+                                                'value' => function ($model) {
+                                                    return $model->allocated_students;
+                                                },
+                                            ],
+                                            [
+                                                'attribute' => 'unallocated_students',
+                                                'label' => 'Unallocated Students',
+                                                'sortLinkOptions' => ['class' => 'sort'],
+                                                'value' => function ($model) {
+                                                    return $model->unallocated_students;
+                                                },
+                                            ],
+                                            [
                                                 'attribute' => 'total_teachers',
-                                                'label' => 'Teachers Count',
-                                                'filter' => false,
+                                                'label' => 'Subject Experts',
                                                 'sortLinkOptions' => ['class' => 'sort'],
                                                 'value' => function ($model) {
                                                     return isset($model->total_teachers)? $model->total_teachers : 0;

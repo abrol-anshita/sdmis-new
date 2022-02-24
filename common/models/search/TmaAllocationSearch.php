@@ -52,16 +52,21 @@ class TmaAllocationSearch extends \common\models\StudentSubject
     {
        // $academicCode = \common\models\AcademicYear::getActiveAcademicYearCode(\common\models\Stream::STREAM_1CODE);
         
-         $query = StudentSubject::find()
-                ->select( new \yii\db\Expression("COUNT(student_subject.student_id) as total_students")
-                        . ', student_subject.subject_code, student_subject.tma_medium_code,student_subject.tma_allocation_status, t.totTeachers as total_teachers'
-                        )
-                 ->where('student_subject.tma_evaluation_status = :evalStatus', [':evalStatus' => StudentSubject::TMA_EVALUATION_STATUS_PENDING])
-                 ->where('student_subject.tma_allocation_status = :allocStatus', [':allocStatus' => StudentSubject::TMA_ALLOCATION_STATUS_PENDING])
+         $query = StudentSubject::find();
+          $selectParams =[      
+                
+                  'student_subject.subject_code', 'student_subject.tma_medium_code', 't.totTeachers AS total_teachers,'
+                       .new \yii\db\Expression("SUM(if(student_subject.tma_allocation_status = '0', 1, 0)) AS unallocated_students"),
+                        new \yii\db\Expression("SUM(if(student_subject.tma_allocation_status = '1', 1, 0)) AS allocated_students"),
+                        new \yii\db\Expression("COUNT(student_subject.student_id) AS total_students")
+                        
+                        ];
+                 $query ->where('student_subject.tma_evaluation_status = :evalStatus', [':evalStatus' => StudentSubject::TMA_EVALUATION_STATUS_PENDING])
+                // ->andWhere('student_subject.tma_allocation_status = :allocStatus', [':allocStatus' => StudentSubject::TMA_ALLOCATION_STATUS_PENDING])
                  ->andWhere(['IN', 'student_subject.tma_received', [StudentSubject::TMA_UPLOADED_ONLINE, StudentSubject::TMA_UPLOADED_ONLINE_WITH_LATE_FEE]])
                 
                 ->innerJoin('student', 'student.id = student_subject.student_id');
-         
+                 $query->select($selectParams);
         
 
          $query2 = SubjectExpertDetail::find()
@@ -87,7 +92,15 @@ class TmaAllocationSearch extends \common\models\StudentSubject
             'query' => $query,
             'pagination' => [
                 'pageSize' => Yii::$app->params['paginationLimit']
-            ]
+            ],
+                   'sort' => [
+                'attributes' => [
+                    'subject_code', 'tma_medium_code', 'unallocated_students', 'allocated_students', 'total_students','total_teachers'
+                ],
+                'defaultOrder' => [ 'unallocated_students' => SORT_DESC, 'subject_code' => SORT_ASC],
+            ],
+   
+
         ]);
 
         $this->load($params);
