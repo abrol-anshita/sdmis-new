@@ -93,8 +93,20 @@ var TmaController = (function ($) {
         },
 
         tmaMarksTotal: function () {
+            var maxMarks = $(".js-tmaMarkingContainer").data('max-marks');
             $(".js-calc").on('keyup', function (e) {
                 var totalSum = 0;
+                var currentInput = $(this);
+                if(currentInput.val() != '' && parseInt(currentInput.val()) < 0){
+                    $.fn.General_ShowErrorMessage({
+                        title: 'Alert',
+                        message: "Negative marks not allowed."
+                    });
+                    currentInput.val('');
+                    $(".js-calc").trigger('keyup');
+                    return;
+                }
+               
                 $(".js-calc").each(function(index,item) {
                     var item = $(this);
                     var itemValue = item.val();
@@ -102,7 +114,17 @@ var TmaController = (function ($) {
                         totalSum += parseInt(itemValue);
                     }
                 });
+                if(totalSum > maxMarks){
+                    $.fn.General_ShowErrorMessage({
+                        title: 'Alert',
+                        message: "Total Marks cannot be greater than Max Marks"
+                    });
+                    currentInput.val('');
+                    $(".js-calc").trigger('keyup');
+                    return;
+                }
                 $('.js-totalTmaMarks').val(totalSum);
+                
             });
         },
         tmaChecked: function () {

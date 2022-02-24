@@ -739,7 +739,7 @@ $this->title = 'Dashboard';
 <div class="modal__wrapper">
     <!-- The Modal -->
     <div class="modal" id="tmaStatus">
-        <div class="modal-dialog">
+        <div class="modal-dialog" style="max-width: 1050px;">
             <div class="modal-content"> 
                 <button type="button" class="close" data-dismiss="modal">&times;</button> 
 
@@ -756,9 +756,12 @@ $this->title = 'Dashboard';
                               <tr>
                                 <th scope="col">#</th>
                                 <th scope="col">Subject Name</th>
-                                <th scope="col">Status/Marks</th>
+                                <th scope="col">Submission Status</th>
+                                <th scope="col">Allocation Status</th>
+                                <th scope="col">Evaluation Status</th>
+                                <th scope="col">Marks</th>
                                 <th scope="col">View Tma</th>
-                                <th scope="col">TMA Comments</th>
+                                <th scope="col">Evaluator's feedback about TMA</th>
                               </tr>
                             </thead>
                             
@@ -773,37 +776,47 @@ $this->title = 'Dashboard';
                                                 $status = "TMA Submission pending" ;
                                             }
                                             if($subject['tma_received'] == common\models\StudentSubject::TMA_RECEIVE_AI && empty($subject['tma_marks'])){
-                                                $status = "TMA Received at AI, Evaluation & Marks Pending";
+                                                $status = "TMA Received at AI";
                                             }
                                             if($subject['tma_received'] == common\models\StudentSubject::TMA_UPLOADED_ONLINE && empty($subject['tma_marks'])){
-                                                $status = "TMA Uploaded Online, Evaluation & Marks Pending";
+                                                $status = "TMA Uploaded Online";
                                             }
                                             if($subject['tma_received'] == common\models\StudentSubject::TMA_RECEIVE_RC && empty($subject['tma_marks'])){
-                                                $status = "TMA Received at RC, Evaluation & Marks Pending";
+                                                $status = "TMA Received at RC";
                                             }
-                                            if(!empty($subject['tma_marks']) && $subject['tma_received'] == common\models\StudentSubject::TMA_RECEIVE_AI){
-                                                $status = "TMA Marks awarded by AI";
-                                            }
-                                            if(!empty($subject['tma_marks']) && $subject['tma_received'] == common\models\StudentSubject::TMA_RECEIVE_RC){
-                                                $status = "TMA Marks awarded by RC";
-                                            }
+                                            // if(!empty($subject['tma_marks']) && $subject['tma_received'] == common\models\StudentSubject::TMA_RECEIVE_AI){
+                                            //     $status = "TMA Marks awarded by AI";
+                                            // }
+                                            // if(!empty($subject['tma_marks']) && $subject['tma_received'] == common\models\StudentSubject::TMA_RECEIVE_RC){
+                                            //     $status = "TMA Marks awarded by RC";
+                                            // }
                                             if($subject['tma_received'] == common\models\StudentSubject::TMA_FEE_RECEIVED && empty($subject['tma_marks'])){
                                                 $status = "TMA Late Fee submitted, TMA submission Pending at RC";
                                             }
                                             if($subject['tma_received'] == common\models\StudentSubject::TMA_UPLOADED_ONLINE_WITH_LATE_FEE && empty($subject['tma_marks'])){
-                                                $status = "TMA Uploaded Online with Late Fee, Evaluation & Marks Pending";
+                                                $status = "TMA Uploaded Online with Late Fee";
                                             }
-                                            if((($subject['tma_allocation_status'] == common\models\StudentSubject::TMA_ALLOCATION_STATUS_ALLOCATED) || 
-                                            ($subject['tma_allocation_status'] == common\models\StudentSubject::TMA_ALLOCATION_STATUS_REALLOCATED)) && 
-                                            ($subject['tma_evaluation_status'] == common\models\StudentSubject::TMA_EVALUATION_STATUS_COMPLETED)){
-                                                $status = "TMA evaluated";
-                                            }
-                                            if((($subject['tma_allocation_status'] == common\models\StudentSubject::TMA_ALLOCATION_STATUS_ALLOCATED) || 
-                                            ($subject['tma_allocation_status'] == common\models\StudentSubject::TMA_ALLOCATION_STATUS_REALLOCATED)) && 
-                                            ($subject['tma_evaluation_status'] == common\models\StudentSubject::TMA_EVALUATION_STATUS_PENDING)){
-                                                $status = "TMA allocated evaluation pending";
-                                            }
-                                            echo empty($subject['tma_marks']) ? $status : $subject['tma_marks']; ?>
+                                            
+                                            echo $status; ?>
+                                        </td>
+                                        <td>
+                                            <?php 
+                                            
+                                            $status = ($subject['tma_allocation_status'] == common\models\StudentSubject::TMA_ALLOCATION_STATUS_ALLOCATED) ? 'Tma Allocated' : 'Tma Allocation Pending';
+                                            
+                                            echo $status; ?>
+                                        </td>
+                                        <td>
+                                            <?php 
+                                            
+                                            $status = ($subject['tma_evaluation_status'] == common\models\StudentSubject::TMA_EVALUATION_STATUS_COMPLETED) ? 'Tma Evaluated' : 'Tma Evaluation Pending';
+                                            
+                                            echo $status; ?>
+                                        </td>
+                                        <td>
+                                            <?php 
+                                            
+                                            echo !empty($subject['tma_marks']) ? $subject['tma_marks'] :'';  ?>
                                         </td>
                                         <?php
                                             $urlTma = Html::a('<i class="fa fa-eye"></i>', yii\helpers\Url::toRoute(['/home/tma-marks', 'studentId' => Yii::$app->student->identity->id, 'subjectCode' => $subject['subject_code']]),['class' => 'media',
@@ -813,7 +826,7 @@ $this->title = 'Dashboard';
                                             <td><?= $urlTma ;?></td>
                                         <?php endif; ?>
                                         <td><?= $subject['tma_comments'] ;?></td>
-                                        <!--<td><?= empty($subject['tma_marks']) ? 'Not Submitted' : 'Submitted';?></td>-->
+                                        <!--<td></?= empty($subject['tma_marks']) ? 'Not Submitted' : 'Submitted';?></td>-->
                                     </tr>
                                     
                                  <?php endforeach;?>   

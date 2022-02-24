@@ -34,6 +34,7 @@ class TmaSearch extends StudentSubject
     public $current_year;
     public $current_block;
     public $subject_expert_id;
+    public $tma_evaluation_status;
 
     public $is_pcp_student = 0; // for searching students with pcp centre id as current centre user 
 
@@ -44,7 +45,7 @@ class TmaSearch extends StudentSubject
     {
         return [
             [['name', 'created_on', 'reference_no', 'enrollment_no', 'subject_name', 'father_name', 'mother_name', 'reference_no'], 'string'],
-            [['academic_year_code', 'application_status', 'stream_code', 'course_code', 'subject_code', 'block_code', 'regional_code', 'study_center_id','is_pcp_student', 'tma_status','is_tma_checked'], 'integer'],
+            [['academic_year_code', 'application_status', 'stream_code', 'course_code', 'subject_code', 'block_code', 'regional_code', 'study_center_id','is_pcp_student', 'tma_status','tma_evaluation_status','is_tma_checked'], 'integer'],
         ];
     }
 
@@ -225,7 +226,7 @@ class TmaSearch extends StudentSubject
         $query = StudentSubject::find()
                 ->select('student_subject.student_id,'
                         . ' student_subject.subject_code, student_subject.tma_marks,student_subject.tma_revised_marks,student_subject.tma_media_id, student_subject.is_tma_checked,'
-                        . '  student_subject.tma_status, student.guid as studentGuid')
+                        . '  student_subject.tma_status,student_subject.tma_evaluation_status, student.guid as studentGuid')
                 ->where('student.is_deleted = :isDeleted', [':isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO])
                 ->andWhere('student.application_status = :applicationStatus', [':applicationStatus' => Student::APPLICATION_STATUS_APPROVED])
                 ->andWhere('student.stream_code = :streamCode', [':streamCode' => \common\models\Stream::STREAM_1CODE])
@@ -263,7 +264,8 @@ class TmaSearch extends StudentSubject
                 ->andFilterWhere(['student.academic_year_code' => $this->academic_year_code])
                 ->andFilterWhere(['student.block_code' => $this->block_code])
                 ->andFilterWhere(['student_subject.subject_code' => $this->subject_code])
-                ->andFilterWhere(['student_subject.tma_status' => $this->tma_status]);
+                ->andFilterWhere(['student_subject.tma_status' => $this->tma_status])
+                ->andFilterWhere(['student_subject.tma_evaluation_status' => $this->tma_evaluation_status]);
 
 
     //echo $query->createCommand()->rawSql;

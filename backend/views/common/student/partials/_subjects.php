@@ -33,7 +33,10 @@ $studentSubjects = StudentSubject::findByStudentId($model->id, $subjectParams);
                              <?php if($model->stream_code == Stream::STREAM_1CODE): ?>
                             <th>Applied For TMA</th>
                            
-                            <th>TMA Status/Marks</th>
+                            <th>TMA Submission Status</th>
+                            <th>TMA Allocation Status</th>
+                            <th>TMA Evaluation Status</th>
+                            <th>TMA Marks</th>
                             <?php endif; ?>
                             <?php if(!empty($subject->tma_media_id)) :?>
                             <th>TMA File</th>
@@ -63,19 +66,30 @@ $studentSubjects = StudentSubject::findByStudentId($model->id, $subjectParams);
                                     ?></td>
                                     
                                     <td>
-                                        <!-- </?= empty($subject->tma_marks) && !empty(StudentSubject::getTmsStatus()[$subject->tma_received]) ? 
+                                        <?= !empty(StudentSubject::getTmsStatus()[$subject->tma_received]) ? 
                                         StudentSubject::getTmsStatus()[$subject->tma_received] : 
-                                        $subject->tma_marks; ?> -->
+                                        ''; ?>
+                                        
+                                    </td>
+                                    <td>
                                         <?php
-                                        if( $subject->tma_allocation_status == StudentSubject::TMA_ALLOCATION_STATUS_ALLOCATED || $subject->tma_allocation_status == StudentSubject::TMA_ALLOCATION_STATUS_REALLOCATED) {
-                                            $status = $subject->tma_evaluation_status  == StudentSubject::TMA_EVALUATION_STATUS_COMPLETED ? "TMA evaluated ": "TMA allocated evaluation pending";
-                                        } else {
-                                            $status = empty($subject->tma_marks) && !empty(StudentSubject::getTmsStatus()[$subject->tma_received]) ? 
-                                            StudentSubject::getTmsStatus()[$subject->tma_received] : 
-                                            $subject->tma_marks;
-                                        }
+                                        
+                                        $status = $subject->tma_allocation_status  == StudentSubject::TMA_ALLOCATION_STATUS_ALLOCATED ? 'Tma Allocated' : 'Tma Allocation Pending';
+                                        
                                         echo $status;
                                         ?>
+                                    </td>
+                                    <td>
+                                        <?php
+                                        
+                                        $status = $subject->tma_evaluation_status  == StudentSubject::TMA_EVALUATION_STATUS_COMPLETED ? 'Tma Evaluated' : 'Tma Evaluation Pending';
+                                        
+                                        echo $status;
+                                        ?>
+                                    </td>
+                                    <td>
+                                        <?= !empty($subject->tma_marks) ? $subject->tma_marks : ''; ?>
+                                        
                                     </td>
                                     <?php
                                         $urlTma = Html::a('<i class="fa fa-file-pdf-o"></i>', yii\helpers\Url::toRoute(['/student/tma-marks', 'studentId' => $model->id, 'subjectCode' => $subject->subject_code]),['class' => 'media',

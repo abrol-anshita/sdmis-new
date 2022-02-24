@@ -184,15 +184,15 @@ $mappedDropdown = "<a href='javascript:;' class='button js-mappedStudents' style
                                 return (isset($data->tma_marks)) ? $data->tma_marks : '';
                             }
                         ], 
-                        [
-                            'attribute' => 'tma_revised_marks',
-                            'label' => 'Revised Marks', 
-                            'filter' => false,
-                            'sortLinkOptions' => ['class' => 'sort'],
-                            'value' => function ($data) {
-                                return (isset($data->tma_revised_marks)) ? $data->tma_revised_marks : '-';
-                            }
-                        ],
+                        // [
+                        //     'attribute' => 'tma_revised_marks',
+                        //     'label' => 'Revised Marks', 
+                        //     'filter' => false,
+                        //     'sortLinkOptions' => ['class' => 'sort'],
+                        //     'value' => function ($data) {
+                        //         return (isset($data->tma_revised_marks)) ? $data->tma_revised_marks : '-';
+                        //     }
+                        // ],
                         // [
                         //     'attribute' => 'tma_media_id',
                         //     'label' => 'TMA File',
@@ -236,6 +236,15 @@ $mappedDropdown = "<a href='javascript:;' class='button js-mappedStudents' style
                             'sortLinkOptions' => ['class' => 'sort'],
                             'value' => function ($data )use($tmaStatusList) {
                                 return (isset($data->tma_status)) ? $tmaStatusList[$data->tma_status] : '';
+                            }
+                        ], 
+                        [
+                            'attribute' => 'tma_evaluation_status',
+                            'label' => 'TMA Evaluation Status', 
+                            'filter' => false,
+                            'sortLinkOptions' => ['class' => 'sort'],
+                            'value' => function ($data )use($tmaStatusList) {
+                                return $data->tma_evaluation_status == common\models\StudentSubject::TMA_EVALUATION_STATUS_COMPLETED ? 'Tma Evaluated' : 'Tma Evaluation Pending';
                             }
                         ], 
                         [

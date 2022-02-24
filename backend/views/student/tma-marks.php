@@ -64,15 +64,15 @@ $this->registerJs('TmaController.createUpdate()');
             'autocomplete' => 'off'
         ],
     ]);
-    $readonly = true;
+    $readonly = true; $openDefault = true ;
     if(Yii::$app->user->hasSubjectExpertRole() && $model->tma_evaluation_status == \common\models\StudentSubject::IS_TMA_EVALUATED_NO){
-        $readonly = false;
+        $readonly = false; $openDefault = false;
     }
 ?>
 <div class="row">
     <div class="checkbox pull-left field-RememberMe">
         <label>
-            <input id="declaration" class="js-tmaChecked" name="tma_marking_checkbox" value="1" type="checkbox">
+            <input id="declaration" class="js-tmaChecked" name="tma_marking_checkbox" value="1" type="checkbox" <?=$openDefault ? 'checked="checked"' : '' ?>>
             <?php if(Yii::$app->user->hasSubjectExpertRole() ) { ?>
             <span for="RememberMe">I agree, I have read whole TMA file.</span>
             <?php } else { ?>
@@ -81,7 +81,14 @@ $this->registerJs('TmaController.createUpdate()');
         </label>
     </div>
 </div>
-<div class="js-tmaMarkingContainer hide">
+<div class="js-tmaMarkingContainer <?=$openDefault ? '' : 'hide' ?> " data-max-marks=<?= $model->subjectCode->tma_max_marks;?>>
+<div class="row">
+    <div class="checkbox pull-left field-RememberMe">
+        <label>
+            <span for="RememberMe">Note : (Total Marks Cannot Be Greater Than Max Marks - <?= $model->subjectCode->tma_max_marks;?>)</span>
+        </label>
+    </div>
+</div>
     <div class="row">
         <div class="col-md-4 col-sm-4 col-xs-12">
             <?=
@@ -164,8 +171,8 @@ $this->registerJs('TmaController.createUpdate()');
                     'readonly' => $readonly,
                     'required' => true,
                     'class' => 'c9n-ippt js-tmaComments',
-                    'placeholder' => 'Tma Comments',
-                ])->label("Tma Comments");
+                    'placeholder' => 'Evaluator\'s feedback about TMA',
+                ])->label("Evaluator\'s feedback about TMA");
             ?>
         </div>
         
