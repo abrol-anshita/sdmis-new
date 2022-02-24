@@ -19,6 +19,7 @@ class AiHttpBearerAuth extends HttpBearerAuth
     public $model = [];
     public $authenticate = [];
     private $securityComponent = '';
+    const SUCCESS_CODE = 'SUC200';
 
     public function authenticate($user, $request, $response)
     {
@@ -83,40 +84,50 @@ class AiHttpBearerAuth extends HttpBearerAuth
         curl_close($curl);
 
         if ($err) {
-            $this->handleFailure('ERR048');
-        } else {
-            $respArr = json_decode($response, true);
-            if (is_array($respArr) && isset($respArr['data'])) {
-                $data = $respArr['data'];
-                // var_dump($data);die;                
-                Yii::$app->webserviceSecure->setIV(Yii::$app->params['security-iv-ai']);
-                Yii::$app->webserviceSecure->setKey(Yii::$app->params['security-key-ai']);
-                $decodedDataStr = Yii::$app->webserviceSecure->decrypt($data);
-                // echo $response;
-                if ($decodedDataStr) {
-                    $decodedData = json_decode($decodedDataStr, true);
-                    if (is_array($decodedData)) {
-                        $ai_code = $decodedData['ai_code'] ?? '';
-                        $studyCenterModel = \common\models\StudyCenter::findByCode($ai_code);
-                        if ($studyCenterModel) {
-                            Yii::$app->session->set('studyCenterModel', $studyCenterModel);
-                            return true;
-                        }
-                    }
-                }
-            }
+            $this->handleFailure('ERR048', 'Auth Token is not valid');
         }
-        $this->handleFailure('ERR048');
+        $respArr = json_decode($response, true);
+        if (!is_array($respArr) || !isset($respArr['data'])) {
+            $this->handleFailure('ERR049', 'AI data is invalid');
+        }
+        $code = $respArr['code'] ?? '';
+        if ($code !== self::SUCCESS_CODE) {
+            $this->handleFailure($code, 'Token not verfied');
+        }
+        $data = $respArr['data'];
+        // var_dump($data);die;                
+        Yii::$app->webserviceSecure->setIV(Yii::$app->params['security-iv-ai']);
+        Yii::$app->webserviceSecure->setKey(Yii::$app->params['security-key-ai']);
+        $decodedDataStr = Yii::$app->webserviceSecure->decrypt($data);
+
+        // echo $response;
+        if (!$decodedDataStr) {
+            $this->handleFailure('ERR050', 'AI data invalid encryption');
+        }
+        
+        $decodedData = json_decode($decodedDataStr, true);
+        if (!is_array($decodedData)) {
+            $this->handleFailure('ERR051', 'AI data is incomplete');
+        }
+        
+        $ai_code = $decodedData['ai_code'] ?? '';
+        $studyCenterModel = \common\models\StudyCenter::findByCode($ai_code);
+        if (!$studyCenterModel) {
+            $this->handleFailure('ERR052', 'AI code is invalid');
+        }
+        Yii::$app->session->set('studyCenterModel', $studyCenterModel);
+        return true;
     }
 
-    public function handleFailure($code)
+    public function handleFailure($code, $message = null)
     {
         header('Content-Type: application/json');
         try {
             throw new \yii\web\UnauthorizedHttpException($code);
         } catch (\yii\web\UnauthorizedHttpException $ex) {
             print_r(json_encode([
-                'code' => $ex->getMessage()
+                'code' => $ex->getMessage(),
+                'message' => $message
             ]));
             exit;
         }
