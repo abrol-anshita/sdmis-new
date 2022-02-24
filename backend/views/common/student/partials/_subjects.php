@@ -37,10 +37,10 @@ $studentSubjects = StudentSubject::findByStudentId($model->id, $subjectParams);
                             <th>TMA Allocation Status</th>
                             <th>TMA Evaluation Status</th>
                             <th>TMA Marks</th>
-                            <?php endif; ?>
-                            <?php if(!empty($subject->tma_media_id)) :?>
                             <th>TMA File</th>
                             <?php endif; ?>
+                            
+                            
                         </tr>
                     </thead>
                     <tbody>
@@ -66,29 +66,35 @@ $studentSubjects = StudentSubject::findByStudentId($model->id, $subjectParams);
                                     ?></td>
                                     
                                     <td>
-                                        <?= !empty(StudentSubject::getTmsStatus()[$subject->tma_received]) ? 
+                                        <?= $subject->result != StudentSubject::IS_RESULT_PASS && !empty(StudentSubject::getTmsStatus()[$subject->tma_received]) ? 
                                         StudentSubject::getTmsStatus()[$subject->tma_received] : 
-                                        ''; ?>
+                                        '-'; ?>
                                         
                                     </td>
                                     <td>
                                         <?php
                                         
                                         $status = $subject->tma_allocation_status  == StudentSubject::TMA_ALLOCATION_STATUS_ALLOCATED ? 'Tma Allocated' : 'Tma Allocation Pending';
-                                        
-                                        echo $status;
+                                        if($subject->tma_received == common\models\StudentSubject::TMA_UPLOADED_ONLINE || $subject->tma_received == common\models\StudentSubject::TMA_UPLOADED_ONLINE_WITH_LATE_FEE){
+                                            echo $status;
+                                        }else{
+                                            echo "-";
+                                        }
                                         ?>
                                     </td>
                                     <td>
                                         <?php
                                         
-                                        $status = $subject->tma_evaluation_status  == StudentSubject::TMA_EVALUATION_STATUS_COMPLETED ? 'Tma Evaluated' : 'Tma Evaluation Pending';
-                                        
-                                        echo $status;
+                                        $status = $subject->tma_evaluation_status  == StudentSubject::TMA_EVALUATION_STATUS_COMPLETED ? 'Tma Evaluated' : 'Evaluation in Progress';
+                                        if($subject->tma_received == common\models\StudentSubject::TMA_UPLOADED_ONLINE || $subject->tma_received == common\models\StudentSubject::TMA_UPLOADED_ONLINE_WITH_LATE_FEE){
+                                            echo $status;
+                                        }else{
+                                            echo "-";
+                                        }
                                         ?>
                                     </td>
                                     <td>
-                                        <?= !empty($subject->tma_marks) ? $subject->tma_marks : ''; ?>
+                                        <?= !empty($subject->tma_marks) ? $subject->tma_marks : '-'; ?>
                                         
                                     </td>
                                     <?php
