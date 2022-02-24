@@ -62,9 +62,20 @@ $studentSubjects = StudentSubject::findByStudentId($model->id, $subjectParams);
                                         }
                                     ?></td>
                                     
-                                    <td><?= empty($subject->tma_marks) && !empty(StudentSubject::getTmsStatus()[$subject->tma_received]) ? 
+                                    <td>
+                                        <!-- </?= empty($subject->tma_marks) && !empty(StudentSubject::getTmsStatus()[$subject->tma_received]) ? 
                                         StudentSubject::getTmsStatus()[$subject->tma_received] : 
-                                        $subject->tma_marks; ?>
+                                        $subject->tma_marks; ?> -->
+                                        <?php
+                                        if( $subject->tma_allocation_status == StudentSubject::TMA_ALLOCATION_STATUS_ALLOCATED || $subject->tma_allocation_status == StudentSubject::TMA_ALLOCATION_STATUS_REALLOCATED) {
+                                            $status = $subject->tma_evaluation_status  == StudentSubject::TMA_EVALUATION_STATUS_COMPLETED ? "TMA evaluated ": "TMA allocated evaluation pending";
+                                        } else {
+                                            $status = empty($subject->tma_marks) && !empty(StudentSubject::getTmsStatus()[$subject->tma_received]) ? 
+                                            StudentSubject::getTmsStatus()[$subject->tma_received] : 
+                                            $subject->tma_marks;
+                                        }
+                                        echo $status;
+                                        ?>
                                     </td>
                                     <?php
                                         $urlTma = Html::a('<i class="fa fa-file-pdf-o"></i>', yii\helpers\Url::toRoute(['/student/tma-marks', 'studentId' => $model->id, 'subjectCode' => $subject->subject_code]),['class' => 'media',

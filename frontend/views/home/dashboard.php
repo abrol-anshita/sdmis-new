@@ -793,6 +793,16 @@ $this->title = 'Dashboard';
                                             if($subject['tma_received'] == common\models\StudentSubject::TMA_UPLOADED_ONLINE_WITH_LATE_FEE && empty($subject['tma_marks'])){
                                                 $status = "TMA Uploaded Online with Late Fee, Evaluation & Marks Pending";
                                             }
+                                            if((($subject['tma_allocation_status'] == common\models\StudentSubject::TMA_ALLOCATION_STATUS_ALLOCATED) || 
+                                            ($subject['tma_allocation_status'] == common\models\StudentSubject::TMA_ALLOCATION_STATUS_REALLOCATED)) && 
+                                            ($subject['tma_evaluation_status'] == common\models\StudentSubject::TMA_EVALUATION_STATUS_COMPLETED)){
+                                                $status = "TMA evaluated";
+                                            }
+                                            if((($subject['tma_allocation_status'] == common\models\StudentSubject::TMA_ALLOCATION_STATUS_ALLOCATED) || 
+                                            ($subject['tma_allocation_status'] == common\models\StudentSubject::TMA_ALLOCATION_STATUS_REALLOCATED)) && 
+                                            ($subject['tma_evaluation_status'] == common\models\StudentSubject::TMA_EVALUATION_STATUS_PENDING)){
+                                                $status = "TMA allocated evaluation pending";
+                                            }
                                             echo empty($subject['tma_marks']) ? $status : $subject['tma_marks']; ?>
                                         </td>
                                         <?php

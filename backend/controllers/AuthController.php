@@ -1270,6 +1270,10 @@ class AuthController extends AdminController
             //print_r($studyCenterModel);die;
             $studyCenterCode = $studyCenterModel['code'];
         }
+
+        if (Yii::$app->user->hasStudyCenterRole()) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         
         $queryParams = Yii::$app->request->queryParams;
         $params = [];

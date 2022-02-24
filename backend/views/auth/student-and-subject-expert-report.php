@@ -9,7 +9,7 @@ foreach ($queryParams as $key => $value) {
 }
 $queryString =  substr($queryString, 0, -1);
 
-$this->title = 'Subject Wise TMA Uploaded Status';
+$this->title = 'Tma Uploaded and Subject Expert Report';
 
 $rcList = \common\models\Regional::getRegionalCenterDropdown();
 
@@ -58,7 +58,7 @@ $this->registerJs('CommonStudentController.listing();');
                                                 <li>
                                                     <div class="form-group">
                                                         <select name="regionalCode" class="form-control chzn-select regionalCenter">
-                                                            <option value="" >All Regional</option>
+                                                            <option value="" >Select Regional Centre</option>
                                                             <?php foreach ($rcList as $code => $rcName): ?>
                                                                 <option value="<?= $code ?>" <?= (isset($queryParams['regionalCode']) && $queryParams['regionalCode'] == $code) ? 'selected' : '' ?>><?= $code.'-'.$rcName ?></option>
                                                             <?php endforeach; ?>
@@ -73,7 +73,7 @@ $this->registerJs('CommonStudentController.listing();');
                                                 <li>
                                                     <div class="form-group">
                                                         <select name="studyCenterCode" class="form-control chzn-select dropdownStudyCenter">
-                                                            <option value="" >Study Centre</option>
+                                                            <option value="" >Select Study Centre</option>
                                                             <?php foreach ($studyCenterList as $code => $studyCenterName): ?>
                                                                 <option value="<?= $code ?>" <?= (isset($queryParams['studyCenterCode']) && $queryParams['studyCenterCode'] == $code) ? 'selected' : '' ?>><?= $studyCenterName ?></option>
                                                             <?php endforeach; ?>
@@ -132,13 +132,13 @@ $this->registerJs('CommonStudentController.listing();');
                                                     <?php } ?>
 
                                                     <?php if (Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasAdminRole()) { ?>
-                                                        <th>AI NAME</th>
+                                                        <th>AI CODE/NAME</th>
                                                     <?php } ?>
                                                     
-                                                    <th>SUBJECT NAME</th>
-                                                    <th>SUBJECT MEDIUM NAME</th>
+                                                    <th>SUBJECT </th>
+                                                    <th>MEDIUM </th>
                                                     <th>TOTAL STUDENTS</th>
-                                                    <th>TOTAL SUBJECT EXPERT</th>
+                                                    <th>TOTAL SUBJECT EXPERTS</th>
                                                     
                                                     
                                                     
