@@ -63,7 +63,7 @@ $this->registerJs('TmaController.createUpdate()');
         <label>
             
             <?php if($model->tma_evaluation_status == \common\models\StudentSubject::IS_TMA_EVALUATED_NO){ ?>
-            <span for="RememberMe">"Tma Not Evaluated Yet. When It Is Evaluated Yours Comments/Remarks Will Appear Here."</span>
+            <span for="RememberMe">"Tma Not Evaluated Yet. When It Is Evaluated Your's Evaluator's Feedback About TMA Will Appear Here."</span>
             <?php } ?>
             
         </label>
@@ -77,7 +77,7 @@ $this->registerJs('TmaController.createUpdate()');
 <div class="container">
     
     <div class="centre__content">
-        <h1 class="title">Tma Comments/Remarks</h1>
+        <h1 class="title">Evaluator's feedback about TMA</h1>
         <div class="container" >
             <!-- <div class="row" style= 'border: 1px solid #000;margin-top: 16px;'>
                 <div class="col-4" style ="border-right: 1px solid #000; padding: 14px;">

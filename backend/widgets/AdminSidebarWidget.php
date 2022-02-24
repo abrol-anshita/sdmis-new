@@ -901,7 +901,7 @@ class AdminSidebarWidget extends Widget
                     [
 						'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/auth/student-and-subject-expert-report']),
-                        'name' => 'Student And Subject Expert Report Subject Wise',
+                        'name' => 'Tma Uploaded And Subject Expert Report',
                         'target' => '_blank',
                     ],
                 ],
@@ -1652,7 +1652,7 @@ class AdminSidebarWidget extends Widget
                     [
 						'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/auth/student-and-subject-expert-report']),
-                        'name' => 'Student And Subject Expert Report Subject Wise',
+                        'name' => 'Tma Uploaded And Subject Expert Report',
                         'target' => '_blank',
                     ],
 //                    [
@@ -1982,7 +1982,7 @@ class AdminSidebarWidget extends Widget
                     [
 						'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/auth/student-and-subject-expert-report']),
-                        'name' => 'Student And Subject Expert Report Subject Wise',
+                        'name' => 'Tma Uploaded And Subject Expert Report',
                         'target' => '_blank',
                     ],
                 ],
@@ -2223,7 +2223,7 @@ class AdminSidebarWidget extends Widget
                     [
 						'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/auth/student-and-subject-expert-report']),
-                        'name' => 'Student And Subject Expert Report Subject Wise',
+                        'name' => 'Tma Uploaded And Subject Expert Report',
                         'target' => '_blank',
                     ],
                 ],

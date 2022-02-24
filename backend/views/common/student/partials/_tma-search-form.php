@@ -1,6 +1,7 @@
 <?php
 
 $tmaStatusList = common\models\StudentSubject::getTmaStatusList();
+$tmaEvaluationStatusList = common\models\StudentSubject::getTmaEvaluationStatus();
 $searchParams = Yii::$app->request->queryParams;
 $form = \yii\bootstrap\ActiveForm::begin([
             'id' => 'TmaSearchForm',
@@ -167,11 +168,24 @@ $academicYearList = \common\models\AcademicYear::getAllAcademicYears([
                     )->label(FALSE);
                 ?>
             </li>
-        <?php endif; ?></ul>
+        <?php endif; ?>
+        <li>
+            <?=
+                $form->field($model, 'tma_evaluation_status', [
+                    'template' => "{label}\n{input}\n{hint}\n{error}",
+                ])
+                ->dropDownList($tmaEvaluationStatusList, ['class' => 'chzn-select', 'prompt' => 'Select TMA Evaluation Status']
+                )->label(FALSE);
+            ?>
+        </li>
+    </ul>
     <ul>
         <li class="action-button">
             <?= \yii\helpers\Html::submitButton('Search', ['class' => 'button blue small', 'type' => 'submit']) ?>
         </li> 
+        <li class="action-button">
+            <a href="<?= yii\helpers\Url::toRoute(['/' . Yii::$app->request->getPathInfo()]) ?>" class="button grey small has-margin-left-10">Reset</a>
+        </li>
         <?php if($type == \common\models\Student::TMA_CURRENT_SESSION){
            $export_class =  'tma_export';
            $print_class = 'tma_report';
