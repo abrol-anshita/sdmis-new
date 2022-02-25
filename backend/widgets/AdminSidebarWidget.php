@@ -2467,7 +2467,12 @@ class AdminSidebarWidget extends Widget
                         'name' => 'Subject Expert Report',
                         'target' => '_blank',
                     ],
-                    
+                    [
+						'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/auth/student-and-subject-expert-report']),
+                        'name' => 'Tma Uploaded And Subject Expert Report',
+                        'target' => '_blank',
+                    ],
                 ],
             ],
             // 'tmareport' => [

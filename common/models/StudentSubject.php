@@ -559,12 +559,12 @@ class StudentSubject extends BaseStudentSubject
     public static function getTmsStatus()
     {
         return [
-            self::TMA_NOT_RECEIVE => 'TMA Submission pending',
-            self::TMA_RECEIVE_AI => 'TMA submitted at AI , marking pending',
-            self::TMA_RECEIVE_RC => 'TMA submitted at RC , marking pending',
+            self::TMA_NOT_RECEIVE => 'Submission pending',
+            self::TMA_RECEIVE_AI => 'Submitted at AI , marking pending',
+            self::TMA_RECEIVE_RC => 'Submitted at RC , marking pending',
             self::TMA_FEE_RECEIVED => 'TMA Late Fee submitted, TMA submission Pending at RC',
-            self::TMA_UPLOADED_ONLINE => 'TMA Uploaded Online',
-            self::TMA_UPLOADED_ONLINE_WITH_LATE_FEE => 'TMA Uploaded Online With Late Fee'
+            self::TMA_UPLOADED_ONLINE => 'Uploaded Online',
+            self::TMA_UPLOADED_ONLINE_WITH_LATE_FEE => 'Uploaded Online With Late Fee'
         ];
     }
 
@@ -706,16 +706,34 @@ class StudentSubject extends BaseStudentSubject
     public static function getStudentAndSubjectExpertData($regionalCenterCode = null, $studyCenterCode = null, $params = null){
         
 
-        $query = StudentSubject::find()
-            ->select( new \yii\db\Expression("COUNT(student_subject.student_id) as TotStudents")
-                    . ', regional.code as RCCode, regional.name as RCName, study_center.code as AICode, study_center.name as AIName, student_subject.subject_code SubCode, subject.name SubName, student_subject.tma_medium_code MedCode, medium.name MedName, t.totTeachers as total_teachers'
-                    )
-                ->where('student_subject.tma_evaluation_status = :evalStatus', [':evalStatus' => StudentSubject::TMA_EVALUATION_STATUS_PENDING])
-                ->andWhere(['IN', 'student_subject.tma_received', [StudentSubject::TMA_UPLOADED_ONLINE, StudentSubject::TMA_UPLOADED_ONLINE_WITH_LATE_FEE]])
+        // $query = StudentSubject::find()
+        //     ->select( new \yii\db\Expression("COUNT(student_subject.student_id) as TotStudents")
+        //             . ', regional.code as RCCode, regional.name as RCName, study_center.code as AICode, study_center.name as AIName, student_subject.subject_code SubCode, subject.name SubName, student_subject.tma_medium_code MedCode, medium.name MedName, t.totTeachers as total_teachers'
+        //             )
+        //         ->where('student_subject.tma_evaluation_status = :evalStatus', [':evalStatus' => StudentSubject::TMA_EVALUATION_STATUS_PENDING])
+        //         ->andWhere(['IN', 'student_subject.tma_received', [StudentSubject::TMA_UPLOADED_ONLINE, StudentSubject::TMA_UPLOADED_ONLINE_WITH_LATE_FEE]])
             
-            ->innerJoin('student', 'student.id = student_subject.student_id')
-            ->innerJoin('subject', 'subject.code = student_subject.subject_code')
-            ->innerJoin('medium', 'medium.code = student_subject.tma_medium_code');       
+        //     ->innerJoin('student', 'student.id = student_subject.student_id')
+        //     ->innerJoin('subject', 'subject.code = student_subject.subject_code')
+        //     ->innerJoin('medium', 'medium.code = student_subject.tma_medium_code');       
+
+        $query = StudentSubject::find();
+          $selectParams =[      
+                
+            'regional.code as RCCode','regional.name as RCName','study_center.code as AICode','study_center.name as AIName','student_subject.subject_code SubCode','subject.name SubName', 'student_subject.tma_medium_code MedCode','medium.name MedName', 't.totTeachers AS total_teachers,'
+                       .new \yii\db\Expression("SUM(if(student_subject.tma_allocation_status = '0', 1, 0)) AS unallocated_students"),
+                        new \yii\db\Expression("SUM(if(student_subject.tma_allocation_status = '1', 1, 0)) AS allocated_students"),
+                        new \yii\db\Expression("COUNT(student_subject.student_id) AS TotStudents")
+                        
+                        ];
+                 $query ->where('student_subject.tma_evaluation_status = :evalStatus', [':evalStatus' => StudentSubject::TMA_EVALUATION_STATUS_PENDING])
+                
+                 ->andWhere(['IN', 'student_subject.tma_received', [StudentSubject::TMA_UPLOADED_ONLINE, StudentSubject::TMA_UPLOADED_ONLINE_WITH_LATE_FEE]])
+                
+                ->innerJoin('student', 'student.id = student_subject.student_id')
+                ->innerJoin('subject', 'subject.code = student_subject.subject_code')
+                ->innerJoin('medium', 'medium.code = student_subject.tma_medium_code');
+                 $query->select($selectParams);
          
         $query2 = SubjectExpertDetail::find()
             ->select( new \yii\db\Expression("COUNT(distinct subject_expert_detail.subject_expert_id) as totTeachers")

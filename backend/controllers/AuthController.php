@@ -1268,12 +1268,13 @@ class AuthController extends AdminController
             $studyCenterId = $userConnectionModel['study_center_id'];
             $studyCenterModel = \common\models\StudyCenter::findById($studyCenterId);
             //print_r($studyCenterModel);die;
-            $studyCenterCode = $studyCenterModel['code'];
+            $studyCenterCode = $studyCenterId;
+            $regionalCenterCode = $studyCenterModel['regional_center_code'];
         }
 
-        if (Yii::$app->user->hasStudyCenterRole()) {
-            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
-        }
+        // if (Yii::$app->user->hasStudyCenterRole()) {
+        //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        // }
         
         $queryParams = Yii::$app->request->queryParams;
         $params = [];
