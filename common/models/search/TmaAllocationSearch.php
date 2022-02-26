@@ -34,10 +34,7 @@ class TmaAllocationSearch extends \common\models\StudentSubject
     {
         return [
             [['subject_name', 'medium_name'], 'string'],
-            [['course_code', 'medium_code',
-            'regional_code', 'study_center_id',
-            'subject_code',
-            'allocation_status'], 'integer']
+            [['course_code', 'medium_code','regional_code', 'study_center_id','subject_code','allocation_status'], 'integer']
         ];
     }
 
@@ -132,6 +129,12 @@ class TmaAllocationSearch extends \common\models\StudentSubject
 
         if (Yii::$app->user->hasStudyCenterRole()) {
             $query->andWhere('student.study_center_id =:studyCenterId AND student.study_center_id IS NOT NULL', [':studyCenterId' => $this->study_center_id]);
+        }
+        if (isset($this->subject_code) && !empty($this->subject_code)) {
+            $query->andWhere('student_subject.subject_code =:subjectCode', [':subjectCode' => $this->subject_code]);
+        }
+        if(isset($this->medium_code) && !empty($this->medium_code)){
+            $query->andWhere('student_subject.tma_medium_code =:mediumCode', [':mediumCode' => $this->medium_code]);
         }
         if ($dataArr) {
             //echo $query->createCommand()->rawSql;exit;

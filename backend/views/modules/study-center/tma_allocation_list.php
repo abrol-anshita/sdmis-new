@@ -37,7 +37,7 @@ $this->registerJs('TmaAllocationController.createUpdate();');
                                         <div class="section-head__optionSets--filter" style="flex:none;"><i class="fa fa-search"></i>&nbsp;&nbsp;Search <i class="icon fa fa-angle-down"></i></div>
                                     </div>
                                 </div>
-                                
+                                <?= $this->render('partials/tma_search-form.php', ['model' => $searchModel]) ?>
                             </div>
                             <?php Pjax::begin(['id' => 'tmaAllocationList']); ?>
                             <?php

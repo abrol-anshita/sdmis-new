@@ -52,21 +52,22 @@ $this->registerJs('CommonStudentController.listing();');
                                         <form action="<?= \yii\helpers\Url::toRoute(['/auth/student-and-subject-expert-report']) ?>" method="get" id="student-and-subject-expert-report">
                                             
                                             <ul>
-                                            <?php if (Yii::$app->user->hasAdminRole()) { ?>
+                                            <!-- </?php if (Yii::$app->user->hasAdminRole()) { ?>
                                             <div class="col-md-3 col-sm-3 col-xs-3">
                                                 
                                                 <li>
                                                     <div class="form-group">
                                                         <select name="regionalCode" class="form-control chzn-select regionalCenter">
                                                             <option value="" >Select Regional Centre</option>
-                                                            <?php foreach ($rcList as $code => $rcName): ?>
-                                                                <option value="<?= $code ?>" <?= (isset($queryParams['regionalCode']) && $queryParams['regionalCode'] == $code) ? 'selected' : '' ?>><?= $code.'-'.$rcName ?></option>
-                                                            <?php endforeach; ?>
+                                                            </?php foreach ($rcList as $code => $rcName): ?>
+                                                                <option value="</?= $code ?>" </?= (isset($queryParams['regionalCode']) && $queryParams['regionalCode'] == $code) ? 'selected' : '' ?>></?= $code.'-'.$rcName ?></option>
+                                                            </?php endforeach; ?>
                                                         </select>                
                                                     </div>
                                                 </li>
                                             </div>
-                                            <?php } ?>
+                                            </?php } ?> -->
+                                            <input type="hidden" name="regionalCode" value="<?= !empty($queryParams['regionalCode']) ? $queryParams['regionalCode'] : '' ?>" />
                                             <?php if (Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasAdminRole()) { ?>
                                             <div class="col-md-3 col-sm-3 col-xs-3">
                                                 
@@ -127,9 +128,9 @@ $this->registerJs('CommonStudentController.listing();');
                                             <thead>
                                                 <tr>
                                                     <th>SR NO.</th>
-                                                    <?php if (Yii::$app->user->hasAdminRole()) { ?>
+                                                    <!-- </?php if (Yii::$app->user->hasAdminRole()) { ?>
                                                         <th>REGIONAL CENTRE</th>
-                                                    <?php } ?>
+                                                    </?php } ?> -->
 
                                                     <?php if (Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasAdminRole()) { ?>
                                                         <th>AI CODE/NAME</th>
@@ -138,10 +139,9 @@ $this->registerJs('CommonStudentController.listing();');
                                                     <th>SUBJECT </th>
                                                     <th>MEDIUM </th>
                                                     <th>TOTAL STUDENTS</th>
+                                                    <th>UNALLOCATED STUDENTS</th>
+                                                    <th>ALLOCATED STUDENTS</th>
                                                     <th>TOTAL SUBJECT EXPERTS</th>
-                                                    
-                                                    
-                                                    
                                                 </tr>
                                             </thead>
                                             <tbody>
@@ -152,19 +152,23 @@ $this->registerJs('CommonStudentController.listing();');
                                                     $grandTotal = [];
                                                     foreach ($records as $key => $record):
                                                         $grandTotal['TotStudents'] = (isset($grandTotal['TotStudents'])) ? $grandTotal['TotStudents'] + $record['TotStudents'] : $record['TotStudents'];
+                                                        $grandTotal['unallocated_students'] = (isset($grandTotal['unallocated_students'])) ? $grandTotal['unallocated_students'] + $record['unallocated_students'] : $record['unallocated_students'];
+                                                        $grandTotal['allocated_students'] = (isset($grandTotal['allocated_students'])) ? $grandTotal['allocated_students'] + $record['allocated_students'] : $record['allocated_students'];
                                                         $grandTotal['total_teachers'] = (isset($grandTotal['total_teachers'])) ? $grandTotal['total_teachers'] + $record['total_teachers'] : $record['total_teachers'];
                                                         ?>
                                                         <tr>
                                                             <td align="right"><?= $count++; ?></td>
-                                                            <?php if (Yii::$app->user->hasAdminRole()) { ?>
-                                                            <td><?= $record['RCCode']. "-" . $record['RCName']; ?></td>
-                                                            <?php } ?>
+                                                            <!-- </?php if (Yii::$app->user->hasAdminRole()) { ?>
+                                                            <td></?= $record['RCCode']. "-" . $record['RCName']; ?></td>
+                                                            </?php } ?> -->
                                                             <?php if (Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasAdminRole()) { ?>
                                                             <td><?= $record['AICode']. "-" . $record['AIName']; ?></td>
                                                             <?php } ?>
                                                             <td><?= $record['SubCode']. "-" .$record['SubName']; ?></td>
                                                             <td><?= $record['MedName']; ?></td>
                                                             <td align="right"><?= $record['TotStudents']; ?></td>
+                                                            <td align="right"><?= $record['unallocated_students']; ?></td>
+                                                            <td align="right"><?= $record['allocated_students']; ?></td>
                                                             <td align="right"><?= $record['total_teachers']; ?></td>
                                                             
                                                             
@@ -175,13 +179,15 @@ $this->registerJs('CommonStudentController.listing();');
                                                     
                                                     <tr>
                                                         <td colspan="3" align="center" class="total-highlight"><strong>TOTAL</strong></td>
-                                                        <?php if (Yii::$app->user->hasAdminRole()) { ?>
+                                                        <!-- </?php if (Yii::$app->user->hasAdminRole()) { ?>
                                                         <td align="right" class="total-highlight"></td>
-                                                        <?php } ?>
+                                                        </?php } ?> -->
                                                         <?php if (Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasAdminRole()) { ?>
                                                         <td align="right" class="total-highlight"></td>
                                                         <?php } ?>
                                                         <td align="right" class="total-highlight"><?= $grandTotal['TotStudents'] ?></td>
+                                                        <td align="right" class="total-highlight"><?= $grandTotal['unallocated_students'] ?></td>
+                                                        <td align="right" class="total-highlight"><?= $grandTotal['allocated_students'] ?></td>
                                                         <td align="right" class="total-highlight"><?= $grandTotal['total_teachers'] ?></td>
                                                         
                                                         
