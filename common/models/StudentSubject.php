@@ -740,8 +740,8 @@ class StudentSubject extends BaseStudentSubject
                     . ', subject_expert_detail.subject_code, subject_expert_detail.medium_code'
                     )
             
-            ->innerJoin('subject_expert', 'subject_expert.id = subject_expert_detail.subject_expert_id');
-
+            ->innerJoin('subject_expert', 'subject_expert.id = subject_expert_detail.subject_expert_id')
+            ->andWhere('subject_expert.is_deleted != 1');
         if (!empty($studyCenterCode)) {
             $query2->andWhere('subject_expert.study_center_id =:studyCenterId AND subject_expert.study_center_id IS NOT NULL', [':studyCenterId' => $studyCenterCode]);
         }
@@ -801,13 +801,13 @@ class StudentSubject extends BaseStudentSubject
             ->select( new \yii\db\Expression("COUNT(distinct subject_expert_detail.subject_expert_id) as totTeachers")
                     . ', subject_expert_detail.subject_code, subject_expert_detail.medium_code'
                     )
-            
+            ->andWhere('subject_expert.is_deleted != 1 AND subject_expert.regional_code =:regionalCode',[':regionalCode' => $params['regionalCode']])
             ->innerJoin('subject_expert', 'subject_expert.id = subject_expert_detail.subject_expert_id');
 
         // if (!empty($studyCenterCode)) {
         //     $query2->andWhere('subject_expert.study_center_id =:studyCenterId AND subject_expert.study_center_id IS NOT NULL', [':studyCenterId' => $studyCenterCode]);
         // }
-        $query2->groupBy('subject_expert_detail.subject_code, subject_expert_detail.medium_code, subject_expert_detail.subject_expert_id');
+        $query2->groupBy('subject_expert_detail.subject_code, subject_expert_detail.medium_code,');
         $query->leftJoin(['t' => $query2], 't.subject_code = student_subject.subject_code and t.medium_code = student_subject.tma_medium_code ');
         $query->groupBy('student_subject.subject_code, student_subject.tma_medium_code');
 
@@ -829,20 +829,20 @@ class StudentSubject extends BaseStudentSubject
             $query->andWhere('student_subject.tma_medium_code =:tmaMediumCode', [':tmaMediumCode' => $params['tmaMediumCode']]);
         }
         
-        // $queryData = $query->asArray()->all();
+        $records = $query->asArray()->all();
         
-        $records = \common\models\Regional::find()
-        ->select([
-            'tempTable.RCCode',
-            'tempTable.RCName',
-            new \yii\db\Expression("SUM(total_teachers) as total_teachers"),
-            new \yii\db\Expression("SUM(unallocated_students) as unallocated_students"),
-            new \yii\db\Expression("SUM(allocated_students) as allocated_students"),
-            new \yii\db\Expression("SUM(TotStudents) as TotStudents")
-        ])
-        ->leftJoin(['tempTable' => $query],'tempTable.RCCode = regional.code')
-        ->where('regional.code =:code',[':code' => $params['regionalCode']])
-        ->asArray()->all();
+        // $records = \common\models\Regional::find()
+        // ->select([
+        //     'tempTable.RCCode',
+        //     'tempTable.RCName',
+        //     new \yii\db\Expression("SUM(total_teachers) as total_teachers"),
+        //     new \yii\db\Expression("SUM(unallocated_students) as unallocated_students"),
+        //     new \yii\db\Expression("SUM(allocated_students) as allocated_students"),
+        //     new \yii\db\Expression("SUM(TotStudents) as TotStudents")
+        // ])
+        // ->leftJoin(['tempTable' => $query],'tempTable.RCCode = regional.code')
+        // ->where('regional.code =:code',[':code' => $params['regionalCode']])
+        // ;// ->asArray()->all();
         // echo $records->createCommand()->rawSql;exit;
         
         return $records;
