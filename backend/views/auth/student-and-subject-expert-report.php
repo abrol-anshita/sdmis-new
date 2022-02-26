@@ -169,7 +169,7 @@ $this->registerJs('CommonStudentController.listing();');
                                                             <td align="right"><?= $record['TotStudents']; ?></td>
                                                             <td align="right"><?= $record['unallocated_students']; ?></td>
                                                             <td align="right"><?= $record['allocated_students']; ?></td>
-                                                            <td align="right"><?= $record['total_teachers']; ?></td>
+                                                            <td align="right"><?= (int)$record['total_teachers']; ?></td>
                                                             
                                                             
                                                         </tr>

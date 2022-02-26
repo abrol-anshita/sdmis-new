@@ -68,32 +68,32 @@ $this->registerJs('CommonStudentController.listing();');
                                             </div>
                                             
                                             
-                                            <!-- <div class="col-md-3 col-sm-3 col-xs-3">
+                                            <div class="col-md-3 col-sm-3 col-xs-3">
                                                 
                                                 <li>
                                                     <div class="form-group">
                                                         <select name="subjectCode" class="form-control chzn-select">
                                                             <option value="">Subjects</option>
-                                                            </?php foreach ($subject as $code => $subjectName): ?>
-                                                                <option value="</?= $code ?>" </?= (isset($queryParams['subjectCode']) && $queryParams['subjectCode'] == $code) ? 'selected' : '' ?>></?= $subjectName ?></option>
-                                                            </?php endforeach; ?>
+                                                            <?php foreach ($subject as $code => $subjectName): ?>
+                                                                <option value="<?= $code ?>" <?= (isset($queryParams['subjectCode']) && $queryParams['subjectCode'] == $code) ? 'selected' : '' ?>><?= $subjectName ?></option>
+                                                            <?php endforeach; ?>
                                                         </select>                
                                                     </div>
                                                 </li>
-                                            </div> -->
-                                            <!-- <div class="col-md-3 col-sm-3 col-xs-3">
+                                            </div>
+                                            <div class="col-md-3 col-sm-3 col-xs-3">
                                                 
                                                 <li>
                                                     <div class="form-group">
                                                         <select name="tmaMediumCode" class="form-control chzn-select">
                                                             <option value="">Medium</option>
-                                                            </?php foreach ($medium as $code => $mediumName): ?>
-                                                                <option value="</?= $code ?>" </?= (isset($queryParams['tmaMediumCode']) && $queryParams['tmaMediumCode'] == $code) ? 'selected' : '' ?>></?= $mediumName ?></option>
-                                                            </?php endforeach; ?>
+                                                            <?php foreach ($medium as $code => $mediumName): ?>
+                                                                <option value="<?= $code ?>" <?= (isset($queryParams['tmaMediumCode']) && $queryParams['tmaMediumCode'] == $code) ? 'selected' : '' ?>><?= $mediumName ?></option>
+                                                            <?php endforeach; ?>
                                                         </select>                
                                                     </div>
                                                 </li>
-                                            </div> -->
+                                            </div>
                                             
                                             <div class="col-md-2 col-sm-2 col-xs-2">
                                                 <?php
@@ -114,8 +114,8 @@ $this->registerJs('CommonStudentController.listing();');
                                                 <tr>
                                                     <th>SR NO.</th>
                                                     <th>REGIONAL CENTRE</th>
-                                                    <!-- <th>SUBJECT </th>
-                                                    <th>MEDIUM </th> -->
+                                                    <th>SUBJECT </th>
+                                                    <th>MEDIUM </th>
                                                     <th>TOTAL STUDENTS</th>
                                                     <th>UNALLOCATED STUDENTS</th>
                                                     <th>ALLOCATED STUDENTS</th>
@@ -138,12 +138,12 @@ $this->registerJs('CommonStudentController.listing();');
                                                             <td align="right"><?= $count++; ?></td>
                                                             
                                                             <td><a target="_blank" style="color:#0000FF" href="/auth/student-and-subject-expert-report?<?= empty($queryString) ? '' : $queryString.'&' ?>regionalCenterCode=<?= $record['RCCode'] ?>"><?= $record['RCCode']. "-" . $record['RCName']; ?></a></td>
-                                                            <!-- <td></?= $record['SubCode']. "-" .$record['SubName']; ?></td>
-                                                            <td></?= $record['MedName']; ?></td> -->
+                                                            <td><?= $record['SubCode']. "-" .$record['SubName']; ?></td>
+                                                            <td><?= $record['MedName']; ?></td>
                                                             <td align="right"><?= $record['TotStudents']; ?></td>
                                                             <td align="right"><?= $record['unallocated_students']; ?></td>
                                                             <td align="right"><?= $record['allocated_students']; ?></td>
-                                                            <td align="right"><?= $record['total_teachers']; ?></td>
+                                                            <td align="right"><?= (int)$record['total_teachers']; ?></td>
                                                             
                                                             
                                                         </tr>
@@ -152,7 +152,7 @@ $this->registerJs('CommonStudentController.listing();');
                                                     ?>
                                                     
                                                     <tr>
-                                                        <td colspan="1" align="center" class="total-highlight"><strong>TOTAL</strong></td>
+                                                        <td colspan="3" align="center" class="total-highlight"><strong>TOTAL</strong></td>
                                                         <td align="right" class="total-highlight"></td>
                                                         <td align="right" class="total-highlight"><?= $grandTotal['TotStudents'] ?></td>
                                                         <td align="right" class="total-highlight"><?= $grandTotal['unallocated_students'] ?></td>
@@ -163,7 +163,7 @@ $this->registerJs('CommonStudentController.listing();');
                                                     </tr>
                                                 <?php else: ?>
                                                     <tr>
-                                                        <td colspan="6" align="center" class="total-highlight"><strong>No Record Found!</strong></td>
+                                                        <td colspan="8" align="center" class="total-highlight"><strong>No Record Found!</strong></td>
                                                     </tr>
                                                 <?php endif; ?>
                                             </tbody>
