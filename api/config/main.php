@@ -24,6 +24,10 @@ return [
         'ai' => [
             'basePath' => '@app/modules/ai',
             'class' => 'api\modules\ai\Module'
+        ],
+        'student' => [
+            'basePath' => '@app/modules/student',
+            'class' => 'api\modules\student\Module'
         ]
     ],
     'components' => [
