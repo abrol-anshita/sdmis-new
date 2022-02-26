@@ -7,7 +7,7 @@ use common\models\ExamBlockDate;
 
 $studentExamFee = StudentFee::getStudentExamFee($model->id);
 $activeExamBlock = \common\models\BlockDate::getActiveExamBlock(\common\models\Stream::STREAM_1CODE);
-if ($activeExamBlock) {
+// if ($activeExamBlock) {
     $examSubjects = StudentExamSubject::findByStudentId($model->id, [
         'selectCols' => ['student_exam_subject.*', 'subject.name as subjectName'],
         'resultCount' => ModelCache::RETURN_ALL,
@@ -16,7 +16,7 @@ if ($activeExamBlock) {
         'academicYearCode' => $activeExamBlock['academicYearCode'],
         'blockCode' => $activeExamBlock['blockCode']
     ]);
-}
+// }
 
 $examSubjectsArchive = common\models\StudentExamSubjectArchieve::findByStudentId($model->id, [
             'selectCols' => ['student_exam_subject_archieve.*', 'subject.name as subjectName'],
@@ -29,11 +29,28 @@ $examSubjectsArchive = common\models\StudentExamSubjectArchieve::findByStudentId
 <div class="is__review-section--title"><span class="text">Public Exam Subjects</span></div> 
 <ul class="is__review-section__list">
     <?php if (!empty($examSubjects)): ?>
-        <?php foreach ($examSubjects as $subject): ?>
-            <li class="fourth vertical">
-                <span class="is__review-section__list--field"><?= $subject['subjectName'] ?>-<?= $subject['subject_code'] ?></span>
-            </li>
-        <?php endforeach; ?>
+        
+        <li class="fourth vertical">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Subject Name</th>
+                    
+                </tr>
+            </thead>
+            <tbody>
+                <?php foreach($examSubjects as $key => $subject): ?>
+                    <tr>
+                        <td><?= ++$key; ?></td>
+                        <td><?= $subject['subjectName']."-".$subject['subject_code']; ?></td>
+                    </tr>
+                <?php endforeach; ?>
+            </tbody>
+        </table>
+            <!-- <span class="is__review-section__list--field"></?= $subject['subjectName'] ?>-</?= $subject['subject_code'] ?></span> -->
+        </li>
+        
     <?php else: ?> 
         <li class="fourth vertical">
             <span class="is__review-section__list--field">No Exam subject(s) Found.</span>
