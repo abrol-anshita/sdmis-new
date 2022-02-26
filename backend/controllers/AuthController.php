@@ -1243,12 +1243,63 @@ class AuthController extends AdminController
         ]);
     }
 
-    public function actionStudentAndSubjectExpertReport()
+    public function actionStudentAndSubjectExpertReportRegionalWise()
+    {
+        if (!Yii::$app->user->hasAdminRole()) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+
+        $queryParams = Yii::$app->request->queryParams;
+        $params = [];
+
+        if (isset($queryParams['regionalCode']) && !empty($queryParams['regionalCode'])) {
+            $params['regionalCode'] = $queryParams['regionalCode'];
+        }
+
+        if (isset($queryParams['subjectCode']) && !empty($queryParams['subjectCode'])) {
+            $params['subjectCode'] = $queryParams['subjectCode'];
+        }
+        
+        if (isset($queryParams['tmaMediumCode']) && !empty($queryParams['tmaMediumCode'])) {
+            $params['tmaMediumCode'] = $queryParams['tmaMediumCode'];
+        }
+        $records = [];
+
+        if(!empty($queryParams) ){
+            if(empty($params['regionalCode'])){
+                throw new \components\exceptions\AppException("Select a Regional Center.");
+            } 
+           
+            
+        }
+        if( !empty($params['regionalCode'])){
+            $recordCountParams = $params;
+            $recordCountParams['countOnly'] = true;
+            $recordCountAll = \common\models\StudentSubject::getStudentAndSubjectExpertDataRegionWise($recordCountParams);
+            // $pages = new \yii\data\Pagination(['totalCount' => $recordCountAll, 'pageSize' => \Yii::$app->params['paginationLimit']]);
+
+            // $params['offset'] = $pages->offset; 
+            // $params['limit'] = $pages->limit;
+
+            $records = \common\models\StudentSubject::getStudentAndSubjectExpertDataRegionWise($params);
+        }
+
+        
+        // echo "<pre>";
+        // print_r($records);die;
+        return $this->render('student-and-subject-expert-report-regional-wise.php', [
+                    'records' =>  $records,
+                    // 'regionalCenterCode' => $regionalCenterCode
+                    // 'pages' =>  $pages
+        ]);
+    }
+
+    public function actionStudentAndSubjectExpertReport($regionalCenterCode = null)
     {
         $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
 
         
-        $regionalCenterCode = null;
+        //$regionalCenterCode = null;
         $studyCenterCode = null;
         
         if (Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole()) {
@@ -1300,9 +1351,9 @@ class AuthController extends AdminController
             if(empty($regionalCenterCode)){
                 throw new \components\exceptions\AppException("Select a Regional Center.");
             } 
-            if(empty($studyCenterCode)){
-                throw new \components\exceptions\AppException("Select a Study Center.");
-            }
+            // if(!empty($regionalCenterCode) && empty($studyCenterCode)){
+            //     throw new \components\exceptions\AppException("Select a Study Center.");
+            // }
             
         }
         if(( !empty($regionalCenterCode) && !empty($studyCenterCode))){
