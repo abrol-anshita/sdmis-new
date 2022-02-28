@@ -744,7 +744,7 @@ class StudentSubject extends BaseStudentSubject
                     )
             
             ->innerJoin('subject_expert', 'subject_expert.id = subject_expert_detail.subject_expert_id')
-            ->andWhere('subject_expert.is_deleted != 1');
+            ->andWhere('subject_expert.is_deleted != 1 AND subject_expert.status = 1');
         if (!empty($studyCenterCode)) {
             $query2->andWhere('subject_expert.study_center_id =:studyCenterId AND subject_expert.study_center_id IS NOT NULL', [':studyCenterId' => $studyCenterCode]);
         }
@@ -804,7 +804,7 @@ class StudentSubject extends BaseStudentSubject
             ->select( new \yii\db\Expression("COUNT(distinct subject_expert_detail.subject_expert_id) as totTeachers")
                     . ', subject_expert_detail.subject_code, subject_expert_detail.medium_code'
                     )
-            ->andWhere('subject_expert.is_deleted != 1 AND subject_expert.regional_code =:regionalCode',[':regionalCode' => $params['regionalCode']])
+            ->andWhere('subject_expert.is_deleted != 1 AND subject_expert.status = 1 AND subject_expert.regional_code =:regionalCode',[':regionalCode' => $params['regionalCode']])
             ->innerJoin('subject_expert', 'subject_expert.id = subject_expert_detail.subject_expert_id');
 
         // if (!empty($studyCenterCode)) {
@@ -848,6 +848,47 @@ class StudentSubject extends BaseStudentSubject
         // ;// ->asArray()->all();
         // echo $records->createCommand()->rawSql;exit;
         
+        return $records;
+    }
+    public static function getAllocatedAndUnallocatedDataRegionWise($params = null){
+    
+        
+
+        $query = StudentSubject::find();
+          $selectParams =[      
+                
+            'regional.code AS RCCode',
+            'regional.name AS RCName',
+            't.totTeachers AS total_teachers,'
+                       .new \yii\db\Expression("SUM(if(student_subject.tma_allocation_status = '0', 1, 0)) AS unallocated_students"),
+                        new \yii\db\Expression("SUM(if(student_subject.tma_allocation_status = '1', 1, 0)) AS allocated_students"),
+                        new \yii\db\Expression("COUNT(student_subject.student_id) AS TotStudents")
+                        
+                        ];
+                 $query->where('student_subject.tma_evaluation_status = :evalStatus', [':evalStatus' => StudentSubject::TMA_EVALUATION_STATUS_PENDING])
+                
+                 ->andWhere(['IN', 'student_subject.tma_received', [StudentSubject::TMA_UPLOADED_ONLINE, StudentSubject::TMA_UPLOADED_ONLINE_WITH_LATE_FEE]])
+                
+                ->innerJoin('student', 'student.id = student_subject.student_id');
+                 $query->select($selectParams);
+         
+        $query2 = SubjectExpertDetail::find()
+            ->select( new \yii\db\Expression("COUNT(distinct subject_expert_detail.subject_expert_id) as totTeachers").',subject_expert.regional_code')
+            ->andWhere('subject_expert.is_deleted != 1 AND subject_expert.status = 1')
+            ->innerJoin('subject_expert', 'subject_expert.id = subject_expert_detail.subject_expert_id');
+
+        
+        $query2->groupBy('subject_expert.regional_code');
+        $query->leftJoin(['t' => $query2], 't.regional_code = student.regional_code');
+        $query->groupBy('regional.code');
+
+        $query->andWhere('student.regional_code IS NOT NULL');
+        $query->innerJoin('regional', 'regional.code = student.regional_code');
+        
+        if (isset($params['regionalCode']) && !empty($params['regionalCode'])) {
+            $query->andWhere('regional.code =:regionalCode', [':regionalCode' => $params['regionalCode']]);
+        }
+        $records = $query->asArray()->all();
         return $records;
     }
 }

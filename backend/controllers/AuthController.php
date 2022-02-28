@@ -1243,7 +1243,7 @@ class AuthController extends AdminController
         ]);
     }
 
-    public function actionStudentAndSubjectExpertReportRegionalWise()
+    public function actionStudentAndSubjectExpertReportRegionalWise($regionalCenterCode = null)
     {
         if (!Yii::$app->user->hasAdminRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
@@ -1375,6 +1375,31 @@ class AuthController extends AdminController
                     'records' =>  $records,
                     'regionalCenterCode' => $regionalCenterCode
                     // 'pages' =>  $pages
+        ]);
+    }
+
+    public function actionAllocatedAndUnallocatedReportRegionalWise()
+    {
+        if (!Yii::$app->user->hasAdminRole()) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+
+        $queryParams = Yii::$app->request->queryParams;
+        $params = [];
+
+        if (isset($queryParams['regionalCode']) && !empty($queryParams['regionalCode'])) {
+            $params['regionalCode'] = $queryParams['regionalCode'];
+        }
+
+        $records = [];
+
+        $records = \common\models\StudentSubject::getAllocatedAndUnallocatedDataRegionWise($params);
+        
+        // echo "<pre>";
+        // print_r($records);die;
+        return $this->render('allocated-and-unallocated-report-regional-wise.php', [
+                    'records' =>  $records,
+                    
         ]);
     }
 
