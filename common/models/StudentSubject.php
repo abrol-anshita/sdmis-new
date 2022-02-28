@@ -741,7 +741,7 @@ class StudentSubject extends BaseStudentSubject
                     )
             
             ->innerJoin('subject_expert', 'subject_expert.id = subject_expert_detail.subject_expert_id')
-            ->andWhere('subject_expert.is_deleted != 1');
+            ->andWhere('subject_expert.is_deleted != 1 AND subject_expert.status = 1');
         if (!empty($studyCenterCode)) {
             $query2->andWhere('subject_expert.study_center_id =:studyCenterId AND subject_expert.study_center_id IS NOT NULL', [':studyCenterId' => $studyCenterCode]);
         }
@@ -801,7 +801,7 @@ class StudentSubject extends BaseStudentSubject
             ->select( new \yii\db\Expression("COUNT(distinct subject_expert_detail.subject_expert_id) as totTeachers")
                     . ', subject_expert_detail.subject_code, subject_expert_detail.medium_code'
                     )
-            ->andWhere('subject_expert.is_deleted != 1 AND subject_expert.regional_code =:regionalCode',[':regionalCode' => $params['regionalCode']])
+            ->andWhere('subject_expert.is_deleted != 1 AND subject_expert.status = 1 AND subject_expert.regional_code =:regionalCode',[':regionalCode' => $params['regionalCode']])
             ->innerJoin('subject_expert', 'subject_expert.id = subject_expert_detail.subject_expert_id');
 
         // if (!empty($studyCenterCode)) {
@@ -871,7 +871,7 @@ class StudentSubject extends BaseStudentSubject
          
         $query2 = SubjectExpertDetail::find()
             ->select( new \yii\db\Expression("COUNT(distinct subject_expert_detail.subject_expert_id) as totTeachers").',subject_expert.regional_code')
-            ->andWhere('subject_expert.is_deleted != 1')
+            ->andWhere('subject_expert.is_deleted != 1 AND subject_expert.status = 1')
             ->innerJoin('subject_expert', 'subject_expert.id = subject_expert_detail.subject_expert_id');
 
         

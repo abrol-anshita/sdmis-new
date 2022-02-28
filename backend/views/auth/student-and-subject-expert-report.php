@@ -188,7 +188,7 @@ $this->registerJs('CommonStudentController.listing();');
                                                         <td align="right" class="total-highlight"><?= $grandTotal['TotStudents'] ?></td>
                                                         <td align="right" class="total-highlight"><?= $grandTotal['unallocated_students'] ?></td>
                                                         <td align="right" class="total-highlight"><?= $grandTotal['allocated_students'] ?></td>
-                                                        <td align="right" class="total-highlight"><?= $grandTotal['total_teachers'] ?></td>
+                                                        <td align="right" class="total-highlight"><?= (int)$grandTotal['total_teachers'] ?></td>
                                                         
                                                         
                                                     </tr>
