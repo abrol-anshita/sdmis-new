@@ -1649,10 +1649,16 @@ class AdminSidebarWidget extends Widget
                         'name' => 'Mapped Center Report',
                         'target' => '_blank',
                     ],
+                    // [
+					// 	'icon' => 'fa fa-angle-double-right',
+                    //     'url' => Url::toRoute(['/auth/student-and-subject-expert-report-regional-wise']),
+                    //     'name' => 'Tma Uploaded And Subject Expert Report',
+                    //     'target' => '_blank',
+                    // ],
                     [
 						'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/auth/student-and-subject-expert-report-regional-wise']),
-                        'name' => 'Tma Uploaded And Subject Expert Report',
+                        'url' => Url::toRoute(['/auth/allocated-and-unallocated-report-regional-wise']),
+                        'name' => 'Tma Uploaded And Subject Expert Report Region Wise',
                         'target' => '_blank',
                     ],
 //                    [

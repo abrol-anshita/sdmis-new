@@ -138,9 +138,9 @@ $this->registerJs('CommonStudentController.listing();');
                                                     
                                                     <th>SUBJECT </th>
                                                     <th>MEDIUM </th>
-                                                    <th>TOTAL STUDENTS</th>
-                                                    <th>UNALLOCATED STUDENTS</th>
-                                                    <th>ALLOCATED STUDENTS</th>
+                                                    <th>TOTAL TMA UPLOADED</th>
+                                                    <th>UNALLOCATED TMA</th>
+                                                    <th>ALLOCATED TMA</th>
                                                     <th>TOTAL SUBJECT EXPERTS</th>
                                                 </tr>
                                             </thead>
