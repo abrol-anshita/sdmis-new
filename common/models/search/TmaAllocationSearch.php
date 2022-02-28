@@ -73,8 +73,9 @@ class TmaAllocationSearch extends \common\models\StudentSubject
                         . ', subject_expert_detail.subject_code, subject_expert_detail.medium_code,  subject_expert.study_center_id as se_study_centre'
                         )
                 
-                ->innerJoin('subject_expert', 'subject_expert.id = subject_expert_detail.subject_expert_id');
-
+                ->innerJoin('subject_expert', 'subject_expert.id = subject_expert_detail.subject_expert_id')
+                ->andWhere('subject_expert.is_deleted =:isDeletedNO' , [':isDeletedNO' => \common\models\caching\ModelCache::IS_DELETED_NO])
+                ->andWhere('subject_expert.status =:isActive' , [':isActive' => \common\models\caching\ModelCache::IS_ACTIVE_YES]);
         if (Yii::$app->user->hasStudyCenterRole()) {
             $query2->andWhere('subject_expert.study_center_id =:studyCenterId AND subject_expert.study_center_id IS NOT NULL', [':studyCenterId' => $this->study_center_id]);
         }
