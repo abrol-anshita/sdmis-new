@@ -579,4 +579,105 @@ trait StudentTmaTrait
         return $model;
     }
     
+      /**
+     * student count for tma allocation screen
+     * @return type
+     */
+    public function actionTmaStudentSubjectList()
+    {
+         try {
+            $model = new \common\models\search\TmaAllocationSearch;
+            $model->regional_code = $this->regionalCode;
+            $model->study_center_id = $this->studyCenterId;
+            $dataProvider = $model->search(\Yii::$app->request->queryParams);
+           
+            return $this->render('tma_allocation_list', [
+                'searchModel' => $model,
+                'dataProvider' => $dataProvider
+            ]);
+        }
+        catch (\Exception $ex) { 
+            throw new \components\exceptions\AppException($ex->getMessage());
+        }
+    }
+    
+   /**
+    * Allocate TMA Evaluator
+    * @param type $subject_code
+    * @param type $medium_code
+    */
+    public function actionAllocateTma($subjectCode, $mediumCode, $studyCentre)
+    {
+        try {
+            $params['subjectCode'] = $subjectCode;
+            $params['mediumCode'] = $mediumCode;
+            $params['studyCentreId'] = $studyCentre;
+            $subjectExperts = $this->_getStudyCenterSubjectExperts($params) ;
+            $studentSubjects = $this->_getTmaUploaded($params);
+            $studentsCount = count($studentSubjects);
+            $n = 0;
+            while($n < $studentsCount){
+                foreach($subjectExperts as $se){
+                    $allocate[$n]['student_id'] = $studentSubjects[$n]['student_id'];
+                    $allocate[$n]['subject_code'] = $studentSubjects[$n]['subject_code'];
+                    $allocate[$n]['subject_expert_id'] = $se['subject_expert_id'];
+                    $allocate[$n]['subject_expert_detail_id'] = $se['id'];
+                    $n = $n + 1;
+                    if($n == $studentsCount){
+                        break;
+                    }
+                }
+            }
+            //print_r($allocate);exit;
+            foreach ($allocate as $key => $val) {
+                $studentSubject = \common\models\StudentSubject::findByKeys([
+                    'studentId' => $val['student_id'],
+                    'studyCentreId' => $studyCentre,
+                    'subjectCode' => $val['subject_code'],
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+                ]);
+               
+                if(!empty($studentSubject) && $studentSubject->tma_evaluation_status == \common\models\StudentSubject::TMA_EVALUATION_STATUS_PENDING){
+
+                    $studentSubject->subject_expert_id = $val['subject_expert_id'];
+                    $studentSubject->subject_expert_detail_id = $val['subject_expert_detail_id'];
+                    $studentSubject->tma_allocation_status = \common\models\StudentSubject::TMA_ALLOCATION_STATUS_ALLOCATED;
+                    $studentSubject->save(true, ['subject_expert_id', 'subject_expert_detail_id','tma_allocation_status']);
+                }
+            }
+            return \components\Helper::outputJsonResponse(['success' => 1]);
+        }
+        catch (\Exception $ex) {
+            throw new  \components\exceptions\AppException("Invalid request.");
+        }
+       
+    }
+    
+    private function _getStudyCenterSubjectExperts($params){
+        $queryParams = [];
+        $queryParams['resultFormat'] = ModelCache::RETURN_TYPE_OBJECT;
+        $queryParams['resultCount'] = ModelCache::RETURN_ALL;
+        $queryParams['joinWithSubjectExpert'] = 'innerJoin';
+//        $queryParams['studyCentreId'] = $this->studyCenterId;
+        $queryParams = \yii\helpers\ArrayHelper::merge($queryParams, $params);
+        $records = \common\models\SubjectExpertDetail::findByKeys($queryParams);
+        return $records;
+    }
+    
+    private function _getTmaUploaded($params){
+        $queryParams = [
+           'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
+           'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT,
+           'selectCols' => ['student_id','subject_code','tma_medium_code','tma_evaluation_status','tma_allocation_status'],
+           'subjectCode' => $params['subjectCode'],
+           'tmaMediumCode' => $params['mediumCode'],
+           'joinWithStudent' => 'innerJoin',
+           'studyCenterId' => $params['studyCentreId'],
+           'inTmaReceived' => [\common\models\StudentSubject::TMA_UPLOADED_ONLINE, \common\models\StudentSubject::TMA_UPLOADED_ONLINE_WITH_LATE_FEE],
+           'isTmaAllocated' => \common\models\StudentSubject::TMA_ALLOCATION_STATUS_PENDING
+        ];
+       
+        $studentSubjects = \common\models\StudentSubject::findByStudyCenterId($params['studyCentreId'], $queryParams);
+        return $studentSubjects;
+    }
 }

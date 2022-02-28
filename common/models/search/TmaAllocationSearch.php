@@ -52,7 +52,7 @@ class TmaAllocationSearch extends \common\models\StudentSubject
          $query = StudentSubject::find();
           $selectParams =[      
                 
-                  'student_subject.subject_code', 'student_subject.tma_medium_code', 't.totTeachers AS total_teachers,'
+                  'student_subject.subject_code','study_center.name as ai_name','study_center.id as ai_id','regional.code as rc_code', 'student_subject.tma_medium_code', 't.totTeachers AS total_teachers,'
                        .new \yii\db\Expression("SUM(if(student_subject.tma_allocation_status = '0', 1, 0)) AS unallocated_students"),
                         new \yii\db\Expression("SUM(if(student_subject.tma_allocation_status = '1', 1, 0)) AS allocated_students"),
                         new \yii\db\Expression("COUNT(student_subject.student_id) AS total_students")
@@ -62,13 +62,15 @@ class TmaAllocationSearch extends \common\models\StudentSubject
                 // ->andWhere('student_subject.tma_allocation_status = :allocStatus', [':allocStatus' => StudentSubject::TMA_ALLOCATION_STATUS_PENDING])
                  ->andWhere(['IN', 'student_subject.tma_received', [StudentSubject::TMA_UPLOADED_ONLINE, StudentSubject::TMA_UPLOADED_ONLINE_WITH_LATE_FEE]])
                 
-                ->innerJoin('student', 'student.id = student_subject.student_id');
+                ->innerJoin('student', 'student.id = student_subject.student_id')
+                ->innerJoin('study_center', 'student.study_center_id = study_center.id')
+                ->innerJoin('regional', 'student.regional_code = regional.code');
                  $query->select($selectParams);
         
 
          $query2 = SubjectExpertDetail::find()
                 ->select( new \yii\db\Expression("COUNT(distinct subject_expert_detail.subject_expert_id) as totTeachers")
-                        . ', subject_expert_detail.subject_code, subject_expert_detail.medium_code'
+                        . ', subject_expert_detail.subject_code, subject_expert_detail.medium_code,  subject_expert.study_center_id as se_study_centre'
                         )
                 
                 ->innerJoin('subject_expert', 'subject_expert.id = subject_expert_detail.subject_expert_id');
@@ -76,14 +78,14 @@ class TmaAllocationSearch extends \common\models\StudentSubject
         if (Yii::$app->user->hasStudyCenterRole()) {
             $query2->andWhere('subject_expert.study_center_id =:studyCenterId AND subject_expert.study_center_id IS NOT NULL', [':studyCenterId' => $this->study_center_id]);
         }
-        $query2->groupBy('subject_expert_detail.subject_code, subject_expert_detail.medium_code, subject_expert_detail.subject_expert_id');
+        $query2->groupBy('subject_expert_detail.subject_code, subject_expert_detail.medium_code, subject_expert_detail.subject_expert_id,subject_expert.study_center_id');
         
         if (isset($params['selectCols'])) {
             $query->select($params['selectCols']);
         }
 
-        $query->leftJoin(['t' => $query2], 't.subject_code = student_subject.subject_code and t.medium_code = student_subject.tma_medium_code ');
-        $query->groupBy('student_subject.subject_code, student_subject.tma_medium_code');
+        $query->leftJoin(['t' => $query2], 't.subject_code = student_subject.subject_code and t.medium_code = student_subject.tma_medium_code  and t.se_study_centre = student.study_center_id ');
+        $query->groupBy('student_subject.subject_code, student_subject.tma_medium_code, student.study_center_id');
 
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
@@ -101,31 +103,25 @@ class TmaAllocationSearch extends \common\models\StudentSubject
         ]);
 
         $this->load($params);
-//        $query
-//                ->andFilterWhere(['student.enrollment_no' => $this->enrollment_no])
-//                ->andFilterWhere(['student.reference_no' => $this->reference_no])
-//                ->andFilterWhere(['student.course_code' => $this->course_code])
-//                ->andFilterWhere(['like', 'student.name', $this->name])
-//                ->andFilterWhere(['student_result.academic_year_code' => $this->academic_year_code]);
-//
-//
-//        if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()) {
-//            if (!empty($this->regional_code)) {
-//                $query->andWhere('student.regional_code =:regionalCode', [':regionalCode' => $this->regional_code]);
-//            }
-//            if (!empty($this->study_center_id)) {
-//                $query->andWhere('student.study_center_id =:studyCenterId', [':studyCenterId' => $this->study_center_id]);
-//            }
-//        }
 
+        if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()) {
+            if (!empty($this->regional_code)) {
+                $query->andWhere('student.regional_code =:regionalCode', [':regionalCode' => $this->regional_code]);
+            }
+
+            if (!empty($this->study_center_id)) {
+                $query->andWhere('student.study_center_id =:studyCenterId', [':studyCenterId' => $this->study_center_id]);
+            }
+            
+        }
         // Verifier Data Restrictions
         if (Yii::$app->user->hasRcExaminationRole()) {
             $query->andWhere('student.regional_code =:regionalCode AND student.regional_code IS NOT NULL', [':regionalCode' => $this->regional_code]);
         }
 
-        if (Yii::$app->user->hasAllRcExaminationRole()) {
-            $query->andWhere('student.regional_code IS NOT NULL');
-        }
+       if (Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole()) {
+            $query->andWhere('student.regional_code =:regionalCode AND student.regional_code IS NOT NULL', [':regionalCode' => $this->regional_code]);
+       }
 
         if (Yii::$app->user->hasStudyCenterRole()) {
             $query->andWhere('student.study_center_id =:studyCenterId AND student.study_center_id IS NOT NULL', [':studyCenterId' => $this->study_center_id]);
@@ -141,7 +137,7 @@ class TmaAllocationSearch extends \common\models\StudentSubject
             return $query->asArray()->all();
         }
         //  echo "hi";exit;
-        //echo $query->createCommand()->rawSql;exit;
+       // echo $query->createCommand()->rawSql;exit;
         return $dataProvider;
     }
 
