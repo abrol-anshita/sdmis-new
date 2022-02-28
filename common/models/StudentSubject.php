@@ -72,6 +72,9 @@ class StudentSubject extends BaseStudentSubject
     public $total_teachers;
     public $allocated_students;
     public $unallocated_students;
+    public $ai_name;
+    public $ai_id;
+    public $rc_code;
     
     /**
      * @inheritdoc
@@ -560,8 +563,8 @@ class StudentSubject extends BaseStudentSubject
     {
         return [
             self::TMA_NOT_RECEIVE => 'Submission pending',
-            self::TMA_RECEIVE_AI => 'Submitted at AI , marking pending',
-            self::TMA_RECEIVE_RC => 'Submitted at RC , marking pending',
+            self::TMA_RECEIVE_AI => 'Submitted at AI',
+            self::TMA_RECEIVE_RC => 'Submitted at RC',
             self::TMA_FEE_RECEIVED => 'TMA Late Fee submitted, TMA submission Pending at RC',
             self::TMA_UPLOADED_ONLINE => 'Uploaded Online',
             self::TMA_UPLOADED_ONLINE_WITH_LATE_FEE => 'Uploaded Online With Late Fee'
