@@ -1,15 +1,16 @@
 <?php 
 use common\models\caching\ModelCache;
-$subjectExpertSubject = \common\models\SubjectExpertDetail::findBySubjectExpertId($model->id, [
+$subjectExpertDetail = \common\models\SubjectExpertDetail::findBySubjectExpertId($model->id, [
     'selectCols' => ['subject.name as subject_name', 'course.name as course_name', 'medium.name as medium_name'],
     'joinSubject' => true,
     'joinCourse' => true,
     'joinMedium' => true,
+    'isActive' => true,
     'resultCount' => ModelCache::RETURN_ALL
 ]);
 
 $subjectArr = [];
-foreach($subjectExpertSubject as $subject) {
+foreach($subjectExpertDetail as $subject) {
     // $subjectName = \common\models\Medium::getName($subject['medium_code']);
     $subjectName = trim($subject['subject_name']);
     if (!isset($subjectArr[$subjectName])) {
@@ -22,7 +23,7 @@ foreach($subjectExpertSubject as $subject) {
     }
 }
 ?>
-<?php if(!empty($subjectExpertSubject)): ?>
+<?php if(!empty($subjectExpertDetail)): ?>
     <div class="clearfix"></div>
     <div class="is__review-section--title has-margin-top-10">
         <span class="text">Subject Details </span>

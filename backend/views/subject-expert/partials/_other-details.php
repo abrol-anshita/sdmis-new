@@ -52,7 +52,7 @@ $form = ActiveForm::begin([
     </div>
     <div class="col-md-12 col-sm-12 col-xs-12">
         <div id="subject-form-container" class="is__form white--bg">
-            <div class="subject-div" id="template-subject" data-form="<?=$subjectCount -1?>">
+            <div class="subject-div" id="template-subject" data-form="<?=$subjectCount?>">
                 <div class="row" id="subjectRow_0">
                     <div class="col-12 col-md-3 col-lg-3">
                         <div class="form-group field-subject_name-input required">
