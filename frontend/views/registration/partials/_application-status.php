@@ -292,7 +292,11 @@ $examSubjectsArchive = common\models\StudentExamSubjectArchieve::findByStudentId
                                                 <th>Result Status</th>
                                                 <?php if($studentModel['stream_code'] == Stream::STREAM_1CODE): ?>
                                                 <th>Applied For TMA</th>
-                                                <th class="text-right">TMA Status/Marks</th>
+                                                <th>Tma Submission Status</th>
+                                                <th>Allocation Status</th>
+                                                <th>Evaluation Status</th>
+                                                <th>Marks</th>
+                                                <th>View Tma</th>
                                                   <?php endif; ?>
                                             </tr>
                                         </thead>
@@ -305,12 +309,43 @@ $examSubjectsArchive = common\models\StudentExamSubjectArchieve::findByStudentId
                                                     <?php if($studentModel['stream_code'] == Stream::STREAM_1CODE): ?>
                                                     <td><?= $subject['is_tma'] == StudentSubject::IS_TMA_YES? 'Yes' : '' ?></td>
                                                     
-                                                    <td class="text-right">
-                                                        <?= empty($subject['tma_marks']) && !empty(StudentSubject::getTmsStatus()[$subject['tma_received']]) ? 
-                                                            StudentSubject::getTmsStatus()[$subject['tma_received']] : 
-                                                            (($subject['tma_received'] == StudentSubject::TMA_RECEIVE_AI) ? $subject['tma_marks']. "(Submitted by AI)" : (($subject['tma_received'] == StudentSubject::TMA_RECEIVE_RC) ? $subject['tma_revised_marks'] . "(Submitted by RC)" : ''));
+                                                    <td>
+                                                        <?= $subject['result'] != StudentSubject::IS_RESULT_PASS && !empty(StudentSubject::getTmsStatus()[$subject['tma_received']]) ? 
+                                                            StudentSubject::getTmsStatus()[$subject['tma_received']] : '-';
                                                         ?>
                                                     </td>
+                                                    <td>
+                                                        <?php 
+                                                        
+                                                        $status = ($subject['tma_allocation_status'] == common\models\StudentSubject::TMA_ALLOCATION_STATUS_ALLOCATED) ? 'Tma Allocated' : 'Tma Allocation Pending';
+                                                        if($subject['tma_received'] == common\models\StudentSubject::TMA_UPLOADED_ONLINE || $subject['tma_received'] == common\models\StudentSubject::TMA_UPLOADED_ONLINE_WITH_LATE_FEE){
+                                                            echo $status;
+                                                        }else{
+                                                            echo '-';
+                                                        } ?>
+                                                    </td>
+                                                    <td>
+                                                        <?php 
+                                                        
+                                                        $status = ($subject['tma_evaluation_status'] == common\models\StudentSubject::TMA_EVALUATION_STATUS_COMPLETED) ? 'Tma Evaluated' : 'Evaluation in Progress';
+                                                        if($subject['tma_received'] == common\models\StudentSubject::TMA_UPLOADED_ONLINE || $subject['tma_received'] == common\models\StudentSubject::TMA_UPLOADED_ONLINE_WITH_LATE_FEE){
+                                                            echo $status;
+                                                        }else{
+                                                            echo '-';
+                                                        } ?>
+                                                    </td>
+                                                    <td>
+                                                        <?php 
+                                                        
+                                                        echo !empty($subject['tma_marks']) ? $subject['tma_marks'] :'-';  ?>
+                                                    </td>
+                                                    <?php
+                                                        $urlTma = Html::a('<i class="fa fa-eye"></i>', yii\helpers\Url::toRoute(['/home/tma-marks', 'studentId' => $studentModel['id'], 'subjectCode' => $subject['subject_code']]),['class' => 'media',
+                                                    ]);
+                                                    ?>
+                                                    <?php if(!empty($subject['tma_media_id'])) :?>
+                                                        <td><?= $urlTma ;?></td>
+                                                    <?php endif; ?>
                                                     <?php endif; ?>
                                                 </tr>
                                             <?php endforeach; ?>

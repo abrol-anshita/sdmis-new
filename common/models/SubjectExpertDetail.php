@@ -69,7 +69,8 @@ class SubjectExpertDetail extends BaseSubjectExpertDetail
         
         if (isset($params['joinWithSubjectExpert']) && in_array($params['joinWithSubjectExpert'], ['innerJoin', 'leftJoin', 'rightJoin'])) {
             $modelAQ->{$params['joinWithSubjectExpert']}('subject_expert', 'subject_expert.id = subject_expert_detail.subject_expert_id');
-            
+            $modelAQ->andWhere('subject_expert' . '.is_deleted =:isDeletedNo', [':isDeletedNo' => caching\ModelCache::IS_DELETED_NO]);
+            $modelAQ->andWhere('subject_expert' . '.status=:isActive', [':isActive' => caching\ModelCache::IS_ACTIVE_YES]);
             if (isset($params['studyCentreId'])) {
                 $modelAQ->andWhere('subject_expert' . '.study_center_id=:studyCentreId', [':studyCentreId' => $params['studyCentreId']]);
             }

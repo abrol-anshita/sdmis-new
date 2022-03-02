@@ -904,6 +904,12 @@ class AdminSidebarWidget extends Widget
                         'name' => 'Tma Uploaded And Subject Expert Report',
                         'target' => '_blank',
                     ],
+                    [
+						'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/auth/aggregate-tma-upload-report-ai-wise']),
+                        'name' => 'Aggregate TMA upload report AI Wise',
+                        'target' => '_blank',
+                    ],
                 ],
             ],
         ];
@@ -1166,6 +1172,11 @@ class AdminSidebarWidget extends Widget
                         'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/student/tma-late-fee-list']),
                         'name' => 'Late Fee  Students',
+                    ],
+                     [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/student/tma-student-subject-list']),
+                        'name' => 'TMA Allocation',
                     ],
                 ],
             ],
@@ -1651,8 +1662,14 @@ class AdminSidebarWidget extends Widget
                     ],
                     [
 						'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/auth/student-and-subject-expert-report']),
+                        'url' => Url::toRoute(['/auth/student-and-subject-expert-report-regional-wise']),
                         'name' => 'Tma Uploaded And Subject Expert Report',
+                        'target' => '_blank',
+                    ],
+                    [
+						'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/auth/aggregate-tma-upload-report']),
+                        'name' => 'Aggregate TMA upload report',
                         'target' => '_blank',
                     ],
 //                    [
@@ -1985,6 +2002,12 @@ class AdminSidebarWidget extends Widget
                         'name' => 'Tma Uploaded And Subject Expert Report',
                         'target' => '_blank',
                     ],
+                    [
+						'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/auth/aggregate-tma-upload-report-ai-wise']),
+                        'name' => 'Aggregate TMA upload report AI Wise',
+                        'target' => '_blank',
+                    ],
                 ],
             ],
             'pcp-allocation' => [
@@ -2224,6 +2247,12 @@ class AdminSidebarWidget extends Widget
 						'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/auth/student-and-subject-expert-report']),
                         'name' => 'Tma Uploaded And Subject Expert Report',
+                        'target' => '_blank',
+                    ],
+                    [
+						'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/auth/aggregate-tma-upload-report-ai-wise']),
+                        'name' => 'Aggregate TMA upload report AI Wise',
                         'target' => '_blank',
                     ],
                 ],
@@ -2467,7 +2496,12 @@ class AdminSidebarWidget extends Widget
                         'name' => 'Subject Expert Report',
                         'target' => '_blank',
                     ],
-                    
+                    [
+						'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/auth/student-and-subject-expert-report']),
+                        'name' => 'Tma Uploaded And Subject Expert Report',
+                        'target' => '_blank',
+                    ],
                 ],
             ],
             // 'tmareport' => [

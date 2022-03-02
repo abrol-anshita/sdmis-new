@@ -1,0 +1,71 @@
+<?php
+$searchParams = Yii::$app->request->queryParams;
+
+$studyCenterDropdownParams = [];
+if(!empty($regionalCenterCode)){
+    $studyCenterDropdownParams = [
+        'regionalCenterCode' => $regionalCenterCode
+    ];
+}
+$studyCenterList = \common\models\StudyCenter::getStudyCenterDropdown($studyCenterDropdownParams);
+
+$this->registerJs('CommonStudentController.listing();');
+
+$route = ['modules/study-center/tma-student-subject-list'];
+$form = \yii\bootstrap\ActiveForm::begin([
+            'id' => 'BlockDateForm',
+            'action' => \yii\helpers\Url::toRoute(['modules/study-center/tma-student-subject-list']),
+            'method' => 'GET',
+        ]);
+?>
+<div class="filters-wrapper" <?= (isset($searchParams['BlockDateSearch']) && !empty($searchParams['BlockDateSearch'])) ? "style='display:block;'": "" ?>>
+    <ul>
+        <?php if (Yii::$app->user->hasAdminRole()): ?>
+        <li>
+            <?=
+                    $form->field($model, 'regional_code', [
+                        'template' => "{label}\n{input}\n{hint}\n{error}",
+                    ])
+                    ->dropDownList(\common\models\Regional::getRegionalCenterDropdown(), ['class' => 'chzn-select regionalCenter', 'prompt' => 'Select Regional Centre']
+                    )->label(FALSE);
+            ?>
+        </li>
+        <?php endif; ?>
+        <?php if (Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasAdminRole()) : ?>
+        <li>
+            <?=
+                    $form->field($model, 'study_center_id', [
+                        'template' => "{label}\n{input}\n{hint}\n{error}",
+                    ])
+                    ->dropDownList($studyCenterList, ['class' => 'chzn-select dropdownStudyCenter', 'prompt' => 'Select Study Centre']
+                    )->label(FALSE);
+            ?>
+        </li>
+        <?php endif; ?>
+        <li>
+            <?=
+                    $form->field($model, 'subject_code', [
+                        'template' => "{label}\n{input}\n{hint}\n{error}",
+                    ])
+                    ->dropDownList(\common\models\Subject::getSubjectDropdown(null,['isSecSrSecOnly'=>true]), ['class' => 'chzn-select', 'prompt' => 'Select Subject']
+                    )->label(FALSE);
+            ?>
+        </li>
+        <li>
+            <?=
+                    $form->field($model, 'medium_code', [
+                        'template' => "{label}\n{input}\n{hint}\n{error}",
+                    ])
+                    ->dropDownList(\common\models\Medium::getStudyMediumDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Medium']
+                    )->label(FALSE);
+            ?>
+        </li>
+        
+        
+        <li class="action-button">
+            <?= \yii\helpers\Html::submitButton('Search', ['class' => 'button blue small', 'type' => 'submit']) ?>
+        </li>
+        <li class="action-btn"><a href="<?= \yii\helpers\Url::toRoute($route) ?>" class="small button grey">Reset</a></li>
+    </ul>
+</div>
+<?php \yii\bootstrap\ActiveForm::end(); ?>

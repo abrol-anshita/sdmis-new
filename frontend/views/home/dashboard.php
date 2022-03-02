@@ -11,6 +11,7 @@ use common\models\Eservice;
 use common\models\StudentEservice;
 use common\models\MstEvent;
 use common\models\AcademicYear;
+use \common\models\StudentSubject;
 use yii\helpers\Html;
 
 $icardFlag = true;
@@ -756,7 +757,7 @@ $this->title = 'Dashboard';
                               <tr>
                                 <th scope="col">#</th>
                                 <th scope="col">Subject Name</th>
-                                <th scope="col">Submission Status</th>
+                                <th scope="col">TMA Submission Status</th>
                                 <th scope="col">Allocation Status</th>
                                 <th scope="col">Evaluation Status</th>
                                 <th scope="col">Marks</th>
@@ -772,51 +773,34 @@ $this->title = 'Dashboard';
                                         <th scope="row"><?= ++$key; ?></th>
                                         <td><?= $subject['subject_code'].'-'. \common\models\Subject::getName($subject['subject_code']); ?></td>
                                         <td>
-                                            <?php if($subject['tma_received']  == \common\models\StudentSubject::TMA_NOT_RECEIVE && empty($subject['tma_marks'])){
-                                                $status = "TMA Submission pending" ;
-                                            }
-                                            if($subject['tma_received'] == common\models\StudentSubject::TMA_RECEIVE_AI && empty($subject['tma_marks'])){
-                                                $status = "TMA Received at AI";
-                                            }
-                                            if($subject['tma_received'] == common\models\StudentSubject::TMA_UPLOADED_ONLINE && empty($subject['tma_marks'])){
-                                                $status = "TMA Uploaded Online";
-                                            }
-                                            if($subject['tma_received'] == common\models\StudentSubject::TMA_RECEIVE_RC && empty($subject['tma_marks'])){
-                                                $status = "TMA Received at RC";
-                                            }
-                                            // if(!empty($subject['tma_marks']) && $subject['tma_received'] == common\models\StudentSubject::TMA_RECEIVE_AI){
-                                            //     $status = "TMA Marks awarded by AI";
-                                            // }
-                                            // if(!empty($subject['tma_marks']) && $subject['tma_received'] == common\models\StudentSubject::TMA_RECEIVE_RC){
-                                            //     $status = "TMA Marks awarded by RC";
-                                            // }
-                                            if($subject['tma_received'] == common\models\StudentSubject::TMA_FEE_RECEIVED && empty($subject['tma_marks'])){
-                                                $status = "TMA Late Fee submitted, TMA submission Pending at RC";
-                                            }
-                                            if($subject['tma_received'] == common\models\StudentSubject::TMA_UPLOADED_ONLINE_WITH_LATE_FEE && empty($subject['tma_marks'])){
-                                                $status = "TMA Uploaded Online with Late Fee";
-                                            }
-                                            
-                                            echo $status; ?>
+                                            <?= $subject['result'] != StudentSubject::IS_RESULT_PASS && !empty(StudentSubject::getTmsStatus()[$subject['tma_received']]) ? 
+                                                StudentSubject::getTmsStatus()[$subject['tma_received']] : '-';
+                                            ?>
                                         </td>
                                         <td>
                                             <?php 
                                             
                                             $status = ($subject['tma_allocation_status'] == common\models\StudentSubject::TMA_ALLOCATION_STATUS_ALLOCATED) ? 'Tma Allocated' : 'Tma Allocation Pending';
-                                            
-                                            echo $status; ?>
+                                            if($subject['tma_received'] == common\models\StudentSubject::TMA_UPLOADED_ONLINE || $subject['tma_received'] == common\models\StudentSubject::TMA_UPLOADED_ONLINE_WITH_LATE_FEE){
+                                                echo $status;
+                                            }else{
+                                                echo '-';
+                                            } ?>
                                         </td>
                                         <td>
                                             <?php 
                                             
-                                            $status = ($subject['tma_evaluation_status'] == common\models\StudentSubject::TMA_EVALUATION_STATUS_COMPLETED) ? 'Tma Evaluated' : 'Tma Evaluation Pending';
-                                            
-                                            echo $status; ?>
+                                            $status = ($subject['tma_evaluation_status'] == common\models\StudentSubject::TMA_EVALUATION_STATUS_COMPLETED) ? 'Tma Evaluated' : 'Evaluation in Progress';
+                                            if($subject['tma_received'] == common\models\StudentSubject::TMA_UPLOADED_ONLINE || $subject['tma_received'] == common\models\StudentSubject::TMA_UPLOADED_ONLINE_WITH_LATE_FEE){
+                                                echo $status;
+                                            }else{
+                                                echo '-';
+                                            } ?>
                                         </td>
                                         <td>
                                             <?php 
                                             
-                                            echo !empty($subject['tma_marks']) ? $subject['tma_marks'] :'';  ?>
+                                            echo !empty($subject['tma_marks']) ? $subject['tma_marks'] :'-';  ?>
                                         </td>
                                         <?php
                                             $urlTma = Html::a('<i class="fa fa-eye"></i>', yii\helpers\Url::toRoute(['/home/tma-marks', 'studentId' => Yii::$app->student->identity->id, 'subjectCode' => $subject['subject_code']]),['class' => 'media',

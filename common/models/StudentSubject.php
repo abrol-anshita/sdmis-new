@@ -72,6 +72,9 @@ class StudentSubject extends BaseStudentSubject
     public $total_teachers;
     public $allocated_students;
     public $unallocated_students;
+    public $ai_name;
+    public $ai_id;
+    public $rc_code;
     
     /**
      * @inheritdoc
@@ -559,12 +562,12 @@ class StudentSubject extends BaseStudentSubject
     public static function getTmsStatus()
     {
         return [
-            self::TMA_NOT_RECEIVE => 'TMA Submission pending',
-            self::TMA_RECEIVE_AI => 'TMA submitted at AI , marking pending',
-            self::TMA_RECEIVE_RC => 'TMA submitted at RC , marking pending',
+            self::TMA_NOT_RECEIVE => 'Submission pending',
+            self::TMA_RECEIVE_AI => 'Submitted at AI',
+            self::TMA_RECEIVE_RC => 'Submitted at RC',
             self::TMA_FEE_RECEIVED => 'TMA Late Fee submitted, TMA submission Pending at RC',
-            self::TMA_UPLOADED_ONLINE => 'TMA Uploaded Online',
-            self::TMA_UPLOADED_ONLINE_WITH_LATE_FEE => 'TMA Uploaded Online With Late Fee'
+            self::TMA_UPLOADED_ONLINE => 'Uploaded Online',
+            self::TMA_UPLOADED_ONLINE_WITH_LATE_FEE => 'Uploaded Online With Late Fee'
         ];
     }
 
@@ -706,24 +709,42 @@ class StudentSubject extends BaseStudentSubject
     public static function getStudentAndSubjectExpertData($regionalCenterCode = null, $studyCenterCode = null, $params = null){
         
 
-        $query = StudentSubject::find()
-            ->select( new \yii\db\Expression("COUNT(student_subject.student_id) as TotStudents")
-                    . ', regional.code as RCCode, regional.name as RCName, study_center.code as AICode, study_center.name as AIName, student_subject.subject_code SubCode, subject.name SubName, student_subject.tma_medium_code MedCode, medium.name MedName, t.totTeachers as total_teachers'
-                    )
-                ->where('student_subject.tma_evaluation_status = :evalStatus', [':evalStatus' => StudentSubject::TMA_EVALUATION_STATUS_PENDING])
-                ->andWhere(['IN', 'student_subject.tma_received', [StudentSubject::TMA_UPLOADED_ONLINE, StudentSubject::TMA_UPLOADED_ONLINE_WITH_LATE_FEE]])
+        // $query = StudentSubject::find()
+        //     ->select( new \yii\db\Expression("COUNT(student_subject.student_id) as TotStudents")
+        //             . ', regional.code as RCCode, regional.name as RCName, study_center.code as AICode, study_center.name as AIName, student_subject.subject_code SubCode, subject.name SubName, student_subject.tma_medium_code MedCode, medium.name MedName, t.totTeachers as total_teachers'
+        //             )
+        //         ->where('student_subject.tma_evaluation_status = :evalStatus', [':evalStatus' => StudentSubject::TMA_EVALUATION_STATUS_PENDING])
+        //         ->andWhere(['IN', 'student_subject.tma_received', [StudentSubject::TMA_UPLOADED_ONLINE, StudentSubject::TMA_UPLOADED_ONLINE_WITH_LATE_FEE]])
             
-            ->innerJoin('student', 'student.id = student_subject.student_id')
-            ->innerJoin('subject', 'subject.code = student_subject.subject_code')
-            ->innerJoin('medium', 'medium.code = student_subject.tma_medium_code');       
+        //     ->innerJoin('student', 'student.id = student_subject.student_id')
+        //     ->innerJoin('subject', 'subject.code = student_subject.subject_code')
+        //     ->innerJoin('medium', 'medium.code = student_subject.tma_medium_code');       
+
+        $query = StudentSubject::find();
+          $selectParams =[      
+                
+            'regional.code as RCCode','regional.name as RCName','study_center.code as AICode','study_center.name as AIName','student_subject.subject_code SubCode','subject.name SubName', 'student_subject.tma_medium_code MedCode','medium.name MedName', 't.totTeachers AS total_teachers,'
+                       .new \yii\db\Expression("SUM(if(student_subject.tma_allocation_status = '0', 1, 0)) AS unallocated_students"),
+                        new \yii\db\Expression("SUM(if(student_subject.tma_allocation_status = '1', 1, 0)) AS allocated_students"),
+                        new \yii\db\Expression("COUNT(student_subject.student_id) AS TotStudents")
+                        
+                        ];
+                 $query ->where('student_subject.tma_evaluation_status = :evalStatus', [':evalStatus' => StudentSubject::TMA_EVALUATION_STATUS_PENDING])
+                
+                 ->andWhere(['IN', 'student_subject.tma_received', [StudentSubject::TMA_UPLOADED_ONLINE, StudentSubject::TMA_UPLOADED_ONLINE_WITH_LATE_FEE]])
+                
+                ->innerJoin('student', 'student.id = student_subject.student_id')
+                ->innerJoin('subject', 'subject.code = student_subject.subject_code')
+                ->innerJoin('medium', 'medium.code = student_subject.tma_medium_code');
+                 $query->select($selectParams);
          
         $query2 = SubjectExpertDetail::find()
             ->select( new \yii\db\Expression("COUNT(distinct subject_expert_detail.subject_expert_id) as totTeachers")
                     . ', subject_expert_detail.subject_code, subject_expert_detail.medium_code'
                     )
             
-            ->innerJoin('subject_expert', 'subject_expert.id = subject_expert_detail.subject_expert_id');
-
+            ->innerJoin('subject_expert', 'subject_expert.id = subject_expert_detail.subject_expert_id')
+            ->andWhere('subject_expert.is_deleted != 1 AND subject_expert.status = 1');
         if (!empty($studyCenterCode)) {
             $query2->andWhere('subject_expert.study_center_id =:studyCenterId AND subject_expert.study_center_id IS NOT NULL', [':studyCenterId' => $studyCenterCode]);
         }
@@ -754,6 +775,177 @@ class StudentSubject extends BaseStudentSubject
 
         //echo $query->createCommand()->rawSql;exit;
         
+        return $records;
+    }
+
+    public static function getStudentAndSubjectExpertDataRegionWise($params = null){
+    
+        
+
+        $query = StudentSubject::find();
+          $selectParams =[      
+                
+            'regional.code as RCCode','regional.name as RCName','student_subject.subject_code SubCode','subject.name SubName', 'student_subject.tma_medium_code MedCode','medium.name MedName', 't.totTeachers AS total_teachers,'
+                       .new \yii\db\Expression("SUM(if(student_subject.tma_allocation_status = '0', 1, 0)) AS unallocated_students"),
+                        new \yii\db\Expression("SUM(if(student_subject.tma_allocation_status = '1', 1, 0)) AS allocated_students"),
+                        new \yii\db\Expression("COUNT(student_subject.student_id) AS TotStudents")
+                        
+                        ];
+                 $query->where('student_subject.tma_evaluation_status = :evalStatus', [':evalStatus' => StudentSubject::TMA_EVALUATION_STATUS_PENDING])
+                
+                 ->andWhere(['IN', 'student_subject.tma_received', [StudentSubject::TMA_UPLOADED_ONLINE, StudentSubject::TMA_UPLOADED_ONLINE_WITH_LATE_FEE]])
+                
+                ->innerJoin('student', 'student.id = student_subject.student_id')
+                ->innerJoin('subject', 'subject.code = student_subject.subject_code')
+                ->innerJoin('medium', 'medium.code = student_subject.tma_medium_code');
+                 $query->select($selectParams);
+         
+        $query2 = SubjectExpertDetail::find()
+            ->select( new \yii\db\Expression("COUNT(distinct subject_expert_detail.subject_expert_id) as totTeachers")
+                    . ', subject_expert_detail.subject_code, subject_expert_detail.medium_code'
+                    )
+            ->andWhere('subject_expert.is_deleted != 1 AND subject_expert.status = 1 AND subject_expert.regional_code =:regionalCode',[':regionalCode' => $params['regionalCode']])
+            ->innerJoin('subject_expert', 'subject_expert.id = subject_expert_detail.subject_expert_id');
+
+        // if (!empty($studyCenterCode)) {
+        //     $query2->andWhere('subject_expert.study_center_id =:studyCenterId AND subject_expert.study_center_id IS NOT NULL', [':studyCenterId' => $studyCenterCode]);
+        // }
+        $query2->groupBy('subject_expert_detail.subject_code, subject_expert_detail.medium_code,');
+        $query->leftJoin(['t' => $query2], 't.subject_code = student_subject.subject_code and t.medium_code = student_subject.tma_medium_code ');
+        $query->groupBy('student_subject.subject_code, student_subject.tma_medium_code');
+
+        
+        // if (!empty($regionalCenterCode)) {
+            $query->andWhere('student.regional_code =:regionalCode AND student.regional_code IS NOT NULL', [':regionalCode' => $params['regionalCode']]);
+            $query->innerJoin('regional', 'regional.code = student.regional_code');
+        //}
+
+        if (!empty($studyCenterCode)) {
+            $query->andWhere('student.study_center_id =:studyCenterId AND student.study_center_id IS NOT NULL', [':studyCenterId' => $studyCenterCode]);
+            $query->innerJoin('study_center', 'study_center.id = student.study_center_id');
+        }
+        
+        if (isset($params['subjectCode']) && !empty($params['subjectCode'])) {
+            $query->andWhere('student_subject.subject_code =:subjectCode', [':subjectCode' => $params['subjectCode']]);
+        }
+        if(isset($params['tmaMediumCode']) && !empty($params['tmaMediumCode'])){
+            $query->andWhere('student_subject.tma_medium_code =:tmaMediumCode', [':tmaMediumCode' => $params['tmaMediumCode']]);
+        }
+        
+        $records = $query->asArray()->all();
+        
+        // $records = \common\models\Regional::find()
+        // ->select([
+        //     'tempTable.RCCode',
+        //     'tempTable.RCName',
+        //     new \yii\db\Expression("SUM(total_teachers) as total_teachers"),
+        //     new \yii\db\Expression("SUM(unallocated_students) as unallocated_students"),
+        //     new \yii\db\Expression("SUM(allocated_students) as allocated_students"),
+        //     new \yii\db\Expression("SUM(TotStudents) as TotStudents")
+        // ])
+        // ->leftJoin(['tempTable' => $query],'tempTable.RCCode = regional.code')
+        // ->where('regional.code =:code',[':code' => $params['regionalCode']])
+        // ;// ->asArray()->all();
+        // echo $records->createCommand()->rawSql;exit;
+        
+        return $records;
+    }
+    public static function getAllocatedAndUnallocatedDataRegionWise($params = null){
+    
+        
+
+        $query = StudentSubject::find();
+          $selectParams =[      
+                
+            'regional.code AS RCCode',
+            'regional.name AS RCName',
+            't.totTeachers AS total_teachers,'
+                       .new \yii\db\Expression("SUM(if(student_subject.tma_allocation_status = '0', 1, 0)) AS unallocated_students"),
+                        new \yii\db\Expression("SUM(if(student_subject.tma_allocation_status = '1', 1, 0)) AS allocated_students"),
+                        new \yii\db\Expression("COUNT(student_subject.student_id) AS TotStudents")
+                        
+                        ];
+                 $query->where('student_subject.tma_evaluation_status = :evalStatus', [':evalStatus' => StudentSubject::TMA_EVALUATION_STATUS_PENDING])
+                
+                 ->andWhere(['IN', 'student_subject.tma_received', [StudentSubject::TMA_UPLOADED_ONLINE, StudentSubject::TMA_UPLOADED_ONLINE_WITH_LATE_FEE]])
+                
+                ->innerJoin('student', 'student.id = student_subject.student_id');
+                 $query->select($selectParams);
+         
+        $query2 = SubjectExpertDetail::find()
+            ->select( new \yii\db\Expression("COUNT(distinct subject_expert_detail.subject_expert_id) as totTeachers").',subject_expert.regional_code')
+            ->andWhere('subject_expert.is_deleted != 1 AND subject_expert.status = 1')
+            ->innerJoin('subject_expert', 'subject_expert.id = subject_expert_detail.subject_expert_id');
+
+        
+        $query2->groupBy('subject_expert.regional_code');
+        $query->leftJoin(['t' => $query2], 't.regional_code = student.regional_code');
+        $query->groupBy('regional.code');
+
+        $query->andWhere('student.regional_code IS NOT NULL');
+        $query->innerJoin('regional', 'regional.code = student.regional_code');
+        
+        if (isset($params['regionalCode']) && !empty($params['regionalCode'])) {
+            $query->andWhere('regional.code =:regionalCode', [':regionalCode' => $params['regionalCode']]);
+        }
+        $records = $query->asArray()->all();
+        return $records;
+    }
+
+    public static function getAggregateTmaUploadReportAiWise($regionalCenterCode,$params = null){
+    
+        
+
+        $query = StudentSubject::find();
+          $selectParams =[      
+                
+            'regional.code AS RCCode',
+            'regional.name AS RCName',
+            'study_center.code AS AICode',
+            'study_center.name AS AIName',
+            'study_center.id AS AIId',
+            't.totTeachers AS total_teachers,'
+                       .new \yii\db\Expression("SUM(if(student_subject.tma_allocation_status = '0', 1, 0)) AS unallocated_students"),
+                        new \yii\db\Expression("SUM(if(student_subject.tma_allocation_status = '1', 1, 0)) AS allocated_students"),
+                        new \yii\db\Expression("COUNT(student_subject.student_id) AS TotStudents")
+                        
+                        ];
+                 $query->where('student_subject.tma_evaluation_status = :evalStatus', [':evalStatus' => StudentSubject::TMA_EVALUATION_STATUS_PENDING])
+                
+                 ->andWhere(['IN', 'student_subject.tma_received', [StudentSubject::TMA_UPLOADED_ONLINE, StudentSubject::TMA_UPLOADED_ONLINE_WITH_LATE_FEE]])
+                
+                ->innerJoin('student', 'student.id = student_subject.student_id');
+                 $query->select($selectParams);
+         
+            $query2 = SubjectExpertDetail::find()
+            ->select( new \yii\db\Expression("COUNT(distinct subject_expert_detail.subject_expert_id) as totTeachers").',subject_expert.regional_code, subject_expert.study_center_id')
+            
+            ->innerJoin('subject_expert', 'subject_expert.id = subject_expert_detail.subject_expert_id')
+            ->andWhere('subject_expert.is_deleted != 1 AND subject_expert.status = 1');
+        
+            $query2->andWhere(' subject_expert.study_center_id IS NOT NULL');
+        
+        $query2->groupBy('subject_expert.regional_code, subject_expert.study_center_id');
+        $query->leftJoin(['t' => $query2], 't.regional_code = student.regional_code AND t.study_center_id = student.study_center_id');
+        $query->groupBy('regional.code, study_center.id');
+
+
+        
+        if (!empty($regionalCenterCode)) {
+            $query->andWhere('student.regional_code =:regionalCode AND student.regional_code IS NOT NULL', [':regionalCode' => $regionalCenterCode]);
+            $query->innerJoin('regional', 'regional.code = student.regional_code');
+        }
+
+        
+            $query->andWhere(' student.study_center_id IS NOT NULL');
+            $query->innerJoin('study_center', 'study_center.id = student.study_center_id');
+        
+            if (isset($params['studyCenterCode']) && !empty($params['studyCenterCode'])) {
+                $query->andWhere('study_center.id =:studyCenterCode', [':studyCenterCode' => $params['studyCenterCode']]);
+            }
+        
+        
+        $records = $query->asArray()->all();
         return $records;
     }
 }
