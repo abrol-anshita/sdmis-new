@@ -320,6 +320,8 @@ SubjectExpertController.CreateUpdate = (function ($) {
                 alert('Maximum 3 subjects allowed');
                 return false;
             }
+            console.log(formNo);
+            console.log(newFormNo);
             $("#template-subject").attr("data-form", newFormNo);
             $(".subject-data").append(divData);
             $(".subject-data").children("#subjectRow_0").attr("id", "subjectRow" + newFormNo);

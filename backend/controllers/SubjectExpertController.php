@@ -236,6 +236,34 @@ class SubjectExpertController extends AdminController
             'model' => $subjectExpertModel,
         ]);
     }
+
+    public function actionStatus($guid)
+    {
+       
+        $model = $this->findByModel($guid);
+
+        if (!$model) {
+            throw new \components\exceptions\AppException("Sorry, you can not deactive self account.");
+        }
+        try {
+
+            $status = ($model->status == SubjectExpert::STATUS_APPROVED) ? SubjectExpert::STATUS_PENDING : SubjectExpert::STATUS_APPROVED;
+            $model->status = $status;
+            if ($status == SubjectExpert::STATUS_APPROVED && $model->form_step < SubjectExpertForm::FORM_STEP_4) {
+                $model->form_step = SubjectExpertForm::FORM_STEP_4;
+                if (empty($model->application_no)) {
+                    $model->application_no = $model->createApplicationNo();
+                }
+            }
+            $model->modified_by = Yii::$app->user->id;
+            $model->save(TRUE, ['status', 'modified_by']);
+            $returnStatus = !empty($status) ? 1 : 0;
+            return \components\Helper::outputJsonResponse(['success' => 1, 'status' => $returnStatus]);
+        }
+        catch (\Exception $ex) {
+            throw new \components\exceptions\AppException($ex->getMessage());
+        }
+    }
     
     public function actionDelete($guid)
     {
