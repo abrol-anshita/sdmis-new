@@ -9,7 +9,7 @@ foreach ($queryParams as $key => $value) {
 }
 $queryString =  substr($queryString, 0, -1);
 
-$this->title = 'Tma Uploaded and Subject Expert Report Region Wise';
+$this->title = 'Aggregate Tma Upload Report';
 
 $rcList = \common\models\Regional::getRegionalCenterDropdown();
 
@@ -109,7 +109,7 @@ $this->registerJs('CommonStudentController.listing();');
                                                         <tr>
                                                             <td align="right"><?= $count++; ?></td>
                                                             
-                                                            <td><?= $record['RCCode']. "-" . $record['RCName']; ?></td>
+                                                            <td><a target="_blank" style="color:#0000FF" href="/auth/aggregate-tma-upload-report-ai-wise?<?= empty($queryString) ? '' : $queryString.'&' ?>regionalCode=<?= $record['RCCode'] ?>"><?= $record['RCCode']. "-" . $record['RCName']; ?></a></td>
                                                             <td align="right"><?= $record['TotStudents']; ?></td>
                                                             <td align="right"><?= $record['unallocated_students']; ?></td>
                                                             <td align="right"><?= $record['allocated_students']; ?></td>

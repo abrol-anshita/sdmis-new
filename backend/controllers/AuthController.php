@@ -1378,7 +1378,7 @@ class AuthController extends AdminController
         ]);
     }
 
-    public function actionAllocatedAndUnallocatedReportRegionalWise()
+    public function actionAggregateTmaUploadReport()
     {
         if (!Yii::$app->user->hasAdminRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
@@ -1400,6 +1400,41 @@ class AuthController extends AdminController
         return $this->render('allocated-and-unallocated-report-regional-wise.php', [
                     'records' =>  $records,
                     
+        ]);
+    }
+
+    public function actionAggregateTmaUploadReportAiWise($regionalCenterCode = null)
+    {
+        $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
+        if (Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole()) {
+            if ($userConnectionModel == NULL || empty($userConnectionModel['regional_code'])) {
+                throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+            }
+
+            $regionalCenterCode = $userConnectionModel['regional_code'];
+            
+        }
+
+        $queryParams = Yii::$app->request->queryParams;
+        $params = [];
+
+        if (isset($queryParams['regionalCode']) && !empty($queryParams['regionalCode'])) {
+            $regionalCenterCode = $queryParams['regionalCode'];
+        }
+
+        if (isset($queryParams['studyCenterCode']) && !empty($queryParams['studyCenterCode'])) {
+            $params['studyCenterCode'] = $queryParams['studyCenterCode'];
+        }
+
+        $records = [];
+
+        $records = \common\models\StudentSubject::getAggregateTmaUploadReportAiWise($regionalCenterCode, $params);
+        
+        // echo "<pre>";
+        // print_r($records);die;
+        return $this->render('aggregate-tma-upload-report-ai-wise.php', [
+                    'records' =>  $records,
+                    'regionalCenterCode' => $regionalCenterCode
         ]);
     }
 
