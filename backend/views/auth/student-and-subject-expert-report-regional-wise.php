@@ -12,6 +12,7 @@ $queryString =  substr($queryString, 0, -1);
 $this->title = 'Tma Uploaded and Subject Expert Report';
 
 $rcList = \common\models\Regional::getRegionalCenterDropdown();
+$tmaAllocatedList = \common\models\StudentSubject::getTmaAllocatedUnAllocated();
 
 $studyCenterDropdownParams = [];
 if(!empty($regionalCenterCode)){
@@ -89,6 +90,18 @@ $this->registerJs('CommonStudentController.listing();');
                                                             <option value="">Medium</option>
                                                             <?php foreach ($medium as $code => $mediumName): ?>
                                                                 <option value="<?= $code ?>" <?= (isset($queryParams['tmaMediumCode']) && $queryParams['tmaMediumCode'] == $code) ? 'selected' : '' ?>><?= $mediumName ?></option>
+                                                            <?php endforeach; ?>
+                                                        </select>                
+                                                    </div>
+                                                </li>
+                                            </div>
+                                            <div class="col-md-3 col-sm-3 col-xs-3">
+                                                <li>
+                                                    <div class="form-group">
+                                                        <select name="tmaAllocationStatus" class="form-control chzn-select">
+                                                            <option value="">Select Allocated List</option>
+                                                            <?php foreach ($tmaAllocatedList as $code => $tmaAllocatedListName): ?>
+                                                                <option value="<?= $code ?>" <?= (isset($queryParams['tmaAllocationStatus']) && $queryParams['tmaAllocationStatus'] == $code) ? 'selected' : '' ?>><?= $tmaAllocatedListName ?></option>
                                                             <?php endforeach; ?>
                                                         </select>                
                                                     </div>

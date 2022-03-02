@@ -1263,6 +1263,9 @@ class AuthController extends AdminController
         if (isset($queryParams['tmaMediumCode']) && !empty($queryParams['tmaMediumCode'])) {
             $params['tmaMediumCode'] = $queryParams['tmaMediumCode'];
         }
+        if (isset($queryParams['tmaAllocationStatus']) && !empty($queryParams['tmaAllocationStatus'])) {
+            $params['tmaAllocationStatus'] = $queryParams['tmaAllocationStatus'];
+        }
         $records = [];
 
         if(!empty($queryParams) ){
@@ -1345,6 +1348,9 @@ class AuthController extends AdminController
         if (isset($queryParams['tmaMediumCode']) && !empty($queryParams['tmaMediumCode'])) {
             $params['tmaMediumCode'] = $queryParams['tmaMediumCode'];
         }
+        if (isset($queryParams['tmaAllocationStatus']) && !empty($queryParams['tmaAllocationStatus'])) {
+            $params['tmaAllocationStatus'] = $queryParams['tmaAllocationStatus'];
+        }
         $records = [];
 
         if(!empty($queryParams) ){
@@ -1391,6 +1397,10 @@ class AuthController extends AdminController
             $params['regionalCode'] = $queryParams['regionalCode'];
         }
 
+        if (isset($queryParams['tmaAllocationStatus']) && !empty($queryParams['tmaAllocationStatus'])) {
+            $params['tmaAllocationStatus'] = $queryParams['tmaAllocationStatus'];
+        }
+
         $records = [];
 
         $records = \common\models\StudentSubject::getAllocatedAndUnallocatedDataRegionWise($params);
@@ -1424,6 +1434,10 @@ class AuthController extends AdminController
 
         if (isset($queryParams['studyCenterCode']) && !empty($queryParams['studyCenterCode'])) {
             $params['studyCenterCode'] = $queryParams['studyCenterCode'];
+        }
+
+        if (isset($queryParams['tmaAllocationStatus']) && !empty($queryParams['tmaAllocationStatus'])) {
+            $params['tmaAllocationStatus'] = $queryParams['tmaAllocationStatus'];
         }
 
         $records = [];

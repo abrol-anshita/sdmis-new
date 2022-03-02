@@ -12,6 +12,7 @@ $queryString =  substr($queryString, 0, -1);
 $this->title = 'Aggregate Tma Upload Report';
 
 $rcList = \common\models\Regional::getRegionalCenterDropdown();
+$tmaAllocatedList = \common\models\StudentSubject::getTmaAllocatedUnAllocated();
 
 $studyCenterDropdownParams = [];
 if(!empty($regionalCenterCode)){
@@ -49,7 +50,7 @@ $this->registerJs('CommonStudentController.listing();');
                                         
                                     </div>
                                     <div class="filters">
-                                        <form action="<?= \yii\helpers\Url::toRoute(['/auth/allocated-and-unallocated-report-regional-wise']) ?>" method="get" id="student-and-subject-expert-report">
+                                        <form action="<?= \yii\helpers\Url::toRoute(['/auth/aggregate-tma-upload-report']) ?>" method="get" id="student-and-subject-expert-report">
                                             
                                             <ul>
                                             
@@ -66,11 +67,21 @@ $this->registerJs('CommonStudentController.listing();');
                                                     </div>
                                                 </li>
                                             </div>
-                                            
-                                            
+                                            <div class="col-md-3 col-sm-3 col-xs-3">
+                                                <li>
+                                                    <div class="form-group">
+                                                        <select name="tmaAllocationStatus" class="form-control chzn-select">
+                                                            <option value="">Select Allocated List</option>
+                                                            <?php foreach ($tmaAllocatedList as $code => $tmaAllocatedListName): ?>
+                                                                <option value="<?= $code ?>" <?= (isset($queryParams['tmaAllocationStatus']) && $queryParams['tmaAllocationStatus'] == $code) ? 'selected' : '' ?>><?= $tmaAllocatedListName ?></option>
+                                                            <?php endforeach; ?>
+                                                        </select>                
+                                                    </div>
+                                                </li>
+                                            </div>
                                             <div class="col-md-2 col-sm-2 col-xs-2">
                                                 <?php
-                                                    $route = ['/auth/allocated-and-unallocated-report-regional-wise'];
+                                                    $route = ['/auth/aggregate-tma-upload-report'];
                                                     
                                                 ?> 
                                                 <li class="action-btn" style="float: right;"><input type="submit" value="Search" class="btn button" /></li>
