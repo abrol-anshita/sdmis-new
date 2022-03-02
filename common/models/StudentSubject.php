@@ -591,6 +591,15 @@ class StudentSubject extends BaseStudentSubject
         ]; 
     }
 
+    public static function getTmaAllocatedUnAllocated(){
+        return [
+            self::TMA_ALLOCATION_STATUS_PENDING => 'TMA UnAllocated',
+            self::TMA_ALLOCATION_STATUS_ALLOCATED => 'TMA Allocated',
+            
+            
+        ]; 
+    }
+
     public static function getTmaEvaluationStatus(){
         return [
             self::TMA_EVALUATION_STATUS_PENDING => 'TMA Evaluation Pending',
@@ -769,6 +778,10 @@ class StudentSubject extends BaseStudentSubject
         if(isset($params['tmaMediumCode']) && !empty($params['tmaMediumCode'])){
             $query->andWhere('student_subject.tma_medium_code =:tmaMediumCode', [':tmaMediumCode' => $params['tmaMediumCode']]);
         }
+
+        if (isset($params['tmaAllocationStatus']) && in_array($params['tmaAllocationStatus'], [0,1])) {
+            $query->andWhere('student_subject.tma_allocation_status =:tmaAllocationStatus', [':tmaAllocationStatus' => $params['tmaAllocationStatus']]);
+        }
         
         $records = $query->asArray()->all();
         
@@ -831,6 +844,9 @@ class StudentSubject extends BaseStudentSubject
         if(isset($params['tmaMediumCode']) && !empty($params['tmaMediumCode'])){
             $query->andWhere('student_subject.tma_medium_code =:tmaMediumCode', [':tmaMediumCode' => $params['tmaMediumCode']]);
         }
+        if (isset($params['tmaAllocationStatus']) && in_array($params['tmaAllocationStatus'], [0,1])) {
+            $query->andWhere('student_subject.tma_allocation_status =:tmaAllocationStatus', [':tmaAllocationStatus' => $params['tmaAllocationStatus']]);
+        }
         
         $records = $query->asArray()->all();
         
@@ -888,6 +904,11 @@ class StudentSubject extends BaseStudentSubject
         if (isset($params['regionalCode']) && !empty($params['regionalCode'])) {
             $query->andWhere('regional.code =:regionalCode', [':regionalCode' => $params['regionalCode']]);
         }
+
+        if (isset($params['tmaAllocationStatus']) && in_array($params['tmaAllocationStatus'], [0,1])) {
+            $query->andWhere('student_subject.tma_allocation_status =:tmaAllocationStatus', [':tmaAllocationStatus' => $params['tmaAllocationStatus']]);
+        }
+        
         $records = $query->asArray()->all();
         return $records;
     }
@@ -942,6 +963,9 @@ class StudentSubject extends BaseStudentSubject
         
             if (isset($params['studyCenterCode']) && !empty($params['studyCenterCode'])) {
                 $query->andWhere('study_center.id =:studyCenterCode', [':studyCenterCode' => $params['studyCenterCode']]);
+            }
+            if (isset($params['tmaAllocationStatus']) && in_array($params['tmaAllocationStatus'], [0,1])) {
+                $query->andWhere('student_subject.tma_allocation_status =:tmaAllocationStatus', [':tmaAllocationStatus' => $params['tmaAllocationStatus']]);
             }
         
         
