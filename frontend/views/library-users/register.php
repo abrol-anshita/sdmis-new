@@ -52,7 +52,7 @@ $form = ActiveForm::begin([
                                         <div class="col-12 col-md-4">
                                             <?=
                                                     $form->field($model, 'first_name', [
-                                                        'template' => "{label}\n {input}\n <span class='aditional-text'>Display Name: First Name: <span id='first-name'></span> </span>{hint}\n{error}",
+                                                        'template' => "{label}\n {input}\n <span class='aditional-text'></span>{hint}\n{error}",
                                                         'options' => ['class' => 'form-group ' . $disableClassEl . $disableClass],
                                                         'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
                                                     ->textInput(['maxlength' => true, 'class' => 'form-control is__form__field text-uppercase', 'placeholder' => 'First Name'])
@@ -63,7 +63,7 @@ $form = ActiveForm::begin([
                                         <div class="col-12 col-md-4">
                                             <?=
                                                     $form->field($model, 'last_name', [
-                                                        'template' => "{label}\n {input}\n <span class='aditional-text'>Display Last Name: <span id='father-last-name'></span></span>{hint}\n{error}",
+                                                        'template' => "{label}\n {input}\n <span class='aditional-text'></span>{hint}\n{error}",
                                                         'options' => ['class' => 'form-group ' . $disableClassEl . $disableClass],
                                                         'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']])
                                                     ->textInput(['maxlength' => true, 'class' => 'form-control is__form__field text-uppercase', 'placeholder' => 'Last Name'])
@@ -193,7 +193,7 @@ $form = ActiveForm::begin([
                     
                     <div class="is__accordion__paging white--bg">
                         
-                        <?= Html::submitButton('Submit', ['class' => 'is__accordion__paging--next active', 'id' => 'basicSubmitButton']) ?>
+                        <?= Html::submitButton('Submit', ['class' => 'button button--right-res-full button--small button--radius blue pull-right', 'id' => 'basicSubmitButton']) ?>
                     </div>
                 </div>
             </div>
