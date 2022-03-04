@@ -39,17 +39,20 @@ class LibraryUsersController extends AppController
 
     public function actionLogin()
     {
-        $getParams = Yii::$app->request->get();
         
         $model = new \frontend\models\DigitalLibraryLoginForm();
         
         if (Yii::$app->request->isPost) {
             $postParams = Yii::$app->request->post();
-            $postParams['DigitalLibraryLoginForm']['email'] = Security::cryptoAesDecrypt($postParams['DigitalLibraryLoginForm']['email'], Yii::$app->params['hashKey']);
+            $postParams['DigitalLibraryLoginForm']['email'] = $postParams['DigitalLibraryLoginForm']['email'];
             
-            if($model->load($postParams)){
+            $libraryUserModal = \common\models\LibraryUsers::findByEmailId($postParams['DigitalLibraryLoginForm']['email']);
+            if (empty($libraryUserModal)) {
+                throw new \components\exceptions\AppException('This email is incorrect', 501);
+            }
+            else{
                 
-                return $this->redirect(['thank-you']);
+                return $this->redirect('https://nioslibrary.nioscms.demodevelopment.com/course-group.html');
             }
             
             $this->setErrorMessage(\components\Helper::convertModelErrorsToString($model->getErrors()));
