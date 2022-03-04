@@ -11,6 +11,7 @@ use common\models\SubjectExpertDocument;
 use common\models\SubjectExpertEmployment;
 use common\models\SubjectExpertQualification;
 use common\models\User;
+use components\Helper;
 use Yii;
 use yii\base\Model;
 
@@ -66,6 +67,8 @@ class SubjectExpertForm extends Model
     public $subject_code;
     public $subjects;
     public $level;
+    public $password;
+    public $verifypassword;
 
     const FORM_STEP_1 = 1;
     const FORM_STEP_2 = 2;
@@ -93,6 +96,9 @@ class SubjectExpertForm extends Model
             [['qualifications'], 'safe'],
             [['employments', 'type'], 'safe'],
             [['date_of_birth', 'retirement_date'], 'date', 'format' => 'php:d-m-Y'],
+            [['password', 'verifypassword'], 'safe'],
+            ['verifypassword', 'compare', 'compareAttribute' => 'password'],
+            ['password', 'match', 'pattern' => Helper::passwordRegex(), 'message' => 'Password must be 8 chanacter long, contain at least one lower and upper case chanacter, one special character and a digit.'],
             // [['date_of_birth', 'retirement_date'], 'compare', 'compareValue' => date("d-m-Y"), 'operator' => '<', 'message' => 'Date cannot be greater then today'],
             // [['date_of_birth'], 'compare', 'compareValue' => date('d-m-Y', strtotime(' -65 year')), 'operator' => '>', 'message' => 'Age cannot be greater then 65'],
 
