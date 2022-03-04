@@ -24,6 +24,13 @@ return [
             'loginUrl' => ['auth/login'],
             'identityCookie' => ['name' => 'NIOSSTUDENTSID'],
         ],
+        'libraryUsers' => [
+            'class' => 'yii\web\User',
+            'identityClass' => 'common\models\LibraryUsers',
+            'enableAutoLogin' => false,
+            'loginUrl' => ['library-users/login'],
+            'identityCookie' => ['name' => 'NIOSSTUDENTSID'],
+        ],
         'session' => [
             'class' => 'yii\web\Session',
             'cookieParams' => ['httponly' => true, 'lifetime' => 3600 * 24 * 3],
