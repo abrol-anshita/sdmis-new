@@ -85,7 +85,7 @@ $this->registerJs('TmaAllocationController.createUpdate();');
                                                     }
                             
                                                    else if( $model->total_teachers == 0 || empty($model->total_teachers)){
-                                                        $url = Url::toRoute(['/subject-expert/create']);
+                                                        $url = Url::toRoute(['/subject-expert/basic-details']);
                                                         return '<a href='.$url.' class=" button red small" href="javascript:;">Add Expert</a>';
                                                     }
                                                     elseif($model->allocated_students == $model->total_students){
