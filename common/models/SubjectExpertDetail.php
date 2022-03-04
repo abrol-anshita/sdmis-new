@@ -6,6 +6,9 @@ use common\models\base\SubjectExpertDetail as BaseSubjectExpertDetail;
 
 class SubjectExpertDetail extends BaseSubjectExpertDetail
 {
+    const STATUS_ACTIVE = 1;
+    const STATUS_INACTIVE = 0;
+
     public function behaviors()
     {
         return [
@@ -57,6 +60,10 @@ class SubjectExpertDetail extends BaseSubjectExpertDetail
 
         if (isset($params['id'])) {
             $modelAQ->andWhere($tableName . '.id =:id', [':id' => $params['id']]);
+        }
+
+        if (isset($params['isActive'])) {
+            $modelAQ->andWhere($tableName . '.status =:isActive', [':isActive' => self::STATUS_ACTIVE]);
         }
         
         if (isset($params['mediumCode'])) {

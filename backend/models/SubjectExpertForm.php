@@ -229,12 +229,26 @@ class SubjectExpertForm extends Model
                 // throw new \components\exceptions\AppException('Not a valid guid');
             }
 
-            if (\yii\helpers\ArrayHelper::isIn($this->getScenario(), [self::SCENARIO_OTHER_DETAILS])) {                
+            if (\yii\helpers\ArrayHelper::isIn($this->getScenario(), [self::SCENARIO_OTHER_DETAILS])) {
                 if (!empty($this->subjects)) {
                     $prevSubjectModel = SubjectExpertDetail::findBySubjectExpertId($subjectExpertModel->id, ['resultCount' => ModelCache::RETURN_ALL, 'resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
                     if (!empty($prevSubjectModel)) {
                         foreach ($prevSubjectModel as $prevSubject) {
-                            $prevSubject->delete();
+                            $makeInactive = true;
+                            foreach ($this->subjects as $subject) {
+                                foreach($subject['subject_code'] as $subjectCode) {
+                                    foreach($subject['medium_code'] as $mediumCode) {
+                                        if ($prevSubject->subject_code == $subjectCode && $prevSubject->medium_code == $mediumCode) {
+                                            $makeInactive = false;
+                                            break;
+                                        }
+                                    }
+                                }
+                            }
+                            if ($makeInactive) {
+                                $prevSubject->status = SubjectExpertDetail::STATUS_INACTIVE;
+                                $prevSubject->save();
+                            }                            
                         }
                     }
                     $subjects = $this->subjects;
@@ -250,10 +264,20 @@ class SubjectExpertForm extends Model
                             if (is_numeric($subjectCode)) {
                                 foreach($subject['medium_code'] as $mediumCode) {
                                     if (is_numeric($mediumCode)) {
-                                        $subjectsModel = new SubjectExpertDetail;
+                                        $subjectsModel = null;
+                                        foreach ($prevSubjectModel as $prevSubject) {
+                                            if ($prevSubject->subject_code == $subjectCode && $prevSubject->medium_code == $mediumCode) {
+                                                $subjectsModel = $prevSubject;
+                                            }
+                                        }
+                                        if (!$subjectsModel) {
+                                            $subjectsModel = new SubjectExpertDetail;
+                                        }
+                                            
                                         $subjectsModel->subject_expert_id = $subjectExpertModel->id;
                                         $subjectsModel->subject_code = $subjectCode;
                                         $subjectsModel->medium_code = $mediumCode;
+                                        $subjectsModel->status = SubjectExpertDetail::STATUS_ACTIVE;
                                         if (!$subjectsModel->save(false)) {
                                             $this->addError('name', \components\Helper::convertModelErrorsToString($subjectsModel->getErrors()));
                                             return false;
@@ -462,7 +486,7 @@ class SubjectExpertForm extends Model
             $this->employments = $employments;
         }
 
-        $subjects = SubjectExpertDetail::findBySubjectExpertId($subjectExpertModel->id, ['resultCount' => ModelCache::RETURN_ALL]);
+        $subjects = SubjectExpertDetail::findBySubjectExpertId($subjectExpertModel->id, ['resultCount' => ModelCache::RETURN_ALL, 'isActive' => true]);
         if (!empty($subjects)) {
             $subjectCodes = array_column($subjects, 'subject_code');
             // print_r($subjects);die;

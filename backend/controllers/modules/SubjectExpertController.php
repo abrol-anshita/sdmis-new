@@ -12,6 +12,7 @@ use backend\controllers\common\StudentController;
  */
 class SubjectExpertController extends StudentController
 {
+    protected $subjectExpertModel = NULL;
     public function beforeAction($action)
     {
         if (!Yii::$app->user->hasSubjectExpertRole()) {
@@ -22,13 +23,16 @@ class SubjectExpertController extends StudentController
         if ($subjectExpertModel == NULL) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
-
+        $this->subjectExpertModel = $subjectExpertModel;
         $this->subjectExpertId = $subjectExpertModel['id'];
         return parent::beforeAction($action);
     }
     
     public function actionTmaListing()
     {
+        if ($this->subjectExpertModel['status'] == 0) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $searchModel = new \common\models\search\TmaSearch();
         $searchModel->subject_expert_id = $this->subjectExpertId;
        
