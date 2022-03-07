@@ -15,18 +15,19 @@ use common\models\Medium;
 $subjectCount = 0;
 $qualificationCount = 1;
 $employmentCount = 1;
-if(!empty($model->subjects)){
+if(!empty($model->subjects) && !empty($model->subjects[0]['subject_code'])){
     $subjectCount = count($model->subjects);
 }
-if(!empty($model->qualifications)){
+if(!empty($model->qualifications) && !empty($model->qualifications[0])){
     $qualificationCount = count($model->qualifications);
 }
-if(!empty($model->employments)){
+if(!empty($model->employments) && !empty($model->employments[0])){
     $employmentCount = count($model->employments);
 }
 
 $subjectCodeCourseArr = [];
 if ($subjectCount == 1) {
+    // print_r($model->subjects);die;
     $subjectCodeCourseArr = $model->subjects[0]['subject_code'];
 }
 
@@ -58,7 +59,7 @@ $form = ActiveForm::begin([
                         <div class="form-group field-subject_name-input required">
                             <label class="is__form__label" for="subject_name-input"><span class="is__form__label--title">Subject</span></label>
                             <div class="">
-                                <select id="subject_name-input" class="chzn-select chznSearchSingle subject-form" name="SubjectExpertForm[subjects][0][subject_name]" onchange="SubjectExpertController.updateSubjectCodeCourse(this)">
+                                <select id="subject_name-input" class="chzn-select chznSearchSingle subject-form" name="SubjectExpertForm[subjects][0][subject_name]" onchange="SubjectExpertController.updateSubjectCodeCourse(this)" >
                                     <option value="">Select Subject</option>
                                     <?php $subjectCodeCourseArr=[]; foreach($subjectDropdown as $subjectCodeCourseStr => $subjectName): ?>
                                         <?php $selected = '';
@@ -94,7 +95,7 @@ $form = ActiveForm::begin([
                         <div class="form-group field-medium_code-input required has-success">
                             <label class="is__form__label" for="medium_code-input"><span class="is__form__label--title">Medium</span></label>
                             <div class="">
-                                <select id="medium_code-input" class="chzn-select chznSearchSingle medium-code" name="SubjectExpertForm[subjects][0][medium_code][]" multiple="" size="4" style="display: none;" aria-invalid="false">
+                                <select id="medium_code-input" class="chzn-select chznSearchSingle medium-code" name="SubjectExpertForm[subjects][0][medium_code][]" multiple="" size="4" style="display: none;" aria-invalid="false" >
                                     <option value="">Select Medium</option>
                                     <?php foreach($mediumDropdown as $mediumCode => $mediumName): ?>
                                         <?php $selected= (($subjectCount > 0 && in_array($mediumCode, $model->subjects[0]['medium_code']))?'selected':''); ?>
