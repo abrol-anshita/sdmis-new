@@ -14,7 +14,7 @@ class AuthController extends BaseApiController
 {
 
     public function beforeAction($action)
-    {
+    {        
         $noAuthenticationActions = [
             'login', 'other-login', 'get-media', 'forgot-password', 'verify-otp', 'reset-password'
         ];
@@ -218,7 +218,6 @@ class AuthController extends BaseApiController
 
     public function actionResetPassword()
     {
-        // print_r(Yii::$app->request->post());die;
         $password_reset_token = Yii::$app->request->post('password_reset_token');
         $password = Yii::$app->request->post('password');
 

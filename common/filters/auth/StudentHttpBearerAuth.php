@@ -35,14 +35,15 @@ class StudentHttpBearerAuth extends HttpBearerAuth {
             //     $this->handleFailure('ERR048');
             // }
 
-            $studentModel = \common\models\Student::findByVerificationToken($authToken);
+            $studentModel = \common\models\Student::findByVerificationToken($authToken, [
+                'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
+            ]);
 
             if ($studentModel === null) {
                 $this->handleFailure('ERR049');
             }
            
-            $this->model['studentModel'] = $studentModel;
-            $this->model['verificationToken'] = $studentModel->auth_token;
+            $this->model = $studentModel;
         }
 
         return $this->model;

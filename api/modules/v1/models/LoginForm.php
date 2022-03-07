@@ -79,7 +79,6 @@ class LoginForm extends Model
         }
         return false;
     }
-
     
     /**
      * Logs in a student using the provided reference or enrollment number and date of birth.
