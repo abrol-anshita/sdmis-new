@@ -756,8 +756,8 @@ class Student extends BaseStudent implements IdentityInterface
             // $modelAQ->orWhere($tableName . '.reference_no =:referenceNo', [':referenceNo' => $params['EnrollORRef']]);
         }
         
-        if (isset($params['authToken'])) {
-            $modelAQ->andWhere($tableName.'.auth_token =:authToken', [':authToken' => $params['authToken']]);
+        if (isset($params['authKey'])) {
+            $modelAQ->andWhere($tableName.'.auth_key =:authKey', [':authKey' => $params['authKey']]);
         }
 
         if (isset($params['isDeleted'])) {
@@ -828,9 +828,9 @@ class Student extends BaseStudent implements IdentityInterface
         return Student::findByParams(\yii\helpers\ArrayHelper::merge(['alternateMobile' => $mobileNo], $params));
     }
 
-    public static function findByVerificationToken($authToken, $params = [])
+    public static function findByVerificationToken($authKey, $params = [])
     {
-        return self::findByParams(\yii\helpers\ArrayHelper::merge(['authToken' => $authToken], $params));
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['authKey' => $authKey], $params));
     }
     
     public static function findByAadharNo($aadharNo, $params = [])
