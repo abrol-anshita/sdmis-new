@@ -4,11 +4,14 @@ use yii\helpers\Url;
 use yii\helpers\Html;
 use yii\bootstrap\ActiveForm;
 
+
 $this->title = 'Online Admission-NIOS';
-$this->registerJs('RegistrationController.createUpdate();');
+if (!isset($scenario) || $scenario !== 'api')
+    $this->registerJs('RegistrationController.createUpdate();');
 
 $typesList = \common\models\Eservice::getList();
 $deliveryModes = \common\models\Eservice::getDeliveryType();
+
 ?>
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
 <html>
