@@ -136,6 +136,7 @@ module.exports = function (grunt) {
                         "frontend/web/static/dist/dev/js/common/yii.activeForm.js",
                         "frontend/web/static/dist/dev/js/tma/tma.js",
                         "frontend/web/static/dist/dev/js/subject-expert/subject-expert.js",
+                        "frontend/web/static/dist/dev/js/digital-library/digital-library.js",
                     ],
                     'result/web/static/default/dist/deploy/app.min.js': [
                         "result/web/static/default/dist/js/jquery.min.js",

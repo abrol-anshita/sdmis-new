@@ -8,7 +8,7 @@ if(!empty($regionalCenterCode)){
     ];
 }
 $studyCenterList = \common\models\StudyCenter::getStudyCenterDropdown($studyCenterDropdownParams);
-
+$tmaAllocatedList = \common\models\StudentSubject::getTmaAllocatedUnAllocated();
 $this->registerJs('CommonStudentController.listing();');
 
 $route = ['modules/study-center/tma-student-subject-list'];
@@ -57,6 +57,15 @@ $form = \yii\bootstrap\ActiveForm::begin([
                         'template' => "{label}\n{input}\n{hint}\n{error}",
                     ])
                     ->dropDownList(\common\models\Medium::getStudyMediumDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Medium']
+                    )->label(FALSE);
+            ?>
+        </li>
+        <li>
+            <?=
+                    $form->field($model, 'allocation_status', [
+                        'template' => "{label}\n{input}\n{hint}\n{error}",
+                    ])
+                    ->dropDownList($tmaAllocatedList, ['class' => 'chzn-select', 'prompt' => 'Select Allocation Status']
                     )->label(FALSE);
             ?>
         </li>

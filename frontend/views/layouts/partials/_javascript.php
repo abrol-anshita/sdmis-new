@@ -31,6 +31,7 @@
     <script type="text/javascript" src="<?= Yii::$app->params['staticHttpPath'] ?>/dist/dev/js/common/jquery.pjax.js"></script>
     <script type="text/javascript" src="<?= Yii::$app->params['staticHttpPath'] ?>/dist/dev/js/tma/tma.js"></script>
     <script type="text/javascript" src="<?= Yii::$app->params['staticHttpPath'] ?>/dist/dev/js/subject-expert/subject-expert.js"></script>
+    <script type="text/javascript" src="<?= Yii::$app->params['staticHttpPath'] ?>/dist/dev/js/digital-library/digital-library.js"></script>
 <?php endif; ?>
 <script type="text/javascript">
     var baseHttpPath = '<?= \yii\helpers\Url::base(\Yii::$app->params['httpProtocol']) ?>';

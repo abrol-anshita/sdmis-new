@@ -133,6 +133,9 @@ class TmaAllocationSearch extends \common\models\StudentSubject
         if(isset($this->medium_code) && !empty($this->medium_code)){
             $query->andWhere('student_subject.tma_medium_code =:mediumCode', [':mediumCode' => $this->medium_code]);
         }
+        if (isset($this->allocation_status) && in_array($this->allocation_status, [0,1])) {
+            $query->andWhere('student_subject.tma_allocation_status =:allocation_status', [':allocation_status' => $this->allocation_status]);
+        }
         if ($dataArr) {
             //echo $query->createCommand()->rawSql;exit;
             return $query->asArray()->all();

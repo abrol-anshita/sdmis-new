@@ -230,7 +230,7 @@ class SubjectExpertForm extends Model
             }
 
             if (\yii\helpers\ArrayHelper::isIn($this->getScenario(), [self::SCENARIO_OTHER_DETAILS])) {
-                if (!empty($this->subjects)) {
+                if (!empty($this->subjects) && !empty($this->subjects[0]['subject_code'])) {
                     $prevSubjectModel = SubjectExpertDetail::findBySubjectExpertId($subjectExpertModel->id, ['resultCount' => ModelCache::RETURN_ALL, 'resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
                     if (!empty($prevSubjectModel)) {
                         foreach ($prevSubjectModel as $prevSubject) {
@@ -288,6 +288,9 @@ class SubjectExpertForm extends Model
                             }                            
                         }                        
                     }
+                } else {
+                    $this->addError('subjects', 'Subject/Course/Medium is required.');
+                    return false;
                 }
                 if (!empty($this->qualifications)) {
                     $prevQualificationModel = SubjectExpertQualification::findBySubjectExpertId($subjectExpertModel->id, ['resultCount' => ModelCache::RETURN_ALL, 'resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
