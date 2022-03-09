@@ -42,7 +42,7 @@ class StudentHttpBearerAuth extends HttpBearerAuth {
             if ($studentModel === null) {
                 $this->handleFailure('ERR049');
             }
-           
+
             $this->model = $studentModel;
         }
 
