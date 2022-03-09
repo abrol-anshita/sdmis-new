@@ -16,8 +16,11 @@ class DetailController extends BaseApiController
     public function beforeAction($action)
     {
         $this->postType = FALSE;
-        $this->encryption = false;
         $this->basicAuthorization = TRUE;
+        $this->encryption = TRUE;
+        if (\Yii::$app->params['applicationEnv'] == 'DEV') {
+            $this->encryption = FALSE;
+        }
 
         return parent::beforeAction($action);
     }
@@ -55,7 +58,7 @@ class DetailController extends BaseApiController
             }
             if (!empty($this->model->studyCenter->district_code)) {
                 $scAddress .= ', ' . \common\models\location\District::getName($this->model->studyCenter->district_code);
-            }            
+            }
             if (!empty($this->model->studyCenter->district_code)) {
                 $scAddress .= ', ' . \common\models\location\State::getName($this->model->studyCenter->state_code);
             }
@@ -73,7 +76,7 @@ class DetailController extends BaseApiController
                 'std_code' => $this->model->studyCenter->std_code,
                 'phone_no' => $this->model->studyCenter->phone_no,
                 'mobile_no' => $this->model->studyCenter->mobile_no,
-                'email' => $this->model->studyCenter->email                
+                'email' => $this->model->studyCenter->email
             ];
         }
 
@@ -94,6 +97,8 @@ class DetailController extends BaseApiController
         $studentAddress = \common\models\StudentAddress::findByStudentId($this->model->id, ['type' => \common\models\StudentAddress::TYPE_PERMANENT]);
         $address = $studentAddress['house_number'] . ', ' . $studentAddress['street'] . ', ' . $studentAddress['village'];
         // echo print_r($this->model);die;
+        $option = ['type' => \common\models\StudentDocument::PHOTO];
+        $photo = \common\models\StudentDocument::getStudentPhotoForAttendance($this->model->id, $option);
         $data = [
             'authToken' => $this->model->auth_key,
             'student_id' => $this->model->id,
@@ -106,7 +111,8 @@ class DetailController extends BaseApiController
             'stream' => $stream,
             'block' => \common\models\Block::getNameByCode($this->model->block_code),
             'course_code' => \common\models\Course::getNameByCode($this->model->course_code),
-            'application_status' => Student::getApplicationStatusNameById(\yii\helpers\ArrayHelper::toArray($this->model))
+            'application_status' => Student::getApplicationStatusNameById(\yii\helpers\ArrayHelper::toArray($this->model)),
+            'photo' => $photo
         ];
 
         return $this->successReponse(
@@ -128,7 +134,7 @@ class DetailController extends BaseApiController
                 'module' => $paymentModel['module'],
                 'amount' => $paymentModel['amount'],
                 'status' => $paymentModel['status'],
-                'created_on' => date('d-m-Y', $paymentModel['created_on'])
+                'created_on' => date('d-m-Y h:i:s A', $paymentModel['created_on'])
             ];
         }
 
@@ -180,7 +186,7 @@ class DetailController extends BaseApiController
         $doc_type = 'transaction';
 
         $printContent = '';
-        if ($doc_type == self::DOC_TYPE_TRANSACTION) {            
+        if ($doc_type == self::DOC_TYPE_TRANSACTION) {
             $printContent = $this->_getPaymentReciept();
         }
 
@@ -190,16 +196,17 @@ class DetailController extends BaseApiController
                 [
                     'content' => base64_encode($printContent)
                 ]
-            );   
+            );
         }
     }
 
-    private function _getPaymentReciept() {        
+    private function _getPaymentReciept()
+    {
 
         $transactionId = '16a832305f96f46ec2071bcf49544b3308bb30fa41295d3890ca8168edfaa9b84024442';
 
         $transactionId = Yii::$app->security->validateData($transactionId, Yii::$app->params['hashKey']);
-        
+
         if (!$transactionId) {
             throw new \components\exceptions\AppException('Invalid payment details');
         }
@@ -222,7 +229,31 @@ class DetailController extends BaseApiController
             'studentModel' => $this->model,
             'scenario' => 'api'
         ]);
+    }
 
-        
+    public function actionNotification()
+    {
+        $notificationModels = \common\models\Notification::getStudentAllOtherComments($this->model->id);
+
+        $notifications = [];
+        foreach ($notificationModels as $notificationModel) {
+            $notifications[] = [
+                'id' => $notificationModel['id'],
+                'type' => $notificationModel['type'],
+                'message' => $notificationModel['message'],
+                'created_on' => date('d-m-Y h:i:s A', $notificationModel['created_on']),
+            ];
+        }
+
+        if (count($notifications) > 0) {
+            return $this->successReponse(
+                $this->statusCode,
+                [
+                    'notifications' => $notifications,
+                ]
+            );
+        }
+
+        return $this->failedResponse('ERR090', 'No notification added');
     }
 }

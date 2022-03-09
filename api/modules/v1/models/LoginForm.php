@@ -112,6 +112,9 @@ class LoginForm extends Model
                 'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
             ];
             $this->_student = Student::findByUsername($this->username, $params);
+            if (!$this->_student) {
+                return false;
+            }
             $this->_student->auth_key = Yii::$app->security->generateRandomString();
             $this->_student->save(true, ['auth_key']);
         }
