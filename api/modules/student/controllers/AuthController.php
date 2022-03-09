@@ -55,6 +55,8 @@ class AuthController extends BaseApiController
 
             $studentAddress = \common\models\StudentAddress::findByStudentId($student->id, ['type' => \common\models\StudentAddress::TYPE_PERMANENT]);
             $address = $studentAddress['house_number'] . ', ' . $studentAddress['street'] . ', ' . $studentAddress['village'];
+            $option = ['type' => \common\models\StudentDocument::PHOTO];
+            $photo = \common\models\StudentDocument::getStudentPhotoForAttendance($this->model->id, $option);
 
             return $this->successReponse(
                 $this->statusCode,
@@ -70,7 +72,8 @@ class AuthController extends BaseApiController
                     'stream' => $stream,
                     'block' => \common\models\Block::getNameByCode($student->block_code),
                     'course_code' => \common\models\Course::getNameByCode($student->course_code),
-                    'application_status' => Student::getApplicationStatusNameById(\yii\helpers\ArrayHelper::toArray($student))
+                    'application_status' => Student::getApplicationStatusNameById(\yii\helpers\ArrayHelper::toArray($student)),
+                    'photo' => $photo
                 ],
                 'Login successfully'
             );

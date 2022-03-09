@@ -18,9 +18,9 @@ class DetailController extends BaseApiController
         $this->postType = FALSE;
         $this->basicAuthorization = TRUE;
         $this->encryption = TRUE;
-        if(\Yii::$app->params['applicationEnv'] == 'DEV') {
+        if (\Yii::$app->params['applicationEnv'] == 'DEV') {
             $this->encryption = FALSE;
-        }        
+        }
 
         return parent::beforeAction($action);
     }
@@ -97,6 +97,8 @@ class DetailController extends BaseApiController
         $studentAddress = \common\models\StudentAddress::findByStudentId($this->model->id, ['type' => \common\models\StudentAddress::TYPE_PERMANENT]);
         $address = $studentAddress['house_number'] . ', ' . $studentAddress['street'] . ', ' . $studentAddress['village'];
         // echo print_r($this->model);die;
+        $option = ['type' => \common\models\StudentDocument::PHOTO];
+        $photo = \common\models\StudentDocument::getStudentPhotoForAttendance($this->model->id, $option);
         $data = [
             'authToken' => $this->model->auth_key,
             'student_id' => $this->model->id,
@@ -109,7 +111,8 @@ class DetailController extends BaseApiController
             'stream' => $stream,
             'block' => \common\models\Block::getNameByCode($this->model->block_code),
             'course_code' => \common\models\Course::getNameByCode($this->model->course_code),
-            'application_status' => Student::getApplicationStatusNameById(\yii\helpers\ArrayHelper::toArray($this->model))
+            'application_status' => Student::getApplicationStatusNameById(\yii\helpers\ArrayHelper::toArray($this->model)),
+            'photo' => $photo
         ];
 
         return $this->successReponse(
@@ -229,7 +232,7 @@ class DetailController extends BaseApiController
     }
 
     public function actionNotification()
-    {        
+    {
         $notificationModels = \common\models\Notification::getStudentAllOtherComments($this->model->id);
 
         $notifications = [];
