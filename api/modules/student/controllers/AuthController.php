@@ -29,25 +29,26 @@ class AuthController extends BaseApiController
     {
 
         if (!Yii::$app->request->isPost) {
-            return $this->failedResponse('ERR001');
+            return $this->failedResponse('ERR001', 'Not a valid post request');
         }
 
         $requestedParams = \Yii::$app->request->post();
 
         if (!isset($requestedParams['username']) || empty($requestedParams['username'])) {
-            return $this->failedResponse('ERR002');
+            return $this->failedResponse('ERR002', 'Not a valid username');
         }
 
         if (!isset($requestedParams['password']) || empty($requestedParams['password'])) {
-            return $this->failedResponse('ERR003');
+            return $this->failedResponse('ERR003', 'Not a valid password');
         }
+        // print_r($requestedParams);die;
         $model = new LoginForm;
         $model->username = $requestedParams['username'];
         $model->password = $requestedParams['password'];
         $student = $model->login();
 
         if (!$student) {
-            return $this->failedResponse('ERR004', ['message' => 'Invalid Credentials']);
+            return $this->failedResponse('ERR004', 'Invalid Credentials');
         }
         if ($student) {
             $stream = \common\models\Stream::getStreamName($student->stream_code);
@@ -67,8 +68,9 @@ class AuthController extends BaseApiController
                     'email' => $student->email,
                     'mobile' => $student->mobile_no,
                     'stream' => $stream,
-                    'block' => $student->block_code,
-                    'course_code' => $student->course_code
+                    'block' => \common\models\Block::getNameByCode($student->block_code),
+                    'course_code' => \common\models\Course::getNameByCode($student->course_code),
+                    'application_status' => Student::getApplicationStatusNameById(\yii\helpers\ArrayHelper::toArray($student))
                 ],
                 'Login successfully'
             );
