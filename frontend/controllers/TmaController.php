@@ -78,7 +78,7 @@ class TmaController extends AppController
 	
     public function actionViewAndUploadTma($subjectCode)
     {
-     
+        return $this->redirect(['/registration/tma']);
         $eligible = $this->_checkTmaUploadEligibility();
         if(!$eligible){
            throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
