@@ -10,8 +10,11 @@ use common\models\StudentSubject;
 class DetailController extends BaseApiController
 {
     const DOC_TYPE_TRANSACTION = 'transaction';
-    const DOC_TYPE_MARKSHEET = 'marksheet';
-    const DOC_TYPE_ADMIT_CARD = 'admitcard';
+    const DOC_TYPE_ADMISSION_FORM = 'admission-form';
+    const DOC_TYPE_ID_CARD = 'idcard';
+    const DOC_TYPE_PCP_HALL_TICKET = 'pcp-hall-ticket';
+    const DOC_TYPE_THEORY_HALL_TICKET = 'theory-hall-ticket';
+    const DOC_TYPE_PRACTICAL_HALL_TICKET = 'practical-hall-ticket';
 
     public function beforeAction($action)
     {
@@ -33,7 +36,6 @@ class DetailController extends BaseApiController
         $address = $studentAddress['house_number'] . ', ' . $studentAddress['street'] . ', ' . $studentAddress['village'];
         // echo print_r($this->model);die;
         $data = [
-            'authToken' => $this->model->auth_key,
             'student_id' => $this->model->id,
             'name' => $this->model->name,
             'address' => $address,
@@ -45,7 +47,15 @@ class DetailController extends BaseApiController
             'block' => \common\models\Block::getNameByCode($this->model->block_code),
             'course_code' => \common\models\Course::getNameByCode($this->model->course_code),
             'application_status' => Student::getApplicationStatusNameById(\yii\helpers\ArrayHelper::toArray($this->model)),
-            'study_center' => []
+            'study_center' => [],
+            'print_options' => [
+                ["type" => self::DOC_TYPE_TRANSACTION, "title" => 'Payment Reciept'],
+                ["type" => self::DOC_TYPE_ADMISSION_FORM, "title" => 'Admission Form'],
+                ["type" => self::DOC_TYPE_ID_CARD, "title" => 'ID Card'],
+                ["type" => self::DOC_TYPE_PCP_HALL_TICKET, "title" => 'PCP Hall Ticket'],
+                ["type" => self::DOC_TYPE_THEORY_HALL_TICKET, "title" => 'Theory Hall Ticket'],
+                ["type" => self::DOC_TYPE_PRACTICAL_HALL_TICKET, "title" => 'Practical Hall Ticket'],
+            ],
         ];
 
         if (isset($this->model->studyCenter) && !empty($this->model->studyCenter)) {
@@ -100,7 +110,6 @@ class DetailController extends BaseApiController
         $option = ['type' => \common\models\StudentDocument::PHOTO];
         $photo = \common\models\StudentDocument::getStudentPhotoForAttendance($this->model->id, $option);
         $data = [
-            'authToken' => $this->model->auth_key,
             'student_id' => $this->model->id,
             'name' => $this->model->name,
             'address' => $address,
@@ -129,7 +138,7 @@ class DetailController extends BaseApiController
         $paymentModels = \common\models\Transaction::getAllSuccessfulTransaction($this->model->id);
         $paymentDetails = [];
         foreach ($paymentModels as $paymentModel) {
-            $paymentDetails[] = [
+            $paymentDetails[$paymentModel['module']][] = [
                 'transaction_id' => $paymentModel['transaction_id'],
                 'module' => $paymentModel['module'],
                 'amount' => $paymentModel['amount'],
@@ -150,12 +159,12 @@ class DetailController extends BaseApiController
     {
         $payStatus = $this->model->pay_status;
         if ($payStatus == Student::PAY_STATUS_UNPAID) {
-            throw new \components\exceptions\AppException('You are not allowed to access this url.', 403);
+            return $this->failedResponse('ERR080', 'You are not allowed to access eservices');
         }
 
         $applicationStatus = $this->model->application_status;
         if ($applicationStatus == Student::APPLICATION_STATUS_REJECTED || $applicationStatus == Student::APPLICATION_PERMANENTLY_REJECTED) {
-            throw new \components\exceptions\AppException('You are not allowed to access this url.', 403);
+            return $this->failedResponse('ERR081', 'You are not allowed to access eservices');
         }
         $studentId = $this->model->id;
         $eserviceModels = \common\models\StudentEservice::getStudentEservices($studentId);
@@ -241,7 +250,7 @@ class DetailController extends BaseApiController
                 'id' => $notificationModel['id'],
                 'type' => $notificationModel['type'],
                 'message' => $notificationModel['message'],
-                'created_on' => date('d-m-Y h:i:s A', $notificationModel['created_on']),
+                'created_on' => date('D M Y h:i A', $notificationModel['created_on']),
             ];
         }
 
@@ -256,4 +265,77 @@ class DetailController extends BaseApiController
 
         return $this->failedResponse('ERR090', 'No notification added');
     }
+
+    public function actionPcpDetail()
+    {
+        //$model = \common\models\PcpBatchStudent::findByStudentId(565601, ['resultCount' => ModelCache::RETURN_ALL, 'resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
+        $pcpModels = \common\models\PcpBatchStudent::findByStudentId($this->model->id, ['resultCount' => ModelCache::RETURN_ALL, 'resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
+        $pcpDetails = [];
+        foreach($pcpModels as $pk=>$pcpModel) {
+            $pcpDetails[$pk] = [
+                'pcp_batch_guid' => $pcpModel->pcpBatch->guid,
+                'pcp_batch_name' => $pcpModel->pcpBatch->name,
+                'course_code' => $pcpModel->pcpBatch->course_code,
+                'course_code' => $pcpModel->pcpBatch->courseCode->name,
+                'pcp_updated' => date('d-m-Y h:i', $pcpModel->pcpBatch->modified_on),
+                'calendar_list' => []
+            ];
+            foreach($pcpModel->pcpBatch->pcpCalendars as $pcpCalendar) {
+                $pcpDetails[$pk]['calendar_list'][] = [
+                    'date' => $pcpCalendar->date,
+                    'start_time' => $pcpCalendar->start_time,
+                    'end_time' => $pcpCalendar->end_time,
+                    'tutor_name' => $pcpCalendar->tutor_name,
+                    'date' => $pcpCalendar->date,
+                    'updated' => date('d-m-Y h:i', $pcpCalendar->modified_on)
+                ];
+            }
+        }
+
+        if (count($pcpDetails) > 0) {
+            return $this->successReponse(
+                $this->statusCode,
+                [
+                    'pcp_details' => $pcpDetails,
+                ]
+            );
+        }
+    }
+
+    public function actionTMAStatus()
+    {
+        //$model = \common\models\PcpBatchStudent::findByStudentId(565601, ['resultCount' => ModelCache::RETURN_ALL, 'resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
+        $subjectModels = \common\models\StudentSubject::findByStudentId($this->model->id, ['resultCount' => ModelCache::RETURN_ALL, 'resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
+        $pcpDetails = [];
+        foreach($subjectModels as $sk=>$subjectModel) {
+            $pcpDetails[$pk] = [
+                'pcp_batch_guid' => $pcpModel->pcpBatch->guid,
+                'pcp_batch_name' => $pcpModel->pcpBatch->name,
+                'course_code' => $pcpModel->pcpBatch->course_code,
+                'course_code' => $pcpModel->pcpBatch->courseCode->name,
+                'pcp_updated' => date('d-m-Y h:i', $pcpModel->pcpBatch->modified_on),
+                'calendar_list' => []
+            ];
+            foreach($pcpModel->pcpBatch->pcpCalendars as $pcpCalendar) {
+                $pcpDetails[$pk]['calendar_list'][] = [
+                    'date' => $pcpCalendar->date,
+                    'start_time' => $pcpCalendar->start_time,
+                    'end_time' => $pcpCalendar->end_time,
+                    'tutor_name' => $pcpCalendar->tutor_name,
+                    'date' => $pcpCalendar->date,
+                    'updated' => date('d-m-Y h:i', $pcpCalendar->modified_on)
+                ];
+            }
+        }
+
+        if (count($pcpDetails) > 0) {
+            return $this->successReponse(
+                $this->statusCode,
+                [
+                    'pcp_details' => $pcpDetails,
+                ]
+            );
+        }
+    }
+
 }
