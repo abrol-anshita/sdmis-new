@@ -167,6 +167,7 @@ class AuthController extends BaseApiController
                         'password_reset_token' => $student->password_reset_token,
                         'mobile' => $mobile,
                         'otp_id' => $mobileOtpModel->id,
+                        'otp' => $mobileOtpModel->otp // to be removed
                     ],
                     'OTP sent successfully'
                 );
@@ -218,7 +219,7 @@ class AuthController extends BaseApiController
             );
         }
 
-        return $this->failedResponse('ERR222', 'OTP sent already');        
+        return $this->failedResponse('ERR222', 'OTP is not valid');     
     }
 
     public function actionResetPassword()
