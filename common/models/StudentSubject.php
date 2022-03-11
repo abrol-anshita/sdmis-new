@@ -604,8 +604,6 @@ class StudentSubject extends BaseStudentSubject
         return [
             self::TMA_EVALUATION_STATUS_PENDING => 'TMA Evaluation Pending',
             self::TMA_EVALUATION_STATUS_COMPLETED => 'TMA Evaluated',
-            
-            
         ]; 
     }
     public static function getIsTmaChecked()

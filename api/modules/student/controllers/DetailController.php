@@ -6,6 +6,7 @@ use Yii;
 use common\models\caching\ModelCache;
 use common\models\Student;
 use common\models\StudentSubject;
+use Exception;
 
 class DetailController extends BaseApiController
 {
@@ -22,7 +23,7 @@ class DetailController extends BaseApiController
         $this->basicAuthorization = TRUE;
         $this->encryption = TRUE;
         if (\Yii::$app->params['applicationEnv'] == 'DEV') {
-            $this->encryption = FALSE;
+            // $this->encryption = FALSE;
         }
 
         return parent::beforeAction($action);
@@ -192,35 +193,43 @@ class DetailController extends BaseApiController
 
     public function actionPrint()
     {
-        $doc_type = 'transaction';
+        try {
+            $type = Yii::$app->request->post('type');
+            if (!$type || !in_array($type, [self::DOC_TYPE_TRANSACTION, self::DOC_TYPE_ADMISSION_FORM, self::DOC_TYPE_ID_CARD, self::DOC_TYPE_PRACTICAL_HALL_TICKET, self::DOC_TYPE_THEORY_HALL_TICKET, self::DOC_TYPE_PCP_HALL_TICKET])) {
+                return $this->failedResponse('ERR130', 'Not a valid type');
+            }
 
-        $printContent = '';
-        if ($doc_type == self::DOC_TYPE_TRANSACTION) {
-            $printContent = $this->_getPaymentReciept();
-        }
+            $value = Yii::$app->request->post('value');
 
-        if (!empty($printContent)) {
-            return $this->successReponse(
-                $this->statusCode,
-                [
-                    'content' => base64_encode($printContent)
-                ]
-            );
-        }
+            $printContent = '';
+            if ($type == self::DOC_TYPE_TRANSACTION) {
+                $printContent = $this->_getPaymentReciept($value);
+            } elseif ($type == self::DOC_TYPE_ADMISSION_FORM) {
+                $printContent = $this->_getAdmissionFormPrint();
+            } elseif ($type == self::DOC_TYPE_ID_CARD) {
+                $printContent = $this->_getIdCardPrint();
+            }
+
+            if (!empty($printContent)) {
+                return $this->successReponse(
+                    $this->statusCode,
+                    [
+                        'content' => base64_encode($printContent)
+                    ]
+                );
+            }
+        } catch(Exception $e) {
+            return $this->failedResponse('ERR131', $e->getMessage());
+        }        
     }
 
-    private function _getPaymentReciept()
+    private function _getPaymentReciept($transactionId)
     {
-
-        $transactionId = '16a832305f96f46ec2071bcf49544b3308bb30fa41295d3890ca8168edfaa9b84024442';
-
-        $transactionId = Yii::$app->security->validateData($transactionId, Yii::$app->params['hashKey']);
-
         if (!$transactionId) {
             throw new \components\exceptions\AppException('Invalid payment details');
         }
 
-        $paymentDetails = \common\models\Transaction::findById($transactionId, [
+        $paymentDetails = \common\models\Transaction::findByTransactionId($transactionId, [
             'selectCols' => ['transaction.*', 'student_fee.module'],
             'joinStudentFee' => 'leftJoin',
         ]);
@@ -237,6 +246,46 @@ class DetailController extends BaseApiController
             'paymentDetails' => $paymentDetails,
             'studentModel' => $this->model,
             'scenario' => 'api'
+        ]);
+    }
+
+    private function _getAdmissionFormPrint()
+    {
+        if (!$transactionId) {
+            throw new \components\exceptions\AppException('Invalid payment details');
+        }
+
+        $paymentDetails = \common\models\Transaction::findByTransactionId($transactionId, [
+            'selectCols' => ['transaction.*', 'student_fee.module'],
+            'joinStudentFee' => 'leftJoin',
+        ]);
+        if (empty($paymentDetails)) {
+            throw new \components\exceptions\AppException('No paid data found !!');
+        }
+        $responseMode = json_decode($paymentDetails['response'], true);
+        if (!empty($responseMode['mode'])) {
+            $paymentDetails['payment_mode'] = \common\models\Transaction::getPaymentModeName($responseMode['mode']);
+        } else {
+            $paymentDetails['payment_mode'] = $paymentDetails['type'];
+        }
+        return $this->renderPartial('@common/views/receipt/payment-receipt', [
+            'paymentDetails' => $paymentDetails,
+            'studentModel' => $this->model,
+            'scenario' => 'api'
+        ]);
+    }
+
+    private function _getIdCardPrint()
+    {
+
+        $data = Student::idCard($this->model);
+
+        $this->layout = false;
+        return $this->renderPartial('@common/views/receipt/id-card', [
+                    'document' => $data['document'],
+                    'subjects' => $data['subjects'],
+                    'model' => $this->model,
+                    'qrAction' => '/search/qrcode'
         ]);
     }
 
@@ -300,42 +349,69 @@ class DetailController extends BaseApiController
                 ]
             );
         }
+
+        return $this->failedResponse('ERR100', 'No pcp batch found');
     }
 
-    public function actionTMAStatus()
+    public function actionTmaStatus()
     {
         //$model = \common\models\PcpBatchStudent::findByStudentId(565601, ['resultCount' => ModelCache::RETURN_ALL, 'resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
-        $subjectModels = \common\models\StudentSubject::findByStudentId($this->model->id, ['resultCount' => ModelCache::RETURN_ALL, 'resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
-        $pcpDetails = [];
+        $subjectModels = StudentSubject::findByStudentId($this->model->id, ['resultCount' => ModelCache::RETURN_ALL, 'resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
+        
+        $tmaStatusDetails = [];
         foreach($subjectModels as $sk=>$subjectModel) {
-            $pcpDetails[$pk] = [
-                'pcp_batch_guid' => $pcpModel->pcpBatch->guid,
-                'pcp_batch_name' => $pcpModel->pcpBatch->name,
-                'course_code' => $pcpModel->pcpBatch->course_code,
-                'course_code' => $pcpModel->pcpBatch->courseCode->name,
-                'pcp_updated' => date('d-m-Y h:i', $pcpModel->pcpBatch->modified_on),
-                'calendar_list' => []
+            $tmaStatusDetails[$sk] = [
+                'subject_code' => $subjectModel->subject_code,
+                'subject' => $subjectModel->subjectCode->name,
+                'tma_marks' => $subjectModel->tma_marks,
+                'tma_status' => StudentSubject::getTmsStatus()[$subjectModel->tma_status],
+                'tma_recieved_status' => StudentSubject::getTmaReceivedStatus()[$subjectModel->tma_received],
+                'tma_allocation_status' => StudentSubject::getTmaAllocatedStatus()[$subjectModel->tma_allocation_status],
+                'tma_evaluation_status' => StudentSubject::getTmaEvaluationStatus()[$subjectModel->tma_evaluation_status],
+                'modified_on' => date('D M Y h:i A', $subjectModel->modified_on)
             ];
-            foreach($pcpModel->pcpBatch->pcpCalendars as $pcpCalendar) {
-                $pcpDetails[$pk]['calendar_list'][] = [
-                    'date' => $pcpCalendar->date,
-                    'start_time' => $pcpCalendar->start_time,
-                    'end_time' => $pcpCalendar->end_time,
-                    'tutor_name' => $pcpCalendar->tutor_name,
-                    'date' => $pcpCalendar->date,
-                    'updated' => date('d-m-Y h:i', $pcpCalendar->modified_on)
-                ];
-            }
         }
+        // print_r($tmaStatusDetails);
+        // print_r($subjectModels);die;
 
-        if (count($pcpDetails) > 0) {
+        if (count($tmaStatusDetails) > 0) {
             return $this->successReponse(
                 $this->statusCode,
                 [
-                    'pcp_details' => $pcpDetails,
+                    'tma_status_details' => $tmaStatusDetails,
                 ]
             );
         }
+        return $this->failedResponse('ERR110', 'No tma marks found');
+    }
+
+    public function actionNewsEvent()
+    {
+        $newsEventModels = \common\models\MstEvent::findCurrentNews(\common\models\MstEvent::STUDENT_NOTIFICATION);
+
+        $newsDetails = [];
+        foreach($newsEventModels as $nk=>$newsEventModel) {
+            $newsDetails[$nk] = [
+                'guid' => $newsEventModel['guid'],
+                'name' => $newsEventModel['name'],
+                'external_link' => $newsEventModel['external_link'],
+                'cdn_paht' => Yii::$app->amazons3->getPrivateMediaUrl($newsEventModel['cdn_path']),
+                'modified_on' => date('D M Y h:i A', $newsEventModel['modified_on'])
+            ];
+        }
+        // print_r($tmaStatusDetails);
+        // print_r($subjectModels);die;
+
+        if (count($newsDetails) > 0) {
+            return $this->successReponse(
+                $this->statusCode,
+                [
+                    'news_details' => $newsDetails,
+                ]
+            );
+        }
+
+        return $this->failedResponse('ERR120', 'No news & event found');
     }
 
 }
