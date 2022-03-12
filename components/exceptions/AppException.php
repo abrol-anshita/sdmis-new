@@ -9,8 +9,11 @@ namespace components\exceptions;
  */
 class AppException extends \yii\base\UserException
 {
-    public function __construct($message = "", $httpCode = 0, $code = 0, \Exception $previous = null)
+    public function __construct($message = "", $httpCode = 0, $code = 0, \Exception $previous = null, $payTmaLateFee = false)
     {
+        if($payTmaLateFee){
+            \Yii::$app->session->setFlash('showPayButton', true);
+        }
         if ($httpCode > 0) {
             throw new \yii\web\HttpException($httpCode, $message, $code, $previous);
         }
