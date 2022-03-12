@@ -8,6 +8,7 @@ use common\models\StudentSubject;
 use common\models\caching\ModelCache;
 use yii\web\UploadedFile;
 use common\models\Block;
+use common\models\BlockDate;
 
 /**
  * Description of TmaController
@@ -73,17 +74,16 @@ class TmaController extends AppController
                     
         ]);
     }
-
     
 	
     public function actionViewAndUploadTma($subjectCode)
     {
-        return $this->redirect(['/registration/tma']);
+        //return $this->redirect(['/registration/tma']);
         $eligible = $this->_checkTmaUploadEligibility();
         if(!$eligible){
            throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
         }  
-       
+
         $subjectModel = StudentSubject::findByStudentId($this->_studentModel->id, [
             'subjectCode' => $subjectCode,
             'isToc' => StudentSubject::IS_TOC_NO,
@@ -94,45 +94,70 @@ class TmaController extends AppController
         if(empty($subjectModel)){
             throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
         }
-        
-        $model = new \frontend\models\UploadTmaForm;
 
-        $model->status = \common\models\StudentSubjectTmaLog::TMA_UPLOAD;
-        
-        $model->subject_code = $subjectCode;
-        $model->studentId = $this->_studentModel->id;
-        
-        
-        $tmaPapers = \common\models\Tma::findBySubjectCode($subjectCode, [
-            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT, 
-            'resultCount' => ModelCache::RETURN_ALL,
-            'isVerified' => \common\models\Tma::IS_VERIFIED_YES,
-            'isDeleted' => \common\models\Tma::IS_DELETED_NO,
-        ]);
-        
-        if(empty($tmaPapers)){
-            throw new \components\exceptions\AppException('No TMA available', 403);
+        // to check tma due date and tma late fee status
+        $current_block = \common\models\Block::getActiveBlock(\common\models\Stream::STREAM_1CODE);
+        $current_academic_code = \common\models\AcademicYear::getActiveAcademicYearCode(\common\models\Stream::STREAM_1CODE);
+        if ($current_block == Block::STREAM_1BLOCK_1_CODE) {
+            $blockCode = Block::STREAM_1BLOCK_1_CODE;
+            $previousAcademicCode = $current_academic_code - 1;
         }
+        if ($current_block == Block::STREAM_1BLOCK_2_CODE) {
+            $blockCode = Block::STREAM_1BLOCK_1_CODE;
+            $previousAcademicCode = $current_academic_code;
+        }
+        $blockData = BlockDate::findByStreamCode(\common\models\Stream::STREAM_1CODE, [
+            'blockCode' =>  $blockCode,
+            'academicYearCode' => $previousAcademicCode,
+            'isActive' => 1
+        ]);
+        $currentDateTime = date('Y-m-d H:i:s');
+        $tmaReceivingEndDateTime = date('Y-m-d 24:00:00', strtotime($blockData['tma_receiving_end_date']));
         
-        // echo '<pre>';
-        // print_r($tmaPapers);die;
+        
+        if ($currentDateTime > $tmaReceivingEndDateTime && $subjectModel['tma_received'] != StudentSubject::TMA_FEE_RECEIVED) {
+            throw new \components\exceptions\AppException("Sorry, Currently we are not allowing you to upload Tma. As due date to upload tma is - [".$tmaReceivingEndDateTime."] To upload tma pay tma late fee",0,0,null,true);
+        }
+        elseif(($currentDateTime < $tmaReceivingEndDateTime) || ($currentDateTime > $tmaReceivingEndDateTime && $subjectModel['tma_received'] == StudentSubject::TMA_FEE_RECEIVED )){
 
-        if (Yii::$app->request->isPost && !empty($subjectCode) &&  $model->load(Yii::$app->request->post()) ) {
-          
-            $mediumCode = Yii::$app->request->post('mediumCode');
-            $model->mediumCode = !empty($mediumCode) ? $mediumCode : ''; 
+            $model = new \frontend\models\UploadTmaForm;
+
+            $model->status = \common\models\StudentSubjectTmaLog::TMA_UPLOAD;
+            
             $model->subject_code = $subjectCode;
-            $model->tma_papers = UploadedFile::getInstance($model, 'tma_papers');
             $model->studentId = $this->_studentModel->id;
             
-            if ($model->validate() && $model->save()) {               
-                $this->setSuccessMessage("Tma uploaded successfully.");
-                return $this->redirect(\yii\helpers\Url::toRoute(['/home/dashboard']));
-            } else {
-                $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));    
+            
+            $tmaPapers = \common\models\Tma::findBySubjectCode($subjectCode, [
+                'resultFormat' => ModelCache::RETURN_TYPE_OBJECT, 
+                'resultCount' => ModelCache::RETURN_ALL,
+                'isVerified' => \common\models\Tma::IS_VERIFIED_YES,
+                'isDeleted' => \common\models\Tma::IS_DELETED_NO,
+            ]);
+            
+            if(empty($tmaPapers)){
+                throw new \components\exceptions\AppException('No TMA available', 403);
             }
-        } 
-    
+            
+            // echo '<pre>';
+            // print_r($tmaPapers);die;
+
+            if (Yii::$app->request->isPost && !empty($subjectCode) &&  $model->load(Yii::$app->request->post()) ) {
+            
+                $mediumCode = Yii::$app->request->post('mediumCode');
+                $model->mediumCode = !empty($mediumCode) ? $mediumCode : ''; 
+                $model->subject_code = $subjectCode;
+                $model->tma_papers = UploadedFile::getInstance($model, 'tma_papers');
+                $model->studentId = $this->_studentModel->id;
+                
+                if ($model->validate() && $model->save()) {               
+                    $this->setSuccessMessage("Tma uploaded successfully.");
+                    return $this->redirect(\yii\helpers\Url::toRoute(['/home/dashboard']));
+                } else {
+                    $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));    
+                }
+            } 
+        }
         return $this->render('view-and-upload-tma',[
             'tmaPapers' => $tmaPapers,
             'model' => $model

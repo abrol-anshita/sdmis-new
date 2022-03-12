@@ -7,6 +7,8 @@
 use yii\helpers\Html;
 
 $this->title = $name;
+$payTmaLateFee = false;
+
 ?>
 <!-- Begin Error section -->
 <div class="error__theme">
@@ -21,4 +23,10 @@ $this->title = $name;
     <div class="error__theme__action">
         <a href="<?= \Yii::$app->request->referrer ?>"><i class="fa fa-home"></i> Home</a>
     </div>
+    <?php if (Yii::$app->session->hasFlash('showPayButton')){ $payTmaLateFee = true; }?>
+    <?php if ($payTmaLateFee): ?>
+        <div class="error__theme__action">
+        <?= Html::a('Tma Late Fee', ['/registration/tma'], ['class' => 'button button--small button--radius blue']) ?>
+        </div>
+    <?php endif; ?>
 </div>
