@@ -137,6 +137,9 @@ class DetailController extends BaseApiController
     {
         // print_r($this->model);die;
         $paymentModels = \common\models\Transaction::getAllSuccessfulTransaction($this->model->id);
+        if (!$paymentModels) {
+            return $this->failedResponse('ERR120', 'You have not done any payment');
+        }
         $paymentDetails = [];
         foreach ($paymentModels as $paymentModel) {
             $paymentDetails[$paymentModel['module']][] = [
@@ -160,12 +163,12 @@ class DetailController extends BaseApiController
     {
         $payStatus = $this->model->pay_status;
         if ($payStatus == Student::PAY_STATUS_UNPAID) {
-            return $this->failedResponse('ERR080', 'You are not allowed to access eservices');
+            return $this->failedResponse('ERR080', 'Unpaid students are not allowed to access eservices');
         }
 
         $applicationStatus = $this->model->application_status;
         if ($applicationStatus == Student::APPLICATION_STATUS_REJECTED || $applicationStatus == Student::APPLICATION_PERMANENTLY_REJECTED) {
-            return $this->failedResponse('ERR081', 'You are not allowed to access eservices');
+            return $this->failedResponse('ERR081', 'Rejected are not allowed to access eservices');
         }
         $studentId = $this->model->id;
         $eserviceModels = \common\models\StudentEservice::getStudentEservices($studentId);
