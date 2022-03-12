@@ -9,6 +9,7 @@ use common\models\caching\ModelCache;
 use yii\web\UploadedFile;
 use common\models\Block;
 use common\models\BlockDate;
+use common\models\StudentFee;
 
 /**
  * Description of TmaController
@@ -95,7 +96,7 @@ class TmaController extends AppController
             throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
         }
 
-        // to check tma due date and tma late fee status
+        // to check tma due date and pay late fee
         $current_block = \common\models\Block::getActiveBlock(\common\models\Stream::STREAM_1CODE);
         $current_academic_code = \common\models\AcademicYear::getActiveAcademicYearCode(\common\models\Stream::STREAM_1CODE);
         if ($current_block == Block::STREAM_1BLOCK_1_CODE) {
@@ -113,12 +114,59 @@ class TmaController extends AppController
         ]);
         $currentDateTime = date('Y-m-d H:i:s');
         $tmaReceivingEndDateTime = date('Y-m-d 24:00:00', strtotime($blockData['tma_receiving_end_date']));
-        
+        $tma_receiving_start_dateTime = date('Y-m-d 00:00:00', strtotime($blockData['tma_receiving_end_date']));
+
+        //to show tma end date only in AppException
+        $tmaReceivingEndDate = date('d-m-Y', strtotime($blockData['tma_receiving_end_date']));
+        //to show tma end date only in AppException
         
         if ($currentDateTime > $tmaReceivingEndDateTime && $subjectModel['tma_received'] != StudentSubject::TMA_FEE_RECEIVED) {
-            throw new \components\exceptions\AppException("Sorry, Currently we are not allowing you to upload Tma. As due date to upload tma is - [".$tmaReceivingEndDateTime."] To upload tma pay tma late fee",0,0,null,true);
+            throw new \components\exceptions\AppException("Sorry, Currently we are not allowing you to upload Tma. \n As due date to upload tma was - [".$tmaReceivingEndDate."]\n To upload tma pay tma late fee",0,0,null,true);
         }
-        elseif(($currentDateTime < $tmaReceivingEndDateTime) || ($currentDateTime > $tmaReceivingEndDateTime && $subjectModel['tma_received'] == StudentSubject::TMA_FEE_RECEIVED )){
+        elseif(( $currentDateTime >= $tma_receiving_start_dateTime && $currentDateTime < $tmaReceivingEndDateTime) || ($currentDateTime > $tmaReceivingEndDateTime && $subjectModel['tma_received'] == StudentSubject::TMA_FEE_RECEIVED )){
+
+            if(($currentDateTime > $tmaReceivingEndDateTime && $subjectModel['tma_received'] == StudentSubject::TMA_FEE_RECEIVED )){
+
+                $hasSubjectFees = false;
+
+                //to check tma late fee paid for current year or not
+                $studentFeesModel = StudentFee::findByStudentId($this->_studentModel->id, [
+                    'module' => StudentFee::MODULE_TMA_FEE,
+                    'payStatus' => StudentFee::STATUS_PAID,
+                    'resultCount' => ModelCache::RETURN_ALL,
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+                ]);
+
+                foreach($studentFeesModel as $feeModel){
+                    if ($feeModel['created_on'] > strtotime($tmaReceivingEndDateTime)){
+                        $otherDetails = \yii\helpers\Json::decode($feeModel['other_details']);
+                        if(in_array($subjectCode, $otherDetails['selectedSubjects'])){
+                            $hasSubjectFees = true;
+                            break;
+                        }
+                    }
+                }
+
+
+                if(!$hasSubjectFees){
+                    throw new \components\exceptions\AppException("Sorry, Currently we are not allowing you to upload Tma. \n As due date to upload tma was - [".$tmaReceivingEndDate."]\n To upload tma pay tma late fee",0,0,null,true);
+                }
+
+
+                if ($hasSubjectFees) {
+                    $studentSubject = StudentSubject::findByParams([
+                        'studentId' => $this->_studentModel->id,
+                        'subjectCode' => $subjectCode,
+                        'isToc' => StudentSubject::IS_TOC_NO,
+                        'isTmaReceived' => StudentSubject::TMA_FEE_RECEIVED,
+                        'resultFormat' => caching\ModelCache::RETURN_TYPE_OBJECT
+                    ]);
+                    if (empty($studentSubject)){
+                        throw new \components\exceptions\AppException("Sorry, Currently we are not allowing you to upload Tma. \n As due date to upload tma was - [".$tmaReceivingEndDate."]\n To upload tma pay tma late fee",0,0,null,true);
+                    }
+                }
+                
+            }
 
             $model = new \frontend\models\UploadTmaForm;
 

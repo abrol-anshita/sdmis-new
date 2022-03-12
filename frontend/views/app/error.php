@@ -26,7 +26,7 @@ $payTmaLateFee = false;
     <?php if (Yii::$app->session->hasFlash('showPayButton')){ $payTmaLateFee = true; }?>
     <?php if ($payTmaLateFee): ?>
         <div class="error__theme__action">
-        <?= Html::a('Tma Late Fee', ['/registration/tma'], ['class' => 'button button--small button--radius blue']) ?>
+        <?= Html::a('Pay Tma Late Fee', ['/registration/tma'], ['class' => 'button button--small button--radius blue']) ?>
         </div>
     <?php endif; ?>
 </div>

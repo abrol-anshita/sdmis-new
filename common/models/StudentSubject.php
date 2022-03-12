@@ -162,6 +162,11 @@ class StudentSubject extends BaseStudentSubject
         if(isset($params['inTmaReceived'])){
             $modelAQ->andWhere(['IN', $tableName. '.tma_received', $params['inTmaReceived']]);
         }
+
+        if(isset($params['isTmaReceived'])){
+            $modelAQ->andWhere($tableName . '.tma_received =:isTmaReceived', [':isTmaReceived' => $params['isTmaReceived']]);
+        }
+        
         if(isset($params['tocStatus'])){
             $modelAQ->andWhere($tableName . '.transfer_of_credit_status =:tocStatus', [':tocStatus' => $params['tocStatus']]);
         }
