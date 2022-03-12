@@ -149,17 +149,18 @@ class TmaController extends AppController
 
 
                 if(!$hasSubjectFees){
-                    throw new \components\exceptions\AppException("Sorry, Currently we are not allowing you to upload Tma. \n As due date to upload tma was - [".$tmaReceivingEndDate."]\n To upload tma pay tma late fee",0,0,null,true);
+                    throw new \components\exceptions\AppException("2Sorry, Currently we are not allowing you to upload Tma. \n As due date to upload tma was - [".$tmaReceivingEndDate."]\n To upload tma pay tma late fee",0,0,null,true);
                 }
 
 
                 if ($hasSubjectFees) {
-                    $studentSubject = StudentSubject::findByParams([
-                        'studentId' => $this->_studentModel->id,
+                    
+                    $studentSubject = StudentSubject::findByStudentId($this->_studentModel->id, [
                         'subjectCode' => $subjectCode,
                         'isToc' => StudentSubject::IS_TOC_NO,
                         'isTmaReceived' => StudentSubject::TMA_FEE_RECEIVED,
-                        'resultFormat' => caching\ModelCache::RETURN_TYPE_OBJECT
+                        'resultFormat' => ModelCache::RETURN_TYPE_OBJECT 
+                      
                     ]);
                     if (empty($studentSubject)){
                         throw new \components\exceptions\AppException("Sorry, Currently we are not allowing you to upload Tma. \n As due date to upload tma was - [".$tmaReceivingEndDate."]\n To upload tma pay tma late fee",0,0,null,true);
