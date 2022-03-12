@@ -50,7 +50,7 @@ if(!empty($model->existing_learner)) {
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 <title>::Student ID-CARD::</title>
-    <link rel="stylesheet" type="text/css"  href="<?= Yii::$app->params['staticHttpPath']?>/dist/pdf/print.css"  />
+    <link rel="stylesheet" type="text/css" href="<?= Yii::$app->params['staticHttpPath']?>/dist/pdf/print.css"  />
 <style type="text/css">
 * {
   margin: 0px;
