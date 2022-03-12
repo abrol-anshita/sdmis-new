@@ -114,7 +114,7 @@ class TmaController extends AppController
         ]);
         $currentDateTime = date('Y-m-d H:i:s');
         $tmaReceivingEndDateTime = date('Y-m-d 24:00:00', strtotime($blockData['tma_receiving_end_date']));
-        $tma_receiving_start_dateTime = date('Y-m-d 00:00:00', strtotime($blockData['tma_receiving_end_date']));
+        $tma_receiving_start_dateTime = date('Y-m-d 00:00:00', strtotime($blockData['tma_receiving_start_date']));
 
         //to show tma end date only in AppException
         $tmaReceivingEndDate = date('d-m-Y', strtotime($blockData['tma_receiving_end_date']));
