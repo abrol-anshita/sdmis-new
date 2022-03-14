@@ -340,8 +340,6 @@ class DetailController extends BaseApiController
 
     private function _getPcpHallTicket()
     {
-        Yii::$app->db->createCommand("SET SESSION sql_mode=(SELECT REPLACE(@@sql_mode,'ONLY_FULL_GROUP_BY',''))")->execute();
-
         $data = \common\models\PcpCalendar::hallTicket($this->model);
         // echo '<pre>';
         // print_r($data);die;
