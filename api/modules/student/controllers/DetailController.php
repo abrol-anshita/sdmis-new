@@ -214,6 +214,12 @@ class DetailController extends BaseApiController
                 $printContent = $this->_getAdmissionFormPrint();
             } elseif ($type == self::DOC_TYPE_ID_CARD) {
                 $printContent = $this->_getIdCardPrint();
+            } elseif ($type == self::DOC_TYPE_PCP_HALL_TICKET) {
+                $printContent = $this->_getPcpHallTicket();
+            } elseif ($type == self::DOC_TYPE_THEORY_HALL_TICKET) {
+                $printContent = $this->_getPracticalHallTicket();
+            } elseif ($type == self::DOC_TYPE_THEORY_HALL_TICKET) {
+                $printContent = $this->_getHallTicket();
             }
 
             if (!empty($printContent)) {
@@ -224,9 +230,9 @@ class DetailController extends BaseApiController
                     ]
                 );
             }
-        } catch(Exception $e) {
+        } catch (Exception $e) {
             return $this->failedResponse('ERR131', $e->getMessage());
-        }        
+        }
     }
 
     private function _getPaymentReciept($transactionId)
@@ -257,27 +263,36 @@ class DetailController extends BaseApiController
 
     private function _getAdmissionFormPrint()
     {
-        if (!$transactionId) {
-            throw new \components\exceptions\AppException('Invalid payment details');
+        $model = $this->model;
+        if ($this->model->pay_status !== Student::PAY_STATUS_PAID) {
+            throw new \components\exceptions\AppException('Only paid students allowed to perform this action', 401);
         }
 
-        $paymentDetails = \common\models\Transaction::findByTransactionId($transactionId, [
-            'selectCols' => ['transaction.*', 'student_fee.module'],
-            'joinStudentFee' => 'leftJoin',
+        $subjects = \common\models\StudentSubject::getStudentSubject($model->id, ['notToc' => true]);
+        $studentStudyCentes = \common\models\StudentStudyCenter::getSelectedCenters($model->id);
+        $studentExamCentes = \common\models\ExamOnDemand::getSelectedCenters($model->id);
+        $studentDocuments = \yii\helpers\ArrayHelper::map(\common\models\StudentDocument::getDocuments($model->id), 'type', 'cdn_path');
+        $studentFees = \common\models\StudentFee::getStudentFeesByStudentId($model->id);
+        $studentPreviousSubjects = \common\models\StudentPreviousSubject::findByStudentId($model->id, [
+            'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
+            'isToc' => \common\models\StudentPreviousSubject::IS_TOC_YES
         ]);
-        if (empty($paymentDetails)) {
-            throw new \components\exceptions\AppException('No paid data found !!');
-        }
-        $responseMode = json_decode($paymentDetails['response'], true);
-        if (!empty($responseMode['mode'])) {
-            $paymentDetails['payment_mode'] = \common\models\Transaction::getPaymentModeName($responseMode['mode']);
-        } else {
-            $paymentDetails['payment_mode'] = $paymentDetails['type'];
-        }
-        return $this->renderPartial('@common/views/receipt/payment-receipt', [
-            'paymentDetails' => $paymentDetails,
-            'studentModel' => $this->model,
-            'scenario' => 'api'
+        $studentTransaction = \common\models\Transaction::getAllSuccessfulTransaction($model->id, [
+            'paidOnly' => true
+        ]);
+
+        $studentAddress = \common\models\StudentAddress::getStudentAddress($model->id);
+        return $this->renderPartial('@common/views/receipt/_print-form', [
+            'student' => $model,
+            'subjects' => $subjects,
+            'studentPreviousSubjects' => $studentPreviousSubjects,
+            'studentStudyCentes' => $studentStudyCentes,
+            'studentExamCentes' => $studentExamCentes,
+            'studentDocuments' => $studentDocuments,
+            'studentFees' => $studentFees,
+            'studentTransaction' => $studentTransaction,
+            'studentAddress' => $studentAddress,
+            'skipRoleCheck' => true
         ]);
     }
 
@@ -288,10 +303,55 @@ class DetailController extends BaseApiController
 
         $this->layout = false;
         return $this->renderPartial('@common/views/receipt/id-card', [
-                    'document' => $data['document'],
-                    'subjects' => $data['subjects'],
-                    'model' => $this->model,
-                    'qrAction' => '/search/qrcode'
+            'document' => $data['document'],
+            'subjects' => $data['subjects'],
+            'model' => $this->model,
+            'qrAction' => '/search/qrcode'
+        ]);
+    }
+
+    public function _getHallTicket()
+    {
+        $studentId = $this->_studentModel->id;
+
+        $data = Student::hallTicket($this->_studentModel);
+        $this->layout = false;
+        return $this->renderPartial('@common/views/receipt/hall-ticket', [
+            'examOnDemandModel' => $data['onDemand'],
+            'photo' => $data['photo'],
+            'studentModel' => $this->_studentModel,
+            'qrAction' => '/search/qrcode',
+            'excludeJS' => true
+        ]);
+    }
+
+    public function _getPracticalHallTicket()
+    {
+        $data = Student::practicalHallTicket($this->model);
+        $this->layout = false;
+        return $this->renderPartial('@common/views/receipt/practical-hall-ticket', [
+            'examOnDemandModel' => $data['onDemand'],
+            'photo' => $data['photo'],
+            'studentModel' => $this->model,
+            'qrAction' => '/search/qrcode',
+            'excludeJS' => true
+        ]);
+    }
+
+    private function _getPcpHallTicket()
+    {
+        Yii::$app->db->createCommand("SET SESSION sql_mode=(SELECT REPLACE(@@sql_mode,'ONLY_FULL_GROUP_BY',''))")->execute();
+
+        $data = \common\models\PcpCalendar::hallTicket($this->model);
+        // echo '<pre>';
+        // print_r($data);die;
+        $this->layout = false;
+        return $this->renderPartial('@common/views/receipt/pcp-hall-ticket', [
+            'modal' => $this->model,
+            'photo' => $data['photo'],
+            'list' => $data['list'],
+            'qrAction' => '/student/qrcode',
+            'excludeJS' => true
         ]);
     }
 
@@ -326,7 +386,7 @@ class DetailController extends BaseApiController
         //$model = \common\models\PcpBatchStudent::findByStudentId(565601, ['resultCount' => ModelCache::RETURN_ALL, 'resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
         $pcpModels = \common\models\PcpBatchStudent::findByStudentId($this->model->id, ['resultCount' => ModelCache::RETURN_ALL, 'resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
         $pcpDetails = [];
-        foreach($pcpModels as $pk=>$pcpModel) {
+        foreach ($pcpModels as $pk => $pcpModel) {
             $pcpDetails[$pk] = [
                 'pcp_batch_guid' => $pcpModel->pcpBatch->guid,
                 'pcp_batch_name' => $pcpModel->pcpBatch->name,
@@ -335,7 +395,7 @@ class DetailController extends BaseApiController
                 'pcp_updated' => date('d-m-Y h:i', $pcpModel->pcpBatch->modified_on),
                 'calendar_list' => []
             ];
-            foreach($pcpModel->pcpBatch->pcpCalendars as $pcpCalendar) {
+            foreach ($pcpModel->pcpBatch->pcpCalendars as $pcpCalendar) {
                 $pcpDetails[$pk]['calendar_list'][] = [
                     'date' => $pcpCalendar->date,
                     'start_time' => $pcpCalendar->start_time,
@@ -363,9 +423,9 @@ class DetailController extends BaseApiController
     {
         //$model = \common\models\PcpBatchStudent::findByStudentId(565601, ['resultCount' => ModelCache::RETURN_ALL, 'resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
         $subjectModels = StudentSubject::findByStudentId($this->model->id, ['resultCount' => ModelCache::RETURN_ALL, 'resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
-        
+
         $tmaStatusDetails = [];
-        foreach($subjectModels as $sk=>$subjectModel) {
+        foreach ($subjectModels as $sk => $subjectModel) {
             $tmaStatusDetails[$sk] = [
                 'subject_code' => $subjectModel->subject_code,
                 'subject' => $subjectModel->subjectCode->name,
@@ -397,7 +457,7 @@ class DetailController extends BaseApiController
         $newsEventModels = \common\models\MstEvent::findCurrentNews(\common\models\MstEvent::STUDENT_NOTIFICATION);
 
         $newsDetails = [];
-        foreach($newsEventModels as $nk=>$newsEventModel) {
+        foreach ($newsEventModels as $nk => $newsEventModel) {
             $newsDetails[$nk] = [
                 'guid' => $newsEventModel['guid'],
                 'name' => $newsEventModel['name'],
@@ -420,5 +480,4 @@ class DetailController extends BaseApiController
 
         return $this->failedResponse('ERR120', 'No news & event found');
     }
-
 }

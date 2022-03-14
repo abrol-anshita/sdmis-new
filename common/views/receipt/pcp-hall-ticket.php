@@ -402,7 +402,10 @@ table.dataview th.dataview-head span.edit-bt {
         </table>
     </div>
 </div>
-<?= $this->render('/layouts/partials/_javascript.php') ?>
+<?php if (!isset($excludeJS)):
+  echo $this->render('/layouts/partials/_javascript.php');
+endif;
+?>
 <script type="text/javascript">
             $('.print').on('click', function () {
                 window.print();

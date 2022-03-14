@@ -175,7 +175,7 @@ class PcpCalendar extends BasePcpCalendar
       // print_r($queryParams);die;
         $list = self::findByParams($queryParams);
         if (empty ($list)) {
-            throw new \components\exceptions\AppException('Sorry, Your Batch Is Not Created By Your Study Centre Till Yet.');
+            // throw new \components\exceptions\AppException('Sorry, Your Batch Is Not Created By Your Study Centre Till Yet.');
         }
         return [
             'modal' => $model,
