@@ -216,7 +216,7 @@ class DetailController extends BaseApiController
                 $printContent = $this->_getIdCardPrint();
             } elseif ($type == self::DOC_TYPE_PCP_HALL_TICKET) {
                 $printContent = $this->_getPcpHallTicket();
-            } elseif ($type == self::DOC_TYPE_THEORY_HALL_TICKET) {
+            } elseif ($type == self::DOC_TYPE_PRACTICAL_HALL_TICKET) {
                 $printContent = $this->_getPracticalHallTicket();
             } elseif ($type == self::DOC_TYPE_THEORY_HALL_TICKET) {
                 $printContent = $this->_getHallTicket();
