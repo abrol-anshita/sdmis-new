@@ -79,6 +79,8 @@ class DetailController extends BaseApiController
             if (!empty($this->model->studyCenter->pincode)) {
                 $scAddress .= ' - ' . $this->model->studyCenter->pincode;
             }
+            $option = ['type' => \common\models\StudentDocument::PHOTO];
+            $photo = \common\models\StudentDocument::getStudentPhotoForAttendance($this->model->id, $option);
             $data['study_center'] = [
                 'guid' => $this->model->studyCenter->guid,
                 'code' => $this->model->studyCenter->code,
@@ -87,7 +89,8 @@ class DetailController extends BaseApiController
                 'std_code' => $this->model->studyCenter->std_code,
                 'phone_no' => $this->model->studyCenter->phone_no,
                 'mobile_no' => $this->model->studyCenter->mobile_no,
-                'email' => $this->model->studyCenter->email
+                'email' => $this->model->studyCenter->email,
+                'photo' => $photo
             ];
         }
 
@@ -371,7 +374,8 @@ class DetailController extends BaseApiController
                 'tma_recieved_status' => StudentSubject::getTmaReceivedStatus()[$subjectModel->tma_received],
                 'tma_allocation_status' => StudentSubject::getTmaAllocatedStatus()[$subjectModel->tma_allocation_status],
                 'tma_evaluation_status' => StudentSubject::getTmaEvaluationStatus()[$subjectModel->tma_evaluation_status],
-                'modified_on' => date('D M Y h:i A', $subjectModel->modified_on)
+                'modified_on' => date('D M Y h:i A', $subjectModel->modified_on),
+                'tma_comments' => $subjectModel->tma_comments
             ];
         }
         // print_r($tmaStatusDetails);
@@ -398,7 +402,7 @@ class DetailController extends BaseApiController
                 'guid' => $newsEventModel['guid'],
                 'name' => $newsEventModel['name'],
                 'external_link' => $newsEventModel['external_link'],
-                'cdn_paht' => Yii::$app->amazons3->getPrivateMediaUrl($newsEventModel['cdn_path']),
+                'cdn_path' => Yii::$app->amazons3->getPrivateMediaUrl($newsEventModel['cdn_path']),
                 'modified_on' => date('D M Y h:i A', $newsEventModel['modified_on'])
             ];
         }
