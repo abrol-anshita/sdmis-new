@@ -6,6 +6,11 @@ use yii\helpers\Html;
 use common\models\Stream;
 use common\models\Course;
 
+$this->registerJs("ExamCenterController.getState()");
+$this->registerJs("ExamCenterController.getDistrict()");
+$this->registerJs('RegistrationController.getStateByCountry();');
+$this->registerJs('RegistrationController.getDistrictByState();');
+
 $actionId = $this->context->action->id;
 $queryParam = Yii::$app->request->queryParams;
 $this->title = $actionId;
@@ -210,6 +215,39 @@ $accountHead = common\models\AccountHead::getAccountHeadTitleDropdown(['parentCo
                                                 <option value="">Select Course</option>
                                                 <option value="<?= Course::SECONDARY ?>" <?= (isset($queryParam['course']) && $queryParam['course'] == Course::SECONDARY) ? 'selected' : '' ?>>Secondary</option>
                                                 <option value="<?= Course::SENIOR_SECONDARY ?>" <?= (isset($queryParam['course']) && $queryParam['course'] == Course::SENIOR_SECONDARY) ? 'selected' : '' ?>>Senior Secondary</option>
+                                            </select>                
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <div class="form-group">
+                                            <select name="countryName" class="form-control country" >
+                                                <option value="">Select Country</option>
+                                                <?php foreach (\common\models\location\Country::getCountryDropdown() as $code => $name): ?>
+                                                    <option value="<?= $code ?>" <?= (isset($queryParam['countryName']) && $queryParam['countryName'] == $code) ? 'selected' : '' ?>><?= $name ?></option>
+                                                <?php endforeach; ?>
+
+                                            </select>                
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <div class="form-group">
+                                            <select name="regionalStateName" class="form-control state">
+                                                <option value="">Select State</option>
+                                                <?php foreach (\common\models\location\State::getStateDropdown() as $code => $name): ?>
+                                                    <option value="<?= $code ?>" <?= (isset($queryParam['regionalStateName']) && $queryParam['regionalStateName'] == $code) ? 'selected' : '' ?>><?= $name ?></option>
+                                                <?php endforeach; ?>
+
+                                            </select>                
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <div class="form-group">
+                                            <select name="regionalDistrictName" class="form-control district" >
+                                                <option value="">Select District</option>
+                                                <?php foreach (\common\models\location\District::getDistrictDropdown() as $code => $name): ?>
+                                                    <option value="<?= $code ?>" <?= (isset($queryParam['regionalDistrictName']) && $queryParam['regionalDistrictName'] == $code) ? 'selected' : '' ?>><?= $name ?></option>
+                                                <?php endforeach; ?>
+
                                             </select>                
                                         </div>
                                     </li>
