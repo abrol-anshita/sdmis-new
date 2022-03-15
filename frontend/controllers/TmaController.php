@@ -123,7 +123,7 @@ class TmaController extends AppController
         if ($currentDateTime > $tmaReceivingEndDateTime && $subjectModel['tma_received'] != StudentSubject::TMA_FEE_RECEIVED) {
             throw new \components\exceptions\AppException("Sorry, Currently we are not allowing you to upload Tma. \n As due date to upload tma was - [".$tmaReceivingEndDate."]\n To upload tma pay tma late fee",0,0,null,true);
         }
-        elseif(( $currentDateTime >= $tma_receiving_start_dateTime && $currentDateTime < $tmaReceivingEndDateTime) || ($currentDateTime > $tmaReceivingEndDateTime && $subjectModel['tma_received'] == StudentSubject::TMA_FEE_RECEIVED )){
+        elseif(( $currentDateTime >= $tma_receiving_start_dateTime && $currentDateTime <= $tmaReceivingEndDateTime) || ($currentDateTime > $tmaReceivingEndDateTime && $subjectModel['tma_received'] == StudentSubject::TMA_FEE_RECEIVED )){
 
             if(($currentDateTime > $tmaReceivingEndDateTime && $subjectModel['tma_received'] == StudentSubject::TMA_FEE_RECEIVED )){
 

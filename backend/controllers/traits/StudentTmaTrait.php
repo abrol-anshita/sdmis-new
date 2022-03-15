@@ -506,7 +506,7 @@ trait StudentTmaTrait
              $entryOpen = \common\models\BlockDate::getRCTmaMarkSession(\common\models\Stream::STREAM_1CODE);
         }
         if(!$entryOpen){
-            throw new \components\exceptions\AppException(Yii::t('app', 'TMA Marks Entry have been stopped'));
+            throw new \components\exceptions\AppException(Yii::t('app', 'TMA Received Entry have been stopped'));
         }
         return $entryOpen;
     }
