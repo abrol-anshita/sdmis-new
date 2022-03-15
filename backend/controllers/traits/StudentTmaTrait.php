@@ -82,11 +82,12 @@ trait StudentTmaTrait
 
     public function actionTmaReceivedList()
     {
-        throw new \components\exceptions\AppException(Yii::t('app', 'TMA Receiving Entry have been stopped'));
+        //throw new \components\exceptions\AppException(Yii::t('app', 'TMA Receiving Entry have been stopped'));
       // $this->_checkTMAEntry();
 //        $entryOpen['academic_year_code'] = 2021;
 //        $entryOpen['block_code'] = 11;
         
+        $receieveEntryOpen = $this->_checkTMAReceivingEntry();        
         $entryOpen = $this->_checkTMAEntry();
         $searchModel = new \common\models\search\TmaSearch();
         $searchModel->regional_code = $this->regionalCode;
@@ -108,7 +109,9 @@ trait StudentTmaTrait
     public function actionTmaArchivedReceivedList()
     {
        // $this->_checkTMAEntry();
-        throw new \components\exceptions\AppException(Yii::t('app', 'TMA Receiving Entry have been stopped'));
+        //throw new \components\exceptions\AppException(Yii::t('app', 'TMA Receiving Entry have been stopped'));
+
+        $receieveEntryOpen = $this->_checkTMAReceivingEntry(); 
         $entryOpen = $this->_checkTMAEntry();
         $searchModel = new \common\models\search\TmaSearch();
         $searchModel->regional_code = $this->regionalCode;
@@ -129,7 +132,9 @@ trait StudentTmaTrait
     public function actionTmaLateFeeReceivedList()
     {
       //  $this->_checkTMAEntry();
-        throw new \components\exceptions\AppException(Yii::t('app', 'TMA Receiving Entry have been stopped'));
+        //throw new \components\exceptions\AppException(Yii::t('app', 'TMA Receiving Entry have been stopped'));
+
+        $receieveEntryOpen = $this->_checkTMAReceivingEntry(); 
         $entryOpen = $this->_checkTMAEntry();
         $searchModel = new \common\models\search\TmaSearch();
         $searchModel->regional_code = $this->regionalCode;
@@ -506,9 +511,26 @@ trait StudentTmaTrait
              $entryOpen = \common\models\BlockDate::getRCTmaMarkSession(\common\models\Stream::STREAM_1CODE);
         }
         if(!$entryOpen){
-            throw new \components\exceptions\AppException(Yii::t('app', 'TMA Received Entry have been stopped'));
+            throw new \components\exceptions\AppException(Yii::t('app', 'TMA Marks Entry have been stopped'));
         }
         return $entryOpen;
+    }
+
+    private function _checkTMAReceivingEntry(){
+        $receieveEntryOpen = true;
+        if (Yii::$app->user->hasStudyCenterRole() || Yii::$app->user->hasProjectManagerRole())
+        {       
+            $receieveEntryOpen = \common\models\BlockDate::getTmaReceivingSession(\common\models\Stream::STREAM_1CODE);
+        }
+        
+        if (Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasRcExaminationRole() || Yii::$app->user->hasAllRcExaminationRole())
+        {
+             $receieveEntryOpen = \common\models\BlockDate::getRCTmaReceivingSession(\common\models\Stream::STREAM_1CODE);
+        }
+        if(!$receieveEntryOpen){
+            throw new \components\exceptions\AppException(Yii::t('app', 'TMA Receiving Entry have been stopped'));
+        }
+        return $receieveEntryOpen;
     }
     
     private function _checkEntryOpen(){
