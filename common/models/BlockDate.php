@@ -465,8 +465,8 @@ class BlockDate extends BaseBlockDate
         $currentDateTime = date('Y-m-d H:i:s');
         $activeBlock = [];
         foreach ($blockData as $key => $value) {
-            $startDateTime =  date('Y-m-d 00:00:00', strtotime($value['tma_receiving_start_date']));
-            $endDateTime = date('Y-m-d 24:00:00', strtotime($value['tma_receiving_end_date']));
+            $startDateTime =  date('Y-m-d 00:00:00', strtotime($value['tma_start_date_ai']));
+            $endDateTime = date('Y-m-d 24:00:00', strtotime($value['tma_end_date_ai']));
             if($currentDateTime > $startDateTime && $currentDateTime < $endDateTime){
                 $activeBlock = $value;
                 break;
@@ -479,6 +479,29 @@ class BlockDate extends BaseBlockDate
     }
     
     public static function getRCTmaMarkSession($streamCode, $params = []){
+        $blockData = BlockDate::findByStreamCode($streamCode, [
+            'resultCount' => \common\models\caching\ModelCache::RETURN_ALL
+        ]);
+        if(empty($blockData)){
+            return false;
+        }
+        $currentDateTime = date('Y-m-d H:i:s');
+        $activeBlock = [];
+        foreach ($blockData as $key => $value) {
+            $startDateTime =  date('Y-m-d 00:00:00', strtotime($value['tma_start_date_rc']));
+            $endDateTime = date('Y-m-d 24:00:00', strtotime($value['tma_end_date_rc']));
+            if($currentDateTime > $startDateTime && $currentDateTime < $endDateTime){
+                $activeBlock = $value;
+                break;
+            }
+        }
+        if(empty($activeBlock)){
+            return false;
+        }
+        return $activeBlock;
+    }
+
+    public static function getRCTmaReceivingSession($streamCode, $params = []){
         $blockData = BlockDate::findByStreamCode($streamCode, [
             'resultCount' => \common\models\caching\ModelCache::RETURN_ALL
         ]);
