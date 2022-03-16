@@ -512,6 +512,18 @@ class AuthController extends AdminController
             $params['joinStudentExamSubject'] = 'innerJoin';
             $params['studentExamSubjectBlock'] = $queryParams['blockCode'];
         }
+
+        if (isset($queryParams['countryName']) && !empty($queryParams['countryName'])) {
+            $params['countryName'] = $queryParams['countryName'];
+        }
+
+        if (isset($queryParams['regionalStateName']) && !empty($queryParams['regionalStateName'])) {
+            $params['regionalStateName'] = $queryParams['regionalStateName'];
+        }
+
+        if (isset($queryParams['regionalDistrictName']) && !empty($queryParams['regionalDistrictName'])) {
+            $params['regionalDistrictName'] = $queryParams['regionalDistrictName'];
+        }
         
         if (isset($queryParams['column']) && !empty($queryParams['column'])) {
             $params['orderBy'] = $queryParams['column'];

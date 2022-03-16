@@ -1659,6 +1659,8 @@ class Student extends BaseStudent implements IdentityInterface
         $queryParams = [
             'selectCols' => [new \yii\db\Expression("regional.code, CONCAT(regional.code,'-',regional.name) AS regional, COUNT(DISTINCT CASE WHEN existing_learner = " . self::IS_EXISTING_LEARNER_YES . " THEN student.`id` END) AS old_student, COUNT(DISTINCT CASE WHEN existing_learner = " . self::IS_EXISTING_LEARNER_NO . " THEN student.`id` END) AS new_student, COUNT(DISTINCT student.`id`) AS total")],
             'joinRegional' => 'innerJoin',
+            'joinStateByRegional' => 'innerjoin',
+            'joinDistrictByRegional' => 'innerjoin',
             'groupBy' => ["regional.code", "CONCAT(regional.code,'-',regional.name)"],
             'resultCount' => caching\ModelCache::RETURN_ALL,
             'forceCache' => true,
