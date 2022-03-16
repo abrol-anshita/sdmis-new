@@ -23,7 +23,7 @@ class DetailController extends BaseApiController
         $this->basicAuthorization = TRUE;
         $this->encryption = TRUE;
         if (\Yii::$app->params['applicationEnv'] == 'DEV') {
-            // $this->encryption = FALSE;
+            $this->encryption = FALSE;
         }
 
         return parent::beforeAction($action);
@@ -57,6 +57,20 @@ class DetailController extends BaseApiController
                 ["type" => self::DOC_TYPE_THEORY_HALL_TICKET, "title" => 'Theory Hall Ticket'],
                 ["type" => self::DOC_TYPE_PRACTICAL_HALL_TICKET, "title" => 'Practical Hall Ticket'],
             ],
+            'external_links' => [
+                [
+                    'title' => 'Public Exam Results',
+                    'link' => 'https://results.nios.ac.in/'
+                ],
+                [
+                    'title' => 'On Demand Exam Results',
+                    'link' => 'https://results.nios.ac.in/'
+                ],
+                [
+                    'title' => 'Track Marksheet',
+                    'link' => 'https://www.indiapost.gov.in/_layouts/15/dop.portal.tracking/trackconsignment.aspx'
+                ]
+            ]
         ];
 
         if (isset($this->model->studyCenter) && !empty($this->model->studyCenter)) {
@@ -340,8 +354,6 @@ class DetailController extends BaseApiController
 
     private function _getPcpHallTicket()
     {
-        Yii::$app->db->createCommand("SET SESSION sql_mode=(SELECT REPLACE(@@sql_mode,'ONLY_FULL_GROUP_BY',''))")->execute();
-
         $data = \common\models\PcpCalendar::hallTicket($this->model);
         // echo '<pre>';
         // print_r($data);die;
@@ -479,5 +491,41 @@ class DetailController extends BaseApiController
         }
 
         return $this->failedResponse('ERR120', 'No news & event found');
+    }
+
+    public function actionStudyMaterialDispatch()
+    {
+        $data = [
+            'dispatch_details' => [
+                'is_books_sent' => $this->model->is_books_sent,
+                'dispatch_date' => ($this->model->dispatch_date ? date('D M Y', strtotime($this->model->dispatch_date)) : null),
+                'book_status' => $this->model->book_status,
+                'post_office' => $this->model->post_office,
+                'tracking_no' => $this->model->tracking_no
+            ],
+            'external_links' => [
+                [
+                    'title' => 'Download Study Material',
+                    'link' => 'https://www.nios.ac.in/online-course-material.aspx'
+                ],
+                [
+                    'title' => 'Sample Question Papers',
+                    'link' => 'https://nios.ac.in/student-information-section/question-paper-of-previous-year-examination-academic.aspx'
+                ],
+                [
+                    'title' => 'Book Price List',
+                    'link' => 'http://frontend.sdmis.com/static/dist/images/pdf/price-listV2.pdf'
+                ],
+                [
+                    'title' => 'Track Here',
+                    'link' => 'https://www.indiapost.gov.in/_layouts/15/dop.portal.tracking/trackconsignment.aspx'
+                ]
+            ]
+        ];
+
+        return $this->successReponse(
+            $this->statusCode,
+            $data
+        );
     }
 }

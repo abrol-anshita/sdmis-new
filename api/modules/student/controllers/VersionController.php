@@ -17,13 +17,13 @@ class VersionController extends BaseApiController
         $data = Yii::$app->request->post();
         // print_r($data);die;
         if (empty($data['platform'])) {
-            return $this->failedResponse($this->error_code2, 'Sorry, Platform cannot be Empty');
+            return $this->failedResponse('ERR301', 'Sorry, Platform cannot be Empty');
         }
 
         $platform = $data['platform'];
         $version = MstConfiguration::getDeviceVersion($platform);
         if (empty($version)) {
-            return $this->failedResponse($this->error_code3, 'Sorry, We are unable to recognize the device type.');
+            return $this->failedResponse('ERR302', 'Sorry, We are unable to recognize the device type.');
         }
 
         // if(!empty($data['fcm_id'])) {
