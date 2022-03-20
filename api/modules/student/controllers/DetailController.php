@@ -36,6 +36,8 @@ class DetailController extends BaseApiController
         $studentAddress = \common\models\StudentAddress::findByStudentId($this->model->id, ['type' => \common\models\StudentAddress::TYPE_PERMANENT]);
         $address = $studentAddress['house_number'] . ', ' . $studentAddress['street'] . ', ' . $studentAddress['village'];
         // echo print_r($this->model);die;
+        $option = ['type' => \common\models\StudentDocument::PHOTO];
+        $photo = \common\models\StudentDocument::getStudentPhotoForAttendance($this->model->id, $option);
         $data = [
             'student_id' => $this->model->id,
             'name' => $this->model->name,
@@ -48,6 +50,7 @@ class DetailController extends BaseApiController
             'block' => \common\models\Block::getNameByCode($this->model->block_code),
             'course_code' => \common\models\Course::getNameByCode($this->model->course_code),
             'application_status' => Student::getApplicationStatusNameById(\yii\helpers\ArrayHelper::toArray($this->model)),
+            'photo' => $photo,
             'study_center' => [],
             'print_options' => [
                 ["type" => self::DOC_TYPE_TRANSACTION, "title" => 'Payment Reciept'],
@@ -92,9 +95,7 @@ class DetailController extends BaseApiController
             // }
             if (!empty($this->model->studyCenter->pincode)) {
                 $scAddress .= ' - ' . $this->model->studyCenter->pincode;
-            }
-            $option = ['type' => \common\models\StudentDocument::PHOTO];
-            $photo = \common\models\StudentDocument::getStudentPhotoForAttendance($this->model->id, $option);
+            }            
             $data['study_center'] = [
                 'guid' => $this->model->studyCenter->guid,
                 'code' => $this->model->studyCenter->code,
@@ -103,8 +104,7 @@ class DetailController extends BaseApiController
                 'std_code' => $this->model->studyCenter->std_code,
                 'phone_no' => $this->model->studyCenter->phone_no,
                 'mobile_no' => $this->model->studyCenter->mobile_no,
-                'email' => $this->model->studyCenter->email,
-                'photo' => $photo
+                'email' => $this->model->studyCenter->email                
             ];
         }
 
