@@ -186,6 +186,10 @@ class StudentSubject extends BaseStudentSubject
         if (isset($params['joinWithStudent']) && in_array($params['joinWithStudent'], ['innerJoin', 'leftJoin', 'rightJoin'])) {
             $modelAQ->{$params['joinWithStudent']}('student', 'student.id = student_subject.student_id');
 
+            if (isset($params['joinStudyCenter'])) {
+                $modelAQ->{$params['joinStudyCenter']}('study_center', 'study_center.id = student.study_center_id');
+            }
+
             if (isset($params['studyCenterId'])) {
                 $modelAQ->andWhere('student.study_center_id =:studyCenterId', [':studyCenterId' => $params['studyCenterId']]);
             }
@@ -193,6 +197,16 @@ class StudentSubject extends BaseStudentSubject
             if (isset($params['regionalCode'])) {
                 $modelAQ->andWhere('student.regional_code =:regionalCode', [':regionalCode' => $params['regionalCode']]);
             }
+        }
+
+        if (isset($params['joinTmaMedium'])) {
+            $modelAQ->{$params['joinTmaMedium']}('medium', 'medium.code = student_subject.tma_medium_code');
+
+        }
+
+        if (isset($params['joinSubjectExpert'])) {
+            $modelAQ->{$params['joinSubjectExpert']}('subject_expert', 'subject_expert.id = student_subject.subject_expert_id');
+
         }
 
         if (isset($params['joinRegional'])) {
@@ -973,6 +987,50 @@ class StudentSubject extends BaseStudentSubject
         
         
         $records = $query->asArray()->all();
+        return $records;
+    }
+
+    public static function getSubjectExpertAndStudentName($regionalCenterCode = null, $studyCenterCode = null, $params = null){
+        
+
+        $queryParams = [
+            'selectCols' => [
+                new \yii\db\Expression("CONCAT( student.regional_code, ' - ', regional.name ) RCName"),
+                new \yii\db\Expression("CONCAT( study_center.code, ' - ', study_center.name ) AIName"),
+                 new \yii\db\Expression("CONCAT( student_subject.subject_expert_id, ' - ', subject_expert.name ) SubjectExpertName"),
+                'student.name StudentName',
+                new \yii\db\Expression("CONCAT( student_subject.subject_code, ' - ', subject.name ) SubName"),
+                'medium.name MedName',
+                new \yii\db\Expression("CASE WHEN student_subject.tma_evaluation_status = 1 THEN 'Evaluated' WHEN student_subject.tma_evaluation_status = 0 THEN 'Not Evaluated' END EvaluationStatus")
+            ],
+            
+            'joinWithStudent' => 'innerJoin',
+            'joinStudyCenter' => 'innerJoin',
+            'joinRegional' => 'innerjoin',
+            'joinWithSubject' => 'innerJoin',
+            'joinTmaMedium' => 'innerjoin',
+            'joinSubjectExpert' => 'innerjoin',
+            
+            // 'printQ' => 1,
+            
+            'orderBy'=>[
+               new \yii\db\Expression('RCName'),
+               new \yii\db\Expression('AIName')
+            ],
+            'resultCount' => caching\ModelCache::RETURN_ALL
+        ];
+        
+
+        if (!empty($regionalCenterCode)) {
+            $queryParams['regionalCode'] = $regionalCenterCode;
+        }
+
+        if (!empty($studyCenterCode)) {
+            $queryParams['studyCenterCode'] = $studyCenterCode;
+        }
+
+        $records = self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
+        
         return $records;
     }
 }
