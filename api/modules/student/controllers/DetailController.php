@@ -36,6 +36,8 @@ class DetailController extends BaseApiController
         $studentAddress = \common\models\StudentAddress::findByStudentId($this->model->id, ['type' => \common\models\StudentAddress::TYPE_PERMANENT]);
         $address = $studentAddress['house_number'] . ', ' . $studentAddress['street'] . ', ' . $studentAddress['village'];
         // echo print_r($this->model);die;
+        $option = ['type' => \common\models\StudentDocument::PHOTO];
+        $photo = \common\models\StudentDocument::getStudentPhotoForAttendance($this->model->id, $option);
         $data = [
             'student_id' => $this->model->id,
             'name' => $this->model->name,
@@ -48,6 +50,7 @@ class DetailController extends BaseApiController
             'block' => \common\models\Block::getNameByCode($this->model->block_code),
             'course_code' => \common\models\Course::getNameByCode($this->model->course_code),
             'application_status' => Student::getApplicationStatusNameById(\yii\helpers\ArrayHelper::toArray($this->model)),
+            'photo' => $photo,
             'study_center' => [],
             'print_options' => [
                 ["type" => self::DOC_TYPE_TRANSACTION, "title" => 'Payment Reciept'],
@@ -92,9 +95,7 @@ class DetailController extends BaseApiController
             // }
             if (!empty($this->model->studyCenter->pincode)) {
                 $scAddress .= ' - ' . $this->model->studyCenter->pincode;
-            }
-            $option = ['type' => \common\models\StudentDocument::PHOTO];
-            $photo = \common\models\StudentDocument::getStudentPhotoForAttendance($this->model->id, $option);
+            }            
             $data['study_center'] = [
                 'guid' => $this->model->studyCenter->guid,
                 'code' => $this->model->studyCenter->code,
@@ -103,8 +104,7 @@ class DetailController extends BaseApiController
                 'std_code' => $this->model->studyCenter->std_code,
                 'phone_no' => $this->model->studyCenter->phone_no,
                 'mobile_no' => $this->model->studyCenter->mobile_no,
-                'email' => $this->model->studyCenter->email,
-                'photo' => $photo
+                'email' => $this->model->studyCenter->email                
             ];
         }
 
@@ -164,7 +164,7 @@ class DetailController extends BaseApiController
                 'module' => $paymentModel['module'],
                 'amount' => $paymentModel['amount'],
                 'status' => $paymentModel['status'],
-                'created_on' => date('d-m-Y h:i:s A', $paymentModel['created_on'])
+                'created_on' => date('D M Y h:i:s A', $paymentModel['created_on'])
             ];
         }
 
@@ -377,7 +377,7 @@ class DetailController extends BaseApiController
                 'id' => $notificationModel['id'],
                 'type' => $notificationModel['type'],
                 'message' => $notificationModel['message'],
-                'created_on' => date('D M Y h:i A', $notificationModel['created_on']),
+                'created_on' => date('D M Y h:i:s A', $notificationModel['created_on']),
             ];
         }
 
@@ -404,7 +404,8 @@ class DetailController extends BaseApiController
                 'pcp_batch_name' => $pcpModel->pcpBatch->name,
                 'course_code' => $pcpModel->pcpBatch->course_code,
                 'course_code' => $pcpModel->pcpBatch->courseCode->name,
-                'pcp_updated' => date('d-m-Y h:i', $pcpModel->pcpBatch->modified_on),
+                'subject' => $pcpModel->pcpBatch->subjectCode->name,
+                'pcp_updated' => date('D M Y h:i:s A', $pcpModel->pcpBatch->modified_on),
                 'calendar_list' => []
             ];
             foreach ($pcpModel->pcpBatch->pcpCalendars as $pcpCalendar) {
@@ -414,7 +415,7 @@ class DetailController extends BaseApiController
                     'end_time' => $pcpCalendar->end_time,
                     'tutor_name' => $pcpCalendar->tutor_name,
                     'date' => $pcpCalendar->date,
-                    'updated' => date('d-m-Y h:i', $pcpCalendar->modified_on)
+                    'updated' => date('D M Y h:i:s A', $pcpCalendar->modified_on)
                 ];
             }
         }
@@ -446,7 +447,7 @@ class DetailController extends BaseApiController
                 'tma_recieved_status' => StudentSubject::getTmaReceivedStatus()[$subjectModel->tma_received],
                 'tma_allocation_status' => StudentSubject::getTmaAllocatedStatus()[$subjectModel->tma_allocation_status],
                 'tma_evaluation_status' => StudentSubject::getTmaEvaluationStatus()[$subjectModel->tma_evaluation_status],
-                'modified_on' => date('D M Y h:i A', $subjectModel->modified_on),
+                'modified_on' => date('D M Y h:i:s A', $subjectModel->modified_on),
                 'tma_comments' => $subjectModel->tma_comments
             ];
         }
@@ -475,7 +476,7 @@ class DetailController extends BaseApiController
                 'name' => $newsEventModel['name'],
                 'external_link' => $newsEventModel['external_link'],
                 'cdn_path' => Yii::$app->amazons3->getPrivateMediaUrl($newsEventModel['cdn_path']),
-                'modified_on' => date('D M Y h:i A', $newsEventModel['modified_on'])
+                'modified_on' => date('D M Y h:i:s A', $newsEventModel['modified_on'])
             ];
         }
         // print_r($tmaStatusDetails);
