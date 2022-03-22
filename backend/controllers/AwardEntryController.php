@@ -42,7 +42,7 @@ class AwardEntryController extends AdminController
         $searchModel = new OndemandAwardSearch;
 //        if (!empty($this->regionalCode) && $this->regionalCode == Regional::REGION_CODE_GANDHINAGAR) {
 //            $searchModel->regional_code = Regional::REGION_CODE_RANCHI;
-            $searchModel->regional_code = $this->regionalCode;
+        $searchModel->regional_code = $this->regionalCode;
 //        }
         $queryParams = \Yii::$app->request->queryParams;
         if(!empty($queryParams) && !empty($queryParams['OndemandAwardSearch'])){
