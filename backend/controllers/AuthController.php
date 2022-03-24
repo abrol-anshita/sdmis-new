@@ -1537,4 +1537,24 @@ class AuthController extends AdminController
         ]);
     }
 
+    public function actionSubjectAndSubjectExpertNameReportStudentWise()
+    {
+        
+        $queryParams = Yii::$app->request->queryParams;
+        $params = [];
+        $records = [];
+
+        if (isset($queryParams['enrollmentNumber']) && !empty($queryParams['enrollmentNumber'])) {
+            $params['enrollmentNumber'] = $queryParams['enrollmentNumber'];
+            $records = \common\models\Student::getSubjectAndSubjectExpertNameStudentWise($params);
+        }
+        
+        // echo "<pre>";
+        // print_r($records);die;
+        return $this->render('subject-and-subject-expert-name-student-wise.php', [
+                    'records' =>  $records,
+                    
+        ]);
+    }
+
 }

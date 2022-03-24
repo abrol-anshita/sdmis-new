@@ -641,6 +641,15 @@ class Student extends BaseStudent implements IdentityInterface
         if (isset($params['joinStudentSubject'])) {
             $modelAQ->{$params['joinStudentSubject']}('student_subject', 'student_subject.student_id = student.id');
 
+            if (isset($params['joinSubjectExpert'])) {
+                $modelAQ->{$params['joinSubjectExpert']}('subject_expert', 'subject_expert.id = student_subject.subject_expert_id');
+
+                if (isset($params['joinStudyCenterBySubjectExpert'])) {
+                    $modelAQ->{$params['joinStudyCenterBySubjectExpert']}('study_center', 'study_center.id = subject_expert.study_center_id');
+        
+                }
+            }
+
             if (isset($params['joinSubject'])) {
                 $modelAQ->{$params['joinStudentSubject']}('subject', 'student_subject.subject_code = subject.code');
 
@@ -4019,6 +4028,34 @@ class Student extends BaseStudent implements IdentityInterface
         if(!empty($regionalCode)){
             $queryParams['regionalCode'] = $regionalCode;
         }
+
+        $records = self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
+        
+        return $records;
+    }
+    
+    public static function getSubjectAndSubjectExpertNameStudentWise($params = [])
+    {
+        
+        $queryParams = [
+            'selectCols' => [
+                
+                'student.enrollment_no EnrollNo',
+                'student_subject.subject_code SubjectCode',
+                'subject.name SubjectName',
+                'study_center.code AICode',
+                'study_center.name AIName',
+                'subject_expert.name SubExpertName',
+              
+            ],
+            'joinStudentSubject' => 'leftjoin',
+            'joinSubjectExpert' => 'leftjoin',
+            'joinStudyCenterBySubjectExpert' => 'leftJoin',
+            'joinSubject' => 'leftjoin',
+            // 'printQ' => 1,
+            'studentSubjectTmaRecieved' => \common\models\StudentSubject::TMA_UPLOADED_ONLINE,
+            'resultCount' => caching\ModelCache::RETURN_ALL
+        ];
 
         $records = self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
         

@@ -1684,6 +1684,12 @@ class AdminSidebarWidget extends Widget
                         'name' => 'Subject Expert & Student Name Tma Report',
                         'target' => '_blank',
                     ],
+                    [
+						'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/auth/subject-and-subject-expert-name-report-student-wise']),
+                        'name' => 'Subject & Subject Expert Name Report Student Wise',
+                        'target' => '_blank',
+                    ],
 //                    [
 //                        'icon' => 'fa fa-angle-double-right',
 //                        'url' => Url::toRoute(['/report/notification/pcp-centre']),
