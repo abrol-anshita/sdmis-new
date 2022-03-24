@@ -46,6 +46,9 @@ if(!empty($student['subjects'])){
 $params = serialize($params);
 $encrypt = Security::encrypt(Yii::$app->params['hashKey'], $params);
 $params = $encrypt->getData();
+
+$currentDateTime = date('d-m-Y H:i:s');
+$ip_address = \components\Helper::GetUserIp();
 ?>
 
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
@@ -191,6 +194,17 @@ $params = $encrypt->getData();
                                     </table>
                                 </td>
                             </tr>
+                        </table>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <table  cellspacing="0" style="width:100%; margin-top: 20px;  border: solid 0.264583333mm #000000;">
+                            <tr>
+                                <td align="center"  style="width:50%; border-right: 1px solid #000000; font-size:9pt; font-weight:bold; padding:1mm; text-align:left;">Printing Hall Ticket Date/Time - (<?= $currentDateTime ?>)</td>
+                                <td align="center"  style="width:50%; font-size:9pt; font-weight:bold; padding:1mm; text-align:left;">Printing IP Address - (<?= $ip_address ?>)</td>
+                            </tr> 
+                            
                         </table>
                     </td>
                 </tr>

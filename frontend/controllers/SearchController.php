@@ -25,6 +25,7 @@ class SearchController extends AppController
 
     public function actionIndex()
     {
+        
         //return $this->redirect(['hall-ticket']);
         $studentPhoto = '';
         $model = new \frontend\models\HallTicketForm;
