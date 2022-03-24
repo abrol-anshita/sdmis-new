@@ -574,9 +574,10 @@ class BlockDate extends BaseBlockDate
 
     public static function getAIObeValidity()
     {
-        $activeAcademicYear = AcademicYear::getActiveAcademicYearCode(\common\models\Stream::STREAM_5CODE);
+        $activeAcademicYear = AcademicYear::findOngoingAcademicYear();
+        
         $block = self::findByStreamCode(\common\models\Stream::STREAM_5CODE, [
-                    'academicYearCode' => $activeAcademicYear,
+                    'academicYearCode' => $activeAcademicYear['code'],
         ]);
         if(empty($block)){
             return false;
