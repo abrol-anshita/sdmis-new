@@ -137,8 +137,11 @@ class StudentFee extends BaseStudentFee
         if ($rawSql == 'SELECT `student_fee`.* FROM `student_fee`') {
             throw new \components\exceptions\AppException('Student Fee Model parameter empty case.');
         }
+        if($rawSql == 'SELECT `student_fee`.* FROM `student_fee` WHERE (student_fee.module ="SHORT_FEE") AND (student_fee.status =0)'){
+             throw new \components\exceptions\AppException('Student Short Fee Model parameter empty case.');
+        }
 
-//        echo $modelAQ->createCommand()->rawSql; die;
+       // echo $modelAQ->createCommand()->rawSql; die;
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
 

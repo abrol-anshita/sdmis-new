@@ -154,13 +154,13 @@ class SearchController extends AppController
             $model->roll_number = \Yii::$app->student->identity->enrollment_no;
             $model->type = \frontend\models\HallTicketForm::TYPE_THEORY;
         }
-        $studentId = \Yii::$app->student->identity->id;
-        $studentFeeModel = \common\models\StudentFee::findByStudentId($studentId, [
-                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
-                    'module' => StudentFee::MODULE_SHORT_FEE,
-                    'payStatus' => StudentFee::STATUS_UNPAID
-        ]);
-       
+//        $studentId = \Yii::$app->student->identity->id;
+//        $studentFeeModel = \common\models\StudentFee::findByStudentId($studentId, [
+//                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+//                    'module' => StudentFee::MODULE_SHORT_FEE,
+//                    'payStatus' => StudentFee::STATUS_UNPAID
+//        ]);
+//       
         // Restricting Hall Ticket of the students who have penfing short fee
 //        if(isset($studentFeeModel) && !empty($studentFeeModel)){
 //            throw new \components\exceptions\AppException('Short Fee payment is pending. Please pay to download Hall Ticket.',401);
@@ -176,9 +176,9 @@ class SearchController extends AppController
                 $studentPhoto = '';
                 $studentModel = Student::findByEnrollment($model->roll_number);
                 // Added temporarily for Bhopal & Gandhi Nagar RC
-                if($studentModel['regional_code'] ==105 || $studentModel['study_center_district'] == 912409 ){
-                    throw new AppException("Hall Ticket is Closed");
-                }
+//                if($studentModel['regional_code'] ==105 || $studentModel['study_center_district'] == 912409 ){
+//                    throw new AppException("Hall Ticket is Closed");
+//                }
                 if (!empty($studentModel)) {
                     $studentPhoto = StudentDocument::getStudentPhotoForAttendance($studentModel['id'], [
                                 'type' => StudentDocument::PHOTO
