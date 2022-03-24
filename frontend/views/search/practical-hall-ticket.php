@@ -126,9 +126,11 @@ $ip_address = \components\Helper::GetUserIp();
                     <td width="100%"  valign="top" align="left">
                         <table style="width:100%;" cellspacing="0" cellpadding="0">
                             <tr>
-                                <td style="width:20%;" valign="middle" align="left"></td>
-                                <td style="width:80%;" valign="middle" align="left">
-                                    <img align="center" src="<?= Yii::$app->params['staticHttpPath'] ?>/dist/pdf/images/nios-hall-ticket-logo.png" style="margin-left:10mm;"/>
+                                <td style="width:70%;"  align="left">
+                                    <img align="left" src="<?= Yii::$app->params['staticHttpPath'] ?>/dist/pdf/images/nios-hall-ticket-logo.png" style="margin-left:0mm; height:90px"/>
+                                </td>
+                                <td style="width:30%;" valign="middle" align="left">
+                                    <img align="" src="<?= Yii::$app->params['staticHttpPath'] ?>/dist/pdf/images/ajadi_hall_ticket_new.jpg" style="margin-left:10mm; height:100px"/>
                                 </td>
                             </tr>
                         </table>
@@ -203,8 +205,8 @@ $ip_address = \components\Helper::GetUserIp();
                     <td>
                         <table  cellspacing="0" style="width:100%; margin-top: 20px;  border: solid 0.264583333mm #000000;">
                             <tr>
-                                <td align="center"  style="width:50%; border-right: 1px solid #000000; font-size:9pt; font-weight:bold; padding:1mm; text-align:left;">Printing Hall Ticket Date/Time - (<?= $currentDateTime ?>)</td>
-                                <td align="center"  style="width:50%; font-size:9pt; font-weight:bold; padding:1mm; text-align:left;">Printing IP Address - (<?= $ip_address ?>)</td>
+                                <td align="center"  style="width:50%; border-right: 1px solid #000000; font-size:9pt; font-weight:bold; padding:1mm; text-align:left;">Hall Ticket Download Date/Time - (<?= $currentDateTime ?>)</td>
+                                <td align="center"  style="width:50%; font-size:9pt; font-weight:bold; padding:1mm; text-align:left;">IP Address - (<?= $ip_address ?>)</td>
                             </tr> 
                             
                         </table>
