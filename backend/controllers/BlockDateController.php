@@ -38,6 +38,7 @@ class BlockDateController extends AdminController
         if (!Yii::$app->user->hasModulePermission(Permission::BLOCK_DATE)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
+        
         if($streamCode !== NULL && $blockCode !== NULL && $academicYearCode !== NULL) {
             $model = $this->findByModel($streamCode, $blockCode, $academicYearCode);
             $model->modified_by = Yii::$app->user->id;
