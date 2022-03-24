@@ -386,13 +386,8 @@ use common\models\Student;
                                                     </a> 
                                                 </li>
                                                 <li>
-                                                    <a href="<?= Url::toRoute(['/search', 'type' => \frontend\models\HallTicketForm::TYPE_PRACTICAL]) ?>" target="_blank">
-                                                    Public Exam Hall Ticket (Practical) March 2022
-                                                    </a>
-                                                </li>
-                                                <li>
-                                                    <a href="<?= Url::toRoute(['/search', 'type' => \frontend\models\HallTicketForm::TYPE_THEORY]) ?>" target="_blank">
-                                                    Public Exam Hall Ticket (Theory) Apr - May 2022
+                                                    <a href="<?= Url::toRoute(['/search']) ?>" target="_blank">
+                                                    Public Exam Hall Ticket (Apr - May 2022)
                                                     </a>
                                                 </li>
                                             <?php endif; ?>
