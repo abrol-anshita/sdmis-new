@@ -32,16 +32,30 @@ $this->title = 'Hall Ticket';
                         'class' => 'form-control is__form__field'])
                     ->label('<span class="is__form__label--title">Enrollment Number</span>');
             ?> 
+            <?php if ($type == frontend\models\HallTicketForm::TYPE_THEORY): ?>
             <?=
                     $form->field($model, 'type', [
                         'template' => "{label}\n <div>{input} </div> \n{hint}\n{error}",
                         'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
                     ->dropDownList([
                         frontend\models\HallTicketForm::TYPE_THEORY => 'Hall Ticket for Theory Examination',
+                         
+                            ], ['class' => 'chzn-search chznSearchSingle']
+                    )->label('<span class="is__form__label--title">Hall Ticket Type</span>');
+            ?>
+            <?php endif; ?>
+            <?php if ($type == frontend\models\HallTicketForm::TYPE_PRACTICAL): ?>
+            <?=
+                    $form->field($model, 'type', [
+                        'template' => "{label}\n <div>{input} </div> \n{hint}\n{error}",
+                        'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
+                    ->dropDownList([
+                       
                          frontend\models\HallTicketForm::TYPE_PRACTICAL => 'Hall Ticket for Practical Examination',
                             ], ['class' => 'chzn-search chznSearchSingle']
                     )->label('<span class="is__form__label--title">Hall Ticket Type</span>');
             ?>
+            <?php endif; ?>
 
             <?= Html::submitButton('Submit', ['class' => 'button blue button--small button--block button--radius', 'name' => 'search-button']) ?>
             <p class="mt-2"><a href="<?=Yii::$app->params['staticHttpPath']?>/dist/Instructions_for exam_in_Covid-19_Pandemic_New.pdf" class="text-warning"><i class="fa fa-download"></i>Download Instructions for Practical and Theory Exams during Covid-19</a></p>

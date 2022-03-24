@@ -23,8 +23,9 @@ class SearchController extends AppController
         return parent::beforeAction($action);
     }
 
-    public function actionIndex()
+    public function actionIndex($type = null)
     {
+        //print_r($type);die;
         //return $this->redirect(['hall-ticket']);
         $studentPhoto = '';
         $model = new \frontend\models\HallTicketForm;
@@ -90,7 +91,8 @@ class SearchController extends AppController
             }
         }
         return $this->render('_hall-ticket-search', [
-                    'model' => $model
+                    'model' => $model,
+                    'type' => $type
         ]);
     }
 
