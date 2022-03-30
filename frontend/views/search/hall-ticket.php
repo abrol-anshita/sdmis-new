@@ -127,7 +127,7 @@ $ip_address = \components\Helper::GetUserIp();
                                     <img align="left" src="<?= Yii::$app->params['staticHttpPath'] ?>/dist/pdf/images/nios-hall-ticket-logo.png" style="margin-left:0mm; height:90px"/>
                                 </td>
                                 <td style="width:30%;" valign="middle" align="left">
-                                    <img align="" src="<?= Yii::$app->params['staticHttpPath'] ?>/dist/pdf/images/ajadi_hall_ticket_new.jpg" style="margin-left:10mm; height:100px"/>
+                                    <img align="" src="<?= Yii::$app->params['staticHttpPath'] ?>/dist/pdf/images/ajadi_hall_ticket.JPG" style="margin-left:10mm; height:100px"/>
                                 </td>
                             </tr>
                         </table>
