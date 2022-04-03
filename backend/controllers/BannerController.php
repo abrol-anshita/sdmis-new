@@ -28,7 +28,6 @@ class BannerController extends AdminController
     
     public function actionSave($guid = NULL)
     {
-        
         if($guid !== NULL) {
             $model = MstBanner::findByGuid($guid, [
                 'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
