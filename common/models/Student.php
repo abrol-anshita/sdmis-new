@@ -648,6 +648,10 @@ class Student extends BaseStudent implements IdentityInterface
                     $modelAQ->{$params['joinStudyCenterBySubjectExpert']}('study_center', 'study_center.id = subject_expert.study_center_id');
         
                 }
+
+                if (isset($params['SubjectExpertName'])) {
+                    $modelAQ->andWhere(['like', 'subject_expert.name', $params['SubjectExpertName']]);
+                }
             }
 
             if (isset($params['joinSubject'])) {

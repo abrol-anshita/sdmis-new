@@ -9,6 +9,12 @@ foreach ($queryParam as $key => $value) {
 }
 $queryString =  substr($queryString, 0, -1);
 
+$rcList = \common\models\Regional::getRegionalCenterDropdown();
+
+$studyCenterList = \common\models\StudyCenter::getStudyCenterDropdown([],true);
+
+$subject = \common\models\Subject::getSubjectDropdown(null,['isSecSrSecOnly'=>true]);
+
 $this->title = 'Subject And Subject Expert Name Report Student Wise';
 
 ?>
@@ -41,6 +47,54 @@ $this->title = 'Subject And Subject Expert Name Report Student Wise';
                                                     <li>
                                                         <div class="form-group">
                                                         <input type="text" value="<?=!empty($queryParam['enrollmentNumber']) ? $queryParam['enrollmentNumber']:''?>" name="enrollmentNumber" placeholder="Enrollment Number">
+                                                        </div>
+                                                    </li>
+                                                    
+                                                </div>
+
+                                                <div class="col-md-3 col-sm-3 col-xs-3">
+                                                
+                                                    <li>
+                                                        <div class="form-group">
+                                                            <select name="regionalCode" class="form-control chzn-select regionalCenter">
+                                                                <option value="">All Regional</option>
+                                                                <?php foreach ($rcList as $code => $rcName): ?>
+                                                                    <option value="<?= $code ?>" <?= (isset($queryParams['regionalCode']) && $queryParams['regionalCode'] == $code) ? 'selected' : '' ?>><?= $code.'-'.$rcName ?></option>
+                                                                <?php endforeach; ?>
+                                                            </select>                
+                                                        </div>
+                                                    </li>
+                                                </div>
+                                                <div class="col-md-3 col-sm-3 col-xs-3">
+                                                
+                                                    <li>
+                                                        <div class="form-group">
+                                                            <select name="studyCenterCode" class="form-control chzn-select dropdownStudyCenter">
+                                                                <option value="">Study Center</option>
+                                                                <?php foreach ($studyCenterList as $code => $studyCenterName): ?>
+                                                                    <option value="<?= $code ?>" <?= (isset($queryParams['studyCenterCode']) && $queryParams['studyCenterCode'] == $code) ? 'selected' : '' ?>><?= $studyCenterName ?></option>
+                                                                <?php endforeach; ?>
+                                                            </select>                
+                                                        </div>
+                                                    </li>
+                                                </div>
+                                                <div class="col-md-3 col-sm-3 col-xs-3">
+                                                    <li>
+                                                        <div class="form-group">
+                                                            <select name="subjectCode" class="form-control chzn-select">
+                                                                <option value="">Subject Name</option>
+                                                                <?php foreach ($subject as $code => $subjectName): ?>
+                                                                    <option value="<?= $code ?>" <?= (isset($queryParams['subjectCode']) && $queryParams['subjectCode'] == $code) ? 'selected' : '' ?>><?= $subjectName ?></option>
+                                                                <?php endforeach; ?>
+                                                            </select>                
+                                                        </div>
+                                                    </li>
+                                                </div>
+
+                                                <div class="col-md-3 col-sm-3 col-xs-3">
+                                                    <li>
+                                                        <div class="form-group">
+                                                        <input type="text" value="<?=!empty($queryParam['SubjectExpertName']) ? $queryParam['SubjectExpertName']:''?>" name="SubjectExpertName" placeholder="Subject Expert Name">
                                                         </div>
                                                     </li>
                                                     

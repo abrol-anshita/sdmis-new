@@ -1544,6 +1544,22 @@ class AuthController extends AdminController
         $params = [];
         $records = [];
 
+        if (isset($queryParams['regionalCode']) && !empty($queryParams['regionalCode'])) {
+            $params['regionalCode'] = $queryParams['regionalCode'];
+        }
+
+        if (isset($queryParams['studyCenterCode']) && !empty($queryParams['studyCenterCode'])) {
+            $params['studyCenterCode'] = $queryParams['studyCenterCode'];
+        }
+
+        if (isset($queryParams['subjectCode']) && !empty($queryParams['subjectCode'])) {
+            $params['subjectCode'] = $queryParams['subjectCode'];
+        }
+
+        if (isset($queryParams['SubjectExpertName']) && !empty($queryParams['SubjectExpertName'])) {
+            $params['SubjectExpertName'] = $queryParams['SubjectExpertName'];
+        }
+
         if (isset($queryParams['enrollmentNumber']) && !empty($queryParams['enrollmentNumber'])) {
             $params['enrollmentNumber'] = $queryParams['enrollmentNumber'];
             $records = \common\models\Student::getSubjectAndSubjectExpertNameStudentWise($params);
