@@ -4054,6 +4054,7 @@ class Student extends BaseStudent implements IdentityInterface
             'joinSubject' => 'leftjoin',
             // 'printQ' => 1,
             'studentSubjectTmaRecieved' => \common\models\StudentSubject::TMA_UPLOADED_ONLINE,
+            'groupBy' => ['student.enrollment_no','student_subject.subject_code'],
             'resultCount' => caching\ModelCache::RETURN_ALL
         ];
 
