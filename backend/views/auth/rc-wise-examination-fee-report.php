@@ -240,6 +240,8 @@ $accountHead = common\models\AccountHead::getAccountHeadTitleDropdown(['parentCo
                                             </select>                
                                         </div>
                                     </li>
+                                </ul>
+                                <ul style="margin-top: 10px;">
                                     <li>
                                         <div class="form-group">
                                             <select name="regionalDistrictName" class="form-control district" >
