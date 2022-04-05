@@ -51,7 +51,7 @@ $this->title = 'Subject And Subject Expert Name Report Student Wise';
                                                     </li>
                                                     
                                                 </div>
-
+                                                <?php if (Yii::$app->user->hasAdminRole()) { ?>
                                                 <div class="col-md-3 col-sm-3 col-xs-3">
                                                 
                                                     <li>
@@ -65,6 +65,8 @@ $this->title = 'Subject And Subject Expert Name Report Student Wise';
                                                         </div>
                                                     </li>
                                                 </div>
+                                                <?php } ?>
+                                                <?php if (Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasAdminRole()) { ?>
                                                 <div class="col-md-3 col-sm-3 col-xs-3">
                                                 
                                                     <li>
@@ -78,6 +80,7 @@ $this->title = 'Subject And Subject Expert Name Report Student Wise';
                                                         </div>
                                                     </li>
                                                 </div>
+                                                <?php } ?>
                                                 <div class="col-md-3 col-sm-3 col-xs-3">
                                                     <li>
                                                         <div class="form-group">
