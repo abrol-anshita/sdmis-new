@@ -11,11 +11,19 @@ $queryString =  substr($queryString, 0, -1);
 
 $rcList = \common\models\Regional::getRegionalCenterDropdown();
 
-$studyCenterList = \common\models\StudyCenter::getStudyCenterDropdown([],true);
+$studyCenterDropdownParams = [];
+if(!empty($regionalCenterCode)){
+    $studyCenterDropdownParams = [
+        'regionalCenterCode' => $regionalCenterCode
+    ];
+}
+$studyCenterList = \common\models\StudyCenter::getStudyCenterDropdown($studyCenterDropdownParams);
 
 $subject = \common\models\Subject::getSubjectDropdown(null,['isSecSrSecOnly'=>true]);
 
 $this->title = 'Subject And Subject Expert Name Report Student Wise';
+
+$this->registerJs('CommonStudentController.listing();');
 
 ?>
 <div class="page-main-content">
@@ -154,11 +162,11 @@ $this->title = 'Subject And Subject Expert Name Report Student Wise';
                                                 <?php endif; ?>
                                             </tbody>
                                         </table>
-                                        <!-- <div class="grid__results-pagination">
+                                        <div class="grid__results-pagination">
                                             <div class="c-pagination">
-                                                </?= LinkPager::widget(['pagination' => $pages, 'linkOptions' => ['class' => 'page-link'], 'prevPageLabel' => 'Previous', 'nextPageLabel' => 'Next']) ?>
+                                                <?= LinkPager::widget(['pagination' => $pages, 'linkOptions' => ['class' => 'page-link'], 'prevPageLabel' => 'Previous', 'nextPageLabel' => 'Next']) ?>
                                             </div>
-                                        </div>   -->
+                                        </div>  
                                     </div>
                                 </div>
                             </section>
