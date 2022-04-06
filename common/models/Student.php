@@ -4038,7 +4038,7 @@ class Student extends BaseStudent implements IdentityInterface
         return $records;
     }
     
-    public static function getSubjectAndSubjectExpertNameStudentWise($params = [])
+    public static function getSubjectAndSubjectExpertNameStudentWise($regionalCode = null, $studyCenterCode = null, $params = [])
     {
         
         $queryParams = [
@@ -4061,6 +4061,13 @@ class Student extends BaseStudent implements IdentityInterface
             'groupBy' => ['student.enrollment_no','student_subject.subject_code'],
             'resultCount' => caching\ModelCache::RETURN_ALL
         ];
+
+        if(!empty($studyCenterCode)){
+            $queryParams['studyCenterCode'] = $studyCenterCode;
+        }
+        if(!empty($regionalCode)){
+            $queryParams['regionalCode'] = $regionalCode;
+        }
 
         $records = self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
         

@@ -13,7 +13,13 @@ $this->title = 'Subject Expert And Student Name Tma Report';
 
 $rcList = \common\models\Regional::getRegionalCenterDropdown();
 
-$studyCenterList = \common\models\StudyCenter::getStudyCenterDropdown([],true);
+$studyCenterDropdownParams = [];
+if(!empty($regionalCenterCode)){
+    $studyCenterDropdownParams = [
+        'regionalCenterCode' => $regionalCenterCode
+    ];
+}
+$studyCenterList = \common\models\StudyCenter::getStudyCenterDropdown($studyCenterDropdownParams);
 
 $subject = \common\models\Subject::getSubjectDropdown(null,['isSecSrSecOnly'=>true]);
 
