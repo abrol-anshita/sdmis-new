@@ -21,7 +21,7 @@ $studyCenterList = \common\models\StudyCenter::getStudyCenterDropdown($studyCent
 
 $subject = \common\models\Subject::getSubjectDropdown(null,['isSecSrSecOnly'=>true]);
 
-$this->title = 'Subject And Subject Expert Name Report Student Wise';
+$this->title = 'TMA Monitoring Report';
 
 $this->registerJs('CommonStudentController.listing();');
 

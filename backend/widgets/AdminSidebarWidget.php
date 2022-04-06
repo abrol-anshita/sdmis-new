@@ -919,7 +919,7 @@ class AdminSidebarWidget extends Widget
                     [
 						'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/auth/subject-and-subject-expert-name-report-student-wise']),
-                        'name' => 'Subject & Subject Expert Name Report Student Wise',
+                        'name' => 'TMA Monitoring Report',
                         'target' => '_blank',
                     ],
                 ],
@@ -1693,7 +1693,7 @@ class AdminSidebarWidget extends Widget
                     [
 						'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/auth/subject-and-subject-expert-name-report-student-wise']),
-                        'name' => 'Subject & Subject Expert Name Report Student Wise',
+                        'name' => 'TMA Monitoring Report',
                         'target' => '_blank',
                     ],
 //                    [
@@ -2041,7 +2041,7 @@ class AdminSidebarWidget extends Widget
                     [
 						'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/auth/subject-and-subject-expert-name-report-student-wise']),
-                        'name' => 'Subject & Subject Expert Name Report Student Wise',
+                        'name' => 'TMA Monitoring Report',
                         'target' => '_blank',
                     ],
                 ],
@@ -2300,7 +2300,7 @@ class AdminSidebarWidget extends Widget
                     [
 						'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/auth/subject-and-subject-expert-name-report-student-wise']),
-                        'name' => 'Subject & Subject Expert Name Report Student Wise',
+                        'name' => 'TMA Monitoring Report',
                         'target' => '_blank',
                     ],
                 ],
@@ -2559,7 +2559,7 @@ class AdminSidebarWidget extends Widget
                     [
 						'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/auth/subject-and-subject-expert-name-report-student-wise']),
-                        'name' => 'Subject & Subject Expert Name Report Student Wise',
+                        'name' => 'TMA Monitoring Report',
                         'target' => '_blank',
                     ],
                 ],
