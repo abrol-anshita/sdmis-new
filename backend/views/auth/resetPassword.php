@@ -15,6 +15,34 @@ $this->params['breadcrumbs'][] = $this->title;
         'class'=> 'login__main',
         'autocomplete' => 'off'
     ]]); ?>
+
+
+
+<div class="adm-c-login__container adm-c-login__container-xs themeClr-1 adm-c-login-page">
+    <div class="container-fluid">
+      <div class="row">
+        <div class="col-12 p-0">
+          <!-- Begin adm-c-login main wrapper section -->
+          <div class="adm-c-login__wrap">
+            <!-- Begin adm-c-login left side content section -->
+            <div class="adm-c-login__wrap__information">
+              <div class="adm-c-login__wrap__information__header">
+                <a href="javascript:;" class="logo">
+               <img  src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/logo.png" class="img-fluid" />
+                
+                </a>
+                <div class="adm-c-login__wrap__information__content">
+                  <div class="adm-c-login__wrap__information__content-title">Welcome to the Govt Portal</div>
+                  <div class="adm-c-login__wrap__information__content-description">adm-c-login with us for access the world class
+                    platform</div>
+                  <div class="adm-c-login__wrap__information__content-media">
+     
+                      <span><img  src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/icons/icons.svg" class="img-fluid"> </span> 
+                  </div>
+                </div>
+              </div>
+        </div>
+
 <div class="login__content is__form">
     <form class="login__content-form">
         <h3 class="login__content-form-title">Change Your Password</h3>
