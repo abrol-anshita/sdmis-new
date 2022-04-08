@@ -59,7 +59,8 @@ use yii\helpers\Html;
                 <div class="page__content-wrapper">
                     <div class="page__content-inner">
                         <!-- Top header section -->
-                        <?= $this->render('partials/_header.php') ?>
+                        <?= (!\Yii::$app->user->isGuest) ?  $this->render('partials/_header.php') : '' ?>
+                        <!-- </?= $this->render('partials/_header.php') ?> -->
                         <!-- Inner pages body render here -->
                         <?= $content ?>
                     </div>
