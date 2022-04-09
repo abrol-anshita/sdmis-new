@@ -16,7 +16,7 @@ $this->registerJs("AuthController.authenticate()");
 <div class="adm-c-login__container adm-c-login__container-xs themeClr-1 adm-c-login-page">
     <div class="container-fluid">
         <div class="row">
-            <div class="col-12 p-0">
+            <div class="col-sm-12 p-0">
                 <!-- Begin adm-c-login main wrapper section -->
                 <div class="adm-c-login__wrap">
                     <!-- Begin adm-c-login left side content section -->
@@ -37,14 +37,16 @@ $this->registerJs("AuthController.authenticate()");
                         </div>
                     </div>
                     <!-- End adm-c-login left side content section -->
-                </div>
-            </div>
-        </div>
-    </div>
+             
+ 
     <!-- Begin Login container -->
+    
     <div class="adm-c-login__wrap__form">
         <div class="adm-c-login__wrap__container">
-            <div class="adm-c-form u-fieldRadius8 u-fieldShadow u-fieldBorderClr2 withFixedHeight withScrollVertical ">
+        <div class="adm-c-alert__customized">
+        </div>
+         
+            <div class="adm-c-form adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 ">
                 <?php
                     $form = ActiveForm::begin(['id' => 'admin-login-form',
                         'options' => [
@@ -62,7 +64,7 @@ $this->registerJs("AuthController.authenticate()");
                             'template' => "{label}\n<div class='cop-form--container withIcon-lt'><i class='icon fa fa-user'></i>\n{input}\n{hint}\n{error}</div>"
                         ])->textInput([
                             'autofocus' => false,
-                            'class' => 'form-control placeholder-no-fix cop-form--container-field adm-u-fieldHeight48',
+                            'class' => 'form-grider cop-form design1 field-loginform-username required has-error form-control placeholder-no-fix cop-form--container-field adm-u-fieldHeight48 ',
                             'autocomplete' => 'off',
                             'placeholder' => 'Username / Email'
                         ])->label('<span class="head-wrapper__title-label fs14 pf-medium">Username / Email<span>');
@@ -71,37 +73,45 @@ $this->registerJs("AuthController.authenticate()");
                         $form->field($model, 'password', [
                             'template' => "{label}\n<div class='cop-form--container withIcon-lt'><i class='icon fa fa-lock'></i>\n{input}\n{hint}\n{error}</div>"
                         ])->passwordInput([
-                            'class' => 'cop-form--container-field adm-u-fieldHeight48',
+                            'class' => 'cop-form--container-field adm-u-fieldHeight48 form-grider cop-form design1 field-loginform-password required ',
                             'autocomplete' => 'off',
                             'placeholder' => 'Password'
                         ])->label('<span class="head-wrapper__title-label fs14 pf-medium">Password<span>');
                     ?>
                     <?=
                         $form->field($model, 'captcha', [
-                            'labelOptions' => [ 'class' => 'is__form__label fullwidth']
+                            'labelOptions' => [ 'class' => 'is__form__label fullwidth' ]
                         ])->widget(yii\captcha\Captcha::className(), [
-                            'captchaAction' => yii\helpers\Url::toRoute(['auth/captcha']),
-                            'template' => '{image}{input}<button type="button" id="refresh-captcha" class="refresh-captcha"><i class="fa fa-refresh"></i></button>',
+                            'captchaAction' => yii\helpers\Url::toRoute(['auth/captcha'] ) ,
+                            'template' => '{image}{input}<button type="button" id="refresh-captcha" class="refresh-captcha  "><i class="fa fa-refresh"></i></button>',
                             'options' => [
-                                'class' => 'cop-form--container-field adm-u-fieldHeight48'
+                                'class' => 'mb-0 cop-form--container-field adm-u-fieldHeight48 form-grider cop-form design1 field-loginform-password required' 
                             ],
                         
                             'imageOptions' => [
-                                'id' => 'captcha-image'
+                                'id' => 'captcha-image' 
+                              
                             ]
                         ])->label(FALSE)
+                        
                     ?>
+
+
+
                     <div class="row">
                         <div class="col-md-6 col-sm-6 col-xs-6 mob-fullwidth-599">
                             <?=
                             $form->field($model, 'rememberMe', [
-                                'options' => ['tag' => 'div', 'class' => 'adm-c-formSelectors design1 field-RememberMe'],
+                                'options' => ['tag' => 'div', 'class' => 'adm-c-formSelectors design1 field-RememberMe '],
                                 'template' => "<label>\n{input}\n<span for='RememberMe'>Remember Me</span></label>\n{hint}\n{error}"
                             ])->checkbox(['id' => 'RememberMe', 'hidefocus' => true], false)
                             ?>
                         </div>
-                        <?= \yii\bootstrap\Html::a('Reset Password', ['/auth/request-password-reset'], ['class' => 'pull-right']); ?>
+                        <div class="col-md-6 col-sm-6 col-xs-6 mob-fullwidth-599">
+                        <?= \yii\bootstrap\Html::a('Reset Password', ['/auth/request-password-reset'], ['class' => 'adm-u-link grey pf-regular fs14 pull-right']); ?>
+                            </div>
                     </div>
+                    
                     <div class="form-actions buttons-multiple  cmt-20">
                         <?= Html::submitButton('Login', ['class' => 'btn btn-primary adm-u-pad10_30 theme-button mb-3', 'name' => 'login-button']) ?>
                     </div>
@@ -112,7 +122,10 @@ $this->registerJs("AuthController.authenticate()");
             </div>
         </div>
     </div>
+    </div>
+    </div>
 </div>
+
 <!-- //End Login container -->
 
 <?php $this->registerJs("
@@ -124,3 +137,8 @@ $this->registerJs("AuthController.authenticate()");
         $('#captcha-image').yiiCaptcha('refresh');
     })
 "); ?>
+
+
+
+                                            
+                             

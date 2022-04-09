@@ -106,3 +106,7 @@ $(".search__toggle #SearchToggle").on('click', function() {
 $(window).resize(function () {
     fixedHeight();
 });
+
+
+
+
