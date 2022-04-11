@@ -49,7 +49,7 @@ use yii\helpers\Html;
 
         <?php $this->head() ?>
     </head>
-    <body class="<?= isset($this->params['bodyClass']) ? $this->params['bodyClass'] : '' ?>">
+    <body class="themeClr-1 <?= isset($this->params['bodyClass']) ? $this->params['bodyClass'] : '' ?>">
         <?php $this->beginBody() ?>
         <section id="viewport">
             <div class="page-container">
