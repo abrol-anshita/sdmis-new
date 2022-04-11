@@ -52,18 +52,18 @@ use yii\helpers\Html;
     <body class="themeClr-1 <?= isset($this->params['bodyClass']) ? $this->params['bodyClass'] : '' ?>">
         <?php $this->beginBody() ?>
         <section id="viewport">
-            <div class="page-container">
+            <div class="adm-c-pageContainer adm-c-pageContainer-xs">
                 <!-- sidebar section -->
                 <?= (!\Yii::$app->user->isGuest) ? $this->render('partials/_sidebar-navigation.php') : '' ?>
 
-                <div class="page__content-wrapper">
-                    <div class="page__content-inner">
+                <div class="adm-c-pageContainer__wrapper">
+                    
                         <!-- Top header section -->
                         <?= (!\Yii::$app->user->isGuest) ?  $this->render('partials/_header.php') : '' ?>
                         <!-- </?= $this->render('partials/_header.php') ?> -->
                         <!-- Inner pages body render here -->
                         <?= $content ?>
-                    </div>
+                   
                 </div>
             </div>
         </section>    

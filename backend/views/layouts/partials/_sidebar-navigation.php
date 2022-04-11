@@ -14,7 +14,7 @@
         </div>
         <div class="adm-c-sideBar__header">
             <a href="javascript:;" class="adm-c-sideBar__header__logo">
-                 <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/images/logo1.png" alt="Redox Logo" />
+                 <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/logo1.png" alt="Redox Logo" />
             </a>
         </div>
         <div class="adm-c-sideBar__navigation withScroll">
