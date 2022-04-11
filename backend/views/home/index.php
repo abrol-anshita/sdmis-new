@@ -80,23 +80,15 @@ else {
                         </div>
                     </div> 
                 </div>
-
-
-
-   
-
-  
-  </div>
-
-
-
+            </div>
+      </div>
 
 
 
                 <?php if (!Yii::$app->user->hasStudyCenterRole()): ?>
                     <div class="row">
                         <div class="col-md-6 col-sm-12 col-xs-12">
-                            <div class="chart__wrapper-main">
+                            <div class="chart__wrapper-main mb-5">
                                 <div class="chart__wrapper-main--chart">
                                     <div id="srSecondaryGraph" style="min-width: 310px; height: 400px; margin: 0 auto"></div>
                                 </div>

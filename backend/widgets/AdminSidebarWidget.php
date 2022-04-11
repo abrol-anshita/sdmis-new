@@ -98,7 +98,7 @@ class AdminSidebarWidget extends Widget
     {
         return $this->menu = [
             'home' => [
-                'icon' => 'fa fa-tachometer',
+                'icon' => 'fas fa-tv',
                 'url' => Url::toRoute(['/home/index']),
                 'name' => 'Dashboard',
             ],
@@ -1019,12 +1019,12 @@ class AdminSidebarWidget extends Widget
     {
         $this->menu = [
             'dashboard' => [
-                'icon' => 'fa fa-tachometer',
+                'icon' => 'fas fa-tv',
                 'url' => Url::toRoute(['/home/index']),
                 'name' => 'Dashboard',
             ],
             'registraion-dashboard' => [
-                'icon' => 'fa fa-tachometer',
+                'icon' => 'fas fa-tv',
                 'url' => Url::toRoute(['/home/registration-dashboard']),
                 'name' => 'Stream Wise Counters',
             ],
