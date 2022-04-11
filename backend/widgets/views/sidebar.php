@@ -11,7 +11,7 @@
             <li class=" <?= $active ?> <?= (isset($item['children'])) ? 'adm-c-sideBar__navigation__list dropdown js-sidebarList' : 'adm-c-sideBar__navigation__list' ?>">
                 <a href="<?= $item['url'] ?>" target="<?= (isset($item['target'])) ? $item['target'] : '_self'?>" class="adm-c-sideBar__navigation__item  js-sidebarItem">
                     <i class="<?= $item['icon'] ?>"></i>
-                    <span class="title"><?= $item['name'] ?></span>
+                    <span class="adm-c-sideBar__navigation__item-text"><?= $item['name'] ?></span>
                 </a>
                 <?php if (isset($item['children'])): ?>
                     <ul class="sub-dropdown">
@@ -19,8 +19,8 @@
 
                             <li class="sub-dropdown__list  ">
                                 <a href="<?= $child['url'] ?>" target="<?= (isset($child['target'])) ? $child['target'] : '_self'?>" class="sub-dropdown__item">
-                                    <i class="<?= $child['icon'] ?>"></i>
-                                    <span class="title"><?= $child['name'] ?></span>
+                                  
+                                    <span class="adm-c-sideBar__navigation__item-icon"><?= $child['name'] ?></span>
                                 </a>
                             </li>
 
