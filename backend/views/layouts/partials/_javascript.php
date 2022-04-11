@@ -7,6 +7,7 @@
     <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/js/prettify.js"></script>
 
     <!-- End Page Level Plugins -->
+    <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/vendors/bootstrap/js/popper.min.js"></script>
     <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/vendors/bootstrap/js/bootstrap.min.js"></script>
     <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/vendors/dropzone/dropzone.js"></script>
     <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/vendors/bootstrap-modal.js"></script>
@@ -30,6 +31,7 @@
     <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/vendors/crypto-js/crypto-js.js"></script> 
    
     <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/js/app.js"></script>
+    <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/js/app_new.js"></script>
     
     <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dev/js/examcenter/examcenter.js"></script>
     <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dev/js/common/home.js"></script>
