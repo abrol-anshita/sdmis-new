@@ -38,13 +38,13 @@ class CourseGroupSubject extends BaseCourseGroupSubject
             ]
         ];
     }
-    
+
     public function afterSave($insert, $changedAttributes)
     {
         (new caching\ModelCache(self::className(), ['forceCache' => true]))->removeModelCache();
         return parent::afterSave($insert, $changedAttributes);
     }
-    
+
     private static function findByParams($params = [])
     {
         $modelAQ = self::find();
@@ -52,74 +52,72 @@ class CourseGroupSubject extends BaseCourseGroupSubject
 
         if (isset($params['selectCols']) && !empty($params['selectCols'])) {
             $modelAQ->select($params['selectCols']);
-        }
-        else {
-            $modelAQ->select($tableName.'.*');
+        } else {
+            $modelAQ->select($tableName . '.*');
         }
 
         if (isset($params['id'])) {
-            $modelAQ->andWhere($tableName.'.id =:id', [':id' => $params['id']]);
+            $modelAQ->andWhere($tableName . '.id =:id', [':id' => $params['id']]);
         }
-        
+
         if (isset($params['courseGroupId'])) {
-            if(is_array($params['courseGroupId'])){
-                if(isset($params['notlanguage'])){
-                    $modelAQ->andWhere(['NOT IN', $tableName.'.course_group_id', $params['courseGroupId']]);
-                }else{
-                    $modelAQ->andWhere(['IN', $tableName.'.course_group_id', $params['courseGroupId']]);
+            if (is_array($params['courseGroupId'])) {
+                if (isset($params['notlanguage'])) {
+                    $modelAQ->andWhere(['NOT IN', $tableName . '.course_group_id', $params['courseGroupId']]);
+                } else {
+                    $modelAQ->andWhere(['IN', $tableName . '.course_group_id', $params['courseGroupId']]);
                 }
-            }else{
-                $modelAQ->andWhere($tableName.'.course_group_id =:courseGroupId', [':courseGroupId' => $params['courseGroupId']]);
+            } else {
+                $modelAQ->andWhere($tableName . '.course_group_id =:courseGroupId', [':courseGroupId' => $params['courseGroupId']]);
             }
         }
-        
-        if(isset($params['joinWithSubject']) && in_array($params['joinWithSubject'], ['innerJoin', 'leftJoin', 'rightJoin'])) {
+
+        if (isset($params['joinWithSubject']) && in_array($params['joinWithSubject'], ['innerJoin', 'leftJoin', 'rightJoin'])) {
             $modelAQ->{$params['joinWithSubject']}('subject', 'subject.code = course_group_subject.subject_code');
-            if(!empty($params['courseCode'])){
+            if (!empty($params['courseCode'])) {
                 $modelAQ->andWhere('subject.course_code =:courseCode', [':courseCode' => $params['courseCode']]);
             }
-        }   
+        }
 
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
-    
+
     public static function findById($id, $params = [])
     {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['id' => $id], $params));
     }
-    
+
     public static function findByCourseGroupId($courseGroupId, $params = [])
     {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['courseGroupId' => $courseGroupId], $params));
     }
-    
+
     public static function getCourseGroupSubjectDropdown($courseGroup = NULL, $params = [])
     {
         $courseGroupSubjectModel =  self::find()
-                ->select('course_group_subject.*, subject.name')
-                ->leftJoin('subject', 'subject.code = course_group_subject.subject_code')
-                ->where('course_group_subject.course_group_id=:courseGroupId', [':courseGroupId' => $courseGroup])
-                ->orderBy(['subject.name' => SORT_ASC])
-                ->asArray()
-                ->all();
+            ->select('course_group_subject.*, subject.name')
+            ->leftJoin('subject', 'subject.code = course_group_subject.subject_code')
+            ->where('course_group_subject.course_group_id=:courseGroupId', [':courseGroupId' => $courseGroup])
+            ->orderBy(['subject.name' => SORT_ASC])
+            ->asArray()
+            ->all();
         $list = [];
         if ($courseGroupSubjectModel !== NULL) {
             foreach ($courseGroupSubjectModel as $value) {
-                $list[$value['subject_code']] = $value['subject_code']. '-'. $value['name'];
+                $list[$value['subject_code']] = $value['subject_code'] . '-' . $value['name'];
             }
         }
-        if($params['isPilot'] == Student::IS_PILOT_YES){
+        if ($params['isPilot'] == Student::IS_PILOT_YES) {
             $pilotSubjects = Subject::getSubjectDropdown($params['courseCode'], [
                 'isPilot' => Student::IS_PILOT_YES
             ]);
-            foreach($pilotSubjects as $pilotSubjectCode =>  $pilotSubject){
+            foreach ($pilotSubjects as $pilotSubjectCode =>  $pilotSubject) {
                 unset($list[$pilotSubjectCode]);
             }
         }
         return $list;
-       
     }
-    
+
     public static function getLanguageSubjects($courseCode, $params = [])
     {
         $queryParams = [
@@ -128,37 +126,37 @@ class CourseGroupSubject extends BaseCourseGroupSubject
             'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
             'courseCode' => $courseCode,
         ];
-        if($courseCode == Course::SECONDARY){
+        if ($courseCode == Course::SECONDARY) {
             $queryParams['courseGroupId'] = [CourseGroup::SECONDARY_LANGUAGE_GROUP1, CourseGroup::SECONDARY_LANGUAGE_GROUP2];
         }
-        
-        if($courseCode == Course::SENIOR_SECONDARY){
+
+        if ($courseCode == Course::SENIOR_SECONDARY) {
             $queryParams['courseGroupId'] = [CourseGroup::SR_SECONDARY_LANGUAGE_GROUP1, CourseGroup::SR_SECONDARY_LANGUAGE_GROUP2];
         }
         $subjects = self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
         $list = [];
-        if(empty($subjects)){
+        if (empty($subjects)) {
             return $list;
         }
-        
+
         if ($subjects !== NULL) {
             foreach ($subjects as $subject) {
-                $list[$subject['subject_code']] = $subject['subject_code']. '-'. $subject['name'];
+                $list[$subject['subject_code']] = $subject['subject_code'] . '-' . $subject['name'];
             }
         }
         return $list;
     }
 
-        public static function getCode($subjectCode = NULL)
+    public static function getCode($subjectCode = NULL)
     {
         $data = self::find()->where(['subject_code' => $subjectCode])->one();
-        if(!empty($data)){
+        if (!empty($data)) {
             return $data->course_group_id;
         }
-        
+
         return 0;
     }
-    
+
     public static function getSubjectsByCourseGroupId($courseGroupId = NULL)
     {
         $params = [
@@ -171,7 +169,7 @@ class CourseGroupSubject extends BaseCourseGroupSubject
         foreach ($subjects as $key => $value) {
             $list[] = $value['subject_code'];
         }
-        
+
         return $list;
     }
 }
