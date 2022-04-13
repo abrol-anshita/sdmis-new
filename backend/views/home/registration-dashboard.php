@@ -9,7 +9,7 @@ $this->title = "Registration Dashboard";
       <div class="adm-c-pageHeader__item">
       <nav aria-label="breadcrumb">
         <ol class="breadcrumb adm-c-pageHeader__breadcrumb">
-             <li class="breadcrumb-item "><a href="/admin/home/index"><?= $this->title ?></a></li>
+             <li class="breadcrumb-item "><a href="javascript:void()"><?= $this->title ?></a></li>
       </ol>
       </nav>
     </div>

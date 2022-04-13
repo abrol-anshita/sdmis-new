@@ -15,12 +15,12 @@
         <a class="dropdown-item" href="javascript:void();"><?php echo (!empty(\Yii::$app->session->get('ip_address'))) ? 'IP : '.\Yii::$app->session->get('ip_address') : '' ;?></a>  
         <div class="adm-c-header__wrapper__notify dropdown">
            <div class="adm-c-header__wrapper__userInfo dropdown">
-               <a href="javascript:;" class="dropdown-toggle user-image u-radius50 image-covered" data-toggle="dropdown" style="background-image: url('static/dist/images/person.jpg')">
+               <a href="javascript:;" class="dropdown-toggle user-image u-radius50 image-covered" data-toggle="dropdown" style="background-image: url('/static/dist/images/person.jpg')">
                
                </a>
                <div class="dropdown-menu dropdown-menu-right " x-placement="bottom-end" >
                  <div class="user-info">
-                    <div class="user-info__image u-radius50 image-covered" style="background-image: url('static/dist/images/person.jpg')"></div>
+                    <div class="user-info__image u-radius50 image-covered" style="background-image: url('/static/dist/images/person.jpg')"></div>
                     <div class="user-info__content">
                         <div class="user-info__content__label"><?= ucfirst(\Yii::$app->user->identity->firstname) . ' ' . ucfirst(\Yii::$app->user->identity->lastname) ?></div>
                         
