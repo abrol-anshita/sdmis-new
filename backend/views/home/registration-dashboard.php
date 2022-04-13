@@ -1,9 +1,11 @@
 
 <?php
-$this->title = "Registration Dashboard";
+$this->title = "Stream wise counters";
 
 //echo '<pre>'; print_r($counters);die;
 ?>
+
+
 
 <div class="adm-c-pageHeader design1 cmt-15">
       <div class="adm-c-pageHeader__item">
@@ -14,6 +16,7 @@ $this->title = "Registration Dashboard";
       </nav>
     </div>
 </div>
+
 <div class="page-main-content">
     <section class="adm-c-mainContainer">
     <div class="adm-c-alert__customized">
@@ -62,7 +65,7 @@ $this->title = "Registration Dashboard";
                                             <?php foreach ($counters as $key => $classWise): ?>
                                                 <?php if($key  != 'grand-total'): ?>
                                                     <tr>
-                                                        <td colspan="8" class=""><?= strtoupper($key) ?></td>
+                                                        <td colspan="8" class="title_center table-secondary"><?= strtoupper($key) ?></td>
                                                     </tr>
                                                     <?php foreach ($classWise as $class => $count): ?>
                                                         <tr>
@@ -70,8 +73,8 @@ $this->title = "Registration Dashboard";
                                                             <td class="total <?= ($class == 'total') ? 'total-count' : '' ?>"><?= $count['total']; ?></td>
                                                             <td class="<?= ($class == 'total') ? 'total-count' : '' ?>"><?= $count['unpaid']; ?></td>
                                                             <td class="<?= ($class == 'total') ? 'total-count' : '' ?>"><?= $count['paid']; ?></td>
-                                                            <td class="approve <?= ($class == 'total') ? 'total-count' : '' ?>"><span class="fa fa-check-circle"></span><?= $count['approved']; ?></td>
-                                                            <td class="approve <?= ($class == 'total') ? 'total-count' : '' ?>"><span class="fa fa-check-circle"></span><?= $count['verified']; ?></td>
+                                                            <td class="approve <?= ($class == 'total') ? 'total-count' : '' ?>"><span class="fa fa-check-circle check_box"></span><?= $count['approved']; ?></td>
+                                                            <td class="approve <?= ($class == 'total') ? 'total-count' : '' ?>"><span class="fa fa-check-circle check_box"></span><?= $count['verified']; ?></td>
                                                             <td class="<?= ($class == 'total') ? 'total-count' : '' ?>">
                                                                 <?= (!empty($count['paid'])) ? round(sprintf('%0.2f', (($count['approved']/$count['paid'])*100))) .'%' : 0 . '%'; ?>
                                                             </td>
@@ -81,13 +84,13 @@ $this->title = "Registration Dashboard";
                                                         </tr>
                                                     <?php endforeach; ?>
                                                 <?php else: ?>
-                                                    <tr>
-                                                        <td class="total-count d2">Grand Total</td>
+                                                    <tr class=""> 
+                                                        <td class="total-count d2 table-bottom">Grand Total</td>
                                                         <td class="total-count d2"><?= $classWise['total']; ?></td>
                                                         <td class="total-count d2"><?= $classWise['unpaid']; ?></td>
                                                         <td class="total-count d2"><?= $classWise['paid']; ?></td>
-                                                        <td class="total-count d2 approve"><span class="fa fa-check-circle"></span><?= $classWise['approved']; ?></td>
-                                                        <td class="total-count d2 approve"><span class="fa fa-check-circle"></span><?= $classWise['verified']; ?></td>
+                                                        <td class="total-count d2 approve"><span class="fa fa-check-circle check_box"></span><?= $classWise['approved']; ?></td>
+                                                        <td class="total-count d2 approve"><span class="fa fa-check-circle check_box"></span><?= $classWise['verified']; ?></td>
                                                         <td class="total-count d2">
                                                             <?= (!empty($classWise['paid'])) ? round(sprintf('%0.2f', (($classWise['approved']/$classWise['paid'])*100))) . '%' : 0 . '%'; ?>
                                                         </td>
