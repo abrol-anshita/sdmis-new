@@ -35,6 +35,50 @@ class TejasviniController extends AdminController
         ]);
     }
 
+    public function actionExport()
+    {       
+
+        ini_set('memory_limit', '-1');
+        set_time_limit(-1);
+        $searchModel = new \common\models\search\LogStudentProfileSearch();
+
+        $exportData = $searchModel->search(\Yii::$app->request->queryParams, true);
+        // echo '<pre>'; print_r($exportData);die;
+        $headerFields = [
+            'S.No.', 'Tejasvini ID', 'Name', 'Application No', 'Email', 'Mobile No', 'Status', 'Error'
+        ];
+
+        $delimiter = ",";
+        $filename = "log_student_profile_tejasvini_" . time() . ".csv";
+
+
+        //create a file pointer
+        $fileObj = fopen('php://memory', 'w');
+        fputcsv($fileObj, $headerFields, $delimiter);
+        $i = 0;
+        foreach ($exportData as $data) {
+            $export = [
+                'id' => ++$i,
+                'tejasvini_id' => $data['id'],
+                'name' => $data['student_name'],
+                'application_no' => $data['application_no'],
+                'email' => $data['email'],
+                'mobile_no' => $data['mobile_no'],
+                'status' => LogStudentProfile::getStatusName($data['status']),
+                'error' => $data['error'],
+            ];
+            fputcsv($fileObj, $export, $delimiter);
+        }
+
+        fseek($fileObj, 0);
+        header('Content-Type: text/csv');
+        header('Content-Disposition: attachment; filename="' . $filename . '";');
+
+        //output all remaining data on a file pointer
+        fpassthru($fileObj);
+        exit();
+    }
+
     public function actionSyncData()
     {
         try {

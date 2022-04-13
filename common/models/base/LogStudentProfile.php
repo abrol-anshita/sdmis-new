@@ -8,10 +8,12 @@ use Yii;
  * This is the model class for table "log_student_profile".
  *
  * @property int $id
- * @property int $student_id
+ * @property int|null $student_id
+ * @property string|null $application_no
  * @property string|null $reference_no
  * @property string|null $enrollment_no
  * @property int|null $stream_block
+ * @property int|null $course_name
  * @property string|null $allocated_study_centre
  * @property string|null $student_name
  * @property string|null $father_name
@@ -25,6 +27,7 @@ use Yii;
  * @property int|null $pa_pin_code
  * @property string|null $date_of_birth
  * @property string|null $gender
+ * @property string|null $category
  * @property string|null $social_category
  * @property string|null $disability
  * @property string|null $disability_description
@@ -49,6 +52,8 @@ use Yii;
  * @property string|null $mother_educational_qualification
  * @property string|null $rural_urban
  * @property string|null $nios_subject
+ * @property string|null $error
+ * @property int $status
  * @property int|null $modified_by
  * @property int|null $created_by
  * @property int|null $modified_on
@@ -73,16 +78,17 @@ class LogStudentProfile extends \yii\db\ActiveRecord
     {
         return [
             [['id', 'pin_code'], 'required'],
-            [['id', 'student_id', 'stream_block', 'pin_code', 'mobile_no', 'pa_pin_code', 'modified_by', 'created_by', 'modified_on', 'created_on'], 'integer'],
+            [['id', 'student_id', 'stream_block', 'course_name', 'pin_code', 'mobile_no', 'pa_pin_code', 'status', 'modified_by', 'created_by', 'modified_on', 'created_on'], 'integer'],
             [['date_of_birth', 'nios_subject'], 'safe'],
-            [['reference_no', 'enrollment_no', 'aadhar_number'], 'string', 'max' => 12],
+            [['application_no', 'reference_no', 'enrollment_no', 'aadhar_number'], 'string', 'max' => 12],
             [['allocated_study_centre', 'study_centre_preference_1', 'study_centre_preference_2', 'study_centre_preference_3'], 'string', 'max' => 7],
             [['student_name', 'father_name', 'mother_name', 'postal_address', 'permanent_address', 'social_category', 'disability', 'disability_description', 'medium_of_study', 'geographical_area', 'extra_curricular', 'identity_no', 'identity_type', 'economical_backward_class', 'part_admission', 'family_income_per_year', 'father_educational_qualification', 'mother_educational_qualification'], 'string', 'max' => 255],
             [['email'], 'string', 'max' => 150],
             [['gender', 'rural_urban'], 'string', 'max' => 1],
-            [['nationality', 'previous_qualification_status', 'dual_enrollment'], 'string', 'max' => 64],
+            [['category', 'nationality', 'previous_qualification_status', 'dual_enrollment'], 'string', 'max' => 64],
             [['religious', 'mother_tongue'], 'string', 'max' => 32],
             [['previous_qualification'], 'string', 'max' => 128],
+            [['error'], 'string', 'max' => 2048],
             [['id'], 'unique'],
             [['student_id'], 'exist', 'skipOnError' => true, 'targetClass' => Student::className(), 'targetAttribute' => ['student_id' => 'id']],
         ];
@@ -96,9 +102,11 @@ class LogStudentProfile extends \yii\db\ActiveRecord
         return [
             'id' => 'ID',
             'student_id' => 'Student ID',
+            'application_no' => 'Application No',
             'reference_no' => 'Reference No',
             'enrollment_no' => 'Enrollment No',
             'stream_block' => 'Stream Block',
+            'course_name' => 'Course Name',
             'allocated_study_centre' => 'Allocated Study Centre',
             'student_name' => 'Student Name',
             'father_name' => 'Father Name',
@@ -112,6 +120,7 @@ class LogStudentProfile extends \yii\db\ActiveRecord
             'pa_pin_code' => 'Pa Pin Code',
             'date_of_birth' => 'Date Of Birth',
             'gender' => 'Gender',
+            'category' => 'Category',
             'social_category' => 'Social Category',
             'disability' => 'Disability',
             'disability_description' => 'Disability Description',
@@ -136,6 +145,8 @@ class LogStudentProfile extends \yii\db\ActiveRecord
             'mother_educational_qualification' => 'Mother Educational Qualification',
             'rural_urban' => 'Rural Urban',
             'nios_subject' => 'Nios Subject',
+            'error' => 'Error',
+            'status' => 'Status',
             'modified_by' => 'Modified By',
             'created_by' => 'Created By',
             'modified_on' => 'Modified On',

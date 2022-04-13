@@ -52,7 +52,7 @@ class LogStudentProfileSearch extends LogStudentProfile
      *
      * @return ActiveDataProvider
      */
-    public function search($params)
+    public function search($params, $isPrint = false)
     {
         $query = LogStudentProfile::find();
 
@@ -82,6 +82,10 @@ class LogStudentProfileSearch extends LogStudentProfile
 
         if (!empty($this->mname)) {
             $query->andFilterWhere(['like', 'MNAME', $this->mname]);
+        }
+
+        if ($isPrint) {
+            return $query->asArray()->all();
         }
 
         return $dataProvider;

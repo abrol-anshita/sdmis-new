@@ -65,7 +65,10 @@ $form = \yii\bootstrap\ActiveForm::begin([
             <?= \yii\helpers\Html::submitButton('Search', ['class' => 'button blue small', 'type' => 'submit']) ?>
         </li>
         <li class="action-button">
-            <a href="<?= yii\helpers\Url::toRoute(['subject-expert/index']) ?>" class="button grey small has-margin-left-10">Reset</a>
+            <a href="<?= yii\helpers\Url::toRoute(['tejasvini/index']) ?>" class="button grey small has-margin-left-10">Reset</a>
+         </li>
+        <li class="action-button">
+            <a href="<?= yii\helpers\Url::toRoute(['tejasvini/export']) ?>" class="button yellow small has-margin-left-10">Export</a>
          </li>
     </ul>
 </div>

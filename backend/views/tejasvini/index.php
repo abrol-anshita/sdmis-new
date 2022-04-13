@@ -4,6 +4,7 @@ use yii\helpers\Html;
 use yii\grid\GridView;
 use common\models\Course;
 use \yii\helpers\Url;
+use common\models\LogStudentProfile;
 
 Yii::$app->session->set('backUrl', Url::current([], TRUE));
 
@@ -112,17 +113,26 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                                 }
                                             ],
                                             [
+                                                'attribute' => 'error',
+                                                'filter' => false,
+                                                'sortLinkOptions' => ['class' => 'sort'],
+                                                'value' => function ($model) {                                                    
+                                                    return $model->error;
+                                                }
+                                            ],
+                                            [
                                                 'attribute' => 'status',
                                                 'label' => 'Status',
                                                 'format' => 'raw',
                                                 'filter' => false,
                                                 'sortLinkOptions' => ['class' => 'sort'],
                                                 'value' => function ($model) {
-                                                    if ($model->status) {
-                                                        return Html::a("<span class='badge badge-success'><span class='title'>Active</span> <i class='fa fa-spin fa-spinner spinner'></i></span>", "javascript:;", ['class' => 'updateStatus', 'title' => 'Active', 'data-url' => yii\helpers\Url::toRoute(['subject-expert/status', 'id' => $model->id])]);
-                                                    }
-                                                    else {
-                                                        return Html::a("<span class='badge badge-danger'><span class='title'>Inactive</span> <i class='fa fa-spin fa-spinner spinner'></i></span>", 'javascript:;', ['class' => 'updateStatus', 'title' => 'Inactive', 'data-url' => yii\helpers\Url::toRoute(['subject-expert/status', 'id' => $model->id])]);
+                                                    if ($model->status == LogStudentProfile::STATUS_APPROVED) {
+                                                        return Html::a("<span class='badge badge-success'><span class='title'>Active</span> <i class='fa fa-spin fa-spinner spinner'></i></span>", "javascript:;", ['class' => 'updateStatus', 'title' => 'Approved']);
+                                                    } elseif ($model->status == LogStudentProfile::STATUS_REJECTED) {
+                                                        return Html::a("<span class='badge badge-danger'><span class='title'>Rejected</span> <i class='fa fa-spin fa-spinner spinner'></i></span>", 'javascript:;', ['class' => 'updateStatus', 'title' => 'Rejected']);
+                                                    } else {
+                                                        return Html::a("<span class='badge badge-danger'><span class='title'>Pending</span> <i class='fa fa-spin fa-spinner spinner'></i></span>", 'javascript:;', ['class' => 'updateStatus', 'title' => 'Pending']);
                                                     }
                                                 },
                                             ],
