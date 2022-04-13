@@ -112,6 +112,20 @@ class LogStudentProfile extends BaseLogStudentProfile
         return '';
     }
 
+    public static function getCourseName($course_name) {
+        if ($course_name == self::COURSE_NAME_SENIOR_SECONDARY) {
+            return 'Senior Secodary';
+        } elseif ($course_name == self::COURSE_NAME_SECONDARY) {
+            return 'Secodary';
+        } elseif ($course_name == self::COURSE_NAME_OBE_C) {
+            return 'OBE Level C';
+        } elseif ($course_name == self::COURSE_NAME_OBE_B) {
+            return 'OBE Level B';
+        } elseif ($course_name == self::COURSE_NAME_OBE_A) {
+            return 'OBE Level A';
+        }
+    }
+
     public static function attributeApiMapping()
     {
         return [

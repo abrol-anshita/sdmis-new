@@ -113,6 +113,14 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                                 }
                                             ],
                                             [
+                                                'attribute' => 'course',
+                                                'filter' => false,
+                                                'sortLinkOptions' => ['class' => 'sort'],
+                                                'value' => function ($model) {                                                    
+                                                    return LogStudentProfile::getCourseName($model->course_name);
+                                                }
+                                            ],
+                                            [
                                                 'attribute' => 'error',
                                                 'filter' => false,
                                                 'sortLinkOptions' => ['class' => 'sort'],
