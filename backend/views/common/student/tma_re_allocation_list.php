@@ -72,27 +72,27 @@ $this->registerJs('TmaAllocationController.createUpdate();');
                                                 
                                                 }
                                             ],
-                                            // [
-                                            //     'attribute' => 'study_center_id',
-                                            //     'header' => 'Study Center',
-                                            //     'filter' => false,
-                                            //     'visible' => (\Yii::$app->user->hasAdminRole()),
-                                            //     'value'=>function($model){
-                                            //         return !empty($model->studyCenter->name)? $model->studyCenter->code.'-'.$model->studyCenter->name : '';
+                                            [
+                                                'attribute' => 'study_center_id',
+                                                'header' => 'Study Center',
+                                                'filter' => false,
+                                                'visible' => (\Yii::$app->user->hasAdminRole()),
+                                                'value'=>function($model){
+                                                    return !empty($model->studyCenter->name)? $model->studyCenter->code.'-'.$model->studyCenter->name : '';
                                                 
-                                            //     }
-                                            // ],
+                                                }
+                                            ],
 
                                             [
-                                                'attribute' => 'TotSubjects',
-                                                'label'=>'Total Subject',
+                                                'attribute' => 'subject_code',
+                                                'label'=>'Subject',
                                                 'sortLinkOptions' => ['class' => 'sort'],
                                                 'format' => 'raw',
                                                 'value'=>function($model){
                                                     // echo "<pre>";
                                                     // print_R($model);
                                                     // die;
-                                                   return !empty($model->TotSubjects) ? $model->TotSubjects : '';
+                                                   return !empty($model->subject_code) ? $model->subject_code : '';
                                                 }
                                             ],
                                             [
@@ -102,7 +102,7 @@ $this->registerJs('TmaAllocationController.createUpdate();');
                                                 'sortLinkOptions' => ['class' => 'sort'],
                                                 'format' => 'raw',
                                                 'value' => function ($model) {
-                                                    return !empty($model->TotStudents) ? $model->TotStudents : '';
+                                                    return !empty($model->TotStudents) ? $model->TotStudents : 0;
                                                 },
                                             ],
                                             [
@@ -110,7 +110,7 @@ $this->registerJs('TmaAllocationController.createUpdate();');
                                                 'label' => 'Total Allocated Students',
                                                 'sortLinkOptions' => ['class' => 'sort'],
                                                 'value' => function ($model) {
-                                                    return !empty($model->TotAllocatedSubjects) ? $model->TotAllocatedSubjects : '';
+                                                    return !empty($model->TotAllocatedSubjects) ? $model->TotAllocatedSubjects : 0;
                                                 },
                                             ],
                                             [
@@ -118,7 +118,7 @@ $this->registerJs('TmaAllocationController.createUpdate();');
                                                 'label' => 'Total Unallocated Students',
                                                 'sortLinkOptions' => ['class' => 'sort'],
                                                 'value' => function ($model) {
-                                                    return !empty($model->TotUnAllocatedSubjects) ? $model->TotUnAllocatedSubjects : '';
+                                                    return !empty($model->TotUnAllocatedSubjects) ? $model->TotUnAllocatedSubjects : 0;
                                                 },
                                             ],
                                             [
@@ -126,7 +126,7 @@ $this->registerJs('TmaAllocationController.createUpdate();');
                                                 'label' => 'Total Evaluated Students',
                                                 'sortLinkOptions' => ['class' => 'sort'],
                                                 'value' => function ($model) {
-                                                    return !empty($model->TotEvaluatedSubjects) ? $model->TotEvaluatedSubjects : '';
+                                                    return !empty($model->TotEvaluatedSubjects) ? $model->TotEvaluatedSubjects :0;
                                                 },
                                             ],
 
@@ -135,25 +135,25 @@ $this->registerJs('TmaAllocationController.createUpdate();');
                                                 'label' => 'Total Allocated Un-Evaluated Students',
                                                 'sortLinkOptions' => ['class' => 'sort'],
                                                 'value' => function ($model) {
-                                                    return !empty($model->TotAllocated_UnEvaluatedSubjects) ? $model->TotAllocated_UnEvaluatedSubjects : '';
+                                                    return !empty($model->TotAllocated_UnEvaluatedSubjects) ? $model->TotAllocated_UnEvaluatedSubjects : 0;
                                                 },
                                             ],
 
-                                            // [
-                                            //     'attribute' => 'action',
-                                            //     'filter' => false,
-                                            //     'format' => 'raw',
-                                            //     'value'=>function($model){
-                                            //         if($model->TotAllocated_UnEvaluatedSubjects > 0 && $model->TotUnAllocatedSubjects > 0){
-                                            //             $allocationUrl = Url::toRoute(['re-allocate-tma' ]);
-                                            //             return '<a data-url='.$allocationUrl.' class="button blue small" href="javascript:;">Re-Allocate</a>';
-                                            //         }
+                                            [
+                                                'attribute' => 'action',
+                                                'filter' => false,
+                                                'format' => 'raw',
+                                                'value'=>function($model){
+                                                    if($model->TotAllocated_UnEvaluatedSubjects > 0 && $model->TotUnAllocatedSubjects > 0){
+                                                        $allocationUrl = Url::toRoute(['re-allocate-tma' ]);
+                                                        return '<a data-url='.$allocationUrl.' class="button blue small" href="javascript:;">Re-Allocate</a>';
+                                                    }
                             
-                                            //         elseif($model->TotAllocatedSubjects == $model->TotStudents){
-                                            //             return '<a  class=" button green small" href="javascript:;">All Allocated</a>';
-                                            //         }
-                                            //     }
-                                            // ],
+                                                    elseif($model->TotAllocatedSubjects == $model->TotStudents){
+                                                        return '<a  class=" button green small" href="javascript:;">All Allocated</a>';
+                                                    }
+                                                }
+                                            ],
                                         ],
                                     ]);
 

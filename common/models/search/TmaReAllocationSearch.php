@@ -14,9 +14,9 @@ use yii\data\ActiveDataProvider;
  *
  * @author  Hp
  */
-class TmaReAllocationSearch extends Model
+class TmaReAllocationSearch extends Student
 {
-   public $TotStudents;
+   public $regional_code;
     /**
      * @inheritdoc
      */
@@ -24,7 +24,7 @@ class TmaReAllocationSearch extends Model
     {
         return [
             [[''], 'string'],
-            [['regional_code','TotStudents'], 'integer']
+            [['regional_code'], 'integer']
         ];
     }
 
@@ -42,10 +42,10 @@ class TmaReAllocationSearch extends Model
         $selectParams = [
             'student.regional_code', 
             'regional.name AS RCName',
-            // 'study_center.name AS ai_name',
+            'student_subject.subject_code',
             'student.study_center_id',
             new \yii\db\Expression('COUNT(DISTINCT student.enrollment_no) AS TotStudents'),
-            new \yii\db\Expression('COUNT( student_subject.subject_code ) AS TotSubjects'),
+            // new \yii\db\Expression('COUNT( student_subject.subject_code ) AS TotSubjects'),
             new \yii\db\Expression('COUNT(Case When student_subject.tma_allocation_status = 1 Then student_subject.student_id End) TotAllocatedSubjects'),
             new \yii\db\Expression('COUNT(Case When student_subject.tma_allocation_status = 0 Then student_subject.student_id End) TotUnAllocatedSubjects'),
             new \yii\db\Expression('COUNT(Case When student_subject.tma_allocation_status = 1 And student_subject.tma_evaluation_status = 1 Then student_subject.student_id End) TotEvaluatedSubjects'),
@@ -53,20 +53,20 @@ class TmaReAllocationSearch extends Model
         ];
        $query = Student::find();
                 $query->where('student_subject.tma_received = :isTmaReceived', [':isTmaReceived' => StudentSubject::TMA_UPLOADED_ONLINE]);
-                $query->innerJoin('student_subject', 'student_subject.student_id = student.id');
-                $query->innerJoin('regional', 'regional.code = student.regional_code');
-                $query->innerJoin('study_center', 'student.study_center_id = study_center.id');
-                // $query->groupBy('student.regional_code', 'regional.name','student.study_center_id','study_center.name');
-                $query->groupBy('student.regional_code');
-                $query->select($selectParams);
+                
         
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
             'pagination' => [
                 'pageSize' => Yii::$app->params['paginationLimit']
             ], 
-            
         ]);
+
+        $query->innerJoin('student_subject', 'student_subject.student_id = student.id');
+        $query->innerJoin('regional', 'regional.code = student.regional_code');
+        $query->innerJoin('study_center', 'student.study_center_id = study_center.id');
+        $query->groupBy(['student.regional_code','student.study_center_id','student_subject.subject_code']);
+        $query->select($selectParams);
 
         $this->load($params);
 

@@ -121,6 +121,15 @@ class Student extends BaseStudent implements IdentityInterface
     public $jobError;
     public $data = '';
 
+    public $TotStudents;
+    public $TotSubjects;
+    public $TotAllocatedSubjects;
+    public $TotUnAllocatedSubjects;
+    public $RCName;
+    public $TotEvaluatedSubjects;
+    public $TotAllocated_UnEvaluatedSubjects;
+    public $subject_code;
+
     /**
      * @inheritdoc
      */
