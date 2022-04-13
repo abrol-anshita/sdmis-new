@@ -4,21 +4,47 @@ $this->title = "Registration Dashboard";
 
 //echo '<pre>'; print_r($counters);die;
 ?>
-<?= $this->render('/layouts/partials/_breadcrumb.php') ?>
+
+<div class="adm-c-pageHeader design1 cmt-15">
+      <div class="adm-c-pageHeader__item">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb adm-c-pageHeader__breadcrumb">
+             <li class="breadcrumb-item "><a href="/admin/home/index"><?= $this->title ?></a></li>
+      </ol>
+      </nav>
+    </div>
+</div>
 <div class="page-main-content">
-    <section class="container">
-        <div class="content-wrap">
-            <div class="row">
-                <div class="col-md-12 col-xs-12">
-                    <div class="widget__wrapper">
-                        <div class="table__structure table__structure-scrollable table__structure__additioanl-design">
-                            <div class="table__structure__head">
+    <section class="adm-c-mainContainer">
+    <div class="adm-c-alert__customized">
+    </div>
+        <div class="adm-c-tableGrid  adm-c-tableGrid-xs design2">
+            <div class="adm-c-tableGrid__wrapper">
+                <div class="adm-c-tableGrid__container">
+                    <div class="adm-c-tableGrid__box table-responsive withScroll">
+                      
+                           <!-- <div class="table__structure__head">
                                 <div class="section-head">
                                     <div class="section-head--title has-padding-bottom-10 has-padding-top-10">Stream Wise Counters</div>
                                 </div>
-                            </div>
+                            </div>-->
                             <div class="grid-view">
-                                <div class="table-responsive scrolling noFix">
+                                <div class="c-table__elements c-table__elements--withborder">
+                                <div class="c-table__elements-gridinfo">
+                                    <div class="c-table__elements-gridinfo">
+                                    <div class="grid__results">
+                                        <div class="grid__results-summary">
+                                            <div class="summary">
+                                            <div class="summary">Showing <strong>1 - 5</strong> of <strong>5</strong> items.</div>
+                                        </div>             
+                                    </div>    
+                                    <div class="grid__results-pagination">
+                                        <div class="c-pagination"></div>
+                                    </div>
+                                 </div>
+                                    </div>
+                                </div>
+                                <div class="table-responsive table-responsive-xl js-table-scrolling ">
                                     <table class="table">
                                         <thead>
                                             <tr>
@@ -36,7 +62,7 @@ $this->title = "Registration Dashboard";
                                             <?php foreach ($counters as $key => $classWise): ?>
                                                 <?php if($key  != 'grand-total'): ?>
                                                     <tr>
-                                                        <td colspan="8" class="highlight highlight--tc"><?= strtoupper($key) ?></td>
+                                                        <td colspan="8" class=""><?= strtoupper($key) ?></td>
                                                     </tr>
                                                     <?php foreach ($classWise as $class => $count): ?>
                                                         <tr>
@@ -74,6 +100,7 @@ $this->title = "Registration Dashboard";
                                         </tbody>
                                     </table>
                                 </div>
+                             </div>
                             </div>
                         </div>
                     </div>

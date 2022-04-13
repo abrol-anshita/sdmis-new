@@ -40,15 +40,7 @@
 
 </div>
   
-<div class="adm-c-pageHeader design1 cmt-15">
-      <div class="adm-c-pageHeader__item">
-      <nav aria-label="breadcrumb">
-        <ol class="breadcrumb adm-c-pageHeader__breadcrumb">
-             <li class="breadcrumb-item "><a href="/admin/home/index">Dashboard</a></li>
-      </ol>
-      </nav>
-    </div>
-</div>
+
 
 
 <?= $this->render('_study-center-info.php') ?> 
