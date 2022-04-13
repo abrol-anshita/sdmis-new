@@ -129,6 +129,8 @@ class Student extends BaseStudent implements IdentityInterface
     public $TotEvaluatedSubjects;
     public $TotAllocated_UnEvaluatedSubjects;
     public $subject_code;
+    public $subjectName;
+    public $mediumName;
 
     /**
      * @inheritdoc

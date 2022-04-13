@@ -44,6 +44,8 @@ class TmaReAllocationSearch extends Student
             'regional.name AS RCName',
             'student_subject.subject_code',
             'student.study_center_id',
+            'subject.name subjectName',
+            'medium.name mediumName',
             new \yii\db\Expression('COUNT(DISTINCT student.enrollment_no) AS TotStudents'),
             // new \yii\db\Expression('COUNT( student_subject.subject_code ) AS TotSubjects'),
             new \yii\db\Expression('COUNT(Case When student_subject.tma_allocation_status = 1 Then student_subject.student_id End) TotAllocatedSubjects'),
@@ -63,9 +65,11 @@ class TmaReAllocationSearch extends Student
         ]);
 
         $query->innerJoin('student_subject', 'student_subject.student_id = student.id');
+        $query->innerJoin('subject', 'subject.code = student_subject.subject_code');
+        $query->innerJoin('medium', 'medium.code = student_subject.tma_medium_code');
         $query->innerJoin('regional', 'regional.code = student.regional_code');
         $query->innerJoin('study_center', 'student.study_center_id = study_center.id');
-        $query->groupBy(['student.regional_code','student.study_center_id','student_subject.subject_code']);
+        $query->groupBy(['student.regional_code','student.study_center_id','student_subject.subject_code','student_subject.tma_medium_code']);
         $query->select($selectParams);
 
         $this->load($params);

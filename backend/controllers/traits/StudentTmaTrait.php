@@ -626,7 +626,7 @@ trait StudentTmaTrait
 
     public function actionTmaStudentReAllocationSubjectList()
     {
-        //  try {
+         try {
             $model = new \common\models\search\TmaReAllocationSearch;
             
             $dataProvider = $model->reAllocationSearch(\Yii::$app->request->queryParams);
@@ -635,10 +635,19 @@ trait StudentTmaTrait
                 'searchModel' => $model,
                 'dataProvider' => $dataProvider
             ]);
-        // }
-        // catch (\Exception $ex) { 
-        //     throw new \components\exceptions\AppException($ex->getMessage());
-        // }
+        }
+        catch (\Exception $ex) { 
+            throw new \components\exceptions\AppException($ex->getMessage());
+        }
+    }
+
+    public function actionReAllocation()
+    {
+        
+        return $this->render('re_allocation');
+           
+       
+       
     }
     
    /**

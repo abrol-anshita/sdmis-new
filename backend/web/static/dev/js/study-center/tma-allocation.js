@@ -98,6 +98,38 @@ var TmaAllocationController = (function ($) {
 //                    }
 //                });
             });
+
+            $('.tmaReAllocationClass').on('click', function (e) {
+                e.preventDefault();
+                var elem = $(this);
+                var url = elem.data('url');
+                if (typeof url === 'undefined' || url === "") {
+                    return;
+                }
+                 bootbox.confirm({
+                    title: "Re-Allocate TMA",
+                    message: 'Are You sure You want To re-allocate TMA to Subject Expert?',
+                    className: "modal__wrapper",
+                    buttons: {
+                        confirm: {
+                            label: 'Proceed',
+                            className: 'button blue small'
+                        },
+                        cancel: {
+                            label: 'Cancel',
+                            className: 'button grey small'
+                        }
+                    },
+                    callback: function (result) {
+                        if (result == true) {
+                            window.location = url;
+                          
+                        }
+                    }
+                });
+
+
+            });
         },
        
     };

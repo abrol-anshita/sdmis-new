@@ -82,18 +82,23 @@ $this->registerJs('TmaAllocationController.createUpdate();');
                                                 
                                                 }
                                             ],
-
                                             [
-                                                'attribute' => 'subject_code',
                                                 'label'=>'Subject',
                                                 'sortLinkOptions' => ['class' => 'sort'],
                                                 'format' => 'raw',
-                                                'value'=>function($model){
-                                                    // echo "<pre>";
-                                                    // print_R($model);
-                                                    // die;
-                                                   return !empty($model->subject_code) ? $model->subject_code : '';
-                                                }
+                                                'value' => function ($model) {
+                                                    return !empty($model->subject_code) ? $model->subject_code ."-". $model->subjectName: 0;
+                                                },
+                                            ],
+                                            [
+                                                'attribute' => 'mediumName',
+                                                'label' => 'Medium',
+                                //                'filter' => false,
+                                                'sortLinkOptions' => ['class' => 'sort'],
+                                                'format' => 'raw',
+                                                'value' => function ($model) {
+                                                    return !empty($model->mediumName) ? $model->mediumName : '';
+                                                },
                                             ],
                                             [
                                                 'attribute' => 'TotStudents',
@@ -144,9 +149,9 @@ $this->registerJs('TmaAllocationController.createUpdate();');
                                                 'filter' => false,
                                                 'format' => 'raw',
                                                 'value'=>function($model){
-                                                    if($model->TotAllocated_UnEvaluatedSubjects > 0 && $model->TotUnAllocatedSubjects > 0){
-                                                        $allocationUrl = Url::toRoute(['re-allocate-tma' ]);
-                                                        return '<a data-url='.$allocationUrl.' class="button blue small" href="javascript:;">Re-Allocate</a>';
+                                                    if($model->TotAllocated_UnEvaluatedSubjects > 0 || $model->TotUnAllocatedSubjects > 0){
+                                                        $allocationUrl = Url::toRoute(['re-allocation' ]);
+                                                        return '<a data-url='.$allocationUrl.' class="tmaReAllocationClass button blue small" href="javascript:;">Re-Allocate</a>';
                                                     }
                             
                                                     elseif($model->TotAllocatedSubjects == $model->TotStudents){
@@ -160,6 +165,8 @@ $this->registerJs('TmaAllocationController.createUpdate();');
                                     $gridView->end();
                                     ?>
                                     <?php Pjax::end() ?>
+
+                                    <div id="ShowModal" class="modal modal__wrapper modal__wrapper--large fade" tabindex="-1" role="dialog"  aria-labelledby="ShowModal"></div>
                         </div>
                     </section>
                 </div> 

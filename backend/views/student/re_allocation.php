@@ -1,0 +1,112 @@
+<?php
+
+use common\models\Regional;
+use yii\helpers\Html;
+use yii\helpers\Url;
+use yii\bootstrap\ActiveForm;
+
+
+$queryParams = Yii::$app->request->queryParams;
+$queryString = "";
+
+foreach ($queryParams as $key => $value) {
+    $queryString .= $key . "=" . $value . "&";
+}
+$queryString =  substr($queryString, 0, -1);
+
+
+
+$rcList = \common\models\Regional::getRegionalCenterDropdown();
+$studyCenterList = \common\models\StudyCenter::getStudyCenterDropdown([],true);
+
+$this->registerJs('CommonStudentController.listing();');    
+
+?>
+<section class="widget__wrapper">
+    <div class="is__review-container">
+           
+        <div class="is__review-section has-margin-top-20">        
+            <div class="is__review-section--title has-margin-top-10">
+                <span class="text">Select RC </span>
+                
+            </div> 
+            <ul class="is__review-section__list">
+                
+                
+                <li>
+                    <span class="is__review-section__list--field"><input type="radio" name="radio" value="is_checked" id="is_checked" class="" > Self RC</span>
+                    
+                </li>            
+                <li>
+                    <span class="is__review-section__list--field"><input type="radio" name="radio" value="is_checked" id="is_checked" class="" > Other RC</span>
+                    
+                </li>                
+                            
+            </ul>           
+            
+            
+        </div>
+
+        <div class="is__review-section has-margin-top-20">        
+            <div class="is__review-section--title has-margin-top-10">
+                <span class="text">Please Choose </span>
+                
+            </div> 
+            <div class="row">
+            
+                <div class="col-md-6 col-sm-12">
+                    <div class="form-group required">
+                        <label class="is__form__label is__form__label__required" ><span class="is__form__label--title"></span></label>
+                        <div class="chsn-noSearch">
+                            <select class="chzn-select chznSearchSingle regionalCenter" name="regionalCode" aria-required="true" style="display: none;">
+                                <option value="">Select Regional</option>
+                                <?php foreach ($rcList as $code => $rcName): ?>
+                                    <option value="<?= $code ?>" <?= (isset($queryParams['regionalCode']) && $queryParams['regionalCode'] == $code) ? 'selected' : '' ?>><?= $code.'-'.$rcName ?></option>
+                                <?php endforeach; ?>
+                            </select>
+                        </div>
+                    </div> 
+
+                        <p class="help-block help-block-error"></p>
+                </div>    
+                   
+                        
+                <div class="col-md-6 col-sm-12">
+                    <div class="form-group  required">
+                        <label class="is__form__label is__form__label__required" ><span class="is__form__label--title"></span></label>
+                        <div class="chsn-noSearch">
+                            <select class="chzn-select chznSearchSingle dropdownStudyCenter" name="studyCenterCode" aria-required="true" style="display: none;">
+                                <option value="">Study Center</option>
+                                <?php foreach ($studyCenterList as $code => $studyCenterName): ?>
+                                    <option value="<?= $code ?>" <?= (isset($queryParams['studyCenterCode']) && $queryParams['studyCenterCode'] == $code) ? 'selected' : '' ?>><?= $studyCenterName ?></option>
+                                <?php endforeach; ?>
+                            </select>
+                        </div>
+                    </div> 
+
+                        <p class="help-block help-block-error"></p>
+                </div>    
+                               
+                        
+            </div>           
+            
+            
+        </div>
+        <div class="row">
+            <div class="col-md-12 col-xs-12">
+                <div class="form-group">
+                    <div class="grouping equal-button grouping__leftAligned">
+                    <a href="" class="button grey small">Cancel</a>
+                        <?= Html::submitButton('Re-Allocate', ['class' => 'button blue small pull-right', 'name' => 'button']) ?>                
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+
+
+
