@@ -623,6 +623,23 @@ trait StudentTmaTrait
             throw new \components\exceptions\AppException($ex->getMessage());
         }
     }
+
+    public function actionTmaStudentReAllocationSubjectList()
+    {
+        //  try {
+            $model = new \common\models\search\TmaReAllocationSearch;
+            
+            $dataProvider = $model->reAllocationSearch(\Yii::$app->request->queryParams);
+           
+            return $this->render('tma_re_allocation_list', [
+                'searchModel' => $model,
+                'dataProvider' => $dataProvider
+            ]);
+        // }
+        // catch (\Exception $ex) { 
+        //     throw new \components\exceptions\AppException($ex->getMessage());
+        // }
+    }
     
    /**
     * Allocate TMA Evaluator
