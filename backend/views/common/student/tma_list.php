@@ -279,16 +279,27 @@ $mappedDropdown = "<a href='javascript:;' class='button js-mappedStudents' style
                         [
                             'header' => 'Action',
                             'class' => 'yii\grid\ActionColumn',
-                            'template' => '',
-                                'buttons' => [
-
+                            'visibleButtons'=>[
+                                'un-allocate-student' => !Yii::$app->user->hasAccountantRole(),
+                                
+                            ],
+                            'template' => '<div class="dropdown scrolling__element--dropdown">'
+                            . '<a data-toggle="dropdown" class="dropdown-toggle" href="javascript:;" aria-expanded="false"><span class="icon fa fa-cog"></span>Action</a>'
+                            . '<ul class="dropdown-menu dropdown-withArrow dropdown-menu-right">'
+                            . '{un-allocate-student}'
+                            . '</ul>'
+                            . '</div>',
+                            'buttons' => [
+                                'un-allocate-student' => function ($url, $model, $key) use($actionUrl) {
+                                    return '<li><a href="'.(isset($actionUrl) ? yii\helpers\Url::toRoute([$actionUrl, 'guid' => $model->guid]) : 'javascript:void(0);' ).'"><i class="icon fa fa-eye"></i> View Details</a></li>';
+                                },
                             ],
                             'headerOptions' => [
                                 'width' => '15%',
                                 'class' => 'scrolling__element head'
                             ],
                             'contentOptions' => [
-                                'class' => 'scrolling__element'
+                                'class' => 'scrolling__element no-padding'
                             ]
                         ],
                     ],
