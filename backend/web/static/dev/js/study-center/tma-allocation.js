@@ -131,6 +131,20 @@ var TmaAllocationController = (function ($) {
 
             });
         },
+        tmaRadioCheck: function () {
+            $(".js-tmaChecked").on('click', function (e) {
+                // alert('sdfg');
+                var elem = $(".js-regionalCenterSelect");
+                if(this.checked && this.value == 'other') {
+                    elem.find('.js-rcOthers').removeClass('hide');
+                }else{
+                    window.location.reload();
+                    // elem.find('.js-rcOthers').addClass('hide');
+                    // elem.find('.js-self').attr('selected',true);
+                }
+                elem.trigger("chosen:updated");
+            });
+        },
        
     };
 }(jQuery));
@@ -140,7 +154,7 @@ var TmaAllocationController = (function ($) {
 TmaAllocationController.CreateUpdate = (function ($) {
     var attachEvents = function () {
         TmaAllocationController.allocate();
-       
+        TmaAllocationController.tmaRadioCheck();
     };
     return {
         init: function () {

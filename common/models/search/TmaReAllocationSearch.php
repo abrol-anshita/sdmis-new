@@ -16,15 +16,18 @@ use yii\data\ActiveDataProvider;
  */
 class TmaReAllocationSearch extends Student
 {
-   public $regional_code;
+    public $regional_code;
+    public $study_center_id;
+    public $tma_medium_code;
+    public $subject_code;
+    
     /**
      * @inheritdoc
      */
     public function rules()
     {
         return [
-            [[''], 'string'],
-            [['regional_code'], 'integer']
+           [['tma_medium_code','regional_code', 'study_center_id','subject_code'], 'integer']
         ];
     }
 
@@ -45,6 +48,7 @@ class TmaReAllocationSearch extends Student
             'student_subject.subject_code',
             'student.study_center_id',
             'subject.name subjectName',
+            'student_subject.tma_medium_code',
             'medium.name mediumName',
             new \yii\db\Expression('COUNT(DISTINCT student.enrollment_no) AS TotStudents'),
             // new \yii\db\Expression('COUNT( student_subject.subject_code ) AS TotSubjects'),
@@ -55,8 +59,7 @@ class TmaReAllocationSearch extends Student
         ];
        $query = Student::find();
                 $query->where('student_subject.tma_received = :isTmaReceived', [':isTmaReceived' => StudentSubject::TMA_UPLOADED_ONLINE]);
-                
-        
+                $query->andWhere('student_subject.tma_evaluation_status = :isTmaEvaluated', [':isTmaEvaluated' => StudentSubject::IS_TMA_EVALUATED_NO]);
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
             'pagination' => [
@@ -74,6 +77,19 @@ class TmaReAllocationSearch extends Student
 
         $this->load($params);
 
+        if (isset($this->regional_code) && !empty($this->regional_code)) {
+            $query->andWhere('student.regional_code =:regionalCode', [':regionalCode' => $this->regional_code]);
+        }
+        if(isset($this->study_center_id) && !empty($this->study_center_id)){
+            $query->andWhere('student.study_center_id =:studyCenterId', [':studyCenterId' => $this->study_center_id]);
+        }
+
+        if (isset($this->subject_code) && !empty($this->subject_code)) {
+            $query->andWhere('student_subject.subject_code =:subjectCode', [':subjectCode' => $this->subject_code]);
+        }
+        if(isset($this->tma_medium_code) && !empty($this->tma_medium_code)){
+            $query->andWhere('student_subject.tma_medium_code =:mediumCode', [':mediumCode' => $this->tma_medium_code]);
+        }
         //  echo "hi";exit;
     //    echo $query->createCommand()->rawSql;exit;
         return $dataProvider;

@@ -641,10 +641,12 @@ trait StudentTmaTrait
         }
     }
 
-    public function actionReAllocation()
+    public function actionReAllocation($subjectCode, $mediumCode, $studyCentre, $regionalCode)
     {
         
-        return $this->render('re_allocation');
+        return $this->render('re_allocation',[
+            'regionalCode' => $regionalCode,
+        ]);
            
        
        

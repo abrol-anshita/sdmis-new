@@ -13,14 +13,19 @@ foreach ($queryParams as $key => $value) {
     $queryString .= $key . "=" . $value . "&";
 }
 $queryString =  substr($queryString, 0, -1);
-
-
-
 $rcList = \common\models\Regional::getRegionalCenterDropdown();
-$studyCenterList = \common\models\StudyCenter::getStudyCenterDropdown([],true);
+
+$studyCenterDropdownParams = [];
+if(!empty($regionalCode)){
+    $studyCenterDropdownParams = [
+        'regionalCenterCode' => $regionalCode
+    ];
+}
+$studyCenterList = \common\models\StudyCenter::getStudyCenterDropdown($studyCenterDropdownParams,true);
+
 
 $this->registerJs('CommonStudentController.listing();');    
-
+$this->registerJs('TmaAllocationController.createUpdate();');
 ?>
 <section class="widget__wrapper">
     <div class="is__review-container">
@@ -34,11 +39,11 @@ $this->registerJs('CommonStudentController.listing();');
                 
                 
                 <li>
-                    <span class="is__review-section__list--field"><input type="radio" name="radio" value="is_checked" id="is_checked" class="" checked = "true"> Self RC</span>
+                    <span class="is__review-section__list--field "><input type="radio" name="radio" value="self" id="selfRC" class="js-tmaChecked" checked = "true"> Self RC</span>
                     
                 </li>            
                 <li>
-                    <span class="is__review-section__list--field"><input type="radio" name="radio" value="is_checked" id="is_checked" class="" > Other RC</span>
+                    <span class="is__review-section__list--field "><input type="radio" name="radio" value="other" id="otherRC" class="js-tmaChecked" > Other RC</span>
                     
                 </li>                
                             
@@ -58,10 +63,10 @@ $this->registerJs('CommonStudentController.listing();');
                     <div class="form-group required">
                         <label class="is__form__label is__form__label__required" ><span class="is__form__label--title"></span></label>
                         <div class="chsn-noSearch">
-                            <select class="chzn-select chznSearchSingle regionalCenter" name="regionalCode" aria-required="true" style="display: none;">
+                            <select class="chzn-select chznSearchSingle regionalCenter js-regionalCenterSelect" name="regionalCode" aria-required="true" style="display: none;">
                                 <option value="">Select Regional</option>
                                 <?php foreach ($rcList as $code => $rcName): ?>
-                                    <option value="<?= $code ?>" <?= (isset($queryParams['regionalCode']) && $queryParams['regionalCode'] == $code) ? 'selected' : '' ?>><?= $code.'-'.$rcName ?></option>
+                                    <option class="<?= (isset($queryParams['regionalCode']) && $queryParams['regionalCode'] == $code) ? 'js-self' : 'js-rcOthers hide' ?>" value="<?= $code ?>" <?= (isset($queryParams['regionalCode']) && $queryParams['regionalCode'] == $code) ? 'selected' : '' ?>><?= $code.'-'.$rcName ?></option>
                                 <?php endforeach; ?>
                             </select>
                         </div>

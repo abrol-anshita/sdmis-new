@@ -37,7 +37,7 @@ $this->registerJs('TmaAllocationController.createUpdate();');
                                         <div class="section-head__optionSets--filter" style="flex:none;"><i class="fa fa-search"></i>&nbsp;&nbsp;Search <i class="icon fa fa-angle-down"></i></div>
                                     </div>
                                 </div>
-                                <!-- </?= $this->render('partials/_tma-allocation-search-form.php', ['model' => $searchModel]) ?> -->
+                                <?= $this->render('partials/_tma-re-allocation-search-form.php', ['model' => $searchModel]) ?>
                             </div>
                             <?php Pjax::begin(['id' => 'tmaReAllocationList']); ?>
                             <?php
@@ -65,7 +65,7 @@ $this->registerJs('TmaAllocationController.createUpdate();');
                                                 'format' => 'raw',
                                                 'value'=>function($model){
                                                     if($model->TotAllocated_UnEvaluatedSubjects > 0 || $model->TotUnAllocatedSubjects > 0){
-                                                        $allocationUrl = Url::toRoute(['re-allocation' ]);
+                                                        $allocationUrl = Url::toRoute(['re-allocation', 'subjectCode' => $model->subject_code, 'mediumCode' => $model->tma_medium_code, 'studyCentre' => $model->study_center_id, 'regionalCode' => $model->regional_code ]);
                                                         return '<a data-url='.$allocationUrl.' class="tmaReAllocationClass button blue small" href="javascript:;">Re-Allocate</a>';
                                                     }
                             
@@ -91,7 +91,7 @@ $this->registerJs('TmaAllocationController.createUpdate();');
                                                 'attribute' => 'study_center_id',
                                                 'header' => 'Study Center',
                                                 'filter' => false,
-                                                'visible' => (\Yii::$app->user->hasAdminRole()),
+                                                'visible' => (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasRegionalCenterRole()),
                                                 'value'=>function($model){
                                                     return !empty($model->studyCenter->name)? $model->studyCenter->code.'-'.$model->studyCenter->name : '';
                                                 

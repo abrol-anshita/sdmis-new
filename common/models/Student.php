@@ -131,6 +131,7 @@ class Student extends BaseStudent implements IdentityInterface
     public $subject_code;
     public $subjectName;
     public $mediumName;
+    public $tma_medium_code;
 
     /**
      * @inheritdoc
