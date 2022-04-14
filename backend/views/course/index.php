@@ -6,16 +6,51 @@ use yii\grid\GridView;
 $this->title = 'Course Manager';
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
 ?>
-<?= $this->render('/layouts/partials/_breadcrumb.php') ?>
-<div class="page-main-content">
-    <section class="container" >
-        <div class="content-wrap">
-            <div class="row">
-                <div class="col-md-12 col-sm-12 col-xs-12">
-                    <?= $this->render('/layouts/partials/flash-message.php') ?>
-                    <section class="widget__wrapper">
-                        <div class="table__structure table__structure-scrollable">
-                            <div class="table__structure__head">
+<?php
+$this->title = "Course Manager";
+//echo '<pre>'; print_r($counters);die;
+?>
+<!-- Header Title -->
+<div class="adm-c-pageHeader design1 cmt-15">
+      <div class="adm-c-pageHeader__item">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb adm-c-pageHeader__breadcrumb">
+             <li class="breadcrumb-item "><a href="javascript:void()"><?= $this->title ?></a></li>
+      </ol>
+      </nav>
+    </div>
+    <div class="adm-c-pageHeader__item ml-auto">
+      <ul class="adm-c-pageHeader__action">
+            <li class="adm-c-pageHeader__action-item">
+              <a href="javascript:;" class="adm-c-pageHeader__action-item-link js-searchBreadcrumb">
+                  <span class="adm-c-pageHeader__action-item-icon "></span>
+                     <span class="adm-c-pageHeader__action-item-value">Search <i class="icon fa fa-angle-down"></i> </span>
+              </a>
+            </li>
+             <li class="adm-c-pageHeader__action-item">
+                <a href="/admin/user/create" class="adm-c-pageHeader__action-item-link ">
+                    <span class="adm-c-pageHeader__action-item-icon fa fa-plus"></span>
+                    <span class="adm-c-pageHeader__action-item-value"> <a class="" href="<?= yii\helpers\Url::toRoute(['course/save']) ?>">New</a> </span>
+                 </a>
+             </li>
+         </ul>
+    </div>
+</div>
+<!-- Header Title End -->
+<!-- Main container -->
+<div class="adm-c-mainContainer">
+<div class="adm-c-alert__customized">
+      <?= $this->render('/layouts/partials/flash-message.php') ?>
+   
+</div>
+    <div class="adm-c-tableGrid  adm-c-tableGrid-xs design2" >
+        <div class="adm-c-tableGrid__wrapper">  
+            <div class="adm-c-tableGrid__wrapper__head">
+            <div class="filters-wrapper adm-u-pad7_10">
+            <?= $this->render('partials/_search-form.php', ['model' => $searchModel]) ?>
+            </div>
+            </div> 
+        <!-- <div class="table__structure__head">
                                 <div class="section-head">
                                     <div class="section-head--title"><?= $this->title?></div>
                                     <div class="section-head__optionSets">
@@ -25,8 +60,11 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                         </div>
                                     </div>
                                 </div>
-                                <?= $this->render('partials/_search-form.php', ['model' => $searchModel]) ?>
-                            </div>
+                                
+        </div> -->
+                    <section class="widget__wrapper">
+                        <div class="table__structure table__structure-scrollable">
+                           
                             <?php
                             $gridView = GridView::begin([
                                 'tableOptions' => [
@@ -34,7 +72,7 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                 ],
                                 'dataProvider' => $dataProvider,
                                 'summary' => "<div class='summary'>Showing <b>{begin} - {end}</b> of <b>{totalCount}</b> items.</div>",
-                                'layout' => "<div class='table-responsive scrolling $noDataClass'>{items}</div>\n<div class='table__bottom-section'><div class='summary'>{summary}</div>\n<div class='table__bottom-section--pagination'>{pager}</div></div>",
+                                'layout' => "<div class='adm-c-tableGrid__box table-responsive withScroll  $noDataClass'>{items}</div>\n<div class='table__bottom-section'><div class='summary'>{summary}</div>\n<div class='table__bottom-section--pagination'>{pager}</div></div>",
                                 'emptyTextOptions' => ['class' => 'empty text-center'],
                                 'formatter' => ['class' => 'yii\i18n\Formatter', 'nullDisplay' => ''],
                                 'pager' => [
@@ -110,8 +148,7 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                             ?>
                         </div>
                     </section>
-                </div> 
-            </div>
+                
         </div>
-    </section>
+                        </div>
 </div>

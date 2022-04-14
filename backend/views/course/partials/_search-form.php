@@ -4,28 +4,41 @@ $form = \yii\bootstrap\ActiveForm::begin([
     'id' => 'CourseSearchForm',
     'action' => \yii\helpers\Url::toRoute(['course/index']),
     'method' => 'GET',
+    'options' => [
+        'class' => 'widget__wrapper-searchFilter'
+     ]
 ]);
 ?>
-<div class="filters-wrapper" <?= (isset($searchParams['CourseSearch']) && !empty($searchParams['CourseSearch'])) ? "style='display:block;'": "" ?>>
-    <ul>
-        <li>
+<div class="adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col4 col4--withButton" <?= (isset($searchParams['CourseSearch']) && !empty($searchParams['CourseSearch'])) ? "style='display:block;'": "" ?>>
+    <div class="form-grider design1">
+        <div class="cop-form--container">
+            <div class="form-group field-usersearch-search has-success">
             <?=
                 $form->field($model, 'code')->textInput([
-                    'class' => 'c9n-ippt',
+                    'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
                     'placeholder' => 'Code'
                 ])->label(FALSE);;
             ?>
-        </li>
-        <li>
+            </div>
+        </div>
+                </div>
+
+                <div class="form-grider design1">
+        <div class="cop-form--container">
+            <div class="form-group field-usersearch-search has-success">
             <?=
                 $form->field($model, 'name')->textInput([
+                    'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
                     'placeholder' => 'Name'
                 ])->label(FALSE)
             ?>
-        </li>
-        <li class="action-button">
-            <?= \yii\helpers\Html::submitButton('Search', ['class' => 'button blue small', 'type' => 'submit']) ?>
-        </li>
-    </ul>
+            </div>
+        </div>
+                </div>
+        
+        <div class="filters-wrapper__action">
+            <?= \yii\helpers\Html::submitButton('Search', ['class' => 'btn theme-button adm-u-pad15_22 text-light mb-1', 'type' => 'submit']) ?>
+                </div>
+                </div>
 </div>
 <?php \yii\bootstrap\ActiveForm::end(); ?>
