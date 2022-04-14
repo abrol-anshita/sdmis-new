@@ -5,7 +5,7 @@ use yii\grid\GridView;
 use \yii\helpers\Url;
 use yii\widgets\Pjax;
 
-$this->title = 'TMA Re-Allocation Manager';
+$this->title = 'Unallocated and Evaluation Pending TMA List';
 $this->params['breadcrumbs'][] = ['label' => $this->title];
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
 
@@ -67,10 +67,6 @@ $this->registerJs('TmaAllocationController.createUpdate();');
                                                     if($model->TotAllocated_UnEvaluatedSubjects > 0 || $model->TotUnAllocatedSubjects > 0){
                                                         $allocationUrl = Url::toRoute(['re-allocation', 'subjectCode' => $model->subject_code, 'mediumCode' => $model->tma_medium_code, 'studyCentre' => $model->study_center_id, 'regionalCode' => $model->regional_code ]);
                                                         return '<a data-url='.$allocationUrl.' class="tmaReAllocationClass button blue small" href="javascript:;">Re-Allocate</a>';
-                                                    }
-                            
-                                                    elseif($model->TotAllocatedSubjects == $model->TotStudents){
-                                                        return '<a  class=" button green small" href="javascript:;">All Allocated</a>';
                                                     }
                                                 }
                                             ],

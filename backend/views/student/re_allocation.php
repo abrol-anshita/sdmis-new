@@ -15,15 +15,6 @@ foreach ($queryParams as $key => $value) {
 $queryString =  substr($queryString, 0, -1);
 $rcList = \common\models\Regional::getRegionalCenterDropdown();
 
-$studyCenterDropdownParams = [];
-if(!empty($regionalCode)){
-    $studyCenterDropdownParams = [
-        'regionalCenterCode' => $regionalCode
-    ];
-}
-$studyCenterList = \common\models\StudyCenter::getStudyCenterDropdown($studyCenterDropdownParams,true);
-
-
 $this->registerJs('CommonStudentController.listing();');    
 $this->registerJs('TmaAllocationController.createUpdate();');
 ?>

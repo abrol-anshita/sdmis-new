@@ -108,7 +108,7 @@ var TmaAllocationController = (function ($) {
                 }
                  bootbox.confirm({
                     title: "Re-Allocate TMA",
-                    message: 'Are You sure You want To re-allocate TMA to Subject Expert?',
+                    message: 'Are you sure you want to re-allocate TMA?',
                     className: "modal__wrapper",
                     buttons: {
                         confirm: {
@@ -123,7 +123,6 @@ var TmaAllocationController = (function ($) {
                     callback: function (result) {
                         if (result == true) {
                             window.location = url;
-                          
                         }
                     }
                 });

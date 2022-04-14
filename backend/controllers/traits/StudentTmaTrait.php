@@ -643,12 +643,23 @@ trait StudentTmaTrait
 
     public function actionReAllocation($subjectCode, $mediumCode, $studyCentre, $regionalCode)
     {
-        
+        $studyCenterDropdownParams = [];
+        if(!empty($regionalCode)){
+            $studyCenterDropdownParams = [
+                'regionalCenterCode' => $regionalCode,
+                'mediumCode' => $mediumCode,
+                'subjectCode' => $subjectCode,
+                'joinWithSubjectExpert' => 'innerJoin',
+                'joinWithSubjectExpertDetail' => 'innerJoin',
+                'joinWithSubject' => 'innerJoin',
+                'joinWithMedium' => 'innerJoin'
+            ];
+        }
+        $studyCenterList = \common\models\StudyCenter::getStudyCenterDropdown($studyCenterDropdownParams,true);
         return $this->render('re_allocation',[
             'regionalCode' => $regionalCode,
+            'studyCenterList' => $studyCenterList
         ]);
-           
-       
        
     }
     
