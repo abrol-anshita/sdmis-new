@@ -69,16 +69,16 @@ $this->title = "Stream wise counters";
                                                     </tr>
                                                     <?php foreach ($classWise as $class => $count): ?>
                                                         <tr>
-                                                            <td class="<?= ($class == 'total ') ? 'total-count' : '' ?>"><?= strtoupper($class) ?></td>
-                                                            <td class="total <?= ($class == 'total') ? 'total-count' : '' ?>"><?= $count['total']; ?></td>
-                                                            <td class="<?= ($class == 'total') ? 'total-count' : '' ?>"><?= $count['unpaid']; ?></td>
-                                                            <td class="<?= ($class == 'total') ? 'total-count' : '' ?>"><?= $count['paid']; ?></td>
-                                                            <td class="approve <?= ($class == 'total') ? 'total-count' : '' ?>"><span class="fa fa-check-circle check_box"></span><?= $count['approved']; ?></td>
-                                                            <td class="approve <?= ($class == 'total') ? 'total-count' : '' ?>"><span class="fa fa-check-circle check_box"></span><?= $count['verified']; ?></td>
-                                                            <td class="<?= ($class == 'total') ? 'total-count' : '' ?>">
+                                                            <td class="<?= ($class == 'total') ? 'info' : '' ?>"><?= strtoupper($class) ?></td>
+                                                            <td class="total <?= ($class == 'total') ? 'info' : '' ?>"><?= $count['total']; ?></td>
+                                                            <td class="<?= ($class == 'total') ? 'info' : '' ?>"><?= $count['unpaid']; ?></td>
+                                                            <td class="<?= ($class == 'total') ? 'info' : '' ?>"><?= $count['paid']; ?></td>
+                                                            <td class="approve <?= ($class == 'total') ? 'info' : '' ?>"><span class="fa fa-check-circle check_box"></span><?= $count['approved']; ?></td>
+                                                            <td class="approve <?= ($class == 'total') ? 'info' : '' ?>"><span class="fa fa-check-circle check_box"></span><?= $count['verified']; ?></td>
+                                                            <td class="<?= ($class == 'total') ? 'info' : '' ?>">
                                                                 <?= (!empty($count['paid'])) ? round(sprintf('%0.2f', (($count['approved']/$count['paid'])*100))) .'%' : 0 . '%'; ?>
                                                             </td>
-                                                            <td class="<?= ($class == 'total' ) ? 'total-count' : '' ?>">
+                                                            <td class="<?= ($class == 'total' ) ? 'info' : '' ?>">
                                                                 <?= (!empty($count['paid'])) ? round(sprintf('%0.2f', (($count['verified']/$count['paid'])*100))) .'%' : 0 . '%'; ?>
                                                             </td>
                                                         </tr>
