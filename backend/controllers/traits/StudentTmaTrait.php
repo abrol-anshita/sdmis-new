@@ -658,7 +658,9 @@ trait StudentTmaTrait
         $studyCenterList = \common\models\StudyCenter::getStudyCenterDropdown($studyCenterDropdownParams,true);
         return $this->render('re_allocation',[
             'regionalCode' => $regionalCode,
-            'studyCenterList' => $studyCenterList
+            'studyCenterList' => $studyCenterList,
+            'mediumCode' => $mediumCode,
+            'subjectCode' => $subjectCode,
         ]);
        
     }

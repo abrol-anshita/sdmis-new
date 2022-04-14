@@ -144,6 +144,36 @@ var TmaAllocationController = (function ($) {
                 elem.trigger("chosen:updated");
             });
         },
+        changeStudyCenter: function () {
+            $('.regionalCenter').on('change', function (e) {
+                e.preventDefault();
+                var elem = $(this);
+                var regionalCenterCode = elem.val();
+                var data = {
+                    regionalCenterCode: regionalCenterCode, _csrf: yii.getCsrfToken()
+                };
+                var mediumCode = $('#otherRC').data('medium-code');
+                var subjectCode = $('#otherRC').data('subject-code');
+                data['mediumCode'] = mediumCode;
+                data['subjectCode'] = subjectCode;
+                
+                $.ajax({
+                    type: 'POST',
+                    url: baseHttpPath + '/api/get-study-center',
+                    dataType: 'json',
+                    data: data,
+                    success: function (data, textStatus, jqXHR) {
+                        if (data.success == "1") {
+                            $('.dropdownStudyCenter').html(data.template);
+                            $('.chzn-select').trigger("chosen:updated");
+                        }
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        $().General_ShowErrorMessage({message: jqXHR.responseText});
+                    }
+                });
+            });
+        },
        
     };
 }(jQuery));
@@ -154,6 +184,7 @@ TmaAllocationController.CreateUpdate = (function ($) {
     var attachEvents = function () {
         TmaAllocationController.allocate();
         TmaAllocationController.tmaRadioCheck();
+        TmaAllocationController.changeStudyCenter();
     };
     return {
         init: function () {

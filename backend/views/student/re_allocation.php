@@ -14,8 +14,7 @@ foreach ($queryParams as $key => $value) {
 }
 $queryString =  substr($queryString, 0, -1);
 $rcList = \common\models\Regional::getRegionalCenterDropdown();
-
-$this->registerJs('CommonStudentController.listing();');    
+   
 $this->registerJs('TmaAllocationController.createUpdate();');
 ?>
 <section class="widget__wrapper">
@@ -34,7 +33,7 @@ $this->registerJs('TmaAllocationController.createUpdate();');
                     
                 </li>            
                 <li>
-                    <span class="is__review-section__list--field "><input type="radio" name="radio" value="other" id="otherRC" class="js-tmaChecked" > Other RC</span>
+                    <span class="is__review-section__list--field "><input type="radio" name="radio" value="other" id="otherRC" class="js-tmaChecked"  data-medium-code="<?=$mediumCode?>" data-subject-code="<?=$subjectCode?>" > Other RC</span>
                     
                 </li>                
                             
