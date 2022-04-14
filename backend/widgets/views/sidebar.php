@@ -8,8 +8,8 @@
                 $active = 'active';
             }
             ?>
-            <li class=" <?= $active ?> <?= (isset($item['children'])) ? 'adm-c-sideBar__navigation__list dropdown js-sidebarList' : 'adm-c-sideBar__navigation__list' ?>">
-                <a href="<?= $item['url'] ?>" target="<?= (isset($item['target'])) ? $item['target'] : '_self'?>" class="adm-c-sideBar__navigation__item  js-sidebarItem">
+            <li class=" <?= $active ?> <?= (isset($item['children']) && !empty($item['children'])) ? 'adm-c-sideBar__navigation__list dropdown js-sidebarList' : 'adm-c-sideBar__navigation__list' ?>">
+                <a href="<?= $item['url'] ?>" target="<?= (isset($item['target'])) ? $item['target'] : '_self'?>" class="adm-c-sideBar__navigation__item <?= (isset($item['children']) && !empty($item['children'])) ? 'js-sidebarItem' : '' ?>">
                     <i class="<?= $item['icon'] ?>"></i>
                     <span class="adm-c-sideBar__navigation__item-text"><?= $item['name'] ?></span>
                 </a>
