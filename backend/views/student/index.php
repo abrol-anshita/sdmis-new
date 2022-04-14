@@ -12,12 +12,31 @@ $this->title = "Student Manager";
       </ol>
       </nav>
     </div>
+    <div class="adm-c-pageHeader__item ml-auto">
+      <ul class="adm-c-pageHeader__action">
+            <li class="adm-c-pageHeader__action-item">
+              <a href="javascript:;" class="adm-c-pageHeader__action-item-link js-searchBreadcrumb">
+                  <span class="adm-c-pageHeader__action-item-icon fa fa-search"></span>
+                     <span class="adm-c-pageHeader__action-item-value">Search</span>
+              </a>
+            </li>
+             <li class="adm-c-pageHeader__action-item">
+                <a href="/admin/user/create" class="adm-c-pageHeader__action-item-link ">
+                    <span class="adm-c-pageHeader__action-item-icon fa fa-plus"></span>
+                    <span class="adm-c-pageHeader__action-item-value">Create</span>
+                 </a>
+             </li>
+         </ul>
+    </div>
 </div>
 
 <?php
 $this->title = 'Student Manager';
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
 ?>
+
+
+
 
 <div class="page-main-content">
     <section class="container" >

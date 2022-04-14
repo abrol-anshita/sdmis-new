@@ -1,3 +1,17 @@
+
+<?php
+$this->title = "Dashboard";
+//echo '<pre>'; print_r($counters);die;
+?>
+<div class="adm-c-pageHeader design1 cmt-15">
+      <div class="adm-c-pageHeader__item">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb adm-c-pageHeader__breadcrumb">
+             <li class="breadcrumb-item "><a href="javascript:void()"><?= $this->title ?></a></li>
+      </ol>
+      </nav>
+    </div>
+</div>
 <?php
 
 use common\models\Stream;
@@ -70,23 +84,55 @@ else {
                                 <?php endif;?>    
                             <?php endif; ?>
                         </div>
-                        <div class="col-xs-12">
-                            <div class="adm-c-counter__wrapper adm-c-counter__wrapper-xs cmt-15 design1">
-                                <div class="adm-c-counter__wrapper-item u-blue">
-                                    <div class="adm-c-counter__wrapper-item-content">
-                                        <div class="adm-c-counter__wrapper-item-icon"><span class="fa fa-users"></span></div>
-                                        <div class="counters__wrapper__main--tile--content">
-                                            <span class="adm-c-counter__wrapper-item-count"><?= $totalStudents ?></span>
-                                            <div class="title__wrap">
-                                                <span class="adm-c-counter__wrapper-item-caption">Total Students</span>
-                                                <a href="javascript:;" class="link hide">View all</a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                
-                            </div>
+
+                        <div class="col-12 col-sm-6 col-md-4">
+                        <a href="javascript:;" class="adm-u-cursor-pointer adm-c-counter__wrapper-item u-skyBlue adm-u-radius20">
+                        <div class="adm-c-counter__wrapper-item__top">
+                            <div class="adm-c-counter__wrapper-item__title"> Total Students</div>
+                            <!-- <div class="adm-c-counter__wrapper-item__updates">Last updated on 14 Mar 2022</div> -->
                         </div>
+                        <div class="adm-c-counter__wrapper-item__bottom">
+                            <aside class="adm-c-counter__wrapper-item__bottom-ls">
+                            <!-- <div class="adm-c-counter__wrapper-item__cat-txt">Referesh to update</div> -->
+                            <div class="adm-c-counter__wrapper-item__count"><?= $totalStudents ?></div>
+                            </aside>
+                        </div>
+                        </a>
+                     </div>
+
+                     <div class="col-12 col-sm-6 col-md-4">
+                        <a href="javascript:;" class="adm-u-cursor-pointer adm-c-counter__wrapper-item u-skyBlue adm-u-radius20">
+                        <div class="adm-c-counter__wrapper-item__top">
+                            <div class="adm-c-counter__wrapper-item__title">Unpaid Students</div>
+                            <!-- <div class="adm-c-counter__wrapper-item__updates">Last updated on 14 Mar 2022</div> -->
+                        </div>
+                        <div class="adm-c-counter__wrapper-item__bottom">
+                            <aside class="adm-c-counter__wrapper-item__bottom-ls">
+                            <!-- <div class="adm-c-counter__wrapper-item__cat-txt">Referesh to update</div> -->
+                            <div class="adm-c-counter__wrapper-item__count"><?= $totalUnpaidStudents ?></div>
+                            </aside>
+                        </div>
+                        </a>
+                     </div>
+
+                     <div class="col-12 col-sm-6 col-md-4">
+                        <a href="javascript:;" class="adm-u-cursor-pointer adm-c-counter__wrapper-item u-skyBlue adm-u-radius20">
+                        <div class="adm-c-counter__wrapper-item__top">
+                            <div class="adm-c-counter__wrapper-item__title"> Paid students</div>
+                            <!-- <div class="adm-c-counter__wrapper-item__updates">Last updated on 14 Mar 2022</div> -->
+                        </div>
+                        <div class="adm-c-counter__wrapper-item__bottom">
+                            <aside class="adm-c-counter__wrapper-item__bottom-ls">
+                            <!-- <div class="adm-c-counter__wrapper-item__cat-txt">Referesh to update</div> -->
+                            <div class="adm-c-counter__wrapper-item__count"><?= $totalPaidStudents ?></div>
+                            </aside>
+                        </div>
+                        </a>
+                     </div>
+
+
+
+                     
                     </div> 
                 </div>
             </div>
