@@ -42,13 +42,13 @@
                 background: $white none repeat scroll 0 0;
                 margin-bottom: 20px;
                 .summary {
-                    @extend .adm-u-flex-direction-column;
+                    @extend .adm-u-flex-direction-column; 
                     @include align-items(flex-start !important);
                 }
                 .summary,
                 .table-bottom {
                     margin: 4px;
-                    background-color: $white_sh1;
+                
                     padding: 8px;
                     @extend .fs14__regular;
                     .pagination {

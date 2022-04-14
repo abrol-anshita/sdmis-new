@@ -69,7 +69,7 @@ $this->title = "Stream wise counters";
                                                     </tr>
                                                     <?php foreach ($classWise as $class => $count): ?>
                                                         <tr>
-                                                            <td class="<?= ($class == 'total') ? 'total-count' : '' ?>"><?= strtoupper($class) ?></td>
+                                                            <td class="<?= ($class == 'total ') ? 'total-count' : '' ?>"><?= strtoupper($class) ?></td>
                                                             <td class="total <?= ($class == 'total') ? 'total-count' : '' ?>"><?= $count['total']; ?></td>
                                                             <td class="<?= ($class == 'total') ? 'total-count' : '' ?>"><?= $count['unpaid']; ?></td>
                                                             <td class="<?= ($class == 'total') ? 'total-count' : '' ?>"><?= $count['paid']; ?></td>
@@ -78,13 +78,13 @@ $this->title = "Stream wise counters";
                                                             <td class="<?= ($class == 'total') ? 'total-count' : '' ?>">
                                                                 <?= (!empty($count['paid'])) ? round(sprintf('%0.2f', (($count['approved']/$count['paid'])*100))) .'%' : 0 . '%'; ?>
                                                             </td>
-                                                            <td class="<?= ($class == 'total') ? 'total-count' : '' ?>">
+                                                            <td class="<?= ($class == 'total' ) ? 'total-count' : '' ?>">
                                                                 <?= (!empty($count['paid'])) ? round(sprintf('%0.2f', (($count['verified']/$count['paid'])*100))) .'%' : 0 . '%'; ?>
                                                             </td>
                                                         </tr>
                                                     <?php endforeach; ?>
                                                 <?php else: ?>
-                                                    <tr class=""> 
+                                                    <tr class="info"> 
                                                         <td class="total-count d2 table-bottom">Grand Total</td>
                                                         <td class="total-count d2"><?= $classWise['total']; ?></td>
                                                         <td class="total-count d2"><?= $classWise['unpaid']; ?></td>
