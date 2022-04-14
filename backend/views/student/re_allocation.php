@@ -34,7 +34,7 @@ $this->registerJs('CommonStudentController.listing();');
                 
                 
                 <li>
-                    <span class="is__review-section__list--field"><input type="radio" name="radio" value="is_checked" id="is_checked" class="" > Self RC</span>
+                    <span class="is__review-section__list--field"><input type="radio" name="radio" value="is_checked" id="is_checked" class="" checked = "true"> Self RC</span>
                     
                 </li>            
                 <li>

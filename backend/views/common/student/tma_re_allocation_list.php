@@ -60,6 +60,21 @@ $this->registerJs('TmaAllocationController.createUpdate();');
                                                 'class' => 'yii\grid\SerialColumn'
                                             ],
                                             [
+                                                'attribute' => 'action',
+                                                'filter' => false,
+                                                'format' => 'raw',
+                                                'value'=>function($model){
+                                                    if($model->TotAllocated_UnEvaluatedSubjects > 0 || $model->TotUnAllocatedSubjects > 0){
+                                                        $allocationUrl = Url::toRoute(['re-allocation' ]);
+                                                        return '<a data-url='.$allocationUrl.' class="tmaReAllocationClass button blue small" href="javascript:;">Re-Allocate</a>';
+                                                    }
+                            
+                                                    elseif($model->TotAllocatedSubjects == $model->TotStudents){
+                                                        return '<a  class=" button green small" href="javascript:;">All Allocated</a>';
+                                                    }
+                                                }
+                                            ],
+                                            [
                                                 'attribute' => 'regional_code',
                                                 'header' => 'Regional Code',
                                                 'filter' => false,
@@ -144,21 +159,7 @@ $this->registerJs('TmaAllocationController.createUpdate();');
                                                 },
                                             ],
 
-                                            [
-                                                'attribute' => 'action',
-                                                'filter' => false,
-                                                'format' => 'raw',
-                                                'value'=>function($model){
-                                                    if($model->TotAllocated_UnEvaluatedSubjects > 0 || $model->TotUnAllocatedSubjects > 0){
-                                                        $allocationUrl = Url::toRoute(['re-allocation' ]);
-                                                        return '<a data-url='.$allocationUrl.' class="tmaReAllocationClass button blue small" href="javascript:;">Re-Allocate</a>';
-                                                    }
-                            
-                                                    elseif($model->TotAllocatedSubjects == $model->TotStudents){
-                                                        return '<a  class=" button green small" href="javascript:;">All Allocated</a>';
-                                                    }
-                                                }
-                                            ],
+                                            
                                         ],
                                     ]);
 
