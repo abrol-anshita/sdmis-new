@@ -96,7 +96,8 @@ class LogStudentProfile extends BaseLogStudentProfile
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['studentId' => $studentId], $params));
     }
 
-    public static function getStatusArr() {
+    public static function getStatusArr()
+    {
         return [
             self::STATUS_PENDING => 'Pending',
             self::STATUS_APPROVED => 'Approved',
@@ -104,7 +105,8 @@ class LogStudentProfile extends BaseLogStudentProfile
         ];
     }
 
-    public static function getStatusName($status) {
+    public static function getStatusName($status)
+    {
         $statusArr = self::getStatusArr();
         if (isset($statusArr[$status])) {
             return $statusArr[$status];
@@ -112,7 +114,8 @@ class LogStudentProfile extends BaseLogStudentProfile
         return '';
     }
 
-    public static function getCourseName($course_name) {
+    public static function getCourseName($course_name)
+    {
         if ($course_name == self::COURSE_NAME_SENIOR_SECONDARY) {
             return 'Senior Secodary';
         } elseif ($course_name == self::COURSE_NAME_SECONDARY) {
@@ -475,7 +478,6 @@ class LogStudentProfile extends BaseLogStudentProfile
                         'gender' => strtolower($studentModel->gender)
                     ]);
 
-
                     // echo '<pre>'; print_r($studentModel);die;
                     // stream code and block for testing
                     if ($logStudentModel->course_name == self::COURSE_NAME_SENIOR_SECONDARY) {
@@ -521,7 +523,7 @@ class LogStudentProfile extends BaseLogStudentProfile
                                     break;
                                 }
                             }
-                        }                                               
+                        }
                     } else {
                         $logStatus = self::STATUS_REJECTED;
                         // print_r(Helper::convertModelErrorsToString($studentModel->getErrors()));die;
@@ -531,7 +533,7 @@ class LogStudentProfile extends BaseLogStudentProfile
                     }
                 }
 
-                if (empty($errorMessage)) {
+                if ($errorMessage === null) {
                     $transaction->commit();
                     $logStatus = self::STATUS_APPROVED;
                 }
@@ -542,7 +544,6 @@ class LogStudentProfile extends BaseLogStudentProfile
                 $logStudentModel->save(false, ['student_id', 'error', 'status']);
             }
             return true;
-
         } catch (\Exception $e) {
             throw new \Exception($e->getMessage());
         }
