@@ -3,25 +3,25 @@
 use yii\helpers\Html;
 use yii\grid\GridView;
 
-$this->title = 'Course Manager';
+$this->title = 'Dashboard / Masters / Course Manager / Index';
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
 ?>
 <?php
-$this->title = "Course Manager";
+
 //echo '<pre>'; print_r($counters);die;
 ?>
 <!-- Header Title -->
 <div class="adm-c-pageHeader design1 cmt-15">
-      <div class="adm-c-pageHeader__item">
-      <nav aria-label="breadcrumb">
-        <ol class="breadcrumb adm-c-pageHeader__breadcrumb">
-             <li class="breadcrumb-item "><a href="javascript:void()"><?= $this->title ?></a></li>
-      </ol>
-      </nav>
+    <div class="adm-c-pageHeader__item">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb adm-c-pageHeader__breadcrumb">
+                <li class="breadcrumb-item "><a href="javascript:void()"><?= $this->title ?></a></li>
+            </ol>
+        </nav>
     </div>
     <!-- Header title End -->
     <div class="adm-c-pageHeader__item ml-auto">
-      <ul class="adm-c-pageHeader__action">
+        <ul class="adm-c-pageHeader__action">
             <li class="adm-c-pageHeader__action-item">
               <a href="javascript:;" class="adm-c-pageHeader__action-item-link js-searchBreadcrumb">
                   <span class="adm-c-pageHeader__action-item-icon "></span>
@@ -29,7 +29,7 @@ $this->title = "Course Manager";
               </a>
             </li>
              <li class="adm-c-pageHeader__action-item">
-                <a href="/admin/user/create" class="adm-c-pageHeader__action-item-link ">
+                <a href="" class="adm-c-pageHeader__action-item-link ">
                     <span class="adm-c-pageHeader__action-item-icon fa fa-plus"></span>
                     <span class="adm-c-pageHeader__action-item-value"> <a class="" href="<?= yii\helpers\Url::toRoute(['course/save']) ?>">New</a> </span>
                  </a>
@@ -47,9 +47,9 @@ $this->title = "Course Manager";
     <div class="adm-c-tableGrid  adm-c-tableGrid-xs design2" >
         <div class="adm-c-tableGrid__wrapper">  
             <div class="adm-c-tableGrid__wrapper__head">
-            <div class="filters-wrapper adm-u-pad7_10">
-            <?= $this->render('partials/_search-form.php', ['model' => $searchModel]) ?>
-            </div>
+                <div class="filters-wrapper adm-u-pad7_10">
+                <?= $this->render('partials/_search-form.php', ['model' => $searchModel]) ?>
+                </div>
             
         <!-- <div class="table__structure__head">
                                 <div class="section-head">
