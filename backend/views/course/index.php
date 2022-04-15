@@ -19,6 +19,7 @@ $this->title = "Course Manager";
       </ol>
       </nav>
     </div>
+    <!-- Header title End -->
     <div class="adm-c-pageHeader__item ml-auto">
       <ul class="adm-c-pageHeader__action">
             <li class="adm-c-pageHeader__action-item">
@@ -49,7 +50,7 @@ $this->title = "Course Manager";
             <div class="filters-wrapper adm-u-pad7_10">
             <?= $this->render('partials/_search-form.php', ['model' => $searchModel]) ?>
             </div>
-            </div> 
+            
         <!-- <div class="table__structure__head">
                                 <div class="section-head">
                                     <div class="section-head--title"><?= $this->title?></div>
@@ -62,7 +63,12 @@ $this->title = "Course Manager";
                                 </div>
                                 
         </div> -->
-                    <section class="widget__wrapper">
+                    <div class="adm-c-tableGrid__container">
+                        <div class="grid-view">
+                            <div class="summary adm-u-flexed adm-u-align-center adm-u-justify-btw cmb-15">
+                            <!-- <div class="grid__results-summary"><div class="summary">Showing <strong>1 - 5</strong> of <strong>5</strong> items.</div></div>    -->
+                            <div class="summary-actions"></div> 
+                        </div>
                         <div class="table__structure table__structure-scrollable">
                            
                             <?php
@@ -72,7 +78,7 @@ $this->title = "Course Manager";
                                 ],
                                 'dataProvider' => $dataProvider,
                                 'summary' => "<div class='summary'>Showing <b>{begin} - {end}</b> of <b>{totalCount}</b> items.</div>",
-                                'layout' => "<div class='adm-c-tableGrid__box table-responsive withScroll  $noDataClass'>{items}</div>\n<div class='table__bottom-section'><div class='summary'>{summary}</div>\n<div class='table__bottom-section--pagination'>{pager}</div></div>",
+                                'layout' => "<div class='summary adm-u-flexed adm-u-align-center adm-u-justify-btw cmb-15'><div class='summary'>{summary}</div></div>\n<div class='table__bottom-section--pagination'>{pager}</div>\n<div class='adm-c-tableGrid__box table-responsive withScroll  $noDataClass'>{items}</div>",
                                 'emptyTextOptions' => ['class' => 'empty text-center'],
                                 'formatter' => ['class' => 'yii\i18n\Formatter', 'nullDisplay' => ''],
                                 'pager' => [
@@ -147,7 +153,8 @@ $this->title = "Course Manager";
                             $gridView->end();
                             ?>
                         </div>
-                    </section>
+                     </div>
+                 </div>
                 
         </div>
                         </div>
