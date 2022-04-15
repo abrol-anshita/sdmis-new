@@ -1753,7 +1753,19 @@ class AdminSidebarWidget extends Widget
                         'name' => 'Add',
                     ]
                 ],
-            ]
+            ],
+            // 'tejasvini-integration' => [
+            //     'icon' => 'fa fa-user',
+            //     'url' => 'javascript:void(0)',
+            //     'name' => 'Tejasvini Integration',
+            //     'children' => [
+            //         [
+            //             'icon' => 'fa fa-angle-double-right',
+            //             'url' => Url::toRoute(['/tejasvini/index']),
+            //             'name' => 'Summary',
+            //         ]
+            //     ],
+            // ]
         ];
     }
 

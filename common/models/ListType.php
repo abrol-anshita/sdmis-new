@@ -122,6 +122,10 @@ class ListType extends BaseListType
             $modelAQ->andWhere('list_type.id =:id', [':id' => $params['id']]);
         }
 
+        if (isset($params['name'])) {
+            $modelAQ->andWhere('list_type.name =:name', [':name' => $params['name']]);
+        }
+
         if (isset($params['guid'])) {
             $modelAQ->andWhere('list_type.guid =:guid', [':guid' => $params['guid']]);
         }
