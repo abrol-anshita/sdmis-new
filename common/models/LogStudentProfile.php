@@ -531,7 +531,7 @@ class LogStudentProfile extends BaseLogStudentProfile
                     }
                 }
 
-                if (!empty($errorMessage)) {
+                if (empty($errorMessage)) {
                     $transaction->commit();
                     $logStatus = self::STATUS_APPROVED;
                 }
