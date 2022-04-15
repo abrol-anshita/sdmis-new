@@ -44,6 +44,27 @@ $this->registerJs('TmaAllocationController.createUpdate();');
 
         <div class="is__review-section has-margin-top-20">        
             <div class="is__review-section--title has-margin-top-10">
+                <span class="text">Self RC </span>
+                
+            </div> 
+            <ul class="is__review-section__list">
+                
+                <li>
+                    <span class="is__review-section__list--field " style = "max-width: 300px;"><input type="radio" name="radio1" value="rc" id="rcLevel" class="js-tmaLevel"> Allocate to Subject Expert at RC level</span>
+                    
+                </li> 
+                <li>
+                    <span class="is__review-section__list--field "><input type="radio" name="radio1" value="ai" id="aiLevel" class="js-tmaLevel"> Allocate to AI</span>
+                    
+                </li>            
+                               
+                            
+            </ul>           
+            
+            
+        </div>
+        <div class="is__review-section has-margin-top-20">        
+            <div class="is__review-section--title has-margin-top-10">
                 <span class="text">Please Choose </span>
                 
             </div> 
