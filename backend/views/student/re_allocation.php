@@ -87,6 +87,44 @@ $this->registerJs('TmaAllocationController.createUpdate();');
             
             
         </div>
+
+        <div class="is__review-section">
+            <div class="is__review-section--title"><span class="text">Select Subject Expert</span></div>
+                <div class="table__structure">
+                    <div class="table-responsive">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Name</th>
+                                    <th>Subject</th>
+                                    <th>Medium</th>
+                                    <th>Please Select</th>
+                                    
+                                   
+                                    
+                                    
+                                </tr>
+                            </thead>
+                            <tbody>
+                                
+                                <tr>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    
+                                    
+                                </tr>
+                            
+                                <tr>No Subject Expert Found.</tr>   
+                            
+                            </tbody>
+                    </table>
+                </div>
+            </div>   
+        </div>
         <div class="row">
             <div class="col-md-12 col-xs-12">
                 <div class="form-group">
