@@ -78,6 +78,114 @@ var TmaController = (function ($) {
             });
         },
 
+        unallocateStudent: function () {
+            $(".js-unallocate_student").on('click', function (e) {
+                e.preventDefault();
+
+                var elem =  $(this);
+                var url = elem.data('url');
+                if (typeof url === 'undefined' || url === "") {
+                    return;
+                }
+
+                var enrollmentNo = elem.data('enrollment-no');
+                if (typeof enrollmentNo === 'undefined' || enrollmentNo === "") {
+                    return;
+                }
+
+                var subjectCode = elem.data('subject-code');
+                if (typeof subjectCode === 'undefined' || subjectCode === "") {
+                    return;
+                }
+
+                var postData = {
+                    enrollmentNo: enrollmentNo,
+                    subjectCode: subjectCode,
+                    _csrf: yii.getCsrfToken()
+                };
+                bootbox.confirm({
+                    title: "Un-Allocate Student TMA",
+                    message: 'Are you sure you want to un-allocate student Tma?',
+                    className: "modal__wrapper",
+                    buttons: {
+                        confirm: {
+                            label: 'Yes',
+                            className: 'button blue small'
+                        },
+                        cancel: {
+                            label: 'No',
+                            className: 'button grey small'
+                        }
+                    },
+                    callback: function (result) {
+                        if (result == true) {
+                            $.ajax({
+                                type: 'POST',
+                                url: url,
+                                dataType: 'json',
+                                data: postData,
+                                success: function (data, textStatus, jqXHR) {
+                                    if (data.success == "1") {
+                                        
+                                            $.fn.General_ShowErrorMessage({
+                                                title: 'Message',
+                                                message: 'Student TMA Un-Allocated successfully.',
+                                                eventCallback: function () {
+                                                    window.location = window.location;
+                                                }
+                                            });  
+                                            
+                                    } else {
+                                        
+                                        $.fn.General_ShowErrorMessage({
+                                            title: 'Alert',
+                                            message: 'Failed To Un-Allocate Student Tma.',
+                                            eventCallback: function () {
+                                                window.location = window.location;
+                                            }
+                                        });
+                                    }
+                                    
+                                },
+                                error: function (jqXHR, textStatus, errorThrown) {
+                                    elem.find('.badge').removeClass('badge--spins');
+                                    $().General_ShowErrorMessage({message: jqXHR.responseText});
+                                },
+                                beforeSend: function (jqXHR, settings) {
+                                    elem.find('.badge').addClass('badge--spins');
+                                },
+                                complete: function (jqXHR, textStatus) {
+                                    elem.find('.badge').removeClass('badge--spins');
+                                }
+                            });
+                        }
+                    }
+                });
+                
+
+                // bootbox.confirm({
+                //     title: "Un-Allocate Student TMA",
+                //     message: 'Are you sure you want to un-allocate student Tma?',
+                //     className: "modal__wrapper",
+                //     buttons: {
+                //         confirm: {
+                //             label: 'Yes',
+                //             className: 'button blue small'
+                //         },
+                //         cancel: {
+                //             label: 'No',
+                //             className: 'button grey small'
+                //         }
+                //     },
+                //     callback: function (result) {
+                //         if (result == true) {
+                //             window.location = url;
+                //         }
+                //     }
+                // });
+            });
+        },
+
         mappedButton: function () {
             $(".js-mappedStudents").on('click', function (e) {
                 //alert('sdfg');
@@ -570,6 +678,7 @@ TmaController.CreateUpdate = (function ($) {
         TmaController.confirmSubmitMarks();
         TmaController.mappedButton();
         TmaController.tmaCommentRequired();
+        TmaController.unallocateStudent();
     };
     return {
         init: function () {

@@ -42,5 +42,45 @@ class SubjectExpertController extends StudentController
                     'dataProvider' => $dataProvider,
         ]);
     }
+
+    public function actionUnAllocateStudentTma()
+    {
+        if (!Yii::$app->user->hasSubjectExpertRole()) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        $enrollmentNo = Yii::$app->request->post('enrollmentNo');
+        $subjectCode = Yii::$app->request->post('subjectCode');
+
+        if (empty($enrollmentNo || $subjectCode)) {
+            throw new \components\exceptions\AppException("Missing Required Parameters");
+        }
+
+        $studentModel = \common\models\Student::findByEnrollment($enrollmentNo);
+        $studentId = $studentModel['id'];
+
+        $studentSubjectModel = \common\models\StudentSubject::findByStudentId($studentId,[
+            'subjectCode' => $subjectCode,
+            'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
+        ]);
+
+        if (empty($studentSubjectModel)) {
+            throw new \components\exceptions\AppException("Oops..!! Some issue found. Cant able to Un-Allocate Student TMA");
+        }
+        try {
+
+            
+            $studentSubjectModel->subject_expert_id = NULL;
+            $studentSubjectModel->subject_expert_detail_id = NULL;
+            $studentSubjectModel->tma_allocation_status = 0;
+            $studentSubjectModel->modified_by = Yii::$app->user->id;
+            $studentSubjectModel->modified_on = time();
+            $studentSubjectModel->save(TRUE, ['subject_expert_id', 'subject_expert_detail_id','tma_allocation_status', 'modified_by', 'modified_on']);
+       
+            return \components\Helper::outputJsonResponse(['success' => 1]);
+        }
+        catch (\Exception $ex) {
+            throw new \components\exceptions\AppException($ex->getMessage());
+        }
+    }
     
 }

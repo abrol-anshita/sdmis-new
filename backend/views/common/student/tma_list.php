@@ -280,7 +280,9 @@ $mappedDropdown = "<a href='javascript:;' class='button js-mappedStudents' style
                             'header' => 'Action',
                             'class' => 'yii\grid\ActionColumn',
                             'visibleButtons'=>[
-                                'un-allocate-student' => !Yii::$app->user->hasAccountantRole(),
+                                'un-allocate-student' => function($model) {
+                                    return !$model->tma_evaluation_status == common\models\StudentSubject::TMA_EVALUATION_STATUS_COMPLETED;
+                                }
                                 
                             ],
                             'template' => '<div class="dropdown scrolling__element--dropdown">'
@@ -290,8 +292,10 @@ $mappedDropdown = "<a href='javascript:;' class='button js-mappedStudents' style
                             . '</ul>'
                             . '</div>',
                             'buttons' => [
-                                'un-allocate-student' => function ($url, $model, $key) use($actionUrl) {
-                                    return '<li><a href="'.(isset($actionUrl) ? yii\helpers\Url::toRoute([$actionUrl, 'guid' => $model->guid]) : 'javascript:void(0);' ).'"><i class="icon fa fa-eye"></i> View Details</a></li>';
+                                'un-allocate-student' => function ($url, $model, $key) {
+                                    $Url = Url::toRoute(['un-allocate-student-tma']);
+                                    return '<li><a data-url='.$Url.' href="javascript:;" class="js-unallocate_student" data-enrollment-no='.$model->student->enrollment_no.' data-subject-code='.$model->subject_code.' > Un-Allocate Student</a></li>';
+                                    
                                 },
                             ],
                             'headerOptions' => [
