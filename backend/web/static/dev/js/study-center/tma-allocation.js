@@ -144,6 +144,27 @@ var TmaAllocationController = (function ($) {
                 elem.trigger("chosen:updated");
             });
         },
+        
+        tmaLevelCheck: function () {
+            $(".js-tmaLevel").on('click', function (e) {
+                //alert('sdfg');
+                var elem = $(".js-tmaListContainer");
+                if(this.checked) {
+                    elem.removeClass('hide');
+                    
+                    if(this.checked && this.value == 'ai') {
+                        elem.find('.js-allocateToAi').removeClass('hide');
+                    }else if (this.checked && this.value == 'rc') {
+                        elem.find('.js-allocateToAi').addClass('hide');
+                    }
+                    elem.trigger("chosen:updated");
+                }else{
+                    elem.addClass('hide');
+                }
+                elem.trigger("chosen:updated");
+            });
+        },
+
         changeStudyCenter: function () {
             $('.regionalCenter').on('change', function (e) {
                 e.preventDefault();
@@ -185,6 +206,8 @@ TmaAllocationController.CreateUpdate = (function ($) {
         TmaAllocationController.allocate();
         TmaAllocationController.tmaRadioCheck();
         TmaAllocationController.changeStudyCenter();
+        TmaAllocationController.tmaLevelCheck();
+        
     };
     return {
         init: function () {

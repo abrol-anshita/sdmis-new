@@ -63,7 +63,7 @@ $this->registerJs('TmaAllocationController.createUpdate();');
             
             
         </div>
-        <div class="is__review-section has-margin-top-20">        
+        <div class="is__review-section has-margin-top-20 js-tmaListContainer hide">        
             <div class="is__review-section--title has-margin-top-10">
                 <span class="text">Please Choose </span>
                 
@@ -87,7 +87,7 @@ $this->registerJs('TmaAllocationController.createUpdate();');
                 </div>    
                    
                         
-                <div class="col-md-6 col-sm-12">
+                <div class="col-md-6 col-sm-12 js-allocateToAi hide">
                     <div class="form-group  required">
                         <label class="is__form__label is__form__label__required" ><span class="is__form__label--title"></span></label>
                         <div class="chsn-noSearch">
@@ -109,7 +109,18 @@ $this->registerJs('TmaAllocationController.createUpdate();');
             
         </div>
 
-        <div class="is__review-section">
+        <div class="row js-tmaListContainer hide">
+            <div class="col-md-12 col-xs-12">
+                <div class="form-group">
+                    <div class="grouping equal-button grouping__leftAligned">
+                    <a href="javascript:;" class="button grey small">Show Subject Expert List</a>
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="is__review-section js-tmaListContainer hide">
             <div class="is__review-section--title"><span class="text">Select Subject Expert</span></div>
                 <div class="table__structure">
                     <div class="table-responsive">
@@ -130,23 +141,32 @@ $this->registerJs('TmaAllocationController.createUpdate();');
                             <tbody>
                                 
                                 <tr>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
+                                    <td>1</td>
+                                    <td>Jaspreet</td>
+                                    <td>English</td>
+                                    <td>English</td>
+                                    <td><input id="subjectExpert" name="checkbox" value="1" type="checkbox"></td>
+                                    
+                                    
+                                </tr>
+                                <tr>
+                                    <td>2</td>
+                                    <td>Demo</td>
+                                    <td>Maths</td>
+                                    <td>Hindi</td>
+                                    <td><input id="subjectExpert" name="checkbox" value="1" type="checkbox"></td>
                                     
                                     
                                 </tr>
                             
-                                <tr>No Subject Expert Found.</tr>   
+                                <!-- <tr>No Subject Expert Found.</tr>    -->
                             
                             </tbody>
                     </table>
                 </div>
             </div>   
         </div>
-        <div class="row">
+        <div class="row js-tmaListContainer hide">
             <div class="col-md-12 col-xs-12">
                 <div class="form-group">
                     <div class="grouping equal-button grouping__leftAligned">
