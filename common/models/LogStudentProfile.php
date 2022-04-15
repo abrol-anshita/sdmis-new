@@ -249,7 +249,6 @@ class LogStudentProfile extends BaseLogStudentProfile
     {
 
         try {
-
             $logStudentProfileModels = self::findByParams([
                 'statusVal' => self::STATUS_PENDING,
                 'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
@@ -417,6 +416,7 @@ class LogStudentProfile extends BaseLogStudentProfile
                         $qualModel = ListType::findByListType(ListType::EDUCATIONAL_QUALIFICATION, [
                             'name' => $mother_educational_qualification,
                             'resultCount' => ModelCache::RETURN_ONE
+
                         ]);
                         if ($qualModel) {
                             $mother_educational_qualification_id = $qualModel['id'];
@@ -521,11 +521,7 @@ class LogStudentProfile extends BaseLogStudentProfile
                                     break;
                                 }
                             }
-                        }
-                        if (!empty($errorMessage)) {
-                            $transaction->commit();
-                            $logStatus = self::STATUS_APPROVED;
-                        }                        
+                        }                                               
                     } else {
                         $logStatus = self::STATUS_REJECTED;
                         // print_r(Helper::convertModelErrorsToString($studentModel->getErrors()));die;
@@ -533,6 +529,11 @@ class LogStudentProfile extends BaseLogStudentProfile
                         $transaction->rollBack();
                         // throw new \Exception();
                     }
+                }
+
+                if (!empty($errorMessage)) {
+                    $transaction->commit();
+                    $logStatus = self::STATUS_APPROVED;
                 }
 
                 $logStudentModel->student_id = $studentId;
