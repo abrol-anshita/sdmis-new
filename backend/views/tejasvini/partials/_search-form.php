@@ -1,12 +1,12 @@
 <?php
 $searchParams = Yii::$app->request->queryParams;
 $form = \yii\bootstrap\ActiveForm::begin([
-            'id' => 'userSearchForm',
+            'id' => 'logStudentProfileSearchForm',
             'action' => \yii\helpers\Url::toRoute(['tejasvini/index']),
             'method' => 'GET',
         ]);
 ?>
-<div class="filters-wrapper" <?= (isset($searchParams['UserSearch']) && !empty($searchParams['UserSearch'])) ? "style='display:block;'": "" ?>>
+<div class="filters-wrapper" <?= (isset($searchParams['LogStudentProfileSearch']) && !empty($searchParams['LogStudentProfileSearch'])) ? "style='display:block;'": "" ?>>
     <ul>        
         <?php if(Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole()) : ?>
             <li>
@@ -22,7 +22,7 @@ $form = \yii\bootstrap\ActiveForm::begin([
         <?php endif; ?>
         <li>
             <?=
-            $form->field($model, 'search')->textInput([
+            $form->field($model, 'name')->textInput([
                 'placeholder' => 'Name'
             ])->label(FALSE)
             ?>
@@ -43,21 +43,21 @@ $form = \yii\bootstrap\ActiveForm::begin([
             ?>
         </li>        
         <li>
-            <?=
-                    $form->field($model, 'medium_code', [
-                        'template' => "{label}\n{input}\n{hint}\n{error}",
-                    ])
-                    ->dropDownList(
-                            common\models\Medium::getStudyMediumDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Medium']
-                    )->label(FALSE);
-            ?>
+        <?=
+            $form->field($model, 'medium_code', [
+                'template' => "{label}\n{input}\n{hint}\n{error}",
+            ])
+            ->dropDownList(
+                    common\models\Medium::getStudyMediumDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Medium']
+            )->label(FALSE);
+        ?>
         </li>
         <li>
             <?=
                 $form->field($model, 'status', [
                     'template' => "{label}\n{input}\n{hint}\n{error}",
                 ])
-                ->dropDownList([0 => 'Inactive', 1 => 'Active'], ['class' => 'chzn-select', 'prompt' => 'Select Status']
+                ->dropDownList([0 => 'Pending', 1 => 'Approved', '2' => 'Rejected'], ['class' => 'chzn-select', 'prompt' => 'Select Status']
                 )->label(FALSE);
             ?>
         </li>

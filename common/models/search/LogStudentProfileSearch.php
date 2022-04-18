@@ -21,7 +21,6 @@ class LogStudentProfileSearch extends LogStudentProfile
     public $email;
     public $enrollment;
     public $studyCenterId;
-    public $search;
     public $medium_code;
     public $status;
 
@@ -31,7 +30,7 @@ class LogStudentProfileSearch extends LogStudentProfile
     public function rules()
     {
         return [
-            [['enrollment', 'name', 'mname', 'email', 'search'], 'string'],
+            [['enrollment', 'name', 'email'], 'string'],
             [['studyCenterId', 'mobile', 'medium_code', 'status'], 'integer'],
         ];
     }
@@ -67,21 +66,25 @@ class LogStudentProfileSearch extends LogStudentProfile
 
         $this->load($params);
 
-        // grid filtering conditions
-        $query->andFilterWhere([
-            'ENROL_N' => $this->enrollment
-        ]);
-
         if (!empty($this->name)) {
-            $query->andFilterWhere(['like', 'NAME', $this->name]);
+            $query->andFilterWhere(['like', 'student_name', $this->name]);
         }
 
-        if (!empty($this->fname)) {
-            $query->andFilterWhere(['like', 'FNAME', $this->fname]);
+        if (!empty($this->email)) {
+            $query->andFilterWhere(['like', 'email', $this->eamil]);
         }
 
-        if (!empty($this->mname)) {
-            $query->andFilterWhere(['like', 'MNAME', $this->mname]);
+        if (!empty($this->mobile)) {
+            $query->andFilterWhere(['like', 'mobile_no', $this->mobile]);
+        }
+
+        if (!empty($this->medium_code)) {
+            $medium = \common\models\Medium::getName($this->medium_code);
+            $query->andFilterWhere(['like', 'medium_of_study', $medium]);
+        }
+
+        if ($this->status != null) {
+            $query->andFilterWhere(['like', 'status', $this->status]);
         }
 
         if ($isPrint) {
