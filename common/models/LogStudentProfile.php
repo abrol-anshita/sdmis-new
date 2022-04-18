@@ -78,7 +78,11 @@ class LogStudentProfile extends BaseLogStudentProfile
         }
 
         if (isset($params['statusVal'])) {
-            $modelAQ->andWhere($tableName . '.status =:statusVal', [':statusVal' => $params['statusVal']]);
+            if(is_array($params['statusVal'])){
+                $modelAQ->andWhere(['IN', $tableName . '.status', $params['statusVal']]);
+            } else {
+                $modelAQ->andWhere($tableName . '.status =:statusVal', [':statusVal' => $params['statusVal']]);
+            }            
         }
 
         // echo $modelAQ->createCommand()->getRawSql(); die;
@@ -253,7 +257,7 @@ class LogStudentProfile extends BaseLogStudentProfile
 
         try {
             $logStudentProfileModels = self::findByParams([
-                'statusVal' => self::STATUS_PENDING,
+                'statusVal' => [self::STATUS_PENDING, self::STATUS_REJECTED],
                 'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
                 'resultCount' => ModelCache::RETURN_ALL
             ]);
@@ -485,7 +489,7 @@ class LogStudentProfile extends BaseLogStudentProfile
                         $studentModel->block_code = Block::BLOCK_1CODE;
                         $studentModel->course_code = Course::SENIOR_SECONDARY;
                     } elseif ($logStudentModel->course_name == self::COURSE_NAME_SECONDARY) {
-                        $studentModel->stream_code = Stream::STREAM1_BLOCK1_CODE;
+                        $studentModel->stream_code = Stream::STREAM_1CODE;
                         $studentModel->block_code = Block::BLOCK_1CODE;
                         $studentModel->course_code = Course::SECONDARY;
                     } elseif ($logStudentModel->course_name == self::COURSE_NAME_OBE_C) {
