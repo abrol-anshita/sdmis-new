@@ -666,24 +666,69 @@ trait StudentTmaTrait
        
     }
 
+    /**
+     * Reallocate Pending and non Evaluated TMAs
+     * @return type
+     * @throws \components\exceptions\AppException
+     */
     public function actionReAllocateTma()
     {
+        ini_set("memory_limit", "-1");
+        set_time_limit(0);
         $subjectCode = Yii::$app->request->post('subjectCode');
         $mediumCode = Yii::$app->request->post('mediumCode');
         $studyCentreId = Yii::$app->request->post('studyCentreId');
         $regionalCode = Yii::$app->request->post('regionalCode');
-
+        $subjectExpertDetails = Yii::$app->request->post('subjectExperts');
+        $subjectExperts = [];
+        $k = 0;
+        foreach($subjectExpertDetails as $val){
+            $arr = explode("-", $val);
+            $id  = $arr[0];
+            $subject_expert_id = $arr[1];
+            $subjectExperts[$k]['id'] = $id;
+            $subjectExperts[$k]['subject_expert_id'] = $subject_expert_id;
+            $k++;
+        }
         if (empty($regionalCode || $studyCentreId || $mediumCode || $subjectCode)) {
             throw new \components\exceptions\AppException("Missing Required Parameters");
         }
-        try {
-            $studentModal = \common\models\Student::findByStudyCenterId([
-                'studyCentreId' => $studyCentre,
-                'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
-            ]);
+        
+       try {
+            $params['subjectCode'] = $subjectCode;
+            $params['mediumCode'] = $mediumCode;
+            $params['studyCentreId'] = $studyCentreId;
+            $studentSubjects = $this->_getTmaUploaded($params);
+            $studentsCount = count($studentSubjects);
+            $n = 0;
+            while($n < $studentsCount){
+                foreach($subjectExperts as $se){
+                    $allocate[$n]['student_id'] = $studentSubjects[$n]['student_id'];
+                    $allocate[$n]['subject_code'] = $studentSubjects[$n]['subject_code'];
+                    $allocate[$n]['subject_expert_id'] = $se['subject_expert_id'];
+                    $allocate[$n]['subject_expert_detail_id'] = $se['id'];
+                    $n = $n + 1;
+                    if($n == $studentsCount){
+                        break;
+                    }
+                }
+            }
+            foreach ($allocate as $key => $val) {
+                $studentSubject = \common\models\StudentSubject::findByKeys([
+                    'studentId' => $val['student_id'],
+                    'studyCentreId' => $studyCentreId,
+                    'subjectCode' => $val['subject_code'],
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+                ]);
                
-            
-            
+                if(!empty($studentSubject) && $studentSubject->tma_evaluation_status == \common\models\StudentSubject::TMA_EVALUATION_STATUS_PENDING){
+
+                    $studentSubject->subject_expert_id = $val['subject_expert_id'];
+                    $studentSubject->subject_expert_detail_id = $val['subject_expert_detail_id'];
+                    $studentSubject->tma_allocation_status = \common\models\StudentSubject::TMA_ALLOCATION_STATUS_ALLOCATED;
+                   // $studentSubject->save(true, ['subject_expert_id', 'subject_expert_detail_id','tma_allocation_status']);
+                }
+            }
             return \components\Helper::outputJsonResponse(['success' => 1]);
         }
         catch (\Exception $ex) {
@@ -767,7 +812,6 @@ trait StudentTmaTrait
            'inTmaReceived' => [\common\models\StudentSubject::TMA_UPLOADED_ONLINE, \common\models\StudentSubject::TMA_UPLOADED_ONLINE_WITH_LATE_FEE],
            'isTmaAllocated' => \common\models\StudentSubject::TMA_ALLOCATION_STATUS_PENDING
         ];
-       
         $studentSubjects = \common\models\StudentSubject::findByStudyCenterId($params['studyCentreId'], $queryParams);
         return $studentSubjects;
     }
@@ -810,7 +854,7 @@ trait StudentTmaTrait
         $records = [];
         if (!empty($subjectExperts)) {
             foreach ($subjectExperts as $subjectExpert) {
-                $records[$subjectExpert['id']] = $subjectExpert['name'] . ' - ' . $subjectExpert['application_no'] . " - (" . $subjectExpert['gender'] . ")";
+                $records[$subjectExpert['id'].'-'.$subjectExpert['subject_expert_id']] = $subjectExpert['name'] . ' - ' . $subjectExpert['application_no'] . " - (" . $subjectExpert['gender'] . ")";
             }
         }
         $template = $this->renderPartial('/common/location/_dropdown', [

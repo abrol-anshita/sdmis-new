@@ -135,40 +135,70 @@ var TmaAllocationController = (function ($) {
                 var elem = $(this);
                 var url = elem.data('url');
                 if (typeof url === 'undefined' || url === "") {
+                    $.fn.General_ShowErrorMessage({
+                        title: 'Error',
+                        message: 'URL cannot be blank.'
+                    });
                     return;
                 }
-
+                
                 var mediumCode = elem.data('medium-code');
                 if (typeof url === 'medium-code' || mediumCode === "") {
+                    $.fn.General_ShowErrorMessage({
+                        title: 'Error',
+                        message: 'Medium cannot be blank.'
+                    });
                     return;
                 }
-
                 var subjectCode = elem.data('subject-code');
                 if (typeof subjectCode === 'subject-code' || subjectCode === "") {
+                    $.fn.General_ShowErrorMessage({
+                        title: 'Error',
+                        message: 'Subject cannot be blank.'
+                    });
                     return;
                 }
-
+                
                 var studyCentre = elem.data('study-centre');
                 if (typeof studyCentre === 'study-centre' || studyCentre === "") {
+                    $.fn.General_ShowErrorMessage({
+                        title: 'Error',
+                        message: 'Study Centre cannot be blank.'
+                    });
                     return;
                 }
 
                 var regionalCode = elem.data('regional-code');
                 if (typeof regionalCode === 'regional-code' || regionalCode === "") {
+                   $.fn.General_ShowErrorMessage({
+                        title: 'Error',
+                        message: 'Regional Centre cannot be blank.'
+                    });
                     return;
                 }
+                
+                var subjectExperts = [];
+                $.each($('.js-subjectExpert option:selected'), function (indx, obj) {
+                    subjectExperts.push($(obj).val());
+                });
 
+                if (subjectExperts.length <= 0) {
+                    $().General_ShowErrorMessage({message: "Please select atleast one subject expert for student reallocation."});
+                    return;
+                }
+                alert(subjectExperts);
                 var postData = {
                     mediumCode: mediumCode,
                     subjectCode: subjectCode,
                     studyCentre: studyCentre,
                     regionalCode: regionalCode,
+                    subjectExperts: subjectExperts,
                     _csrf: yii.getCsrfToken()
                 };
 
                  bootbox.confirm({
                     title: "Re-Allocate TMA",
-                    message: 'Are you sure you want to re-allocate TMA to this Subject Expert?',
+                    message: 'Are you sure you want to re-allocate TMA to the Subject Experts?',
                     className: "modal__wrapper",
                     buttons: {
                         confirm: {
@@ -210,15 +240,14 @@ var TmaAllocationController = (function ($) {
                                     }
                                     
                                 },
-                                error: function (jqXHR, textStatus, errorThrown) {
-                                    elem.find('.badge').removeClass('badge--spins');
+                                 error: function (jqXHR, textStatus, errorThrown) {
                                     $().General_ShowErrorMessage({message: jqXHR.responseText});
                                 },
                                 beforeSend: function (jqXHR, settings) {
-                                    elem.find('.badge').addClass('badge--spins');
+                                    $().showScreenLoader();
                                 },
                                 complete: function (jqXHR, textStatus) {
-                                    elem.find('.badge').removeClass('badge--spins');
+                                    $().hideScreenLoader();
                                 }
                             });
                         }
@@ -293,6 +322,12 @@ var TmaAllocationController = (function ($) {
                     },
                     error: function (jqXHR, textStatus, errorThrown) {
                         $().General_ShowErrorMessage({message: jqXHR.responseText});
+                    },
+                    beforeSend: function (jqXHR, settings) {
+                        $().showScreenLoader();
+                    },
+                    complete: function (jqXHR, textStatus) {
+                        $().hideScreenLoader();
                     }
                 });
             });
@@ -319,11 +354,28 @@ var TmaAllocationController = (function ($) {
                     success: function (data, textStatus, jqXHR) {
                         if (data.success == "1") {
                             $('.js-subjectExpert').html(data.template);
+                            
+                            $('.js-subjectExpert').SumoSelect({
+                                placeholder: 'Select Subject Experts',
+                                csvDispCount: 3,
+                                selectAll: true,
+                                search: true,
+                                searchText: 'Search Subject Experts...',
+                                noMatch: 'No Subject Expert found.',
+                                okCancelInMulti : true
+                            });
+
                             $('.js-subjectExpert')[0].sumo.reload();
                         }
                     },
                     error: function (jqXHR, textStatus, errorThrown) {
                         $().General_ShowErrorMessage({message: jqXHR.responseText});
+                    },
+                    beforeSend: function (jqXHR, settings) {
+                        $().showScreenLoader();
+                    },
+                    complete: function (jqXHR, textStatus) {
+                        $().hideScreenLoader();
                     }
                 });
             });
@@ -351,11 +403,26 @@ var TmaAllocationController = (function ($) {
                     success: function (data, textStatus, jqXHR) {
                         if (data.success == "1") {
                             $('.js-subjectExpert').html(data.template);
+                            $('.js-subjectExpert').SumoSelect({
+                                placeholder: 'Select Subject Experts',
+                                csvDispCount: 3,
+                                selectAll: true,
+                                search: true,
+                                searchText: 'Search Subject Experts...',
+                                noMatch: 'No Subject Expert found.',
+                                okCancelInMulti : true
+                            });
                             $('.js-subjectExpert')[0].sumo.reload();
                         }
                     },
                     error: function (jqXHR, textStatus, errorThrown) {
                         $().General_ShowErrorMessage({message: jqXHR.responseText});
+                    },
+                    beforeSend: function (jqXHR, settings) {
+                        $().showScreenLoader();
+                    },
+                    complete: function (jqXHR, textStatus) {
+                        $().hideScreenLoader();
                     }
                 });
             });
