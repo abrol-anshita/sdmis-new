@@ -186,7 +186,7 @@ var TmaAllocationController = (function ($) {
                     $().General_ShowErrorMessage({message: "Please select atleast one subject expert for student reallocation."});
                     return;
                 }
-                alert(subjectExperts);
+                //alert(subjectExperts);
                 var postData = {
                     mediumCode: mediumCode,
                     subjectCode: subjectCode,

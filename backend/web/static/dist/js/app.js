@@ -99,7 +99,7 @@ $(".search__toggle #SearchToggle").on('click', function() {
 
 $(".chzn-select").chosen({width: '100%'});
 $(".chzn-multi").chosen({width: '100%'});
-$('.sumo-select').SumoSelect({width: '100%'});
+$('.sumo-select').SumoSelect({okCancelInMulti: true});
 /***********************************/
 /* Switchery Toggle */
 /**********************************/
