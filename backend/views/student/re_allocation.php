@@ -55,7 +55,7 @@ $this->registerJs('TmaAllocationController.createUpdate();');
                 <span class="text">Details</span>
             </div> 
             <div class="row">
-                <div class="col-md-12 col-sm-12 regionalDiv">
+                <div class="col-md-12 col-sm-12 regionalDiv hide">
                     <div class="form-group required ">
                         <label class="is__form__label is__form__label__required" ><span class="is__form__label--title"></span></label>
                         <div class="chsn-noSearch">
@@ -67,8 +67,6 @@ $this->registerJs('TmaAllocationController.createUpdate();');
                             </select>
                         </div>
                     </div> 
-
-                        <p class="help-block help-block-error"></p>
                 </div>    
                    
                 <div class="col-md-12 col-sm-12 js-allocateToAi hide">
@@ -83,8 +81,6 @@ $this->registerJs('TmaAllocationController.createUpdate();');
                             </select>
                         </div>
                     </div> 
-
-                        <p class="help-block help-block-error"></p>
                 </div>    
                             
             </div>           
@@ -95,8 +91,8 @@ $this->registerJs('TmaAllocationController.createUpdate();');
             <div class="row">
                 <div class="col-md-12 has-padding-top-15 has-padding-bottom-20 subjectExpertBlock d-none">
                     <div class="sumoselectbox">
-                        <label>Select Subject Expert</label>
-                        <div>  <select class="js-subjectExpert sumo-select" name="subjectExpert" multiple="multiple" >
+<!--                        <label>Select Subject Expert</label>-->
+                        <div>  <select class="js-subjectExpert sumo-select" name="subjectExpert" multiple="multiple" placeholder = "Search Subject Expert">
             
                         </select></div>
                     </div>

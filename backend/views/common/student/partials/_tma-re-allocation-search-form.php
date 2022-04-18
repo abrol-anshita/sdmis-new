@@ -14,7 +14,7 @@ $this->registerJs('CommonStudentController.listing();');
 $route = ['tma-student-re-allocation-subject-list', 'TmaReAllocationSearch[rc_level]' => $model->rc_level];
 $form = \yii\bootstrap\ActiveForm::begin([
             'id' => 'BlockDateForm',
-            'action' => \yii\helpers\Url::toRoute(['tma-student-re-allocation-subject-list']),
+            'action' => \yii\helpers\Url::toRoute($route),
             'method' => 'GET',
         ]);
 ?>

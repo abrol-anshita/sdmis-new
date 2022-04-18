@@ -44,12 +44,13 @@ class TmaReAllocationSearch extends Student
     
     public function reAllocationSearch($params)
     {
+       // print_r($params);
         $this->load($params);
         $selectParams = [
             'student.regional_code', 
             'regional.name AS RCName',
             'student_subject.subject_code',
-            'student.study_center_id',
+           // 'student.study_center_id',
             'subject.name subjectName',
             'student_subject.tma_medium_code',
             'medium.name mediumName',
@@ -74,12 +75,13 @@ class TmaReAllocationSearch extends Student
         $query->innerJoin('subject', 'subject.code = student_subject.subject_code');
         $query->innerJoin('medium', 'medium.code = student_subject.tma_medium_code');
         $query->innerJoin('regional', 'regional.code = student.regional_code');
-        $query->innerJoin('study_center', 'student.study_center_id = study_center.id');
+       
         if(!empty($this->rc_level)){
             // rc level 
             $query->groupBy(['student.regional_code','student_subject.subject_code','student_subject.tma_medium_code']);
         } else {
-            // ai level 
+            $selectParams[] =  'student.study_center_id';
+            $query->innerJoin('study_center', 'student.study_center_id = study_center.id');
             $query->groupBy(['student.regional_code','student.study_center_id','student_subject.subject_code','student_subject.tma_medium_code']);
         }
         $query->select($selectParams);
@@ -99,7 +101,7 @@ class TmaReAllocationSearch extends Student
             $query->andWhere('student_subject.tma_medium_code =:mediumCode', [':mediumCode' => $this->tma_medium_code]);
         }
         //  echo "hi";exit;
-    //    echo $query->createCommand()->rawSql;exit;
+        //echo $query->createCommand()->rawSql;exit;
         return $dataProvider;
     }
 

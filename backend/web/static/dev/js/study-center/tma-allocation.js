@@ -160,13 +160,13 @@ var TmaAllocationController = (function ($) {
                 }
                 
                 var studyCentre = elem.data('study-centre');
-                if (typeof studyCentre === 'study-centre' || studyCentre === "") {
-                    $.fn.General_ShowErrorMessage({
-                        title: 'Error',
-                        message: 'Study Centre cannot be blank.'
-                    });
-                    return;
-                }
+//                if (typeof studyCentre === 'study-centre' || studyCentre === "") {
+//                    $.fn.General_ShowErrorMessage({
+//                        title: 'Error',
+//                        message: 'Study Centre cannot be blank.'
+//                    });
+//                    return;
+//                }
 
                 var regionalCode = elem.data('regional-code');
                 if (typeof regionalCode === 'regional-code' || regionalCode === "") {
@@ -259,14 +259,17 @@ var TmaAllocationController = (function ($) {
         },
         tmaRadioCheck: function () {
             $(".js-tmaChecked").on('click', function (e) {
-                // alert('sdfg');
                 var elem = $(".js-regionalCenterSelect");
                 if(this.checked && this.value == 'other') {
+                    $('.js-tmaListContainer').removeClass('hide')
                     $('.regionalDiv').removeClass('hide')
                     elem.find('.js-rcOthers').removeClass('hide');
+                    $('.js-regionalCenterSelect').trigger('change');
                 }else{
                     $('.regionalDiv').addClass('hide');
+                    $('.js-tmaListContainer').addClass('hide')
                     elem.find('.js-rcOthers').addClass('hide');
+                    $('.js-regionalCenterSelect').trigger('change');
                    // elem.find('.js-self').attr('selected',true);
                 }
             });

@@ -29,15 +29,15 @@ $form = \yii\bootstrap\ActiveForm::begin([
            
         <div class="is__review-section has-margin-top-20">        
             <div class="is__review-section--title has-margin-top-10">
-                <span class="text">Please Choose </span>
+                <span class="text">Please choose Re-Allocation Level to proceed </span>
             </div> 
             <ul class="is__review-section__list">
                 <li>
-                    <span class="is__review-section__list--field "><input type="radio" name="TmaReAllocationSearch[rc_level]" value="1" id="RC" >RC Level</span>
+                    <span class="is__review-section__list--field "><input type="radio" checked = true name="TmaReAllocationSearch[rc_level]" value="1" id="RC" > RC Wise </span>
                     
                 </li>            
                 <li>
-                    <span class="is__review-section__list--field "><input type="radio" name="TmaReAllocationSearch[rc_level]" value="0" id="AI" >AI Level</span>
+                    <span class="is__review-section__list--field "><input type="radio" name="TmaReAllocationSearch[rc_level]" value="0" id="AI" > AI Wise </span>
                     
                 </li>                
             </ul>           
