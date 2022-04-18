@@ -157,5 +157,5 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                  </div>
                 
         </div>
-                        </div>
+       </div>
 </div>
