@@ -71,11 +71,15 @@ $this->registerJs("AttendanceController.getSubExamCenter()");
                                 <button type="submit" class="button blue small">Download</button>
                             </div>
                             <?php ActiveForm::end(); ?>
+							
                         </div>
                     </div>
                     <!-- End calendar view -->
+				
                 </div> 
+				
             </div>
+			
         </div>
     </section>
 </div>
