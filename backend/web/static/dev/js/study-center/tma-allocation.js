@@ -221,7 +221,7 @@ var TmaAllocationController = (function ($) {
                     success: function (data, textStatus, jqXHR) {
                         if (data.success == "1") {
                             $('.js-subjectExpert').html(data.template);
-                            $('.chzn-select').trigger("chosen:updated");
+                            $('.js-subjectExpert')[0].sumo.reload();
                         }
                     },
                     error: function (jqXHR, textStatus, errorThrown) {
@@ -253,7 +253,7 @@ var TmaAllocationController = (function ($) {
                     success: function (data, textStatus, jqXHR) {
                         if (data.success == "1") {
                             $('.js-subjectExpert').html(data.template);
-                            $('.chzn-select').trigger("chosen:updated");
+                            $('.js-subjectExpert')[0].sumo.reload();
                         }
                     },
                     error: function (jqXHR, textStatus, errorThrown) {

@@ -42,7 +42,8 @@ use yii\helpers\Html;
             <link type="text/css" rel="stylesheet" href="<?= Yii::$app->params['staticHttpPath'] ?>/dist/vendors/codemirror/codemirror.css" />
             <link type="text/css" rel="stylesheet" href="<?= Yii::$app->params['staticHttpPath'] ?>/dist/vendors/multi-select-combo-Box/example/css/site.css" />
             <link type="text/css" rel="stylesheet" href="<?= Yii::$app->params['staticHttpPath'] ?>/dist/vendors/cropper/dist/cropper.min.css" />
-          
+            <link type="text/css" rel="stylesheet" href="<?= Yii::$app->params['staticHttpPath'] ?>/dist/vendors/sumoselect/sumoselect.min.css" />
+           
     <?php endif; ?>
 
         <?php $this->head() ?>

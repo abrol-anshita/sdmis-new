@@ -17,6 +17,22 @@ $rcList = \common\models\Regional::getRegionalCenterDropdown();
    
 $this->registerJs('TmaAllocationController.createUpdate();');
 ?>
+<style>
+.SumoSelect>.optWrapper{
+    display:none;
+    z-index:1000;
+    top:30px;
+    width:500px;
+    position:absolute;
+    left:0;
+    -webkit-box-sizing:border-box;
+    -moz-box-sizing:border-box;
+    box-sizing:border-box;
+    background:#fff;
+    border:1px solid #ddd;
+    box-shadow:2px 3px 3px rgba(0,0,0,.11);
+    border-radius:3px;overflow:hidden}    
+</style>
 <section class="widget__wrapper">
     <div class="is__review-container">
            
@@ -103,17 +119,29 @@ $this->registerJs('TmaAllocationController.createUpdate();');
                 </div>
             </div>
         </div>-->
-        <div class="col-md-12">
+        <div class="col-md-12 col-sm-12 subjectExpertBlock d-none">
+            <div class="form-group">
+                <label class="is__form__label is__form__label__required" ><span class="is__form__label--title">Select Subject Expert</span></label>
+                <div class="chsn-noSearch">
+                    <select class="js-subjectExpert sumo-select" name="subjectExpert" multiple="multiple" style="width: 500px;">
+                        
+                    </select>
+                </div>
+            </div> 
+
+                <p class="help-block help-block-error"></p>
+        </div>
+        <!-- <div class="col-md-12">
             <div class="col-md-12 subjectExpertBlock d-none">
                 <div class="form-group">
                     <label>Select Subject Expert</label>
-                    <select  class = "js-subjectExpert" multiple="multiple" >
+                    <select name="subjectExpert[]" id="subjectExpert" class = "js-subjectExpert sumo-select" multiple >
 
                     </select>
                 </div>
             </div>
-        </div> 
-        <div class="is__review-section js-tmaListContainer hide">
+        </div>  -->
+        <!-- <div class="is__review-section js-tmaListContainer hide">
             <div class="is__review-section--title"><span class="text">Select Subject Expert</span></div>
                 <div class="table__structure">
                     <div class="table-responsive">
@@ -142,13 +170,13 @@ $this->registerJs('TmaAllocationController.createUpdate();');
                                     <td>Hindi</td>
                                     <td><input id="subjectExpert" name="checkbox" value="1" type="checkbox"></td>
                                 </tr>
-                                <!-- <tr>No Subject Expert Found.</tr>    -->
+                                
                             </tbody>
                     </table>
                 </div>
             </div>   
-        </div>
-        <div class="row js-tmaListContainer hide">
+        </div> -->
+        <div class="row">
             <div class="col-md-12 col-xs-12">
                 <div class="form-group">
                     <div class="grouping equal-button grouping__leftAligned">
