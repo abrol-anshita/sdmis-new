@@ -279,16 +279,31 @@ $mappedDropdown = "<a href='javascript:;' class='button js-mappedStudents' style
                         [
                             'header' => 'Action',
                             'class' => 'yii\grid\ActionColumn',
-                            'template' => '',
-                                'buttons' => [
-
+                            'visibleButtons'=>[
+                                'un-allocate-student' => function($model) {
+                                    return !$model->tma_evaluation_status == common\models\StudentSubject::TMA_EVALUATION_STATUS_COMPLETED;
+                                }
+                                
+                            ],
+                            'template' => '<div class="dropdown scrolling__element--dropdown">'
+                            . '<a data-toggle="dropdown" class="dropdown-toggle" href="javascript:;" aria-expanded="false"><span class="icon fa fa-cog"></span>Action</a>'
+                            . '<ul class="dropdown-menu dropdown-withArrow dropdown-menu-right">'
+                            . '{un-allocate-student}'
+                            . '</ul>'
+                            . '</div>',
+                            'buttons' => [
+                                'un-allocate-student' => function ($url, $model, $key) {
+                                    $Url = Url::toRoute(['un-allocate-student-tma']);
+                                    return '<li><a data-url='.$Url.' href="javascript:;" class="js-unallocate_student" data-enrollment-no='.$model->student->enrollment_no.' data-subject-code='.$model->subject_code.' > Un-Allocate Student</a></li>';
+                                    
+                                },
                             ],
                             'headerOptions' => [
                                 'width' => '15%',
                                 'class' => 'scrolling__element head'
                             ],
                             'contentOptions' => [
-                                'class' => 'scrolling__element'
+                                'class' => 'scrolling__element no-padding'
                             ]
                         ],
                     ],

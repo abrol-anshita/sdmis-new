@@ -30,6 +30,7 @@ use yii\bootstrap\Html;
         <link type="text/css" rel="stylesheet" href="<?= Yii::$app->params['newStaticHttpPath'] ?>/plugins/bootstrap-datetimepicker-master/css/bootstrap-datetimepicker.min.css?rel=<?= Yii::$app->params['cacheBustingTimestamp'] ?>" media="screen" />
         <link href="https://fonts.googleapis.com/css?family=Poppins:400,500,600,700" rel="stylesheet">  
         <link href="https://fonts.googleapis.com/css?family=Open+Sans:400,600,700" rel="stylesheet"> 
+        <link type="text/css" rel="stylesheet" href="<?= Yii::$app->params['staticHttpPath'] ?>/dist/vendors/sumoselect/sumoselect.min.css" />
         <style>
             .c-review-section__list--field {
                 max-width : 300px !important;

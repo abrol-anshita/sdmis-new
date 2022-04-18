@@ -623,6 +623,59 @@ trait StudentTmaTrait
             throw new \components\exceptions\AppException($ex->getMessage());
         }
     }
+
+    /**
+     * Screen to choose Reallocation level
+     * RC Wise or AI wise
+     * @return type
+     */
+    public function actionRcAndAiWiseReAllocateTma()
+    {
+        return $this->render('tma_reallocation_level_ai_and_rc_wise');
+    }
+
+    public function actionTmaStudentReAllocationSubjectList()
+    {
+         try {
+            $model = new \common\models\search\TmaReAllocationSearch;
+            
+            $dataProvider = $model->reAllocationSearch(\Yii::$app->request->queryParams);
+           
+            return $this->render('tma_re_allocation_list', [
+                'searchModel' => $model,
+                'dataProvider' => $dataProvider
+            ]);
+        }
+        catch (\Exception $ex) { 
+            throw new \components\exceptions\AppException($ex->getMessage());
+        }
+    }
+
+    public function actionReAllocation($subjectCode, $mediumCode,  $regionalCode, $studyCentre = null)
+    {
+        $studyCenterDropdownParams = [];
+        if(!empty($regionalCode)){
+            $studyCenterDropdownParams = [
+                'regionalCenterCode' => $regionalCode,
+                'mediumCode' => $mediumCode,
+                'subjectCode' => $subjectCode,
+                'joinWithSubjectExpert' => 'innerJoin',
+                'joinWithSubjectExpertDetail' => 'innerJoin',
+                'joinWithSubject' => 'innerJoin',
+                'joinWithMedium' => 'innerJoin'
+            ];
+        }
+        $studyCenterList = \common\models\StudyCenter::getStudyCenterDropdown($studyCenterDropdownParams,true);
+        return $this->render('re_allocation',[
+            'regionalCode' => $regionalCode,
+            'studyCenterList' => $studyCenterList,
+            'mediumCode' => $mediumCode,
+            'subjectCode' => $subjectCode,
+            'studyCentre' => $studyCentre
+        ]);
+       
+    }
+
     
    /**
     * Allocate TMA Evaluator
@@ -676,6 +729,88 @@ trait StudentTmaTrait
        
     }
     
+     /**
+     * Reallocate Pending and non Evaluated TMAs
+     * @return type
+     * @throws \components\exceptions\AppException
+     */
+    public function actionReAllocateTma()
+    {
+        ini_set("memory_limit", "-1");
+        set_time_limit(0);
+        $subjectCode = Yii::$app->request->post('subjectCode');
+        $mediumCode = Yii::$app->request->post('mediumCode');
+        $studyCentreId = Yii::$app->request->post('studyCentre');
+        $regionalCode = Yii::$app->request->post('regionalCode');
+        $subjectExpertDetails = Yii::$app->request->post('subjectExperts');
+        $subjectExperts = [];
+        $k = 0;
+        foreach($subjectExpertDetails as $val){
+            $arr = explode("-", $val);
+            $id  = $arr[0];
+            $subject_expert_id = $arr[1];
+            $subjectExperts[$k]['id'] = $id;
+            $subjectExperts[$k]['subject_expert_id'] = $subject_expert_id;
+            $k++;
+        }
+        if (empty($regionalCode  || $mediumCode || $subjectCode)) {
+            throw new \components\exceptions\AppException("Missing Required Parameters");
+        }
+        
+       try {
+            $params['subjectCode'] = $subjectCode;
+            $params['mediumCode'] = $mediumCode;
+            if(!empty($studyCentreId)){
+                $params['studyCentreId'] = $studyCentreId;
+            }else{
+                $params['regionalCode'] = $regionalCode;
+            }
+            $studentSubjects = $this->_getTmaUploaded($params);
+            $studentsCount = count($studentSubjects);
+            $n = 0;
+            while($n < $studentsCount){
+                foreach($subjectExperts as $se){
+                    $allocate[$n]['student_id'] = $studentSubjects[$n]['student_id'];
+                    $allocate[$n]['subject_code'] = $studentSubjects[$n]['subject_code'];
+                    $allocate[$n]['subject_expert_id'] = $se['subject_expert_id'];
+                    $allocate[$n]['subject_expert_detail_id'] = $se['id'];
+                    $n = $n + 1;
+                    if($n == $studentsCount){
+                        break;
+                    }
+                }
+            }
+           // echo "<pre>"; print_r($allocate);exit;
+            foreach ($allocate as $key => $val) {
+                $studentSubject = \common\models\StudentSubject::findByKeys([
+                    'studentId' => $val['student_id'],
+                    'studyCentreId' => $studyCentreId,
+                    'subjectCode' => $val['subject_code'],
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+                ]);
+               
+                if(!empty($studentSubject) && $studentSubject->tma_evaluation_status == \common\models\StudentSubject::TMA_EVALUATION_STATUS_PENDING){
+
+                    $studentSubject->subject_expert_id = $val['subject_expert_id'];
+                    $studentSubject->subject_expert_detail_id = $val['subject_expert_detail_id'];
+                    $studentSubject->tma_allocation_status = \common\models\StudentSubject::TMA_ALLOCATION_STATUS_ALLOCATED;
+                   // $studentSubject->save(true, ['subject_expert_id', 'subject_expert_detail_id','tma_allocation_status']);
+                }
+            }
+            return \components\Helper::outputJsonResponse(['success' => 1]);
+        }
+        catch (\Exception $ex) {
+            throw new  \components\exceptions\AppException("Invalid request.");
+        }
+       
+    }
+    
+    /**
+     * 
+     * @param type $params
+     * @return type
+     * Get Subject Experts for Study Centre as per subject code and medium
+     */
     private function _getStudyCenterSubjectExperts($params){
         $queryParams = [];
         $queryParams['resultFormat'] = ModelCache::RETURN_TYPE_OBJECT;
@@ -687,6 +822,13 @@ trait StudentTmaTrait
         return $records;
     }
     
+    /**
+     * Get TMAs uploaded online by Student
+     * For particular subject & medium
+     * For Regional Centre or for Study Centre
+     * @param type $params
+     * @return type
+     */
     private function _getTmaUploaded($params){
         $queryParams = [
            'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
@@ -695,12 +837,68 @@ trait StudentTmaTrait
            'subjectCode' => $params['subjectCode'],
            'tmaMediumCode' => $params['mediumCode'],
            'joinWithStudent' => 'innerJoin',
-           'studyCenterId' => $params['studyCentreId'],
+           //'studyCenterId' => $params['studyCentreId'],
            'inTmaReceived' => [\common\models\StudentSubject::TMA_UPLOADED_ONLINE, \common\models\StudentSubject::TMA_UPLOADED_ONLINE_WITH_LATE_FEE],
            'isTmaAllocated' => \common\models\StudentSubject::TMA_ALLOCATION_STATUS_PENDING
         ];
+        $studentSubjects = array();
+        if(isset($params['studyCentreId']) && !empty($params['studyCentreId'])){
+            $queryParams['studyCenterId'] =  $params['studyCentreId'];
+            $studentSubjects = \common\models\StudentSubject::findByStudyCenterId($params['studyCentreId'], $queryParams);
+        }
+        if(isset($params['regionalCode']) && !empty($params['regionalCode'])){
+            $queryParams['regionalCode'] =  $params['regionalCode'];
+            $studentSubjects = \common\models\StudentSubject::findByRegionalCode($params['regionalCode'], $queryParams);
+        }
        
-        $studentSubjects = \common\models\StudentSubject::findByStudyCenterId($params['studyCentreId'], $queryParams);
         return $studentSubjects;
+    }
+    
+    /**
+     * Get Subject Experts Data for Reallocation process
+     * Both at RC Level & AI Level
+     * @return type
+     * @throws \components\exceptions\AppException
+     */
+    public function actionGetSubjectExpertData()
+    {
+        $postParams = Yii::$app->request->post();
+        if (empty($postParams['regionalCode']) && empty($postParams['studyCentreId'])) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
+        }
+        
+        if (empty($postParams['mediumCode']) || empty($postParams['subjectCode'])) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
+        }
+
+        if(isset($postParams['regionalCode']) && !empty($postParams['regionalCode'])){
+             $params['regionalCode'] = $postParams['regionalCode'];
+        }
+       
+        if(isset($postParams['studyCentreId']) && !empty($postParams['studyCentreId'])){
+            $params['studyCentreId'] = $postParams['studyCentreId'];
+        }
+        
+        $params['joinWithSubjectExpert'] = 'innerJoin';
+        $params['subjectCode'] = $postParams['subjectCode'];
+        $params['mediumCode'] = $postParams['mediumCode'];
+        $params['selectCols'] = ['subject_expert.name', 'subject_expert.application_no', 'subject_expert.gender', 'subject_expert_detail.subject_expert_id as subject_expert_id', 'subject_expert_detail.id'];
+        $params['resultCount'] = 'all';
+        $subjectExperts = \common\models\SubjectExpertDetail::findByKeys($params);
+        if ($subjectExperts == null) {
+            throw new \components\exceptions\AppException("Oops! No subject experts found.");
+        }
+        $records = [];
+        if (!empty($subjectExperts)) {
+            $genderList = \common\models\SubjectExpert::getGenderDropdown();
+            foreach ($subjectExperts as $subjectExpert) {
+                $records[$subjectExpert['id'].'-'.$subjectExpert['subject_expert_id']] = $subjectExpert['name'] . ' - ' . $subjectExpert['application_no'] . " - (" . $genderList[$subjectExpert['gender']] . ")";
+            }
+        }
+        $template = $this->renderPartial('/common/location/_dropdown', [
+            'dropdownArr' => $records,
+        ]);
+
+        return \components\Helper::outputJsonResponse(['success' => 1, 'template' => $template]);
     }
 }

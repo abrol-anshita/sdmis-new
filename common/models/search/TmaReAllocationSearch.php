@@ -1,0 +1,108 @@
+<?php
+
+namespace common\models\search;
+
+use Yii;
+use yii\base\Model;
+use common\models\Student;
+use common\models\StudentSubject;
+use common\models\SubjectExpertDetail;
+use yii\data\ActiveDataProvider;
+
+/**
+ * Description of StudentResultSearch
+ *
+ * @author  Hp
+ */
+class TmaReAllocationSearch extends Student
+{
+    public $regional_code;
+    public $study_center_id;
+    public $tma_medium_code;
+    public $subject_code;
+
+    public $rc_level = false;
+    
+    /**
+     * @inheritdoc
+     */
+    public function rules()
+    {
+        return [
+           [['tma_medium_code','regional_code', 'study_center_id','subject_code', 'rc_level'], 'integer']
+        ];
+    }
+
+    /**
+     * Creates data provider instance with search query applied
+     *
+     * @param array $params
+     *
+     * @return ActiveDataProvider
+     */
+    
+    
+    public function reAllocationSearch($params)
+    {
+       // print_r($params);
+        $this->load($params);
+        $selectParams = [
+            'student.regional_code', 
+            'regional.name AS RCName',
+            'student_subject.subject_code',
+           // 'student.study_center_id',
+            'subject.name subjectName',
+            'student_subject.tma_medium_code',
+            'medium.name mediumName',
+            new \yii\db\Expression('COUNT(DISTINCT student.enrollment_no) AS TotStudents'),
+            // new \yii\db\Expression('COUNT( student_subject.subject_code ) AS TotSubjects'),
+            new \yii\db\Expression('COUNT(Case When student_subject.tma_allocation_status = 1 Then student_subject.student_id End) TotAllocatedSubjects'),
+            new \yii\db\Expression('COUNT(Case When student_subject.tma_allocation_status = 0 Then student_subject.student_id End) TotUnAllocatedSubjects'),
+            new \yii\db\Expression('COUNT(Case When student_subject.tma_allocation_status = 1 And student_subject.tma_evaluation_status = 1 Then student_subject.student_id End) TotEvaluatedSubjects'),
+            new \yii\db\Expression('COUNT(Case When student_subject.tma_allocation_status = 1 And student_subject.tma_evaluation_status = 0 Then student_subject.student_id End) TotAllocated_UnEvaluatedSubjects')
+        ];
+       $query = Student::find();
+                $query->where('student_subject.tma_received = :isTmaReceived', [':isTmaReceived' => StudentSubject::TMA_UPLOADED_ONLINE]);
+                $query->andWhere('student_subject.tma_evaluation_status = :isTmaEvaluated', [':isTmaEvaluated' => StudentSubject::IS_TMA_EVALUATED_NO]);
+        $dataProvider = new ActiveDataProvider([
+            'query' => $query,
+            'pagination' => [
+                'pageSize' => Yii::$app->params['paginationLimit']
+            ], 
+        ]);
+
+        $query->innerJoin('student_subject', 'student_subject.student_id = student.id');
+        $query->innerJoin('subject', 'subject.code = student_subject.subject_code');
+        $query->innerJoin('medium', 'medium.code = student_subject.tma_medium_code');
+        $query->innerJoin('regional', 'regional.code = student.regional_code');
+       
+        if(!empty($this->rc_level)){
+            // rc level 
+            $query->groupBy(['student.regional_code','student_subject.subject_code','student_subject.tma_medium_code']);
+        } else {
+            $selectParams[] =  'student.study_center_id';
+            $query->innerJoin('study_center', 'student.study_center_id = study_center.id');
+            $query->groupBy(['student.regional_code','student.study_center_id','student_subject.subject_code','student_subject.tma_medium_code']);
+        }
+        $query->select($selectParams);
+
+        
+        if (isset($this->regional_code) && !empty($this->regional_code)) {
+            $query->andWhere('student.regional_code =:regionalCode', [':regionalCode' => $this->regional_code]);
+        }
+        if(isset($this->study_center_id) && !empty($this->study_center_id)){
+            $query->andWhere('student.study_center_id =:studyCenterId', [':studyCenterId' => $this->study_center_id]);
+        }
+
+        if (isset($this->subject_code) && !empty($this->subject_code)) {
+            $query->andWhere('student_subject.subject_code =:subjectCode', [':subjectCode' => $this->subject_code]);
+        }
+        if(isset($this->tma_medium_code) && !empty($this->tma_medium_code)){
+            $query->andWhere('student_subject.tma_medium_code =:mediumCode', [':mediumCode' => $this->tma_medium_code]);
+        }
+        //  echo "hi";exit;
+        //echo $query->createCommand()->rawSql;exit;
+        return $dataProvider;
+    }
+
+}

@@ -218,7 +218,7 @@ class StudentSubject extends BaseStudentSubject
         if($rawSql == 'SELECT `student_subject`.* FROM `student_subject`'){
             throw new \components\exceptions\AppException('Student Subject Model parameter empty case.');
         }
-       // print_r($rawSql);exit;
+        //print_r($rawSql);exit;
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
 
@@ -230,6 +230,11 @@ class StudentSubject extends BaseStudentSubject
     public static function findByStudyCenterId($studyCentreId, $params = [])
     {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['studyCentreId' => $studyCentreId], $params));
+    }
+    
+    public static function findByRegionalCode($regionalCode, $params = [])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['regionalCode' => $regionalCode], $params));
     }
     
     public static function findByKeys($params = [])

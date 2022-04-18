@@ -258,6 +258,30 @@ class StudyCenter extends BaseStudyCenter {
             }
         }
         
+        if (isset($params['joinWithSubjectExpert']) && in_array($params['joinWithSubjectExpert'], ['innerJoin', 'leftJoin', 'rightJoin'])) {
+            $modelAQ->{$params['joinWithSubjectExpert']}('subject_expert', 'study_center.id = subject_expert.study_center_id');
+            
+            if (isset($params['joinWithSubjectExpertDetail']) && in_array($params['joinWithSubjectExpertDetail'], ['innerJoin', 'leftJoin', 'rightJoin'])) {
+                $modelAQ->{$params['joinWithSubjectExpertDetail']}('subject_expert_detail', 'subject_expert.id = subject_expert_detail.subject_expert_id');
+            }
+            
+            if (isset($params['joinWithSubject']) && in_array($params['joinWithSubject'], ['innerJoin', 'leftJoin', 'rightJoin'])) {
+                $modelAQ->{$params['joinWithSubject']}('subject', 'subject.code = subject_expert_detail.subject_code');
+            }
+            
+            if (isset($params['joinWithMedium']) && in_array($params['joinWithMedium'], ['innerJoin', 'leftJoin', 'rightJoin'])) {
+                $modelAQ->{$params['joinWithMedium']}('medium', 'medium.code = subject_expert_detail.medium_code');
+            }
+            
+            if (isset($params['subjectCode'])) {
+                $modelAQ->andWhere('subject' . '.code =:subjectCode', [':subjectCode' => $params['subjectCode']]);
+            }
+            
+            if (isset($params['mediumCode'])) {
+                $modelAQ->andWhere('medium' . '.code =:mediumCode', [':mediumCode' => $params['mediumCode']]);
+            }
+        }
+        
         if (isset($params['joinWithRegional']) && in_array($params['joinWithRegional'], ['innerJoin', 'leftJoin', 'rightJoin'])) {
             $modelAQ->{$params['joinWithRegional']}('regional', 'regional.code = study_center.regional_center_code');
         }
@@ -371,7 +395,7 @@ class StudyCenter extends BaseStudyCenter {
             $modelAQ->andWhere(self::tableName() . '.study_center_type =:isOoscCenter', [':isOoscCenter' => self::TYPE_OOSC]);
         }
         
-        // var_dump($modelAQ->createCommand()->getRawSql());die;
+        //var_dump($modelAQ->createCommand()->getRawSql());die;
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
 
@@ -1171,5 +1195,5 @@ class StudyCenter extends BaseStudyCenter {
         // throw new \components\exceptions\AppException(json_encode($userModel->errors));
         return false;
     }
-
+    
 }

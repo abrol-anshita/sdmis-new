@@ -1197,6 +1197,11 @@ class AdminSidebarWidget extends Widget
                 'url' => Url::toRoute(['/existing-student/tma-list']),
                 'name' => 'Existing Student TMA',
             ],
+            'tma_reallocation' => [
+                'icon' => 'fa fa-list',
+                'url' => Url::toRoute(['/student/rc-and-ai-wise-re-allocate-tma']),
+                'name' => 'TMA Re-Allocation Process',
+            ],
             'otp-log' => [
                 'icon' => 'fa fa-list',
                 'url' => Url::toRoute(['/otp-log/index']),
