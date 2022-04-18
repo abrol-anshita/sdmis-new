@@ -102,24 +102,24 @@ $this->registerJs('TmaAllocationController.createUpdate();');
 
                         <p class="help-block help-block-error"></p>
                 </div>    
-                               
-                        
+                            
             </div>           
             
             
         </div>
-
-<!--        <div class="row js-tmaListContainer hide">
-            <div class="col-md-12 col-xs-12">
-                <div class="form-group">
-                    <div class="grouping equal-button grouping__leftAligned">
-                    <a href="javascript:;" class="button grey small">Show Subject Expert List</a>
-                        
+        <div class="is__review-section has-margin-top-20">
+            <div class="row">
+                <div class="col-md-12 has-padding-top-15 has-padding-bottom-20 subjectExpertBlock d-none">
+                    <div class="sumoselectbox">
+                        <label>Select Subject Expert</label>
+                        <div>  <select class="js-subjectExpert sumo-select" name="subjectExpert" multiple="multiple" >
+            
+                        </select></div>
                     </div>
                 </div>
             </div>
-        </div>-->
-        <div class="col-md-12 col-sm-12 subjectExpertBlock d-none">
+        </div>
+        <!-- <div class="col-md-12 col-sm-12 subjectExpertBlock d-none">
             <div class="form-group">
                 <label class="is__form__label is__form__label__required" ><span class="is__form__label--title">Select Subject Expert</span></label>
                 <div class="chsn-noSearch">
@@ -130,7 +130,9 @@ $this->registerJs('TmaAllocationController.createUpdate();');
             </div> 
 
                 <p class="help-block help-block-error"></p>
-        </div>
+        </div> -->
+
+        
         <!-- <div class="col-md-12">
             <div class="col-md-12 subjectExpertBlock d-none">
                 <div class="form-group">
@@ -181,7 +183,7 @@ $this->registerJs('TmaAllocationController.createUpdate();');
                 <div class="form-group">
                     <div class="grouping equal-button grouping__leftAligned">
                     <a href="" class="button grey small">Cancel</a>
-                    <?= $Url = Url::toRoute(['re-allocate-tma']); ?>
+                    <?php $Url = Url::toRoute(['re-allocate-tma']); ?>
                     <a href=" <?= $Url ?>" class="button blue small pull-right js-reallocateTma" data-medium-code="<?=$mediumCode?>" data-subject-code="<?=$subjectCode?>" data-study-centre="<?=$studyCentre?>" data-regional-code="<?=$regionalCode?>">Re-Allocate</a>
                                       
                     </div>
