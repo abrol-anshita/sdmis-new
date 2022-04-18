@@ -87,7 +87,7 @@ $this->registerJs('TmaAllocationController.createUpdate();');
                                                 'attribute' => 'study_center_id',
                                                 'header' => 'Study Center',
                                                 'filter' => false,
-                                                'visible' => (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasRegionalCenterRole()),
+                                                'visible' => ((\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasRegionalCenterRole()) && empty($searchModel->rc_level) ),
                                                 'value'=>function($model){
                                                     return !empty($model->studyCenter->name)? $model->studyCenter->code.'-'.$model->studyCenter->name : '';
                                                 

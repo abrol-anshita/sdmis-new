@@ -20,6 +20,8 @@ class TmaReAllocationSearch extends Student
     public $study_center_id;
     public $tma_medium_code;
     public $subject_code;
+
+    public $rc_level = false;
     
     /**
      * @inheritdoc
@@ -27,7 +29,7 @@ class TmaReAllocationSearch extends Student
     public function rules()
     {
         return [
-           [['tma_medium_code','regional_code', 'study_center_id','subject_code'], 'integer']
+           [['tma_medium_code','regional_code', 'study_center_id','subject_code', 'rc_level'], 'integer']
         ];
     }
 
@@ -42,6 +44,7 @@ class TmaReAllocationSearch extends Student
     
     public function reAllocationSearch($params)
     {
+        $this->load($params);
         $selectParams = [
             'student.regional_code', 
             'regional.name AS RCName',
@@ -72,11 +75,16 @@ class TmaReAllocationSearch extends Student
         $query->innerJoin('medium', 'medium.code = student_subject.tma_medium_code');
         $query->innerJoin('regional', 'regional.code = student.regional_code');
         $query->innerJoin('study_center', 'student.study_center_id = study_center.id');
-        $query->groupBy(['student.regional_code','student.study_center_id','student_subject.subject_code','student_subject.tma_medium_code']);
+        if(!empty($this->rc_level)){
+            // rc level 
+            $query->groupBy(['student.regional_code','student_subject.subject_code','student_subject.tma_medium_code']);
+        } else {
+            // ai level 
+            $query->groupBy(['student.regional_code','student.study_center_id','student_subject.subject_code','student_subject.tma_medium_code']);
+        }
         $query->select($selectParams);
 
-        $this->load($params);
-
+        
         if (isset($this->regional_code) && !empty($this->regional_code)) {
             $query->andWhere('student.regional_code =:regionalCode', [':regionalCode' => $this->regional_code]);
         }

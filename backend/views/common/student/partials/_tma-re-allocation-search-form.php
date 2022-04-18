@@ -11,7 +11,7 @@ $studyCenterList = \common\models\StudyCenter::getStudyCenterDropdown($studyCent
 $tmaAllocatedList = \common\models\StudentSubject::getTmaAllocatedUnAllocated();
 $this->registerJs('CommonStudentController.listing();');
 
-$route = ['tma-student-re-allocation-subject-list'];
+$route = ['tma-student-re-allocation-subject-list', 'TmaReAllocationSearch[rc_level]' => $model->rc_level];
 $form = \yii\bootstrap\ActiveForm::begin([
             'id' => 'BlockDateForm',
             'action' => \yii\helpers\Url::toRoute(['tma-student-re-allocation-subject-list']),
@@ -31,7 +31,7 @@ $form = \yii\bootstrap\ActiveForm::begin([
             ?>
         </li>
         <?php endif; ?>
-        <?php if (Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasAdminRole()) : ?>
+        <?php if ((Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasAdminRole()) && empty($model->rc_level)) : ?>
         <li>
             <?=
                     $form->field($model, 'study_center_id', [

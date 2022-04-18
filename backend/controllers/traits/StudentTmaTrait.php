@@ -624,6 +624,11 @@ trait StudentTmaTrait
         }
     }
 
+    public function actionRcAndAiWiseReAllocateTma()
+    {
+        return $this->render('tma_reallocation_level_ai_and_rc_wise');
+    }
+
     public function actionTmaStudentReAllocationSubjectList()
     {
          try {
