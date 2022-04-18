@@ -135,33 +135,37 @@ var TmaAllocationController = (function ($) {
                 // alert('sdfg');
                 var elem = $(".js-regionalCenterSelect");
                 if(this.checked && this.value == 'other') {
+                    $('.regionalDiv').removeClass('hide')
                     elem.find('.js-rcOthers').removeClass('hide');
                 }else{
-                    window.location.reload();
-                    // elem.find('.js-rcOthers').addClass('hide');
-                    // elem.find('.js-self').attr('selected',true);
+                    $('.regionalDiv').addClass('hide');
+                    elem.find('.js-rcOthers').addClass('hide');
+                   // elem.find('.js-self').attr('selected',true);
                 }
-                elem.trigger("chosen:updated");
             });
         },
         
         tmaLevelCheck: function () {
             $(".js-tmaLevel").on('click', function (e) {
                 //alert('sdfg');
-                var elem = $(".js-tmaListContainer");
+                var container = $(".js-tmaListContainer");
+                var type  =  $(".js-tmaChecked").val();
+                 
                 if(this.checked) {
-                    elem.removeClass('hide');
-                    
                     if(this.checked && this.value == 'ai') {
-                        elem.find('.js-allocateToAi').removeClass('hide');
+                        $('.js-subjectExpert').html('');
+                        container.removeClass('hide');
+                        container.find('.js-allocateToAi').removeClass('hide');
                     }else if (this.checked && this.value == 'rc') {
-                        elem.find('.js-allocateToAi').addClass('hide');
+                        $('.js-subjectExpert').html('');
+                        container.find('.js-allocateToAi').addClass('hide');
+                        TmaAllocationController.getSubjectExpertRC();
                     }
-                    elem.trigger("chosen:updated");
+                    //container.trigger("chosen:updated");
                 }else{
-                    elem.addClass('hide');
+                    container.addClass('hide');
                 }
-                elem.trigger("chosen:updated");
+                container.trigger("chosen:updated");
             });
         },
 
@@ -195,6 +199,70 @@ var TmaAllocationController = (function ($) {
                 });
             });
         },
+        
+        getSubjectExpertRC: function () {
+            $('.regionalCenter').on('change', function (e) {
+                e.preventDefault();
+                var elem = $(this);
+                var regionalCenterCode = elem.val();
+                var data = {
+                    regionalCode: regionalCenterCode, _csrf: yii.getCsrfToken()
+                };
+                var mediumCode = $('#otherRC').data('medium-code');
+                var subjectCode = $('#otherRC').data('subject-code');
+                data['mediumCode'] = mediumCode;
+                data['subjectCode'] = subjectCode;
+                
+                $.ajax({
+                    type: 'POST',
+                    url: baseHttpPath + '/student/get-subject-expert-data',
+                    dataType: 'json',
+                    data: data,
+                    success: function (data, textStatus, jqXHR) {
+                        if (data.success == "1") {
+                            $('.js-subjectExpert').html(data.template);
+                            $('.chzn-select').trigger("chosen:updated");
+                        }
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        $().General_ShowErrorMessage({message: jqXHR.responseText});
+                    }
+                });
+            });
+            $(".regionalCenter").trigger("change");
+        },
+        
+        getSubjectExpertStudyCentre: function () {
+            $('.dropdownStudyCenter').on('change', function (e) {
+                e.preventDefault();
+                var elem = $(this);
+                var studyCentreID = elem.val();
+                var data = {
+                    studyCentreId: studyCentreID, _csrf: yii.getCsrfToken()
+                };
+                var mediumCode = $('#otherRC').data('medium-code');
+                var subjectCode = $('#otherRC').data('subject-code');
+                data['mediumCode'] = mediumCode;
+                data['subjectCode'] = subjectCode;
+                
+                $.ajax({
+                    type: 'POST',
+                    url: baseHttpPath + '/student/get-subject-expert-data',
+                    dataType: 'json',
+                    data: data,
+                    success: function (data, textStatus, jqXHR) {
+                        if (data.success == "1") {
+                            $('.js-subjectExpert').html(data.template);
+                            $('.chzn-select').trigger("chosen:updated");
+                        }
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        $().General_ShowErrorMessage({message: jqXHR.responseText});
+                    }
+                });
+            });
+           // $(".dropdownStudyCenter").trigger("change");
+        },
        
     };
 }(jQuery));
@@ -206,6 +274,8 @@ TmaAllocationController.CreateUpdate = (function ($) {
         TmaAllocationController.allocate();
         TmaAllocationController.tmaRadioCheck();
         TmaAllocationController.changeStudyCenter();
+        //TmaAllocationController.getSubjectExpertRC();
+        TmaAllocationController.getSubjectExpertStudyCentre();
         TmaAllocationController.tmaLevelCheck();
         
     };

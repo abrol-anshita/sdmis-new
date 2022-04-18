@@ -35,7 +35,7 @@ class ApiController extends \backend\controllers\AdminController
                 'joinWithSubject' => 'innerJoin',
                 'joinWithMedium' => 'innerJoin'
             ];
-            $sendByCode = true;
+            //$sendByCode = true;
         }
 
         if (!empty($regionalCode)) {

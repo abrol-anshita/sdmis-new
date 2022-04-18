@@ -744,4 +744,50 @@ trait StudentTmaTrait
         $studentSubjects = \common\models\StudentSubject::findByStudyCenterId($params['studyCentreId'], $queryParams);
         return $studentSubjects;
     }
+    
+    public function actionGetSubjectExpertData()
+    {
+        $postParams = Yii::$app->request->post();
+        if (empty($postParams['regionalCode']) && empty($postParams['studyCentreId'])) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
+        }
+        
+        if (empty($postParams['mediumCode']) || empty($postParams['subjectCode'])) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
+        }
+
+//        $studyCentre = \common\models\StudyCentre::findById($postParams['studyCentreId']);
+//        if ($studyCentre == null) {
+//            throw new \components\exceptions\AppException("Oops! You trying to study centre doesn't exist or deleted.");
+//        }
+        if(isset($postParams['regionalCode']) && !empty($postParams['regionalCode'])){
+             $params['regionalCode'] = $postParams['regionalCode'];
+        }
+       
+        if(isset($postParams['studyCentreId']) && !empty($postParams['studyCentreId'])){
+            $params['studyCentreId'] = $postParams['studyCentreId'];
+        }
+        
+        $params['joinWithSubjectExpert'] = 'innerJoin';
+        $params['subjectCode'] = $postParams['subjectCode'];
+        $params['mediumCode'] = $postParams['mediumCode'];
+        $params['selectCols'] = ['subject_expert.name', 'subject_expert.application_no', 'subject_expert.gender', 'subject_expert_detail.subject_expert_id as subject_expert_id', 'subject_expert_detail.id'];
+        $params['resultCount'] = 'all';
+        $subjectExperts = \common\models\SubjectExpertDetail::findByKeys($params);
+        if ($subjectExperts == null) {
+            throw new \components\exceptions\AppException("Oops! You trying to access study centre has no subject experts.");
+        }
+       // print_r($subjectExperts);exit;
+        $records = [];
+        if (!empty($subjectExperts)) {
+            foreach ($subjectExperts as $subjectExpert) {
+                $records[$subjectExpert['id']] = $subjectExpert['name'] . ' ' . $subjectExpert['application_no'] . "(" . $subjectExpert['gender'] . ")";
+            }
+        }
+        $template = $this->renderPartial('/common/location/_dropdown', [
+            'dropdownArr' => $records,
+        ]);
+
+        return \components\Helper::outputJsonResponse(['success' => 1, 'template' => $template]);
+    }
 }

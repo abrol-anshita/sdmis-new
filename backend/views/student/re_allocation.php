@@ -22,12 +22,9 @@ $this->registerJs('TmaAllocationController.createUpdate();');
            
         <div class="is__review-section has-margin-top-20">        
             <div class="is__review-section--title has-margin-top-10">
-                <span class="text">Select RC </span>
-                
+                <span class="text">Select RC Level </span>
             </div> 
             <ul class="is__review-section__list">
-                
-                
                 <li>
                     <span class="is__review-section__list--field "><input type="radio" name="radio" value="self" id="selfRC" class="js-tmaChecked" checked = "true"> Self RC</span>
                     
@@ -36,42 +33,30 @@ $this->registerJs('TmaAllocationController.createUpdate();');
                     <span class="is__review-section__list--field "><input type="radio" name="radio" value="other" id="otherRC" class="js-tmaChecked"  data-medium-code="<?=$mediumCode?>" data-subject-code="<?=$subjectCode?>" > Other RC</span>
                     
                 </li>                
-                            
             </ul>           
-            
-            
         </div>
 
         <div class="is__review-section has-margin-top-20">        
             <div class="is__review-section--title has-margin-top-10">
-                <span class="text">Self RC </span>
-                
+                <span class="text">Select Allocation Option </span>
             </div> 
             <ul class="is__review-section__list">
-                
                 <li>
                     <span class="is__review-section__list--field " style = "max-width: 300px;"><input type="radio" name="radio1" value="rc" id="rcLevel" class="js-tmaLevel"> Allocate to Subject Expert at RC level</span>
-                    
                 </li> 
                 <li>
                     <span class="is__review-section__list--field "><input type="radio" name="radio1" value="ai" id="aiLevel" class="js-tmaLevel"> Allocate to AI</span>
-                    
                 </li>            
-                               
-                            
             </ul>           
-            
             
         </div>
         <div class="is__review-section has-margin-top-20 js-tmaListContainer hide">        
             <div class="is__review-section--title has-margin-top-10">
-                <span class="text">Please Choose </span>
-                
+                <span class="text">Details</span>
             </div> 
             <div class="row">
-            
-                <div class="col-md-6 col-sm-12">
-                    <div class="form-group required">
+                <div class="col-md-12 col-sm-12 regionalDiv">
+                    <div class="form-group required ">
                         <label class="is__form__label is__form__label__required" ><span class="is__form__label--title"></span></label>
                         <div class="chsn-noSearch">
                             <select class="chzn-select chznSearchSingle regionalCenter js-regionalCenterSelect" name="regionalCode" aria-required="true" style="display: none;">
@@ -86,8 +71,7 @@ $this->registerJs('TmaAllocationController.createUpdate();');
                         <p class="help-block help-block-error"></p>
                 </div>    
                    
-                        
-                <div class="col-md-6 col-sm-12 js-allocateToAi hide">
+                <div class="col-md-12 col-sm-12 js-allocateToAi hide">
                     <div class="form-group  required">
                         <label class="is__form__label is__form__label__required" ><span class="is__form__label--title"></span></label>
                         <div class="chsn-noSearch">
@@ -109,7 +93,7 @@ $this->registerJs('TmaAllocationController.createUpdate();');
             
         </div>
 
-        <div class="row js-tmaListContainer hide">
+<!--        <div class="row js-tmaListContainer hide">
             <div class="col-md-12 col-xs-12">
                 <div class="form-group">
                     <div class="grouping equal-button grouping__leftAligned">
@@ -118,8 +102,17 @@ $this->registerJs('TmaAllocationController.createUpdate();');
                     </div>
                 </div>
             </div>
-        </div>
+        </div>-->
+        <div class="col-md-12">
+            <div class="col-md-12 subjectExpertBlock d-none">
+                <div class="form-group">
+                    <label>Select Subject Expert</label>
+                    <select  class = "js-subjectExpert" multiple="multiple" >
 
+                    </select>
+                </div>
+            </div>
+        </div> 
         <div class="is__review-section js-tmaListContainer hide">
             <div class="is__review-section--title"><span class="text">Select Subject Expert</span></div>
                 <div class="table__structure">
@@ -132,22 +125,15 @@ $this->registerJs('TmaAllocationController.createUpdate();');
                                     <th>Subject</th>
                                     <th>Medium</th>
                                     <th>Please Select</th>
-                                    
-                                   
-                                    
-                                    
                                 </tr>
                             </thead>
                             <tbody>
-                                
                                 <tr>
                                     <td>1</td>
                                     <td>Jaspreet</td>
                                     <td>English</td>
                                     <td>English</td>
                                     <td><input id="subjectExpert" name="checkbox" value="1" type="checkbox"></td>
-                                    
-                                    
                                 </tr>
                                 <tr>
                                     <td>2</td>
@@ -155,12 +141,8 @@ $this->registerJs('TmaAllocationController.createUpdate();');
                                     <td>Maths</td>
                                     <td>Hindi</td>
                                     <td><input id="subjectExpert" name="checkbox" value="1" type="checkbox"></td>
-                                    
-                                    
                                 </tr>
-                            
                                 <!-- <tr>No Subject Expert Found.</tr>    -->
-                            
                             </tbody>
                     </table>
                 </div>

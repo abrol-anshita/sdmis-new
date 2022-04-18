@@ -81,6 +81,9 @@ class SubjectExpertDetail extends BaseSubjectExpertDetail
             if (isset($params['studyCentreId'])) {
                 $modelAQ->andWhere('subject_expert' . '.study_center_id=:studyCentreId', [':studyCentreId' => $params['studyCentreId']]);
             }
+            if (isset($params['regionalCode'])) {
+                $modelAQ->andWhere('subject_expert' . '.regional_code=:regionalCode', [':regionalCode' => $params['regionalCode']]);
+            }
         }
 
         if (isset($params['joinSubject'])) {
@@ -92,7 +95,7 @@ class SubjectExpertDetail extends BaseSubjectExpertDetail
         if (isset($params['joinMedium'])) {
             $modelAQ->innerJoin('medium', 'medium.code = ' . $tableName . '.medium_code ');
         }
-
+       //echo $modelAQ->createCommand()->getRawSql();exit;
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
 
