@@ -661,7 +661,34 @@ trait StudentTmaTrait
             'studyCenterList' => $studyCenterList,
             'mediumCode' => $mediumCode,
             'subjectCode' => $subjectCode,
+            'studyCentre' => $studyCentre
         ]);
+       
+    }
+
+    public function actionReAllocateTma()
+    {
+        $subjectCode = Yii::$app->request->post('subjectCode');
+        $mediumCode = Yii::$app->request->post('mediumCode');
+        $studyCentreId = Yii::$app->request->post('studyCentreId');
+        $regionalCode = Yii::$app->request->post('regionalCode');
+
+        if (empty($regionalCode || $studyCentreId || $mediumCode || $subjectCode)) {
+            throw new \components\exceptions\AppException("Missing Required Parameters");
+        }
+        try {
+            $studentModal = \common\models\Student::findByStudyCenterId([
+                'studyCentreId' => $studyCentre,
+                'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+            ]);
+               
+            
+            
+            return \components\Helper::outputJsonResponse(['success' => 1]);
+        }
+        catch (\Exception $ex) {
+            throw new  \components\exceptions\AppException("Invalid request.");
+        }
        
     }
     
@@ -778,10 +805,12 @@ trait StudentTmaTrait
             throw new \components\exceptions\AppException("Oops! You trying to access study centre has no subject experts.");
         }
        // print_r($subjectExperts);exit;
+    //    $genderArr = \common\models\SubjectExpert::getGenderDropdown();
+    //     print_r($genderArr);exit;
         $records = [];
         if (!empty($subjectExperts)) {
             foreach ($subjectExperts as $subjectExpert) {
-                $records[$subjectExpert['id']] = $subjectExpert['name'] . ' ' . $subjectExpert['application_no'] . "(" . $subjectExpert['gender'] . ")";
+                $records[$subjectExpert['id']] = $subjectExpert['name'] . ' - ' . $subjectExpert['application_no'] . " - (" . $subjectExpert['gender'] . ")";
             }
         }
         $template = $this->renderPartial('/common/location/_dropdown', [

@@ -17,7 +17,7 @@ $rcList = \common\models\Regional::getRegionalCenterDropdown();
    
 $this->registerJs('TmaAllocationController.createUpdate();');
 ?>
-<style>
+<!-- <style>
 .SumoSelect>.optWrapper{
     display:none;
     z-index:1000;
@@ -32,7 +32,7 @@ $this->registerJs('TmaAllocationController.createUpdate();');
     border:1px solid #ddd;
     box-shadow:2px 3px 3px rgba(0,0,0,.11);
     border-radius:3px;overflow:hidden}    
-</style>
+</style> -->
 <section class="widget__wrapper">
     <div class="is__review-container">
            
@@ -181,7 +181,9 @@ $this->registerJs('TmaAllocationController.createUpdate();');
                 <div class="form-group">
                     <div class="grouping equal-button grouping__leftAligned">
                     <a href="" class="button grey small">Cancel</a>
-                        <?= Html::submitButton('Re-Allocate', ['class' => 'button blue small pull-right', 'name' => 'button']) ?>                
+                    <?= $Url = Url::toRoute(['re-allocate-tma']); ?>
+                    <a href=" <?= $Url ?>" class="button blue small pull-right js-reallocateTma" data-medium-code="<?=$mediumCode?>" data-subject-code="<?=$subjectCode?>" data-study-centre="<?=$studyCentre?>" data-regional-code="<?=$regionalCode?>">Re-Allocate</a>
+                                      
                     </div>
                 </div>
             </div>

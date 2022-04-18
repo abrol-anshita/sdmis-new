@@ -129,6 +129,104 @@ var TmaAllocationController = (function ($) {
 
 
             });
+
+            $('.js-reallocateTma').on('click', function (e) {
+                e.preventDefault();
+                var elem = $(this);
+                var url = elem.data('url');
+                if (typeof url === 'undefined' || url === "") {
+                    return;
+                }
+
+                var mediumCode = elem.data('medium-code');
+                if (typeof url === 'medium-code' || mediumCode === "") {
+                    return;
+                }
+
+                var subjectCode = elem.data('subject-code');
+                if (typeof subjectCode === 'subject-code' || subjectCode === "") {
+                    return;
+                }
+
+                var studyCentre = elem.data('study-centre');
+                if (typeof studyCentre === 'study-centre' || studyCentre === "") {
+                    return;
+                }
+
+                var regionalCode = elem.data('regional-code');
+                if (typeof regionalCode === 'regional-code' || regionalCode === "") {
+                    return;
+                }
+
+                var postData = {
+                    mediumCode: mediumCode,
+                    subjectCode: subjectCode,
+                    studyCentre: studyCentre,
+                    regionalCode: regionalCode,
+                    _csrf: yii.getCsrfToken()
+                };
+
+                 bootbox.confirm({
+                    title: "Re-Allocate TMA",
+                    message: 'Are you sure you want to re-allocate TMA to this Subject Expert?',
+                    className: "modal__wrapper",
+                    buttons: {
+                        confirm: {
+                            label: 'Proceed',
+                            className: 'button blue small'
+                        },
+                        cancel: {
+                            label: 'Cancel',
+                            className: 'button grey small'
+                        }
+                    },
+                    callback: function (result) {
+                        if (result == true) {
+                            $.ajax({
+                                type: 'POST',
+                                url: url,
+                                dataType: 'json',
+                                data: postData,
+                                success: function (data, textStatus, jqXHR) {
+                                    if (data.success == "1") {
+                                        
+                                            $.fn.General_ShowErrorMessage({
+                                                title: 'Message',
+                                                message: 'Student TMA\'s Re-Allocated successfully.',
+                                                eventCallback: function () {
+                                                    window.location = window.location;
+                                                }
+                                            });  
+                                            
+                                    } else {
+                                        
+                                        $.fn.General_ShowErrorMessage({
+                                            title: 'Alert',
+                                            message: 'Failed To Re-Allocate Student Tma\'s.',
+                                            eventCallback: function () {
+                                                window.location = window.location;
+                                            }
+                                        });
+                                    }
+                                    
+                                },
+                                error: function (jqXHR, textStatus, errorThrown) {
+                                    elem.find('.badge').removeClass('badge--spins');
+                                    $().General_ShowErrorMessage({message: jqXHR.responseText});
+                                },
+                                beforeSend: function (jqXHR, settings) {
+                                    elem.find('.badge').addClass('badge--spins');
+                                },
+                                complete: function (jqXHR, textStatus) {
+                                    elem.find('.badge').removeClass('badge--spins');
+                                }
+                            });
+                        }
+                    }
+                });
+
+
+            });
         },
         tmaRadioCheck: function () {
             $(".js-tmaChecked").on('click', function (e) {
