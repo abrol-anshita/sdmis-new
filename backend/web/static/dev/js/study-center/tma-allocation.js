@@ -63,7 +63,6 @@ var TmaAllocationController = (function ($) {
                                     elem.find('.fa').removeClass('fa-spin fa-spinner').addClass('fa-book');
                                 }
                             });
-                            
                         }
                     }
                 });
@@ -108,7 +107,7 @@ var TmaAllocationController = (function ($) {
                 }
                  bootbox.confirm({
                     title: "Re-Allocate TMA",
-                    message: 'Are you sure you want to re-allocate TMA?',
+                    message: 'Are you sure you want to re-allocate TMA ?',
                     className: "modal__wrapper",
                     buttons: {
                         confirm: {
@@ -150,6 +149,7 @@ var TmaAllocationController = (function ($) {
                     });
                     return;
                 }
+
                 var subjectCode = elem.data('subject-code');
                 if (typeof subjectCode === 'subject-code' || subjectCode === "") {
                     $.fn.General_ShowErrorMessage({
