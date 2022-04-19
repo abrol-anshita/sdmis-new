@@ -3,7 +3,7 @@
 use yii\helpers\Html;
 use yii\grid\GridView;
 
-$this->title = 'Dashboard / Banner Manager';
+$this->title = 'Dashboard / Masters / Banner Manager';
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
 ?>
 <?= $this->render('/layouts/partials/_breadcrumb.php') ?>
@@ -16,17 +16,10 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
             <div class="adm-c-tableGrid__wrapper__head">
                 <div class="filters-wrapper adm-u-pad7_10">
                     <?= $this->render('partials/_search-form.php', ['model' => $searchModel]) ?>
-                </div>
-                    <section class="adm-c-tableGrid__container">
-                        <div class="grid-view">
-                            <div class="summary adm-u-flexed adm-u-align-center adm-u-justify-btw cmb-15">
-                                <div class="grid__results-summary">
-                                <div class="summary">
-                                    <div class="summary">
-                                        Showing <strong>1 - 15</strong> of <strong>15</strong> items.
-                                        </div>
-                                    </div>
-                                </div>
+             </div>
+                    <section class="widget__wrapper">
+                        <div class="table__structure table__structure-scrollable">
+                            <div class="table__structure__head">
                                 <!-- <div class="section-head">
                                     <div class="section-head--title"><?= $this->title?></div>
                                     <div class="section-head__optionSets">
@@ -36,10 +29,8 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                         </div>
                                     </div>
                                 </div> -->
-                              
+                               
                             </div>
-                            <div class="adm-c-tableGrid__box table-responsive withScroll ">
-                            <div class="table">
                             <?php
                             $gridView = GridView::begin([
                                 'tableOptions' => [
@@ -47,7 +38,7 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                 ],
                                 'dataProvider' => $dataProvider,
                                 'summary' => "<div class='summary'>Showing <b>{begin} - {end}</b> of <b>{totalCount}</b> items.</div>",
-                                'layout' => "<div class='table-responsive scrolling $noDataClass'>{items}</div>\n<div class='table__bottom-sectiongrid__results-summary'><div class='summary'>{summary}</div>\n<div class='table__bottom-section--pagination'>{pager}</div></div>",
+                                'layout' => "<div class='table-responsive scrolling $noDataClass'>{items}</div>\n<div class='table__bottom-section'><div class='summary'>{summary}</div>\n<div class='table__bottom-section--pagination'>{pager}</div></div>",
                                 'emptyTextOptions' => ['class' => 'empty text-center'],
                                 'formatter' => ['class' => 'yii\i18n\Formatter', 'nullDisplay' => ''],
                                 'pager' => [
@@ -124,12 +115,20 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
 
                             $gridView->end();
                             ?>
-                            </div>
-                        </div>
                         </div>
                     </section>
-         
+                </div> 
             </div>
         </div>
     </section>
 </div>
+
+
+
+
+
+
+
+
+
+

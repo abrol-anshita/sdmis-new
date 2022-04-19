@@ -3,20 +3,24 @@
 use yii\helpers\Html;
 use yii\grid\GridView;
 
-$this->title = 'Board Manager';
+$this->title = 'Dashboard / Masters / Board Manager';
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
 ?>
 <?= $this->render('/layouts/partials/_breadcrumb.php') ?>
-<div class="page-main-content">
-    <section class="container" >
-        <div class="content-wrap">
-            <div class="row">
-                <div class="col-md-12 col-sm-12 col-xs-12">
-                    <?= $this->render('/layouts/partials/flash-message.php') ?>
+<div class="adm-c-mainContainer">
+<div class="adm-c-alert__customized">
+<?= $this->render('/layouts/partials/flash-message.php') ?>
+</div>
+    <section class="adm-c-tableGrid  adm-c-tableGrid-xs design2" >
+        <div class="adm-c-tableGrid__wrapper">
+            <div class="adm-c-tableGrid__wrapper__head">
+                <div class="filters-wrapper adm-u-pad7_10">
+                    <?= $this->render('partials/_search-form.php', ['model' => $searchModel]) ?>
+            </div>
                     <section class="widget__wrapper">
                         <div class="table__structure table__structure-scrollable">
                             <div class="table__structure__head">
-                                <div class="section-head">
+                                <!-- <div class="section-head">
                                     <div class="section-head--title"><?= $this->title?></div>
                                     <div class="section-head__optionSets">
                                         <div class="section-head__optionSets--filter" style="flex:none;">Search <i class="icon fa fa-angle-down"></i></div>
@@ -24,8 +28,8 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                             <a class="" href="<?= yii\helpers\Url::toRoute(['board/save']) ?>"><i class="fa fa-plus"></i> New</a>
                                         </div>
                                     </div>
-                                </div>
-                                <?= $this->render('partials/_search-form.php', ['model' => $searchModel]) ?>
+                                </div> -->
+                               
                             </div>
                             <?php
                             $gridView = GridView::begin([

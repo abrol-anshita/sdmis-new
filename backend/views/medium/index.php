@@ -3,29 +3,39 @@
 use yii\helpers\Html;
 use yii\grid\GridView;
 
-$this->title = 'Medium Manager';
+$this->title = 'Dashboard / Masters / Medium Manager';
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
 ?>
 <?= $this->render('/layouts/partials/_breadcrumb.php') ?>
-<div class="page-main-content">
-    <section class="container" >
-        <div class="content-wrap">
-            <div class="row">
-                <div class="col-md-12 col-sm-12 col-xs-12">
-                    <?= $this->render('/layouts/partials/flash-message.php') ?>
-                    <section class="widget__wrapper">
-                        <div class="table__structure table__structure-scrollable">
-                            <div class="table__structure__head">
-                                <div class="section-head">
-                                    <div class="section-head--title"><?= $this->title?></div>
+<div class="adm-c-mainContainer">
+<div class="adm-c-alert__customized">
+<?= $this->render('/layouts/partials/flash-message.php') ?>
+</div>
+    <section class="adm-c-tableGrid  adm-c-tableGrid-xs design2" >
+        <div class="adm-c-tableGrid__wrapper">
+            <div class="adm-c-tableGrid__wrapper__head">
+                <div class="filters-wrapper adm-u-pad7_10">
+                     <?= $this->render('partials/_search-form.php', ['model' => $searchModel]) ?>
+                </div>
+                    <section class="adm-c-tableGrid__container">
+                        <div class="grid-view">
+                            <div class="summary adm-u-flexed adm-u-align-center adm-u-justify-btw cmb-15">
+                                <div class="grid__results-summary">
+                                <div class="summary">
+                                    <div class="summary">
+                                        Showing <strong>1 - 13</strong> of <strong>13</strong> items.
+                                        </div>
+                                    </div>
+                                </div>
+                                    <!-- <div class="section-head--title"><?= $this->title?></div>
                                     <div class="section-head__optionSets">
                                         <div class="section-head__optionSets--filter" style="flex:none;">Search <i class="icon fa fa-angle-down"></i></div>
                                         <div class="section-head__optionSets--addButton">
                                             <a class="" href="<?= yii\helpers\Url::toRoute(['medium/save']) ?>"><i class="fa fa-plus"></i> New</a>
                                         </div>
-                                    </div>
+                                    </div> -->
                                 </div>
-                                <?= $this->render('partials/_search-form.php', ['model' => $searchModel]) ?>
+                             
                             </div>
                             <?php
                             $gridView = GridView::begin([
@@ -100,7 +110,7 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                             ?>
                         </div>
                     </section>
-                </div> 
+                
             </div>
         </div>
     </section>

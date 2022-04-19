@@ -19,6 +19,7 @@ $this->title = 'Dashboard / Masters /  Course Group Manager/ Index';
                 <?= $this->render('partials/_search-form.php', ['model' => $searchModel]) ?>
                 </div>
       
+                
                     <div class="adm-c-tableGrid__container">
                        <div class="grid-view">
                            <div class="summary adm-u-flexed adm-u-align-center adm-u-justify-btw cmb-15">

@@ -6,7 +6,7 @@ use common\models\VideoGallery;
 
 $types = VideoGallery::getType();
 
-$this->title = 'Video Gallery Manager';
+$this->title = 'Dashboard / Masters / Video Gallery Manager';
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
 ?>
 <?= $this->render('/layouts/partials/_breadcrumb.php') ?>
