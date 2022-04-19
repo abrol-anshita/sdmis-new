@@ -728,7 +728,7 @@ var CommonStudentController = (function ($) {
                 $('#eserviceModal').find('.confirmMessage').data("mediaid", mediaId);
                 $('#eserviceModal').find('.confirmMessage').data("guid", studentGuid);
                 $('#eserviceModal').modal('show');
-                $('.notyMessage').html('Do you really want to approve this Video Request?');
+                $('.notyMessage').html('Do you really want to approve this Video Request ?');
                 $(".chzn-select").chosen({width: '100%'});
 
                 var init = 0;
