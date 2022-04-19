@@ -100,6 +100,7 @@ var TmaAllocationController = (function ($) {
 
             $('.tmaReAllocationClass').on('click', function (e) {
                 e.preventDefault();
+                alert('hello');
                 var elem = $(this);
                 var url = elem.data('url');
                 if (typeof url === 'undefined' || url === "") {
