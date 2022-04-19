@@ -6,7 +6,9 @@ width:100%;
 .sumoselectbox ul.options li label {
 	margin-bottom:0px;
 	font-size:14px;
+
 }
 .sumoselectbox .SumoSelect>.optWrapper>.options li.opt:hover {
 	background:#efefef;
+
 }
