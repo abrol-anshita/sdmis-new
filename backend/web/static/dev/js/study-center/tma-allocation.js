@@ -107,7 +107,7 @@ var TmaAllocationController = (function ($) {
                 }
                  bootbox.confirm({
                     title: "Re-Allocate TMA",
-                    message: 'Are you sure you want to re-allocate TMA ?',
+                    message: 'Are you sure you want to re-allocate TMA?',
                     className: "modal__wrapper",
                     buttons: {
                         confirm: {
