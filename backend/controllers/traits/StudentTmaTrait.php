@@ -784,7 +784,7 @@ trait StudentTmaTrait
             foreach ($allocate as $key => $val) {
                 $studentSubject = \common\models\StudentSubject::findByKeys([
                     'studentId' => $val['student_id'],
-                    'studyCentreId' => $studyCentreId,
+                    //'studyCentreId' => $studyCentreId,
                     'subjectCode' => $val['subject_code'],
                     'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
                 ]);
