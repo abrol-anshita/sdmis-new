@@ -63,7 +63,6 @@ var TmaAllocationController = (function ($) {
                                     elem.find('.fa').removeClass('fa-spin fa-spinner').addClass('fa-book');
                                 }
                             });
-                            
                         }
                     }
                 });

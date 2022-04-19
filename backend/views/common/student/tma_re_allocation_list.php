@@ -39,7 +39,7 @@ $this->registerJs('TmaAllocationController.createUpdate();');
                                 </div>
                                 <?= $this->render('partials/_tma-re-allocation-search-form.php', ['model' => $searchModel]) ?>
                             </div>
-                            <?php Pjax::begin(['id' => 'tmaReAllocationList']); ?>
+                           
                             <?php
                             $gridView = GridView::begin([
                                         'tableOptions' => [
@@ -161,7 +161,7 @@ $this->registerJs('TmaAllocationController.createUpdate();');
 
                                     $gridView->end();
                                     ?>
-                                    <?php Pjax::end() ?>
+                                    
 
                                     <div id="ShowModal" class="modal modal__wrapper modal__wrapper--large fade" tabindex="-1" role="dialog"  aria-labelledby="ShowModal"></div>
                         </div>
