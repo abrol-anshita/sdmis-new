@@ -42,6 +42,7 @@ module.exports = function (grunt) {
                         "backend/web/static/dist/js/jquery.min.js",
                         "backend/web/static/dist/js/moment.js",
                         "backend/web/static/dist/js/prettify.js",
+                        "backend/web/static/dist/js/jquery.sumoselect.min.js",
                         "backend/web/static/dist/vendors/bootstrap/js/bootstrap.min.js",
                         "backend/web/static/dist/vendors/dropzone/dropzone.js",
                         "backend/web/static/dist/vendors/bootstrap-modal.js",
