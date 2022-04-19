@@ -9,15 +9,17 @@ $form = \yii\bootstrap\ActiveForm::begin([
 $this->registerJs('StudentEserviceController.fromDatePicker();');
 $this->registerJs('StudentEserviceController.toDatePicker();');
 ?>
-<div class="filters-wrapper" <?= (isset($searchParams['EventSearch']) && !empty($searchParams['EventSearch'])) ? "style='display:block;'": "" ?>>
-    <ul>
-        <li>
+<div class="filters-wrapper adm-u-pad7_10" <?= (isset($searchParams['EventSearch']) && !empty($searchParams['EventSearch'])) ? "style='display:block;'": "" ?>>
+    <div class="adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col4 col4--withButton">
+        <div class="form-grider design1">
+            <div class="cop-form--container">
             <?=
                 $form->field($model, 'name')->textInput([
                     'placeholder' => 'Title'
                 ])->label(FALSE)
             ?>
-        </li>
+        </div>
+         </div>
         <li>
 
             <div class="cog-select">
@@ -50,6 +52,6 @@ $this->registerJs('StudentEserviceController.toDatePicker();');
         <li class="action-button">
             <?= \yii\helpers\Html::submitButton('Search', ['class' => 'button blue small', 'type' => 'submit']) ?>
         </li>
-    </ul>
+      </div>
 </div>
 <?php \yii\bootstrap\ActiveForm::end(); ?>
