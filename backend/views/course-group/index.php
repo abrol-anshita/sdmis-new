@@ -6,18 +6,19 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
 $this->title = 'Dashboard / Masters /  Course Group Manager/ Index';
 ?>
 <?= $this->render('/layouts/partials/_breadcrumb.php') ?>
-<?= $this->render('partials/_search-form.php', ['model' => $searchModel]) ?>
+
 
 <div class="adm-c-mainContainer">
 <div class="adm-c-alert__customized">
+<?= $this->render('/layouts/partials/flash-message.php') ?>
 </div>
     <section class="adm-c-tableGrid  adm-c-tableGrid-xs design2" >
         <div class="adm-c-tableGrid__wrapper">
             <div class="adm-c-tableGrid__wrapper__head">
                 <div class="filters-wrapper adm-u-pad7_10">
-                    <?= $this->render('/layouts/partials/flash-message.php') ?>
+                <?= $this->render('partials/_search-form.php', ['model' => $searchModel]) ?>
                 </div>
-            </div>
+      
                     <div class="adm-c-tableGrid__container">
                        <div class="grid-view">
                            <div class="summary adm-u-flexed adm-u-align-center adm-u-justify-btw cmb-15">

@@ -67,9 +67,17 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                         <div class="grid-view">
                             <div class="summary adm-u-flexed adm-u-align-center adm-u-justify-btw cmb-15">
                             <!-- <div class="grid__results-summary"><div class="summary">Showing <strong>1 - 5</strong> of <strong>5</strong> items.</div></div>    -->
-                            <div class="summary-actions"></div> 
+                            <div class="grid__results-summary">
+                            <div class="summary">
+                                   <div class="summary">
+                                      
+                                    </div>
+                                </div>
+                            </div> 
                         </div>
-                        <div class="table__structure table__structure-scrollable">
+                    </div>
+                        <div class="adm-c-tableGrid__box table-responsive withScroll ">
+                        <div class="table">
                            
                             <?php
                             $gridView = GridView::begin([
@@ -152,6 +160,7 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
 
                             $gridView->end();
                             ?>
+                            </div>
                         </div>
                      </div>
                  </div>
