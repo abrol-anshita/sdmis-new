@@ -7,16 +7,21 @@ $form = \yii\bootstrap\ActiveForm::begin([
 ]);
 ?>
 <div class="filters-wrapper"  <?= (isset($searchParams['SubjectSearch']) && !empty($searchParams['SubjectSearch'])) ? "style='display:block;'": "" ?>>
-    <ul>
-        <li>
+    <div class="adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col4 col4--withButton">
+        <div class="form-grider design1">
+            <div class="cop-form--container">
+            <div class="form-group field-cmsgroupsearch-name">
             <?=
                 $form->field($model, 'code')->textInput([
-                    'class' => 'c9n-ippt',
+                    'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
                     'placeholder' => 'Code'
                 ])->label(FALSE);
             ?>
-        </li>
-        <li>
+          </div>
+        </div>
+     </div>
+
+        <div class="filters-wrapper__action">
             <?=
                $form->field($model, 'course_code', [
                    'template' => "{label}\n{input}\n{hint}\n{error}",
@@ -24,15 +29,16 @@ $form = \yii\bootstrap\ActiveForm::begin([
                ->dropDownList(common\models\Course::getCourseDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Course']
                )->label(FALSE);
             ?>
-        </li>
-        <li>
+        </div>
+        <div class="">
             <?=
                 $form->field($model, 'name')->textInput([
+                    'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
                     'placeholder' => 'Name'
                 ])->label(FALSE)
             ?>
-        </li>
-        <li>
+        </div>
+        <div class="">
             <?=
                $form->field($model, 'is_practical', [
                    'template' => "{label}\n{input}\n{hint}\n{error}",
@@ -40,8 +46,8 @@ $form = \yii\bootstrap\ActiveForm::begin([
                ->dropDownList([0 => 'No', 1 => 'Yes'], ['class' => 'chzn-select', 'prompt' => 'Is Practical']
                )->label(FALSE);
             ?>
-        </li>
-        <li>
+        </div>
+        <div class="">
             <?=
                $form->field($model, 'is_vocational', [
                    'template' => "{label}\n{input}\n{hint}\n{error}",
@@ -49,8 +55,8 @@ $form = \yii\bootstrap\ActiveForm::begin([
                ->dropDownList([0 => 'No', 1 => 'Yes'], ['class' => 'chzn-select', 'prompt' => 'Is Vocational']
                )->label(FALSE);
             ?>
-        </li>
-        <li>
+        </div>
+        <div class="">
             <?=
                $form->field($model, 'on_demand', [
                    'template' => "{label}\n{input}\n{hint}\n{error}",
@@ -58,13 +64,13 @@ $form = \yii\bootstrap\ActiveForm::begin([
                ->dropDownList([0 => 'No', 1 => 'Yes'], ['class' => 'chzn-select', 'prompt' => 'On Demand']
                )->label(FALSE);
             ?>
-        </li>
-        <li class="action-button">
+        </div>
+        <div class="filters-wrapper__action">
             <?= \yii\helpers\Html::submitButton('Search', ['class' => 'button blue small', 'type' => 'submit']) ?>
-        </li>
-        <li class="action-button">
+               </div>
+        <div class="adm-c-button cml-10">
             <a href="<?= yii\helpers\Url::toRoute(['/subject/index']) ?>" class="button grey small">Reset</a>
-        </li>
-    </ul>
+               </div>
+     </div>
 </div>
 <?php \yii\bootstrap\ActiveForm::end(); ?>

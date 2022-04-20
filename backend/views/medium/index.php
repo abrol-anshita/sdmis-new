@@ -17,8 +17,10 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                 <div class="filters-wrapper adm-u-pad7_10">
                      <?= $this->render('partials/_search-form.php', ['model' => $searchModel]) ?>
                 </div>
-                    <section class="adm-c-tableGrid__container">
-                        <div class="grid-view">
+                    <section class="widget__wrapper">
+                          <div class="table__structure table__structure-scrollable">
+                            <div class="table__structure__head">
+<!--                         
                             <div class="summary adm-u-flexed adm-u-align-center adm-u-justify-btw cmb-15">
                                 <div class="grid__results-summary">
                                 <div class="summary">
@@ -26,7 +28,7 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                         Showing <strong>1 - 13</strong> of <strong>13</strong> items.
                                         </div>
                                     </div>
-                                </div>
+                                </div> -->
                                     <!-- <div class="section-head--title"><?= $this->title?></div>
                                     <div class="section-head__optionSets">
                                         <div class="section-head__optionSets--filter" style="flex:none;">Search <i class="icon fa fa-angle-down"></i></div>
@@ -36,7 +38,7 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                     </div> -->
                                 </div>
                              
-                            </div>
+                        
                             <?php
                             $gridView = GridView::begin([
                                 'tableOptions' => [
@@ -108,7 +110,7 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
 
                             $gridView->end();
                             ?>
-                        </div>
+                
                     </section>
                 
             </div>
