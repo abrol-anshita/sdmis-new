@@ -10,6 +10,8 @@ Yii::$app->session->set('backUrl', Url::current([], TRUE));
 $this->title = 'Subject Expert Manager';
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
 // echo '<pre>'; print_r($dataProvider);die;
+
+$this->registerJs("SubjectExpertController.createUpdate()");
 ?>
 <?= $this->render('/layouts/partials/_breadcrumb.php') ?>
 <div class="page-main-content">
@@ -164,7 +166,7 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                                 'template' => '<div class="dropdown scrolling__element--dropdown">'
                                                 . '<a data-toggle="dropdown" class="dropdown-toggle" href="javascript:;" aria-expanded="false"><span class="icon fa fa-cog"></span>Action</a>'
                                                 . '<ul class="dropdown-menu dropdown-withArrow dropdown-menu-right">'
-                                                . '{view}{update} {autoLogin} {delete} {changePassword}'
+                                                . '{view}{update} {autoLogin} {delete} {changePassword}{resetPassword}'
                                                 . '</ul>'
                                                 . '</div>',
                                                 'buttons' => [                                                    
@@ -200,6 +202,11 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                                                     'data-pjax' => '0',
 //                                                                    'class' => 'delete deleteRecord'
                                                         ]).'</li>';
+                                                    },
+                                                    'resetPassword' => function ($url, $model, $key) {
+                                                        $resetUrl = Url::toRoute(['user/reset-password' ]);
+                                                        return '<li><a data-url='.$resetUrl.' href="javascript:;" class="js-resetPassword" data-guid='.$model->guid.'><i class="icon fa fa-key"></i>Reset Password</a></li>';
+                                                       
                                                     },
                                                 ],
                                                 'headerOptions' => [
