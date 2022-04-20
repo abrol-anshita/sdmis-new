@@ -307,8 +307,8 @@ var TmaAllocationController = (function ($) {
                 var data = {
                     regionalCenterCode: regionalCenterCode, _csrf: yii.getCsrfToken()
                 };
-                var mediumCode = $('#otherRC').data('medium-code');
-                var subjectCode = $('#otherRC').data('subject-code');
+                var mediumCode = $('#rcLevel').data('medium-code');
+                var subjectCode = $('#rcLevel').data('subject-code');
                 data['mediumCode'] = mediumCode;
                 data['subjectCode'] = subjectCode;
                 
@@ -344,8 +344,8 @@ var TmaAllocationController = (function ($) {
                 var data = {
                     regionalCode: regionalCenterCode, _csrf: yii.getCsrfToken()
                 };
-                var mediumCode = $('#otherRC').data('medium-code');
-                var subjectCode = $('#otherRC').data('subject-code');
+                var mediumCode = $('#rcLevel').data('medium-code');
+                var subjectCode = $('#rcLevel').data('subject-code');
                 data['mediumCode'] = mediumCode;
                 data['subjectCode'] = subjectCode;
                 
@@ -393,8 +393,8 @@ var TmaAllocationController = (function ($) {
                 var data = {
                     studyCentreId: studyCentreID, _csrf: yii.getCsrfToken()
                 };
-                var mediumCode = $('#otherRC').data('medium-code');
-                var subjectCode = $('#otherRC').data('subject-code');
+                var mediumCode = $('#rcLevel').data('medium-code');
+                var subjectCode = $('#rcLevel').data('subject-code');
                 data['mediumCode'] = mediumCode;
                 data['subjectCode'] = subjectCode;
                 

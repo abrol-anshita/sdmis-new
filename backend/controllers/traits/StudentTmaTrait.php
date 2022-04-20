@@ -638,8 +638,16 @@ trait StudentTmaTrait
     {
          try {
             $model = new \common\models\search\TmaReAllocationSearch;
-            
-            $dataProvider = $model->reAllocationSearch(\Yii::$app->request->queryParams);
+            $requestParams = \Yii::$app->request->queryParams;
+            if (Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole()) {
+                $model->regional_code = Yii::$app->user->getRegionalCentres();
+                 
+                if (!empty($model->regional_code)) {
+                    $requestParams['regional_code'] =  $model->regional_code;
+                }
+            }
+            //print_r($requestParams['regional_code']);die;
+            $dataProvider = $model->reAllocationSearch($requestParams);
            
             return $this->render('tma_re_allocation_list', [
                 'searchModel' => $model,
