@@ -800,6 +800,7 @@ trait StudentTmaTrait
             return \components\Helper::outputJsonResponse(['success' => 1]);
         }
         catch (\Exception $ex) {
+            echo $ex; exit;
             throw new  \components\exceptions\AppException("Invalid request.");
         }
        
