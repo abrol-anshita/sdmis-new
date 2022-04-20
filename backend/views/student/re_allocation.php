@@ -19,30 +19,30 @@ $this->registerJs('TmaAllocationController.createUpdate();');
 ?>
 <section class="widget__wrapper">
     <div class="is__review-container">
-           
-        <div class="is__review-section has-margin-top-20">        
-            <div class="is__review-section--title has-margin-top-10">
-                <span class="text">Select RC Level </span>
-            </div> 
-            <ul class="is__review-section__list">
-                <li>
-                    <span class="is__review-section__list--field "><input type="radio" name="radio" value="self" id="selfRC" class="js-tmaChecked" checked = "true"> Self RC</span>
-                    
-                </li>            
-                <li>
-                    <span class="is__review-section__list--field "><input type="radio" name="radio" value="other" id="otherRC" class="js-tmaChecked"  data-medium-code="<?=$mediumCode?>" data-subject-code="<?=$subjectCode?>" > Other RC</span>
-                    
-                </li>                
-            </ul>           
-        </div>
-
+        <?php if (Yii::$app->user->hasAdminRole()): ?> 
+            <div class="is__review-section has-margin-top-20">        
+                <div class="is__review-section--title has-margin-top-10">
+                    <span class="text">Select RC Level </span>
+                </div> 
+                <ul class="is__review-section__list">
+                    <li>
+                        <span class="is__review-section__list--field "><input type="radio" name="radio" value="self" id="selfRC" class="js-tmaChecked" checked = "true"> Self RC</span>
+                        
+                    </li>            
+                    <li>
+                        <span class="is__review-section__list--field "><input type="radio" name="radio" value="other" id="otherRC" class="js-tmaChecked"  data-medium-code="<?=$mediumCode?>" data-subject-code="<?=$subjectCode?>" > Other RC</span>
+                        
+                    </li>                
+                </ul>           
+            </div>
+        <?php endif; ?>
         <div class="is__review-section has-margin-top-20">        
             <div class="is__review-section--title has-margin-top-10">
                 <span class="text">Select Allocation Option </span>
             </div> 
             <ul class="is__review-section__list">
                 <li>
-                    <span class="is__review-section__list--field " style = "max-width: 300px;"><input type="radio" name="radio1" value="rc" id="rcLevel" class="js-tmaLevel"> Allocate to Subject Expert at RC level</span>
+                    <span class="is__review-section__list--field " style = "max-width: 300px;"><input type="radio" name="radio1" value="rc" id="rcLevel" class="js-tmaLevel" data-medium-code="<?=$mediumCode?>" data-subject-code="<?=$subjectCode?>"> Allocate to Subject Expert at RC level</span>
                 </li> 
                 <li>
                     <span class="is__review-section__list--field "><input type="radio" name="radio1" value="ai" id="aiLevel" class="js-tmaLevel"> Allocate to AI</span>
