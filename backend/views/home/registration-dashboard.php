@@ -1,6 +1,6 @@
 
 <?php
-$this->title = "Stream wise counters";
+$this->title = "Dashboard / Stream wise counters";
 
 //echo '<pre>'; print_r($counters);die;
 ?>

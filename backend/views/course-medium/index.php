@@ -7,9 +7,10 @@ use yii\grid\GridView;
 /* @var $searchModel common\models\search\CourseMediumSearch */
 /* @var $dataProvider yii\data\ActiveDataProvider */
 
-$this->title = 'Course Medium Manager';
+$this->title = 'Dashboard / Masters / Course Medium Manager';
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
 ?>
+<?= $this->render('/layouts/partials/_breadcrumb.php') ?>
 <div class="adm-c-mainContainer">
 <div class="adm-c-alert__customized">
 <?= $this->render('/layouts/partials/flash-message.php') ?>

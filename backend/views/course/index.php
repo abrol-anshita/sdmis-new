@@ -50,48 +50,26 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                 <div class="filters-wrapper adm-u-pad7_10">
                 <?= $this->render('partials/_search-form.php', ['model' => $searchModel]) ?>
                 </div>
-            
-        <!-- <div class="table__structure__head">
-                                <div class="section-head">
-                                    <div class="section-head--title"><?= $this->title?></div>
-                                    <div class="section-head__optionSets">
-                                        <div class="section-head__optionSets--filter" style="flex: none;">Search <i class="icon fa fa-angle-down"></i></div>
-                                        <div class="section-head__optionSets--addButton">
-                                            <a class="" href="<?= yii\helpers\Url::toRoute(['course/save']) ?>"><i class="fa fa-plus"></i> New</a>
-                                        </div>
-                                    </div>
-                                </div>
-                                
-        </div> -->
-                    <div class="adm-c-tableGrid__container">
-                        <div class="grid-view">
-                            <div class="summary adm-u-flexed adm-u-align-center adm-u-justify-btw cmb-15">
-                            <!-- <div class="grid__results-summary"><div class="summary">Showing <strong>1 - 5</strong> of <strong>5</strong> items.</div></div>    -->
-                            <div class="grid__results-summary">
-                            <div class="summary">
-                                   <div class="summary">
-                                      
-                                    </div>
-                                </div>
-                            </div> 
+                 <div class="adm-c-tableGrid__container">
+                        <div class="table__structure table__structure-scrollable">
+                        <div class="table__structure__head">
                         </div>
-                    </div>
-                        <div class="adm-c-tableGrid__box table-responsive withScroll ">
-                        <div class="table">
-                           
                             <?php
                             $gridView = GridView::begin([
                                 'tableOptions' => [
                                     'class' => 'table'
                                 ],
                                 'dataProvider' => $dataProvider,
-                                'summary' => "<div class='summary'>Showing <b>{begin} - {end}</b> of <b>{totalCount}</b> items.</div>",
-                                'layout' => "<div class='summary adm-u-flexed adm-u-align-center adm-u-justify-btw cmb-15'><div class='summary'>{summary}</div></div>\n<div class='table__bottom-section--pagination'>{pager}</div>\n<div class='adm-c-tableGrid__box table-responsive withScroll  $noDataClass'>{items}</div>",
+                                'summary' => "<div class='summary'>Showing <strong>{begin} - {end}</strong> of <strong>{totalCount}</strong> items.</div>",
+                                'layout' => "<div class='summary adm-u-flexed adm-u-align-center adm-u-justify-btw cmb-15'><div class='grid__results-summary'>{summary}</div><div class='summary-actions'>{pager}</div></div><div class='adm-c-tableGrid__box table-responsive withScroll $noDataClass'>{items}</div><div class='summary adm-u-flexed adm-u-align-center adm-u-justify-btw cmb-15'><div class='grid__results-summary'>{summary}</div><div class='summary-actions'>{pager}</div></div>",
                                 'emptyTextOptions' => ['class' => 'empty text-center'],
                                 'formatter' => ['class' => 'yii\i18n\Formatter', 'nullDisplay' => ''],
                                 'pager' => [
-                                    'prevPageLabel' => 'Previous',
-                                    'nextPageLabel' => 'Next',
+                                  'options' => ['class' =>  'pagination  cmr-10'],
+                                  'prevPageLabel' => 'Previous',
+                                  'nextPageLabel' => 'Next',
+                                  'linkOptions' => ['class' => 'page-link'],
+                                  'linkContainerOptions' => ['class' => 'page-item']
                                 ],
                                 'columns' => [
                                     [
@@ -161,8 +139,7 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                             $gridView->end();
                             ?>
                             </div>
-                        </div>
-                     </div>
+                       
                  </div>
                 
         </div>

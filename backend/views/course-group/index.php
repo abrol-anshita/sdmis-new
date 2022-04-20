@@ -22,29 +22,8 @@ $this->title = 'Dashboard / Masters /  Course Group Manager/ Index';
                 
                     <div class="adm-c-tableGrid__container">
                        <div class="grid-view">
-                           <div class="summary adm-u-flexed adm-u-align-center adm-u-justify-btw cmb-15">
-                           <div class="grid__results-summary">
-                               <div class="summary">
-                                   <div class="summary">
-                                       Showing <strong>1 - 27</strong> of <strong>27</strong> items.
-                                    </div>
-                                </div>
+                        
                             </div>
-
-                            <!-- <div class="summary-actions"><ul class="pagination  cmr-10"><li class="page-item prev disabled"><span>Previous</span></li>
-                            <li class="page-item active"><a class="page-link" href="/admin/cms/form/index?page=1" data-page="0">1</a></li>
-                            <li class="page-item"><a class="page-link" href="/admin/cms/form/index?page=2" data-page="1">2</a></li>
-                            <li class="page-item"><a class="page-link" href="/admin/cms/form/index?page=3" data-page="2">3</a></li>
-                            <li class="page-item"><a class="page-link" href="/admin/cms/form/index?page=4" data-page="3">4</a></li>
-                            <li class="page-item"><a class="page-link" href="/admin/cms/form/index?page=5" data-page="4">5</a></li>
-                            <li class="page-item"><a class="page-link" href="/admin/cms/form/index?page=6" data-page="5">6</a></li>
-                            <li class="page-item"><a class="page-link" href="/admin/cms/form/index?page=7" data-page="6">7</a></li>
-                            <li class="page-item"><a class="page-link" href="/admin/cms/form/index?page=8" data-page="7">8</a></li>
-                            <li class="page-item"><a class="page-link" href="/admin/cms/form/index?page=9" data-page="8">9</a></li>
-                            <li class="page-item"><a class="page-link" href="/admin/cms/form/index?page=10" data-page="9">10</a></li>
-                            <li class="page-item next"><a class="page-link" href="/admin/cms/form/index?page=2" data-page="1">Next</a></li></ul>
-                        </div> -->
-</div>
                             <div class="adm-c-tableGrid__box table-responsive withScroll ">
                             <div class="table">
                                 <!-- <div class="section-head">
@@ -64,13 +43,16 @@ $this->title = 'Dashboard / Masters /  Course Group Manager/ Index';
                                     'class' => 'table'
                                 ],
                                 'dataProvider' => $dataProvider,
-                                'summary' => "<div class='summary'>Showing <b>{begin} - {end}</b> of <b>{totalCount}</b> items.</div>",
-                                'layout' => "<div class='table-responsive scrolling $noDataClass'>{items}</div>\n<div class='summary-actions'><div class='pagination  cmr-10'>{summary}</div>\n<div class='page-item prev'>{pager}  </div></div></div>",
+                                'summary' => "<div class='summary'>Showing <strong>{begin} - {end}</strong> of <strong>{totalCount}</strong> items.</div>",
+                                'layout' => "<div class='summary adm-u-flexed adm-u-align-center adm-u-justify-btw cmb-15'><div class='grid__results-summary'>{summary}</div><div class='summary-actions'>{pager}</div></div><div class='adm-c-tableGrid__box table-responsive withScroll $noDataClass'>{items}</div><div class='summary adm-u-flexed adm-u-align-center adm-u-justify-btw cmb-15'><div class='grid__results-summary'>{summary}</div><div class='summary-actions'>{pager}</div></div>",
                                 'emptyTextOptions' => ['class' => 'empty text-center'],
                                 'formatter' => ['class' => 'yii\i18n\Formatter', 'nullDisplay' => ''],
                                 'pager' => [
-                                    'prevPageLabel' => 'Previous',
-                                    'nextPageLabel' => 'Next',
+                                  'options' => ['class' =>  'pagination  cmr-10'],
+                                  'prevPageLabel' => 'Previous',
+                                  'nextPageLabel' => 'Next',
+                                  'linkOptions' => ['class' => 'page-link'],
+                                  'linkContainerOptions' => ['class' => 'page-item']
                                 ],
                                 'columns' => [
                                     [
