@@ -756,7 +756,6 @@ trait StudentTmaTrait
         if (empty($regionalCode  || $mediumCode || $subjectCode)) {
             throw new \components\exceptions\AppException("Missing Required Parameters");
         }
-        
        try {
             $params['subjectCode'] = $subjectCode;
             $params['mediumCode'] = $mediumCode;
@@ -765,7 +764,7 @@ trait StudentTmaTrait
             }else{
                 $params['regionalCode'] = $regionalCode;
             }
-            $studentSubjects = $this->_getTmaUploaded($params);
+            $studentSubjects = $this->_getTmaPending($params);
             $studentsCount = count($studentSubjects);
             $n = 0;
             while($n < $studentsCount){
@@ -780,7 +779,6 @@ trait StudentTmaTrait
                     }
                 }
             }
-           // echo "<pre>"; print_r($allocate);exit;
             foreach ($allocate as $key => $val) {
                 $studentSubject = \common\models\StudentSubject::findByKeys([
                     'studentId' => $val['student_id'],
@@ -800,7 +798,6 @@ trait StudentTmaTrait
             return \components\Helper::outputJsonResponse(['success' => 1]);
         }
         catch (\Exception $ex) {
-            echo $ex; exit;
             throw new  \components\exceptions\AppException("Invalid request.");
         }
        
@@ -841,6 +838,34 @@ trait StudentTmaTrait
            //'studyCenterId' => $params['studyCentreId'],
            'inTmaReceived' => [\common\models\StudentSubject::TMA_UPLOADED_ONLINE, \common\models\StudentSubject::TMA_UPLOADED_ONLINE_WITH_LATE_FEE],
            'isTmaAllocated' => \common\models\StudentSubject::TMA_ALLOCATION_STATUS_PENDING
+           
+        ];
+        $studentSubjects = array();
+        if(isset($params['studyCentreId']) && !empty($params['studyCentreId'])){
+            $queryParams['studyCenterId'] =  $params['studyCentreId'];
+            $studentSubjects = \common\models\StudentSubject::findByStudyCenterId($params['studyCentreId'], $queryParams);
+        }
+        if(isset($params['regionalCode']) && !empty($params['regionalCode'])){
+            $queryParams['regionalCode'] =  $params['regionalCode'];
+            // print_r($queryParams);exit;
+            $studentSubjects = \common\models\StudentSubject::findByRegionalCode($params['regionalCode'], $queryParams);
+        }
+       
+        return $studentSubjects;
+    }
+    
+    private function _getTmaPending($params){
+        $queryParams = [
+           'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
+           'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT,
+           'selectCols' => ['student_id','subject_code','tma_medium_code','tma_evaluation_status','tma_allocation_status'],
+           'subjectCode' => $params['subjectCode'],
+           'tmaMediumCode' => $params['mediumCode'],
+           'joinWithStudent' => 'innerJoin',
+           //'studyCenterId' => $params['studyCentreId'],
+           'inTmaReceived' => [\common\models\StudentSubject::TMA_UPLOADED_ONLINE, \common\models\StudentSubject::TMA_UPLOADED_ONLINE_WITH_LATE_FEE],
+           'isTmaEvaluated' => 0
+           
         ];
         $studentSubjects = array();
         if(isset($params['studyCentreId']) && !empty($params['studyCentreId'])){

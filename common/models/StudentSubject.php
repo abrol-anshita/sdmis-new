@@ -218,7 +218,6 @@ class StudentSubject extends BaseStudentSubject
         if($rawSql == 'SELECT `student_subject`.* FROM `student_subject`'){
             throw new \components\exceptions\AppException('Student Subject Model parameter empty case.');
         }
-        //print_r($rawSql);exit;
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
 
