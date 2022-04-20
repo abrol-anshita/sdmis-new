@@ -200,20 +200,28 @@ class LogStudentProfile extends BaseLogStudentProfile
 
     public static function getDataTejasvini()
     {
-        try {
-            $dataStr = file_get_contents('https://uattejaswini.jharkhand.gov.in/api/v1/nios/allApplication', false, stream_context_create(array(
-                "ssl" => array(
-                    "verify_peer" => false,
-                    "verify_peer_name" => false,
-                )
-            )));
-            $dataArr = json_decode($dataStr, true);
+        try {            
+            $tejasviniApi = new \components\TejasviniApi;
+            $tokenResp = $tejasviniApi->init();
+            // var_dump($tokenResp);die;
+            if (!is_array($tokenResp) && $tokenResp['status'] != 200) {
+                throw new Exception($tokenResp['message']);
+            }
+            $dataArr = $tejasviniApi->getAllStudentData();            
+            // // $dataStr = file_get_contents('https://uattejaswini.jharkhand.gov.in/api/v1/nios/allApplication', false, stream_context_create(array(
+            // //     "ssl" => array(
+            // //         "verify_peer" => false,
+            // //         "verify_peer_name" => false,
+            // //     )
+            // // )));
+            // $dataArr = json_decode($dataStr, true);
             if (empty($dataArr)) {
                 throw new \components\exceptions\AppException(Yii::t('app', 'Not a valid data from  API'));
             }
 
-            // print_r($dataArr);
+            // echo '<pre>'; print_r($dataArr); die;
             foreach ($dataArr as $logStudentData) {
+                // echo '<br>'. $logStudentData['id'].'-'.$logStudentData['applicationNo'];
                 if (isset($logStudentData['dateOfBirth'])) {
                     $logStudentData['dateOfBirth'] = date('Y-m-d', strtotime($logStudentData['dateOfBirth']));
                 }
@@ -245,7 +253,6 @@ class LogStudentProfile extends BaseLogStudentProfile
                 }
                 throw new \Exception(json_encode($logStudentProfileModel->getErrors()));
             }
-
             return true;
         } catch (\Exception $e) {
             throw new \Exception($e->getMessage());
