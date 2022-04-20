@@ -198,6 +198,82 @@ SubjectExpertController.CreateUpdate = (function ($) {
             });
         });
 
+        $('.js-resetPassword').on('click', function (e) {
+            e.preventDefault();
+            var elem = $(this);
+            var url = elem.data('url');
+            if (typeof url === 'undefined' || url === "") {
+                return;
+            }
+            var guid = elem.data('guid');
+            if (typeof guid === 'undefined' || guid === "") {
+                return;
+            }
+            var postData = {
+                guid: guid,
+                 _csrf: yii.getCsrfToken()
+            };
+             bootbox.confirm({
+                title: "Reset Password",
+                message: 'Are You Sure You Want To Reset Subject Expert Password?',
+                className: "modal__wrapper",
+                buttons: {
+                    confirm: {
+                        label: 'Proceed',
+                        className: 'button blue small'
+                    },
+                    cancel: {
+                        label: 'Cancel',
+                        className: 'button grey small'
+                    }
+                },
+                callback: function (result) {
+                    if (result == true) {
+                        $.ajax({
+                            type: 'POST',
+                            url: url,
+                            dataType: 'json',
+                            data: postData,
+                            success: function (data, textStatus, jqXHR) {
+                                if (data.success == "1") {
+                                    
+                                        $.fn.General_ShowErrorMessage({
+                                            title: 'Message',
+                                            message: 'New Password Send successfully to your Registered Email.',
+                                            eventCallback: function () {
+                                                window.location = window.location;
+                                            }
+                                        });  
+                                        
+                                } else {
+                                    
+                                    $.fn.General_ShowErrorMessage({
+                                        title: 'Alert',
+                                        message: 'Failed To Reset Password',
+                                        eventCallback: function () {
+                                            window.location = window.location;
+                                        }
+                                    });
+                                }
+                                
+                            },
+                             error: function (jqXHR, textStatus, errorThrown) {
+                                $().General_ShowErrorMessage({message: jqXHR.responseText});
+                            },
+                            beforeSend: function (jqXHR, settings) {
+                                $().showScreenLoader();
+                            },
+                            complete: function (jqXHR, textStatus) {
+                                $().hideScreenLoader();
+                            }
+                        });
+                    }
+                }
+            });
+
+
+        });
+
         $("#same_as_permanent").on("change", function (){
             if($("#same_as_permanent").is(':checked')){
                 $(".coresAddress").attr('readonly', true);

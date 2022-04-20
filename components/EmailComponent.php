@@ -125,6 +125,41 @@ class EmailComponent extends \yii\base\Component
         return $this->__sendEmail($emailParams);
     }
 
+    public function resetSubjectExpertPasswordEmail($email, $username, $password)
+    {
+        
+        if (empty($email || $username || $password)) {
+            return false;
+        }
+
+        $templateModel = MessageTemplate::findByType(MessageTemplate::TEMPLATE_EMAIL, [
+            'service' => MessageTemplate::SERVICE_RESET_RANDOM_PASSWORD,
+        ]);
+
+        if ($templateModel === null) {
+            return false;
+        }
+
+        
+        $templateParams = [
+            'name' => $username,
+            'password' => $password,
+            'staticPath' => Yii::$app->params['staticHttpPath'],
+            'content' => $templateModel['template'],
+            
+        ];
+
+        $emailParams = [
+            'toName' => $username,
+            'toEmail' => $email,
+            'template' => $this->_buildTemplate($templateParams),
+            'subject' => $templateModel['title'],
+            'bccEmail' => $templateModel['bcc_email'],
+        ];
+
+        return $this->__sendEmail($emailParams);
+    }
+
     public function sendRegistrationOtpEmail($email, $studentName, $otp)
     {
         $templateModel = MessageTemplate::findByType(MessageTemplate::TEMPLATE_EMAIL, [
