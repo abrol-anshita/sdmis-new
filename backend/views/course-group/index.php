@@ -20,12 +20,9 @@ $this->title = 'Dashboard / Masters /  Course Group Manager/ Index';
                 </div>
       
                 
-                    <div class="adm-c-tableGrid__container">
-                       <div class="grid-view">
-                        
-                            </div>
-                            <div class="adm-c-tableGrid__box table-responsive withScroll ">
-                            <div class="table">
+                <section class="adm-c-tableGrid__container">
+                        <div class="table__structure table__structure-scrollable">
+                            <div class="table__structure__head">
                                 <!-- <div class="section-head">
                                     <div class="section-head--title"><?= $this->title?></div>
                                     <div class="section-head__optionSets">
@@ -103,7 +100,7 @@ $this->title = 'Dashboard / Masters /  Course Group Manager/ Index';
                                         'template' => '{update} {delete}',
                                         'buttons' => [
                                             'update' => function ($url, $model, $key) {
-                                                return Html::a('<i class="fa fa-pencil"></i>', yii\helpers\Url::toRoute(['course-group/save', 'guid' => $model->guid]), [
+                                                return Html::a('<i class="fa fa-pen"></i>', yii\helpers\Url::toRoute(['course-group/save', 'guid' => $model->guid]), [
                                                     'title' => Yii::t('yii', 'Update'),
                                                     'class' => 'update'
                                                 ]);

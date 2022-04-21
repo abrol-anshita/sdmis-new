@@ -3,7 +3,7 @@
 use yii\helpers\Html;
 use yii\grid\GridView;
 
-$this->title = 'Dashboard / Masters / Course Manager / Index';
+$this->title = 'Dashboard / Masters / Course / Index';
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
 ?>
 <?php
@@ -113,7 +113,7 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                         'template' => '{update} {delete}',
                                         'buttons' => [
                                             'update' => function ($url, $model, $key) {
-                                                return Html::a('<i class="fa fa-pencil"></i>', yii\helpers\Url::toRoute(['course/save', 'guid' => $model->guid]), [
+                                                return Html::a('<i class="fa fa-pen"></i>', yii\helpers\Url::toRoute(['course/save', 'guid' => $model->guid]), [
                                                     'title' => Yii::t('yii', 'Update'),
                                                     'class' => 'update'
                                                 ]);

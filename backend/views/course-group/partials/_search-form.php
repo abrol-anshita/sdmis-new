@@ -8,11 +8,11 @@ $form = \yii\bootstrap\ActiveForm::begin([
 ?>
 <div class="filters-wrapper adm-u-pad7_10" <?= (isset($searchParams['CourseGroupSearch']) && !empty($searchParams['CourseGroupSearch'])) ? "style='display:block;'": "" ?>>
     <div class="adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col4 col4--withButton">
-        <div class="form-grider cop-form design1 field-formSearch-media_directory_id">
+        <div class="form-grider design1">
             <div class="cop-form--container">
                 <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
                     <div class="chosen-container chosen-container-single">
-                        <div class="chosen-container chosen-container-single">
+                        
                     <?=
                     $form->field($model, 'course_code', [
                         'template' => "{label}\n{input}\n{hint}\n{error}",
@@ -20,7 +20,7 @@ $form = \yii\bootstrap\ActiveForm::begin([
                     ->dropDownList(common\models\Course::getCourseDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Course']
                     )->label(FALSE);
                     ?>
-                    </div>
+                 
                  </div>
                 </div>
             </div>

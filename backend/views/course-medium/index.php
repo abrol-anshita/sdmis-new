@@ -21,7 +21,7 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                 <div class="filters-wrapper adm-u-pad7_10">
                  <?= $this->render('partials/_search-form.php', ['model' => $searchModel]) ?>    
                 </div>  
-                    <section class="widget__wrapper">
+                    <section class="adm-c-tableGrid__container">
                         <div class="table__structure table__structure-scrollable">
                             <div class="table__structure__head">
                                 <!-- <div class="section-head">
@@ -41,13 +41,16 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                     'class' => 'table'
                                 ],
                                 'dataProvider' => $dataProvider,
-                                'summary' => "<div class='summary'>Showing <b>{begin} - {end}</b> of <b>{totalCount}</b> items.</div>",
-                                'layout' => "<div class='table-responsive scrolling $noDataClass'>{items}</div>\n<div class='table__bottom-section'><div class='summary'>{summary}</div>\n<div class='table__bottom-section--pagination'>{pager}</div></div>",
+                                'summary' => "<div class='summary'>Showing <strong>{begin} - {end}</strong> of <strong>{totalCount}</strong> items.</div>",
+                                'layout' => "<div class='summary adm-u-flexed adm-u-align-center adm-u-justify-btw cmb-15'><div class='grid__results-summary'>{summary}</div><div class='summary-actions'>{pager}</div></div><div class='adm-c-tableGrid__box table-responsive withScroll $noDataClass'>{items}</div><div class='summary adm-u-flexed adm-u-align-center adm-u-justify-btw cmb-15'><div class='grid__results-summary'>{summary}</div><div class='summary-actions'>{pager}</div></div>",
                                 'emptyTextOptions' => ['class' => 'empty text-center'],
                                 'formatter' => ['class' => 'yii\i18n\Formatter', 'nullDisplay' => ''],
                                 'pager' => [
-                                    'prevPageLabel' => 'Previous',
-                                    'nextPageLabel' => 'Next',
+                                  'options' => ['class' =>  'pagination  cmr-10'],
+                                  'prevPageLabel' => 'Previous',
+                                  'nextPageLabel' => 'Next',
+                                  'linkOptions' => ['class' => 'page-link'],
+                                  'linkContainerOptions' => ['class' => 'page-item']
                                 ],
                                 'columns' => [
                                     [
@@ -89,7 +92,7 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                         'template' => '{update} {delete}',
                                         'buttons' => [
                                             'update' => function ($url, $model, $key) {
-                                                return Html::a('<i class="fa fa-pencil"></i>', yii\helpers\Url::toRoute(['course-medium/save', 'courseCode' => $model->course_code, 'mediumCode' => $model->medium_code]), [
+                                                return Html::a('<i class="fa fa-pen"></i>', yii\helpers\Url::toRoute(['course-medium/save', 'courseCode' => $model->course_code, 'mediumCode' => $model->medium_code]), [
                                                     'title' => Yii::t('yii', 'Update'),
                                                     'class' => 'update'
                                                 ]);

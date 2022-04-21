@@ -13,49 +13,75 @@ $form = ActiveForm::begin([
             ],
         ]);
 ?>
-<div class="row">
-    <div class="col-md-6 col-sm-6 col-xs-12">
-        <?=
-                $form->field($model, 'course_code', [
-                    'template' => "{label}\n{input}\n{hint}\n{error}",
-                ])
-                ->dropDownList(common\models\Course::getCourseDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Course', 'data-id' => $model->id]
-                )->label('Course');
-        ?>
-    </div>
-    <div class="col-md-6 col-sm-6 col-xs-12">
-        <?=
-                $form->field($model, 'parent_id', [
-                    'template' => "{label}\n{input}\n{hint}\n{error}",
-                ])
-                ->dropDownList(common\models\CourseGroup::getParentCourseListDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Parent Group']
-                )->label('Parent Group');
-        ?>
-    </div>
+<div class="adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col2">
+    <?=
+        $form->field($model, 'course_code', [
+            'options' => ['class' => 'form-grider cop-form design1'],
+            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+            'errorOptions' => ['class' => ' cop-form--help-block'],
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48'>{input}</div></div>{hint}\n{error}"
+        ])->dropDownList(common\models\Course::getCourseDropdown(),['class' => 'chzn-select', 'prompt' => 'Select Type']
+           
+        )->label('Course');
+    ?>
+    <?=
+        $form->field($model, 'parent_id', [
+            'options' => ['class' => 'form-grider cop-form design1'],
+            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+            'errorOptions' => ['class' => ' cop-form--help-block'],
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48'>{input}</div></div>{hint}\n{error}"
+        ])->dropDownList(common\models\CourseGroup::getParentCourseListDropdown(),['class' => 'chzn-select', 'prompt' => 'Select Parent Group']
+           
+        )->label('Parent Group');
+    ?>
+ 
 </div>
-<div class="row">
-    <div class="col-md-6 col-sm-6 col-xs-12">
-        <?=
-        $form->field($model, 'name')->textInput([
-            'autofocus' => false,
-            'class' => 'c9n-ippt',
-            'placeholder' => 'Name'
-        ]);
-        ?>
-    </div>
-    <div class="col-md-6 col-sm-6 col-xs-12">
-        <?=
-        $form->field($model, 'max_limit')->textInput([
+<div class="adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col2">
+<?=
+        $form->field($model, 'name', [
+            'options' => ['class' => 'form-grider cop-form design1'],
+            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+            'errorOptions' => ['class' => ' cop-form--help-block'],
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title'>{label}</div></div><div class='cop-form--container'>{input}</div>{hint}\n{error}"
+        ])->textInput([
             'type' => 'number',
-            'autofocus' => false,
-            'class' => 'c9n-ippt',
-            'placeholder' => 'Maximum Limit'
-        ]);
-        ?>
-    </div>
+            'autofocus' => true,
+            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+            'autocomplete' => 'off',
+            'placeholder' => 'Name'
+        ])->label('Name');
+    ?>
+
+<?=
+        $form->field($model, 'max_limit', [
+            'options' => ['class' => 'form-grider cop-form design1'],
+            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+            'errorOptions' => ['class' => ' cop-form--help-block'],
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title'>{label}</div></div><div class='cop-form--container'>{input}</div>{hint}\n{error}"
+        ])->textInput([
+            'type' => 'number',
+            'autofocus' => true,
+            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+            'autocomplete' => 'off',
+            'placeholder' => 'Name'
+        ])->label('Maximum Limit');
+    ?>
+   
+   
 </div>
-<div class="row">
-    <div class="col-md-6 col-sm-6 col-xs-12">
+<div class="adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col2">
+<?=
+        $form->field($model, 'is_active', [
+            'options' => ['class' => 'form-grider cop-form design1'],
+            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+            'errorOptions' => ['class' => ' cop-form--help-block'],
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48'>{input}</div></div>{hint}\n{error}"
+        ])->dropDownList(common\models\CourseGroup::getParentCourseListDropdown(),['class' => 'chzn-select', 'prompt' => 'Select Parent Group']
+           
+        )->label('Status');
+    ?>
+ 
+   
         <?=
                 $form->field($model, 'is_active', [
                     'template' => "{label}\n{input}\n{hint}\n{error}",
@@ -64,8 +90,8 @@ $form = ActiveForm::begin([
                         ['1' => 'Active', '0' => 'Inactive'], ['class' => 'chzn-select']
                 )->label('Status');
         ?>
-    </div>
-    <div class="col-md-6 col-sm-6 col-xs-12">
+
+  
         <?=
                 $form->field($model, 'subject_code', [
                     'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
@@ -73,7 +99,18 @@ $form = ActiveForm::begin([
                 ->dropDownList([], ['class' => 'chzn-multi chzn-search', 'multiple' => 'multiple'])
                 ->label('Subject');
         ?>
-    </div>
+
+    <?=
+        $form->field($model, 'subject_code', [
+            'options' => ['class' => 'form-grider cop-form design1'],
+            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+            'errorOptions' => ['class' => ' cop-form--help-block'],
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48'>{input}</div></div>{hint}\n{error}"
+        ])->dropDownList([],['class' => 'chzn-multi', 'multiple' => 'multiple']
+           
+        )->label('Subject');
+    ?>
+   
 </div>
 
 <div class="row">

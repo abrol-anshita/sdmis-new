@@ -36,14 +36,14 @@ $this->title = "Dashboard / Stream wise counters";
                                 <div class="c-table__elements-gridinfo">
                                     <div class="c-table__elements-gridinfo">
                                     <div class="grid__results">
-                                        <div class="grid__results-summary">
+                                        <div class="grid__results-summary d-none">
                                             <div class="summary">
                                             <div class="summary">Showing <strong>1 - 5</strong> of <strong>5</strong> items.</div>
                                         </div>             
                                     </div>    
-                                    <div class="grid__results-pagination">
+                                    <!-- <div class="grid__results-pagination">
                                         <div class="c-pagination"></div>
-                                    </div>
+                                    </div> -->
                                  </div>
                                     </div>
                                 </div>
@@ -84,7 +84,7 @@ $this->title = "Dashboard / Stream wise counters";
                                                         </tr>
                                                     <?php endforeach; ?>
                                                 <?php else: ?>
-                                                    <tr class="info"> 
+                                                    <tr class="table-success"> 
                                                         <td class="total-count d2 table-bottom">Grand Total</td>
                                                         <td class="total-count d2"><?= $classWise['total']; ?></td>
                                                         <td class="total-count d2"><?= $classWise['unpaid']; ?></td>

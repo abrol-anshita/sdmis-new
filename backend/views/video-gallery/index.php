@@ -6,27 +6,19 @@ use common\models\VideoGallery;
 
 $types = VideoGallery::getType();
 
-$this->title = 'Dashboard / Masters / Video Gallery Manager';
+$this->title = 'Video Gallery Manager';
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
 ?>
 <?= $this->render('/layouts/partials/_breadcrumb.php') ?>
-<div class="adm-c-mainContainer">
-<div class="adm-c-alert__customized">
-<?= $this->render('/layouts/partials/flash-message.php') ?>
-</div>
-    <div class="adm-c-tableGrid  adm-c-tableGrid-xs design2" >
-        <div class="adm-c-tableGrid__wrapper">
-            <div class="adm-c-tableGrid__wrapper__head">
-                <div class="filters-wrapper adm-u-pad7_10">
-                <?= $this->render('partials/_search-form.php', ['model' => $searchModel]) ?>
-                </div>
-                    <section class="adm-c-tableGrid__container">
-                    <div class="grid-view">
-                    <div class="summary adm-u-flexed adm-u-align-center adm-u-justify-btw cmb-15">
-                    <div class="summary-actions"></div> 
-                        </div>
+<div class="page-main-content">
+    <section class="container" >
+        <div class="content-wrap">
+            <div class="row">
+                <div class="col-md-12 col-sm-12 col-xs-12">
+                    <?= $this->render('/layouts/partials/flash-message.php') ?>
+                    <section class="widget__wrapper">
                         <div class="table__structure table__structure-scrollable">
-                            <!-- <div class="table__structure__head">
+                            <div class="table__structure__head">
                                 <div class="section-head">
                                     <div class="section-head--title"><?= $this->title?></div>
                                     <div class="section-head__optionSets">
@@ -36,8 +28,8 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                         </div>
                                     </div>
                                 </div>
-                               
-                            </div> -->
+                                <?= $this->render('partials/_search-form.php', ['model' => $searchModel]) ?>
+                            </div>
                             <?php
                             $gridView = GridView::begin([
                                 'tableOptions' => [
@@ -159,5 +151,5 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                 </div> 
             </div>
         </div>
-          </div>
+    </section>
 </div>
