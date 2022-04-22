@@ -61,6 +61,14 @@
         $(this).closest('.adm-c-sideBar').removeClass('sidebarOpen');
     });
 
+    $('.adm-c-header__wrapper__hamburgerIcon').on('click', function () {
+        $('.adm-c-sideBar').addClass('adm-u-responsiveBar');
+    });
+
+    $('.adm-c-sideBar__overlay, .icon--responsive').on('click', function () {
+        $('.adm-c-sideBar').removeClass('adm-u-responsiveBar');
+    });
+
     function sideBarFunction() {
         var sideBarMenu = $('.adm-c-sideBar__navigation__item.js-sidebarItem');
         $(sideBarMenu).on('click', function (e) {
