@@ -1,17 +1,3 @@
-
-<?php
-$this->title = "Dashboard";
-//echo '<pre>'; print_r($counters);die;
-?>
-<div class="adm-c-pageHeader design1 cmt-15">
-      <div class="adm-c-pageHeader__item">
-      <nav aria-label="breadcrumb">
-        <ol class="breadcrumb adm-c-pageHeader__breadcrumb">
-             <li class="breadcrumb-item "><a href="javascript:void()"><?= $this->title ?></a></li>
-      </ol>
-      </nav>
-    </div>
-</div>
 <?php
 
 use common\models\Stream;
@@ -39,7 +25,6 @@ else {
     $studyCenterModel = \common\models\StudyCenter::findById($userConnectionModel['study_center_id']);
 }
 ?>
-
 <div class="page-main-content">
     <div class="container">
         <div class="row">
@@ -76,66 +61,69 @@ else {
                                 <?php endif;?>    
                             <?php endif; ?>
                         </div>
-
-                        <div class="col-12 col-sm-6 col-md-4">
-                        <a href="javascript:;" class="adm-u-cursor-pointer adm-c-counter__wrapper-item u-skyBlue adm-u-radius20">
-                        <div class="adm-c-counter__wrapper-item__top">
-                            <div class="adm-c-counter__wrapper-item__title"> Total Students</div>
-                            <!-- <div class="adm-c-counter__wrapper-item__updates">Last updated on 14 Mar 2022</div> -->
+                        <div class="col-xs-12">
+                            <div class="counters__wrapper__main">
+                                <div class="counters__wrapper__main--tile clr4">
+                                    <div class="box">
+                                        <div class="counters__wrapper__main--tile--icon"><span class="fa fa-users"></span></div>
+                                        <div class="counters__wrapper__main--tile--content">
+                                            <span class="counter"><?= $totalStudents ?></span>
+                                            <div class="title__wrap">
+                                                <span class="title">Total Students</span>
+                                                <a href="javascript:;" class="link hide">View all</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <?php if (!Yii::$app->user->hasStudyCenterRole()): ?>
+                                    <div class="counters__wrapper__main--tile clr1">
+                                        <div class="box">
+                                            <div class="counters__wrapper__main--tile--icon"><span class="fa fa-television"></span></div>
+                                            <div class="counters__wrapper__main--tile--content">
+                                                <span class="counter"> <?= $totalUnpaidStudents ?></span>
+                                                <div class="title__wrap">
+                                                    <span class="title">Unpaid Students</span>
+                                                    <a href="javascript:;" class="link hide">View all</a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                <?php endif; ?>
+                                <div class="counters__wrapper__main--tile clr2">
+                                    <div class="box">
+                                        <div class="counters__wrapper__main--tile--icon"><span class="fa fa-street-view"></span></div>
+                                        <div class="counters__wrapper__main--tile--content">
+                                            <span class="counter"><?= $totalPaidStudents ?></span>
+                                            <div class="title__wrap">
+                                                <span class="title">Paid Students</span>
+                                                <a href="javascript:;" class="link hide">View all</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <?php if (Yii::$app->user->hasStudyCenterRole()): ?>
+                                    <div class="counters__wrapper__main--tile clr1">
+                                        <div class="box">
+                                            <div class="counters__wrapper__main--tile--icon"><span class="fa fa-television"></span></div>
+                                            <div class="counters__wrapper__main--tile--content">
+                                                <span class="counter"> Eservices</span>
+                                                <div class="title__wrap">
+                                                    <span class="title"><a href="<?=  '/study-center/other-login?guid=' . $studyCenterModel['guid']?>" >Click Here</a></span>
+                                                    <a href="javascript:;" class="link hide">View all</a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                <?php endif; ?>
+                            </div>
                         </div>
-                        <div class="adm-c-counter__wrapper-item__bottom">
-                            <aside class="adm-c-counter__wrapper-item__bottom-ls">
-                            <!-- <div class="adm-c-counter__wrapper-item__cat-txt">Referesh to update</div> -->
-                            <div class="adm-c-counter__wrapper-item__count"><?= $totalStudents ?></div>
-                            </aside>
-                        </div>
-                        </a>
-                     </div>
-
-                     <div class="col-12 col-sm-6 col-md-4">
-                        <a href="javascript:;" class="adm-u-cursor-pointer adm-c-counter__wrapper-item u-skyBlue adm-u-radius20">
-                        <div class="adm-c-counter__wrapper-item__top">
-                            <div class="adm-c-counter__wrapper-item__title">Unpaid Students</div>
-                            <!-- <div class="adm-c-counter__wrapper-item__updates">Last updated on 14 Mar 2022</div> -->
-                        </div>
-                        <div class="adm-c-counter__wrapper-item__bottom">
-                            <aside class="adm-c-counter__wrapper-item__bottom-ls">
-                            <!-- <div class="adm-c-counter__wrapper-item__cat-txt">Referesh to update</div> -->
-                            <div class="adm-c-counter__wrapper-item__count"><?= $totalUnpaidStudents ?></div>
-                            </aside>
-                        </div>
-                        </a>
-                     </div>
-
-                     <div class="col-12 col-sm-6 col-md-4">
-                        <a href="javascript:;" class="adm-u-cursor-pointer adm-c-counter__wrapper-item u-skyBlue adm-u-radius20">
-                        <div class="adm-c-counter__wrapper-item__top">
-                            <div class="adm-c-counter__wrapper-item__title"> Paid students</div>
-                            <!-- <div class="adm-c-counter__wrapper-item__updates">Last updated on 14 Mar 2022</div> -->
-                        </div>
-                        <div class="adm-c-counter__wrapper-item__bottom">
-                            <aside class="adm-c-counter__wrapper-item__bottom-ls">
-                            <!-- <div class="adm-c-counter__wrapper-item__cat-txt">Referesh to update</div> -->
-                            <div class="adm-c-counter__wrapper-item__count"><?= $totalPaidStudents ?></div>
-                            </aside>
-                        </div>
-                        </a>
-                     </div>
-
-
-
-                     
                     </div> 
                 </div>
-            </div>
-      </div>
-
-
-
                 <?php if (!Yii::$app->user->hasStudyCenterRole()): ?>
                     <div class="row">
                         <div class="col-md-6 col-sm-12 col-xs-12">
-                            <div class="chart__wrapper-main mb-5">
+                            <div class="chart__wrapper-main">
                                 <div class="chart__wrapper-main--chart">
                                     <div id="srSecondaryGraph" style="min-width: 310px; height: 400px; margin: 0 auto"></div>
                                 </div>
