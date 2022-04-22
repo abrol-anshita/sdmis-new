@@ -33,8 +33,8 @@ use yii\helpers\Html;
         <?php if (isset(\Yii::$app->params['applicationEnv']) && \Yii::$app->params['applicationEnv'] === 'PROD'): ?>
             <link type="text/css" rel="stylesheet" href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/deploy/app.min.css?rel=<?= Yii::$app->params['cacheBustingTimestamp']?>" />
         <?php else: ?>
-            <link type="text/css" rel="stylesheet" href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/css/vendor.css" />
-            <link type="text/css" rel="stylesheet" href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/css/default.css" />
+            <!-- <link type="text/css" rel="stylesheet" href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/css/vendor.css" />
+            <link type="text/css" rel="stylesheet" href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/css/default.css" /> -->
             <link type="text/css" rel="stylesheet" href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/css/vendor_v2.css" />
             <link type="text/css" rel="stylesheet" href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/css/default_v2.css" />
             <link type="text/css" rel="stylesheet" href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/vendors/dropzone/css/dropzone.css" />
@@ -51,22 +51,13 @@ use yii\helpers\Html;
     </head>
     <body class="themeClr-1 <?= isset($this->params['bodyClass']) ? $this->params['bodyClass'] : '' ?>">
         <?php $this->beginBody() ?>
-        <section id="viewport">
-            <div class="adm-c-pageContainer adm-c-pageContainer-xs">
-                <!-- sidebar section -->
-                <?= (!\Yii::$app->user->isGuest) ? $this->render('partials/_sidebar-navigation.php') : '' ?>
-
-                <div class="adm-c-pageContainer__wrapper">
-                    
-                        <!-- Top header section -->
-                        <?= (!\Yii::$app->user->isGuest) ?  $this->render('partials/_header.php') : '' ?>
-                        <!-- </?= $this->render('partials/_header.php') ?> -->
-                        <!-- Inner pages body render here -->
-                        <?= $content ?>
-                   
-                </div>
+        <div>
+            <div class="adm-c-pageContainer__wrapper">
+                <?= (!\Yii::$app->user->isGuest) ?  $this->render('partials/_header.php') : '' ?>
+                <!-- Inner pages body render here -->
+                <?= $content ?>
             </div>
-        </section>    
+        </div>   
         <div id="uploadImageModal"  class="modal modal__wrapper fade" tabindex="-1" role="dialog"  aria-labelledby="gridSystemModalLabel"></div>
         <div id="studyCenterModal"  class="modal modal__wrapper fade" tabindex="-1" role="dialog"  aria-labelledby="gridSystemModalLabel"></div>
         <div id="globalLoader" style="display:none">

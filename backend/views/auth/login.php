@@ -74,10 +74,12 @@ $this->registerJs("AuthController.authenticate()");
 
                                     <?=
                                         $form->field($model, 'captcha', [
-                                            'labelOptions' => [ 'class' => 'is__form__label fullwidth' ]
+                                            'options' => ['class' => 'form-grider cop-form design1'],
+                                            'labelOptions' => [ 'class' => 'is__form__label fullwidth' ],
+                                            'errorOptions' => ['class' => ' cop-form--help-block']
                                         ])->widget(yii\captcha\Captcha::className(), [
                                             'captchaAction' => yii\helpers\Url::toRoute(['auth/captcha'] ) ,
-                                            'template' => '{image}{input}<button type="button" id="refresh-captcha" class="refresh-captcha  "><i class="fa fa-refresh"></i></button>',
+                                            'template' => '{image}{input}<button type="button" id="refresh-captcha" class="refresh-captcha  "><i class="fas fa-sync"></i></button>',
                                             'options' => [
                                                 'class' => 'mb-0 cop-form--container-field adm-u-fieldHeight48 form-grider cop-form design1 field-loginform-password required' 
                                             ],
