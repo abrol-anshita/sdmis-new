@@ -64,7 +64,8 @@ $form = ActiveForm::begin([
             'placeholder' => 'Name'
         ])->label('Maximum Limit');
     ?>
-   
+ 
+    
     <?=
         $form->field($model, 'subject_code', [
             'options' => ['class' => 'form-grider cop-form design1'],
@@ -74,8 +75,8 @@ $form = ActiveForm::begin([
         ])->dropDownList([],['class' => 'chzn-multi', 'multiple' => 'multiple']
         )->label('Subject');
     ?>
-    
-    <?=
+ 
+ <?=
         $form->field($model, 'is_active', [
             'options' => ['class' => 'form-grider cop-form design1'],
             'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
@@ -87,8 +88,6 @@ $form = ActiveForm::begin([
             ],['class' => 'chzn-select', 'prompt' => 'Select Status']
         )->label('Status');
     ?>
- 
-    
    
 </div>
 
@@ -96,8 +95,8 @@ $form = ActiveForm::begin([
     <div class="col-md-12 col-xs-12">
         <div class="form-group">
             <div class="grouping equal-button grouping__leftAligned">
-                <?= Html::submitButton((!isset($model->id) || $model->id <= 0) ? 'Create' : 'Update', ['class' => 'button blue small', 'name' => 'button']) ?>
-                <a href="<?= Url::toRoute(['course-group/index']) ?>" class="button grey small">Cancel</a>            
+                <?= Html::submitButton((!isset($model->id) || $model->id <= 0) ? 'Create' : 'Update', ['class' => 'btn theme-button adm-u-pad15_22 text-light mb-1 js-formSearchBtn', 'name' => 'button']) ?>
+                <a href="<?= Url::toRoute(['course-group/index']) ?>" class="btn btn-dark  adm-u-pad15_22 mb-1">Cancel</a>            
             </div>
         </div>
     </div>

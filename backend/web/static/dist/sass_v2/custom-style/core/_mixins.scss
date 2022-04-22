@@ -9,6 +9,12 @@
     clear: both;
   }
 }
+a.btn.adm-u-pad10_30.ml-3.mb-3.btn-secondary {
+    color: #fff;
+}
+a.adm-u-pad10_30.ml-3.mb-3.btn-secondary {
+  color: #fff;
+}
 
 @mixin border-radius($radius) {
   -webkit-border-radius: $radius;
@@ -829,6 +835,7 @@ $minBreakpoints: (
       &.disabled {
         background: lighten($black_sh8, 60%) !important;
       }
+      
     }
   }
 }
