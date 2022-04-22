@@ -8,19 +8,20 @@
                 $active = 'active';
             }
             ?>
-            <li class=" <?= $active ?> <?= (isset($item['children']) && !empty($item['children'])) ? 'adm-c-sideBar__navigation__list dropdown js-sidebarList' : 'adm-c-sideBar__navigation__list' ?>">
-                <a href="<?= $item['url'] ?>" target="<?= (isset($item['target'])) ? $item['target'] : '_self'?>" class="adm-c-sideBar__navigation__item <?= (isset($item['children']) && !empty($item['children'])) ? 'js-sidebarItem' : '' ?>">
-                    <i class="<?= $item['icon'] ?>"></i>
+            <li class="adm-c-sideBar__navigation__list <?= $active ?> <?= (isset($item['children'])) ? 'dropdown js-sidebarList' : '' ?>">
+                <a class="adm-c-sideBar__navigation__item <?= (isset($item['children'])) ? 'js-sidebarItem' : '' ?>" href="<?= $item['url'] ?>" target="<?= (isset($item['target'])) ? $item['target'] : '_self'?>">
+                    <span class="adm-c-sideBar__navigation__item-icon">
+                        <i class="<?= $item['icon'] ?>"></i>
+                    </span>
                     <span class="adm-c-sideBar__navigation__item-text"><?= $item['name'] ?></span>
                 </a>
                 <?php if (isset($item['children'])): ?>
                     <ul class="sub-dropdown">
                         <?php foreach ($item['children'] as $child): ?>
 
-                            <li class="sub-dropdown__list  ">
-                                <a href="<?= $child['url'] ?>" target="<?= (isset($child['target'])) ? $child['target'] : '_self'?>" class="sub-dropdown__item">
-                                  
-                                    <span class="adm-c-sideBar__navigation__item-icon"><?= $child['name'] ?></span>
+                            <li class="sub-dropdown__list">
+                                <a class="sub-dropdown__item" href="<?= $child['url'] ?>" target="<?= (isset($child['target'])) ? $child['target'] : '_self'?>">
+                                    <?= $child['name'] ?>
                                 </a>
                             </li>
 
