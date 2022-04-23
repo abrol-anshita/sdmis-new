@@ -314,104 +314,114 @@ $form = ActiveForm::begin([
             'placeholder' => 'TMA Extension Date'
         ])->label('Tma Fee Extended Date');
     ?>
-</div>
-
-
-        <?=
-        $form->field($model, 'tma_fee_extended_date')->textInput([
-            'autofocus' => false,
-            'class' => 'c9n-ippt to__date',
-            'placeholder' => 'TMA Extension Date'
-        ]);
-        ?>
-    </div>
-</div>
-<div class="row">
-    <div class="col-md-4 col-sm-4 col-xs-12">
-        <?=
-        $form->field($model, 'tma_start_date_ai')->textInput([
-            'autofocus' => false,
-            'class' => 'c9n-ippt from__date',
+     <?=
+        $form->field($model, 'tma_start_date_ai', [
+            'options' => ['class' => 'form-grider cop-form design1 '],
+            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium '],
+            'errorOptions' => ['class' => ' cop-form--help-block'],
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title'>{label}</div></div><div class='cop-form--container '>{input}</div>{hint}\n{error}"
+        ])->textInput([
+            'type' => 'number',
+            'autofocus' => False,
+            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 js-datePicker from__date',
+            'autocomplete' => 'off',
             'placeholder' => 'TMA Start Date Ai'
-        ]);
-        ?>
-    </div>
-    <div class="col-md-4 col-sm-4 col-xs-12">
-        <?=
-        $form->field($model, 'tma_end_date_ai')->textInput([
-            'autofocus' => false,
-            'class' => 'c9n-ippt to__date',
+        ])->label('TMA Start Date Ai');
+    ?>
+
+<?=
+        $form->field($model, 'tma_end_date_ai', [
+            'options' => ['class' => 'form-grider cop-form design1 '],
+            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium '],
+            'errorOptions' => ['class' => ' cop-form--help-block'],
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title'>{label}</div></div><div class='cop-form--container '>{input}</div>{hint}\n{error}"
+        ])->textInput([
+            'type' => 'number',
+            'autofocus' => False,
+            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 js-datePicker to__date',
+            'autocomplete' => 'off',
             'placeholder' => 'TMA End Date Ai'
-        ]);
-        ?>
-    </div>
-    
-</div>
-<div class="row">
-    <div class="col-md-4 col-sm-4 col-xs-12">
-        <?=
-        $form->field($model, 'tma_start_date_rc')->textInput([
-            'autofocus' => false,
-            'class' => 'c9n-ippt from__date',
+        ])->label('TMA End Date Ai');
+    ?>
+
+<?=
+        $form->field($model, 'tma_start_date_rc', [
+            'options' => ['class' => 'form-grider cop-form design1 '],
+            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium '],
+            'errorOptions' => ['class' => ' cop-form--help-block'],
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title'>{label}</div></div><div class='cop-form--container '>{input}</div>{hint}\n{error}"
+        ])->textInput([
+            'type' => 'number',
+            'autofocus' => False,
+            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 js-datePicker to__date',
+            'autocomplete' => 'off',
             'placeholder' => 'TMA Start Date Rc'
-        ]);
-        ?>
-    </div>
+        ])->label('TMA Start Date Rc');
+    ?>
     
-    <div class="col-md-4 col-sm-4 col-xs-12">
-        <?=
-        $form->field($model, 'tma_end_date_rc')->textInput([
-            'autofocus' => false,
-            'class' => 'c9n-ippt to__date',
+    <?=
+        $form->field($model, 'tma_end_date_rc', [
+            'options' => ['class' => 'form-grider cop-form design1 '],
+            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium '],
+            'errorOptions' => ['class' => ' cop-form--help-block'],
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title'>{label}</div></div><div class='cop-form--container '>{input}</div>{hint}\n{error}"
+        ])->textInput([
+            'type' => 'number',
+            'autofocus' => False,
+            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 js-datePicker to__date',
+            'autocomplete' => 'off',
             'placeholder' => 'TMA Extension Date Rc'
-        ]);
-        ?>
-    </div>
-</div>
-<div class="row">
-    <div class="col-md-4 col-sm-4 col-xs-12">
-        <?=
-        $form->field($model, 'ondemand_start_date')->textInput([
-            'autofocus' => false,
-            'class' => 'c9n-ippt from__date',
+        ])->label('TMA Extension Date Rc');
+    ?>
+
+    <?=
+        $form->field($model, 'ondemand_start_date', [
+            'options' => ['class' => 'form-grider cop-form design1 '],
+            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium '],
+            'errorOptions' => ['class' => ' cop-form--help-block'],
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title'>{label}</div></div><div class='cop-form--container '>{input}</div>{hint}\n{error}"
+        ])->textInput([
+            'type' => 'number',
+            'autofocus' => False,
+            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 js-datePicker from__date',
+            'autocomplete' => 'off',
             'placeholder' => 'On Demand Start Date'
-        ]);
-        ?>
-    </div>
-    
-    <div class="col-md-4 col-sm-4 col-xs-12">
-        <?=
-        $form->field($model, 'ondemand_end_date')->textInput([
-            'autofocus' => false,
-            'class' => 'c9n-ippt to__date',
+        ])->label('On Demand Start Date');
+    ?>
+      <?=
+        $form->field($model, 'ondemand_end_date', [
+            'options' => ['class' => 'form-grider cop-form design1 '],
+            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium '],
+            'errorOptions' => ['class' => ' cop-form--help-block'],
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title'>{label}</div></div><div class='cop-form--container '>{input}</div>{hint}\n{error}"
+        ])->textInput([
+            'type' => 'number',
+            'autofocus' => False,
+            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 js-datePicker to__date',
+            'autocomplete' => 'off',
             'placeholder' => 'On End Start Date'
-        ]);
-        ?>
-    </div>
+        ])->label('On End Start Date');
+    ?>
+
+<?=
+        $form->field($model, 'is_active', [
+            'options' => ['class' => 'form-grider cop-form design1'],
+            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+            'errorOptions' => ['class' => ' cop-form--help-block'],
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48'>{input}</div></div>{hint}\n{error}"
+        ])->dropDownList(
+            ['1' => 'Active', '0' => 'Inactive'],
+            ['class' => 'chzn-select']
+        )->label('Status');
+    ?>
+
 </div>
+  
 <?php if($isEditable): ?>
-<div class="row">
-    
-    <div class="col-md-12 col-sm-12 col-xs-12">
-        <?=
-                $form->field($model, 'is_active', [
-                    'template' => "{label}\n{input}\n{hint}\n{error}",
-                ])
-                ->dropDownList(
-                        ['1' => 'Active', '0' => 'Inactive'], ['class' => 'chzn-select']
-                )->label('Status');
-        ?>
-    </div>
+<div class="adm-u-flexed adm-u-justify-start cmt-20">
+     <?= Html::submitButton(!$model->isNewRecord ? 'Update' : 'Create', ['class' => 'btn btn-primary adm-u-pad10_30 theme-button mb-3', 'name' => 'button']) ?>
+     <a href="<?= Url::toRoute(['block-date/index']) ?>" class="adm-u-pad10_30 ml-3 mb-3 btn-secondary ">Cancel</a>            
 </div>
-<div class="row">
-    <div class="col-md-12 col-xs-12">
-        <div class="form-group">
-            <div class="grouping equal-button grouping__leftAligned">
-                <?= Html::submitButton(!$model->isNewRecord ? 'Update' : 'Create', ['class' => 'button blue small', 'name' => 'button']) ?>
-                <a href="<?= Url::toRoute(['block-date/index']) ?>" class="button grey small">Cancel</a>            
-            </div>
-        </div>
-    </div>
-</div>
+      
 <?php endif; ?>
 <?php ActiveForm::end(); ?>
