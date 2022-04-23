@@ -659,7 +659,7 @@ trait StudentTmaTrait
         }
     }
 
-    public function actionReAllocation($subjectCode, $mediumCode,  $regionalCode, $studyCentre = null)
+    public function actionReAllocation($subjectCode, $mediumCode,  $regionalCode, $studyCentre = null, $unAllocatedStudents = null)
     {
         $studyCenterDropdownParams = [];
         if(!empty($regionalCode)){
@@ -679,7 +679,8 @@ trait StudentTmaTrait
             'studyCenterList' => $studyCenterList,
             'mediumCode' => $mediumCode,
             'subjectCode' => $subjectCode,
-            'studyCentre' => $studyCentre
+            'studyCentre' => $studyCentre,
+            'unAllocatedStudents' => $unAllocatedStudents
         ]);
        
     }
@@ -916,7 +917,14 @@ trait StudentTmaTrait
         $params['joinWithSubjectExpert'] = 'innerJoin';
         $params['subjectCode'] = $postParams['subjectCode'];
         $params['mediumCode'] = $postParams['mediumCode'];
-        $params['selectCols'] = ['subject_expert.name', 'subject_expert.application_no', 'subject_expert.gender', 'subject_expert_detail.subject_expert_id as subject_expert_id', 'subject_expert_detail.id'];
+        $params['selectCols'] = [
+            new \yii\db\Expression('DISTINCT subject_expert_detail.subject_expert_id as subject_expert_id'), 
+            'subject_expert.id',
+            'subject_expert.name', 
+            'subject_expert.application_no', 
+            'subject_expert.study_center_id'
+        ];
+
         $params['resultCount'] = 'all';
         $subjectExperts = \common\models\SubjectExpertDetail::findByKeys($params);
         if ($subjectExperts == null) {
@@ -924,9 +932,11 @@ trait StudentTmaTrait
         }
         $records = [];
         if (!empty($subjectExperts)) {
-            $genderList = \common\models\SubjectExpert::getGenderDropdown();
+            
             foreach ($subjectExperts as $subjectExpert) {
-                $records[$subjectExpert['id'].'-'.$subjectExpert['subject_expert_id']] = $subjectExpert['name'] . ' - ' . $subjectExpert['application_no'] . " - (" . $genderList[$subjectExpert['gender']] . ")";
+                $studyCentreName = !empty(\common\models\StudyCenter::getName($subjectExpert['study_center_id'])) ? \common\models\StudyCenter::getName($subjectExpert['study_center_id']) : '-';
+                $studyCentreCode = !empty(\common\models\StudyCenter::getCode($subjectExpert['study_center_id'])) ? \common\models\StudyCenter::getCode($subjectExpert['study_center_id']) : '-';
+                $records[$subjectExpert['id'].'-'.$subjectExpert['subject_expert_id']] = $subjectExpert['name'] . ' - ' . $subjectExpert['application_no'] . " - (" . $studyCentreCode . " - " .$studyCentreName. ")";
             }
         }
         $template = $this->renderPartial('/common/location/_dropdown', [

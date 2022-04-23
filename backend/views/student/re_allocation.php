@@ -19,6 +19,32 @@ $this->registerJs('TmaAllocationController.createUpdate();');
 ?>
 <section class="widget__wrapper">
     <div class="is__review-container">
+        <div class="is__review-section has-margin-top-20">        
+            <div class="is__review-section--title has-margin-top-10">
+                <span class="text">Details </span>
+            </div> 
+            <ul class="is__review-section__list">
+                <li>
+                    <?php 
+                        $mediumName = \common\models\Medium::getName($mediumCode);
+                        $subjectName = \common\models\Subject::getName($subjectCode); 
+                    ?>
+                    <span class="is__review-section__list--field">Subject</span>
+                    <span class="is__review-section__list--detail "> <?=$subjectCode.'-'.$subjectName?></span>
+                    
+                </li> 
+                <li>
+                    <span class="is__review-section__list--field">Medium</span>
+                    <span class="is__review-section__list--detail "> <?=$mediumName?></span>
+                    
+                </li> 
+                <li>
+                    <span class="is__review-section__list--field">Un-Allocated Students</span>
+                    <span class="is__review-section__list--detail "> <?=$unAllocatedStudents?></span>
+                    
+                </li>                
+            </ul>           
+        </div>
         <?php if (Yii::$app->user->hasAdminRole()): ?> 
             <div class="is__review-section has-margin-top-20">        
                 <div class="is__review-section--title has-margin-top-10">
