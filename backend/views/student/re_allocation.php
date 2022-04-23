@@ -97,10 +97,10 @@ $this->registerJs('TmaAllocationController.createUpdate();');
                    
                 <div class="col-md-12 col-sm-12 js-allocateToAi hide">
                     <div class="form-group  required">
-                        <label class="is__form__label is__form__label__required" ><span class="is__form__label--title"></span></label>
-                        <div class="chsn-noSearch">
-                            <select class="chzn-select chznSearchSingle dropdownStudyCenter" name="studyCenterCode" aria-required="true" style="display: none;">
-                                <option value="">Study Center</option>
+                    <label class="is__form__label is__form__label__required" ><span class="is__form__label--title"></span></label>
+                        <div class="sumoselectbox">
+                            <select class="sumo-select dropdownStudyCenter" multiple="multiple" name="studyCenterCode" placeholder = "Select Study Centre">
+                                
                                 <?php foreach ($studyCenterList as $code => $studyCenterName): ?>
                                     <option value="<?= $code ?>" <?= (isset($queryParams['studyCenterCode']) && $queryParams['studyCenterCode'] == $code) ? 'selected' : '' ?>><?= $studyCenterName ?></option>
                                 <?php endforeach; ?>
@@ -117,8 +117,7 @@ $this->registerJs('TmaAllocationController.createUpdate();');
             <div class="row">
                 <div class="col-md-12 has-padding-top-15 has-padding-bottom-20 subjectExpertBlock d-none">
                     <div class="sumoselectbox">
-<!--                        <label>Select Subject Expert</label>-->
-                        <div>  <select class="js-subjectExpert sumo-select" name="subjectExpert" multiple="multiple" placeholder = "Search Subject Expert">
+                        <div>  <select class="js-subjectExpert sumo-select" name="subjectExpert" multiple="multiple" placeholder = "Select Subject Expert">
             
                         </select></div>
                     </div>
