@@ -673,7 +673,7 @@ trait StudentTmaTrait
                 'joinWithMedium' => 'innerJoin'
             ];
         }
-        $studyCenterList = \common\models\StudyCenter::getStudyCenterDropdown($studyCenterDropdownParams,true);
+        $studyCenterList = \common\models\StudyCenter::getStudyCenterDropdown($studyCenterDropdownParams);
         return $this->render('re_allocation',[
             'regionalCode' => $regionalCode,
             'studyCenterList' => $studyCenterList,
