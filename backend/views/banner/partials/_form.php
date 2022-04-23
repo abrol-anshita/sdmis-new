@@ -15,7 +15,34 @@ $form = ActiveForm::begin([
             ],
         ]);
 ?>
-<div class="row">
+<div class="adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col2">
+    <?=
+        $form->field($model, 'file', [
+            'options' => ['class' => 'form-grider cop-form design1' , 'cop-form--container-field fs14__regular adm-u-fieldHeight48'],
+            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+            'errorOptions' => ['class' => ' cop-form--help-block'],
+            'template' =>  "{label}\n<div class='custom-upload'><input  type='text' class='showFile' placeholder='Upload only Image file...' /><label><span class='custom-upload--button'><i class='fa fa-upload'></i>Browse… 
+            {input}</span></label></div>\n{error}"
+        ])->fileInput(['class' => 'hide filepicker'])->label('Select File')
+        
+        
+        
+        // textInput([
+        //     'type' => 'number',
+        //     'autofocus' => false,
+        //     'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+        //     'autocomplete' => 'off',
+        //     'placeholder' => 'Code',
+        //     'readonly' => !$model->isNewRecord,
+        // ])->label('Code');
+    ?>
+
+</div>
+
+
+
+
+
     <div class="col-md-4 col-sm-12">
         <?=
             $form->field($model, 'file', [

@@ -317,14 +317,6 @@ $form = ActiveForm::begin([
 </div>
 
 
-
-
-   
-   
-
-     
-    
-   
         <?=
         $form->field($model, 'tma_fee_extended_date')->textInput([
             'autofocus' => false,
