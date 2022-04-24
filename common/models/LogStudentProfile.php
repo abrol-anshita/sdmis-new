@@ -15,8 +15,9 @@ use Exception;
 class LogStudentProfile extends BaseLogStudentProfile
 {
     const STATUS_PENDING = 0;
-    const STATUS_APPROVED = 1;
+    const STATUS_ACCEPTED = 1;
     const STATUS_REJECTED = 2;
+    const STATUS_APPROVED = 3;
     const GENDER_MALE = 'M';
     const GENDER_FEMALE = 'F';
     const COURSE_NAME_SECONDARY = 10;
@@ -268,7 +269,7 @@ class LogStudentProfile extends BaseLogStudentProfile
                 'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
                 'resultCount' => ModelCache::RETURN_ALL
             ]);
-            // print_r($dataArr);
+            // echo '<pre>'; print_r($logStudentProfileModels);die;
             foreach ($logStudentProfileModels as $logStudentModel) {
                 // echo $logStudentModel->id. '<br>';
                 $transaction = Yii::$app->db->beginTransaction();
@@ -280,10 +281,12 @@ class LogStudentProfile extends BaseLogStudentProfile
                 $errorMessage = null;
                 $studentId = null;
                 $logStatus = self::STATUS_PENDING;
+                $password = Yii::$app->security->generateRandomString(8);
                 if ($existingStudent) {
                     $errorMessage = 'Email: ' . $email . ' already exist';
                 } else {
-                    $studentModel = new Student();
+                    $studentModel = new Student();                    
+                    $studentModel->setPassword($password);
                     $studentModel->name = $logStudentModel->student_name;
                     $studentModel->father_name = $logStudentModel->father_name;
                     $studentModel->mother_name = $logStudentModel->mother_name;
@@ -332,6 +335,7 @@ class LogStudentProfile extends BaseLogStudentProfile
                             $religion_id = $religiousModel['id'];
                         }
                     }
+                    
                     $studentModel->religion_id = $religion_id;
                     $mother_tongue = $logStudentModel->mother_tongue;
                     $mother_tongue_id = null;
@@ -344,6 +348,7 @@ class LogStudentProfile extends BaseLogStudentProfile
                             $mother_tongue_id = $motherTongueModel['id'];
                         }
                     }
+                    
                     $studentModel->mother_tongue_id = $mother_tongue_id;
                     $geographical_area = $logStudentModel->geographical_area;
                     $geographical_area_id = null;
@@ -377,7 +382,7 @@ class LogStudentProfile extends BaseLogStudentProfile
                             'resultCount' => ModelCache::RETURN_ONE
                         ]);
                         if ($ecoClassModel) {
-                            $economically_backward_class_id = $extraCarricularModel['id'];
+                            $economically_backward_class_id = $ecoClassModel['id'];
                         }
                     }
                     $studentModel->economically_backward_class_id = $economically_backward_class_id;
@@ -391,7 +396,7 @@ class LogStudentProfile extends BaseLogStudentProfile
                         if ($preQualModel) {
                             $previous_qualification_id = $preQualModel['id'];
                         }
-                    }
+                    }                    
                     $studentModel->previous_qualification_id = $previous_qualification_id;
                     $previous_qualification_status = $logStudentModel->previous_qualification_status;
                     if ($previous_qualification_status == 'Pass') {
@@ -512,7 +517,27 @@ class LogStudentProfile extends BaseLogStudentProfile
                         $studentModel->block_code = Block::BLOCK_1CODE;
                         $studentModel->course_code = Course::OBE_LEVEL_A;
                     }
+                    $nameParams = [
+                        'name' => strtolower($studentModel->name),
+                        'motherName' => strtolower($studentModel->mother_name),
+                        'fatherName' => strtolower($studentModel->father_name),
+                        'dob' => date('Y-m-d', strtotime($studentModel->date_of_birth)),
+                        'gender' => strtolower($studentModel->gender),
+                    ];
+                    $result = Student::checkUniqueStudent($studentModel['courseCode'], $nameParams);
 
+                    if ($result === true) {
+                        throw new Exception('Student details already exist');
+                    }
+                    
+                    Student::ValidateDateOfBirth([
+                        'dob' => $studentModel->date_of_birth,
+                        'streamCode' => $studentModel->stream_code,
+                        'blockCode' => $studentModel->block_code,
+                        'courseCode' => $studentModel->course_code,
+                        'academicYearCode' => $studentModel->academic_year_code
+                    ]);
+                    
                     // $studentModel->course_code = $logStudentModel->course_name;                    
                     if ($studentModel->save()) {
                         // echo $studentModel->id;die;
@@ -546,6 +571,7 @@ class LogStudentProfile extends BaseLogStudentProfile
 
                 if ($errorMessage === null) {
                     $transaction->commit();
+                    Yii::$app->email->sendRegistrationSuccessEmail($studentId, $password);
                     $logStatus = self::STATUS_APPROVED;
                 }
 
