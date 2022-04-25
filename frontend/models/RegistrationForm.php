@@ -588,7 +588,8 @@ class RegistrationForm extends \yii\base\Model
             'bank_account' => 'Bank Account',
             'birth_certificate' => 'Birth Certificate',
             'other_govt_identity' => 'Other Valid Identity',
-            'ddu_gky_token_no_or_candidate_id' => 'DDU-GKY token no/Candidate ID'
+            'ddu_gky_token_no_or_candidate_id' => 'DDU-GKY token no/Candidate ID',
+            'iti_enrollment_no' => 'ITI Enrollment No'
         ];
     }
 
