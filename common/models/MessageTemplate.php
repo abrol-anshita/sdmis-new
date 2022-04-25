@@ -151,6 +151,8 @@ class MessageTemplate extends BaseMessageTemplate
             $modelAQ->andWhere($tableName . '.service =:service', [':service' => $params['service']]);
         }
 
+        // echo $modelAQ->createCommand()->rawSql; die;
+
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
 

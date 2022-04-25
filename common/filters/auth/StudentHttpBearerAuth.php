@@ -20,6 +20,16 @@ class StudentHttpBearerAuth extends HttpBearerAuth {
 
     public function authenticate($user, $request, $response) {
 
+        $authTokenITI = $request->getHeaders()->get('authTokenITI');
+
+        if (!empty($authTokenITI)) {
+            if ($authTokenITI == Yii::$app->params['authTokenITI']) {
+                return true;
+            } else {
+                $this->handleFailure('ERR049', 'Not a valid auth token');
+            }
+        }
+
         $authToken = $request->getHeaders()->get('authToken');
 
         $languageHeader = strtolower(\Yii::$app->request->getHeaders()->get('Language'));

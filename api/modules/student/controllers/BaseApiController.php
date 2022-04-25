@@ -15,7 +15,8 @@ use Yii;
  *
  * @author Jasbeer
  */
-class BaseApiController extends \yii\rest\Controller {
+class BaseApiController extends \yii\rest\Controller
+{
 
     protected $statusCode = 'SUC200';
     protected $encryption = true;
@@ -26,7 +27,8 @@ class BaseApiController extends \yii\rest\Controller {
     protected $roleDetails = TRUE;
     protected $userAuth = TRUE;
 
-    public function behaviors() {
+    public function behaviors()
+    {
         $behaviors = parent::behaviors();
         if ($this->authentication) {
             $behaviors['authenticator'] = [
@@ -42,15 +44,15 @@ class BaseApiController extends \yii\rest\Controller {
         return $behaviors;
     }
 
-    public function beforeAction($action) {       
-        
+    public function beforeAction($action)
+    {
         \Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
-        
+
         // check request methods for all webservices
-        if(!in_array(Yii::$app->request->method, ['GET','POST'])){
+        if (!in_array(Yii::$app->request->method, ['GET', 'POST'])) {
             throw new \components\exceptions\AppException('Request Method is Invalid');
         }
-        
+
         if ($this->postType && Yii::$app->request->isPost) {
             $headers = Yii::$app->request->headers;
             $contentType = $headers->get('content-type');
@@ -69,7 +71,7 @@ class BaseApiController extends \yii\rest\Controller {
 
                 return false;
             }
-           // echo $this->encryption(['username' => 'anshitaabrol@gmail.com', 'password' => 'Ansh@123']);die;
+            // echo $this->encryption(['username' => 'anshitaabrol@gmail.com', 'password' => 'Ansh@123']);die;
             //echo $this->encryption(['enrollment_no' => '0234569871', 'date_of_birth' => '2014-03-22']);die;
             $postdata = $this->decryption($string);
             Yii::$app->request->setBodyParams($postdata);
@@ -78,7 +80,8 @@ class BaseApiController extends \yii\rest\Controller {
         return parent::beforeAction($action);
     }
 
-    protected function successReponse($code, $data = []) {
+    protected function successReponse($code, $data = [])
+    {
         $response = ['code' => $code];
         if (!empty($data)) {
             $response['data'] = $this->encryption($data);
@@ -86,7 +89,8 @@ class BaseApiController extends \yii\rest\Controller {
         return $response;
     }
 
-    protected function failedResponse($code, $message = NULL) {
+    protected function failedResponse($code, $message = NULL)
+    {
         $errorMsg = [];
         if (!empty($message)) {
             $errorMsg = ['message' => $message];
@@ -94,12 +98,13 @@ class BaseApiController extends \yii\rest\Controller {
         return \yii\helpers\ArrayHelper::merge(['code' => $code], $errorMsg);
     }
 
-    protected function encryption($data = []) {
+    protected function encryption($data = [])
+    {
         return (!empty($data) && $this->encryption) ? \Yii::$app->webserviceSecure->encrypt(json_encode($data)) : $data;
     }
 
-    protected function decryption($data = []) {
+    protected function decryption($data = [])
+    {
         return (!empty($data)) ? json_decode(\Yii::$app->webserviceSecure->decrypt($data), true) : $data;
     }
-
 }

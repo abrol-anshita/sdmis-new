@@ -12,6 +12,7 @@ use common\models\StudentAddress;
 use common\models\ExistingStudent;
 use common\models\location\Country;
 use components\Helper;
+use Exception;
 
 /**
  * Description of RegistrationForm
@@ -30,6 +31,7 @@ class RegistrationForm extends \yii\base\Model
     public $course_code;
     public $existing_learner;
     public $enrolment_no;
+    public $enrollment_no;
     // Step 2
     public $name;
     public $father_name;
@@ -1077,7 +1079,7 @@ class RegistrationForm extends \yii\base\Model
         $student->academic_year_code = $this->academic_year;
         $student->study_center_id = $this->study_center_id;
         $student->trade_id = $this->trade_id;
-        $student->is_ai_register = $this->is_ai_register;
+        $student->is_ai_register = $this->is_ai_register ?? 0;
         
         if (empty($student->other_docname)) {
             $student->other_docname = NULL;
@@ -1184,9 +1186,12 @@ class RegistrationForm extends \yii\base\Model
             }
             \common\models\Student::UpdateOnCourseChange($student->id);
         }
-        $result = $student->save();
+        $result = $student->save();        
         if ($result) {
             $this->postAddressDetails($student->id);
+        } else {
+            $this->addError('error', \components\Helper::convertModelErrorsToString($student->getErrors()));
+            return false;
         }
         if ($result && Yii::$app->student->isGuest) {
             if ($student->existing_learner == Student::IS_EXISTING_LEARNER_YES) {
