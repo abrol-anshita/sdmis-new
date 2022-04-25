@@ -51,9 +51,15 @@ class RegistrationController extends BaseApiController
             $model->academic_year = \common\models\AcademicYear::ACADEMIC_YEAR_2022;
             $model->stream_code = \common\models\Stream::STREAM_1CODE;
             $model->enrollment_no = null;
+            $streamCode = \common\models\Stream::STREAM_1CODE;
+            $blockCode = \common\models\Block::BLOCK_1CODE;
+            if ($postParams['course_code'] == 5) {
+                $streamCode = \common\models\Stream::STREAM_5CODE;
+                $blockCode = \common\models\Block::STREAM_5BLOCK_1_CODE;
+            }
             $basicParams = [
-                "stream_code" => \common\models\Stream::STREAM_1CODE,
-                "block_code" => \common\models\Block::BLOCK_1CODE,
+                "stream_code" => $streamCode,
+                "block_code" => $blockCode,
                 "regional_code" => $postParams['regional_code'] ?? null,
                 "academic_year" => \common\models\AcademicYear::ACADEMIC_YEAR_2022,
                 "course_code" => $postParams['course_code'],
