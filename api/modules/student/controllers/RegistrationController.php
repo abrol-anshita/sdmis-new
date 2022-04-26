@@ -86,9 +86,11 @@ class RegistrationController extends BaseApiController
                 // print_r($regFormParams);die;
                 if ($model->validate() && $model->validateBasicDetail() && $model->postBasicDetails()) {
                     $transaction->commit();
+                    // print_r(Yii::$app->student->identity);die;
                     return $this->successReponse(
                         $this->statusCode,
                         [
+                            "nios_student_guid" => Yii::$app->student->identity->guid,
                             "message" => "Student Registered Successfully"
                         ]
                     );
