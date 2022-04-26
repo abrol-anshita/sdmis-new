@@ -105,4 +105,49 @@ class TmaReAllocationSearch extends Student
         return $dataProvider;
     }
 
+    public function search($params)
+    {
+       // print_r($params);
+        $this->load($params);
+        $selectParams = [
+            new \yii\db\Expression('COUNT(Case When student_subject.tma_allocation_status = 0 Then student_subject.student_id End) TotUnAllocatedSubjects'),
+           
+        ];
+       $query = Student::find();
+                $query->where('student_subject.tma_received = :isTmaReceived', [':isTmaReceived' => StudentSubject::TMA_UPLOADED_ONLINE]);
+                $query->andWhere('student_subject.tma_evaluation_status = :isTmaEvaluated', [':isTmaEvaluated' => StudentSubject::IS_TMA_EVALUATED_NO]);
+        
+
+        $query->innerJoin('student_subject', 'student_subject.student_id = student.id');
+        $query->innerJoin('subject', 'subject.code = student_subject.subject_code');
+        $query->innerJoin('medium', 'medium.code = student_subject.tma_medium_code');
+        $query->innerJoin('regional', 'regional.code = student.regional_code');
+       
+       
+        $selectParams[] =  'student.study_center_id';
+        $query->innerJoin('study_center', 'student.study_center_id = study_center.id');
+        $query->groupBy(['student.regional_code','student.study_center_id','student_subject.subject_code','student_subject.tma_medium_code']);
+        
+        $query->select($selectParams);
+        
+        if (isset($params['regionalCenterCode']) && !empty($params['regionalCenterCode'])) {
+            $query->andWhere('student.regional_code =:regionalCode', [':regionalCode' => $params['regionalCenterCode']]);
+        }
+        if(isset($params['studyCentre']) && !empty($params['studyCentre'])){
+            $query->andWhere('student.study_center_id =:studyCenterId', [':studyCenterId' => $params['studyCentre']]);
+        }
+
+        if (isset($params['subjectCode']) && !empty($params['subjectCode'])) {
+            $query->andWhere('student_subject.subject_code =:subjectCode', [':subjectCode' => $params['subjectCode']]);
+        }
+        if(isset($params['mediumCode']) && !empty($params['mediumCode'])){
+            $query->andWhere('student_subject.tma_medium_code =:mediumCode', [':mediumCode' => $params['mediumCode']]);
+        }
+
+        return $query->asArray()->one();
+        //  echo "hi";exit;
+        //echo $query->createCommand()->rawSql;exit;
+        
+    }
+
 }

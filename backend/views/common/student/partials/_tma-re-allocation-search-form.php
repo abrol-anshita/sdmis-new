@@ -9,7 +9,7 @@ if(!empty($regionalCenterCode)){
 }
 $studyCenterList = \common\models\StudyCenter::getStudyCenterDropdown($studyCenterDropdownParams);
 $tmaAllocatedList = \common\models\StudentSubject::getTmaAllocatedUnAllocated();
-$this->registerJs('CommonStudentController.listing();');
+$this->registerJs('TmaAllocationController.createUpdate();');
 
 $route = ['tma-student-re-allocation-subject-list', 'TmaReAllocationSearch[rc_level]' => $model->rc_level];
 $form = \yii\bootstrap\ActiveForm::begin([
@@ -26,7 +26,7 @@ $form = \yii\bootstrap\ActiveForm::begin([
                     $form->field($model, 'regional_code', [
                         'template' => "{label}\n{input}\n{hint}\n{error}",
                     ])
-                    ->dropDownList(\common\models\Regional::getRegionalCenterDropdown(), ['class' => 'chzn-select regionalCenter', 'prompt' => 'Select Regional Centre']
+                    ->dropDownList(\common\models\Regional::getRegionalCenterDropdown(), ['class' => 'chzn-select js-regionalCenterFilter', 'prompt' => 'Select Regional Centre']
                     )->label(FALSE);
             ?>
         </li>
@@ -37,7 +37,7 @@ $form = \yii\bootstrap\ActiveForm::begin([
                     $form->field($model, 'study_center_id', [
                         'template' => "{label}\n{input}\n{hint}\n{error}",
                     ])
-                    ->dropDownList($studyCenterList, ['class' => 'chzn-select dropdownStudyCenter', 'prompt' => 'Select Study Centre']
+                    ->dropDownList($studyCenterList, ['class' => 'chzn-select js-dropdownStudyCenterFilter', 'prompt' => 'Select Study Centre']
                     )->label(FALSE);
             ?>
         </li>
