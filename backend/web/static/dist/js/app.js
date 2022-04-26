@@ -28,6 +28,10 @@ $(".responsive-standalone-overlay").on('click', function () {
     $('body').removeClass('noscroll');
 });
 
+$('.js-searchBreadcrumb').on('click', function () {
+        $('.adm-c-tableGrid__wrapper__head').find('.filters-wrapper').toggleClass('hide');
+    });
+
 
 /***********************************/
 /* Dropdown switchery clickable function */
