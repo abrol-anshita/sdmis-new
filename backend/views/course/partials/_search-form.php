@@ -4,7 +4,7 @@ $searchParams = Yii::$app->request->queryParams;
 
 $showSearchCls = (isset($searchParams['CourseSearch']) && array_filter($searchParams['CourseSearch'])) ? "" : "hide";
 ?>
-<div class="filters-wrapper " <?= $showSearchCls ?>>
+<div class="filters-wrapper hide adm-u-pad7_10 " <?= $showSearchCls ?>>
     <?php
     
     $form = \yii\bootstrap\ActiveForm::begin([
@@ -16,8 +16,8 @@ $showSearchCls = (isset($searchParams['CourseSearch']) && array_filter($searchPa
         ]
     ]);
     ?>
-	<div class="adm-c-tableGrid__wrapper__head">
-    <div class="filters-wrapper" <?= (isset($searchParams['CourseSearch']) && !empty($searchParams['CourseSearch'])) ? "style='display:block;'": "" ?>>
+
+   
 <div class="adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col4 col4--withButton">
         <div class="form-grider cop-form design1 field-formSearch-media_directory_id">
             <div class="cop-form--container">
@@ -52,6 +52,4 @@ $showSearchCls = (isset($searchParams['CourseSearch']) && array_filter($searchPa
 </div>
     <?php \yii\bootstrap\ActiveForm::end(); ?>
 	
-</div>
-</div>
 </div>

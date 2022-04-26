@@ -49,9 +49,9 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
     <div class="adm-c-tableGrid  adm-c-tableGrid-xs design2" >
         <div class="adm-c-tableGrid__wrapper">  
             <div class="adm-c-tableGrid__wrapper__head">
-                <div class="filters-wrapper adm-u-pad7_10">
+                
                 <?= $this->render('partials/_search-form.php', ['model' => $searchModel]) ?>
-                </div>
+                
                  <div class="adm-c-tableGrid__container">
                         <div class="table__structure table__structure-scrollable">
                         <div class="table__structure__head">
