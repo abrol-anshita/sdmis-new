@@ -8,7 +8,6 @@ use yii\bootstrap\ActiveForm;
 $form = ActiveForm::begin([
             'id' => 'courseGroupForm',
             'options' => [
-                'class' => 'widget__wrapper-searchFilter',
                 'autocomplete' => 'off'
             ],
         ]);
@@ -96,7 +95,7 @@ $form = ActiveForm::begin([
         <div class="form-group">
             <div class="grouping equal-button grouping__leftAligned">
                 <?= Html::submitButton((!isset($model->id) || $model->id <= 0) ? 'Create' : 'Update', ['class' => 'btn theme-button adm-u-pad15_22 text-light mb-1 js-formSearchBtn', 'name' => 'button']) ?>
-                <a href="<?= Url::toRoute(['course-group/index']) ?>" class="btn btn-dark  adm-u-pad15_22 mb-1">Cancel</a>            
+             <a href="<?= Url::toRoute(['course-group/index']) ?>" class="btn btn-dark  adm-u-pad15_22 mb-1">Cancel</a>            
             </div>
         </div>
     </div>
