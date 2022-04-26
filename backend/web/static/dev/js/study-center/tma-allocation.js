@@ -142,7 +142,7 @@ var TmaAllocationController = (function ($) {
                 }
                 
                 var mediumCode = elem.data('medium-code');
-                if (typeof url === 'medium-code' || mediumCode === "") {
+                if (typeof mediumCode === 'medium-code' || mediumCode === "") {
                     $.fn.General_ShowErrorMessage({
                         title: 'Error',
                         message: 'Medium cannot be blank.'
@@ -321,6 +321,7 @@ var TmaAllocationController = (function ($) {
                         if (data.success == "1") {
                             $('.dropdownStudyCenter').html(data.template);
                             $('.chzn-select').trigger("chosen:updated");
+                            $('.dropdownStudyCenter')[0].sumo.reload();
                         }
                     },
                     error: function (jqXHR, textStatus, errorThrown) {
@@ -431,6 +432,29 @@ var TmaAllocationController = (function ($) {
             });
            // $(".dropdownStudyCenter").trigger("change");
         },
+
+        changeFilterStudyCenter: function () {
+            $('.js-regionalCenterFilter').on('change', function (e) {
+                e.preventDefault();
+                var elem = $(this);
+                var regionalCenterCode = elem.val();
+                $.ajax({
+                    type: 'POST',
+                    url: baseHttpPath + '/api/get-study-center',
+                    dataType: 'json',
+                    data: {regionalCenterCode: regionalCenterCode, _csrf: yii.getCsrfToken()},
+                    success: function (data, textStatus, jqXHR) {
+                        if (data.success == "1") {
+                            $('.js-dropdownStudyCenterFilter').html(data.template);
+                            $('.chzn-select').trigger("chosen:updated");
+                        }
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        $().General_ShowErrorMessage({message: jqXHR.responseText});
+                    }
+                });
+            });
+        },
        
     };
 }(jQuery));
@@ -445,6 +469,7 @@ TmaAllocationController.CreateUpdate = (function ($) {
         //TmaAllocationController.getSubjectExpertRC();
         TmaAllocationController.getSubjectExpertStudyCentre();
         TmaAllocationController.tmaLevelCheck();
+        TmaAllocationController.changeFilterStudyCenter();
         
     };
     return {

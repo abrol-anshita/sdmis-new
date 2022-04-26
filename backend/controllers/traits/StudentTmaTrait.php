@@ -659,8 +659,19 @@ trait StudentTmaTrait
         }
     }
 
-    public function actionReAllocation($subjectCode, $mediumCode,  $regionalCode, $studyCentre = null, $unAllocatedStudents = null)
+    public function actionReAllocation($subjectCode, $mediumCode,  $regionalCode, $studyCentre = null)
     {
+
+        $model = new \common\models\search\TmaReAllocationSearch;
+        $params=[
+            'subjectCode' => $subjectCode,
+            'mediumCode' => $mediumCode,
+            'regionalCenterCode' => $regionalCode,
+            'studyCentre' => $studyCentre,
+        ];
+        $data = $model->search($params);
+        $unAllocatedStudents = $data['TotUnAllocatedSubjects'];
+        //print_r($unAllocatedStudents);die;
         $studyCenterDropdownParams = [];
         if(!empty($regionalCode)){
             $studyCenterDropdownParams = [

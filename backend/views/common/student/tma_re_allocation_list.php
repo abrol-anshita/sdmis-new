@@ -65,7 +65,7 @@ $this->registerJs('TmaAllocationController.createUpdate();');
                                                 'format' => 'raw',
                                                 'value'=>function($model){
                                                     if($model->TotAllocated_UnEvaluatedSubjects > 0 || $model->TotUnAllocatedSubjects > 0){
-                                                        $allocationUrl = Url::toRoute(['re-allocation', 'subjectCode' => $model->subject_code, 'mediumCode' => $model->tma_medium_code, 'studyCentre' => $model->study_center_id, 'regionalCode' => $model->regional_code, 'unAllocatedStudents' => $model->TotUnAllocatedSubjects ]);
+                                                        $allocationUrl = Url::toRoute(['re-allocation', 'subjectCode' => $model->subject_code, 'mediumCode' => $model->tma_medium_code, 'studyCentre' => $model->study_center_id, 'regionalCode' => $model->regional_code ]);
                                                         return '<a data-url='.$allocationUrl.' class="tmaReAllocationClass button blue small" href="javascript:;">Re-Allocate</a>';
                                                     }
                                                 }
