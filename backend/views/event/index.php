@@ -2,22 +2,30 @@
 
 use yii\helpers\Html;
 use yii\grid\GridView;
+use yii\helpers\Url;
 
-$this->title = 'Dashboard / Masters / Event Manager';
-$noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
 $notificationType = \common\models\MstEvent::getNotificationType();
+$this->title = 'Event Manager';
+$url =  Url::toRoute(['/event/save']);
+$noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
+$this->params['breadcrumb'][] = ['label' => 'Dashboard / Masters', 'url' => Url::toRoute(['home/index'])];
+$this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
+$this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-search', 'url' => "javascript:;", 'class' => 'js-searchBreadcrumb'];
+$this->params['breadcrumbMenu'][] = ['label' => 'New', 'icon' => 'fa fa-plus', 'url' => $url];
+
 ?>
-<?= $this->render('/layouts/partials/_breadcrumb.php') ?>
+<?= \backend\widgets\breadcrumb\BreadcrumbWidget::widget() ?>
 <div class="adm-c-mainContainer">
 <div class="adm-c-alert__customized">
+    <?= $this->render('/layouts/partials/flash-message.php') ?>
 </div>
-    <div class="adm-c-tableGrid  adm-c-tableGrid-xs design2" >
+    <section class="adm-c-tableGrid  adm-c-tableGrid-xs design2" >
         <div class="adm-c-tableGrid__wrapper">
             <div class="adm-c-tableGrid__wrapper__head">
-                <div class="filters-wrapper adm-u-pad7_10">
-                    <?= $this->render('/layouts/partials/flash-message.php') ?>
-                </div>
-            </div>
+               
+                   
+               
+            <?= $this->render('partials/_search-form.php', ['model' => $searchModel, 'notificationType' => $notificationType]) ?>
 
                     <div class="adm-c-tableGrid__container">
                      <div id="w0" class="grid-view">
@@ -32,7 +40,7 @@ $notificationType = \common\models\MstEvent::getNotificationType();
                                         </div>
                                     </div>
                                 </div> -->
-                                <?= $this->render('partials/_search-form.php', ['model' => $searchModel, 'notificationType' => $notificationType]) ?>
+                               
                             </div>
                             <?php
                             $gridView = GridView::begin([
@@ -128,18 +136,18 @@ $notificationType = \common\models\MstEvent::getNotificationType();
                                         'template' => '{update} {delete}',
                                         'buttons' => [
                                             'update' => function ($url, $model, $key) {
-                                                return Html::a('<i class="fa fa-pen"></i>', yii\helpers\Url::toRoute(['event/save', 'guid' => $model->guid]), [
+                                                return Html::a('<i class="far fa-edit"></i>', yii\helpers\Url::toRoute(['event/save', 'guid' => $model->guid]), [
                                                     'title' => Yii::t('yii', 'Update'),
-                                                    'class' => 'update'
+                                                    'class' => 'update action-bars__link'
                                                 ]);
                                             },
                                             'delete' => function ($url, $model, $key) {
-                                                return Html::a('<i class="fa fa-trash"></i>', yii\helpers\Url::toRoute(['event/delete', 'guid' => $model->guid]), [
+                                                return Html::a('<i class="far fa-trash-alt"></i>', yii\helpers\Url::toRoute(['event/delete', 'guid' => $model->guid]), [
                                                     'title' => Yii::t('yii', 'Delete'),
                                                     'data-confirm' => Yii::t('yii', 'Are you sure to delete this record?'),
                                                     'data-method' => 'post',
                                                     'data-pjax' => '0',
-                                                    'class' => 'delete'
+                                                    'class' => 'delete action-bars__link'
                                                 ]);
                                             },
                                         ],
@@ -161,5 +169,5 @@ $notificationType = \common\models\MstEvent::getNotificationType();
                 </div> 
             </div>
         </div>
-      </div>
+    </section>
 </div>
