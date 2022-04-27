@@ -266,7 +266,7 @@ var TmaAllocationController = (function ($) {
                     elem.find('.js-rcOthers').removeClass('hide');
                     
                     $('.js-regionalCenterSelect').val('');
-                    $('.js-regionalCenterSelect').trigger('change');
+                    // $('.js-regionalCenterSelect').trigger('change');
                     $('.js-regionalCenterSelect').trigger("chosen:updated");
                 }else{
                     $('.regionalDiv').addClass('hide');
@@ -295,6 +295,10 @@ var TmaAllocationController = (function ($) {
                         container.find('.js-allocateToAi').removeClass('hide');
                     }else if (this.checked && this.value == 'rc') {
                         $('.js-subjectExpert').html('');
+                        if($('.js-regionalCenterSelect').val() == ''){
+                            alert('Please Select Regional Center');
+                            return false;
+                        }
                         container.find('.js-allocateToAi').addClass('hide');
                         TmaAllocationController.getSubjectExpertRC();
                     }
