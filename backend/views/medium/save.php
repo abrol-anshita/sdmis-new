@@ -6,7 +6,7 @@ $this->title = (isset($model->code) && $model->code > 0) ? "Update Medium" : "Cr
 <div class="adm-c-alert__customized">
 </div>
 <div class="col-md-12 col-sm-12 col-xs12 cmt-20">
-        <div class="adm-basicBlock white adm-u-pad20">
+        <div class="adm-basicBlock white adm-u-pad20_25">
                 <?= $this->render('/layouts/partials/flash-message.php') ?>
                     <?= $this->render('partials/_form.php',['model' => $model]) ?>
          

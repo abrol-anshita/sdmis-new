@@ -1,4 +1,14 @@
 <?php
+
+$searchParams = Yii::$app->request->queryParams;
+
+$showSearchCls = (isset($searchParams['CourseSearch']) && array_filter($searchParams['CourseSearch'])) ? "" : "hide";
+?>
+<div class="filters-wrapper hide adm-u-pad7_10 " <?= $showSearchCls ?>>
+    <?php
+
+
+<?php
 $searchParams = Yii::$app->request->queryParams;
 $form = \yii\bootstrap\ActiveForm::begin([
     'id' => 'BoardSearchForm',
