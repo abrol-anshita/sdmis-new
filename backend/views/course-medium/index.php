@@ -99,15 +99,15 @@ $this->params['breadcrumbMenu'][] = ['label' => 'New', 'icon' => 'fa fa-plus', '
                                         'template' => '{update} {delete}',
                                         'buttons' => [
                                             'update' => function ($url, $model, $key) {
-                                                return Html::a('<i class="fa fa-pen"></i>', yii\helpers\Url::toRoute(['course-medium/save', 'courseCode' => $model->course_code, 'mediumCode' => $model->medium_code]), [
+                                                return Html::a('<i class="far fa-edit"></i>', yii\helpers\Url::toRoute(['course-medium/save', 'courseCode' => $model->course_code, 'mediumCode' => $model->medium_code]), [
                                                     'title' => Yii::t('yii', 'Update'),
-                                                    'class' => 'update'
+                                                    'class' => 'update action-bars__link'
                                                 ]);
                                             },
                                             'delete' => function ($url, $model, $key) {
-                                                return Html::a('<i class="fa fa-trash"></i>', yii\helpers\Url::toRoute(['course-medium/delete', 'courseCode' => $model->course_code, 'mediumCode' => $model->medium_code]), [
+                                                return Html::a('<i class="far fa-trash-alt"></i>', yii\helpers\Url::toRoute(['course-medium/delete', 'courseCode' => $model->course_code, 'mediumCode' => $model->medium_code]), [
                                                     'title' => Yii::t('yii', 'Delete'),
-                                                    'class' => 'delete deleteRecord',
+                                                    'class' => 'delete deleteRecord action-bars__link',
                                                 ]);
                                             },
                                         ],

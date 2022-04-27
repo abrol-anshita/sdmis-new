@@ -1,7 +1,10 @@
 <?php
-$this->title = (isset($model->course_code) && $model->course_code > 0) ? "Update Course Group" : "Create Course Medium";
+use yii\helpers\Html;
+//$this->title = (isset($model->course_code) && $model->course_code > 0) ? "Update Course Group" : "Create Course Medium";
+$this->title = 'Create Course Medium';
+$this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
 ?>
-<?= $this->render('/layouts/partials/_breadcrumb.php') ?>
+<?= \backend\widgets\breadcrumb\BreadcrumbWidget::widget() ?>
 <div class="adm-c-mainContainer">
 <div class="adm-c-alert__customized">
 </div>
