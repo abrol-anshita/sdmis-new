@@ -239,7 +239,7 @@ SubjectExpertController.CreateUpdate = (function ($) {
                                     
                                         $.fn.General_ShowErrorMessage({
                                             title: 'Message',
-                                            message: 'New Password Send successfully to your Registered Email.',
+                                            message: 'New Password sent successfully to the Registered Email of the Subject Expert.',
                                             eventCallback: function () {
                                                 window.location = window.location;
                                             }

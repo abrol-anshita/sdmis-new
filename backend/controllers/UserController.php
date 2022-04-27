@@ -254,7 +254,7 @@ class UserController extends AdminController
             return \components\Helper::outputJsonResponse(
             [
                 'success' => 1,
-                'message' => 'New Password Send successfully to your Registered Email '
+                'message' => 'New Password sent successfully to the Registered Email of the Subject Expert '
             ]);
         }
         

@@ -62,6 +62,28 @@ $this->registerJs('TmaAllocationController.createUpdate();');
                 </ul>           
             </div>
         <?php endif; ?>
+        <div class="is__review-section has-margin-top-20 js-tmaListContainer hide">        
+            <div class="is__review-section--title has-margin-top-10">
+                <span class="text">Select Regional Center</span>
+            </div> 
+            <div class="row">
+                <div class="col-md-12 col-sm-12 regionalDiv hide">
+                    <div class="form-group required ">
+                        <label class="is__form__label is__form__label__required" ><span class="is__form__label--title"></span></label>
+                        <div class="chsn-noSearch">
+                            <select class="chzn-select chznSearchSingle regionalCenter js-regionalCenterSelect" name="regionalCode" aria-required="true" style="display: none;">
+                                <option value="">Select Regional</option>
+                                <?php foreach ($rcList as $code => $rcName): ?>
+                                    <option class="<?= (isset($queryParams['regionalCode']) && $queryParams['regionalCode'] == $code) ? 'js-self' : 'js-rcOthers hide' ?>" value="<?= $code ?>" <?= (isset($queryParams['regionalCode']) && $queryParams['regionalCode'] == $code) ? 'selected' : '' ?>><?= $code.'-'.$rcName ?></option>
+                                <?php endforeach; ?>
+                            </select>
+                        </div>
+                    </div> 
+                </div>    
+            </div>           
+            
+            
+        </div>
         <div class="is__review-section has-margin-top-20">        
             <div class="is__review-section--title has-margin-top-10">
                 <span class="text">Select Allocation Option </span>
@@ -81,19 +103,19 @@ $this->registerJs('TmaAllocationController.createUpdate();');
                 <span class="text">Details</span>
             </div> 
             <div class="row">
-                <div class="col-md-12 col-sm-12 regionalDiv hide">
+                <!-- <div class="col-md-12 col-sm-12 regionalDiv hide">
                     <div class="form-group required ">
                         <label class="is__form__label is__form__label__required" ><span class="is__form__label--title"></span></label>
                         <div class="chsn-noSearch">
                             <select class="chzn-select chznSearchSingle regionalCenter js-regionalCenterSelect" name="regionalCode" aria-required="true" style="display: none;">
                                 <option value="">Select Regional</option>
-                                <?php foreach ($rcList as $code => $rcName): ?>
-                                    <option class="<?= (isset($queryParams['regionalCode']) && $queryParams['regionalCode'] == $code) ? 'js-self' : 'js-rcOthers hide' ?>" value="<?= $code ?>" <?= (isset($queryParams['regionalCode']) && $queryParams['regionalCode'] == $code) ? 'selected' : '' ?>><?= $code.'-'.$rcName ?></option>
-                                <?php endforeach; ?>
+                                </?php foreach ($rcList as $code => $rcName): ?>
+                                    <option class="</?= (isset($queryParams['regionalCode']) && $queryParams['regionalCode'] == $code) ? 'js-self' : 'js-rcOthers hide' ?>" value="</?= $code ?>" </?= (isset($queryParams['regionalCode']) && $queryParams['regionalCode'] == $code) ? 'selected' : '' ?>></?= $code.'-'.$rcName ?></option>
+                                </?php endforeach; ?>
                             </select>
                         </div>
                     </div> 
-                </div>    
+                </div>     -->
                    
                 <div class="col-md-12 col-sm-12 js-allocateToAi hide">
                     <div class="form-group  required">

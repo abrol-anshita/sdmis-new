@@ -166,7 +166,7 @@ $this->registerJs("SubjectExpertController.createUpdate()");
                                                 'template' => '<div class="dropdown scrolling__element--dropdown">'
                                                 . '<a data-toggle="dropdown" class="dropdown-toggle" href="javascript:;" aria-expanded="false"><span class="icon fa fa-cog"></span>Action</a>'
                                                 . '<ul class="dropdown-menu dropdown-withArrow dropdown-menu-right">'
-                                                . '{view}{update} {autoLogin} {delete} {changePassword}{resetPassword}'
+                                                . '{view}{update} {autoLogin} {delete}{resetPassword}'
                                                 . '</ul>'
                                                 . '</div>',
                                                 'buttons' => [                                                    
@@ -182,12 +182,12 @@ $this->registerJs("SubjectExpertController.createUpdate()");
 //                                                                    'class' => 'update'
                                                         ]).'</li>';
                                                     },
-                                                    'changePassword' => function ($url, $model, $key) {
-                                                        return '<li>'.Html::a('<i class="fa fa-key"></i> Change Password', yii\helpers\Url::toRoute(['user/change-password', 'guid' => $model->guid]), [
-                                                                    'title' => Yii::t('yii', 'Change Password'),
-//                                                                    'class' => 'update'
-                                                        ]).'</li>';
-                                                    },
+//                                                     'changePassword' => function ($url, $model, $key) {
+//                                                         return '<li>'.Html::a('<i class="fa fa-key"></i> Change Password', yii\helpers\Url::toRoute(['user/change-password', 'guid' => $model->guid]), [
+//                                                                     'title' => Yii::t('yii', 'Change Password'),
+// //                                                                    'class' => 'update'
+//                                                         ]).'</li>';
+//                                                     },
                                                     'autoLogin' => function ($url, $model, $key) {
                                                         return '<li>'.Html::a('<i class="fa fa-key"></i> Auto Login', yii\helpers\Url::toRoute(['user/auto-login', 'guid' => $model->user->guid]), [
                                                                     'title' => Yii::t('yii', 'Auto Login'),
