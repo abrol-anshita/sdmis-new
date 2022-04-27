@@ -1,7 +1,10 @@
 <?php
-$this->title = (isset($model->guid) && $model->id > 0) ? "Update Banner" : "Add Banner";
+use yii\helpers\Html;
+//$this->title = (isset($model->guid) && $model->id > 0) ? "Update Banner" : "Add Banner";
+$this->title = 'Add Banner';
+$this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
 ?>
-<?= $this->render('/layouts/partials/_breadcrumb.php') ?>
+<?= \backend\widgets\breadcrumb\BreadcrumbWidget::widget() ?>
 <div class="page-main-content">
     <div class="container">
         <div class="row">
