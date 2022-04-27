@@ -930,7 +930,7 @@ trait StudentTmaTrait
         $params['mediumCode'] = $postParams['mediumCode'];
         $params['selectCols'] = [
             new \yii\db\Expression('DISTINCT subject_expert_detail.subject_expert_id as subject_expert_id'), 
-            'subject_expert.id',
+            'subject_expert_detail.id',
             'subject_expert.name', 
             'subject_expert.application_no', 
             'subject_expert.study_center_id'
