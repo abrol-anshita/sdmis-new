@@ -8,7 +8,7 @@ $showSearchCls = (isset($searchParams['CourseSearch']) && array_filter($searchPa
     <?php
 
 
-<?php
+
 $searchParams = Yii::$app->request->queryParams;
 $form = \yii\bootstrap\ActiveForm::begin([
     'id' => 'BoardSearchForm',
