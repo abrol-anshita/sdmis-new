@@ -205,7 +205,7 @@ $this->registerJs("SubjectExpertController.createUpdate()");
                                                     },
                                                     'resetPassword' => function ($url, $model, $key) {
                                                         $resetUrl = Url::toRoute(['user/reset-password' ]);
-                                                        return '<li><a data-url='.$resetUrl.' href="javascript:;" class="js-resetPassword" data-guid='.$model->guid.'><i class="icon fa fa-key"></i>Reset Password</a></li>';
+                                                        return '<li><a data-url='.$resetUrl.' href="javascript:;" class="js-resetPassword" data-guid='.$model->user->guid.'><i class="icon fa fa-key"></i>Reset Password</a></li>';
                                                        
                                                     },
                                                 ],
