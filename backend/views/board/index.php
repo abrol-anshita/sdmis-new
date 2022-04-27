@@ -3,24 +3,20 @@
 use yii\helpers\Html;
 use yii\grid\GridView;
 
-$this->title = 'Dashboard / Masters / Board Manager';
+$this->title = 'Board Manager';
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
 ?>
 <?= $this->render('/layouts/partials/_breadcrumb.php') ?>
-<div class="adm-c-mainContainer">
-<div class="adm-c-alert__customized">
-<?= $this->render('/layouts/partials/flash-message.php') ?>
-</div>
-    <section class="adm-c-tableGrid  adm-c-tableGrid-xs design2" >
-        <div class="adm-c-tableGrid__wrapper">
-            <div class="adm-c-tableGrid__wrapper__head">
-                <div class="filters-wrapper adm-u-pad7_10">
-                    <?= $this->render('partials/_search-form.php', ['model' => $searchModel]) ?>
-            </div>
-                    <section class="adm-c-tableGrid__container">
+<div class="page-main-content">
+    <section class="container" >
+        <div class="content-wrap">
+            <div class="row">
+                <div class="col-md-12 col-sm-12 col-xs-12">
+                    <?= $this->render('/layouts/partials/flash-message.php') ?>
+                    <section class="widget__wrapper">
                         <div class="table__structure table__structure-scrollable">
                             <div class="table__structure__head">
-                                <!-- <div class="section-head">
+                                <div class="section-head">
                                     <div class="section-head--title"><?= $this->title?></div>
                                     <div class="section-head__optionSets">
                                         <div class="section-head__optionSets--filter" style="flex:none;">Search <i class="icon fa fa-angle-down"></i></div>
@@ -28,8 +24,8 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                             <a class="" href="<?= yii\helpers\Url::toRoute(['board/save']) ?>"><i class="fa fa-plus"></i> New</a>
                                         </div>
                                     </div>
-                                </div> -->
-                               
+                                </div>
+                                <?= $this->render('partials/_search-form.php', ['model' => $searchModel]) ?>
                             </div>
                             <?php
                             $gridView = GridView::begin([
@@ -37,16 +33,13 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                     'class' => 'table'
                                 ],
                                 'dataProvider' => $dataProvider,
-                                'summary' => "<div class='summary'>Showing <strong>{begin} - {end}</strong> of <strong>{totalCount}</strong> items.</div>",
-                                'layout' => "<div class='summary adm-u-flexed adm-u-align-center adm-u-justify-btw cmb-15'><div class='grid__results-summary'>{summary}</div><div class='summary-actions'>{pager}</div></div><div class='adm-c-tableGrid__box table-responsive withScroll $noDataClass'>{items}</div><div class='summary adm-u-flexed adm-u-align-center adm-u-justify-btw cmb-15'><div class='grid__results-summary'>{summary}</div><div class='summary-actions'>{pager}</div></div>",
+                                'summary' => "<div class='summary'>Showing <b>{begin} - {end}</b> of <b>{totalCount}</b> items.</div>",
+                                'layout' => "<div class='table-responsive scrolling $noDataClass'>{items}</div>\n<div class='table__bottom-section'><div class='summary'>{summary}</div>\n<div class='table__bottom-section--pagination'>{pager}</div></div>",
                                 'emptyTextOptions' => ['class' => 'empty text-center'],
                                 'formatter' => ['class' => 'yii\i18n\Formatter', 'nullDisplay' => ''],
                                 'pager' => [
-                                  'options' => ['class' =>  'pagination  cmr-10'],
-                                  'prevPageLabel' => 'Previous',
-                                  'nextPageLabel' => 'Next',
-                                  'linkOptions' => ['class' => 'page-link'],
-                                  'linkContainerOptions' => ['class' => 'page-item']
+                                    'prevPageLabel' => 'Previous',
+                                    'nextPageLabel' => 'Next',
                                 ],
                                 'columns' => [
                                     [
@@ -80,7 +73,7 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                         'template' => '{update} {delete}',
                                         'buttons' => [
                                             'update' => function ($url, $model, $key) {
-                                                return Html::a('<i class="fa fa-pen"></i>', yii\helpers\Url::toRoute(['board/save', 'guid' => $model->guid]), [
+                                                return Html::a('<i class="fa fa-pencil"></i>', yii\helpers\Url::toRoute(['board/save', 'guid' => $model->guid]), [
                                                     'title' => Yii::t('yii', 'Update'),
                                                     'class' => 'update'
                                                 ]);
