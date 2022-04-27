@@ -1,16 +1,12 @@
 <?php
-$this->title = (isset($model->code) && $model->code > 0) ? "Update Course" : "Create Course";
+use yii\helpers\Html;
+//$this->title = (isset($model->code) && $model->code > 0) ? "Update Course" : "Create Course";
+$this->title = 'Create Course';
+
+$this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
 ?>
 <!-- Header Title -->
-<div class="adm-c-pageHeader design1 cmt-15">
-      <div class="adm-c-pageHeader__item">
-      <nav aria-label="breadcrumb">
-        <ol class="breadcrumb adm-c-pageHeader__breadcrumb">
-             <li class="breadcrumb-item "><a href="javascript:void()"><?= $this->title ?></a></li>
-      </ol>
-      </nav>
-    </div>
-</div>
+<?= \backend\widgets\breadcrumb\BreadcrumbWidget::widget() ?>
     <!-- Header title End -->
 
 <div class="adm-c-mainContainer">

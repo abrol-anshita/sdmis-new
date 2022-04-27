@@ -1,7 +1,10 @@
 <?php
-$this->title = (isset($model->id) && $model->id > 0) ? "Update Course Group Subject" : "Create Course Group Subject";
+use yii\helpers\Html;
+//$this->title = (isset($model->id) && $model->id > 0) ? "Update Course Group Subject" : "Create Course Group Subject";
+$this->title = 'Create Course Group Subject';
+$this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
 ?>
-<?= $this->render('/layouts/partials/_breadcrumb.php') ?>
+<?= \backend\widgets\breadcrumb\BreadcrumbWidget::widget() ?>
 <div class="page-main-content">
     <div class="container">
         <div class="row">
