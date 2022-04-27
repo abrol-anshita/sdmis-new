@@ -6,7 +6,7 @@ $form = \yii\bootstrap\ActiveForm::begin([
     'method' => 'GET',
 ]);
 ?>
-<div class="filters-wrapper" <?= (isset($searchParams['CourseMediumSearch']) && !empty($searchParams['CourseMediumSearch'])) ? "style='display:block;'": "" ?>>
+<div class="filters-wrapper  hide adm-u-pad7_10" <?= (isset($searchParams['CourseMediumSearch']) && !empty($searchParams['CourseMediumSearch'])) ? "style='display:block;'": "" ?>>
 <div class="adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col4 col4--withButton">
         <div class="form-grider design1">
             <div class="cop-form--container">
@@ -38,3 +38,4 @@ $form = \yii\bootstrap\ActiveForm::begin([
     
 </div>
 <?php \yii\bootstrap\ActiveForm::end(); ?>
+</div>
