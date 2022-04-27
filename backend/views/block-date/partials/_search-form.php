@@ -6,7 +6,7 @@ $form = \yii\bootstrap\ActiveForm::begin([
             'method' => 'GET',
         ]);
 ?>
-<div class="filters-wrapper adm-u-pad7_10" <?= (isset($searchParams['BlockDateSearch']) && !empty($searchParams['BlockDateSearch'])) ? "style='display:block;'": "" ?>>
+<div class="filters-wrapper hide adm-u-pad7_10" <?= (isset($searchParams['BlockDateSearch']) && !empty($searchParams['BlockDateSearch'])) ? "style='display:block;'": "" ?>>
     <div class="adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col4 col4--withButton">
         <div class="form-grider cop-form design1 field-formSearch-media_directory_id">
             <div class="cop-form--container">
@@ -53,3 +53,4 @@ $form = \yii\bootstrap\ActiveForm::begin([
     </ul>
 </div>
 <?php \yii\bootstrap\ActiveForm::end(); ?>
+</div>

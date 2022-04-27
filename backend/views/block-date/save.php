@@ -1,7 +1,10 @@
 <?php
-$this->title = (isset($model->stream_code) && $model->stream_code > 0) ? "Update Block Date" : "Create Block Date";
+use yii\helpers\Html;
+//$this->title = (isset($model->stream_code) && $model->stream_code > 0) ? "Update Block Date" : "Create Block Date";
+$this->title = 'Create Block Date';
+$this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
 ?>
-<?= $this->render('/layouts/partials/_breadcrumb.php') ?>
+<?= \backend\widgets\breadcrumb\BreadcrumbWidget::widget() ?>
 <div class="adm-c-mainContainer">
 <div class="adm-c-alert__customized">
 </div>
