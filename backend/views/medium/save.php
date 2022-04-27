@@ -1,7 +1,10 @@
 <?php
-$this->title = (isset($model->code) && $model->code > 0) ? "Update Medium" : "Create Medium";
+use yii\helpers\Html;
+//$this->title = (isset($model->code) && $model->code > 0) ? "Update Medium" : "Create Medium";
+$this->title = 'Create Medium';
+$this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
 ?>
-<?= $this->render('/layouts/partials/_breadcrumb.php') ?>
+<?= \backend\widgets\breadcrumb\BreadcrumbWidget::widget() ?>
 <div class="adm-c-mainContainer">
 <div class="adm-c-alert__customized">
 </div>
