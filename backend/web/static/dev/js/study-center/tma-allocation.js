@@ -264,12 +264,19 @@ var TmaAllocationController = (function ($) {
                     $('.js-tmaListContainer').removeClass('hide')
                     $('.regionalDiv').removeClass('hide')
                     elem.find('.js-rcOthers').removeClass('hide');
+                    
+                    $('.js-regionalCenterSelect').val('');
                     $('.js-regionalCenterSelect').trigger('change');
+                    $('.js-regionalCenterSelect').trigger("chosen:updated");
                 }else{
                     $('.regionalDiv').addClass('hide');
                     $('.js-tmaListContainer').addClass('hide')
                     elem.find('.js-rcOthers').addClass('hide');
+
+                    $('.js-regionalCenterSelect').val($('.js-regionalCenterSelect .js-self').val());
                     $('.js-regionalCenterSelect').trigger('change');
+                    $('.js-regionalCenterSelect').trigger("chosen:updated");
+                   
                    // elem.find('.js-self').attr('selected',true);
                 }
             });

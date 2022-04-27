@@ -126,7 +126,7 @@ class TmaReAllocationSearch extends Student
        
         $selectParams[] =  'student.study_center_id';
         $query->innerJoin('study_center', 'student.study_center_id = study_center.id');
-        $query->groupBy(['student.regional_code','student.study_center_id','student_subject.subject_code','student_subject.tma_medium_code']);
+        $query->groupBy(['student.regional_code','student_subject.subject_code','student_subject.tma_medium_code']);
         
         $query->select($selectParams);
         
@@ -143,10 +143,10 @@ class TmaReAllocationSearch extends Student
         if(isset($params['mediumCode']) && !empty($params['mediumCode'])){
             $query->andWhere('student_subject.tma_medium_code =:mediumCode', [':mediumCode' => $params['mediumCode']]);
         }
-
+        //echo $query->createCommand()->rawSql;exit;
         return $query->asArray()->one();
         //  echo "hi";exit;
-        //echo $query->createCommand()->rawSql;exit;
+        
         
     }
 
