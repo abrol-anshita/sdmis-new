@@ -718,3 +718,9 @@ textarea {
     }
 }
 /* End action set button responsive */
+
+.sumoselectbox   {
+ select[multiple], select[size] {
+	height:34px;
+ }
+}
