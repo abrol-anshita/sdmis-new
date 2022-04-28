@@ -11,7 +11,6 @@ $this->title = 'TMA Listing';
                     $this->render('/common/student/tma_allocation_list.php', [
                         'searchModel' => $searchModel,
                         'dataProvider' => $dataProvider,
-                        
                     ]);
                     ?>
                 </div>

@@ -2542,6 +2542,11 @@ class AdminSidebarWidget extends Widget
                         'url' => Url::toRoute(['/modules/study-center/tma-student-subject-list']),
                         'name' => 'TMA Allocation',
                     ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/modules/study-center/tma-mapped-student-subject-list']),
+                        'name' => 'Mapped Students TMA Allocation',
+                    ],
                 ],
             ],
             'report' => [

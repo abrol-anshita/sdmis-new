@@ -8,7 +8,6 @@ use yii\widgets\Pjax;
 $this->title = 'TMA Allocation Manager';
 $this->params['breadcrumbs'][] = ['label' => $this->title];
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
-
 $this->registerJs('TmaAllocationController.createUpdate();');
 ?>
 <div class="page__bar">
@@ -79,8 +78,13 @@ $this->registerJs('TmaAllocationController.createUpdate();');
                                                 'filter' => false,
                                                 'format' => 'raw',
                                                 'value'=>function($model){
+                                                     
                                                     if($model->total_teachers > 0 && $model->unallocated_students > 0){
-                                                        $allocationUrl = Url::toRoute(['allocate-tma', 'subjectCode' => $model->subject_code, 'mediumCode' => $model->tma_medium_code, 'studyCentre' => $model->ai_id]);
+                                                        $mapped = 0;
+                                                       if (Yii::$app->controller->action->id == 'tma-mapped-student-subject-list') {
+                                                            $mapped = 1;
+                                                        }
+                                                        $allocationUrl = Url::toRoute(['allocate-tma', 'subjectCode' => $model->subject_code, 'mediumCode' => $model->tma_medium_code, 'studyCentre' => $model->ai_id, 'mapped' => $mapped]);
                                                         return '<a data-url='.$allocationUrl.' class="tmaAllocationClass button blue small" href="javascript:;">Allocate</a>';
                                                     }
                             

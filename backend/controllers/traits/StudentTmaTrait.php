@@ -616,13 +616,37 @@ trait StudentTmaTrait
            
             return $this->render('tma_allocation_list', [
                 'searchModel' => $model,
-                'dataProvider' => $dataProvider
+                'dataProvider' => $dataProvider,
             ]);
         }
         catch (\Exception $ex) { 
             throw new \components\exceptions\AppException($ex->getMessage());
         }
     }
+    
+    
+    /**
+     * Mapped student count for  tma allocation screen
+     * @return type
+     */
+    public function actionTmaMappedStudentSubjectList()
+    {
+         try {
+            $model = new \common\models\search\TmaAllocationSearch;
+            $model->regional_code = $this->regionalCode;
+            $model->study_center_id = $this->studyCenterId;
+            $dataProvider = $model->search(\Yii::$app->request->queryParams, true);
+            return $this->render('tma_allocation_list', [
+                'searchModel' => $model,
+                'dataProvider' => $dataProvider,
+             
+            ]);
+        }
+        catch (\Exception $ex) { 
+            throw new \components\exceptions\AppException($ex->getMessage());
+        }
+    }
+    
 
     /**
      * Screen to choose Reallocation level
@@ -702,12 +726,13 @@ trait StudentTmaTrait
     * @param type $subject_code
     * @param type $medium_code
     */
-    public function actionAllocateTma($subjectCode, $mediumCode, $studyCentre)
+    public function actionAllocateTma($subjectCode, $mediumCode, $studyCentre, $mapped)
     {
         try {
             $params['subjectCode'] = $subjectCode;
             $params['mediumCode'] = $mediumCode;
             $params['studyCentreId'] = $studyCentre;
+            $params['mapped'] = $mapped;
             $subjectExperts = $this->_getStudyCenterSubjectExperts($params) ;
             $studentSubjects = $this->_getTmaUploaded($params);
             $studentsCount = count($studentSubjects);
@@ -860,11 +885,20 @@ trait StudentTmaTrait
            'isTmaAllocated' => \common\models\StudentSubject::TMA_ALLOCATION_STATUS_PENDING
            
         ];
+        $mapped = $params['mapped'];
         $studentSubjects = array();
-        if(isset($params['studyCentreId']) && !empty($params['studyCentreId'])){
+        if(isset($params['studyCentreId']) && !empty($params['studyCentreId']) && !$mapped){
+            $queryParams['joinStudyCenter'] = 'innerJoin';
             $queryParams['studyCenterId'] =  $params['studyCentreId'];
             $studentSubjects = \common\models\StudentSubject::findByStudyCenterId($params['studyCentreId'], $queryParams);
         }
+        
+        if(isset($params['studyCentreId']) && !empty($params['studyCentreId']) && $mapped){
+            $queryParams['joinPcpStudyCenter'] = 'innerJoin';
+            $queryParams['pcpCentreId'] =  $params['studyCentreId'];
+            $studentSubjects = \common\models\StudentSubject::findByPcpCentreId($params['studyCentreId'], $queryParams);
+        }
+        
         if(isset($params['regionalCode']) && !empty($params['regionalCode'])){
             $queryParams['regionalCode'] =  $params['regionalCode'];
             // print_r($queryParams);exit;

@@ -75,6 +75,7 @@ class StudentSubject extends BaseStudentSubject
     public $ai_name;
     public $ai_id;
     public $rc_code;
+   
     
     /**
      * @inheritdoc
@@ -193,6 +194,14 @@ class StudentSubject extends BaseStudentSubject
             if (isset($params['studyCenterId'])) {
                 $modelAQ->andWhere('student.study_center_id =:studyCenterId', [':studyCenterId' => $params['studyCenterId']]);
             }
+            
+            if (isset($params['joinPcpStudyCenter'])) {
+                $modelAQ->{$params['joinPcpStudyCenter']}('study_center', 'study_center.id = student.pcp_centre_id');
+            }
+            
+            if (isset($params['pcpCentreId'])) {
+                $modelAQ->andWhere('student.pcp_centre_id =:pcpCentreId', [':pcpCentreId' => $params['pcpCentreId']]);
+            }
 
             if (isset($params['regionalCode'])) {
                 $modelAQ->andWhere('student.regional_code =:regionalCode', [':regionalCode' => $params['regionalCode']]);
@@ -215,6 +224,7 @@ class StudentSubject extends BaseStudentSubject
         }
         
         $rawSql = $modelAQ->createCommand()->getRawSql();
+       // echo $rawSql;exit;
         if($rawSql == 'SELECT `student_subject`.* FROM `student_subject`'){
             throw new \components\exceptions\AppException('Student Subject Model parameter empty case.');
         }
@@ -229,6 +239,11 @@ class StudentSubject extends BaseStudentSubject
     public static function findByStudyCenterId($studyCentreId, $params = [])
     {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['studyCentreId' => $studyCentreId], $params));
+    }
+    
+    public static function findByPcpCentreId($studyCentreId, $params = [])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['pcpCentreId' => $studyCentreId], $params));
     }
     
     public static function findByRegionalCode($regionalCode, $params = [])
