@@ -4,7 +4,7 @@ use yii\helpers\Html;
 use yii\grid\GridView;
 use yii\helpers\Url;
 
-$this->title = 'Course';
+$this->title = 'Course Manager';
 $url =  Url::toRoute(['/course/save']);
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
 

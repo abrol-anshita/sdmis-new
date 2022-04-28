@@ -25,10 +25,13 @@ $types = VideoGallery::getType();
 $this->title = 'Video Gallery Manager';
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
 ?>
-
+<div class="adm-c-mainContainer">
+<div class="adm-c-alert__customized">
+    <?= $this->render('/layouts/partials/flash-message.php') ?>
+ </div>
 
 <div class="adm-c-tableGrid  adm-c-tableGrid-xs design2">
-    <section class="adm-c-tableGrid__wrapper">
+    <div class="adm-c-tableGrid__wrapper">
         <div class="adm-c-tableGrid__wrapper__head">
         <?= $this->render('partials/_search-form.php', ['model' => $searchModel]) ?>
         </div>
@@ -153,5 +156,6 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                             $gridView->end();
                             ?>
             </div>
-    </section>
+         </div>
+     </div>
 </div>

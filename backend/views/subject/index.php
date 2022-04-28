@@ -28,16 +28,7 @@ $this->params['breadcrumbMenu'][] = ['label' => 'New', 'icon' => 'fa fa-plus', '
                     <section class="adm-c-tableGrid__container">
                         <div class="table__structure table__structure-scrollable">
                             <div class="table__structure__head">
-                                <!-- <div class="section-head">
-                                    <div class="section-head--title"><?= $this->title?></div>
-                                    <div class="section-head__optionSets">
-                                        <div class="section-head__optionSets--filter" style="flex: none;"><i class="fa fa-search"></i>&nbsp;&nbsp;Search <i class="icon fa fa-angle-down"></i></div>
-                                        <div class="section-head__optionSets--addButton">
-                                            <a class="" href="<?= yii\helpers\Url::toRoute(['subject/save']) ?>"><i class="fa fa-plus"></i> New</a>
-                                        </div>
-                                    </div>
-                                </div> -->
-                            
+
                             </div>
                             <?php
                             $gridView = GridView::begin([

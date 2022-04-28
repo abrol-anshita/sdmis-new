@@ -14,11 +14,8 @@ $form = ActiveForm::begin([
             ],
         ]);
 ?>
-<div class="adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col2">
+<div class="adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col3">
   
-
-
-
     <?=
         $form->field($model, 'name', [
             'options' => ['class' => 'form-grider cop-form design1'],

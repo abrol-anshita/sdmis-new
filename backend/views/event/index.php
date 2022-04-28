@@ -22,25 +22,14 @@ $this->params['breadcrumbMenu'][] = ['label' => 'New', 'icon' => 'fa fa-plus', '
     <section class="adm-c-tableGrid  adm-c-tableGrid-xs design2" >
         <div class="adm-c-tableGrid__wrapper">
             <div class="adm-c-tableGrid__wrapper__head">
-               
-                   
-               
+            
             <?= $this->render('partials/_search-form.php', ['model' => $searchModel, 'notificationType' => $notificationType]) ?>
 
                     <div class="adm-c-tableGrid__container">
                      <div id="w0" class="grid-view">
                         <div class="table__structure table__structure-scrollable">
                             <div class="table__structure__head">
-                                <!-- <div class="section-head">
-                                    <div class="section-head--title"><?= $this->title?></div>
-                                    <div class="section-head__optionSets">
-                                        <div class="section-head__optionSets--filter" style="flex: none;">Search <i class="icon fa fa-angle-down"></i></div>
-                                        <div class="section-head__optionSets--addButton">
-                                            <a class="" href="<?= yii\helpers\Url::toRoute(['event/save']) ?>"><i class="fa fa-plus"></i> New</a>
-                                        </div>
-                                    </div>
-                                </div> -->
-                               
+
                             </div>
                             <?php
                             $gridView = GridView::begin([

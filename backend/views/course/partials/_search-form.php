@@ -11,13 +11,9 @@ $showSearchCls = (isset($searchParams['CourseSearch']) && array_filter($searchPa
         'id' => 'CourseSearchForm',
         'action' => \yii\helpers\Url::toRoute(['course/index']),
         'method' => 'GET',
-        'options' => [
-            'class' => 'widget__wrapper-searchFilter'
-        ]
+        'options' => [ ]
     ]);
     ?>
-
-   
 <div class="adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col4 col4--withButton">
         <div class="form-grider cop-form design1 field-formSearch-media_directory_id">
             <div class="cop-form--container">

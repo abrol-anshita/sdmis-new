@@ -46,7 +46,7 @@ $form = ActiveForm::begin([
             'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
             'errorOptions' => ['class' => ' cop-form--help-block'],
             'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48'>{input}</div></div>{hint}\n{error}"
-        ])->dropDownList(common\models\Stream::getStreamDropdown(),['class' => 'chzn-select', 'prompt' => 'Select Stream']
+        ])->dropDownList(common\models\Stream::getStreamDropdown(),['class' => 'chzn-select', 'prompt' => 'Stream 1']
            
         )->label('Stream');
     ?> 
@@ -56,7 +56,7 @@ $form = ActiveForm::begin([
             'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
             'errorOptions' => ['class' => ' cop-form--help-block'],
             'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48'>{input}</div></div>{hint}\n{error}"
-        ])->dropDownList(common\models\Block::getBlockDropdown(),['class' => 'chzn-select', 'prompt' => 'Select Block']
+        ])->dropDownList(common\models\Block::getBlockDropdown(),['class' => 'chzn-select', 'prompt' => 'Block 1']
            
         )->label('Block');
     ?> 
@@ -66,7 +66,7 @@ $form = ActiveForm::begin([
             'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
             'errorOptions' => ['class' => ' cop-form--help-block'],
             'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48'>{input}</div></div>{hint}\n{error}"
-        ])->dropDownList(common\models\AcademicYear::getAcademicYearDropdown(['disallowStatus' => true]),['class' => 'chzn-select', 'prompt' => 'Select Academic Year']
+        ])->dropDownList(common\models\AcademicYear::getAcademicYearDropdown(['disallowStatus' => true]),['class' => 'chzn-select', 'prompt' => '2010-11']
            
         )->label('Academic Year');
     ?> 
@@ -77,7 +77,7 @@ $form = ActiveForm::begin([
             'errorOptions' => ['class' => ' cop-form--help-block'],
             'template' => "<div class='head-wrapper'><div class='head-wrapper__title'>{label}</div></div><div class='cop-form--container '>{input}</div>{hint}\n{error}"
         ])->textInput([
-            'type' => 'number',
+            'type' => 'text',
             'autofocus' => False,
             'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 js-datePicker from__date',
             'autocomplete' => 'off',
@@ -91,7 +91,7 @@ $form = ActiveForm::begin([
             'errorOptions' => ['class' => ' cop-form--help-block'],
             'template' => "<div class='head-wrapper'><div class='head-wrapper__title'>{label}</div></div><div class='cop-form--container '>{input}</div>{hint}\n{error}"
         ])->textInput([
-            'type' => 'number',
+            'type' => 'text',
             'autofocus' => False,
             'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 js-datePicker to__date',
             'autocomplete' => 'off',
@@ -105,7 +105,7 @@ $form = ActiveForm::begin([
             'errorOptions' => ['class' => ' cop-form--help-block'],
             'template' => "<div class='head-wrapper'><div class='head-wrapper__title'>{label}</div></div><div class='cop-form--container '>{input}</div>{hint}\n{error}"
         ])->textInput([
-            'type' => 'number',
+            'type' => 'text',
             'autofocus' => False,
             'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 js-datePicker extension__date',
             'autocomplete' => 'off',
@@ -120,7 +120,7 @@ $form = ActiveForm::begin([
             'errorOptions' => ['class' => ' cop-form--help-block'],
             'template' => "<div class='head-wrapper'><div class='head-wrapper__title'>{label}</div></div><div class='cop-form--container '>{input}</div>{hint}\n{error}"
         ])->textInput([
-            'type' => 'number',
+            'type' => 'text',
             'autofocus' => False,
             'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 js-datePicker from__date',
             'autocomplete' => 'off',
@@ -134,7 +134,7 @@ $form = ActiveForm::begin([
             'errorOptions' => ['class' => ' cop-form--help-block'],
             'template' => "<div class='head-wrapper'><div class='head-wrapper__title'>{label}</div></div><div class='cop-form--container '>{input}</div>{hint}\n{error}"
         ])->textInput([
-            'type' => 'number',
+            'type' => 'text',
             'autofocus' => False,
             'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 js-datePicker extension__date',
             'autocomplete' => 'off',
@@ -148,7 +148,7 @@ $form = ActiveForm::begin([
             'errorOptions' => ['class' => ' cop-form--help-block'],
             'template' => "<div class='head-wrapper'><div class='head-wrapper__title'>{label}</div></div><div class='cop-form--container '>{input}</div>{hint}\n{error}"
         ])->textInput([
-            'type' => 'number',
+            'type' => 'text',
             'autofocus' => False,
             'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 js-datePicker to__date',
             'autocomplete' => 'off',
@@ -162,7 +162,7 @@ $form = ActiveForm::begin([
             'errorOptions' => ['class' => ' cop-form--help-block'],
             'template' => "<div class='head-wrapper'><div class='head-wrapper__title'>{label}</div></div><div class='cop-form--container '>{input}</div>{hint}\n{error}"
         ])->textInput([
-            'type' => 'number',
+            'type' => 'text',
             'autofocus' => False,
             'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 js-datePicker exam_to__date',
             'autocomplete' => 'off',
@@ -176,7 +176,7 @@ $form = ActiveForm::begin([
             'errorOptions' => ['class' => ' cop-form--help-block'],
             'template' => "<div class='head-wrapper'><div class='head-wrapper__title'>{label}</div></div><div class='cop-form--container '>{input}</div>{hint}\n{error}"
         ])->textInput([
-            'type' => 'number',
+            'type' => 'text',
             'autofocus' => False,
             'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 js-datePicker exam_to__date',
             'autocomplete' => 'off',
@@ -190,7 +190,7 @@ $form = ActiveForm::begin([
             'errorOptions' => ['class' => ' cop-form--help-block'],
             'template' => "<div class='head-wrapper'><div class='head-wrapper__title'>{label}</div></div><div class='cop-form--container '>{input}</div>{hint}\n{error}"
         ])->textInput([
-            'type' => 'number',
+            'type' => 'text',
             'autofocus' => False,
             'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 js-datePicker extension__date',
             'autocomplete' => 'off',
@@ -204,7 +204,7 @@ $form = ActiveForm::begin([
             'errorOptions' => ['class' => ' cop-form--help-block'],
             'template' => "<div class='head-wrapper'><div class='head-wrapper__title'>{label}</div></div><div class='cop-form--container '>{input}</div>{hint}\n{error}"
         ])->textInput([
-            'type' => 'number',
+            'type' => 'text',
             'autofocus' => False,
             'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 js-datePicker exam_extension__date',
             'autocomplete' => 'off',
@@ -237,7 +237,7 @@ $form = ActiveForm::begin([
             'errorOptions' => ['class' => ' cop-form--help-block'],
             'template' => "<div class='head-wrapper'><div class='head-wrapper__title'>{label}</div></div><div class='cop-form--container '>{input}</div>{hint}\n{error}"
         ])->textInput([
-            'type' => 'number',
+            'type' => 'text',
             'autofocus' => False,
             'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 js-datePicker from__date',
             'autocomplete' => 'off',
@@ -251,7 +251,7 @@ $form = ActiveForm::begin([
             'errorOptions' => ['class' => ' cop-form--help-block'],
             'template' => "<div class='head-wrapper'><div class='head-wrapper__title'>{label}</div></div><div class='cop-form--container '>{input}</div>{hint}\n{error}"
         ])->textInput([
-            'type' => 'number',
+            'type' => 'text',
             'autofocus' => False,
             'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 js-datePicker to__date',
             'autocomplete' => 'off',
@@ -265,7 +265,7 @@ $form = ActiveForm::begin([
             'errorOptions' => ['class' => ' cop-form--help-block'],
             'template' => "<div class='head-wrapper'><div class='head-wrapper__title'>{label}</div></div><div class='cop-form--container '>{input}</div>{hint}\n{error}"
         ])->textInput([
-            'type' => 'number',
+            'type' => 'text',
             'autofocus' => False,
             'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 js-datePicker from__date',
             'autocomplete' => 'off',
@@ -279,7 +279,7 @@ $form = ActiveForm::begin([
             'errorOptions' => ['class' => ' cop-form--help-block'],
             'template' => "<div class='head-wrapper'><div class='head-wrapper__title'>{label}</div></div><div class='cop-form--container '>{input}</div>{hint}\n{error}"
         ])->textInput([
-            'type' => 'number',
+            'type' => 'text',
             'autofocus' => False,
             'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 js-datePicker to__date',
             'autocomplete' => 'off',
@@ -293,7 +293,7 @@ $form = ActiveForm::begin([
             'errorOptions' => ['class' => ' cop-form--help-block'],
             'template' => "<div class='head-wrapper'><div class='head-wrapper__title'>{label}</div></div><div class='cop-form--container '>{input}</div>{hint}\n{error}"
         ])->textInput([
-            'type' => 'number',
+            'type' => 'text',
             'autofocus' => False,
             'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 js-datePicker to__date',
             'autocomplete' => 'off',
@@ -307,7 +307,7 @@ $form = ActiveForm::begin([
             'errorOptions' => ['class' => ' cop-form--help-block'],
             'template' => "<div class='head-wrapper'><div class='head-wrapper__title'>{label}</div></div><div class='cop-form--container '>{input}</div>{hint}\n{error}"
         ])->textInput([
-            'type' => 'number',
+            'type' => 'text',
             'autofocus' => False,
             'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 js-datePicker to__date',
             'autocomplete' => 'off',
@@ -321,7 +321,7 @@ $form = ActiveForm::begin([
             'errorOptions' => ['class' => ' cop-form--help-block'],
             'template' => "<div class='head-wrapper'><div class='head-wrapper__title'>{label}</div></div><div class='cop-form--container '>{input}</div>{hint}\n{error}"
         ])->textInput([
-            'type' => 'number',
+            'type' => 'text',
             'autofocus' => False,
             'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 js-datePicker from__date',
             'autocomplete' => 'off',
@@ -336,7 +336,7 @@ $form = ActiveForm::begin([
             'errorOptions' => ['class' => ' cop-form--help-block'],
             'template' => "<div class='head-wrapper'><div class='head-wrapper__title'>{label}</div></div><div class='cop-form--container '>{input}</div>{hint}\n{error}"
         ])->textInput([
-            'type' => 'number',
+            'type' => 'text',
             'autofocus' => False,
             'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 js-datePicker to__date',
             'autocomplete' => 'off',
@@ -351,7 +351,7 @@ $form = ActiveForm::begin([
             'errorOptions' => ['class' => ' cop-form--help-block'],
             'template' => "<div class='head-wrapper'><div class='head-wrapper__title'>{label}</div></div><div class='cop-form--container '>{input}</div>{hint}\n{error}"
         ])->textInput([
-            'type' => 'number',
+            'type' => 'text',
             'autofocus' => False,
             'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 js-datePicker to__date',
             'autocomplete' => 'off',
@@ -366,7 +366,7 @@ $form = ActiveForm::begin([
             'errorOptions' => ['class' => ' cop-form--help-block'],
             'template' => "<div class='head-wrapper'><div class='head-wrapper__title'>{label}</div></div><div class='cop-form--container '>{input}</div>{hint}\n{error}"
         ])->textInput([
-            'type' => 'number',
+            'type' => 'text',
             'autofocus' => False,
             'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 js-datePicker to__date',
             'autocomplete' => 'off',
@@ -381,7 +381,7 @@ $form = ActiveForm::begin([
             'errorOptions' => ['class' => ' cop-form--help-block'],
             'template' => "<div class='head-wrapper'><div class='head-wrapper__title'>{label}</div></div><div class='cop-form--container '>{input}</div>{hint}\n{error}"
         ])->textInput([
-            'type' => 'number',
+            'type' => 'text',
             'autofocus' => False,
             'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 js-datePicker from__date',
             'autocomplete' => 'off',
@@ -395,7 +395,7 @@ $form = ActiveForm::begin([
             'errorOptions' => ['class' => ' cop-form--help-block'],
             'template' => "<div class='head-wrapper'><div class='head-wrapper__title'>{label}</div></div><div class='cop-form--container '>{input}</div>{hint}\n{error}"
         ])->textInput([
-            'type' => 'number',
+            'type' => 'text',
             'autofocus' => False,
             'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 js-datePicker to__date',
             'autocomplete' => 'off',
