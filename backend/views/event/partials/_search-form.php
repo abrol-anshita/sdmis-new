@@ -1,19 +1,42 @@
+
 <?php
 $searchParams = Yii::$app->request->queryParams;
-$form = \yii\bootstrap\ActiveForm::begin([
-    'id' => 'EventForm',
-    'action' => \yii\helpers\Url::toRoute(['event/index']),
-    'method' => 'GET',
-]);
 
+$showSearchCls = (isset($searchParams['CourseSearch']) && array_filter($searchParams['CourseSearch'])) ? "" : "hide";
+?>
+<div class="filters-wrapper hide adm-u-pad7_10 " <?= $showSearchCls ?>>
+    <?php
+        $form = \yii\bootstrap\ActiveForm::begin([
+            'id' => 'EventForm',
+            'action' => \yii\helpers\Url::toRoute(['event/index']),
+            'method' => 'GET',
+        ]);
+?>
+
+<?php
 $this->registerJs('StudentEserviceController.fromDatePicker();');
 $this->registerJs('StudentEserviceController.toDatePicker();');
 ?>
-<div class="filters-wrapper hide adm-u-pad7_10" <?= (isset($searchParams['EventSearch']) && !empty($searchParams['EventSearch'])) ? "style='display:block;'": "" ?>>
-    <div class="adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col4 col4--withButton">
-        <div class="form-grider design1">
-            <div class="cop-form--container">
-                <?=
+<div class="adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col4 col4--withButton" <?= (isset($searchParams['EventSearch']) && !empty($searchParams['EventSearch'])) ? "style='display:block;'": "" ?>>
+    <div class="form-grider cop-form design1 field-formSearch-media_directory_id">
+        <div class="cop-form--container">
+            <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+            <?=
+                $form->field($model, 'start_date')->textInput([
+                    'class'  => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+                    'placeholder' => 'Request From Date'
+                    
+                ])->label(FALSE)
+            ?>
+             
+             
+             
+             
+             
+             
+             
+             
+             <?=
                     $form->field($model, 'name')->textInput([
                         'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
                         'placeholder' => 'Title'

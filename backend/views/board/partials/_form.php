@@ -6,7 +6,7 @@ use yii\bootstrap\ActiveForm;
 ?>
 <?php
 $form = ActiveForm::begin([
-            'id' => 'courseForm',
+            'id' => 'Boardform',
             'options' => [
                 'autocomplete' => 'off'
             ],
@@ -86,7 +86,7 @@ $form = ActiveForm::begin([
     ?>
 
 
-<?=
+    <?=
         $form->field($model, 'is_active', [
             'options' => ['class' => 'form-grider cop-form design1'],
             'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
