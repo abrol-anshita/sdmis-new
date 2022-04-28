@@ -325,7 +325,7 @@ class AdminSidebarWidget extends Widget
     {
         $this->menu = [
             'study-center' => [
-                'icon' => 'fa fa-snowflake-o',
+                'icon' => 'fa fa-book',
                 'url' => Url::toRoute(['/study-center/index']),
                 'name' => 'Study Center',
             ],
@@ -1024,7 +1024,7 @@ class AdminSidebarWidget extends Widget
                 'name' => 'Dashboard',
             ],
             'registraion-dashboard' => [
-                'icon' => 'fas fa-tv',
+                'icon' => 'fa fa-tachometer-alt',
                 'url' => Url::toRoute(['/home/registration-dashboard']),
                 'name' => 'Stream Wise Counters',
             ],
@@ -1112,7 +1112,7 @@ class AdminSidebarWidget extends Widget
                 ],
             ],
             'tma-upload' => [
-                'icon' => 'fa fa-list',
+                'icon' => 'fa fa-file-upload',
                 'url' => 'javascript:void()',
                 'name' => 'TMA Upload',
                 'children' => [
@@ -1166,7 +1166,7 @@ class AdminSidebarWidget extends Widget
                 ],
             ],
             'tma-marking' => [
-                'icon' => 'fa fa-list',
+                'icon' => 'fa fa-check-circle',
                 'url' => 'javascript:void()',
                 'name' => 'TMA Marking',
                 'children' => [
@@ -1231,12 +1231,12 @@ class AdminSidebarWidget extends Widget
                 'target' => '_blank',
             ],
             'regional' => [
-                'icon' => 'fa fa-ravelry',
+                'icon' => 'fa fa-outdent',
                 'url' => Url::toRoute(['/regional/index']),
                 'name' => 'Regional Center',
             ],
             'study-center' => [
-                'icon' => 'fa fa-snowflake-o',
+                'icon' => 'fa fa-outdent',
                 'url' => 'javascript:void(0);',
                 'name' => 'Study Center Manager',
                 'children' => [
@@ -1295,7 +1295,7 @@ class AdminSidebarWidget extends Widget
                 ],
             ],
             'transaction' => [
-                'icon' => 'fa fa-money',
+                'icon' => 'fa fa-money-bill-alt',
                 'url' => Url::toRoute(['/transaction/index']),
                 'name' => 'Transaction Status',
             ],
@@ -1318,7 +1318,7 @@ class AdminSidebarWidget extends Widget
             ],
 
             'other-transaction' => [
-                'icon' => 'fa fa-money',
+                'icon' => 'fa fa-money-bill-alt',
                 'url' => Url::toRoute(['/other-transaction/index']),
                 'name' => 'Other Transaction',
             ],
@@ -1549,7 +1549,7 @@ class AdminSidebarWidget extends Widget
                 ],
             ],
             'pcp-allocation' => [
-                'icon' => 'fa fa-list',
+                'icon' => 'fa fa-tasks',
                 'url' => 'javascript:void()',
                 'name' => 'PCP Centre Allocation',
                 'children' => [
@@ -1595,7 +1595,7 @@ class AdminSidebarWidget extends Widget
                 ],
             ],
             'report' => [
-                'icon' => 'fa fa-bar-chart',
+                'icon' => 'fa fa-file-alt',
                 'url' => 'javascript:void()',
                 'name' => 'Reports',
                 'children' => [
@@ -1705,7 +1705,7 @@ class AdminSidebarWidget extends Widget
                 ],
             ],
             'studentreports' => [
-                'icon' => 'fa fa-bar-chart',
+                'icon' => 'fa fa-file-alt',
                 'url' => 'javascript:void()',
                 'name' => 'Student Reports',
                 'children' => [
@@ -1733,7 +1733,7 @@ class AdminSidebarWidget extends Widget
                 ],
             ],
             'student-connection' => [
-                'icon' => '',
+                'icon' => 'fa fa-envelope',
                 'url' => Url::toRoute(['/student-connection/index']),
                 'name' => 'Message Log',
             ],
