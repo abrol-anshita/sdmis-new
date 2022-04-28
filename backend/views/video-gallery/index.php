@@ -2,44 +2,37 @@
 
 use yii\helpers\Html;
 use yii\grid\GridView;
-use yii\helpers\Url;
 use common\models\VideoGallery;
+use yii\helpers\Url;
+
+$types = VideoGallery::getType();
+
+
 
 $this->title = 'Video Gallery Manager';
 $url =  Url::toRoute(['/video-gallery/save']);
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
-
 $this->params['breadcrumb'][] = ['label' => 'Dashboard / Masters', 'url' => Url::toRoute(['home/index'])];
 $this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
 $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-search', 'url' => "javascript:;", 'class' => 'js-searchBreadcrumb'];
 $this->params['breadcrumbMenu'][] = ['label' => 'New', 'icon' => 'fa fa-plus', 'url' => $url];
-?>
 
-<!-- Main container -->
+
+?>
 <?= \backend\widgets\breadcrumb\BreadcrumbWidget::widget() ?>
 
-<?php
-
-$types = VideoGallery::getType();
-
-$this->title = 'Video Gallery Manager';
-$noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
-?>
 <div class="adm-c-mainContainer">
-<div class="adm-c-alert__customized">
+  <div class="adm-c-alert__customized">
     <?= $this->render('/layouts/partials/flash-message.php') ?>
- </div>
-
-<div class="adm-c-tableGrid  adm-c-tableGrid-xs design2">
+  
+  <section class="adm-c-tableGrid  adm-c-tableGrid-xs design2" >
     <div class="adm-c-tableGrid__wrapper">
-        <div class="adm-c-tableGrid__wrapper__head">
+      <div class="adm-c-tableGrid__wrapper__head">
         <?= $this->render('partials/_search-form.php', ['model' => $searchModel]) ?>
-        </div>
-            <div class="adm-c-tableGrid__container">
-                <div class="table__structure table__structure-scrollable">
-                <div class="table__structure__head">
-                </div>
-                 <?php
+        <div class="adm-c-tableGrid__container">
+                     <div id="w0" class="grid-view">
+        <div class="table__structure table__structure-scrollable">
+          <?php
                             $gridView = GridView::begin([
                                 'tableOptions' => [
                                     'class' => 'table'
@@ -155,7 +148,10 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
 
                             $gridView->end();
                             ?>
-            </div>
-         </div>
-     </div>
+        </div>
+        </div>
+        </div>
+      </div>
+    </div>
+  </section>
 </div>

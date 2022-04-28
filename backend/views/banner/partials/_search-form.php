@@ -18,10 +18,10 @@ $form = \yii\bootstrap\ActiveForm::begin([
                 ?>
             </div>
         </div>
-        <li class="filters-wrapper__action">
+        <div class="filters-wrapper__action">
             <?= \yii\helpers\Html::submitButton('Search', ['class' => 'btn theme-button adm-u-pad15_22 text-light mb-1', 'type' => 'submit']) ?>
-        </li>
-    </ul>
+        </div>
+    
 </div>
 <?php \yii\bootstrap\ActiveForm::end(); ?>
 </div>
