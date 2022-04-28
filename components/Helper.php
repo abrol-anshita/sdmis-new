@@ -30,8 +30,7 @@ class Helper
             fclose($fp);
 
             return $saveFilePath;
-        }
-        catch (\Exception $ex) {
+        } catch (\Exception $ex) {
             throw $ex;
         }
     }
@@ -45,7 +44,7 @@ class Helper
         if (strlen($str) <= $len) {
             return $str;
         }
-        $string = ( $cut ? (($ellipsis) ? substr($str, 0, $len - 2) : substr($str, 0, $len) ) : substr($str, 0, strrpos(substr($str, 0, $len), ' ')) );
+        $string = ($cut ? (($ellipsis) ? substr($str, 0, $len - 2) : substr($str, 0, $len)) : substr($str, 0, strrpos(substr($str, 0, $len), ' ')));
         if ($ellipsis) {
             $string .= "...";
         }
@@ -71,18 +70,18 @@ class Helper
         }
 
         // Fallback (PHP 4.2+)
-        mt_srand((double) microtime() * 10000);
+        mt_srand((float) microtime() * 10000);
         $charid = strtolower(md5(uniqid(rand(), true)));
         $hyphen = chr(45);                  // "-"
         $lbrace = $trim ? "" : chr(123);    // "{"
         $rbrace = $trim ? "" : chr(125);    // "}"
         $guidv4 = $lbrace .
-                substr($charid, 0, 8) . $hyphen .
-                substr($charid, 8, 4) . $hyphen .
-                substr($charid, 12, 4) . $hyphen .
-                substr($charid, 16, 4) . $hyphen .
-                substr($charid, 20, 12) .
-                $rbrace;
+            substr($charid, 0, 8) . $hyphen .
+            substr($charid, 8, 4) . $hyphen .
+            substr($charid, 12, 4) . $hyphen .
+            substr($charid, 16, 4) . $hyphen .
+            substr($charid, 20, 12) .
+            $rbrace;
         return $guidv4;
     }
 
@@ -105,7 +104,8 @@ class Helper
             return '0 seconds';
         }
 
-        $timeCalArr = array(365 * 24 * 60 * 60 => 'year',
+        $timeCalArr = array(
+            365 * 24 * 60 * 60 => 'year',
             30 * 24 * 60 * 60 => 'month',
             24 * 60 * 60 => 'day',
             60 * 60 => 'hour',
@@ -113,7 +113,8 @@ class Helper
             1 => 'second'
         );
 
-        $timeElapsedPluralArr = array('year' => 'years',
+        $timeElapsedPluralArr = array(
+            'year' => 'years',
             'month' => 'months',
             'day' => 'days',
             'hour' => 'hr',
@@ -167,8 +168,7 @@ class Helper
             $zip->close();
 
             return $filesArr;
-        }
-        else {
+        } else {
             return FALSE;
         }
     }
@@ -197,21 +197,19 @@ class Helper
                 }
 
                 return $returnArray;
-            }
-            else {
+            } else {
                 switch ($dateType) {
-                    CASE 'SHORT':
+                    case 'SHORT':
                         return $dateObj->format('M d Y');
-                    CASE 'LONG':
+                    case 'LONG':
                         return $dateObj->format('F d Y');
-                    CASE 'META':
+                    case 'META':
                         return $dateObj->format('Y-m-d');
                     default:
                         return $dateObj->format($dateType);
                 }
             }
-        }
-        catch (\Exception $ex) {
+        } catch (\Exception $ex) {
             return $dateTime;
         }
     }
@@ -229,8 +227,7 @@ class Helper
     {
         try {
             return self::getTimezoneDateTime($timestamp, $toTimezone, $format, $fromTimezone);
-        }
-        catch (\Exception $ex) {
+        } catch (\Exception $ex) {
             return $timestamp;
         }
     }
@@ -306,8 +303,7 @@ class Helper
         foreach ($period as $dt) {
             if (!$isSeprateMonthYear) {
                 $list[] = $dt->format("Y") . '-' . $dt->format("m");
-            }
-            else {
+            } else {
                 $list[] = [
                     'month' => $dt->format("m"),
                     'year' => $dt->format("Y")
@@ -341,20 +337,18 @@ class Helper
         //Just get the headers if we can or else use the SERVER global
         if (function_exists('apache_request_headers')) {
             $headers = apache_request_headers();
-        }
-        else {
+        } else {
             $headers = $_SERVER;
         }
 
         //Get the forwarded IP if it exists
         if (array_key_exists('X-Forwarded-For', $headers) && filter_var($headers['X-Forwarded-For'], FILTER_VALIDATE_IP, FILTER_FLAG_IPV4)) {
             $the_ip = $headers['X-Forwarded-For'];
-        }
-        elseif (array_key_exists('HTTP_X_FORWARDED_FOR', $headers) && filter_var($headers['HTTP_X_FORWARDED_FOR'], FILTER_VALIDATE_IP, FILTER_FLAG_IPV4)
+        } elseif (
+            array_key_exists('HTTP_X_FORWARDED_FOR', $headers) && filter_var($headers['HTTP_X_FORWARDED_FOR'], FILTER_VALIDATE_IP, FILTER_FLAG_IPV4)
         ) {
             $the_ip = $headers['HTTP_X_FORWARDED_FOR'];
-        }
-        else {
+        } else {
             $the_ip = filter_var($_SERVER['REMOTE_ADDR'], FILTER_VALIDATE_IP, FILTER_FLAG_IPV4);
         }
 
@@ -391,8 +385,7 @@ class Helper
         if (is_null($length)) {
             $mask = substr($mask, $start);
             $str = substr_replace($str, $mask, $start);
-        }
-        else {
+        } else {
             $mask = substr($mask, $start, $length);
             $str = substr_replace($str, $mask, $start, $length);
         }
@@ -408,21 +401,21 @@ class Helper
     {
         $curl = curl_init();
         curl_setopt_array($curl, array(
-          CURLOPT_URL => $url,
-          CURLOPT_RETURNTRANSFER => true,
-          CURLOPT_ENCODING => "",
-          CURLOPT_MAXREDIRS => 10,
-          CURLOPT_TIMEOUT => 0,
-          CURLOPT_FOLLOWLOCATION => true,
-          CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
-          CURLOPT_CUSTOMREQUEST => "GET",
+            CURLOPT_URL => $url,
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_ENCODING => "",
+            CURLOPT_MAXREDIRS => 10,
+            CURLOPT_TIMEOUT => 0,
+            CURLOPT_FOLLOWLOCATION => true,
+            CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+            CURLOPT_CUSTOMREQUEST => "GET",
         ));
 
         curl_exec($curl);
         $response = curl_getinfo($curl, CURLINFO_HTTP_CODE);
-        
+
         curl_close($curl);
-        
+
         return ($response == 200) ? TRUE : FALSE;
     }
 
@@ -455,18 +448,18 @@ class Helper
         $days = (int) $end->diff($start)->format("%a");
         return $days;
     }
-    
+
     public static function emailMasking($email)
     {
         $maskEmail = '';
-        if(!empty($email)){
-            $splitEmail = explode('@',$email);
+        if (!empty($email)) {
+            $splitEmail = explode('@', $email);
             $emailDomain = preg_replace('/\./', '[dot]', $splitEmail[1], 1);
             $maskEmail = $splitEmail[0] . '[at]' . $emailDomain;
         }
         return $maskEmail;
     }
-    
+
     public static function passwordRegex($minlength = 8, $smallCharac = 'a-z', $minsmallCharaLen = 1, $bigCharac = 'A-Z', $minbigCharaLen = 1, $number = '\d', $minNumberLen = 1, $specialChara = '\W', $specialCharaLen = 1)
     {
         $startRegex = '/^\S*';
@@ -480,42 +473,42 @@ class Helper
         $finalRegex = $startRegex . $minimunLength . $smallCharacter . $bigCharacter . $number . $specialCharacter . $endRegex;
         return $finalRegex;
     }
-    
+
     public static function checkUploadFileContent($filePath)
     {
         $contents = file_get_contents($filePath);
-        if(strpos($contents, '<script>') !== false) {
+        if (strpos($contents, '<script>') !== false) {
             return false;
         }
         $mysqlParams = ['select', 'SELECT', 'drop', 'DROP', 'database', 'DATABASE', 'show', 'SHOW', 'tables', 'TABLES'];
-        
+
         foreach ($mysqlParams as $params) {
-            if(strpos($contents, $params) !== false) {
+            if (strpos($contents, $params) !== false) {
                 return false;
             }
         }
-        
+
         return true;
     }
-    
+
     public static function getCurrencyRate()
     {
         $currencyData = file_get_contents(Yii::$app->params['currencyApiNew']);
         $currencyDataArr = \yii\helpers\Json::decode($currencyData);
 
-        if(empty($currencyData) || empty($currencyDataArr['USD_INR'])){
+        if (empty($currencyData) || empty($currencyDataArr['USD_INR'])) {
             return false;
         }
-        
+
         return round($currencyDataArr['USD_INR'], 2);
     }
 
     public static function buildUrl($url, $params = [])
     {
         $temp[] = $url;
-        if(!empty($params)) {
-            foreach($params as $key => $data) {
-                if(!empty($data)) {
+        if (!empty($params)) {
+            foreach ($params as $key => $data) {
+                if (!empty($data)) {
                     $temp[$key] = $data;
                 }
             }
@@ -523,10 +516,48 @@ class Helper
 
         return \yii\helpers\Url::toRoute($temp);
     }
-    
-    public static function getUTCTimestampFormat($timestamp = '') {
+
+    public static function getUTCTimestampFormat($timestamp = '')
+    {
         $timestamp = $timestamp ?? time();
-        return date('Y-m-d', $timestamp).'T'.date('H:i:s').'.000Z';
+        return date('Y-m-d', $timestamp) . 'T' . date('H:i:s') . '.000Z';
     }
 
+    public static function integerToRoman($integer)
+    {
+        // Convert the integer into an integer (just to make sure)
+        $integer = intval($integer);
+        $result = '';
+
+        // Create a lookup array that contains all of the Roman numerals.
+        $lookup = array(
+            'M' => 1000,
+            'CM' => 900,
+            'D' => 500,
+            'CD' => 400,
+            'C' => 100,
+            'XC' => 90,
+            'L' => 50,
+            'XL' => 40,
+            'X' => 10,
+            'IX' => 9,
+            'V' => 5,
+            'IV' => 4,
+            'I' => 1
+        );
+
+        foreach ($lookup as $roman => $value) {
+            // Determine the number of matches
+            $matches = intval($integer / $value);
+
+            // Add the same number of characters to the string
+            $result .= str_repeat($roman, $matches);
+
+            // Set the integer to be the remainder of the integer and the value
+            $integer = $integer % $value;
+        }
+
+        // The Roman numeral should be built, return it
+        return $result;
+    }
 }

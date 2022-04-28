@@ -810,19 +810,20 @@ class RegistrationForm extends \yii\base\Model
                 $this->correspondence_telephone_code = $permanentAddress['std_code'];
                 $this->correspondence_telephone_no = $permanentAddress['telephone'];
                 $this->correspondence_pin_code = $permanentAddress['pincode'];
-            }
-            else {
+            } else {
                 $correspondenceAddress = StudentAddress::findByStudentId($studentId, [
                             'addressType' => StudentAddress::TYPE_CORRESPONDENCE
                 ]);
-                $this->correspondence_house_no = $correspondenceAddress['house_number'];
-                $this->correspondence_street = $correspondenceAddress['street'];
-                $this->correspondence_village = $correspondenceAddress['village'];
-                $this->correspondence_state = $correspondenceAddress['state_code'];
-                $this->correspondence_district = $correspondenceAddress['district_code'];
-                $this->correspondence_telephone_code = $correspondenceAddress['std_code'];
-                $this->correspondence_telephone_no = $correspondenceAddress['telephone'];
-                $this->correspondence_pin_code = $correspondenceAddress['pincode'];
+                if ($correspondenceAddress) {
+                    $this->correspondence_house_no = $correspondenceAddress['house_number'];
+                    $this->correspondence_street = $correspondenceAddress['street'];
+                    $this->correspondence_village = $correspondenceAddress['village'];
+                    $this->correspondence_state = $correspondenceAddress['state_code'];
+                    $this->correspondence_district = $correspondenceAddress['district_code'];
+                    $this->correspondence_telephone_code = $correspondenceAddress['std_code'];
+                    $this->correspondence_telephone_no = $correspondenceAddress['telephone'];
+                    $this->correspondence_pin_code = $correspondenceAddress['pincode'];
+                }                
             }
         }
     }

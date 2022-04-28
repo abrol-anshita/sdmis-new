@@ -17,7 +17,10 @@ class RegistrationController extends BaseApiController
         ];
         if (in_array($action->id, $noAuthenticationActions)) {
             $this->roleDetails = FALSE;
-            $this->basicAuthorization = false;
+            $this->basicAuthorization = false;            
+        }
+        if (\Yii::$app->params['applicationEnv'] != 'PROD') {
+            $this->encryption = false;
         }
         return parent::beforeAction($action);
     }
@@ -82,6 +85,16 @@ class RegistrationController extends BaseApiController
                 ];
                 $model->load($regFormParams);
                 $model->gender = $postParams['gender'];
+                $previous_qualification = \components\Helper::integerToRoman($postParams['previous_qualification']);
+                if ($previous_qualification) {
+                    $preQualModel = \common\models\ListType::findByListType(\common\models\ListType::PREVIOUS_QUAL, [
+                        'name' => $previous_qualification,
+                        'resultCount' => ModelCache::RETURN_ONE
+                    ]);
+                    if ($preQualModel) {
+                        $model->previous_qualification = $preQualModel['id'];
+                    }
+                }
                 
                 // print_r($regFormParams);die;
                 if ($model->validate() && $model->validateBasicDetail() && $model->postBasicDetails()) {

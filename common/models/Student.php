@@ -1725,7 +1725,7 @@ class Student extends BaseStudent implements IdentityInterface
         return self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
     }
 
-    public static function generateReferenceNumber($studentId)
+    public static function generateReferenceNumber($studentId, $returnRefNo = false)
     {
         $studentModel = Student::findById($studentId, ['resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
         if ($studentModel == NULL) {
@@ -1815,6 +1815,10 @@ class Student extends BaseStudent implements IdentityInterface
         }
         if ($studentModel->pay_status == Student::PAY_STATUS_PAID && !empty($studentModel->reference_no) && in_array($studentModel->course_code,[\common\models\Course::SECONDARY, \common\models\Course::SENIOR_SECONDARY])) {
             // Yii::$app->bleapApi->registerStudent($studentModel->id);
+        }
+
+        if ($returnRefNo) {
+            return $studentModel->reference_no;
         }
 
         return TRUE;
