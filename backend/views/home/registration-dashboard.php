@@ -1,21 +1,21 @@
-
 <?php
-$this->title = "Dashboard / Stream wise counters";
 
-//echo '<pre>'; print_r($counters);die;
+use yii\helpers\Html;
+use yii\grid\GridView;
+use yii\helpers\Url;
+
+$this->title = 'Stream wise counters';
+$url =  Url::toRoute(['/medium/save']);
+
+
+$this->params['breadcrumb'][] = ['label' => 'Dashboard', 'url' => Url::toRoute(['home/index'])];
+$this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
+// $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-search', 'url' => "javascript:;", 'class' => 'js-searchBreadcrumb'];
+// $this->params['breadcrumbMenu'][] = ['label' => 'New', 'icon' => 'fa fa-plus', 'url' => $url];
+
 ?>
+<?= \backend\widgets\breadcrumb\BreadcrumbWidget::widget() ?>
 
-
-
-<div class="adm-c-pageHeader design1 cmt-15">
-      <div class="adm-c-pageHeader__item">
-      <nav aria-label="breadcrumb">
-        <ol class="breadcrumb adm-c-pageHeader__breadcrumb">
-             <li class="breadcrumb-item "><a href="javascript:void()"><?= $this->title ?></a></li>
-      </ol>
-      </nav>
-    </div>
-</div>
 
 <div class="page-main-content">
     <section class="adm-c-mainContainer">
@@ -26,11 +26,7 @@ $this->title = "Dashboard / Stream wise counters";
                 <div class="adm-c-tableGrid__container">
                     <div class="adm-c-tableGrid__box table-responsive withScroll">
                       
-                           <!-- <div class="table__structure__head">
-                                <div class="section-head">
-                                    <div class="section-head--title has-padding-bottom-10 has-padding-top-10">Stream Wise Counters</div>
-                                </div>
-                            </div>-->
+                
                             <div class="grid-view">
                                 <div class="c-table__elements c-table__elements--withborder">
                                 <div class="c-table__elements-gridinfo">
@@ -41,9 +37,7 @@ $this->title = "Dashboard / Stream wise counters";
                                             <div class="summary">Showing <strong>1 - 5</strong> of <strong>5</strong> items.</div>
                                         </div>             
                                     </div>    
-                                    <!-- <div class="grid__results-pagination">
-                                        <div class="c-pagination"></div>
-                                    </div> -->
+                                  
                                  </div>
                                     </div>
                                 </div>
