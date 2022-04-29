@@ -112,7 +112,7 @@ $form = ActiveForm::begin([
             ['class' => 'chzn-select']
         )->label('Status');
     ?>
-    <?=
+    <!-- </?=
         $form->field($model, 'file', [
             'options' => ['class' => ''],
             'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
@@ -123,6 +123,15 @@ $form = ActiveForm::begin([
         </a></div>{hint}\n{error}"
         
         ])->label('Select File');
+    ?> -->
+    <?=
+        $form->field($model, 'file', [
+            'template' => "{label}\n <div class='form-group'>
+                            <div class='cop-form--container'><div class='cop-form__uploader design2 design2--auto'id='supportDocument'><span class='cop-form__uploader--btn'><i class='fa fa-arrow-up' ></i></span><p class='cop-form__uploader--text'><span>Upload images, pdf &amp; doc extra</span></p> {input} \n{error}</div></div> </div> \n{hint}",
+            'options' => ['class' => 'form-grider cop-form design1'],
+            'labelOptions' => ['class' => 'head-wrapper']])
+        ->fileInput(['class' => 'd-none upload',])
+        ->label('Select File');
     ?>
     </div>
 
