@@ -671,20 +671,26 @@ $form = yii\bootstrap\ActiveForm::begin([
                      </div>
                  </div>
              </div>
+             <div class="form-grider design1" data-index='38'>
+                <div class="cop-form--container">
+                    <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">  
+                            
+                              <?=
+                                $form->field($model, 'marksheet_received', [
+                                    'template' => "{label}\n{input}\n{hint}\n{error}",
+                                ])
+                                ->dropDownList(
+                                    [
+                                        Student::MARSHEET_RECEIVED_YES => 'Received', 
+                                        Student::MARSHEET_RECEIVED_NO => 'Not Received'
+                                    ], ['class' => 'chzn-select', 'prompt' => 'Failed Marksheet Status']
+                            )->label(FALSE);
+                                ?>
+                     </div>
+                 </div>
+             </div>
              <?php endif; ?>
-            <li data-index='38'>
-                <?=
-                        $form->field($model, 'marksheet_received', [
-                            'template' => "{label}\n{input}\n{hint}\n{error}",
-                        ])
-                        ->dropDownList(
-                                [
-                                    Student::MARSHEET_RECEIVED_YES => 'Received', 
-                                    Student::MARSHEET_RECEIVED_NO => 'Not Received'
-                                ], ['class' => 'chzn-select', 'prompt' => 'Failed Marksheet Status']
-                        )->label(FALSE);
-                ?>
-            </li>
+     
             <li data-index='39'>
                 <?=
                         $form->field($model, 'admission_category', [

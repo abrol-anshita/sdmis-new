@@ -29,7 +29,7 @@ $form = ActiveForm::begin([
             'template' => "<div class='head-wrapper'><div class='head-wrapper__title'>{label}</div></div><div class='cop-form--container'>{input}</div>{hint}\n{error}"
         ])->textInput([
             'autofocus' => false,
-            'class' => 'selectdatePicker cop-form--container-field fs14__regular adm-u-fieldHeight48',
+            'class' => ' cop-form--container-field fs14__regular adm-u-fieldHeight48',
             'autocomplete' => 'off',
             'placeholder' => 'Name'
         ])->label('Name');
