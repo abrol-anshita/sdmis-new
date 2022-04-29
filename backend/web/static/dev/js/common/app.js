@@ -10,30 +10,53 @@
             $(elem).on('click', function (e) {
                 e.preventDefault();
                 e.stopPropagation();
-                var url = $(this).attr('href');
-                if (typeof url === "undefined" || url === "") {
+                // alert();
+                // console.log($(this).attr('href'));
+                var url = baseHttpPath + $(this).attr('href');
+                if (typeof url == "undefined" || url == "") {
                     return;
                 }
                 bootbox.confirm({
-                    title: opts.title,
-                    message: opts.message,
+                    title: "Confirm",
+                    message: 'Do you really want to delete this record?',
                     className: "modal__wrapper",
                     buttons: {
                         confirm: {
                             label: 'Yes',
-                            className: 'button small blue'
+                            className: 'c-button c-button-rounded c-button-success'
                         },
                         cancel: {
                             label: 'Cancel',
-                            className: 'button small grey'
+                            className: 'c-button c-button-rounded c-button-inverse'
                         }
                     },
                     callback: function (result) {
-                        if (result === true) {
+                        if (result == true) {
                             window.location = url;
                         }
+        
                     }
                 });
+                // bootbox.confirm({
+                //     title: opts.title,
+                //     message: opts.message,
+                //     className: "modal__wrapper",
+                //     buttons: {
+                //         confirm: {
+                //             label: 'Yes',
+                //             className: 'button small blue'
+                //         },
+                //         cancel: {
+                //             label: 'Cancel',
+                //             className: 'button small grey'
+                //         }
+                //     },
+                //     callback: function (result) {
+                //         if (result === true) {
+                //             window.location.reload();
+                //         }
+                //     }
+                // });
             });
         });
 
@@ -177,7 +200,7 @@
         format: 'dd-mm-yyyy'
     });
     
-    $('.deleteRecord').confirmMessage();
+    $('.deleteConfirmation').confirmMessage();
     
        // Nice scrolling issue fixed.
     $('.section-head__optionSets--filter').on('click', function () {

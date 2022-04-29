@@ -885,3 +885,18 @@
 td.title_center {
     text-align: center;
 }
+
+.bootbox.modal {
+ z-index:99999;
+
+ &.in {
+  opacity:1;
+ }
+}
+
+.modal-backdrop.fade {
+ &.in{
+   opacity: 0.5;
+   z-index: 1040;
+ }
+}

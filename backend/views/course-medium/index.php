@@ -107,7 +107,7 @@ $this->params['breadcrumbMenu'][] = ['label' => 'New', 'icon' => 'fa fa-plus', '
                                             'delete' => function ($url, $model, $key) {
                                                 return Html::a('<i class="far fa-trash-alt"></i>', yii\helpers\Url::toRoute(['course-medium/delete', 'courseCode' => $model->course_code, 'mediumCode' => $model->medium_code]), [
                                                     'title' => Yii::t('yii', 'Delete'),
-                                                    'class' => 'delete deleteRecord action-bars__link',
+                                                    'class' => 'delete deleteConfirmation action-bars__link',
                                                 ]);
                                             },
                                         ],
