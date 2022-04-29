@@ -15,6 +15,7 @@ $form = yii\bootstrap\ActiveForm::begin([
             ]
         ]);
 ?>
+
 <div class="filters-wrapper hide adm-u-pad7_10" <?= (isset($searchParams['StudentSearch']) && !empty($searchParams['StudentSearch'])) ? "style='display:block;'" : "" ?>>
     <div class="adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col4 col4--withButton">
         <div class="form-grider design1" data-index='1'>
@@ -671,19 +672,19 @@ $form = yii\bootstrap\ActiveForm::begin([
                      </div>
                  </div>
              </div>
-             <div class="form-grider design1" data-index='38'>
+             <div class="form-grider design1" data-index='39'>
                 <div class="cop-form--container">
                     <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">  
                             
                               <?=
-                                $form->field($model, 'marksheet_received', [
+                                $form->field($model, 'admission_category', [
                                     'template' => "{label}\n{input}\n{hint}\n{error}",
                                 ])
                                 ->dropDownList(
                                     [
-                                        Student::MARSHEET_RECEIVED_YES => 'Received', 
-                                        Student::MARSHEET_RECEIVED_NO => 'Not Received'
-                                    ], ['class' => 'chzn-select', 'prompt' => 'Failed Marksheet Status']
+                                    Student::ADMISSION_TYPE_DOMESTIC => 'Domestic', 
+                                    Student::ADMISSION_TYPE_FOREIGN => 'Foreign'
+                                    ], ['class' => 'chzn-select', 'prompt' => 'Admission Category']
                             )->label(FALSE);
                                 ?>
                      </div>
@@ -691,84 +692,93 @@ $form = yii\bootstrap\ActiveForm::begin([
              </div>
              <?php endif; ?>
      
-            <li data-index='39'>
-                <?=
-                        $form->field($model, 'admission_category', [
-                            'template' => "{label}\n{input}\n{hint}\n{error}",
-                        ])
-                        ->dropDownList(
-                                [
-                                Student::ADMISSION_TYPE_DOMESTIC => 'Domestic', 
-                                Student::ADMISSION_TYPE_FOREIGN => 'Foreign'
-                                ], ['class' => 'chzn-select', 'prompt' => 'Admission Category']
-                        )->label(FALSE);
-                ?>
-            </li>
-            <li data-index='40'>
-                <?=
-                        $form->field($model, 'form_step', [
-                            'template' => "{label}\n{input}\n{hint}\n{error}",
-                        ])
-                        ->dropDownList(
-                                [
-                                    1 => '1', 
-                                    2 => '2',
-                                    3 => '3',
-                                    4 => '4',
-                                    5 => '5',
-                                ], ['class' => 'chzn-select', 'prompt' => 'Form Step']
-                        )->label(FALSE);
-                ?>
-            </li>
-      
+             <div class="form-grider design1" data-index='40'>
+                <div class="cop-form--container">
+                    <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">  
+                            
+                              <?=
+                                $form->field($model, 'form_step', [
+                                    'template' => "{label}\n{input}\n{hint}\n{error}",
+                                ])
+                                ->dropDownList(
+                                    [
+                                        1 => '1', 
+                                        2 => '2',
+                                        3 => '3',
+                                        4 => '4',
+                                        5 => '5',
+                                    ], ['class' => 'chzn-select', 'prompt' => 'Form Step']
+                            )->label(FALSE);
+                                ?>
+                     </div>
+                 </div>
+             </div>
+
         <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole() || \Yii::$app->user->hasMakerRole()): ?>
-            <li data-index='41'>
-                <?=
-                $form->field($model, 'master_name')->textInput([
-                    'class' => 'c9n-ippt',
-                    'placeholder' => 'Student Master Name',
-                    'autocomplete' => 'off'
-                ])->label(FALSE);
-                ?>
-            </li>
+            <div class="form-grider design1" data-index='41'>
+                <div class="cop-form--container">
+                    <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">  
+                            
+                            <?=
+                                $form->field($model, 'master_name')->textInput([
+                                    'placeholder' => 'Student Master Name',
+                                    'class'      =>  'cop-form--container-field fs14__regular adm-u-fieldHeight48 to_date'
+                                ])->label(FALSE)
+                            ?>
+                     </div>
+                 </div>
+             </div>
+
         <?php endif; ?>
-        
-        <li data-index='42'>
-            <div class="cog-select">
-                <?=
+
+        <div class="form-grider design1" data-index='42'>
+                <div class="cop-form--container">
+                    <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">  
+                            
+                    <?=
                         $form->field($model, 'is_deleted', [
                             'template' => "{label}\n{input}\n{hint}\n{error}",
                         ])
                         ->dropDownList([0 => 'Is Deleted No', 1 => 'Is Deleted Yes',], ['class' => 'chzn-select', 'prompt' => 'Select Is Deleted Status']
                         )->label(FALSE);
                 ?>
-            </div>
-        </li>
-        <li data-index='43'>
-            <div class="cog-select">
-                <?=
+                     </div>
+                 </div>
+             </div>
+        
+             <div class="form-grider design1" data-index='43'>
+                <div class="cop-form--container">
+                    <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">  
+                            
+                    <?=
                         $form->field($model, 'vos_pay_status', [
                             'template' => "{label}\n{input}\n{hint}\n{error}",
                         ])
                         ->dropDownList(
-                                [0 => 'No', 1 => 'Yes'], ['class' => 'chzn-select', 'prompt' => 'Select VOS Payment Status']
-                        )->label(FALSE);
+                            [0 => 'No', 1 => 'Yes'], ['class' => 'chzn-select', 'prompt' => 'Select VOS Payment Status']
+                    )->label(FALSE);
                 ?>
-            </div>
-        </li>
-        <li class="action-button">
-            <?= \yii\helpers\Html::submitButton('Search', ['class' => 'button blue small', 'type' => 'submit']) ?>
-        </li>
-        <li class="action-button">
-            <a href="<?= yii\helpers\Url::toRoute(['/' . Yii::$app->request->getPathInfo()]) ?>" class="button grey small has-margin-left-10">Reset</a>
-        </li>
+                     </div>
+                 </div>
+             </div>
+ 
+        <div class="action-button">
+            <?= \yii\helpers\Html::submitButton('Search', ['class' => 'btn btn-primary adm-u-pad20-25 theme-button mb-3', 'type' => 'submit']) ?>
+          </div>
+
+        <div class="action-button">
+            <a href="<?= yii\helpers\Url::toRoute(['/' . Yii::$app->request->getPathInfo()]) ?>" class="btn  adm-u-pad20 ml-3 mr-3 btn-secondary ">Reset</a>
+        </div>
+
         <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole()): ?>
-            <li class="action-button">
-                <input type="submit" class="button blue small exportStudent" value="Export" formaction="/student/export-student">
-            </li>
+            <div class="action-button">
+                <input type="submit" class="btn btn-primary adm-u-pad20 theme-button mb-3" value="Export" formaction="/student/export-student">
+        </div>
+
         <?php endif; ?>
       </div>
     <span class="pull-right has-margin-bottom-10"><a href="javascript:;" class="link-blue showMoreFilter more">More advance filter <i class="fa fa-caret-down"></i></a></span>
     <div class="clearfix"></div>
 </div>
 <?php \yii\bootstrap\ActiveForm::end(); ?>
+        </div>

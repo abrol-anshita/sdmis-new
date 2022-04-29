@@ -95,31 +95,29 @@ if (Yii::$app->user->hasProjectManagerRole()) {
 }
 $this->registerJs('CommonStudentController.listing();');
 ?>
-<div class="adm-c-mainContainer">
-    <div class="adm-c-alert__customized">
+
     <?= $this->render('/layouts/partials/flash-message.php') ?>
-</div>
-    <div class="col-md-12 col-sm-12 col-xs-12">
+
   
         <section class="adm-c-tableGrid  adm-c-tableGrid-xs design2">
             <div class="adm-c-tableGrid__wrapper">
                 <div class="adm-c-tableGrid__wrapper__head">
                   <?= $this->render('partials/_search-form.php', ['model' => $searchModel, 'url' => isset($searchUrl) ? $searchUrl : '']) ?>
 
-                    <div class="adm-c-tableGrid__container">
+                  
                        
-                        <div class="table__structure table__structure-scrollable">
+                        <!-- <div class="table__structure table__structure-scrollable">
                             <div class="section-head__optionSets--filter"><i class="fa fa-search"></i>&nbsp;&nbsp;Search <i class="icon fa fa-angle-down"></i></div>
                              <?php if (Yii::$app->user->hasOnDemandMakerRole() || Yii::$app->user->hasMakerRole()): ?>
-                                <!-- <div class="section-head__optionSets--dropdown cog-select">
+                          <div class="section-head__optionSets--dropdown cog-select">
 
                                     <select class="chzn-select moreActionPerform" data-url="<?= isset($exportUrl) ? $exportUrl.''.$queryString : Url::toRoute(['student/download']) ?>">
                                         <option value="">More Action</option>
                                         <option value="export">Export</option>
                                     </select> -->
-                                </div> 
+                              
                             <?php endif;?>
-                        </div>
+                        </div> -->
                     </div>
                   
                 </div>
@@ -493,7 +491,7 @@ $this->registerJs('CommonStudentController.listing();');
                 ?>
             </div>
         </section>
-    </div>
+    
 </div>
 
 <div id="exportModal" class="modal modal__wrapper fade">
