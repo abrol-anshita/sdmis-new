@@ -156,6 +156,14 @@
                             color: $white;
                             font-weight: normal;
                             @extend .fs12;
+                            &.badge--spins {
+                                .spinner {
+                                    display: inline-block; 
+                                }
+                                .title {
+                                    display: none;
+                                }
+                            }
                         }
 
                         &.action__column {
