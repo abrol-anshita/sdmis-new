@@ -1,40 +1,21 @@
 <?php
-$this->title = "Student Manager";
 
-//echo '<pre>'; print_r($counters);die;
-?>
+use yii\helpers\Html;
+use yii\grid\GridView;
+use yii\helpers\Url;
 
-<div class="adm-c-pageHeader design1 cmt-15">
-      <div class="adm-c-pageHeader__item">
-      <nav aria-label="breadcrumb">
-        <ol class="breadcrumb adm-c-pageHeader__breadcrumb">
-             <li class="breadcrumb-item "><a href="/admin/home/index"><?= $this->title ?></a></li>
-      </ol>
-      </nav>
-    </div>
-    <div class="adm-c-pageHeader__item ml-auto">
-      <ul class="adm-c-pageHeader__action">
-            <li class="adm-c-pageHeader__action-item">
-              <a href="javascript:;" class="adm-c-pageHeader__action-item-link js-searchBreadcrumb">
-                  <span class="adm-c-pageHeader__action-item-icon fa fa-search"></span>
-                     <span class="adm-c-pageHeader__action-item-value">Search</span>
-              </a>
-            </li>
-             <li class="adm-c-pageHeader__action-item">
-                <a href="/admin/user/create" class="adm-c-pageHeader__action-item-link ">
-                    <span class="adm-c-pageHeader__action-item-icon fa fa-plus"></span>
-                    <span class="adm-c-pageHeader__action-item-value">Create</span>
-                 </a>
-             </li>
-         </ul>
-    </div>
-</div>
 
-<?php
 $this->title = 'Student Manager';
-$noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
-?>
+$url =  Url::toRoute(['/banner/save']);
+$noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
+$this->params['breadcrumb'][] = ['label' => 'Dashboard', 'url' => Url::toRoute(['home/index'])];
+$this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
+$this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-search', 'url' => "javascript:;", 'class' => 'js-searchBreadcrumb'];
+$this->params['breadcrumbMenu'][] = ['label' => 'New', 'icon' => 'fa fa-plus', 'url' => $url];
 
+
+?>
+<?= \backend\widgets\breadcrumb\BreadcrumbWidget::widget() ?>
 
 
 

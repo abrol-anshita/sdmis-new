@@ -95,28 +95,33 @@ if (Yii::$app->user->hasProjectManagerRole()) {
 }
 $this->registerJs('CommonStudentController.listing();');
 ?>
-<div class="row">
+<div class="adm-c-mainContainer">
+    <div class="adm-c-alert__customized">
+    <?= $this->render('/layouts/partials/flash-message.php') ?>
+</div>
     <div class="col-md-12 col-sm-12 col-xs-12">
-        <?= $this->render('/layouts/partials/flash-message.php') ?>
-        <section class="widget__wrapper">
-            <div class="table__structure table__structure-scrollable">
-                <div class="table__structure__head">
-                    <div class="section-head">
-                        <div class="section-head--title"><?= $title ?></div>
-                        <div class="section-head__optionSets">
+  
+        <section class="adm-c-tableGrid  adm-c-tableGrid-xs design2">
+            <div class="adm-c-tableGrid__wrapper">
+                <div class="adm-c-tableGrid__wrapper__head">
+                  <?= $this->render('partials/_search-form.php', ['model' => $searchModel, 'url' => isset($searchUrl) ? $searchUrl : '']) ?>
+
+                    <div class="adm-c-tableGrid__container">
+                       
+                        <div class="table__structure table__structure-scrollable">
                             <div class="section-head__optionSets--filter"><i class="fa fa-search"></i>&nbsp;&nbsp;Search <i class="icon fa fa-angle-down"></i></div>
                              <?php if (Yii::$app->user->hasOnDemandMakerRole() || Yii::$app->user->hasMakerRole()): ?>
-                                <div class="section-head__optionSets--dropdown cog-select">
+                                <!-- <div class="section-head__optionSets--dropdown cog-select">
 
                                     <select class="chzn-select moreActionPerform" data-url="<?= isset($exportUrl) ? $exportUrl.''.$queryString : Url::toRoute(['student/download']) ?>">
                                         <option value="">More Action</option>
                                         <option value="export">Export</option>
-                                    </select>
-                                </div>
+                                    </select> -->
+                                </div> 
                             <?php endif;?>
                         </div>
                     </div>
-                    <?= $this->render('partials/_search-form.php', ['model' => $searchModel, 'url' => isset($searchUrl) ? $searchUrl : '']) ?>
+                  
                 </div>
                 <?php
                 $gridView = GridView::begin([
