@@ -25,7 +25,7 @@ class LogStudentProfile extends BaseLogStudentProfile
     const COURSE_NAME_OBE_A = 3;
     const COURSE_NAME_OBE_B = 5;
     const COURSE_NAME_OBE_C = 8;
-
+    const SOURCE_TYPE_TEJASVINI = 'tejasvini';    
 
     /**
      * @inheritdoc
@@ -137,7 +137,7 @@ class LogStudentProfile extends BaseLogStudentProfile
     public static function attributeApiMapping()
     {
         return [
-            'id' => 'id',
+            'tejasvini_id' => 'id',
             'application_no' => 'applicationNo',
             'reference_no' => 'referenceNo',
             'enrollment_no' => 'enrollmentNo',
@@ -195,7 +195,15 @@ class LogStudentProfile extends BaseLogStudentProfile
             'cluster_name' => 'clusterName',
             'club_name' => 'clubName',
             'niosAgywSubjectDetails' => 'niosAgywSubjectDetails',
-            'master_status' => 'masterStatus'
+            'master_status' => 'masterStatus',
+            'photo_url' => 'photoUrl',
+            'photo_bytes' => 'photoBytes',
+            'signature_url' => 'signatureUrl',
+            'signature_bytes' => 'signatureBytes',
+            'dob_proof_url' => 'dobProofUrl',
+            'dob_proof_bytes' => 'dobProofBytes',
+            'address_Proof_url' => 'addressProofUrl',
+            'address_proof_bytes' => 'addressProofBytes'
         ];
     }
 
@@ -247,7 +255,10 @@ class LogStudentProfile extends BaseLogStudentProfile
                     }
                 }
                 $logStudentProfileModel->student_id = null;
+                $logStudentProfileModel->source_type = self::SOURCE_TYPE_TEJASVINI;
                 $logStudentProfileModel->course_name = (int) $logStudentProfileModel->course_name;
+                // $logStudentProfileModel->recieved_data = json_encode($logStudentData);
+                $logStudentProfileModel->recieved_data = 'tteee';
                 // echo '<pre>'; print_r($logStudentProfileModel);die;
                 if ($logStudentProfileModel->save()) {
                     continue;
@@ -265,12 +276,16 @@ class LogStudentProfile extends BaseLogStudentProfile
 
         try {
             $logStudentProfileModels = self::findByParams([
-                'statusVal' => [self::STATUS_PENDING, self::STATUS_REJECTED],
+                'statusVal' => [
+                    self::STATUS_PENDING, 
+                    // self::STATUS_REJECTED
+                ],
                 'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
                 'resultCount' => ModelCache::RETURN_ALL
             ]);
+            $responseData = [];
             // echo '<pre>'; print_r($logStudentProfileModels);die;
-            foreach ($logStudentProfileModels as $logStudentModel) {
+            foreach ($logStudentProfileModels as $lsk=>$logStudentModel) {                
                 // echo $logStudentModel->id. '<br>';
                 $transaction = Yii::$app->db->beginTransaction();
                 // echo '<pre>';print_r($logStudentData);die;
@@ -496,6 +511,8 @@ class LogStudentProfile extends BaseLogStudentProfile
 
                     // echo '<pre>'; print_r($studentModel);die;
                     // stream code and block for testing
+                    $studentModel->regional_code = \common\models\Regional::REGION_CODE_RANCHI;
+                    $studentModel->academic_year_code = \common\models\AcademicYear::ACADEMIC_YEAR_2022;
                     if ($logStudentModel->course_name == self::COURSE_NAME_SENIOR_SECONDARY) {
                         $studentModel->stream_code = Stream::STREAM_1CODE;
                         $studentModel->block_code = Block::BLOCK_1CODE;
@@ -524,31 +541,41 @@ class LogStudentProfile extends BaseLogStudentProfile
                         'dob' => date('Y-m-d', strtotime($studentModel->date_of_birth)),
                         'gender' => strtolower($studentModel->gender),
                     ];
-                    $result = Student::checkUniqueStudent($studentModel['courseCode'], $nameParams);
+                    $result = Student::checkUniqueStudent($studentModel->course_code, $nameParams);
 
                     if ($result === true) {
                         throw new Exception('Student details already exist');
                     }
                     
                     Student::ValidateDateOfBirth([
-                        'dob' => $studentModel->date_of_birth,
+                        'dob' => date('Y-m-d', strtotime($studentModel->date_of_birth)),
                         'streamCode' => $studentModel->stream_code,
                         'blockCode' => $studentModel->block_code,
                         'courseCode' => $studentModel->course_code,
                         'academicYearCode' => $studentModel->academic_year_code
                     ]);
-                    
+                    $responseData[0] = [
+                        "applicationNo" => $logStudentModel->application_no,
+                        "niosStatus" => "Pending",
+                        "error" => "",
+                        "referenceNo" => "",
+                        "enrollmentNo" => null,
+                        "studyCenter" => "",
+                        "stream" => $studentModel->stream_code,
+                        "block" => $studentModel->block_code,
+                        "paymentStatus" => "Payment Pending"
+                    ];
                     // $studentModel->course_code = $logStudentModel->course_name;                    
                     if ($studentModel->save()) {
                         // echo $studentModel->id;die;
                         $studentId = $studentModel->id;
                         $subjectArr = json_decode($logStudentModel->nios_subject);
                         if (is_array($subjectArr) && count($subjectArr) > 0) {
-                            foreach ($subjectArr as $subjectData) {
+                            foreach ($subjectArr as $subjectData) {                                
                                 $studentSubjectModel = new StudentSubject();
                                 $studentSubjectModel->student_id = $studentModel->id;
-                                $studentSubjectModel->subject_code = $subjectData->subjectCode;
-                                $studentSubjectModel->course_group_id = CourseGroupSubject::getCode($subjectData->subjectCode);
+                                $studentSubjectModel->subject_code = $subjectData->niosClassSubjectMaster->subjectCode;
+                                $studentSubjectModel->course_group_id = CourseGroupSubject::getCode($subjectData->niosClassSubjectMaster->subjectCode);
                                 // echo '<pre>'; print_r($studentSubjectModel);
                                 if (!$studentSubjectModel->save()) {
                                     $errorMessage = Helper::convertModelErrorsToString($studentSubjectModel->getErrors());
@@ -572,16 +599,32 @@ class LogStudentProfile extends BaseLogStudentProfile
                 if ($errorMessage === null) {
                     $transaction->commit();
                     Yii::$app->email->sendRegistrationSuccessEmail($studentId, $password);
-                    $logStatus = self::STATUS_APPROVED;
+                    $logStatus = self::STATUS_ACCEPTED;
+                    $referenceNo = Student::generateReferenceNumber($studentId);
+                    if ($referenceNo) {
+                        $responseData[0]['referenceNo'] = $referenceNo;
+                    }
+                    $responseData[0]['niosStatus'] = 'Accepted';
                 }
+                $responseData[0]['error'] = $errorMessage;
+                $tejasviniApi = new \components\TejasviniApi;
 
+                $apiResp = $tejasviniApi->postStudentData($responseData);
+                
                 $logStudentModel->student_id = $studentId;
                 $logStudentModel->error = $errorMessage;
                 $logStudentModel->status = $logStatus;
-                $logStudentModel->save(false, ['student_id', 'error', 'status']);
-            }
+                $logStudentModel->first_step_reponse = json_encode([
+                    'request' => $responseData,
+                    'response' => $apiResp
+                ]);
+                $logStudentModel->save(false, ['student_id', 'error', 'status', 'first_step_reponse']);
+            }           
             return true;
         } catch (\Exception $e) {
+            $responseData[0]['error'] = $e->getMessage();
+            $tejasviniApi->postStudentData($responseData);
+            // echo $e->getMessage();die;
             throw new \Exception($e->getMessage());
         }
     }
