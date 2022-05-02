@@ -95,17 +95,12 @@ if (Yii::$app->user->hasProjectManagerRole()) {
 }
 $this->registerJs('CommonStudentController.listing();');
 ?>
-
     <?= $this->render('/layouts/partials/flash-message.php') ?>
-
-  
-        <section class="adm-c-tableGrid  adm-c-tableGrid-xs design2">
+     <section class="adm-c-tableGrid  adm-c-tableGrid-xs design2">
             <div class="adm-c-tableGrid__wrapper">
                 <div class="adm-c-tableGrid__wrapper__head">
                   <?= $this->render('partials/_search-form.php', ['model' => $searchModel, 'url' => isset($searchUrl) ? $searchUrl : '']) ?>
 
-                  
-                       
                         <!-- <div class="table__structure table__structure-scrollable">
                             <div class="section-head__optionSets--filter"><i class="fa fa-search"></i>&nbsp;&nbsp;Search <i class="icon fa fa-angle-down"></i></div>
                              <?php if (Yii::$app->user->hasOnDemandMakerRole() || Yii::$app->user->hasMakerRole()): ?>
