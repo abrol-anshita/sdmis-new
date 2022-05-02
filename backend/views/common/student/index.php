@@ -95,11 +95,18 @@ if (Yii::$app->user->hasProjectManagerRole()) {
 }
 $this->registerJs('CommonStudentController.listing();');
 ?>
-    <?= $this->render('/layouts/partials/flash-message.php') ?>
-     <section class="adm-c-tableGrid  adm-c-tableGrid-xs design2">
-            <div class="adm-c-tableGrid__wrapper">
+
+   
+            <div class="adm-c-tableGrid__container">
                 <div class="adm-c-tableGrid__wrapper__head">
                   <?= $this->render('partials/_search-form.php', ['model' => $searchModel, 'url' => isset($searchUrl) ? $searchUrl : '']) ?>
+
+                  <section class="adm-c-tableGrid__container">
+                        <div class="table__structure table__structure-scrollable">
+                            <div class="table__structure__head">
+                              
+                            </div>
+
 
                         <!-- <div class="table__structure table__structure-scrollable">
                             <div class="section-head__optionSets--filter"><i class="fa fa-search"></i>&nbsp;&nbsp;Search <i class="icon fa fa-angle-down"></i></div>
@@ -109,13 +116,11 @@ $this->registerJs('CommonStudentController.listing();');
                                     <select class="chzn-select moreActionPerform" data-url="<?= isset($exportUrl) ? $exportUrl.''.$queryString : Url::toRoute(['student/download']) ?>">
                                         <option value="">More Action</option>
                                         <option value="export">Export</option>
-                                    </select> -->
+                                    </select>
                               
-                            <?php endif;?>
-                        </div> -->
-                    </div>
-                  
-                </div>
+                            <?php endif;?> -->
+                     
+                
                 <?php
                 $gridView = GridView::begin([
                             'tableOptions' => [
@@ -485,8 +490,8 @@ $this->registerJs('CommonStudentController.listing();');
                 $gridView->end();
                 ?>
             </div>
-        </section>
-    
+     
+            </div>
 </div>
 
 <div id="exportModal" class="modal modal__wrapper fade">
@@ -535,3 +540,4 @@ $this->registerJs('CommonStudentController.listing();');
 ?>
 <?= Html::hiddenInput('studentIds', '', ['id' => 'selectedStudents'])?>
 <?php ActiveForm::end(); ?>
+</div>
