@@ -2,11 +2,24 @@
 
 use yii\helpers\Html;
 use yii\grid\GridView;
+use yii\helpers\Url;
+
+/* @var $this yii\web\View */
+/* @var $searchModel common\models\search\CourseMediumSearch */
+/* @var $dataProvider yii\data\ActiveDataProvider */
+
 
 $this->title = 'Existing Student';
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
+$url =  Url::toRoute(['/course-medium/save']);
+$noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
+$this->params['breadcrumb'][] = ['label' => 'Dashboard / Masters', 'url' => Url::toRoute(['home/index'])];
+$this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
+$this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-search', 'url' => "javascript:;", 'class' => 'js-searchBreadcrumb'];
+
 ?>
-<?= $this->render('/layouts/partials/_breadcrumb.php') ?>
+<?= \backend\widgets\breadcrumb\BreadcrumbWidget::widget() ?>
+
 <div class="page-main-content">
     <section class="container" >
         <div class="content-wrap">
@@ -16,12 +29,7 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
                     <section class="widget__wrapper">
                         <div class="table__structure table__structure-scrollable">
                             <div class="table__structure__head">
-                                <div class="section-head">
-                                    <div class="section-head--title">Existing Student</div>
-                                    <div class="section-head__optionSets">
-                                        <div class="section-head__optionSets--filter" style="flex:none;"><i class="fa fa-search"></i>&nbsp;&nbsp;Search <i class="icon fa fa-angle-down"></i></div>
-                                    </div>
-                                </div>
+                             
                                 <!-- Search Filter Comes Here -->
                                 <?= $this->render('partials/_search-form.php', ['model' => $searchModel]) ?>
                             </div>

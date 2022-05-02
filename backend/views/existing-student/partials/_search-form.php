@@ -6,39 +6,59 @@ $form = \yii\bootstrap\ActiveForm::begin([
             'method' => 'GET',
         ]);
 ?>
-<div class="filters-wrapper" <?= (isset($searchParams['ExistingStudentSearch']) && !empty($searchParams['ExistingStudentSearch'])) ? "style='display:block;'": "" ?>>
-    <ul>
-        <li>
+<div class="adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col4 col4--withButton" <?= (isset($searchParams['ExistingStudentSearch']) && !empty($searchParams['ExistingStudentSearch'])) ? "style='display:block;'": "" ?>>
+    <div class="form-grider cop-form design1 field-formSearch-media_directory_id">
+            <div class="cop-form--container">
+            <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
             <?=
             $form->field($model, 'enrollment')->textInput([
-                'placeholder' => 'Search By Enrollment'
+                'placeholder' => 'Search By Enrollment',
+                'class'  => 'cop-form--container-field fs14__regular adm-u-fieldHeight48'
             ])->label(FALSE)
             ?>
-        </li>
-         <li>
+        </div>
+      </div>
+</div>
+<div class="form-grider cop-form design1 field-formSearch-media_directory_id">
+    <div class="cop-form--container">
+        <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
             <?=
             $form->field($model, 'name')->textInput([
-                'placeholder' => 'Search By Name'
+                'placeholder' => 'Search By Name',
+                'class'  => 'cop-form--container-field fs14__regular adm-u-fieldHeight48'
             ])->label(FALSE)
             ?>
-        </li>
-         <li>
+      </div>
+     </div>
+  </div>
+  <div class="form-grider cop-form design1 field-formSearch-media_directory_id">
+            <div class="cop-form--container">
+            <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
             <?=
             $form->field($model, 'fname')->textInput([
-                'placeholder' => 'Search By Father Name'
+                'placeholder' => 'Search By Father Name',
+                'class'  => 'cop-form--container-field fs14__regular adm-u-fieldHeight48'
             ])->label(FALSE)
             ?>
-        </li>
-         <li>
+     </div>
+ </div>
+ </div>
+ <div class="form-grider cop-form design1 field-formSearch-media_directory_id">
+            <div class="cop-form--container">
+            <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
             <?=
             $form->field($model, 'mname')->textInput([
-                'placeholder' => 'Search By Mother Name'
+                'placeholder' => 'Search By Mother Name',
+                'class'  => 'cop-form--container-field fs14__regular adm-u-fieldHeight48'
             ])->label(FALSE)
             ?>
-        </li>
-        <li class="action-button">
-            <?= \yii\helpers\Html::submitButton('Search', ['class' => 'button blue small', 'type' => 'submit']) ?>
-        </li>
-    </ul>
+            </div>
+        </div>
+ </div>
+        <div class="action-button">
+            <?= \yii\helpers\Html::submitButton('Search', ['class' => 'btn theme-button adm-u-pad15_22 text-light mb-1', 'type' => 'submit']) ?>
+            </div>
+     </div>
 </div>
 <?php \yii\bootstrap\ActiveForm::end(); ?>
+            </div>
