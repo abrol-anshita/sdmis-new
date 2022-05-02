@@ -19,15 +19,15 @@
                 bootbox.confirm({
                     title: "Confirm",
                     message: 'Do you really want to delete this record?',
-                    className: "modal__wrapper",
+                    className: "modal__wrapper adm-u-bootbox-customizedV2 design2",
                     buttons: {
                         confirm: {
                             label: 'Yes',
-                            className: 'c-button c-button-rounded c-button-success'
+                            className: 'btn c-button c-button-rounded c-button-success bootbox-accept btn-primary'
                         },
                         cancel: {
                             label: 'Cancel',
-                            className: 'c-button c-button-rounded c-button-inverse'
+                            className: 'btn c-button c-button-rounded c-button-inverse bootbox-cancel btn-default '
                         }
                     },
                     callback: function (result) {
