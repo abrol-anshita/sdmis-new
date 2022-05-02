@@ -10,5 +10,6 @@ return [
     'security-key-ai' => '7413690528niosav7413690528niosav',
     'examcentre-api-url' => 'https://examsapi.nios.ac.in/',
     'user.passwordResetTokenExpire' => 180,
-    'authTokenITI' => 'oulRlXS4XEAhLcSbrO2aUtwMTsIQeGfj'
+    'authTokenITI' => 'oulRlXS4XEAhLcSbrO2aUtwMTsIQeGfj',
+    'authTokenTejasvini' => 'GoqBgjwbCfP3dpjKT0imGo9pmvDxnfjS'
 ];

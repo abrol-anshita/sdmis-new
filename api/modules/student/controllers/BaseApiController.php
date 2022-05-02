@@ -19,6 +19,7 @@ class BaseApiController extends \yii\rest\Controller
 {
 
     protected $statusCode = 'SUC200';
+    // protected $client = '';
     protected $encryption = true;
     protected $authentication = TRUE;   // disable authentication for particular action
     protected $basicAuthorization = true;
@@ -37,7 +38,7 @@ class BaseApiController extends \yii\rest\Controller
                     'basicAuthorization' => $this->basicAuthorization,
                     'languageAuthorization' => $this->languageAuthorization,
                     'roleDetails' => $this->roleDetails,
-                    'userAuth' => $this->userAuth
+                    'userAuth' => $this->userAuth,
                 ]
             ];
         }
@@ -62,7 +63,7 @@ class BaseApiController extends \yii\rest\Controller
             }
         }
 
-        if ($this->encryption && Yii::$app->request->isPost) {
+        if ($this->encryption && Yii::$app->request->isPost && Yii::$app->controller->action->id != 'upload') {
             $string = Yii::$app->request->post('data');
             if (!isset($string) || empty($string)) {
                 $this->asJson([
