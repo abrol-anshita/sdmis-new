@@ -75,7 +75,18 @@ class StudentSubject extends BaseStudentSubject
     public $ai_name;
     public $ai_id;
     public $rc_code;
-   
+
+    //for AllocatedAndUnEvaluatedSearch modal
+    public $stuEnroll;
+    public $name;
+    public $RCCode;
+    public $RCName;
+    public $AiCode;
+    public $AiName;
+    public $subjectCode;
+    public $subjectName;
+    public $mediumName;
+   //for AllocatedAndUnEvaluatedSearch modal
     
     /**
      * @inheritdoc

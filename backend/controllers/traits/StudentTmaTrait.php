@@ -990,4 +990,63 @@ trait StudentTmaTrait
 
         return \components\Helper::outputJsonResponse(['success' => 1, 'template' => $template]);
     }
+
+    public function actionAllocatedAndUnEvaluatedTma()
+    {
+        $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
+
+        $RCCode = null;
+        $AiCode = null;
+        
+        if (Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole()) {
+            if ($userConnectionModel == NULL || empty($userConnectionModel['regional_code'])) {
+                throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+            }
+
+            $RCCode = $userConnectionModel['regional_code'];
+            
+        }
+
+        if (Yii::$app->user->hasStudyCenterRole()) {
+            if ($userConnectionModel == NULL || empty($userConnectionModel['study_center_id'])) {
+                throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+            }
+    
+            $studyCenterId = $userConnectionModel['study_center_id'];
+            $studyCenterModel = \common\models\StudyCenter::findById($studyCenterId);
+            //print_r($studyCenterModel);die;
+            $AiCode = $studyCenterId;
+            $RCCode = $studyCenterModel['regional_center_code'];
+        }
+        
+        $searchModel = new \common\models\search\AllocatedAndUnEvaluatedSearch;
+        $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
+
+        return $this->render('allocated_and_unevaluated_tma', [
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider
+        ]);
+       
+    }
+
+
+    public function actionBulkUnAllocateStudentTma()
+    {
+        
+        try {
+
+            
+            $studentSubjectModel->subject_expert_id = NULL;
+            $studentSubjectModel->subject_expert_detail_id = NULL;
+            $studentSubjectModel->tma_allocation_status = 0;
+            $studentSubjectModel->modified_by = Yii::$app->user->id;
+            $studentSubjectModel->modified_on = time();
+            $studentSubjectModel->save(TRUE, ['subject_expert_id', 'subject_expert_detail_id','tma_allocation_status', 'modified_by', 'modified_on']);
+       
+            return \components\Helper::outputJsonResponse(['success' => 1]);
+        }
+        catch (\Exception $ex) {
+            throw new \components\exceptions\AppException($ex->getMessage());
+        }
+    }
 }
