@@ -10,11 +10,6 @@ $this->params['breadcrumbs'][] = ['label' => $this->title];
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
 
 
-$actionDropdown = "<div class='cog-select'>"
-. "<select class='chzn-select selectAction js-bulk_unallocate_student_tma'"
-. "<option value=''>Select Action</option>"
-. "<option value='bulkTmaUnallocate'>Un Allocate Tma</option>";
-
 ?>
 <div class="page__bar">
 <div class="container">
@@ -40,6 +35,13 @@ $actionDropdown = "<div class='cog-select'>"
                                     <div class="section-head--title"> <?= $this->title ?></div>
                                     <div class="section-head__optionSets">
                                         <div class="section-head__optionSets--filter" style="flex:none;"><i class="fa fa-search"></i>&nbsp;&nbsp;Search <i class="icon fa fa-angle-down"></i></div>
+                                        <div class="section-head__optionSets--dropdown cog-select">
+
+                                    <select class="chzn-select js-bulk_unallocate_student_tma" >
+                                        <option value="">Select Action</option>
+                                        <option value="bulkTmaUnallocate">Un Allocate Tma</option>
+                                    </select>
+                                </div>
                                     </div>
                                 </div>
                                 <?= $this->render('partials/_tma-allocated-and-unevaluated-search-form.php', ['model' => $searchModel]) ?>
