@@ -8,7 +8,7 @@ use yii\widgets\Pjax;
 $this->title = 'Allocated and Evaluation Pending TMA List';
 $this->params['breadcrumbs'][] = ['label' => $this->title];
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
-
+$this->registerJs('TmaController.createUpdate()');
 
 ?>
 <div class="page__bar">

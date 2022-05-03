@@ -786,6 +786,7 @@ TmaController.CreateUpdate = (function ($) {
         TmaController.mappedButton();
         TmaController.tmaCommentRequired();
         TmaController.unallocateStudent();
+        TmaController.bulkunallocateStudent();
     };
     return {
         init: function () {
