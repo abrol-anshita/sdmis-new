@@ -32,7 +32,9 @@ $form = yii\bootstrap\ActiveForm::begin([
         </div>
      </div>    
     </div>
-        <li> 
+    <div class="form-grider cop-form design1 field-formSearch-media_directory_id">
+        <div class="cop-form--container">
+            <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48"> 
             <?=
                     $form->field($model, 'stream_code', [
                         'template' => "{label}\n{input}\n{hint}\n{error}",
@@ -45,8 +47,12 @@ $form = yii\bootstrap\ActiveForm::begin([
                             ]), ['class' => 'chzn-select', 'prompt' => 'Select Stream']
                     )->label(FALSE);
             ?>
-        </li>
-        <li>
+            </div>
+        </div>
+    </div>
+    <div class="form-grider cop-form design1 field-formSearch-media_directory_id">
+            <div class="cop-form--container">
+            <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
             <?=
                     $form->field($model, 'regional_center_code', [
                         'template' => "{label}\n{input}\n{hint}\n{error}",
@@ -56,8 +62,12 @@ $form = yii\bootstrap\ActiveForm::begin([
                                 'cacheTime' => common\components\caching\base\Cache::CACHE_FOR_1DAY]), ['class' => 'chzn-select regionalCenter', 'prompt' => 'Select Regional Center']
                     )->label(FALSE);
             ?>
-        </li>
-        <li>
+       </div>
+    </div>
+  </div>
+  <div class="form-grider cop-form design1 field-formSearch-media_directory_id">
+            <div class="cop-form--container">
+            <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
             <?=
             $form->field($model, 'reference_no')->textInput([
                 'class' => 'c9n-ippt',
@@ -65,7 +75,9 @@ $form = yii\bootstrap\ActiveForm::begin([
                 'autocomplete' => 'off'
             ])->label(FALSE);
             ?>
-        </li>
+        </div>
+     </div>
+</div>
         <li>
             <?=
             $form->field($model, 'enrollment_no')->textInput([
