@@ -20,18 +20,23 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
 ?>
 <?= \backend\widgets\breadcrumb\BreadcrumbWidget::widget() ?>
 
-<div class="page-main-content">
-    <section class="container" >
-        <div class="content-wrap">
-            <div class="row">
-                <div class="col-md-12 col-sm-12 col-xs-12 flash_message-ajax">
-                    <?= $this->render('/layouts/partials/flash-message.php') ?>
-                    <section class="widget__wrapper">
+
+<div class="adm-c-mainContainer">
+    <div class="adm-c-alert__customized" >
+         <?= $this->render('/layouts/partials/flash-message.php') ?>
+    </div>
+        <div class="adm-c-tableGrid  adm-c-tableGrid-xs design2">
+            <div class="adm-c-tableGrid__wrapper">
+                <div class="adm-c-tableGrid__wrapper__head">
+
+                   <?= $this->render('partials/_search-form.php', ['model' => $searchModel]) ?>
+
+                    <section class="adm-c-tableGrid__container">
                         <div class="table__structure table__structure-scrollable">
                             <div class="table__structure__head">
                              
                                 <!-- Search Filter Comes Here -->
-                                <?= $this->render('partials/_search-form.php', ['model' => $searchModel]) ?>
+                            
                             </div>
                             <?php
                             $gridView = GridView::begin([
@@ -114,5 +119,5 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
                 </div> 
             </div>
         </div>
-    </section>
+   
 </div>
