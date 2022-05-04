@@ -79,7 +79,7 @@ $form = ActiveForm::begin([
         ])->textInput([
             'type' => 'text',
             'autofocus' => False,
-            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 js-datePicker from__date',
+            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 js-datetimepicker from__date',
             'autocomplete' => 'off',
             'placeholder' => 'Start Date'
         ])->label('Start Date');
@@ -93,7 +93,7 @@ $form = ActiveForm::begin([
         ])->textInput([
             'type' => 'text',
             'autofocus' => False,
-            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 js-datePicker to__date',
+            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 js-datetimepicker to__date',
             'autocomplete' => 'off',
             'placeholder' => 'End Date'
         ])->label('End Date');
@@ -107,7 +107,7 @@ $form = ActiveForm::begin([
         ])->textInput([
             'type' => 'text',
             'autofocus' => False,
-            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 js-datePicker extension__date',
+            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 js-datetimepicker extension__date',
             'autocomplete' => 'off',
             'placeholder' => 'Extended Date'
         ])->label('Extended Date');
@@ -122,7 +122,7 @@ $form = ActiveForm::begin([
         ])->textInput([
             'type' => 'text',
             'autofocus' => False,
-            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 js-datePicker from__date',
+            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 js-datetimepicker from__date',
             'autocomplete' => 'off',
             'placeholder' => 'Last Confirm Date'
         ])->label('Last Confirm Date');
@@ -136,7 +136,7 @@ $form = ActiveForm::begin([
         ])->textInput([
             'type' => 'text',
             'autofocus' => False,
-            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 js-datePicker extension__date',
+            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 js-datetimepicker extension__date',
             'autocomplete' => 'off',
             'placeholder' => 'Last Payment Date'
         ])->label('Last Payment Date');
@@ -150,7 +150,7 @@ $form = ActiveForm::begin([
         ])->textInput([
             'type' => 'text',
             'autofocus' => False,
-            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 js-datePicker to__date',
+            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 js-datetimepicker to__date',
             'autocomplete' => 'off',
             'placeholder' => 'Extended Date'
         ])->label('Last Verification Date');
@@ -164,7 +164,7 @@ $form = ActiveForm::begin([
         ])->textInput([
             'type' => 'text',
             'autofocus' => False,
-            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 js-datePicker exam_to__date',
+            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 js-datetimepicker exam_to__date',
             'autocomplete' => 'off',
             'placeholder' => 'Exam Fee Start Date'
         ])->label('Exam Fee Start Date');
@@ -178,7 +178,7 @@ $form = ActiveForm::begin([
         ])->textInput([
             'type' => 'text',
             'autofocus' => False,
-            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 js-datePicker exam_to__date',
+            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 js-datetimepicker exam_to__date',
             'autocomplete' => 'off',
             'placeholder' => 'Exam Fee End Date'
         ])->label('Exam Fee End Date');
@@ -192,7 +192,7 @@ $form = ActiveForm::begin([
         ])->textInput([
             'type' => 'text',
             'autofocus' => False,
-            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 js-datePicker extension__date',
+            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 js-datetimepicker extension__date',
             'autocomplete' => 'off',
             'placeholder' => 'Exam Fee Extended Date'
         ])->label('Exam Fee Extended Date');
@@ -206,7 +206,7 @@ $form = ActiveForm::begin([
         ])->textInput([
             'type' => 'text',
             'autofocus' => False,
-            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 js-datePicker exam_extension__date',
+            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 js-datetimepicker exam_extension__date',
             'autocomplete' => 'off',
             'placeholder' => 'Exam Data Download Date'
         ])->label('Exam Data Download Date');
@@ -239,7 +239,7 @@ $form = ActiveForm::begin([
         ])->textInput([
             'type' => 'text',
             'autofocus' => False,
-            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 js-datePicker from__date',
+            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 js-datetimepicker from__date',
             'autocomplete' => 'off',
             'placeholder' => 'Exam Valid From'
         ])->label('Exam Valid From');
@@ -253,7 +253,7 @@ $form = ActiveForm::begin([
         ])->textInput([
             'type' => 'text',
             'autofocus' => False,
-            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 js-datePicker to__date',
+            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 js-datetimepicker to__date',
             'autocomplete' => 'off',
             'placeholder' => 'Exam Valid Upto'
         ])->label('Exam Valid Upto');
@@ -267,7 +267,7 @@ $form = ActiveForm::begin([
         ])->textInput([
             'type' => 'text',
             'autofocus' => False,
-            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 js-datePicker from__date',
+            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 js-datetimepicker from__date',
             'autocomplete' => 'off',
             'placeholder' => 'TMA Start Date'
         ])->label('TMA Free Start Date');
@@ -281,7 +281,7 @@ $form = ActiveForm::begin([
         ])->textInput([
             'type' => 'text',
             'autofocus' => False,
-            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 js-datePicker to__date',
+            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 js-datetimepicker to__date',
             'autocomplete' => 'off',
             'placeholder' => 'TMA End Date'
         ])->label('TMA Free End Date');
@@ -295,7 +295,7 @@ $form = ActiveForm::begin([
         ])->textInput([
             'type' => 'text',
             'autofocus' => False,
-            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 js-datePicker to__date',
+            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 js-datetimepicker to__date',
             'autocomplete' => 'off',
             'placeholder' => 'TMA Extension Date'
         ])->label('Tma Fee Extended Date');
@@ -309,7 +309,7 @@ $form = ActiveForm::begin([
         ])->textInput([
             'type' => 'text',
             'autofocus' => False,
-            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 js-datePicker to__date',
+            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 js-datetimepicker to__date',
             'autocomplete' => 'off',
             'placeholder' => 'TMA Extension Date'
         ])->label('Tma Fee Extended Date');
@@ -323,7 +323,7 @@ $form = ActiveForm::begin([
         ])->textInput([
             'type' => 'text',
             'autofocus' => False,
-            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 js-datePicker from__date',
+            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 js-datetimepicker from__date',
             'autocomplete' => 'off',
             'placeholder' => 'TMA Start Date Ai'
         ])->label('TMA Start Date Ai');
@@ -338,7 +338,7 @@ $form = ActiveForm::begin([
         ])->textInput([
             'type' => 'text',
             'autofocus' => False,
-            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 js-datePicker to__date',
+            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 js-datetimepicker to__date',
             'autocomplete' => 'off',
             'placeholder' => 'TMA End Date Ai'
         ])->label('TMA End Date Ai');
@@ -353,7 +353,7 @@ $form = ActiveForm::begin([
         ])->textInput([
             'type' => 'text',
             'autofocus' => False,
-            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 js-datePicker to__date',
+            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 js-datetimepicker to__date',
             'autocomplete' => 'off',
             'placeholder' => 'TMA Start Date Rc'
         ])->label('TMA Start Date Rc');
@@ -368,7 +368,7 @@ $form = ActiveForm::begin([
         ])->textInput([
             'type' => 'text',
             'autofocus' => False,
-            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 js-datePicker to__date',
+            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 js-datetimepicker to__date',
             'autocomplete' => 'off',
             'placeholder' => 'TMA Extension Date Rc'
         ])->label('TMA Extension Date Rc');
@@ -383,7 +383,7 @@ $form = ActiveForm::begin([
         ])->textInput([
             'type' => 'text',
             'autofocus' => False,
-            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 js-datePicker from__date',
+            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 js-datetimepicker from__date',
             'autocomplete' => 'off',
             'placeholder' => 'On Demand Start Date'
         ])->label('On Demand Start Date');
@@ -397,7 +397,7 @@ $form = ActiveForm::begin([
         ])->textInput([
             'type' => 'text',
             'autofocus' => False,
-            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 js-datePicker to__date',
+            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 js-datetimepicker to__date',
             'autocomplete' => 'off',
             'placeholder' => 'On End Start Date'
         ])->label('On End Start Date');
