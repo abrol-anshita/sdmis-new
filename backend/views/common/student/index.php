@@ -20,7 +20,7 @@ if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole() || Y
 
     $role = Yii::$app->user->hasOnDemandMakerRole() ? 'maker' : '';
 
-    $actionDropdown = "<div class='cog-select'>"
+    $actionDropdown = "<div class='adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col2 col2--withButton'><div class='form-grider cop-form design1'><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48'>"
             . "<select class='chzn-select selectAction' data-role='$role'>"
             . "<option value=''>Select Action</option>"
             . "<option value='confirm'>Confirm Admission</option>"
@@ -35,8 +35,8 @@ if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole() || Y
                 
             }
             $actionDropdown .= "</select>"
-            . "</div>"
-            . "<a href='javascript:;' class='button small grey triggerAction'>Apply</a>";
+            . "</div></div></div>"
+            . "<div class='filters-wrapper__action'><div class='adm-c-button cml-10'><a href='javascript:;' class='btn theme-button adm-u-pad15_22 triggerAction'>Apply</a></div></div></div>";
 }
 
 if (Yii::$app->user->hasMakerRole()) {
