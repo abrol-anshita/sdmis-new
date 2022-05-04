@@ -86,6 +86,7 @@ class StudentSubject extends BaseStudentSubject
     public $subjectCode;
     public $subjectName;
     public $mediumName;
+    public $subExpName;
    //for AllocatedAndUnEvaluatedSearch modal
     
     /**

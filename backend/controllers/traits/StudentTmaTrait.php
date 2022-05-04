@@ -995,15 +995,15 @@ trait StudentTmaTrait
     {
         $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
 
-        $RCCode = null;
-        $AiCode = null;
+        $regionalCode = null;
+        $studyCenterId = null;
         
         if (Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole()) {
             if ($userConnectionModel == NULL || empty($userConnectionModel['regional_code'])) {
                 throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
             }
 
-            $RCCode = $userConnectionModel['regional_code'];
+            $regionalCode = $userConnectionModel['regional_code'];
             
         }
 
@@ -1012,19 +1012,22 @@ trait StudentTmaTrait
                 throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
             }
     
-            $studyCenterId = $userConnectionModel['study_center_id'];
-            $studyCenterModel = \common\models\StudyCenter::findById($studyCenterId);
+            $centerId = $userConnectionModel['study_center_id'];
+            $studyCenterModel = \common\models\StudyCenter::findById($centerId);
             //print_r($studyCenterModel);die;
-            $AiCode = $studyCenterId;
-            $RCCode = $studyCenterModel['regional_center_code'];
+            $studyCenterId = $centerId;
+            $regionalCode = $studyCenterModel['regional_center_code'];
         }
         
         $searchModel = new \common\models\search\AllocatedAndUnEvaluatedSearch;
+        $searchModel->RCCode = $regionalCode;
+        $searchModel->AiCode = $studyCenterId;
         $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
 
         return $this->render('allocated_and_unevaluated_tma', [
             'searchModel' => $searchModel,
-            'dataProvider' => $dataProvider
+            'dataProvider' => $dataProvider,
+            'regionalCenterCode' => $regionalCode
         ]);
        
     }
@@ -1033,13 +1036,21 @@ trait StudentTmaTrait
     public function actionBulkUnAllocateStudentTma()
     {
         $postParams = Yii::$app->request->post();
-        print_r($postParams);die;
+        
         if (!isset($postParams['students']) || empty($postParams['students'])) {
             throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
         }
 
         $messages = [];
-        foreach ($postParams['students'] as $studentId) {
+        foreach ($postParams['students'] as $data) {
+            $studentData = json_decode($data);
+            // print_r($data);
+            // print_r($studentData);die;
+            if(empty($studentData->student_id) || empty($studentData->subject_code)){
+                continue;
+            }
+            $studentId = $studentData->student_id;
+            $subjectCode = $studentData->subject_code;
 
             $studentModel = \common\models\Student::findById($studentId, ['resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
             if ($studentModel == NULL) {
@@ -1051,7 +1062,7 @@ trait StudentTmaTrait
                 'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
             ]);
             if ($studentSubjectModel == NULL) {
-                $messages[] = "Student Subject -$studentId doesn't exist.";
+                $messages[] = "Student Id-$studentId Subject Code-$subjectCode doesn't exist.";
                 continue;
             }
             $transaction = \Yii::$app->db->beginTransaction();
@@ -1059,6 +1070,7 @@ trait StudentTmaTrait
                 $studentSubjectModel->subject_expert_id = NULL;
                 $studentSubjectModel->subject_expert_detail_id = NULL;
                 $studentSubjectModel->tma_allocation_status = 0;
+                $studentSubjectModel->tma_allocated_date = NULL;
                 $studentSubjectModel->modified_by = Yii::$app->user->id;
                 $studentSubjectModel->modified_on = time();
                 $studentSubjectModel->save(TRUE, ['subject_expert_id', 'subject_expert_detail_id','tma_allocation_status', 'modified_by', 'modified_on']);

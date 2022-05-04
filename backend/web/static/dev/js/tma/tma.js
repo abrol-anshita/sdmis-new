@@ -202,7 +202,7 @@ var TmaController = (function ($) {
                     return;
                 }
                 var selected = $('.selectAction :selected').val();
-                alert(students);
+                //alert(students);
                 if (selected === 'bulkTmaUnallocate') {
                     TmaController.bulkUnallocateStudentTma(students);
                     return;
@@ -229,7 +229,7 @@ var TmaController = (function ($) {
                 callback: function (result) {
                     if (result == true) {
                         
-                        var url = baseHttpPath + '/student/allocated-and-un-evaluated-tma'
+                        var url = baseHttpPath + '/student/bulk-un-allocate-student-tma'
                         
                         
                         $.ajax({
@@ -772,6 +772,8 @@ TmaController.CreateUpdate = (function ($) {
         TmaController.tmaCommentRequired();
         TmaController.unallocateStudent();
         TmaController.bulkunallocateStudent();
+        TmaController.getSubjectExpertRC();
+        TmaController.getSubjectExpertStudyCentre();
     };
     return {
         init: function () {

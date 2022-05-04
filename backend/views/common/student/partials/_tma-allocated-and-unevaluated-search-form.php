@@ -10,6 +10,7 @@ if(!empty($regionalCenterCode)){
 $studyCenterList = \common\models\StudyCenter::getStudyCenterDropdown($studyCenterDropdownParams);
 
 $this->registerJs('CommonStudentController.listing();');
+$this->registerJs('TmaController.createUpdate()');
 
 $route = ['allocated-and-un-evaluated-tma'];
 $form = \yii\bootstrap\ActiveForm::begin([
@@ -42,6 +43,15 @@ $form = \yii\bootstrap\ActiveForm::begin([
             ?>
         </li>
         <?php endif; ?>
+        <!-- <li>
+            </?=
+                $form->field($model, 'subExpName')->textInput([
+                    'class' => 'c9n-ippt',
+                    'placeholder' => 'Subject Expert Name',
+                    'autocomplete' => 'off'
+                ])->label(FALSE);
+            ?>
+        </li> -->
         <li>
             <?=
                     $form->field($model, 'subjectCode', [
@@ -60,7 +70,15 @@ $form = \yii\bootstrap\ActiveForm::begin([
                     )->label(FALSE);
             ?>
         </li>
-        
+        <li>
+            <?=
+                $form->field($model, 'stuEnroll')->textInput([
+                    'class' => 'c9n-ippt',
+                    'placeholder' => 'Enrollment Number',
+                    'autocomplete' => 'off'
+                ])->label(FALSE);
+            ?>
+        </li>
         
         
         <li class="action-button">

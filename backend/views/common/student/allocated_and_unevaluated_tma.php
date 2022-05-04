@@ -36,7 +36,7 @@ $actionDropdown = "<div class='cog-select'>"
                              
                         </div>
                     </div>
-                    <?= $this->render('partials/_tma-allocated-and-unevaluated-search-form.php', ['model' => $searchModel]) ?>
+                    <?= $this->render('partials/_tma-allocated-and-unevaluated-search-form.php', ['model' => $searchModel, 'regionalCenterCode' => $regionalCenterCode]) ?>
                 </div>
                 <?php
                 // echo "<pre>"; print_r($dataProvider);
@@ -47,8 +47,8 @@ $actionDropdown = "<div class='cog-select'>"
                             ],
                             'dataProvider' => $dataProvider,
                             'summary' => "<div class='summary'>Showing <b>{begin} - {end}</b> of <b>{totalCount}</b> items.</div>",
-                            'layout' => "<div class='table--additionalOptions'><div class='select-section'>$actionDropdown</div><div class='badges'></div></div><div class='table__bottom-section table__bottom-section--border-bottom'><div class='summary'>{summary}</div>\n<div class='table__bottom-section--pagination'>{pager}</div></div>\n<div class='table-responsive scrolling $noDataClass'>{items}</div>\n<div class='table__bottom-section'><div class='summary'>{summary}</div>\n<div class='table__bottom-section--pagination'>{pager}</div></div>",
-                            'formatter' => ['class' => 'yii\i18n\Formatter', 'nullDisplay' => ''],
+                            'layout' => "<div class='table--additionalOptions'><div class='select-section'>$actionDropdown </div></div><div class='table-responsive scrolling $noDataClass'>{items}</div>\n<div class='table__bottom-section'><div class='summary'>{summary}</div>\n<div class='table__bottom-section--pagination'>{pager}</div></div>",
+                            'filterSelector' => "input[name='ListTypeSearch[name]'],input[name='ListTypeSearch[type]']",
                             'emptyTextOptions' => ['class' => 'empty text-center'],
                             'pager' => [
                                 'prevPageLabel' => 'Previous',
@@ -107,11 +107,12 @@ $actionDropdown = "<div class='cog-select'>"
                                     'sortLinkOptions' => ['class' => 'sort'],
                                 ],
                                 [
-                                    'label'=>'subjectCode',
+                                    'label'=>'subject_code',
+                                    'label' => 'Subject',
                                     'sortLinkOptions' => ['class' => 'sort'],
                                     'format' => 'raw',
                                     'value' => function ($model) {
-                                        return !empty($model->subjectCode) ? $model->subjectCode ."-". $model->subjectName: '';
+                                        return !empty($model->subject_code) ? $model->subject_code ."-". $model->subjectName: '';
                                     },
                                 ],
                                 [
@@ -121,6 +122,40 @@ $actionDropdown = "<div class='cog-select'>"
                                     'format' => 'raw',
                                     'value' => function ($model) {
                                         return !empty($model->mediumName) ? $model->mediumName : '';
+                                    },
+                                ],
+
+                                [
+                                    'attribute' => 'tma_allocated_date',
+                                    'label' => 'Tma Allocated Date',
+                                    'format' => 'raw',
+                                    'filter' => false,
+                                    'value' => function ($model) {
+                                        return !empty($model->tma_allocated_date) ?  date('d-m-Y', strtotime($model->tma_allocated_date)) : '-';
+                                    },
+                                ],
+
+                                [
+                                    
+                                    'label' => 'No. of Allocated Days',
+                                    'format' => 'raw',
+                                    'filter' => false,
+                                    'value' => function ($model) {
+                                        $currentDateTime = date_create(date('Y-m-d'));
+                                        $tmaAllocatedDate = date_create($model->tma_allocated_date);
+                                        $dateDiff = date_diff($currentDateTime,$tmaAllocatedDate);
+
+                                        return !empty($model->tma_allocated_date) ? $dateDiff->format("%a days") : '-';
+                                    },
+                                ],
+
+                                [
+                                    'attribute' => 'subExpName',
+                                    'label' => 'Subject Expert',
+                                    'sortLinkOptions' => ['class' => 'sort'],
+                                    'format' => 'raw',
+                                    'value' => function ($model) {
+                                        return !empty($model->subExpName) ? $model->subExpName : '-';
                                     },
                                 ],
                                 
