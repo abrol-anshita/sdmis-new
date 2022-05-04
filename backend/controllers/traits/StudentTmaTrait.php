@@ -1032,21 +1032,44 @@ trait StudentTmaTrait
 
     public function actionBulkUnAllocateStudentTma()
     {
-        
-        try {
+        $postParams = Yii::$app->request->post();
+        print_r($postParams);die;
+        if (!isset($postParams['students']) || empty($postParams['students'])) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
+        }
 
-            
-            $studentSubjectModel->subject_expert_id = NULL;
-            $studentSubjectModel->subject_expert_detail_id = NULL;
-            $studentSubjectModel->tma_allocation_status = 0;
-            $studentSubjectModel->modified_by = Yii::$app->user->id;
-            $studentSubjectModel->modified_on = time();
-            $studentSubjectModel->save(TRUE, ['subject_expert_id', 'subject_expert_detail_id','tma_allocation_status', 'modified_by', 'modified_on']);
-       
-            return \components\Helper::outputJsonResponse(['success' => 1]);
+        $messages = [];
+        foreach ($postParams['students'] as $studentId) {
+
+            $studentModel = \common\models\Student::findById($studentId, ['resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
+            if ($studentModel == NULL) {
+                $messages[] = "Student ID -$studentId doesn't exist.";
+                continue;
+            }
+            $studentSubjectModel = \common\models\StudentSubject::findByStudentId($studentId,[
+                'subjectCode' => $subjectCode,
+                'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
+            ]);
+            if ($studentSubjectModel == NULL) {
+                $messages[] = "Student Subject -$studentId doesn't exist.";
+                continue;
+            }
+            $transaction = \Yii::$app->db->beginTransaction();
+            try {
+                $studentSubjectModel->subject_expert_id = NULL;
+                $studentSubjectModel->subject_expert_detail_id = NULL;
+                $studentSubjectModel->tma_allocation_status = 0;
+                $studentSubjectModel->modified_by = Yii::$app->user->id;
+                $studentSubjectModel->modified_on = time();
+                $studentSubjectModel->save(TRUE, ['subject_expert_id', 'subject_expert_detail_id','tma_allocation_status', 'modified_by', 'modified_on']);
+                $transaction->commit();
+            }
+            catch (\Exception $ex) {
+                $transaction->rollBack();
+                $messages[] = "Student :- $studentModel->name raised error:-" . $ex->getMessage();
+                continue;
+            } 
         }
-        catch (\Exception $ex) {
-            throw new \components\exceptions\AppException($ex->getMessage());
-        }
+        return \components\Helper::outputJsonResponse(['success' => 1, 'failedMessages' => $messages]);
     }
 }
