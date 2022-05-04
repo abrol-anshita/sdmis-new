@@ -4,7 +4,13 @@
 
     $('[data-toggle="tooltip"]').tooltip();
 
-    $('.js-datetimepicker').datetimepicker();
+    
+	
+	$('.js-datetimepicker').datetimepicker({
+    format:'DD-MM-YYYY'
+	});
+	
+	$('.js-datetimepicker-withtime').datetimepicker();
 
 
     var elems = Array.prototype.slice.call(document.querySelectorAll('.js-switch-green'));

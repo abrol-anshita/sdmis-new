@@ -51,7 +51,7 @@ $this->registerJs('StudentEserviceController.toDatePicker();');
         <div class="cop-form--container">
                 <?=
                 $form->field($model, 'start_date')->textInput([
-                    'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 from__date',
+                    'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 from__date js-datetimepicker',
                     'placeholder' => 'Request From Date',
                     'autocomplete' => 'off'
                 ])->label(FALSE);
@@ -64,7 +64,7 @@ $this->registerJs('StudentEserviceController.toDatePicker();');
         <div class="cop-form--container">
             <?=
                 $form->field($model, 'end_date')->textInput([
-                    'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 to__date',
+                    'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 to__date js-datetimepicker',
                     'placeholder' => 'Request To Date',
                     'autocomplete' => 'off'
                 ])->label(FALSE);
