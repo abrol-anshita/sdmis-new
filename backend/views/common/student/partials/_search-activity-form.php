@@ -70,7 +70,7 @@ $form = yii\bootstrap\ActiveForm::begin([
             <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
             <?=
             $form->field($model, 'reference_no')->textInput([
-                'class' => 'c9n-ippt',
+                'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
                 'placeholder' => 'Reference No',
                 'autocomplete' => 'off'
             ])->label(FALSE);
@@ -78,7 +78,8 @@ $form = yii\bootstrap\ActiveForm::begin([
         </div>
      </div>
 </div>
-        <li>
+<div class="form-grider cop-form design1 field-formSearch-media_directory_id">
+            <div class="cop-form--container">
             <?=
             $form->field($model, 'enrollment_no')->textInput([
                 'class' => 'c9n-ippt',
@@ -86,7 +87,8 @@ $form = yii\bootstrap\ActiveForm::begin([
                 'autocomplete' => 'off'
             ])->label(FALSE);
             ?>
-        </li>
+      </div>
+            </div>
         <li>
             <?=
                     $form->field($model, 'application_status', [
