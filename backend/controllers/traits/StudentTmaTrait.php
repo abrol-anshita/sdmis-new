@@ -1073,7 +1073,7 @@ trait StudentTmaTrait
                 $studentSubjectModel->tma_allocated_date = NULL;
                 $studentSubjectModel->modified_by = Yii::$app->user->id;
                 $studentSubjectModel->modified_on = time();
-                $studentSubjectModel->save(TRUE, ['subject_expert_id', 'subject_expert_detail_id','tma_allocation_status', 'modified_by', 'modified_on']);
+                $studentSubjectModel->save(TRUE, ['subject_expert_id', 'subject_expert_detail_id','tma_allocation_status','tma_allocated_date', 'modified_by', 'modified_on']);
                 $transaction->commit();
             }
             catch (\Exception $ex) {
