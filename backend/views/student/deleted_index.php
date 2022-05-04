@@ -5,19 +5,22 @@ use yii\grid\GridView;
 
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
 ?>
-<div class="row">
-    <div class="col-md-12 col-sm-12 col-xs-12">
-        <?= $this->render('/layouts/partials/flash-message.php') ?>
-        <section class="widget__wrapper">
+<div class="adm-c-tableGrid  adm-c-tableGrid-xs design2">
+    <div class="adm-c-tableGrid__wrapper">
+      
+        <div class="adm-c-tableGrid__wrapper__head">
+        <?= $this->render('/common/student/partials/_search-form.php', ['model' => $searchModel]) ?>
+</div>
+            <div class="adm-c-tableGrid__container">
             <div class="table__structure table__structure-scrollable">
                 <div class="table__structure__head">
-                    <div class="section-head">
+                    <!-- <div class="section-head">
                         <div class="section-head--title"><?= $title ?></div>
                         <div class="section-head__optionSets">
                             <div class="section-head__optionSets--filter"><i class="fa fa-search"></i>&nbsp;&nbsp;Search <i class="icon fa fa-angle-down"></i></div>
                         </div>
-                    </div>
-                    <?= $this->render('/common/student/partials/_search-form.php', ['model' => $searchModel]) ?>
+                    </div> -->
+                
                 </div>
                 <?php
                 $gridView = GridView::begin([
@@ -145,6 +148,6 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
                 $gridView->end();
                 ?>
             </div>
-        </section>
+            </div>
     </div> 
 </div>

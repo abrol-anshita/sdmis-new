@@ -16,9 +16,10 @@ $form = yii\bootstrap\ActiveForm::begin([
             ]
         ]);
 ?>
-<div class="filters-wrapper" <?= (isset($searchParams['StudentSearch']) && !empty($searchParams['StudentSearch'])) ? "style='display:block;'" : "" ?>>
-    <ul>
-        <li>
+<div class="adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col4 col4--withButton" <?= (isset($searchParams['StudentSearch']) && !empty($searchParams['StudentSearch'])) ? "style='display:block;'" : "" ?>>
+<div class="form-grider cop-form design1 field-formSearch-media_directory_id">
+            <div class="cop-form--container">
+            <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
             <?=
                     $form->field($model, 'academic_year_code', [
                         'template' => "{label}\n{input}\n{hint}\n{error}",
@@ -28,7 +29,9 @@ $form = yii\bootstrap\ActiveForm::begin([
                                 'isAllowFilter' => 1]), ['class' => 'chzn-select', 'prompt' => 'Select Academic Year']
                     )->label(FALSE);
             ?>
-        </li>
+        </div>
+     </div>    
+    </div>
         <li> 
             <?=
                     $form->field($model, 'stream_code', [
