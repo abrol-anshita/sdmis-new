@@ -16,6 +16,7 @@ $form = yii\bootstrap\ActiveForm::begin([
             ]
         ]);
 ?>
+<div class="filters-wrapper hide adm-u-pad7_10">
 <div class="adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col4 col4--withButton" <?= (isset($searchParams['StudentSearch']) && !empty($searchParams['StudentSearch'])) ? "style='display:block;'" : "" ?>>
 <div class="form-grider cop-form design1 field-formSearch-media_directory_id">
             <div class="cop-form--container">
@@ -195,3 +196,4 @@ $form = yii\bootstrap\ActiveForm::begin([
 
 </div>
 <?php \yii\bootstrap\ActiveForm::end(); ?>
+</div>

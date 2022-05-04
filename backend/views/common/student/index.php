@@ -36,7 +36,7 @@ if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole() || Y
             }
             $actionDropdown .= "</select>"
             . "</div></div></div>"
-            . "<div class='filters-wrapper__action'><div class='adm-c-button cml-10'><a href='javascript:;' class='btn theme-button adm-u-pad15_22 triggerAction'>Apply</a></div></div></div>";
+            . "<div class='filters-wrapper__action'><div class='adm-c-button cml-10'><a href='javascript:;' class='btn theme-button adm-u-pad15_22 text-light mb-1'>Apply</a></div></div></div>";
 }
 
 if (Yii::$app->user->hasMakerRole()) {
@@ -128,7 +128,7 @@ $this->registerJs('CommonStudentController.listing();');
                             ],
                             'dataProvider' => $dataProvider,
                             'summary' => "<div class='summary'>Showing <b>{begin} - {end}</b> of <b>{totalCount}</b> items.</div>",
-                            'layout' => "<div class='row'><div class='col-md-4'>$actionDropdown</div><div class='col-md-7'><div class='badges'><span class='badge badge-primary'>Missing AI Center</span><span class='bg__green badge_color__element'>Verified</span><span class='bg__red badge_color__element'>Rejected</span><span class='bg__yellow badge_color__element'>Doc Required</span><span class='bg__orange badge_color__element'>Doc Reuploaded</span></div></div></div><div class='table__bottom-section table__bottom-section--border-bottom'><div class='summary'>{summary}</div>\n<div class='table__bottom-section--pagination'>{pager}</div></div>\n<div class='table-responsive scrolling $noDataClass'>{items}</div>\n<div class='table__bottom-section'><div class='summary'>{summary}</div>\n<div class='table__bottom-section--pagination'>{pager}</div></div>",
+                            'layout' => "<div class='row'><div class='col-md-4'>$actionDropdown</div><div class='col-md-7'><div class='badges'><span class='badge badge-primary p-2 m-1'>Missing AI Center</span><span class='badge badge-success p-2 m-1'>Verified</span><span class='badge badge-danger p-2 m-1'>Rejected</span><span class='badge badge-secondary p-2 m-1'>Doc Required</span><span class='badge badge-dark p-2 m-1'>Doc Reuploaded</span></div></div></div><div class='table__bottom-section table__bottom-section--border-bottom'><div class='summary'>{summary}</div>\n<div class='table__bottom-section--pagination'>{pager}</div></div>\n<div class='table-responsive scrolling $noDataClass'>{items}</div>\n<div class='table__bottom-section'><div class='summary'>{summary}</div>\n<div class='table__bottom-section--pagination'>{pager}</div></div>",
                             'formatter' => ['class' => 'yii\i18n\Formatter', 'nullDisplay' => ''],
                             'emptyTextOptions' => ['class' => 'empty text-center'],
                             'pager' => [
@@ -490,9 +490,6 @@ $this->registerJs('CommonStudentController.listing();');
                 $gridView->end();
                 ?>
             </div>
-     
-            </div>
-</div>
 
 <div id="exportModal" class="modal modal__wrapper fade">
     <div class="modal-dialog">
@@ -540,4 +537,3 @@ $this->registerJs('CommonStudentController.listing();');
 ?>
 <?= Html::hiddenInput('studentIds', '', ['id' => 'selectedStudents'])?>
 <?php ActiveForm::end(); ?>
-</div>
