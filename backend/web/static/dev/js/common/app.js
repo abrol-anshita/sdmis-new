@@ -196,8 +196,8 @@
             selectNone: 'Deselect all' 
         }
     });
-      $(".selectdatePicker").datepicker({
-        format: 'dd-mm-yyyy'
+      $(".selectdatePicker").datetimepicker({
+        format:'DD-MM-YYYY'
     });
     
     $('.deleteConfirmation').confirmMessage();
@@ -211,9 +211,9 @@
         }, 500);
     });
     
-    $(".datePicker").datepicker({
-        format: 'dd-mm-yyyy',
-        autoclose: true
+    $(".datePicker").datetimepicker({
+        format:'DD-MM-YYYY'
+        
     });
     
     

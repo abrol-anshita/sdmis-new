@@ -17,10 +17,10 @@ $form = yii\bootstrap\ActiveForm::begin([
 ?>
 
 <div class="filters-wrapper hide adm-u-pad7_10" <?= (isset($searchParams['StudentSearch']) && !empty($searchParams['StudentSearch'])) ? "style='display:block;'" : "" ?>>
-    <div class="adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col4 col4--withButton">
+    <div class="adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col4 col4--withButton studentSummaryFilters">
         <div class="form-grider design1" data-index='1'>
-         <div class="cop-form--container">  
-             <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+            <div class="cop-form--container">  
+                <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
                     <div class="chosen-container chosen-container-single">
                             
                         <?=
@@ -35,11 +35,11 @@ $form = yii\bootstrap\ActiveForm::begin([
                     </div>
                 </div>
             </div> 
-         </div>
+        </div>
 
-         <div class="form-grider design1" data-index='2'>
-         <div class="cop-form--container">  
-             <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+        <div class="form-grider design1" data-index='2'>
+            <div class="cop-form--container">  
+                <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
                     <div class="chosen-container chosen-container-single">
                             
                         <?=
@@ -57,11 +57,11 @@ $form = yii\bootstrap\ActiveForm::begin([
                     </div>
                 </div>
             </div> 
-         </div>
+        </div>
 
-         <div class="form-grider design1" data-index='3'>
-         <div class="cop-form--container">  
-             <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+        <div class="form-grider design1" data-index='3'>
+            <div class="cop-form--container">  
+                <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
                     <div class="chosen-container chosen-container-single">
                             
                         <?=
@@ -75,12 +75,12 @@ $form = yii\bootstrap\ActiveForm::begin([
                     </div>
                 </div>
             </div> 
-         </div>
+        </div>
         
-         <?php if (Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasAdminRole()): ?>
-         <div class="form-grider design1" data-index='4'>
-         <div class="cop-form--container">  
-             <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+        <?php if (Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasAdminRole()): ?>
+        <div class="form-grider design1" data-index='4'>
+            <div class="cop-form--container">  
+                <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
                     <div class="chosen-container chosen-container-single">
                             
                         <?=
@@ -95,37 +95,37 @@ $form = yii\bootstrap\ActiveForm::begin([
                     </div>
                 </div>
             </div> 
-         </div>
-         <?php endif; ?>
+        </div>
+        <?php endif; ?>
         
-         <div class="form-grider design1" data-index='5'>
-         <?php
-            $statusArr = common\models\Student::getStatusDropdown();
-            if (\Yii::$app->user->hasOnDemandMakerRole() || \Yii::$app->user->hasOnDemandCheckerRole() || \Yii::$app->user->hasVerifierRole() || \Yii::$app->user->hasMakerRole()) {
-                $statusArr = common\models\Student::getOnDemandStatusDropdown();
-            }
+        <div class="form-grider design1" data-index='5'>
+            <?php
+                $statusArr = common\models\Student::getStatusDropdown();
+                if (\Yii::$app->user->hasOnDemandMakerRole() || \Yii::$app->user->hasOnDemandCheckerRole() || \Yii::$app->user->hasVerifierRole() || \Yii::$app->user->hasMakerRole()) {
+                    $statusArr = common\models\Student::getOnDemandStatusDropdown();
+                }
             ?>
-         <div class="cop-form--container">  
-             <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+            <div class="cop-form--container">  
+                <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
                     <div class="chosen-container chosen-container-single">
                             
                         <?=
-                        $form->field($model, 'application_status', [
-                            'template' => "{label}\n{input}\n{hint}\n{error}",
-                        ])
-                        ->dropDownList(
-                            $statusArr, ['class' => 'chzn-select', 'prompt' => 'Select Application Status']
-                        )->label(FALSE);
+                            $form->field($model, 'application_status', [
+                                'template' => "{label}\n{input}\n{hint}\n{error}",
+                            ])
+                            ->dropDownList(
+                                $statusArr, ['class' => 'chzn-select', 'prompt' => 'Select Application Status']
+                            )->label(FALSE);
                         ?>
                     </div>
                 </div>
             </div> 
-         </div>
+        </div>
 
-         <?php if (Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasAdminRole()): ?>
-         <div class="form-grider design1" data-index='6'>
-         <div class="cop-form--container">  
-             <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+        <?php if (Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasAdminRole()): ?>
+        <div class="form-grider design1" data-index='6'>
+            <div class="cop-form--container">  
+                <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
                     <div class="chosen-container chosen-container-single">
                             
                         <?=
@@ -139,13 +139,13 @@ $form = yii\bootstrap\ActiveForm::begin([
                     </div>
                 </div>
             </div> 
-         </div>
-         <?php endif; ?>
+        </div>
+        <?php endif; ?>
 
-         <?php if (Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasAdminRole()): ?>
-         <div class="form-grider design1" data-index='7'>
-         <div class="cop-form--container">  
-             <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+        <?php if (Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasAdminRole()): ?>
+        <div class="form-grider design1" data-index='7'>
+            <div class="cop-form--container">  
+                <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
                     <div class="chosen-container chosen-container-single">
                             
                         <?=
@@ -159,214 +159,212 @@ $form = yii\bootstrap\ActiveForm::begin([
                     </div>
                 </div>
             </div> 
-         </div>
+        </div>
          <?php endif; ?>
         
-         <?php if (Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasAdminRole()): ?>
-         <div class="form-grider design1" data-index='8'>
-             <div class="cop-form--container">
-                 <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">      
+        <?php if (Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasAdminRole()): ?>
+        <div class="form-grider design1" data-index='8'>
+            <div class="cop-form--container">
+                <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">      
                    
-                        <?=
-                            $form->field($model, 'reference_no')->textInput([
-                                'placeholder' => 'Reference Number',
-                                'class'      =>  'cop-form--container-field fs14__regular adm-u-fieldHeight48'
-                            ])->label(FALSE)
-                        ?>
-                     </div>
-                 </div>
+                    <?=
+                        $form->field($model, 'reference_no')->textInput([
+                            'placeholder' => 'Reference Number',
+                            'class'      =>  'cop-form--container-field fs14__regular adm-u-fieldHeight48'
+                        ])->label(FALSE)
+                    ?>
+                </div>
             </div>
-            <?php endif; ?>
+        </div>
+        <?php endif; ?>
 
         
-            <div class="form-grider design1" data-index='9'>
-                <div class="cop-form--container">
-                    <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">  
-                            
-                    
-                            <?=
-                                $form->field($model, 'enrollment_no')->textInput([
-                                    'placeholder' => 'Enrollment Number',
-                                    'class'      =>  'cop-form--container-field fs14__regular adm-u-fieldHeight48'
-                                ])->label(FALSE)
-                            ?>
-                     </div>
-                 </div>
-             </div>
+        <div class="form-grider design1" data-index='9'>
+            <div class="cop-form--container">
+                <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">  
+                        
+                
+                    <?=
+                        $form->field($model, 'enrollment_no')->textInput([
+                            'placeholder' => 'Enrollment Number',
+                            'class'      =>  'cop-form--container-field fs14__regular adm-u-fieldHeight48'
+                        ])->label(FALSE)
+                    ?>
+                </div>
+            </div>
+        </div>
             
-             <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole()): ?>
-             <div class="form-grider design1" data-index='9'>
-                <div class="cop-form--container">
-                    <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">  
-                            
-                    
-                            <?=
-                                $form->field($model, 'mobile_no')->textInput([
-                                    'placeholder' => 'Mobile Number',
-                                    'class'      =>  'cop-form--container-field fs14__regular adm-u-fieldHeight48'
-                                ])->label(FALSE)
-                            ?>
-                     </div>
-                 </div>
-             </div>
-             <?php endif; ?>  
+        <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole()): ?>
+        <div class="form-grider design1" data-index='9'>
+            <div class="cop-form--container">
+                <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">  
+                    <?=
+                        $form->field($model, 'mobile_no')->textInput([
+                            'placeholder' => 'Mobile Number',
+                            'class'      =>  'cop-form--container-field fs14__regular adm-u-fieldHeight48'
+                        ])->label(FALSE)
+                    ?>
+                </div>
+            </div>
+        </div>
+        <?php endif; ?>  
             
-             <div class="form-grider design1" data-index='11'>
-                <div class="cop-form--container">
-                    <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">  
-                            
+        <div class="form-grider design1" data-index='11'>
+            <div class="cop-form--container">
+                <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">  
                     
-                            <?=
-                                $form->field($model, 'name')->textInput([
-                                    'placeholder' => 'Student Name',
-                                    'class'      =>  'cop-form--container-field fs14__regular adm-u-fieldHeight48'
-                                ])->label(FALSE)
-                            ?>
-                     </div>
-                 </div>
-             </div>
+            
+                    <?=
+                        $form->field($model, 'name')->textInput([
+                            'placeholder' => 'Student Name',
+                            'class'      =>  'cop-form--container-field fs14__regular adm-u-fieldHeight48'
+                        ])->label(FALSE)
+                    ?>
+                </div>
+            </div>
+        </div>
 
-             <div class="form-grider design1" data-index='12'>
-                <div class="cop-form--container">
-                    <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">  
-                            
+        <div class="form-grider design1" data-index='12'>
+            <div class="cop-form--container">
+                <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">  
                     
-                            <?=
-                                $form->field($model, 'father_name')->textInput([
-                                    'placeholder' => 'Father Name',
-                                    'class'      =>  'cop-form--container-field fs14__regular adm-u-fieldHeight48'
-                                ])->label(FALSE)
-                            ?>
-                     </div>
-                 </div>
-             </div>
+            
+                    <?=
+                        $form->field($model, 'father_name')->textInput([
+                            'placeholder' => 'Father Name',
+                            'class'      =>  'cop-form--container-field fs14__regular adm-u-fieldHeight48'
+                        ])->label(FALSE)
+                    ?>
+                </div>
+            </div>
+        </div>
 
-             <div class="form-grider design1" data-index='13'>
-                <div class="cop-form--container">
-                    <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">  
-                            
-                            <?=
-                                $form->field($model, 'mother_name')->textInput([
-                                    'placeholder' => 'Mother Name',
-                                    'class'      =>  'cop-form--container-field fs14__regular adm-u-fieldHeight48'
-                                ])->label(FALSE)
-                            ?>
-                     </div>
-                 </div>
-             </div>
+        <div class="form-grider design1" data-index='13'>
+            <div class="cop-form--container">
+                <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">  
+                    
+                    <?=
+                        $form->field($model, 'mother_name')->textInput([
+                            'placeholder' => 'Mother Name',
+                            'class'      =>  'cop-form--container-field fs14__regular adm-u-fieldHeight48'
+                        ])->label(FALSE)
+                    ?>
+                </div>
+            </div>
+        </div>
 
-             <div class="form-grider design1" data-index='14'>
-                <div class="cop-form--container">
-                    <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">  
-                            
-                            <?=
-                                $form->field($model, 'email')->textInput([
-                                    'placeholder' => 'Email',
-                                    'class'      =>  'cop-form--container-field fs14__regular adm-u-fieldHeight48'
-                                ])->label(FALSE)
-                            ?>
-                     </div>
-                 </div>
-             </div>
+        <div class="form-grider design1" data-index='14'>
+            <div class="cop-form--container">
+                <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">  
+                    
+                    <?=
+                        $form->field($model, 'email')->textInput([
+                            'placeholder' => 'Email',
+                            'class'      =>  'cop-form--container-field fs14__regular adm-u-fieldHeight48'
+                        ])->label(FALSE)
+                    ?>
+                </div>
+            </div>
+        </div>
 
-             <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole()): ?>
-             <div class="form-grider design1" data-index='15'>
-                <div class="cop-form--container">
-                    <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">  
-                            
-                            <?=
-                                $form->field($model, 'aadhaar_number')->textInput([
-                                    'placeholder' => 'Aadhaar Number',
-                                    'class'      =>  'cop-form--container-field fs14__regular adm-u-fieldHeight48'
-                                ])->label(FALSE)
-                            ?>
-                     </div>
-                 </div>
-             </div>
-             <?php endif; ?>
+        <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole()): ?>
+        <div class="form-grider design1" data-index='15'>
+            <div class="cop-form--container">
+                <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">  
+                    
+                    <?=
+                        $form->field($model, 'aadhaar_number')->textInput([
+                            'placeholder' => 'Aadhaar Number',
+                            'class'      =>  'cop-form--container-field fs14__regular adm-u-fieldHeight48'
+                        ])->label(FALSE)
+                    ?>
+                </div>
+            </div>
+        </div>
+        <?php endif; ?>
 
-             <div class="form-grider design1" data-index='16'>
-                <div class="cop-form--container">
-                    <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">  
-                            
-                              <?=
-                                $form->field($model, 'short_fee', [
-                                    'template' => "{label}\n{input}\n{hint}\n{error}",
-                                ])
-                                ->dropDownList(
-                                    [1 => 'Paid', 2 => 'Unpaid'], ['class' => 'chzn-select', 'prompt' => 'Select Short Fee Status']
-                            )->label(FALSE);
-                                ?>
-                     </div>
-                 </div>
-             </div>
+        <div class="form-grider design1" data-index='16'>
+            <div class="cop-form--container">
+                <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">  
+                    
+                    <?=
+                        $form->field($model, 'short_fee', [
+                            'template' => "{label}\n{input}\n{hint}\n{error}",
+                        ])
+                        ->dropDownList(
+                            [1 => 'Paid', 2 => 'Unpaid'], ['class' => 'chzn-select', 'prompt' => 'Select Short Fee Status']
+                        )->label(FALSE);
+                    ?>
+                </div>
+            </div>
+        </div>
 
-             <div class="form-grider design1" data-index='17'>
-                <div class="cop-form--container">
-                    <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">  
-                            
-                              <?=
-                                $form->field($model, 'doc_status', [
-                                    'template' => "{label}\n{input}\n{hint}\n{error}",
-                                ])
-                                ->dropDownList([1 => 'Document Reuploaded', 2 => 'No Document'], ['class' => 'chzn-select', 'prompt' => 'Select Document Status']
-                                )->label(FALSE);
-                                ?>
-                     </div>
-                 </div>
-             </div>
+        <div class="form-grider design1" data-index='17'>
+            <div class="cop-form--container">
+                <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">  
+                    
+                    <?=
+                        $form->field($model, 'doc_status', [
+                            'template' => "{label}\n{input}\n{hint}\n{error}",
+                        ])
+                        ->dropDownList([1 => 'Document Reuploaded', 2 => 'No Document'], ['class' => 'chzn-select', 'prompt' => 'Select Document Status']
+                        )->label(FALSE);
+                    ?>
+                </div>
+            </div>
+        </div>
 
-             <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasMPDDRole()): ?>
-             <div class="form-grider design1" data-index='18'>
-                <div class="cop-form--container">
-                    <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">  
-                            
-                              <?=
-                                $form->field($model, 'is_books_sent', [
-                                    'template' => "{label}\n{input}\n{hint}\n{error}",
-                                ])
-                                ->dropDownList(
-                                    [0 => 'No', 1 => 'Yes'], ['class' => 'chzn-select', 'prompt' => 'Select Book Sent']
-                                   )->label(FALSE);
-                                ?>
-                     </div>
-                 </div>
-             </div>
-             <?php endif; ?>
+        <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasMPDDRole()): ?>
+        <div class="form-grider design1" data-index='18'>
+            <div class="cop-form--container">
+                <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">  
+                    
+                    <?=
+                        $form->field($model, 'is_books_sent', [
+                            'template' => "{label}\n{input}\n{hint}\n{error}",
+                        ])
+                        ->dropDownList(
+                            [0 => 'No', 1 => 'Yes'], ['class' => 'chzn-select', 'prompt' => 'Select Book Sent']
+                        )->label(FALSE);
+                    ?>
+                </div>
+            </div>
+        </div>
+        <?php endif; ?>
 
-             <div class="form-grider design1" data-index='19'>
-                <div class="cop-form--container">
-                    <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">  
-                            
-                              <?=
-                                $form->field($model, 'is_toc', [
-                                    'template' => "{label}\n{input}\n{hint}\n{error}",
-                                ])
-                                ->dropDownList(
-                                    [0 => 'No', 1 => 'Yes'], ['class' => 'chzn-select', 'prompt' => 'Select Toc']
-                                  )->label(FALSE);
-                                ?>
-                     </div>
-                 </div>
-             </div>
+        <div class="form-grider design1" data-index='19'>
+            <div class="cop-form--container">
+                <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">  
+                    
+                    <?=
+                        $form->field($model, 'is_toc', [
+                            'template' => "{label}\n{input}\n{hint}\n{error}",
+                        ])
+                        ->dropDownList(
+                            [0 => 'No', 1 => 'Yes'], ['class' => 'chzn-select', 'prompt' => 'Select Toc']
+                        )->label(FALSE);
+                    ?>
+                </div>
+            </div>
+        </div>
 
-             <div class="form-grider design1" data-index='20'>
-                <div class="cop-form--container">
-                    <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">  
-                            
-                              <?=
-                                $form->field($model, 'previous_board', [
-                                    'template' => "{label}\n{input}\n{hint}\n{error}",
-                                ])
-                                ->dropDownList(common\models\Board::getBoardDropdown(NULL, [
-                                    'forceCache' => TRUE,
-                                    'cacheTime' => common\components\caching\base\Cache::CACHE_FOR_1DAY
-                                ]), ['class' => 'chzn-select', 'prompt' => 'Select Board']
-                                )->label(FALSE);
-                                ?>
-                     </div>
-                 </div>
-             </div>
+        <div class="form-grider design1" data-index='20'>
+            <div class="cop-form--container">
+                <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">  
+                    
+                    <?=
+                        $form->field($model, 'previous_board', [
+                            'template' => "{label}\n{input}\n{hint}\n{error}",
+                        ])
+                        ->dropDownList(common\models\Board::getBoardDropdown(NULL, [
+                            'forceCache' => TRUE,
+                            'cacheTime' => common\components\caching\base\Cache::CACHE_FOR_1DAY
+                        ]), ['class' => 'chzn-select', 'prompt' => 'Select Board']
+                        )->label(FALSE);
+                    ?>
+                </div>
+            </div>
+        </div>
 
              <div class="form-grider design1" data-index='21'>
                 <div class="cop-form--container">

@@ -1922,7 +1922,7 @@ CommonStudentController.CreateUpdate = (function ($) {
         CommonStudentController.verifyStudentFromDigiLocker();
         
         //Filter Validation
-        $.each($('.studentSummaryFilters > li').not('.action-button'), function (index, obj) {
+        $.each($('.studentSummaryFilters > div').not('.action-button'), function (index, obj) {
             if (index >= 11) {
                 $(obj).hide();
             }
@@ -1932,11 +1932,11 @@ CommonStudentController.CreateUpdate = (function ($) {
             e.preventDefault();
             var elem = $(this);
             if (elem.hasClass('more')) {
-                $('.studentSummaryFilters > li').show(1000);
+                $('.studentSummaryFilters > div').show(1000);
                 elem.removeClass('more').addClass('less');
                 elem.html('Less advance filter <i class="fa fa-caret-up"></i>');
             } else {
-                $.each($('.studentSummaryFilters > li').not('.action-button'), function (index, obj) {
+                $.each($('.studentSummaryFilters > div').not('.action-button'), function (index, obj) {
                     if (index >= 11) {
                         $(obj).hide(1000);
                     }
