@@ -1,3 +1,6 @@
+
+
+
 <?php
 $this->title = 'Student Result Manager';
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';

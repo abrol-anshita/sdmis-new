@@ -101,8 +101,8 @@ $this->registerJs('CommonStudentController.listing();');
                 <div class="adm-c-tableGrid__wrapper__head">
                   <?= $this->render('partials/_search-form.php', ['model' => $searchModel, 'url' => isset($searchUrl) ? $searchUrl : '']) ?>
 
-                  <section class="adm-c-tableGrid__container">
-                        <div class="table__structure table__structure-scrollable">
+                  <section class="adm-c-tableGrid__container adm-c-tableGrid__container--scrolling">
+                        <div class="adm-c-tableGrid__box table-responsive withScroll">
                             <div class="table__structure__head">
                               
                             </div>
@@ -128,7 +128,7 @@ $this->registerJs('CommonStudentController.listing();');
                             ],
                             'dataProvider' => $dataProvider,
                             'summary' => "<div class='summary'>Showing <b>{begin} - {end}</b> of <b>{totalCount}</b> items.</div>",
-                            'layout' => "<div class='row p-3'><div class='col-md-4'>$actionDropdown</div><div class='col-md-7'><div class='badges text-right'><span class='badge badge-primary p-2 m-1'>Missing AI Center</span><span class='badge badge-success p-2 m-1'>Verified</span><span class='badge badge-danger p-2 m-1'>Rejected</span><span class='badge badge-secondary p-2 m-1'>Doc Required</span><span class='badge badge-dark p-2 m-1'>Doc Reuploaded</span></div></div></div><div class='table__bottom-section table__bottom-section--border-bottom'><div class='summary'>{summary}</div>\n<div class='table__bottom-section--pagination'>{pager}</div></div>\n<div class='table-responsive scrolling $noDataClass'>{items}</div>\n<div class='table__bottom-section'><div class='summary'>{summary}</div>\n<div class='table__bottom-section--pagination'>{pager}</div></div>",
+                            'layout' => "<div class='row p-3'><div class='col-md-5'>$actionDropdown</div><div class='col-md-7'><div class='badges text-right'><span class='bg__grey badge_color__element'>Missing AI Center</span><span class='bg__green badge_color__element'>Verified</span><span class='bg__red badge_color__element'>Rejected</span><span class='bg__yellow badge_color__element'>Doc Required</span><span class='bg__orange badge_color__element'>Doc Reuploaded</span></div></div></div><div class='table__bottom-section table__bottom-section--border-bottom'><div class='summary'>{summary}</div>\n<div class='table__bottom-section--pagination'>{pager}</div></div>\n<div class='table-responsive scrolling $noDataClass'>{items}</div>\n<div class='table__bottom-section'><div class='summary'>{summary}</div>\n<div class='table__bottom-section--pagination'>{pager}</div></div>",
                             'formatter' => ['class' => 'yii\i18n\Formatter', 'nullDisplay' => ''],
                             'emptyTextOptions' => ['class' => 'empty text-center'],
                             'pager' => [
@@ -409,68 +409,68 @@ $this->registerJs('CommonStudentController.listing();');
                                          'result_entry' => (Yii::$app->user->hasAdminRole() ||Yii::$app->user->hasStudyCenterRole()) ,
                                         //'call' =>  Yii::$app->user->hasAdminRole() ||Yii::$app->user->hasMakerRole() || Yii::$app->user->hasVerifierRole(),
                                     ],
-                                    'template' => '<div class="dropdown scrolling__element--dropdown">'
-                                    . '<a data-toggle="dropdown" class="dropdown-toggle" href="javascript:;" aria-expanded="false"><span class="icon fa fa-cog"></span>Action</a>'
+                                    'template' => '<div class="action-bars dropdown show">'
+                                    . '<a data-toggle="dropdown" class="dropdown-toggle" href="javascript:;" aria-expanded="false"><div class="action-bars__label"> <span class="icon fa fa-cog"></span> Action</div></a>'
                                     . '<ul class="dropdown-menu dropdown-withArrow dropdown-menu-right">'
                                     . '{view}{bookStatus}{pcp-hall-ticket}{hall-ticket}{id-card}{transaction}{print}{login}{call}{processPayment}{processReference}{delete}{result_entry}'
                                     . '</ul>'
                                     . '</div>',
                                     'buttons' => [
                                         'view' => function ($url, $model, $key) use($actionUrl) {
-                                            return '<li><a href="'.(isset($actionUrl) ? yii\helpers\Url::toRoute([$actionUrl, 'guid' => $model->guid]) : 'javascript:void(0);' ).'"><i class="icon fa fa-eye"></i> View Details</a></li>';
+                                            return '<li><a  class="dropdown-item" href="'.(isset($actionUrl) ? yii\helpers\Url::toRoute([$actionUrl, 'guid' => $model->guid]) : 'javascript:void(0);' ).'"><i class="icon fa fa-eye"></i> View Details</a></li>';
                                         },
                                         'bookStatus' => function ($url, $model, $key) use($studyCenterIsNodal) {
                                             if((Yii::$app->user->identity->role_id == \common\models\Role::ROLE_MPDD) || (Yii::$app->user->identity->role_id == \common\models\Role::ROLE_STUDYCENTER && !empty($studyCenterIsNodal))) {
-                                                return '<li><a href="javascript:;" class="bookStatusClass" data-url="'.Url::toRoute(['common/student/update-book-status', 'guid' => $model->guid]).'"><i class="icon fa fa-bandcamp"></i> Update Books Status</a></li>';
+                                                return '<li><a   class="dropdown-item" href="javascript:;" class="bookStatusClass" data-url="'.Url::toRoute(['common/student/update-book-status', 'guid' => $model->guid]).'"><i class="icon fa fa-bandcamp"></i> Update Books Status</a></li>';
                                             }
                                             return '';
                                         },
                                         'pcp-hall-ticket' => function ($url, $model, $key) {
                                             if($model->application_status == common\models\Student::APPLICATION_STATUS_APPROVED){
-                                                return '<li><a href="' . yii\helpers\Url::toRoute(['/modules/pcp-allocation/hall-ticket', 'guid' => $model->guid]) . '" target="_blank"><i class="icon fa fa-ticket"></i>PCP Hall Ticket</a></li>';
+                                                return '<li><a  class="dropdown-item"  href="' . yii\helpers\Url::toRoute(['/modules/pcp-allocation/hall-ticket', 'guid' => $model->guid]) . '" target="_blank"><i class="icon fa fa-ticket"></i>PCP Hall Ticket</a></li>';
                                             }
                                             return '';
                                         },
                                         'hall-ticket' => function ($url, $model, $key) {
                                             if($model->application_status == common\models\Student::APPLICATION_STATUS_APPROVED){
-                                                return '<li><a href="' . yii\helpers\Url::toRoute(['hall-ticket', 'guid' => $model->guid]) . '" target="_blank"><i class="icon fa fa-ticket"></i> Hall Ticket</a></li>';
+                                                return '<li><a  class="dropdown-item"  href="' . yii\helpers\Url::toRoute(['hall-ticket', 'guid' => $model->guid]) . '" target="_blank"><i class="icon fa fa-ticket"></i> Hall Ticket</a></li>';
                                             }
                                             return '';
                                         },
                                         'id-card' => function ($url, $model, $key) {
                                             if (in_array($model->application_status, [Student::APPLICATION_STATUS_APPROVED, Student::APPLICATION_STATUS_PROVISIONAL_APPROVED])) {
-                                                return '<li><a href="' . yii\helpers\Url::toRoute(['id-card', 'guid' => $model->guid]) . '" target="_blank"><i class="icon fa fa-address-card"></i> I Card</a></li>';
+                                                return '<li><a  class="dropdown-item" href="' . yii\helpers\Url::toRoute(['id-card', 'guid' => $model->guid]) . '" target="_blank"><i class="icon fa fa-address-card"></i> I Card</a></li>';
                                             }
                                             return '';
                                         },
                                         'call' => function ($url, $model, $key) {
-                                            return '<li><a href="javascript:;" class="callStudent" data-guid="'.$model->guid.'"><i class="icon fa fa-phone"></i>Call Student</a></li>';
+                                            return '<li><a  class="dropdown-item" href="javascript:;" class="callStudent" data-guid="'.$model->guid.'"><i class="icon fa fa-phone"></i>Call Student</a></li>';
                                             //return '<li><a href="'.yii\helpers\Url::toRoute(['call-student', 'guid' => $model->guid]).'" target="_blank"><i class="icon fa fa-phone"></i> Call Student</a></li>';
                                         },
                                         'print' => function ($url, $model, $key) {
-                                            return '<li><a href="' . yii\helpers\Url::toRoute(['print-form', 'guid' => $model->guid]) . '" target ="_blank"><i class="icon fa fa-print"></i> Print</a></li>';
+                                            return '<li><a  class="dropdown-item" href="' . yii\helpers\Url::toRoute(['print-form', 'guid' => $model->guid]) . '" target ="_blank"><i class="icon fa fa-print"></i> Print</a></li>';
                                         },
                                         'transaction' => function ($url, $model, $key) {
-                                            return '<li><a href="' . yii\helpers\Url::toRoute(['view-transaction', 'guid' => $model->guid]) . '"><i class="icon fa fa-inr"></i> Transaction</a></li>';
+                                            return '<li><a  class="dropdown-item" href="' . yii\helpers\Url::toRoute(['view-transaction', 'guid' => $model->guid]) . '"><i class="icon fa fa-inr"></i> Transaction</a></li>';
                                         },
                                         'login' => function ($url, $model, $key) {
-                                            return '<li><a href="' . yii\helpers\Url::toRoute([Yii::$app->controller->id.'/auto-login', 'guid' => $model->guid]) . '" target ="_blank"><i class="icon fa fa-key"></i> Auto Login</a></li>';
+                                            return '<li><a  class="dropdown-item" href="' . yii\helpers\Url::toRoute([Yii::$app->controller->id.'/auto-login', 'guid' => $model->guid]) . '" target ="_blank"><i class="icon fa fa-key"></i> Auto Login</a></li>';
                                         },
                                         'processPayment' => function ($url, $model, $key) {
-                                            return '<li><a href="javascript:;" class="queueTransaction" data-guid="'.$model->guid.'"><i class="icon fa fa-rocket"></i>Update Payment</a></li>';
+                                            return '<li><a  class="dropdown-item" href="javascript:;" class="queueTransaction" data-guid="'.$model->guid.'"><i class="icon fa fa-rocket"></i>Update Payment</a></li>';
                                         },
                                         'processReference' => function ($url, $model, $key) {
                                             if($model->pay_status == Student::PAY_STATUS_PAID && $model->reference_no == "" && $model->application_status == Student::APPLICATION_STATUS_PENDING) {
-                                                return '<li><a href="javascript:;" class="queueReference" data-guid="'.$model->guid.'"><i class="icon fa fa-exchange"></i>Generate Ref Number</a></li>';
+                                                return '<li><a  class="dropdown-item" href="javascript:;" class="queueReference" data-guid="'.$model->guid.'"><i class="icon fa fa-exchange"></i>Generate Ref Number</a></li>';
                                             }
                                             return '';
                                         },
                                         'delete' => function ($url, $model, $key) {
-                                            return '<li class="red"><a href="' . yii\helpers\Url::toRoute(['delete', 'guid' => $model->guid]) . '" class ="deleteRecord"><i class="icon fa fa-trash"></i> Delete</a></li>';
+                                            return '<li class="red"><a  class="dropdown-item"href="' . yii\helpers\Url::toRoute(['delete', 'guid' => $model->guid]) . '" class ="deleteRecord"><i class="icon fa fa-trash"></i> Delete</a></li>';
                                         },
                                           'result_entry' => function ($url, $model, $key) {
                                              if($model->stream_code == \common\models\Stream::STREAM_5CODE  && $model->academic_year_code != \common\models\AcademicYear::getActiveAcademicYearCode(\common\models\Stream::STREAM_1CODE)){
-                                            return '<li><a href="'. yii\helpers\Url::toRoute(['result-entry', 'guid' => $model->guid] ).'"><i class="icon fa fa-laptop"></i> Result Entry</a></li>';
+                                            return '<li><a  class="dropdown-item" href="'. yii\helpers\Url::toRoute(['result-entry', 'guid' => $model->guid] ).'"><i class="icon fa fa-laptop"></i> Result Entry</a></li>';
                                              }else{
                                                  return '';
                                              }
@@ -481,7 +481,7 @@ $this->registerJs('CommonStudentController.listing();');
                                         'class' => 'scrolling__element head'
                                     ],
                                     'contentOptions' => [
-                                        'class' => 'scrolling__element no-padding'
+                                        'class' => 'action__column'
                                     ]
                                 ],
                             ],

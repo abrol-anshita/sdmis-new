@@ -186,5 +186,29 @@
     }
 }
 
+
+.badge_color__element {
+    -webkit-border-radius: 10px;
+    border-radius: 10px;
+    margin: 10px 10px 0;
+    position: relative;
+    padding: 3px 10px;
+    float: left;
+}
+.bg__grey {
+    background: rgba(158,158,158,.3) none repeat scroll 0 0!important;
+}
+.bg__green {
+    background: rgba(76,175,80,.3) none repeat scroll 0 0!important;
+}
+.bg__red {
+    background: rgba(244,67,54,.3) none repeat scroll 0 0!important;
+}
+.bg__yellow {
+    background: rgba(255,235,59,.3) none repeat scroll 0 0!important;
+}
+.bg__orange {
+    background: rgba(255,152,0,.3) none repeat scroll 0 0!important;
+}
 /* End body related files
    ======================== */
