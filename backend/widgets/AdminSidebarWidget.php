@@ -1461,42 +1461,42 @@ class AdminSidebarWidget extends Widget
                 'children' => [
                     [
                         'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/course']),
+                        'url' => Url::toRoute(['/course/index']),
                         'name' => 'Course',
                     ],
                     [
                         'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/course-group']),
+                        'url' => Url::toRoute(['/course-group/index']),
                         'name' => 'Course Group',
                     ],
                     [
                         'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/subject']),
+                        'url' => Url::toRoute(['/subject/index']),
                         'name' => 'Subject',
                     ],
                     [
                         'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/course-group-subject']),
+                        'url' => Url::toRoute(['/course-group-subject/index']),
                         'name' => 'Course Group Subject',
                     ],
                     [
                         'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/course-medium']),
+                        'url' => Url::toRoute(['/course-medium/index']),
                         'name' => 'Course Medium',
                     ],
                     [
                         'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/board']),
+                        'url' => Url::toRoute(['/board/index']),
                         'name' => 'Board',
                     ],
                     [
                         'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/medium']),
+                        'url' => Url::toRoute(['/medium/index']),
                         'name' => 'Medium',
                     ],
                     [
                         'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/block-date']),
+                        'url' => Url::toRoute(['/block-date/index']),
                         'name' => 'Block Date',
                     ],
                     [
@@ -1523,27 +1523,27 @@ class AdminSidebarWidget extends Widget
                 'children' => [
                     [
                         'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/academic-year']),
+                        'url' => Url::toRoute(['/academic-year/index']),
                         'name' => 'Academic Year',
                     ],
                     [
                         'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/stream']),
+                        'url' => Url::toRoute(['/stream/index']),
                         'name' => 'Stream',
                     ],
                     [
                         'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/block']),
+                        'url' => Url::toRoute(['/block/index']),
                         'name' => 'Block',
                     ],
                     [
                         'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/block-date']),
+                        'url' => Url::toRoute(['/block-date/index']),
                         'name' => 'Block Date',
                     ],
                     [
                         'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/list-type']),
+                        'url' => Url::toRoute(['/list-type/index']),
                         'name' => 'List Type',
                     ],
                 ],

@@ -8,7 +8,7 @@
                 $active = 'active';
             }
             ?>
-            <li class="adm-c-sideBar__navigation__list <?= $active ?> <?= (isset($item['children'])) ? 'dropdown js-sidebarList' : '' ?>">
+            <li class="adm-c-sideBar__navigation__list <?= (isset($item['children'])) ? 'dropdown js-sidebarList' : '' ?> <?= ($item['url'] == $url) ? 'selected':'' ?>">
                 <a class="adm-c-sideBar__navigation__item <?= (isset($item['children'])) ? 'js-sidebarItem' : '' ?>" href="<?= $item['url'] ?>" target="<?= (isset($item['target'])) ? $item['target'] : '_self'?>">
                     <span class="adm-c-sideBar__navigation__item-icon">
                         <i class="<?= $item['icon'] ?>"></i>
@@ -16,10 +16,10 @@
                     <span class="adm-c-sideBar__navigation__item-text"><?= $item['name'] ?></span>
                 </a>
                 <?php if (isset($item['children'])): ?>
-                    <ul class="sub-dropdown">
+                    <ul class="sub-dropdown" style="<?=(($item['url'] == $url)?'display:block':'')?> ">
                         <?php foreach ($item['children'] as $child): ?>
 
-                            <li class="sub-dropdown__list">
+                            <li class="sub-dropdown__list <?=(($child['url'] == $url)?'active':'')?>">
                                 <a class="sub-dropdown__item" href="<?= $child['url'] ?>" target="<?= (isset($child['target'])) ? $child['target'] : '_self'?>">
                                     <?= $child['name'] ?>
                                 </a>

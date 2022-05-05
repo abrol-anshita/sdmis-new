@@ -95,6 +95,15 @@
                 $(this).parent('.js-sidebarList').addClass('selected');
             };
         });
+
+        // setTimeout(function(){
+            var selected = $('.js-sidebarList .sub-dropdown__list.active');
+            if(selected.length){
+                selected.closest('.js-sidebarList').addClass('selected');
+                selected.closest('.sub-dropdown').show();
+    
+            }
+        // },300);
     };
 
     sideBarFunction();
