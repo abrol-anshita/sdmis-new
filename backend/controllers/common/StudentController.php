@@ -59,6 +59,10 @@ class StudentController extends \backend\controllers\AdminController
             $allowActions = ['load-study-center-modal', 'find-study-center', 'save-study-center', 'delete-study-center', 'update-tma-marks','call-student','verify-student-digi-locker','rc-and-ai-wise-re-allocate-tma','tma-student-re-allocation-subject-list','re-allocation','re-allocate-tma','get-subject-expert-data','get-study-center'];
         }
 
+        if (Yii::$app->user->hasRegionalCenterRole() ) {
+            $allowActions = ['rc-and-ai-wise-re-allocate-tma','tma-student-re-allocation-subject-list','re-allocation','re-allocate-tma','get-subject-expert-data','get-study-center'];
+        }
+
         if (Yii::$app->user->hasMakerRole() || Yii::$app->user->hasOnDemandMakerRole() ) {
             array_push($allowActions, 'queue-reference','verify-student-digi-locker');
         }
