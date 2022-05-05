@@ -661,6 +661,7 @@ trait StudentTmaTrait
     public function actionTmaStudentReAllocationSubjectList()
     {
          try {
+            $regionalCenterCode = null;
             $model = new \common\models\search\TmaReAllocationSearch;
             $requestParams = \Yii::$app->request->queryParams;
             if (Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole()) {
@@ -669,13 +670,15 @@ trait StudentTmaTrait
                 if (!empty($model->regional_code)) {
                     $requestParams['regional_code'] =  $model->regional_code;
                 }
+                $regionalCenterCode = $model->regional_code;
             }
             //print_r($requestParams['regional_code']);die;
             $dataProvider = $model->reAllocationSearch($requestParams);
            
             return $this->render('tma_re_allocation_list', [
                 'searchModel' => $model,
-                'dataProvider' => $dataProvider
+                'dataProvider' => $dataProvider,
+                'regionalCenterCode' => $regionalCenterCode
             ]);
         }
         catch (\Exception $ex) { 

@@ -11,7 +11,7 @@ $this->title = 'Unallocated and Evaluation Pending TMA List';
                     $this->render('/common/student/tma_re_allocation_list.php', [
                         'searchModel' => $searchModel,
                         'dataProvider' => $dataProvider,
-                        
+                        'regionalCenterCode' => $regionalCenterCode
                     ]);
                     ?>
                 </div>
