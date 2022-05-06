@@ -20,7 +20,7 @@ if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole() || Y
 
     $role = Yii::$app->user->hasOnDemandMakerRole() ? 'maker' : '';
 
-    $actionDropdown = "<div class='adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col2 col2--withButton'><div class='form-grider cop-form design1'><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48'>"
+    $actionDropdown = "<div class='adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col2 col2--withButton p-2'><div class='form-grider cop-form design1'><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48 '>"
             . "<select class='chzn-select selectAction' data-role='$role'>"
             . "<option value=''>Select Action</option>"
             . "<option value='confirm'>Confirm Admission</option>"
@@ -128,7 +128,7 @@ $this->registerJs('CommonStudentController.listing();');
                             ],
                             'dataProvider' => $dataProvider,
                             'summary' => "<div class='summary'>Showing <b>{begin} - {end}</b> of <b>{totalCount}</b> items.</div>",
-                            'layout' => "<div class='row p-3'><div class='col-md-5'>$actionDropdown</div><div class='col-md-7'><div class='badges text-right'><span class='bg__grey badge_color__element'>Missing AI Center</span><span class='bg__green badge_color__element'>Verified</span><span class='bg__red badge_color__element'>Rejected</span><span class='bg__yellow badge_color__element'>Doc Required</span><span class='bg__orange badge_color__element'>Doc Reuploaded</span></div></div></div><div class='table__bottom-section table__bottom-section--border-bottom'><div class='summary'>{summary}</div>\n<div class='table__bottom-section--pagination'>{pager}</div></div>\n<div class='table-responsive scrolling $noDataClass'>{items}</div>\n<div class='table__bottom-section'><div class='summary'>{summary}</div>\n<div class='table__bottom-section--pagination'>{pager}</div></div>",
+                            'layout' => "<div class='row'> <div class='col-sm-5 ' >$actionDropdown</div> <div class='col-sm-7'><div class='badges text-right'><span class='bg__grey badge_color__element'>Missing AI Center</span><span class='bg__green badge_color__element'>Verified</span><span class='bg__red badge_color__element'>Rejected</span><span class='bg__yellow badge_color__element'>Doc Required</span><span class='bg__orange badge_color__element'>Doc Reuploaded</span></div> </div></div><div class='table__bottom-section table__bottom-section--border-bottom'><div class='summary'>{summary}</div>\n<div class='table__bottom-section--pagination'>{pager}</div></div>\n<div class='table-responsive scrolling $noDataClass'>{items}</div>\n<div class='table__bottom-section'><div class='summary'>{summary}</div>\n<div class='table__bottom-section--pagination'>{pager}</div></div>",
                             'formatter' => ['class' => 'yii\i18n\Formatter', 'nullDisplay' => ''],
                             'emptyTextOptions' => ['class' => 'empty text-center'],
                             'pager' => [

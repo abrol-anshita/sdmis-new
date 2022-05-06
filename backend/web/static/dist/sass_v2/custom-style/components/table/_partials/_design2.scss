@@ -179,8 +179,8 @@
                         }
 
                         &.action__column {
-                            width: 130px;
-                            min-width: 130px;
+                            width: 100px;
+                            min-width: 100px;
                         }
 
                         .action-bars {
@@ -274,7 +274,7 @@
                             white-space: nowrap;
 
                             &.action__column {
-                                left: 0;
+                                right: 0;
                                 position: absolute;
                                 top: auto;
                                 background: $white;

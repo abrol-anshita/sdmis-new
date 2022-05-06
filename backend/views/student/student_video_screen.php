@@ -145,7 +145,7 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
                                             'approveRequest' => (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() ),
                                             'rejectRequest' => (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() ),
                                         ],
-                                        'template' => '<div class="dropdown scrolling__element--dropdown">'
+                                        'template' => '<div class="dropdown scrolling__element--dropdown ">'
                                         . '<a data-toggle="dropdown" class="dropdown-toggle" href="javascript:;" aria-expanded="false"><span class="icon fa fa-cog"></span>Action</a>'
                                         . '<ul class="dropdown-menu dropdown-withArrow dropdown-menu-right">'
                                         . '{approveRequest}{rejectRequest}{view}{download}'
