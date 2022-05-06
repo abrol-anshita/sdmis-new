@@ -571,6 +571,7 @@ trait StudentTmaTrait
                 $model->tma_q6_mark = empty($model->tma_q6_mark) ? Null : $model->tma_q6_mark;
                 $model->tma_marks = empty($model->tma_marks) ? Null : $model->tma_marks;
                 $model->tma_comments = $model->tma_comments;
+                $model->tma_evaluation_date = date('Y-m-d');
                 if(empty($model->tma_comments)){
                     throw new \components\exceptions\AppException('TMA Comments Required');
                 }
@@ -686,7 +687,7 @@ trait StudentTmaTrait
         }
     }
 
-    public function actionReAllocation($subjectCode, $mediumCode,  $regionalCode, $studyCentre = null)
+    public function actionReAllocation($subjectCode, $mediumCode,  $regionalCode, $studyCentre = null, $unAllocatedStudents = null)
     {
 
         $model = new \common\models\search\TmaReAllocationSearch;
@@ -769,7 +770,20 @@ trait StudentTmaTrait
                     $studentSubject->tma_allocated_date  = date('Y-m-d');
                     $studentSubject->modified_by = Yii::$app->user->id;
                     $studentSubject->modified_on = time();
-                    $studentSubject->save(true, ['subject_expert_id', 'subject_expert_detail_id','tma_allocation_status','tma_allocated_date','modified_by','modified_on']);
+                    if($studentSubject->save(true, ['subject_expert_id', 'subject_expert_detail_id','tma_allocation_status','tma_allocated_date','modified_by','modified_on'])){
+                        $loggingParams = [
+                            'student_id' => $val['student_id'],
+                            'status' => \common\models\StudentSubjectTmaLog::TMA_STATUS_ALLOCATED,
+                            'subject_code' =>  $val['subject_code'],
+                            'media_id' => $studentSubject['tma_media_id'],
+                            'academic_year_code' => \common\models\AcademicYear::getActiveAcademicYearCode(\common\models\Stream::STREAM_1CODE),
+                            'subject_expert_id' => $val['subject_expert_id'],
+                            'block_code' => \common\models\Block::getActiveBlock(\common\models\Stream::STREAM_1CODE),
+                            
+                        ];
+                        //print_r($loggingParams);die;
+                        \common\models\StudentSubjectTmaLog::saveLog($loggingParams);
+                    }
                 }
             }
             return \components\Helper::outputJsonResponse(['success' => 1]);
@@ -846,7 +860,20 @@ trait StudentTmaTrait
                     $studentSubject->tma_allocated_date  = date('Y-m-d');
                     $studentSubject->modified_by = Yii::$app->user->id;
                     $studentSubject->modified_on = time();
-                    $studentSubject->save(true, ['subject_expert_id', 'subject_expert_detail_id','tma_allocation_status','tma_allocated_date','modified_by','modified_on']);
+                    if($studentSubject->save(true, ['subject_expert_id', 'subject_expert_detail_id','tma_allocation_status','tma_allocated_date','modified_by','modified_on'])){
+                        $loggingParams = [
+                            'student_id' => $val['student_id'],
+                            'status' => \common\models\StudentSubjectTmaLog::TMA_STATUS_ALLOCATED,
+                            'subject_code' =>  $val['subject_code'],
+                            'media_id' => $studentSubject['tma_media_id'],
+                            'academic_year_code' => \common\models\AcademicYear::getActiveAcademicYearCode(\common\models\Stream::STREAM_1CODE),
+                            'subject_expert_id' => $val['subject_expert_id'],
+                            'block_code' => \common\models\Block::getActiveBlock(\common\models\Stream::STREAM_1CODE),
+                            
+                        ];
+                        //print_r($loggingParams);die;
+                        \common\models\StudentSubjectTmaLog::saveLog($loggingParams);
+                    }
                 }
             }
             return \components\Helper::outputJsonResponse(['success' => 1]);
@@ -1082,7 +1109,22 @@ trait StudentTmaTrait
                 $studentSubjectModel->tma_allocated_date = NULL;
                 $studentSubjectModel->modified_by = Yii::$app->user->id;
                 $studentSubjectModel->modified_on = time();
-                $studentSubjectModel->save(TRUE, ['subject_expert_id', 'subject_expert_detail_id','tma_allocation_status','tma_allocated_date', 'modified_by', 'modified_on']);
+                if($studentSubjectModel->save(TRUE, ['subject_expert_id', 'subject_expert_detail_id','tma_allocation_status','tma_allocated_date', 'modified_by', 'modified_on'])){
+
+                    $loggingParams = [
+                        'student_id' => $studentId,
+                        'status' => \common\models\StudentSubjectTmaLog::TMA_STATUS_UNALLOCATED,
+                        'subject_code' =>  $subjectCode,
+                        'media_id' => $studentSubjectModel['tma_media_id'],
+                        'academic_year_code' => \common\models\AcademicYear::getActiveAcademicYearCode(\common\models\Stream::STREAM_1CODE),
+                        //'subject_expert_id' => Yii::$app->user->id,
+                        'block_code' => \common\models\Block::getActiveBlock(\common\models\Stream::STREAM_1CODE),
+                        
+                    ];
+                    //print_r($loggingParams);die;
+                    \common\models\StudentSubjectTmaLog::saveLog($loggingParams);
+                }
+
                 $transaction->commit();
             }
             catch (\Exception $ex) {
