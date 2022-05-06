@@ -7,6 +7,8 @@ use Yii;
 /**
  * This is the model class for table "student_subject_tma_log".
  *
+ * @property int|null $academic_year_code
+ * @property int|null $block_code
  * @property int $student_id
  * @property int $subject_code
  * @property int|null $tma_marks
@@ -19,6 +21,8 @@ use Yii;
  * @property int|null $created_on
  * @property int|null $created_by
  *
+ * @property AcademicYear $academicYearCode
+ * @property Block $blockCode
  * @property User $createdBy
  * @property Media $media
  * @property Role $role
@@ -41,11 +45,13 @@ class StudentSubjectTmaLog extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
+            [['academic_year_code', 'block_code', 'student_id', 'subject_code', 'tma_marks', 'status', 'media_id', 'role_id', 'created_on', 'created_by'], 'integer'],
             [['student_id', 'subject_code', 'status'], 'required'],
-            [['student_id', 'subject_code', 'tma_marks', 'status', 'media_id', 'role_id', 'created_on', 'created_by'], 'integer'],
             [['device_type'], 'string', 'max' => 20],
             [['ip_address'], 'string', 'max' => 15],
             [['useragent'], 'string', 'max' => 255],
+            [['academic_year_code'], 'exist', 'skipOnError' => true, 'targetClass' => AcademicYear::className(), 'targetAttribute' => ['academic_year_code' => 'code']],
+            [['block_code'], 'exist', 'skipOnError' => true, 'targetClass' => Block::className(), 'targetAttribute' => ['block_code' => 'code']],
             [['media_id'], 'exist', 'skipOnError' => true, 'targetClass' => Media::className(), 'targetAttribute' => ['media_id' => 'id']],
             [['created_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['created_by' => 'id']],
             [['role_id'], 'exist', 'skipOnError' => true, 'targetClass' => Role::className(), 'targetAttribute' => ['role_id' => 'id']],
@@ -60,6 +66,8 @@ class StudentSubjectTmaLog extends \yii\db\ActiveRecord
     public function attributeLabels()
     {
         return [
+            'academic_year_code' => 'Academic Year Code',
+            'block_code' => 'Block Code',
             'student_id' => 'Student ID',
             'subject_code' => 'Subject Code',
             'tma_marks' => 'Tma Marks',
@@ -72,6 +80,26 @@ class StudentSubjectTmaLog extends \yii\db\ActiveRecord
             'created_on' => 'Created On',
             'created_by' => 'Created By',
         ];
+    }
+
+    /**
+     * Gets query for [[AcademicYearCode]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getAcademicYearCode()
+    {
+        return $this->hasOne(AcademicYear::className(), ['code' => 'academic_year_code']);
+    }
+
+    /**
+     * Gets query for [[BlockCode]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getBlockCode()
+    {
+        return $this->hasOne(Block::className(), ['code' => 'block_code']);
     }
 
     /**
