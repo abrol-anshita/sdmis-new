@@ -97,10 +97,11 @@ $this->registerJs('CommonStudentController.listing();');
 ?>
 
    
-            <div class="adm-c-tableGrid__container">
+          
                 <div class="adm-c-tableGrid__wrapper__head">
                   <?= $this->render('partials/_search-form.php', ['model' => $searchModel, 'url' => isset($searchUrl) ? $searchUrl : '']) ?>
-
+                </div>
+<div class="adm-c-tableGrid__container">
                   <section class="adm-c-tableGrid__container adm-c-tableGrid__container--scrolling">
                         <div class="adm-c-tableGrid__box table-responsive withScroll">
                             <div class="table__structure__head">

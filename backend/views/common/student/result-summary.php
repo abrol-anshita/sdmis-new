@@ -30,16 +30,10 @@ $this->registerJs('ObeResultController.createUpdate();');
             <div class="adm-c-tableGrid__wrapper">
                 <div class="adm-c-tableGrid__wrapper__head">
                 <?= $this->render('partials/_result-search-form.php', ['model' => $searchModel, 'url' => isset($searchUrl) ? $searchUrl : '']) ?>
-                   
-                <!-- <div class="section-head">
-                        <div class="section-head--title"><?= $title ?></div>
-                        <div class="section-head__optionSets">
-                            <div class="section-head__optionSets--filter"><i class="fa fa-search"></i>&nbsp;&nbsp;Search <i class="icon fa fa-angle-down"></i></div>
-                            
-                        </div>
-                    </div>
-                  -->
-                </div>
+                   <div class='adm-c-tableGrid__container'>
+                       <div class='table__structure table__structure-scrollable'>
+                          <div class="table__structure__head"></div>
+                
                 <?php
                 $gridView = GridView::begin([
                             'tableOptions' => [
@@ -140,6 +134,8 @@ $this->registerJs('ObeResultController.createUpdate();');
 
                 $gridView->end();
                 ?>
+            </div>
+            </div>
             </div>
         </section>
     </div>
