@@ -20,6 +20,10 @@ class StudentSubjectTmaLog extends BaseStudentSubjectTmaLog
 
     const TMA_UPLOAD = 2;
     
+    const TMA_STATUS_ALLOCATED = 4;
+    const TMA_STATUS_UNALLOCATED = 5;
+
+    
     /**
      * @inheritdoc
      */

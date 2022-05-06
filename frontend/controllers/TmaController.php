@@ -198,6 +198,8 @@ class TmaController extends AppController
                 $model->subject_code = $subjectCode;
                 $model->tma_papers = UploadedFile::getInstance($model, 'tma_papers');
                 $model->studentId = $this->_studentModel->id;
+                $academicYearCode = Yii::$app->request->post("academicYearCode");
+                $model->academicYearCode = $academicYearCode;
                 
                 if ($model->validate() && $model->save()) {               
                     $this->setSuccessMessage("Tma uploaded successfully.");

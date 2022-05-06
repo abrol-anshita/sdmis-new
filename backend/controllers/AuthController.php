@@ -1166,6 +1166,10 @@ class AuthController extends AdminController
             $params['isTmaAllocated'] = $queryParams['isTmaAllocated'];
         }
 
+        if (isset($queryParams['academicYearCode']) && !empty($queryParams['academicYearCode'])) {
+            $params['academicYearCode'] = $queryParams['academicYearCode'];
+        }
+
         $params['forceCache'] = true;
         $params['cacheTime'] = \common\components\caching\base\Cache::CACHE_FOR_1HR;
 

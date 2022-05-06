@@ -27,6 +27,7 @@ class UploadTmaForm extends \yii\base\Model
     public $studentId;
     public $status;
     public $mediumCode;
+    public $academicYearCode;
     
 
     /**
@@ -35,7 +36,7 @@ class UploadTmaForm extends \yii\base\Model
     public function rules()
     {
         return [
-            [['subject_code','studentId','tma_papers'], 'required'],
+            [['subject_code','studentId','tma_papers','academicYearCode'], 'required'],
             [['tma_papers'], 'file', 'extensions' => 'pdf', 'maxSize' => 5242880, 'tooBig' => 'The file size is too big. its size cannot exceed 5 mb.'],
             [['tma_media_id','mediumCode'], 'integer'],
             
@@ -110,6 +111,8 @@ class UploadTmaForm extends \yii\base\Model
                     'status' => $this->status,
                     'subject_code' => $this->subject_code,
                     'media_id' => $tma_media_id,
+                    'academic_year_code' => $this->academicYearCode,
+                    'block_code' => \common\models\Block::getActiveBlock(\common\models\Stream::STREAM_1CODE),
                     
                 ];
                 \common\models\StudentSubjectTmaLog::saveLog($loggingParams);

@@ -147,6 +147,14 @@ class StudentSubject extends BaseStudentSubject
                 $modelAQ->andWhere('subject.is_practical =:isPractical', [':isPractical' => $params['isPractical']]);
             }
         }
+
+        if (isset($params['joinWithStudentSubjectTmaLog']) && in_array($params['joinWithStudentSubjectTmaLog'], ['innerJoin', 'leftJoin', 'rightJoin'])) {
+            $modelAQ->{$params['joinWithStudentSubjectTmaLog']}('student_subject_tma_log tmaUploadAcademicYear', 'tmaUploadAcademicYear.student_id = student_subject.student_id AND student_subject.subject_code = tmaUploadAcademicYear.subject_code');
+
+            if (isset($params['academicYearCode'])) {
+                $modelAQ->andWhere('tmaUploadAcademicYear.academic_year_code =:academicYearCode', [':academicYearCode' => $params['academicYearCode']]);
+            }
+        }
         
         if (isset($params['isToc'])) {
             $modelAQ->andWhere($tableName . '.is_transfer_of_credit =:isToc', [':isToc' => $params['isToc']]);
@@ -737,7 +745,7 @@ class StudentSubject extends BaseStudentSubject
             'selectCols' => [
                 new \yii\db\Expression('DISTINCT regional.code RCCode'),
                 'regional.name RCName',
-                new \yii\db\Expression("COUNT(student_subject.`student_id`) totalStudents"),
+                new \yii\db\Expression("COUNT(DISTINCT student_subject.`student_id`) totalStudents"),
                 new \yii\db\Expression("COUNT(CASE WHEN student_subject.`tma_received` =0 OR student_subject.`tma_received` is NULL THEN student_subject.`student_id` END) tmaNotReceived"),
                 new \yii\db\Expression("COUNT(CASE WHEN student_subject.`tma_received` =1 THEN student_subject.`student_id` END) tmaReceivedAI"),
                 new \yii\db\Expression("COUNT(CASE WHEN student_subject.`tma_received` =2 THEN student_subject.`student_id` END) tmaReceivedRC"),
@@ -753,6 +761,7 @@ class StudentSubject extends BaseStudentSubject
             ],
             'joinWithStudent' => 'innerJoin',
             'joinRegional' => 'innerjoin',
+            'joinWithStudentSubjectTmaLog' => 'innerJoin',
             'groupBy' => ['regional.code'],
              //'printQ' => 1,
             'resultCount' => caching\ModelCache::RETURN_ALL

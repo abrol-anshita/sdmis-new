@@ -74,9 +74,26 @@ class SubjectExpertController extends StudentController
             $studentSubjectModel->tma_allocation_status = 0;
             $studentSubjectModel->modified_by = Yii::$app->user->id;
             $studentSubjectModel->modified_on = time();
-            $studentSubjectModel->save(TRUE, ['subject_expert_id', 'subject_expert_detail_id','tma_allocation_status', 'modified_by', 'modified_on']);
+
+            if($studentSubjectModel->save(TRUE, ['subject_expert_id', 'subject_expert_detail_id','tma_allocation_status', 'modified_by', 'modified_on'])){
+                $loggingParams = [
+                    'student_id' => $studentId,
+                    'status' => \common\models\StudentSubjectTmaLog::TMA_STATUS_UNALLOCATED,
+                    'subject_code' => $subjectCode,
+                    'media_id' => $studentSubjectModel['tma_media_id'],
+                    'academic_year_code' => \common\models\AcademicYear::getActiveAcademicYearCode(\common\models\Stream::STREAM_1CODE),
+                    'subject_expert_id' => Yii::$app->user->id,
+                    'block_code' => \common\models\Block::getActiveBlock(\common\models\Stream::STREAM_1CODE),
+                    
+                ];
+                if(\common\models\StudentSubjectTmaLog::saveLog($loggingParams)){
+                    return \components\Helper::outputJsonResponse(['success' => 1]);
+                }else{
+                    print_r($studentSubjectModel->errors);exit;
+                }
+            }
        
-            return \components\Helper::outputJsonResponse(['success' => 1]);
+            
         }
         catch (\Exception $ex) {
             throw new \components\exceptions\AppException($ex->getMessage());
