@@ -766,7 +766,10 @@ trait StudentTmaTrait
                     $studentSubject->subject_expert_id = $val['subject_expert_id'];
                     $studentSubject->subject_expert_detail_id = $val['subject_expert_detail_id'];
                     $studentSubject->tma_allocation_status = \common\models\StudentSubject::TMA_ALLOCATION_STATUS_ALLOCATED;
-                    $studentSubject->save(true, ['subject_expert_id', 'subject_expert_detail_id','tma_allocation_status']);
+                    $studentSubject->tma_allocated_date  = date('Y-m-d');
+                    $studentSubject->modified_by = Yii::$app->user->id;
+                    $studentSubject->modified_on = time();
+                    $studentSubject->save(true, ['subject_expert_id', 'subject_expert_detail_id','tma_allocation_status','tma_allocated_date','modified_by','modified_on']);
                 }
             }
             return \components\Helper::outputJsonResponse(['success' => 1]);
@@ -840,7 +843,10 @@ trait StudentTmaTrait
                     $studentSubject->subject_expert_id = $val['subject_expert_id'];
                     $studentSubject->subject_expert_detail_id = $val['subject_expert_detail_id'];
                     $studentSubject->tma_allocation_status = \common\models\StudentSubject::TMA_ALLOCATION_STATUS_ALLOCATED;
-                    $studentSubject->save(true, ['subject_expert_id', 'subject_expert_detail_id','tma_allocation_status']);
+                    $studentSubject->tma_allocated_date  = date('Y-m-d');
+                    $studentSubject->modified_by = Yii::$app->user->id;
+                    $studentSubject->modified_on = time();
+                    $studentSubject->save(true, ['subject_expert_id', 'subject_expert_detail_id','tma_allocation_status','tma_allocated_date','modified_by','modified_on']);
                 }
             }
             return \components\Helper::outputJsonResponse(['success' => 1]);
