@@ -993,4 +993,98 @@ trait StudentTmaTrait
 
         return \components\Helper::outputJsonResponse(['success' => 1, 'template' => $template]);
     }
+
+    public function actionAllocatedAndUnEvaluatedTma()
+    {
+        $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
+
+        $regionalCode = null;
+        $studyCenterId = null;
+        
+        if (Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole()) {
+            if ($userConnectionModel == NULL || empty($userConnectionModel['regional_code'])) {
+                throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+            }
+
+            $regionalCode = $userConnectionModel['regional_code'];
+            
+        }
+
+        if (Yii::$app->user->hasStudyCenterRole()) {
+            if ($userConnectionModel == NULL || empty($userConnectionModel['study_center_id'])) {
+                throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+            }
+    
+            $centerId = $userConnectionModel['study_center_id'];
+            $studyCenterModel = \common\models\StudyCenter::findById($centerId);
+            //print_r($studyCenterModel);die;
+            $studyCenterId = $centerId;
+            $regionalCode = $studyCenterModel['regional_center_code'];
+        }
+        
+        $searchModel = new \common\models\search\AllocatedAndUnEvaluatedSearch;
+        $searchModel->RCCode = $regionalCode;
+        $searchModel->AiCode = $studyCenterId;
+        $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
+
+        return $this->render('allocated_and_unevaluated_tma', [
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider,
+            'regionalCenterCode' => $regionalCode
+        ]);
+       
+    }
+
+
+    public function actionBulkUnAllocateStudentTma()
+    {
+        $postParams = Yii::$app->request->post();
+        
+        if (!isset($postParams['students']) || empty($postParams['students'])) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
+        }
+
+        $messages = [];
+        foreach ($postParams['students'] as $data) {
+            $studentData = json_decode($data);
+            // print_r($data);
+            // print_r($studentData);die;
+            if(empty($studentData->student_id) || empty($studentData->subject_code)){
+                continue;
+            }
+            $studentId = $studentData->student_id;
+            $subjectCode = $studentData->subject_code;
+
+            $studentModel = \common\models\Student::findById($studentId, ['resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
+            if ($studentModel == NULL) {
+                $messages[] = "Student ID -$studentId doesn't exist.";
+                continue;
+            }
+            $studentSubjectModel = \common\models\StudentSubject::findByStudentId($studentId,[
+                'subjectCode' => $subjectCode,
+                'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
+            ]);
+            if ($studentSubjectModel == NULL) {
+                $messages[] = "Student Id-$studentId Subject Code-$subjectCode doesn't exist.";
+                continue;
+            }
+            $transaction = \Yii::$app->db->beginTransaction();
+            try {
+                $studentSubjectModel->subject_expert_id = NULL;
+                $studentSubjectModel->subject_expert_detail_id = NULL;
+                $studentSubjectModel->tma_allocation_status = 0;
+                $studentSubjectModel->tma_allocated_date = NULL;
+                $studentSubjectModel->modified_by = Yii::$app->user->id;
+                $studentSubjectModel->modified_on = time();
+                $studentSubjectModel->save(TRUE, ['subject_expert_id', 'subject_expert_detail_id','tma_allocation_status','tma_allocated_date', 'modified_by', 'modified_on']);
+                $transaction->commit();
+            }
+            catch (\Exception $ex) {
+                $transaction->rollBack();
+                $messages[] = "Student :- $studentModel->name raised error:-" . $ex->getMessage();
+                continue;
+            } 
+        }
+        return \components\Helper::outputJsonResponse(['success' => 1, 'failedMessages' => $messages]);
+    }
 }
