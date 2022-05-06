@@ -18,6 +18,7 @@ use Yii;
  * @property string|null $useragent
  * @property int|null $media_id
  * @property int|null $role_id
+ * @property int|null $subject_expert_id
  * @property int|null $created_on
  * @property int|null $created_by
  *
@@ -28,6 +29,7 @@ use Yii;
  * @property Role $role
  * @property Student $student
  * @property Subject $subjectCode
+ * @property SubjectExpert $subjectExpert
  */
 class StudentSubjectTmaLog extends \yii\db\ActiveRecord
 {
@@ -45,7 +47,7 @@ class StudentSubjectTmaLog extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [['academic_year_code', 'block_code', 'student_id', 'subject_code', 'tma_marks', 'status', 'media_id', 'role_id', 'created_on', 'created_by'], 'integer'],
+            [['academic_year_code', 'block_code', 'student_id', 'subject_code', 'tma_marks', 'status', 'media_id', 'role_id', 'subject_expert_id', 'created_on', 'created_by'], 'integer'],
             [['student_id', 'subject_code', 'status'], 'required'],
             [['device_type'], 'string', 'max' => 20],
             [['ip_address'], 'string', 'max' => 15],
@@ -57,6 +59,7 @@ class StudentSubjectTmaLog extends \yii\db\ActiveRecord
             [['role_id'], 'exist', 'skipOnError' => true, 'targetClass' => Role::className(), 'targetAttribute' => ['role_id' => 'id']],
             [['student_id'], 'exist', 'skipOnError' => true, 'targetClass' => Student::className(), 'targetAttribute' => ['student_id' => 'id']],
             [['subject_code'], 'exist', 'skipOnError' => true, 'targetClass' => Subject::className(), 'targetAttribute' => ['subject_code' => 'code']],
+            [['subject_expert_id'], 'exist', 'skipOnError' => true, 'targetClass' => SubjectExpert::className(), 'targetAttribute' => ['subject_expert_id' => 'id']],
         ];
     }
 
@@ -77,6 +80,7 @@ class StudentSubjectTmaLog extends \yii\db\ActiveRecord
             'useragent' => 'Useragent',
             'media_id' => 'Media ID',
             'role_id' => 'Role ID',
+            'subject_expert_id' => 'Subject Expert ID',
             'created_on' => 'Created On',
             'created_by' => 'Created By',
         ];
@@ -150,5 +154,15 @@ class StudentSubjectTmaLog extends \yii\db\ActiveRecord
     public function getSubjectCode()
     {
         return $this->hasOne(Subject::className(), ['code' => 'subject_code']);
+    }
+
+    /**
+     * Gets query for [[SubjectExpert]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getSubjectExpert()
+    {
+        return $this->hasOne(SubjectExpert::className(), ['id' => 'subject_expert_id']);
     }
 }
