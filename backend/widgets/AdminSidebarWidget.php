@@ -858,6 +858,11 @@ class AdminSidebarWidget extends Widget
                   
                 ],
             ],
+            'tma_reallocation' => [
+                'icon' => 'fa fa-list',
+                'url' => Url::toRoute(['/student/rc-and-ai-wise-re-allocate-tma']),
+                'name' => 'TMA Re-Allocation Process',
+            ],
             'subject-expert' => [
                 'icon' => 'fa fa-user',
                 'url' => 'javascript:void(0)',
@@ -1991,6 +1996,12 @@ class AdminSidebarWidget extends Widget
                     ],
                 ],
             ],
+
+            'tma_reallocation' => [
+                'icon' => 'fa fa-list',
+                'url' => Url::toRoute(['/student/rc-and-ai-wise-re-allocate-tma']),
+                'name' => 'TMA Re-Allocation Process',
+            ],
             'report' => [
                 'icon' => 'fa fa-bar-chart',
                 'url' => 'javascript:void()',
@@ -2321,6 +2332,12 @@ class AdminSidebarWidget extends Widget
                         'target' => '_blank',
                     ],
                 ],
+            ],
+
+            'tma_reallocation' => [
+                'icon' => 'fa fa-list',
+                'url' => Url::toRoute(['/student/rc-and-ai-wise-re-allocate-tma']),
+                'name' => 'TMA Re-Allocation Process',
             ],
 
             
