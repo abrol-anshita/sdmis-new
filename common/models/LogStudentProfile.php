@@ -197,13 +197,13 @@ class LogStudentProfile extends BaseLogStudentProfile
             'niosAgywSubjectDetails' => 'niosAgywSubjectDetails',
             'master_status' => 'masterStatus',
             'photo_url' => 'photoUrl',
-            'photo_bytes' => 'photoBytes',
+            // 'photo_bytes' => 'photoBytes',
             'signature_url' => 'signatureUrl',
-            'signature_bytes' => 'signatureBytes',
+            // 'signature_bytes' => 'signatureBytes',
             'dob_proof_url' => 'dobProofUrl',
-            'dob_proof_bytes' => 'dobProofBytes',
+            // 'dob_proof_bytes' => 'dobProofBytes',
             'address_Proof_url' => 'addressProofUrl',
-            'address_proof_bytes' => 'addressProofBytes'
+            // 'address_proof_bytes' => 'addressProofBytes'
         ];
     }
 
@@ -295,6 +295,7 @@ class LogStudentProfile extends BaseLogStudentProfile
                 ]);
                 $errorMessage = null;
                 $studentId = null;
+                $studentGuid = null;
                 $logStatus = self::STATUS_PENDING;
                 $password = Yii::$app->security->generateRandomString(8);
                 if ($existingStudent) {
@@ -555,20 +556,22 @@ class LogStudentProfile extends BaseLogStudentProfile
                         'academicYearCode' => $studentModel->academic_year_code
                     ]);
                     $responseData[0] = [
-                        "applicationNo" => $logStudentModel->application_no,
-                        "niosStatus" => "Pending",
+                        "tejasvini_id" => $logStudentModel->application_no,
+                        "nios_student_id" => null,
+                        "nios_status" => "Pending",
                         "error" => "",
-                        "referenceNo" => "",
-                        "enrollmentNo" => null,
-                        "studyCenter" => "",
+                        "reference_no" => "",
+                        "enrollment_no" => null,
+                        "study_center" => "",
                         "stream" => $studentModel->stream_code,
                         "block" => $studentModel->block_code,
-                        "paymentStatus" => "Payment Pending"
+                        "payment_status" => "Payment Pending"
                     ];
                     // $studentModel->course_code = $logStudentModel->course_name;                    
                     if ($studentModel->save()) {
                         // echo $studentModel->id;die;
                         $studentId = $studentModel->id;
+                        $studentGuid = $studentModel->guid;
                         $subjectArr = json_decode($logStudentModel->nios_subject);
                         if (is_array($subjectArr) && count($subjectArr) > 0) {
                             foreach ($subjectArr as $subjectData) {                                
@@ -581,6 +584,7 @@ class LogStudentProfile extends BaseLogStudentProfile
                                     $errorMessage = Helper::convertModelErrorsToString($studentSubjectModel->getErrors());
                                     // continue;
                                     $studentId = null;
+                                    $studentGuid = null;
                                     $logStatus = self::STATUS_REJECTED;
                                     $transaction->rollBack();
                                     break;
@@ -600,11 +604,12 @@ class LogStudentProfile extends BaseLogStudentProfile
                     $transaction->commit();
                     Yii::$app->email->sendRegistrationSuccessEmail($studentId, $password);
                     $logStatus = self::STATUS_ACCEPTED;
-                    $referenceNo = Student::generateReferenceNumber($studentId);
+                    $referenceNo = Student::generateReferenceNumber($studentId, true);
                     if ($referenceNo) {
-                        $responseData[0]['referenceNo'] = $referenceNo;
+                        $responseData[0]['reference_no'] = $referenceNo;
                     }
-                    $responseData[0]['niosStatus'] = 'Accepted';
+                    $responseData[0]['nios_status'] = 'Accepted';
+                    $responseData[0]['nios_student_id'] = $studentGuid;
                 }
                 $responseData[0]['error'] = $errorMessage;
                 $tejasviniApi = new \components\TejasviniApi;
