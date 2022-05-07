@@ -83,7 +83,7 @@ class StudentSubject extends BaseStudentSubject
     public $RCName;
     public $AiCode;
     public $AiName;
-    public $subjectCode;
+    public $subjCode;
     public $subjectName;
     public $mediumName;
     public $subExpName;
