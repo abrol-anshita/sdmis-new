@@ -54,7 +54,7 @@ $form = \yii\bootstrap\ActiveForm::begin([
         </li> -->
         <li>
             <?=
-                    $form->field($model, 'subjectCode', [
+                    $form->field($model, 'subjCode', [
                         'template' => "{label}\n{input}\n{hint}\n{error}",
                     ])
                     ->dropDownList(\common\models\Subject::getSubjectDropdown(null,['isSecSrSecOnly'=>true]), ['class' => 'chzn-select', 'prompt' => 'Select Subject']

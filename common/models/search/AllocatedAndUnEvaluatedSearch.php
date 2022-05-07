@@ -15,7 +15,7 @@ class AllocatedAndUnEvaluatedSearch extends StudentSubject
     public $RCCode;
     public $AiCode;
     public $tma_medium_code;
-    public $subjectCode;
+    public $subjCode;
     public $stuEnroll;
     public $subject_expert_id;
 
@@ -25,7 +25,7 @@ class AllocatedAndUnEvaluatedSearch extends StudentSubject
     public function rules()
     {
         return [
-            [['RCCode', 'AiCode','tma_medium_code', 'subjectCode', 'stuEnroll', 'subject_expert_id'], 'integer']
+            [['RCCode', 'AiCode','tma_medium_code', 'subjCode', 'stuEnroll', 'subject_expert_id'], 'integer']
         ];
     }
 
@@ -99,8 +99,8 @@ class AllocatedAndUnEvaluatedSearch extends StudentSubject
             $query->andWhere('student.study_center_id =:studyCenterId', [':studyCenterId' => $this->AiCode]);
         }
 
-        if (isset($this->subjectCode) && !empty($this->subjectCode)) {
-            $query->andWhere('student_subject.subject_code =:subjectCode', [':subjectCode' => $this->subject_code]);
+        if (isset($this->subjCode) && !empty($this->subjCode)) {
+            $query->andWhere('student_subject.subject_code =:subjCode', [':subjCode' => $this->subjCode]);
         }
         if(isset($this->tma_medium_code) && !empty($this->tma_medium_code)){
             $query->andWhere('student_subject.tma_medium_code =:mediumCode', [':mediumCode' => $this->tma_medium_code]);
