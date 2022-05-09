@@ -68,6 +68,9 @@ class StudentSubject extends BaseStudentSubject
     const IS_TMA_EVALUATED_YES = 1;
     const IS_TMA_EVALUATED_NO = 0;
     
+    const IS_TMA_ALLOCATED_YES = 1;
+    const IS_TMA_ALLOCATED_NO = 0;
+    
     public $total_students;
     public $total_teachers;
     public $allocated_students;

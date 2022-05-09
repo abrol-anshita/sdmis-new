@@ -5,7 +5,7 @@ use yii\grid\GridView;
 use \yii\helpers\Url;
 use yii\widgets\Pjax;
 
-$this->title = 'Unallocated and Evaluation Pending TMA List';
+$this->title = 'Unallocated TMA List';
 $this->params['breadcrumbs'][] = ['label' => $this->title];
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
 
@@ -111,24 +111,24 @@ $this->registerJs('TmaAllocationController.createUpdate();');
                                                     return !empty($model->mediumName) ? $model->mediumName : '';
                                                 },
                                             ],
-                                            [
-                                                'attribute' => 'TotStudents',
-                                                'label' => 'Total Students',
-                                //                'filter' => false,
-                                                'sortLinkOptions' => ['class' => 'sort'],
-                                                'format' => 'raw',
-                                                'value' => function ($model) {
-                                                    return !empty($model->TotStudents) ? $model->TotStudents : 0;
-                                                },
-                                            ],
-                                            [
-                                                'attribute' => 'TotAllocatedSubjects',
-                                                'label' => 'Total Allocated Students',
-                                                'sortLinkOptions' => ['class' => 'sort'],
-                                                'value' => function ($model) {
-                                                    return !empty($model->TotAllocatedSubjects) ? $model->TotAllocatedSubjects : 0;
-                                                },
-                                            ],
+//                                            [
+//                                                'attribute' => 'TotStudents',
+//                                                'label' => 'Total Students',
+//                                //                'filter' => false,
+//                                                'sortLinkOptions' => ['class' => 'sort'],
+//                                                'format' => 'raw',
+//                                                'value' => function ($model) {
+//                                                    return !empty($model->TotStudents) ? $model->TotStudents : 0;
+//                                                },
+//                                            ],
+//                                            [
+//                                                'attribute' => 'TotAllocatedSubjects',
+//                                                'label' => 'Total Allocated Students',
+//                                                'sortLinkOptions' => ['class' => 'sort'],
+//                                                'value' => function ($model) {
+//                                                    return !empty($model->TotAllocatedSubjects) ? $model->TotAllocatedSubjects : 0;
+//                                                },
+//                                            ],
                                             [
                                                 'attribute' => 'TotUnAllocatedSubjects',
                                                 'label' => 'Total Unallocated Students',
@@ -137,23 +137,23 @@ $this->registerJs('TmaAllocationController.createUpdate();');
                                                     return !empty($model->TotUnAllocatedSubjects) ? $model->TotUnAllocatedSubjects : 0;
                                                 },
                                             ],
-                                            [
-                                                'attribute' => 'TotEvaluatedSubjects',
-                                                'label' => 'Total Evaluated Students',
-                                                'sortLinkOptions' => ['class' => 'sort'],
-                                                'value' => function ($model) {
-                                                    return !empty($model->TotEvaluatedSubjects) ? $model->TotEvaluatedSubjects :0;
-                                                },
-                                            ],
-
-                                            [
-                                                'attribute' => 'TotAllocated_UnEvaluatedSubjects',
-                                                'label' => 'Total Allocated Un-Evaluated Students',
-                                                'sortLinkOptions' => ['class' => 'sort'],
-                                                'value' => function ($model) {
-                                                    return !empty($model->TotAllocated_UnEvaluatedSubjects) ? $model->TotAllocated_UnEvaluatedSubjects : 0;
-                                                },
-                                            ],
+//                                            [
+//                                                'attribute' => 'TotEvaluatedSubjects',
+//                                                'label' => 'Total Evaluated Students',
+//                                                'sortLinkOptions' => ['class' => 'sort'],
+//                                                'value' => function ($model) {
+//                                                    return !empty($model->TotEvaluatedSubjects) ? $model->TotEvaluatedSubjects :0;
+//                                                },
+//                                            ],
+//
+//                                            [
+//                                                'attribute' => 'TotAllocated_UnEvaluatedSubjects',
+//                                                'label' => 'Total Allocated Un-Evaluated Students',
+//                                                'sortLinkOptions' => ['class' => 'sort'],
+//                                                'value' => function ($model) {
+//                                                    return !empty($model->TotAllocated_UnEvaluatedSubjects) ? $model->TotAllocated_UnEvaluatedSubjects : 0;
+//                                                },
+//                                            ],
 
                                             
                                         ],

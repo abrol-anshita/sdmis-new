@@ -90,7 +90,7 @@ $this->registerJs('TmaAllocationController.createUpdate();');
             </div> 
             <ul class="is__review-section__list">
                 <li>
-                    <span class="is__review-section__list--field " style = "max-width: 300px;"><input type="radio" name="radio1" value="rc" id="rcLevel" class="js-tmaLevel" data-medium-code="<?=$mediumCode?>" data-subject-code="<?=$subjectCode?>"> Allocate to Subject Expert at RC level</span>
+                    <span class="is__review-section__list--field " style = "max-width: 300px;"><input type="radio" name="radio1" value="rc" id="rcLevel" class="js-tmaLevel" data-medium-code="<?=$mediumCode?>" data-subject-code="<?=$subjectCode?>"  checked = "true"> Allocate to Subject Expert at RC level</span>
                 </li> 
                 <li>
                     <span class="is__review-section__list--field "><input type="radio" name="radio1" value="ai" id="aiLevel" class="js-tmaLevel"> Allocate to AI</span>
