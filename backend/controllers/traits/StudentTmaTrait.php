@@ -553,8 +553,16 @@ trait StudentTmaTrait
 
     public function actionTmaMarks($guid, $subjectCode)
     {
+        if (!Yii::$app->user->hasSubjectExpertRole()) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        
         $studentModel = \common\models\Student::findByGuid($guid);
         $studentId = $studentModel['id'];
+
+        if(empty($studentId)){
+            throw new \components\exceptions\AppException("Oops! Student Doesn'\t exist.");
+        }
 
         $model = $this->findByStudentSubjectModel($studentId, $subjectCode);
         $mediaId = $model->tma_media_id;
@@ -563,6 +571,10 @@ trait StudentTmaTrait
         }
         $subjectExpertModel = \common\models\SubjectExpert::findByUserId(Yii::$app->user->id);
         $subjectExpertId = $subjectExpertModel['id'];
+
+        if(empty($subjectExpertId)){
+            throw new \components\exceptions\AppException("Oops! Subject Expert doesn'\t exist.");
+        }
 
         if (Yii::$app->request->isPost) {
             $postData = Yii::$app->request->post();
