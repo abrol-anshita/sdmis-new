@@ -107,14 +107,14 @@ class BasePaymentController extends \frontend\controllers\AppController
                 if (!empty($sessionTransaction) && $responseTransactionId !== $sessionTransaction['transactionId']) {
                     throw new AppException("Oops! We are unable to process this payment due to invalid response from payment gateway.");
                 }
-                $this->__responseTransaction($responseTransactionId, strtolower($postParams['txn_status_message']), $postParams);
+                $this->__responseTransactionOther($responseTransactionId, strtolower($postParams['txn_status_message']), $postParams);
             }
             elseif ($this->integration === self::GATEWAY_ICICI) {
                 $responseTransactionId = isset($postParams["ReferenceNo"]) ? $postParams["ReferenceNo"] : null;
                 if (!empty($sessionTransaction) && $responseTransactionId !== $sessionTransaction['transactionId']) {
                     throw new AppException("Oops! We are unable to process this payment due to invalid response from payment gateway.");
                 }
-                $this->__responseTransaction($responseTransactionId, $postParams['status'], $postParams);
+                $this->__responseTransactionOther($responseTransactionId, $postParams['status'], $postParams);
             }
         }
         catch (\Exception $ex) {
@@ -144,14 +144,14 @@ class BasePaymentController extends \frontend\controllers\AppController
                 if (!empty($sessionTransaction) && $responseTransactionId !== $sessionTransaction['transactionId']) {
                     throw new AppException("Oops! We are unable to process this payment due to invalid response from payment gateway.");
                 }
-                $this->__responseTransaction($responseTransactionId, 'failure', $postParams);
+                $this->__responseTransactionOther($responseTransactionId, 'failure', $postParams);
             }
             elseif ($this->integration === self::GATEWAY_ICICI) {
                 $responseTransactionId = isset($postParams["ReferenceNo"]) ? $postParams["ReferenceNo"] : null;
                 if (!empty($sessionTransaction) && $responseTransactionId !== $sessionTransaction['transactionId']) {
                     throw new AppException("Oops! We are unable to process this payment due to invalid response from payment gateway.");
                 }
-                $this->__responseTransaction($responseTransactionId, $postParams['status'], $postParams);
+                $this->__responseTransactionOther($responseTransactionId, $postParams['status'], $postParams);
             }
         }
         catch (\Exception $ex) {
@@ -334,6 +334,77 @@ class BasePaymentController extends \frontend\controllers\AppController
     }
 
     private function __responseTransaction($transactionId, $status, $responseParams = [])
+    {
+        $transactionModel = Transaction::findByTransactionId($transactionId, [
+                    'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
+        ]);
+        
+        if (empty($transactionModel)) {
+            throw new AppException("Oops! We are unable to process this payment due to invalid response from payment gateway.");
+        }
+
+        $transaction = \Yii::$app->db->beginTransaction();
+
+        try {
+
+            $transStatus = Transaction::TYPE_STATUS_PENDING;
+            if ($status == Transaction::PAYMENT_SUCCESS) {
+                $this->setSuccessMessage('Payment has been recieved successfully.');
+                $transStatus = Transaction::TYPE_STATUS_PAID;
+                $transactionModel->is_consumed = Transaction::IS_CONSUMED_YES;
+            }
+            elseif($status == Transaction::PAYMENT_FAILURE){
+                $this->setSuccessMessage('Payment has been failed');
+                $transStatus = Transaction::TYPE_STATUS_FAILED;
+            }
+            else {
+                $this->setErrorMessage('Payment declined by gateway due to cancelation or some error. please try again.');
+            }
+
+            
+            $transactionModel->status = $transStatus;
+            if ($this->integration == self::GATEWAY_PAYU) {
+                $transactionModel->response_amount = !empty($responseParams['amount']) ? $responseParams['amount'] : NULL;
+                $transactionModel->gateway_id = !empty($responseParams['mihpayid']) ? $responseParams['mihpayid'] : NULL;
+                $transactionModel->failed_msg = !empty($responseParams['error_Message']) ? $responseParams['error_Message'] : NULL;
+            }
+            if ($this->integration == self::GATEWAY_CSC) {
+                $transactionModel->response_amount = !empty($responseParams['txn_amount']) ? $responseParams['txn_amount'] : NULL;
+                $transactionModel->gateway_id = !empty($responseParams['csc_txn']) ? $responseParams['csc_txn'] : NULL;
+                $transactionModel->failed_msg = !empty($responseParams['status_message']) ? $responseParams['status_message'] : NULL;
+            }
+            if ($this->integration == self::GATEWAY_ICICI) {
+                $transactionModel->response_amount = !empty($responseParams['Total_Amount']) ? $responseParams['Total_Amount'] : NULL;
+                $transactionModel->gateway_id = !empty($responseParams['Unique_Ref_Number']) ? $responseParams['Unique_Ref_Number'] : NULL;
+                $transactionModel->failed_msg = !empty($responseParams['status']) ? $responseParams['status'] : NULL;
+            }
+            if ($transactionModel->save()) {
+                $transactionDetails = \common\models\TransactionDetail::findByTransactionId($transactionModel->id, [
+                            'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
+                ]);
+
+                if ($transactionDetails !== null) {
+                    $transactionDetails->response_data = \yii\helpers\Json::encode($responseParams);
+                    $transactionDetails->save(true, ['response_data']);
+                }
+
+                $transaction->commit();
+                if ($transactionModel->status == Transaction::TYPE_STATUS_PAID) {
+                    //After Success Payment Perform some action
+                    Transaction::processAfterTransaction($transactionModel->student_id, $transactionModel->id);
+                }
+            }
+
+            $this->clearTransaction();
+        }
+        catch (Exception $ex) {
+            $transaction->rollBack();
+            $this->clearTransaction();
+            throw new AppException("Oops! During payment gateway raise error. Please find below error :<br/><br/>" . $ex->getMessage());
+        }
+    }
+    
+    private function __responseTransactionOther($transactionId, $status, $responseParams = [])
     {
         $transactionModel = Transaction::findByTransactionId($transactionId, [
                     'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
