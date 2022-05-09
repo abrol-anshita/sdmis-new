@@ -78,6 +78,7 @@ class StudentSubject extends BaseStudentSubject
     public $ai_name;
     public $ai_id;
     public $rc_code;
+    public $studentGuid;
 
     //for AllocatedAndUnEvaluatedSearch modal
     public $stuEnroll;

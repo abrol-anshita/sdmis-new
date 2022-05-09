@@ -20,9 +20,11 @@ class TmaReAllocationSearch extends Student
     public $study_center_id;
     public $tma_medium_code;
     public $subject_code;
-    public $tma_allocation_status;
+    public $tma_allocation_status = StudentSubject::IS_TMA_ALLOCATED_NO;
 
     public $rc_level = false;
+
+    const TMA_ALLOCATION_STATUS_NO_SELECTION = 2;
     
     /**
      * @inheritdoc
@@ -101,15 +103,17 @@ class TmaReAllocationSearch extends Student
         }
         if(isset($this->tma_medium_code) && !empty($this->tma_medium_code)){
             $query->andWhere('student_subject.tma_medium_code =:mediumCode', [':mediumCode' => $this->tma_medium_code]);
-        }
+        } 
         
-        if(isset($this->tma_allocation_status) && $this->tma_allocation_status == StudentSubject::IS_TMA_ALLOCATED_YES){
-            $query->andWhere('student_subject.tma_allocation_status = :isTmaAllocated', [':isTmaAllocated' => $this->tma_allocation_status]);
-        } else {
-            $query->andWhere('student_subject.tma_allocation_status = :isTmaAllocated', [':isTmaAllocated' => StudentSubject::IS_TMA_ALLOCATED_NO]);
+        if(isset($this->tma_allocation_status) && $this->tma_allocation_status != self::TMA_ALLOCATION_STATUS_NO_SELECTION){
+            if(isset($this->tma_allocation_status) && $this->tma_allocation_status == StudentSubject::IS_TMA_ALLOCATED_YES){
+                $query->andWhere('student_subject.tma_allocation_status = :isTmaAllocated', [':isTmaAllocated' => $this->tma_allocation_status]);
+            } else if (isset($this->tma_allocation_status) && $this->tma_allocation_status == StudentSubject::IS_TMA_ALLOCATED_NO) {
+                $query->andWhere('student_subject.tma_allocation_status = :isTmaAllocated', [':isTmaAllocated' => StudentSubject::IS_TMA_ALLOCATED_NO]);
+            }
         }
         //  echo "hi";exit;
-        //echo $query->createCommand()->rawSql;exit;
+        // echo $query->createCommand()->rawSql;exit;
         return $dataProvider;
     }
 

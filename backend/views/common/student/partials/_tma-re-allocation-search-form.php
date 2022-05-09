@@ -11,6 +11,12 @@ $studyCenterList = \common\models\StudyCenter::getStudyCenterDropdown($studyCent
 $tmaAllocatedList = \common\models\StudentSubject::getTmaAllocatedUnAllocated();
 $this->registerJs('TmaAllocationController.createUpdate();');
 
+$tmaAllocationDropdown = \yii\helpers\ArrayHelper::merge([
+        common\models\search\TmaReAllocationSearch::TMA_ALLOCATION_STATUS_NO_SELECTION => 'Select Allocation Status'
+    ], 
+    \common\models\StudentSubject::getTmaAllocatedUnAllocated()
+);
+
 $route = ['tma-student-re-allocation-subject-list', 'TmaReAllocationSearch[rc_level]' => $model->rc_level];
 $form = \yii\bootstrap\ActiveForm::begin([
             'id' => 'BlockDateForm',
@@ -66,7 +72,7 @@ $form = \yii\bootstrap\ActiveForm::begin([
                     $form->field($model, 'tma_allocation_status', [
                         'template' => "{label}\n{input}\n{hint}\n{error}",
                     ])
-                    ->dropDownList(\common\models\StudentSubject::getTmaAllocatedUnAllocated(), ['class' => 'chzn-select', 'prompt' => 'Select Allocation Status']
+                    ->dropDownList( $tmaAllocationDropdown,  ['class' => 'chzn-select',]
                     )->label(FALSE);
             ?>
         </li>
