@@ -20,6 +20,7 @@ class TmaReAllocationSearch extends Student
     public $study_center_id;
     public $tma_medium_code;
     public $subject_code;
+    public $tma_allocation_status;
 
     public $rc_level = false;
     
@@ -29,7 +30,7 @@ class TmaReAllocationSearch extends Student
     public function rules()
     {
         return [
-           [['tma_medium_code','regional_code', 'study_center_id','subject_code', 'rc_level'], 'integer']
+           [['tma_medium_code','regional_code', 'study_center_id','subject_code', 'rc_level','tma_allocation_status'], 'integer']
         ];
     }
 
@@ -54,16 +55,17 @@ class TmaReAllocationSearch extends Student
             'subject.name subjectName',
             'student_subject.tma_medium_code',
             'medium.name mediumName',
-          //  new \yii\db\Expression('COUNT(DISTINCT student.enrollment_no) AS TotStudents'),
+            new \yii\db\Expression('COUNT(DISTINCT student.enrollment_no) AS TotStudents'),
             // new \yii\db\Expression('COUNT( student_subject.subject_code ) AS TotSubjects'),
-           // new \yii\db\Expression('COUNT(Case When student_subject.tma_allocation_status = 1 Then student_subject.student_id End) TotAllocatedSubjects'),
+            new \yii\db\Expression('COUNT(Case When student_subject.tma_allocation_status = 1 Then student_subject.student_id End) TotAllocatedSubjects'),
             new \yii\db\Expression('COUNT(Case When student_subject.tma_allocation_status = 0 Then student_subject.student_id End) TotUnAllocatedSubjects'),
-//            new \yii\db\Expression('COUNT(Case When student_subject.tma_allocation_status = 1 And student_subject.tma_evaluation_status = 1 Then student_subject.student_id End) TotEvaluatedSubjects'),
-//            new \yii\db\Expression('COUNT(Case When student_subject.tma_allocation_status = 1 And student_subject.tma_evaluation_status = 0 Then student_subject.student_id End) TotAllocated_UnEvaluatedSubjects')
+            new \yii\db\Expression('COUNT(Case When student_subject.tma_allocation_status = 1 And student_subject.tma_evaluation_status = 1 Then student_subject.student_id End) TotEvaluatedSubjects'),
+            new \yii\db\Expression('COUNT(Case When student_subject.tma_allocation_status = 1 And student_subject.tma_evaluation_status = 0 Then student_subject.student_id End) TotAllocated_UnEvaluatedSubjects')
         ];
        $query = Student::find();
                 $query->where('student_subject.tma_received = :isTmaReceived', [':isTmaReceived' => StudentSubject::TMA_UPLOADED_ONLINE]);
-                $query->andWhere('student_subject.tma_allocation_status = :isTmaAllocated', [':isTmaAllocated' => StudentSubject::IS_TMA_ALLOCATED_NO]);
+                // $query->andWhere('student_subject.tma_allocation_status = :isTmaAllocated', [':isTmaAllocated' => StudentSubject::IS_TMA_ALLOCATED_NO]);
+                $query->andWhere('student_subject.tma_evaluation_status = :isTmaEvaluated', [':isTmaEvaluated' => StudentSubject::IS_TMA_EVALUATED_NO]);
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
             'pagination' => [
@@ -99,6 +101,12 @@ class TmaReAllocationSearch extends Student
         }
         if(isset($this->tma_medium_code) && !empty($this->tma_medium_code)){
             $query->andWhere('student_subject.tma_medium_code =:mediumCode', [':mediumCode' => $this->tma_medium_code]);
+        }
+        
+        if(isset($this->tma_allocation_status) && $this->tma_allocation_status == StudentSubject::IS_TMA_ALLOCATED_YES){
+            $query->andWhere('student_subject.tma_allocation_status = :isTmaAllocated', [':isTmaAllocated' => $this->tma_allocation_status]);
+        } else {
+            $query->andWhere('student_subject.tma_allocation_status = :isTmaAllocated', [':isTmaAllocated' => StudentSubject::IS_TMA_ALLOCATED_NO]);
         }
         //  echo "hi";exit;
         //echo $query->createCommand()->rawSql;exit;

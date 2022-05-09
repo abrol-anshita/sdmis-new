@@ -551,13 +551,19 @@ trait StudentTmaTrait
         return $entryOpen;
     }
 
-    public function actionTmaMarks($studentId, $subjectCode)
+    public function actionTmaMarks($guid, $subjectCode)
     {
+        $studentModel = \common\models\Student::findByGuid($guid);
+        $studentId = $studentModel['id'];
+
         $model = $this->findByStudentSubjectModel($studentId, $subjectCode);
         $mediaId = $model->tma_media_id;
         if(empty($mediaId)){
             throw new \components\exceptions\AppException("Oops! Tma Not Uploaded By Student.");
         }
+        $subjectExpertModel = \common\models\SubjectExpert::findByUserId(Yii::$app->user->id);
+        $subjectExpertId = $subjectExpertModel['id'];
+
         if (Yii::$app->request->isPost) {
             $postData = Yii::$app->request->post();
             $model->created_by = Yii::$app->user->id;
@@ -577,6 +583,19 @@ trait StudentTmaTrait
                 }
                 $model->tma_evaluation_status = \common\models\StudentSubject::IS_TMA_EVALUATED_YES;
                 if($model->save()){
+                    $loggingParams = [
+                        'student_id' => $studentId,
+                        'status' => \common\models\StudentSubjectTmaLog::TMA_STATUS_EVALUATED,
+                        'subject_code' =>  $subjectCode,
+                        'media_id' => $mediaId,
+                        'academic_year_code' => \common\models\AcademicYear::getActiveAcademicYearCode(\common\models\Stream::STREAM_1CODE),
+                        'subject_expert_id' => $subjectExpertId,
+                        'block_code' => \common\models\Block::getActiveBlock(\common\models\Stream::STREAM_1CODE),
+                        
+                    ];
+                    //print_r($loggingParams);die;
+                    \common\models\StudentSubjectTmaLog::saveLog($loggingParams);
+
                     $this->setSuccessMessage('Tma Marks Saved Successfully.');
                 }
             }else{
