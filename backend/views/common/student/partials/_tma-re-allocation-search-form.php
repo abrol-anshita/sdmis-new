@@ -60,6 +60,16 @@ $form = \yii\bootstrap\ActiveForm::begin([
                     )->label(FALSE);
             ?>
         </li>
+
+        <li>
+            <?=
+                    $form->field($model, 'tma_allocation_status', [
+                        'template' => "{label}\n{input}\n{hint}\n{error}",
+                    ])
+                    ->dropDownList(\common\models\StudentSubject::getTmaAllocatedUnAllocated(), ['class' => 'chzn-select', 'prompt' => 'Select Allocation Status']
+                    )->label(FALSE);
+            ?>
+        </li>
         
         
         

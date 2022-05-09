@@ -654,8 +654,8 @@ class StudentSubject extends BaseStudentSubject
 
     public static function getTmaAllocatedUnAllocated(){
         return [
-            self::TMA_ALLOCATION_STATUS_PENDING => 'TMA UnAllocated',
-            self::TMA_ALLOCATION_STATUS_ALLOCATED => 'TMA Allocated',
+            self::IS_TMA_ALLOCATED_NO => 'TMA UnAllocated',
+            self::IS_TMA_ALLOCATED_YES => 'TMA Allocated',
             
             
         ]; 
