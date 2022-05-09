@@ -223,7 +223,9 @@ class BasePaymentController extends \frontend\controllers\AppController
                 'firstname' => $this->_studentModel->name,
                 'udf1' => $this->_studentModel->stream_code,
                 'udf2' => $this->_studentModel->course_code,
-                'udf3' => $this->_studentModel->father_name
+                'udf3' => $this->_studentModel->father_name,
+                'udf4' => $this->_studentModel->academic_year_code,
+                'udf5' => $this->_studentModel->block_code
             ];
         }
         
