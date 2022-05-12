@@ -1711,6 +1711,12 @@ class AdminSidebarWidget extends Widget
                         'name' => 'TMA Monitoring Report',
                         'target' => '_blank',
                     ],
+                    [
+						'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/auth/aggregate-tma-report']),
+                        'name' => 'Aggregate TMA Count report',
+                        'target' => '_blank',
+                    ],
 //                    [
 //                        'icon' => 'fa fa-angle-double-right',
 //                        'url' => Url::toRoute(['/report/notification/pcp-centre']),
