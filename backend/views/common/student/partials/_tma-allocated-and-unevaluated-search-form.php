@@ -79,6 +79,22 @@ $form = \yii\bootstrap\ActiveForm::begin([
                 ])->label(FALSE);
             ?>
         </li>
+        <li>
+            <?=
+                $form->field($model, 'no_of_days', [
+                    'template' => "{label}\n{input}\n{hint}\n{error}",
+                ])
+                ->dropDownList(
+                        [
+                            1 => 'Less than 10 Days', 
+                            2 => 'Greater than 10 Days',
+                            3 => 'Greater than 20 Days',
+                            4 => 'Greater than 30 Days',
+                        
+                        ], ['class' => 'chzn-select', 'prompt' => 'No. of Days']
+                )->label(FALSE);
+            ?>
+        </li>
         
         
         <li class="action-button">
