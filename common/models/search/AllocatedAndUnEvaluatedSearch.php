@@ -55,7 +55,7 @@ class AllocatedAndUnEvaluatedSearch extends StudentSubject
             'regional.name AS RCName',
             'student.name AS name', 
             'student_subject.subject_code',
-            'student.study_center_id AS AiCode',
+            'study_center.code AS AiCode',
             'study_center.name AS AiName',
             'subject.name subjectName',
             'student_subject.tma_medium_code',
@@ -87,6 +87,9 @@ class AllocatedAndUnEvaluatedSearch extends StudentSubject
             'AiCode' => SORT_ASC,
             'stuEnroll' => SORT_ASC,
             'student_subject.subject_code' => SORT_ASC,
+            'mediumName' => SORT_ASC,
+            'student_subject.tma_allocated_date' => SORT_ASC,
+            'subExpName' => SORT_ASC,
         ]);
         
         $query->select($selectParams);
