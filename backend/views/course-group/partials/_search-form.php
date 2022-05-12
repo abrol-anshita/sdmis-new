@@ -59,7 +59,10 @@ $form = \yii\bootstrap\ActiveForm::begin([
                    <!-- <a href="/admin/cms/form/index" class="btn btn-dark  adm-u-pad15_22 mb-1">Reset</a> -->
                 </div>
         </div>
-                </div>
+        <div class="adm-c-button cml-10">
+         <a href="/course/index" class="btn btn-dark  adm-u-pad15_22 mb-1">Reset</a>
+        </div>
+     </div>
      </div>
 </div>
 <?php \yii\bootstrap\ActiveForm::end(); ?>

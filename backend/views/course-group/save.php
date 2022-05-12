@@ -1,7 +1,7 @@
 <?php
 use yii\helpers\Html;
 //$this->title = (isset($model->id) && $model->id > 0) ? "Dashboard / Masters / Course-group / Update Course Group" : "Create Course Group";
-$this->title = 'Create Course Group';
+$this->title = 'Dashboard / Masters/ Course / Create Course Group';
 $this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
 ?>
 <?= \backend\widgets\breadcrumb\BreadcrumbWidget::widget() ?>

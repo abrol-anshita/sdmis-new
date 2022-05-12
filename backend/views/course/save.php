@@ -1,7 +1,7 @@
 <?php
 use yii\helpers\Html;
 //$this->title = (isset($model->code) && $model->code > 0) ? "Update Course" : "Create Course";
-$this->title = 'Create Course';
+$this->title = 'Dashboard / Masters/ Course / Create';
 $this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
 ?>
 <!-- Header Title -->
