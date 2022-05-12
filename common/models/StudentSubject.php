@@ -200,6 +200,10 @@ class StudentSubject extends BaseStudentSubject
             $modelAQ->andWhere($tableName . '.tma_medium_code =:tmaMediumCode', [':tmaMediumCode' => $params['tmaMediumCode']]);
         }
 
+        if(isset($params['tmaAllocatedDate']) && !empty($params['tmaAllocatedDate'])){
+            $modelAQ->andWhere($tableName . '.tma_allocated_date =:tmaAllocatedDate', [':tmaAllocatedDate' => $params['tmaAllocatedDate']]);
+        }
+
         if (isset($params['isNullTMAMarks'])) {
             $modelAQ->andWhere($tableName . ".tma_marks IS NULL");
         }

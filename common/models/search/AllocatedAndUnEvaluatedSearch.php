@@ -18,6 +18,7 @@ class AllocatedAndUnEvaluatedSearch extends StudentSubject
     public $subjCode;
     public $stuEnroll;
     public $subject_expert_id;
+    public $no_of_days;
 
     /**
      * @inheritdoc
@@ -25,7 +26,7 @@ class AllocatedAndUnEvaluatedSearch extends StudentSubject
     public function rules()
     {
         return [
-            [['RCCode', 'AiCode','tma_medium_code', 'subjCode', 'stuEnroll', 'subject_expert_id'], 'integer']
+            [['RCCode', 'AiCode','tma_medium_code', 'subjCode', 'stuEnroll', 'subject_expert_id','no_of_days'], 'integer']
         ];
     }
 
@@ -111,6 +112,27 @@ class AllocatedAndUnEvaluatedSearch extends StudentSubject
 
         if(isset($this->stuEnroll) && !empty($this->stuEnroll)){
             $query->andWhere('student.enrollment_no =:enrollmentNumber', [':enrollmentNumber' => $this->stuEnroll]);
+        }
+
+        if(isset($this->no_of_days) && !empty($this->no_of_days)){
+                
+
+            if(isset($this->no_of_days) && ($this->no_of_days == 1)){
+                $query->andWhere('student_subject.tma_allocated_date > DATE_SUB(CURDATE(), INTERVAL 10 DAY)');
+            }
+            if(isset($this->no_of_days) && ($this->no_of_days == 2)){
+                $query->andWhere('student_subject.tma_allocated_date > DATE_SUB(CURDATE(), INTERVAL 20 DAY)');
+                $query->andWhere('student_subject.tma_allocated_date < DATE_SUB(CURDATE(), INTERVAL 10 DAY)');
+            }
+            if(isset($this->no_of_days) && ($this->no_of_days == 3)){
+                $query->andWhere('student_subject.tma_allocated_date > DATE_SUB(CURDATE(), INTERVAL 30 DAY)');
+                $query->andWhere('student_subject.tma_allocated_date < DATE_SUB(CURDATE(), INTERVAL 20 DAY)');
+            }
+            if(isset($this->no_of_days) && ($this->no_of_days == 4)){
+                $query->andWhere('student_subject.tma_allocated_date < DATE_SUB(CURDATE(), INTERVAL 30 DAY)');
+               
+            }
+
         }
 
         // if(isset($this->subExpName) && !empty($this->subExpName)){
