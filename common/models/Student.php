@@ -4091,7 +4091,7 @@ class Student extends BaseStudent implements IdentityInterface
         return $records;
     }
 
-    public static function getAggregateTmaReport($regionalCode = null, $params = [])
+    public static function getTmaAllocationAndEvaluationStatusReport($regionalCode = null, $params = [])
     {
         
         $queryParams = [
@@ -4127,6 +4127,52 @@ class Student extends BaseStudent implements IdentityInterface
         
         if(!empty($regionalCode)){
             $queryParams['regionalCode'] = $regionalCode;
+        }
+
+        $records = self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
+        
+        return $records;
+    }
+
+    public static function getTmaAllocationAndEvaluationStatusReportAiWise($regionalCode = null, $studyCenterCode = null, $params = [])
+    {
+        
+        $queryParams = [
+            'selectCols' => [
+                new \yii\db\Expression('DISTINCT student.regional_code RCCode'),
+                'regional.name RCName',
+                'study_center.code AICode',
+                'study_center.name AIName',
+                new \yii\db\Expression("Count(Distinct student.enrollment_no) TotStudents"),
+                new \yii\db\Expression("Count( student_subject.subject_code ) TotSubjects"),
+                new \yii\db\Expression("Count(Case When student_subject.tma_allocation_status = 1 Then student_subject.student_id End) TotAllocatedSubjects"),
+                new \yii\db\Expression("Count(Case When student_subject.tma_allocation_status = 0 Then student_subject.student_id End) TotUnAllocatedSubjects"),
+                new \yii\db\Expression("Count(Case When student_subject.tma_allocation_status = 1 And student_subject.tma_evaluation_status = 1 Then student_subject.student_id End) TotEvaluatedSubjects"),
+                new \yii\db\Expression("Count(Case When student_subject.tma_allocation_status = 1 And student_subject.tma_evaluation_status = 0 Then student_subject.student_id End) TotAllocated_UnEvaluatedSubjects"),
+                new \yii\db\Expression('ROUND(
+                    (
+                        COUNT(
+                            CASE WHEN student_subject.tma_allocation_status = 1 AND student_subject.tma_evaluation_status = 1 THEN student_subject.student_id
+                        END
+                    ) / COUNT(student_subject.subject_code)
+                ) * 100,
+                2
+                ) PerEvaluated'),
+                
+            ],
+            'joinStudentSubject' => 'innerJoin',
+            'joinRegional' => 'innerjoin',
+            'joinStudyCenter' => 'leftJoin',
+            'regionalCode' => $regionalCode,
+             //'printQ' => 1,
+            'studentSubjectTmaRecieved' => \common\models\StudentSubject::TMA_UPLOADED_ONLINE,
+            'groupBy' => ['student.regional_code','regional.name','study_center.code', 'study_center.name'],
+            'resultCount' => caching\ModelCache::RETURN_ALL
+        ];
+
+        
+        if(!empty($studyCenterCode)){
+            $queryParams['studyCenterCode'] = $studyCenterCode;
         }
 
         $records = self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
