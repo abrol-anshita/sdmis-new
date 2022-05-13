@@ -48,34 +48,35 @@ $this->registerJs('CommonStudentController.listing();');
                                         <form action="<?= \yii\helpers\Url::toRoute(['/auth/tma-allocation-and-evaluation-status-report-ai-wise']) ?>" method="get" id="student-and-subject-expert-report">
                                             
                                             <ul>
-                                            <input type="hidden" value="<?=!empty($queryParams['regionalCode']) ? $queryParams['regionalCode']:''?>" name="regionalCode">
-                                            
-                                            <?php if (Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasAdminRole()) { ?>
-                                            <div class="col-md-3 col-sm-3 col-xs-3">
+                                                <input type="hidden" value="<?=!empty($queryParams['regionalCode']) ? $queryParams['regionalCode']:''?>" name="regionalCode">
                                                 
-                                                <li>
-                                                    <div class="form-group">
-                                                        <select name="studyCenterCode" class="form-control chzn-select dropdownStudyCenter">
-                                                            <option value="">Study Centre</option>
-                                                            <?php foreach ($studyCenterList as $code => $studyCenterName): ?>
-                                                                <option value="<?= $code ?>" <?= (isset($queryParams['studyCenterCode']) && $queryParams['studyCenterCode'] == $code) ? 'selected' : '' ?>><?= $studyCenterName ?></option>
-                                                            <?php endforeach; ?>
-                                                        </select>                
-                                                    </div>
-                                                </li>
-                                            </div>
-                                            <?php } ?>
-                                            
-                                            
-                                            <div class="col-md-2 col-sm-2 col-xs-2">
-                                                <?php
-                                                    $route = ['/auth/tma-allocation-and-evaluation-status-report-ai-wise', 'regionalCode' => $regionalCenterCode];
-                                                ?> 
-                                                <li class="action-btn" style="float: right;"><input type="submit" value="Search" class="btn button" /></li>
-                                            </div>
-                                            <div class="col-md-1 col-sm-1 col-xs-1">
-                                                <li class="action-btn"><a href="<?= \yii\helpers\Url::toRoute($route) ?>" class="btn button blue">Reset</a></li>
-                                            </div>
+                                                <?php if (Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasAdminRole()) { ?>
+                                                <div class="col-md-3 col-sm-3 col-xs-3">
+                                                    
+                                                    <li>
+                                                        <div class="form-group">
+                                                            <select name="studyCenterCode" class="form-control chzn-select dropdownStudyCenter">
+                                                                <option value="">Study Centre</option>
+                                                                <?php foreach ($studyCenterList as $code => $studyCenterName): ?>
+                                                                    <option value="<?= $code ?>" <?= (isset($queryParams['studyCenterCode']) && $queryParams['studyCenterCode'] == $code) ? 'selected' : '' ?>><?= $studyCenterName ?></option>
+                                                                <?php endforeach; ?>
+                                                            </select>                
+                                                        </div>
+                                                    </li>
+                                                </div>
+                                                
+                                                
+                                                
+                                                <div class="col-md-2 col-sm-2 col-xs-2">
+                                                    <?php
+                                                        $route = ['/auth/tma-allocation-and-evaluation-status-report-ai-wise', 'regionalCode' => $regionalCenterCode];
+                                                    ?> 
+                                                    <li class="action-btn" style="float: right;"><input type="submit" value="Search" class="btn button" /></li>
+                                                </div>
+                                                <div class="col-md-1 col-sm-1 col-xs-1">
+                                                    <li class="action-btn"><a href="<?= \yii\helpers\Url::toRoute($route) ?>" class="btn button blue">Reset</a></li>
+                                                </div>
+                                                <?php } ?>
                                             </ul>
                                         </form>
                                     </div>

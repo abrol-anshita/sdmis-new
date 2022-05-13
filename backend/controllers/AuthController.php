@@ -1673,7 +1673,7 @@ class AuthController extends AdminController
             $studyCenterId = $userConnectionModel['study_center_id'];
             $studyCenterModel = \common\models\StudyCenter::findById($studyCenterId);
             //print_r($studyCenterModel);die;
-            $studyCenterCode = $studyCenterId;
+            $studyCenterCode = $studyCenterModel['code'];
             $regionalCenterCode = $studyCenterModel['regional_center_code'];
         }
 
