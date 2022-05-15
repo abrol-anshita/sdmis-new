@@ -155,7 +155,7 @@ $actionDropdown = "<div class='cog-select'>"
                                     'sortLinkOptions' => ['class' => 'sort'],
                                     'format' => 'raw',
                                     'value' => function ($model) {
-                                        return !empty($model->subExpName) ? $model->subExpName : '-';
+                                        return !empty($model->subExpName) ? $model->subExpName.' - '.($model->subjectExpert->application_no) .'- ('.$model->subjectExpert->regional_code.'-'.$model->subjectExpert->regionalCode->name.') - ('.$model->subjectExpert->studyCenter->code.'-'.$model->subjectExpert->studyCenter->name .')': '-';
                                     },
                                 ],
                                 
