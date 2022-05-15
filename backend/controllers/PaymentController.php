@@ -26,6 +26,7 @@ class PaymentController extends HomeController
     private $studyCenterId = 0;
     private $_studyCenterModel = null;
     const PAYMENT_SUCCESS = 'success';
+    const PAYMENT_FAILURE = 'failure';
 
     protected $userId = null;
     protected $_userModel = null;
