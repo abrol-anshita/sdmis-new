@@ -1102,6 +1102,53 @@ trait StudentTmaTrait
        
     }
 
+    public function actionExportAllocatedAndUnevaluatedTma() {
+
+        if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole()) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+
+        ini_set("memory_limit", "-1");
+        set_time_limit(0);
+        
+            $model = new \common\models\search\AllocatedAndUnEvaluatedSearch;
+            $searchParams = \Yii::$app->request->queryParams;
+            
+            $studentData = $model->export($searchParams);
+            // echo "<pre>";
+            // var_dump($studentData);
+            // die;
+
+            $filename = "student_allocated_and_unevaluated_tma_export" . time() . '.csv';
+            header('Content-type: application/csv');
+            header('Content-Disposition: attachment; filename=' . $filename);
+            header("Pragma: no-cache");
+            header("Expires: 0");
+            $fp = fopen('php://output', 'w');
+            $headerFields = [
+                "S.No",
+                "Regional Code",
+                "Study Center",
+                "Enrollment No",
+                "Name",
+                "Subject",
+                "Medium",
+                "Tma Allocated Date",
+                "No. of Allocated Days",
+                "Subject Expert",
+            ];
+
+            fputcsv($fp, $headerFields);
+            if (!empty($studentData)) {
+                foreach ($studentData as $key => $data) {
+                    array_unshift($data, $key + 1);
+                    fputcsv($fp, $data);
+                }
+            }
+            fclose($fp);
+            exit;
+    }
+
 
     public function actionBulkUnAllocateStudentTma()
     {
