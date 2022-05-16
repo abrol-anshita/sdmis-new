@@ -101,6 +101,11 @@ $form = \yii\bootstrap\ActiveForm::begin([
             <?= \yii\helpers\Html::submitButton('Search', ['class' => 'button blue small', 'type' => 'submit']) ?>
         </li>
         <li class="action-btn"><a href="<?= \yii\helpers\Url::toRoute($route) ?>" class="small button grey">Reset</a></li>
+        <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole()): ?>
+            <li class="action-button">
+                <input type="submit" class="button blue small " value="Export" formaction="/student/export-allocated-and-unevaluated-tma">
+            </li>
+        <?php endif; ?>
     </ul>
 </div>
 <?php \yii\bootstrap\ActiveForm::end(); ?>
