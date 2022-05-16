@@ -75,7 +75,7 @@ $actionDropdown = "<div class='cog-select'>"
                                 
                                 [
                                     'attribute' => 'RCCode',
-                                    'header' => 'Regional Code',
+                                    'header' => 'Regional Centre',
                                     'filter' => false,
                                     'visible' => (\Yii::$app->user->hasAdminRole()),
                                     'value'=>function($model){
@@ -86,7 +86,7 @@ $actionDropdown = "<div class='cog-select'>"
                                 ],
                                 [
                                     'attribute' => 'AiCode',
-                                    'header' => 'Study Center',
+                                    'header' => 'Study Centre',
                                     'filter' => false,
                                     'visible' => ((\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasRegionalCenterRole()) && empty($searchModel->rc_level) ),
                                     'value'=>function($model){
@@ -127,7 +127,7 @@ $actionDropdown = "<div class='cog-select'>"
 
                                 [
                                     'attribute' => 'tma_allocated_date',
-                                    'label' => 'Tma Allocated Date',
+                                    'label' => 'Allocation Date',
                                     'format' => 'raw',
                                     'filter' => false,
                                     'value' => function ($model) {
@@ -155,7 +155,13 @@ $actionDropdown = "<div class='cog-select'>"
                                     'sortLinkOptions' => ['class' => 'sort'],
                                     'format' => 'raw',
                                     'value' => function ($model) {
-                                        return !empty($model->subExpName) ? $model->subExpName.' - '.($model->subjectExpert->application_no) .'- ('.$model->subjectExpert->regional_code.'-'.$model->subjectExpert->regionalCode->name.') - ('.$model->subjectExpert->studyCenter->code.'-'.$model->subjectExpert->studyCenter->name .')': '-';
+                                       
+                                        $studyCenterName = "";
+                                        if(!empty($model->subjectExpert->studyCenter->code)){
+                                            $studyCenterName = ' - ('.$model->subjectExpert->studyCenter->code.'-'.$model->subjectExpert->studyCenter->name .')';
+                                        }
+                                        return !empty($model->subExpName) ? $model->subExpName.' - '.($model->subjectExpert->application_no) .'- ('.$model->subjectExpert->regional_code.'-'.$model->subjectExpert->regionalCode->name.')' . 
+                                        $studyCenterName : '-';
                                     },
                                 ],
                                 

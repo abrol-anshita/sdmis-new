@@ -1104,7 +1104,7 @@ trait StudentTmaTrait
 
     public function actionExportAllocatedAndUnevaluatedTma() {
 
-        if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole()) {
+        if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasRegionalCenterRole() && !Yii::$app->user->hasVerifierRole() && !Yii::$app->user->hasMakerRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
 
@@ -1127,13 +1127,13 @@ trait StudentTmaTrait
             $fp = fopen('php://output', 'w');
             $headerFields = [
                 "S.No",
-                "Regional Code",
-                "Study Center",
+                "Regional Centre",
+                "Study Centre",
                 "Enrollment No",
                 "Name",
                 "Subject",
                 "Medium",
-                "Tma Allocated Date",
+                "Allocation Date",
                 "No. of Allocated Days",
                 "Subject Expert",
             ];

@@ -155,7 +155,15 @@ class AllocatedAndUnEvaluatedSearch extends StudentSubject
             'medium.name mediumName',
             'student_subject.tma_allocated_date',
             new \yii\db\Expression('DATEDIFF(CURDATE(), student_subject.tma_allocated_date) AS remaining_days '),
-            new \yii\db\Expression('CONCAT( subject_expert.name , " - ", subject_expert.application_no, " - (" , subjectExpertRegional.code , "-", subjectExpertRegional.name , ") - (" ,  subjectExpertStudyCenter.code , "-" , subjectExpertStudyCenter.name , ")" ) AS subExpName' ),
+            new \yii\db\Expression('CONCAT( 
+                subject_expert.name , 
+                " - ", 
+                CASE WHEN subject_expert.application_no IS NOT NULL THEN subject_expert.application_no ELSE "" END, 
+                " - (" , 
+                subjectExpertRegional.code , 
+                "-", 
+                subjectExpertRegional.name , ")" ,
+                CASE WHEN subjectExpertStudyCenter.code IS NOT NULL THEN CONCAT( " - (" ,  subjectExpertStudyCenter.code , "-" , subjectExpertStudyCenter.name , ")" ) ELSE "" END  ) AS subExpName' ),
         ];
 
         $query = StudentSubject::find();
