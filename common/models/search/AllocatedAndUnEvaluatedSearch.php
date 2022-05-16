@@ -74,6 +74,47 @@ class AllocatedAndUnEvaluatedSearch extends StudentSubject
             'pagination' => [
                 'pageSize' => Yii::$app->params['paginationLimit']
             ], 
+            'sort' => [
+                'attributes' => [
+                    'name' => [
+                        'asc' => ['name' => SORT_ASC],
+                        'desc' => ['name' => SORT_DESC],
+                        'default' => SORT_ASC
+                    ],
+                    'AiCode' => [
+                        'asc' => ['AiCode' => SORT_ASC],
+                        'desc' => ['AiCode' => SORT_DESC],
+                        'default' => SORT_ASC
+                    ],
+                    'subjectName' => [
+                        'asc' => ['subjectName' => SORT_ASC],
+                        'desc' => ['subjectName' => SORT_DESC],
+                        'default' => SORT_ASC
+                    ],
+                    'mediumName' => [
+                        'asc' => ['mediumName' => SORT_ASC],
+                        'desc' => ['mediumName' => SORT_DESC],
+                        'default' => SORT_ASC
+                    ],
+                    'tma_allocated_date' => [
+                        'asc' => ['tma_allocated_date' => SORT_ASC],
+                        'desc' => ['tma_allocated_date' => SORT_DESC],
+                        'default' => SORT_DESC
+                    ],
+                    'subExpName' => [
+                        'asc' => ['subExpName' => SORT_ASC],
+                        'desc' => ['subExpName' => SORT_DESC],
+                        'default' => SORT_ASC
+                    ],
+                    'RCCode'=> [
+                        'asc' => ['RCCode' => SORT_ASC],
+                        'desc' => ['RCCode' => SORT_DESC],
+                        'default' => SORT_ASC
+                    ],
+                    
+                ],
+                
+            ]
         ]);
 
         $query->innerJoin('student', 'student_subject.student_id = student.id');

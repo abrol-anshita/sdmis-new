@@ -75,8 +75,10 @@ $actionDropdown = "<div class='cog-select'>"
                                 
                                 [
                                     'attribute' => 'RCCode',
-                                    'header' => 'Regional Centre',
+                                    'label' => 'Regional Centre',
+                                    // 'header' => 'Regional Centre',
                                     'filter' => false,
+                                    'sortLinkOptions' => ['class' => 'sort'],
                                     'visible' => (\Yii::$app->user->hasAdminRole()),
                                     'value'=>function($model){
                                        
@@ -86,8 +88,9 @@ $actionDropdown = "<div class='cog-select'>"
                                 ],
                                 [
                                     'attribute' => 'AiCode',
-                                    'header' => 'Study Centre',
+                                    'label' => 'Study Centre',
                                     'filter' => false,
+                                    'sortLinkOptions' => ['class' => 'sort'],
                                     'visible' => ((\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasRegionalCenterRole()) && empty($searchModel->rc_level) ),
                                     'value'=>function($model){
                                         return !empty($model->AiCode)? $model->AiCode.'-'.$model->AiName : '';
@@ -128,6 +131,7 @@ $actionDropdown = "<div class='cog-select'>"
                                 [
                                     'attribute' => 'tma_allocated_date',
                                     'label' => 'Allocation Date',
+                                    'sortLinkOptions' => ['class' => 'sort'],
                                     'format' => 'raw',
                                     'filter' => false,
                                     'value' => function ($model) {
