@@ -98,7 +98,7 @@ $studentSubjects = StudentSubject::findByStudentId($model->id, $subjectParams);
                                         
                                     </td>
                                     <?php
-                                        $urlTma = Html::a('<i class="fa fa-file-pdf-o"></i>', yii\helpers\Url::toRoute(['/student/tma-marks', 'studentId' => $model->id, 'subjectCode' => $subject->subject_code]),['class' => 'media',
+                                        $urlTma = Html::a('<i class="fa fa-file-pdf-o"></i>', yii\helpers\Url::toRoute(['/student/tma-marks', 'guid' => $model->guid, 'subjectCode' => $subject->subject_code]),['class' => 'media',
                                     ]);
                                     ?>
                                         <?php if(!empty($subject->tma_media_id)) :?>
