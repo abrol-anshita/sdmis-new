@@ -39,7 +39,7 @@
    <div class="adm-c-login__wrap__container">
       <div class="adm-c-alert__customized"></div>
       <div class="adm-c-form adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2">
-         <form id="forgotPasswodForm" class="login__content-form" action="/admin/auth/forgot-password" method="post" autocomplete="off">
+         <form id="forgotPasswodForm" class="login__content-form d-none" action="/admin/auth/forgot-password" method="post" autocomplete="off">
             <input type="hidden" name="_csrf" value="#">                                
             <div class="form-grider cop-form design1 field-passwordresetrequestform-email required ">
                <div class="head-wrapper">
@@ -51,6 +51,31 @@
                <button type="submit" class="btn btn-primary adm-u-pad10_30 theme-button mb-3" name="forgot-password-button"> <i class="fa fa-check"></i> Submit</button>                                
             </div>
          </form>
+         <?php
+            $form = ActiveForm::begin(['id' => 'admin-login-form',
+                'options' => [
+                'class' => 'login__content-form',
+                'autocomplete' => 'off'
+                ],
+            ]);
+        ?>
+        <?=
+            $form->field($model, 'email', [
+                'options' => ['class' => 'form-grider cop-form design1'],
+                'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+                'errorOptions' => ['class' => ' cop-form--help-block'],
+                'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container withIcon-lt'><span class='icon fa fa-user'></span>{input}</div>{hint}\n{error}"
+            ])->textInput([
+                'autofocus' => true,
+                'class' => 'cop-form--container-field adm-u-fieldHeight48',
+                'autocomplete' => 'off',
+                'placeholder' => 'Enter registered email'
+            ])->label('Email');
+        ?>                         
+        <div class="form-actions buttons-multiple  cmt-20">
+            <?= Html::submitButton('Submit', ['class' => 'btn btn-primary adm-u-pad10_30 theme-button mb-3', 'name' => 'login-button']) ?>
+        </div>
+    <?php ActiveForm::end(); ?>
       </div>
    </div>
 </div>
