@@ -1723,6 +1723,12 @@ class AdminSidebarWidget extends Widget
                         'name' => 'TMA Allocation and Evaluation Status',
                         'target' => '_blank',
                     ],
+                    [
+						'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/auth/subject-expert-wise-tma-allocation-report']),
+                        'name' => 'Subject Expert wise TMA allocation',
+                        'target' => '_blank',
+                    ],
 //                    [
 //                        'icon' => 'fa fa-angle-double-right',
 //                        'url' => Url::toRoute(['/report/notification/pcp-centre']),
