@@ -675,6 +675,10 @@ class Student extends BaseStudent implements IdentityInterface
                 }
             }
 
+            if (isset($params['joinTmaMedium'])) {
+                $modelAQ->{$params['joinTmaMedium']}('medium', 'medium.code = student_subject.tma_medium_code');
+            }
+
             if (isset($params['subjectCode'])) {
                 $modelAQ->andWhere('student_subject.subject_code = :subjectCode', [':subjectCode' => $params['subjectCode']]);
             }
@@ -4179,5 +4183,51 @@ class Student extends BaseStudent implements IdentityInterface
         
         return $records;
     }
+
+    public static function getSubjectExpertWiseTmaAllocationReport($regionalCenterCode = null, $studyCenterCode = null, $params = null)
+    {
+
+        $cols = [
+            "CONCAT(`student`.`regional_code`, ' - ', `regional`.`name` ) RCName", 
+            "CONCAT( `study_center`.`code`, ' - ', `study_center`.`name` ) AIName", 
+            "`student`.`enrollment_no` Enrolment", 
+            "CONCAT( `student_subject`.`subject_code`, ' - ', `subject`.`name` ) Subjects",
+            "`medium`.`name` TMA_Medium",  
+            "CONCAT( '( RC: ', `subject_expert`.`regional_code`, ', AI: ', `seai`.`seaicode`, ') - ', `subject_expert`.`name`) SubjectExpert", 
+            "CASE WHEN `student_subject`.`tma_allocation_status` = 0 THEN 'UnAllocated Subject'
+            WHEN `student_subject`.`tma_allocation_status` = 1 AND `student_subject`.`tma_evaluation_status` = 1 THEN 'Allocated and Evaluated Subject' 
+            WHEN `student_subject`.`tma_allocation_status` = 1 AND `student_subject`.`tma_evaluation_status` = 0 THEN 'Allocated but UnEvaluated Subject' END 'STATUS'"
+        ];
+
+        $query = (new \yii\db\Query())->select($cols)->distinct();
+
+        $subQuerySubjectExpert = (new \yii\db\Query())->select('subject_expert.id seid, subject_expert.study_center_id seaiid, study_center.code seaicode')
+        ->from('subject_expert')
+        ->leftJoin('study_center','study_center.id = subject_expert.study_center_id');
+
+        $query->from(['seai' => $subQuerySubjectExpert,'student' => 'student'])
+        ->innerJoin('student_subject', 'student_subject.student_id = student.id')
+        ->leftJoin('subject', 'subject.code = student_subject.subject_code')
+        ->leftJoin('study_center', 'study_center.id = student.study_center_id')
+        ->leftJoin('regional', 'regional.code = student.regional_code')
+        ->leftJoin('medium', 'medium.code = student_subject.tma_medium_code')
+        ->leftJoin('subject_expert', 'subject_expert.id = student_subject.subject_expert_id')
+        ->where('tma_received = 4 AND student_subject.tma_allocation_status = 1 AND student_subject.tma_evaluation_status = 0 AND 
+        subject_expert.study_center_id = seai.seaiid');
+
+        if (!empty($regionalCenterCode)) {
+            $query->andWhere('student.regional_code =:regionalCode', [':regionalCode' => $regionalCenterCode]);
+        }
+
+        if (!empty($studyCenterCode)) {
+            $query->andWhere('study_center.code =:studyCenterCode', [':studyCenterCode' => $studyCenterCode]);
+        }
+
+        $query->orderBy('student.regional_code, study_center.code');
+
+        return $query->all();
+    }
+
+    
 
 }
