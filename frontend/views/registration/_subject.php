@@ -483,7 +483,7 @@ $form = ActiveForm::begin([
                                                 ];
                                                 
                                                 if( empty($studentModel->disability_id) || (!empty($studentModel->disability_id) && $studentModel->disability_id != common\models\ListType::DISABILITY_HEARING_IMPAIRMENT) ){
-                                                    $courseGroupSubjectParams['subjectCodeNotIn'] = 230;
+                                                    $courseGroupSubjectParams['subjectCodeNotIn'] = \common\models\Subject::SUBJECT_INDIAN_SIGN_LANGUAGE;
                                                 }
                                                 foreach ($courseGroups as $CourseGroupId => $courseGroup) {
                                                     $required = '';

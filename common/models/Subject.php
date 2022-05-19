@@ -25,6 +25,8 @@ class Subject extends BaseSubject
     const IS_VOCATIONAL_NO = 0;
     CONST IS_VOCATIONAL_YES = 1;
 
+    const SUBJECT_INDIAN_SIGN_LANGUAGE = 230;
+
     public function rules()
     {
         $baseRules = parent::rules();
