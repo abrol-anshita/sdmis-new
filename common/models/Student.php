@@ -3592,7 +3592,6 @@ class Student extends BaseStudent implements IdentityInterface
             }
         }
         
-       // echo $currentDate;exit;
         $OnDemandValidFrom = date('Y-m-d', strtotime($blockDateModel['ondemand_start_date']));
         $OnDemandValidUpto = date('Y-m-d', strtotime($blockDateModel['ondemand_end_date']));
         //echo $OnDemandValidFrom; $OnDemandValidUpto; exit;
