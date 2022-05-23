@@ -591,7 +591,8 @@ class RegistrationForm extends \yii\base\Model
             'birth_certificate' => 'Birth Certificate',
             'other_govt_identity' => 'Other Valid Identity',
             'ddu_gky_token_no_or_candidate_id' => 'DDU-GKY token no/Candidate ID',
-            'iti_enrollment_no' => 'ITI Enrollment No'
+            'iti_enrollment_no' => 'ITI Enrollment No',
+            Student::IDENTITY_TYPE_TEJASVANI => 'Tejasvani Enrollment No'
         ];
     }
 
@@ -673,6 +674,10 @@ class RegistrationForm extends \yii\base\Model
         }
         if (!empty($stateList['is_special_category']) && $stateList['is_special_category'] != Student::SPECIAL_CATEGORY_NEPIA) {
             $this->command_id = NULL;
+        }
+        
+        if ($this->identity_type == Student::IDENTITY_TYPE_TEJASVANI) {
+            $this->is_special_category = Student::SPECIAL_CATEGORY_TEJASVINI;
         }
         
         if ($stateList['stream_code'] == Stream::STREAM_3CODE && $this->course_code == \common\models\Course::SENIOR_SECONDARY) {
@@ -2270,7 +2275,8 @@ class RegistrationForm extends \yii\base\Model
 
     public static function checkSkipOtp(){
         return [
-            Student::SPECIAL_CATEGORY_OOSC
+            Student::SPECIAL_CATEGORY_OOSC,
+            Student::SPECIAL_CATEGORY_TEJASVINI
         ];
     }
     

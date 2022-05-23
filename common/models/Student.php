@@ -119,6 +119,8 @@ class Student extends BaseStudent implements IdentityInterface
     const VOS_PAY_STATUS_UNPAID = 0;
     const VOS_PAY_STATUS_PAID = 1;
     
+    const IDENTITY_TYPE_TEJASVANI = 'tejasvani_no';
+    
     public $jobError;
     public $data = '';
 
