@@ -1897,7 +1897,7 @@ RegistrationController.CreateUpdate = (function ($) {
             var isIti = $('#iti-admission').data('itiadmission');
             var tocLimit = board.toc_subjects_limit;
             if(isIti){
-               tocLimit = 3;
+               tocLimit = 4;
                eligibleForToc = true; 
             }
             if (!eligibleForToc) {
@@ -1983,8 +1983,8 @@ RegistrationController.CreateUpdate = (function ($) {
                 return false;
             }
 //            console.log(subjectCount + tocCount);
-            if (subjectCountsingle + subjectCount === 0) {
-                bootbox.alert('You have to apply in atleast one subject');
+            if (subjectCountsingle + subjectCount < 2) {
+                bootbox.alert('You have to apply in atleast one language and one subject');
                 return false;
             }
             
