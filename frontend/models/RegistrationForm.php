@@ -211,6 +211,7 @@ class RegistrationForm extends \yii\base\Model
     const SCENARIO_PASSWORD_VERIFICATION = 'passwordVerification';
 
     const PROJECT_PASSWORD = 'Project@123';
+    const PROJECT_PASSWORD_TEJASWINI = 'Tej@sw1ni@2020#';
     
     public function rules()
     {
@@ -592,7 +593,13 @@ class RegistrationForm extends \yii\base\Model
             'other_govt_identity' => 'Other Valid Identity',
             'ddu_gky_token_no_or_candidate_id' => 'DDU-GKY token no/Candidate ID',
             'iti_enrollment_no' => 'ITI Enrollment No',
-            Student::IDENTITY_TYPE_TEJASVANI => 'Tejasvani Enrollment No'
+        ];
+    }
+    
+     public static function getTejaswiniIdentityType()
+    {
+        return [
+            Student::IDENTITY_TYPE_TEJASVANI => 'Tejaswini Enrollment No'
         ];
     }
 

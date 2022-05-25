@@ -43,6 +43,12 @@ $form = ActiveForm::begin([
                 'filled_state' => NULL
             ])
             ?>
+            <?php
+             $identityTypes = \frontend\models\RegistrationForm::getIdentityType();
+            if(!empty($model->is_special_category) && $model->is_special_category == Student::SPECIAL_CATEGORY_TEJASVINI):
+                $identityTypes = \frontend\models\RegistrationForm::getTejaswiniIdentityType();
+            endif;
+            ?>
             <div id="consentMessage" class="is__section-head">
                 You are registering for  <?= $model->stream_code <= Stream::STREAM_2CODE ? "Stream {$model->stream_code}" : '' ?>
                 <?= $model->stream_code > Stream::STREAM_2CODE ? 'On Demand' : '' ?>
@@ -52,6 +58,7 @@ $form = ActiveForm::begin([
                 <?= !empty($model->is_special_category) && $model->is_special_category == Student::SPECIAL_CATEGORY_SPQEM ? ' under SPQEM registration programme' : '' ?>
                 <?= !empty($model->is_special_category) && $model->is_special_category == Student::SPECIAL_CATEGORY_ITI ? ' under ITI registration programme' : '' ?>
                 <?= !empty($model->is_special_category) && $model->is_special_category == Student::SPECIAL_CATEGORY_SSSLSG ? ' under SSSLSG registration programme' : '' ?>
+                <?= !empty($model->is_special_category) && $model->is_special_category == Student::SPECIAL_CATEGORY_TEJASVINI ? ' under Tejaswini Registration Program' : '' ?>
             </div>
             <div class="is__accordion">
                 <div id="accordion">
@@ -95,7 +102,7 @@ $form = ActiveForm::begin([
                                                     $form->field($model, 'identity_type', [
                                                         'template' => "{label}\n <div>{input} </div> \n{hint}\n{error}",
                                                         'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                                                    ->dropDownList($model->getIdentityType(), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Identity Type']
+                                                    ->dropDownList($identityTypes, ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Identity Type']
                                                     )->label('<span class="is__form__label--title">Identity Type</span>');
                                             ?>
                                         </div>
