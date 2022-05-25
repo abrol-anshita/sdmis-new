@@ -19,7 +19,6 @@ class BannerController extends AdminController
     {
         $searchModel = new BannerSearch;
         $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
-
         return $this->render('index', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider

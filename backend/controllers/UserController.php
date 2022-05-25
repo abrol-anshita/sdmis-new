@@ -14,7 +14,7 @@ class UserController extends AdminController
 {
     public function beforeAction($action)
     {      
-        if (!in_array($action->id, ['reset-study-center-password', 'profile'])  && !Yii::$app->user->hasModulePermission(Permission::USER)) {
+        if (!in_array($action->id, ['reset-study-center-password', 'profile','reset-password'])  && !Yii::$app->user->hasModulePermission(Permission::USER)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
 
@@ -236,4 +236,42 @@ class UserController extends AdminController
         Yii::$app->user->login($user, 3600 * 24 * 30);
         return $this->redirect(\Yii::$app->homeUrl);
     }
+
+    public function actionResetPassword()
+    {
+        $postData = Yii::$app->request->post();
+
+        if (empty($postData['guid'])) {
+            throw new \components\exceptions\AppException('Missing Required Parameters.');
+        }
+        try{
+           $resetPassword = $this->generateRandomPasswordAndSendEmail($postData);
+        }
+        catch (\Exception $ex) {
+            throw new  \components\exceptions\AppException("Some issue occured while reseting password.");
+        }
+        if($resetPassword){
+            return \components\Helper::outputJsonResponse(
+            [
+                'success' => 1,
+                'message' => 'New Password sent successfully to the Registered Email of the Subject Expert '
+            ]);
+        }
+        
+    }
+
+    private function generateRandomPasswordAndSendEmail($params = [])
+    {
+        //Send Random Password in email
+        if (!empty($params['guid'])) {
+            $model = $this->findByModel($params['guid']);
+
+            $randomPasswordModel = User::generateRandomPassword($model['email']);
+            
+            return Yii::$app->email->resetSubjectExpertPasswordEmail($model['email'], $model['username'], $randomPasswordModel['password']);
+        }
+        return false;
+    }
+
+    
 }

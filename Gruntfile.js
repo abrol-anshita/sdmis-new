@@ -42,6 +42,7 @@ module.exports = function (grunt) {
                         "backend/web/static/dist/js/jquery.min.js",
                         "backend/web/static/dist/js/moment.js",
                         "backend/web/static/dist/js/prettify.js",
+                        "backend/web/static/dist/js/jquery.sumoselect.min.js",
                         "backend/web/static/dist/vendors/bootstrap/js/bootstrap.min.js",
                         "backend/web/static/dist/vendors/dropzone/dropzone.js",
                         "backend/web/static/dist/vendors/bootstrap-modal.js",
@@ -222,7 +223,8 @@ module.exports = function (grunt) {
                         "backend/web/static/dist/vendors/fancybox/dist/jquery.fancybox.min.css",
                         "backend/web/static/dist/vendors/codemirror/codemirror.css",
                         "backend/web/static/dist/vendors/multi-select-combo-Box/example/css/site.css",
-                        "backend/web/static/dist/vendors/cropper/dist/cropper.css"
+                        "backend/web/static/dist/vendors/cropper/dist/cropper.css",
+                        "backend/web/static/dist/vendors/sumo-select/sumoselect.min.css"
                     ],
                     'frontend/web/static/dist/deploy/app.min.css': [
                         "frontend/web/static/dist/css/vendors.css",

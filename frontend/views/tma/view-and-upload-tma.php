@@ -105,10 +105,25 @@ $this->registerJs('TmaController.createUpdate()');
                         ],
                     ]);
                   ?>
+                  <div class="tma-wrapper__downloadsection-section" style="width: 100%;">
+                    <div class="row uploadsection" style="margin-bottom:50px; width: 100%;">
                     
                       
-                  <div class="tma-wrapper__downloadsection-section">
-                    <div class="row uploadsection" style="margin-bottom:50px;">
+                      <?php 
+                        $academicYearCode =  common\models\AcademicYear::getAcademicYearDropdown();
+                        $academicYearCode = array_keys($academicYearCode)[0];
+                      ?>
+                        <input name="academicYearCode" type="hidden" value="<?= $academicYearCode; ?>" />
+                        <!-- <select name="academicYearCode" class="chzn-search chznSearchSingle ">
+                          </?php
+                            $academicYearCode =  common\models\AcademicYear::getAcademicYearDropdown();
+                            foreach ($academicYearCode as $key => $academicYear) :
+                            
+                          ?>
+                            <option value="</?= $key ?>"></?= $academicYear; ?></option>
+                          </?php endforeach; ?>  
+                        </select> -->
+                      
                       <div class="col-lg-12">
                         <div class="is__form__label is__form__label__required">
                           <div class="is__form__label--title">Select Medium To Upload</div>

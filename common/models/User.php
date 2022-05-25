@@ -853,5 +853,29 @@ class User extends BaseUser implements IdentityInterface
         echo $response;
         return true;
     }
+
+    public static function generateRandomPassword($email)
+    {
+        if (empty($email)) {
+            throw new \components\exceptions\AppException('Email can\'t be empty');
+        }
+
+        $model = self::findByEmail($email, [
+            'resultFormat' => 'object'
+        ]);
+        if(empty($model)){
+            throw new \components\exceptions\AppException('Some Issue Occured');
+        }
+        $password = Yii::$app->security->generateRandomString(8);
+        
+        $model->setPassword($password);
+        
+        if ($model->save()) {
+            return [
+             'model' =>  $model,
+             'password' => $password
+            ];
+        }
+    }
     
 }

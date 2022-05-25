@@ -107,7 +107,7 @@ use common\models\Student;
     <?php $odeblockCode = Block::getActiveBlock(Stream::STREAM_3CODE); ?>
                                                 <li>
                                                     <a href="<?= Url::toRoute(['registration/index', 'stream_code' => Stream::STREAM_3CODE, 'block_code' => $odeblockCode]) ?>"> 
-                                                        Jan 2022 to Mar 2022
+                                                        June 2022 to Sept 2022
                                                     </a>
                                                 </li> 
                                                 <li>
@@ -463,10 +463,19 @@ use common\models\Student;
                                     </li>
                                 </ul>
                             </li>
-                            <li>
-                                <a href="<?= Url::toRoute(['/registration/locate-study-center']); ?>" target="_blank">
-                                    Study Centres
-                                </a>
+                            <li class="dropdown">
+                                <a href="javascript:;">Study Centres</a>
+                                <ul class="sub-menu"> 
+                                    <li class="">
+                                        <a href="<?= Url::toRoute(['/registration/locate-study-center']); ?>" target="_blank"> 
+                                            Search 
+                                        </a> 
+                                    </li>
+                                    <li class="">
+                                        <a href="https://sdmisadmin.nios.ac.in/auth/non-functional">Pay Renewal Fee</a> 
+                                    </li> 
+                                    
+                                </ul>
                             </li>
                             <li>
                                 <a href="<?= Url::toRoute(['/registration/home-notifications']); ?>">Notifications</a>

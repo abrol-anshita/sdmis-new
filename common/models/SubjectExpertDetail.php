@@ -79,7 +79,15 @@ class SubjectExpertDetail extends BaseSubjectExpertDetail
             $modelAQ->andWhere('subject_expert' . '.is_deleted =:isDeletedNo', [':isDeletedNo' => caching\ModelCache::IS_DELETED_NO]);
             $modelAQ->andWhere('subject_expert' . '.status=:isActive', [':isActive' => caching\ModelCache::IS_ACTIVE_YES]);
             if (isset($params['studyCentreId'])) {
-                $modelAQ->andWhere('subject_expert' . '.study_center_id=:studyCentreId', [':studyCentreId' => $params['studyCentreId']]);
+                if (is_array($params['studyCentreId'])) {
+                    $modelAQ->andWhere(['IN', 'study_center_id', $params['studyCentreId']]);
+                }
+                else {
+                    $modelAQ->andWhere('subject_expert' . '.study_center_id=:studyCentreId', [':studyCentreId' => $params['studyCentreId']]);
+                }
+            }
+            if (isset($params['regionalCode'])) {
+                $modelAQ->andWhere('subject_expert' . '.regional_code=:regionalCode', [':regionalCode' => $params['regionalCode']]);
             }
         }
 
@@ -92,7 +100,7 @@ class SubjectExpertDetail extends BaseSubjectExpertDetail
         if (isset($params['joinMedium'])) {
             $modelAQ->innerJoin('medium', 'medium.code = ' . $tableName . '.medium_code ');
         }
-
+       //echo $modelAQ->createCommand()->getRawSql();exit;
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
 

@@ -74,6 +74,7 @@ $form = ActiveForm::begin([
                 <?= !empty($model->is_special_category) && $model->is_special_category == Student::SPECIAL_CATEGORY_SPQEM ? ' under SPQEM registration programme' : '' ?>
                 <?= !empty($model->is_special_category) && $model->is_special_category == Student::SPECIAL_CATEGORY_ITI ? ' under ITI registration programme' : '' ?>
                 <?= !empty($model->is_special_category) && $model->is_special_category == Student::SPECIAL_CATEGORY_OOSC ? ' under OoSC programme' : '' ?>
+                <?= !empty($model->is_special_category) && $model->is_special_category == Student::SPECIAL_CATEGORY_TEJASVINI ? ' under Tejasvni Program' : '' ?>
                 | <?= Course::getNameByCode($courseCode) ?>
             </div>
             <?= $this->render('/layouts/partials/flash-message.php') ?>

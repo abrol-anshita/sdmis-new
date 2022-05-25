@@ -11,8 +11,19 @@ $rcList = \common\models\Regional::getRegionalCenterDropdown();
 $tmaReceivedList = StudentSubject::getTmaReceivedStatus();
 $tmaEvaluationList = StudentSubject::getIsTmaEvaluated();
 $tmaAllocatedList = StudentSubject::getTmaAllocatedStatus();
+$academicYear = common\models\AcademicYear::getAcademicYearsForFilter();
 ?>
     <ul>
+        <li>
+            <div class="form-group">
+                <select name="academicYearCode" class="form-control">
+                    <option value="">Academic Year</option>
+                    <?php foreach ($academicYear as $code => $academicYearName): ?>
+                        <option value="<?= $code ?>" <?= (isset($queryParams['academicYearCode']) && $queryParams['academicYearCode'] == $code) ? 'selected' : '' ?>><?= $academicYearName ?></option>
+                    <?php endforeach; ?>
+                </select>                
+            </div>
+        </li>
         <li>
             <div class="form-group">
                 <select name="regionalCode" class="form-control">

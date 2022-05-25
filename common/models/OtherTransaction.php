@@ -35,6 +35,7 @@ class OtherTransaction extends BaseOtherTransaction
     const PAYMENT_TYPE_HDFC = 'HDFC';
     
     const PAYMENT_SUCCESS = 'success';
+    const PAYMENT_FAILURE = 'failure';
     
     const IS_CONSUMED_YES = 1;
     const IS_CONSUMED_NO = 0;

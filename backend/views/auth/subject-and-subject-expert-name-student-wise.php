@@ -11,11 +11,19 @@ $queryString =  substr($queryString, 0, -1);
 
 $rcList = \common\models\Regional::getRegionalCenterDropdown();
 
-$studyCenterList = \common\models\StudyCenter::getStudyCenterDropdown([],true);
+$studyCenterDropdownParams = [];
+if(!empty($regionalCenterCode)){
+    $studyCenterDropdownParams = [
+        'regionalCenterCode' => $regionalCenterCode
+    ];
+}
+$studyCenterList = \common\models\StudyCenter::getStudyCenterDropdown($studyCenterDropdownParams);
 
 $subject = \common\models\Subject::getSubjectDropdown(null,['isSecSrSecOnly'=>true]);
 
-$this->title = 'Subject And Subject Expert Name Report Student Wise';
+$this->title = 'TMA Monitoring Report';
+
+$this->registerJs('CommonStudentController.listing();');
 
 ?>
 <div class="page-main-content">
@@ -51,7 +59,7 @@ $this->title = 'Subject And Subject Expert Name Report Student Wise';
                                                     </li>
                                                     
                                                 </div>
-
+                                                <?php if (Yii::$app->user->hasAdminRole()) { ?>
                                                 <div class="col-md-3 col-sm-3 col-xs-3">
                                                 
                                                     <li>
@@ -65,6 +73,8 @@ $this->title = 'Subject And Subject Expert Name Report Student Wise';
                                                         </div>
                                                     </li>
                                                 </div>
+                                                <?php } ?>
+                                                <?php if (Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasAdminRole()) { ?>
                                                 <div class="col-md-3 col-sm-3 col-xs-3">
                                                 
                                                     <li>
@@ -78,6 +88,7 @@ $this->title = 'Subject And Subject Expert Name Report Student Wise';
                                                         </div>
                                                     </li>
                                                 </div>
+                                                <?php } ?>
                                                 <div class="col-md-3 col-sm-3 col-xs-3">
                                                     <li>
                                                         <div class="form-group">
@@ -151,11 +162,11 @@ $this->title = 'Subject And Subject Expert Name Report Student Wise';
                                                 <?php endif; ?>
                                             </tbody>
                                         </table>
-                                        <!-- <div class="grid__results-pagination">
+                                        <div class="grid__results-pagination">
                                             <div class="c-pagination">
-                                                </?= LinkPager::widget(['pagination' => $pages, 'linkOptions' => ['class' => 'page-link'], 'prevPageLabel' => 'Previous', 'nextPageLabel' => 'Next']) ?>
+                                                <?= LinkPager::widget(['pagination' => $pages, 'linkOptions' => ['class' => 'page-link'], 'prevPageLabel' => 'Previous', 'nextPageLabel' => 'Next']) ?>
                                             </div>
-                                        </div>   -->
+                                        </div>  
                                     </div>
                                 </div>
                             </section>

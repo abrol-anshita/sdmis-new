@@ -71,7 +71,7 @@ Yii::$app->session->set('backUrl', Url::current([], TRUE));
                                         'sortLinkOptions' => ['class' => 'sort'],
                                         'value' => function ($model) {
                                             if ($model->media_id && !empty($model->media)) {
-                                                return Html::a('<i class="fa fa-file-pdf-o"></i>', yii\helpers\Url::toRoute(['/student/tma-marks', 'studentId' => $model->student_id, 'subjectCode' => $model->subject_code]),['class' => 'media', 'title' => $model->media->filename, 
+                                                return Html::a('<i class="fa fa-file-pdf-o"></i>', yii\helpers\Url::toRoute(['/student/tma-marks', 'guid' => $model->student->guid, 'subjectCode' => $model->subject_code]),['class' => 'media', 'title' => $model->media->filename, 
                                                 ]);
                                                 // return Html::a("<span class='fa fa-file-pdf-o'><span class='title'></span>", Yii::$app->amazons3->getPrivateMediaUrl($model->media->cdn_path), ['class' => 'media', 'title' => $model->media->filename, 'data-fancybox' => '']);
                                             }

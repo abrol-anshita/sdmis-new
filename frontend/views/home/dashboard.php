@@ -535,7 +535,7 @@ $this->title = 'Dashboard';
                                         </div>
                                         <div class="counters__wrapper__main--tile__action">
                                             <ul>
-                                                <li><a class="counters__wrapper__main--tile__action--item" target="_blank" href="https://webopac.libsys10.in/?LSR_DOMAIN_NAME=sdmis.nios.ac.in&LSR_REF_NUM=<?= $studentModel->reference_no; ?>">Click Here</a></li> 
+                                                <li><a class="counters__wrapper__main--tile__action--item" target="_blank" href="https://nios.lsremote.in/">Click Here</a></li> 
                                             </ul> 
                                         </div>
                                     </div>

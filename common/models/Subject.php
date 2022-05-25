@@ -26,6 +26,8 @@ class Subject extends BaseSubject
     CONST IS_VOCATIONAL_YES = 1;
     const ITI_TOC_LIMIT = 4;
 
+    const SUBJECT_INDIAN_SIGN_LANGUAGE = 230;
+
     public function rules()
     {
         $baseRules = parent::rules();

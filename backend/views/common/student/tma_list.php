@@ -119,7 +119,7 @@ $mappedDropdown = "<a href='javascript:;' class='button js-mappedStudents' style
                             'sortLinkOptions' => ['class' => 'sort'],
                             'value' => function ($model) {
                                 if ($model->tma_media_id && !empty($model->tmaMedia)) {
-                                    return Html::a('<i class="fa fa-file-pdf-o"></i>', yii\helpers\Url::toRoute(['/student/tma-marks', 'studentId' => $model->student_id, 'subjectCode' => $model->subject_code]),['class' => 'media', 'title' => $model->tmaMedia->filename, 
+                                        return Html::a('<i class="fa fa-file-pdf-o"></i>', yii\helpers\Url::toRoute(['/student/tma-marks', 'guid' => $model->studentGuid, 'subjectCode' => $model->subject_code]),['class' => 'media', 'title' => $model->tmaMedia->filename, 
                                     ]);
                                     // return Html::a("<span class='fa fa-file-pdf-o'><span class='title'></span>", Yii::$app->amazons3->getPrivateMediaUrl($model->media->cdn_path), ['class' => 'media', 'title' => $model->media->filename, 'data-fancybox' => '']);
                                 }
@@ -279,16 +279,31 @@ $mappedDropdown = "<a href='javascript:;' class='button js-mappedStudents' style
                         [
                             'header' => 'Action',
                             'class' => 'yii\grid\ActionColumn',
-                            'template' => '',
-                                'buttons' => [
-
+                            'visibleButtons'=>[
+                                'un-allocate-student' => function($model) {
+                                    return !$model->tma_evaluation_status == common\models\StudentSubject::TMA_EVALUATION_STATUS_COMPLETED;
+                                }
+                                
+                            ],
+                            'template' => '<div class="dropdown scrolling__element--dropdown">'
+                            . '<a data-toggle="dropdown" class="dropdown-toggle" href="javascript:;" aria-expanded="false"><span class="icon fa fa-cog"></span>Action</a>'
+                            . '<ul class="dropdown-menu dropdown-withArrow dropdown-menu-right">'
+                            . '{un-allocate-student}'
+                            . '</ul>'
+                            . '</div>',
+                            'buttons' => [
+                                'un-allocate-student' => function ($url, $model, $key) {
+                                    $Url = Url::toRoute(['un-allocate-student-tma']);
+                                    return '<li><a data-url='.$Url.' href="javascript:;" class="js-unallocate_student" data-enrollment-no='.$model->student->enrollment_no.' data-subject-code='.$model->subject_code.' > Un-Allocate Student</a></li>';
+                                    
+                                },
                             ],
                             'headerOptions' => [
                                 'width' => '15%',
                                 'class' => 'scrolling__element head'
                             ],
                             'contentOptions' => [
-                                'class' => 'scrolling__element'
+                                'class' => 'scrolling__element no-padding'
                             ]
                         ],
                     ],

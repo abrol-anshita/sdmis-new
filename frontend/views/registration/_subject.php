@@ -478,6 +478,14 @@ $form = ActiveForm::begin([
                                         <div class="row">
                                             <?php
                                             if (!empty($courseGroups)) {
+                                                $courseGroupSubjectParams = [
+                                                    'courseCode' => $studentModel->course_code,
+                                                    'isPilot' => $studentModel->persuing_pilot_licence
+                                                ];
+                                                
+                                                if( empty($studentModel->disability_id) || (!empty($studentModel->disability_id) && $studentModel->disability_id != common\models\ListType::DISABILITY_HEARING_IMPAIRMENT) ){
+                                                    $courseGroupSubjectParams['subjectCodeNotIn'] = \common\models\Subject::SUBJECT_INDIAN_SIGN_LANGUAGE;
+                                                }
                                                 foreach ($courseGroups as $CourseGroupId => $courseGroup) {
                                                     $required = '';
                                                     $labelRequiredClass = '';
@@ -506,10 +514,7 @@ $form = ActiveForm::begin([
                                                                     $form->field($model, "subjects[$CourseGroupId]", [
                                                                         'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
                                                                         'labelOptions' => ['class' => "is__form__label $labelRequiredClass"]])
-                                                                    ->dropDownList(\common\models\CourseGroupSubject::getCourseGroupSubjectDropdown($CourseGroupId, [
-                                                                        'courseCode' => $studentModel->course_code,
-                                                                        'isPilot' => $studentModel->persuing_pilot_licence
-                                                                    ]), $htmlParams)
+                                                                    ->dropDownList(\common\models\CourseGroupSubject::getCourseGroupSubjectDropdown($CourseGroupId, $courseGroupSubjectParams), $htmlParams)
                                                                     ->label('<span class="is__form__label--title">Course ' . $courseGroup['name'] . ' - Maximum Subjects ' . $courseGroup['maxLimit'] . '</span>');
                                                             ?>
                                                         </div>

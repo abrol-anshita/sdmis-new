@@ -22,11 +22,27 @@ class ApiController extends \backend\controllers\AdminController
     {
         $params = [];
         $regionalCode = Yii::$app->request->post('regionalCenterCode');
+        $mediumCode = Yii::$app->request->post('mediumCode');
+        $subjectCode = Yii::$app->request->post('subjectCode');
+
+        $sendByCode = false;
+        if (!empty($mediumCode) && !empty($subjectCode)) {
+            $params = [
+                'mediumCode' => $mediumCode,
+                'subjectCode' => $subjectCode,
+                'joinWithSubjectExpert' => 'innerJoin',
+                'joinWithSubjectExpertDetail' => 'innerJoin',
+                'joinWithSubject' => 'innerJoin',
+                'joinWithMedium' => 'innerJoin'
+            ];
+            //$sendByCode = true;
+        }
+
         if (!empty($regionalCode)) {
             $params['regionalCenterCode'] = $regionalCode;
         }
 
-        $studyCenters = \common\models\StudyCenter::getStudyCenterDropdown($params);
+        $studyCenters = \common\models\StudyCenter::getStudyCenterDropdown($params, $sendByCode);
         $template = $this->renderPartial('/common/api/_dropdown.php', ['dropdownArr' => $studyCenters, 'prompt' => 'Select Study Center']);
         return \components\Helper::outputJsonResponse(['success' => 1, 'template' => $template]);
     }

@@ -68,6 +68,9 @@ class StudentSubject extends BaseStudentSubject
     const IS_TMA_EVALUATED_YES = 1;
     const IS_TMA_EVALUATED_NO = 0;
     
+    const IS_TMA_ALLOCATED_YES = 1;
+    const IS_TMA_ALLOCATED_NO = 0;
+    
     public $total_students;
     public $total_teachers;
     public $allocated_students;
@@ -75,6 +78,20 @@ class StudentSubject extends BaseStudentSubject
     public $ai_name;
     public $ai_id;
     public $rc_code;
+    public $studentGuid;
+
+    //for AllocatedAndUnEvaluatedSearch modal
+    public $stuEnroll;
+    public $name;
+    public $RCCode;
+    public $RCName;
+    public $AiCode;
+    public $AiName;
+    public $subjCode;
+    public $subjectName;
+    public $mediumName;
+    public $subExpName;
+   //for AllocatedAndUnEvaluatedSearch modal
     
     /**
      * @inheritdoc
@@ -134,6 +151,14 @@ class StudentSubject extends BaseStudentSubject
                 $modelAQ->andWhere('subject.is_practical =:isPractical', [':isPractical' => $params['isPractical']]);
             }
         }
+
+        if (isset($params['joinWithStudentSubjectTmaLog']) && in_array($params['joinWithStudentSubjectTmaLog'], ['innerJoin', 'leftJoin', 'rightJoin'])) {
+            $modelAQ->{$params['joinWithStudentSubjectTmaLog']}('student_subject_tma_log tmaUploadAcademicYear', 'tmaUploadAcademicYear.student_id = student_subject.student_id AND student_subject.subject_code = tmaUploadAcademicYear.subject_code');
+
+            if (isset($params['academicYearCode'])) {
+                $modelAQ->andWhere('tmaUploadAcademicYear.academic_year_code =:academicYearCode', [':academicYearCode' => $params['academicYearCode']]);
+            }
+        }
         
         if (isset($params['isToc'])) {
             $modelAQ->andWhere($tableName . '.is_transfer_of_credit =:isToc', [':isToc' => $params['isToc']]);
@@ -175,6 +200,10 @@ class StudentSubject extends BaseStudentSubject
             $modelAQ->andWhere($tableName . '.tma_medium_code =:tmaMediumCode', [':tmaMediumCode' => $params['tmaMediumCode']]);
         }
 
+        if(isset($params['tmaAllocatedDate']) && !empty($params['tmaAllocatedDate'])){
+            $modelAQ->andWhere($tableName . '.tma_allocated_date =:tmaAllocatedDate', [':tmaAllocatedDate' => $params['tmaAllocatedDate']]);
+        }
+
         if (isset($params['isNullTMAMarks'])) {
             $modelAQ->andWhere($tableName . ".tma_marks IS NULL");
         }
@@ -192,6 +221,14 @@ class StudentSubject extends BaseStudentSubject
 
             if (isset($params['studyCenterId'])) {
                 $modelAQ->andWhere('student.study_center_id =:studyCenterId', [':studyCenterId' => $params['studyCenterId']]);
+            }
+            
+            if (isset($params['joinPcpStudyCenter'])) {
+                $modelAQ->{$params['joinPcpStudyCenter']}('study_center', 'study_center.id = student.pcp_centre_id');
+            }
+            
+            if (isset($params['pcpCentreId'])) {
+                $modelAQ->andWhere('student.pcp_centre_id =:pcpCentreId', [':pcpCentreId' => $params['pcpCentreId']]);
             }
 
             if (isset($params['regionalCode'])) {
@@ -215,10 +252,10 @@ class StudentSubject extends BaseStudentSubject
         }
         
         $rawSql = $modelAQ->createCommand()->getRawSql();
+       // echo $rawSql;exit;
         if($rawSql == 'SELECT `student_subject`.* FROM `student_subject`'){
             throw new \components\exceptions\AppException('Student Subject Model parameter empty case.');
         }
-       // print_r($rawSql);exit;
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
 
@@ -230,6 +267,16 @@ class StudentSubject extends BaseStudentSubject
     public static function findByStudyCenterId($studyCentreId, $params = [])
     {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['studyCentreId' => $studyCentreId], $params));
+    }
+    
+    public static function findByPcpCentreId($studyCentreId, $params = [])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['pcpCentreId' => $studyCentreId], $params));
+    }
+    
+    public static function findByRegionalCode($regionalCode, $params = [])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['regionalCode' => $regionalCode], $params));
     }
     
     public static function findByKeys($params = [])
@@ -612,8 +659,8 @@ class StudentSubject extends BaseStudentSubject
 
     public static function getTmaAllocatedUnAllocated(){
         return [
-            self::TMA_ALLOCATION_STATUS_PENDING => 'TMA UnAllocated',
-            self::TMA_ALLOCATION_STATUS_ALLOCATED => 'TMA Allocated',
+            self::IS_TMA_ALLOCATED_NO => 'TMA UnAllocated',
+            self::IS_TMA_ALLOCATED_YES => 'TMA Allocated',
             
             
         ]; 
@@ -706,7 +753,7 @@ class StudentSubject extends BaseStudentSubject
             'selectCols' => [
                 new \yii\db\Expression('DISTINCT regional.code RCCode'),
                 'regional.name RCName',
-                new \yii\db\Expression("COUNT(student_subject.`student_id`) totalStudents"),
+                new \yii\db\Expression("COUNT(DISTINCT student_subject.`student_id`) totalStudents"),
                 new \yii\db\Expression("COUNT(CASE WHEN student_subject.`tma_received` =0 OR student_subject.`tma_received` is NULL THEN student_subject.`student_id` END) tmaNotReceived"),
                 new \yii\db\Expression("COUNT(CASE WHEN student_subject.`tma_received` =1 THEN student_subject.`student_id` END) tmaReceivedAI"),
                 new \yii\db\Expression("COUNT(CASE WHEN student_subject.`tma_received` =2 THEN student_subject.`student_id` END) tmaReceivedRC"),
@@ -722,6 +769,7 @@ class StudentSubject extends BaseStudentSubject
             ],
             'joinWithStudent' => 'innerJoin',
             'joinRegional' => 'innerjoin',
+            'joinWithStudentSubjectTmaLog' => 'innerJoin',
             'groupBy' => ['regional.code'],
              //'printQ' => 1,
             'resultCount' => caching\ModelCache::RETURN_ALL
