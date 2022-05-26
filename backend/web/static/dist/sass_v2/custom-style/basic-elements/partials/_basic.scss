@@ -47,7 +47,9 @@
 .adm-u-radius25 {
     @include border-radius(25px);
 }
-
+.adm-u-radius30 {
+    @include border-radius(30px);
+}
 .adm-u-radius50px {
     @include border-radius(50px);
 }
