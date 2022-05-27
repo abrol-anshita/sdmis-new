@@ -4,7 +4,7 @@ use yii\helpers\Html;
 use yii\grid\GridView;
 use yii\helpers\Url;
 
-$this->title = 'Board Manager';
+$this->title = 'Board';
 $url =  Url::toRoute(['/board/save']);
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
 
@@ -39,13 +39,19 @@ $this->params['breadcrumbMenu'][] = ['label' => 'New', 'icon' => 'fa fa-plus', '
                                 ],
                                 'dataProvider' => $dataProvider,
                                 'summary' => "<div class='summary'>Showing <b>{begin} - {end}</b> of <b>{totalCount}</b> items.</div>",
-                                'layout' => "<div class='table-responsive scrolling $noDataClass'>{items}</div>\n<div class='table__bottom-section'><div class='summary'>{summary}</div>\n<div class='table__bottom-section--pagination'>{pager}</div></div>",
+                                'layout' => "<div class='grid__results-summary'><div class='summary'>{summary}</div>\n<div class='summary-actions'>{pager}</div></div>\n<div class='table-responsive scrolling $noDataClass'>{items}</div>\n<div class='grid__results-summary'><div class='summary'>{summary}</div>\n<div class='summary-actions'>{pager}</div></div>",
                                 'emptyTextOptions' => ['class' => 'empty text-center'],
                                 'formatter' => ['class' => 'yii\i18n\Formatter', 'nullDisplay' => ''],
                                 'pager' => [
+                                    'options' => ['class' =>  'pagination  cmr-10'],
                                     'prevPageLabel' => 'Previous',
                                     'nextPageLabel' => 'Next',
-                                ],
+                                    'linkOptions' => ['class' => 'page-link'],
+                                    'linkContainerOptions' => ['class' => 'page-item']
+                                  ],
+
+                              
+
                                 'columns' => [
                                     [
                                         'attribute' => 'code',

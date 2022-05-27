@@ -5,7 +5,7 @@ use yii\grid\GridView;
 use yii\helpers\Url;
 
 $notificationType = \common\models\MstEvent::getNotificationType();
-$this->title = 'Event Manager';
+$this->title = 'Event';
 $url =  Url::toRoute(['/event/save']);
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
 $this->params['breadcrumb'][] = ['label' => 'Dashboard / Masters', 'url' => Url::toRoute(['home/index'])];
@@ -136,7 +136,7 @@ $this->params['breadcrumbMenu'][] = ['label' => 'New', 'icon' => 'fa fa-plus', '
                                                     'data-confirm' => Yii::t('yii', 'Are you sure to delete this record?'),
                                                     'data-method' => 'post',
                                                     'data-pjax' => '0',
-                                                    'class' => 'delete action-bars__link'
+                                                    'class' => 'delete deleteRecord action-bars__link deleteConfirmation'
                                                 ]);
                                             },
                                         ],

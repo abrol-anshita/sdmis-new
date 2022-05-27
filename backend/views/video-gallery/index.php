@@ -9,7 +9,7 @@ $types = VideoGallery::getType();
 
 
 
-$this->title = 'Video Gallery Manager';
+$this->title = 'Video Gallery';
 $url =  Url::toRoute(['/video-gallery/save']);
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
 $this->params['breadcrumb'][] = ['label' => 'Dashboard / Masters', 'url' => Url::toRoute(['home/index'])];
@@ -131,7 +131,7 @@ $this->params['breadcrumbMenu'][] = ['label' => 'New', 'icon' => 'fa fa-plus', '
                                                     'data-confirm' => Yii::t('yii', 'Are you sure to delete this record?'),
                                                     'data-method' => 'post',
                                                     'data-pjax' => '0',
-                                                    'class' => 'delete'
+                                                    'class' => 'delete deleteRecord action-bars__link deleteConfirmation'
                                                 ]);
                                             },
                                         ],

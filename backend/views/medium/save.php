@@ -1,7 +1,7 @@
 <?php
 use yii\helpers\Html;
 //$this->title = (isset($model->code) && $model->code > 0) ? "Update Medium" : "Create Medium";
-$this->title = 'Create Medium';
+$this->title = 'Dashboard / Master / Create Medium';
 $this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
 ?>
 <?= \backend\widgets\breadcrumb\BreadcrumbWidget::widget() ?>

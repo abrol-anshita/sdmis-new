@@ -77,6 +77,9 @@ $this->registerJs('StudentEserviceController.toDatePicker();');
             <div class="adm-c-button cml-10">
             <?= \yii\helpers\Html::submitButton('Search', ['class' => 'btn theme-button adm-u-pad15_22 text-light mb-1', 'type' => 'submit']) ?>
             </div>
+            <div class="adm-c-button cml-10">
+    <?= \yii\helpers\Html::submitButton('Reset', ['class' => 'btn btn-dark  adm-u-pad15_22 mb-1', 'type' => 'submit']) ?>
+     </diV>
          </div>
       </div>
 </div>

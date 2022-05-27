@@ -8,7 +8,7 @@ use yii\helpers\Url;
 /* @var $dataProvider yii\data\ActiveDataProvider */
 
 
-$this->title = ' Block Date Manager';
+$this->title = ' Block Date';
 $url =  Url::toRoute(['/block-date/save']);
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
 $this->params['breadcrumb'][] = ['label' => 'Dashboard / Masters', 'url' => Url::toRoute(['home/index'])];
@@ -132,7 +132,7 @@ $this->params['breadcrumbMenu'][] = ['label' => 'New', 'icon' => 'fa fa-plus', '
                                             'delete' => function ($url, $model, $key) {
                                                 return Html::a('<i class="far fa-trash-alt"></i>', yii\helpers\Url::toRoute(['block-date/delete', 'streamCode' => $model->stream_code, 'blockCode' => $model->block_code, 'academicYearCode' => $model->academic_year_code]), [
                                                     'title' => Yii::t('yii', 'Delete'),
-                                                    'class' => 'delete deleteRecord action-bars__link',
+                                                    'class' => 'delete deleteRecord action-bars__link deleteConfirmation',
                                                 ]);
                                             },
                                         ],

@@ -4,7 +4,7 @@ use yii\helpers\Html;
 use yii\grid\GridView;
 use yii\helpers\Url;
 
-$this->title = 'Medium Manager';
+$this->title = 'Medium ';
 $url =  Url::toRoute(['/medium/save']);
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
 
@@ -104,7 +104,7 @@ $this->params['breadcrumbMenu'][] = ['label' => 'New', 'icon' => 'fa fa-plus', '
                                             'delete' => function ($url, $model, $key) {
                                                 return Html::a('<i class="far fa-trash-alt"></i>', yii\helpers\Url::toRoute(['medium/delete', 'guid' => $model->guid]), [
                                                     'title' => Yii::t('yii', 'Delete'),
-                                                    'class' => 'delete deleteRecord action-bars__link',
+                                                    'class' => 'delete deleteRecord action-bars__link deleteConfirmation',
                                                 ]);
                                             },
                                         ],
