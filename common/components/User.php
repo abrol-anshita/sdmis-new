@@ -253,6 +253,11 @@ class User extends \yii\web\User
     {
         return !empty($this->getIdentity()) &&($this->getIdentity()->role_id == Role::ROLE_SUBJECT_EXPERT) ? TRUE : FALSE;
     }
+    
+    public function hasMediaUserRole()
+    {
+        return !empty($this->getIdentity()) &&($this->getIdentity()->role_id == Role::ROLE_MEDIA_USER) ? TRUE : FALSE;
+    }
 
     public function hasOoscManagerRole()
     {
