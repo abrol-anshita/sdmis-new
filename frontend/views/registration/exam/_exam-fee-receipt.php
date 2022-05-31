@@ -58,7 +58,7 @@ $this->title = 'Exam Fee Receipt';
                                             <table class="table table-bordered table-responsive"> 
                                                 <tbody>  
                                                     <tr>
-                                                        <td style="width: 30%;"><strong>Enrolment No</strong></td>  
+                                                        <td style="width: 30%;"><strong>Enrollment No</strong></td>  
                                                         <td style="width: 70%;"><?= $studentModel['enrollment_no']?></td>  
                                                     </tr> 
                                                      <tr>
