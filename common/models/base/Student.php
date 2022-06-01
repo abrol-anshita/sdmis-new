@@ -132,20 +132,81 @@ use Yii;
  * @property int|null $approved_by
  * @property int|null $verified_by
  *
+ * @property AcademicYear $academicYearCode
+ * @property ListType $annualFamilyIncome
+ * @property User $approvedBy
+ * @property BeanstalkJob $beanstalkJob
  * @property BleapStudentLog[] $bleapStudentLogs
+ * @property Block $blockCode
  * @property BulkTransactionDetail[] $bulkTransactionDetails
- * @property DigilockerTransaction[] $digilockerTransactions
+ * @property Course $courseCode
+ * @property CscRefundTransaction[] $cscRefundTransactions
+ * @property ListType $disability
+ * @property ListType $disadvantageGroup
+ * @property ListType $economicallyBackwardClass
+ * @property ListType $employment
+ * @property Country $examCenterCountry
+ * @property District $examCenterDistrict
+ * @property State $examCenterState
  * @property ExamOnDemand[] $examOnDemands
- * @property LogStudentApi[] $logStudentApis
- * @property LogStudentProfile[] $logStudentProfiles
+ * @property ListType $extraCurricular
+ * @property ListType $fatherEducationalQualification
+ * @property ListType $geographicalArea
  * @property LogSubjectExpertAssignment[] $logSubjectExpertAssignments
  * @property LogUserActivity[] $logUserActivities
+ * @property Medium $mediumCode
+ * @property ListType $motherEducationalQualification
+ * @property ListType $motherTongue
+ * @property ListType $nationality
  * @property Notification[] $notifications
  * @property Notification[] $notifications0
- * @property OndemandAwardMedia[] $ondemandAwardMedia
- * @property OndemandAwardMedia[] $ondemandAwardMedia0
+ * @property ListType $orphan
+ * @property Student $parentChild
  * @property PcpBatchStudent[] $pcpBatchStudents
  * @property PcpBatch[] $pcpBatches
+ * @property StudyCenter $pcpCentre
+ * @property Board $previousBoard
+ * @property ListType $previousQualification
+ * @property Regional $regionalCode
+ * @property ListType $religion
+ * @property ListType $residencePlace
+ * @property ListType $socialClass
+ * @property Stream $streamCode
+ * @property StudentActivity[] $studentActivities
+ * @property StudentAddress[] $studentAddresses
+ * @property StudentBookTrack[] $studentBookTracks
+ * @property StudentConnection[] $studentConnections
+ * @property StudentConsent[] $studentConsents
+ * @property StudentDocumentArchive[] $studentDocumentArchives
+ * @property StudentDocument[] $studentDocuments
+ * @property StudentEservice[] $studentEservices
+ * @property StudentEservice[] $studentEservices0
+ * @property StudentEservice[] $studentEservices1
+ * @property StudentExamOndemand[] $studentExamOndemands
+ * @property StudentExamSubjectApril20[] $studentExamSubjectApril20s
+ * @property StudentExamSubjectArchieve[] $studentExamSubjectArchieves
+ * @property StudentExamSubject[] $studentExamSubjects
+ * @property StudentFee[] $studentFees
+ * @property StudentFreeExamSubject[] $studentFreeExamSubjects
+ * @property StudentPreviousSubject[] $studentPreviousSubjects
+ * @property StudentRecheckSubject[] $studentRecheckSubjects
+ * @property StudentResult[] $studentResults
+ * @property StudentStudyCenter[] $studentStudyCenters
+ * @property StudentSubjectTmaLog[] $studentSubjectTmaLogs
+ * @property StudentSubject[] $studentSubjects
+ * @property StudentVideo[] $studentVideos
+ * @property StudentWriter[] $studentWriters
+ * @property Student[] $students
+ * @property StudyCenter $studyCenter
+ * @property Country $studyCenterCountry
+ * @property District $studyCenterDistrict
+ * @property State $studyCenterState
+ * @property Subject[] $subjectCodes
+ * @property Subject[] $subjectCodes0
+ * @property Trade $trade
+ * @property Transaction[] $transactions
+ * @property User $verifiedBy
+ * @property Board $xBoard
  */
 class Student extends \yii\db\ActiveRecord
 {
@@ -179,11 +240,48 @@ class Student extends \yii\db\ActiveRecord
             [['otp_token'], 'string', 'max' => 43],
             [['ip_address'], 'string', 'max' => 15],
             [['master_name'], 'string', 'max' => 500],
-            [['course_code', 'master_name'], 'unique', 'targetAttribute' => ['course_code', 'master_name']],
+            [['course_code', 'master_name', 'is_deleted'], 'unique', 'targetAttribute' => ['course_code', 'master_name', 'is_deleted']],
             [['reference_no'], 'unique'],
             [['enrollment_no'], 'unique'],
             [['guid'], 'unique'],
             [['email'], 'unique'],
+            [['study_center_id'], 'exist', 'skipOnError' => true, 'targetClass' => StudyCenter::className(), 'targetAttribute' => ['study_center_id' => 'id']],
+            [['residence_place_id'], 'exist', 'skipOnError' => true, 'targetClass' => ListType::className(), 'targetAttribute' => ['residence_place_id' => 'id']],
+            [['academic_year_code'], 'exist', 'skipOnError' => true, 'targetClass' => AcademicYear::className(), 'targetAttribute' => ['academic_year_code' => 'code']],
+            [['annual_family_income_id'], 'exist', 'skipOnError' => true, 'targetClass' => ListType::className(), 'targetAttribute' => ['annual_family_income_id' => 'id']],
+            [['approved_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['approved_by' => 'id']],
+            [['beanstalk_job_id'], 'exist', 'skipOnError' => true, 'targetClass' => BeanstalkJob::className(), 'targetAttribute' => ['beanstalk_job_id' => 'id']],
+            [['block_code'], 'exist', 'skipOnError' => true, 'targetClass' => Block::className(), 'targetAttribute' => ['block_code' => 'code']],
+            [['course_code'], 'exist', 'skipOnError' => true, 'targetClass' => Course::className(), 'targetAttribute' => ['course_code' => 'code']],
+            [['disability_id'], 'exist', 'skipOnError' => true, 'targetClass' => ListType::className(), 'targetAttribute' => ['disability_id' => 'id']],
+            [['disadvantage_group_id'], 'exist', 'skipOnError' => true, 'targetClass' => ListType::className(), 'targetAttribute' => ['disadvantage_group_id' => 'id']],
+            [['economically_backward_class_id'], 'exist', 'skipOnError' => true, 'targetClass' => ListType::className(), 'targetAttribute' => ['economically_backward_class_id' => 'id']],
+            [['exam_center_country'], 'exist', 'skipOnError' => true, 'targetClass' => Country::className(), 'targetAttribute' => ['exam_center_country' => 'code']],
+            [['exam_center_district'], 'exist', 'skipOnError' => true, 'targetClass' => District::className(), 'targetAttribute' => ['exam_center_district' => 'code']],
+            [['exam_center_state'], 'exist', 'skipOnError' => true, 'targetClass' => State::className(), 'targetAttribute' => ['exam_center_state' => 'code']],
+            [['extra_curricular_id'], 'exist', 'skipOnError' => true, 'targetClass' => ListType::className(), 'targetAttribute' => ['extra_curricular_id' => 'id']],
+            [['father_educational_qualification_id'], 'exist', 'skipOnError' => true, 'targetClass' => ListType::className(), 'targetAttribute' => ['father_educational_qualification_id' => 'id']],
+            [['geographical_area_id'], 'exist', 'skipOnError' => true, 'targetClass' => ListType::className(), 'targetAttribute' => ['geographical_area_id' => 'id']],
+            [['medium_code'], 'exist', 'skipOnError' => true, 'targetClass' => Medium::className(), 'targetAttribute' => ['medium_code' => 'code']],
+            [['mother_educational_qualification_id'], 'exist', 'skipOnError' => true, 'targetClass' => ListType::className(), 'targetAttribute' => ['mother_educational_qualification_id' => 'id']],
+            [['mother_tongue_id'], 'exist', 'skipOnError' => true, 'targetClass' => ListType::className(), 'targetAttribute' => ['mother_tongue_id' => 'id']],
+            [['nationality_id'], 'exist', 'skipOnError' => true, 'targetClass' => ListType::className(), 'targetAttribute' => ['nationality_id' => 'id']],
+            [['orphan_id'], 'exist', 'skipOnError' => true, 'targetClass' => ListType::className(), 'targetAttribute' => ['orphan_id' => 'id']],
+            [['parent_child_id'], 'exist', 'skipOnError' => true, 'targetClass' => Student::className(), 'targetAttribute' => ['parent_child_id' => 'id']],
+            [['pcp_centre_id'], 'exist', 'skipOnError' => true, 'targetClass' => StudyCenter::className(), 'targetAttribute' => ['pcp_centre_id' => 'id']],
+            [['previous_board'], 'exist', 'skipOnError' => true, 'targetClass' => Board::className(), 'targetAttribute' => ['previous_board' => 'code']],
+            [['previous_qualification_id'], 'exist', 'skipOnError' => true, 'targetClass' => ListType::className(), 'targetAttribute' => ['previous_qualification_id' => 'id']],
+            [['regional_code'], 'exist', 'skipOnError' => true, 'targetClass' => Regional::className(), 'targetAttribute' => ['regional_code' => 'code']],
+            [['religion_id'], 'exist', 'skipOnError' => true, 'targetClass' => ListType::className(), 'targetAttribute' => ['religion_id' => 'id']],
+            [['social_class_id'], 'exist', 'skipOnError' => true, 'targetClass' => ListType::className(), 'targetAttribute' => ['social_class_id' => 'id']],
+            [['stream_code'], 'exist', 'skipOnError' => true, 'targetClass' => Stream::className(), 'targetAttribute' => ['stream_code' => 'code']],
+            [['study_center_country'], 'exist', 'skipOnError' => true, 'targetClass' => Country::className(), 'targetAttribute' => ['study_center_country' => 'code']],
+            [['study_center_district'], 'exist', 'skipOnError' => true, 'targetClass' => District::className(), 'targetAttribute' => ['study_center_district' => 'code']],
+            [['study_center_state'], 'exist', 'skipOnError' => true, 'targetClass' => State::className(), 'targetAttribute' => ['study_center_state' => 'code']],
+            [['trade_id'], 'exist', 'skipOnError' => true, 'targetClass' => Trade::className(), 'targetAttribute' => ['trade_id' => 'id']],
+            [['verified_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['verified_by' => 'id']],
+            [['x_board'], 'exist', 'skipOnError' => true, 'targetClass' => Board::className(), 'targetAttribute' => ['x_board' => 'code']],
+            [['employment_id'], 'exist', 'skipOnError' => true, 'targetClass' => ListType::className(), 'targetAttribute' => ['employment_id' => 'id']],
         ];
     }
 
@@ -321,6 +419,46 @@ class Student extends \yii\db\ActiveRecord
     }
 
     /**
+     * Gets query for [[AcademicYearCode]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getAcademicYearCode()
+    {
+        return $this->hasOne(AcademicYear::className(), ['code' => 'academic_year_code']);
+    }
+
+    /**
+     * Gets query for [[AnnualFamilyIncome]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getAnnualFamilyIncome()
+    {
+        return $this->hasOne(ListType::className(), ['id' => 'annual_family_income_id']);
+    }
+
+    /**
+     * Gets query for [[ApprovedBy]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getApprovedBy()
+    {
+        return $this->hasOne(User::className(), ['id' => 'approved_by']);
+    }
+
+    /**
+     * Gets query for [[BeanstalkJob]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getBeanstalkJob()
+    {
+        return $this->hasOne(BeanstalkJob::className(), ['id' => 'beanstalk_job_id']);
+    }
+
+    /**
      * Gets query for [[BleapStudentLogs]].
      *
      * @return \yii\db\ActiveQuery
@@ -328,6 +466,16 @@ class Student extends \yii\db\ActiveRecord
     public function getBleapStudentLogs()
     {
         return $this->hasMany(BleapStudentLog::className(), ['student_id' => 'id']);
+    }
+
+    /**
+     * Gets query for [[BlockCode]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getBlockCode()
+    {
+        return $this->hasOne(Block::className(), ['code' => 'block_code']);
     }
 
     /**
@@ -341,13 +489,93 @@ class Student extends \yii\db\ActiveRecord
     }
 
     /**
-     * Gets query for [[DigilockerTransactions]].
+     * Gets query for [[CourseCode]].
      *
      * @return \yii\db\ActiveQuery
      */
-    public function getDigilockerTransactions()
+    public function getCourseCode()
     {
-        return $this->hasMany(DigilockerTransaction::className(), ['student_id' => 'id']);
+        return $this->hasOne(Course::className(), ['code' => 'course_code']);
+    }
+
+    /**
+     * Gets query for [[CscRefundTransactions]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getCscRefundTransactions()
+    {
+        return $this->hasMany(CscRefundTransaction::className(), ['student_id' => 'id']);
+    }
+
+    /**
+     * Gets query for [[Disability]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getDisability()
+    {
+        return $this->hasOne(ListType::className(), ['id' => 'disability_id']);
+    }
+
+    /**
+     * Gets query for [[DisadvantageGroup]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getDisadvantageGroup()
+    {
+        return $this->hasOne(ListType::className(), ['id' => 'disadvantage_group_id']);
+    }
+
+    /**
+     * Gets query for [[EconomicallyBackwardClass]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getEconomicallyBackwardClass()
+    {
+        return $this->hasOne(ListType::className(), ['id' => 'economically_backward_class_id']);
+    }
+
+    /**
+     * Gets query for [[Employment]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getEmployment()
+    {
+        return $this->hasOne(ListType::className(), ['id' => 'employment_id']);
+    }
+
+    /**
+     * Gets query for [[ExamCenterCountry]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getExamCenterCountry()
+    {
+        return $this->hasOne(Country::className(), ['code' => 'exam_center_country']);
+    }
+
+    /**
+     * Gets query for [[ExamCenterDistrict]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getExamCenterDistrict()
+    {
+        return $this->hasOne(District::className(), ['code' => 'exam_center_district']);
+    }
+
+    /**
+     * Gets query for [[ExamCenterState]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getExamCenterState()
+    {
+        return $this->hasOne(State::className(), ['code' => 'exam_center_state']);
     }
 
     /**
@@ -361,23 +589,33 @@ class Student extends \yii\db\ActiveRecord
     }
 
     /**
-     * Gets query for [[LogStudentApis]].
+     * Gets query for [[ExtraCurricular]].
      *
      * @return \yii\db\ActiveQuery
      */
-    public function getLogStudentApis()
+    public function getExtraCurricular()
     {
-        return $this->hasMany(LogStudentApi::className(), ['student_id' => 'id']);
+        return $this->hasOne(ListType::className(), ['id' => 'extra_curricular_id']);
     }
 
     /**
-     * Gets query for [[LogStudentProfiles]].
+     * Gets query for [[FatherEducationalQualification]].
      *
      * @return \yii\db\ActiveQuery
      */
-    public function getLogStudentProfiles()
+    public function getFatherEducationalQualification()
     {
-        return $this->hasMany(LogStudentProfile::className(), ['student_id' => 'id']);
+        return $this->hasOne(ListType::className(), ['id' => 'father_educational_qualification_id']);
+    }
+
+    /**
+     * Gets query for [[GeographicalArea]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getGeographicalArea()
+    {
+        return $this->hasOne(ListType::className(), ['id' => 'geographical_area_id']);
     }
 
     /**
@@ -401,6 +639,46 @@ class Student extends \yii\db\ActiveRecord
     }
 
     /**
+     * Gets query for [[MediumCode]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getMediumCode()
+    {
+        return $this->hasOne(Medium::className(), ['code' => 'medium_code']);
+    }
+
+    /**
+     * Gets query for [[MotherEducationalQualification]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getMotherEducationalQualification()
+    {
+        return $this->hasOne(ListType::className(), ['id' => 'mother_educational_qualification_id']);
+    }
+
+    /**
+     * Gets query for [[MotherTongue]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getMotherTongue()
+    {
+        return $this->hasOne(ListType::className(), ['id' => 'mother_tongue_id']);
+    }
+
+    /**
+     * Gets query for [[Nationality]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getNationality()
+    {
+        return $this->hasOne(ListType::className(), ['id' => 'nationality_id']);
+    }
+
+    /**
      * Gets query for [[Notifications]].
      *
      * @return \yii\db\ActiveQuery
@@ -421,23 +699,23 @@ class Student extends \yii\db\ActiveRecord
     }
 
     /**
-     * Gets query for [[OndemandAwardMedia]].
+     * Gets query for [[Orphan]].
      *
      * @return \yii\db\ActiveQuery
      */
-    public function getOndemandAwardMedia()
+    public function getOrphan()
     {
-        return $this->hasMany(OndemandAwardMedia::className(), ['created_by' => 'id']);
+        return $this->hasOne(ListType::className(), ['id' => 'orphan_id']);
     }
 
     /**
-     * Gets query for [[OndemandAwardMedia0]].
+     * Gets query for [[ParentChild]].
      *
      * @return \yii\db\ActiveQuery
      */
-    public function getOndemandAwardMedia0()
+    public function getParentChild()
     {
-        return $this->hasMany(OndemandAwardMedia::className(), ['modified_by' => 'id']);
+        return $this->hasOne(Student::className(), ['id' => 'parent_child_id']);
     }
 
     /**
@@ -458,5 +736,435 @@ class Student extends \yii\db\ActiveRecord
     public function getPcpBatches()
     {
         return $this->hasMany(PcpBatch::className(), ['id' => 'pcp_batch_id'])->viaTable('pcp_batch_student', ['student_id' => 'id']);
+    }
+
+    /**
+     * Gets query for [[PcpCentre]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getPcpCentre()
+    {
+        return $this->hasOne(StudyCenter::className(), ['id' => 'pcp_centre_id']);
+    }
+
+    /**
+     * Gets query for [[PreviousBoard]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getPreviousBoard()
+    {
+        return $this->hasOne(Board::className(), ['code' => 'previous_board']);
+    }
+
+    /**
+     * Gets query for [[PreviousQualification]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getPreviousQualification()
+    {
+        return $this->hasOne(ListType::className(), ['id' => 'previous_qualification_id']);
+    }
+
+    /**
+     * Gets query for [[RegionalCode]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getRegionalCode()
+    {
+        return $this->hasOne(Regional::className(), ['code' => 'regional_code']);
+    }
+
+    /**
+     * Gets query for [[Religion]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getReligion()
+    {
+        return $this->hasOne(ListType::className(), ['id' => 'religion_id']);
+    }
+
+    /**
+     * Gets query for [[ResidencePlace]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getResidencePlace()
+    {
+        return $this->hasOne(ListType::className(), ['id' => 'residence_place_id']);
+    }
+
+    /**
+     * Gets query for [[SocialClass]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getSocialClass()
+    {
+        return $this->hasOne(ListType::className(), ['id' => 'social_class_id']);
+    }
+
+    /**
+     * Gets query for [[StreamCode]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getStreamCode()
+    {
+        return $this->hasOne(Stream::className(), ['code' => 'stream_code']);
+    }
+
+    /**
+     * Gets query for [[StudentActivities]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getStudentActivities()
+    {
+        return $this->hasMany(StudentActivity::className(), ['student_id' => 'id']);
+    }
+
+    /**
+     * Gets query for [[StudentAddresses]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getStudentAddresses()
+    {
+        return $this->hasMany(StudentAddress::className(), ['student_id' => 'id']);
+    }
+
+    /**
+     * Gets query for [[StudentBookTracks]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getStudentBookTracks()
+    {
+        return $this->hasMany(StudentBookTrack::className(), ['student_id' => 'id']);
+    }
+
+    /**
+     * Gets query for [[StudentConnections]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getStudentConnections()
+    {
+        return $this->hasMany(StudentConnection::className(), ['student_id' => 'id']);
+    }
+
+    /**
+     * Gets query for [[StudentConsents]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getStudentConsents()
+    {
+        return $this->hasMany(StudentConsent::className(), ['student_id' => 'id']);
+    }
+
+    /**
+     * Gets query for [[StudentDocumentArchives]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getStudentDocumentArchives()
+    {
+        return $this->hasMany(StudentDocumentArchive::className(), ['student_id' => 'id']);
+    }
+
+    /**
+     * Gets query for [[StudentDocuments]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getStudentDocuments()
+    {
+        return $this->hasMany(StudentDocument::className(), ['student_id' => 'id']);
+    }
+
+    /**
+     * Gets query for [[StudentEservices]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getStudentEservices()
+    {
+        return $this->hasMany(StudentEservice::className(), ['created_by' => 'id']);
+    }
+
+    /**
+     * Gets query for [[StudentEservices0]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getStudentEservices0()
+    {
+        return $this->hasMany(StudentEservice::className(), ['modified_by' => 'id']);
+    }
+
+    /**
+     * Gets query for [[StudentEservices1]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getStudentEservices1()
+    {
+        return $this->hasMany(StudentEservice::className(), ['student_id' => 'id']);
+    }
+
+    /**
+     * Gets query for [[StudentExamOndemands]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getStudentExamOndemands()
+    {
+        return $this->hasMany(StudentExamOndemand::className(), ['student_id' => 'id']);
+    }
+
+    /**
+     * Gets query for [[StudentExamSubjectApril20s]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getStudentExamSubjectApril20s()
+    {
+        return $this->hasMany(StudentExamSubjectApril20::className(), ['student_id' => 'id']);
+    }
+
+    /**
+     * Gets query for [[StudentExamSubjectArchieves]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getStudentExamSubjectArchieves()
+    {
+        return $this->hasMany(StudentExamSubjectArchieve::className(), ['student_id' => 'id']);
+    }
+
+    /**
+     * Gets query for [[StudentExamSubjects]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getStudentExamSubjects()
+    {
+        return $this->hasMany(StudentExamSubject::className(), ['student_id' => 'id']);
+    }
+
+    /**
+     * Gets query for [[StudentFees]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getStudentFees()
+    {
+        return $this->hasMany(StudentFee::className(), ['student_id' => 'id']);
+    }
+
+    /**
+     * Gets query for [[StudentFreeExamSubjects]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getStudentFreeExamSubjects()
+    {
+        return $this->hasMany(StudentFreeExamSubject::className(), ['student_id' => 'id']);
+    }
+
+    /**
+     * Gets query for [[StudentPreviousSubjects]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getStudentPreviousSubjects()
+    {
+        return $this->hasMany(StudentPreviousSubject::className(), ['student_id' => 'id']);
+    }
+
+    /**
+     * Gets query for [[StudentRecheckSubjects]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getStudentRecheckSubjects()
+    {
+        return $this->hasMany(StudentRecheckSubject::className(), ['student_id' => 'id']);
+    }
+
+    /**
+     * Gets query for [[StudentResults]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getStudentResults()
+    {
+        return $this->hasMany(StudentResult::className(), ['student_id' => 'id']);
+    }
+
+    /**
+     * Gets query for [[StudentStudyCenters]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getStudentStudyCenters()
+    {
+        return $this->hasMany(StudentStudyCenter::className(), ['student_id' => 'id']);
+    }
+
+    /**
+     * Gets query for [[StudentSubjectTmaLogs]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getStudentSubjectTmaLogs()
+    {
+        return $this->hasMany(StudentSubjectTmaLog::className(), ['student_id' => 'id']);
+    }
+
+    /**
+     * Gets query for [[StudentSubjects]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getStudentSubjects()
+    {
+        return $this->hasMany(StudentSubject::className(), ['student_id' => 'id']);
+    }
+
+    /**
+     * Gets query for [[StudentVideos]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getStudentVideos()
+    {
+        return $this->hasMany(StudentVideo::className(), ['student_id' => 'id']);
+    }
+
+    /**
+     * Gets query for [[StudentWriters]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getStudentWriters()
+    {
+        return $this->hasMany(StudentWriter::className(), ['student_id' => 'id']);
+    }
+
+    /**
+     * Gets query for [[Students]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getStudents()
+    {
+        return $this->hasMany(Student::className(), ['parent_child_id' => 'id']);
+    }
+
+    /**
+     * Gets query for [[StudyCenter]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getStudyCenter()
+    {
+        return $this->hasOne(StudyCenter::className(), ['id' => 'study_center_id']);
+    }
+
+    /**
+     * Gets query for [[StudyCenterCountry]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getStudyCenterCountry()
+    {
+        return $this->hasOne(Country::className(), ['code' => 'study_center_country']);
+    }
+
+    /**
+     * Gets query for [[StudyCenterDistrict]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getStudyCenterDistrict()
+    {
+        return $this->hasOne(District::className(), ['code' => 'study_center_district']);
+    }
+
+    /**
+     * Gets query for [[StudyCenterState]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getStudyCenterState()
+    {
+        return $this->hasOne(State::className(), ['code' => 'study_center_state']);
+    }
+
+    /**
+     * Gets query for [[SubjectCodes]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getSubjectCodes()
+    {
+        return $this->hasMany(Subject::className(), ['code' => 'subject_code'])->viaTable('student_previous_subject', ['student_id' => 'id']);
+    }
+
+    /**
+     * Gets query for [[SubjectCodes0]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getSubjectCodes0()
+    {
+        return $this->hasMany(Subject::className(), ['code' => 'subject_code'])->viaTable('student_subject', ['student_id' => 'id']);
+    }
+
+    /**
+     * Gets query for [[Trade]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getTrade()
+    {
+        return $this->hasOne(Trade::className(), ['id' => 'trade_id']);
+    }
+
+    /**
+     * Gets query for [[Transactions]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getTransactions()
+    {
+        return $this->hasMany(Transaction::className(), ['student_id' => 'id']);
+    }
+
+    /**
+     * Gets query for [[VerifiedBy]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getVerifiedBy()
+    {
+        return $this->hasOne(User::className(), ['id' => 'verified_by']);
+    }
+
+    /**
+     * Gets query for [[XBoard]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getXBoard()
+    {
+        return $this->hasOne(Board::className(), ['code' => 'x_board']);
     }
 }
