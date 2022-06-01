@@ -17,18 +17,37 @@ class StudentHttpBearerAuth extends HttpBearerAuth {
      */
     public $model = [];
     public $authenticate = [];
+    public $client = '';
+    const CLIENT_SDMIS = 'sdmis';
+    const CLIENT_ITI = 'iti';
+    const CLIENT_TEJASVINI = 'tejasvini';
 
     public function authenticate($user, $request, $response) {
 
+        // print_r($response);die;
         $authTokenITI = $request->getHeaders()->get('authTokenITI');
 
         if (!empty($authTokenITI)) {
+            $this->client = self::CLIENT_ITI;
             if ($authTokenITI == Yii::$app->params['authTokenITI']) {
                 return true;
             } else {
                 $this->handleFailure('ERR049', 'Not a valid auth token');
             }
         }
+
+        $authTokenTejasvini = $request->getHeaders()->get('authTokenTejasvini');
+
+        if (!empty($authTokenTejasvini)) {
+            $this->client = self::CLIENT_TEJASVINI;
+            if ($authTokenTejasvini == Yii::$app->params['authTokenTejasvini']) {
+                return $this->client;
+            } else {
+                $this->handleFailure('ERR049', 'Not a valid auth token');
+            }
+        }
+
+        $this->client = self::CLIENT_SDMIS;
 
         $authToken = $request->getHeaders()->get('authToken');
 

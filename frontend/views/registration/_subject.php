@@ -1,5 +1,6 @@
 <?php
 
+use common\models\Course;
 use yii\helpers\Url;
 use yii\helpers\Html;
 use yii\bootstrap\ActiveForm;
@@ -20,11 +21,16 @@ $itiLabel = '';
 if($studentModel->is_special_category == Student::SPECIAL_CATEGORY_ITI){
     $itiLabel = 'ITI';
     unset($yesNo[0]);
-    $courseList = \common\models\Subject::getSubjectDropdown($studentModel->course_code, [
-        'tradeId' => $studentModel->trade_id,
+    $itiSubjectParams = [
         'isItiToc' => \common\models\Subject::IS_TOC_YES
-    ]);
+    ];
+    if ($studentModel->pay_status == Student::PAY_STATUS_UNPAID && $studentModel->course_code == Course::SENIOR_SECONDARY) {
+        $itiSubjectParams['tradeIsNull'] = 1;
+    }
+    
+    $courseList = \common\models\Subject::getSubjectDropdown($studentModel->course_code, $itiSubjectParams);
 }
+
 ?>
 <?php
 $form = ActiveForm::begin([
@@ -262,53 +268,53 @@ $form = ActiveForm::begin([
                                                             ->label('<span class="is__form__label--title">Practical</span>');
                                                     ?>
                                                 </div>
+                                            </div>                                            
+                                            <div class="row border__btm"> 
+                                                <div class="col-12 col-lg-4 col-md-6">
+                                                    <?=
+                                                            $form->field($model, 'previous_subject4', [
+                                                                'template' => "{label}\n <div class=''>{input} </div> \n{hint}\n{error}",
+                                                                'labelOptions' => ['class' => 'is__form__label']])
+                                                            ->dropDownList($courseList, ['class' => 'prev__subject chzn-search chznSearchSingle', 'prompt' => 'Select Subject'])
+                                                            ->label('<span class="is__form__label--title">Select Subject 4</span>');
+                                                    ?>
+                                                </div>
+                                                <div class="col-12 col-lg-2 col-md-6">
+                                                    <?=
+                                                            $form->field($model, 'previous_other_subject4', [
+                                                                'options' => ['class' => 'form-group disabled'],
+                                                                'labelOptions' => ['class' => 'is__form__label is__form__label__with-info']])
+                                                            ->textInput(['maxlength' => true, 'class' => 'form-control is__form__field', 'placeholder' => 'Other Subject 4'])
+                                                            ->label('<span class="is__form__label--title">Other Subject</span>');
+                                                    ?>
+                                                </div>
+                                                <div class="col-12 col-lg-2 col-md-4">
+                                                    <?=
+                                                            $form->field($model, 'previous_toc4', [
+                                                                'template' => "{label}\n <div class=''>{input} </div> \n{hint}\n{error}",
+                                                                'labelOptions' => ['class' => 'is__form__label']])
+                                                            ->dropDownList($yesNo, ['class' => 'chzn-search chznSearchSingle prev_toc'])
+                                                            ->label('<span class="is__form__label--title">Toc</span>');
+                                                    ?>
+                                                </div>
+                                                <div class="col-12 col-lg-2 col-md-4">
+                                                    <?=
+                                                            $form->field($model, 'previous_theory4', [
+                                                                'labelOptions' => ['class' => 'is__form__label is__form__label__with-info']])
+                                                            ->textInput(['maxlength' => true, 'class' => 'form-control is__form__field', 'placeholder' => 'Theory'])
+                                                            ->label('<span class="is__form__label--title">Theory</span>');
+                                                    ?>
+                                                </div>
+                                                <div class="col-12 col-lg-2 col-md-4">
+                                                    <?=
+                                                            $form->field($model, 'previous_practical4', [
+                                                                'labelOptions' => ['class' => 'is__form__label is__form__label__with-info']])
+                                                            ->textInput(['maxlength' => true, 'class' => 'form-control is__form__field', 'placeholder' => 'Practical'])
+                                                            ->label('<span class="is__form__label--title">Practical</span>');
+                                                    ?>
+                                                </div>
                                             </div>
                                             <?php if($studentModel->is_special_category !== Student::SPECIAL_CATEGORY_ITI){ ?>
-                                                <div class="row border__btm"> 
-                                                    <div class="col-12 col-lg-4 col-md-6">
-                                                        <?=
-                                                                $form->field($model, 'previous_subject4', [
-                                                                    'template' => "{label}\n <div class=''>{input} </div> \n{hint}\n{error}",
-                                                                    'labelOptions' => ['class' => 'is__form__label']])
-                                                                ->dropDownList($courseList, ['class' => 'prev__subject chzn-search chznSearchSingle', 'prompt' => 'Select Subject'])
-                                                                ->label('<span class="is__form__label--title">Select Subject 4</span>');
-                                                        ?>
-                                                    </div>
-                                                    <div class="col-12 col-lg-2 col-md-6">
-                                                        <?=
-                                                                $form->field($model, 'previous_other_subject4', [
-                                                                    'options' => ['class' => 'form-group disabled'],
-                                                                    'labelOptions' => ['class' => 'is__form__label is__form__label__with-info']])
-                                                                ->textInput(['maxlength' => true, 'class' => 'form-control is__form__field', 'placeholder' => 'Other Subject 4'])
-                                                                ->label('<span class="is__form__label--title">Other Subject</span>');
-                                                        ?>
-                                                    </div>
-                                                    <div class="col-12 col-lg-2 col-md-4">
-                                                        <?=
-                                                                $form->field($model, 'previous_toc4', [
-                                                                    'template' => "{label}\n <div class=''>{input} </div> \n{hint}\n{error}",
-                                                                    'labelOptions' => ['class' => 'is__form__label']])
-                                                                ->dropDownList($yesNo, ['class' => 'chzn-search chznSearchSingle prev_toc'])
-                                                                ->label('<span class="is__form__label--title">Toc</span>');
-                                                        ?>
-                                                    </div>
-                                                    <div class="col-12 col-lg-2 col-md-4">
-                                                        <?=
-                                                                $form->field($model, 'previous_theory4', [
-                                                                    'labelOptions' => ['class' => 'is__form__label is__form__label__with-info']])
-                                                                ->textInput(['maxlength' => true, 'class' => 'form-control is__form__field', 'placeholder' => 'Theory'])
-                                                                ->label('<span class="is__form__label--title">Theory</span>');
-                                                        ?>
-                                                    </div>
-                                                    <div class="col-12 col-lg-2 col-md-4">
-                                                        <?=
-                                                                $form->field($model, 'previous_practical4', [
-                                                                    'labelOptions' => ['class' => 'is__form__label is__form__label__with-info']])
-                                                                ->textInput(['maxlength' => true, 'class' => 'form-control is__form__field', 'placeholder' => 'Practical'])
-                                                                ->label('<span class="is__form__label--title">Practical</span>');
-                                                        ?>
-                                                    </div>
-                                                </div>
                                                 <div class="row border__btm"> 
                                                     <div class="col-12 col-lg-4 col-md-6">
                                                         <?=

@@ -97,7 +97,7 @@ class RegistrationController extends AppController
     }
 
     public function actionIndex()
-    {
+    {        
         if(Yii::$app->request->get('stream_code') == Stream::STREAM_3CODE){
             // throw new \components\exceptions\AppException('New Registrations for ON Demand is not open yet.');
         }
@@ -165,7 +165,7 @@ class RegistrationController extends AppController
         if (!empty($this->_studentModel->guid)) {
             $model->loadBasicDetails();
             $model->loadAddressDetails($this->studentId);
-        }else {
+        } else {
             $model->setBasicDetailAttributes($indexList);
         }
         

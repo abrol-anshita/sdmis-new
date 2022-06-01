@@ -36,6 +36,9 @@ class Trade extends BaseTrade
         if (isset($params['courseCode'])) {
             $modelAQ->andWhere($tableName . '.course_code =:courseCode', [':courseCode' => $params['courseCode']]);
         }
+
+        // echo $modelAQ->createCommand()->rawSql; die;
+
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
 

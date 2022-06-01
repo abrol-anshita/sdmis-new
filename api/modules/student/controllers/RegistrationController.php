@@ -76,7 +76,8 @@ class RegistrationController extends BaseApiController
                 "identity_no" => $postParams['identity_no'],
                 "state_code" => $postParams['state_code'] ?? null,
                 "email_verified" => 1,
-                "mobile_verified" => 1
+                "mobile_verified" => 1,
+                "is_api" => 1
             ];
             $model->setBasicDetailAttributes($basicParams);
             if (Yii::$app->request->isPost) {
