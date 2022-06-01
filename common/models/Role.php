@@ -52,6 +52,7 @@ class Role extends BaseRole
     const ROLE_ACCOUNTS_MAKER = 37;
     const ROLE_PROJECT_MANAGER = 38;
     const ROLE_SUBJECT_EXPERT = 39;
+    const ROLE_MEDIA_USER = 40;
     
     
     const RESERVED_ROLE = [
@@ -211,6 +212,7 @@ class Role extends BaseRole
             self::ROLE_ACCOUNTS_MAKER => "Accounts Maker",
             self::ROLE_PROJECT_MANAGER => "Project Manager",
             self::ROLE_SUBJECT_EXPERT => "Subject Expert",
+            self::ROLE_MEDIA_USER => 'Media User'
         ];
     }
     

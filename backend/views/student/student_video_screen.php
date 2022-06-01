@@ -139,8 +139,8 @@ $this->registerJs('CommonStudentController.createUpdate();');
                                         'header' => 'Action',
                                         'class' => 'yii\grid\ActionColumn',
                                         'visibleButtons'=>[
-                                            'approveRequest' => (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() ),
-                                            'rejectRequest' => (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() ),
+                                            'approveRequest' => (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasMediaUserRole()  ),
+                                            'rejectRequest' => (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasMediaUserRole()),
                                         ],
                                         'template' => '<div class="dropdown scrolling__element--dropdown">'
                                         . '<a data-toggle="dropdown" class="dropdown-toggle" href="javascript:;" aria-expanded="false"><span class="icon fa fa-cog"></span>Action</a>'

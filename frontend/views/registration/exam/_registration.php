@@ -52,7 +52,7 @@ $form = ActiveForm::begin([
                                     <div class="inner__wrapper__main">
                                         <div class="login__content is__form mt-5 mb-5">
 
-                                            <h3 class="login__content-form-title">Enter Your 12 digit Enrolment No.</h3> 
+                                            <h3 class="login__content-form-title">Enter Your 12 digit Enrollment No.</h3> 
                                             <?=
                                                     $form->field($model, 'enrolment_no', [
                                                         'template' => "{label}\n {input}\n {hint}\n{error}",
@@ -97,7 +97,7 @@ $form = ActiveForm::begin([
                                                 <div class="page__head-detail">
                                                     <span>Dear Learners of Senior Secondary Course (Class 12th),</span></br></br>
 
-<span>Kindly note that there should be minimum two year gap between passing 10th and passing 12th class hence, it is the responsibility of the learners (who have passed class 10th in 2021 and are registered to appear in class 12th) to submit the exam fee for not more than 4 subjects for the public exams for Senior Secondary courses to be held in April 2022 session. Result of the learners who submit the fee for more then 4 subjects will not be declared if the mandatory gap of two years as mentioned above is not completed. For details, you may refer the Prospectus available on the website.</span> 
+<span>Kindly note that there should be minimum two year gap between passing 10th and passing 12th class hence, it is the responsibility of the learners (who have passed class 10th in 2021 and are registered to appear in class 12th) to submit the exam fee for not more than 4 subjects for the public exams for Senior Secondary courses to be held in Oct 2022 session. Result of the learners who submit the fee for more then 4 subjects will not be declared if the mandatory gap of two years as mentioned above is not completed. For details, you may refer the Prospectus available on the website.</span> 
                                                 </div> 
                                             </div> 
                                             <div class="page__head m-0 mb-4"> 
@@ -110,22 +110,28 @@ $form = ActiveForm::begin([
                                                     <tbody>  
                                                         <tr>
                                                             <td>(1)</td> 
-                                                            <td>For all learners </td> 
+                                                            <td>For fresh learners and unsuccessful learners of previous examination </td> 
                                                             <td>Without late fee </td> 
-                                                            <td><strong>1st Jan, 2022 to 31st Jan, 2022.</strong></td>  
+                                                            <td><strong>1st June, 2022 to 30th June, 2022.</strong></td>  
                                                         </tr>
                                                         
-                                                        <tr>
+                                                         <tr>
                                                             <td>(2)</td> 
-                                                            <td>For all learners</td> 
-                                                            <td>With late fee Rs. 100/- per subject</td> 
-                                                            <td><strong>1st Feb, 2022 to 10th Feb, 2022.</strong></td>  
+                                                            <td>For learners registered/appeared in April/May 2022 examination </td> 
+                                                            <td>Without late fee </td> 
+                                                            <td><strong>10th June, 2022 to 30th June, 2022.</strong></td>  
                                                         </tr>
                                                         <tr>
                                                             <td>(3)</td> 
                                                             <td>For all learners</td> 
-                                                            <td>With consolidate late fee Rs. 1500/-</td> 
-                                                            <td><strong>11th Feb, 2022 to 20th, Feb 2022.</strong></td>  
+                                                            <td>With late fee Rs. 100/- per subject</td> 
+                                                            <td><strong>1st July, 2022 to 10th July, 2022.</strong></td>  
+                                                        </tr>
+                                                        <tr>
+                                                            <td>(4)</td> 
+                                                            <td>For all learners</td> 
+                                                            <td>With consolidated late fee Rs. 1500/-</td> 
+                                                            <td><strong>11th July, 2022 to 20th, July 2022.</strong></td>  
                                                         </tr> 
                                                     </tbody>
                                                 </table>

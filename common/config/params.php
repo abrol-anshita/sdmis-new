@@ -169,7 +169,7 @@ return [
     'practical.attendance.url' => "https://examsapi.nios.ac.in/v1/student/get-attendance",
     'update.examai.password' => "https://examsapi.nios.ac.in/v1/user/update-password",
     'exam.centre.details' => "https://examsapi.nios.ac.in/v1/exam-center/get-name",
-    'public.exam.label' => 'Apr - May 2022',
+    'public.exam.label' => 'Oct 2022',
     'public.exam.year' => '2021',
     'public.exam.block' => '12',
     'mime.type' => 'image/jpeg, image/png, image/x-png,image/gif, image/webp, image/tiff, image/svg+xml, application/pdf, application/octet-stream',

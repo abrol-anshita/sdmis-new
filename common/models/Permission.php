@@ -28,6 +28,7 @@ class Permission extends BasePermission
     const PERMISSION = 'PERMISSION';
     const LISTTYPE = 'LISTTYPE';
     const EXISTING_STUDENT = 'EXISTING_STUDENT';
+    const MEDIA = 'Media';
     
     
     const STUDENT = 'STUDENT';

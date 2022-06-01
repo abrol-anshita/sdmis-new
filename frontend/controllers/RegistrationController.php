@@ -2246,7 +2246,12 @@ class RegistrationController extends AppController
         $model->scenario = RegistrationForm::SCENARIO_PASSWORD_VERIFICATION;
         if (Yii::$app->request->isPost) {
             $model->load(Yii::$app->request->post());
-            if($model->project_password == RegistrationForm::PROJECT_PASSWORD){
+            
+            if($special_category == Student::SPECIAL_CATEGORY_TEJASVINI && $model->project_password == RegistrationForm::PROJECT_PASSWORD_TEJASWINI ){
+                 return $this->redirect(Url::toRoute(['registration/index', 'stream_code' => Stream::STREAM_1CODE, 'block_code' => $block_code, 'is_special_category' => $special_category,'token' => $token]) );
+            }
+            
+            if($special_category != Student::SPECIAL_CATEGORY_TEJASVINI && $model->project_password == RegistrationForm::PROJECT_PASSWORD){
                 return $this->redirect(Url::toRoute(['registration/index', 'stream_code' => Stream::STREAM_1CODE, 'block_code' => $block_code, 'is_special_category' => $special_category,'token' => $token]) );
             }
             

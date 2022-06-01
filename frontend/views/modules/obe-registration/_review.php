@@ -471,7 +471,7 @@ $form = ActiveForm::begin([
                         </ul>
 
                     </div>
-                    <?php if ($studentModel->pay_status == Student::PAY_STATUS_UNPAID && $studentModel->is_special_category != Student::SPECIAL_CATEGORY_JAIL && $studentModel->is_special_category != Student::SPECIAL_CATEGORY_SPQEM) { ?>
+                    <?php if ($studentModel->pay_status == Student::PAY_STATUS_UNPAID && $studentModel->is_special_category != Student::SPECIAL_CATEGORY_JAIL && $studentModel->is_special_category != Student::SPECIAL_CATEGORY_SPQEM && $studentModel->is_special_category != Student::SPECIAL_CATEGORY_TEJASVINI) { ?>
                         <div class="is__review-section">
                             <div class="is__review-section--title"><span class="text">Payment Gateways</span></div>
                             <div class="row mt-2">
@@ -584,7 +584,8 @@ $form = ActiveForm::begin([
                     <div class="is__review-section">
                         <?php if(empty($studentModel->reference_no) 
                             && ($studentModel->is_special_category == Student::SPECIAL_CATEGORY_JAIL
-                            || $studentModel->is_special_category == Student::SPECIAL_CATEGORY_SPQEM)):?>
+                            || $studentModel->is_special_category == Student::SPECIAL_CATEGORY_SPQEM
+                                    || $studentModel->is_special_category == Student::SPECIAL_CATEGORY_TEJASVINI)):?>
                             <?= Html::a('Final Submit', ['/home/generate-referenc-no'], ['class' => 'button button--right-res-full button--small button--radius blue pull-right']) ?>
                         <?php endif;?>
                     </div>

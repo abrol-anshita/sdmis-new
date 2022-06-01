@@ -93,6 +93,7 @@ class StudentSearch extends \common\models\Student
     CONST IS_UN_WOMEN = 10;
     CONST IS_DELHI_GOVT = 11;
     CONST IS_SSSLSG = 12;
+    CONST IS_TEJASWINI= 13;
 
     /**
      * @inheritdoc
@@ -351,6 +352,9 @@ class StudentSearch extends \common\models\Student
             }
             if(!empty($this->admission_type) && $this->admission_type == self::IS_SSSLSG)    {
                 $query->andwhere('student.is_special_category = :isSpecialCategory', [':isSpecialCategory' => Student::SPECIAL_CATEGORY_SSSLSG]);
+            }
+            if(!empty($this->admission_type) && $this->admission_type == self::IS_TEJASWINI)    {
+                $query->andwhere('student.is_special_category = :isSpecialCategory', [':isSpecialCategory' => Student::SPECIAL_CATEGORY_TEJASVINI]);
             }
         }
 
@@ -627,7 +631,9 @@ class StudentSearch extends \common\models\Student
             self::IS_ORMAS => 'Is ORMAS',
             self::IS_UN_WOMEN => 'Is UN Women',
             self::IS_DELHI_GOVT => 'Is Delhi Govt.',
-            self::IS_SSSLSG => 'Is SSSLSG.'
+            self::IS_SSSLSG => 'Is SSSLSG.',
+            self::IS_TEJASWINI => 'Is Tejaswini'
+            
         ];
     }
     

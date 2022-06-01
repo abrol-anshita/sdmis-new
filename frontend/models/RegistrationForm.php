@@ -213,7 +213,8 @@ class RegistrationForm extends \yii\base\Model
     const IDENTITY_TYPE_ITI_REG_NO = 'iti_registration_no';
 
     const PROJECT_PASSWORD = 'Project@123';
-
+    const PROJECT_PASSWORD_TEJASWINI = 'Tej@sw1ni@2020#';
+    
     public function rules()
     {
         return [
@@ -628,6 +629,13 @@ class RegistrationForm extends \yii\base\Model
             'iti_registration_no' => 'ITI Registration No',
             // 'iti_enrollment_no' => 'ITI Enrollment No',
             Student::IDENTITY_TYPE_TEJASVANI => 'Tejasvani Enrollment No'
+        ];
+    }
+    
+     public static function getTejaswiniIdentityType()
+    {
+        return [
+            Student::IDENTITY_TYPE_TEJASVANI => 'Tejaswini Enrollment No'
         ];
     }
 

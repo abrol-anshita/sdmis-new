@@ -102,11 +102,18 @@ class StudentController extends \backend\controllers\AdminController
             $allowActions[] = 'send-email';
             $allowActions[] = 'send-message';
         }
+        
+        if (Yii::$app->user->hasMediaUserRole()) {
+            $allowActions = ['student-video-screen', 'approve-reject-video'];
+        }
+        
         if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole()) {
             if (Yii::$app->controller->id == "student" && !\yii\helpers\ArrayHelper::isIn($action->id, $allowActions)) {
                 throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
             }
         }
+        
+      
         
         return parent::beforeAction($action);
     }
@@ -2102,7 +2109,6 @@ class StudentController extends \backend\controllers\AdminController
 
     public function actionStudentVideoScreen()
     {
-        // echo "asdxfgh";exit;
         $model = new \common\models\search\StudentDocumentSearch;
         $model->type = \common\models\StudentDocument::APP_VIDEO;
         $dataProvider = $model->search(\Yii::$app->request->queryParams);

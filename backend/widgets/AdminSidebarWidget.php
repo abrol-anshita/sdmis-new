@@ -90,6 +90,8 @@ class AdminSidebarWidget extends Widget
             $this->projectManagerMenu();
         } else if (Yii::$app->user->hasSubjectExpertRole()) {
             $this->subjectExpertMenu();
+        } else if (Yii::$app->user->hasMediaUserRole()) {
+            $this->mediaUserMenu();
         }
 
     }
@@ -3006,6 +3008,18 @@ class AdminSidebarWidget extends Widget
                     ],
 
                 ],
+            ]
+        ];
+    }
+    
+    public function mediaUserMenu()
+    {
+        $this->menu = [
+            'Student Videos' =>
+            [
+                'icon' => 'fa fa-angle-double-right',
+                'url' => Url::toRoute(['/student/student-video-screen']),
+                'name' => 'Student Video Screen',
             ]
         ];
     }

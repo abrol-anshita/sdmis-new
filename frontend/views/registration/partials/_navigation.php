@@ -233,6 +233,23 @@ use common\models\Student;
                                                         </li>
                                                     </ul>
                                                 </li>
+                                                 <li class="dropdown">
+                                                    <a href="javascript:;"> 
+                                                        Tejaswini
+                                                    </a>
+                                                    <ul class="sub-sub-sub-menu">                                                       
+                                                        <li>
+                                                            <a href="<?= Url::toRoute(['/registration/verify-password','block_code' => $blockCode, 'special_category' => Student::SPECIAL_CATEGORY_TEJASVINI]) ?>"> 
+                                                                Sec/Sr.Sec  - (<?= !empty($blockCode) && $blockCode == Block::BLOCK_1CODE ? 'APRIL' : 'OCT.' ?> <?= $academicYearCode + 1; ?>)
+                                                            </a>
+                                                        </li> 
+                                                        <li>
+                                                            <a href="<?= Url::toRoute(['/modules/obe-registration/verify-password','block_code' => $obeBlockCode, 'special_category' => Student::SPECIAL_CATEGORY_TEJASVINI]) ?>"> 
+                                                                OBE  - (<?= !empty($blockCode) && $blockCode == Block::BLOCK_1CODE ? 'APRIL' : 'OCT.' ?> <?= $academicYearCode + 1; ?>)
+                                                            </a>
+                                                        </li>
+                                                    </ul>
+                                                </li>
                                             </ul>
                                         </li>
                                         <!-- <li class="dropdown">
@@ -377,7 +394,7 @@ use common\models\Student;
                                             <?php if (Yii::$app->student->isGuest): ?>
                                                 <li class="">
                                                     <a href="<?= Url::toRoute(['/registration/exam']); ?>"> 
-                                                        Pay Exam Fee <?= \Yii::$app->params['public.exam.label'] ?>
+                                                        Pay Exam Fee - <?= \Yii::$app->params['public.exam.label'] ?>
                                                     </a>
                                                 </li>
                                                 <li class="">
