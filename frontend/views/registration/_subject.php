@@ -1,5 +1,6 @@
 <?php
 
+use common\models\Course;
 use yii\helpers\Url;
 use yii\helpers\Html;
 use yii\bootstrap\ActiveForm;
@@ -20,10 +21,14 @@ $itiLabel = '';
 if($studentModel->is_special_category == Student::SPECIAL_CATEGORY_ITI){
     $itiLabel = 'ITI';
     unset($yesNo[0]);
-    $courseList = \common\models\Subject::getSubjectDropdown($studentModel->course_code, [
-        'tradeId' => $studentModel->trade_id,
+    $itiSubjectParams = [
         'isItiToc' => \common\models\Subject::IS_TOC_YES
-    ]);
+    ];
+    if ($studentModel->pay_status == Student::PAY_STATUS_UNPAID && $studentModel->course_code == Course::SENIOR_SECONDARY) {
+        $itiSubjectParams['tradeIsNull'] = 1;
+    }
+    
+    $courseList = \common\models\Subject::getSubjectDropdown($studentModel->course_code, $itiSubjectParams);
 }
 
 ?>
