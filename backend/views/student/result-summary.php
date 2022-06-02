@@ -25,7 +25,6 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
 </div>
     <section class="adm-c-tableGrid  adm-c-tableGrid-xs design2" >
         <div class="adm-c-tableGrid__wrapper">
-            <div class="adm-c-tableGrid__wrapper__head">
             <?=
             $this->render('/common/student/result-summary.php', [
                 'searchModel' => $searchModel,
@@ -35,7 +34,6 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
                 'actionUrl' => 'student/view-details'
             ]);
             ?>
-        </div>
         </div>
     </section>
 </div>

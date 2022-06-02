@@ -267,6 +267,14 @@
                         @include calc(width, '100% - 130px');
                     }
 
+                    .adm-c-tableGrid__box {
+                        padding-right: 180px;
+
+                        @media (max-width: 767px) {
+                            padding-right: 0px;
+                        }
+                    }
+
                     .table {
 
                         thead th,
@@ -278,6 +286,38 @@
                                 position: absolute;
                                 top: auto;
                                 background: $white;
+                                width: 180px;
+
+                                @media (max-width: 767px) {
+                                    right: auto;
+                                    position: static;
+                                    top: auto;
+                                    background: $white;
+                                    width: inherit;
+                                    height: inherit;
+                                    min-width: 180px;
+                                }
+                            }
+
+                            &.scrolling__element {
+                                &.head {
+                                    right: 0;
+                                    position: absolute;
+                                    top: auto;
+                                    background: $white;
+                                    width: 180px;
+                                    height: 43px;
+
+                                    @media (max-width: 767px) {
+                                        right: auto;
+                                        position: static;
+                                        top: auto;
+                                        background: $white;
+                                        width: inherit;
+                                        height: inherit;
+                                        min-width: 180px;
+                                    }
+                                }
                             }
 
                             .dropdown-menu.show {
