@@ -34,7 +34,7 @@ $this->registerJs('TmaController.createUpdate()');
                             // echo '<pre>';print_r($tma);die;
                         ?>
                             <div class="tma-wrapper__tmalist-list js-tmaSubjectSection">
-                                <div class="date">DUE DATE - 31/1/2022</div>
+                                <div class="date">DUE DATE - <?= date('d-M-Y', strtotime($tmaDueDate)) ?></div>
                                 <h3 class="title"><?php echo $tmaPapers[0]->subjectCode->name; ?> - <?php echo $tmaPapers[0]->subjectCode->code; ?></h3>
                                 <div class="row" >
                                     <div class="col-lg-12">

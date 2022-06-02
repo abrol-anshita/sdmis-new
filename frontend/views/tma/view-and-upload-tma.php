@@ -18,7 +18,7 @@ $this->registerJs('TmaController.createUpdate()');
               <div class="tma-wrapper__contentsection js-tmaSubjectSection">
                 <h2 class="tma-wrapper__contentsection-head">View and Upload TMA</h2>
                 <h3 class="tma-wrapper__contentsection-subhead mb-0"><?= $tmaPapers[0]->subjectCode->name ?> TMA</h3>
-                <p class="text">Due Date - 10/3/2022, 11:59 PM</p>
+                <p class="text">Due Date - <?= date('d-M-Y', strtotime($tmaDueDate)) ?></p>
 
                 <h3 class="tma-wrapper__contentsection-subhead">Instructions</h3>
                 <ul class="steplist">

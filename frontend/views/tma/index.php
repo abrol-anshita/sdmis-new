@@ -36,7 +36,7 @@
                             // echo '<pre>';print_r($tma);die;
                         ?>
                             <div class="tma-wrapper__tmalist-list">
-                                <div class="date">DUE DATE - 10/3/2022</div>
+                                <div class="date">DUE DATE - <?= date('d-M-Y', strtotime($tmaDueDate))?></div>
                                 <h3 class="title"><?php echo $tmaPapers[0]->subjectCode->name; ?> - <?php echo $tmaPapers[0]->subjectCode->code; ?></h3>
                                 <a class="link" href="<?= \yii\helpers\Url::toRoute(['/tma/view-and-upload-tma', 'subjectCode' => $tmaPapers[0]->subject_code ]) ?>">View and Upload TMA</a>
                             </div>
