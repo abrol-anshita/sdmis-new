@@ -36,7 +36,7 @@ class PcpAllocationController extends AdminController {
         Yii::$app->db->createCommand("SET SESSION sql_mode=(SELECT REPLACE(@@sql_mode,'ONLY_FULL_GROUP_BY',''))")->execute();
         //if(!Yii::$app->user->hasAdminRole()){
         $blockDateData = \common\models\Block::getActiveBlockDate(Stream::STREAM_1CODE);
-
+      
         if (empty($blockDateData)) {
             throw new \components\exceptions\AppException("There is no acive Block");
         }
@@ -62,13 +62,15 @@ class PcpAllocationController extends AdminController {
             'studyCentreId' => $studyCentre['id'],
         ];
         $activeBlock = Block::getActiveBlock(Stream::STREAM_1CODE);
-        $blockCode = Block::STREAM_1BLOCK_2_CODE;
+        $academicYear = \common\models\AcademicYear::getActiveAcademicYearCode(Stream::STREAM_1CODE);
         if ($activeBlock == Block::STREAM_1BLOCK_2_CODE) {
-            $blockCode = Block::STREAM_1BLOCK_1_CODE;
+                $blockCode = Block::STREAM_1BLOCK_1_CODE;
+        }else{
+             $blockCode = Block::STREAM_1BLOCK_2_CODE;
+             $academicYear = $academicYear - 1;
         }
-
         $allocationModel = \common\models\PcpStudyCentreAllocation::findByStudyCentreId($studyCentre['id'], [
-                    'academicYearCode' => \common\models\AcademicYear::getActiveAcademicYearCode(Stream::STREAM_1CODE),
+                    'academicYearCode' => $academicYear,
                     'blockCode' => $blockCode,
                     'courseCode' => $course,
         ]);
@@ -133,11 +135,14 @@ class PcpAllocationController extends AdminController {
         $transaction = \Yii::$app->db->beginTransaction();
         try {
             $activeBlock = Block::getActiveBlock(Stream::STREAM_1CODE);
-            $blockCode = Block::STREAM_1BLOCK_2_CODE;
+            $academicYear = \common\models\AcademicYear::getActiveAcademicYearCode(Stream::STREAM_1CODE);
             if ($activeBlock == Block::STREAM_1BLOCK_2_CODE) {
                     $blockCode = Block::STREAM_1BLOCK_1_CODE;
+            }else{
+                 $blockCode = Block::STREAM_1BLOCK_2_CODE;
+                 $academicYear = $academicYear - 1;
             }
-            $academicYear = \common\models\AcademicYear::getActiveAcademicYearCode(Stream::STREAM_1CODE);
+            
             $regionalCode = '';
             // Get Jail & Saied AIs
             $params['selectCols'] = ['id', 'guid', 'study_center_type', 'code', 'course_code'];
@@ -211,11 +216,14 @@ class PcpAllocationController extends AdminController {
         $transaction = \Yii::$app->db->beginTransaction();
         try {
             $activeBlock = Block::getActiveBlock(Stream::STREAM_1CODE);
-            $blockCode = Block::STREAM_1BLOCK_2_CODE;
+             $academicYear = \common\models\AcademicYear::getActiveAcademicYearCode(Stream::STREAM_1CODE);
             if ($activeBlock == Block::STREAM_1BLOCK_2_CODE) {
                     $blockCode = Block::STREAM_1BLOCK_1_CODE;
+            }else{
+                 $blockCode = Block::STREAM_1BLOCK_2_CODE;
+                 $academicYear = $academicYear - 1;
             }
-            $academicYear = \common\models\AcademicYear::getActiveAcademicYearCode(Stream::STREAM_1CODE);
+           
             $regionalCode = '';
             // Get Jail & Saied AIs
             $params['selectCols'] = ['id', 'guid', 'study_center_type', 'code', 'course_code'];

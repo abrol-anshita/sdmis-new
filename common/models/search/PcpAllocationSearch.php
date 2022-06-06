@@ -38,17 +38,21 @@ class PcpAllocationSearch extends Model
         if(empty($this->academic_year_code)){
             $this->academic_year_code = AcademicYear::getActiveAcademicYearCode(Stream::STREAM_1CODE);
         }
-
+        
         if(empty($this->block_code)){
            
             $activeBlock = Block::getActiveBlock(Stream::STREAM_1CODE);
-            $this->block_code = Block::STREAM_1BLOCK_2_CODE;
+           
+            
             if($activeBlock == Block::STREAM_1BLOCK_2_CODE){
                  $this->block_code = Block::STREAM_1BLOCK_1_CODE;
+            }else{
+                 $this->block_code = Block::STREAM_1BLOCK_2_CODE;
+                 $this->academic_year_code = $this->academic_year_code -1;
             }
           
         }
-
+       
         $query = StudyCenter::find()->where(['category' => StudyCenter::CATEGORY_ACADEMIC]);
 
         $dataProvider = new ActiveDataProvider([
@@ -135,7 +139,7 @@ class PcpAllocationSearch extends Model
         }
 //        echo "<pre>";
 //        print_r($dataProvider);exit;
-     // echo $query->createCommand()->getRawSql(); die;
+     //echo $query->createCommand()->getRawSql(); die;
         if($report){
             return $query->asArray()->all();
         }

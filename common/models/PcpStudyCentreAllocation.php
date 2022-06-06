@@ -158,15 +158,19 @@ class PcpStudyCentreAllocation extends BasePcpStudyCentreAllocation
     
     public static function getPcpStudyCentre($studyCentre, $params = [])
     {
+        $academicYearModel = \common\models\AcademicYear::findOngoingAcademicYear();
         $activeBlock = Block::getActiveBlock(Stream::STREAM_1CODE);
-        $blockCode = Block::STREAM_1BLOCK_2_CODE;
-        if($activeBlock == Block::STREAM_1BLOCK_2_CODE){
-             $blockCode = Block::STREAM_1BLOCK_1_CODE;
+        if($activeBlock == Block::BLOCK_1CODE){
+            $academicYearCode = $academicYearModel['code'] - 1;
+            $blockCode = Block::BLOCK_2CODE;
+        }else{
+            $academicYearCode = $academicYearModel['code'];
+            $blockCode = Block::BLOCK_1CODE;
         }
         $queryParams = [
             'selectCols' => 'pcp_study_centre_allocation.pcp_centre_id,study_center.name,study_center.code',
             'joinPcpCentre' => 'innerJoin',
-            'academicYear' => \common\models\AcademicYear::getActiveAcademicYearCode(Stream::STREAM_1CODE),
+            'academicYear' => $academicYearCode,
             'blockCode' => $blockCode,
             'distinct' => 'distinct',
             'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
@@ -181,15 +185,19 @@ class PcpStudyCentreAllocation extends BasePcpStudyCentreAllocation
 
      public static function getStudyCentreByPcp($pcpCentreId, $params = [])
     {
+        $academicYearModel = \common\models\AcademicYear::findOngoingAcademicYear();
         $activeBlock = Block::getActiveBlock(Stream::STREAM_1CODE);
-        $blockCode = Block::STREAM_1BLOCK_2_CODE;
-        if($activeBlock == Block::STREAM_1BLOCK_2_CODE){
-             $blockCode = Block::STREAM_1BLOCK_1_CODE;
+        if($activeBlock == Block::BLOCK_1CODE){
+            $academicYearCode = $academicYearModel['code'] - 1;
+            $blockCode = Block::BLOCK_2CODE;
+        }else{
+            $academicYearCode = $academicYearModel['code'];
+            $blockCode = Block::BLOCK_1CODE;
         }
         $queryParams = [
             'selectCols' => 'pcp_study_centre_allocation.study_centre_id',
            // 'joinPcpCentre' => 'innerJoin',
-            'academicYear' => \common\models\AcademicYear::getActiveAcademicYearCode(Stream::STREAM_1CODE),
+            'academicYear' => $academicYearCode,
             'blockCode' => $blockCode,
             'distinct' => 'distinct',
             'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,

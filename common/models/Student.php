@@ -2932,6 +2932,14 @@ class Student extends BaseStudent implements IdentityInterface
      public static function getMappedStudentsCountForPcp($params = [])
     {
         $academicYearModel = \common\models\AcademicYear::findOngoingAcademicYear();
+        $activeBlock = Block::getActiveBlock(Stream::STREAM_1CODE);
+        if($activeBlock == Block::BLOCK_1CODE){
+            $academicYearCode = $academicYearModel['code'] - 1;
+            $blockCode = Block::BLOCK_2CODE;
+        }else{
+            $academicYearCode = $academicYearModel['code'];
+            $blockCode = Block::BLOCK_1CODE;
+        }
         $queryParams = [
             'selectCols' => [new \yii\db\Expression("study_center.id study_center_id, "
                     . "student.academic_year_code, study_center.code study_center_code, student.course_code, "
@@ -2941,8 +2949,8 @@ class Student extends BaseStudent implements IdentityInterface
             'payStatus' => Student::PAY_STATUS_PAID,
             'isNotNullRefNumber' => TRUE,
             'notExistingLearner' => TRUE,
-            'blockCode' => Block::STREAM_1BLOCK_1_CODE,
-            'academicYearCode' => (isset($academicYearModel['code'])) ? $academicYearModel['code'] : date('Y'),
+            'blockCode' => $blockCode,
+            'academicYearCode' => $academicYearCode,
             'joinMedium' => 'innerJoin',
             'joinStudyCenter' => 'innerJoin',
             'joinStudentSubject' => 'innerJoin',

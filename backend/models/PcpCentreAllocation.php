@@ -48,8 +48,13 @@ class PcpCentreAllocation extends Model
     public function loadModelData($params)
     {
         $academicYearCode = \common\models\AcademicYear::getActiveAcademicYearCode(Stream::STREAM_1CODE);
-        $blockCode = \common\models\Block::getActiveBlock(Stream::STREAM_1CODE);
-
+        $activeBlock = \common\models\Block::getActiveBlock(Stream::STREAM_1CODE);
+        if ($activeBlock == Block::STREAM_1BLOCK_2_CODE) {
+                $blockCode = Block::STREAM_1BLOCK_1_CODE;
+        }else{
+             $blockCode = Block::STREAM_1BLOCK_2_CODE;
+             $academicYearCode = $academicYearCode - 1;
+        }
         $sec = PcpStudyCentreAllocation::findByStudyCentreId($params['studyCentreId'], [
                     'academicYearCode' => $academicYearCode,
                     'blockCode' => $blockCode,
@@ -104,12 +109,16 @@ class PcpCentreAllocation extends Model
             }
         }
         $activeBlock = Block::getActiveBlock(Stream::STREAM_1CODE);
-        $blockCode = Block::STREAM_1BLOCK_2_CODE;
+        $academic_year = \common\models\AcademicYear::getActiveAcademicYearCode(Stream::STREAM_1CODE);
+       
         if($activeBlock == Block::STREAM_1BLOCK_2_CODE){
              $blockCode = Block::STREAM_1BLOCK_1_CODE;
+        }else{
+             $blockCode = Block::STREAM_1BLOCK_2_CODE;
+             $academic_year = $academic_year - 1;
         }
         $queryParams = [
-            'academic_year_code' => \common\models\AcademicYear::getActiveAcademicYearCode(Stream::STREAM_1CODE),
+            'academic_year_code' => $academic_year,
             'block_code' => $blockCode
         ];
         $model = new PcpStudyCentreAllocation();
