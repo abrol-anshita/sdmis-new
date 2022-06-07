@@ -8,11 +8,11 @@ $this->registerJs('ExaminerController.upload()');
 ?>
 <?php
 $form = ActiveForm::begin([
-            'id' => 'BannerForm',
-            'options' => [
-                'autocomplete' => 'off'
-            ],
-        ]);
+    'id' => 'BannerForm',
+    'options' => [
+        'autocomplete' => 'off'
+    ],
+]);
 ?>
 <div class="adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col3">
   
@@ -29,7 +29,7 @@ $form = ActiveForm::begin([
             'placeholder' => 'Name'
         ])->label('Name');
     ?>
-      <?=
+    <?=
         $form->field($model, 'external_link', [
             'options' => ['class' => 'form-grider cop-form design1'],
             'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
@@ -42,7 +42,7 @@ $form = ActiveForm::begin([
             'placeholder' => 'External Link'
         ])->label('External Link');
     ?>
-      <?=
+    <?=
         $form->field($model, 'is_active', [
             'options' => ['class' => 'form-grider cop-form design1'],
             'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
@@ -55,15 +55,12 @@ $form = ActiveForm::begin([
     ?>
     <?=
         $form->field($model, 'file', [
-            'options' => ['class' => ''],
-            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
-            'errorOptions' => ['class' => ' cop-form--help-block'],
-            'template' => "<div class='head-wrapper'><div class='head-wrapper__title'><div class='head-wrapper__title-icon'></div>{label}</div></div><div class='cop-form--container'><a href='javascript:;' class='cop-form__uploader design2 design2--auto design2--widthAuto uploadMedia'>
-            <span class='cop-form__uploader--btn'><em class='fa fa-arrow-up'></em></span>
-            <p class='cop-form__uploader--text'><span>Upload images, pdf &amp; doc extra</span></p>
-        </a></div>{hint}\n{error}"
-        
-        ])->label('Select File');
+            'template' => "{label}\n <div class='form-group'>
+                            <div class='cop-form--container'><div class='cop-form__uploader design2 design2--auto'id='supportDocument'><span class='cop-form__uploader--btn'><i class='fa fa-arrow-up' ></i></span><p class='cop-form__uploader--text'><span>Upload images, pdf &amp; doc extra</span></p> {input} \n{error}</div></div> </div> \n{hint}",
+            'options' => ['class' => 'form-grider cop-form design1'],
+            'labelOptions' => ['class' => 'head-wrapper']])
+        ->fileInput(['class' => 'd-none upload',])
+        ->label('Select File (Click here to upload)');
     ?>
 
 </div>

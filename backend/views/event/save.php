@@ -1,7 +1,7 @@
 <?php
 use yii\helpers\Html;
 //$this->title = (isset($model->code) && $model->code > 0) ? "Update Course" : "Create Course";
-$this->title = 'Dashboard / Masters / Event / Add Event';
+$this->title = 'Dashboard / Masters / Event / Add';
 $this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
 ?>
 <!-- Header Title -->
@@ -9,19 +9,18 @@ $this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
     <!-- Header title End -->
 
 <?php
-$this->title = (isset($model->code) && $model->code > 0) ? "Update Board" : "Create Board";
+$this->title = (isset($model->code) && $model->code > 0) ? "Update Event" : "Create Event";
 ?>
 
 <div class="adm-c-mainContainer">
-<div class="adm-c-alert__customized">
-</div>
-<div class="col-md-12 col-sm-12 col-xs12 cmt-20">
+    <div class="adm-c-alert__customized">
+    </div>
+    <div class="col-md-12 col-sm-12 col-xs12 cmt-20">
         <div class="adm-basicBlock white adm-u-pad20_25">
-                <?= $this->render('/layouts/partials/flash-message.php') ?>
-
-                    <?= $this->render('partials/_form.php',['model' => $model]) ?>
+            <?= $this->render('/layouts/partials/flash-message.php') ?>
+            <?= $this->render('partials/_form.php',['model' => $model]) ?>
       
-            </div>
         </div>
     </div>
+    
 </div>

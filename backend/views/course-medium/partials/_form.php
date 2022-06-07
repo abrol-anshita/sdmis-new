@@ -25,7 +25,7 @@ $form = ActiveForm::begin([
            
         )->label('Course');
     ?> 
-     <?=
+    <?=
         $form->field($model, 'medium_code', [
             'options' => ['class' => 'form-grider cop-form design1'],
             'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
@@ -49,9 +49,9 @@ $form = ActiveForm::begin([
     ?>
 </div>
 
- <div class="adm-u-flexed adm-u-justify-start cmt-20">
-      <?= Html::submitButton((!isset($model->course_code) || $model->course_code <= 0) ? 'Create' : 'Update', ['class' => 'btn btn-primary adm-u-pad10_30 theme-button mb-3', 'name' => 'button']) ?>
-      <a href="<?= Url::toRoute(['course-medium/index']) ?>" class=" adm-u-pad10_30 ml-3 mb-3 btn-secondary ">Cancel</a>            
- </div>
+<div class="adm-u-flexed adm-u-justify-start cmt-20">
+    <?= Html::submitButton((!isset($model->course_code) || $model->course_code <= 0) ? 'Create' : 'Update', ['class' => 'btn btn-primary adm-u-pad10_30 theme-button mb-3', 'name' => 'button']) ?>
+    <a href="<?= Url::toRoute(['course-medium/index']) ?>" class=" adm-u-pad10_30 ml-3 mb-3 btn-secondary ">Cancel</a>            
+</div>
     
 <?php ActiveForm::end(); ?>
