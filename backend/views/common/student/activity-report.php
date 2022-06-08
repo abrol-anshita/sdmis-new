@@ -29,9 +29,7 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
             
                     <section class="adm-c-tableGrid__container">
                         <div class="table__structure table__structure-scrollable">
-                            <div class="table__structure__head">
-                                
-                            </div>
+                            
                             <div class="table-responsive">
                                 <table class="table">
                                     <thead>
