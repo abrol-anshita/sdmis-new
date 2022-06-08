@@ -373,16 +373,15 @@ $form = yii\bootstrap\ActiveForm::begin([
                 <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
 
                     <?=
-                                $form->field($model, 'medium_code', [
-                                    'template' => "{label}\n{input}\n{hint}\n{error}",
-                                ])
-                                ->dropDownList(
-                                    common\models\Medium::getStudyMediumDropdown(NULL, [
-                                        'forceCache' => TRUE,
-                                        'cacheTime' => common\components\caching\base\Cache::CACHE_FOR_1DAY
-                                    ]), ['class' => 'chzn-select', 'prompt' => 'Select Medium']
-                                )->label(FALSE);
-                                ?>
+                        $form->field($model, 'medium_code', [
+                            'template' => "{label}\n{input}\n{hint}\n{error}",
+                        ])->dropDownList(
+                            common\models\Medium::getStudyMediumDropdown(NULL, [
+                                'forceCache' => TRUE,
+                                'cacheTime' => common\components\caching\base\Cache::CACHE_FOR_1DAY
+                            ]), ['class' => 'chzn-select', 'prompt' => 'Select Medium']
+                        )->label(FALSE);
+                    ?>
                 </div>
             </div>
         </div>
@@ -393,15 +392,14 @@ $form = yii\bootstrap\ActiveForm::begin([
                 <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
 
                     <?=
-                                $form->field($model, 'study_center_id', [
-                                    'template' => "{label}\n{input}\n{hint}\n{error}",
-                                ])
-                                ->dropDownList(common\models\StudyCenter::getStudyCenterDropdown([
-                                    'forceCache' => TRUE,
-                                    'cacheTime' => common\components\caching\base\Cache::CACHE_FOR_1DAY
-                                ]), ['class' => 'chzn-select dropdownStudyCenter', 'prompt' => 'Select Study Center']
-                                   )->label(FALSE);
-                                ?>
+                        $form->field($model, 'study_center_id', [
+                            'template' => "{label}\n{input}\n{hint}\n{error}",
+                        ])->dropDownList(common\models\StudyCenter::getStudyCenterDropdown([
+                            'forceCache' => TRUE,
+                            'cacheTime' => common\components\caching\base\Cache::CACHE_FOR_1DAY
+                        ]), ['class' => 'chzn-select dropdownStudyCenter', 'prompt' => 'Select Study Center']
+                            )->label(FALSE);
+                    ?>
                 </div>
             </div>
         </div>
@@ -412,12 +410,11 @@ $form = yii\bootstrap\ActiveForm::begin([
                 <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
 
                     <?=
-                                $form->field($model, 'nodal_center', [
-                                    'template' => "{label}\n{input}\n{hint}\n{error}",
-                                ])
-                                ->dropDownList(\common\models\StudyCenter::getNodalCenters(), ['class' => 'chzn-select', 'prompt' => 'Select Nodal Center']
-                                   )->label(FALSE);
-                                ?>
+                        $form->field($model, 'nodal_center', [
+                            'template' => "{label}\n{input}\n{hint}\n{error}",
+                        ])->dropDownList(\common\models\StudyCenter::getNodalCenters(), ['class' => 'chzn-select', 'prompt' => 'Select Nodal Center']
+                            )->label(FALSE);
+                    ?>
                 </div>
             </div>
         </div>
@@ -428,12 +425,11 @@ $form = yii\bootstrap\ActiveForm::begin([
                 <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
 
                     <?=
-                                $form->field($model, 'part_admission', [
-                                    'template' => "{label}\n{input}\n{hint}\n{error}",
-                                ])
-                                ->dropDownList(\common\models\StudyCenter::getNodalCenters(), ['class' => 'chzn-select', 'prompt' => 'Select Part Admission']
-                                   )->label(FALSE);
-                                ?>
+                        $form->field($model, 'part_admission', [
+                            'template' => "{label}\n{input}\n{hint}\n{error}",
+                        ])->dropDownList(\common\models\StudyCenter::getNodalCenters(), ['class' => 'chzn-select', 'prompt' => 'Select Part Admission']
+                        )->label(FALSE);
+                    ?>
                 </div>
             </div>
         </div>
@@ -445,11 +441,11 @@ $form = yii\bootstrap\ActiveForm::begin([
                 <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
 
                     <?=
-                                $form->field($model, 'transaction_id')->textInput([
-                                    'placeholder' => 'Transaction ID',
-                                    'class'      =>  'cop-form--container-field fs14__regular adm-u-fieldHeight48'
-                                ])->label(FALSE)
-                            ?>
+                        $form->field($model, 'transaction_id')->textInput([
+                            'placeholder' => 'Transaction ID',
+                            'class'      =>  'cop-form--container-field fs14__regular adm-u-fieldHeight48'
+                        ])->label(FALSE)
+                    ?>
                 </div>
             </div>
         </div>
@@ -460,11 +456,11 @@ $form = yii\bootstrap\ActiveForm::begin([
                 <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
 
                     <?=
-                                $form->field($model, 'transaction_date')->textInput([
-                                    'placeholder' => 'Transaction Date',
-                                    'class'      =>  'cop-form--container-field fs14__regular adm-u-fieldHeight48 from__date'
-                                ])->label(FALSE)
-                            ?>
+                        $form->field($model, 'transaction_date')->textInput([
+                            'placeholder' => 'Transaction Date',
+                            'class'      =>  'cop-form--container-field fs14__regular adm-u-fieldHeight48 from__date'
+                        ])->label(FALSE)
+                    ?>
                 </div>
             </div>
         </div>
@@ -478,11 +474,11 @@ $form = yii\bootstrap\ActiveForm::begin([
                 <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
 
                     <?=
-                                $form->field($model, 'from_date')->textInput([
-                                    'placeholder' => 'Registration From Date',
-                                    'class'      =>  'cop-form--container-field fs14__regular adm-u-fieldHeight48 from__date'
-                                ])->label(FALSE)
-                            ?>
+                        $form->field($model, 'from_date')->textInput([
+                            'placeholder' => 'Registration From Date',
+                            'class'      =>  'cop-form--container-field fs14__regular adm-u-fieldHeight48 from__date'
+                        ])->label(FALSE)
+                    ?>
                 </div>
             </div>
         </div>
@@ -492,11 +488,11 @@ $form = yii\bootstrap\ActiveForm::begin([
                 <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
 
                     <?=
-                                $form->field($model, 'to_date')->textInput([
-                                    'placeholder' => 'Registration To Date',
-                                    'class'      =>  'cop-form--container-field fs14__regular adm-u-fieldHeight48 to_date'
-                                ])->label(FALSE)
-                            ?>
+                        $form->field($model, 'to_date')->textInput([
+                            'placeholder' => 'Registration To Date',
+                            'class'      =>  'cop-form--container-field fs14__regular adm-u-fieldHeight48 to__date'
+                        ])->label(FALSE)
+                    ?>
                 </div>
             </div>
         </div>
@@ -508,11 +504,11 @@ $form = yii\bootstrap\ActiveForm::begin([
                 <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
 
                     <?=
-                                $form->field($model, 'exam_from_date')->textInput([
-                                    'placeholder' => 'Exam From Date',
-                                    'class'      =>  'cop-form--container-field fs14__regular adm-u-fieldHeight48 from_date'
-                                ])->label(FALSE)
-                            ?>
+                        $form->field($model, 'exam_from_date')->textInput([
+                            'placeholder' => 'Exam From Date',
+                            'class'      =>  'cop-form--container-field fs14__regular adm-u-fieldHeight48 from_date'
+                        ])->label(FALSE)
+                    ?>
                 </div>
             </div>
         </div>
@@ -522,11 +518,11 @@ $form = yii\bootstrap\ActiveForm::begin([
                 <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
 
                     <?=
-                                $form->field($model, 'exam_to_date')->textInput([
-                                    'placeholder' => 'Exam to Date',
-                                    'class'      =>  'cop-form--container-field fs14__regular adm-u-fieldHeight48 to_date'
-                                ])->label(FALSE)
-                            ?>
+                        $form->field($model, 'exam_to_date')->textInput([
+                            'placeholder' => 'Exam to Date',
+                            'class'      =>  'cop-form--container-field fs14__regular adm-u-fieldHeight48 to_date'
+                        ])->label(FALSE)
+                    ?>
                 </div>
             </div>
         </div>
@@ -539,16 +535,15 @@ $form = yii\bootstrap\ActiveForm::begin([
                 <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
 
                     <?=
-                                $form->field($model, 'state_code', [
-                                    'template' => "{label}\n{input}\n{hint}\n{error}",
-                                ])
-                                ->dropDownList(
-                                    common\models\location\State::getStateDropdown([
-                                        'forceCache' => TRUE,
-                                        'cacheTime' => common\components\caching\base\Cache::CACHE_FOR_1DAY
-                                    ]), ['class' => 'chzn-select', 'prompt' => 'Select State']
-                                )->label(FALSE);
-                                ?>
+                        $form->field($model, 'state_code', [
+                            'template' => "{label}\n{input}\n{hint}\n{error}",
+                        ])->dropDownList(
+                            common\models\location\State::getStateDropdown([
+                                'forceCache' => TRUE,
+                                'cacheTime' => common\components\caching\base\Cache::CACHE_FOR_1DAY
+                            ]), ['class' => 'chzn-select', 'prompt' => 'Select State']
+                        )->label(FALSE);
+                    ?>
                 </div>
             </div>
         </div>
@@ -560,12 +555,11 @@ $form = yii\bootstrap\ActiveForm::begin([
                 <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
 
                     <?=
-                                $form->field($model, 'admission_type', [
-                                    'template' => "{label}\n{input}\n{hint}\n{error}",
-                                ])
-                                ->dropDownList(\common\models\search\StudentSearch::admissionType(), ['class' => 'chzn-select', 'prompt' => 'Admission Type']
-                                )->label(FALSE);
-                                ?>
+                        $form->field($model, 'admission_type', [
+                            'template' => "{label}\n{input}\n{hint}\n{error}",
+                        ])->dropDownList(\common\models\search\StudentSearch::admissionType(), ['class' => 'chzn-select', 'prompt' => 'Admission Type']
+                        )->label(FALSE);
+                    ?>
                 </div>
             </div>
         </div>
@@ -578,14 +572,13 @@ $form = yii\bootstrap\ActiveForm::begin([
                 <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
 
                     <?=
-                                $form->field($model, 'verified_by', [
-                                    'template' => "{label}\n{input}\n{hint}\n{error}",
-                                ])
-                                ->dropDownList(User::getUserDropdown([
-                                    'roleId' => [Role::ROLE_VERIFIER, Role::ROLE_NEPIA_CHECKER, Role::ROLE_ONDEMAND_CHECKER]
-                                ]), ['class' => 'chzn-select', 'prompt' => 'Verified By']
-                                )->label(FALSE);
-                                ?>
+                        $form->field($model, 'verified_by', [
+                            'template' => "{label}\n{input}\n{hint}\n{error}",
+                        ])->dropDownList(User::getUserDropdown([
+                            'roleId' => [Role::ROLE_VERIFIER, Role::ROLE_NEPIA_CHECKER, Role::ROLE_ONDEMAND_CHECKER]
+                        ]), ['class' => 'chzn-select', 'prompt' => 'Verified By']
+                        )->label(FALSE);
+                    ?>
                 </div>
             </div>
         </div>
@@ -595,14 +588,13 @@ $form = yii\bootstrap\ActiveForm::begin([
                 <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
 
                     <?=
-                                $form->field($model, 'approved_by', [
-                                    'template' => "{label}\n{input}\n{hint}\n{error}",
-                                ])
-                                ->dropDownList(User::getUserDropdown([
-                                    'roleId' => [Role::ROLE_SUPERADMIN, Role::ROLE_ADMIN, Role::ROLE_SUBADMIN, Role::ROLE_MAKER, Role::ROLE_NEPIA_MAKER, Role::ROLE_ONDEMAND_MAKER]
-                                ]), ['class' => 'chzn-select', 'prompt' => 'Approved By']
-                                )->label(FALSE);
-                                ?>
+                        $form->field($model, 'approved_by', [
+                            'template' => "{label}\n{input}\n{hint}\n{error}",
+                        ])->dropDownList(User::getUserDropdown([
+                            'roleId' => [Role::ROLE_SUPERADMIN, Role::ROLE_ADMIN, Role::ROLE_SUBADMIN, Role::ROLE_MAKER, Role::ROLE_NEPIA_MAKER, Role::ROLE_ONDEMAND_MAKER]
+                        ]), ['class' => 'chzn-select', 'prompt' => 'Approved By']
+                        )->label(FALSE);
+                    ?>
                 </div>
             </div>
         </div>
@@ -612,13 +604,12 @@ $form = yii\bootstrap\ActiveForm::begin([
                 <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
 
                     <?=
-                                $form->field($model, 'applied_eservice', [
-                                    'template' => "{label}\n{input}\n{hint}\n{error}",
-                                ])
-                                ->dropDownList(
-                                    [1 => 'Yes'], ['class' => 'chzn-select', 'prompt' => 'Is Applied Eservice']
-                            )->label(FALSE);
-                                ?>
+                        $form->field($model, 'applied_eservice', [
+                            'template' => "{label}\n{input}\n{hint}\n{error}",
+                        ])->dropDownList(
+                            [1 => 'Yes'], ['class' => 'chzn-select', 'prompt' => 'Is Applied Eservice']
+                        )->label(FALSE);
+                    ?>
                 </div>
             </div>
         </div>
@@ -627,13 +618,12 @@ $form = yii\bootstrap\ActiveForm::begin([
                 <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
 
                     <?=
-                                $form->field($model, 'result_status', [
-                                    'template' => "{label}\n{input}\n{hint}\n{error}",
-                                ])
-                                ->dropDownList(
-                                    StudentSearch::getResultStatus(), ['class' => 'chzn-select', 'prompt' => 'Result Status']
-                            )->label(FALSE);
-                                ?>
+                        $form->field($model, 'result_status', [
+                            'template' => "{label}\n{input}\n{hint}\n{error}",
+                        ])->dropDownList(
+                            StudentSearch::getResultStatus(), ['class' => 'chzn-select', 'prompt' => 'Result Status']
+                        )->label(FALSE);
+                    ?>
                 </div>
             </div>
         </div>
@@ -643,13 +633,12 @@ $form = yii\bootstrap\ActiveForm::begin([
                 <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
 
                     <?=
-                                $form->field($model, 'e_service_id', [
-                                    'template' => "{label}\n{input}\n{hint}\n{error}",
-                                ])
-                                ->dropDownList(
-                                    \common\models\Eservice::getEserviceDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select E-service']
-                            )->label(FALSE);
-                                ?>
+                        $form->field($model, 'e_service_id', [
+                            'template' => "{label}\n{input}\n{hint}\n{error}",
+                        ])->dropDownList(
+                            \common\models\Eservice::getEserviceDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select E-service']
+                        )->label(FALSE);
+                    ?>
                 </div>
             </div>
         </div>
@@ -659,16 +648,15 @@ $form = yii\bootstrap\ActiveForm::begin([
                 <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
 
                     <?=
-                                $form->field($model, 'marksheet_received', [
-                                    'template' => "{label}\n{input}\n{hint}\n{error}",
-                                ])
-                                ->dropDownList(
-                                    [
-                                        Student::MARSHEET_RECEIVED_YES => 'Received', 
-                                        Student::MARSHEET_RECEIVED_NO => 'Not Received'
-                                    ], ['class' => 'chzn-select', 'prompt' => 'Failed Marksheet Status']
-                            )->label(FALSE);
-                                ?>
+                        $form->field($model, 'marksheet_received', [
+                            'template' => "{label}\n{input}\n{hint}\n{error}",
+                        ])->dropDownList(
+                            [
+                                Student::MARSHEET_RECEIVED_YES => 'Received', 
+                                Student::MARSHEET_RECEIVED_NO => 'Not Received'
+                            ], ['class' => 'chzn-select', 'prompt' => 'Failed Marksheet Status']
+                        )->label(FALSE);
+                    ?>
                 </div>
             </div>
         </div>
@@ -677,16 +665,15 @@ $form = yii\bootstrap\ActiveForm::begin([
                 <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
 
                     <?=
-                                $form->field($model, 'admission_category', [
-                                    'template' => "{label}\n{input}\n{hint}\n{error}",
-                                ])
-                                ->dropDownList(
-                                    [
-                                    Student::ADMISSION_TYPE_DOMESTIC => 'Domestic', 
-                                    Student::ADMISSION_TYPE_FOREIGN => 'Foreign'
-                                    ], ['class' => 'chzn-select', 'prompt' => 'Admission Category']
-                            )->label(FALSE);
-                                ?>
+                        $form->field($model, 'admission_category', [
+                            'template' => "{label}\n{input}\n{hint}\n{error}",
+                        ])->dropDownList(
+                            [
+                            Student::ADMISSION_TYPE_DOMESTIC => 'Domestic', 
+                            Student::ADMISSION_TYPE_FOREIGN => 'Foreign'
+                            ], ['class' => 'chzn-select', 'prompt' => 'Admission Category']
+                        )->label(FALSE);
+                    ?>
                 </div>
             </div>
         </div>
@@ -697,19 +684,18 @@ $form = yii\bootstrap\ActiveForm::begin([
                 <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
 
                     <?=
-                                $form->field($model, 'form_step', [
-                                    'template' => "{label}\n{input}\n{hint}\n{error}",
-                                ])
-                                ->dropDownList(
-                                    [
-                                        1 => '1', 
-                                        2 => '2',
-                                        3 => '3',
-                                        4 => '4',
-                                        5 => '5',
-                                    ], ['class' => 'chzn-select', 'prompt' => 'Form Step']
-                            )->label(FALSE);
-                                ?>
+                        $form->field($model, 'form_step', [
+                            'template' => "{label}\n{input}\n{hint}\n{error}",
+                        ])->dropDownList(
+                            [
+                                1 => '1', 
+                                2 => '2',
+                                3 => '3',
+                                4 => '4',
+                                5 => '5',
+                            ], ['class' => 'chzn-select', 'prompt' => 'Form Step']
+                        )->label(FALSE);
+                    ?>
                 </div>
             </div>
         </div>
@@ -720,11 +706,11 @@ $form = yii\bootstrap\ActiveForm::begin([
                 <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
 
                     <?=
-                                $form->field($model, 'master_name')->textInput([
-                                    'placeholder' => 'Student Master Name',
-                                    'class'      =>  'cop-form--container-field fs14__regular adm-u-fieldHeight48 to_date'
-                                ])->label(FALSE)
-                            ?>
+                        $form->field($model, 'master_name')->textInput([
+                            'placeholder' => 'Student Master Name',
+                            'class'      =>  'cop-form--container-field fs14__regular adm-u-fieldHeight48 to_date'
+                        ])->label(FALSE)
+                    ?>
                 </div>
             </div>
         </div>
@@ -738,10 +724,9 @@ $form = yii\bootstrap\ActiveForm::begin([
                     <?=
                         $form->field($model, 'is_deleted', [
                             'template' => "{label}\n{input}\n{hint}\n{error}",
-                        ])
-                        ->dropDownList([0 => 'Is Deleted No', 1 => 'Is Deleted Yes',], ['class' => 'chzn-select', 'prompt' => 'Select Is Deleted Status']
+                        ])->dropDownList([0 => 'Is Deleted No', 1 => 'Is Deleted Yes',], ['class' => 'chzn-select', 'prompt' => 'Select Is Deleted Status']
                         )->label(FALSE);
-                ?>
+                    ?>
                 </div>
             </div>
         </div>
@@ -753,11 +738,10 @@ $form = yii\bootstrap\ActiveForm::begin([
                     <?=
                         $form->field($model, 'vos_pay_status', [
                             'template' => "{label}\n{input}\n{hint}\n{error}",
-                        ])
-                        ->dropDownList(
+                        ])->dropDownList(
                             [0 => 'No', 1 => 'Yes'], ['class' => 'chzn-select', 'prompt' => 'Select VOS Payment Status']
-                    )->label(FALSE);
-                ?>
+                        )->label(FALSE);
+                    ?>
                 </div>
             </div>
         </div>
