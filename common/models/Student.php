@@ -668,6 +668,23 @@ class Student extends BaseStudent implements IdentityInterface
                     $modelAQ->andWhere(['like', 'subject_expert.name', $params['SubjectExpertName']]);
                 }
             }
+            
+            if (isset($params['joinStudentSubjectTmaLog'])) {
+                $modelAQ->{$params['joinStudentSubjectTmaLog']}('student_subject_tma_log', 'student_subject.subject_code = student_subject_tma_log.subject_code');
+                $modelAQ->andWhere('student_subject_tma_log.student_id = student.id');
+                if (isset($params['uploadYear'])) {
+                    $modelAQ->andWhere('student_subject_tma_log.academic_year_code = :uploadYear', [':uploadYear' => $params['uploadYear']]);
+                }
+
+                if (isset($params['uploadBlock'])) {
+                     $modelAQ->andWhere('student_subject_tma_log.block_code = :uploadBlock', [':uploadBlock' => $params['uploadBlock']]);
+                }
+                
+                if (isset($params['tmaStatus'])) {
+                     $modelAQ->andWhere('student_subject_tma_log.status = :tmaStatus', [':tmaStatus' => $params['tmaStatus']]);
+                }
+                
+            }
 
             if (isset($params['joinSubject'])) {
                 $modelAQ->{$params['joinStudentSubject']}('subject', 'student_subject.subject_code = subject.code');
@@ -812,7 +829,7 @@ class Student extends BaseStudent implements IdentityInterface
         if (strpos($rawSql, $string) !== false) {
              throw new \components\exceptions\AppException('Student dob parameter empty case.');
         }
-      
+         //print_R($rawSql);die;
         // if (isset($params['printQ'])) {
         //     print_R($rawSql);die;
         // }
@@ -3933,6 +3950,7 @@ class Student extends BaseStudent implements IdentityInterface
             'joinStudentSubject' => 'innerjoin',
             'joinRegional' => 'innerjoin',
             'joinStateByRegional' => 'innerjoin',
+            'joinStudentSubjectTmaLog' => 'innerjoin',
             'joinDistrictByRegional' => 'innerjoin',
             'studentSubjectTmaRecieved' => \common\models\StudentSubject::TMA_UPLOADED_ONLINE,
             'groupBy' => ['student.regional_code', 'regional.name','regionalDistrict.name', 'regionalState.name'],
@@ -3963,6 +3981,7 @@ class Student extends BaseStudent implements IdentityInterface
             'joinRegional' => 'innerjoin',
             'joinState' => 'innerjoin',
             'joinDistrict' => 'innerjoin',
+            'joinStudentSubjectTmaLog' => 'innerjoin',
             'studentSubjectTmaRecieved' => \common\models\StudentSubject::TMA_UPLOADED_ONLINE,
             'groupBy' => ['student.regional_code', 'regional.name', 'study_center.code', 'study_center.name', 'district.name', 'state.name'],
             'resultCount' => caching\ModelCache::RETURN_ALL
@@ -3996,6 +4015,7 @@ class Student extends BaseStudent implements IdentityInterface
             'joinRegional' => 'innerjoin',
             'joinState' => 'innerjoin',
             'joinDistrict' => 'innerjoin',
+             'joinStudentSubjectTmaLog' => 'innerjoin',
             'studentSubjectTmaRecieved' => \common\models\StudentSubject::TMA_UPLOADED_ONLINE,
             'groupBy' => ['student.enrollment_no', 'student.name','student.regional_code', 'regional.name', 'study_center.code', 'study_center.name', 'district.name', 'state.name'],
             'resultCount' => caching\ModelCache::RETURN_ALL

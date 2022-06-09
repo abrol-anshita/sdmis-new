@@ -789,11 +789,21 @@ class AuthController extends AdminController
         // throw new \components\exceptions\AppException('this report is closed for now');
         $this->layout = "tma-report";
 
+        $blockData = \common\models\BlockDate::getActiveTmaBlock();
         $queryParams = Yii::$app->request->queryParams;
         $params = [];
 
         if (isset($queryParams['academicYearCode']) && !empty($queryParams['academicYearCode'])) {
-            $params['academicYearCode'] = $queryParams['academicYearCode'];
+            $params['uploadYear'] = $queryParams['academicYearCode'];
+        }
+        else{
+            $params['uploadYear'] = $blockData['academicYearCode'];
+        }
+        
+        if (isset($queryParams['blockCode']) && !empty($queryParams['blockCode'])) {
+            $params['uploadBlock'] = $queryParams['blockCode'];
+        }else{
+             $params['uploadBlock'] = $blockData['blockCode'];
         }
 
         if (isset($queryParams['regionalStateName']) && !empty($queryParams['regionalStateName'])) {
@@ -804,6 +814,7 @@ class AuthController extends AdminController
             $params['regionalDistrictName'] = $queryParams['regionalDistrictName'];
         }
 
+        $params['tmaStatus'] = \common\models\StudentSubjectTmaLog::TMA_UPLOAD;
         $params['forceCache'] = true;
         $params['cacheTime'] = \common\components\caching\base\Cache::CACHE_FOR_1HR;
         $records = \common\models\Student::getStudentTmaRcWise($params);
@@ -817,7 +828,7 @@ class AuthController extends AdminController
     {
         // throw new \components\exceptions\AppException('this report is closed for now');
         $this->layout = "tma-report";
-
+         $blockData = \common\models\BlockDate::getActiveTmaBlock();
         $queryParams = Yii::$app->request->queryParams;
         $params = [];
 
@@ -842,7 +853,16 @@ class AuthController extends AdminController
         }
 
         if (isset($queryParams['academicYearCode']) && !empty($queryParams['academicYearCode'])) {
-            $params['academicYearCode'] = $queryParams['academicYearCode'];
+            $params['uploadYear'] = $queryParams['academicYearCode'];
+        }
+        else{
+            $params['uploadYear'] = $blockData['academicYearCode'];
+        }
+        
+        if (isset($queryParams['blockCode']) && !empty($queryParams['blockCode'])) {
+            $params['uploadBlock'] = $queryParams['blockCode'];
+        }else{
+             $params['uploadBlock'] = $blockData['blockCode'];
         }
 
         $params['forceCache'] = true;
@@ -875,7 +895,16 @@ class AuthController extends AdminController
         }
 
         if (isset($queryParams['academicYearCode']) && !empty($queryParams['academicYearCode'])) {
-            $params['academicYearCode'] = $queryParams['academicYearCode'];
+            $params['uploadYear'] = $queryParams['academicYearCode'];
+        }
+        else{
+            $params['uploadYear'] = $blockData['academicYearCode'];
+        }
+        
+        if (isset($queryParams['blockCode']) && !empty($queryParams['blockCode'])) {
+            $params['uploadBlock'] = $queryParams['blockCode'];
+        }else{
+             $params['uploadBlock'] = $blockData['blockCode'];
         }
 
         $params['forceCache'] = true;

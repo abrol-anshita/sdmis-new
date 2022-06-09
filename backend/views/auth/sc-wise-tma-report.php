@@ -17,6 +17,7 @@ $queryString =  substr($queryString, 0, -1);
 
 // $academicList = common\models\AcademicYear::getAcademicYears();
 $academicList = ['2021' => 2021];
+$blockCodeList = common\models\Block::getBlockStreamDropdown(['streamCode' => Stream::STREAM_1CODE]);
 $regionalCentre = \common\models\Regional::getRegionalCenterDropdown();
 $this->title = "Study Centre Wise Tma Data Status";
 
@@ -52,6 +53,16 @@ $this->registerJs("$(document).ready(function () {
                                         <option value="">Academic Year</option>
                                         <?php foreach ($academicList as $year => $text): ?>
                                             <option value="<?= $year ?>" <?= (isset($queryParam['academicYearCode']) && $queryParam['academicYearCode'] == $year) ? 'selected' : '' ?>><?= $text ?></option>
+                                        <?php endforeach; ?>
+                                    </select>                
+                                </div>
+                            </li>
+                            <li>
+                                <div class="form-group">
+                                    <select name="blockCode" class="form-control">
+                                        <option value="">Block</option>
+                                        <?php foreach ($blockCodeList as $key => $val): ?>
+                                            <option value="<?= $key ?>" <?= (isset($queryParam['blockCode']) && $queryParam['blockCode'] == $key) ? 'selected' : '' ?>><?= $val ?></option>
                                         <?php endforeach; ?>
                                     </select>                
                                 </div>

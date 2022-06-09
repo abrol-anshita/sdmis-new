@@ -15,7 +15,8 @@ foreach ($queryParam as $key => $value) {
 }
 $queryString =  substr($queryString, 0, -1);
 
-// $academicList = common\models\AcademicYear::getAcademicYears();
+//$academicList = common\models\AcademicYear::getAcademicYears();
+$blockCodeList = common\models\Block::getBlockStreamDropdown(['streamCode' => Stream::STREAM_1CODE]);
 $academicList = ['2021' => 2021];
 $this->title = "Regional Centre Wise Tma Status";
 
@@ -46,6 +47,16 @@ $this->registerJs("$(document).ready(function () {
                             </li>
                             <li>
                                 <div class="form-group">
+                                    <select name="blockCode" class="form-control">
+                                        <option value="">Block</option>
+                                        <?php foreach ($blockCodeList as $key => $val): ?>
+                                            <option value="<?= $key ?>" <?= (isset($queryParam['blockCode']) && $queryParam['blockCode'] == $key) ? 'selected' : '' ?>><?= $val ?></option>
+                                        <?php endforeach; ?>
+                                    </select>                
+                                </div>
+                            </li>
+<!--                            <li>
+                                <div class="form-group">
                                 <input type="text" value="<?=!empty($queryParam['regionalDistrictName']) ? $queryParam['regionalDistrictName']:''?>" name="regionalDistrictName" placeholder="District">
                                 </div>
                             </li>
@@ -53,7 +64,7 @@ $this->registerJs("$(document).ready(function () {
                                 <div class="form-group">
                                 <input type="text" value="<?=!empty($queryParam['regionalStateName']) ? $queryParam['regionalStateName']:''?>" name="regionalStateName" placeholder="State">
                                 </div>
-                            </li>
+                            </li>-->
                             
                             <?php
                                 $route = ['auth/rc-wise-tma-report'];
@@ -72,8 +83,6 @@ $this->registerJs("$(document).ready(function () {
                                 <th>REGIONAL CENTRE</th>
                                 <th>TOTAL STUDENTS</th>
                                 <th>TOTAL SUBJECTS</th>
-                                
-                                
                             </tr>
                         </thead>
                         <tbody>
