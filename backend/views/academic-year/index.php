@@ -2,125 +2,126 @@
 
 use yii\helpers\Html;
 use yii\grid\GridView;
+use yii\helpers\Url;
 
-$this->title = 'Academic Year Manager';
+$this->title = 'Academic Year';
+$url =  Url::toRoute(['/academic-year/save']);
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
+
+$this->params['breadcrumb'][] = ['label' => 'Dashboard / Masters', 'url' => Url::toRoute(['home/index'])];
+$this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
+$this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-search', 'url' => "javascript:;", 'class' => 'js-searchBreadcrumb'];
+$this->params['breadcrumbMenu'][] = ['label' => 'New', 'icon' => 'fa fa-plus', 'url' => $url];
 ?>
-<?= $this->render('/layouts/partials/_breadcrumb.php') ?>
-<div class="page-main-content">
-    <section class="container" >
-        <div class="content-wrap">
-            <div class="row">
-                <div class="col-md-12 col-sm-12 col-xs-12">
-                    <?= $this->render('/layouts/partials/flash-message.php') ?>
-                    <section class="widget__wrapper">
-                        <div class="table__structure table__structure-scrollable">
-                            <div class="table__structure__head">
-                                <div class="section-head">
-                                    <div class="section-head--title"><?= $this->title?></div>
-                                    <div class="section-head__optionSets">
-                                        <div class="section-head__optionSets--filter" style="flex: none;">Search <i class="icon fa fa-angle-down"></i></div>
-                                        <div class="section-head__optionSets--addButton">
-                                            <a class="" href="<?= yii\helpers\Url::toRoute(['academic-year/save']) ?>"><i class="fa fa-plus"></i> New</a>
-                                        </div>
-                                    </div>
-                                </div>
-                                <?= $this->render('partials/_search-form.php', ['model' => $searchModel]) ?>
-                            </div>
-                            <?php
-                            $gridView = GridView::begin([
-                                'tableOptions' => [
-                                    'class' => 'table'
+
+<!-- Main container -->
+<?= \backend\widgets\breadcrumb\BreadcrumbWidget::widget() ?>
+<div class="adm-c-mainContainer">
+    <div class="adm-c-alert__customized">
+        <?= $this->render('/layouts/partials/flash-message.php') ?>
+    </div>
+    <section class="adm-c-tableGrid  adm-c-tableGrid-xs design2" >
+        <div class="adm-c-tableGrid__wrapper">  
+            <div class="adm-c-tableGrid__wrapper__head">
+                
+                <?= $this->render('partials/_search-form.php', ['model' => $searchModel]) ?>
+            </div>
+                
+            <div class="adm-c-tableGrid__container">
+                <div class="table__structure table__structure-scrollable">
+                    <div class="table__structure__head"></div>
+                    <?php
+                        $gridView = GridView::begin([
+                            'tableOptions' => [
+                                'class' => 'table'
+                            ],
+                            'dataProvider' => $dataProvider,
+                            'summary' => "<div class='summary'>Showing <strong>{begin} - {end}</strong> of <strong>{totalCount}</strong> items.</div>",
+                            'layout' => "<div class='summary adm-u-flexed adm-u-align-center adm-u-justify-btw cmb-15'><div class='grid__results-summary'>{summary}</div><div class='summary-actions'>{pager}</div></div><div class='adm-c-tableGrid__box table-responsive withScroll $noDataClass'>{items}</div><div class='summary adm-u-flexed adm-u-align-center adm-u-justify-btw cmb-15'><div class='grid__results-summary'>{summary}</div><div class='summary-actions'>{pager}</div></div>",
+                            'emptyTextOptions' => ['class' => 'empty text-center'],
+                            'formatter' => ['class' => 'yii\i18n\Formatter', 'nullDisplay' => ''],
+                            'pager' => [
+                                'options' => ['class' =>  'pagination  cmr-10'],
+                                'prevPageLabel' => 'Previous',
+                                'nextPageLabel' => 'Next',
+                                'linkOptions' => ['class' => 'page-link'],
+                                'linkContainerOptions' => ['class' => 'page-item']
+                            ],
+                            'columns' => [
+                                [
+                                    'attribute' => 'code',
+                                    'filter' => false,
+                                    'sortLinkOptions' => ['class' => 'sort'],
                                 ],
-                                'dataProvider' => $dataProvider,
-                                'summary' => "<div class='summary'>Showing <b>{begin} - {end}</b> of <b>{totalCount}</b> items.</div>",
-                                'layout' => "<div class='table-responsive scrolling $noDataClass'>{items}</div>\n<div class='table__bottom-section'><div class='summary'>{summary}</div>\n<div class='table__bottom-section--pagination'>{pager}</div></div>",
-                                'emptyTextOptions' => ['class' => 'empty text-center'],
-                                'formatter' => ['class' => 'yii\i18n\Formatter', 'nullDisplay' => ''],
-                                'pager' => [
-                                    'prevPageLabel' => 'Previous',
-                                    'nextPageLabel' => 'Next',
+                                [
+                                    'attribute' => 'name',
+                                    'filter' => false,
+                                    'sortLinkOptions' => ['class' => 'sort'],
                                 ],
-                                'columns' => [
-                                    [
-                                        'attribute' => 'code',
-                                        'filter' => false,
-                                        'sortLinkOptions' => ['class' => 'sort'],
-                                    ],
-                                    [
-                                        'attribute' => 'name',
-                                        'filter' => false,
-                                        'sortLinkOptions' => ['class' => 'sort'],
-                                    ],
-                                    [
-                                        'attribute' => 'from_date',
-                                        'filter' => false,
-                                        'sortLinkOptions' => ['class' => 'sort'],
-                                        'value' => function($model){
-                                            return date('d-m-Y', strtotime($model->from_date));
+                                [
+                                    'attribute' => 'from_date',
+                                    'filter' => false,
+                                    'sortLinkOptions' => ['class' => 'sort'],
+                                    'value' => function($model){
+                                        return date('d-m-Y', strtotime($model->from_date));
+                                    }
+                                ],
+                                [
+                                    'attribute' => 'to_date',
+                                    'filter' => false,
+                                    'sortLinkOptions' => ['class' => 'sort'],
+                                    'value' => function($model){
+                                        return date('d-m-Y', strtotime($model->to_date));
+                                    }
+                                ],
+                                [
+                                    'attribute' => 'is_active',
+                                    'label' => 'Status',
+                                    'format' => 'raw',
+                                    'filter' => false,
+                                    'sortLinkOptions' => ['class' => 'sort'],
+                                    'value' => function ($model) {
+                                        if ($model->is_active) {
+                                            return Html::a("<span class='badge badge-success'><span class='title'>Active</span><i class='fa fa-spin fa-spinner spinner'></i> </span>", "javascript:;", ['class' => 'updateStatus', 'title' => 'Active', 'data-url' => yii\helpers\Url::toRoute(['academic-year/status', 'guid' => $model->guid])]);
                                         }
-                                    ],
-                                    [
-                                        'attribute' => 'to_date',
-                                        'filter' => false,
-                                        'sortLinkOptions' => ['class' => 'sort'],
-                                        'value' => function($model){
-                                            return date('d-m-Y', strtotime($model->to_date));
+                                        else {
+                                            return Html::a("<span class='badge badge-danger'><span class='title'>Inactive</span> <i class='fa fa-spin fa-spinner spinner'></i></span>", 'javascript:;', ['class' => 'updateStatus', 'title' => 'Inactive', 'data-url' => yii\helpers\Url::toRoute(['academic-year/status', 'guid' => $model->guid])]);
                                         }
-                                    ],
-                                    [
-                                        'attribute' => 'is_active',
-                                        'label' => 'Status',
-                                        'format' => 'raw',
-                                        'filter' => false,
-                                        'sortLinkOptions' => ['class' => 'sort'],
-                                        'value' => function ($model) {
-                                            if ($model->is_active) {
-                                                return Html::a("<span class='badge badge-success'><span class='title'>Active</span> <i class='fa fa-spin fa-spinner spinner'></i></span>", "javascript:;", ['class' => 'updateStatus', 'title' => 'Active', 'data-url' => yii\helpers\Url::toRoute(['academic-year/status', 'guid' => $model->guid])]);
-                                            }
-                                            else {
-                                                return Html::a("<span class='badge badge-danger'><span class='title'>Inactive</span> <i class='fa fa-spin fa-spinner spinner'></i></span>", 'javascript:;', ['class' => 'updateStatus', 'title' => 'Inactive', 'data-url' => yii\helpers\Url::toRoute(['academic-year/status', 'guid' => $model->guid])]);
-                                            }
+                                    },
+                                ],
+                                [
+                                    'header' => 'Action',
+                                    'class' => 'yii\grid\ActionColumn',
+                                    'template' => '{update} {delete}',
+                                    'buttons' => [
+                                        'update' => function ($url, $model, $key) {
+                                            return Html::a('<i class="far fa-edit"></i>', yii\helpers\Url::toRoute(['academic-year/save', 'guid' => $model->guid]), [
+                                                'title' => Yii::t('yii', 'Update'),
+                                                'class' => 'update action-bars__link'
+                                            ]);
+                                        },
+                                        'delete' => function ($url, $model, $key) {
+                                            return Html::a('<i class="far fa-trash-alt"></i>', yii\helpers\Url::toRoute(['academic-year/delete', 'guid' => $model->guid]), [
+                                                'title' => Yii::t('yii', 'Delete'),
+                                                'class' => 'delete action-bars__link deleteConfirmation',
+                                            ]);
                                         },
                                     ],
-                                    [
-                                        'header' => 'Action',
-                                        'class' => 'yii\grid\ActionColumn',
-                                        'template' => '{update} {delete}',
-                                        'buttons' => [
-                                            'update' => function ($url, $model, $key) {
-                                                return Html::a('<i class="fa fa-pencil"></i>', yii\helpers\Url::toRoute(['academic-year/save', 'guid' => $model->guid]), [
-                                                    'title' => Yii::t('yii', 'Update'),
-                                                    'class' => 'update'
-                                                ]);
-                                            },
-                                            'delete' => function ($url, $model, $key) {
-                                                return Html::a('<i class="fa fa-trash"></i>', yii\helpers\Url::toRoute(['academic-year/delete', 'guid' => $model->guid]), [
-                                                    'title' => Yii::t('yii', 'Delete'),
-                                                    'data-confirm' => Yii::t('yii', 'Are you sure to delete this record?'),
-                                                    'data-method' => 'post',
-                                                    'data-pjax' => '0',
-                                                    'class' => 'delete'
-                                                ]);
-                                            },
-                                        ],
-                                        'headerOptions' => [
-                                            'width' => '15%',
-                                            'class' => 'scrolling__element head'
-                                        ],
-                                        'contentOptions' => [
-                                            'class' => 'scrolling__element'
-                                        ]
+                                    'headerOptions' => [
+                                        'width' => '15%',
+                                        'class' => 'scrolling__element head'
                                     ],
+                                    'contentOptions' => [
+                                        'class' => 'scrolling__element'
+                                    ]
                                 ],
-                            ]);
+                            ],
+                        ]);
 
-                            $gridView->end();
-                            ?>
-                        </div>
-                    </section>
-                </div> 
-            </div>
+                        $gridView->end();
+                    ?>
+                </div>
+            </div>   
         </div>
     </section>
 </div>

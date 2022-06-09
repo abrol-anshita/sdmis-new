@@ -4,9 +4,7 @@ use yii\helpers\Html;
 $this->title = 'Dashboard / Masters/ Course / Create';
 $this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
 ?>
-<!-- Header Title -->
 <?= \backend\widgets\breadcrumb\BreadcrumbWidget::widget() ?>
-    <!-- Header title End -->
 
 <div class="adm-c-mainContainer">
     <div class="adm-c-alert__customized">
