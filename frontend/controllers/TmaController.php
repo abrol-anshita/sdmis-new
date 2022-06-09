@@ -40,11 +40,14 @@ class TmaController extends AppController
 
     public function actionIndex()
     {
-        $eligible = $this->_checkTmaUploadEligibility();
+        $blockData = \common\models\BlockDate::getActiveTmaBlock(\common\models\Stream::STREAM_1CODE);
+        if(empty($blockData)){
+             throw new \components\exceptions\AppException('TMA Uploading has been stopped', 403);
+        }
+        $eligible = $this->_checkTmaUploadEligibility($blockData);
         if(!$eligible){
            throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
         }  
-       $blockData = $this->_getTmaDates();
         $params = [
             'inTmaReceived' => [StudentSubject::TMA_NOT_RECEIVE, StudentSubject::TMA_FEE_RECEIVED, null],
             'studentId' => $this->_studentModel->id,
@@ -71,7 +74,7 @@ class TmaController extends AppController
         return $this->render('index', [
             'tma' => $result,
             'model' => $model,
-            'tmaDueDate' => $blockData['tma_receiving_end_date']
+            'tmaDueDate' => $blockData['tmaEndDate']
                     
         ]);
     }
@@ -79,8 +82,12 @@ class TmaController extends AppController
 	
     public function actionViewAndUploadTma($subjectCode)
     {
-        //return $this->redirect(['/registration/tma']);
-        $eligible = $this->_checkTmaUploadEligibility();
+        $blockData = \common\models\BlockDate::getActiveTmaBlock(\common\models\Stream::STREAM_1CODE);
+        if(empty($blockData)){
+             throw new \components\exceptions\AppException('TMA Uploading has been stopped', 403);
+        }
+        $eligible = $this->_checkTmaUploadEligibility($blockData);
+        
         if(!$eligible){
            throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
         }  
@@ -92,25 +99,22 @@ class TmaController extends AppController
             'resultFormat' => ModelCache::RETURN_TYPE_OBJECT, 
           
         ]);
+        
         if(empty($subjectModel)){
             throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
         }
-
-       $blockData = $this->_getTmaDates();
        
         $currentDateTime = date('Y-m-d H:i:s');
-        $tmaReceivingEndDateTime = date('Y-m-d 24:00:00', strtotime($blockData['tma_receiving_end_date']));
-        $tma_receiving_start_dateTime = date('Y-m-d 00:00:00', strtotime($blockData['tma_receiving_start_date']));
 
         //to show tma end date only in AppException
-        $tmaReceivingEndDate = date('d-m-Y', strtotime($blockData['tma_receiving_end_date']));
+        $tmaReceivingEndDate = date('d-m-Y', strtotime($blockData['tmaEndDate']));
         //to show tma end date only in AppException
         
-        if ($currentDateTime < $tma_receiving_start_dateTime || $currentDateTime > $tmaReceivingEndDateTime && $subjectModel['tma_received'] != StudentSubject::TMA_FEE_RECEIVED) {
+        if ($currentDateTime < $blockData['tmaStartDate']|| $currentDateTime > $blockData['tmaEndDate'] && $subjectModel['tma_received'] != StudentSubject::TMA_FEE_RECEIVED) {
             throw new \components\exceptions\AppException("Sorry, Currently we are not allowing you to upload Tma. \n As due date to upload tma was - [".$tmaReceivingEndDate."]\n To upload tma pay tma late fee",0,0,null,true);
         }
 
-        if(($currentDateTime > $tmaReceivingEndDateTime && $subjectModel['tma_received'] == StudentSubject::TMA_FEE_RECEIVED )){
+        if(($currentDateTime > $blockData['tmaEndDate'] && $subjectModel['tma_received'] == StudentSubject::TMA_FEE_RECEIVED )){
 
             $hasSubjectFees = false;
 
@@ -123,7 +127,7 @@ class TmaController extends AppController
             ]);
 
             foreach($studentFeesModel as $feeModel){
-                if ($feeModel['created_on'] > strtotime($tmaReceivingEndDateTime)){
+                if ($feeModel['created_on'] > strtotime($blockData['tmaEndDate'])){
                     $otherDetails = \yii\helpers\Json::decode($feeModel['other_details']);
                     if(in_array($subjectCode, $otherDetails['selectedSubjects'])){
                         $hasSubjectFees = true;
@@ -183,9 +187,8 @@ class TmaController extends AppController
                 $model->subject_code = $subjectCode;
                 $model->tma_papers = UploadedFile::getInstance($model, 'tma_papers');
                 $model->studentId = $this->_studentModel->id;
-                $academicYearCode = Yii::$app->request->post("academicYearCode");
-                $model->academicYearCode = $academicYearCode;
-                
+                $model->academicYearCode = $blockData['academicYearCode'];
+                $model->blockCode = $blockData['blockCode'];
                 if ($model->validate() && $model->save()) {               
                     $this->setSuccessMessage("Tma uploaded successfully.");
                     return $this->redirect(\yii\helpers\Url::toRoute(['/home/dashboard']));
@@ -197,57 +200,27 @@ class TmaController extends AppController
         return $this->render('view-and-upload-tma',[
             'tmaPapers' => $tmaPapers,
             'model' => $model,
-            'tmaDueDate' => $blockData['tma_receiving_end_date']
+            'tmaDueDate' => $blockData['tmaEndDate']
         ]);
         
     }
     
-    private function _getTmaDates(){
-        $current_block = \common\models\Block::getActiveBlock(\common\models\Stream::STREAM_1CODE);
-        $current_academic_code = \common\models\AcademicYear::getActiveAcademicYearCode(\common\models\Stream::STREAM_1CODE);
-       
-        if ($current_block == Block::STREAM_1BLOCK_1_CODE) {
-            $blockCode = Block::STREAM_1BLOCK_2_CODE;
-            $previousAcademicCode = $current_academic_code - 1;
-        }
-        if ($current_block == Block::STREAM_1BLOCK_2_CODE) {
-            $blockCode = Block::STREAM_1BLOCK_1_CODE;
-            $previousAcademicCode = $current_academic_code - 1;
-        }
-        $blockData = BlockDate::findByStreamCode(\common\models\Stream::STREAM_1CODE, [
-            'blockCode' =>  $blockCode,
-            'academicYearCode' => $previousAcademicCode,
-            'isActive' => 1
-        ]);
-        
-        return $blockData;
-    }
-    
-    private function _checkTmaUploadEligibility(){
+    private function _checkTmaUploadEligibility($blockData){
         $eligible = false;
         $student_block = $this->_studentModel->block_code;
         $student_academic_year = $this->_studentModel->academic_year_code;
-        $current_academic_code = \common\models\AcademicYear::getActiveAcademicYearCode(\common\models\Stream::STREAM_1CODE);
-        $current_block = \common\models\Block::getActiveBlock(\common\models\Stream::STREAM_1CODE);
-        $eligible_year = $current_academic_code - 5;
-        if ($current_block == Block::STREAM_1BLOCK_1_CODE) {
-            $blockCode = Block::STREAM_1BLOCK_1_CODE;
-            $previousAcademicCode = $current_academic_code - 1;
-        }
-        if ($current_block == Block::STREAM_1BLOCK_2_CODE) {
-            $blockCode = Block::STREAM_1BLOCK_1_CODE;
-            $previousAcademicCode = $current_academic_code;
-        }
         
-        if($student_academic_year == $current_academic_code && $student_block == $blockCode ){
+        $current_tma_academic_year = $blockData['academicYearCode'];
+        $eligible_year = $current_tma_academic_year - 4;
+        $current_tma_block = $blockData['blockCode'];
+        if($student_academic_year == $current_tma_academic_year && $student_block == $current_tma_block ){
+            $eligible = true;
+        }
+        if($student_academic_year == $eligible_year && $student_block == $current_tma_block){
             $eligible = true;
         }
         
-        if($student_academic_year < $current_academic_code && $student_academic_year > $eligible_year){
-            $eligible = true;
-        }
-        
-        if($student_academic_year == $eligible_year && $student_block == $current_block){
+        if($student_academic_year < $current_tma_academic_year && $student_academic_year > $eligible_year){
             $eligible = true;
         }
         
@@ -263,12 +236,15 @@ class TmaController extends AppController
 
     public function actionDownload()
     {
-        $eligible = $this->_checkTmaUploadEligibility();
+        $blockData = \common\models\BlockDate::getActiveTmaBlock(\common\models\Stream::STREAM_1CODE);
+        if(empty($blockData)){
+             throw new \components\exceptions\AppException('TMA Uploading has been stopped', 403);
+        }
+        $eligible = $this->_checkTmaUploadEligibility($blockData);
         if(!$eligible){
            throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
         }  
       
-        $blockData = $this->_getTmaDates();
         $params = [
             'inTmaReceived' => [StudentSubject::TMA_NOT_RECEIVE, StudentSubject::TMA_FEE_RECEIVED, null],
             'studentId' => $this->_studentModel->id,
@@ -295,7 +271,7 @@ class TmaController extends AppController
         return $this->render('download', [
             'tma' => $result,
             'model' => $model,
-            'tmaDueDate' => $blockData['tma_receiving_end_date']
+            'tmaDueDate' => $blockData['tmaEndDate']
                     
         ]);
     }

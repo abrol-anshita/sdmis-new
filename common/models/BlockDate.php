@@ -418,6 +418,36 @@ class BlockDate extends BaseBlockDate
         return false;
     }
     
+    public static function getActiveTmaBlock($params = [])
+    {
+        $blockData = BlockDate::findByStreamCode(Stream::STREAM_1CODE, [
+            'resultCount' => \common\models\caching\ModelCache::RETURN_ALL
+        ]);
+        if(empty($blockData)){
+            return false;
+        }
+        $currentDateTime = date('Y-m-d H:i:s');
+        $activeBlock = [];
+        foreach ($blockData as $key => $value) {
+            $startDateTime =  date('Y-m-d 00:00:00', strtotime($value['tma_receiving_start_date']));
+            $endDateTime = date('Y-m-d 24:00:00', strtotime($value['tma_receiving_end_date']));
+            if($currentDateTime > $startDateTime && $currentDateTime < $endDateTime){
+                $activeBlock = $value;
+                break;
+            }
+        }
+        if(empty($activeBlock)){
+            return false;
+        }
+        return [
+            'academicYearCode' => $activeBlock['academic_year_code'],
+            'blockCode' => $activeBlock['block_code'],
+            'tmaStartDate' => $activeBlock['tma_receiving_start_date'],
+            'tmaEndDate' => $activeBlock['tma_receiving_end_date'],
+            'examYear' => $activeBlock['exam_year']
+        ];
+    }
+    
     public static function getAITMAValidity()
     {
         $activeBlock = \common\models\Block::getActiveBlock(\common\models\Stream::STREAM_1CODE);

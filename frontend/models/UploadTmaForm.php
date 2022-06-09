@@ -28,6 +28,7 @@ class UploadTmaForm extends \yii\base\Model
     public $status;
     public $mediumCode;
     public $academicYearCode;
+    public $blockCode;
     
 
     /**
@@ -36,7 +37,7 @@ class UploadTmaForm extends \yii\base\Model
     public function rules()
     {
         return [
-            [['subject_code','studentId','tma_papers','academicYearCode'], 'required'],
+            [['subject_code','studentId','tma_papers','academicYearCode', 'blockCode'], 'required'],
             [['tma_papers'], 'file', 'extensions' => 'pdf', 'maxSize' => 5242880, 'tooBig' => 'The file size is too big. its size cannot exceed 5 mb.'],
             [['tma_media_id','mediumCode'], 'integer'],
             
@@ -99,20 +100,20 @@ class UploadTmaForm extends \yii\base\Model
             $oldTmaReceived = $studentSubjectModal->tma_received;
             $studentSubjectModal->tma_media_id = $tma_media_id;
             $studentSubjectModal->tma_medium_code  = !empty($this->mediumCode) ? $this->mediumCode : "" ;
-
+            $studentSubjectModal->tma_upload_date = date('Y-m-d');
             if($oldTmaReceived == StudentSubject::TMA_FEE_RECEIVED){
                 $studentSubjectModal->tma_received = StudentSubject::TMA_UPLOADED_ONLINE_WITH_LATE_FEE;
             }else{
                 $studentSubjectModal->tma_received = StudentSubject::TMA_UPLOADED_ONLINE;
             }
-            if($studentSubjectModal->save(true,['tma_media_id', 'tma_received','tma_medium_code'])){
+            if($studentSubjectModal->save(true,['tma_media_id', 'tma_received','tma_medium_code', 'tma_upload_date'])){
                 $loggingParams = [
                     'student_id' => $this->studentId,
                     'status' => $this->status,
                     'subject_code' => $this->subject_code,
                     'media_id' => $tma_media_id,
                     'academic_year_code' => $this->academicYearCode,
-                    'block_code' => \common\models\Block::getActiveBlock(\common\models\Stream::STREAM_1CODE),
+                    'block_code' => $this->blockCode
                     
                 ];
                 \common\models\StudentSubjectTmaLog::saveLog($loggingParams);
@@ -121,12 +122,6 @@ class UploadTmaForm extends \yii\base\Model
                 print_r($studentSubjectModal->errors);exit;
             }
            
-            // if(!empty($oldTmaMedia)){
-            //     $media = \common\models\Media::findById($oldTmaMedia,[
-            //         'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
-            //     ]);
-            //     $media->delete();
-            // }
             $transaction->commit();
             return true;
         } catch(\Exception $e){
