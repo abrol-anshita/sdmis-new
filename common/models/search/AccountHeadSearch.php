@@ -33,7 +33,7 @@ class AccountHeadSearch extends AccountHead {
     public function search($params)
     {
         $query = AccountHead::find()
-                ->where('account_head.is_delete = :isDeleted', [':isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO]);
+                ->where('account_head.is_deleted = :isDeleted', [':isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO]);
 
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
