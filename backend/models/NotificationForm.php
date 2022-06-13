@@ -83,13 +83,15 @@ class NotificationForm extends \yii\base\Model
         }
 
        
-        $activeBlock = Block::getActiveBlock(Stream::STREAM_1CODE);
-        $blockCode = Block::STREAM_1BLOCK_2_CODE;
-        if($activeBlock == Block::STREAM_1BLOCK_2_CODE){
-             $blockCode = Block::STREAM_1BLOCK_1_CODE;
+        $academicYearCode = \common\models\AcademicYear::getActiveAcademicYearCode(Stream::STREAM_1CODE);
+        $activeBlock = \common\models\Block::getActiveBlock(Stream::STREAM_1CODE);
+        if ($activeBlock == Block::STREAM_1BLOCK_2_CODE) {
+                $blockCode = Block::STREAM_1BLOCK_1_CODE;
+        }else{
+             $blockCode = Block::STREAM_1BLOCK_2_CODE;
+             $academicYearCode = $academicYearCode - 1;
         }
-        $activeAcademicYear = AcademicYear::getActiveAcademicYearCode(\common\models\Stream::STREAM_1CODE);
-        $modelAQ->andWhere('pcp_study_centre_allocation.academic_year_code =:academicYearCode', [':academicYearCode' => $activeAcademicYear]);
+        $modelAQ->andWhere('pcp_study_centre_allocation.academic_year_code =:academicYearCode', [':academicYearCode' => $academicYearCode]);
         $modelAQ->andWhere('pcp_study_centre_allocation.block_code =:blockCode', [':blockCode' => $blockCode]);
 
 
@@ -101,13 +103,14 @@ class NotificationForm extends \yii\base\Model
     
     private function _buildPCPReport($records)
     {
-        $activeBlock = Block::getActiveBlock(Stream::STREAM_1CODE);
-        $blockCode = Block::STREAM_1BLOCK_2_CODE;
-        if($activeBlock == Block::STREAM_1BLOCK_2_CODE){
-             $blockCode = Block::STREAM_1BLOCK_1_CODE;
+        $academicYearCode = \common\models\AcademicYear::getActiveAcademicYearCode(Stream::STREAM_1CODE);
+        $activeBlock = \common\models\Block::getActiveBlock(Stream::STREAM_1CODE);
+        if ($activeBlock == Block::STREAM_1BLOCK_2_CODE) {
+                $blockCode = Block::STREAM_1BLOCK_1_CODE;
+        }else{
+             $blockCode = Block::STREAM_1BLOCK_2_CODE;
+             $academicYearCode = $academicYearCode - 1;
         }
-       //$activeBlockCode = Block::getActiveBlock(\common\models\Stream::STREAM_1CODE);
-        $activeAcademicYear = AcademicYear::getActiveAcademicYearCode(\common\models\Stream::STREAM_1CODE);
         foreach ($records as $key => $record) {
             $queryParams = [
                 'selectCols' => [
@@ -117,13 +120,13 @@ class NotificationForm extends \yii\base\Model
                     'study_center.code'
                 ],
                 'joinStudyCentre' => 'innerJoin',
-                'academicYearCode' => $activeAcademicYear,
+                'academicYearCode' => $academicYearCode,
                 'blockCode' => $blockCode,
                 'resultCount' => \common\models\caching\ModelCache::RETURN_ALL
             ];
             
             $allocations = PcpStudyCentreAllocation::findByPcpCentreId($record['pcp_centre_id'], $queryParams);
-           // print_r($allocations);
+           // print_r($allocations);exit;
             $studyCentres = [];
             if(!empty($allocations)){
                 $secStudyCentres = [];
@@ -164,7 +167,7 @@ class NotificationForm extends \yii\base\Model
                     unset($records[$key]);
                 }else{
                     $subjectParams = [
-                        'academicYearCode' => $activeAcademicYear,
+                        'academicYearCode' => $academicYearCode,
                         'blockCode' => $blockCode,
                        
                     ];

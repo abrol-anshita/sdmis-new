@@ -1146,58 +1146,58 @@ class AdminSidebarWidget extends Widget
                     ],
                 ],
             ],
-            'tma-receiving' => [
-                'icon' => 'fa fa-list',
-                'url' => 'javascript:void()',
-                'name' => 'TMA Receiving List',
-                'children' => [
-                    [
-                        'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/student/tma-received-list']),
-                        'name' => 'Current Session Students',
-                    ],
-                    [
-                        'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/student/tma-archived-received-list']),
-                        'name' => 'Previous Year Students',
-                    ],
-                    [
-                        'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/student/tma-late-fee-received-list']),
-                        'name' => 'Late Fee  Students',
-                    ],
-                    [
-                        'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/report/tma-report/tma-recieved-rc-ai']),
-                        'name' => 'TMA Recievced And not Mark Report',
-                    ],
-                    [
-                        'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/report/tma-report/region-wise-tma-report']),
-                        'name' => 'RC wise TMA Recievced And not Mark Report',
-                    ],
-                ],
-            ],
+//            'tma-receiving' => [
+//                'icon' => 'fa fa-list',
+//                'url' => 'javascript:void()',
+//                'name' => 'TMA Receiving List',
+//                'children' => [
+//                    [
+//                        'icon' => 'fa fa-angle-double-right',
+//                        'url' => Url::toRoute(['/student/tma-received-list']),
+//                        'name' => 'Current Session Students',
+//                    ],
+//                    [
+//                        'icon' => 'fa fa-angle-double-right',
+//                        'url' => Url::toRoute(['/student/tma-archived-received-list']),
+//                        'name' => 'Previous Year Students',
+//                    ],
+//                    [
+//                        'icon' => 'fa fa-angle-double-right',
+//                        'url' => Url::toRoute(['/student/tma-late-fee-received-list']),
+//                        'name' => 'Late Fee  Students',
+//                    ],
+//                    [
+//                        'icon' => 'fa fa-angle-double-right',
+//                        'url' => Url::toRoute(['/report/tma-report/tma-recieved-rc-ai']),
+//                        'name' => 'TMA Recievced And not Mark Report',
+//                    ],
+//                    [
+//                        'icon' => 'fa fa-angle-double-right',
+//                        'url' => Url::toRoute(['/report/tma-report/region-wise-tma-report']),
+//                        'name' => 'RC wise TMA Recievced And not Mark Report',
+//                    ],
+//                ],
+//            ],
             'tma-marking' => [
                 'icon' => 'fa fa-list',
                 'url' => 'javascript:void()',
                 'name' => 'TMA Marking',
                 'children' => [
-                    [
-                        'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/student/tma-list']),
-                        'name' => 'Current Session Students',
-                    ],
-                    [
-                        'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/student/tma-archived-list']),
-                        'name' => 'Previous Year Students',
-                    ],
-                    [
-                        'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/student/tma-late-fee-list']),
-                        'name' => 'Late Fee  Students',
-                    ],
+//                    [
+//                        'icon' => 'fa fa-angle-double-right',
+//                        'url' => Url::toRoute(['/student/tma-list']),
+//                        'name' => 'Current Session Students',
+//                    ],
+//                    [
+//                        'icon' => 'fa fa-angle-double-right',
+//                        'url' => Url::toRoute(['/student/tma-archived-list']),
+//                        'name' => 'Previous Year Students',
+//                    ],
+//                    [
+//                        'icon' => 'fa fa-angle-double-right',
+//                        'url' => Url::toRoute(['/student/tma-late-fee-list']),
+//                        'name' => 'Late Fee  Students',
+//                    ],
                      [
                         'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/student/tma-student-subject-list']),
@@ -2549,48 +2549,48 @@ class AdminSidebarWidget extends Widget
                 'url' => Url::toRoute(['/modules/study-center/payment-history']),
                 'name' => 'Payment History',
             ],            
-            'tma-receiving' => [
-                'icon' => 'fa fa-graduation-cap',
-                'url' => 'javascript:void()',
-                'name' => 'TMA Receiving Manager',
-                'children' => [
-                    [
-                        'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/modules/study-center/tma-received-list']),
-                        'name' => 'Current Session Students',
-                    ],
-                    [
-                        'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/modules/study-center/tma-archived-received-list']),
-                        'name' => 'Previous Year Students',
-                    ],
-                    [
-                        'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/modules/study-center/tma-late-fee-received-list']),
-                        'name' => 'Late Fee Students',
-                    ],
-                ],
-            ],
+//            'tma-receiving' => [
+//                'icon' => 'fa fa-graduation-cap',
+//                'url' => 'javascript:void()',
+//                'name' => 'TMA Receiving Manager',
+//                'children' => [
+//                    [
+//                        'icon' => 'fa fa-angle-double-right',
+//                        'url' => Url::toRoute(['/modules/study-center/tma-received-list']),
+//                        'name' => 'Current Session Students',
+//                    ],
+//                    [
+//                        'icon' => 'fa fa-angle-double-right',
+//                        'url' => Url::toRoute(['/modules/study-center/tma-archived-received-list']),
+//                        'name' => 'Previous Year Students',
+//                    ],
+//                    [
+//                        'icon' => 'fa fa-angle-double-right',
+//                        'url' => Url::toRoute(['/modules/study-center/tma-late-fee-received-list']),
+//                        'name' => 'Late Fee Students',
+//                    ],
+//                ],
+//            ],
             'tma-marking' => [
                 'icon' => 'fa fa-graduation-cap',
                 'url' => 'javascript:void()',
                 'name' => 'TMA Manager',
                 'children' => [
-                    [
-                        'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/modules/study-center/tma-list']),
-                        'name' => 'Current Session Students',
-                    ],
-                    [
-                        'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/modules/study-center/tma-archived-list']),
-                        'name' => 'Previous Year Students',
-                    ],
-                    [
-                        'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/modules/study-center/tma-late-fee-list']),
-                        'name' => 'Late Fee Students',
-                    ],
+//                    [
+//                        'icon' => 'fa fa-angle-double-right',
+//                        'url' => Url::toRoute(['/modules/study-center/tma-list']),
+//                        'name' => 'Current Session Students',
+//                    ],
+//                    [
+//                        'icon' => 'fa fa-angle-double-right',
+//                        'url' => Url::toRoute(['/modules/study-center/tma-archived-list']),
+//                        'name' => 'Previous Year Students',
+//                    ],
+//                    [
+//                        'icon' => 'fa fa-angle-double-right',
+//                        'url' => Url::toRoute(['/modules/study-center/tma-late-fee-list']),
+//                        'name' => 'Late Fee Students',
+//                    ],
                     [
                         'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/modules/study-center/tma-student-subject-list']),
@@ -2926,52 +2926,52 @@ class AdminSidebarWidget extends Widget
                     ],
                 ],
             ],
-            'TMA Receiving' => [
-                'icon' => 'fa fa-graduation-cap',
-                'url' => 'javascript:void()',
-                'name' => 'TMA Receiving',
-                'children' => [
-                    [
-                        'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/modules/project-manager/tma-received-list']),
-                        'name' => 'Current Session Students',
-                    ],
-                    [
-                        'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/modules/project-manager/tma-archived-received-list']),
-                        'name' => 'Previous Year Students',
-                    ],
-                    [
-                        'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/modules/project-manager/tma-late-fee-received-list']),
-                        'name' => 'Late Fee Students',
-                    ],
-
-                ],
-            ],
-            'TMA Marking' => [
-                'icon' => 'fa fa-graduation-cap',
-                'url' => 'javascript:void()',
-                'name' => 'TMA Marking',
-                'children' => [
-                    [
-                        'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/modules/project-manager/tma-list']),
-                        'name' => 'Current Session Students',
-                    ],
-                    [
-                        'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/modules/project-manager/tma-archived-list']),
-                        'name' => 'Previous Year Students',
-                    ],
-                    [
-                        'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/modules/project-manager/tma-late-fee-list']),
-                        'name' => 'Late Fee Students',
-                    ],
-
-                ],
-            ],
+//            'TMA Receiving' => [
+//                'icon' => 'fa fa-graduation-cap',
+//                'url' => 'javascript:void()',
+//                'name' => 'TMA Receiving',
+//                'children' => [
+//                    [
+//                        'icon' => 'fa fa-angle-double-right',
+//                        'url' => Url::toRoute(['/modules/project-manager/tma-received-list']),
+//                        'name' => 'Current Session Students',
+//                    ],
+//                    [
+//                        'icon' => 'fa fa-angle-double-right',
+//                        'url' => Url::toRoute(['/modules/project-manager/tma-archived-received-list']),
+//                        'name' => 'Previous Year Students',
+//                    ],
+//                    [
+//                        'icon' => 'fa fa-angle-double-right',
+//                        'url' => Url::toRoute(['/modules/project-manager/tma-late-fee-received-list']),
+//                        'name' => 'Late Fee Students',
+//                    ],
+//
+//                ],
+//            ],
+//            'TMA Marking' => [
+//                'icon' => 'fa fa-graduation-cap',
+//                'url' => 'javascript:void()',
+//                'name' => 'TMA Marking',
+//                'children' => [
+//                    [
+//                        'icon' => 'fa fa-angle-double-right',
+//                        'url' => Url::toRoute(['/modules/project-manager/tma-list']),
+//                        'name' => 'Current Session Students',
+//                    ],
+//                    [
+//                        'icon' => 'fa fa-angle-double-right',
+//                        'url' => Url::toRoute(['/modules/project-manager/tma-archived-list']),
+//                        'name' => 'Previous Year Students',
+//                    ],
+//                    [
+//                        'icon' => 'fa fa-angle-double-right',
+//                        'url' => Url::toRoute(['/modules/project-manager/tma-late-fee-list']),
+//                        'name' => 'Late Fee Students',
+//                    ],
+//
+//                ],
+//            ],
             'bulk_transaction' => [
                 'icon' => 'fa fa-graduation-cap',
                 'url' => 'javascript:void()',
