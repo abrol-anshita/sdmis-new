@@ -83,7 +83,7 @@ class StudyCenterSearch extends StudyCenter
             'study_center.country_code' => $this->country_code,
             'study_center.state_code' => $this->state_code,
             'study_center.district_code' => $this->district_code,
-            //'regional_center_code' => $this->regional_center_code,
+            'regional_center_code' => $this->regional_center_code,
             'is_science' => $this->is_science,
             'study_center_type' => $this->study_center_type,
             'category' => $this->category,
