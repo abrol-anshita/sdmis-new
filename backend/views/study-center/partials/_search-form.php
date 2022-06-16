@@ -5,7 +5,7 @@ use common\models\StudyCenterSearch;
 $searchParams = Yii::$app->request->queryParams;
 $countryDropDownList = common\models\location\Country::getCountryDropdown();
 $stateDropDownList = common\models\location\State::getStateDropdown();
-$districtList = \common\models\location\District::getDistrictDropdown();
+$districtList = \common\models\location\District::getDistrictDropdown(['stateCode' => $model->state_code]);
 $form = \yii\bootstrap\ActiveForm::begin([
             'id' => 'StudyCenterSearchForm',
             'action' => \yii\helpers\Url::toRoute(['study-center/index']),
@@ -151,3 +151,17 @@ $form = \yii\bootstrap\ActiveForm::begin([
     </ul>
 </div>
 <?php \yii\bootstrap\ActiveForm::end(); ?>
+<?php
+$this->registerJs('
+            $("#studycentersearch-state_code").on("change", function(){
+                if(!$(this).val()){
+                    return;
+                }
+                $.post( "' . Yii::$app->urlManager->createUrl('common/location/get-district') . '",{ statecode: $(this).val() } , function( data ) {  
+                    if(data.success == 1){
+                        $("#studycentersearch-district_code").html(data.template);
+                        $("#studycentersearch-district_code").trigger("chosen:updated");
+                    }
+                });
+            });   
+');
