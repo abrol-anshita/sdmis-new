@@ -12,6 +12,8 @@ $form = \yii\bootstrap\ActiveForm::begin([
             'method' => 'GET',
     'options' => [
         'autocomplete' => 'off'
+
+        
     ]
         ]);
 ?>
