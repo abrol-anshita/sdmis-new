@@ -271,9 +271,9 @@ $this->title = 'Dashboard';
                                             <div class="counters__wrapper__main--tile__action">
                                                 <ul>
                                               		<?php
-                                                        $studentExamSubjects = \common\models\StudentExamSubjectApril20::findByStudentId($studentModel->id, [
-                                                            'existOnly' => true
-                                                        ])
+//                                                        $studentExamSubjects = \common\models\StudentExamSubjectApril20::findByStudentId($studentModel->id, [
+//                                                            'existOnly' => true
+//                                                        ])
                                                     ?>
                                                     <?php  //if($studentExamSubjects): ?>
                                                         <?php

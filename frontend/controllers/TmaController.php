@@ -38,6 +38,37 @@ class TmaController extends AppController
         return $parentAction;
     }
 
+    public function actionDownload()
+    {
+        $blockData = \common\models\BlockDate::getActiveTmaBlock(\common\models\Stream::STREAM_1CODE);
+        if(empty($blockData)){
+             throw new \components\exceptions\AppException('TMA Uploading has been stopped', 403);
+        }
+        $eligible = $this->_checkTmaUploadEligibility($blockData);
+        if(!$eligible){
+           throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
+        }  
+      
+        $model = $this->_getStudentAllTmaAvailable($blockData);
+        if(empty($model)) {
+           $this->setErrorMessage("Sorry, You cannot download Tma as there is no Assignments Available");
+           return $this->redirect(\yii\helpers\Url::toRoute(['/home/dashboard']));
+        }
+
+        $result = [];
+        foreach($model as $tma){
+            $subjectCode = $tma->subjectCode->code;
+            $result[$subjectCode][] = $tma;
+        }
+
+        return $this->render('download', [
+            'tma' => $result,
+            'model' => $model,
+            'tmaDueDate' => $blockData['tmaEndDate']
+                    
+        ]);
+    }
+    
     public function actionIndex()
     {
         $blockData = \common\models\BlockDate::getActiveTmaBlock(\common\models\Stream::STREAM_1CODE);
@@ -48,17 +79,9 @@ class TmaController extends AppController
         if(!$eligible){
            throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
         }  
-        $params = [
-            'inTmaReceived' => [StudentSubject::TMA_NOT_RECEIVE, StudentSubject::TMA_FEE_RECEIVED, null],
-            'studentId' => $this->_studentModel->id,
-            'academicYearCode' => \common\models\AcademicYear::getActiveAcademicYearCode(\common\models\Stream::STREAM_1CODE),
-            'isVerified' => \common\models\Tma::IS_VERIFIED_YES,
-            'isDeleted' => \common\models\Tma::IS_DELETED_NO,
-            'joinWithStudentSubject' => 'innerJoin'
-        ];
-
-        $model = \common\models\Tma::getAllTmaPapers($params);
-        //echo '<pre>';print_r($model);die;
+        
+        $model = $this->_getStudentAllTmaAvailable($blockData);
+       
         if(empty($model)) {
            $this->setErrorMessage("Sorry, You canot download Tma as there is no Assignments Available");
            return $this->redirect(\yii\helpers\Url::toRoute(['/home/dashboard']));
@@ -68,9 +91,7 @@ class TmaController extends AppController
         foreach($model as $tma){
             $subjectCode = $tma->subjectCode->code;
             $result[$subjectCode][] = $tma;
-            
         }
-
         return $this->render('index', [
             'tma' => $result,
             'model' => $model,
@@ -86,12 +107,21 @@ class TmaController extends AppController
         if(empty($blockData)){
              throw new \components\exceptions\AppException('TMA Uploading has been stopped', 403);
         }
+        
+        // get uploaded TMA by Admin
+        $tmaPapers = $this->_getTmaAvailable($subjectCode, $blockData);
+        if(empty($tmaPapers)){
+            throw new \components\exceptions\AppException('No TMA available', 403);
+        }
+        
+        // Check Student Eligibilty to upload TMA
         $eligible = $this->_checkTmaUploadEligibility($blockData);
         
         if(!$eligible){
            throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
         }  
-
+        
+        // Check Student eligible to upload TMA for particular subject only if not uploaded
         $subjectModel = StudentSubject::findByStudentId($this->_studentModel->id, [
             'subjectCode' => $subjectCode,
             'isToc' => StudentSubject::IS_TOC_NO,
@@ -114,74 +144,28 @@ class TmaController extends AppController
             throw new \components\exceptions\AppException("Sorry, Currently we are not allowing you to upload Tma. \n As due date to upload tma was - [".$tmaReceivingEndDate."]\n To upload tma pay tma late fee",0,0,null,true);
         }
 
+        // Check If TMA Late Fee paid for the subject in current year
         if(($currentDateTime > $blockData['tmaEndDate'] && $subjectModel['tma_received'] == StudentSubject::TMA_FEE_RECEIVED )){
-
-            $hasSubjectFees = false;
-
-            //to check tma late fee paid for current year or not
-            $studentFeesModel = StudentFee::findByStudentId($this->_studentModel->id, [
-                'module' => StudentFee::MODULE_TMA_FEE,
-                'payStatus' => StudentFee::STATUS_PAID,
-                'resultCount' => ModelCache::RETURN_ALL,
-                'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
-            ]);
-
-            foreach($studentFeesModel as $feeModel){
-                if ($feeModel['created_on'] > strtotime($blockData['tmaEndDate'])){
-                    $otherDetails = \yii\helpers\Json::decode($feeModel['other_details']);
-                    if(in_array($subjectCode, $otherDetails['selectedSubjects'])){
-                        $hasSubjectFees = true;
-                        break;
-                    }
-                }
-            }
-
-
+            $hasSubjectFees = $this->_checkTmaFeePaid($subjectCode, $blockData);
             if(!$hasSubjectFees){
                 throw new \components\exceptions\AppException("2Sorry, Currently we are not allowing you to upload Tma. \n As due date to upload tma was - [".$tmaReceivingEndDate."]\n To upload tma pay tma late fee",0,0,null,true);
             }
-
-
-            if ($hasSubjectFees) {
-
-                $studentSubject = StudentSubject::findByStudentId($this->_studentModel->id, [
-                    'subjectCode' => $subjectCode,
-                    'isToc' => StudentSubject::IS_TOC_NO,
-                    'isTmaReceived' => StudentSubject::TMA_FEE_RECEIVED,
-                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT 
-
-                ]);
-                if (empty($studentSubject)){
-                    throw new \components\exceptions\AppException("Sorry, Currently we are not allowing you to upload Tma. \n As due date to upload tma was - [".$tmaReceivingEndDate."]\n To upload tma pay tma late fee",0,0,null,true);
-                }
-            }
-
+        }
+        
+        // If Public Exam Fee Paid by previous year student
+        if(is_array($eligible)){
+           $eligibleSubjects = \yii\helpers\ArrayHelper::getColumn($eligible, 'subject_code');
+           if(!in_array($subjectCode,$eligibleSubjects)){
+               throw new \components\exceptions\AppException("Public Exam Fee not paid for this subject",0,0,null,false);
+           } 
         }
 
         $model = new \frontend\models\UploadTmaForm;
-
         $model->status = \common\models\StudentSubjectTmaLog::TMA_UPLOAD;
-
         $model->subject_code = $subjectCode;
         $model->studentId = $this->_studentModel->id;
-
-
-        $tmaPapers = \common\models\Tma::findBySubjectCode($subjectCode, [
-            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT, 
-            'resultCount' => ModelCache::RETURN_ALL,
-            'isVerified' => \common\models\Tma::IS_VERIFIED_YES,
-            'isDeleted' => \common\models\Tma::IS_DELETED_NO,
-        ]);
-
-        if(empty($tmaPapers)){
-            throw new \components\exceptions\AppException('No TMA available', 403);
-        }
-
-        // echo '<pre>';
-        // print_r($tmaPapers);die;
-
+        
         if (Yii::$app->request->isPost && !empty($subjectCode) &&  $model->load(Yii::$app->request->post()) ) {
-            
                 $mediumCode = Yii::$app->request->post('mediumCode');
                 $model->mediumCode = !empty($mediumCode) ? $mediumCode : ''; 
                 $model->subject_code = $subjectCode;
@@ -205,23 +189,102 @@ class TmaController extends AppController
         
     }
     
+    /**
+     * To check if TMA is uploaded by Admin
+     * @param type $subjectCode
+     * @param type $blockData
+     * @return type
+     */
+    private function _getTmaAvailable($subjectCode, $blockData){
+        $tmaPapers = \common\models\Tma::findBySubjectCode($subjectCode, [
+            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT, 
+            'resultCount' => ModelCache::RETURN_ALL,
+            'isVerified' => \common\models\Tma::IS_VERIFIED_YES,
+            'isDeleted' => \common\models\Tma::IS_DELETED_NO,
+            'academicYearCode' => $blockData['academicYearCode']
+        ]);
+        return $tmaPapers;
+    }
+    
+    /**
+     * To check if TMA Fee Paid in the current session for the subject
+     * @param type $subjectCode
+     * @param type $blockData
+     * @return boolean
+     */
+    private function _checkTmaFeePaid($subjectCode, $blockData){
+        $hasSubjectFees = false;
+
+        //to check tma late fee paid for current year or not
+        $studentFeesModel = StudentFee::findByStudentId($this->_studentModel->id, [
+            'module' => StudentFee::MODULE_TMA_FEE,
+            'payStatus' => StudentFee::STATUS_PAID,
+            'resultCount' => ModelCache::RETURN_ALL,
+            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+        ]);
+
+        foreach($studentFeesModel as $feeModel){
+            if ($feeModel['created_on'] > strtotime($blockData['tmaEndDate'])){
+                $otherDetails = \yii\helpers\Json::decode($feeModel['other_details']);
+                if(in_array($subjectCode, $otherDetails['selectedSubjects'])){
+                    $hasSubjectFees = true;
+                    break;
+                }
+            }
+        }
+        
+        return $hasSubjectFees;
+
+//        if(!$hasSubjectFees){
+//            throw new \components\exceptions\AppException("2Sorry, Currently we are not allowing you to upload Tma. \n As due date to upload tma was - [".$tmaReceivingEndDate."]\n To upload tma pay tma late fee",0,0,null,true);
+//        }
+//
+//
+//        if ($hasSubjectFees) {
+//
+//            $studentSubject = StudentSubject::findByStudentId($this->_studentModel->id, [
+//                'subjectCode' => $subjectCode,
+//                'isToc' => StudentSubject::IS_TOC_NO,
+//                'isTmaReceived' => StudentSubject::TMA_FEE_RECEIVED,
+//                'resultFormat' => ModelCache::RETURN_TYPE_OBJECT 
+//
+//            ]);
+//            if (empty($studentSubject)){
+//                throw new \components\exceptions\AppException("Sorry, Currently we are not allowing you to upload Tma. \n As due date to upload tma was - [".$tmaReceivingEndDate."]\n To upload tma pay tma late fee",0,0,null,true);
+//            }
+//        }
+    }
+    
+    /**
+     * Check if student is eligible to upload TMA
+     * @param type $blockData
+     * @return boolean
+     */
     private function _checkTmaUploadEligibility($blockData){
         $eligible = false;
         $student_block = $this->_studentModel->block_code;
         $student_academic_year = $this->_studentModel->academic_year_code;
+        $prev_student = false;
         
         $current_tma_academic_year = $blockData['academicYearCode'];
+        
         $eligible_year = $current_tma_academic_year - 4;
         $current_tma_block = $blockData['blockCode'];
+       
         if($student_academic_year == $current_tma_academic_year && $student_block == $current_tma_block ){
             $eligible = true;
         }
+        
+        if($student_academic_year == $current_tma_academic_year && $student_block != $current_tma_block ){
+             $prev_student = true;
+        }
+        
         if($student_academic_year == $eligible_year && $student_block == $current_tma_block){
-            $eligible = true;
+            $prev_student = true;
         }
         
         if($student_academic_year < $current_tma_academic_year && $student_academic_year > $eligible_year){
-            $eligible = true;
+            $prev_student = true;
         }
         
         if($this->_studentModel->stream_code != \common\models\Stream::STREAM_1CODE){
@@ -231,49 +294,38 @@ class TmaController extends AppController
             $eligible = false;
         }
         
+        // Check if exam Fee paid by previous year student
+        if($prev_student){
+            $params['academicYearCode'] = $blockData['examYear'];
+            $params['blockCode'] = $blockData['blockCode'];
+            $params['resultCount'] = ModelCache::RETURN_ALL;
+            $params['inTmaReceived'] = [StudentSubject::TMA_FEE_RECEIVED, StudentSubject::TMA_NOT_RECEIVE, null];
+            $params['selectCols'] = ['student_id', 'subject_code'];
+            $params['joinWithStudentSubject'] = 'innerjoin';
+            $studentExamSubjects = \common\models\StudentExamSubject::findByStudentId($this->_studentModel->id, $params );
+            if(!empty($studentExamSubjects)){
+                return $studentExamSubjects;
+            }else{
+                return $eligible;
+            }
+        }
         return $eligible;
     }
 
-    public function actionDownload()
-    {
-        $blockData = \common\models\BlockDate::getActiveTmaBlock(\common\models\Stream::STREAM_1CODE);
-        if(empty($blockData)){
-             throw new \components\exceptions\AppException('TMA Uploading has been stopped', 403);
-        }
-        $eligible = $this->_checkTmaUploadEligibility($blockData);
-        if(!$eligible){
-           throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
-        }  
-      
+    
+    private function _getStudentAllTmaAvailable($blockData){
+        
         $params = [
-            'inTmaReceived' => [StudentSubject::TMA_NOT_RECEIVE, StudentSubject::TMA_FEE_RECEIVED, null],
-            'studentId' => $this->_studentModel->id,
-            'academicYearCode' => \common\models\AcademicYear::getActiveAcademicYearCode(\common\models\Stream::STREAM_1CODE),
-            'isVerified' => \common\models\Tma::IS_VERIFIED_YES,
-            'isDeleted' => \common\models\Tma::IS_DELETED_NO,
-            'joinWithStudentSubject' => 'innerJoin'
-        ];
+           'inTmaReceived' => [StudentSubject::TMA_NOT_RECEIVE, StudentSubject::TMA_FEE_RECEIVED, null],
+           'studentId' => $this->_studentModel->id,
+           'academicYearCode' => $blockData['academicYearCode'],
+           'isVerified' => \common\models\Tma::IS_VERIFIED_YES,
+           'isDeleted' => \common\models\Tma::IS_DELETED_NO,
+           'joinWithStudentSubject' => 'innerJoin'
+       ];
 
-        $model = \common\models\Tma::getAllTmaPapers($params);
-        //echo '<pre>';print_r($model);die;
-        if(empty($model)) {
-           $this->setErrorMessage("Sorry, You cannot download Tma as there is no Assignments Available");
-           return $this->redirect(\yii\helpers\Url::toRoute(['/home/dashboard']));
-        }
-
-        $result = [];
-        foreach($model as $tma){
-            $subjectCode = $tma->subjectCode->code;
-            $result[$subjectCode][] = $tma;
-            
-        }
-
-        return $this->render('download', [
-            'tma' => $result,
-            'model' => $model,
-            'tmaDueDate' => $blockData['tmaEndDate']
-                    
-        ]);
+       $tmaPapers = \common\models\Tma::getAllTmaPapers($params);
+       return $tmaPapers;
     }
     
 }

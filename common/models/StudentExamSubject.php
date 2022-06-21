@@ -80,6 +80,19 @@ class StudentExamSubject extends BaseStudentExamSubject
             if (isset($params['isPractical'])) {
                 $modelAQ->andWhere('subject.is_practical =:isPractical', [':isPractical' => $params['isPractical']]);
             }
+            
+            if(isset($params['inTmaReceived'])){
+             $modelAQ->andWhere(['IN', 'subject'. '.tma_received', $params['inTmaReceived']]);
+            }
+        }
+        
+        if (isset($params['joinWithStudentSubject']) && in_array($params['joinWithStudentSubject'], ['innerJoin', 'leftJoin', 'rightJoin'])) {
+            $modelAQ->{$params['joinWithStudentSubject']}('student_subject', 'student_subject.subject_code = student_exam_subject.subject_code');
+            $modelAQ->andWhere('student_subject.student_id = student_exam_subject.student_id');
+            
+            if(isset($params['inTmaReceived'])){
+             $modelAQ->andWhere(['IN', 'student_subject'. '.tma_received', $params['inTmaReceived']]);
+            }
         }
 
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
