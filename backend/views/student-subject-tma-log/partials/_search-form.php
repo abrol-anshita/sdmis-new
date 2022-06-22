@@ -19,6 +19,27 @@ $form = ActiveForm::begin([
 <div class="clearfix"></div>
 <div class="filters-wrapper ">
     <ul class="c-columnd c-columnd--col-5 c-columnd-xs"> 
+    <li>
+            <?=
+                    $form->field($model, 'academic_year_code', [
+                        'template' => "{label}\n{input}\n{hint}\n{error}",
+                    ])
+                    ->dropDownList(\common\models\AcademicYear::getAcademicYearDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Academic Year']
+                    )->label(FALSE);
+            ?>
+        </li>
+        <li>
+            <?=
+                $form->field($model, 'block_code', [
+                    'template' => "{label}\n{input}\n{hint}\n{error}",
+                ])
+                ->dropDownList(
+                common\models\Stream::getStreamDropdown([
+                    'showBlock' => TRUE,
+                ]), ['class' => 'chzn-select', 'prompt' => 'Select Block']
+                )->label(FALSE);
+            ?>
+        </li>
         <li>
             <?=
             $form->field($model, 'name')->textInput([
