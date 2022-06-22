@@ -5,7 +5,14 @@ use yii\helpers\Url;
 use yii\bootstrap\ActiveForm;
 
 $this->registerJs('TmaController.createUpdate()');
-
+$media = null;
+$filename = '';
+if(!empty($model->tma_media_id)){
+  $media = \common\models\Media::findById($model->tma_media_id,['resultFormat' => 'object']);
+  $filename = $media->filename;
+}
+//  print_r($model);
+//  die;
 ?>
 <?= $this->render('/layouts/partials/flash-message.php') ?>
 <div class="student-dashboard">
@@ -105,6 +112,7 @@ $this->registerJs('TmaController.createUpdate()');
                         ],
                     ]);
                   ?>
+                  <input name="is_tma_draft" class="js-isTmaDraft" type="hidden" value="<?= $model->is_tma_draft; ?>" />
                   <div class="tma-wrapper__downloadsection-section" style="width: 100%;">
                     <div class="row uploadsection" style="margin-bottom:50px; width: 100%;">
                     
@@ -151,8 +159,8 @@ $this->registerJs('TmaController.createUpdate()');
                         <div class="form-group ">
                           <?=
                             $form->field($model, 'tma_papers', [
-                            'template' => "{label}\n <div class='custom-upload'><input id='newTma' type='text' class='form-control is__form__field inputUpload' placeholder='Upload your file' />
-                                <label><span class='custom-upload--button'><i class='fa fa-upload'></i> Browse…{input}</span></label>
+                            'template' => "{label}\n <div class='custom-upload'><input id='newTma' type='text' class='form-control is__form__field inputUpload' placeholder='Upload your file' value='$filename' />
+                                <label><span class='custom-upload--button tmaDraftUpload'><i class='fa fa-upload'></i> Browse…{input}</span></label>
                                 </div> <span class='upload-info'>(Type: PDF, Max Size : 5MB)</span> \n{hint}\n{error}",
                             'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']
                             ])
@@ -173,10 +181,49 @@ $this->registerJs('TmaController.createUpdate()');
                     </div>
                   </div>
                   <div class="row">
+                    <?php
+                        $path = $filename ="";
+                        if ($model->is_tma_draft == 1) {
+                    ?>
+                      <div class="col-lg-12">
+                        <div class="is__form__label">
+                          <div class="head" style="text-align: center; padding-bottom: 12px; font-size: 1.125rem; font-family: "NunitoBold",Arial,sans-serif;">Preview Uploaded Tma</div>
+                          
+                        </div>
+                        <ul class="steplist" style="text-align: center; padding-bottom: 12px; font-size: 1.025rem; font-family: "NunitoBold",Arial,sans-serif;">
+
+                          <li class="item" ><span>Note</span> - Before final submit please preview your TMA, Once you final submit you can't upload again.</li>
+                        
+                        
+                            
+                            <?php
+                              $path = $filename ="";
+                              if(!empty($media)){
+                                $path = Yii::$app->amazons3->getPrivateMediaUrl( $media->cdn_path).'#toolbar=0';
+                                $filename = $media->filename;
+                              }
+                              echo Html::a("<span class='fa fa-file-pdf-o' style='font-size: 30px;'><span class='title'></span>" , $path , ['class' => ' js-tmaDraftPreview', 'title' => $filename, 'data-fancybox' => '']);
+                            ?>
+                            <div class="head">Click here to preview</div>
+                        </ul> 
+                            
+                          
+                      </div>
+                    <?php } ?>
+                  </div>
+                  <div class="row">
                     <div class="col-md-12 col-xs-12">
                       <div class="form-group">
                         <div class="grouping equal-button grouping__leftAligned pull-right">
-                          <button type="submit" class="button blue small">Submit</button>
+                          <?php 
+                          $btnText = 'Next';
+                          $additionalClass = '';
+                            if($model->is_tma_draft == 1){
+                              $btnText = 'Final Submit';
+                              $additionalClass = 'js-finalSubmit';
+                            }
+                          ?>
+                            <button type="submit" class="button blue small js-buttonFinalDraft <?=$additionalClass?>"><?=$btnText?></button>
                         </div>
                       </div>
                     </div>

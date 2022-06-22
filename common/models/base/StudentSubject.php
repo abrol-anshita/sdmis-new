@@ -37,6 +37,7 @@ use Yii;
  * @property string|null $tma_upload_date
  * @property string|null $tma_allocated_date
  * @property string|null $tma_evaluation_date
+ * @property int|null $is_tma_draft
  * @property int|null $created_on
  * @property int|null $modified_on
  * @property int|null $created_by
@@ -67,7 +68,7 @@ class StudentSubject extends \yii\db\ActiveRecord
     {
         return [
             [['student_id', 'subject_code', 'course_group_id'], 'required'],
-            [['student_id', 'subject_code', 'result', 'course_group_id', 'is_tma', 'is_transfer_of_credit', 'transfer_of_credit_status', 'tma_media_id', 'tma_marks', 'tma_revised_marks', 'is_tma_checked', 'tma_status', 'tma_received', 'tma_medium_code', 'tma_q1_mark', 'tma_q2_mark', 'tma_q3_mark', 'tma_q4_mark', 'tma_q5_mark', 'tma_q6_mark', 'tma_allocation_status', 'tma_evaluation_status', 'subject_expert_id', 'subject_expert_detail_id', 'created_on', 'modified_on', 'created_by', 'modified_by'], 'integer'],
+            [['student_id', 'subject_code', 'result', 'course_group_id', 'is_tma', 'is_transfer_of_credit', 'transfer_of_credit_status', 'tma_media_id', 'tma_marks', 'tma_revised_marks', 'is_tma_checked', 'tma_status', 'tma_received', 'tma_medium_code', 'tma_q1_mark', 'tma_q2_mark', 'tma_q3_mark', 'tma_q4_mark', 'tma_q5_mark', 'tma_q6_mark', 'tma_allocation_status', 'tma_evaluation_status', 'subject_expert_id', 'subject_expert_detail_id', 'is_tma_draft', 'created_on', 'modified_on', 'created_by', 'modified_by'], 'integer'],
             [['transfer_of_credit_theory_mark', 'transfer_of_credit_practical_mark'], 'number'],
             [['tma_upload_date', 'tma_allocated_date', 'tma_evaluation_date'], 'safe'],
             [['tma_comments'], 'string', 'max' => 500],
@@ -118,6 +119,7 @@ class StudentSubject extends \yii\db\ActiveRecord
             'tma_upload_date' => 'Tma Upload Date',
             'tma_allocated_date' => 'Tma Allocated Date',
             'tma_evaluation_date' => 'Tma Evaluation Date',
+            'is_tma_draft' => 'Is Tma Draft',
             'created_on' => 'Created On',
             'modified_on' => 'Modified On',
             'created_by' => 'Created By',

@@ -41,25 +41,25 @@ class TmaController extends AppController
     public function actionDownload()
     {
         $blockData = \common\models\BlockDate::getActiveTmaBlock(\common\models\Stream::STREAM_1CODE);
-        if(empty($blockData)){
-             throw new \components\exceptions\AppException('TMA Uploading has been stopped', 403);
-        }
+        if(empty($blockData)){ 
+            throw new \components\exceptions\AppException('TMA Uploading has been stopped', 403);
+        } 
         $eligible = $this->_checkTmaUploadEligibility($blockData);
-        if(!$eligible){
+        if(!$eligible){ 
            throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
-        }  
+        }   
       
         $model = $this->_getStudentAllTmaAvailable($blockData);
         if(empty($model)) {
            $this->setErrorMessage("Sorry, You cannot download Tma as there is no Assignments Available");
-           return $this->redirect(\yii\helpers\Url::toRoute(['/home/dashboard']));
+           return $this->redirect(\yii\helpers\Url::toRoute(['/home/dashboard'])); 
         }
 
-        $result = [];
-        foreach($model as $tma){
+        $result = []; 
+        foreach($model as $tma){ 
             $subjectCode = $tma->subjectCode->code;
             $result[$subjectCode][] = $tma;
-        }
+        } 
 
         return $this->render('download', [
             'tma' => $result,
@@ -75,12 +75,12 @@ class TmaController extends AppController
         if(empty($blockData)){
              throw new \components\exceptions\AppException('TMA Uploading has been stopped', 403);
         }
-        $eligible = $this->_checkTmaUploadEligibility($blockData);
-        if(!$eligible){
-           throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
-        }  
+        $eligible = $this->_checkTmaUploadEligibility($blockData);  
+        // if(!$eligible){
+        //    throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
+        // }  
         
-        $model = $this->_getStudentAllTmaAvailable($blockData);
+        $model = $this->_getStudentAllTmaAvailable($blockData); 
        
         if(empty($model)) {
            $this->setErrorMessage("Sorry, You canot download Tma as there is no Assignments Available");
@@ -108,27 +108,27 @@ class TmaController extends AppController
              throw new \components\exceptions\AppException('TMA Uploading has been stopped', 403);
         }
         
-        // get uploaded TMA by Admin
+        // get uploaded TMA by Admin 
         $tmaPapers = $this->_getTmaAvailable($subjectCode, $blockData);
-        if(empty($tmaPapers)){
+        if(empty($tmaPapers)){ 
             throw new \components\exceptions\AppException('No TMA available', 403);
-        }
+        } 
         
         // Check Student Eligibilty to upload TMA
         $eligible = $this->_checkTmaUploadEligibility($blockData);
         
-        if(!$eligible){
-           throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
-        }  
+        // if(!$eligible){ 
+        //    throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
+        // }   
         
         // Check Student eligible to upload TMA for particular subject only if not uploaded
-        $subjectModel = StudentSubject::findByStudentId($this->_studentModel->id, [
-            'subjectCode' => $subjectCode,
+        $subjectModel = StudentSubject::findByStudentId($this->_studentModel->id, [ 
+            'subjectCode' => $subjectCode, 
             'isToc' => StudentSubject::IS_TOC_NO,
             'inTmaReceived' => [StudentSubject::TMA_FEE_RECEIVED, StudentSubject::TMA_NOT_RECEIVE, null],
             'resultFormat' => ModelCache::RETURN_TYPE_OBJECT, 
           
-        ]);
+        ]); 
         
         if(empty($subjectModel)){
             throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
@@ -161,16 +161,27 @@ class TmaController extends AppController
         }
 
         $model = new \frontend\models\UploadTmaForm;
+
         $model->status = \common\models\StudentSubjectTmaLog::TMA_UPLOAD;
+
         $model->subject_code = $subjectCode;
         $model->studentId = $this->_studentModel->id;
-        
-        if (Yii::$app->request->isPost && !empty($subjectCode) &&  $model->load(Yii::$app->request->post()) ) {
-                $mediumCode = Yii::$app->request->post('mediumCode');
-                $model->mediumCode = !empty($mediumCode) ? $mediumCode : ''; 
-                $model->subject_code = $subjectCode;
-                $model->tma_papers = UploadedFile::getInstance($model, 'tma_papers');
-                $model->studentId = $this->_studentModel->id;
+
+        // loading data from db into form model to preview TMA
+        $model->loadData(); 
+
+        //Process for Final Submit TMA and Draft TMA
+        if(Yii::$app->request->isPost && !empty($subjectCode) &&  $model->load(Yii::$app->request->post())){
+            $is_tma_draft = Yii::$app->request->post('is_tma_draft');
+
+            $mediumCode = Yii::$app->request->post('mediumCode');
+            $model->mediumCode = !empty($mediumCode) ? $mediumCode : ''; 
+            $model->subject_code = $subjectCode;
+            $model->tma_papers = UploadedFile::getInstance($model, 'tma_papers');
+            $model->studentId = $this->_studentModel->id;
+
+            //Process for final submit TMA
+            if($is_tma_draft == \common\models\StudentSubject::IS_TMA_DRAFT_YES){
                 $model->academicYearCode = $blockData['academicYearCode'];
                 $model->blockCode = $blockData['blockCode'];
                 if ($model->validate() && $model->save()) {               
@@ -179,7 +190,17 @@ class TmaController extends AppController
                 } else {
                     $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));    
                 }
-            } 
+            } else {
+
+                // Process To Save TMA as Draft
+                $model->setScenario( \frontend\models\UploadTmaForm::SCENARIO_DRAFT_SUBMIT);
+                if ($model->saveDraft()) {               
+                    $this->setSuccessMessage("Tma uploaded As Draft.");
+                } else {
+                    $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));    
+                }
+            }
+        }  
         
         return $this->render('view-and-upload-tma',[
             'tmaPapers' => $tmaPapers,
@@ -191,7 +212,7 @@ class TmaController extends AppController
     
     /**
      * To check if TMA is uploaded by Admin
-     * @param type $subjectCode
+     * @param type $subjectCode 
      * @param type $blockData
      * @return type
      */
@@ -315,10 +336,10 @@ class TmaController extends AppController
     
     private function _getStudentAllTmaAvailable($blockData){
         
-        $params = [
+        $params = [ 
            'inTmaReceived' => [StudentSubject::TMA_NOT_RECEIVE, StudentSubject::TMA_FEE_RECEIVED, null],
-           'studentId' => $this->_studentModel->id,
-           'academicYearCode' => $blockData['academicYearCode'],
+           'studentId' => $this->_studentModel->id, 
+           'academicYearCode' => $blockData['academicYearCode'], 
            'isVerified' => \common\models\Tma::IS_VERIFIED_YES,
            'isDeleted' => \common\models\Tma::IS_DELETED_NO,
            'joinWithStudentSubject' => 'innerJoin'
