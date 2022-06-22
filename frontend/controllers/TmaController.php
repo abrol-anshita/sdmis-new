@@ -76,9 +76,9 @@ class TmaController extends AppController
              throw new \components\exceptions\AppException('TMA Uploading has been stopped', 403);
         }
         $eligible = $this->_checkTmaUploadEligibility($blockData);  
-        // if(!$eligible){
-        //    throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
-        // }  
+        if(!$eligible){
+           throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
+        }  
         
         $model = $this->_getStudentAllTmaAvailable($blockData); 
        
@@ -117,9 +117,9 @@ class TmaController extends AppController
         // Check Student Eligibilty to upload TMA
         $eligible = $this->_checkTmaUploadEligibility($blockData);
         
-        // if(!$eligible){ 
-        //    throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
-        // }   
+        if(!$eligible){ 
+           throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
+        }   
         
         // Check Student eligible to upload TMA for particular subject only if not uploaded
         $subjectModel = StudentSubject::findByStudentId($this->_studentModel->id, [ 
