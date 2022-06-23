@@ -29,7 +29,10 @@ class UploadTmaForm extends \yii\base\Model
     public $mediumCode;
     public $academicYearCode;
     public $blockCode;
-    
+
+    // public $is_tma_draft;
+
+    // const SCENARIO_DRAFT_SUBMIT = 'draft-submit';
 
     /**
      * @return array the validation rules.
@@ -37,7 +40,8 @@ class UploadTmaForm extends \yii\base\Model
     public function rules()
     {
         return [
-            [['subject_code','studentId','tma_papers','academicYearCode', 'blockCode'], 'required'],
+            [['subject_code','studentId','academicYearCode', 'blockCode','tma_papers'], 'required'],
+            // [['tma_papers'],'required','on' => self::SCENARIO_DRAFT_SUBMIT],
             [['tma_papers'], 'file', 'extensions' => 'pdf', 'maxSize' => 5242880, 'tooBig' => 'The file size is too big. its size cannot exceed 5 mb.'],
             [['tma_media_id','mediumCode'], 'integer'],
             
@@ -79,12 +83,14 @@ class UploadTmaForm extends \yii\base\Model
     public function save()
     {
         $transaction = \Yii::$app->db->beginTransaction();
-        try{
-            $tma_media_id = $this->uploadTma();
-            if(empty($tma_media_id)){
-                return false;
-            }
-
+         try{
+            // if(!$this->is_tma_draft){
+                $tma_media_id = $this->uploadTma();
+                if(empty($tma_media_id)){
+                    return false;
+                }
+            // }
+           
             $subjectModelParams =[
                 'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
                 'subjectCode' => $this->subject_code
@@ -98,7 +104,9 @@ class UploadTmaForm extends \yii\base\Model
 
             $oldTmaMedia = $studentSubjectModal->tma_media_id;
             $oldTmaReceived = $studentSubjectModal->tma_received;
-            $studentSubjectModal->tma_media_id = $tma_media_id;
+            // if(!$this->is_tma_draft){
+                $studentSubjectModal->tma_media_id = $tma_media_id;
+            // }
             $studentSubjectModal->tma_medium_code  = !empty($this->mediumCode) ? $this->mediumCode : "" ;
             $studentSubjectModal->tma_upload_date = date('Y-m-d');
             if($oldTmaReceived == StudentSubject::TMA_FEE_RECEIVED){
@@ -111,7 +119,7 @@ class UploadTmaForm extends \yii\base\Model
                     'student_id' => $this->studentId,
                     'status' => $this->status,
                     'subject_code' => $this->subject_code,
-                    'media_id' => $tma_media_id,
+                    'media_id' => $studentSubjectModal->tma_media_id,
                     'academic_year_code' => $this->academicYearCode,
                     'block_code' => $this->blockCode
                     
@@ -130,5 +138,60 @@ class UploadTmaForm extends \yii\base\Model
         }
 
     }
+
+    //Process To save TMA as Draft
+    // public function saveDraft()
+    // {
+    //     $transaction = \Yii::$app->db->beginTransaction();
+    //     try{
+    //         $this->tma_media_id = $this->uploadTma();
+    //         if(empty($this->tma_media_id)){
+    //             return false;
+    //         }
+
+    //         $subjectModelParams =[
+    //             'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+    //             'subjectCode' => $this->subject_code
+    //         ]; 
+
+    //         $studentSubjectModal = \common\models\StudentSubject::findByStudentId($this->studentId, $subjectModelParams);
+    
+    //         if(empty($studentSubjectModal)){
+    //             throw new \Exception('Opps! An error has occured. Tma not uploaded.');
+    //         }
+          
+    //         $studentSubjectModal->tma_media_id = $this->tma_media_id;
+    //         $this->is_tma_draft = \common\models\StudentSubject::IS_TMA_DRAFT_YES;
+    //         $studentSubjectModal->is_tma_draft = $this->is_tma_draft;
+
+    //         if(!$studentSubjectModal->save(true,['tma_media_id','is_tma_draft'])){
+    //             print_r($studentSubjectModal->errors);exit;
+    //         }
+           
+    //         $transaction->commit();
+    //         return true;
+    //     } catch(\Exception $e){
+    //         $transaction->rollBack();
+    //         return false;
+    //     }
+    // }
+
+    // //Load TMA draft data to preview tma
+    // public function loadData()
+    // {
+    //     $subjectModelParams =[
+    //         'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+    //         'subjectCode' => $this->subject_code
+    //     ]; 
+
+    //     $studentSubjectModal = \common\models\StudentSubject::findByStudentId($this->studentId, $subjectModelParams);
+
+    //     if(empty($studentSubjectModal)){
+    //         throw new \Exception('Opps! An error has occured. Tma not uploaded.');
+    //     }
+
+    //     $this->is_tma_draft = $studentSubjectModal->is_tma_draft;
+    //     $this->tma_media_id = $studentSubjectModal->tma_media_id;
+    // }
 
 }
