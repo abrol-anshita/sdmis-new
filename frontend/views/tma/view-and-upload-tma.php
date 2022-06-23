@@ -193,7 +193,7 @@ if(!empty($model->tma_media_id)){
                         </div>
                         <ul class="steplist" style="text-align: center; padding-bottom: 12px; font-size: 1.025rem; font-family: "NunitoBold",Arial,sans-serif;">
 
-                          <li class="item" ><span>Note</span> - Before final submit please preview your TMA, Once you final submit you can't upload again.</li>
+                          <li class="item" style="font-size: 1.075rem;"><span>Note</span> - Before submit please preview your TMA, Once you submit you can't upload again.</li>
                         
                         
                             
@@ -222,7 +222,7 @@ if(!empty($model->tma_media_id)){
                           // $btnText = 'Next';
                           // $additionalClass = '';
                           //   if($model->is_tma_draft == 1){
-                              $btnText = 'Final Submit';
+                              $btnText = 'Submit';
                               $additionalClass = 'js-finalSubmit';
                             // }
                           ?>

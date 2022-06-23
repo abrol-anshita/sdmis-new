@@ -50,7 +50,7 @@ var TmaController = (function ($) {
                 var elem = $(this);
                 bootbox.confirm({
                     title: "Confirm",
-                    message: 'Are you sure you want to Final Submit your TMA? Before final submit please preview your TMA, Once you final submit you can\'t upload Again',
+                    message: 'Are you sure you want to Submit your TMA? Before submit please preview your TMA, Once you submit you can\'t upload Again',
                     className: "modal__wrapperV2",
                     buttons: {
                         confirm: {

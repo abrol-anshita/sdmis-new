@@ -52,9 +52,6 @@ class StudentSubject extends BaseStudentSubject
     const TMA_UPLOADED_ONLINE = 4;
     const TMA_UPLOADED_ONLINE_WITH_LATE_FEE = 5;
     
-    const IS_TMA_DRAFT_YES = 1;
-    const IS_TMA_DRAFT_NO = 0;
-    
     const TMA_ALLOCATION_STATUS_PENDING = 0;
     const TMA_ALLOCATION_STATUS_ALLOCATED = 1;
     const TMA_ALLOCATION_STATUS_REALLOCATED = 2;
