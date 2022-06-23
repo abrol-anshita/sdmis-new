@@ -26,15 +26,20 @@ var TmaController = (function ($) {
                 }
             });
         },
+        //To preview the pdf directly on browse button
         onTmaSelectDraft: function(){
-            $('.photoUpload').on('change', function () {
+            $('.photoUpload').on('change', function (event) {
                 var filename = $(".photoUpload").val();
-                $('.js-buttonFinalDraft').text('Next');
+                // $('.js-buttonFinalDraft').text('Next');
                 if (/^\s*$/.test(filename)) {
                     $("#newTma").val('');
+                    $('.js-tmaDraftPreviewDiv').hide();
                 } else {
                     $("#newTma").val(filename.replace("C:\\fakepath\\", ""));
-                    $(".js-isTmaDraft").val(0);
+                    // $(".js-isTmaDraft").val(0);
+                    $url = URL.createObjectURL(event.target.files[0])+'#toolbar=0';
+                    $('.js-tmaDraftPreview').attr('src',$url);
+                    $('.js-tmaDraftPreviewDiv').show();
                 }
                 //RegistrationController.previewImage(this, 'identity-document-image');
             });
@@ -53,16 +58,17 @@ var TmaController = (function ($) {
                             className: 'btn btn-info white--color btn-sm'
                         },
                         cancel: {
-                            label: 'No, Preview Tma',
+                            label: 'No',
                             className: 'btn btn-danger white--color btn-sm'
                         }
                     },
                     callback: function (result) {
                         if (result == true) {
                             $('#TmaForm').submit();
-                        } else {
-                            $('.js-tmaDraftPreview').trigger('click');
-                        }
+                        } 
+                        // else {
+                        //     $('.js-tmaDraftPreview').trigger('click');
+                        // }
                     }
                 });
             });

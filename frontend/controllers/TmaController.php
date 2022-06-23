@@ -115,13 +115,13 @@ class TmaController extends AppController
         } 
         
         // Check Student Eligibilty to upload TMA
-        $eligible = $this->_checkTmaUploadEligibility($blockData);
+        $eligible = $this->_checkTmaUploadEligibility($blockData); 
         
         if(!$eligible){ 
            throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
         }   
         
-        // Check Student eligible to upload TMA for particular subject only if not uploaded
+        // Check Student eligible to upload TMA for particular subject only if not uploaded 
         $subjectModel = StudentSubject::findByStudentId($this->_studentModel->id, [ 
             'subjectCode' => $subjectCode, 
             'isToc' => StudentSubject::IS_TOC_NO,
@@ -148,7 +148,7 @@ class TmaController extends AppController
         if(($currentDateTime > $blockData['tmaEndDate'] && $subjectModel['tma_received'] == StudentSubject::TMA_FEE_RECEIVED )){
             $hasSubjectFees = $this->_checkTmaFeePaid($subjectCode, $blockData);
             if(!$hasSubjectFees){
-                throw new \components\exceptions\AppException("2Sorry, Currently we are not allowing you to upload Tma. \n As due date to upload tma was - [".$tmaReceivingEndDate."]\n To upload tma pay tma late fee",0,0,null,true);
+                throw new \components\exceptions\AppException("Sorry, Currently we are not allowing you to upload Tma. \n As due date to upload tma was - [".$tmaReceivingEndDate."]\n To upload tma pay tma late fee",0,0,null,true);
             }
         }
         
@@ -167,38 +167,22 @@ class TmaController extends AppController
         $model->subject_code = $subjectCode;
         $model->studentId = $this->_studentModel->id;
 
-        // loading data from db into form model to preview TMA
-        $model->loadData(); 
 
-        //Process for Final Submit TMA and Draft TMA
+        //Process for  Preview Tma directly on browse and then Final Submit
         if(Yii::$app->request->isPost && !empty($subjectCode) &&  $model->load(Yii::$app->request->post())){
-            $is_tma_draft = Yii::$app->request->post('is_tma_draft');
-
+           
             $mediumCode = Yii::$app->request->post('mediumCode');
             $model->mediumCode = !empty($mediumCode) ? $mediumCode : ''; 
             $model->subject_code = $subjectCode;
             $model->tma_papers = UploadedFile::getInstance($model, 'tma_papers');
             $model->studentId = $this->_studentModel->id;
-
-            //Process for final submit TMA
-            if($is_tma_draft == \common\models\StudentSubject::IS_TMA_DRAFT_YES){
-                $model->academicYearCode = $blockData['academicYearCode'];
-                $model->blockCode = $blockData['blockCode'];
-                if ($model->validate() && $model->save()) {               
-                    $this->setSuccessMessage("Tma uploaded successfully.");
-                    return $this->redirect(\yii\helpers\Url::toRoute(['/home/dashboard']));
-                } else {
-                    $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));    
-                }
+            $model->academicYearCode = $blockData['academicYearCode'];
+            $model->blockCode = $blockData['blockCode'];
+            if ($model->validate() && $model->save()) {               
+                $this->setSuccessMessage("Tma uploaded successfully.");
+                return $this->redirect(\yii\helpers\Url::toRoute(['/home/dashboard']));
             } else {
-
-                // Process To Save TMA as Draft
-                $model->setScenario( \frontend\models\UploadTmaForm::SCENARIO_DRAFT_SUBMIT);
-                if ($model->saveDraft()) {               
-                    $this->setSuccessMessage("Tma uploaded As Draft.");
-                } else {
-                    $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));    
-                }
+                $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));    
             }
         }  
         

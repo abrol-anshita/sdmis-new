@@ -112,7 +112,7 @@ if(!empty($model->tma_media_id)){
                         ],
                     ]);
                   ?>
-                  <input name="is_tma_draft" class="js-isTmaDraft" type="hidden" value="<?= $model->is_tma_draft; ?>" />
+                  <!-- <input name="is_tma_draft" class="js-isTmaDraft" type="hidden" value="<?=''// $model->is_tma_draft; ?>" /> -->
                   <div class="tma-wrapper__downloadsection-section" style="width: 100%;">
                     <div class="row uploadsection" style="margin-bottom:50px; width: 100%;">
                     
@@ -164,7 +164,7 @@ if(!empty($model->tma_media_id)){
                                 </div> <span class='upload-info'>(Type: PDF, Max Size : 5MB)</span> \n{hint}\n{error}",
                             'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']
                             ])
-                            ->fileInput(['class' => 'd-none photoUpload',])
+                            ->fileInput(['class' => 'd-none photoUpload', 'accept'=>"application/pdf"])
                             ->label(False)
                           ?>
                           <!-- <div class="custom-upload">
@@ -183,11 +183,12 @@ if(!empty($model->tma_media_id)){
                   <div class="row">
                     <?php
                         $path = $filename ="";
-                        if ($model->is_tma_draft == 1) {
+                        // if ($model->is_tma_draft == 1) {
+
                     ?>
-                      <div class="col-lg-12">
+                      <div class="col-lg-12 js-tmaDraftPreviewDiv hide">
                         <div class="is__form__label">
-                          <div class="head" style="text-align: center; padding-bottom: 12px; font-size: 1.125rem; font-family: "NunitoBold",Arial,sans-serif;">Preview Uploaded Tma</div>
+                          <div class="head" style="text-align: center; padding-bottom: 12px; font-size: 1.125rem; font-family: "NunitoBold",Arial,sans-serif;">Preview Tma</div>
                           
                         </div>
                         <ul class="steplist" style="text-align: center; padding-bottom: 12px; font-size: 1.025rem; font-family: "NunitoBold",Arial,sans-serif;">
@@ -202,26 +203,28 @@ if(!empty($model->tma_media_id)){
                                 $path = Yii::$app->amazons3->getPrivateMediaUrl( $media->cdn_path).'#toolbar=0';
                                 $filename = $media->filename;
                               }
-                              echo Html::a("<span class='fa fa-file-pdf-o' style='font-size: 30px;'><span class='title'></span>" , $path , ['class' => ' js-tmaDraftPreview', 'title' => $filename, 'data-fancybox' => '']);
+                              // echo Html::a("<span class='fa fa-file-pdf-o' style='font-size: 30px;'><span class='title'></span>" , $path , ['class' => ' js-tmaDraftPreview', 'title' => $filename, 'data-fancybox' => '']);
+                              
                             ?>
-                            <div class="head">Click here to preview</div>
+                            <iframe src="" title="" class="js-tmaDraftPreview" style="width: 550px;height: 400px;" ></iframe>
+                            <!-- <div class="head">Click here to preview</div> -->
                         </ul> 
                             
                           
                       </div>
-                    <?php } ?>
+                    <?php //} ?>
                   </div>
                   <div class="row">
                     <div class="col-md-12 col-xs-12">
                       <div class="form-group">
                         <div class="grouping equal-button grouping__leftAligned pull-right">
                           <?php 
-                          $btnText = 'Next';
-                          $additionalClass = '';
-                            if($model->is_tma_draft == 1){
+                          // $btnText = 'Next';
+                          // $additionalClass = '';
+                          //   if($model->is_tma_draft == 1){
                               $btnText = 'Final Submit';
                               $additionalClass = 'js-finalSubmit';
-                            }
+                            // }
                           ?>
                             <button type="submit" class="button blue small js-buttonFinalDraft <?=$additionalClass?>"><?=$btnText?></button>
                         </div>
