@@ -98,7 +98,32 @@ var EserviceController = (function ($) {
                     },
                 });
             });
-        }
+        },
+        onTmaUpload: function(){
+            $('.photoUpload').on('change', function (event) {
+                var filename = $(".photoUpload").val();
+                if (/^\s*$/.test(filename)) {
+                    $("#newPhotograph").val('');
+                    $('.js-tmaPreviewDiv').hide();
+                } else {
+                    $("#newPhotograph").val(filename.replace("C:\\fakepath\\", ""));
+                    // $(".js-isTmaDraft").val(0);
+                    $url = URL.createObjectURL(event.target.files[0])+'#toolbar=0';
+                    $('.js-tmaPreview').attr('src',$url);
+                    $('.js-tmaPreviewDiv').show();
+                }
+                //RegistrationController.previewImage(this, 'identity-document-image');
+            });
+        },
+        changeTmaSubject: function () {
+            $('.js-tmaSubject').on('change', function (e) {
+                var elem = $(this);
+                var subjectCode = elem.val();
+                
+                
+                
+            });
+        },
     };
 }(jQuery));
 EserviceController.CreateUpdate = (function ($) {
@@ -113,6 +138,7 @@ EserviceController.CreateUpdate = (function ($) {
         checkNumber();
         EserviceController.changeStudyCenter();
         EserviceController.getExamCenter();
+        EserviceController.onTmaUpload();
         $("#changeaddress-state").trigger("change");
         prev_dob = $(".previous_dob").val();
         start_date = $(".start_date").val();

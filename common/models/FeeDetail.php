@@ -101,6 +101,8 @@ class FeeDetail extends BaseFeeDetail
     const AMOUNT_VIRTUAL_ALL = 500;
 
     const TYPE_OOSC_REGISTRATION_FEE = 45;
+
+    const RE_UPLOAD_TMA = 46;
    
     //recheck : 300 : reval - 800
     

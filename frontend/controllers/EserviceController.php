@@ -1107,6 +1107,95 @@ class EserviceController extends AppController
                     'eserviceModel' => $eserviceModel
         ]);
     }
+
+    public function actionReUploadTma($guid){
+        $subjectCode = 302; // temp 
+
+        $title = "TMA Re-Upload";
+        $eserviceModel = $this->_validateEservice($guid,[Eservice::RE_UPLOAD_TMA,]);
+        $eserviceId = $eserviceModel['id'];
+        //Fetching Previous Details
+        $data = \common\models\StudentSubject::getDocuments(Yii::$app->student->identity->id, ['subjectCode' => $subjectCode, ]);
+        // echo "<pre>";
+        // print_r($data);
+        // die;
+        $studentTma = \yii\helpers\ArrayHelper::map($data, 'subject_code', 'cdn_path');
+        // print_r($studentTma);die;
+        
+        
+        $label = "TMA Re-Upload";
+        
+        
+        $model = new \frontend\models\eservices\ReUploadTmaForm;
+        if (Yii::$app->request->isPost) {
+
+
+            $postParams = Yii::$app->request->post();
+            $model->load(Yii::$app->request->post());
+            
+            $model->new_tma = UploadedFile::getInstance($model, 'new_tma');
+            $validDocument = true; 
+            if(empty($model->new_tma)) {
+                $this->setErrorMessage("TMA can not be empty.");
+                $validDocument = false;
+            }
+            
+            if ($validDocument && $model->validate()) {
+                $media_id = $model->uploadTma();
+                // $previous_tma_media_id = StudentSubject::;
+                if($media_id > 0 && $previous_tma_media_id > 0){
+                    $eserviceId = $model->correction_type;
+                    $noOfUnits = 1;
+                    $eserviceFees = Eservice::calculateEserviceFees($eserviceId, $noOfUnits, NULL, [
+                        'studentModel' => $this->_studentModel
+                    ]);
+                    $params = [];
+                    $studentData = [];
+
+                    $eserviceFees = Eservice::calculateEserviceFees($eserviceId, $noOfUnits, NULL, [
+                        'studentModel' => $this->_studentModel
+                    ]);
+                    // Save Student Fee & Student Fee Detail
+                    $feesData = array();
+                    $feesData = $eserviceFees;
+                    $feesData[\common\models\FeeDetail::RE_UPLOAD_TMA] = $eserviceFees['eservice_fee'];
+                    unset($feesData['eservice_fee']);
+
+                    $temp = array();
+                    $temp['eservice_id'] = $eserviceId;
+                    $temp['student_id'] = Yii::$app->student->identity->id;
+                    $temp['media_id'] = $media_id;
+                    $temp['previous_media_id'] = $previous_tma_media_id;
+                    $studentEservices[] = $temp;
+                    
+                    $feesData['otherDetails'] = json_encode($studentEservices);
+                    $feesData['eserviceId'] = $eserviceId;
+                    $studentFeeId = \common\models\StudentFee::addEserviceFees($feesData);
+                    $params['student_fee_id'] = $studentFeeId;
+                    $params['no_of_units'] = $noOfUnits;
+                    $params['payment_method'] = $postParams['paymentMethod'];
+                    $params['fees'] = $eserviceFees['totalFees'];
+                    $this->setSession($params);
+                    if($postParams['paymentMethod'] == \common\models\StudentFee::PAYMENT_MODE_ICICI){
+                        $this->redirect('/payment/icici/eservice');
+                    }else{
+                        $this->redirect('/payment/payu/eservice');
+                    }
+                }else{
+                    $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
+                }
+            }
+
+        }
+        return $this->render('re-upload-tma', [
+            'model' => $model,
+            'guid' => $guid, 
+            'title' => $title,
+            'subjectCode' => $subjectCode,
+            'studentTma' => $studentTma,
+            'eserviceModel' => $eserviceModel
+        ]);
+    }
     
     public function actionChangeStudyCenter($guid){
     

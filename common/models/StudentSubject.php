@@ -236,6 +236,13 @@ class StudentSubject extends BaseStudentSubject
             }
         }
 
+        if (isset($params['joinMedia'])) {
+            $modelAQ->innerJoin('media', 'media.id = student_subject.tma_media_id');
+        }
+        else if(isset($params['leftJoinMedia'])) {
+            $modelAQ->leftJoin('media', 'media.id = student_subject.tma_media_id');
+        }
+
         if (isset($params['joinTmaMedium'])) {
             $modelAQ->{$params['joinTmaMedium']}('medium', 'medium.code = student_subject.tma_medium_code');
 
@@ -1080,5 +1087,18 @@ class StudentSubject extends BaseStudentSubject
         $records = self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
         
         return $records;
+    }
+
+    public static function getDocuments($studentId, $params = [])
+    {
+        $queryParams = [
+            'selectCols' => 'student_subject.*, media.cdn_path, media.id AS mediaId, media.created_on',
+            'leftJoinMedia' => TRUE,
+            'studentId' => $studentId,
+            'resultCount' => caching\ModelCache::RETURN_ALL,
+            
+        ];
+
+        return self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
     }
 }
