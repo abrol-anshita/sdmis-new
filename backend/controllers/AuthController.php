@@ -1660,11 +1660,25 @@ class AuthController extends AdminController
             
         }
 
+        $blockData = \common\models\BlockDate::getActiveTmaBlock();
         $queryParams = Yii::$app->request->queryParams;
         $params = [];
 
         if (isset($queryParams['regionalCode']) && !empty($queryParams['regionalCode'])) {
             $regionalCenterCode = $queryParams['regionalCode'];
+        }
+
+        if (isset($queryParams['academicYearCode']) && !empty($queryParams['academicYearCode'])) {
+            $params['uploadYear'] = $queryParams['academicYearCode'];
+        }
+        else{
+            $params['uploadYear'] = $blockData['academicYearCode'];
+        }
+        
+        if (isset($queryParams['blockCode']) && !empty($queryParams['blockCode'])) {
+            $params['uploadBlock'] = $queryParams['blockCode'];
+        }else{
+             $params['uploadBlock'] = $blockData['blockCode'];
         }
 
         $records = [];
@@ -1706,6 +1720,7 @@ class AuthController extends AdminController
             $regionalCenterCode = $studyCenterModel['regional_center_code'];
         }
 
+        $blockData = \common\models\BlockDate::getActiveTmaBlock();
         $queryParams = Yii::$app->request->queryParams;
         $params = [];
 
@@ -1715,6 +1730,19 @@ class AuthController extends AdminController
 
         if (isset($queryParams['studyCenterCode']) && !empty($queryParams['studyCenterCode'])) {
             $studyCenterCode = $queryParams['studyCenterCode'];
+        }
+
+        if (isset($queryParams['academicYearCode']) && !empty($queryParams['academicYearCode'])) {
+            $params['uploadYear'] = $queryParams['academicYearCode'];
+        }
+        else{
+            $params['uploadYear'] = $blockData['academicYearCode'];
+        }
+        
+        if (isset($queryParams['blockCode']) && !empty($queryParams['blockCode'])) {
+            $params['uploadBlock'] = $queryParams['blockCode'];
+        }else{
+             $params['uploadBlock'] = $blockData['blockCode'];
         }
 
         $records = [];
