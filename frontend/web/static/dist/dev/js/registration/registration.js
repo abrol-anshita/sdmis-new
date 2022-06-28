@@ -1983,7 +1983,7 @@ RegistrationController.CreateUpdate = (function ($) {
                 return false;
             }
 //            console.log(subjectCount + tocCount);
-            if (subjectCountsingle + subjectCount < 2) {
+            if (subjectCountsingle + subjectCount < 2  && $('#part-admission').data('partadmission') == 0) {
                 bootbox.alert('You have to apply in atleast one language and one subject');
                 return false;
             }
