@@ -961,10 +961,10 @@ class HomeController extends AppController
 
     public function actionViewTmaFee($guid, $feeId)
     {
-        $activeTmaFee = \common\models\BlockDate::getActiveTmaFee(\common\models\Stream::STREAM_1CODE);
-        if (!$activeTmaFee) {
-            throw new \components\exceptions\AppException('TMA Fee has been closed !!');
-        }
+        // $activeTmaFee = \common\models\BlockDate::getActiveTmaFee(\common\models\Stream::STREAM_1CODE);
+        // if (!$activeTmaFee) {
+        //     throw new \components\exceptions\AppException('TMA Fee has been closed !!');
+        // }
 
         $feeId = Yii::$app->security->validateData($feeId, Yii::$app->params['hashKey']);
 
@@ -1005,10 +1005,10 @@ class HomeController extends AppController
 
     public function actionPayTmaFee($guid)
     {
-        $activeTmaFee = \common\models\BlockDate::getActiveTmaFee(\common\models\Stream::STREAM_1CODE);
-        if (!$activeTmaFee) {
-            throw new \components\exceptions\AppException('TMA Fee has been closed !!');
-        }
+        // $activeTmaFee = \common\models\BlockDate::getActiveTmaFee(\common\models\Stream::STREAM_1CODE);
+        // if (!$activeTmaFee) {
+        //     throw new \components\exceptions\AppException('TMA Fee has been closed !!');
+        // }
         $studentModel = Student::findByGuid($guid, [
             'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
         ]);
