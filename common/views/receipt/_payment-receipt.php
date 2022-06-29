@@ -97,6 +97,11 @@ img.sign {
                           <td align="left" style="width:60%;   font-size:10pt;  font-weight:bold;  color:#333; padding:2mm; border-top: solid 0.264583333mm #000000;">Payment Mode</td>
                           <td align="left" style=" width:40%;  font-size:10pt;  color:#333; padding:2mm; border-left: solid 0.264583333mm #000000; border-top: solid 0.264583333mm #000000;"><?= isset($paymentDetails['payment_mode']) ? $paymentDetails['payment_mode']: ''; ?></td>
                         </tr>
+                        <?php $requestedData = yii\helpers\Json::decode($paymentDetails['requested_data']); ?>
+                        <tr>
+                          <td align="left" style="width:60%;   font-size:10pt;  font-weight:bold;  color:#333; padding:2mm; border-top: solid 0.264583333mm #000000;">Module</td>
+                          <td align="left" style=" width:40%;  font-size:10pt;  color:#333; padding:2mm; border-left: solid 0.264583333mm #000000; border-top: solid 0.264583333mm #000000;"><?= isset($requestedData['productinfo']) ? $requestedData['productinfo']: ''; ?></td>
+                        </tr>
                       </tbody>
                     </table></td>
                   <td valign="top" align="left" style="width:10%;"></td>
