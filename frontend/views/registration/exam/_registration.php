@@ -216,7 +216,7 @@ $form = ActiveForm::begin([
                                             <div class="data--table mb-5">
                                                 <table class="table table-bordered table-responsive"> 
                                                     <tbody>
-                                                        <tr>
+<!--                                                        <tr>
                                                             <td><strong>1.</strong></td> 
                                                             <td> The Senior Secondary and Secondary learners who have not submitted the TMA for any reason but they have already submitted the examination fee for Oct/Nov 2021 public Examination are only being allowed to submit their Original TMAs at their respective Regional Centre along with the payment receipt of TMA late fee which is to be paid online only through their dashboard on the student portal 
 (<a href = 'https://sdmis.nios.ac.in'>https://sdmis.nios.ac.in</a>) </td>  
@@ -224,9 +224,9 @@ $form = ActiveForm::begin([
                                                         <tr>
                                                             <td><strong>2.</strong></td>
                                                             <td>The last date for submission of TMAs along with the TMA late fee at respective Regional Centre is 28th Sept, 2021 </td>
-                                                        </tr>  
+                                                        </tr>  -->
                                                         <tr>
-                                                                                <td><strong>3.</strong></td>
+                                                                                <td><strong>1.</strong></td>
                                                                                 <td>TMA late fee is Rs 1500/- per subject. Rs. 50/- will be charged for each transaction </td>
                                                                             </tr>
                                                          
