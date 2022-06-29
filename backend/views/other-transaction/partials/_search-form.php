@@ -45,6 +45,16 @@ $form = yii\bootstrap\ActiveForm::begin([
             ])->label(FALSE);
             ?>
         </li>
+        <li>
+            <?=
+                    $form->field($model, 'reference_id', [
+                        'template' => "{label}\n{input}\n{hint}\n{error}",
+                    ])
+                    ->dropDownList(
+                            common\models\StudyCenter::getStudyCenterDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Study Centre']
+                    )->label(FALSE);
+            ?>
+        </li>
         <li class="action-button">
             <?= \yii\helpers\Html::a('Clear', [''], ['class' => 'button blue small', 'type' => 'submit']) ?>
         </li>
