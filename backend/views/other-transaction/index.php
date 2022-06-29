@@ -2,7 +2,7 @@
 
 use yii\grid\GridView;
 use yii\helpers\Html;
-$this->title = 'Other Transaction Summary';
+$this->title = 'AI Transactions';
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
 $referenceTypes = \common\models\OtherFee::getReferenceTypeDropdown();
 ?>
@@ -60,7 +60,7 @@ $referenceTypes = \common\models\OtherFee::getReferenceTypeDropdown();
                                                 'filter' => false,
                                                 'sortLinkOptions' => ['class' => 'sort'],
                                                 'value' => function ($model)  use($referenceTypes){
-                                                    return $referenceTypes[$model->reference_type];
+                                                    return !empty($referenceTypes[$model->reference_type]) ? $referenceTypes[$model->reference_type] : '';
                                                 }
                                                
                                             ],

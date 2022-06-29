@@ -71,32 +71,34 @@ $this->registerJs("RegistrationController.studentResponse()");
 //        }
 //}
 
-if( Yii::$app->session->has('student_logged_in_dashboard_notification') 
-        && Yii::$app->session['student_logged_in_dashboard_notification']
-        && $studentModel->stream_code == Stream::STREAM_1CODE 
-        && $studentModel->block_code == Block::BLOCK_1CODE 
-        && $studentModel->pay_status == Student::PAY_STATUS_PAID
-        && $studentModel->application_status == Student::APPLICATION_STATUS_APPROVED
-        && $studentModel->academic_year_code == 2021
-        ){
-$js =<<<JS
-    $(document).ready(function(){
-        $('#dashboardImageModal1').modal('show');
-   });
-JS;
-$this->registerJs($js, $this::POS_END);
-Yii::$app->session->remove('student_logged_in_dashboard_notification');
-}
+// Dasboard popup start
+// if( Yii::$app->session->has('student_logged_in_dashboard_notification') 
+//         && Yii::$app->session['student_logged_in_dashboard_notification']
+//         && $studentModel->stream_code == Stream::STREAM_1CODE 
+//         && $studentModel->block_code == Block::BLOCK_1CODE 
+//         && $studentModel->pay_status == Student::PAY_STATUS_PAID
+//         && $studentModel->application_status == Student::APPLICATION_STATUS_APPROVED
+//         && $studentModel->academic_year_code == 2021
+//         ){
+// $js =<<<JS
+//     $(document).ready(function(){
+//         $('#dashboardImageModal1').modal('show');
+//    });
+// JS;
+// $this->registerJs($js, $this::POS_END);
+// Yii::$app->session->remove('student_logged_in_dashboard_notification');
+// }
 
-if( Yii::$app->session->has('student_logged_in_dashboard_notification') && Yii::$app->session['student_logged_in_dashboard_notification']){
-$js =<<<JS
-    $(document).ready(function(){
-        $('#dashboardImageModal').modal('show');
-   });
-JS;
-$this->registerJs($js, $this::POS_END);
-Yii::$app->session->remove('student_logged_in_dashboard_notification');
-}
+// if( Yii::$app->session->has('student_logged_in_dashboard_notification') && Yii::$app->session['student_logged_in_dashboard_notification']){
+// $js =<<<JS
+//     $(document).ready(function(){
+//         $('#dashboardImageModal').modal('show');
+//    });
+// JS;
+// $this->registerJs($js, $this::POS_END);
+// Yii::$app->session->remove('student_logged_in_dashboard_notification');
+// }
+// Dasboard popup end
 $this->title = 'Dashboard';
 ?>
 <div class="student-dashboard">

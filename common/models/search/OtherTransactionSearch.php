@@ -54,18 +54,13 @@ class OtherTransactionSearch extends OtherTransaction
             'pagination' => [
                 'pageSize' => Yii::$app->params['paginationLimit']
             ],
-            'sort' => ['attributes' => [
-                    'transaction_id',
-                    'reference_id',
-                    'type',
-                    'status',
-                    'amount',
-                    'is_processed',
-                    'failed_msg',
-                    'created_on' => [
-                        'default' => SORT_DESC
-                    ]
-                ]
+            'sort' => [
+                'attributes' => [
+                    'transaction_id','reference_id','type','status','amount','is_processed','failed_msg', 'created_on'
+                    
+                ],
+                'defaultOrder' => ['created_on' => SORT_DESC],
+
             ]
         ]);
         
