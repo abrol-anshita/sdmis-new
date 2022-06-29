@@ -21,6 +21,8 @@ class TmaReAllocationSearch extends Student
     public $tma_medium_code;
     public $subject_code;
     public $tma_allocation_status = StudentSubject::IS_TMA_ALLOCATED_NO;
+    public $academicYearCode;
+    public $blockCode;
 
     public $rc_level = false;
 
@@ -32,7 +34,7 @@ class TmaReAllocationSearch extends Student
     public function rules()
     {
         return [
-           [['tma_medium_code','regional_code', 'study_center_id','subject_code', 'rc_level','tma_allocation_status'], 'integer']
+           [['tma_medium_code','regional_code', 'study_center_id','subject_code', 'rc_level','tma_allocation_status','academicYearCode','blockCode'], 'integer']
         ];
     }
 
@@ -68,6 +70,7 @@ class TmaReAllocationSearch extends Student
                 $query->where('student_subject.tma_received = :isTmaReceived', [':isTmaReceived' => StudentSubject::TMA_UPLOADED_ONLINE]);
                 // $query->andWhere('student_subject.tma_allocation_status = :isTmaAllocated', [':isTmaAllocated' => StudentSubject::IS_TMA_ALLOCATED_NO]);
                 $query->andWhere('student_subject.tma_evaluation_status = :isTmaEvaluated', [':isTmaEvaluated' => StudentSubject::IS_TMA_EVALUATED_NO]);
+                $query->andWhere('student_subject_tma_log.student_id = student.id');
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
             'pagination' => [
@@ -79,6 +82,7 @@ class TmaReAllocationSearch extends Student
         $query->innerJoin('subject', 'subject.code = student_subject.subject_code');
         $query->innerJoin('medium', 'medium.code = student_subject.tma_medium_code');
         $query->innerJoin('regional', 'regional.code = student.regional_code');
+        $query->innerJoin('student_subject_tma_log', 'student_subject.subject_code = student_subject_tma_log.subject_code');
        
         if(!empty($this->rc_level)){
             // rc level 
@@ -111,6 +115,20 @@ class TmaReAllocationSearch extends Student
             } else if (isset($this->tma_allocation_status) && $this->tma_allocation_status == StudentSubject::IS_TMA_ALLOCATED_NO) {
                 $query->andWhere('student_subject.tma_allocation_status = :isTmaAllocated', [':isTmaAllocated' => StudentSubject::IS_TMA_ALLOCATED_NO]);
             }
+        }
+
+        if(isset($this->academicYearCode) && !empty($this->academicYearCode)){
+            $query->andWhere('student_subject_tma_log.academic_year_code =:academicYearCode', [':academicYearCode' => $this->academicYearCode]);
+        }else{
+            $blockData = \common\models\BlockDate::getActiveTmaBlock();
+            $query->andWhere('student_subject_tma_log.academic_year_code =:academicYearCode', [':academicYearCode' => $blockData['academicYearCode']]);
+        }
+
+        if(isset($this->blockCode) && !empty($this->blockCode)){
+            $query->andWhere('student_subject_tma_log.block_code =:blockCode', [':blockCode' => $this->blockCode]);
+        }else{
+            $blockData = \common\models\BlockDate::getActiveTmaBlock();
+            $query->andWhere('student_subject_tma_log.block_code =:blockCode', [':blockCode' => $blockData['blockCode']]);
         }
         //  echo "hi";exit;
         // echo $query->createCommand()->rawSql;exit;

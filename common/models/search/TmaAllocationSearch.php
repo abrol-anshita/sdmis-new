@@ -167,11 +167,19 @@ class TmaAllocationSearch extends \common\models\StudentSubject
         if (isset($this->allocation_status) && in_array($this->allocation_status, [0,1])) {
             $query->andWhere('student_subject.tma_allocation_status =:allocation_status', [':allocation_status' => $this->allocation_status]);
         }
+        
         if(isset($this->academicYearCode) && !empty($this->academicYearCode)){
             $query->andWhere('student_subject_tma_log.academic_year_code =:academicYearCode', [':academicYearCode' => $this->academicYearCode]);
+        }else{
+            $blockData = \common\models\BlockDate::getActiveTmaBlock();
+            $query->andWhere('student_subject_tma_log.academic_year_code =:academicYearCode', [':academicYearCode' => $blockData['academicYearCode']]);
         }
+
         if(isset($this->blockCode) && !empty($this->blockCode)){
             $query->andWhere('student_subject_tma_log.block_code =:blockCode', [':blockCode' => $this->blockCode]);
+        }else{
+            $blockData = \common\models\BlockDate::getActiveTmaBlock();
+            $query->andWhere('student_subject_tma_log.block_code =:blockCode', [':blockCode' => $blockData['blockCode']]);
         }
         if ($dataArr) {
             //echo $query->createCommand()->rawSql;exit;

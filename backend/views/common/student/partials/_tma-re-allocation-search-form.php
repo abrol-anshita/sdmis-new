@@ -9,6 +9,8 @@ if(!empty($regionalCenterCode)){
 }
 $studyCenterList = \common\models\StudyCenter::getStudyCenterDropdown($studyCenterDropdownParams);
 $tmaAllocatedList = \common\models\StudentSubject::getTmaAllocatedUnAllocated();
+$academicList = common\models\AcademicYear::getAcademicYearsForFilter();
+$blockCodeList = common\models\Block::getBlockStreamDropdown(['streamCode' => common\models\Stream::STREAM_1CODE]);
 $this->registerJs('TmaAllocationController.createUpdate();');
 
 $tmaAllocationDropdown = \yii\helpers\ArrayHelper::merge([
@@ -76,7 +78,24 @@ $form = \yii\bootstrap\ActiveForm::begin([
                     )->label(FALSE);
             ?>
         </li>
-        
+        <li>
+            <?=
+                    $form->field($model, 'academicYearCode', [
+                        'template' => "{label}\n{input}\n{hint}\n{error}",
+                    ])
+                    ->dropDownList($academicList, ['class' => 'chzn-select', 'prompt' => 'Select Academic Year']
+                    )->label(FALSE);
+            ?>
+        </li>
+        <li>
+            <?=
+                    $form->field($model, 'blockCode', [
+                        'template' => "{label}\n{input}\n{hint}\n{error}",
+                    ])
+                    ->dropDownList($blockCodeList, ['class' => 'chzn-select', 'prompt' => 'Select Block']
+                    )->label(FALSE);
+            ?>
+        </li>
         
         
         <li class="action-button">
