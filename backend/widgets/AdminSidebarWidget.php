@@ -1343,7 +1343,7 @@ class AdminSidebarWidget extends Widget
             'other-transaction' => [
                 'icon' => 'fa fa-money',
                 'url' => Url::toRoute(['/other-transaction/index']),
-                'name' => 'Other Transaction',
+                'name' => 'AI Transactions',
             ],
             'user' => [
                 'icon' => 'fa fa-user-plus',

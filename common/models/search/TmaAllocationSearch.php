@@ -25,6 +25,8 @@ class TmaAllocationSearch extends \common\models\StudentSubject
     public $medium_code;
     public $subject_code;
     public $allocation_status;
+    public $academicYearCode;
+    public $blockCode;
  
   
 
@@ -35,7 +37,7 @@ class TmaAllocationSearch extends \common\models\StudentSubject
     {
         return [
             [['subject_name', 'medium_name'], 'string'],
-            [['course_code', 'medium_code','regional_code', 'study_center_id','subject_code','allocation_status'], 'integer']
+            [['course_code', 'medium_code','regional_code', 'study_center_id','subject_code','allocation_status','academicYearCode','blockCode'], 'integer']
         ];
     }
 
@@ -62,9 +64,10 @@ class TmaAllocationSearch extends \common\models\StudentSubject
                  $query ->where('student_subject.tma_evaluation_status = :evalStatus', [':evalStatus' => StudentSubject::TMA_EVALUATION_STATUS_PENDING])
                 // ->andWhere('student_subject.tma_allocation_status = :allocStatus', [':allocStatus' => StudentSubject::TMA_ALLOCATION_STATUS_PENDING])
                  ->andWhere(['IN', 'student_subject.tma_received', [StudentSubject::TMA_UPLOADED_ONLINE, StudentSubject::TMA_UPLOADED_ONLINE_WITH_LATE_FEE]])
-                
+                 ->andWhere('student_subject_tma_log.student_id = student.id')
                 ->innerJoin('student', 'student.id = student_subject.student_id')
-               // ->innerJoin('study_center', 'student.study_center_id = study_center.id')
+                // ->innerJoin('study_center', 'student.study_center_id = study_center.id')
+                ->innerJoin('student_subject_tma_log', 'student_subject.subject_code = student_subject_tma_log.subject_code')
                 ->innerJoin('regional', 'student.regional_code = regional.code');
                  
             if($mapped){
@@ -164,12 +167,26 @@ class TmaAllocationSearch extends \common\models\StudentSubject
         if (isset($this->allocation_status) && in_array($this->allocation_status, [0,1])) {
             $query->andWhere('student_subject.tma_allocation_status =:allocation_status', [':allocation_status' => $this->allocation_status]);
         }
+        
+        if(isset($this->academicYearCode) && !empty($this->academicYearCode)){
+            $query->andWhere('student_subject_tma_log.academic_year_code =:academicYearCode', [':academicYearCode' => $this->academicYearCode]);
+        }else{
+            $blockData = \common\models\BlockDate::getActiveTmaBlock();
+            $query->andWhere('student_subject_tma_log.academic_year_code =:academicYearCode', [':academicYearCode' => $blockData['academicYearCode']]);
+        }
+
+        if(isset($this->blockCode) && !empty($this->blockCode)){
+            $query->andWhere('student_subject_tma_log.block_code =:blockCode', [':blockCode' => $this->blockCode]);
+        }else{
+            $blockData = \common\models\BlockDate::getActiveTmaBlock();
+            $query->andWhere('student_subject_tma_log.block_code =:blockCode', [':blockCode' => $blockData['blockCode']]);
+        }
         if ($dataArr) {
             //echo $query->createCommand()->rawSql;exit;
             return $query->asArray()->all();
         }
         //  echo "hi";exit;
-       // echo $query->createCommand()->rawSql;exit;
+        //echo $query->createCommand()->rawSql;exit;
         return $dataProvider;
     }
 
