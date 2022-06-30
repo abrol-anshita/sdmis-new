@@ -107,6 +107,8 @@ class RegistrationController extends AppController
         }
         
         $blockCode = \common\models\Block::getActiveBlock(Yii::$app->request->get('stream_code'));
+        $academic_year_code = \common\models\AcademicYear::getActiveAcademicYearCode(Yii::$app->request->get('stream_code'));
+        
         if (empty($blockCode) || $blockCode != Yii::$app->request->get('block_code')) {
             throw new \components\exceptions\AppException('Registration for Stream ' . Yii::$app->request->get('stream_code') . ' Block ' . substr(Yii::$app->request->get('block_code'), -1) . ' is closed now!!');
         }
@@ -142,7 +144,7 @@ class RegistrationController extends AppController
             }
             $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
         }
-        return $this->render('index', ['model' => $model, 'token' => $token, 'countryCode' => $countryCode]);
+        return $this->render('index', ['model' => $model, 'token' => $token, 'countryCode' => $countryCode,'academic_year_code' => $academic_year_code]);
     }
 
     public function actionBasicDetail()
