@@ -52,7 +52,8 @@ $form = ActiveForm::begin([
             <div id="consentMessage" class="is__section-head">
                 You are registering for  <?= $model->stream_code <= Stream::STREAM_2CODE ? "Stream {$model->stream_code}" : '' ?>
                 <?= $model->stream_code > Stream::STREAM_2CODE ? 'On Demand' : '' ?>
-                <?= !empty($model->block_code) ? Block::getNameByCode($model->block_code) : '' ?> 
+                <?= !empty($model->block_code) ? Block::getNameByCode($model->block_code) : '' ?>
+                <?php echo "-". $academic_year_code;?> 
                 <?= !empty($model->is_special_category) && $model->is_special_category == Student::SPECIAL_CATEGORY_NEPIA ? ' under NEPIA registration programme' : '' ?>
                 <?= !empty($model->is_special_category) && $model->is_special_category == Student::SPECIAL_CATEGORY_JAIL ? ' under JAIL inmates registration programme' : '' ?>
                 <?= !empty($model->is_special_category) && $model->is_special_category == Student::SPECIAL_CATEGORY_SPQEM ? ' under SPQEM registration programme' : '' ?>
