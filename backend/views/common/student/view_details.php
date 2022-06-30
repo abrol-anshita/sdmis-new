@@ -39,7 +39,6 @@ elseif (Yii::$app->user->hasNepiaMakerRole()) {
 elseif (Yii::$app->user->hasNepiaCheckerRole()) {
     $url = 'nepia/checker';
 }
-
 $allowApproveDocument = TRUE;
 if ($model->application_status == \common\models\Student::APPLICATION_STATUS_APPROVED || $model->application_status == \common\models\Student::APPLICATION_STATUS_REJECTED || $model->application_status == \common\models\Student::APPLICATION_PERMANENTLY_REJECTED || $model->application_status == \common\models\Student::APPLICATION_STATUS_VERIFIED) {
     $allowApproveDocument = FALSE;
@@ -246,6 +245,7 @@ $this->registerJs('CropController.crop();');
                     <span class="is__review-section__list--field">Stream</span>
                     <span class="is__review-section__list--detail">
                         <?= $model->streamCode->name . ' - ' . $model->blockCode->name ?>
+                        <?= '- ' . $model->academic_year_code; ?>
                         <?php
                         if ($model->pay_status == Student::PAY_STATUS_UNPAID && $model->stream_code == \common\models\Stream::STREAM_1CODE && $model->block_code == \common\models\Block::BLOCK_1CODE && (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole())):
                             ?>
