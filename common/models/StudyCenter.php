@@ -852,7 +852,7 @@ class StudyCenter extends BaseStudyCenter {
             'orderBy' => ['study_center.name' => SORT_ASC],
         ];
 
-        if($studentModel->disability_id !== ListType::DISABILITY_NOT_APPLICABLE || $studentModel->disadvantage_group_id !== ListType::DISADVANTAGE_GROUP_NOT_APPLICABLE){
+        if($studentModel->disability_id !== ListType::DISABILITY_NOT_APPLICABLE || in_array($studentModel->disadvantage_group_id , ListType::getDisadvantageGroupForSAIED())){
             unset($params['isDisabled']);
         }
         

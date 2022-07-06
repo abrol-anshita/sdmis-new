@@ -42,6 +42,11 @@ class ListType extends BaseListType
     const OBC_CATEGORY = 4;
     const DISABILITY_NOT_APPLICABLE = 33;
     const DISADVANTAGE_GROUP_NOT_APPLICABLE = 26;
+    const DISADVANTAGE_GROUP_STREET_CHILDREN = 30;
+    const DISADVANTAGE_GROUP_WORKING_CHILDREN = 27;
+    const DISADVANTAGE_GROUP_RURAL_WOMEN = 28;
+    const DISADVANTAGE_GROUP_SLUM_DWELLERS = 29;
+    
     const PREV_QUAL_X = 132;
     const PREV_QUAL_XII = 134;
     const PREV_QUAL_MORE_XII = 135;
@@ -305,6 +310,16 @@ class ListType extends BaseListType
         ];
         
         return isset($list[$key]) ? $list[$key] : $list;
+    }
+    
+    public static function getDisadvantageGroupForSAIED()
+    {
+        return [
+            self::DISADVANTAGE_GROUP_WORKING_CHILDREN,
+            self::DISADVANTAGE_GROUP_RURAL_WOMEN,
+            self::DISADVANTAGE_GROUP_SLUM_DWELLERS,
+            self::DISADVANTAGE_GROUP_STREET_CHILDREN,
+        ];
     }
 
 }
