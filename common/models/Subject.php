@@ -224,6 +224,10 @@ class Subject extends BaseSubject
             $params['subjectExpertId'] = $options['subjectExpertId'];
         }
 
+        if (isset($options['code'])) {
+            $params['code'] = $options['code'];
+        }
+
         $subjects = self::findByParams($params);
         $subjectArr = [];
         foreach ($subjects as $list) {

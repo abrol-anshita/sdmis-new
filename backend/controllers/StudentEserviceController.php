@@ -950,6 +950,27 @@ class StudentEserviceController extends AdminController
             $this->_updateDocument($model, $studentId);
         }
 
+        if ($model->eservice_id == \common\models\Eservice::RE_UPLOAD_TMA) {
+
+            $updatedDetails = json_decode($model->updated_details,true);
+            // var_dump($updatedDetails);die;
+            $subjectCode = $updatedDetails['subject_code'];
+            $tmaMediumCode = $updatedDetails['tma_medium_code'];
+            $studentSubjectModal = \common\models\StudentSubject::findByStudentId($studentId, [
+                'subjectCode' => $subjectCode,
+                'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+            ]);
+
+            $studentSubjectModal->subject_code = $subjectCode;
+            $studentSubjectModal->tma_media_id = $model->media_id;
+            $studentSubjectModal->tma_medium_code = $tmaMediumCode;
+            $studentSubjectModal->modified_by = Yii::$app->user->id;
+            if (!$studentSubjectModal->save()) {
+                throw new \components\exceptions\AppException('Oops! Unable to save ' . json_encode($studentSubjectModal->errors));
+            }
+            
+        }
+
         if ($model->eservice_id == \common\models\Eservice::DISABILITY_CHANGE) {
             $studentModel->disability_id = $model->updated_details;
             $studentModel->modified_by = Yii::$app->user->id;

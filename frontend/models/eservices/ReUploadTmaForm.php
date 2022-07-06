@@ -14,6 +14,7 @@ class ReUploadTmaForm extends Model
     public $correction_type;
     public $new_tma;
     public $subject_code;
+    public $tma_medium_code;
     /**
      * @var \common\models\User
      */
@@ -26,7 +27,7 @@ class ReUploadTmaForm extends Model
     public function rules()
     {
         return [
-            [['correction_type','subject_code'], 'required'],
+            [['correction_type','subject_code','tma_medium_code'], 'required'],
             [['new_tma'],
                 'file', 'extensions' => ['pdf'], 'maxSize' => 1024 * 1024],
 

@@ -57,19 +57,27 @@ $form = ActiveForm::begin([
                                                     'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
                                                     'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
                                                 ->dropDownList(\common\models\Subject::getSubjectDropdown(Yii::$app->student->identity->course_code,[
-                                                    'tradeIsNull' => TRUE
-                                                ]), ['class' => 'chzn-search chznSearchSingle js-tmaSubject'])
+                                                    'tradeIsNull' => TRUE,
+                                                    'code' => $subjectData
+                                                ]), ['class' => 'chzn-search chznSearchSingle js-tmaSubject', 'prompt' => 'Select Subject'])
                                                 ->label('<span class="is__form__label--title">Select Subject</span>');
                                             ?>
                                         </div>
-                                       <div class="col-12">                 
+                                        <div class="col-6">
+                                            <?=
+                                                $form->field($model, 'tma_medium_code', [
+                                                    'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
+                                                    'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
+                                                ->dropDownList(\common\models\Medium::getStudyMediumDropdown(), ['class' => 'chzn-search chznSearchSingle ', 'prompt' => 'Select Medium'])
+                                                ->label('<span class="is__form__label--title">Select Medium</span>');
+                                            ?>
+                                        </div>
+                                       <div class="col-12 js-previousTmaDiv hide">                 
                                             
                                             <div class="is__review-section--title"><span class="text">Previous TMA</span></div>
                                             <ul class="is__review-section__img-wrap">
                                                 <li>
-                                                    
-                                                    
-                                                    <iframe src="<?= Yii::$app->amazons3->getPrivateMediaUrl($studentTma[ $subjectCode ]) ?>#toolbar=0" title=""  style="width: 500px;height: 300px;" ></iframe>
+                                                    <iframe src="" class="js-prevTmaFrame" title=""  style="width: 500px;height: 300px;" ></iframe>
                                                 </li>
                                             </ul>
                                             
@@ -107,6 +115,8 @@ $form = ActiveForm::begin([
                     </div>
 
                     <div class="is__accordion__paging white--bg">
+                        <input type="hidden" class="js-prevTmaId" name='previousTmaId'>
+                        <input type="hidden" class="js-prevTmaMediumCode" name='previousTmaMediumCode'>
                         <?= Html::submitButton('Pay Now', ['class' => 'button button--right-res-full button--small button--radius blue duplicate-document-submit', 'id' => 'payNow', 'confirm'=> 'Are you Sure']) ?>
                     </div>
                 </div>
