@@ -2047,7 +2047,7 @@ class RegistrationController extends AppController
 
     public function actionRecheckReval()
     {
-        //throw new \components\exceptions\AppException('Recheck/Re-evaluation is now closed!!');
+        throw new \components\exceptions\AppException('Recheck/Re-evaluation is now closed!!');
         if(!Yii::$app->student->isGuest){
             return $this->redirect(['/home/pay-recheck-fee', 'guid' => $this->_studentModel->guid]);
         }
@@ -2074,7 +2074,7 @@ class RegistrationController extends AppController
 
     public function actionPublicExamRecheckReval()
     {
-      // throw new \components\exceptions\AppException('Recheck/Re-evaluation of public exam is now closed!!');
+        throw new \components\exceptions\AppException('Recheck/Re-evaluation of public exam is now closed!!');
         
         if(!Yii::$app->student->isGuest){
             return $this->redirect(['/home/pay-public-exam-recheck', 'guid' => $this->_studentModel->guid]);
