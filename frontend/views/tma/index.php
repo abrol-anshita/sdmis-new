@@ -24,8 +24,11 @@
                             
                        </ul>
                        <p class="text">
-                       <strong>(Note: Each online activity of the learner/student will be tracked and monitored on the portal starting from login till logout IP address and system environment of the device/laptop/computer/mobile IMEI will be monitored for security reasons and for further analysis to improve the system.)</strong>
-                       
+                        <strong>(Note: Each online activity of the learner/student will be tracked and monitored on the portal starting from login till logout IP address and system environment of the device/laptop/computer/mobile IMEI will be monitored for security reasons and for further analysis to improve the system.)</strong>
+                       </p>
+
+                       <p class="text">
+                        <strong>(Note: You can re-upload your tma within the 7 days from your uploaded date.)</strong>
                        </p>
                    </div>
 

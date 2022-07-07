@@ -1142,6 +1142,8 @@ class EserviceController extends AppController
        
         $studentSubjectModal = \common\models\StudentSubject::findByStudentId(Yii::$app->student->identity->id,[
             'isTmaReceived' => \common\models\StudentSubject::TMA_UPLOADED_ONLINE,
+            'tmaUploadGreaterThan7DaysCheck' => 7,
+            'isTmaAllocated' => \common\models\StudentSubject::TMA_ALLOCATION_STATUS_PENDING,
             'resultCount' => ModelCache::RETURN_ALL,
         ]);
 

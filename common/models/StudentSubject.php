@@ -204,6 +204,16 @@ class StudentSubject extends BaseStudentSubject
             $modelAQ->andWhere($tableName . '.tma_allocated_date =:tmaAllocatedDate', [':tmaAllocatedDate' => $params['tmaAllocatedDate']]);
         }
 
+        if (isset($params['tmaUploadDateDaysCheck']) && !empty($params['tmaUploadDateDaysCheck'])) {
+            // tma_upload_date  >= DATE(NOW() - INTERVAL 7 DAY)
+            $modelAQ->andWhere($tableName .'.tma_upload_date >= DATE(NOW() -INTERVAL :tmaUploadDateDaysCheck DAY)', [':tmaUploadDateDaysCheck' => $params['tmaUploadDateDaysCheck']]);
+        }
+
+        if (isset($params['tmaUploadGreaterThan7DaysCheck']) && !empty($params['tmaUploadGreaterThan7DaysCheck'])) {
+            // tma_upload_date  >= DATE(NOW() - INTERVAL 7 DAY)
+            $modelAQ->andWhere($tableName .'.tma_upload_date < DATE(NOW() -INTERVAL :tmaUploadGreaterThan7DaysCheck DAY)', [':tmaUploadGreaterThan7DaysCheck' => $params['tmaUploadGreaterThan7DaysCheck']]);
+        }
+
         if (isset($params['isNullTMAMarks'])) {
             $modelAQ->andWhere($tableName . ".tma_marks IS NULL");
         }

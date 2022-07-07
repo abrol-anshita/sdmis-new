@@ -105,6 +105,11 @@ class Tma extends BaseTma
              if (isset($params['studentId'])) {
                 $modelAQ->andWhere('student_subject.student_id =:studentId', [':studentId' => $params['studentId']]);
             }
+
+            if (isset($params['tmaUploadDateDaysCheck']) && !empty($params['tmaUploadDateDaysCheck'])) {
+                // tma_upload_date  >= DATE(NOW() - INTERVAL 7 DAY)
+                $modelAQ->andWhere('student_subject.tma_upload_date >= DATE(NOW() -INTERVAL :tmaUploadDateDaysCheck DAY)', [':tmaUploadDateDaysCheck' => $params['tmaUploadDateDaysCheck']]);
+            }
         }
         //echo $modelAQ->createCommand()->getRawSql();exit;
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
