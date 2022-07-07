@@ -6,15 +6,13 @@ use yii\bootstrap\ActiveForm;
 ?>
 <?php
 $form = ActiveForm::begin([
-            'id' => 'MediumForm',
-            'options' => [
-                'class' => 'widget__wrapper-searchFilter',
-                'autocomplete' => 'off'
-            ],
-        ]);
+    'id' => 'MediumForm',
+    'options' => [
+        'class' => 'widget__wrapper-searchFilter',
+        'autocomplete' => 'off'
+    ],
+]);
 ?>
-
-
 
 <div class="adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col2">
     <?=

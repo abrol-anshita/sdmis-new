@@ -22,17 +22,19 @@ $this->params['breadcrumbMenu'][] = ['label' => 'New', 'icon' => 'fa fa-plus', '
 <?= \backend\widgets\breadcrumb\BreadcrumbWidget::widget() ?>
 
 <div class="adm-c-mainContainer">
-  <div class="adm-c-alert__customized">
-    <?= $this->render('/layouts/partials/flash-message.php') ?>
+    <div class="adm-c-alert__customized">
+        <?= $this->render('/layouts/partials/flash-message.php') ?>
+    </div>
   
-  <section class="adm-c-tableGrid  adm-c-tableGrid-xs design2" >
-    <div class="adm-c-tableGrid__wrapper">
-      <div class="adm-c-tableGrid__wrapper__head">
-        <?= $this->render('partials/_search-form.php', ['model' => $searchModel]) ?>
-        <div class="adm-c-tableGrid__container">
-                     <div id="w0" class="grid-view">
-        <div class="table__structure table__structure-scrollable">
-          <?php
+    <section class="adm-c-tableGrid  adm-c-tableGrid-xs design2" >
+        <div class="adm-c-tableGrid__wrapper">
+            <div class="adm-c-tableGrid__wrapper__head">
+                <?= $this->render('partials/_search-form.php', ['model' => $searchModel]) ?>
+            </div>
+            <div class="adm-c-tableGrid__container">
+                <div id="w0" class="grid-view">
+                    <div class="table__structure table__structure-scrollable">
+                        <?php
                             $gridView = GridView::begin([
                                 'tableOptions' => [
                                     'class' => 'table'
@@ -147,11 +149,11 @@ $this->params['breadcrumbMenu'][] = ['label' => 'New', 'icon' => 'fa fa-plus', '
                             ]);
 
                             $gridView->end();
-                            ?>
+                        ?>
+                    </div>
+                </div>
+            </div>
         </div>
-        </div>
-        </div>
-      </div>
-    </div>
-  </section>
+    
+    </section>
 </div>

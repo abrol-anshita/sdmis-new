@@ -18,7 +18,7 @@ $form = ActiveForm::begin([
             'options' => ['class' => 'form-grider cop-form design1'],
             'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
             'errorOptions' => ['class' => ' cop-form--help-block'],
-            'template' => "<div class='head-wrapper'><div class='head-wrapper__title'>{label}</div></div><div class='cop-form--container'>{input}</div>{hint}\n{error}"
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'>{input}</div>{hint}\n{error}"
         ])->textInput([
             'autofocus' => true,
             'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
@@ -27,12 +27,12 @@ $form = ActiveForm::begin([
         ])->label('Code');
     ?>
       
-      <?=
+    <?=
         $form->field($model, 'name', [
             'options' => ['class' => 'form-grider cop-form design1'],
             'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
             'errorOptions' => ['class' => ' cop-form--help-block'],
-            'template' => "<div class='head-wrapper'><div class='head-wrapper__title'>{label}</div></div><div class='cop-form--container'>{input}</div>{hint}\n{error}"
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'>{input}</div>{hint}\n{error}"
         ])->textInput([
             'autofocus' => true,
             'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
@@ -41,12 +41,12 @@ $form = ActiveForm::begin([
         ])->label('Name');
     ?>
 
-<?=
+    <?=
         $form->field($model, 'toc_min_year_limit', [
             'options' => ['class' => 'form-grider cop-form design1'],
             'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
             'errorOptions' => ['class' => ' cop-form--help-block'],
-            'template' => "<div class='head-wrapper'><div class='head-wrapper__title'>{label}</div></div><div class='cop-form--container'>{input}</div>{hint}\n{error}"
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'>{input}</div>{hint}\n{error}"
         ])->textInput([
             'autofocus' => false,
             'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
@@ -56,12 +56,12 @@ $form = ActiveForm::begin([
         ])->label('Toc min year limit');
     ?>
 
-<?=
+    <?=
         $form->field($model, 'toc_max_year_limit', [
             'options' => ['class' => 'form-grider cop-form design1'],
             'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
             'errorOptions' => ['class' => ' cop-form--help-block'],
-            'template' => "<div class='head-wrapper'><div class='head-wrapper__title'>{label}</div></div><div class='cop-form--container'>{input}</div>{hint}\n{error}"
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'>{input}</div>{hint}\n{error}"
         ])->textInput([
             'autofocus' => false,
             'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
@@ -70,12 +70,12 @@ $form = ActiveForm::begin([
             'placeholder' => 'Toc min year limit'
         ])->label('Toc max year limit');
     ?>
-<?=
+    <?=
         $form->field($model, 'toc_subjects_limit', [
             'options' => ['class' => 'form-grider cop-form design1'],
             'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
             'errorOptions' => ['class' => ' cop-form--help-block'],
-            'template' => "<div class='head-wrapper'><div class='head-wrapper__title'>{label}</div></div><div class='cop-form--container'>{input}</div>{hint}\n{error}"
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'>{input}</div>{hint}\n{error}"
         ])->textInput([
             'autofocus' => false,
             'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',

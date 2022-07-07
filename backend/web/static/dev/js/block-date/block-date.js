@@ -8,58 +8,58 @@ var BlockDateController = (function ($) {
 }(jQuery));
 BlockDateController.CreateUpdate = (function ($) {
     var attachEvents = function () {
-        $(".from__date").datepicker({
-            format: 'yyyy-mm-dd',
-            autoclose: true,
+        $(".from__date").datetimepicker({
+            format: 'DD-MM-YYYY',
+            
         }).on('changeDate', function (selected) {
             var startDate = new Date(selected.date.valueOf());
-            $('.to__date').datepicker('setStartDate', startDate);
+            $('.to__date').datetimepicker('setStartDate', startDate);
         }).on('clearDate', function (selected) {
-            $('.to__date').datepicker('setStartDate', null);
+            $('.to__date').datetimepicker('setStartDate', null);
         });
 
-        $(".to__date").datepicker({
-            format: 'yyyy-mm-dd',
-            autoclose: true,
+        $(".to__date").datetimepicker({
+            format: 'DD-MM-YYYY',
+            
         }).on('changeDate', function (selected) {
             var endDate = new Date(selected.date.valueOf());
-            $('.from__date').datepicker('setEndDate', endDate);
-            $('.extension__date').datepicker('setStartDate', endDate);
+            $('.from__date').datetimepicker('setEndDate', endDate);
+            $('.extension__date').datetimepicker('setStartDate', endDate);
         }).on('clearDate', function (selected) {
-            $('.from__date').datepicker('setEndDate', null);
-            $('.extension__date').datepicker('setEndDate', null);
+            $('.from__date').datetimepicker('setEndDate', null);
+            $('.extension__date').datetimepicker('setEndDate', null);
         });
         
-        $(".extension__date").datepicker({
-            format: 'yyyy-mm-dd',
-            autoclose: true,
+        $(".extension__date").datetimepicker({
+            format: 'DD-MM-YYYY',
+            
         });
         
-        $(".exam_from__date").datepicker({
-            format: 'yyyy-mm-dd',
-            autoclose: true,
+        $(".exam_from__date").datetimepicker({
+            format: 'DD-MM-YYYY',
+            
         }).on('changeDate', function (selected) {
             var examStartDate = new Date(selected.date.valueOf());
-            $('.exam_to__date').datepicker('setStartDate', examStartDate);
+            $('.exam_to__date').datetimepicker('setStartDate', examStartDate);
         }).on('clearDate', function (selected) {
-            $('.exam_to__date').datepicker('setStartDate', null);
+            $('.exam_to__date').datetimepicker('setStartDate', null);
         });
 
-        $(".exam_to__date").datepicker({
-            format: 'yyyy-mm-dd',
-            autoclose: true,
+        $(".exam_to__date").datetimepicker({
+            format: 'DD-MM-YYYY',
+            
         }).on('changeDate', function (selected) {
             var examEndDate = new Date(selected.date.valueOf());
-            $('.exam_from__date').datepicker('setEndDate', examEndDate);
-            $('.exam_extension__date').datepicker('setStartDate', examEndDate);
+            $('.exam_from__date').datetimepicker('setEndDate', examEndDate);
+            $('.exam_extension__date').datetimepicker('setStartDate', examEndDate);
         }).on('clearDate', function (selected) {
-            $('.exam_from__date').datepicker('setEndDate', null);
-            $('.exam_extension__date').datepicker('setEndDate', null);
+            $('.exam_from__date').datetimepicker('setEndDate', null);
+            $('.exam_extension__date').datetimepicker('setEndDate', null);
         });
         
-        $(".exam_extension__date").datepicker({
-            format: 'yyyy-mm-dd',
-            autoclose: true,
+        $(".exam_extension__date").datetimepicker({
+            format: 'DD-MM-YYYY',
+            
         });
     };
     return {

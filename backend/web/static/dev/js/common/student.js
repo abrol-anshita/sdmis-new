@@ -1957,31 +1957,31 @@ CommonStudentController.CreateUpdate = (function ($) {
         var courseCode = $(".date_of_birth").data('course');
         var initialDate = $(".date_of_birth").data('initial');
         if(courseCode){
-            $(".date_of_birth").datepicker({
-                format: 'dd-mm-yyyy',
-                autoclose: true,
+            $(".date_of_birth").datetimepicker({
+                format: 'DD-MM-YYYY',
+                
                 endDate: initialDate
             });
         }
         
-        $(".exam__fromDate").datepicker({
-            format: 'dd-mm-yyyy',
-            autoclose: true
+        $(".exam__fromDate").datetimepicker({
+            format: 'DD-MM-YYYY',
+            
         }).on('changeDate', function (selected) {
             var startDate = new Date(selected.date.valueOf());
-            $('.exam__toDate').datepicker('setStartDate', startDate);
+            $('.exam__toDate').datetimepicker('setStartDate', startDate);
         }).on('clearDate', function (selected) {
-            $('.exam__toDate').datepicker('setStartDate', null);
+            $('.exam__toDate').datetimepicker('setStartDate', null);
         });
 
-        $(".exam__toDate").datepicker({
-            format: 'dd-mm-yyyy',
-            autoclose: true
+        $(".exam__toDate").datetimepicker({
+            format: 'DD-MM-YYYY',
+            
         }).on('changeDate', function (selected) {
             var endDate = new Date(selected.date.valueOf());
-            $('.exam__fromDate').datepicker('setEndDate', endDate);
+            $('.exam__fromDate').datetimepicker('setEndDate', endDate);
         }).on('clearDate', function (selected) {
-            $('.exam__fromDate').datepicker('setEndDate', null);
+            $('.exam__fromDate').datetimepicker('setEndDate', null);
         });
 
         $(".toc_subject").on("change", function() {

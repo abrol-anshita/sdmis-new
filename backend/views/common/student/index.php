@@ -156,7 +156,7 @@ $this->registerJs('CommonStudentController.listing();');
                             'contentOptions' => function($model) {
                                 return [
                                     'class' => $model->course_code == common\models\Course::SECONDARY ? 'course-secondary' : 'course-senior-secondary',
-                                ];
+                                    ];
                                 }
                         ],
                         [

@@ -106,7 +106,7 @@ $form = ActiveForm::begin([
             'placeholder' => 'TMA Maximum Marks'
         ])->label('TMA Max Marks ');
     ?>
-     <?=
+    <?=
         $form->field($model, 'tma_min_marks', [
             'options' => ['class' => 'form-grider cop-form design1'],
             'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
@@ -180,7 +180,7 @@ $form = ActiveForm::begin([
         )->label('Is ITI TOC');
     ?>
 
-    </div>
+</div>
 
   
 <div class="row">

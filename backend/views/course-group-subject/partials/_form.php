@@ -12,7 +12,7 @@ $form = ActiveForm::begin([
     ],
 ]);
 ?>
-    <div class="adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col2">
+<div class="adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col2">
     <?=
         $form->field($model, 'course_group_id', [
             'options' => ['class' => 'form-grider cop-form design1'],
@@ -25,7 +25,7 @@ $form = ActiveForm::begin([
         )->label('Course Group');
     ?>
        
-     <?=
+    <?=
         $form->field($model, 'subject_code', [
             'options' => ['class' => 'form-grider cop-form design1'],
             'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
@@ -45,4 +45,5 @@ $form = ActiveForm::begin([
             </div>
         </div>
     </div>
+</div>
 <?php ActiveForm::end(); ?>

@@ -305,8 +305,9 @@
                                     position: absolute;
                                     top: auto;
                                     background: $white;
-                                    width: 180px;
-                                    height: 43px;
+                                    width: 190px;
+                                    height: 42px;
+                                    padding-top: 13px;
 
                                     @media (max-width: 767px) {
                                         right: auto;

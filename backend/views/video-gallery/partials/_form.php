@@ -35,7 +35,7 @@ $form = ActiveForm::begin([
         ])->label('Name');
     ?>
        
-       <?=
+    <?=
         $form->field($model, 'url', [
             'options' => ['class' => 'form-grider cop-form design1'],
             'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
@@ -48,7 +48,7 @@ $form = ActiveForm::begin([
             'placeholder' => 'YouTube Video Url'
         ])->label('YouTube Video Url');
     ?>
-       <?=
+    <?=
         $form->field($model, 'course_code', [
             'options' => ['class' => 'form-grider cop-form design1'],
             'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
@@ -58,7 +58,7 @@ $form = ActiveForm::begin([
            
         )->label('Course');
     ?>
-     <?=
+    <?=
         $form->field($model, 'medium_code', [
             'options' => ['class' => 'form-grider cop-form design1'],
             'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
@@ -78,7 +78,7 @@ $form = ActiveForm::begin([
            
         )->label('Subject');
     ?>
-     <?=
+    <?=
         $form->field($model, 'type', [
             'options' => ['class' => 'form-grider cop-form design1'],
             'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
@@ -88,7 +88,7 @@ $form = ActiveForm::begin([
            
         )->label('Content Type');
     ?>
-         <?=
+    <?=
         $form->field($model, 'is_chapter', [
             'options' => ['class' => 'form-grider cop-form design1'],
             'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
@@ -101,7 +101,7 @@ $form = ActiveForm::begin([
             'placeholder' => 'Chapter No'
         ])->label('Chapter No');
     ?>
-       <?=
+    <?=
         $form->field($model, 'is_active', [
             'options' => ['class' => 'form-grider cop-form design1'],
             'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
@@ -131,7 +131,7 @@ $form = ActiveForm::begin([
             'options' => ['class' => 'form-grider cop-form design1'],
             'labelOptions' => ['class' => 'head-wrapper']])
         ->fileInput(['class' => 'd-none upload',])
-        ->label('Select File');
+        ->label('Select File (Click here to upload)');
     ?>
     
     </div>

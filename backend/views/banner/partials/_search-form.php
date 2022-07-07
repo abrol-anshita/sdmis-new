@@ -19,16 +19,12 @@ $form = \yii\bootstrap\ActiveForm::begin([
             </div>
         </div>
         <div class="filters-wrapper__action">
-        <div class="adm-c-button cml-10">
-            <?= \yii\helpers\Html::submitButton('Search', ['class' => 'btn theme-button adm-u-pad15_22 text-light mb-1', 'type' => 'submit']) ?>
-        </div>
-        <div class="adm-c-button cml-10">
-    <?= \yii\helpers\Html::submitButton('Reset', ['class' => 'btn btn-dark  adm-u-pad15_22 mb-1', 'type' => 'submit']) ?>
-  </diV>
+            <div class="adm-c-button cml-10">
+                <?= \yii\helpers\Html::submitButton('Search', ['class' => 'btn theme-button adm-u-pad15_22 text-light mb-1', 'type' => 'submit']) ?>
+                <a href="/banner/index" class="btn btn-dark  adm-u-pad15_22 mb-1">Reset</a>
+            </div>
+        </diV>
   
-     </div>
-
-    
+    </div>
 </div>
 <?php \yii\bootstrap\ActiveForm::end(); ?>
-</div>

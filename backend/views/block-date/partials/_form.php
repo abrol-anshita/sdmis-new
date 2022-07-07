@@ -50,7 +50,7 @@ $form = ActiveForm::begin([
            
         )->label('Stream');
     ?> 
-      <?=
+    <?=
         $form->field($model, 'block_code', [
             'options' => ['class' => 'form-grider cop-form design1'],
             'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
@@ -60,7 +60,7 @@ $form = ActiveForm::begin([
            
         )->label('Block');
     ?> 
-      <?=
+    <?=
         $form->field($model, 'academic_year_code', [
             'options' => ['class' => 'form-grider cop-form design1'],
             'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
@@ -70,7 +70,7 @@ $form = ActiveForm::begin([
            
         )->label('Academic Year');
     ?> 
-     <?=
+    <?=
         $form->field($model, 'start_date', [
             'options' => ['class' => 'form-grider cop-form design1 '],
             'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium '],
@@ -98,7 +98,7 @@ $form = ActiveForm::begin([
             'placeholder' => 'End Date'
         ])->label('End Date');
     ?>
-      <?=
+    <?=
         $form->field($model, 'extension_date', [
             'options' => ['class' => 'form-grider cop-form design1 '],
             'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium '],
@@ -113,7 +113,7 @@ $form = ActiveForm::begin([
         ])->label('Extended Date');
     ?>
 
-<?=
+    <?=
         $form->field($model, 'last_confirm_date', [
             'options' => ['class' => 'form-grider cop-form design1 '],
             'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium '],
@@ -127,7 +127,7 @@ $form = ActiveForm::begin([
             'placeholder' => 'Last Confirm Date'
         ])->label('Last Confirm Date');
     ?>
-       <?=
+    <?=
         $form->field($model, 'last_payment_date', [
             'options' => ['class' => 'form-grider cop-form design1 '],
             'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium '],
@@ -141,7 +141,7 @@ $form = ActiveForm::begin([
             'placeholder' => 'Last Payment Date'
         ])->label('Last Payment Date');
     ?>
-       <?=
+    <?=
         $form->field($model, 'last_verification_date', [
             'options' => ['class' => 'form-grider cop-form design1 '],
             'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium '],
@@ -155,7 +155,7 @@ $form = ActiveForm::begin([
             'placeholder' => 'Extended Date'
         ])->label('Last Verification Date');
     ?>
-      <?=
+    <?=
         $form->field($model, 'exam_fee_start_date', [
             'options' => ['class' => 'form-grider cop-form design1 '],
             'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium '],
@@ -169,7 +169,7 @@ $form = ActiveForm::begin([
             'placeholder' => 'Exam Fee Start Date'
         ])->label('Exam Fee Start Date');
     ?>
-     <?=
+    <?=
         $form->field($model, 'exam_fee_end_date', [
             'options' => ['class' => 'form-grider cop-form design1 '],
             'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium '],
@@ -183,7 +183,7 @@ $form = ActiveForm::begin([
             'placeholder' => 'Exam Fee End Date'
         ])->label('Exam Fee End Date');
     ?>
-     <?=
+    <?=
         $form->field($model, 'exam_fee_extended_date', [
             'options' => ['class' => 'form-grider cop-form design1 '],
             'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium '],
@@ -197,7 +197,7 @@ $form = ActiveForm::begin([
             'placeholder' => 'Exam Fee Extended Date'
         ])->label('Exam Fee Extended Date');
     ?>
-      <?=
+    <?=
         $form->field($model, 'exam_data_download_date', [
             'options' => ['class' => 'form-grider cop-form design1 '],
             'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium '],
@@ -211,7 +211,7 @@ $form = ActiveForm::begin([
             'placeholder' => 'Exam Data Download Date'
         ])->label('Exam Data Download Date');
     ?>
-     <?=
+    <?=
         $form->field($model, 'exam_month', [
             'options' => ['class' => 'form-grider cop-form design1'],
             'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
@@ -221,7 +221,7 @@ $form = ActiveForm::begin([
            
         )->label('Exam Month');
     ?> 
-       <?=
+    <?=
         $form->field($model, 'exam_year', [
             'options' => ['class' => 'form-grider cop-form design1'],
             'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
@@ -230,7 +230,7 @@ $form = ActiveForm::begin([
         ])->dropDownList($year, ['class' => 'chzn-select', 'prompt' => 'Select Year']
         )->label('Exam Year');
     ?> 
-     <?=
+    <?=
         $form->field($model, 'exam_valid_from', [
             'options' => ['class' => 'form-grider cop-form design1 '],
             'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium '],
@@ -244,7 +244,7 @@ $form = ActiveForm::begin([
             'placeholder' => 'Exam Valid From'
         ])->label('Exam Valid From');
     ?>
-     <?=
+    <?=
         $form->field($model, 'exam_valid_upto', [
             'options' => ['class' => 'form-grider cop-form design1 '],
             'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium '],
@@ -286,7 +286,7 @@ $form = ActiveForm::begin([
             'placeholder' => 'TMA End Date'
         ])->label('TMA Free End Date');
     ?>
-     <?=
+    <?=
         $form->field($model, 'tma_fee_extended_date', [
             'options' => ['class' => 'form-grider cop-form design1 '],
             'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium '],
@@ -300,7 +300,7 @@ $form = ActiveForm::begin([
             'placeholder' => 'TMA Extension Date'
         ])->label('Tma Fee Extended Date');
     ?>
-     <?=
+    <?=
         $form->field($model, 'tma_fee_extended_date', [
             'options' => ['class' => 'form-grider cop-form design1 '],
             'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium '],
@@ -314,7 +314,7 @@ $form = ActiveForm::begin([
             'placeholder' => 'TMA Extension Date'
         ])->label('Tma Fee Extended Date');
     ?>
-     <?=
+    <?=
         $form->field($model, 'tma_start_date_ai', [
             'options' => ['class' => 'form-grider cop-form design1 '],
             'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium '],
@@ -329,7 +329,7 @@ $form = ActiveForm::begin([
         ])->label('TMA Start Date Ai');
     ?>
 
-<?=
+    <?=
         $form->field($model, 'tma_end_date_ai', [
             'options' => ['class' => 'form-grider cop-form design1 '],
             'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium '],
@@ -344,7 +344,7 @@ $form = ActiveForm::begin([
         ])->label('TMA End Date Ai');
     ?>
 
-<?=
+    <?=
         $form->field($model, 'tma_start_date_rc', [
             'options' => ['class' => 'form-grider cop-form design1 '],
             'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium '],
@@ -388,7 +388,7 @@ $form = ActiveForm::begin([
             'placeholder' => 'On Demand Start Date'
         ])->label('On Demand Start Date');
     ?>
-      <?=
+    <?=
         $form->field($model, 'ondemand_end_date', [
             'options' => ['class' => 'form-grider cop-form design1 '],
             'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium '],
@@ -403,7 +403,7 @@ $form = ActiveForm::begin([
         ])->label('On End Start Date');
     ?>
 
-<?=
+    <?=
         $form->field($model, 'is_active', [
             'options' => ['class' => 'form-grider cop-form design1'],
             'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],

@@ -7,7 +7,7 @@ use common\models\ExamBlockDate;
 
 $studentExamFee = StudentFee::getStudentExamFee($model->id);
 $activeExamBlock = \common\models\BlockDate::getActiveExamBlock(\common\models\Stream::STREAM_1CODE);
-// if ($activeExamBlock) {
+ if ($activeExamBlock) {
     $examSubjects = StudentExamSubject::findByStudentId($model->id, [
         'selectCols' => ['student_exam_subject.*', 'subject.name as subjectName'],
         'resultCount' => ModelCache::RETURN_ALL,
@@ -16,7 +16,7 @@ $activeExamBlock = \common\models\BlockDate::getActiveExamBlock(\common\models\S
         'academicYearCode' => $activeExamBlock['academicYearCode'],
         'blockCode' => $activeExamBlock['blockCode']
     ]);
-// }
+ }
 
 $examSubjectsArchive = common\models\StudentExamSubjectArchieve::findByStudentId($model->id, [
             'selectCols' => ['student_exam_subject_archieve.*', 'subject.name as subjectName'],

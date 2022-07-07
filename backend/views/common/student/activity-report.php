@@ -9,7 +9,7 @@ $url =  Url::toRoute(['']);
 $noDataClass = (count($records) <= 0) ? ' no-data' : '';
 $regionalCenters = common\models\Regional::getRegionalCenterDropdown();
 
-$this->params['breadcrumb'][] = ['label' => 'Dashboard / Student Manager', 'url' => Url::toRoute(['home/index'])];
+$this->params['breadcrumb'][] = ['label' => 'Dashboard / Student', 'url' => Url::toRoute(['home/index'])];
 $this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
 $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-search', 'url' => "javascript:;", 'class' => 'js-searchBreadcrumb'];
 
@@ -29,15 +29,7 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
             
                     <section class="adm-c-tableGrid__container">
                         <div class="table__structure table__structure-scrollable">
-                            <div class="table__structure__head">
-                                <!-- <div class="section-head">
-                                    <div class="section-head--title"><?= $this->title ?></div>
-                                    <div class="section-head__optionSets">
-                                        <div class="section-head__optionSets--filter" style="flex: none;">Search <i class="icon fa fa-angle-down"></i></div>
-                                    </div>
-                                </div>
-                               -->
-                            </div>
+                            
                             <div class="table-responsive">
                                 <table class="table">
                                     <thead>
