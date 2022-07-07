@@ -98,7 +98,56 @@ var EserviceController = (function ($) {
                     },
                 });
             });
-        }
+        },
+        getTmaSubject: function () {
+            $('.js-tmaSubject').on('change', function (e) {
+                e.preventDefault();
+                var elem = $(this);
+                var subjectCode = elem.val();
+                
+                if (subjectCode === "") {
+                    return;
+                }
+
+                //$('.js-previousTmaDiv').show();
+
+                $.ajax({type: 'post',
+                    url: baseHttpPath + '/eservice/get-tma-subject',
+                    dataType: 'json',
+                    data: {subjectCode: subjectCode, _csrf: yii.getCsrfToken()},
+                    success: function (data, textStatus, jqXHR) {
+                        if (data.success == "1") {
+                            $('.js-previousTmaDiv').show();
+                            $('.js-prevTmaFrame').attr('src',data.tmaUrl + '#toolbar=0');
+                            $('.js-prevTmaId').val(data.prevTmaId);
+                            $('.js-prevTmaMediumCode').val(data.prevTmaMediumCode);
+                        } else {
+                            $('.js-previousTmaDiv').hide();
+                            $('.js-prevTmaFrame').attr('src','');
+                            $('.js-prevTmaId').val('');
+                            $('.js-prevTmaMediumCode').val('');
+                        }
+                    },
+                });
+            });
+        },
+        onTmaUpload: function(){
+            $('.photoUpload').on('change', function (event) {
+                var filename = $(".photoUpload").val();
+                if (/^\s*$/.test(filename)) {
+                    $("#newPhotograph").val('');
+                    $('.js-tmaPreviewDiv').hide();
+                } else {
+                    $("#newPhotograph").val(filename.replace("C:\\fakepath\\", ""));
+                    // $(".js-isTmaDraft").val(0);
+                    $url = URL.createObjectURL(event.target.files[0])+'#toolbar=0';
+                    $('.js-tmaPreview').attr('src',$url);
+                    $('.js-tmaPreviewDiv').show();
+                }
+                //RegistrationController.previewImage(this, 'identity-document-image');
+            });
+        },
+        
     };
 }(jQuery));
 EserviceController.CreateUpdate = (function ($) {
@@ -113,6 +162,8 @@ EserviceController.CreateUpdate = (function ($) {
         checkNumber();
         EserviceController.changeStudyCenter();
         EserviceController.getExamCenter();
+        EserviceController.getTmaSubject();
+        EserviceController.onTmaUpload();
         $("#changeaddress-state").trigger("change");
         prev_dob = $(".previous_dob").val();
         start_date = $(".start_date").val();

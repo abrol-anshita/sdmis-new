@@ -1107,7 +1107,145 @@ class EserviceController extends AppController
                     'eserviceModel' => $eserviceModel
         ]);
     }
-    
+
+    public function actionGetTmaSubject(){
+        $subjectCode = Yii::$app->request->post('subjectCode');
+
+        $data = \common\models\StudentSubject::getDocuments(Yii::$app->student->identity->id, ['subjectCode' => $subjectCode ]);
+        
+        $response  =  [
+            'success' => 0,
+        ];
+        if(!empty($data)){
+            $studentTma = \yii\helpers\ArrayHelper::map($data, 'subject_code', 'cdn_path');
+            if(!empty($studentTma[ $subjectCode ])){
+                // $previousTmaMediaId = \yii\helpers\ArrayHelper::map($data, 'subject_code', 'tma_media_id');
+                $previousTmaMediaId = $data[0]['tma_media_id'] ;
+                $previousTmaMediumCode = $data[0]['tma_medium_code'] ;
+
+                $prevTmaUrl = Yii::$app->amazons3->getPrivateMediaUrl($studentTma[ $subjectCode ]);
+
+                $response  =  [
+                    'success' => 1,
+                    'prevTmaId' => $previousTmaMediaId,
+                    'prevTmaMediumCode' => $previousTmaMediumCode,
+                    'tmaUrl' => $prevTmaUrl 
+                ];
+            }
+            
+        }
+       
+        return \components\Helper::outputJsonResponse($response);
+    }
+
+    public function actionReUploadTma($guid){
+       
+        $studentSubjectModal = \common\models\StudentSubject::findByStudentId(Yii::$app->student->identity->id,[
+            'isTmaReceived' => \common\models\StudentSubject::TMA_UPLOADED_ONLINE,
+            'resultCount' => ModelCache::RETURN_ALL,
+        ]);
+
+        if(empty($studentSubjectModal)){
+            throw new \components\exceptions\AppException('You are not elegible availed this eservice ', 403);
+        }
+        
+        $title = "TMA Re-Upload";
+        $eserviceModel = $this->_validateEservice($guid,[Eservice::RE_UPLOAD_TMA,]);
+        $eserviceId = $eserviceModel['id'];
+        $label = "TMA Re-Upload";
+        
+        $subjectData = \yii\helpers\ArrayHelper::getColumn($studentSubjectModal, 'subject_code');
+
+        $model = new \frontend\models\eservices\ReUploadTmaForm;
+        if (Yii::$app->request->isPost) {
+
+
+            $postParams = Yii::$app->request->post();
+            $model->load(Yii::$app->request->post());
+
+            $previous_tma_media_id = $postParams['previousTmaId'];
+            $previousTmaMediumCode = $postParams['previousTmaMediumCode'];
+            
+            $model->new_tma = UploadedFile::getInstance($model, 'new_tma');
+            $validDocument = true; 
+            if(empty($model->new_tma)) {
+                $this->setErrorMessage("TMA can not be empty.");
+                $validDocument = false;
+            }
+
+            if ($validDocument && $model->validate()) {
+                $media_id = $model->uploadTma();
+                
+                if($media_id > 0 && $previous_tma_media_id > 0){
+                    $eserviceId = $model->correction_type;
+                    $noOfUnits = 1;
+                    $eserviceFees = Eservice::calculateEserviceFees($eserviceId, $noOfUnits, NULL, [
+                        'studentModel' => $this->_studentModel
+                    ]);
+                    $params = [];
+                    $studentData = [];
+
+                    $eserviceFees = Eservice::calculateEserviceFees($eserviceId, $noOfUnits, NULL, [
+                        'studentModel' => $this->_studentModel
+                    ]);
+
+                    // Save Student Fee & Student Fee Detail
+                    $feesData = array();
+                    $feesData = $eserviceFees;
+                    $feesData[\common\models\FeeDetail::RE_UPLOAD_TMA] = $eserviceFees['eservice_fee'];
+                    unset($feesData['eservice_fee']);
+
+                    $previousDetails = [
+                        'subject_code' => $model->subject_code,
+                        'tma_medium_code' => $previousTmaMediumCode
+                    ];
+                    $previousDetails = json_encode($previousDetails);
+
+                    $updatedDetails = [
+                        'subject_code' => $model->subject_code,
+                        'tma_medium_code' => $model->tma_medium_code
+                    ];
+                    $updatedDetails = json_encode($updatedDetails);
+
+                    $temp = array();
+                    $temp['eservice_id'] = $eserviceId;
+                    $temp['student_id'] = Yii::$app->student->identity->id;
+                    $temp['media_id'] = $media_id;
+                    $temp['previous_media_id'] = $previous_tma_media_id;
+                    $temp['previous_details'] = $previousDetails;
+                    $temp['updated_details'] = $updatedDetails;
+
+                    
+                    $studentEservices[] = $temp;
+                    
+                    $feesData['otherDetails'] = json_encode($studentEservices);
+                    $feesData['eserviceId'] = $eserviceId;
+                    $studentFeeId = \common\models\StudentFee::addEserviceFees($feesData);
+                    $params['student_fee_id'] = $studentFeeId;
+                    $params['no_of_units'] = $noOfUnits;
+                    $params['payment_method'] = $postParams['paymentMethod'];
+                    $params['fees'] = $eserviceFees['totalFees'];
+                    $this->setSession($params);
+                    if($postParams['paymentMethod'] == \common\models\StudentFee::PAYMENT_MODE_ICICI){
+                        $this->redirect('/payment/icici/eservice');
+                    }else{
+                        $this->redirect('/payment/payu/eservice');
+                    }
+                }else{
+                    $this->setErrorMessage('ssss'.\yii\helpers\Html::errorSummary($model, ['header' => '']));
+                }
+            }
+
+        }
+        return $this->render('re-upload-tma', [
+            'model' => $model,
+            'guid' => $guid, 
+            'title' => $title,
+            'eserviceModel' => $eserviceModel,
+            'subjectData' => $subjectData
+        ]);
+    }
+
     public function actionChangeStudyCenter($guid){
     
         $enrollmentNo = Yii::$app->student->identity->enrollment_no;

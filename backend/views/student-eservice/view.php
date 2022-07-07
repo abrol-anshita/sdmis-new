@@ -50,73 +50,105 @@ Yii::$app->session->set('backUrl', Url::current([], TRUE));
             
         ?>
         <div class="is__review-section has-margin-top-20">
-            <?php if(isset($model->media->cdn_path) && !empty($model->media->cdn_path)): ?>
-                <div class="is__review-section--title">
-                    <span class="text">DOCUMENTS
-                        <?php if ($model->status == StudentEservice::STATUS_APPROVED) {
-                           echo '<span class="green">(Approved)</span>'; 
-                        }?>
-                    </span>
+            <?php if($model->eservice_id != common\models\Eservice::RE_UPLOAD_TMA): ?>
+                <?php if(isset($model->media->cdn_path) && !empty($model->media->cdn_path)): ?>
+                    <div class="is__review-section--title">
+                        <span class="text">DOCUMENTS
+                            <?php if ($model->status == StudentEservice::STATUS_APPROVED) {
+                            echo '<span class="green">(Approved)</span>'; 
+                            }?>
+                        </span>
 
-                </div>
-                <ul class="is__review-section__img-wrap">
-                    <li class="danger">
-                        <figure  data-fancybox="gallery" href="<?= !empty($model->media->cdn_path) ? Yii::$app->amazons3->getPrivateMediaUrl($model->media->cdn_path) : '' ?>">
-                            <img src="<?= !empty($model->media->cdn_path) ? Yii::$app->amazons3->getPrivateMediaUrl($model->media->cdn_path) : ''?>" alt="image">
-                            <figcaption>Supporting Document</figcaption>
-                        </figure>
-                    </li>
-                    <?php if(isset($model->previousMedia->cdn_path) && !empty($model->previousMedia->cdn_path)): ?>
+                    </div>
+                    <ul class="is__review-section__img-wrap">
                         <li class="danger">
-                            <figure  data-fancybox="gallery" href="<?= Yii::$app->amazons3->getPrivateMediaUrl($model->previousMedia->cdn_path) ?>">
-                                <img src="<?= Yii::$app->amazons3->getPrivateMediaUrl($model->previousMedia->cdn_path) ?>" alt="image">
-                                 <figcaption>Document</figcaption>
+                            <figure  data-fancybox="gallery" href="<?= !empty($model->media->cdn_path) ? Yii::$app->amazons3->getPrivateMediaUrl($model->media->cdn_path) : '' ?>">
+                                <img src="<?= !empty($model->media->cdn_path) ? Yii::$app->amazons3->getPrivateMediaUrl($model->media->cdn_path) : ''?>" alt="image">
+                                <figcaption>Supporting Document</figcaption>
                             </figure>
                         </li>
-                    <?php endif; ?>
-                    <?php if(isset($metaData->photo) && !empty($metaData->photo)): ?>
-                        <li class="danger">
-                            <figure  data-fancybox="gallery" href="<?= Yii::$app->amazons3->getPrivateMediaUrl($writerPhoto['cdn_path']) ?>">
-                                <img src="<?= Yii::$app->amazons3->getPrivateMediaUrl($writerPhoto['cdn_path']) ?>" alt="image">
-                                 <figcaption>Writer Photo</figcaption>
-                            </figure>
-                        </li>
-                    <?php endif; ?>
-                    <?php if(isset($metaData->aadhar) && !empty($metaData->aadhar)): ?>
-                        <li class="danger">
-                            <figure  data-fancybox="gallery" href="<?= Yii::$app->amazons3->getPrivateMediaUrl($writerAadhar['cdn_path']) ?>">
-                                <img src="<?= Yii::$app->amazons3->getPrivateMediaUrl($writerAadhar['cdn_path']) ?>" alt="image">
-                                 <figcaption>Writer Aadhar</figcaption>
-                            </figure>
-                        </li>
-                    <?php endif; ?>
-                    <?php if(isset($metaData->address_proof) && !empty($metaData->address_proof)): ?>
-                        <li class="danger">
-                            <figure  data-fancybox="gallery" href="<?= Yii::$app->amazons3->getPrivateMediaUrl($addressProof['cdn_path']) ?>">
-                                <img src="<?= Yii::$app->amazons3->getPrivateMediaUrl($addressProof['cdn_path']) ?>" alt="image">
-                                 <figcaption>Address Proof</figcaption>
-                            </figure>
-                        </li>
-                    <?php endif; ?>
-                    <?php if(isset($metaData->newspaper) && !empty($metaData->newspaper)): ?>
-                        <li class="danger">
-                            <figure  data-fancybox="gallery" href="<?= Yii::$app->amazons3->getPrivateMediaUrl($newspaperProof['cdn_path']) ?>">
-                                <img src="<?= Yii::$app->amazons3->getPrivateMediaUrl($newspaperProof['cdn_path']) ?>" alt="image">
-                                 <figcaption>Newspaper Page</figcaption>
-                            </figure>
-                        </li>
-                    <?php endif; ?>
-                    <?php if(isset($metaData->photo_identity) && !empty($metaData->photo_identity)): ?>
-                        <li class="danger">
-                            <figure  data-fancybox="gallery" href="<?= Yii::$app->amazons3->getPrivateMediaUrl($photoIdentityProof['cdn_path']) ?>">
-                                <img src="<?= Yii::$app->amazons3->getPrivateMediaUrl($photoIdentityProof['cdn_path']) ?>" alt="image">
-                                 <figcaption>Photo Identity Proof</figcaption>
-                            </figure>
-                        </li>
-                    <?php endif; ?>
-                </ul>
+                        <?php if(isset($model->previousMedia->cdn_path) && !empty($model->previousMedia->cdn_path)): ?>
+                            <li class="danger">
+                                <figure  data-fancybox="gallery" href="<?= Yii::$app->amazons3->getPrivateMediaUrl($model->previousMedia->cdn_path) ?>">
+                                    <img src="<?= Yii::$app->amazons3->getPrivateMediaUrl($model->previousMedia->cdn_path) ?>" alt="image">
+                                    <figcaption>Document</figcaption>
+                                </figure>
+                            </li>
+                        <?php endif; ?>
+                        <?php if(isset($metaData->photo) && !empty($metaData->photo)): ?>
+                            <li class="danger">
+                                <figure  data-fancybox="gallery" href="<?= Yii::$app->amazons3->getPrivateMediaUrl($writerPhoto['cdn_path']) ?>">
+                                    <img src="<?= Yii::$app->amazons3->getPrivateMediaUrl($writerPhoto['cdn_path']) ?>" alt="image">
+                                    <figcaption>Writer Photo</figcaption>
+                                </figure>
+                            </li>
+                        <?php endif; ?>
+                        <?php if(isset($metaData->aadhar) && !empty($metaData->aadhar)): ?>
+                            <li class="danger">
+                                <figure  data-fancybox="gallery" href="<?= Yii::$app->amazons3->getPrivateMediaUrl($writerAadhar['cdn_path']) ?>">
+                                    <img src="<?= Yii::$app->amazons3->getPrivateMediaUrl($writerAadhar['cdn_path']) ?>" alt="image">
+                                    <figcaption>Writer Aadhar</figcaption>
+                                </figure>
+                            </li>
+                        <?php endif; ?>
+                        <?php if(isset($metaData->address_proof) && !empty($metaData->address_proof)): ?>
+                            <li class="danger">
+                                <figure  data-fancybox="gallery" href="<?= Yii::$app->amazons3->getPrivateMediaUrl($addressProof['cdn_path']) ?>">
+                                    <img src="<?= Yii::$app->amazons3->getPrivateMediaUrl($addressProof['cdn_path']) ?>" alt="image">
+                                    <figcaption>Address Proof</figcaption>
+                                </figure>
+                            </li>
+                        <?php endif; ?>
+                        <?php if(isset($metaData->newspaper) && !empty($metaData->newspaper)): ?>
+                            <li class="danger">
+                                <figure  data-fancybox="gallery" href="<?= Yii::$app->amazons3->getPrivateMediaUrl($newspaperProof['cdn_path']) ?>">
+                                    <img src="<?= Yii::$app->amazons3->getPrivateMediaUrl($newspaperProof['cdn_path']) ?>" alt="image">
+                                    <figcaption>Newspaper Page</figcaption>
+                                </figure>
+                            </li>
+                        <?php endif; ?>
+                        <?php if(isset($metaData->photo_identity) && !empty($metaData->photo_identity)): ?>
+                            <li class="danger">
+                                <figure  data-fancybox="gallery" href="<?= Yii::$app->amazons3->getPrivateMediaUrl($photoIdentityProof['cdn_path']) ?>">
+                                    <img src="<?= Yii::$app->amazons3->getPrivateMediaUrl($photoIdentityProof['cdn_path']) ?>" alt="image">
+                                    <figcaption>Photo Identity Proof</figcaption>
+                                </figure>
+                            </li>
+                        <?php endif; ?>
+                    </ul>
+                <?php endif; ?>
             <?php endif; ?>
-            
+
+            <?php if($model->eservice_id == common\models\Eservice::RE_UPLOAD_TMA): ?>
+                <?php if(isset($model->media->cdn_path) && !empty($model->media->cdn_path)): ?>
+                    <div class="is__review-section--title">
+                        <span class="text">DOCUMENTS
+                            <?php if ($model->status == StudentEservice::STATUS_APPROVED) {
+                            echo '<span class="green">(Approved)</span>'; 
+                            }?>
+                        </span>
+
+                    </div>
+                    <ul class="is__review-section__img-wrap">
+                        <li class="danger">
+                            
+                                
+                            <iframe src="<?=  Yii::$app->amazons3->getPrivateMediaUrl($model->media->cdn_path) ?>#toolbar=0" title=""  style="width: 350px;height: 300px;" ></iframe>
+                            <figcaption>New TMA</figcaption>
+                            
+                        </li>
+                        <?php if(isset($model->previousMedia->cdn_path) && !empty($model->previousMedia->cdn_path)): ?>
+                            <li class="danger">
+                                
+                                <iframe src="<?=  Yii::$app->amazons3->getPrivateMediaUrl($model->previousMedia->cdn_path) ?>#toolbar=0" title=""  style="width: 350px;height: 300px;" ></iframe>
+                                
+                                <figcaption>Previous TMA</figcaption>
+                                
+                            </li>
+                        <?php endif; ?>
+                    </ul>
+                <?php endif; ?>
+            <?php endif; ?>   
             <div class="clearfix"></div>
             <?= $this->render('partials/_eservice-additional-details', ['model' => $model]) ?>
             <?php if($model->eservice_id == common\models\Eservice::STUDY_CENTER_CHANGE): ?>

@@ -63,6 +63,7 @@ class Eservice extends BaseEservice {
     const REVISED_PASSING_CERTIFICATE = 48;
     const REVISED_MIGRATION_CERTIFICATE = 49;
     const CHANGE_STUDENT_SIGNATURE = 50;
+    CONST RE_UPLOAD_TMA = 51;
     
     const VALIDATION_TYPE_DURATION = 1;
     const VALIDATION_TYPE_CHANGE = 2;
@@ -441,6 +442,13 @@ class Eservice extends BaseEservice {
             
         ];
     }
+
+    public static function getTmaChange()
+    {
+        return [ 
+            self::RE_UPLOAD_TMA,
+        ];
+    }
     
     public static function getURL()
     {
@@ -483,7 +491,8 @@ class Eservice extends BaseEservice {
             self::REVISED_MARK_SHEET => "/eservice/duplicate-document?guid=",
             self::REVISED_PASSING_CERTIFICATE => "/eservice/duplicate-document?guid=",
             self::REVISED_MIGRATION_CERTIFICATE => "/eservice/duplicate-document?guid=",
-            self::CHANGE_STUDENT_SIGNATURE => "/eservice/change-student-signature?guid="
+            self::CHANGE_STUDENT_SIGNATURE => "/eservice/change-student-signature?guid=",
+            self::RE_UPLOAD_TMA => "/eservice/re-upload-tma?guid="
         ];
     }
     
