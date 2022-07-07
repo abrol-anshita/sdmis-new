@@ -541,7 +541,7 @@ use common\models\Student;
                                         </a> 
                                     </li>
                                     <li class="">
-                                        <a href="<?= Url::toRoute(['/home/fee-related-queries']); ?>" target="_blank"> 
+                                        <a href="<?= Url::toRoute(['/home/fees']); ?>" target="_blank"> 
                                             Fee Related Queries
                                         </a> 
                                     </li>
