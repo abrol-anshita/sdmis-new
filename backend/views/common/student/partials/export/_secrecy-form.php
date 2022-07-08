@@ -8,9 +8,14 @@ $form = \yii\bootstrap\ActiveForm::begin([
         ]);
 ?>
 
-<div class="row">
-    <div class="col-md-6 col-sm-12 col-xs-12">
-        <div class="form-group">
+<div class="adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col2">
+    <div class="form-grider cop-form design1 field-coursemedium-course_code required">
+    <div class="head-wrapper">
+        <div class="head-wrapper__title label-required">
+            <label class="head-wrapper__title-label fs14__medium" for="coursemedium-course_code">Course</label>
+        </div></div>
+    </div>
+   
             <?=
             yii\bootstrap\Html::textInput('from_date', '', [
                 'autofocus' => false,
@@ -19,11 +24,7 @@ $form = \yii\bootstrap\ActiveForm::begin([
                 'required' => TRUE
             ]);
             ?>
-        </div>
-    </div>
-
-    <div class="col-md-6 col-sm-12 col-xs-12">
-        <div class="form-group">
+     
             <?=
             yii\bootstrap\Html::textInput('to_date', '', [
                 'autofocus' => false,
