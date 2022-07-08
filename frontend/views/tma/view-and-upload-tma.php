@@ -47,7 +47,7 @@ if(!empty($model->tma_media_id)){
                 <strong>(Note: Each online activity of the learner/student will be tracked and monitored on the portal starting from login till logout IP address and system environment of the device/laptop/computer/mobile IMEI will be monitored for security reasons and for further analysis to improve the system.)</strong>
               </p>
               <p class="text">
-                <strong>(Note: You can re-upload your tma within the 7 days from your uploaded date.)</strong>
+                <strong>(Note: You can re-upload your TMA Once only within the 7 days from your uploaded date.)</strong>
               </p>
 
                 </ul>
@@ -195,10 +195,8 @@ if(!empty($model->tma_media_id)){
                         </div>
                         <ul class="steplist" style="text-align: center; padding-bottom: 12px; font-size: 1.025rem; font-family: "NunitoBold",Arial,sans-serif;">
 
-                          <li class="item" style="font-size: 1.075rem;"><span>Note</span> - Before submit please preview your TMA, Once you submit you can't upload again.</li>
+                          <li class="item" style="font-size: 1.075rem;"><span>Note</span> - Before submit please preview your TMA, You Can Re-Upload Your TMA Once only within the 7 Days of Your Uploaded Date.</li>
                         
-                        
-                            
                             <?php
                               $path = $filename ="";
                               if(!empty($media)){

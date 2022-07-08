@@ -28,7 +28,7 @@
                        </p>
 
                        <p class="text">
-                        <strong>(Note: You can re-upload your tma within the 7 days from your uploaded date.)</strong>
+                        <strong>(Note: You can re-upload your TMA Once only within the 7 days from your uploaded date.)</strong>
                        </p>
                    </div>
 

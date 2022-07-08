@@ -102,13 +102,34 @@ class Tma extends BaseTma
             if (isset($params['inTmaReceived'])) {
                 $modelAQ->andWhere(['IN', 'student_subject'. '.tma_received', $params['inTmaReceived']]);
             }
-             if (isset($params['studentId'])) {
+            if (isset($params['studentId'])) {
                 $modelAQ->andWhere('student_subject.student_id =:studentId', [':studentId' => $params['studentId']]);
             }
 
-            if (isset($params['tmaUploadDateDaysCheck']) && !empty($params['tmaUploadDateDaysCheck'])) {
-                // tma_upload_date  >= DATE(NOW() - INTERVAL 7 DAY)
-                $modelAQ->andWhere('student_subject.tma_upload_date >= DATE(NOW() -INTERVAL :tmaUploadDateDaysCheck DAY)', [':tmaUploadDateDaysCheck' => $params['tmaUploadDateDaysCheck']]);
+            if(isset($params['tmaReUploadDate']) && !empty($params['tmaReUploadDate'])){
+                $modelAQ->andWhere('student_subject.tma_reupload_date =:tmaReUploadDate', [':tmaReUploadDate' => $params['tmaReUploadDate']]);
+            }
+    
+            if(isset($params['isTmaReUploadDateNull'])){
+                $modelAQ->andWhere('student_subject.tma_reupload_date IS NULL');
+            }
+
+            // Check For TMA Uploaded or Re-uploaded with Days check condition 
+            if (isset($params['tmaReuploadCheckCondition']) && !empty($params['tmaReuploadCheckCondition'])) {
+                $subParams = $params['tmaReuploadCheckCondition'];
+                if(!empty($subParams['inTmaReceived']) && !empty($subParams['tmaUploadDateDaysCheck']) && !empty($subParams['inTmaReceivedForDateCheck'])){
+                    $modelAQ->andWhere(['OR', 
+                        ['OR',
+                            ['IN', 'student_subject.tma_received', $subParams['inTmaReceived']],
+                            ['IS','student_subject.tma_received', NULL]
+                        ],
+                        ['AND',
+                            ['IN','student_subject.tma_received', $subParams['inTmaReceivedForDateCheck']],
+                            ['>=', 'student_subject.tma_upload_date', new \yii\db\Expression("DATE(NOW() - INTERVAL ".$subParams['tmaUploadDateDaysCheck']." DAY)") ]
+                        ] 
+                    ]);
+                }
+
             }
         }
         //echo $modelAQ->createCommand()->getRawSql();exit;
