@@ -29,29 +29,29 @@ $this->registerJs('AdminExamCenterController.calendar();');
                     <div class="tab-content">
                         <?php if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()): ?> 
                             <?php if (isset($tab) && $tab == 'secrecyTab'): ?>
-                                <div id="secrecyExport" class="tab-pane fade active in">
+                                <div id="secrecyExport" class="tab-pane fade active show">
                                     <?= $this->render('partials/export/_secrecy-form.php') ?>
                                 </div>
                             <?php endif; ?>
                             <?php if (isset($tab) && $tab == 'tocTab'): ?>
-                                <div id="tocExport" class="tab-pane fade active in">
+                                <div id="tocExport" class="tab-pane fade active show">
                                     <?= $this->render('partials/export/_toc-form.php') ?>
                                 </div>
                             <?php endif; ?>
                             <?php if (isset($tab) && $tab == 'studentPhotoTab'): ?>
-                                <div id="stdPhotoExport" class="tab-pane fade active in">
+                                <div id="stdPhotoExport" class="tab-pane fade active show">
                                     <?= $this->render('partials/export/_student-photo-form.php') ?>
                                 </div>
                             <?php endif; ?>
                         <?php endif; ?>
                         <?php if (isset($tab) && $tab == 'admissionTab'): ?>
-                            <div id="admExport" class="tab-pane fade active in">
+                            <div id="admExport" class="tab-pane fade active show">
                                 <?= $this->render('partials/export/_admission-form.php') ?>
                             </div>
                         <?php endif; ?>
                         <?php if (Yii::$app->user->hasOnDemandMakerRole() || Yii::$app->user->hasMakerRole()): ?> 
                             <?php if (isset($tab) && $tab == 'tocTab'): ?>
-                                <div id="tocExport" class="tab-pane fade active in">
+                                <div id="tocExport" class="tab-pane fade active show">
                                     <?= $this->render('partials/export/_toc-form.php') ?>
                                 </div>
                             <?php endif; ?>
