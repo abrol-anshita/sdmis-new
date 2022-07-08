@@ -28,7 +28,7 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
             <?= $this->render('partials/_search-activity-form.php', ['model' => $searchModel]) ?>
             
                     <section class="adm-c-tableGrid__container">
-                        <div class="table__structure table__structure-scrollable">
+                        <div class="table__structure">
                             
                             <div class="table-responsive">
                                 <table class="table">
@@ -102,7 +102,7 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
                                                 </td>
                                             </tr>
                                         <?php else: ?>
-                                            <tr><td colspan="5"><p class="no-data text-center">No data found.</p></td></tr>
+                                            <tr><td colspan="12"><p class="no-data text-center">No data found.</p></td></tr>
                                         <?php endif; ?>
                                     </tbody>
                                 </table>

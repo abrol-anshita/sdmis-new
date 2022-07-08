@@ -5,11 +5,12 @@ $this->title = 'Export ';
 
 $this->registerJs('ExamCenterController.calendar();');
 ?>
-<div class="page-main-content">
-    <div class="container">
-        <div class="row">
-            <div class="col-md-12 col-xs-12">
-                <?= $this->render('/layouts/partials/flash-message.php') ?>
+<?= \backend\widgets\breadcrumb\BreadcrumbWidget::widget() ?>
+
+<div class="adm-c-mainContainer">
+    <div class="adm-c-alert__customized">
+      <?= $this->render('/layouts/partials/flash-message.php') ?>
+        </div>
                 <!-- Begin tabbing section -->
                 <div class="tabbable__custom">
                     <ul class="nav nav-tabs">
@@ -25,4 +26,3 @@ $this->registerJs('ExamCenterController.calendar();');
             </div>
         </div>
     </div>
-</div>
