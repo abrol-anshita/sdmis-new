@@ -119,15 +119,27 @@ class TmaController extends AppController
         
         if(!$eligible){ 
            throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
-        }   
+        } 
         
         // Check Student eligible to upload TMA for particular subject only if not uploaded 
         $subjectModel = StudentSubject::findByStudentId($this->_studentModel->id, [ 
             'subjectCode' => $subjectCode, 
             'isToc' => StudentSubject::IS_TOC_NO,
-            'inTmaReceived' => [StudentSubject::TMA_FEE_RECEIVED, StudentSubject::TMA_NOT_RECEIVE, null],
             'resultFormat' => ModelCache::RETURN_TYPE_OBJECT, 
-          
+            'isTmaAllocated' => StudentSubject::TMA_ALLOCATION_STATUS_PENDING,
+            'tmaReuploadCheckCondition' => [
+                'inTmaReceived' => [
+                    StudentSubject::TMA_NOT_RECEIVE, 
+                    StudentSubject::TMA_FEE_RECEIVED, 
+                    null
+                ],
+                'tmaUploadDateDaysCheck' => 7,
+                'inTmaReceivedForDateCheck' => [
+                    StudentSubject::TMA_UPLOADED_ONLINE, 
+                    StudentSubject::TMA_UPLOADED_ONLINE_WITH_LATE_FEE, 
+                ]
+            ],
+            'isTmaReUploadDateNull' => true
         ]); 
         
         if(empty($subjectModel)){
@@ -333,7 +345,7 @@ class TmaController extends AppController
             if(!empty($studentExamSubjects)){
                 return $studentExamSubjects;
             }else{
-                $eligible = $this->_checkTmaLateFeePaid($blockData);
+                $eligible = $this->_checkTmaLateFeePaid($blockData); 
             }
         }
         return $eligible;
@@ -343,13 +355,25 @@ class TmaController extends AppController
     private function _getStudentAllTmaAvailable($blockData){
         
         $params = [ 
-           'inTmaReceived' => [StudentSubject::TMA_NOT_RECEIVE, StudentSubject::TMA_FEE_RECEIVED, null],
            'studentId' => $this->_studentModel->id, 
            'academicYearCode' => $blockData['academicYearCode'], 
            'isVerified' => \common\models\Tma::IS_VERIFIED_YES,
            'isDeleted' => \common\models\Tma::IS_DELETED_NO,
-           'joinWithStudentSubject' => 'innerJoin'
-       ];
+           'tmaReuploadCheckCondition' => [
+                'inTmaReceived' => [
+                    StudentSubject::TMA_NOT_RECEIVE, 
+                    StudentSubject::TMA_FEE_RECEIVED, 
+                    null
+                ],
+                'tmaUploadDateDaysCheck' => 7,
+                'inTmaReceivedForDateCheck' => [
+                    StudentSubject::TMA_UPLOADED_ONLINE, 
+                    StudentSubject::TMA_UPLOADED_ONLINE_WITH_LATE_FEE
+                ]
+           ],
+           'joinWithStudentSubject' => 'innerJoin' ,
+           'isTmaReUploadDateNull' => true
+        ];
 
        $tmaPapers = \common\models\Tma::getAllTmaPapers($params);
        return $tmaPapers;

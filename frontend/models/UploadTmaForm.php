@@ -83,14 +83,13 @@ class UploadTmaForm extends \yii\base\Model
     public function save()
     {
         $transaction = \Yii::$app->db->beginTransaction();
-         try{
-            // if(!$this->is_tma_draft){
-                $tma_media_id = $this->uploadTma();
-                if(empty($tma_media_id)){
-                    return false;
-                }
-            // }
-           
+        try{
+            
+            $tma_media_id = $this->uploadTma();
+            if(empty($tma_media_id)){
+                return false;
+            }
+            
             $subjectModelParams =[
                 'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
                 'subjectCode' => $this->subject_code
@@ -104,17 +103,32 @@ class UploadTmaForm extends \yii\base\Model
 
             $oldTmaMedia = $studentSubjectModal->tma_media_id;
             $oldTmaReceived = $studentSubjectModal->tma_received;
-            // if(!$this->is_tma_draft){
-                $studentSubjectModal->tma_media_id = $tma_media_id;
-            // }
+            $tmaUploadedDate = $studentSubjectModal->tma_upload_date;
+            $studentSubjectModal->tma_media_id = $tma_media_id;
+
             $studentSubjectModal->tma_medium_code  = !empty($this->mediumCode) ? $this->mediumCode : "" ;
-            $studentSubjectModal->tma_upload_date = date('Y-m-d');
-            if($oldTmaReceived == StudentSubject::TMA_FEE_RECEIVED){
-                $studentSubjectModal->tma_received = StudentSubject::TMA_UPLOADED_ONLINE_WITH_LATE_FEE;
+
+            //If student upload TMA first time then tma_upload_date will change otherwise remain same
+            if(in_array($studentSubjectModal->tma_received, [StudentSubject::TMA_UPLOADED_ONLINE_WITH_LATE_FEE, StudentSubject::TMA_UPLOADED_ONLINE])){
+                $studentSubjectModal->tma_upload_date = $tmaUploadedDate;
             }else{
-                $studentSubjectModal->tma_received = StudentSubject::TMA_UPLOADED_ONLINE;
+                $studentSubjectModal->tma_upload_date = date('Y-m-d');
             }
-            if($studentSubjectModal->save(true,['tma_media_id', 'tma_received','tma_medium_code', 'tma_upload_date'])){
+
+            //When student Re-upload TMA then tma_reupload_date will change otherwise null
+            if(in_array($studentSubjectModal->tma_received, [StudentSubject::TMA_UPLOADED_ONLINE_WITH_LATE_FEE, StudentSubject::TMA_UPLOADED_ONLINE])){
+                $studentSubjectModal->tma_reupload_date = date('Y-m-d');
+            }else{
+                $studentSubjectModal->tma_reupload_date = NULL;
+            }
+
+            if($oldTmaReceived == StudentSubject::TMA_FEE_RECEIVED){
+                $studentSubjectModal->tma_received = StudentSubject::TMA_UPLOADED_ONLINE_WITH_LATE_FEE; 
+            }else{ 
+                $studentSubjectModal->tma_received = StudentSubject::TMA_UPLOADED_ONLINE; 
+            }
+
+            if($studentSubjectModal->save(true,['tma_media_id', 'tma_received','tma_medium_code', 'tma_upload_date', 'tma_reupload_date'])){
                 $loggingParams = [
                     'student_id' => $this->studentId,
                     'status' => $this->status,
