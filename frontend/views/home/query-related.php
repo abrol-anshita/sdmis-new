@@ -23,9 +23,19 @@ $this->title = 'For any query related Books / Study Material contact';
                                                                 <strong>National Institute of Open Schooling</strong><br>
                                                                
                                                                 Central Warehousing Corporation<br>Mohan Nagar, Sahibabad-1,<br>Ghaziabad, Uttar Pradesh
-                                                                <br>E-mail:mpdd@nios.ac.in<br>Phone: 011-27416329, 27462690
+                                                                <br>E-mail:mpdd@nios.ac.in<br>Mobile:8178547494
                                                             </td> 
                                                         </tr> 
+                                                        <tr>
+                                                            <td class="text-center">
+                                                                <img width="90%" src="/static/dist/images/secondary_subject_mapping.jpg" alt="alt"/>
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td class="text-center">
+                                                                <img width="90%" src="/static/dist/images/seniorsecondary_subject_mapping.jpg" alt="alt"/>
+                                                            </td>
+                                                        </tr>
                                                     </tbody>
                                                 </table>
                                             </div> 
