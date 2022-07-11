@@ -2,65 +2,75 @@
 $form = \yii\bootstrap\ActiveForm::begin([
             'id' => 'StudentPhotoForm',
             'options' => [
-                'class' => 'widget__wrapper-searchFilter',
+                'class' => '',
                 'autocomplete' => 'off'
             ],
         ]);
 ?>
 
-<div class="row">
-     <div class="col-md-6 col-sm-12 col-xs-12">
-        <div class="form-group cog-select">
-            <?=
-            yii\bootstrap\Html::dropDownList('academic_year_code', NULL, \common\models\AcademicYear::getAcademicYearDropdown(), [
+
+<div class="adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col2">
+        <div class="form-grider design1">
+            <div class="cop-form--container">
+                <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+                <?=
+                  yii\bootstrap\Html::dropDownList('academic_year_code', NULL, \common\models\AcademicYear::getAcademicYearDropdown(), [
                 'class' => 'chzn-select',
                 'prompt' => 'Select Academic Year',
                 'required' => TRUE
-            ]);
-            ?>
+                 ]);
+              ?>
+                </div>
+            </div>
         </div>
-    </div>
-     <div class="col-md-6 col-sm-12 col-xs-12">
-        <div class="form-group cog-select">
-            <?=
+        <div class="form-grider design1">
+            <div class="cop-form--container">
+                <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+                <?=
             yii\bootstrap\Html::dropDownList('block_code', NULL, common\models\Block::getBlockStreamDropdown(['showBlock' => TRUE]), [
                 'class' => 'chzn-select',
                 'required' => TRUE
             ]);
             ?>
+                </div>
+            </div>
         </div>
-    </div>
-    <div class="col-md-6 col-sm-12 col-xs-12">
-        <div class="form-group">
-            <?=
+
+        <div class="form-grider design1">
+            <div class="cop-form--container">
+                <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+                <?=
             yii\bootstrap\Html::textInput('from_date', '', [
                 'autofocus' => false,
-                'class' => 'c9n-ippt start__date',
+                'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 start__date',
                 'placeholder' => 'From Date',
                 'required' => TRUE
             ]);
             ?>
+                </div>
+            </div>
         </div>
-    </div>
-
-    <div class="col-md-6 col-sm-12 col-xs-12">
-        <div class="form-group">
-            <?=
+        <div class="form-grider design1">
+            <div class="cop-form--container">
+                <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+                <?=
             yii\bootstrap\Html::textInput('to_date', '', [
                 'autofocus' => false,
-                'class' => 'c9n-ippt end__date',
+                'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 end__date',
                 'placeholder' => 'To Date',
                 'required' => TRUE
             ]);
             ?>
+                </div>
+            </div>
         </div>
-    </div>
-</div>
+ </div>
+
 <div class="row">
     <div class="col-md-12 col-xs-12">
         <div class="form-group">
             <div class="grouping equal-button grouping__leftAligned">
-                <?= \yii\helpers\Html::submitButton('Export', ['class' => 'button blue small pull-right', 'name' => 'button']) ?>
+                <?= \yii\helpers\Html::submitButton('Export', ['class' => 'btn btn-primary adm-u-pad10_30 theme-button mb-3 pull-right', 'name' => 'button']) ?>
             </div>
         </div>
     </div>

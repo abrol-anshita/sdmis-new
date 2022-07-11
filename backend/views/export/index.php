@@ -1,9 +1,9 @@
-
-
 <?php
-$this->title = 'Export ';
+$this->title = ' Photo  Subject Export';
+$this->registerJs('AdminExamCenterController.calendar();');
 
-$this->registerJs('ExamCenterController.calendar();');
+$this->params['breadcrumb'][] = ['label' => 'Dashboard  / Student Manager'];
+$this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
 ?>
 <?= \backend\widgets\breadcrumb\BreadcrumbWidget::widget() ?>
 
