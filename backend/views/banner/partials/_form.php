@@ -52,6 +52,15 @@ $form = ActiveForm::begin([
                 )->label('Status');
         ?>
     </div>
+    <div class="col-md-4 col-sm-12">
+        <?=
+        $form->field($model, 'display_order')->textInput([
+            'autofocus' => false,
+            'class' => 'c9n-ippt',
+            'placeholder' => 'Display Order'
+        ]); 
+        ?>
+    </div>
 </div>
 <div class="row">
     <div class="col-md-12 col-xs-12">
