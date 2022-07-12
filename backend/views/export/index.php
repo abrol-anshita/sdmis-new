@@ -12,12 +12,12 @@ $this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
       <?= $this->render('/layouts/partials/flash-message.php') ?>
         </div>
                 <!-- Begin tabbing section -->
-                <div class="tabbable__custom">
-                    <ul class="nav nav-tabs">
-                        <li class="active"><a  href="#transactionTab">Search Transaction</a></li>
+                <div class="adm-c-tabbing adm-c-tabbing-xs design5 withBorder">
+                    <ul class="adm-c-tabbing__nav js-navTabs nav-tabs nav u-flexed">
+                        <li class="active"><a  href="#transactionTab" class="adm-c-tabbing__nav__link  active">Search Transaction</a></li>
                     </ul>
-                    <div class="tab-content">
-                        <div id="transactionTab" class="tab-pane fade active in">
+                    <div class="adm-basicBlock white adm-u-pad20_25">
+                        <div id="transactionTab" class="tab-pan">
                             <?= $this->render('_form.php', ['model'=> $model]) ?>
                         </div>
                     </div>

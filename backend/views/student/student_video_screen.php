@@ -29,16 +29,17 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
             <div class="adm-c-tableGrid__wrapper__head">
                 <?= $this->render('partials/_video-search-form.php', ['model' => $model]) ?>
             </div>
-            <div class="adm-c-tableGrid__container">
-                <div class="table__structure table__structure-scrollable">
+            <div class="adm-c-tableGrid__container adm-c-tableGrid__container--scrolling">
+
+              <div class="table__structure table__structure-scrollable"> 
                     <?php
                     $gridView = GridView::begin([
                         'tableOptions' => [
                             'class' => 'table'
                         ],
                         'dataProvider' => $dataProvider,
-                        'summary' => "<div class='summary'>Showing <b>{begin} - {end}</b> of <b>{totalCount}</b> items.</div>",
-                        'layout' => "<div class='table-responsive scrolling '>{items}</div>\n<div class='table__bottom-section'><div class='summary'>{summary}</div>\n<div class='table__bottom-section--pagination'>{pager}</div></div>",
+                        'summary' => "<div class=''>Showing <b>{begin} - {end}</b> of <b>{totalCount}</b> items.</div>",
+                        'layout' => "<div class='summary adm-u-flexed adm-u-align-center adm-u-justify-btw cmb-15'><div class='grid__results-summary'>{summary}</div><div class='summary-actions'>{pager}</div></div><div class='adm-c-tableGrid__box table-responsive withScroll '>{items}</div>\n<div class='table__bottom-section'><div class='summary'>{summary}</div>\n<div class='table__bottom-section--pagination'>{pager}</div></div>",
                         'emptyTextOptions' => ['class' => 'empty text-center'],
                         'formatter' => ['class' => 'yii\i18n\Formatter', 'nullDisplay' => ''],
                         'pager' => [
@@ -142,8 +143,8 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
                                     'approveRequest' => (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() ),
                                     'rejectRequest' => (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() ),
                                 ],
-                                'template' => '<div class="dropdown scrolling__element--dropdown ">'
-                                . '<a data-toggle="dropdown" class="dropdown-toggle" href="javascript:;" aria-expanded="false"><span class="icon fa fa-cog"></span>Action</a>'
+                                'template' => '<div class="action-bars dropdown">'
+                                .  '<a data-toggle="dropdown" class="dropdown-toggle" href="javascript:;" aria-expanded="false"><div class="action-bars__label"> <span class="icon fa fa-cog"></span> Action</div></a>'
                                 . '<ul class="dropdown-menu dropdown-withArrow dropdown-menu-right">'
                                 . '{approveRequest}{rejectRequest}{view}{download}'
                                 . '</ul>'
@@ -153,21 +154,21 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
                                     'approveRequest' => function ($url, $model, $key) {
                                         if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()): 
                                         if ($model->is_approved != StudentDocument::IS_APPROVED_YES && $model->is_approved != StudentDocument::IS_REJECTED_YES):
-                                            return '<li><a href="javascript:;" class=" confirmVideo" data-guid="'.$model->student->guid.'" data-mediaid="'.$model->media_id.'"><i class="fa fa fa-diamond"></i>Approve Video</a></li>';
+                                            return '<li><a href="javascript:;" class=" dropdown-item" data-guid="'.$model->student->guid.'" data-mediaid="'.$model->media_id.'"><i class="icon fa fa-diamond"></i>Approve Video</a></li>';
                                         endif; endif;  return ''; } ,
                                     'rejectRequest' => function ($url, $model, $key) {
                                         if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()): 
                                         if ($model->is_approved != StudentDocument::IS_APPROVED_YES && $model->is_approved != StudentDocument::IS_REJECTED_YES):
-                                            return '<li><a href="javascript:;" class=" rejectVideo" data-guid="'.$model->student->guid.'" data-mediaid="'.$model->media_id.'"><i class="fa fa fa-thumbs-o-down"></i>Reject Video</a></li>';
+                                            return '<li><a href="javascript:;" class=" dropdown-item rejectVideo" data-guid="'.$model->student->guid.'" data-mediaid="'.$model->media_id.'"><i class="icon fa fa-thumbs-o-down"></i>Reject Video</a></li>';
                                         endif; endif;   return ''; } ,
                                         // return '';
                                     
                                     'view' => function ($url, $model, $key)  {
-                                        return '<li><a href="'.Yii::$app->amazons3->getPrivateMediaUrl($model->media->cdn_path).'" data-fancybox><i class="icon fa fa-eye"></i> View Video</a></li>';
+                                        return '<li><a class=" dropdown-item" href="'.Yii::$app->amazons3->getPrivateMediaUrl($model->media->cdn_path).'" data-fancybox><i class="icon fa fa-eye"></i> View Video</a></li>';
                                     },
                                     
                                     'download' => function ($url, $model, $key)  {
-                                        return '<li><a href="'.Yii::$app->amazons3->getDownloadMediaUrl($model->media->cdn_path, $model->media->filename).'"><i class="icon fa fa-download"></i> Download Video</a></li>';
+                                        return '<li><a class=" dropdown-item" href="'.Yii::$app->amazons3->getDownloadMediaUrl($model->media->cdn_path, $model->media->filename).'"><i class="icon fa fa-diamond" aria-hidden="true"></i> Download Video</a></li>';
                                     },
                                     // 'delete' => function ($url, $model, $key) {
                                     //     return '<li class="red"><a href="' . yii\helpers\Url::toRoute(['student/delete-student-video-screen', 'studentId' => $model->student_id, 'mediaId' => $model->media_id]) . '" class ="deleteRecord"><i class="icon fa fa-trash"></i> Delete</a></li>';
@@ -176,11 +177,10 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
                                     
                                 ],
                                 'headerOptions' => [
-                                    'width' => '15%',
                                     'class' => 'scrolling__element head'
                                 ],
                                 'contentOptions' => [
-                                    'class' => 'scrolling__element no-padding'
+                                    'class' => 'action__column'
                                 ]
                             ],
                         ],
@@ -188,7 +188,7 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
 
                     $gridView->end();
                     ?>
-                </div>
+                 </div> 
             </div>
         </div>
     </section>

@@ -41,7 +41,7 @@ $this->registerJs('ObeResultController.createUpdate();');
                 <?= $this->render('partials/_result-search-form.php', ['model' => $searchModel, 'url' => isset($searchUrl) ? $searchUrl : '']) ?>
             </div>
             <div class="adm-c-tableGrid__container">
-                <div class="table__structure table__structure-scrollable">
+                <div class="table__structure">
                     
                     <?php
                         $gridView = GridView::begin([

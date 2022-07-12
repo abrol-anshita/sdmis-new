@@ -41,8 +41,9 @@ if(!empty($maximumTimestamp)) {
 <div class="adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col2">
         <div class="form-grider design1">
             <div class="head-wrapper">
-                <div class="head-wrapper__title">
+                <div class="head-wrapper__title label-required">
                     <div class="head-wrapper__title-label fs14__medium">Academic Year</div>
+                    <span class="is__form__label--title"> </span>
                 </div>
             </div>
             <div class="cop-form--container">
@@ -55,12 +56,17 @@ if(!empty($maximumTimestamp)) {
                     
                  ?>
 
-
-
                 </div>
             </div>
         </div>
+
         <div class="form-grider design1">
+            <div class="head-wrapper">
+                <div class="head-wrapper__title label-required">
+                    <div class="head-wrapper__title-label fs14__medium">Stream</div>
+                    <span class="is__form__label--title"> </span>
+                </div>
+            </div>
             <div class="cop-form--container">
                 <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
                 <?=
@@ -72,7 +78,14 @@ if(!empty($maximumTimestamp)) {
                 </div>
             </div>
         </div>
+        
         <div class="form-grider design1">
+            <div class="head-wrapper">
+                <div class="head-wrapper__title label-required">
+                    <div class="head-wrapper__title-label fs14__medium">Start Date</div>
+                    <span class="is__form__label--title"> </span>
+                </div>
+            </div>
             <div class="cop-form--container">
                 <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
                 <?=
@@ -86,7 +99,14 @@ if(!empty($maximumTimestamp)) {
                 </div>
             </div>
         </div>
+        
         <div class="form-grider design1">
+            <div class="head-wrapper">
+                <div class="head-wrapper__title label-required">
+                    <div class="head-wrapper__title-label fs14__medium">End Date</div>
+                    <span class="is__form__label--title"> </span>
+                </div>
+            </div>
             <div class="cop-form--container">
                 <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
                 <?=
@@ -100,7 +120,9 @@ if(!empty($maximumTimestamp)) {
                 </div>
             </div>
         </div>
-    </div>
+
+
+       </div>
 
 
 
