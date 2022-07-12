@@ -63,7 +63,7 @@ class Eservice extends BaseEservice {
     const REVISED_PASSING_CERTIFICATE = 48;
     const REVISED_MIGRATION_CERTIFICATE = 49;
     const CHANGE_STUDENT_SIGNATURE = 50;
-    CONST RE_UPLOAD_TMA = 51;
+    CONST RE_UPLOAD_TMA = 53;
     
     const VALIDATION_TYPE_DURATION = 1;
     const VALIDATION_TYPE_CHANGE = 2;
