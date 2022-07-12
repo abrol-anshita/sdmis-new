@@ -87,7 +87,7 @@ class MstBanner extends BaseMstBanner
         if(isset($params['joinMedia'])){
             $modelAQ->innerJoin('media', 'media.id = mst_banner.media_id');
         }
-
+        
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
 
@@ -158,11 +158,14 @@ class MstBanner extends BaseMstBanner
             'selectCols' => ['mst_banner.external_link','media.cdn_path'],
             'resultCount' => caching\ModelCache::RETURN_ALL,
             'joinMedia' => true,
-            'status' => caching\ModelCache::IS_ACTIVE_YES
+            'status' => caching\ModelCache::IS_ACTIVE_YES,
+            'orderBy' => ['display_order'=>SORT_ASC]
         ];
+        
         if(!empty($mediaId)){
             $queryParams['mediaId'] = $mediaId;
         }
+
         return self::findByParams($queryParams);
     }
 }

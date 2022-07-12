@@ -78,6 +78,11 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                         },
                                     ],
                                     [
+                                        'attribute' => 'display_order',
+                                        'filter' => false,
+                                        'sortLinkOptions' => ['class' => 'sort'],
+                                    ],
+                                    [
                                         'header' => 'Action',
                                         'class' => 'yii\grid\ActionColumn',
                                         'template' => '{update} {delete}',

@@ -214,6 +214,19 @@ if(Yii::$app->user->hasStudentEserviceViewerRole()){
             ])->label(FALSE);
             ?>
         </li>
+        <li>
+            <?php
+            $statusArr = common\models\Eservice::getDeliveryType()
+            ?>
+            <?=
+                    $form->field($model, 'delivery_mode', [
+                        'template' => "{label}\n{input}\n{hint}\n{error}",
+                    ])
+                    ->dropDownList(
+                    $statusArr, ['class' => 'chzn-select', 'prompt' => 'Select Delivery Mode']
+                    )->label(FALSE);
+            ?>
+        </li>
         
        
         <li class="action-button">

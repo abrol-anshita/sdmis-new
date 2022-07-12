@@ -39,7 +39,7 @@ $this->registerJs('StudentEserviceController.toDatePicker();');
         </li>
         <li>
             <?php
-            $statusArr = common\models\Eservice::getDeliveryType()
+            $statusArr = common\models\StudentEservice::getDeliveryType()
             ?>
             <?=
                     $form->field($model, 'delivery_mode', [

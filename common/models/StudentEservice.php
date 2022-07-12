@@ -21,6 +21,8 @@ class StudentEservice extends BaseStudentEservice
     const STATUS_FORWARDED_EVAL_APPROVER = 8;
     const STATUS_SUSPENDED = 9;
     const STATUS_HIGHLIGHTED = 10;
+    const DELIVERY_BY_HAND = 1;
+    const DELIVERY_BY_POST = 2;
 
     /**
      * @inheritdoc
@@ -1249,6 +1251,12 @@ class StudentEservice extends BaseStudentEservice
         ];
 
         return self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
+    }
+    public static function getDeliveryType() {
+        return [
+            self::DELIVERY_BY_HAND => 'By Hand',
+            self::DELIVERY_BY_POST => 'By Post',
+        ];
     }
 
 }
