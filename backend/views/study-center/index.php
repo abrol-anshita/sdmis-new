@@ -307,7 +307,7 @@ if(Yii::$app->user->hasMakerRole() || Yii::$app->user->hasStudyCenterAccrediatio
                                                 'header' => 'ACTION',
                                                 'class' => 'yii\grid\ActionColumn',
                                                 'template' => '{password}',
-                                                'visible' => Yii::$app->user->hasMakerRole() ,
+                                                'visible' => Yii::$app->user->hasMakerRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasRegionalCenterRole(),
                                                 'buttons' => [
                                                     'password' => function ($url, $model, $key) {
                                                         return Html::a('<i class="fa fa-key"></i>', yii\helpers\Url::toRoute(['study-center/change-password', 'guid' => $model->guid]), [
