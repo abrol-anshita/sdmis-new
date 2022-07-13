@@ -297,6 +297,7 @@ $examSubjectsArchive = common\models\StudentExamSubjectArchieve::findByStudentId
                                                 <th>Evaluation Status</th>
                                                 <th>Marks</th>
                                                 <th>View Tma</th>
+                                                <th>TMA Upload Date</th>
                                                   <?php endif; ?>
                                             </tr>
                                         </thead>
@@ -339,6 +340,7 @@ $examSubjectsArchive = common\models\StudentExamSubjectArchieve::findByStudentId
                                                         
                                                         echo !empty($subject['tma_marks']) ? $subject['tma_marks'] :'-';  ?>
                                                     </td>
+                                                    <td>
                                                     <?php
                                                         $urlTma = Html::a('<i class="fa fa-eye"></i>', yii\helpers\Url::toRoute(['/home/tma-marks', 'studentId' => $studentModel['id'], 'subjectCode' => $subject['subject_code']]),['class' => 'media',
                                                     ]);
@@ -347,6 +349,20 @@ $examSubjectsArchive = common\models\StudentExamSubjectArchieve::findByStudentId
                                                         <td><?= $urlTma ;?></td>
                                                     <?php endif; ?>
                                                     <?php endif; ?>
+                                                    </td>
+                                                    <td>
+                                   <?php 
+                                        if(empty($subject->tma_reupload_date)){
+                                            if(empty($subject->tma_upload_date)){
+                                                echo "-";
+                                            }
+                                        }elseif(!empty($subject->tma_reupload_date)){
+                                                echo $subject->tma_reupload_date;
+                                        }else{
+                                                echo $subject->tma_upload_date;
+                                        }
+                                   ?>
+                                    </td>
                                                 </tr>
                                             <?php endforeach; ?>
                                         </tbody>
