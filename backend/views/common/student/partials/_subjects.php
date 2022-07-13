@@ -113,14 +113,14 @@ $studentSubjects = StudentSubject::findByStudentId($model->id, $subjectParams);
                                     <?php endif; ?>
                                     <td>
                                    <?php 
-                                        if(empty($subject->tma_reupload_date)){
-                                            if(empty($subject->tma_upload_date)){
-                                                echo "-";
+                                        if(empty($subject['tma_upload_date']) && empty($subject['tma_reupload_date']))
+                                        {
+                                           echo "-";
                                             }
-                                        }elseif(!empty($subject->tma_reupload_date)){
-                                                echo $subject->tma_reupload_date;
+                                        elseif(!empty($subject['tma_reupload_date'])){
+                                                echo $subject['tma_reupload_date'];
                                         }else{
-                                                echo $subject->tma_upload_date;
+                                                echo $subject['tma_upload_date'];
                                         }
                                    ?>
                                     </td>
