@@ -223,19 +223,22 @@ $this->registerJs('CropController.crop();');
                     <a class="icon has-margin-right-20" href="<?= \yii\helpers\Url::toRoute(['change-password', 'guid' => $model->guid]) ?>"><span class="fa fa-key"></span></a>
                 <?php endif; ?>
             </div> 
-             
+            
             <ul class="is__review-section__list">
                 <li>
                     <span class="is__review-section__list--field">Admission Type</span>
                    
-                    <span class="is__review-section__list--detail"><?= $model->admission_type ?></span>
+                    <span class="is__review-section__list--detail">
+                       <?php $admissionType =  Student::getAdmissionType(); 
+                       echo $admissionType[$model->admission_type];
+                       ?>
+                </span>
                 </li>
                 <li>
-                    <span class="is__review-section__list--field">Regional Centre Code</span>
+                    <span class="is__review-section__list--field">Regional Centre</span>
                    
-                    <span class="is__review-section__list--detail"><?= $model->regional_code ?></span>
+                    <span class="is__review-section__list--detail"><?= $model->regional_code. ' - '. $model->regionalCode->name ?></span>
                 </li>
-   
                 <li>
                     <span class="is__review-section__list--field">Reference No</span>
                    
