@@ -43,9 +43,13 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
                         'emptyTextOptions' => ['class' => 'empty text-center'],
                         'formatter' => ['class' => 'yii\i18n\Formatter', 'nullDisplay' => ''],
                         'pager' => [
+                            'options' => ['class' =>  'pagination  cmr-10'],
                             'prevPageLabel' => 'Previous',
                             'nextPageLabel' => 'Next',
-                        ],
+                            'linkOptions' => ['class' => 'page-link'],
+                            'linkContainerOptions' => ['class' => 'page-item']
+                    ],
+                       
                         'columns' => [
                             [
                                 'class' => 'yii\grid\SerialColumn'
