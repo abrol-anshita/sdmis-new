@@ -48,7 +48,7 @@ else{
 $this->registerJs('StudentEserviceController.rejectEservice();');
 $this->registerJs('StudentEserviceController.confirmEservice();');
 $this->registerJs('StudentEserviceController.bulkApprove();');
-
+$this->registerJs('StudentEserviceController.callStudent();');
 //$this->registerJs('StudentEserviceController.sendMessage();');
 //$this->registerJs('StudentEserviceController.sendEmail();');
 
@@ -244,7 +244,7 @@ $this->registerJs('StudentEserviceController.bulkApprove();');
                                     'template' => '<div class="dropdown scrolling__element--dropdown">'
                                     . '<a data-toggle="dropdown" class="dropdown-toggle" href="javascript:;" aria-expanded="false"><span class="icon fa fa-cog"></span>Action</a>'
                                     . '<ul class="dropdown-menu dropdown-withArrow dropdown-menu-right">'
-                                    . '{view}{print}{view-eservices}{approveRequest}{rejectRequest}{result}'
+                                    . '{view}{print}{view-eservices}{approveRequest}{rejectRequest}{result}{call}'
                                     . '</ul>'
                                     . '</div>',
                                     'buttons' => [
@@ -273,6 +273,10 @@ $this->registerJs('StudentEserviceController.bulkApprove();');
                                          'result' => function ($url, $model, $key) {
                                             return '<li><a href="https://results.nios.ac.in/" target ="_blank"><i class="icon fa fa-eye"></i> View Result</a></li>';
                                         },
+                                        'call' => function ($url, $model, $key) {
+                                            return '<li><a href="javascript:;" class="callStudent" data-guid="'.$model->guid.'"><i class="icon fa fa-phone"></i>Call Student</a></li>';
+                                        }
+                                                
                                            // return '';
                                        // },
                                         
