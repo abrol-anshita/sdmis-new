@@ -21,12 +21,17 @@ class StudentEserviceController extends AdminController
 
     public function beforeAction($action)
     {
+        //This is use in ajax calls
+        $allowActions = [];
         if (!Yii::$app->user->hasModulePermission(Permission::STUDENT_ESERVICE)) {
             //throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
+        if (!Yii::$app->user->hasStudentEserviceViewerRole(Permission::STUDENT_ESERVICE)) {
+            $allowActions = ['call-student'];
+        }
         return parent::beforeAction($action);
     }
-
+      
     public function actionIndex()
     {
         $searchModel = new \common\models\search\StudentEserviceSearch();
@@ -1638,5 +1643,37 @@ class StudentEserviceController extends AdminController
 
         return \components\Helper::outputJsonResponse(['success' => 1]);
     }
+    
+     public function actionCallStudent()
+    {
+        $guid = Yii::$app->request->post('guid');
+        if (empty($guid)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
+        }
+
+        $model = $this->findByModel($guid);
+        
+        $studentModel= \common\models\Student::findById($model->student_id);
+      // echo "<pre>";
+      //  print_r($studentModel);exit;
+       // $params['call_to'] = str_pad($model->mobile_no,11,"0",STR_PAD_LEFT);
+        $params['call_to'] = $studentModel['mobile_no'];
+        if(empty(\Yii::$app->user->identity->mobile) || \Yii::$app->user->identity->mobile == ''){
+            throw new \components\exceptions\AppException('Update Calling No');
+        }
+       // $params['calling_no'] = str_pad(\Yii::$app->user->identity->mobile,11,"0",STR_PAD_LEFT);
+        $params['calling_no'] = \Yii::$app->user->identity->mobile;
+        //$date = date('Y-m-d h:i:s a', time());
+        $c2ccall = \components\C2CCall::getInstance();
+        $c2ccall->callUser($params);
+        // $easygo = \components\EasygoCall::getInstance();
+        // if($date > \components\EasygoCall::$token_expiry){
+        //     $easygo->_generateToken();
+        // }
+       
+        // $easygo->callUser($params);
+        return \components\Helper::outputJsonResponse(['success' => 1]);
+     }
+       
 
 }

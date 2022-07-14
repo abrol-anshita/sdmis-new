@@ -38,6 +38,7 @@ $studentSubjects = StudentSubject::findByStudentId($model->id, $subjectParams);
                             <th>TMA Evaluation Status</th>
                             <th>TMA Marks</th>
                             <th>TMA File</th>
+                            <th>TMA Upload Date</th>
                             <?php endif; ?>
                             
                             
@@ -110,6 +111,19 @@ $studentSubjects = StudentSubject::findByStudentId($model->id, $subjectParams);
                                             && Student::deleteSubjectValidation($model->id)): ?>
                                         <td><a href="javascript:;" class="deleteSubject" style="color:#e73c51" data-url="<?= $url ?>" data-guid="<?= $model->guid ?>" data-subjectCode="<?= $subject->subject_code ?>"><i class="fa fa-trash"></i></a></td>
                                     <?php endif; ?>
+                                    <td>
+                                   <?php 
+                                        if(empty($subject['tma_upload_date']) && empty($subject['tma_reupload_date']))
+                                        {
+                                           echo "-";
+                                            }
+                                        elseif(!empty($subject['tma_reupload_date'])){
+                                                echo $subject['tma_reupload_date'];
+                                        }else{
+                                                echo $subject['tma_upload_date'];
+                                        }
+                                   ?>
+                                    </td>
                                 </tr>
                             <?php endforeach; ?>
                         <?php else: ?> 

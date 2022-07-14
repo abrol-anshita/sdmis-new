@@ -10,7 +10,6 @@ $docParams = [
 $studentDocuments = \common\models\StudentDocument::findByStudentId($model->id, $docParams);
 $isVerifier = Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasAdmissionVerifierRole() || Yii::$app->user->hasOnDemandCheckerRole() || Yii::$app->user->hasNepiaCheckerRole();
 $isMaker = Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasAdmissionApproverRole() || Yii::$app->user->hasOnDemandMakerRole() || Yii::$app->user->hasNepiaMakerRole();
-
 $url = '';
 if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()) {
     $url = 'student';
@@ -224,9 +223,25 @@ $this->registerJs('CropController.crop();');
                     <a class="icon has-margin-right-20" href="<?= \yii\helpers\Url::toRoute(['change-password', 'guid' => $model->guid]) ?>"><span class="fa fa-key"></span></a>
                 <?php endif; ?>
             </div> 
+            
             <ul class="is__review-section__list">
                 <li>
+                    <span class="is__review-section__list--field">Admission Type</span>
+                   
+                    <span class="is__review-section__list--detail">
+                       <?php $admissionType =  Student::getAdmissionType(); 
+                       echo $admissionType[$model->admission_type];
+                       ?>
+                </span>
+                </li>
+                <li>
+                    <span class="is__review-section__list--field">Regional Centre</span>
+                   
+                    <span class="is__review-section__list--detail"><?= $model->regional_code. ' - '. $model->regionalCode->name ?></span>
+                </li>
+                <li>
                     <span class="is__review-section__list--field">Reference No</span>
+                   
                     <span class="is__review-section__list--detail"><?= $model->reference_no ?></span>
                 </li>
                 <li>

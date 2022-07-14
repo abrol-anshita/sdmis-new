@@ -358,6 +358,13 @@ class Student extends BaseStudent implements IdentityInterface
         return FALSE;
     }
 
+    public static function getAdmissionType()
+    {
+        return [
+            Student::ADMISSION_TYPE_DOMESTIC => 'Domestic',
+            Student::ADMISSION_TYPE_FOREIGN => 'Foriegn',
+        ];
+    }
     private static function findByParams($params = [])
     {
         $modelAQ = self::find();
