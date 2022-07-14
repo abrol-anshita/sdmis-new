@@ -188,13 +188,19 @@ $form = ActiveForm::begin([
                                                 ?>
                                             </div>
                                         <?php endif; ?>
-                                        <?php if (!$model->email_verified || !$model->mobile_verified) { ?>
-                                            <div class="row vocalBtnAdjust">
-                                                <div class="col-12">
-                                                    <?= Html::button('Generate OTP', ['class' => 'button button--right-res-full button--small button--radius blue', 'id' => 'GenerateOTP']) ?>
-                                                    <div class="clearfix"></div> 
-                                                </div>
-                                            </div>  
+                                        
+                                        <?php 
+                                            if($model->is_ai_register == 1){
+                                                $model->email_verified = 1; 
+                                                $model->mobile_verified = 1;
+                                            }
+                                            elseif (!$model->email_verified || !$model->mobile_verified) { ?>
+                                                <div class="row vocalBtnAdjust">
+                                                    <div class="col-12">
+                                                        <?= Html::button('Generate OTP', ['class' => 'button button--right-res-full button--small button--radius blue', 'id' => 'GenerateOTP']) ?>
+                                                        <div class="clearfix"></div> 
+                                                    </div>
+                                                </div>  
                                         <?php } ?>
                                         <?= $form->field($model, 'email_verified')->hiddenInput()->label(false); ?>
                                         <?= $form->field($model, 'mobile_verified')->hiddenInput()->label(false); ?>
