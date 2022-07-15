@@ -8,6 +8,7 @@ use common\models\Regional;
 use common\models\UserConnection;
 
 $this->registerJs('CommonStudentController.createUpdate();');
+$this->registerJs("ReportController.summary()");
 $searchParams = Yii::$app->request->queryParams;
 $regionalList = common\models\Regional::getRegionalCenterDropdown();
 $examCenterList = [];
@@ -60,22 +61,37 @@ $form = \yii\bootstrap\ActiveForm::begin([
         </li>
         <li>
             <?=
-                    $form->field($model, 'subject_code', [
+            $form->field($model, 'exam_date')->textInput([
+                'class' => 'c9n-ippt from__date js-examDate',
+                'placeholder' => 'Exam Date',
+                'autocomplete' => 'off'
+            ])->label(FALSE);
+            ?>
+        </li>
+        <li>
+            <?=
+                    $form->field($model, 'course_code', [
                         'template' => "{label}\n{input}\n{hint}\n{error}",
                     ])
-                    ->dropDownList($subjectList, ['class' => 'chzn-select', 'prompt' => 'Select Subject']
+                    ->dropDownList(\common\models\Course::getCourseDropdown(), [
+                        'class' => 'chzn-select course_code', 
+                        'data-exam-date' => !empty($model->exam_date) ? $model->exam_date : '',
+                        'data-exam-center-code' => !empty($model->exam_center_code) ? $model->exam_center_code : '',
+                        'prompt' => 'Select Course'
+                        ]
                     )->label(FALSE);
             ?>
         </li>
         <li>
-                <?=
-                $form->field($model, 'exam_date')->textInput([
-                    'class' => 'c9n-ippt from__date',
-                    'placeholder' => 'Exam Date',
-                    'autocomplete' => 'off'
-                ])->label(FALSE);
-                ?>
-            </li>
+            <?=
+                    $form->field($model, 'subject_code', [
+                        'template' => "{label}\n{input}\n{hint}\n{error}",
+                    ])
+                    ->dropDownList($subjectList, ['class' => 'chzn-select subject_code', 'prompt' => 'Select Subject']
+                    )->label(FALSE);
+            ?>
+        </li>
+        
 
         <li class="action-button">
             <?= \yii\helpers\Html::submitButton('Search', ['class' => 'button blue small', 'type' => 'submit']) ?>

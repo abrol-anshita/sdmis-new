@@ -102,6 +102,62 @@ var ReportController = (function ($) {
                 });
             });
         },
+
+        getSubjectCodeForAttendanceReport: function() {
+            $('.course_code,js-examDate').on('change', function (){
+                var elem = $('.course_code');
+                var courseCode = elem.val();
+                if (typeof courseCode === "undefined" || courseCode === "") {
+                    return;
+                }
+
+                var exam_center_code = elem.data('exam-center-code');
+                var exam_date = elem.data('exam-date');
+                var examDateSelected = $('.js-examDate').val();
+
+                if (typeof exam_center_code === "undefined" || exam_center_code === "" ) {
+                    return;
+                }
+
+                if(typeof examDateSelected != 'undefined' && examDateSelected != ''){
+                    exam_date = examDateSelected;
+                }
+
+                if (typeof exam_date === "undefined" || exam_date === "" ) {
+                    return;
+                }
+
+                var postData = {
+                    courseCode: courseCode, 
+                    exam_center_code: exam_center_code, 
+                    exam_date: exam_date, 
+                    _csrf: yii.getCsrfToken()
+                };
+
+                $.ajax({
+                    type: 'POST',
+                    url: baseHttpPath + '/report/ode/get-subject-code',
+                    dataType: 'json',
+                    data: postData,
+                    success: function (data, textStatus, jqXHR) {
+                        if (data.success == "1") {
+                            $('.subject_code').html(data.template);
+                            $(".subject_code").trigger("chosen:updated");
+                            $(".chzn-select").chosen({width: '100%'});
+                        }
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        $().General_ShowErrorMessage({message: jqXHR.responseText});
+                    },
+                    beforeSend: function (jqXHR, settings) {
+                        $().showScreenLoader();
+                    },
+                    complete: function (jqXHR, textStatus) {
+                        $().hideScreenLoader();
+                    }
+                });
+            });
+        },
     };
 }(jQuery));
 
@@ -111,6 +167,7 @@ ReportController.Summary = (function ($) {
         ReportController.getDistrict();
         ReportController.showSubjectReportData();
         ReportController.getSubject();
+        ReportController.getSubjectCodeForAttendanceReport();
     };
     return {
         init: function () {

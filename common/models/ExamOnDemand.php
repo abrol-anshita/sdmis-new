@@ -17,6 +17,8 @@ class ExamOnDemand extends BaseExamOnDemand
 
     public $totalStudent;
     public $hash_password;
+    public $from_date;
+    public $to_date;
 
     const TYPE_CONFIRMED = 'confirmed';
     const TYPE_RE_APPEAR = 'RE_APPEAR';
@@ -132,6 +134,11 @@ class ExamOnDemand extends BaseExamOnDemand
 
             if(isset($params['course']) && !empty($params['course'])){
                 $modelAQ->andWhere('course.code = :course', [':course' => $params['course']]);
+            }
+            
+
+            if(isset($params['courseCode']) && !empty($params['courseCode'])){
+                $modelAQ->andWhere('subject.course_code = :courseCode', [':courseCode' => $params['courseCode']]);
             }
 
             if (isset($params['subjectIsPractical'])) {

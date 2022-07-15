@@ -717,6 +717,8 @@ class ExamCenterController extends \backend\controllers\AdminController
             $postParams = Yii::$app->request->post();
             $subjectCode = $postParams['ExamOnDemand']['subject_code'];
             $streamCode = $postParams['ExamOnDemand']['block_code'];
+            $fromDate = $postParams['ExamOnDemand']['from_date'];
+            $toDate = $postParams['ExamOnDemand']['to_date'];
             if(!empty($streamCode)){
                 $activeBlockDate = Block::getActiveBlockDate($streamCode);
                 $queryParams = [
@@ -743,7 +745,9 @@ class ExamCenterController extends \backend\controllers\AdminController
                     'academicYearCode' => $activeBlockDate['academic_year_code'],
                     'examCenterCode' => $this->examCenterCode,
                     'blockCode' => $activeBlockDate['block_code'],
-                    'subjectIsPractical' => 1
+                    'subjectIsPractical' => 1,
+                    'confirmFromDate' => $fromDate,
+                    'confirmToDate' => $toDate
                 ];
                 $subjectList = ExamOnDemand::getSubjectDropdown($qParams);
                 $examOnDemandModel = ExamOnDemand::findByExamCenterCode($this->examCenterCode, $queryParams);

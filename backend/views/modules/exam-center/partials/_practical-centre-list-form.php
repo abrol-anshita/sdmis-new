@@ -7,6 +7,7 @@ use yii\bootstrap\ActiveForm;
 use common\models\ExamCentrePracticalSubject;
 $subjectList = [];
 $this->registerJs("ExamCenterController.getAllExamCenterSubject();");
+$this->registerJs('BlockDateController.createUpdate();');
  ?>
 
 <?php
@@ -36,6 +37,24 @@ $form = ActiveForm::begin([
             ])
             ->dropDownList($subjectList, ['class' => 'chzn-select subject', 'prompt' => 'Select Subject']
             )->label('Subjects');
+        ?>
+    </div>
+    <div class="col-md-6 col-sm-6 col-xs-12">
+        <?=
+            $form->field($model, 'from_date')->textInput([
+                'autofocus' => true,
+                'class' => 'form-control from__date',
+                'placeholder' => 'From Date'
+            ])->label(False)
+        ?>
+    </div>
+    <div class="col-md-6 col-sm-6 col-xs-12">
+        <?=
+            $form->field($model, 'to_date')->textInput([
+                'autofocus' => true,
+                'class' => 'form-control to__date',
+                'placeholder' => 'To Date'
+            ])->label(False)
         ?>
     </div>
 </div>
