@@ -29,7 +29,7 @@ $form = \yii\bootstrap\ActiveForm::begin([
 
                 </div>
             </div>
-        </div>
+     </div>
 
         <div class="form-grider design1">
             <div class="head-wrapper">
@@ -53,17 +53,6 @@ $form = \yii\bootstrap\ActiveForm::begin([
             </div>
         </div>
 
-
-
-
-        <div class="form-grider design1">   
-        <div class="cop-form--container">
-            <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
-                
-                </div>
-            </div>
-        </div> 
-    </div>
 
 <div class="row">
     <div class="col-md-12 col-xs-12">

@@ -21,16 +21,16 @@ $form = ActiveForm::begin([
   <div class="adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col4 col4--withButton">
     <div class="form-grider design1">
       <div class="cop-form--container">
-        <div class="form-group field-cmsgroupsearch-name">
-        <?=
-            $form->field($model, 'sent_to')->textInput([
-                'autofocus' => true,
-                'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
-                'placeholder' => 'Sent To',
-            ])->label(False)
-            ?>
+          <div class="form-group field-cmsgroupsearch-name">
+            <?=
+                $form->field($model, 'sent_to')->textInput([
+                    'autofocus' => true,
+                    'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+                    'placeholder' => 'Sent To',
+                ])->label(False)
+                ?>
+           </div>
         </div>
-      </div>
     </div>
     <div class="filters-wrapper__action">
       <div class="adm-c-button cml-10">
