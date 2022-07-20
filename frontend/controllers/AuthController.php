@@ -269,12 +269,16 @@ class AuthController extends AppController
                     }
                     
                     return $this->redirect($redirectUrl);            
+                }else{
+                    if ($studyCentreModel['student_registration_enabled'] != 1) {
+                        throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+                    }
+                    $redirectUrl = Yii::$app->params['domain'] . "/registration/index?stream_code=$streamCode&block_code=$blockCode&token=$token";
+                    return $this->redirect($redirectUrl);
                 }
             }
         }
 
-        $redirectUrl = Yii::$app->params['domain'] . "/registration/index?stream_code=$streamCode&block_code=$blockCode&token=$token";
-        return $this->redirect($redirectUrl);
     }
 
 }
