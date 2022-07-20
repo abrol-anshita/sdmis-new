@@ -2217,9 +2217,9 @@ class RegistrationController extends AppController
             
             $studyCenterModel = \common\models\StudyCenter::findById($connection['study_center_id']);
 
-            if($studyCenterModel['country_code'] == \common\models\location\Country::INDIA_COUNTRY && $studyCenterModel['study_center_type'] != \common\models\StudyCenter::TYPE_OOSC){
-                throw new \components\exceptions\AppException("Study Center country code is India.", 403);
-            }
+            // if($studyCenterModel['country_code'] == \common\models\location\Country::INDIA_COUNTRY && $studyCenterModel['study_center_type'] != \common\models\StudyCenter::TYPE_OOSC){
+            //     throw new \components\exceptions\AppException("Study Center country code is India.", 403);
+            // }
 
             return [
                 'id' => $userModel['id'],
