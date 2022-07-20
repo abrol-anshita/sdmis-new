@@ -49,6 +49,7 @@ use Yii;
  * @property int $is_practical_centre
  * @property int $study_center_type
  * @property int $renewal_required
+ * @property int $student_registration_enabled
  * @property int $created_by
  * @property int $modified_by
  * @property int $created_on
@@ -99,7 +100,7 @@ class StudyCenter extends \yii\db\ActiveRecord
     {
         return [
             [['code', 'guid', 'state_code', 'district_code'], 'required'],
-            [['category', 'regional_center_code', 'country_code', 'state_code', 'district_code', 'is_nodal', 'is_science', 'jail', 'type', 'gender_for', 'is_disabled', 'is_army', 'command_id', 'is_email_verified', 'is_mobile_verified', 'is_active', 'is_deleted', 'is_spqem', 'is_practical_centre', 'study_center_type', 'renewal_required', 'created_by', 'modified_by', 'created_on', 'modified_on', 'media_id1', 'media_id2', 'old_rc'], 'integer'],
+            [['category', 'regional_center_code', 'country_code', 'state_code', 'district_code', 'is_nodal', 'is_science', 'jail', 'type', 'gender_for', 'is_disabled', 'is_army', 'command_id', 'is_email_verified', 'is_mobile_verified', 'is_active', 'is_deleted', 'is_spqem', 'is_practical_centre', 'study_center_type', 'renewal_required','student_registration_enabled', 'created_by', 'modified_by', 'created_on', 'modified_on', 'media_id1', 'media_id2', 'old_rc'], 'integer'],
             [['code', 'nodal_center_code', 'pincode'], 'string', 'max' => 6],
             [['ai_code'], 'string', 'max' => 9],
             [['guid'], 'string', 'max' => 36],
@@ -168,6 +169,7 @@ class StudyCenter extends \yii\db\ActiveRecord
             'is_practical_centre' => Yii::t('app', 'Is Practical Centre'),
             'study_center_type' => Yii::t('app', 'Study Center Type'),
             'renewal_required' => Yii::t('app', 'Renewal Required'),
+			'student_registration_enabled' => Yii::t('app', 'Student Registration Enabled'),
             'created_by' => Yii::t('app', 'Created By'),
             'modified_by' => Yii::t('app', 'Modified By'),
             'created_on' => Yii::t('app', 'Created On'),

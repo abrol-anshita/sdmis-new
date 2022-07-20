@@ -340,4 +340,19 @@ class User extends \yii\web\User
         return $this->_studyCentre;
     }
 
+    public function isStudentRegistrationEnabled() {
+        $userConnection = \common\models\UserConnection::findByUserId($this->getId());
+        if (empty($userConnection) || empty($userConnection['study_center_id'])) {
+            return false;
+        }
+
+        $studyCentreModel = \common\models\StudyCenter::findById($userConnection['study_center_id']);
+
+        if ($studyCentreModel['student_registration_enabled'] == 1) {
+            return true;
+        }
+
+        return false;
+    }
+
 }

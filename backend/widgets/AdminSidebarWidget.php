@@ -2537,6 +2537,13 @@ class AdminSidebarWidget extends Widget
                         'name' => 'OOSC Unpaid',
                     ],
 
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Yii::$app->params['domain'] . '/auth/impersonate?guid=' . Yii::$app->user->identity->guid,
+                        'name' => 'Register Student',
+                        'visibility' => Yii::$app->user->isStudentRegistrationEnabled(),
+                    ],
+
                 ],
             ],
             'result-summary' => [
