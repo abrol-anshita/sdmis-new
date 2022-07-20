@@ -17,6 +17,7 @@ class OdeReport extends Model
     public $to_date;
     public $exam_center_code;
     public $subject_code;
+    public $course_code;
     const PRESENT = 'present';
     const ABSENT = 'absent';
     const UNFAIR = 'unfair';
@@ -24,7 +25,7 @@ class OdeReport extends Model
     public function rules()
     {
         return [
-            [['regional_code', 'exam_center_code', 'subject_code'], 'integer'],
+            [['regional_code', 'exam_center_code', 'subject_code','course_code'], 'integer'],
             [[ 'exam_date', 'to_date'], 'string']
         ];
     }

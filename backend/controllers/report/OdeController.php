@@ -4,6 +4,7 @@ namespace backend\controllers\report;
 
 use Yii;
 use common\models\report\OdeReport;
+use common\models\ExamOnDemand;
 
 
 class OdeController extends \backend\controllers\AdminController
@@ -19,5 +20,28 @@ class OdeController extends \backend\controllers\AdminController
             'model' => $searchModel,
             'reports' => $dataProvider,
         ]);
+    }
+
+    public function actionGetSubjectCode()
+    {
+        $postData = Yii::$app->request->post();
+        if(empty($postData['courseCode']) || empty($postData['exam_date']) || empty($postData['exam_center_code'])){
+            return \components\Helper::outputJsonResponse(['success' => 0]);
+        }
+
+        if(!empty($postData['exam_date']) && !empty($postData['exam_center_code'])){
+            $subjectList = ExamOnDemand::getSubjectDropdown([
+                'courseCode' => $postData['courseCode'],
+                'examCenterCode' => $postData['exam_center_code'],  
+                'confirmDate' => date("Y-m-d", strtotime($postData['exam_date']))
+            ]);
+        }
+        if(empty($subjectList)){
+            return \components\Helper::outputJsonResponse(['success' => 0]);
+        }
+        
+        $template = $this->renderAjax('partials/_drop-down.php', ['records' => $subjectList, 'selectOption' => 'Subject']);
+        
+        return \components\Helper::outputJsonResponse(['success' => 1, 'template' => $template]);
     }
 }
