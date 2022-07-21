@@ -16,7 +16,7 @@ Yii::$app->session->set('backUrl', Url::current([], TRUE));
 $statusList = ['1' => 'Active', '0' =>'Inactive', '2' => 'Disaccrediated'];
 $actions = '';
 if(Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()){
-    $actions = '{update}{delete}{logs}{comment}{view}{password}';
+    $actions = '{update}{delete}{logs}{comment}{view}{password}{accreditation}';
 }
 if(Yii::$app->user->hasMakerRole() || Yii::$app->user->hasStudyCenterAccrediationRole()){
     $actions = '{update}';
@@ -289,6 +289,13 @@ if(Yii::$app->user->hasMakerRole() || Yii::$app->user->hasStudyCenterAccrediatio
                                                     'view' => function ($url, $model, $key) {
                                                         return Html::a('<i class="fa fa-eye"></i>', Url::toRoute(['study-center/remark', 'guid' => $model->guid]), [
                                                                     'title' => Yii::t('yii', 'View Remark'),
+                                                                    'data-pjax' => '0',
+                                                                    'class' => 'update'
+                                                        ]);
+                                                    },
+                                                    'accreditation' => function ($url, $model, $key) {
+                                                        return Html::a('<i class="fa fa-pencil"></i>', Url::toRoute(['study-center/accreditation-save', 'guid' => $model->guid]), [
+                                                                    'title' => Yii::t('yii', 'Accreditation Form'),
                                                                     'data-pjax' => '0',
                                                                     'class' => 'update'
                                                         ]);
