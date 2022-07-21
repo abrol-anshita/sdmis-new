@@ -22,6 +22,7 @@ class StudyCenter extends BaseStudyCenter {
     public $total_student;
     public $sec_student;
     public $sr_sec_student;
+    public $file;
     
     const IS_NODAL_CENTER_YES = 1; 
     const IS_NODAL_CENTER_NO = 0; 
@@ -89,6 +90,7 @@ class StudyCenter extends BaseStudyCenter {
                     return $('#studycenter-study_center_type').val() == '2'; 
                 }"
             ],
+            [['file'], 'file', 'extensions' => ['png', 'jpg', 'jpeg', 'gif','pdf'], 'maxSize' => 1024 * 1024],
             [['country_code', 'state_code', 'district_code', 'code'], 'required', 'on' => self::SCENARIO_LOCATE_AI],
             [['course_code','study_medium_code'], 'required'],
             [['seat'], 'integer'],
@@ -1194,6 +1196,54 @@ class StudyCenter extends BaseStudyCenter {
         }
         // throw new \components\exceptions\AppException(json_encode($userModel->errors));
         return false;
+    }
+
+    public function saveMedia()
+    {
+        try {
+            $uploadDir = \Yii::$app->params['upload.dir.back'] . "/" . \Yii::$app->params['upload.dir.tempFolderName'];
+            $extension = $this->file->extension;
+            $fileName = time() . '_' . $this->file->baseName;
+            $filePath = $uploadDir . '/' . $fileName. '.' . $extension;
+            
+            // checking content type
+            $fileValidator = new \yii\validators\FileValidator(['mimeTypes' => Yii::$app->params['mime.type']]);
+            if (!$fileValidator->validate($this->file, $error)) {
+                throw new \components\exceptions\AppException("Invalid file type.");
+            }
+            
+            if ($this->file->saveAs($filePath)) {
+
+                // checking upload file content
+                if (!\components\Helper::checkUploadFileContent($filePath)) {
+                    @unlink($filePath);
+                    throw new \components\exceptions\AppException("Invalid File");
+                }
+                
+                $result = $this->saveOnS3($fileName . '.' . $extension, $extension);
+                if (empty($result['media'])) {
+                    throw new \components\exceptions\AppException('Something went wrong while uploading file');
+                }
+                return $result['media']['orig'];
+            }
+            return TRUE;
+        }
+        catch (\Exception $ex) {
+            throw $ex;
+        }
+    }
+    
+    private function saveOnS3($fileName, $extension)
+    {
+        $options = [
+            'ProcessLocalFile' => true,
+            'RenameFile' => true
+        ];
+        $filePath = \Yii::getAlias('@webroot') . \Yii::$app->params['upload.baseHttpPath.relative'] . '/' . \Yii::$app->params['upload.dir.tempFolderName'] . '/' . $fileName;
+        $model = new Media;
+        $awsResponse = $model->processLocalFileAndCreateNewMedia($filePath, $options);
+        
+        return $response = ['success' => 1, 'extension' => $extension, 'fileName' => $fileName, 'media' => $awsResponse];
     }
     
 }
