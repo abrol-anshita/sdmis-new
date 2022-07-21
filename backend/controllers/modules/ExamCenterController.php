@@ -401,7 +401,7 @@ class ExamCenterController extends \backend\controllers\AdminController
                 $queryParams['confirmDate'] = date('Y-m-d');
             }
 
-            if((isset($course) && !empty($course )) || ($course != ModelCache::RETURN_ALL)){
+            if((isset($course) && !empty($course )) && ($course != ModelCache::RETURN_ALL)){
                 $queryParams['course'] = $course;
             }
 
