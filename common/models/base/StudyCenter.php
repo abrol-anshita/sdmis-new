@@ -9,78 +9,90 @@ use Yii;
  *
  * @property int $id
  * @property string $code
- * @property string $ai_code
+ * @property string|null $ai_code
  * @property string $guid
- * @property int $category
- * @property int $regional_center_code
- * @property int $country_code
+ * @property int|null $category
+ * @property int|null $regional_center_code
+ * @property int|null $country_code
  * @property int $state_code
  * @property int $district_code
- * @property int $is_nodal
- * @property string $nodal_center_code
- * @property string $name
+ * @property int|null $is_nodal
+ * @property string|null $nodal_center_code
+ * @property string|null $name
  * @property int $is_science
  * @property int $jail
  * @property int $type
- * @property string $school
- * @property string $address1
- * @property string $address2
- * @property string $address3
- * @property string $pincode
- * @property string $phone_no
- * @property string $mobile_no
- * @property string $std_code
- * @property string $email
- * @property string $coordinator_name
- * @property string $principal_name
- * @property string $viceprincipal_name
- * @property string $head_name
- * @property string $designation
+ * @property string|null $school
+ * @property string|null $address1
+ * @property string|null $address2
+ * @property string|null $address3
+ * @property string|null $pincode
+ * @property string|null $phone_no
+ * @property string|null $mobile_no
+ * @property string|null $std_code
+ * @property string|null $email
+ * @property string|null $coordinator_name
+ * @property string|null $principal_name
+ * @property string|null $viceprincipal_name
+ * @property string|null $head_name
+ * @property string|null $designation
  * @property int $gender_for
- * @property string $town_name
+ * @property string|null $town_name
  * @property int $is_disabled
  * @property int $is_army
  * @property int $command_id
- * @property int $is_email_verified
- * @property int $is_mobile_verified
+ * @property int|null $is_email_verified
+ * @property int|null $is_mobile_verified
  * @property int $is_active
  * @property int $is_deleted
- * @property int $is_spqem
+ * @property int|null $is_spqem
  * @property int $is_practical_centre
  * @property int $study_center_type
- * @property int $renewal_required
- * @property int $student_registration_enabled
- * @property int $created_by
- * @property int $modified_by
- * @property int $created_on
- * @property int $modified_on
- * @property string $temp
- * @property string $bank_account_holder_name
- * @property string $bank_name
- * @property string $bank_account_number
- * @property string $ifsc_code
- * @property int $media_id1
- * @property int $media_id2
- * @property int $old_rc
+ * @property string|null $latitude
+ * @property string|null $longitude
+ * @property int|null $renewal_required
+ * @property int|null $accreditation_year
+ * @property string|null $accreditation_date
+ * @property int|null $accreditation_upto
+ * @property int|null $student_registration_enabled
+ * @property int|null $created_by
+ * @property int|null $modified_by
+ * @property int|null $created_on
+ * @property int|null $modified_on
+ * @property string|null $temp
+ * @property string|null $bank_account_holder_name
+ * @property string|null $bank_name
+ * @property string|null $bank_account_number
+ * @property string|null $ifsc_code
+ * @property int|null $media_id1
+ * @property int|null $media_id2
+ * @property int|null $old_rc
+ * @property int|null $accreditation_media_id
  *
+ * @property Media $accreditationMedia
  * @property BulkTransactionDetail[] $bulkTransactionDetails
- * @property PcpBatch[] $pcpBatches
- * @property Result[] $results
- * @property ResultArchieve[] $resultArchieves
- * @property Student[] $students
- * @property StudentStudyCenter[] $studentStudyCenters
  * @property Country $countryCode
+ * @property Course[] $courseCodes
  * @property District $districtCode
  * @property Media $mediaId1
  * @property Media $mediaId2
+ * @property PcpBatch[] $pcpBatches
+ * @property PcpStudyCentreAllocation[] $pcpStudyCentreAllocations
+ * @property PcpStudyCentreAllocation[] $pcpStudyCentreAllocations0
  * @property Regional $regionalCenterCode
+ * @property ResultArchieve[] $resultArchieves
+ * @property Result[] $results
  * @property State $stateCode
+ * @property StudentStudyCenter[] $studentStudyCenters
+ * @property Student[] $students
+ * @property Student[] $students0
  * @property StudyCenterCourse[] $studyCenterCourses
- * @property Course[] $courseCodes
  * @property StudyCenterLog[] $studyCenterLogs
  * @property StudyCenterMedium[] $studyCenterMedia
- * @property Medium[] $studyMediumCodes
+ * @property StudyCenterNotification[] $studyCenterNotifications
  * @property StudyCenterSeat[] $studyCenterSeats
+ * @property Medium[] $studyMediumCodes
+ * @property SubjectExpert[] $subjectExperts
  * @property UserConnection[] $userConnections
  */
 class StudyCenter extends \yii\db\ActiveRecord
@@ -100,7 +112,8 @@ class StudyCenter extends \yii\db\ActiveRecord
     {
         return [
             [['code', 'guid', 'state_code', 'district_code'], 'required'],
-            [['category', 'regional_center_code', 'country_code', 'state_code', 'district_code', 'is_nodal', 'is_science', 'jail', 'type', 'gender_for', 'is_disabled', 'is_army', 'command_id', 'is_email_verified', 'is_mobile_verified', 'is_active', 'is_deleted', 'is_spqem', 'is_practical_centre', 'study_center_type', 'renewal_required','student_registration_enabled', 'created_by', 'modified_by', 'created_on', 'modified_on', 'media_id1', 'media_id2', 'old_rc'], 'integer'],
+            [['category', 'regional_center_code', 'country_code', 'state_code', 'district_code', 'is_nodal', 'is_science', 'jail', 'type', 'gender_for', 'is_disabled', 'is_army', 'command_id', 'is_email_verified', 'is_mobile_verified', 'is_active', 'is_deleted', 'is_spqem', 'is_practical_centre', 'study_center_type', 'renewal_required', 'accreditation_year', 'accreditation_upto', 'student_registration_enabled', 'created_by', 'modified_by', 'created_on', 'modified_on', 'media_id1', 'media_id2', 'old_rc', 'accreditation_media_id'], 'integer'],
+            [['accreditation_date'], 'safe'],
             [['code', 'nodal_center_code', 'pincode'], 'string', 'max' => 6],
             [['ai_code'], 'string', 'max' => 9],
             [['guid'], 'string', 'max' => 36],
@@ -109,9 +122,11 @@ class StudyCenter extends \yii\db\ActiveRecord
             [['address1', 'address2', 'address3', 'bank_account_holder_name', 'bank_name', 'bank_account_number', 'ifsc_code'], 'string', 'max' => 255],
             [['phone_no', 'std_code', 'email', 'head_name', 'designation'], 'string', 'max' => 50],
             [['mobile_no'], 'string', 'max' => 10],
+            [['latitude', 'longitude'], 'string', 'max' => 32],
             [['guid'], 'unique'],
             [['code'], 'unique'],
             [['code', 'country_code', 'state_code', 'district_code'], 'unique', 'targetAttribute' => ['code', 'country_code', 'state_code', 'district_code']],
+            [['accreditation_media_id'], 'exist', 'skipOnError' => true, 'targetClass' => Media::className(), 'targetAttribute' => ['accreditation_media_id' => 'id']],
             [['country_code'], 'exist', 'skipOnError' => true, 'targetClass' => Country::className(), 'targetAttribute' => ['country_code' => 'code']],
             [['district_code'], 'exist', 'skipOnError' => true, 'targetClass' => District::className(), 'targetAttribute' => ['district_code' => 'code']],
             [['media_id1'], 'exist', 'skipOnError' => true, 'targetClass' => Media::className(), 'targetAttribute' => ['media_id1' => 'id']],
@@ -127,65 +142,83 @@ class StudyCenter extends \yii\db\ActiveRecord
     public function attributeLabels()
     {
         return [
-            'id' => Yii::t('app', 'ID'),
-            'code' => Yii::t('app', 'Code'),
-            'ai_code' => Yii::t('app', 'Ai Code'),
-            'guid' => Yii::t('app', 'Guid'),
-            'category' => Yii::t('app', 'Category'),
-            'regional_center_code' => Yii::t('app', 'Regional Center Code'),
-            'country_code' => Yii::t('app', 'Country Code'),
-            'state_code' => Yii::t('app', 'State Code'),
-            'district_code' => Yii::t('app', 'District Code'),
-            'is_nodal' => Yii::t('app', 'Is Nodal'),
-            'nodal_center_code' => Yii::t('app', 'Nodal Center Code'),
-            'name' => Yii::t('app', 'Name'),
-            'is_science' => Yii::t('app', 'Is Science'),
-            'jail' => Yii::t('app', 'Jail'),
-            'type' => Yii::t('app', 'Type'),
-            'school' => Yii::t('app', 'School'),
-            'address1' => Yii::t('app', 'Address1'),
-            'address2' => Yii::t('app', 'Address2'),
-            'address3' => Yii::t('app', 'Address3'),
-            'pincode' => Yii::t('app', 'Pincode'),
-            'phone_no' => Yii::t('app', 'Phone No'),
-            'mobile_no' => Yii::t('app', 'Mobile No'),
-            'std_code' => Yii::t('app', 'Std Code'),
-            'email' => Yii::t('app', 'Email'),
-            'coordinator_name' => Yii::t('app', 'Coordinator Name'),
-            'principal_name' => Yii::t('app', 'Principal Name'),
-            'viceprincipal_name' => Yii::t('app', 'Viceprincipal Name'),
-            'head_name' => Yii::t('app', 'Head Name'),
-            'designation' => Yii::t('app', 'Designation'),
-            'gender_for' => Yii::t('app', 'Gender For'),
-            'town_name' => Yii::t('app', 'Town Name'),
-            'is_disabled' => Yii::t('app', 'Is Disabled'),
-            'is_army' => Yii::t('app', 'Is Army'),
-            'command_id' => Yii::t('app', 'Command ID'),
-            'is_email_verified' => Yii::t('app', 'Is Email Verified'),
-            'is_mobile_verified' => Yii::t('app', 'Is Mobile Verified'),
-            'is_active' => Yii::t('app', 'Is Active'),
-            'is_deleted' => Yii::t('app', 'Is Deleted'),
-            'is_spqem' => Yii::t('app', 'Is Spqem'),
-            'is_practical_centre' => Yii::t('app', 'Is Practical Centre'),
-            'study_center_type' => Yii::t('app', 'Study Center Type'),
-            'renewal_required' => Yii::t('app', 'Renewal Required'),
-			'student_registration_enabled' => Yii::t('app', 'Student Registration Enabled'),
-            'created_by' => Yii::t('app', 'Created By'),
-            'modified_by' => Yii::t('app', 'Modified By'),
-            'created_on' => Yii::t('app', 'Created On'),
-            'modified_on' => Yii::t('app', 'Modified On'),
-            'temp' => Yii::t('app', 'Temp'),
-            'bank_account_holder_name' => Yii::t('app', 'Bank Account Holder Name'),
-            'bank_name' => Yii::t('app', 'Bank Name'),
-            'bank_account_number' => Yii::t('app', 'Bank Account Number'),
-            'ifsc_code' => Yii::t('app', 'Ifsc Code'),
-            'media_id1' => Yii::t('app', 'Media Id1'),
-            'media_id2' => Yii::t('app', 'Media Id2'),
-            'old_rc' => Yii::t('app', 'Old Rc'),
+            'id' => 'ID',
+            'code' => 'Code',
+            'ai_code' => 'Ai Code',
+            'guid' => 'Guid',
+            'category' => 'Category',
+            'regional_center_code' => 'Regional Center Code',
+            'country_code' => 'Country Code',
+            'state_code' => 'State Code',
+            'district_code' => 'District Code',
+            'is_nodal' => 'Is Nodal',
+            'nodal_center_code' => 'Nodal Center Code',
+            'name' => 'Name',
+            'is_science' => 'Is Science',
+            'jail' => 'Jail',
+            'type' => 'Type',
+            'school' => 'School',
+            'address1' => 'Address1',
+            'address2' => 'Address2',
+            'address3' => 'Address3',
+            'pincode' => 'Pincode',
+            'phone_no' => 'Phone No',
+            'mobile_no' => 'Mobile No',
+            'std_code' => 'Std Code',
+            'email' => 'Email',
+            'coordinator_name' => 'Coordinator Name',
+            'principal_name' => 'Principal Name',
+            'viceprincipal_name' => 'Viceprincipal Name',
+            'head_name' => 'Head Name',
+            'designation' => 'Designation',
+            'gender_for' => 'Gender For',
+            'town_name' => 'Town Name',
+            'is_disabled' => 'Is Disabled',
+            'is_army' => 'Is Army',
+            'command_id' => 'Command ID',
+            'is_email_verified' => 'Is Email Verified',
+            'is_mobile_verified' => 'Is Mobile Verified',
+            'is_active' => 'Is Active',
+            'is_deleted' => 'Is Deleted',
+            'is_spqem' => 'Is Spqem',
+            'is_practical_centre' => 'Is Practical Centre',
+            'study_center_type' => 'Study Center Type',
+            'latitude' => 'Latitude',
+            'longitude' => 'Longitude',
+            'renewal_required' => 'Renewal Required',
+            'accreditation_year' => 'Accreditation Year',
+            'accreditation_date' => 'Accreditation Date',
+            'accreditation_upto' => 'Accreditation Upto',
+            'student_registration_enabled' => 'Student Registration Enabled',
+            'created_by' => 'Created By',
+            'modified_by' => 'Modified By',
+            'created_on' => 'Created On',
+            'modified_on' => 'Modified On',
+            'temp' => 'Temp',
+            'bank_account_holder_name' => 'Bank Account Holder Name',
+            'bank_name' => 'Bank Name',
+            'bank_account_number' => 'Bank Account Number',
+            'ifsc_code' => 'Ifsc Code',
+            'media_id1' => 'Media Id1',
+            'media_id2' => 'Media Id2',
+            'old_rc' => 'Old Rc',
+            'accreditation_media_id' => 'Accreditation Media ID',
         ];
     }
 
     /**
+     * Gets query for [[AccreditationMedia]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getAccreditationMedia()
+    {
+        return $this->hasOne(Media::className(), ['id' => 'accreditation_media_id']);
+    }
+
+    /**
+     * Gets query for [[BulkTransactionDetails]].
+     *
      * @return \yii\db\ActiveQuery
      */
     public function getBulkTransactionDetails()
@@ -194,46 +227,8 @@ class StudyCenter extends \yii\db\ActiveRecord
     }
 
     /**
-     * @return \yii\db\ActiveQuery
-     */
-    public function getPcpBatches()
-    {
-        return $this->hasMany(PcpBatch::className(), ['study_center_id' => 'id']);
-    }
-
-    /**
-     * @return \yii\db\ActiveQuery
-     */
-    public function getResults()
-    {
-        return $this->hasMany(Result::className(), ['study_center_code' => 'code']);
-    }
-
-    /**
-     * @return \yii\db\ActiveQuery
-     */
-    public function getResultArchieves()
-    {
-        return $this->hasMany(ResultArchieve::className(), ['study_center_code' => 'code']);
-    }
-
-    /**
-     * @return \yii\db\ActiveQuery
-     */
-    public function getStudents()
-    {
-        return $this->hasMany(Student::className(), ['study_center_id' => 'id']);
-    }
-
-    /**
-     * @return \yii\db\ActiveQuery
-     */
-    public function getStudentStudyCenters()
-    {
-        return $this->hasMany(StudentStudyCenter::className(), ['study_center_id' => 'id']);
-    }
-
-    /**
+     * Gets query for [[CountryCode]].
+     *
      * @return \yii\db\ActiveQuery
      */
     public function getCountryCode()
@@ -242,54 +237,8 @@ class StudyCenter extends \yii\db\ActiveRecord
     }
 
     /**
-     * @return \yii\db\ActiveQuery
-     */
-    public function getDistrictCode()
-    {
-        return $this->hasOne(District::className(), ['code' => 'district_code']);
-    }
-
-    /**
-     * @return \yii\db\ActiveQuery
-     */
-    public function getMediaId1()
-    {
-        return $this->hasOne(Media::className(), ['id' => 'media_id1']);
-    }
-
-    /**
-     * @return \yii\db\ActiveQuery
-     */
-    public function getMediaId2()
-    {
-        return $this->hasOne(Media::className(), ['id' => 'media_id2']);
-    }
-
-    /**
-     * @return \yii\db\ActiveQuery
-     */
-    public function getRegionalCenterCode()
-    {
-        return $this->hasOne(Regional::className(), ['code' => 'regional_center_code']);
-    }
-
-    /**
-     * @return \yii\db\ActiveQuery
-     */
-    public function getStateCode()
-    {
-        return $this->hasOne(State::className(), ['code' => 'state_code']);
-    }
-
-    /**
-     * @return \yii\db\ActiveQuery
-     */
-    public function getStudyCenterCourses()
-    {
-        return $this->hasMany(StudyCenterCourse::className(), ['study_center_id' => 'id']);
-    }
-
-    /**
+     * Gets query for [[CourseCodes]].
+     *
      * @return \yii\db\ActiveQuery
      */
     public function getCourseCodes()
@@ -298,6 +247,148 @@ class StudyCenter extends \yii\db\ActiveRecord
     }
 
     /**
+     * Gets query for [[DistrictCode]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getDistrictCode()
+    {
+        return $this->hasOne(District::className(), ['code' => 'district_code']);
+    }
+
+    /**
+     * Gets query for [[MediaId1]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getMediaId1()
+    {
+        return $this->hasOne(Media::className(), ['id' => 'media_id1']);
+    }
+
+    /**
+     * Gets query for [[MediaId2]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getMediaId2()
+    {
+        return $this->hasOne(Media::className(), ['id' => 'media_id2']);
+    }
+
+    /**
+     * Gets query for [[PcpBatches]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getPcpBatches()
+    {
+        return $this->hasMany(PcpBatch::className(), ['study_center_id' => 'id']);
+    }
+
+    /**
+     * Gets query for [[PcpStudyCentreAllocations]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getPcpStudyCentreAllocations()
+    {
+        return $this->hasMany(PcpStudyCentreAllocation::className(), ['pcp_centre_id' => 'id']);
+    }
+
+    /**
+     * Gets query for [[PcpStudyCentreAllocations0]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getPcpStudyCentreAllocations0()
+    {
+        return $this->hasMany(PcpStudyCentreAllocation::className(), ['study_centre_id' => 'id']);
+    }
+
+    /**
+     * Gets query for [[RegionalCenterCode]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getRegionalCenterCode()
+    {
+        return $this->hasOne(Regional::className(), ['code' => 'regional_center_code']);
+    }
+
+    /**
+     * Gets query for [[ResultArchieves]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getResultArchieves()
+    {
+        return $this->hasMany(ResultArchieve::className(), ['study_center_code' => 'code']);
+    }
+
+    /**
+     * Gets query for [[Results]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getResults()
+    {
+        return $this->hasMany(Result::className(), ['study_center_code' => 'code']);
+    }
+
+    /**
+     * Gets query for [[StateCode]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getStateCode()
+    {
+        return $this->hasOne(State::className(), ['code' => 'state_code']);
+    }
+
+    /**
+     * Gets query for [[StudentStudyCenters]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getStudentStudyCenters()
+    {
+        return $this->hasMany(StudentStudyCenter::className(), ['study_center_id' => 'id']);
+    }
+
+    /**
+     * Gets query for [[Students]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getStudents()
+    {
+        return $this->hasMany(Student::className(), ['study_center_id' => 'id']);
+    }
+
+    /**
+     * Gets query for [[Students0]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getStudents0()
+    {
+        return $this->hasMany(Student::className(), ['pcp_centre_id' => 'id']);
+    }
+
+    /**
+     * Gets query for [[StudyCenterCourses]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getStudyCenterCourses()
+    {
+        return $this->hasMany(StudyCenterCourse::className(), ['study_center_id' => 'id']);
+    }
+
+    /**
+     * Gets query for [[StudyCenterLogs]].
+     *
      * @return \yii\db\ActiveQuery
      */
     public function getStudyCenterLogs()
@@ -306,6 +397,8 @@ class StudyCenter extends \yii\db\ActiveRecord
     }
 
     /**
+     * Gets query for [[StudyCenterMedia]].
+     *
      * @return \yii\db\ActiveQuery
      */
     public function getStudyCenterMedia()
@@ -314,14 +407,18 @@ class StudyCenter extends \yii\db\ActiveRecord
     }
 
     /**
+     * Gets query for [[StudyCenterNotifications]].
+     *
      * @return \yii\db\ActiveQuery
      */
-    public function getStudyMediumCodes()
+    public function getStudyCenterNotifications()
     {
-        return $this->hasMany(Medium::className(), ['code' => 'study_medium_code'])->viaTable('study_center_medium', ['study_center_id' => 'id']);
+        return $this->hasMany(StudyCenterNotification::className(), ['study_center_id' => 'id']);
     }
 
     /**
+     * Gets query for [[StudyCenterSeats]].
+     *
      * @return \yii\db\ActiveQuery
      */
     public function getStudyCenterSeats()
@@ -330,6 +427,28 @@ class StudyCenter extends \yii\db\ActiveRecord
     }
 
     /**
+     * Gets query for [[StudyMediumCodes]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getStudyMediumCodes()
+    {
+        return $this->hasMany(Medium::className(), ['code' => 'study_medium_code'])->viaTable('study_center_medium', ['study_center_id' => 'id']);
+    }
+
+    /**
+     * Gets query for [[SubjectExperts]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getSubjectExperts()
+    {
+        return $this->hasMany(SubjectExpert::className(), ['study_center_id' => 'id']);
+    }
+
+    /**
+     * Gets query for [[UserConnections]].
+     *
      * @return \yii\db\ActiveQuery
      */
     public function getUserConnections()
