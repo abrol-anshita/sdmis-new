@@ -9,6 +9,7 @@ use common\models\caching\ModelCache;
 use common\models\OtpLogs;
 use common\models\StudyCenter;
 use common\models\OtherFee;
+use yii\web\UploadedFile;
 
 /**
  * Description of StudyCenterController
@@ -894,6 +895,7 @@ class StudyCenterController extends StudentController
         if (Yii::$app->request->isPost) {
            
             $postData = Yii::$app->request->post();
+            $model->setScenario(StudyCenter::SCENARIO_ACCREDITATION);
             if ($model->load($postData) && $model->validate()) {
                 $model->accreditation_date = $model->accreditation_date;
                 $model->file = UploadedFile::getInstance($model, 'file');
