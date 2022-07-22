@@ -879,6 +879,40 @@ class StudyCenterController extends StudentController
         ]);
     }
     
-   
+    public function actionAccreditationSave()
+    {
+        
+        $model = StudyCenter::findById($this->studyCenterId,[
+            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+        ]);
+        
+        if ($model === NULL) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
+        }
+        $model->modified_by = Yii::$app->user->id;
+        
+        if (Yii::$app->request->isPost) {
+           
+            $postData = Yii::$app->request->post();
+            if ($model->load($postData) && $model->validate()) {
+                $model->accreditation_date = $model->accreditation_date;
+                $model->file = UploadedFile::getInstance($model, 'file');
+                if(!empty($model->file)){
+                    $model->accreditation_media_id = $model->saveMedia();
+                }
+                if(empty($model->accreditation_media_id)){
+                    $this->setSuccessMessage('Media Id can not be blank');
+                }
+                if($model->save()){
+                    
+                    $this->setSuccessMessage('Data saved successfully.');
+                    return $this->redirect(\yii\helpers\Url::toRoute(['accreditation-save/index']));
+                }
+            }
+            $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
+        }
+        
+        return $this->render('accreditation-save', ['model' => $model]);
+    }
     
 }
