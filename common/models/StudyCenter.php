@@ -23,6 +23,7 @@ class StudyCenter extends BaseStudyCenter {
     public $sec_student;
     public $sr_sec_student;
     public $file;
+    public $accreditation_date;
     
     const IS_NODAL_CENTER_YES = 1; 
     const IS_NODAL_CENTER_NO = 0; 
@@ -31,6 +32,7 @@ class StudyCenter extends BaseStudyCenter {
     const GENDER_FOR_BOTH = 3;
     
     const SCENARIO_LOCATE_AI = 'locate-ai';
+    const SCENARIO_ACCREDITATION = 'accreditation';
     
     const TYPE_IS_JAIL = 1;
     const TYPE_IS_ARMY = 2;
@@ -92,7 +94,8 @@ class StudyCenter extends BaseStudyCenter {
             ],
             [['file'], 'file', 'extensions' => ['png', 'jpg', 'jpeg', 'gif','pdf'], 'maxSize' => 1024 * 1024],
             [['country_code', 'state_code', 'district_code', 'code'], 'required', 'on' => self::SCENARIO_LOCATE_AI],
-            [['course_code','study_medium_code'], 'required'],
+            [['course_code','study_medium_code'], 'required','except' => self::SCENARIO_ACCREDITATION],
+            [['accreditation_date'], 'safe'],
             [['seat'], 'integer'],
             ['email', 'uniqueEmail', 'when' => function($model){
                     return (!isset($model->id) || empty($model->id));
@@ -120,6 +123,7 @@ class StudyCenter extends BaseStudyCenter {
     {
         $scenarios = parent::scenarios();
         $scenarios[self::SCENARIO_LOCATE_AI] = ['country_code', 'state_code', 'district_code', 'code'];
+        $scenarios[self::SCENARIO_ACCREDITATION] = ['accreditation_date', 'file'];
         return $scenarios;
     }
     
