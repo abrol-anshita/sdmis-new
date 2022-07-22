@@ -49,7 +49,7 @@ $form = ActiveForm::begin([
                             <div class="form-group">
                                 <div class="grouping equal-button grouping__leftAligned">
                                     <?= Html::submitButton('Save' , ['class' => 'button blue small', 'name' => 'button']) ?>
-                                    <a href="<?= Url::toRoute(['study-center/accreditation-save']) ?>" class="button grey small">Cancel</a>            
+                                    <a href="<?= Url::toRoute(['/modules/study-center/accreditation-save']) ?>" class="button grey small">Cancel</a>            
                                 </div>
                             </div>
                         </div>

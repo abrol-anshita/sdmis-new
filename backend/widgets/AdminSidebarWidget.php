@@ -2722,7 +2722,12 @@ class AdminSidebarWidget extends Widget
                         'name' => 'Add',
                     ]
                 ],
-            ]
+            ],
+            'accreditation' => [
+                'icon' => 'fa fa-list',
+                'url' => Url::toRoute(['/modules/study-center/accreditation-save']),
+                'name' => 'Accreditation Form',
+            ],
         ];
         if (Yii::$app->user->hasOoscManagerRole()) {
             $this->menu['bulk_transaction'] = [
