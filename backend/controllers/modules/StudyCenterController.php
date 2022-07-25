@@ -896,8 +896,9 @@ class StudyCenterController extends StudentController
            
             $postData = Yii::$app->request->post();
             $model->setScenario(StudyCenter::SCENARIO_ACCREDITATION);
+    
             if ($model->load($postData) && $model->validate()) {
-                $model->accreditation_date = $model->accreditation_date;
+                $model->setAttribute('accreditation_date',date('Y-m-d',strtotime($model->accreditation_date)));
                 $model->file = UploadedFile::getInstance($model, 'file');
                 if(!empty($model->file)){
                     $model->accreditation_media_id = $model->saveMedia();
@@ -905,10 +906,10 @@ class StudyCenterController extends StudentController
                 if(empty($model->accreditation_media_id)){
                     $this->setSuccessMessage('Media Id can not be blank');
                 }
-                if($model->save()){
+                if($model->save(false)){
                     
                     $this->setSuccessMessage('Data saved successfully.');
-                    return $this->redirect(\yii\helpers\Url::toRoute(['accreditation-save/index']));
+                    return $this->redirect(\yii\helpers\Url::toRoute(['accreditation-save']));
                 }
             }
             $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
