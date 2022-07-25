@@ -211,7 +211,7 @@ foreach($subjects as $key => $val){
 
                                                         <?=
                                                             yii\bootstrap\Html::dropDownList("previous_subject", NULL, $eligibleSubjects, [
-                                                                'class' => 'main__subject_single chznSearchSingle chzn-search new_subject',
+                                                                'class' => 'main__subject_single chznSearchSingle chzn-search new_subject js-tma_check',
                                                                 'prompt' => 'Select Subject',
                                                                 'required' => true   
                                                             ]);
