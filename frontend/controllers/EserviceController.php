@@ -1566,7 +1566,8 @@ class EserviceController extends AppController
                     'model' => $model,
                     'mobile_no' => $mobileNo,
                     'email' => $email,
-                    'eserviceModel' => $eserviceModel
+                    'eserviceModel' => $eserviceModel,
+                    'studentId' =>$this->studentId
         ]);
     }
     
@@ -2435,6 +2436,36 @@ class EserviceController extends AppController
                     'eserviceFees' => $eserviceFees,
                     'eserviceModel' => $eserviceModel
         ]);
+    }
+    
+    public function actionGetTmaData()
+    {
+        if (Yii::$app->request->isAjax) {
+            $subjectCode = Yii::$app->request->post('subjectCode');
+            if (empty($subjectCode)) {
+                throw new \components\exceptions\AppException('Subject not found');
+            }
+            
+            $subjectModal = \common\models\StudentSubject::findByStudentId(Yii::$app->student->identity->id, ['subjectCode' => $subjectCode ]);
+
+            $response  =  [
+                'success' => 0,
+            ];
+            
+            if (empty($subjectModal)) {
+                throw new \components\exceptions\AppException('Data not found');
+            }
+            else {
+                $tmaMediaId = $subjectModal['tma_media_id'];
+                if(!empty($tmaMediaId)){
+                    $response  =  [
+                        'success' => 1,
+                    ];
+                }
+            }
+            return \components\Helper::outputJsonResponse($response);
+        }
+        
     }
 
 }

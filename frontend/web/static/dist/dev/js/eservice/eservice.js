@@ -160,6 +160,7 @@ EserviceController.CreateUpdate = (function ($) {
         getSendOtp();
         showAddress();
         checkNumber();
+        checkTmaData();
         EserviceController.changeStudyCenter();
         EserviceController.getExamCenter();
         EserviceController.getTmaSubject();
@@ -272,7 +273,45 @@ EserviceController.CreateUpdate = (function ($) {
             });
         });
     };
-    
+    function checkTmaData()
+    {
+        $('.js-tma_check').on('change', function () {
+                var subjectCode = $(this).val();
+                if (!subjectCode) {
+                    return;
+                }
+                $.ajax({
+                    url: '/eservice/get-tma-data',
+                    method: 'post',
+                    data: {subjectCode: subjectCode},
+                    success: function(data){
+                        if(data){
+                            bootbox.confirm({
+                                title: "Confirm",
+                                message: 'The TMA you submitted for this subject will be erased. Are you sure you want to change the subject ?',
+                                className: "modal__wrapperV2",
+                                buttons: {
+                                    confirm: {
+                                        label: 'Yes',
+                                        className: 'btn btn-info white--color btn-sm'
+                                    },
+                                    cancel: {
+                                        label: 'Cancel',
+                                        className: 'btn btn-danger white--color btn-sm'
+                                    }
+                                },
+                                callback: function (result) {
+                                    if (result == true) {
+                                        
+                                    }
+                                }
+                            }); 
+                        }
+                    }
+                 });
+                
+            });
+    }
     
    function checkSubject()
    {

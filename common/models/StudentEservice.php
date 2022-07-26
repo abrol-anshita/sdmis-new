@@ -367,6 +367,9 @@ class StudentEservice extends BaseStudentEservice
             $studentSubject->subject_code = $model->updated_details;
             $studentSubject->tma_marks = '';
             $studentSubject->tma_revised_marks = '';
+            $studentSubject->tma_media_id = NULL;
+            $studentSubject->tma_medium_code = NULL;
+            $studentSubject->tma_received = StudentSubject::TMA_NOT_RECEIVE;
             $studentSubject->tma_status = StudentSubject::TMA_STATUS_PENDING;
             $studentSubject->result = $studentSubject->result == StudentSubject::IS_APPLIED_FOR_CHANGE ? 0 : $studentSubject->result;
             $studentSubject->modified_by = Yii::$app->user->id;
