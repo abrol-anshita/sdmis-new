@@ -150,7 +150,32 @@ if(Yii::$app->user->hasMakerRole() || Yii::$app->user->hasStudyCenterAccrediatio
                                                 'value' => function ($model) {
                                                     return \components\Helper::convertNetworkTimeZone($model->created_on, 'd-m-Y', Yii::$app->timeZone, 'UTC');
                                                 }
-                                            ],            
+                                            ], 
+                                            [
+                                                'attribute' => 'accreditation_date',
+                                                'label' => 'Accreditation Date',
+                                                'filter' => false,
+                                                'sortLinkOptions' => ['class' => 'sort'],
+                                                'value' => function ($model) {
+                                                    return \components\Helper::convertNetworkTimeZone($model->accreditation_date, 'd-m-Y', Yii::$app->timeZone, 'UTC');
+                                                }
+                                            ], 
+                                            [
+                                                'attribute' => 'accreditation_media_id',
+                                                'label' => 'Accreditation Media',
+                                                'format' => 'raw',
+                                                'filter' => false,
+                                                'sortLinkOptions' => ['class' => 'sort'],
+                                                'value' => function ($model) {
+                                                    //echo "<pre>";
+                                                   //print_r($model);exit;
+                                                    if ($model->accreditation_media_id) {
+                                                        //return $model->accreditationMedia->cdn_path;
+                                                return Html::a("<span class='fa fa-file-pdf-o'><span class='title'></span>", Yii::$app->amazons3->getPrivateMediaUrl($model->accreditationMedia->cdn_path), ['class' => 'media', 'title' => $model->accreditationMedia->filename, 'data-fancybox' => '']);
+                                            }
+                                                }
+                                            ],
+                                            
                                             [
                                                 'attribute' => 'seat',
                                                 'header' => 'Seat Details',
@@ -258,40 +283,51 @@ if(Yii::$app->user->hasMakerRole() || Yii::$app->user->hasStudyCenterAccrediatio
                                                 'class' => 'yii\grid\ActionColumn',
                                                 'template' => $actions,
                                                 'visible' => Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasStudyCenterAccrediationRole()  ,
+                                                'template' => '<div class="dropdown scrolling__element--dropdown">'
+                                    . '<a data-toggle="dropdown" class="dropdown-toggle" href="javascript:;" aria-expanded="false"><span class="icon fa fa-cog"></span>Action</a>'
+                                    . '<ul class="dropdown-menu dropdown-withArrow dropdown-menu-right">'
+                                    . '{update}{delete}{logs}{comment}{view}'
+                                    . '</ul>'
+                                    . '</div>',
                                                 'buttons' => [
                                                     'update' => function ($url, $model, $key) {
-                                                        return Html::a('<i class="fa fa-pencil"></i>', Url::toRoute(['study-center/save', 'guid' => $model->guid]), [
-                                                                    'title' => Yii::t('yii', 'Update'),
-                                                                    'data-pjax' => '0',
-                                                                    'class' => 'update'
-                                                        ]);
+//                                                        return Html::a('<i class="fa fa-pencil"></i>', Url::toRoute(['study-center/save', 'guid' => $model->guid]), [
+//                                                                    'title' => Yii::t('yii', 'Update'),
+//                                                                    'data-pjax' => '0',
+//                                                                    'class' => 'update'
+//                                                        ]);
+                                                       return '<li><a class="update"  href="' . yii\helpers\Url::toRoute(['study-center/save', 'guid' => $model->guid]) . '" target="_blank"><i class="fa fa-pencil"></i> Update Details </a></li>'; 
                                                     },
                                                     'delete' => function ($url, $model, $key) {
-                                                            return Html::a('<i class="fa fa-trash"></i>', yii\helpers\Url::toRoute(['study-center/delete', 'guid' => $model->guid]), [
-                                                                'title' => Yii::t('yii', 'Delete'),
-                                                                'class' => 'delete deleteRecord'
-                                                            ]);
+//                                                            return Html::a('<i class="fa fa-trash"></i>', yii\helpers\Url::toRoute(['study-center/delete', 'guid' => $model->guid]), [
+//                                                                'title' => Yii::t('yii', 'Delete'),
+//                                                                'class' => 'delete deleteRecord'
+//                                                            ]);
+                                                        return '<li><a class="delete deleteRecord" href="' . yii\helpers\Url::toRoute(['study-center/delete', 'guid' => $model->guid]) . '" target="_blank"><i class="fa fa-trash"></i> Delete </a></li>';   
                                                         },
                                                     'logs' => function ($url, $model, $key) {
-                                                        return Html::a('<i class="fa fa-eye"></i>', Url::toRoute(['study-center/view', 'guid' => $model->guid]), [
-                                                                    'title' => Yii::t('yii', 'Status Logs'),
-                                                                    'data-pjax' => '0',
-                                                                    'class' => 'update'
-                                                        ]);
+//                                                        return Html::a('<i class="fa fa-eye"></i>', Url::toRoute(['study-center/view', 'guid' => $model->guid]), [
+//                                                                    'title' => Yii::t('yii', 'Status Logs'),
+//                                                                    'data-pjax' => '0',
+//                                                                    'class' => 'update'
+//                                                        ]);
+                                                        return '<li><a class="update" href="' . yii\helpers\Url::toRoute(['study-center/view', 'guid' => $model->guid]) . '" target="_blank"><i class="fa fa-eye"></i> Status Logs </a></li>';   
                                                     },
                                                     'comment' => function ($url, $model, $key) {
-                                                        return Html::a('<i class="fa fa-comment"></i>', Url::toRoute(['study-center/add-remark', 'guid' => $model->guid]), [
-                                                                    'title' => Yii::t('yii', 'Add Remark'),
-                                                                    'data-pjax' => '0',
-                                                                    'class' => 'update'
-                                                        ]);
+//                                                        return Html::a('<i class="fa fa-comment"></i>', Url::toRoute(['study-center/add-remark', 'guid' => $model->guid]), [
+//                                                                    'title' => Yii::t('yii', 'Add Remark'),
+//                                                                    'data-pjax' => '0',
+//                                                                    'class' => 'update'
+//                                                        ]);
+                                                        return '<li><a class="update" href="' . yii\helpers\Url::toRoute(['study-center/add-remark', 'guid' => $model->guid]) . '" target="_blank"><i class="fa fa-comment"></i> Add Remark </a></li>';
                                                     },
                                                     'view' => function ($url, $model, $key) {
-                                                        return Html::a('<i class="fa fa-eye"></i>', Url::toRoute(['study-center/remark', 'guid' => $model->guid]), [
-                                                                    'title' => Yii::t('yii', 'View Remark'),
-                                                                    'data-pjax' => '0',
-                                                                    'class' => 'update'
-                                                        ]);
+//                                                        return Html::a('<i class="fa fa-eye"></i>', Url::toRoute(['study-center/remark', 'guid' => $model->guid]), [
+//                                                                    'title' => Yii::t('yii', 'View Remark'),
+//                                                                    'data-pjax' => '0',
+//                                                                    'class' => 'update'
+//                                                        ]);
+                                                        return '<li><a class="update" href="' . yii\helpers\Url::toRoute(['study-center/remark', 'guid' => $model->guid]) . '" target="_blank"><i class="fa fa-eye"></i> View Remark </a></li>';
                                                     },
                                                     
                                                         ],
