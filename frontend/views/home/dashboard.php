@@ -754,7 +754,8 @@ $this->title = 'Dashboard';
                             <?php $subjects = \common\models\StudentSubject::findByStudentId(Yii::$app->student->identity->id, [
                                 'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
                                 'notToc' => 1
-                            ]); ?>
+                            ]); 
+                            ?>
                             <thead>
                               <tr>
                                 <th scope="col">#</th>
@@ -762,6 +763,7 @@ $this->title = 'Dashboard';
                                 <th scope="col">TMA Submission Status</th>
                                 <th scope="col">Allocation Status</th>
                                 <th scope="col">Evaluation Status</th>
+                                <th scope="col">TMA Status</th>
                                 <th scope="col">Marks</th>
                                 <th scope="col">View Tma</th>
                                 <th scope="col">Evaluator's feedback about TMA</th>
@@ -798,6 +800,19 @@ $this->title = 'Dashboard';
                                             }else{
                                                 echo '-';
                                             } ?>
+                                        </td>
+                                        <td>
+                                            <?php 
+                                        if(empty($subject['tma_upload_date']) && empty($subject['tma_reupload_date']))
+                                        {
+                                           echo "-";
+                                            }
+                                        elseif(!empty($subject['tma_reupload_date'])){
+                                                echo $subject['tma_reupload_date'];
+                                        }else{
+                                                echo $subject['tma_upload_date'];
+                                        }
+                                   ?>
                                         </td>
                                         <td>
                                             <?php 
