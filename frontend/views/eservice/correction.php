@@ -141,7 +141,7 @@ $form = ActiveForm::begin([
                                                 'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']]
                                                 )
                                                 ->fileInput(['class' => 'd-none newspaper-upload',])
-                                                ->label('<span class="is__form__label--title">News Paper Page</span>')
+                                                ->label('<span class="is__form__label--title">Second NewsPaper Detail</span>')
                                             ?>
                                         </div>
                                         <div class="col-12">
@@ -151,7 +151,7 @@ $form = ActiveForm::begin([
                                                 'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']]
                                                 )
                                                 ->fileInput(['class' => 'd-none photo-identity-upload',])
-                                                ->label('<span class="is__form__label--title">Photo Identity Proof</span>')
+                                                ->label('<span class="is__form__label--title">Gazette Notification</span>')
                                             ?>
                                         </div>
                                         <?php endif; ?>

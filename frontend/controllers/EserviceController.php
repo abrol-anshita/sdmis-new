@@ -471,7 +471,8 @@ class EserviceController extends AppController
         $mobile_no = Yii::$app->student->identity->mobile_no;
         $email = Yii::$app->student->identity->email;
         // Label for Supporting Document
-        $label = "DOB Cerificate / School TC / Any Other Valid Govt ID proof";
+       // $label = "DOB Cerificate / School TC / Any Other Valid Govt ID proof";
+        $label = "First Newspaper Detail";
         if(Yii::$app->student->identity->course_code == \common\models\Course::SENIOR_SECONDARY 
                 && $eserviceModel['id'] != Eservice::GUARDIAN_NAME_CHANGE 
                 && $eserviceModel['id'] != Eservice::GUARDIAN_NAME_CORRECTION ){
@@ -501,8 +502,8 @@ class EserviceController extends AppController
                     $params = [];
                     $comments = '';
                     if($eserviceId == Eservice::NAME_CHANGE){
-                        $postParams['CorrectionForm']['newspaper'] = $news_paper_id;
-                        $postParams['CorrectionForm']['photo_identity'] = $photo_proof_id;
+                        $postParams['CorrectionForm']['Second_NewsPaper_Detail'] = $news_paper_id;
+                        $postParams['CorrectionForm']['Gazette_Notification'] = $photo_proof_id;
                         $comments = json_encode($postParams['CorrectionForm']);
                     }
                     $eserviceFees = Eservice::calculateEserviceFees($eserviceId, $noOfUnits, NULL, [

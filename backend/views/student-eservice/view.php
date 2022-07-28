@@ -64,7 +64,7 @@ Yii::$app->session->set('backUrl', Url::current([], TRUE));
                         <li class="danger">
                             <figure  data-fancybox="gallery" href="<?= !empty($model->media->cdn_path) ? Yii::$app->amazons3->getPrivateMediaUrl($model->media->cdn_path) : '' ?>">
                                 <img src="<?= !empty($model->media->cdn_path) ? Yii::$app->amazons3->getPrivateMediaUrl($model->media->cdn_path) : ''?>" alt="image">
-                                <figcaption>Supporting Document</figcaption>
+                                <figcaption>First Newspaper Detail</figcaption>
                             </figure>
                         </li>
                         <?php if(isset($model->previousMedia->cdn_path) && !empty($model->previousMedia->cdn_path)): ?>
@@ -103,7 +103,7 @@ Yii::$app->session->set('backUrl', Url::current([], TRUE));
                             <li class="danger">
                                 <figure  data-fancybox="gallery" href="<?= Yii::$app->amazons3->getPrivateMediaUrl($newspaperProof['cdn_path']) ?>">
                                     <img src="<?= Yii::$app->amazons3->getPrivateMediaUrl($newspaperProof['cdn_path']) ?>" alt="image">
-                                    <figcaption>Newspaper Page</figcaption>
+                                    <figcaption>Second NewsPaper Detail</figcaption>
                                 </figure>
                             </li>
                         <?php endif; ?>
@@ -111,7 +111,7 @@ Yii::$app->session->set('backUrl', Url::current([], TRUE));
                             <li class="danger">
                                 <figure  data-fancybox="gallery" href="<?= Yii::$app->amazons3->getPrivateMediaUrl($photoIdentityProof['cdn_path']) ?>">
                                     <img src="<?= Yii::$app->amazons3->getPrivateMediaUrl($photoIdentityProof['cdn_path']) ?>" alt="image">
-                                    <figcaption>Photo Identity Proof</figcaption>
+                                    <figcaption>Gazette Notification</figcaption>
                                 </figure>
                             </li>
                         <?php endif; ?>
