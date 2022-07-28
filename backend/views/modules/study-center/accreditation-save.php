@@ -29,12 +29,13 @@ $form = ActiveForm::begin([
                             <?=
                             $form->field($model, 'accreditation_date')->textInput([
                                 'autofocus' => false,
+                                'data-date-end-date'=> "0d",
                                 'class' => 'c9n-ippt selectdatePicker',
                                 'placeholder' => 'Accreditation Date'
                             ]);
                             ?>
                         </div>
-                        <div class="col-md-4 col-sm-12">
+                        <div class="col-md-6 col-sm-6">
                             <?=
                                 $form->field($model, 'file', [
                                     'template' => "{label}\n<div class='custom-upload'><input  type='text' class='showFile' placeholder='Upload Image/Pdf file...' /><label><span class='custom-upload--button'><i class='fa fa-upload'></i>Browse… 

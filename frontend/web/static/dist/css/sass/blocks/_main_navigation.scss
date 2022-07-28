@@ -54,13 +54,13 @@
                     > a { 
                         display: block;
                         font-size: 16px; 
-                        padding: 13px 30px;
+                        padding: 13px 25px;
                         @include transition(all 0.3s ease-in-out);
                         background: $blue none repeat scroll 0 0;
                         color: $zblack;
 
                         @media #{$media-desktop} {
-                            padding: 13px 25px;
+                            padding: 13px 15px;
                         }
                     }
                     &.dropdown {
@@ -184,7 +184,7 @@
                                     }
                                 }
                                 &:hover, &:focus {
-                                    .sub-sub-menu,  {
+                                    .sub-sub-menu  {
                                         @include opacity(1);
                                         visibility: visible;
                                         top: 0px;
@@ -194,7 +194,7 @@
                                     li {
                                         &.dropdown {
                                             &:hover, &:focus {
-                                                .sub-sub-sub-menu,  {
+                                                .sub-sub-sub-menu  {
                                                     @include opacity(1);
                                                     visibility: visible;
                                                     top: 0px;
@@ -202,11 +202,11 @@
                                                 }
                                             }
 
-                                            .sub-sub-sub-menu,  {
+                                            .sub-sub-sub-menu  {
                                                 li {
                                                     &.dropdown {
                                                         &:hover, &:focus {
-                                                            .sub-sub-sub-sub-menu,  {
+                                                            .sub-sub-sub-sub-menu  {
                                                                 @include opacity(1);
                                                                 visibility: visible;
                                                                 top: 0px;

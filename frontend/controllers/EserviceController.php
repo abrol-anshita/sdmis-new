@@ -467,6 +467,12 @@ class EserviceController extends AppController
                 throw new \components\exceptions\AppException('You have already availed this eservice ', 403);
             }
         }
+        if(in_array($eserviceModel['id'], [Eservice::NAME_CORRECTION,Eservice::FATHER_NAME_CORRECTION,Eservice::MOTHER_NAME_CORRECTION])){
+            $studentAcademicYear = Yii::$app->student->identity->academic_year_code;
+            if($studentAcademicYear < \common\models\AcademicYear::ACADEMIC_YEAR_2018){
+                throw new \components\exceptions\AppException('Not Allowed, Duration Expired ', 403);
+            }
+        }
         $previous_name = $this->fetchPreviousDetails($eserviceModel['id']);
         $mobile_no = Yii::$app->student->identity->mobile_no;
         $email = Yii::$app->student->identity->email;
@@ -1011,6 +1017,12 @@ class EserviceController extends AppController
     public function actionUpdateDob($guid){
         $eserviceModel = $this->_validateEservice($guid,[Eservice::DOB_CORRECTION, Eservice::DOB_CHANGE,]);
         $eserviceId = $eserviceModel['id'];
+        if($eserviceId == Eservice::DOB_CORRECTION){
+            $studentAcademicYear = Yii::$app->student->identity->academic_year_code;
+            if($studentAcademicYear < \common\models\AcademicYear::ACADEMIC_YEAR_2018){
+                throw new \components\exceptions\AppException('Not Allowed, Duration Expired ', 403);
+            }
+        }
         //Fetching Previous Details
         $previous_dob = $this->fetchPreviousDetails($eserviceId);
         $mobileNo = Yii::$app->student->identity->mobile_no;
@@ -1566,7 +1578,8 @@ class EserviceController extends AppController
                     'model' => $model,
                     'mobile_no' => $mobileNo,
                     'email' => $email,
-                    'eserviceModel' => $eserviceModel
+                    'eserviceModel' => $eserviceModel,
+                    'studentId' =>$this->studentId
         ]);
     }
     
@@ -2435,6 +2448,36 @@ class EserviceController extends AppController
                     'eserviceFees' => $eserviceFees,
                     'eserviceModel' => $eserviceModel
         ]);
+    }
+    
+    public function actionGetTmaData()
+    {
+        if (Yii::$app->request->isAjax) {
+            $subjectCode = Yii::$app->request->post('subjectCode');
+            if (empty($subjectCode)) {
+                throw new \components\exceptions\AppException('Subject not found');
+            }
+            
+            $subjectModal = \common\models\StudentSubject::findByStudentId(Yii::$app->student->identity->id, ['subjectCode' => $subjectCode ]);
+
+            $response  =  [
+                'success' => 0,
+            ];
+            
+            if (empty($subjectModal)) {
+                throw new \components\exceptions\AppException('Data not found');
+            }
+            else {
+                $tmaMediaId = $subjectModal['tma_media_id'];
+                if(!empty($tmaMediaId)){
+                    $response  =  [
+                        'success' => 1,
+                    ];
+                }
+            }
+            return \components\Helper::outputJsonResponse($response);
+        }
+        
     }
 
 }
