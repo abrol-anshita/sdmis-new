@@ -450,6 +450,10 @@ class EserviceController extends AppController
     }
     
     public function actionUpdateDetails($guid){
+//        \common\models\StudentEservice::processAfterEServicePayment([
+//                    'studentId' => 2137392,
+//                    'studentFeeId' => 8430495
+//                ]);exit;
 
         $eserviceModel = $this->_validateEservice($guid, [Eservice::NAME_CORRECTION,
                             Eservice::NAME_CHANGE,
@@ -471,18 +475,17 @@ class EserviceController extends AppController
         $mobile_no = Yii::$app->student->identity->mobile_no;
         $email = Yii::$app->student->identity->email;
         // Label for Supporting Document
-       // $label = "DOB Cerificate / School TC / Any Other Valid Govt ID proof";
         $label = "First Newspaper Detail";
         if(Yii::$app->student->identity->course_code == \common\models\Course::SENIOR_SECONDARY 
                 && $eserviceModel['id'] != Eservice::GUARDIAN_NAME_CHANGE 
                 && $eserviceModel['id'] != Eservice::GUARDIAN_NAME_CORRECTION ){
-            $label = "First Newspaper Detail";
+            $label = "10th Certificate";
         }
         $model = new \frontend\models\eservices\CorrectionForm;
         if (Yii::$app->request->isPost && $model->load(Yii::$app->request->post()) && $model->validate() && $model->validateCorrection()) {
             $postParams = Yii::$app->request->post();
             $model->load(Yii::$app->request->post());
-            $model->supporting_document = UploadedFile::getInstance($model, 'first_newspaper_detail');
+            $model->supporting_document = UploadedFile::getInstance($model, 'supporting_document');
             
             
             if ($model->validate()) {
