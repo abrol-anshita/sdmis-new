@@ -264,7 +264,7 @@ $this->registerJs('CommonStudentController.listing();');
                                     'format' => 'raw', 
                                     'sortLinkOptions' => ['class' => 'sort'],
                                     'value' => function($model) use($actionUrl){
-                                     return '<a href="'.(isset($actionUrl) ? yii\helpers\Url::toRoute([$actionUrl, 'guid' => $model->guid]) : 'javascript:void(0);' ).'" class="link-blue">'.strtoupper($model->name).'</a>'; 
+                                     return '<a target="_blank" href="'.(isset($actionUrl) ? yii\helpers\Url::toRoute([$actionUrl, 'guid' => $model->guid]) : 'javascript:void(0);' ).'" class="link-blue">'.strtoupper($model->name).'</a>'; 
                                     }
                                 ],
                                 [
@@ -414,7 +414,9 @@ $this->registerJs('CommonStudentController.listing();');
                                     . '</div>',
                                     'buttons' => [
                                         'view' => function ($url, $model, $key) use($actionUrl) {
-                                            return '<li><a href="'.(isset($actionUrl) ? yii\helpers\Url::toRoute([$actionUrl, 'guid' => $model->guid]) : 'javascript:void(0);' ).'"><i class="icon fa fa-eye"></i> View Details</a></li>';
+                                            return '<li><a target="_blank" href="'.(isset($actionUrl) ? yii\helpers\Url::toRoute([$actionUrl, 'guid' => $model->guid]) : 'javascript:void(0);' ).'"><i class="icon fa fa-eye"></i> View Details</a></li>';
+                                            
+                                            
                                         },
                                         'bookStatus' => function ($url, $model, $key) use($studyCenterIsNodal) {
                                             if((Yii::$app->user->identity->role_id == \common\models\Role::ROLE_MPDD) || (Yii::$app->user->identity->role_id == \common\models\Role::ROLE_STUDYCENTER && !empty($studyCenterIsNodal))) {

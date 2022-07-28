@@ -23,8 +23,6 @@ class StudyCenter extends BaseStudyCenter {
     public $sec_student;
     public $sr_sec_student;
     public $file;
-    public $accreditation_date;
-    
     const IS_NODAL_CENTER_YES = 1; 
     const IS_NODAL_CENTER_NO = 0; 
     const GENDER_FOR_BOY = 1;
@@ -95,7 +93,8 @@ class StudyCenter extends BaseStudyCenter {
             [['file'], 'file', 'extensions' => ['png', 'jpg', 'jpeg', 'gif','pdf'], 'maxSize' => 1024 * 1024],
             [['country_code', 'state_code', 'district_code', 'code'], 'required', 'on' => self::SCENARIO_LOCATE_AI],
             [['course_code','study_medium_code'], 'required','except' => self::SCENARIO_ACCREDITATION],
-            [['accreditation_date'], 'safe'],
+            [['accreditation_date,accreditation_media_id'], 'safe'],
+            [['accreditation_media_id'], 'file', 'extensions' => ['png', 'jpg', 'jpeg', 'gif','pdf'], 'maxSize' => 1024 * 1024],            
             [['seat'], 'integer'],
             ['email', 'uniqueEmail', 'when' => function($model){
                     return (!isset($model->id) || empty($model->id));
@@ -168,6 +167,8 @@ class StudyCenter extends BaseStudyCenter {
                         'head_name' => 'cleanEncodeUTF8',
                         'designation' => 'cleanEncodeUTF8',
                         'mobile_no' => 'cleanEncodeUTF8',
+                        'accreditation_date' => 'cleanEncodeUTF8',
+                        'accreditation_media_id' => 'cleanEncodeUTF8',
                     ],
                     \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => [
                         'code' => 'cleanEncodeUTF8',
@@ -191,6 +192,8 @@ class StudyCenter extends BaseStudyCenter {
                         'head_name' => 'cleanEncodeUTF8',
                         'designation' => 'cleanEncodeUTF8',
                         'mobile_no' => 'cleanEncodeUTF8',
+                        'accreditation_date' => 'cleanEncodeUTF8',
+                        'accreditation_media_id' => 'cleanEncodeUTF8',
                     ]
                 ]
             ],
@@ -222,7 +225,7 @@ class StudyCenter extends BaseStudyCenter {
         if (isset($params['regionalCenterCode'])) {
             $modelAQ->andWhere(self::tableName() . '.regional_center_code =:regionalCenterCode', [':regionalCenterCode' => $params['regionalCenterCode']]);
         }
-        
+           
         if (isset($params['joinWithStudyCenterSeat']) && in_array($params['joinWithStudyCenterSeat'], ['innerJoin', 'leftJoin', 'rightJoin'])) {
             $modelAQ->{$params['joinWithStudyCenterSeat']}('study_center_seat', 'study_center.id = study_center_seat.study_center_id');
         }
