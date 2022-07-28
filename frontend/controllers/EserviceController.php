@@ -482,7 +482,7 @@ class EserviceController extends AppController
         if (Yii::$app->request->isPost && $model->load(Yii::$app->request->post()) && $model->validate() && $model->validateCorrection()) {
             $postParams = Yii::$app->request->post();
             $model->load(Yii::$app->request->post());
-            $model->supporting_document = UploadedFile::getInstance($model, 'supporting_document');
+            $model->supporting_document = UploadedFile::getInstance($model, 'first_newspaper_detail');
             
             
             if ($model->validate()) {
@@ -502,8 +502,8 @@ class EserviceController extends AppController
                     $params = [];
                     $comments = '';
                     if($eserviceId == Eservice::NAME_CHANGE){
-                        $postParams['CorrectionForm']['Second_NewsPaper_Detail'] = $news_paper_id;
-                        $postParams['CorrectionForm']['Gazette_Notification'] = $photo_proof_id;
+                        $postParams['CorrectionForm']['second_newspaper_detail'] = $news_paper_id;
+                        $postParams['CorrectionForm']['gazette_notification'] = $photo_proof_id;
                         $comments = json_encode($postParams['CorrectionForm']);
                     }
                     $eserviceFees = Eservice::calculateEserviceFees($eserviceId, $noOfUnits, NULL, [
