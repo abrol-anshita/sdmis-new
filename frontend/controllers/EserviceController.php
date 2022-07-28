@@ -476,7 +476,7 @@ class EserviceController extends AppController
         if(Yii::$app->student->identity->course_code == \common\models\Course::SENIOR_SECONDARY 
                 && $eserviceModel['id'] != Eservice::GUARDIAN_NAME_CHANGE 
                 && $eserviceModel['id'] != Eservice::GUARDIAN_NAME_CORRECTION ){
-            $label = "10th Certificate";
+            $label = "First Newspaper Detail";
         }
         $model = new \frontend\models\eservices\CorrectionForm;
         if (Yii::$app->request->isPost && $model->load(Yii::$app->request->post()) && $model->validate() && $model->validateCorrection()) {
