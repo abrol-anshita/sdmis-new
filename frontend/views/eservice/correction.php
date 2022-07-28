@@ -3,6 +3,7 @@ use yii\helpers\Url;
 use yii\helpers\Html;
 use yii\bootstrap\ActiveForm;
 use common\models\Student;
+use common\models\Eservice;
 
 $this->registerJs('EserviceController.createUpdate();');
 $this->title = $title;
@@ -141,7 +142,7 @@ $form = ActiveForm::begin([
                                                 'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']]
                                                 )
                                                 ->fileInput(['class' => 'd-none newspaper-upload',])
-                                                ->label('<span class="is__form__label--title">Second NewsPaper Detail</span>')
+                                                ->label('<span class="is__form__label--title">Second Newspaper Detail</span>')
                                             ?>
                                         </div>
                                         <div class="col-12">
@@ -152,6 +153,18 @@ $form = ActiveForm::begin([
                                                 )
                                                 ->fileInput(['class' => 'd-none photo-identity-upload',])
                                                 ->label('<span class="is__form__label--title">Gazette Notification</span>')
+                                            ?>
+                                        </div>
+                                        <?php endif; ?>
+                                        <?php if(in_array($type ,[ Eservice::NAME_CORRECTION, Eservice::FATHER_NAME_CORRECTION, Eservice::MOTHER_NAME_CORRECTION])): ?>
+                                         <div class="col-12">
+                                            <?=
+                                                $form->field($model, 'supporting_document_2', [
+                                                'template' => "{label}\n <div class='custom-upload'><input id='supportDocument2' type='text' class='form-control is__form__field inputUpload' placeholder='Upload your file' /><label><span class='custom-upload--button'><i class='fa fa-upload'></i> Browse…{input}</span></label></div> <span class='upload-info'>(Type: JPG/JPEG/PNG/GIF, Max Size : 1MB)</span> \n{hint}\n{error}",
+                                                'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']]
+                                                )
+                                                ->fileInput(['class' => 'd-none newspaper-upload',])
+                                                ->label('<span class="is__form__label--title">Sworn Affidavit on a Non Judicial Stamp Paper</span>')
                                             ?>
                                         </div>
                                         <?php endif; ?>

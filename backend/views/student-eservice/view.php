@@ -1,6 +1,7 @@
 <?php
 use common\models\StudentEservice;
 use \yii\helpers\Url;
+use common\models\Eservice;
 
 $docParams = [
     'selectCols' => ['student_eservice.media_id', 'media.cdn_path'],
@@ -32,6 +33,7 @@ Yii::$app->session->set('backUrl', Url::current([], TRUE));
             <?= $this->render('partials/_action-btn.php', ['model' => $model, 'actionUrl' => $actionUrl, 'historyUrl' => $historyUrl, 'existMastername' => $existMastername]) ?>
         </div>  
         <?php $metaData = json_decode($model->comments); 
+        //print_r($metaData);exit;
             if(isset($metaData->photo)){
                 $writerPhoto = common\models\Media::findById($metaData->photo);
             }
@@ -41,13 +43,33 @@ Yii::$app->session->set('backUrl', Url::current([], TRUE));
             if(isset($metaData->address_proof)){
                 $addressProof = common\models\Media::findById($metaData->address_proof);
             }
-            if(isset($metaData->newspaper)){
-                $newspaperProof = common\models\Media::findById($metaData->newspaper);
+            if(isset($metaData->supporting_document_2)){
+                $document2 = common\models\Media::findById($metaData->supporting_document_2);
             } 
-            if(isset($metaData->photo_identity)){
-                $photoIdentityProof = common\models\Media::findById($metaData->photo_identity);
+            if(isset($metaData->supporting_document_3)){
+                $document3 = common\models\Media::findById($metaData->supporting_document_3);
             }
             
+        ?>
+        <?php 
+        $label1 = 'First Supporting Document';
+        $label2 = 'Second Supporting Document';
+        $label3 = 'Third Supporting Document';
+        if($model->eservice_id == Eservice::NAME_CHANGE){
+            $label1 = 'First Newspaper Detail';
+            $label2 = 'Second Newspaper Detail';
+            $label3 = 'Gazette Notification';
+        }
+        
+        if(in_array($model->eservice_id,[Eservice::NAME_CORRECTION, Eservice::FATHER_NAME_CORRECTION, Eservice::MOTHER_NAME_CORRECTION] )){
+            $label1 = 'Valid Document issued by Authority';
+            $label2 = 'Affidavit';
+        }
+        
+        if(in_array($model->eservice_id,[Eservice::DOB_CORRECTION] )){
+            $label1 = 'Birth Cerificate from the concerned Authority';
+            $label2 = 'Affidavit';
+        }
         ?>
         <div class="is__review-section has-margin-top-20">
             <?php if($model->eservice_id != common\models\Eservice::RE_UPLOAD_TMA): ?>
@@ -64,7 +86,7 @@ Yii::$app->session->set('backUrl', Url::current([], TRUE));
                         <li class="danger">
                             <figure  data-fancybox="gallery" href="<?= !empty($model->media->cdn_path) ? Yii::$app->amazons3->getPrivateMediaUrl($model->media->cdn_path) : '' ?>">
                                 <img src="<?= !empty($model->media->cdn_path) ? Yii::$app->amazons3->getPrivateMediaUrl($model->media->cdn_path) : ''?>" alt="image">
-                                <figcaption>First Newspaper Detail</figcaption>
+                                <figcaption><?= $label1; ?></figcaption>
                             </figure>
                         </li>
                         <?php if(isset($model->previousMedia->cdn_path) && !empty($model->previousMedia->cdn_path)): ?>
@@ -99,19 +121,19 @@ Yii::$app->session->set('backUrl', Url::current([], TRUE));
                                 </figure>
                             </li>
                         <?php endif; ?>
-                        <?php if(isset($metaData->newspaper) && !empty($metaData->newspaper)): ?>
+                        <?php if(isset($metaData->supporting_document_2) && !empty($metaData->supporting_document_2)): ?>
                             <li class="danger">
-                                <figure  data-fancybox="gallery" href="<?= Yii::$app->amazons3->getPrivateMediaUrl($newspaperProof['cdn_path']) ?>">
-                                    <img src="<?= Yii::$app->amazons3->getPrivateMediaUrl($newspaperProof['cdn_path']) ?>" alt="image">
-                                    <figcaption>Second NewsPaper Detail</figcaption>
+                                <figure  data-fancybox="gallery" href="<?= Yii::$app->amazons3->getPrivateMediaUrl($document2['cdn_path']) ?>">
+                                    <img src="<?= Yii::$app->amazons3->getPrivateMediaUrl($document2['cdn_path']) ?>" alt="image">
+                                    <figcaption><?= $label2; ?></figcaption>
                                 </figure>
                             </li>
                         <?php endif; ?>
-                        <?php if(isset($metaData->photo_identity) && !empty($metaData->photo_identity)): ?>
+                        <?php if(isset($metaData->supporting_document_3) && !empty($metaData->supporting_document_3)): ?>
                             <li class="danger">
-                                <figure  data-fancybox="gallery" href="<?= Yii::$app->amazons3->getPrivateMediaUrl($photoIdentityProof['cdn_path']) ?>">
-                                    <img src="<?= Yii::$app->amazons3->getPrivateMediaUrl($photoIdentityProof['cdn_path']) ?>" alt="image">
-                                    <figcaption>Gazette Notification</figcaption>
+                                <figure  data-fancybox="gallery" href="<?= Yii::$app->amazons3->getPrivateMediaUrl($document3['cdn_path']) ?>">
+                                    <img src="<?= Yii::$app->amazons3->getPrivateMediaUrl($document3['cdn_path']) ?>" alt="image">
+                                    <figcaption><?= $label3; ?></figcaption>
                                 </figure>
                             </li>
                         <?php endif; ?>
