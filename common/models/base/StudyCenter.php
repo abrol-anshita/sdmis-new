@@ -202,7 +202,7 @@ class StudyCenter extends \yii\db\ActiveRecord
             'media_id1' => 'Media Id1',
             'media_id2' => 'Media Id2',
             'old_rc' => 'Old Rc',
-            'accreditation_media_id' => 'Accreditation Media ID',
+            'accreditation_media_id' => 'Accreditation Media',
         ];
     }
 

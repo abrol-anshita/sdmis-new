@@ -198,29 +198,29 @@ $sign = Student::currencySign($studentModel->admission_type);
                                             </ul>
                                         </div>
                                     </div> 
-                                    <!-- <div class="counters__wrapper__main--tile clr3"> 
+                                    <div class="counters__wrapper__main--tile clr3"> 
                                         <div class="counters__wrapper__main--tile--icon"><span class="fa fa-edit"></span></div>
                                         <div class="counters__wrapper__main--tile--title">
                                             TMA
                                         </div>
                                         <div class="counters__wrapper__main--tile__action">
                                             <ul>
-                                                </?php $relatedEservices = common\models\Eservice::getTmaChange(); ?>
-                                                </?php foreach ($relatedEservices as $eservice): ?>
-                                                    </?php if ($eservices[$eservice]['is_active'] == ModelCache::IS_ACTIVE_YES && $eservices[$eservice]['is_deleted'] == ModelCache::IS_DELETED_NO) { ?>
-                                                        </?php $fee = $studentModel->admission_type == Student::ADMISSION_TYPE_DOMESTIC ? $eservices[$eservice]['fee'] : $eservices[$eservice]['international_fee'] ?>
-                                                        </?php if(!empty($fee)): ?>
+                                                <?php $relatedEservices = common\models\Eservice::getTmaChange(); ?>
+                                                <?php foreach ($relatedEservices as $eservice): ?>
+                                                    <?php if ($eservices[$eservice]['is_active'] == ModelCache::IS_ACTIVE_YES && $eservices[$eservice]['is_deleted'] == ModelCache::IS_DELETED_NO) { ?>
+                                                        <?php $fee = $studentModel->admission_type == Student::ADMISSION_TYPE_DOMESTIC ? $eservices[$eservice]['fee'] : $eservices[$eservice]['international_fee'] ?>
+                                                        <?php if(!empty($fee)): ?>
                                                             <li>
-                                                                <a class="counters__wrapper__main--tile__action--item" href="</?php echo $urls[$eservices[$eservice]['id']] . $eservices[$eservice]['guid'] ?>">
-                                                                    </?php echo $eservices[$eservice]['title'] . " $sign" . $fee; ?>
+                                                                <a class="counters__wrapper__main--tile__action--item" href="<?php echo $urls[$eservices[$eservice]['id']] . $eservices[$eservice]['guid'] ?>">
+                                                                    <?php echo $eservices[$eservice]['title'] . " $sign" . $fee; ?>
                                                                 </a>
                                                             </li>
-                                                        </?php endif;?> 
-                                                    </?Php } ?>
-                                                </?php endforeach; ?>
+                                                        <?php endif;?> 
+                                                    <?Php } ?>
+                                                <?php endforeach; ?>
                                             </ul>
                                         </div>
-                                    </div>  -->
+                                    </div> 
                                 </div>
                             </div> 
                         </div> 
