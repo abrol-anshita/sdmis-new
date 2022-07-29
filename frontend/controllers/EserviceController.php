@@ -1032,10 +1032,10 @@ class EserviceController extends AppController
     }
     
     public function actionUpdateDob($guid){
-                \common\models\StudentEservice::processAfterEServicePayment([
-                    'studentId' => 2660841,
-                    'studentFeeId' => 8971978
-                ]);exit;
+//                \common\models\StudentEservice::processAfterEServicePayment([
+//                    'studentId' => 2660841,
+//                    'studentFeeId' => 8971978
+//                ]);exit;
         
         $eserviceModel = $this->_validateEservice($guid,[Eservice::DOB_CORRECTION, Eservice::DOB_CHANGE,]);
         $eserviceId = $eserviceModel['id'];
