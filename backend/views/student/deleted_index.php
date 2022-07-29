@@ -58,17 +58,17 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
                                     'filter' => false,
                                     'sortLinkOptions' => ['class' => 'sort'],
                                 ],
-                                [
-                                    'attribute' => 'state_code',
-                                    'label' => 'State',
-                                    'filter' => false,
-                                    'sortLinkOptions' => ['class' => 'sort'],
-                                    'value' => function ($model) {
-                                    	$stateCode = json_decode($model->data)->studentData->state_code;
-                                    	$state = common\models\location\State::findByCode($stateCode);
-                                       	return isset($state['name']) ? $state['name'] : '';
-                                    }
-                                ],
+                                // [
+                                //     'attribute' => 'state_code',
+                                //     'label' => 'State',
+                                //     'filter' => false,
+                                //     'sortLinkOptions' => ['class' => 'sort'],
+                                //     'value' => function ($model) {
+                                //     	$stateCode = json_decode($model->data)->studentData->state_code;
+                                //     	$state = common\models\location\State::findByCode($stateCode);
+                                //        	return isset($state['name']) ? $state['name'] : '';
+                                //     }
+                                // ],
                                 [
                                     'attribute' => 'stream_code',
                                     'label' => 'Stream',

@@ -45,20 +45,11 @@ if($model->selection_type != \common\models\report\StudentReports::SUBJECT_WISE 
                     ])
                     ->dropDownList(
                             common\models\report\StudentReports::getReportsByDropdown(), ['prompt'=>'Select Type', 'class' => 'chzn-select report-of' ]
-                            )->label("Select Type");
+                            )->label(false);
             ?>
         </li>
         
-            <li class=' subject-filters'>
-                <?=
-                        $form->field($model, 'course_code', [
-                            'template' => "{label}\n{input}\n{hint}\n{error}",
-                        ])
-                        ->dropDownList(
-                        \common\models\report\StudentReports::getCourseWiseDropdown(), ['class' => 'chzn-select course-type', 'prompt' => 'Select Course']
-                        )->label("Course Code");
-                ?>
-            </li>
+        
 
             <li class=' subject-filters'>
                 <?=
@@ -67,7 +58,7 @@ if($model->selection_type != \common\models\report\StudentReports::SUBJECT_WISE 
                         ])
                         ->dropDownList(
                         $subjectsList, ['prompt'=>'Select Subjects', 'class' => 'chzn-select subject',  'multiple' => 'multiple']
-                        )->label("Subject Code");
+                        )->label(false);
                 ?>
             </li>
         <li class='selection-type'>
@@ -77,7 +68,7 @@ if($model->selection_type != \common\models\report\StudentReports::SUBJECT_WISE 
                     ])
                     ->dropDownList(
                             common\models\report\StudentReports::getReportWiseDropdown(), ['prompt'=>'Select Sub Type', 'class' => 'chzn-select ']
-                            )->label("Sub Type");
+                            )->label(false);
             ?>
         </li>
         <li>
@@ -87,7 +78,7 @@ if($model->selection_type != \common\models\report\StudentReports::SUBJECT_WISE 
                     ])
                     ->dropDownList(
                             common\models\AcademicYear::getAcademicYearsForFilter(), ['prompt'=>'Select Academic Year', 'class' => 'chzn-select',  'multiple' => 'multiple']
-                    )->label("Academic Year");
+                    )->label("false");
             ?>
         </li>
         <li>

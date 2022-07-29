@@ -5,27 +5,30 @@ use yii\helpers\Url;
 use yii\data\Pagination;
 
 $this->title = 'Student Reports';
+$url =  Url::toRoute(['/medium/save']);
+
+$this->params['breadcrumb'][] = ['label' => 'Dashboard / Masters', 'url' => Url::toRoute(['home/index'])];
+$this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
+$this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-search', 'url' => "javascript:;", 'class' => 'js-searchBreadcrumb'];
+
 ?>
-<?= $this->render('/layouts/partials/_breadcrumb.php') ?>
-<div class="page-main-content">
-    <section class="container" >
-        <div class="content-wrap">
-            <div class="row">
-                <div class="col-md-12 col-sm-12 col-xs-12 flash_message-ajax">
-                    <?= $this->render('/layouts/partials/flash-message.php') ?>
-                    <ul class="nav nav-tabs" style="background: #ddd;">
+<?= \backend\widgets\breadcrumb\BreadcrumbWidget::widget() ?>
+<div class="adm-c-mainContainer">
+    <div class="adm-c-alert__customized" >
+    <?= $this->render('/layouts/partials/flash-message.php') ?>
+    </div>
+        <div class="adm-c-tableGrid  adm-c-tableGrid-xs design2">
+            <div class="adm-c-tableGrid__wrapper">
+                <div class="adm-c-tableGrid__wrapper__head">
+                 
+                    <!-- <ul class="nav nav-tabs" style="background: #ddd;">
                         <li class="active"><a href="<?= \yii\helpers\Url::toRoute(['report/student-reports/rc-wise-students']) ?>"><?= $this->title; ?></a></li>
 
-                    </ul>
+                    </ul> -->
                     <section class="widget__wrapper">
                         <div class="table__structure table__structure-scrollable">
                             <div class="table__structure__head">
-                                <div class="section-head">
-                                    <div class="section-head--title"><?= $this->title; ?></div>
-                                    <div class="section-head__optionSets">
-                                        <div class="section-head__optionSets--filter" style="flex:none;"><i class="fa fa-search hide"></i>Filters <i class="icon fa fa-search"></i></div>
-                                    </div>
-                                </div>
+                               
                                 <?=
                                     $this->render('partials/_student_search_form.php', [
                                             'model' => $model,
@@ -46,6 +49,6 @@ $this->title = 'Student Reports';
                 </div> 
             </div>
         </div>
-    </section>
+     </div>
 </div>
 
