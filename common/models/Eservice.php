@@ -182,7 +182,7 @@ class Eservice extends BaseEservice {
            // 'isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO,
             'resultCount' => 'all',
             'joinEserviceDetail' => TRUE,
-            'orderBy' => ['eservice_detail.created_on' => SORT_ASC],
+            'orderBy' => ['eservice_detail.created_on' => SORT_DESC],
             'forceCache' => true
         ];
         $results = self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));

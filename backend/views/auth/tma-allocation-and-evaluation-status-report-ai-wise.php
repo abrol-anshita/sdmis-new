@@ -128,16 +128,20 @@ $this->registerJs('CommonStudentController.listing();');
                                                 <?php
                                                 if (!empty($records)):
                                                     $count = 1;
+                                                    $totalPreAllocated = $totalTmaSubjectCount = $totalPreEvaluated = 0;
                                                     $grandTotal = [];
                                                     foreach ($records as $key => $record):
-                                                        $grandTotal['TotStudents_UploadedTMA'] = (isset($grandTotal['TotStudents_UploadedTMA'])) ? $grandTotal['TotStudents_UploadedTMA'] + $record['TotStudents_UploadedTMA'] : $record['TotStudents_UploadedTMA'];
-                                                        $grandTotal['TotTMA_Uploaded'] = (isset($grandTotal['TotTMA_Uploaded'])) ? $grandTotal['TotTMA_Uploaded'] + $record['TotTMA_Uploaded'] : $record['TotTMA_Uploaded'];
-                                                        $grandTotal['TotAllocatedSubjects'] = (isset($grandTotal['TotAllocatedSubjects'])) ? $grandTotal['TotAllocatedSubjects'] + $record['TotAllocatedSubjects'] : $record['TotAllocatedSubjects'];
-                                                        $grandTotal['TotUnAllocatedSubjects'] = (isset($grandTotal['TotUnAllocatedSubjects'])) ? $grandTotal['TotUnAllocatedSubjects'] + $record['TotUnAllocatedSubjects'] : $record['TotUnAllocatedSubjects'];
-                                                        $grandTotal['TotEvaluatedSubjects'] = (isset($grandTotal['TotEvaluatedSubjects'])) ? $grandTotal['TotEvaluatedSubjects'] + $record['TotEvaluatedSubjects'] : $record['TotEvaluatedSubjects'];
-                                                        $grandTotal['TotAllocated_UnEvaluatedSubjects'] = (isset($grandTotal['TotAllocated_UnEvaluatedSubjects'])) ? $grandTotal['TotAllocated_UnEvaluatedSubjects'] + $record['TotAllocated_UnEvaluatedSubjects'] : $record['TotAllocated_UnEvaluatedSubjects'];
-                                                        $grandTotal['PerAllocated'] = (isset($grandTotal['PerAllocated'])) ? $grandTotal['PerAllocated'] + $record['PerAllocated'] : $record['PerAllocated'];
-                                                        $grandTotal['PerEvaluated'] = (isset($grandTotal['PerEvaluated'])) ? $grandTotal['PerEvaluated'] + $record['PerEvaluated'] : $record['PerEvaluated'];
+                                                            $grandTotal['TotStudents_UploadedTMA'] = (isset($grandTotal['TotStudents_UploadedTMA'])) ? $grandTotal['TotStudents_UploadedTMA'] + $record['TotStudents_UploadedTMA'] : $record['TotStudents_UploadedTMA'];
+                                                            $grandTotal['TotTMA_Uploaded'] = (isset($grandTotal['TotTMA_Uploaded'])) ? $grandTotal['TotTMA_Uploaded'] + $record['TotTMA_Uploaded'] : $record['TotTMA_Uploaded'];
+                                                            $grandTotal['TotAllocatedSubjects'] = (isset($grandTotal['TotAllocatedSubjects'])) ? $grandTotal['TotAllocatedSubjects'] + $record['TotAllocatedSubjects'] : $record['TotAllocatedSubjects'];
+                                                            $grandTotal['TotUnAllocatedSubjects'] = (isset($grandTotal['TotUnAllocatedSubjects'])) ? $grandTotal['TotUnAllocatedSubjects'] + $record['TotUnAllocatedSubjects'] : $record['TotUnAllocatedSubjects'];
+                                                            $grandTotal['TotEvaluatedSubjects'] = (isset($grandTotal['TotEvaluatedSubjects'])) ? $grandTotal['TotEvaluatedSubjects'] + $record['TotEvaluatedSubjects'] : $record['TotEvaluatedSubjects'];
+                                                            $grandTotal['TotAllocated_UnEvaluatedSubjects'] = (isset($grandTotal['TotAllocated_UnEvaluatedSubjects'])) ? $grandTotal['TotAllocated_UnEvaluatedSubjects'] + $record['TotAllocated_UnEvaluatedSubjects'] : $record['TotAllocated_UnEvaluatedSubjects'];
+                                                            // $grandTotal['PerAllocated'] = (isset($grandTotal['PerAllocated'])) ? $grandTotal['PerAllocated'] + $record['PerAllocated'] : $record['PerAllocated'];
+                                                            // $grandTotal['PerEvaluated'] = (isset($grandTotal['PerEvaluated'])) ? $grandTotal['PerEvaluated'] + $record['PerEvaluated'] : $record['PerEvaluated'];
+                                                            $totalPreAllocated += (int)$record['tmaPreAllocatedCount'];
+                                                            $totalTmaSubjectCount += (int)$record['tmaSubjectCount'];
+                                                            $totalPreEvaluated += (int)$record['tmaPreEvaluatedCount'];
                                                         ?>
                                                         <tr>
                                                             <td align="right"><?= $count++; ?></td>
@@ -154,6 +158,8 @@ $this->registerJs('CommonStudentController.listing();');
                                                         </tr>
                                                         <?php
                                                     endforeach;
+                                                    $grandTotal['PerAllocated'] = round(($totalPreAllocated/$totalTmaSubjectCount)*100,2);
+                                                    $grandTotal['PerEvaluated'] = round(($totalPreEvaluated/$totalTmaSubjectCount)*100,2);
                                                     ?>
                                                     <tr>
                                                         <td colspan="3" align="center" class="total-highlight"><strong>TOTAL</strong></td>

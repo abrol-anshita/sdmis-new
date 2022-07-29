@@ -130,7 +130,7 @@ class CorrectionForm extends Model
         $newName = explode(" ", trim($this->new_details));
         $prevName = explode(" ", trim($this->previous_details));
         
-        $correction_types = array(\common\models\Eservice::NAME_CORRECTION, \common\models\Eservice::FATHER_NAME_CORRECTION,\common\models\Eservice::MOTHER_NAME_CORRECTION, \common\models\Eservice::GUARDIAN_NAME_CORRECTION);
+        $correction_types = array(\common\models\Eservice::NAME_CORRECTION,  \common\models\Eservice::GUARDIAN_NAME_CORRECTION);
         if((count($newName) != count($prevName))  && in_array($this->correction_type, $correction_types)){
             $this->addError('new_details', 'This is not a correction, but Change Request');
             return false;

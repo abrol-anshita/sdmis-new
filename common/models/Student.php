@@ -4164,12 +4164,15 @@ class Student extends BaseStudent implements IdentityInterface
                     )*100, 2) 
                     PerAllocated"
                 ), 
+                new \yii\db\Expression("COUNT(CASE WHEN student_subject.tma_received = 4 AND student_subject.tma_allocation_status = 1 THEN student_subject.student_id END) as tmaPreAllocatedCount"),
+                new \yii\db\Expression("COUNT( student_subject.subject_code ) as tmaSubjectCount"),
                 new \yii\db\Expression('ROUND( 
                     (COUNT(
                         CASE WHEN student_subject.tma_received = 4 AND student_subject.tma_allocation_status = 1 AND student_subject.tma_evaluation_status = 1 THEN student_subject.student_id END) / 
                         COUNT( student_subject.subject_code ))*100, 2
                     ) PerEvaluated'
                 ),
+                new \yii\db\Expression("COUNT(CASE WHEN student_subject.tma_received = 4 AND student_subject.tma_allocation_status = 1 AND student_subject.tma_evaluation_status = 1 THEN student_subject.student_id END) as tmaPreEvaluatedCount"),
             ],
             'joinStudentSubject' => 'innerJoin',
             'joinStudentSubjectTmaLog' => 'innerJoin',
@@ -4217,12 +4220,15 @@ class Student extends BaseStudent implements IdentityInterface
                     )*100, 2) 
                     PerAllocated"
                 ), 
+                new \yii\db\Expression("COUNT(CASE WHEN student_subject.tma_received = 4 AND student_subject.tma_allocation_status = 1 THEN student_subject.student_id END) as tmaPreAllocatedCount"),
+                new \yii\db\Expression("COUNT( student_subject.subject_code ) as tmaSubjectCount"),
                 new \yii\db\Expression('ROUND( 
                     (COUNT(
                         CASE WHEN student_subject.tma_received = 4 AND student_subject.tma_allocation_status = 1 AND student_subject.tma_evaluation_status = 1 THEN student_subject.student_id END) / 
                         COUNT( student_subject.subject_code ))*100, 2
                     ) PerEvaluated'
                 ),
+                new \yii\db\Expression("COUNT(CASE WHEN student_subject.tma_received = 4 AND student_subject.tma_allocation_status = 1 AND student_subject.tma_evaluation_status = 1 THEN student_subject.student_id END) as tmaPreEvaluatedCount"),
                 
             ],
             'joinStudentSubject' => 'innerJoin',

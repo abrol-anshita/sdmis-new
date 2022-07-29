@@ -450,6 +450,10 @@ class EserviceController extends AppController
     }
     
     public function actionUpdateDetails($guid){
+//        \common\models\StudentEservice::processAfterEServicePayment([
+//                    'studentId' => 2660841,
+//                    'studentFeeId' => 8971947
+//                ]);exit;
 
         $eserviceModel = $this->_validateEservice($guid, [Eservice::NAME_CORRECTION,
                             Eservice::NAME_CHANGE,
@@ -478,10 +482,12 @@ class EserviceController extends AppController
         $email = Yii::$app->student->identity->email;
         // Label for Supporting Document
         $label = "DOB Cerificate / School TC / Any Other Valid Govt ID proof";
-        if(Yii::$app->student->identity->course_code == \common\models\Course::SENIOR_SECONDARY 
-                && $eserviceModel['id'] != Eservice::GUARDIAN_NAME_CHANGE 
-                && $eserviceModel['id'] != Eservice::GUARDIAN_NAME_CORRECTION ){
-            $label = "10th Certificate";
+        
+        if($eserviceModel['id'] == Eservice::NAME_CHANGE){
+            $label = 'First Newspaper Detail';
+        }
+        if(in_array($eserviceModel['id'], [Eservice::NAME_CORRECTION, Eservice::FATHER_NAME_CORRECTION, Eservice::MOTHER_NAME_CORRECTION])){
+            $label = "Valid Document issued by concerned authority as per Notification";
         }
         $model = new \frontend\models\eservices\CorrectionForm;
         if (Yii::$app->request->isPost && $model->load(Yii::$app->request->post()) && $model->validate() && $model->validateCorrection()) {
@@ -496,10 +502,16 @@ class EserviceController extends AppController
                 // Newspaper Cutting & Photo identity for Name Change
                 if($eserviceModel['id'] == Eservice::NAME_CHANGE){
                     $model->supporting_document_2 = UploadedFile::getInstance($model, 'supporting_document_2');
-                    $news_paper_id = $model->uploadNewspaper();
+                    $document2 = $model->uploadNewspaper();
                     $model->supporting_document_3 = UploadedFile::getInstance($model, 'supporting_document_3');
-                    $photo_proof_id  = $model->uploadPhotoIdentity();
+                    $document3  = $model->uploadPhotoIdentity();
                 }
+                
+               if(in_array($eserviceModel['id'], [Eservice::NAME_CORRECTION, Eservice::FATHER_NAME_CORRECTION, Eservice::MOTHER_NAME_CORRECTION])){
+                    $model->supporting_document_2 = UploadedFile::getInstance($model, 'supporting_document_2');
+                    $document2 = $model->uploadNewspaper();
+                }
+                
             
                 if($media_id > 0){
                     $eserviceId = $model->correction_type;
@@ -507,8 +519,13 @@ class EserviceController extends AppController
                     $params = [];
                     $comments = '';
                     if($eserviceId == Eservice::NAME_CHANGE){
-                        $postParams['CorrectionForm']['newspaper'] = $news_paper_id;
-                        $postParams['CorrectionForm']['photo_identity'] = $photo_proof_id;
+                        $postParams['CorrectionForm']['supporting_document_2'] = $document2;
+                        $postParams['CorrectionForm']['supporting_document_3'] = $document3;
+                        $comments = json_encode($postParams['CorrectionForm']);
+                    }
+                    
+                    if(in_array($eserviceModel['id'], [Eservice::NAME_CORRECTION, Eservice::FATHER_NAME_CORRECTION, Eservice::MOTHER_NAME_CORRECTION])){
+                        $postParams['CorrectionForm']['supporting_document_2'] = $document2;
                         $comments = json_encode($postParams['CorrectionForm']);
                     }
                     $eserviceFees = Eservice::calculateEserviceFees($eserviceId, $noOfUnits, NULL, [
@@ -1015,6 +1032,11 @@ class EserviceController extends AppController
     }
     
     public function actionUpdateDob($guid){
+                \common\models\StudentEservice::processAfterEServicePayment([
+                    'studentId' => 2660841,
+                    'studentFeeId' => 8971978
+                ]);exit;
+        
         $eserviceModel = $this->_validateEservice($guid,[Eservice::DOB_CORRECTION, Eservice::DOB_CHANGE,]);
         $eserviceId = $eserviceModel['id'];
         if($eserviceId == Eservice::DOB_CORRECTION){
@@ -1051,10 +1073,8 @@ class EserviceController extends AppController
             }
         }
         
-        $label = "DOB Cerificate / School TC / Any Other Valid Govt ID proof";
-        if(Yii::$app->student->identity->course_code == \common\models\Course::SENIOR_SECONDARY){
-            $label = "10th Certificate";
-        }
+        $label1 = "DOB Cerificate from the concerned authority as per the Notification";
+        $label2 = 'Sworn Affidavit on a non-judicial stamp paper'; 
         
         $model = new \frontend\models\eservices\DobCorrectionForm;
         if (Yii::$app->request->isPost && $model->load(Yii::$app->request->post()) && $model->validate() && $model->validateCorrection()) {
@@ -1064,7 +1084,13 @@ class EserviceController extends AppController
             
             if ($model->validate()) {
                 $media_id = $model->uploadFile();
+                
+                $model->supporting_document_2 = UploadedFile::getInstance($model, 'supporting_document_2');
+                $document2 = $model->uploadSecondDocument();
+                
                 if($media_id > 0){
+                    $postParams['CorrectionForm']['supporting_document_2'] = $document2;
+                    $comments = json_encode($postParams['CorrectionForm']);
                     $eserviceId = $model->correction_type;
                     $noOfUnits = 1;
                     $params = [];
@@ -1082,6 +1108,7 @@ class EserviceController extends AppController
                     $temp['eservice_id'] = $eserviceId;
                     $temp['student_id'] = Yii::$app->student->identity->id;
                     $temp['media_id'] = $media_id;
+                    $temp['comments'] = $comments;
                     $temp['previous_details'] = $postParams['DobCorrectionForm']['previous_details'];
                     $temp['updated_details'] = $postParams['DobCorrectionForm']['new_details'];
                     $studentEservices[] = $temp;
@@ -1113,7 +1140,8 @@ class EserviceController extends AppController
                     'previous_dob' => $previous_dob,
                     'startDate' => $startDate,
                     'endDate' => $endDate,
-                    'documentLabel' => $label,
+                    'documentLabel1' => $label1,
+                    'documentLabel2' => $label2,
                     'mobile_no' => $mobileNo,
                     'email'=> $email,
                     'eserviceModel' => $eserviceModel
