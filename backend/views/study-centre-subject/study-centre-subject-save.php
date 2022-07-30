@@ -16,42 +16,86 @@ $form = ActiveForm::begin([
         ]);
 ?>
 <?= $this->render('/layouts/partials/_breadcrumb.php') ?>
-<div class="page-main-content">
-    <div class="container">
-        <div class="row">
-            <div class="col-md-12 col-xs-12">
-                <?= $this->render('/layouts/partials/flash-message.php') ?>
-                <section class="widget__wrapper">
-                    <div class="row">
-                        <?= Html::activeHiddenInput($model, 'study_center_id') ?>
-                        
-                        <div class="col-md-6 col-xs-6">
-                            <?=
-                                $form->field($model, 'subject_code', [
-                                    'template' => "{label}\n <div class=''>{input} </div> \n{hint}\n{error}",
-                                    'labelOptions' => ['class' => 'is__form__label']])
-                                ->dropDownList(\common\models\Subject::getSubjectDropdown(NULL, [
-                                    'isvocational' => \common\models\Subject::IS_VOCATIONAL_YES,
-                                ]), ['class' => 'chzn-select chznSearchSingle', 'prompt' => 'Select Subject',])
-                                ->label('<span class="is__form__label--title">Subject</span>');
-                            ?>
+<section class="widget__wrapper">
+    <div class="page-main-content">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-12 col-xs-12">
+                    <?= $this->render('/layouts/partials/flash-message.php') ?>
+                    <section class="widget__wrapper">
+                        <div class="row">
+                            <?= Html::activeHiddenInput($model, 'study_center_id') ?>
+                            
+                            <div class="col-md-6 col-xs-6">
+                                <?=
+                                    $form->field($model, 'subject_code', [
+                                        'template' => "{label}\n <div class=''>{input} </div> \n{hint}\n{error}",
+                                        'labelOptions' => ['class' => 'is__form__label']])
+                                    ->dropDownList(\common\models\Subject::getSubjectDropdown(NULL, [
+                                        'isvocational' => \common\models\Subject::IS_VOCATIONAL_YES,
+                                    ]), ['class' => 'chzn-select chznSearchSingle', 'prompt' => 'Select Subject',])
+                                    ->label('<span class="is__form__label--title">Subject</span>');
+                                ?>
+                            </div>
                         </div>
-                    </div>
-                    <div class="row">
-                        <div class="col-md-12 col-xs-12">
-                            <div class="form-group">
-                                <div class="grouping equal-button grouping__leftAligned">
-                                    <?= Html::submitButton('Save' , ['class' => 'button blue small', 'name' => 'button']) ?>
-                                    <a href="<?= Url::toRoute(['/study-centre-subject/study-centre-subject-save']) ?>" class="button grey small">Cancel</a>            
+                        <div class="row">
+                            <div class="col-md-12 col-xs-12">
+                                <div class="form-group">
+                                    <div class="grouping equal-button grouping__leftAligned">
+                                        <?= Html::submitButton('Save' , ['class' => 'button blue small', 'name' => 'button']) ?>
+                                        <a href="<?= Url::toRoute(['/study-centre-subject/study-centre-subject-save']) ?>" class="button grey small">Cancel</a>            
+                                    </div>
                                 </div>
                             </div>
                         </div>
-                    </div>
-                    
-                </section>
+                        
+                    </section>
+                </div>
             </div>
         </div>
     </div>
-</div>
+</section>
+<section class="widget__wrapper">
+    <div class="is__review-container">
+    
+        <div class="is__review-section has-margin-top-20">        
+            <div class="is__review-section--title has-margin-top-10">
+                <span class="text">Selected Subject Details </span>
+            </div> 
+            
+            <div class="grid-view">
+                <div class="table-responsive scrolling ">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Sr No</th>
+                                <th>Subject</th>
+                                
+                            </tr>
+                        </thead>
+                        
+                    </table>
+                </div>
+            </div> 
+            
+            
+        </div>
+    </div>
+</section>
+
+<style>
+    table {
+        width: 100%;
+    }
+    td, th {
+        width: 25%;
+        position: relative;
+        padding: 12px;        
+        border: 1px solid #f2f2f2;
+    }
+    td {
+        color: #3c9cc9;
+    }
+</style>
 
 <?php ActiveForm::end(); ?>

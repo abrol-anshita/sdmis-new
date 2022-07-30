@@ -40,7 +40,15 @@ class StudyCentreSubjectController extends AdminController
     
     public function actionStudyCentreSubjectSave()
     {
+        $studyCenterModel = StudyCenter::findById($this->studyCenterId);
+
+        if ($studyCenterModel === NULL) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
+        }
+
         $model = new StudyCentreSubject;
+        $model->study_center_id = $this->studyCenterId;
+        
         if (Yii::$app->request->isPost) {
            
             $postData = Yii::$app->request->post();
@@ -57,7 +65,11 @@ class StudyCentreSubjectController extends AdminController
             $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
         }
         
-        return $this->render('study-centre-subject-save', ['model' => $model]);
+        return $this->render('study-centre-subject-save', 
+        [
+            'model' => $model,
+            
+        ]);
     }
 
 }
