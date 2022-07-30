@@ -37,9 +37,9 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
                             </div>
                             
                             <div class="summary adm-u-flexed adm-u-align-center adm-u-justify-btw cmb-15"><div class="grid__results-summary"><div class="summary"><div class="summary">Showing <strong>1 - 20</strong> of <strong>28</strong> items.</div></div></div><div class="summary-actions"><ul class="pagination  cmr-10"><li class="page-item prev disabled"><span>Previous</span></li>
-<li class="page-item active"><a class="page-link" href="/admin/cms/page/index?page=1" data-page="0">1</a></li>
-<li class="page-item"><a class="page-link" href="/admin/cms/page/index?page=2" data-page="1">2</a></li>
-<li class="page-item next"><a class="page-link" href="/admin/cms/page/index?page=2" data-page="1">Next</a></li></ul></div></div>
+                            <li class="page-item active"><a class="page-link" href="/admin/cms/page/index?page=1" data-page="0">1</a></li>
+                            <li class="page-item"><a class="page-link" href="/admin/cms/page/index?page=2" data-page="1">2</a></li>
+                            <li class="page-item next"><a class="page-link" href="/admin/cms/page/index?page=2" data-page="1">Next</a></li></ul></div></div>
                             
                             <div class="table-responsive">
 

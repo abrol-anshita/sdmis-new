@@ -14,11 +14,14 @@ $form = \yii\bootstrap\ActiveForm::begin([
                 ],
         ]);
 ?>
-<div class="filters-wrapper" style='display:block;'>
-    <ul>
-       
-        <li>
-            <?=
+
+
+<div class="filters-wrapper hide adm-u-pad7_10"><?= (isset($searchParams['PcpAllocationSearch']) && !empty($searchParams['PcpAllocationSearch'])) ? "style='display:block;'": "" ?>
+    <div class="adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col4 col4--withButton">
+        <div class="form-grider design1">
+            <div class="cop-form--container">
+                <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+                <?=
                     $form->field($searchModel, 'regional_center_code', [
                         'template' => "{label}\n{input}\n{hint}\n{error}",
                     ])
@@ -26,13 +29,19 @@ $form = \yii\bootstrap\ActiveForm::begin([
                             $regionalCentres, ['class' => 'chzn-select', 'prompt' => 'Select Regional Center']
                     )->label(FALSE);
             ?>
-        </li>
+                </div>
+            </div>
+        </div>
 
-        <li class="action-button">
-            <?= \yii\helpers\Html::submitButton('Print', ['class' => 'button blue small', 'type' => 'submit','target' => '_blank']) ?>
-        </li>
+        
+        <div class="filters-wrapper__action">
+            <div class="adm-c-button cml-10">
+            <?= \yii\helpers\Html::submitButton('Print', ['class' => 'btn theme-button adm-u-pad15_22 text-light', 'type' => 'submit','target' => '_blank']) ?>
+             </div>
+        </div>
 
-    </ul>
-</div>
+     </div>
+   </div>
+
 <?php \yii\bootstrap\ActiveForm::end(); ?>
 
