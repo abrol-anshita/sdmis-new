@@ -69,6 +69,10 @@ class StudyCentreSubject extends BaseStudyCentreSubject
             $modelAQ->select($tableName.'.*');
         }
 
+        if (isset($params['id'])) {
+            $modelAQ->andWhere(self::tableName() . '.id =:id', [':id' => $params['id']]);
+        }
+
         if (isset($params['guid'])) {
             $modelAQ->andWhere($tableName.'.guid =:guid', [':guid' => $params['guid']]);
         }
@@ -78,6 +82,10 @@ class StudyCentreSubject extends BaseStudyCentreSubject
 
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
 
+    }
+
+    public static function findById($id, $params = []) {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['id' => $id], $params));
     }
     
     public static function findByGuid($guid, $params = [])

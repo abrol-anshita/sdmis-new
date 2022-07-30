@@ -5,6 +5,7 @@ namespace backend\controllers;
 use Yii;
 use common\models\StudyCentreSubject;
 use common\models\StudyCenter;
+use backend\models\StudyCentreSubjectForm;
 use common\models\caching\ModelCache;
 use common\models\Permission;
 
@@ -46,7 +47,12 @@ class StudyCentreSubjectController extends AdminController
             throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
         }
 
-        $model = new StudyCentreSubject;
+        $studyCenterSubjectModel = StudyCentreSubject::findById($this->studyCenterId);
+        if(!empty($studyCenterSubjectModel)){
+
+        }
+
+        $model = new StudyCentreSubjectForm;
         $model->study_center_id = $this->studyCenterId;
         
         if (Yii::$app->request->isPost) {
