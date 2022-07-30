@@ -25,7 +25,7 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
                   <a href="<?= \yii\helpers\Url::toRoute(['report/student-reports/regional-center-wise']) ?>"></a>
 
                     <section class="adm-c-tableGrid__container">
-                        <div class="table__structure table__structure-scrollable">
+                        <div class="table__structure">
                             <div class="table__structure__head">
 
                                 <?=
@@ -34,7 +34,16 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
                                     'target' => 'regional-center-wise',
                                     'export' => '/report/student-reports/regional-center-wise-export'])
                                 ?>
-                            </div><div class="table-responsive scrolling">
+                            </div>
+                            
+                            <div class="summary adm-u-flexed adm-u-align-center adm-u-justify-btw cmb-15"><div class="grid__results-summary"><div class="summary"><div class="summary">Showing <strong>1 - 20</strong> of <strong>28</strong> items.</div></div></div><div class="summary-actions"><ul class="pagination  cmr-10"><li class="page-item prev disabled"><span>Previous</span></li>
+<li class="page-item active"><a class="page-link" href="/admin/cms/page/index?page=1" data-page="0">1</a></li>
+<li class="page-item"><a class="page-link" href="/admin/cms/page/index?page=2" data-page="1">2</a></li>
+<li class="page-item next"><a class="page-link" href="/admin/cms/page/index?page=2" data-page="1">Next</a></li></ul></div></div>
+                            
+                            <div class="table-responsive">
+
+
                                 <table class="table">
                                     <thead>
                                         <tr>
@@ -104,7 +113,10 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
 
                                             
 
-                                            <?= \yii\widgets\LinkPager::widget(['pagination' => $pagination]) ?> 
+                                           
+
+
+                                            
                                         <?php else: ?>
                                             <tr><td colspan="5"><p class="no-data text-center">No data found.</p></td></tr>
                                         <?php endif; ?>
