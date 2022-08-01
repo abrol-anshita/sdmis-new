@@ -1,20 +1,26 @@
 <?php
+use yii\helpers\Url;
 $this->title = 'Check Status For Transaction';
-
+$this->params['breadcrumb'][] = ['label' => 'Dashboard ', 'url' => Url::toRoute(['home/index'])];
+$this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
 $this->registerJs('ExamCenterController.calendar();');
 ?>
-<div class="page-main-content">
-    <div class="container">
-        <div class="row">
-            <div class="col-md-12 col-xs-12">
-                <?= $this->render('/layouts/partials/flash-message.php') ?>
+
+<?= \backend\widgets\breadcrumb\BreadcrumbWidget::widget() ?>
+<div class="adm-c-mainContainer">
+    <div class="adm-c-alert__customized">
+        <?= $this->render('/layouts/partials/flash-message.php') ?>
+    </div>
+        <div class="adm-c-tableGrid  adm-c-tableGrid-xs design2">
+            <div class="adm-c-tableGrid__wrapper">
+              
                 <!-- Begin tabbing section -->
-                <div class="tabbable__custom">
-                    <ul class="nav nav-tabs">
-                        <li class="active"><a  href="#transactionTab">Search Transaction</a></li>
-                    </ul>
+                <div class="adm-c-tableGrid__wrapper__head  ">
+                    
+                       <a  href="#transactionTab">Search Transaction</a>
+                  
                     <div class="tab-content">
-                        <div id="transactionTab" class="tab-pane fade active in">
+                        <div id="transactionTab" class="tab-pane fade active show">
                             <?= $this->render('_form.php') ?>
 
                             <?php if (!empty($transaction) && $method != \common\models\Transaction::PAYMENT_TYPE_ICICI): ?>
@@ -55,5 +61,5 @@ $this->registerJs('ExamCenterController.calendar();');
                 <!-- End tabbing section -->
             </div>
         </div>
-    </div>
+   
 </div>

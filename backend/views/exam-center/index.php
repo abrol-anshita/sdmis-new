@@ -34,13 +34,16 @@ $this->params['breadcrumbMenu'][] = ['label' => 'New', 'icon' => 'fa fa-plus', '
                                             'class' => 'table'
                                         ],
                                         'dataProvider' => $dataProvider,
-                                        'summary' => "<div class='summary'>Showing <b>{begin} - {end}</b> of <b>{totalCount}</b> items.</div>",
-                                        'layout' => "<div class='table-responsive scrolling $noDataClass'>{items}</div>\n<div class='table__bottom-section'><div class='summary'>{summary}</div>\n<div class='table__bottom-section--pagination'>{pager}</div></div>",
+                                        'summary' => "<div class='summary'>Showing <strong>{begin} - {end}</strong> of <strong>{totalCount}</strong> items.</div>",
+                                       'layout' => "<div class='summary adm-u-flexed adm-u-align-center adm-u-justify-btw cmb-15'><div class='grid__results-summary'>{summary}</div><div class='summary-actions'>{pager}</div></div><div class='adm-c-tableGrid__box table-responsive withScroll $noDataClass'>{items}</div><div class='summary adm-u-flexed adm-u-align-center adm-u-justify-btw cmb-15'><div class='grid__results-summary'>{summary}</div><div class='summary-actions'>{pager}</div></div>",
                                         'filterSelector' => "input[name='ExamCenterSearch[search]']",
                                         'emptyTextOptions' => ['class' => 'empty text-center'],
                                         'pager' => [
+                                            'options' => ['class' =>  'pagination  cmr-10'],
                                             'prevPageLabel' => 'Previous',
                                             'nextPageLabel' => 'Next',
+                                            'linkOptions' => ['class' => 'page-link'],
+                                            'linkContainerOptions' => ['class' => 'page-item']
                                         ],
                                         'columns' => [
                                             [
@@ -112,19 +115,19 @@ $this->params['breadcrumbMenu'][] = ['label' => 'New', 'icon' => 'fa fa-plus', '
                                                 'template' => '{calendar}{update} {delete}',
                                                 'buttons' => [
                                                     'calendar' => function ($url, $model, $key) {
-                                                        return Html::a('<i class="fa fa-calendar"></i>', yii\helpers\Url::toRoute(['exam-center/calendar', 'guid' => $model->guid]), [
+                                                        return Html::a('<i class="far fa-calendar-alt"></i>', yii\helpers\Url::toRoute(['exam-center/calendar', 'guid' => $model->guid]), [
                                                                     'title' => Yii::t('yii', 'calendar'),
                                                                     'class' => 'view'
                                                         ]);
                                                     },
                                                     'update' => function ($url, $model, $key) {
-                                                        return Html::a('<i class="fa fa-pencil"></i>', yii\helpers\Url::toRoute(['exam-center/edit', 'guid' => $model->guid]), [
+                                                        return Html::a('<i class="far fa-edit"></i>', yii\helpers\Url::toRoute(['exam-center/edit', 'guid' => $model->guid]), [
                                                                     'title' => Yii::t('yii', 'Update'),
                                                                     'class' => 'update'
                                                         ]);
                                                     },
                                                     'delete' => function ($url, $model, $key) {
-                                                        return Html::a('<i class="fa fa-trash"></i>', yii\helpers\Url::toRoute(['exam-center/delete', 'guid' => $model->guid]), [
+                                                        return Html::a('<i class="far fa-trash-alt"></i>', yii\helpers\Url::toRoute(['exam-center/delete', 'guid' => $model->guid]), [
                                                                     'title' => Yii::t('yii', 'Delete'),
                                                                     'data-confirm' => Yii::t('yii', 'Are you sure to delete this record?'),
                                                                     'data-method' => 'post',
