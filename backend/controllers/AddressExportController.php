@@ -142,8 +142,8 @@ class AddressExportController extends AdminController
             $fh = fopen($uploadedCSVFile->tempName, 'r');
 
             $headerRow = fgetcsv($fh);
-            if (!isset($headerRow[0]) || ($headerRow[0] != AddressExportSearch::IDENTITY_TYPE_REFERENCE_NO && $headerRow[0] != AddressExportSearch::IDENTITY_TYPE_REFERENCE_NO)) {
-                throw new \components\exceptions\AppException(Yii::t('app', 'Not a valid header'));
+            if (!isset($headerRow[0]) || ($headerRow[0] != AddressExportSearch::IDENTITY_TYPE_REFERENCE_NO && $headerRow[0] != AddressExportSearch::IDENTITY_TYPE_ENROLLMENT_NO)) {
+                throw new \components\exceptions\AppException(Yii::t('app', 'Not a valid identity header'));
             }
 
             $identityArr = [];
