@@ -4,7 +4,7 @@ use yii\helpers\Html;
 use yii\helpers\ArrayHelper;
 use yii\bootstrap\ActiveForm;
 
-$this->title =  "Study Centre Subject Form";
+$this->title =  "Study Centre Vocational Subject Form";
 ?>
 <?php
 $form = ActiveForm::begin([
@@ -16,6 +16,9 @@ $form = ActiveForm::begin([
         ]);
 ?>
 <?= $this->render('/layouts/partials/_breadcrumb.php') ?>
+<?php
+if (Yii::$app->user->hasStudyCenterRole()) {
+?>
 <section class="widget__wrapper">
     <div class="page-main-content">
         <div class="container">
@@ -33,8 +36,8 @@ $form = ActiveForm::begin([
                                         'labelOptions' => ['class' => 'is__form__label']])
                                     ->dropDownList(\common\models\Subject::getSubjectDropdown(NULL, [
                                         'isvocational' => \common\models\Subject::IS_VOCATIONAL_YES,
-                                    ]), ['class' => 'chzn-select chznSearchSingle', 'prompt' => 'Select Subject',])
-                                    ->label('<span class="is__form__label--title">Subject</span>');
+                                    ]), ['class' => 'chzn-select chznSearchSingle', 'prompt' => 'Select Subject','multiple' => 'multiple', 'max_selected_options' => 3])
+                                    ->label('<span class="is__form__label--title">Select Vocational Subject-(Maximum 3)</span>');
                                 ?>
                             </div>
                         </div>
@@ -55,12 +58,15 @@ $form = ActiveForm::begin([
         </div>
     </div>
 </section>
+<?php
+}
+?>
 <section class="widget__wrapper">
     <div class="is__review-container">
     
         <div class="is__review-section has-margin-top-20">        
             <div class="is__review-section--title has-margin-top-10">
-                <span class="text">Selected Subject Details </span>
+                <span class="text">Selected Vocational Subject Details </span>
             </div> 
             
             <div class="grid-view">
@@ -73,6 +79,30 @@ $form = ActiveForm::begin([
                                 
                             </tr>
                         </thead>
+                        <tbody>
+                            <?php 
+                            $subjectArr = [];
+                            if(!empty($model->subject_code)){
+                                $subjectArr = \common\models\Subject::getSubjectDropdown(NULL, [
+                                    'isvocational' => \common\models\Subject::IS_VOCATIONAL_YES,
+                                    'code' => $model->subject_code
+                                ]); 
+                            }else{
+                            ?> 
+                                <tr>
+                                    <td colspan="2" align="center" class="total-highlight"><strong>No Subject Selected!</strong></td>
+                                </tr>
+                            <?php    
+                                }
+                            ?>
+                            <?php $srNo=1; foreach($subjectArr as $subjectName): ?>
+                                <tr>
+                                    <td><?=($srNo++)?></td>
+                                    <td><?=($subjectName)?></td>
+                                    
+                                </tr>
+                            <?php endforeach; ?>
+                        </tbody>
                         
                     </table>
                 </div>

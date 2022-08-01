@@ -18,57 +18,85 @@ class StudyCentreSubjectForm extends Model
     public $guid;
     public $subject_code;
     public $study_center_id;
-    public $subjects;
+    public $created_by;
 
+    protected $subjectAdded = [];
     
 
     public function rules()
     {
         return [
             [['study_center_id', ], 'required'],
-            
             [['guid'], 'string', 'max' => 40],
-            [['id'], 'integer'],
-            
-            [['subjects'], 'safe'],
+            [['id','created_by'], 'integer'],
+            [['subject_code'], 'safe'],
             
             
         ];
     }
 
-    public function loadSubjectDetail($subjectModel)
+    public function saveDetails()
     {
-        if (empty($subjectModel)) {
+        $transaction = Yii::$app->db->beginTransaction();
+         try {
+
+            $subjectCodeLimit  = 3;
+            if (!empty($this->subject_code)) {
+                $subjectAdded = $this->subjectAdded;
+                if(!empty($this->subject_code) && (count($this->subject_code) > $subjectCodeLimit || count($subjectAdded) > $subjectCodeLimit)){
+                    $this->subject_code = $subjectAdded;
+                    throw new \components\exceptions\AppException('Maxiumum 3 subjects allowed.');
+                }
+                foreach ($this->subject_code as $subjectCode) {
+                    if (in_array($subjectCode, $subjectAdded)) {
+                        continue;
+                    }
+
+                    if (!is_numeric($subjectCode) || empty(trim($subjectCode))) {
+                        $this->addError('subject_code', 'Invalid subject');
+                        return FALSE;
+                    }
+
+                    $subjectsModel = new StudyCentreSubject;
+                    $subjectsModel->subject_code = $subjectCode;
+                    $subjectsModel->study_center_id = $this->study_center_id;
+                    
+                    if (!$subjectsModel->save()) {
+                        $this->addError('subject_code', \components\Helper::convertModelErrorsToString($subjectsModel->getErrors()));
+                        return false;
+                    }                      
+                }
+            } else {
+                $this->addError('subject_code', 'Subject is required.');
+                return false;
+            }
+            
+            $transaction->commit();
+
+        } catch (\Exception $ex) {
+            $transaction->rollBack();
+            $this->addError('subject_code', $ex->getMessage());
+            return false;
+            // throw new \components\exceptions\AppException($ex->getMessage());
+        }
+        return true;
+    }
+
+    public function loadSubjectDetails()
+    {
+        if (empty($this->study_center_id)) {
             throw new \components\exceptions\AppException('Invalid id');
         }
        
-        
-        
-        $subjects = SubjectExpertDetail::findBySubjectExpertId($subjectModel->id, ['resultCount' => ModelCache::RETURN_ALL, 'isActive' => true]);
+        $subjects = StudyCentreSubject::findByStudyCenterId($this->study_center_id, [
+            'resultCount' => ModelCache::RETURN_ALL, 
+            'isActive' => 1
+        ]);
+
         if (!empty($subjects)) {
             $subjectCodes = array_column($subjects, 'subject_code');
-            // print_r($subjects);die;
-            $subjectCodeStrArr = \common\models\Subject::getSubjectExpertDropdown(null, ['code' => $subjectCodes]);
-            $this->subjects = [];
-            foreach($subjectCodeStrArr as $subjectCodeStr => $subjectName) {
-                
-                $subjectCodeArr = explode('|', $subjectCodeStr);
-                $subjectCodes = [];
-                foreach($subjectCodeArr as $subjectCode) {
-                    $subjectCodeCourseArr = explode('-', $subjectCode);
-                    $subjectCodes[$subjectCodeCourseArr[0]] = $subjectCodeCourseArr[1];
-                }
-                
-                $this->subjects[] = [
-                    'subject_name' => $subjectName,
-                    'subject_code' => $subjectCodes,
-                    
-                ];
-            }            
-            // die;
-            // $this->subjects = $subjects;
+            $this->subject_code = $this->subjectAdded = $subjectCodes;
         }
-        // echo '<pre>'; print_r($subjects);die;
     }
 
 

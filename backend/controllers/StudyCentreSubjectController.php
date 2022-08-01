@@ -19,16 +19,19 @@ class StudyCentreSubjectController extends AdminController
     protected $studyCenterId = NULL;
     public function beforeAction($action)
     {
-        if (!Yii::$app->user->hasStudyCenterRole()) {
+        if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasStudyCenterRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
 
-        $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
-        if ($userConnectionModel == NULL || empty($userConnectionModel['study_center_id'])) {
-            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        if (Yii::$app->user->hasStudyCenterRole()) {
+            $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
+            if ($userConnectionModel == NULL || empty($userConnectionModel['study_center_id'])) {
+                throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+            }
+            $this->studyCenterId = $userConnectionModel['study_center_id'];
         }
 
-        $this->studyCenterId = $userConnectionModel['study_center_id'];
+       
 
         return parent::beforeAction($action);
     }
@@ -39,30 +42,33 @@ class StudyCentreSubjectController extends AdminController
      */
     
     
-    public function actionStudyCentreSubjectSave()
+    public function actionStudyCentreSubjectSave($guid = null)
     {
-        $studyCenterModel = StudyCenter::findById($this->studyCenterId);
+        if (!Yii::$app->user->hasStudyCenterRole()) {
+            $studyCenterModel = StudyCenter::findByGuid($guid);
+            $this->studyCenterId = $studyCenterModel['id'];
+        }else{
+            $studyCenterModel = StudyCenter::findById($this->studyCenterId);
+        }
 
         if ($studyCenterModel === NULL) {
             throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
         }
 
-        $studyCenterSubjectModel = StudyCentreSubject::findById($this->studyCenterId);
-        if(!empty($studyCenterSubjectModel)){
-
+        if ($studyCenterModel['category'] != \common\models\StudyCenter::CATEGORY_OBE) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
 
         $model = new StudyCentreSubjectForm;
         $model->study_center_id = $this->studyCenterId;
+        $model->loadSubjectDetails();
+       
         
         if (Yii::$app->request->isPost) {
-           
             $postData = Yii::$app->request->post();
-
             $model->created_by = Yii::$app->user->id;
-            
             if ($model->load($postData) && $model->validate()) {
-                if($model->save(false)){
+                if($model->saveDetails()){
                     
                     $this->setSuccessMessage('Data saved successfully.');
                     return $this->redirect(\yii\helpers\Url::toRoute(['study-centre-subject-save']));
@@ -71,10 +77,8 @@ class StudyCentreSubjectController extends AdminController
             $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
         }
         
-        return $this->render('study-centre-subject-save', 
-        [
-            'model' => $model,
-            
+        return $this->render('study-centre-subject-save', [
+            'model' => $model
         ]);
     }
 

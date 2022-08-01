@@ -77,6 +77,10 @@ class StudyCentreSubject extends BaseStudyCentreSubject
             $modelAQ->andWhere($tableName.'.guid =:guid', [':guid' => $params['guid']]);
         }
 
+        if (isset($params['studyCenterId'])) {
+            $modelAQ->andWhere($tableName.'.study_center_id =:studyCenterId', [':studyCenterId' => $params['studyCenterId']]);
+        }
+
         
         // echo $modelAQ->createCommand()->getRawSql();
 
@@ -92,6 +96,11 @@ class StudyCentreSubject extends BaseStudyCentreSubject
     {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['guid' => $guid], $params));
     }
+
+    public static function findByStudyCenterId($studyCenterId, $params = [])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['studyCenterId' => $studyCenterId], $params));
+    }   
     
     
 }
