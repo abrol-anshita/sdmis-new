@@ -41,7 +41,6 @@ $form = \yii\bootstrap\ActiveForm::begin([
         
         <div class="form-grider design1">
             <div class="cop-form--container">
-                
                 <?=
                     $form->field($model, 'to_date')->textInput([
                         'placeholder' => 'To Date',
@@ -49,10 +48,10 @@ $form = \yii\bootstrap\ActiveForm::begin([
                     ])->label(FALSE)
                     ?>
                 </div>
-            </div>
+        </div>
             <div class="filters-wrapper__action">
-            <div class="adm-c-button cml-10">
-            <?= \yii\helpers\Html::submitButton('Search', ['class' => 'btn theme-button adm-u-pad15_22 text-light mb-1', 'type' => 'submit']) ?>
+              <div class="adm-c-button cml-10">
+               <?= \yii\helpers\Html::submitButton('Search', ['class' => 'btn theme-button adm-u-pad15_22 text-light mb-1', 'type' => 'submit']) ?>
             </div>
         </div>
      </div>

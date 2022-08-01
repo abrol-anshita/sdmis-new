@@ -35,10 +35,8 @@ foreach ($queryParam as $key => $value) {
         <div class="adm-c-tableGrid  adm-c-tableGrid-xs design2">
             <div class="adm-c-tableGrid__wrapper">
                 <div class="adm-c-tableGrid__wrapper__head  flash_message-ajax">
-                  
                   <a href="<?= \yii\helpers\Url::toRoute(['report/student-reports/regional-center-wise']) ?>"></a>
-
-                 
+                  
                     <section class="adm-c-tableGrid__container">
                         <div class="table__structure table__structure-scrollable">
                             <div class="table__structure__head">
