@@ -587,7 +587,7 @@ class EserviceController extends AppController
         if(in_array($eserviceId, [Eservice::NAME_CORRECTION,Eservice::NAME_CHANGE])){
             $previous_detail = Yii::$app->student->identity->name;
         }
-        
+              
         if(in_array($eserviceId, [Eservice::FATHER_NAME_CORRECTION, Eservice::FATHER_NAME_CHANGE])){
             $previous_detail =  Yii::$app->student->identity->father_name;
         }
@@ -601,6 +601,10 @@ class EserviceController extends AppController
         
         if(in_array($eserviceId, [Eservice::DOB_CORRECTION, Eservice::DOB_CHANGE])){
             $previous_detail = Yii::$app->student->identity->date_of_birth;
+        }
+        
+        if(in_array($eserviceId, [Eservice::CHANGE_PART_ADMISSION])){
+            $previous_detail = Yii::$app->student->identity->part_admission;
         }
         return $previous_detail;
     }
@@ -1287,7 +1291,99 @@ class EserviceController extends AppController
             'subjectData' => $subjectData
         ]);
     }
-
+    public function actionChangePartAdmission($guid){
+//        \common\models\StudentEservice::processAfterEServicePayment([
+//                    'studentId' => 2137392,
+//                    'studentFeeId' => 8430504
+//                ]);exit;
+        $id = Yii::$app->student->identity->id;
+        $enrollmentNo = Yii::$app->student->identity->enrollment_no;
+        $streamCode = Yii::$app->student->identity->stream_code;
+        $mobile_no = Yii::$app->student->identity->mobile_no;
+        $email = Yii::$app->student->identity->email;
+        $eserviceModel = $this->_validateEservice($guid, [Eservice::CHANGE_PART_ADMISSION]);
+        $eserviceId = $eserviceModel['id'];
+        $title = 'Change Part Admission'; 
+        
+         $model = new \frontend\models\eservices\ChangePartAdmission;
+         $subjects = \common\models\StudentSubject::getStudentSubject($id, [
+            'notToc' => 1,
+        ]);
+        $mainSubjectsCount = count($subjects);
+        if($mainSubjectsCount>4){
+            throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
+        }
+        $previous_details = $this->fetchPreviousDetails($eserviceModel['id']);
+        
+        if($previous_details == \common\models\Student::IS_PART_ADMISSION_NO){
+            $previous_details = 'NO';
+        }
+        if($previous_details == \common\models\Student::IS_PART_ADMISSION_YES){
+            $previous_details = 'YES';
+        }
+        if (Yii::$app->request->isPost && $model->load(Yii::$app->request->post()) && $model->validate()) {
+            $postParams = Yii::$app->request->post();
+            $new_details = $postParams['ChangePartAdmission']['new_part_admission'];
+            if($new_details == \common\models\Student::IS_PART_ADMISSION_NO){
+                $new_details = 'No';
+            }
+            else
+            {
+                $new_details = 'Yes';
+            }
+            $previous_details = $postParams['ChangePartAdmission']['previous_part_admission'];
+            
+            $model->load(Yii::$app->request->post());
+             if ($model->validate()) {
+                $eserviceId = $model->correction_type;
+                $noOfUnits = 1;
+                $eserviceFees = Eservice::calculateEserviceFees($eserviceId, $noOfUnits, NULL, [
+                            'studentModel' => $this->_studentModel
+                        ]);
+               
+             // Save Student Fee & Student Fee Detail
+                    $feesData = array();
+                    $feesData = $eserviceFees;
+                    $feesData[\common\models\FeeDetail::PART_ADMISSION_REGISTRATION_FEE_PER_SUBJECT] = $eserviceFees['eservice_fee'];
+                    unset($feesData['eservice_fee']);
+                    $temp = array();
+                    $temp['eservice_id'] = $eserviceId;
+                    $temp['student_id'] = Yii::$app->student->identity->id;
+                    $temp['previous_details'] = $previous_details;
+                    $temp['updated_details'] = $new_details;
+                    $studentEservices[] = $temp;
+                    $feesData['otherDetails'] = json_encode($studentEservices);
+                    $feesData['eserviceId'] = $eserviceId;
+                    $studentFeeId = \common\models\StudentFee::addEserviceFees($feesData);
+                    $params['student_fee_id'] = $studentFeeId;
+                    $params['no_of_units'] = $noOfUnits;
+                    $params['payment_method'] = $postParams['paymentMethod'];
+                    $params['fees'] = $eserviceFees['totalFees'];
+                    $this->setSession($params);
+                    if($postParams['paymentMethod'] == \common\models\StudentFee::PAYMENT_MODE_ICICI){
+                        $this->redirect('/payment/icici/eservice');
+                    }else{
+                        $this->redirect('/payment/payu/eservice');
+                    }
+                 }else{
+                     $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
+                }
+            $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
+        }
+        
+        return $this->render('change-part-admission', [
+                    'model' => $model,
+                    'guid' => $guid, 
+                    'title' => $title,
+                    'mobile_no' => $mobile_no,
+                    'email'=> $email,
+                    'eserviceModel' => $eserviceModel,
+                    'previous_details' => $previous_details,
+                    'mainSubjectsCount' => $mainSubjectsCount
+                    
+        ]);
+        
+    }
     public function actionChangeStudyCenter($guid){
     
         $enrollmentNo = Yii::$app->student->identity->enrollment_no;

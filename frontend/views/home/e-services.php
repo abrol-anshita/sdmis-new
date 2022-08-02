@@ -1,5 +1,7 @@
 <?php
 $this->title = 'Student Eservices';
+print_r($mainSubjectsCount);
+exit;
 ?>
 <div class="student-dashboard">
     <div class="container">
@@ -31,6 +33,9 @@ $this->title = 'Student Eservices';
                                                                 <td>
                                                                     <div class="is__button__container--right">
                                                                         <?php
+                                                                        if ($eservice['id'] == common\models\Eservice::CHANGE_PART_ADMISSION) {
+                                                                            $url = "/eservice/change-part-admission?guid=" . $eservice['guid'];
+                                                                        }
                                                                         if ($eservice['id'] == common\models\Eservice::ADD_SUBJECT) {
                                                                             $url = "/eservice/add-subject?guid=" . $eservice['guid'];
                                                                         }
@@ -53,7 +58,9 @@ $this->title = 'Student Eservices';
                                                                                     common\models\Eservice::MOTHER_NAME_CORRECTION,
                                                                                     common\models\Eservice::MOTHER_NAME_CHANGE,
                                                                                     common\models\Eservice::GUARDIAN_NAME_CHANGE,
-                                                                                    common\models\Eservice::GUARDIAN_NAME_CORRECTION])) {
+                                                                                    common\models\Eservice::GUARDIAN_NAME_CORRECTION,
+                                                                                    
+                                                                            ])) {
                                                                             $url = "/eservice/update-details?guid=" . $eservice['guid'];
                                                                         }
                                                                         else if (in_array($eservice['id'], [common\models\Eservice::RELIGION_CHANGE,

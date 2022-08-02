@@ -70,7 +70,7 @@ class Eservice extends BaseEservice {
     const VALIDATION_TYPE_CORRECTION = 3;
     const MOBILE_TYPE_PRIMARY = 1;
     const MOBILE_TYPE_OTHER = 2;
-
+    const CHANGE_PART_ADMISSION = 52;
     /**
      * @inheritdoc
      */
@@ -417,7 +417,8 @@ class Eservice extends BaseEservice {
     public static function getSubjectChange()
     {
         return [ 
-            self::CHANGE_SUBJECT,
+            self::CHANGE_PART_ADMISSION,
+            self::CHANGE_SUBJECT,    
             self::ADD_SUBJECT , 
             self::ADD_TOC , 
             self::STUDY_CENTER_CHANGE,
@@ -453,6 +454,7 @@ class Eservice extends BaseEservice {
     public static function getURL()
     {
         return [ 
+            self::CHANGE_PART_ADMISSION => "/eservice/change-part-admission?guid=",
             self::ADD_SUBJECT => "/eservice/add-subject?guid=",
             self::PASS_CERTIFICATE => "/eservice/duplicate-document?guid=", 
             self::MIGRATION_CERTIFICATE => "/eservice/duplicate-document?guid=" , 
