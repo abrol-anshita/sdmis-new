@@ -234,14 +234,9 @@ class HomeController extends AppController
         if ($applicationStatus == \common\models\Student::APPLICATION_STATUS_REJECTED || $applicationStatus == \common\models\Student::APPLICATION_PERMANENTLY_REJECTED) {
             throw new \components\exceptions\AppException('You are not allowed to access this url. ', 403);
         }
-        
-        $subjects = \common\models\StudentSubject::getStudentSubject($this->_studentModel->id, [            'notToc' => 1,
-        ]);
-        $mainSubjectsCount = count($subjects);
         $eservices = \common\models\Eservice::getAllEservices();
         return $this->render('e-service', [
             'eservices' => $eservices,
-            'mainSubjectsCount' => $mainSubjectsCount
         ]);
     }
 

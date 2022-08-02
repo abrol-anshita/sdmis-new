@@ -1310,7 +1310,7 @@ class EserviceController extends AppController
             'notToc' => 1,
         ]);
         $mainSubjectsCount = count($subjects);
-        if($mainSubjectsCount>4){
+        if($mainSubjectsCount>=4 && \common\models\Student::IS_PART_ADMISSION_NO){
             throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
         }
         $previous_details = $this->fetchPreviousDetails($eserviceModel['id']);

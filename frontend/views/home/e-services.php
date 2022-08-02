@@ -1,7 +1,5 @@
 <?php
 $this->title = 'Student Eservices';
-print_r($mainSubjectsCount);
-exit;
 ?>
 <div class="student-dashboard">
     <div class="container">

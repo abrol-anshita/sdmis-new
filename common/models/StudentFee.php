@@ -1020,11 +1020,10 @@ class StudentFee extends BaseStudentFee
         $studentFeesModel = StudentFee::findById($studentFeeId, [
             'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
         ]);
-        
+
         if (!empty($studentFeesModel)) {
             $studentFeesModel->status = StudentFee::STATUS_PAID;
             $studentFeesModel->save(true, ['status']);
-            
         }
 
         return true;

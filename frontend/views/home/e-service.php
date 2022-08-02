@@ -10,8 +10,6 @@ $this->title = 'E-Services';
 $urls = common\models\Eservice::getURL();
 $studentModel = Yii::$app->student->identity;
 $sign = Student::currencySign($studentModel->admission_type);
-//print_r($mainSubjectsCount);
-//exit;
 ?>
 
 

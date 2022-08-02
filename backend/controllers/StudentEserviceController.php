@@ -337,7 +337,7 @@ class StudentEserviceController extends AdminController
             $subjects = \common\models\StudentSubject::getStudentSubject( $studentModel->id, ['notToc' => 1,
         ]);
             $mainSubjectsCount = count($subjects);      
-            if($mainSubjectsCount>4){
+            if($mainSubjectsCount>=4){
                 throw new \components\exceptions\AppException('Oops! This Part Admission Eservice has not been approval.');
             }
         }
