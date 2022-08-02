@@ -36,10 +36,17 @@
                   </div>
                </div>
             </div>
-        </div>
-         <select class="chzn-select sub-exam-center" name="subExamCenterCode" required="required">
-            <option value="">Select Sub Exam Center</option>
-         </select>
+      
+        
+            <div class="form-grider cop-form design1 field-addressexportsearch-type required">
+               <div class="cop-form--container">
+                  <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+                     <select class="chzn-select sub-exam-center" name="subExamCenterCode" required="required">
+                        <option value="">Select Sub Exam Center</option>
+                     </select>
+                 </div>
+              </div>
+            </div>
       </div>
       <?php else: ?>
       <div class="col-md-4 col-sm-6 ">
