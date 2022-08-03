@@ -67,7 +67,7 @@
       </div>
       <?php endif; ?>
      
-         <button type="submit" class="button blue small">Download</button>
+         <button type="submit" class="btn btn-primary adm-u-pad10_30 theme-button mb-3">Download</button>
      
       <?php ActiveForm::end(); ?>
    </div>

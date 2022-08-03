@@ -11,7 +11,7 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
 <?= \backend\widgets\breadcrumb\BreadcrumbWidget::widget() ?>
 <div class="adm-c-mainContainer">
     <div class="adm-c-alert__customized" >
-        <div class="content-wrap">
+    <?= $this->render('/layouts/partials/flash-message.php') ?>
             <?=
             $this->render('/common/student/attendance.php', [
                 'searchModel' => $searchModel,
@@ -21,6 +21,6 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
                 'actionUrl' => 'student/view-details'
             ]);
             ?>
-        </div>
+    
     </div>
 </div>
