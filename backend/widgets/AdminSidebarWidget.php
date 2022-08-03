@@ -2578,38 +2578,7 @@ class AdminSidebarWidget extends Widget
 //                    ],
 //                ],
 //            ],
-            'tma-marking' => [
-                'icon' => 'fa fa-graduation-cap',
-                'url' => 'javascript:void()',
-                'name' => 'TMA Manager',
-                'children' => [
-//                    [
-//                        'icon' => 'fa fa-angle-double-right',
-//                        'url' => Url::toRoute(['/modules/study-center/tma-list']),
-//                        'name' => 'Current Session Students',
-//                    ],
-//                    [
-//                        'icon' => 'fa fa-angle-double-right',
-//                        'url' => Url::toRoute(['/modules/study-center/tma-archived-list']),
-//                        'name' => 'Previous Year Students',
-//                    ],
-//                    [
-//                        'icon' => 'fa fa-angle-double-right',
-//                        'url' => Url::toRoute(['/modules/study-center/tma-late-fee-list']),
-//                        'name' => 'Late Fee Students',
-//                    ],
-                    [
-                        'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/modules/study-center/tma-student-subject-list']),
-                        'name' => 'TMA Allocation',
-                    ],
-                    [
-                        'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/modules/study-center/tma-mapped-student-subject-list']),
-                        'name' => 'Mapped Students TMA Allocation',
-                    ],
-                ],
-            ],
+            
             'report' => [
                 'icon' => 'fa fa-graduation-cap',
                 'url' => 'javascript:void()',
@@ -2668,12 +2637,7 @@ class AdminSidebarWidget extends Widget
                 'url' => Url::toRoute(['/modules/study-center/study-center-list']),
                 'name' => 'Study Center List',
             ],
-            'practical-Attendance' => [
-                'icon' => 'fa fa-book',
-                'url' => $urlAdd,
-                'name' => 'Practical Attendance',
-                'target' => '_blank',
-            ],
+            
             'pcp' => [
                 'icon' => 'fa fa-list',
                 'url' => 'javascript:void()',
@@ -2706,23 +2670,7 @@ class AdminSidebarWidget extends Widget
                 'url' => Url::toRoute(['/modules/study-center/renewal']),
                 'name' => 'Renew Fees',
             ],
-            'subject-expert' => [
-                'icon' => 'fa fa-user',
-                'url' => 'javascript:void(0)',
-                'name' => 'Subject Expert',
-                'children' => [
-                    [
-                        'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/subject-expert/index']),
-                        'name' => 'Summary',
-                    ],
-                    [
-                        'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/subject-expert/basic-details']),
-                        'name' => 'Add',
-                    ]
-                ],
-            ],
+            
             'accreditation' => [
                 'icon' => 'fa fa-list',
                 'url' => Url::toRoute(['/modules/study-center/accreditation-save']),
@@ -2740,6 +2688,66 @@ class AdminSidebarWidget extends Widget
                         'url' => Url::toRoute(['/bulk-transaction/index']),
                         'name' => 'Summary',
                     ],
+                ],
+            ];
+        }
+        if (!Yii::$app->user->isObeStudyCenter()) {
+            
+            $this->menu['practical-Attendance'] = [
+                'icon' => 'fa fa-book',
+                'url' => $urlAdd,
+                'name' => 'Practical Attendance',
+                'target' => '_blank',
+            ];
+
+            $this->menu['tma-marking'] = [
+                'icon' => 'fa fa-graduation-cap',
+                'url' => 'javascript:void()',
+                'name' => 'TMA Manager',
+                'children' => [
+    //                    [
+    //                        'icon' => 'fa fa-angle-double-right',
+    //                        'url' => Url::toRoute(['/modules/study-center/tma-list']),
+    //                        'name' => 'Current Session Students',
+    //                    ],
+    //                    [
+    //                        'icon' => 'fa fa-angle-double-right',
+    //                        'url' => Url::toRoute(['/modules/study-center/tma-archived-list']),
+    //                        'name' => 'Previous Year Students',
+    //                    ],
+    //                    [
+    //                        'icon' => 'fa fa-angle-double-right',
+    //                        'url' => Url::toRoute(['/modules/study-center/tma-late-fee-list']),
+    //                        'name' => 'Late Fee Students',
+    //                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/modules/study-center/tma-student-subject-list']),
+                        'name' => 'TMA Allocation',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/modules/study-center/tma-mapped-student-subject-list']),
+                        'name' => 'Mapped Students TMA Allocation',
+                    ],
+                ],
+            ];
+        
+            $this->menu['subject-expert'] = [
+                'icon' => 'fa fa-user',
+                'url' => 'javascript:void(0)',
+                'name' => 'Subject Expert',
+                'children' => [
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/subject-expert/index']),
+                        'name' => 'Summary',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/subject-expert/basic-details']),
+                        'name' => 'Add',
+                    ]
                 ],
             ];
         }
