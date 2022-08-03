@@ -15,7 +15,7 @@ $form = yii\bootstrap\ActiveForm::begin([
                 <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
                     <?=
                         $form->field($model, 'transaction_id')->textInput([
-                            'class' => 'c9n-ippt',
+                            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
                             'placeholder' => 'Transaction No'
                         ])->label(FALSE);
                   ?>
