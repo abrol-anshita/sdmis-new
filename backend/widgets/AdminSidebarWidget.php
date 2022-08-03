@@ -2753,6 +2753,21 @@ class AdminSidebarWidget extends Widget
                 ],
             ];
         }
+
+        if (Yii::$app->user->isObeStudyCenter()) {
+            $this->menu['study_centre_subject'] = [
+                'icon' => 'fa fa-graduation-cap',
+                'url' => 'javascript:void()',
+                'name' => 'Vocational Subjects',
+                'children' => [
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/study-centre-subject/study-centre-subject-save']),
+                        'name' => 'Vocational Subjects',
+                    ],
+                ],
+            ];
+        }
     }
 
     public function nodalCenterMenu()

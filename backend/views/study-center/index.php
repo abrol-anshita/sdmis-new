@@ -286,7 +286,7 @@ if(Yii::$app->user->hasMakerRole() || Yii::$app->user->hasStudyCenterAccrediatio
                                                 'template' => '<div class="dropdown scrolling__element--dropdown">'
                                     . '<a data-toggle="dropdown" class="dropdown-toggle" href="javascript:;" aria-expanded="false"><span class="icon fa fa-cog"></span>Action</a>'
                                     . '<ul class="dropdown-menu dropdown-withArrow dropdown-menu-right">'
-                                    . '{update}{delete}{logs}{comment}{view}'
+                                    . '{update}{delete}{logs}{comment}{view}{vocational-subjects}'
                                     . '</ul>'
                                     . '</div>',
                                                 'buttons' => [
@@ -328,6 +328,11 @@ if(Yii::$app->user->hasMakerRole() || Yii::$app->user->hasStudyCenterAccrediatio
 //                                                                    'class' => 'update'
 //                                                        ]);
                                                         return '<li><a class="update" href="' . yii\helpers\Url::toRoute(['study-center/remark', 'guid' => $model->guid]) . '" target="_blank"><i class="fa fa-eye"></i> View Remark </a></li>';
+                                                    },
+                                                    'vocational-subjects' => function ($url, $model, $key) {
+                                                      if($model->category == \common\models\StudyCenter::CATEGORY_OBE){
+                                                        return '<li><a class="update"  href="' . yii\helpers\Url::toRoute(['study-centre-subject/study-centre-subject-save', 'guid' => $model->guid]) . '" target="_blank"><i class="fa fa-pencil"></i> Vocational Subject Details </a></li>'; 
+                                                      }
                                                     },
                                                     
                                                         ],
