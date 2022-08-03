@@ -2578,39 +2578,80 @@ class AdminSidebarWidget extends Widget
 //                    ],
 //                ],
 //            ],
-            'tma-marking' => [
-                'icon' => 'fa fa-graduation-cap',
+            
+            
+            // 'tmareport' => [
+            //     'icon' => 'fa fa-list',
+            //     'url' => Url::toRoute(['/auth/tma-report-subject-wise']),
+            //     'name' => 'Tma Report Subject Wise',
+            // ],
+            'studymaterial' => [
+                'icon' => 'fa fa-tachometer',
+                'url' => Url::toRoute(['/modules/study-center/study-material-dispatch']),
+                'name' => 'Study Material Dispatch',
+            ],
+            'study-center' => [
+                'icon' => 'fa fa-list',
+                'url' => Url::toRoute(['/modules/study-center/study-center-list']),
+                'name' => 'Study Center List',
+            ],
+            
+            'pcp' => [
+                'icon' => 'fa fa-list',
                 'url' => 'javascript:void()',
-                'name' => 'TMA Manager',
+                'name' => 'PCP',
                 'children' => [
-//                    [
-//                        'icon' => 'fa fa-angle-double-right',
-//                        'url' => Url::toRoute(['/modules/study-center/tma-list']),
-//                        'name' => 'Current Session Students',
-//                    ],
-//                    [
-//                        'icon' => 'fa fa-angle-double-right',
-//                        'url' => Url::toRoute(['/modules/study-center/tma-archived-list']),
-//                        'name' => 'Previous Year Students',
-//                    ],
-//                    [
-//                        'icon' => 'fa fa-angle-double-right',
-//                        'url' => Url::toRoute(['/modules/study-center/tma-late-fee-list']),
-//                        'name' => 'Late Fee Students',
-//                    ],
                     [
                         'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/modules/study-center/tma-student-subject-list']),
-                        'name' => 'TMA Allocation',
+                        'url' => Url::toRoute(['/modules/study-center/pcp-schedule-student-count']),
+                        'name' => 'Batch Creation',
                     ],
                     [
                         'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/modules/study-center/tma-mapped-student-subject-list']),
-                        'name' => 'Mapped Students TMA Allocation',
+                        'url' => Url::toRoute(['/modules/study-center/batch']),
+                        'name' => 'Batch',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/modules/study-center/calendar']),
+                        'name' => 'Calendar',
                     ],
                 ],
             ],
-            'report' => [
+            'edit-profile' => [
+                'icon' => 'fa fa-edit',
+                'url' => Url::toRoute(['/modules/study-center/edit-profile']),
+                'name' => 'Edit Profile',
+            ],
+            'renew-fees' => [
+                'icon' => 'fa fa-edit',
+                'url' => Url::toRoute(['/modules/study-center/renewal']),
+                'name' => 'Renew Fees',
+            ],
+            
+            'accreditation' => [
+                'icon' => 'fa fa-list',
+                'url' => Url::toRoute(['/modules/study-center/accreditation-save']),
+                'name' => 'Accreditation Form',
+            ],
+        ];
+        if (Yii::$app->user->hasOoscManagerRole()) {
+            $this->menu['bulk_transaction'] = [
+                'icon' => 'fa fa-graduation-cap',
+                'url' => 'javascript:void()',
+                'name' => 'Bulk Transactions',
+                'children' => [
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/bulk-transaction/index']),
+                        'name' => 'Summary',
+                    ],
+                ],
+            ];
+        }
+        if (!Yii::$app->user->isObeStudyCenter()) {
+
+            $this->menu['report'] = [
                 'icon' => 'fa fa-graduation-cap',
                 'url' => 'javascript:void()',
                 'name' => 'Report Manager',
@@ -2652,61 +2693,49 @@ class AdminSidebarWidget extends Widget
                         'target' => '_blank',
                     ],
                 ],
-            ],
-            // 'tmareport' => [
-            //     'icon' => 'fa fa-list',
-            //     'url' => Url::toRoute(['/auth/tma-report-subject-wise']),
-            //     'name' => 'Tma Report Subject Wise',
-            // ],
-            'studymaterial' => [
-                'icon' => 'fa fa-tachometer',
-                'url' => Url::toRoute(['/modules/study-center/study-material-dispatch']),
-                'name' => 'Study Material Dispatch',
-            ],
-            'study-center' => [
-                'icon' => 'fa fa-list',
-                'url' => Url::toRoute(['/modules/study-center/study-center-list']),
-                'name' => 'Study Center List',
-            ],
-            'practical-Attendance' => [
+            ];
+
+            $this->menu['practical-Attendance'] = [
                 'icon' => 'fa fa-book',
                 'url' => $urlAdd,
                 'name' => 'Practical Attendance',
                 'target' => '_blank',
-            ],
-            'pcp' => [
-                'icon' => 'fa fa-list',
+            ];
+
+            $this->menu['tma-marking'] = [
+                'icon' => 'fa fa-graduation-cap',
                 'url' => 'javascript:void()',
-                'name' => 'PCP',
+                'name' => 'TMA Manager',
                 'children' => [
+    //                    [
+    //                        'icon' => 'fa fa-angle-double-right',
+    //                        'url' => Url::toRoute(['/modules/study-center/tma-list']),
+    //                        'name' => 'Current Session Students',
+    //                    ],
+    //                    [
+    //                        'icon' => 'fa fa-angle-double-right',
+    //                        'url' => Url::toRoute(['/modules/study-center/tma-archived-list']),
+    //                        'name' => 'Previous Year Students',
+    //                    ],
+    //                    [
+    //                        'icon' => 'fa fa-angle-double-right',
+    //                        'url' => Url::toRoute(['/modules/study-center/tma-late-fee-list']),
+    //                        'name' => 'Late Fee Students',
+    //                    ],
                     [
                         'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/modules/study-center/pcp-schedule-student-count']),
-                        'name' => 'Batch Creation',
+                        'url' => Url::toRoute(['/modules/study-center/tma-student-subject-list']),
+                        'name' => 'TMA Allocation',
                     ],
                     [
                         'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/modules/study-center/batch']),
-                        'name' => 'Batch',
-                    ],
-                    [
-                        'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/modules/study-center/calendar']),
-                        'name' => 'Calendar',
+                        'url' => Url::toRoute(['/modules/study-center/tma-mapped-student-subject-list']),
+                        'name' => 'Mapped Students TMA Allocation',
                     ],
                 ],
-            ],
-            'edit-profile' => [
-                'icon' => 'fa fa-edit',
-                'url' => Url::toRoute(['/modules/study-center/edit-profile']),
-                'name' => 'Edit Profile',
-            ],
-            'renew-fees' => [
-                'icon' => 'fa fa-edit',
-                'url' => Url::toRoute(['/modules/study-center/renewal']),
-                'name' => 'Renew Fees',
-            ],
-            'subject-expert' => [
+            ];
+        
+            $this->menu['subject-expert'] = [
                 'icon' => 'fa fa-user',
                 'url' => 'javascript:void(0)',
                 'name' => 'Subject Expert',
@@ -2721,25 +2750,6 @@ class AdminSidebarWidget extends Widget
                         'url' => Url::toRoute(['/subject-expert/basic-details']),
                         'name' => 'Add',
                     ]
-                ],
-            ],
-            'accreditation' => [
-                'icon' => 'fa fa-list',
-                'url' => Url::toRoute(['/modules/study-center/accreditation-save']),
-                'name' => 'Accreditation Form',
-            ],
-        ];
-        if (Yii::$app->user->hasOoscManagerRole()) {
-            $this->menu['bulk_transaction'] = [
-                'icon' => 'fa fa-graduation-cap',
-                'url' => 'javascript:void()',
-                'name' => 'Bulk Transactions',
-                'children' => [
-                    [
-                        'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/bulk-transaction/index']),
-                        'name' => 'Summary',
-                    ],
                 ],
             ];
         }
