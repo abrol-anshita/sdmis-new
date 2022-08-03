@@ -2579,49 +2579,7 @@ class AdminSidebarWidget extends Widget
 //                ],
 //            ],
             
-            'report' => [
-                'icon' => 'fa fa-graduation-cap',
-                'url' => 'javascript:void()',
-                'name' => 'Report Manager',
-                'children' => [
-                    [
-                        'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/auth/tma-report-subject-wise']),
-                        'name' => 'Tma Report Subject Wise',
-                        'target' => '_blank',
-                    ],
-                    [
-                        'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/auth/subject-expert-name-report']),
-                        'name' => 'Subject Expert Report',
-                        'target' => '_blank',
-                    ],
-                    [
-						'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/auth/student-and-subject-expert-report']),
-                        'name' => 'Tma Uploaded And Subject Expert Report',
-                        'target' => '_blank',
-                    ],
-                    [
-						'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/auth/subject-expert-and-student-name-tma-report']),
-                        'name' => 'Subject Expert & Student Name Tma Report',
-                        'target' => '_blank',
-                    ],
-                    [
-						'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/auth/subject-and-subject-expert-name-report-student-wise']),
-                        'name' => 'TMA Monitoring Report',
-                        'target' => '_blank',
-                    ],
-                    [
-						'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/auth/tma-allocation-and-evaluation-status-report-ai-wise']),
-                        'name' => 'TMA Allocation and Evaluation Status',
-                        'target' => '_blank',
-                    ],
-                ],
-            ],
+            
             // 'tmareport' => [
             //     'icon' => 'fa fa-list',
             //     'url' => Url::toRoute(['/auth/tma-report-subject-wise']),
@@ -2692,7 +2650,51 @@ class AdminSidebarWidget extends Widget
             ];
         }
         if (!Yii::$app->user->isObeStudyCenter()) {
-            
+
+            $this->menu['report'] = [
+                'icon' => 'fa fa-graduation-cap',
+                'url' => 'javascript:void()',
+                'name' => 'Report Manager',
+                'children' => [
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/auth/tma-report-subject-wise']),
+                        'name' => 'Tma Report Subject Wise',
+                        'target' => '_blank',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/auth/subject-expert-name-report']),
+                        'name' => 'Subject Expert Report',
+                        'target' => '_blank',
+                    ],
+                    [
+						'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/auth/student-and-subject-expert-report']),
+                        'name' => 'Tma Uploaded And Subject Expert Report',
+                        'target' => '_blank',
+                    ],
+                    [
+						'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/auth/subject-expert-and-student-name-tma-report']),
+                        'name' => 'Subject Expert & Student Name Tma Report',
+                        'target' => '_blank',
+                    ],
+                    [
+						'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/auth/subject-and-subject-expert-name-report-student-wise']),
+                        'name' => 'TMA Monitoring Report',
+                        'target' => '_blank',
+                    ],
+                    [
+						'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/auth/tma-allocation-and-evaluation-status-report-ai-wise']),
+                        'name' => 'TMA Allocation and Evaluation Status',
+                        'target' => '_blank',
+                    ],
+                ],
+            ];
+
             $this->menu['practical-Attendance'] = [
                 'icon' => 'fa fa-book',
                 'url' => $urlAdd,
