@@ -38,6 +38,8 @@ class StudyCentreSubject extends \yii\db\ActiveRecord
             [['guid', 'study_center_id', 'subject_code'], 'required'],
             [['study_center_id', 'subject_code', 'is_active', 'is_deleted', 'created_on', 'created_by'], 'integer'],
             [['guid'], 'string', 'max' => 36],
+            [['guid'], 'unique'],
+            [['study_center_id', 'subject_code'], 'unique', 'targetAttribute' => ['study_center_id', 'subject_code']],
             [['study_center_id'], 'exist', 'skipOnError' => true, 'targetClass' => StudyCenter::className(), 'targetAttribute' => ['study_center_id' => 'id']],
             [['subject_code'], 'exist', 'skipOnError' => true, 'targetClass' => Subject::className(), 'targetAttribute' => ['subject_code' => 'code']],
         ];
