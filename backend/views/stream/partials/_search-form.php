@@ -26,7 +26,8 @@ $form = \yii\bootstrap\ActiveForm::begin([
                 <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
                 <?=
                 $form->field($model, 'name')->textInput([
-                    'placeholder' => 'Name'
+                    'placeholder' => 'Name',
+                    'class'    => 'cop-form--container-field fs14__regular adm-u-fieldHeight48'
                 ])->label(FALSE)
             ?>
                 </div>
