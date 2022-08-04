@@ -695,7 +695,7 @@ trait StudentTmaTrait
 
     public function actionTmaStudentReAllocationSubjectList()
     {
-         try {
+        try {
             $regionalCenterCode = null;
             $model = new \common\models\search\TmaReAllocationSearch;
             $requestParams = \Yii::$app->request->queryParams;

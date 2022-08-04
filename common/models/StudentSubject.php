@@ -139,6 +139,10 @@ class StudentSubject extends BaseStudentSubject
         if (isset($params['isTmaAllocated'])) {
             $modelAQ->andWhere($tableName . '.tma_allocation_status =:isTmaAllocated', [':isTmaAllocated' => $params['isTmaAllocated']]);
         }
+
+        if (isset($params['inTmaAllocated'])) {
+            $modelAQ->andWhere(['IN', $tableName. '.tma_allocation_status', $params['inTmaAllocated']]);
+        }
         
         if (isset($params['courseGroupId'])) {
             $modelAQ->andWhere($tableName . '.course_group_id =:courseGroupId', [':courseGroupId' => $params['courseGroupId']]);

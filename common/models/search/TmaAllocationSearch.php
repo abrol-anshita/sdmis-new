@@ -171,14 +171,14 @@ class TmaAllocationSearch extends \common\models\StudentSubject
         if(isset($this->academicYearCode) && !empty($this->academicYearCode)){
             $query->andWhere('student_subject_tma_log.academic_year_code =:academicYearCode', [':academicYearCode' => $this->academicYearCode]);
         }else{
-            $blockData = \common\models\BlockDate::getActiveTmaBlock();
+            $blockData = \common\models\BlockDate::getActiveTmaBlockForLateFee();
             $query->andWhere('student_subject_tma_log.academic_year_code =:academicYearCode', [':academicYearCode' => $blockData['academicYearCode']]);
         }
 
         if(isset($this->blockCode) && !empty($this->blockCode)){
             $query->andWhere('student_subject_tma_log.block_code =:blockCode', [':blockCode' => $this->blockCode]);
         }else{
-            $blockData = \common\models\BlockDate::getActiveTmaBlock();
+            $blockData = \common\models\BlockDate::getActiveTmaBlockForLateFee();
             $query->andWhere('student_subject_tma_log.block_code =:blockCode', [':blockCode' => $blockData['blockCode']]);
         }
         if ($dataArr) {

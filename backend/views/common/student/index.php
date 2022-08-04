@@ -71,11 +71,11 @@ if (Yii::$app->user->hasStudyCenterRole()) {
             . "<option value='sendEmail'>Send Email</option>";
     
             if(!empty($searchModel->unpaid)&& Yii::$app->user->isForeignStudyCenter()){
-                $actionDropdown .= "<option value='bulkPayment' data-user='studycent'>Bulk Payment</option>";
+                // $actionDropdown .= "<option value='bulkPayment' data-user='studycent'>Bulk Payment</option>";
             }
 
             if(!empty($searchModel->ooscUnpaid)){
-                $actionDropdown .= "<option value='bulkPayment' data-user='studycent'>Bulk Payment</option>";
+                // $actionDropdown .= "<option value='bulkPayment' data-user='studycent'>Bulk Payment</option>";
             }
             
             $actionDropdown .= "</select>"
@@ -86,10 +86,10 @@ if (Yii::$app->user->hasProjectManagerRole()) {
     $actionDropdown = "<div class='cog-select'>"
             . "<select class='chzn-select selectAction'>";
     if (Yii::$app->controller->action->id == 'approved') {
-        $actionDropdown .= "<option value='pmBulkPaymentExamFee'>Bulk Payment Exam Fee</option>";
+        // $actionDropdown .= "<option value='pmBulkPaymentExamFee'>Bulk Payment Exam Fee</option>";
     }
     if (Yii::$app->controller->action->id == 'unpaid') {
-        $actionDropdown .= "<option value='pmBulkPayment'>Bulk Payment Admission</option>";
+        // $actionDropdown .= "<option value='pmBulkPayment'>Bulk Payment Admission</option>";
     }    
     $actionDropdown .= "</select></div><a href='javascript:;' class='button small grey triggerAction'>Apply</a>";
 }
@@ -264,7 +264,7 @@ $this->registerJs('CommonStudentController.listing();');
                                     'format' => 'raw', 
                                     'sortLinkOptions' => ['class' => 'sort'],
                                     'value' => function($model) use($actionUrl){
-                                     return '<a href="'.(isset($actionUrl) ? yii\helpers\Url::toRoute([$actionUrl, 'guid' => $model->guid]) : 'javascript:void(0);' ).'" class="link-blue">'.strtoupper($model->name).'</a>'; 
+                                     return '<a target="_blank" href="'.(isset($actionUrl) ? yii\helpers\Url::toRoute([$actionUrl, 'guid' => $model->guid]) : 'javascript:void(0);' ).'" class="link-blue">'.strtoupper($model->name).'</a>'; 
                                     }
                                 ],
                                 [
@@ -414,7 +414,9 @@ $this->registerJs('CommonStudentController.listing();');
                                     . '</div>',
                                     'buttons' => [
                                         'view' => function ($url, $model, $key) use($actionUrl) {
-                                            return '<li><a href="'.(isset($actionUrl) ? yii\helpers\Url::toRoute([$actionUrl, 'guid' => $model->guid]) : 'javascript:void(0);' ).'"><i class="icon fa fa-eye"></i> View Details</a></li>';
+                                            return '<li><a target="_blank" href="'.(isset($actionUrl) ? yii\helpers\Url::toRoute([$actionUrl, 'guid' => $model->guid]) : 'javascript:void(0);' ).'"><i class="icon fa fa-eye"></i> View Details</a></li>';
+                                            
+                                            
                                         },
                                         'bookStatus' => function ($url, $model, $key) use($studyCenterIsNodal) {
                                             if((Yii::$app->user->identity->role_id == \common\models\Role::ROLE_MPDD) || (Yii::$app->user->identity->role_id == \common\models\Role::ROLE_STUDYCENTER && !empty($studyCenterIsNodal))) {

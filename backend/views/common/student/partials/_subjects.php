@@ -34,11 +34,12 @@ $studentSubjects = StudentSubject::findByStudentId($model->id, $subjectParams);
                             <th>Applied For TMA</th>
                            
                             <th>TMA Submission Status</th>
+                            <th>TMA Upload Date</th>
                             <th>TMA Allocation Status</th>
                             <th>TMA Evaluation Status</th>
                             <th>TMA Marks</th>
                             <th>TMA File</th>
-                            <th>TMA Upload Date</th>
+                            
                             <?php endif; ?>
                             
                             
@@ -67,21 +68,52 @@ $studentSubjects = StudentSubject::findByStudentId($model->id, $subjectParams);
                                     ?></td>
                                     
                                     <td>
-                                        <?= $subject->result != StudentSubject::IS_RESULT_PASS && !empty(StudentSubject::getTmsStatus()[$subject->tma_received]) ? 
-                                        StudentSubject::getTmsStatus()[$subject->tma_received] : 
-                                        '-'; ?>
+                                        <?php //$subject->result != StudentSubject::IS_RESULT_PASS && !empty(StudentSubject::getTmsStatus()[$subject->tma_received]) ? 
+                                       // StudentSubject::getTmsStatus()[$subject->tma_received] : 
+                                       // '-'; ?>
+                                         <?php 
+                                         if($subject->result != StudentSubject::IS_RESULT_PASS && !empty(StudentSubject::getTmsStatus()[$subject->tma_received])){
+                                            if($subject->subjectCode->is_vocational == \common\models\Subject::IS_VOCATIONAL_YES){
+                                             echo "Not Applicable";
+                                         }else{
+                                             echo  StudentSubject::getTmsStatus()[$subject->tma_received];
+                                            }
+                                        }
+                                         ?>
+                                 
                                         
                                     </td>
                                     <td>
                                         <?php
                                         
                                         $status = $subject->tma_allocation_status  == StudentSubject::TMA_ALLOCATION_STATUS_ALLOCATED ? 'Tma Allocated' : 'Tma Allocation Pending';
+                                        
+
                                         if($subject->tma_received == common\models\StudentSubject::TMA_UPLOADED_ONLINE || $subject->tma_received == common\models\StudentSubject::TMA_UPLOADED_ONLINE_WITH_LATE_FEE){
                                             echo $status;
-                                        }else{
+                                        }elseif($subject->subjectCode->is_vocational == \common\models\Subject::IS_VOCATIONAL_YES){
+                                             echo "Not Applicable";
+                                            }else{
                                             echo "-";
                                         }
                                         ?>
+                                    </td>
+                                    <td>
+                                   <?php 
+                                        
+                                        if(empty($subject['tma_upload_date']) && empty($subject['tma_reupload_date']))
+                                        {
+                                           if($subject->subjectCode->is_vocational == \common\models\Subject::IS_VOCATIONAL_YES){
+                                             echo "Not Applicable";
+                                            }
+                                            }
+                                            
+                                        elseif(!empty($subject['tma_reupload_date'])){
+                                                echo $subject['tma_reupload_date'];
+                                        }else{
+                                                echo $subject['tma_upload_date'];
+                                        }
+                                   ?>
                                     </td>
                                     <td>
                                         <?php
@@ -89,15 +121,16 @@ $studentSubjects = StudentSubject::findByStudentId($model->id, $subjectParams);
                                         $status = $subject->tma_evaluation_status  == StudentSubject::TMA_EVALUATION_STATUS_COMPLETED ? 'Tma Evaluated' : 'Evaluation in Progress';
                                         if($subject->tma_received == common\models\StudentSubject::TMA_UPLOADED_ONLINE || $subject->tma_received == common\models\StudentSubject::TMA_UPLOADED_ONLINE_WITH_LATE_FEE){
                                             echo $status;
-                                        }else{
-                                            echo "-";
-                                        }
+                                        }elseif($subject->subjectCode->is_vocational == \common\models\Subject::IS_VOCATIONAL_YES){
+                                             echo "Not Applicable";
+                                            }
                                         ?>
                                     </td>
                                     <td>
                                         <?= !empty($subject->tma_marks) ? $subject->tma_marks : '-'; ?>
                                         
                                     </td>
+                                    <td>
                                     <?php
                                         $urlTma = Html::a('<i class="fa fa-file-pdf-o"></i>', yii\helpers\Url::toRoute(['/student/tma-marks', 'guid' => $model->guid, 'subjectCode' => $subject->subject_code]),['class' => 'media',
                                     ]);
@@ -111,19 +144,7 @@ $studentSubjects = StudentSubject::findByStudentId($model->id, $subjectParams);
                                             && Student::deleteSubjectValidation($model->id)): ?>
                                         <td><a href="javascript:;" class="deleteSubject" style="color:#e73c51" data-url="<?= $url ?>" data-guid="<?= $model->guid ?>" data-subjectCode="<?= $subject->subject_code ?>"><i class="fa fa-trash"></i></a></td>
                                     <?php endif; ?>
-                                    <td>
-                                   <?php 
-                                        if(empty($subject['tma_upload_date']) && empty($subject['tma_reupload_date']))
-                                        {
-                                           echo "-";
-                                            }
-                                        elseif(!empty($subject['tma_reupload_date'])){
-                                                echo $subject['tma_reupload_date'];
-                                        }else{
-                                                echo $subject['tma_upload_date'];
-                                        }
-                                   ?>
-                                    </td>
+                                    
                                 </tr>
                             <?php endforeach; ?>
                         <?php else: ?> 
