@@ -15,7 +15,8 @@ use common\models\LogStudentApi;
  */
 class ITIStudentApi
 {
-    private $apiUrl = 'http://164.100.68.244:8082/MIS/API/NIC/';
+    // private $apiUrl = 'http://164.100.68.244:8082/MIS/API/NIC/';
+    private $apiUrl = 'https://api.ncvtmis.gov.in/MIS/API/NIC/';
     private $studentDetailApi = 'GetTrainees';
     private $accessToken = null;
     private $body = '';
