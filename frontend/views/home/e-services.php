@@ -31,6 +31,9 @@ $this->title = 'Student Eservices';
                                                                 <td>
                                                                     <div class="is__button__container--right">
                                                                         <?php
+                                                                        if ($eservice['id'] == common\models\Eservice::REMOVE_TOC) {
+                                                                            $url = "/eservice/remove-toc?guid=" . $eservice['guid'];
+                                                                        }
                                                                         if ($eservice['id'] == common\models\Eservice::CHANGE_PART_ADMISSION) {
                                                                             $url = "/eservice/change-part-admission?guid=" . $eservice['guid'];
                                                                         }

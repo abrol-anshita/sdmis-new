@@ -341,6 +341,11 @@ class StudentEserviceController extends AdminController
                 throw new \components\exceptions\AppException('Oops! This Part Admission Eservice has not been approval.');
             }
         }
+
+        // Pending
+        if($model->eservice_id == \common\models\Eservice::REMOVE_TOC){
+            
+        }
         
         $transaction = \Yii::$app->db->beginTransaction();
         try {

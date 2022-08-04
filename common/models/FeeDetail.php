@@ -103,6 +103,7 @@ class FeeDetail extends BaseFeeDetail
     const TYPE_OOSC_REGISTRATION_FEE = 45;
 
     const RE_UPLOAD_TMA = 46;
+    const REMOVE_TOC = 48;
    
     //recheck : 300 : reval - 800
     

@@ -335,7 +335,10 @@ class StudentSubject extends BaseStudentSubject
         }        
         if(!empty($params) && !empty($params['notToc'])){
             $query->andWhere('student_subject.is_transfer_of_credit=:notToc', [':notToc' => self::IS_TOC_NO]);
-        }        
+        }
+        if(!empty($params) && !empty($params['isToc'])){
+            $query->andWhere('student_subject.is_transfer_of_credit=:isToc', [':isToc' => self::IS_TOC_YES]);
+        }         
         if(!empty($params) && !empty($params['notResultBlocked'])){
             $query->andWhere('student_subject.result!=:notResultBlocked', [':notResultBlocked' => self::IS_BLOCKED]);
         }        

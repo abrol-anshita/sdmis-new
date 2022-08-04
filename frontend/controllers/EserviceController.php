@@ -1603,7 +1603,79 @@ class EserviceController extends AppController
         }
         return $temp;
     }
-    
+    public function actionRemoveToc($guid){
+//        \common\models\StudentEservice::processAfterEServicePayment([
+//                    'studentId' => 2137392,
+//                    'studentFeeId' => 8430527
+//                ]);exit;
+        $streamCode = Yii::$app->student->identity->stream_code;
+        $mobileNo = Yii::$app->student->identity->mobile_no;
+        $email = Yii::$app->student->identity->email;
+         $eserviceModel = $this->_validateEservice($guid, [Eservice::REMOVE_TOC]);
+         $eserviceId = $eserviceModel['id'];
+         $model = new \frontend\models\eservices\RemoveToc;
+         $params['isToc'] = 1; 
+         $previous_subject = \common\models\StudentSubject::getStudentSubject($this->studentId,$params);
+         $subject = \common\models\StudentSubject::getStudentSubject(Yii::$app->student->identity->id, 
+                 ['notToc' => 1]);
+         $temp = array();
+        if (Yii::$app->request->isPost) {   
+            $postParams = Yii::$app->request->post();      
+            $subject_code = $postParams['remove_subject'];
+            $eserviceId = Eservice::REMOVE_TOC;
+            if (empty($postParams['paymentMethod'])) {
+                $this->setErrorMessage('Before payment please select a payment method.');
+                return $this->redirect(\yii\helpers\Url::toRoute(['eservice/remove-toc?guid='.$guid]));
+            }
+            
+            if (empty($postParams['remove_subject'])) {
+                $this->setErrorMessage('Please Choose atleast one subject');
+                return $this->redirect(\yii\helpers\Url::toRoute(['eservice/remove-toc?guid='.$guid]));
+            }
+            
+            $noOfUnits = 1;
+
+            $eserviceFees = Eservice::calculateEserviceFees($eserviceId, $noOfUnits, NULL, [
+                        'studentModel' => $this->_studentModel
+                    ]);
+                 // Save Student Fee & Student Fee Detail
+            $feesData = array();
+            $feesData['totalFees'] = $eserviceFees['totalFees'];
+            $feesData[\common\models\FeeDetail::REMOVE_TOC] = $eserviceFees['eservice_fee'];
+            // Saving in EserviceDetails in Session
+            $temp = array();
+            $temp['eservice_id'] = $eserviceId;
+            $temp['student_id'] = Yii::$app->student->identity->id;
+            $temp['updated_details'] = $subject_code;   
+            $studentEservices[] = $temp;
+            $feesData['otherDetails'] = json_encode($studentEservices);
+            $feesData['eserviceId'] = $eserviceId;
+            $studentFeeId = \common\models\StudentFee::addEserviceFees($feesData);
+            $params['student_fee_id'] = $studentFeeId;
+            $params['no_of_units'] = $noOfUnits;
+            $params['payment_method'] = $postParams['paymentMethod'];
+            $params['fees'] = $eserviceFees['totalFees'];
+            if (!Yii::$app->session->getIsActive()) {
+                Yii::$app->session->open();
+            }
+            Yii::$app->session['eserviceParams'] = $params;
+            Yii::$app->session->close();
+            if($postParams['paymentMethod'] == \common\models\StudentFee::PAYMENT_MODE_ICICI){
+                $this->redirect('/payment/icici/eservice');
+            }else{
+                $this->redirect('/payment/payu/eservice');
+            }
+        }
+        return $this->render('remove-toc', [
+                    'model' => $model,
+                    'mobile_no' => $mobileNo,
+                    'email' => $email,
+                    'eserviceModel' => $eserviceModel,
+                    'studentId' =>$this->studentId,
+                    'previous_subject' => $previous_subject,
+                    'subject' => $subject,
+        ]);
+    }
     public function actionChangeSubject($guid){
         $mobileNo = Yii::$app->student->identity->mobile_no;
         $email = Yii::$app->student->identity->email;
