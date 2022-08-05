@@ -145,7 +145,7 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
                                     'template' => '{view} {transaction}',
                                     'buttons' => [
                                         'view' => function ($url, $model, $key) {
-                                            return Html::a('<i class="fa fa-eye"></i>', Url::toRoute(['view-details', 'id' => $model->id]), [
+                                            return Html::a('<i class="far fa-eye"></i>', Url::toRoute(['view-details', 'id' => $model->id]), [
                                                             'title' => Yii::t('yii', 'View Details'),
                                                             'data-pjax' => '0',
                                                             'class' => 'update'

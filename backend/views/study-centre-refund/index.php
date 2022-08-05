@@ -135,7 +135,7 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
                                                         }
                                                     },
                                                     'view' => function ($url, $model, $key) {
-                                                        return Html::a('<i class="fa fa-eye"></i>',  ['view', 'guid' => Yii::$app->security->hashData($model->id, Yii::$app->params['hashKey'])], [
+                                                        return Html::a('<i class="icon far fa-eye"></i>',  ['view', 'guid' => Yii::$app->security->hashData($model->id, Yii::$app->params['hashKey'])], [
                                                                     'title' => Yii::t('yii', 'View Details'),
                                                                     'class' => 'update'
                                                         ]);
