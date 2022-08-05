@@ -13,25 +13,43 @@ $form = ActiveForm::begin([
             ],
         ]);
 ?>
-<div class="row">
-    <div class="col-md-6 col-xs-12">
-        <?=
+
+
+<div class="adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col2">
+    <?=
         $form->field($model, 'title')->textInput([
             'autofocus' => true,
-            'class' => 'c9n-ippt',
+            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
             'placeholder' => ($source == 'email' ? 'Subject' : 'Title')
         ])->label(($source == 'email' ? 'Subject' : 'Title'))
         ?>
+
+    <?=
+        $form->field($model, 'course_code', [
+            'options' => ['class' => 'form-grider cop-form design1'],
+            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+            'errorOptions' => ['class' => ' cop-form--help-block'],
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48'>{input}</div></div>{hint}\n{error}"
+        ]) ->dropDownList(
+            ['1' => 'Active', '0' => 'Inactive'], ['class' => 'chzn-select']
+    )->label('Status')
+    ?>
+      
+
+
+</div>
+
+
+
+
+
+
+<div class="row">
+    <div class="col-md-6 col-xs-12">
+       
     </div>
     <div class="col-md-6 col-xs-12">
-        <?=
-                $form->field($model, 'is_active', [
-                    'template' => "{label}\n{input}\n{hint}\n{error}",
-                ])
-                ->dropDownList(
-                        ['1' => 'Active', '0' => 'Inactive'], ['class' => 'chzn-select']
-                )->label('Status')
-        ?>
+      
     </div>
 </div>
 <?php if($source == 'email'):?>

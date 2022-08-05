@@ -7,51 +7,42 @@ use yii\widgets\Pjax;
 
 $this->params['breadcrumbs'][] = ['label' => $this->title];
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
+$url =  Url::toRoute(['create']);
+$this->params['breadcrumb'][] = ['label' => 'Dashboard / Template', 'url' => Url::toRoute(['location/add-country'])];
+$this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
+$this->params['breadcrumbMenu'][] = ['label' => 'New', 'icon' => 'fa fa-plus', 'url' => $url];
 ?>
-<div class="page__bar">
-    <div class="container">
-        <div class="row">
-            <div class="col-md-12 col-sm-12 col-xs-12">
-                <div class="section">
-                    <h2 class="section__heading"><?= $this->title ?></h2>
-                </div>
-            </div>
-        </div>
+<!-- Main container -->
+<?= \backend\widgets\breadcrumb\BreadcrumbWidget::widget() ?>
+
+<div class="adm-c-mainContainer">
+    <div class="adm-c-alert__customized" >
+       <?= $this->render('/layouts/partials/flash-message.php') ?>
     </div>
-</div>
-<div class="page-main-content">
-    <section class="container" >
-        <div class="content-wrap">
-            <div class="row">
-                <div class="col-md-12 col-sm-12 col-xs-12">
-                    <?= $this->render('/layouts/partials/flash-message.php') ?>
-                    <section class="widget__wrapper">
+        <div class="adm-c-tableGrid  adm-c-tableGrid-xs design2">
+            <div class="adm-c-tableGrid__wrapper">
+                <div class="adm-c-tableGrid__wrapper__head">
+                  
+                    <section class="adm-c-tableGrid__container">
                         <div class="table__structure table__structure-scrollable">
-                            <div class="table__structure__head">
-                                <div class="section-head">
-                                    <div class="section-head--title"><?= $this->title ?></div>
-                                    <div class="section-head__optionSets">
-                                        <div class="section-head__optionSets--filter" style="flex: none"></div>
-                                        <div class="section-head__optionSets--addButton">
-                                            <a class="" href="<?= Url::toRoute(['create']) ?>"><i class="fa fa-plus"></i> New</a>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
+                       
                             <?php Pjax::begin(['id' => 'MessageTemplateList']); ?>
                             <?php
                             $gridView = GridView::begin([
                                         'tableOptions' => [
                                             'class' => 'table'
                                         ],
-                                        'summary' => "<div class='summary'>Showing <b>{begin} - {end}</b> of <b>{totalCount}</b> items.</div>",
-                                        'layout' => "<div class='table-responsive scrolling $noDataClass'>{items}</div>\n<div class='table__bottom-section'><div class='summary'>{summary}</div>\n<div class='table__bottom-section--pagination'>{pager}</div></div>",
+                                        'summary' => "<div class='summary'>Showing <strong>{begin} - {end}</strong> of <strong>{totalCount}</strong> items.</div>",
+                                        'layout' => "<div class='summary adm-u-flexed adm-u-align-center adm-u-justify-btw cmb-15'><div class='grid__results-summary'>{summary}</div><div class='summary-actions'>{pager}</div></div><div class='adm-c-tableGrid__box table-responsive withScroll $noDataClass'>{items}</div><div class='summary adm-u-flexed adm-u-align-center adm-u-justify-btw cmb-15'><div class='grid__results-summary'>{summary}</div><div class='summary-actions'>{pager}</div></div>",
                                         'dataProvider' => $dataProvider,
-                                        'filterSelector' => "input[name='MessageTemplateSearch[search]']",
+                                        'filterSelector' => "input[name='StateSearch[search]']",
                                         'emptyTextOptions' => ['class' => 'empty text-center'],
                                         'pager' => [
+                                            'options' => ['class' =>  'pagination  cmr-10'],
                                             'prevPageLabel' => 'Previous',
                                             'nextPageLabel' => 'Next',
+                                            'linkOptions' => ['class' => 'page-link'],
+                                            'linkContainerOptions' => ['class' => 'page-item']
                                         ],
                                         'columns' => [
                                             ['class' => 'yii\grid\SerialColumn'],
@@ -102,14 +93,14 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
                                                 'template' => '{update}',
                                                 'buttons' => [
                                                     'update' => function ($url, $model, $key) {
-                                                        return Html::a('<i class="fa fa-pencil"></i>', Url::toRoute(['update', 'guid' => $model->guid]), [
+                                                        return Html::a('<i class="icon far fa-edit"></i>', Url::toRoute(['update', 'guid' => $model->guid]), [
                                                                     'title' => Yii::t('yii', 'Update'),
                                                                     'data-pjax' => '0',
                                                                     'class' => 'update'
                                                         ]);
                                                     },
                                                     'delete' => function ($url, $model, $key) {
-                                                        return Html::a('<i class="fa fa-trash"></i>', 'javascript:;', [
+                                                        return Html::a('<i class="icon far fa-trash-alt"></i>', 'javascript:;', [
                                                                     'title' => Yii::t('yii', 'Delete'),
                                                                     'data-url' => Url::toRoute(['delete', 'guid' => $model->guid]),
                                                                     'class' => 'deleteRecord',
@@ -138,5 +129,5 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
                 </div> 
             </div>
         </div>
-    </section>
+    
 </div>

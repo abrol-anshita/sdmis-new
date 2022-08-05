@@ -458,7 +458,7 @@ $this->registerJs('CommonStudentController.listing();');
                                 },
                             ],
                             'headerOptions' => [
-                                'class' => 'scrolling__element head'
+                                'class' => 'action__column'
                             ],
                             'contentOptions' => [
                                 'class' => 'action__column'
