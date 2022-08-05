@@ -3661,9 +3661,9 @@ class Student extends BaseStudent implements IdentityInterface
             return false;
         }
       
-        $examValidFrom = date('Y-m-d', strtotime($blockDateModel['exam_valid_from']));
-        $examValidUpto = date('Y-m-d', strtotime($blockDateModel['exam_valid_upto']));
-        if ($currentDate >= $examValidFrom && $currentDate <= $examValidUpto) {
+        $tmaFeeStartDate = date('Y-m-d', strtotime($blockDateModel['tma_fee_start_date']));
+        $tmaFeeEndDate = date('Y-m-d', strtotime($blockDateModel['tma_fee_extended_date']));
+        if ($currentDate >= $tmaFeeStartDate && $currentDate <= $tmaFeeEndDate) {
             return true;
         }
         return false;
