@@ -316,6 +316,11 @@ use common\models\Student;
                                                 OBE Registrations
                                             </a>
                                             <ul class="sub-sub-menu">
+                                                    <li>
+                                                    <a href="<?= Url::toRoute(['modules/obe-registration/obe']) ?>"> 
+                                                       OBE 
+                                                    </a>
+                                                </li> 
                                                 <li>
                                                     <a href="<?= Url::toRoute(['modules/obe-registration/index', 'stream_code' => Stream::STREAM_5CODE, 'block_code' => $obeBlockCode]) ?>"> 
                                                         Apply for OBE Registration <?= $academicYearCode; ?> - <?= $academicYearCode + 1; ?>

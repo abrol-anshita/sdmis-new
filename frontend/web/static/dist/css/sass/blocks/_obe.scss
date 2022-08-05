@@ -1,0 +1,40 @@
+/* OBE Banner section
+================================ */
+.obebanner {
+   margin-top: -20px;
+   &__imgsection {
+        width: 100%;
+        & .u-img {
+            width: 100%;
+            height: auto;
+        }
+    }
+
+    
+}
+
+.obecontent {
+    padding-top:30px;
+    padding-bottom:30px;
+    &__aboutsection {
+        @include flexbox();
+        @include align-items(center);
+        @include justify-content(space-between);
+        & .aboutcontent {
+            width: 50%;
+            & .head {
+                @include font-size(30);  
+                @extend .font-exBold;
+                color: $warning;
+            }
+            & .text{
+                @extend .font-regular;
+                color:#333;
+            }
+        }
+        & .curriculum {
+            width: 40%;
+           
+        }
+    }
+}
