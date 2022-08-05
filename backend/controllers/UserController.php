@@ -237,41 +237,69 @@ class UserController extends AdminController
         return $this->redirect(\Yii::$app->homeUrl);
     }
 
-    public function actionResetPassword()
+    public function actionResetSubjectExpertPassword($guid)
     {
-        $postData = Yii::$app->request->post();
-
-        if (empty($postData['guid'])) {
-            throw new \components\exceptions\AppException('Missing Required Parameters.');
-        }
-        try{
-           $resetPassword = $this->generateRandomPasswordAndSendEmail($postData);
-        }
-        catch (\Exception $ex) {
-            throw new  \components\exceptions\AppException("Some issue occured while reseting password.");
-        }
-        if($resetPassword){
-            return \components\Helper::outputJsonResponse(
-            [
-                'success' => 1,
-                'message' => 'New Password sent successfully to the Registered Email of the Subject Expert '
-            ]);
+        $user = $this->findByModel($guid);
+        if(empty($user)){
+            throw new \components\exceptions\AppException("Sorry, You are trying to access Subject Expert doesn't exists or deleted.");
         }
         
-    }
+        
+        $model = new \backend\models\ResetSubjectExpertPassword();
+        $model->user_id = $user->id;
 
-    private function generateRandomPasswordAndSendEmail($params = [])
-    {
-        //Send Random Password in email
-        if (!empty($params['guid'])) {
-            $model = $this->findByModel($params['guid']);
-
-            $randomPasswordModel = User::generateRandomPassword($model['email']);
-            
-            return Yii::$app->email->resetSubjectExpertPasswordEmail($model['email'], $model['username'], $randomPasswordModel['password']);
+        if (Yii::$app->request->isPost) {
+            if ($model->load(Yii::$app->request->post()) && $model->validate() && $model->save()) {
+                $this->setSuccessMessage('Subject Expert password updated successfully.');
+                return $this->redirect(\yii\helpers\Url::toRoute(['home/index']));
+            }
+            else {
+               $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
+            }
         }
-        return false;
+        return $this->render('/subject-expert/_change-password', [
+            'model' => $model,
+        ]);
     }
 
+    //Reset password for subject expert process commented for time being as change password option given
+
+    // public function actionResetPassword()
+    // {
+    //     $postData = Yii::$app->request->post();
+
+    //     if (empty($postData['guid'])) {
+    //         throw new \components\exceptions\AppException('Missing Required Parameters.');
+    //     }
+    //     try{
+    //        $resetPassword = $this->generateRandomPasswordAndSendEmail($postData);
+    //     }
+    //     catch (\Exception $ex) {
+    //         throw new  \components\exceptions\AppException("Some issue occured while reseting password.");
+    //     }
+    //     if($resetPassword){
+    //         return \components\Helper::outputJsonResponse(
+    //         [
+    //             'success' => 1,
+    //             'message' => 'New Password sent successfully to the Registered Email of the Subject Expert '
+    //         ]);
+    //     }
+        
+    // }
+
+    // private function generateRandomPasswordAndSendEmail($params = [])
+    // {
+    //     //Send Random Password in email
+    //     if (!empty($params['guid'])) {
+    //         $model = $this->findByModel($params['guid']);
+
+    //         $randomPasswordModel = User::generateRandomPassword($model['email']);
+            
+    //         return Yii::$app->email->resetSubjectExpertPasswordEmail($model['email'], $model['username'], $randomPasswordModel['password']);
+    //     }
+    //     return false;
+    // }
+
+    //Reset password for subject expert process commented for time being as change password option given
     
 }
