@@ -45,7 +45,9 @@ class StudyCentreSubjectForm extends Model
                
                 $subjectAdded = $this->subjectAdded;
                 foreach ($this->subject_code as $courseCode => $selectedSubjects) {
-                    if(empty($selectedSubjects)){continue;}
+                    if(empty($selectedSubjects)){
+                        continue;
+                    }
 
                     if((count($selectedSubjects) > $subjectCodeLimit || (isset($subjectAdded[$courseCode]) && count($subjectAdded[$courseCode]) > $subjectCodeLimit)) ){
                         $this->subject_code[$courseCode] = $subjectAdded[$courseCode];
