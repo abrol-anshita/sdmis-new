@@ -42,32 +42,37 @@ class StudyCentreSubjectForm extends Model
 
             $subjectCodeLimit  = 3;
             if (!empty($this->subject_code)) {
+               
                 $subjectAdded = $this->subjectAdded;
-                if(!empty($this->subject_code) && (count($this->subject_code) > $subjectCodeLimit || count($subjectAdded) > $subjectCodeLimit)){
-                    $this->subject_code = $subjectAdded;
-                    throw new \components\exceptions\AppException('Maxiumum 3 subjects allowed.');
-                }
-                foreach ($this->subject_code as $subjectCode) {
-                    if (in_array($subjectCode, $subjectAdded)) {
-                        continue;
-                    }
+                foreach ($this->subject_code as $courseCode => $selectedSubjects) {
+                    if(empty($selectedSubjects)){continue;}
 
-                    if (!is_numeric($subjectCode) || empty(trim($subjectCode))) {
-                        $this->addError('subject_code', 'Invalid subject');
-                        return FALSE;
+                    if((count($selectedSubjects) > $subjectCodeLimit || (isset($subjectAdded[$courseCode]) && count($subjectAdded[$courseCode]) > $subjectCodeLimit)) ){
+                        $this->subject_code[$courseCode] = $subjectAdded[$courseCode];
+                        throw new \components\exceptions\AppException('Maxiumum '.$subjectCodeLimit.' subjects allowed.');
                     }
-
-                    $subjectsModel = new StudyCentreSubject;
-                    $subjectsModel->subject_code = $subjectCode;
-                    $subjectsModel->study_center_id = $this->study_center_id;
-                    
-                    if (!$subjectsModel->save()) {
-                        $this->addError('subject_code', \components\Helper::convertModelErrorsToString($subjectsModel->getErrors()));
-                        return false;
-                    }                      
+                    foreach ($selectedSubjects as $subjectCode) {
+                        if (isset($subjectAdded[$courseCode]) && in_array($subjectCode, $subjectAdded[$courseCode])) {
+                            continue;
+                        }
+    
+                        if (!is_numeric($subjectCode) || empty(trim($subjectCode))) {
+                            $this->addError('subject_code['.$courseCode.']', 'Invalid subject');
+                            return FALSE;
+                        }
+    
+                        $subjectsModel = new StudyCentreSubject;
+                        $subjectsModel->subject_code = $subjectCode;
+                        $subjectsModel->study_center_id = $this->study_center_id;
+                        
+                        if (!$subjectsModel->save()) {
+                            $this->addError('subject_code['.$courseCode.']', \components\Helper::convertModelErrorsToString($subjectsModel->getErrors()));
+                            return false;
+                        }                      
+                    }
                 }
             } else {
-                $this->addError('subject_code', 'Subject is required.');
+                $this->addError('subject_code['.$courseCode.']', 'Subject is required.');
                 return false;
             }
             
@@ -75,7 +80,7 @@ class StudyCentreSubjectForm extends Model
 
         } catch (\Exception $ex) {
             $transaction->rollBack();
-            $this->addError('subject_code', $ex->getMessage());
+            $this->addError('subject_code['.$courseCode.']', $ex->getMessage());
             return false;
             // throw new \components\exceptions\AppException($ex->getMessage());
         }
@@ -89,13 +94,22 @@ class StudyCentreSubjectForm extends Model
         }
        
         $subjects = StudyCentreSubject::findByStudyCenterId($this->study_center_id, [
+            'selectCols' => [
+                'study_centre_subject.*',
+                'subject.course_code'
+            ],
+            'joinWithSubject' => 'leftJoin',
             'resultCount' => ModelCache::RETURN_ALL, 
             'isActive' => 1
         ]);
 
         if (!empty($subjects)) {
-            $subjectCodes = array_column($subjects, 'subject_code');
-            $this->subject_code = $this->subjectAdded = $subjectCodes;
+            $subjectCodes = \yii\helpers\ArrayHelper::map($subjects,'subject_code','subject_code','course_code');
+            foreach($subjectCodes as $courseCode => $data){
+                $values = array_values($data); 
+                $this->subject_code[$courseCode] = $values;
+                $this->subjectAdded[$courseCode] = $values;
+            }
         }
     }
 

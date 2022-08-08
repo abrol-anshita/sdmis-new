@@ -81,6 +81,11 @@ class StudyCentreSubject extends BaseStudyCentreSubject
             $modelAQ->andWhere($tableName.'.study_center_id =:studyCenterId', [':studyCenterId' => $params['studyCenterId']]);
         }
 
+        if (isset($params['joinWithSubject'])) {
+            $modelAQ->{$params['joinWithSubject']}('subject', $tableName.'.subject_code = subject.code');
+        }
+
+
         
         // echo $modelAQ->createCommand()->getRawSql();
 

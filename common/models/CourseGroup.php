@@ -22,6 +22,10 @@ class CourseGroup extends BaseCourseGroup
     const SECONDARY_LANGUAGE_GROUP2 = 3;
     const SR_SECONDARY_LANGUAGE_GROUP1 = 11;
     const SR_SECONDARY_LANGUAGE_GROUP2 = 12;
+
+    const LEVEL_A_PRE_VOCATIONAL_ID = 16;
+    const LEVEL_B_PRE_VOCATIONAL_ID = 19;
+    const LEVEL_C_PRE_VOCATIONAL_ID = 22;
     
     const SEC_ODE_GROUP = 23;
     const SR_SEC_ODE_GROUP = 24;
@@ -110,8 +114,12 @@ class CourseGroup extends BaseCourseGroup
             $modelAQ->select($tableName . '.*');
         }
 
-        if (isset($params['id'])) {
-            $modelAQ->andWhere($tableName . '.id =:id', [':id' => $params['id']]);
+        if (isset($params['id']) && !empty($params['id'])) {
+            if(is_array($params['id'])){
+                $modelAQ->andWhere(['IN',$tableName.'.id',$params['id']]);
+            } else {
+                $modelAQ->andWhere($tableName . '.id =:id', [':id' => $params['id']]);
+            }
         }
 
         if (isset($params['guid'])) {
@@ -121,7 +129,15 @@ class CourseGroup extends BaseCourseGroup
         if (isset($params['courseCode'])) {
             $modelAQ->andWhere($tableName . '.course_code =:courseCode', [':courseCode' => $params['courseCode']]);
         }
-        
+
+        if (isset($params['joinWithCourse'])) {
+            $modelAQ->{$params['joinWithCourse']}('course', 'course.code = course_group.course_code');
+
+            if (isset($params['courseCodeInCourseTbl'])) {
+                $modelAQ->andWhere(['IN','course.code',$params['courseCodeInCourseTbl']]);
+            }
+        }
+            
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
 
@@ -190,6 +206,7 @@ class CourseGroup extends BaseCourseGroup
         if(!empty($courseCode)){
             $queryParams['courseCode'] = $courseCode;
         }
+        $queryParams = \yii\helpers\ArrayHelper::merge($queryParams,$params);
         $list = [];
         $courseGroupModels = self::findByParams($queryParams);
         if(empty($courseGroupModels)){
@@ -199,6 +216,13 @@ class CourseGroup extends BaseCourseGroup
         foreach ($courseGroupModels as $key => $courseGroupModel) {
             $list[$courseGroupModel['id']]['name'] = $courseGroupModel['name'];
             $list[$courseGroupModel['id']]['maxLimit'] = $courseGroupModel['max_limit'];
+
+            if(isset($courseGroupModel['courseName'])){
+                $list[$courseGroupModel['id']]['courseName'] = $courseGroupModel['courseName'];
+            }
+            if(isset($courseGroupModel['courseCode'])){
+                $list[$courseGroupModel['id']]['courseCode'] = $courseGroupModel['courseCode'];
+            }
         }
         return $list;
     }

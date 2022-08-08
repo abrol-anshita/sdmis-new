@@ -173,6 +173,17 @@ var StudyCenterController = (function ($) {
                 });
             });
         },
+        levelMaxLimit: function(){
+            $(document).ready(function () {
+                $('.levelCourseDropdown').each(function () {
+                    $('.levelCourseDropdown').chosen({
+                        max_selected_options: $(this).data('maxlimit'),
+                        width: '100%'
+                    });
+                });
+            });
+           
+        },
 //        inactiveSC: function() {
 //           
 //          $('.updateStatus').on('click', function(e) {
