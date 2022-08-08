@@ -79,6 +79,19 @@ class CourseGroupSubject extends BaseCourseGroupSubject
             }
         }
 
+        if (isset($params['joinCourseGroup']) && in_array($params['joinCourseGroup'], ['innerJoin', 'leftJoin', 'rightJoin'])) {
+            $modelAQ->{$params['joinCourseGroup']}('course_group', 'course_group.id = course_group_subject.id');
+
+            if (isset($params['joinWithCourse'])) {
+                $modelAQ->{$params['joinWithCourse']}('course', 'course.code = course_group.course_code');
+
+                if (isset($params['courseCode'])) {
+                    $modelAQ->andWhere('IN','course.code',  $params['courseCode']);
+                }
+            }
+            
+        }
+
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
 
@@ -116,7 +129,7 @@ class CourseGroupSubject extends BaseCourseGroupSubject
                 $list[$value['subject_code']] = $value['subject_code'] . '-' . $value['name'];
             }
         }
-        if ($params['isPilot'] == Student::IS_PILOT_YES) {
+        if (isset($params['isPilot']) && $params['isPilot'] == Student::IS_PILOT_YES) {
             $pilotSubjects = Subject::getSubjectDropdown($params['courseCode'], [
                 'isPilot' => Student::IS_PILOT_YES
             ]);

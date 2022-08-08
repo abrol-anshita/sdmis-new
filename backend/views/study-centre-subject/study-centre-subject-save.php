@@ -3,7 +3,9 @@ use yii\helpers\Url;
 use yii\helpers\Html;
 use yii\helpers\ArrayHelper;
 use yii\bootstrap\ActiveForm;
+use common\models\CourseGroup;
 
+$this->registerJs('StudyCenterController.levelMaxLimit();');
 $this->title =  "Study Centre Vocational Subject Form";
 ?>
 <?php
@@ -17,6 +19,29 @@ $form = ActiveForm::begin([
 ?>
 <?= $this->render('/layouts/partials/_breadcrumb.php') ?>
 <?php
+$courseGroups = CourseGroup::getCourseGroupDropDown(null,[
+    'selectCols' => [
+        'course_group.*',
+        'course.name as courseName',
+        'course.code as courseCode',
+    ],
+    'joinWithCourse' => 'innerJoin',
+    'courseCodeInCourseTbl' => [
+        \common\models\Course::OBE_LEVEL_A,
+        \common\models\Course::OBE_LEVEL_B,
+        \common\models\Course::OBE_LEVEL_C,
+    ],
+    'id' => [
+        \common\models\CourseGroup::LEVEL_A_PRE_VOCATIONAL_ID,
+        \common\models\CourseGroup::LEVEL_B_PRE_VOCATIONAL_ID,
+        \common\models\CourseGroup::LEVEL_C_PRE_VOCATIONAL_ID,
+    ],
+    'orderBy' => [
+        'course.name' => SORT_ASC
+    ]
+]);
+  // print_r($postData);
+            // die;
 if (Yii::$app->user->hasStudyCenterRole()) {
 ?>
 <section class="widget__wrapper">
@@ -28,18 +53,28 @@ if (Yii::$app->user->hasStudyCenterRole()) {
                     <section class="widget__wrapper">
                         <div class="row">
                             <?= Html::activeHiddenInput($model, 'study_center_id') ?>
-                            
+                            <?php
+                                foreach ($courseGroups as $CourseGroupId => $courseGroup) {
+
+                                $htmlParams = [
+                                    'class' => 'levelCourseDropdown',
+                                    'data-maxLimit' => $courseGroup['maxLimit'],
+                                    'multiple' => 'multiple',
+                                ];
+                                
+                            ?>
                             <div class="col-md-6 col-xs-6">
                                 <?=
-                                    $form->field($model, 'subject_code', [
+                                    $form->field($model, 'subject_code['.$courseGroup['courseCode'].']', [
                                         'template' => "{label}\n <div class=''>{input} </div> \n{hint}\n{error}",
                                         'labelOptions' => ['class' => 'is__form__label']])
-                                    ->dropDownList(\common\models\Subject::getSubjectDropdown(NULL, [
-                                        'isvocational' => \common\models\Subject::IS_VOCATIONAL_YES,
-                                    ]), ['class' => 'chzn-select chznSearchSingle', 'prompt' => 'Select Subject','multiple' => 'multiple', 'max_selected_options' => 3])
-                                    ->label('<span class="is__form__label--title">Select Vocational Subject-(Maximum 3)</span>');
+                                    ->dropDownList(\common\models\CourseGroupSubject::getCourseGroupSubjectDropdown($CourseGroupId , null), $htmlParams)
+                                    ->label('<span class="is__form__label--title">'.$courseGroup['courseName'].' - Course ' . $courseGroup['name'] . ' - Maximum Subjects ' . $courseGroup['maxLimit'] . '</span>');
                                 ?>
                             </div>
+                            <?php
+                                }
+                            ?>    
                         </div>
                         <div class="row">
                             <div class="col-md-12 col-xs-12">
