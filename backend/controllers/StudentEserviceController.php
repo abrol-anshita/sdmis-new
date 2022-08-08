@@ -318,8 +318,7 @@ class StudentEserviceController extends AdminController
         }
 
         $model = $this->findByModel($postParams['requestGuid']);
-        $studentModal= \common\models\Student::findById($model->student_id);
-        $studentModel = \common\models\Student::findById($model->student_id, [
+        $studentModal= \common\models\Student::findById($model->student_id, [
                     'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
         ]);
         if($studentModal['is_deleted'] == 1){
@@ -334,19 +333,13 @@ class StudentEserviceController extends AdminController
         }
         
         if($model->eservice_id == \common\models\Eservice::CHANGE_PART_ADMISSION){
-            $subjects = \common\models\StudentSubject::getStudentSubject( $studentModel->id, ['notToc' => 1,
+            $subjects = \common\models\StudentSubject::getStudentSubject( $studentModal->id, ['notToc' => 1,
         ]);
             $mainSubjectsCount = count($subjects);      
             if($mainSubjectsCount>=4){
                 throw new \components\exceptions\AppException('Oops! This Part Admission Eservice has not been approval.');
             }
         }
-
-        // Pending
-        if($model->eservice_id == \common\models\Eservice::REMOVE_TOC){
-            
-        }
-        
         $transaction = \Yii::$app->db->beginTransaction();
         try {
 
@@ -1086,6 +1079,22 @@ class StudentEserviceController extends AdminController
                 throw new \components\exceptions\AppException('Oops! Unable to save ' . json_encode($studentModel->errors));
             }
             }
+        }
+        
+        if ($model->eservice_id == \common\models\Eservice::CHANGE_COURSE) {
+            $courseCode = $model->updated_details;
+             $studentModel->course_code = $courseCode;
+             $studentModel->modified_by = Yii::$app->user->id;
+             $studentModel->form_step = 3;
+             $studentModel->application_status = 0;
+             if (!$studentModel->save()) {
+                throw new \components\exceptions\AppException('Oops! Unable to save ' . json_encode($studentModel->errors));
+            }
+           // $Subjects =\common\models\StudentSubject::findByStudentId($studentModel->id,['resultCount' => ModelCache::RETURN_ALL]);
+            \common\models\StudentSubject::deleteAll(['student_id' => $studentModel->id]);
+            \common\models\StudentStudyCenter::deleteAll(['student_id' => $studentModel->id]);
+             $this->setSuccessMessage('Course changed successfully.');
+
         }
         
     }

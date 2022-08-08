@@ -63,8 +63,9 @@ class Eservice extends BaseEservice {
     const REVISED_PASSING_CERTIFICATE = 48;
     const REVISED_MIGRATION_CERTIFICATE = 49;
     const CHANGE_STUDENT_SIGNATURE = 50;
-    CONST RE_UPLOAD_TMA = 53;
+    const RE_UPLOAD_TMA = 53;
     const REMOVE_TOC = 57;
+    const CHANGE_COURSE = 58;
     
     const VALIDATION_TYPE_DURATION = 1;
     const VALIDATION_TYPE_CHANGE = 2;
@@ -418,6 +419,7 @@ class Eservice extends BaseEservice {
     public static function getSubjectChange()
     {
         return [ 
+            self::CHANGE_COURSE,
             self::REMOVE_TOC,
             self::CHANGE_PART_ADMISSION,
             self::CHANGE_SUBJECT,    
@@ -497,7 +499,8 @@ class Eservice extends BaseEservice {
             self::REVISED_MIGRATION_CERTIFICATE => "/eservice/duplicate-document?guid=",
             self::CHANGE_STUDENT_SIGNATURE => "/eservice/change-student-signature?guid=",
             self::RE_UPLOAD_TMA => "/eservice/re-upload-tma?guid=",
-            self::REMOVE_TOC => "/eservice/remove-toc?guid="    
+            self::REMOVE_TOC => "/eservice/remove-toc?guid=",
+            self::CHANGE_COURSE => "/eservice/change-course?guid="
         ];
     }
     

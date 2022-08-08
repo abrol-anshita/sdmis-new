@@ -10,6 +10,7 @@ use common\models\caching\ModelCache;
 use common\models\StudentEservice;
 use common\models\Student;
 use common\models\OtpLogs;
+use common\models\Course;
 
 /**
  * Description of EServiceControoler
@@ -531,7 +532,7 @@ class EserviceController extends AppController
                     $eserviceFees = Eservice::calculateEserviceFees($eserviceId, $noOfUnits, NULL, [
                         'studentModel' => $this->_studentModel
                     ]);
-                    
+     
                     // Save Student Fee & Student Fee Detail
                     $feesData = $eserviceFees;
                     $feesData[\common\models\FeeDetail::CORRECTION_FEE] = $eserviceFees['eservice_fee'];
@@ -1296,21 +1297,29 @@ class EserviceController extends AppController
 //                    'studentId' => 2137392,
 //                    'studentFeeId' => 8430504
 //                ]);exit;
+        $previous_qual_status_pass = Yii::$app->student->identity->previous_qualification_status;
+        $previous_qualification_id = Yii::$app->student->identity->previous_qualification_id;
+        $part_admission = Yii::$app->student->identity->part_admission;
+        $current_course = Yii::$app->student->identity->course_code;
+        if($part_admission == \common\models\Student::IS_PART_ADMISSION_YES && $previous_qual_status_pass = \common\models\Student::PREVIOS_QUAL_STATUS_PASS && $previous_qualification_id >= \common\models\ListType::PREV_QUAL_X){
+            if($current_course == \common\model\course::SECONDARY){
+                throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
+            }
+            if($current_course == \common\model\course::SENIOR_SECONDARY){
+                throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
+            }
+        }
         $id = Yii::$app->student->identity->id;
-        $enrollmentNo = Yii::$app->student->identity->enrollment_no;
-        $streamCode = Yii::$app->student->identity->stream_code;
         $mobile_no = Yii::$app->student->identity->mobile_no;
         $email = Yii::$app->student->identity->email;
         $eserviceModel = $this->_validateEservice($guid, [Eservice::CHANGE_PART_ADMISSION]);
         $eserviceId = $eserviceModel['id'];
-        $title = 'Change Part Admission'; 
-        
+        $title = 'Change Part Admission';  
          $model = new \frontend\models\eservices\ChangePartAdmission;
          $subjects = \common\models\StudentSubject::getStudentSubject($id, [
             'notToc' => 1,
         ]);
         $mainSubjectsCount = count($subjects);
-        $part_admission = Yii::$app->student->identity->part_admission;
         if($mainSubjectsCount>=4 && $part_admission == \common\models\Student::IS_PART_ADMISSION_NO){
             throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
         }
@@ -1345,7 +1354,7 @@ class EserviceController extends AppController
              // Save Student Fee & Student Fee Detail
                     $feesData = array();
                     $feesData = $eserviceFees;
-                    $feesData[\common\models\FeeDetail::PART_ADMISSION_REGISTRATION_FEE_PER_SUBJECT] = $eserviceFees['eservice_fee'];
+                    $feesData[\common\models\FeeDetail::CHANGE_PART_ADMISSION] = $eserviceFees['eservice_fee'];
                     unset($feesData['eservice_fee']);
                     $temp = array();
                     $temp['eservice_id'] = $eserviceId;
@@ -1603,6 +1612,80 @@ class EserviceController extends AppController
         }
         return $temp;
     }
+    public function actionChangeCourse($guid){
+        $applicationStatus = Yii::$app->student->identity->application_status;
+        if($applicationStatus == \common\models\Student::APPLICATION_STATUS_APPROVED){   
+            throw new \components\exceptions\AppException('You are not allowed to perform this action.', 403);
+        }
+        $mobileNo = Yii::$app->student->identity->mobile_no;
+        $email = Yii::$app->student->identity->email;
+        $courseCode = Yii::$app->student->identity->course_code;
+        $courseName = Course::getNameByCode($courseCode);
+        $eserviceModel = $this->_validateEservice($guid, [Eservice::CHANGE_COURSE]);
+        $eserviceId = $eserviceModel['id'];
+        $model = new \frontend\models\eservices\ChangeCourse;
+        $courses = \common\models\Course::getAllCourseDropdown();
+         $temp = array();
+       if (Yii::$app->request->isPost) {   
+            $postParams = Yii::$app->request->post();      
+            $changeCourse = $postParams['change_course'];
+            $eserviceId = Eservice::CHANGE_COURSE;
+            if (empty($postParams['paymentMethod'])) {
+                $this->setErrorMessage('Before payment please select a payment method.');
+                return $this->redirect(\yii\helpers\Url::toRoute(['eservice/change-course?guid='.$guid]));
+            }
+            
+            if (empty($postParams['change_course'])) {
+                $this->setErrorMessage('Please Choose atleast one subject');
+                return $this->redirect(\yii\helpers\Url::toRoute(['eservice/change-course?guid='.$guid]));
+            }  
+            $noOfUnits = 1;
+            $eserviceFees = Eservice::calculateEserviceFees($eserviceId, $noOfUnits, NULL, [
+                        'studentModel' => $this->_studentModel
+                    ]);
+            // Save Student Fee & Student Fee Detail                   
+            $feesData = array();
+            $feesData = $eserviceFees;
+            $feesData[\common\models\FeeDetail::CHANGE_COURSE] = $eserviceFees['eservice_fee'];
+            unset($feesData['eservice_fee']);
+            // Saving in EserviceDetails in Session
+            $temp = array();
+            $temp['eservice_id'] = $eserviceId;
+            $temp['student_id'] = Yii::$app->student->identity->id;
+            $temp['updated_details'] = $changeCourse;   
+            $studentEservices[] = $temp;
+            $feesData['otherDetails'] = json_encode($studentEservices);
+            $feesData['eserviceId'] = $eserviceId;
+            $studentFeeId = \common\models\StudentFee::addEserviceFees($feesData);
+            $params['student_fee_id'] = $studentFeeId;
+            $params['no_of_units'] = $noOfUnits;
+            $params['payment_method'] = $postParams['paymentMethod'];
+            $params['fees'] = $eserviceFees['totalFees'];
+            if (!Yii::$app->session->getIsActive()) {
+                Yii::$app->session->open();
+            }
+            Yii::$app->session['eserviceParams'] = $params;
+            Yii::$app->session->close();
+            if($postParams['paymentMethod'] == \common\models\StudentFee::PAYMENT_MODE_ICICI){
+                $this->redirect('/payment/icici/eservice');
+            }else{
+                $this->redirect('/payment/payu/eservice');
+            }
+        }
+        return $this->render('change-course', [
+                    'model' => $model,
+                    'mobile_no' => $mobileNo,
+                    'email' => $email,
+                    'courseCode' => $courseCode,
+                    'courseName' => $courseName,
+                    'courses' => $courses,
+                    'eserviceModel' => $eserviceModel,
+                    'studentId' =>$this->studentId,
+        ]);
+        
+       
+    }
+        
     public function actionRemoveToc($guid){
 //        \common\models\StudentEservice::processAfterEServicePayment([
 //                    'studentId' => 2137392,
