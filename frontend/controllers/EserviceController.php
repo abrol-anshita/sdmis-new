@@ -1301,10 +1301,12 @@ class EserviceController extends AppController
         $previous_qualification_id = Yii::$app->student->identity->previous_qualification_id;
         $part_admission = Yii::$app->student->identity->part_admission;
         $current_course = Yii::$app->student->identity->course_code;
-        if($part_admission == \common\models\Student::IS_PART_ADMISSION_YES && $previous_qual_status_pass = \common\models\Student::PREVIOS_QUAL_STATUS_PASS && $previous_qualification_id >= \common\models\ListType::PREV_QUAL_X){
+        if($part_admission == \common\models\Student::IS_PART_ADMISSION_YES && $previous_qual_status_pass == \common\models\Student::PREVIOS_QUAL_STATUS_PASS && $previous_qualification_id >= \common\models\ListType::PREV_QUAL_X){
             if($current_course == \common\model\course::SECONDARY){
                 throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
             }
+        }
+        if($part_admission == \common\models\Student::IS_PART_ADMISSION_YES && $previous_qual_status_pass == \common\models\Student::PREVIOS_QUAL_STATUS_PASS && $previous_qualification_id >= \common\models\ListType::PREV_QUAL_XII){
             if($current_course == \common\model\course::SENIOR_SECONDARY){
                 throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
             }
