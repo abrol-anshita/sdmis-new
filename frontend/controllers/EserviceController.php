@@ -1301,12 +1301,17 @@ class EserviceController extends AppController
         $previous_qualification_id = Yii::$app->student->identity->previous_qualification_id;
         $part_admission = Yii::$app->student->identity->part_admission;
         $current_course = Yii::$app->student->identity->course_code;
+        
+        // Change Part Admission not allowed in 10th if already 10th Passed
         if($part_admission == \common\models\Student::IS_PART_ADMISSION_YES && $previous_qual_status_pass == \common\models\Student::PREVIOS_QUAL_STATUS_PASS && $previous_qualification_id >= \common\models\ListType::PREV_QUAL_X && $current_course == \common\model\course::SECONDARY){   
-                throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
-            }     
+            throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
+        }    
+        
+        //  Change Part Admission not allowed in 10th if already 12th Passed
         if($part_admission == \common\models\Student::IS_PART_ADMISSION_YES && $previous_qual_status_pass == \common\models\Student::PREVIOS_QUAL_STATUS_PASS && $previous_qualification_id >= \common\models\ListType::PREV_QUAL_XII &&$current_course == \common\model\course::SENIOR_SECONDARY){   
-                throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
-            }
+            throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
+        }
+        
         $id = Yii::$app->student->identity->id;
         $mobile_no = Yii::$app->student->identity->mobile_no;
         $email = Yii::$app->student->identity->email;
@@ -1318,7 +1323,9 @@ class EserviceController extends AppController
             'notToc' => 1,
         ]);
         $mainSubjectsCount = count($subjects);
-        if($mainSubjectsCount>=4 && $part_admission == \common\models\Student::IS_PART_ADMISSION_NO){
+        
+        $courseMaxPartAdmSubjects =  \common\models\Course::getCoursePartAdmissionMaxSubjects($current_course);
+        if($mainSubjectsCount>= $courseMaxPartAdmSubjects && $part_admission == \common\models\Student::IS_PART_ADMISSION_NO){
             throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
         }
         $previous_details = $this->fetchPreviousDetails($eserviceModel['id']);
@@ -1390,8 +1397,8 @@ class EserviceController extends AppController
                     'mainSubjectsCount' => $mainSubjectsCount
                     
         ]);
-        
     }
+    
     public function actionChangeStudyCenter($guid){
     
         $enrollmentNo = Yii::$app->student->identity->enrollment_no;
