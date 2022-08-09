@@ -837,4 +837,11 @@ class ObeRegistrationController extends AppController
         ]);
     }
 
+
+
+
+public function actionObe()
+    {
+        return $this->render('obe');
+    }
 }
