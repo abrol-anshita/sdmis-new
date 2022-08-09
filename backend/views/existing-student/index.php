@@ -27,9 +27,9 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
         <div class="adm-c-tableGrid__wrapper">
             <div class="adm-c-tableGrid__wrapper__head">
                 <?= $this->render('partials/_search-form.php', ['model' => $searchModel]) ?>
-</div>
+            </div>
                 <div class="adm-c-tableGrid__container">
-                    <div class="table__structure table__structure-scrollable"> 
+                    <div class="adm-c-tableGrid__box table-responsive withScroll"> 
                         
                         <?php
                             $gridView = GridView::begin([
@@ -38,7 +38,7 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
                                 ],
                                 'dataProvider' => $dataProvider,
                                 'summary' => "<div class='summary'>Showing <strong>{begin} - {end}</strong> of <strong>{totalCount}</strong> items.</div>",
-                                'layout' => "<div class='summary adm-u-flexed adm-u-align-center adm-u-justify-btw cmb-15'><div class='grid__results-summary'>{summary}</div><div class='summary-actions'>{pager}</div></div><div class='adm-c-tableGrid__box table-responsive withScroll $noDataClass'>{items}</div><div class='summary adm-u-flexed adm-u-align-center adm-u-justify-btw cmb-15'><div class='grid__results-summary'>{summary}</div><div class='summary-actions'>{pager}</div></div>",
+                                'layout' => "<div class='summary adm-u-flexed adm-u-align-center adm-u-justify-btw cmb-15'><div class='grid__results-summary'>{summary}</div><div class='summary-actions'>{pager}</div></div><div class='adm-c-tableGrid__box table-responsive withScroll  $noDataClass'>{items}</div><div class='summary adm-u-flexed adm-u-align-center adm-u-justify-btw cmb-15'><div class='grid__results-summary'>{summary}</div><div class='summary-actions'>{pager}</div></div>",
                                 'emptyTextOptions' => ['class' => 'empty text-center'],
                                 'formatter' => ['class' => 'yii\i18n\Formatter', 'nullDisplay' => ''],
                                 'pager' => [
@@ -97,11 +97,11 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
                                             },
                                         ],
                                         'headerOptions' => [
-                                            'width' => '15%',
-                                            'class' => 'scrolling__element head'
+                                           
+                                            'class' => 'action-bars ' 
                                         ],
                                         'contentOptions' => [
-                                            'class' => 'scrolling__element'
+                                            'class' => 'action-bars'
                                         ]
                                     ],
                                 ],

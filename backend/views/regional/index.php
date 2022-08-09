@@ -28,6 +28,7 @@ $this->params['breadcrumbMenu'][] = ['label' => 'New', 'icon' => 'fa fa-plus', '
             </div>
                 
             <div class="adm-c-tableGrid__container">
+                <div class="adm-c-tableGrid__box table-responsive">
                 <div class="table__structure table__structure-scrollable">
                     <div class="table__structure__head"></div>
                     <?php

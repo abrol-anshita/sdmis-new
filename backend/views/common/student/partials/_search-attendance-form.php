@@ -173,7 +173,7 @@ $form = yii\bootstrap\ActiveForm::begin([
             <div class="adm-c-button cml-10">
             <?= \yii\helpers\Html::submitButton('Search', ['class' => 'btn theme-button adm-u-pad15_22 text-light mb-1 ', 'type' => 'submit']) ?>
 
-<a href="<?= yii\helpers\Url::toRoute(['/'.Yii::$app->request->getPathInfo()]) ?>" class="btn btn-dark  adm-u-pad15_22 mb-1">Reset</a>
+<a href="<?= yii\helpers\Url::toRoute(['/'.Yii::$app->request->getPathInfo()]) ?>" class="btn btn-dark  adm-u-pad15_22 mb-1 mr-3">Reset</a>
             </div>
         </div>
     </div>

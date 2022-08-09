@@ -747,11 +747,11 @@ $form = yii\bootstrap\ActiveForm::begin([
         </div>
 
         <div class="action-button">
-            <?= \yii\helpers\Html::submitButton('Search', ['class' => 'btn theme-button adm-u-pad12_18 text-light', 'type' => 'submit']) ?>
+            <?= \yii\helpers\Html::submitButton('Search', ['class' => 'btn btn-primary adm-u-pad10_30 theme-button mb-3', 'type' => 'submit']) ?>
             <a href="<?= yii\helpers\Url::toRoute(['/' . Yii::$app->request->getPathInfo()]) ?>"
-                class="btn  adm-u-pad12_18 ml-3 mr-3 btn-secondary ">Reset</a>
+                class="btn adm-u-pad10_30 mb-3 btn-secondary ">Reset</a>
             <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole()): ?>
-            <input type="submit" class="btn btn-primary adm-u-pad12_18 theme-button" value="Export"
+            <input type="submit" class="btn btn-primary adm-u-pad10_30 theme-button mb-3 theme-button" value="Export"
                 formaction="/student/export-student" />
             <?php endif; ?>
         </div>

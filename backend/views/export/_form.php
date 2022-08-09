@@ -17,9 +17,10 @@ $form = \yii\bootstrap\ActiveForm::begin([
         $form->field($model, 'csvFile', [
             'template' => "{label}\n <div class='form-group'>
                             <div class='cop-form--container'><div class='cop-form__uploader design2 design2--auto'id='supportDocument'><span class='cop-form__uploader--btn'><i class='fa fa-arrow-up' ></i></span><p class='cop-form__uploader--text'><span>Upload images, pdf &amp; doc extra</span></p> {input} \n{error}</div></div> </div> \n{hint}",
-            'options' => ['class' => 'form-grider cop-form design1'],
-            'labelOptions' => ['class' => 'head-wrapper']])
+            'options' => ['class' => 'adm-c-sectionHeader__label__title fs16__medium'],
+            'labelOptions' => ['class' => 'head-wrapper ']])
         ->fileInput(['class' => 'd-none upload',])
+        
         ->label('Select File (Click here to upload)');
          ?>
     
