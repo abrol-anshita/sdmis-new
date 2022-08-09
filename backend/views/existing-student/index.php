@@ -83,16 +83,17 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
                                                 'update' => (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()),
                                             ],
                                             'buttons' => [
+                                               
                                             'view' => function ($url, $model, $key) {
                                                 return Html::a('<i class="far fa-eye"></i>', yii\helpers\Url::toRoute(['existing-student/view', 'enrollment' => $model->ENROL_N]), [
                                                             'title' => Yii::t('yii', 'View Details'),
-                                                            'class' => 'update action-bars__link'
+                                                            'class' => 'text-primary action-bars__link'
                                                 ]);
                                             },
                                             'update' => function ($url, $model, $key) {
                                                 return Html::a('<i class="far fa-edit"></i>', yii\helpers\Url::toRoute(['existing-student/update', 'enrollment' => $model->ENROL_N]), [
                                                     'title' => Yii::t('yii', 'Update'),
-                                                    'class' => 'update action-bars__link'
+                                                    'class' => 'success action-bars__link'
                                                 ]);
                                             },
                                         ],
@@ -101,7 +102,7 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
                                             'class' => 'action-bars ' 
                                         ],
                                         'contentOptions' => [
-                                            'class' => 'action-bars'
+                                            
                                         ]
                                     ],
                                 ],
