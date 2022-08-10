@@ -192,13 +192,13 @@ $this->registerJs('CropController.crop();');
                                                 <span class="sr-only">Toggle Dropdown</span>
                                             </button>
                                             <div class="dropdown-menu" x-placement="bottom-start">
-                                                <a href="javascript:;"  class="rejectApprovedAdmission">Permanently  Reject Admission</a>
-                                                <a href="<?= \yii\helpers\Url::toRoute(['comment', 'guid' => $model->guid]) ?>"  target="_blank">User Activity</a>
+                                                <a class="dropdown-item" href="javascript:;"  class="rejectApprovedAdmission">Permanently  Reject Admission</a>
+                                                <a class="dropdown-item" href="<?= \yii\helpers\Url::toRoute(['comment', 'guid' => $model->guid]) ?>"  target="_blank">User Activity</a>
                                                 <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasVerifierRole() || \Yii::$app->user->hasMakerRole()): ?>
-                                                  <a href="<?= \yii\helpers\Url::toRoute(['student-eservice/history', 'guid' => $model->guid]) ?>">Student Eservices</a>
+                                                  <a class="dropdown-item" href="<?= \yii\helpers\Url::toRoute(['student-eservice/history', 'guid' => $model->guid]) ?>">Student Eservices</a>
                                                   <?php endif; ?> 
                                                   <?php if($model->x_board == \common\models\Board::CBSE_BOARD_CODE || $model->previous_board == \common\models\Board::CBSE_BOARD_CODE): ?>
-                                                  <a href="javascript:void(0);" onclick="$('#studentDigiLockerModal').modal('show')">Verify Student From CBSE Digilocker</a>
+                                                  <a class="dropdown-item" href="javascript:void(0);" onclick="$('#studentDigiLockerModal').modal('show')">Verify Student From CBSE Digilocker</a>
                                                   <?php endif; ?>     
                                                
                                             </div>
