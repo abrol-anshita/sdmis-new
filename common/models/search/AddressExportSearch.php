@@ -107,11 +107,11 @@ class AddressExportSearch extends Student
             } elseif ($this->identity_type == self::IDENTITY_TYPE_REFERENCE_NO) {
                 $query->andWhere(['IN', 'student.reference_no', $params['identityArr']]); 
             }
-            if ($this->address_type == self::ADDRESS_TYPE_PERMANENT) {
-                $query->andWhere(['student_address.address_type' => 0]);
-            } else {
-                $query->andWhere(['student_address.address_type' => 1]);
-            }
+            // if ($this->address_type == self::ADDRESS_TYPE_PERMANENT) {
+            //     $query->andWhere(['student_address.address_type' => 0]);
+            // } else {
+            //     $query->andWhere(['student_address.address_type' => 1]);
+            // }
         }
         // die('444');
         
