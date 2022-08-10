@@ -539,7 +539,9 @@ class Transaction extends BaseTransaction
                     StudentFee::MODULE_RE_APPEAR,
                     StudentFee::MODULE_ONDEMAND_BOOK,
                     StudentFee::MODULE_EXAM_FEE,
-                    StudentFee::MODULE_RECHECK_FEE
+                    StudentFee::MODULE_RECHECK_FEE,
+                    StudentFee::MODULE_TMA_FEE,
+                    StudentFee::MODULE_E_SERVICES
                 ],
                 'limit' => self::LIMIT,
                 'orderBy' => [
@@ -590,7 +592,9 @@ class Transaction extends BaseTransaction
                     StudentFee::MODULE_RE_APPEAR,
                     StudentFee::MODULE_ONDEMAND_BOOK,
                     StudentFee::MODULE_EXAM_FEE,
-                    StudentFee::MODULE_RECHECK_FEE
+                    StudentFee::MODULE_RECHECK_FEE,
+                    StudentFee::MODULE_TMA_FEE,
+                    StudentFee::MODULE_E_SERVICES
                 ],
                 'limit' => self::LIMIT,
                 'orderBy' => [
@@ -641,7 +645,9 @@ class Transaction extends BaseTransaction
                     StudentFee::MODULE_RE_APPEAR,
                     StudentFee::MODULE_ONDEMAND_BOOK,
                     StudentFee::MODULE_EXAM_FEE,
-                    StudentFee::MODULE_RECHECK_FEE
+                    StudentFee::MODULE_RECHECK_FEE,
+                    StudentFee::MODULE_TMA_FEE,
+                    StudentFee::MODULE_E_SERVICES
                 ],
                 'limit' => self::LIMIT,
                 'orderBy' => [
@@ -692,7 +698,9 @@ class Transaction extends BaseTransaction
                     StudentFee::MODULE_RE_APPEAR,
                     StudentFee::MODULE_ONDEMAND_BOOK,
                     StudentFee::MODULE_EXAM_FEE,
-                    StudentFee::MODULE_RECHECK_FEE
+                    StudentFee::MODULE_RECHECK_FEE,
+                    StudentFee::MODULE_TMA_FEE,
+                    StudentFee::MODULE_E_SERVICES
                 ],
                 'limit' => self::LIMIT,
                 'orderBy' => [
@@ -742,7 +750,9 @@ class Transaction extends BaseTransaction
                     StudentFee::MODULE_RE_APPEAR,
                     StudentFee::MODULE_ONDEMAND_BOOK,
                     StudentFee::MODULE_EXAM_FEE,
-                    StudentFee::MODULE_RECHECK_FEE
+                    StudentFee::MODULE_RECHECK_FEE,
+                    StudentFee::MODULE_TMA_FEE,
+                    StudentFee::MODULE_E_SERVICES
                 ],
                 'limit' => self::LIMIT,
                 'orderBy' => [
