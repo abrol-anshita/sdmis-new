@@ -3,11 +3,9 @@
 use yii\helpers\Html;
 use yii\grid\GridView;
 
-/* @var $this yii\web\View */
-/* @var $searchModel common\models\search\BlockSearch */
-/* @var $dataProvider yii\data\ActiveDataProvider */
-$this->title = 'Block Date Manager';
+$this->title = 'Dashboard Notification Manager';
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
+$notificationType = \common\models\ListType::getListTypeDropdown(\common\models\ListType::DASH_NOTIFICATION);
 ?>
 <?= $this->render('/layouts/partials/_breadcrumb.php') ?>
 <div class="page-main-content">
@@ -22,13 +20,13 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                 <div class="section-head">
                                     <div class="section-head--title"><?= $this->title?></div>
                                     <div class="section-head__optionSets">
-                                        <div class="section-head__optionSets--filter" style='flex:none;'>Search <i class="icon fa fa-angle-down"></i></div>
-                                        <!--<div class="section-head__optionSets--addButton">
-                                            <a class="" href="<?= yii\helpers\Url::toRoute(['block-date/save']) ?>"><i class="fa fa-plus"></i> New</a>
-                                        </div>-->
+                                        <div class="section-head__optionSets--filter" style="flex: none;">Search <i class="icon fa fa-angle-down"></i></div>
+                                        <div class="section-head__optionSets--addButton">
+                                            <a class="" href="<?= yii\helpers\Url::toRoute(['dashboard-notification/save']) ?>"><i class="fa fa-plus"></i> New</a>
+                                        </div>
                                     </div>
                                 </div>
-                                <?= $this->render('partials/_search-form.php', ['model' => $searchModel]) ?>
+                                <?= $this->render('partials/_search-form.php', ['model' => $searchModel, 'notificationType' => $notificationType]) ?>
                             </div>
                             <?php
                             $gridView = GridView::begin([
@@ -46,46 +44,58 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                 ],
                                 'columns' => [
                                     [
-                                        'attribute' => 'academic_year_code',
-                                        'label' => 'Academic Year',
-                                        'filter' => false,
-                                        'sortLinkOptions' => ['class' => 'sort'],
-                                        'value' => function ($data) {
-                                            return (isset($data->academicYearCode->name)) ? $data->academicYearCode->name : '';
-                                        }
+                                        'class' => 'yii\grid\SerialColumn'
                                     ],
                                     [
-                                        'attribute' => 'stream_code',
-                                        'label' => 'Stream',
+                                        'attribute' => 'title',
                                         'filter' => false,
                                         'sortLinkOptions' => ['class' => 'sort'],
-                                        'value' => function ($data) {
-                                            return isset($data->blockCode->streamCode->name) ? $data->blockCode->streamCode->name : '';
-                                        }
+                                        'label' => 'Title',
                                     ],
                                     [
-                                        'attribute' => 'block_code',
-                                        'label' => 'Block',
+                                        'attribute' => 'type',
                                         'filter' => false,
                                         'sortLinkOptions' => ['class' => 'sort'],
-                                        'value' => function ($data) {
-                                            return (isset($data->blockCode->name)) ? $data->blockCode->name : '';
-                                        }
-                                    ],                                    
+                                        'label' => 'Type',
+                                        'value' => function ($model) use($notificationType) {
+                                            return (!empty($notificationType[$model->type])) ? $notificationType[$model->type] : "N.A";
+                                        },
+                                    ],
+                                    [
+                                        'attribute' => 'media_id',
+                                        'label' => 'File',
+                                        'format' => 'raw',
+                                        'filter' => false,
+                                        'sortLinkOptions' => ['class' => 'sort'],
+                                        'value' => function ($model) {
+                                            if ($model->media_id && !empty($model->media)) {
+                                                return Html::a("<span class='fa fa-image'><span class='title'></span>", Yii::$app->amazons3->getPrivateMediaUrl($model->media->cdn_path), ['class' => 'media', 'title' => $model->media->filename, 'data-fancybox' => '']);
+                                            }
+                                        },
+                                    ],
                                     [
                                         'attribute' => 'start_date',
                                         'filter' => false,
                                         'sortLinkOptions' => ['class' => 'sort'],
-                                        'value' => function($model){
-                                            return date('d-m-Y', strtotime($model->start_date));
+                                        'value' => function($model) {
+                                            return  (!empty($model->start_date)) ? date("d-m-Y", strtotime($model->start_date)) : "";
                                         }
                                     ],
                                     [
                                         'attribute' => 'end_date',
                                         'filter' => false,
                                         'sortLinkOptions' => ['class' => 'sort'],
-                                        'value' => function($model){
-                                            return date('d-m-Y', strtotime($model->end_date));
+                                        'value' => function($model) {
+                                            return  (!empty($model->end_date)) ? date("d-m-Y", strtotime($model->end_date)) : "";
+                                        }
+                                    ],
+                                    [
+                                        'attribute' => 'created_on',
+                                        'label' => 'Uploaded Date',
+                                        'filter' => false,
+                                        'sortLinkOptions' => ['class' => 'sort'],
+                                        'value' => function ($model) {
+                                            return \components\Helper::convertNetworkTimeZone($model->created_on, 'd F Y', Yii::$app->timeZone, 'UTC');
                                         }
                                     ],
                                     [
@@ -96,28 +106,31 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                         'sortLinkOptions' => ['class' => 'sort'],
                                         'value' => function ($model) {
                                             if ($model->is_active) {
-                                                return Html::a("<span class='badge badge-success'><span class='title'>Active</span> <i class='fa fa-spin fa-spinner spinner'></i></span>", "javascript:;", ['class' => 'updateStatus', 'title' => 'Active', 'data-url' => yii\helpers\Url::toRoute(['block-date/status', 'streamCode' => $model->stream_code, 'blockCode' => $model->block_code, 'academicYearCode' => $model->academic_year_code])]);
+                                                return Html::a("<span class='badge badge-success'><span class='title'>Active</span> <i class='fa fa-spin fa-spinner spinner'></i></span>", "javascript:;", ['class' => 'updateStatus', 'title' => 'Active', 'data-url' => yii\helpers\Url::toRoute(['banner/status', 'guid' => $model->guid])]);
                                             }
                                             else {
-                                                return Html::a("<span class='badge badge-danger'><span class='title'>Inactive</span> <i class='fa fa-spin fa-spinner spinner'></i></span>", 'javascript:;', ['class' => 'updateStatus', 'title' => 'Inactive', 'data-url' => yii\helpers\Url::toRoute(['block-date/status', 'streamCode' => $model->stream_code, 'blockCode' => $model->block_code, 'academicYearCode' => $model->academic_year_code])]);
+                                                return Html::a("<span class='badge badge-danger'><span class='title'>Inactive</span> <i class='fa fa-spin fa-spinner spinner'></i></span>", 'javascript:;', ['class' => 'updateStatus', 'title' => 'Inactive', 'data-url' => yii\helpers\Url::toRoute(['banner/status', 'guid' => $model->guid])]);
                                             }
                                         },
                                     ],
                                     [
                                         'header' => 'Action',
                                         'class' => 'yii\grid\ActionColumn',
-                                        'template' => '{update}',
+                                        'template' => '{update} {delete}',
                                         'buttons' => [
                                             'update' => function ($url, $model, $key) {
-                                                return Html::a('<i class="fa fa-pencil"></i>', yii\helpers\Url::toRoute(['block-date/save', 'streamCode' => $model->stream_code, 'blockCode' => $model->block_code, 'academicYearCode' => $model->academic_year_code]), [
+                                                return Html::a('<i class="fa fa-pencil"></i>', yii\helpers\Url::toRoute(['dashboardNotification/save', 'guid' => $model->guid]), [
                                                     'title' => Yii::t('yii', 'Update'),
                                                     'class' => 'update'
                                                 ]);
                                             },
                                             'delete' => function ($url, $model, $key) {
-                                                return Html::a('<i class="fa fa-trash"></i>', yii\helpers\Url::toRoute(['block-date/delete', 'streamCode' => $model->stream_code, 'blockCode' => $model->block_code, 'academicYearCode' => $model->academic_year_code]), [
+                                                return Html::a('<i class="fa fa-trash"></i>', yii\helpers\Url::toRoute(['dashboardNotification/delete', 'guid' => $model->guid]), [
                                                     'title' => Yii::t('yii', 'Delete'),
-                                                    'class' => 'delete deleteRecord',
+                                                    'data-confirm' => Yii::t('yii', 'Are you sure to delete this record?'),
+                                                    'data-method' => 'post',
+                                                    'data-pjax' => '0',
+                                                    'class' => 'delete'
                                                 ]);
                                             },
                                         ],

@@ -1793,12 +1793,7 @@ class AdminSidebarWidget extends Widget
                 'icon' => 'fa fa-user',
                 'url' => 'javascript:void(0)',
                 'name' => 'Dashboard Notification',
-                'children' => [
-                    [
-                        'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/dashboard-notification-category/index']),
-                        'name' => 'Category',
-                    ],
+                'children' => [                    
                     [
                         'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/dashboard-notification/index']),

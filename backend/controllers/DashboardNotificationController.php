@@ -11,6 +11,7 @@ Use Yii;
 use common\models\Permission;
 use common\models\DashboardNotification;
 use common\models\search\DashboardNotificationSearch;
+use yii\web\UploadedFile;
 /**
  * Description of NotificationController
  *
@@ -41,6 +42,89 @@ class DashboardNotificationController extends \backend\controllers\AdminControll
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider,
         ]);
+    }
+
+    public function actionSave($guid = NULL)
+    {
+        
+        if($guid !== NULL) {
+            $model = DashboardNotification::findByGuid($guid, [
+                'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+            ]);
+            
+            if ($model === NULL) {
+                throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
+            }
+            $model->modified_by = Yii::$app->user->id;
+        }
+        else {
+            $model = new DashboardNotification;
+            $model->created_by = Yii::$app->user->id;
+            $model->modified_by = Yii::$app->user->id;
+        }        
+        
+        if (Yii::$app->request->isPost) {
+            $postParms = Yii::$app->request->post();
+            $postParms["DashboardNotification"]["start_date"] = date("Y-m-d", strtotime($postParms["DashboardNotification"]["start_date"]));
+            $postParms["DashboardNotification"]["end_date"] = date("Y-m-d" , strtotime($postParms["DashboardNotification"]["end_date"]));
+            $model->load($postParms);
+            $model->file = UploadedFile::getInstance($model, 'file');
+            if(!empty($model->file)){
+                $model->media_id = $model->saveMedia();
+            }
+            // if(empty($model->media_id)){
+            //     $this->setSuccessMessage('Media Id can not be blank');
+            // }
+            if ($model->save(false)) {
+                $this->setSuccessMessage('Event Data saved successfully.');
+                return $this->redirect(\yii\helpers\Url::toRoute(['event/index']));
+            }
+            $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
+        }
+        
+        return $this->render('save', ['model' => $model]);
+    }
+
+    public function actionDelete($guid)
+    {
+        $model = DashboardNotification::findByGuid($guid, [
+            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+        ]);
+
+        if ($model === NULL) {
+            throw new \components\exceptions\AppException("Invalid Academic Year!");
+        }
+            
+        try {
+            $model->delete();
+            $this->setSuccessMessage('Event deleted successfully.');
+            return $this->redirect(\yii\helpers\Url::toRoute(['event/index']));
+        }
+        catch (\Exception $ex) {
+            throw new \components\exceptions\AppException($ex->getMessage());
+        }
+    }
+
+    public function actionStatus($guid)
+    {
+        try {
+            $model = DashboardNotification::findByGuid($guid, [
+                'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+            ]);
+            
+            if ($model === NULL) {
+                throw new \components\exceptions\AppException("Invalid details!");
+            }
+            
+            $status = ($model->is_active == ModelCache::IS_ACTIVE_YES) ? ModelCache::IS_ACTIVE_NO : ModelCache::IS_ACTIVE_YES;
+            $model->is_active = $status;
+            $model->save(TRUE, ['is_active']);
+
+            return \components\Helper::outputJsonResponse(['success' => 1, 'status' => $status]);
+        }
+        catch (\Exception $ex) {
+            throw new \components\exceptions\AppException($ex->getMessage());
+        }
     }
 
 }

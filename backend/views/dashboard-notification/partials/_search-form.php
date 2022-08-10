@@ -1,38 +1,50 @@
 <?php
 $searchParams = Yii::$app->request->queryParams;
 $form = \yii\bootstrap\ActiveForm::begin([
-            'id' => 'BlockDateForm',
-            'action' => \yii\helpers\Url::toRoute(['block-date/index']),
-            'method' => 'GET',
-        ]);
+    'id' => 'DashboardNotificationForm',
+    'action' => \yii\helpers\Url::toRoute(['dashboardNotification/index']),
+    'method' => 'GET',
+]);
+
+$this->registerJs('StudentEserviceController.fromDatePicker();');
+$this->registerJs('StudentEserviceController.toDatePicker();');
 ?>
-<div class="filters-wrapper" <?= (isset($searchParams['BlockDateSearch']) && !empty($searchParams['BlockDateSearch'])) ? "style='display:block;'": "" ?>>
+<div class="filters-wrapper" <?= (isset($searchParams['DashboardNotificationSearch']) && !empty($searchParams['DashboardNotificationSearch'])) ? "style='display:block;'": "" ?>>
     <ul>
         <li>
             <?=
-                $form->field($model, 'academic_year_code', [
-                    'template' => "{label}\n{input}\n{hint}\n{error}",
-                ])
-                ->dropDownList(common\models\AcademicYear::getAcademicYearDropdown(['disallowStatus' => true]), ['class' => 'chzn-select', 'prompt' => 'Select Academic Year']
-                )->label(FALSE);
+                $form->field($model, 'title')->textInput([
+                    'placeholder' => 'Title'
+                ])->label(FALSE)
+            ?>
+        </li>
+        <li>
+
+            <div class="cog-select">
+                <?=
+                        $form->field($model, 'type', [
+                            'template' => "{input}",
+                        ])
+                        ->dropDownList($notificationType, ['class' => 'chzn-select', 'prompt' => 'Select Type'])->label(FALSE)
+                ?>
+            </div>
+        </li>
+        <li>
+            <?=
+            $form->field($model, 'start_date')->textInput([
+                'class' => 'c9n-ippt from__date',
+                'placeholder' => 'Request From Date',
+                'autocomplete' => 'off'
+            ])->label(FALSE);
             ?>
         </li>
         <li>
             <?=
-                $form->field($model, 'stream_code', [
-                    'template' => "{label}\n{input}\n{hint}\n{error}",
-                ])
-                ->dropDownList(common\models\Stream::getStreamDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Stream']
-                )->label(FALSE);
-            ?>
-        </li>
-        <li>
-            <?=
-                $form->field($model, 'block_code', [
-                    'template' => "{label}\n{input}\n{hint}\n{error}",
-                ])
-                ->dropDownList(common\models\Block::getBlockDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Block']
-                )->label(FALSE);
+            $form->field($model, 'end_date')->textInput([
+                'class' => 'c9n-ippt to__date',
+                'placeholder' => 'Request To Date',
+                'autocomplete' => 'off'
+            ])->label(FALSE);
             ?>
         </li>
         <li class="action-button">
