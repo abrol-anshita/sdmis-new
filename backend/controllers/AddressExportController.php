@@ -193,7 +193,7 @@ class AddressExportController extends AdminController
                                 $data['correspondance_address'] = $address;
                             }
                         }
-                        $addressData = ($data['same_as_permanent_address'] == 1) ? $data['permanent_address'] : ((count($data['correspondance_address'])>0) ? $data['correspondance_address'] : $data['permanent_address']);
+                        $addressData = ($data['same_as_permanent_address'] == 1) ? $data['permanent_address'] : ((count($data['correspondance_address'])>0 && $searchModel->address_type == AddressExportSearch::ADDRESS_TYPE_CORR) ? $data['correspondance_address'] : $data['permanent_address']);
                         if (!empty($addressData)) {
                             $district = \common\models\location\District::getName($addressData['district_code']);
                             $state = \common\models\location\State::getName($addressData['state_code']);
