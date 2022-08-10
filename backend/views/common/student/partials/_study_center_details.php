@@ -22,27 +22,36 @@ if (Yii::$app->user->hasVerifierRole()) {
 }
 ?>
 <div class="clearfix"></div>
-<div class="is__review-section--title has-margin-top-10"><span class="text">Study Center Details
-    <?php if ($updateOrDelete): ?>
-        <a href="javascript:;" class="link-blue loadStudyCenter pull-right" data-guid="<?= $model->guid ?>" data-url="<?= $url ?>"><i class="fa fa-edit"></i></a>
-    <?php endif; ?>
-</span>
-</div> 
-<div class="table__structure">
-    <div class="table-responsive">
-        <table class="table">
-            <thead>
-                <tr>
-                    <th>#</th>
-                    <th>Al Code</th>
-                    <th>State</th>
-                    <th>District</th>
-                    <th>Center Name</th>
-                    <th>Address</th>
-                    <?php if ($updateOrDelete): ?><th></th><?php endif; ?>
-                </tr>
-            </thead>
-            <tbody>
+<div class="u-generic__box design2 cmt-15">
+    <div class="adm-c-readOnly__screen design1">
+        <div class="adm-c-sectionHeader design4">
+            <div class="adm-c-sectionHeader__container">
+                <div class="adm-c-sectionHeader__label">
+                <div class="adm-c-sectionHeader__label__title fs16__medium">Study Center Details 
+                <?php if ($updateOrDelete): ?>
+                    <a href="javascript:;" class="link-blue loadStudyCenter pull-right" data-guid="<?= $model->guid ?>" data-url="<?= $url ?>"><i class="fa fa-edit"></i></a>
+                <?php endif; ?>
+                </div>
+                </div>
+            </div>
+        </div>
+        <section class="adm-c-tableGrid  adm-c-tableGrid-xs design2">
+                    <div class="adm-c-tableGrid__wrapper">
+                        <div class="adm-c-tableGrid__container">
+                            <div class="adm-c-tableGrid__box table-responsive withScroll">
+                                <table class="table">
+                                    <thead>
+                                        <tr>
+                                            <th>#</th>
+                                            <th>Al Code</th>
+                                            <th>State</th>
+                                            <th>District</th>
+                                            <th>Center Name</th>
+                                            <th>Address</th>
+                                            <?php if ($updateOrDelete): ?><th></th><?php endif; ?>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
                 <?php if ($studentStudyCenters !== NULL): ?>
                     <?php
                     $i = 1;
@@ -71,7 +80,14 @@ if (Yii::$app->user->hasVerifierRole()) {
                         <td colspan="4">No Study Center Found.</td>
                     </tr>
                 <?php endif; ?>
-            </tbody>
-        </table>
+                </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
     </div>
 </div>
+
+
+
