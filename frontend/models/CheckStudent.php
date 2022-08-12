@@ -49,13 +49,21 @@ class CheckStudent extends Model
                 'enrollment_no as enrollmentNumber',
                 'reference_no as referenceNumber','date_of_birth as dob',
                 new \yii\db\Expression('"false" fromExisting')
-            ])
-            ->andFilterWhere(['OR',
-                ['like', 'student.name', $this->name],
-                ['like', 'student.father_name', $this->father_name],
-                ['like', 'student.mother_name', $this->mother_name],
             ]);
-
+        if(!empty($this->name)){
+            $queryStudent->andWhere('student.name LIKE :studentName',[':studentName' => $this->name]);
+        }
+        if(!empty($this->father_name)){
+            $queryStudent->andWhere('student.father_name LIKE :fatherName',[':fatherName' => $this->father_name]);
+        }
+        if(!empty($this->mother_name)){
+            $queryStudent->andWhere('student.mother_name LIKE :motherName',[':motherName' => $this->mother_name]);
+        }
+            // ->andFilterWhere(['OR',
+            //     ['like', 'student.name', $this->name],
+            //     ['like', 'student.father_name', $this->father_name],
+            //     ['like', 'student.mother_name', $this->mother_name],
+            // ]);
         if (isset($params['isDeleted'])) {
             $queryStudent->andWhere( 'student.is_deleted =:isDeleted', [':isDeleted' => $params['isDeleted']]);
         }
@@ -66,13 +74,22 @@ class CheckStudent extends Model
                 'FNAME as fatherName','MNAME as motherName',
                 'ENROL_N as enrollmentNumber','ENROL as referenceNumber','BDATE as dob',
                 new \yii\db\Expression('"true" fromExistingStudent')
-                ])
-            ->andFilterWhere(['OR',
-                ['like', 'existing_student.NAME', $this->name],
-                ['like', 'existing_student.FNAME', $this->father_name],
-                ['like', 'existing_student.MNAME', $this->mother_name],
             ]);
-        
+            // ->andFilterWhere(['OR',
+            //     ['like', 'existing_student.NAME', $this->name],
+            //     ['like', 'existing_student.FNAME', $this->father_name],
+            //     ['like', 'existing_student.MNAME', $this->mother_name],
+            // ]);
+        if(!empty($this->name)){
+            $queryExistingStudent->andWhere('existing_student.NAME LIKE :existingStudentName',[':existingStudentName' => $this->name]);
+        }
+        if(!empty($this->father_name)){
+            $queryExistingStudent->andWhere('existing_student.FNAME LIKE :existingStudentFatherName',[':existingStudentFatherName' => $this->father_name]);
+        }
+        if(!empty($this->mother_name)){
+            $queryExistingStudent->andWhere('existing_student.MNAME LIKE :existingStudentMotherName',[':existingStudentMotherName' => $this->mother_name]);
+        }
+
         // $query = $queryStudent->union($queryExistingStudent);
         $query = (new yii\db\Query(''))
                 ->select('*')
