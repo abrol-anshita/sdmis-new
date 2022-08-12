@@ -47,7 +47,9 @@ class CheckStudent extends Model
             ->select([
                 'name', 'father_name as fatherName', 'mother_name as motherName', 
                 'enrollment_no as enrollmentNumber',
-                'reference_no as referenceNumber','date_of_birth as dob',
+                'reference_no as referenceNumber',
+                'academic_year_code as academicYear',
+                'course_code as course',
                 new \yii\db\Expression('"false" fromExisting')
             ]);
         if(!empty($this->name)){
@@ -72,7 +74,9 @@ class CheckStudent extends Model
             ->select([
                 'NAME as name', 
                 'FNAME as fatherName','MNAME as motherName',
-                'ENROL_N as enrollmentNumber','ENROL as referenceNumber','BDATE as dob',
+                'ENROL_N as enrollmentNumber','ENROL as referenceNumber',
+                'YEAR as academicYear',
+                'COURSE as course',
                 new \yii\db\Expression('"true" fromExistingStudent')
             ]);
             // ->andFilterWhere(['OR',
@@ -95,7 +99,7 @@ class CheckStudent extends Model
                 ->select('*')
                 ->from([ 'unionQuery' => $queryStudent->union($queryExistingStudent)])
                 ->groupBy([
-                    'name', 'fatherName', 'motherName', 'dob'
+                    'name', 'fatherName', 'motherName', 'course'
                 ]);
 
         if (isset($params['offset']) && $params['offset'] >= 0) {

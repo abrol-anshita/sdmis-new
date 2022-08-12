@@ -82,7 +82,8 @@ $this->title = 'Check Student';
                                             <th>NAME</th>
                                             <th>REFERENCE NO</th>
                                             <th>ENROLLMENT NO</th>
-                                            <th>D.O.B</th>
+                                            <th>COURSE</th>
+                                            <th>YEAR OF REGISTRATION</th>
                                             <th>FATHER NAME</th>
                                             <th>MOTHER NAME</th>
                                         </tr>
@@ -94,7 +95,8 @@ $this->title = 'Check Student';
                                             <td><?= $value['name']; ?></td>
                                             <td><?= $value['referenceNumber'] ?></td>
                                             <td><?= $value['enrollmentNumber'] ?></td>
-                                            <td><?= date('d-m-Y', strtotime($value['dob'])) ?></td>
+                                            <td><?= \common\models\Course::getNameByCode($value['course']) ?></td>
+                                            <td><?= $value['academicYear'] ?></td>
                                             <td><?= $value['fatherName']; ?></td>
                                             <td><?= $value['motherName'] ?></td>
                                             
