@@ -94,7 +94,7 @@ $this->title = 'Check Student';
                                             <td><?= $value['name']; ?></td>
                                             <td><?= $value['referenceNumber'] ?></td>
                                             <td><?= $value['enrollmentNumber'] ?></td>
-                                            <td><?= $value['dob'] ?></td>
+                                            <td><?= date('d-m-Y', strtotime($value['dob'])) ?></td>
                                             <td><?= $value['fatherName']; ?></td>
                                             <td><?= $value['motherName'] ?></td>
                                             
