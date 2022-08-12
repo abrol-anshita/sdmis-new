@@ -2350,4 +2350,5 @@ class RegistrationController extends AppController
             'success' => $resp
         ]);
     }
+
 }

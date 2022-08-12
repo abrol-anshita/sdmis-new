@@ -1368,4 +1368,41 @@ class HomeController extends AppController
         return $this->render('digital-library');
     }
 
+    public function actionCheckStudent()
+    {
+        $model = new \frontend\models\CheckStudent();
+
+        if ($model->load(Yii::$app->request->queryParams) && $model->validate() && $model->validateForm()) {
+
+            $params = [
+                'resultCount' => ModelCache::RETURN_ALL
+            ];
+            $studentData = [];
+            $params['isDeleted'] = 0;
+
+            $records = [];
+            $recordCountParams = $params;
+            $recordCountParams['countOnly'] = true;
+            $recordCountAll = $model->searchStudent($recordCountParams);
+            $pages = new \yii\data\Pagination(['totalCount' => $recordCountAll, 'pageSize' => \Yii::$app->params['paginationLimit']]);
+
+            $params['offset'] = $pages->offset; 
+            $params['limit'] = $pages->limit;
+            $params['printQ'] = 1;
+            $records = $model->searchStudent($params);
+
+            // echo "<pre>";
+            // print_r($records);
+            // die;
+
+            return $this->render('partials/_student-data', [
+                        'records' => $records,
+                        'pages' => $pages
+            ]);
+        }
+        return $this->render('check-student', [
+                    'model' => $model
+        ]);
+    }
+
 }

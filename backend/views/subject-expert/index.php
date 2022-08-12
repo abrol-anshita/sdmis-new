@@ -166,7 +166,7 @@ $this->registerJs("SubjectExpertController.createUpdate()");
                                                 'template' => '<div class="dropdown scrolling__element--dropdown">'
                                                 . '<a data-toggle="dropdown" class="dropdown-toggle" href="javascript:;" aria-expanded="false"><span class="icon fa fa-cog"></span>Action</a>'
                                                 . '<ul class="dropdown-menu dropdown-withArrow dropdown-menu-right">'
-                                                . '{view}{update} {autoLogin} {delete}{resetPassword}'
+                                                . '{view}{update} {autoLogin} {delete}{changePassword}'
                                                 . '</ul>'
                                                 . '</div>',
                                                 'buttons' => [                                                    
@@ -182,12 +182,6 @@ $this->registerJs("SubjectExpertController.createUpdate()");
 //                                                                    'class' => 'update'
                                                         ]).'</li>';
                                                     },
-//                                                     'changePassword' => function ($url, $model, $key) {
-//                                                         return '<li>'.Html::a('<i class="fa fa-key"></i> Change Password', yii\helpers\Url::toRoute(['user/change-password', 'guid' => $model->guid]), [
-//                                                                     'title' => Yii::t('yii', 'Change Password'),
-// //                                                                    'class' => 'update'
-//                                                         ]).'</li>';
-//                                                     },
                                                     'autoLogin' => function ($url, $model, $key) {
                                                         return '<li>'.Html::a('<i class="fa fa-key"></i> Auto Login', yii\helpers\Url::toRoute(['user/auto-login', 'guid' => $model->user->guid]), [
                                                                     'title' => Yii::t('yii', 'Auto Login'),
@@ -203,11 +197,17 @@ $this->registerJs("SubjectExpertController.createUpdate()");
 //                                                                    'class' => 'delete deleteRecord'
                                                         ]).'</li>';
                                                     },
-                                                    'resetPassword' => function ($url, $model, $key) {
-                                                        $resetUrl = Url::toRoute(['user/reset-password' ]);
-                                                        return '<li><a data-url='.$resetUrl.' href="javascript:;" class="js-resetPassword" data-guid='.$model->user->guid.'><i class="icon fa fa-key"></i>Reset Password</a></li>';
-                                                       
+                                                    'changePassword' => function ($url, $model, $key) {
+                                                        return '<li>'.Html::a('<i class="fa fa-key"></i> Change Password', yii\helpers\Url::toRoute(['user/reset-subject-expert-password', 'guid' => $model->user->guid]), [
+                                                                    'title' => Yii::t('yii', 'Change Password'),
+//                                                                    'class' => 'update'
+                                                        ]).'</li>';
                                                     },
+                                                    // 'resetPassword' => function ($url, $model, $key) {
+                                                    //     $resetUrl = Url::toRoute(['user/reset-password' ]);
+                                                    //     return '<li><a data-url='.$resetUrl.' href="javascript:;" class="js-resetPassword" data-guid='.$model->user->guid.'><i class="icon fa fa-key"></i>Reset Password</a></li>';
+                                                       
+                                                    // },
                                                 ],
                                                 'headerOptions' => [
                                                     'width' => '15%',
