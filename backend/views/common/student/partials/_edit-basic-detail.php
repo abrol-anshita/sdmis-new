@@ -59,18 +59,23 @@ $form = ActiveForm::begin([
             'placeholder' => 'Father\'s Name'
         ])  ->label('<span class="is__form__label--title">Father\'s Name</span>');
     ?>
+     <?=
+        $form->field($model, 'mother_name', [
+            'options' => ['class' => 'form-grider cop-form design1'],
+            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+            'errorOptions' => ['class' => ' cop-form--help-block'],
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'>{input}</div>{hint}\n{error}"
+        ])->textInput([
+            'autofocus' => true,
+            'maxlength' => true, 
+            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+            'autocomplete' => 'off',
+            'placeholder' => 'Mother\'s Name'
+        ])  ->label('<span class="is__form__label--title">Mother\'s Name</span>');
+    ?>
 </div>
 
 
-    <div class="col-md-6 col-sm-12">
-        <?=
-                $form->field($model, 'father_name', [
-                    'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']])
-                ->textInput(['maxlength' => true, 'class' => 'form-control is__form__field', 'placeholder' => 'Father\'s Name'])
-                ->label('<span class="is__form__label--title">Father\'s Name</span>');
-        ?>
-    </div>
-</div>
 <div class="row">
     <div class="col-md-6 col-sm-12">
         <?=
