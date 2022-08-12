@@ -27,12 +27,11 @@ if (Yii::$app->user->hasVerifierRole()) {
         <div class="adm-c-sectionHeader design4">
             <div class="adm-c-sectionHeader__container">
                 <div class="adm-c-sectionHeader__label">
-                <div class="adm-c-sectionHeader__label__title fs16__medium">Study Center Details 
+                <div class="adm-c-sectionHeader__label__title fs16__medium">Study Center Details </div>
+                </div>
                 <?php if ($updateOrDelete): ?>
-                    <a href="javascript:;" class="link-blue loadStudyCenter pull-right" data-guid="<?= $model->guid ?>" data-url="<?= $url ?>"><i class="fa fa-edit"></i></a>
+                    <a href="javascript:;" class="text-primary  loadStudyCenter pull-right" data-guid="<?= $model->guid ?>" data-url="<?= $url ?>"><i class="far fa-edit"></i></a>
                 <?php endif; ?>
-                </div>
-                </div>
             </div>
         </div>
         <section class="adm-c-tableGrid  adm-c-tableGrid-xs design2">
@@ -65,7 +64,7 @@ if (Yii::$app->user->hasVerifierRole()) {
                             <td><?= $center->studyCenter->name ?></td>
                             <td><?= $center->studyCenter->address1 ?></td>
                             <?php if ($updateOrDelete && $center->perference !== 1): ?>
-                                <td><a href="javascript:;" class="deleteStudyCenter" style="color:#e73c51" data-url="<?= $url ?>" data-guid="<?= $model->guid ?>" data-id="<?= $center['study_center_id'] ?>"><i class="fa fa-trash"></i></a></td>
+                                <td><div class="action-bars"><a href="javascript:;" class="deleteStudyCenter" style="color:#e73c51" data-url="<?= $url ?>" data-guid="<?= $model->guid ?>" data-id="<?= $center['study_center_id'] ?>"><i class="far fa-trash-alt"></i></a></div></td>
                             <?php endif; ?>
                             <?php if ($updateOrDelete && $center->perference == 1): ?>
                                 <td>&nbsp;</td>

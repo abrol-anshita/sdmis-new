@@ -13,14 +13,15 @@ $blockDate = common\models\BlockDate::findByAcademicYearCode($model->academic_ye
       <div class="adm-c-sectionHeader__container">
         <div class="adm-c-sectionHeader__label">
           <div class="adm-c-sectionHeader__label__title fs16__medium">Personal Information</div>
-          <?php if ( \Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole() || \Yii::$app->user->hasStudyCenterRole() 
+         
+        </div>
+        <?php if ( \Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole() || \Yii::$app->user->hasStudyCenterRole() 
             || \Yii::$app->user->hasVerifierRole() || \Yii::$app->user->hasAdmissionVerifierRole()
             || \Yii::$app->user->hasMakerRole() || \Yii::$app->user->hasAdmissionApproverRole()
             || \Yii::$app->user->hasOnDemandMakerRole() || \Yii::$app->user->hasOnDemandCheckerRole()
             || \Yii::$app->user->hasNepiaMakerRole() || \Yii::$app->user->hasNepiaCheckerRole()): ?>
-          <a class="icon has-margin-right-20" href="<?= \yii\helpers\Url::toRoute(['comment', 'guid' => $model->guid]) ?>" target="_blank"><span class="fa fa-list"></span> Admin Comments</a>
+          <a class="icon text-success" href="<?= \yii\helpers\Url::toRoute(['comment', 'guid' => $model->guid]) ?>" target="_blank"><span class="fa fa-list"></span> Admin Comments</a>
           <?php endif; ?>
-        </div>
       </div>
     </div>
     <div class="adm-c-readOnly__screen__container">
