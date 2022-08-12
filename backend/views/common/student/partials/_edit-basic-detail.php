@@ -26,20 +26,42 @@ if($studentModel->course_code == Course::SECONDARY){
 $form = ActiveForm::begin([
             'id' => 'BasicDetailForm',
             'options' => [
-                'class' => 'widget__wrapper-searchFilter',
+
                 'autocomplete' => 'off'
             ],
         ]);
 ?>
-<div class="row">
-    <div class="col-md-6 col-sm-12">
-        <?=
-                $form->field($model, 'name', [
-                    'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                ->textInput(['maxlength' => true, 'class' => 'form-control is__form__field', 'placeholder' => 'Candidate\'s Full Name'])
-                ->label('<span class="is__form__label--title">Name of Candidate</span>');
-        ?>
-    </div>
+<div class="adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col2">
+<?=
+        $form->field($model, 'name', [
+            'options' => ['class' => 'form-grider cop-form design1'],
+            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+            'errorOptions' => ['class' => ' cop-form--help-block'],
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'>{input}</div>{hint}\n{error}"
+        ])->textInput([
+            'autofocus' => true,
+            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+            'autocomplete' => 'off',
+            'placeholder' => 'Name'
+        ])  ->label('<span class="is__form__label--title">Name of Candidate</span>');
+    ?>
+    <?=
+        $form->field($model, 'father_name', [
+            'options' => ['class' => 'form-grider cop-form design1'],
+            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+            'errorOptions' => ['class' => ' cop-form--help-block'],
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'>{input}</div>{hint}\n{error}"
+        ])->textInput([
+            'autofocus' => true,
+            'maxlength' => true, 
+            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+            'autocomplete' => 'off',
+            'placeholder' => 'Father\'s Name'
+        ])  ->label('<span class="is__form__label--title">Father\'s Name</span>');
+    ?>
+</div>
+
+
     <div class="col-md-6 col-sm-12">
         <?=
                 $form->field($model, 'father_name', [
