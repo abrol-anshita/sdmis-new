@@ -63,16 +63,17 @@ class Eservice extends BaseEservice {
     const REVISED_PASSING_CERTIFICATE = 48;
     const REVISED_MIGRATION_CERTIFICATE = 49;
     const CHANGE_STUDENT_SIGNATURE = 50;
+    const CHANGE_PART_ADMISSION = 52;
     const RE_UPLOAD_TMA = 53;
-    const REMOVE_TOC = 57;
-    const CHANGE_COURSE = 58;
+    const REMOVE_TOC = 54;
+    const CHANGE_COURSE = 55;
     
     const VALIDATION_TYPE_DURATION = 1;
     const VALIDATION_TYPE_CHANGE = 2;
     const VALIDATION_TYPE_CORRECTION = 3;
     const MOBILE_TYPE_PRIMARY = 1;
     const MOBILE_TYPE_OTHER = 2;
-    const CHANGE_PART_ADMISSION = 52;
+   
     /**
      * @inheritdoc
      */
