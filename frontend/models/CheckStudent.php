@@ -53,13 +53,13 @@ class CheckStudent extends Model
                 new \yii\db\Expression('"false" fromExisting')
             ]);
         if(!empty($this->name)){
-            $queryStudent->andWhere('student.name LIKE :studentName',[':studentName' => $this->name]);
+            $queryStudent->andWhere('student.name LIKE :studentName',[':studentName' => '%'.$this->name.'%']);
         }
         if(!empty($this->father_name)){
-            $queryStudent->andWhere('student.father_name LIKE :fatherName',[':fatherName' => $this->father_name]);
+            $queryStudent->andWhere('student.father_name LIKE :fatherName',[':fatherName' => '%'.$this->father_name.'%']);
         }
         if(!empty($this->mother_name)){
-            $queryStudent->andWhere('student.mother_name LIKE :motherName',[':motherName' => $this->mother_name]);
+            $queryStudent->andWhere('student.mother_name LIKE :motherName',[':motherName' => '%'.$this->mother_name.'%']);
         }
             // ->andFilterWhere(['OR',
             //     ['like', 'student.name', $this->name],
@@ -85,13 +85,13 @@ class CheckStudent extends Model
             //     ['like', 'existing_student.MNAME', $this->mother_name],
             // ]);
         if(!empty($this->name)){
-            $queryExistingStudent->andWhere('existing_student.NAME LIKE :existingStudentName',[':existingStudentName' => $this->name]);
+            $queryExistingStudent->andWhere('existing_student.NAME LIKE :existingStudentName',[':existingStudentName' => '%'.$this->name.'%']);
         }
         if(!empty($this->father_name)){
-            $queryExistingStudent->andWhere('existing_student.FNAME LIKE :existingStudentFatherName',[':existingStudentFatherName' => $this->father_name]);
+            $queryExistingStudent->andWhere('existing_student.FNAME LIKE :existingStudentFatherName',[':existingStudentFatherName' => '%'.$this->father_name.'%']);
         }
         if(!empty($this->mother_name)){
-            $queryExistingStudent->andWhere('existing_student.MNAME LIKE :existingStudentMotherName',[':existingStudentMotherName' => $this->mother_name]);
+            $queryExistingStudent->andWhere('existing_student.MNAME LIKE :existingStudentMotherName',[':existingStudentMotherName' => '%'.$this->mother_name.'%']);
         }
 
         // $query = $queryStudent->union($queryExistingStudent);
