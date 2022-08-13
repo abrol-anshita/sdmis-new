@@ -70,7 +70,11 @@ $this->title = 'Check Student';
             <div class="is__list-section">
                 <div class="is__section-head d2"><span class="fa fa-list-alt"></span><?= $this->title; ?></div>
                 <div class="is__review-container">
-                    
+                       
+                    <div class="is__button__container">
+                        <?= Html::a('Back', Yii::$app->request->referrer, ['class' => 'button button--right-res-full button--small button--radius blue', 'name' => 'button', 'id' => 'state-reset']) ?>
+                    </div>
+                
                     <div class="is__review-section">
                         <div class="is__review-section--title"><span class="text">Student Detail</span></div>
                         <div class="table__structure">
