@@ -23,7 +23,7 @@ $this->registerJs('StudentEserviceController.checkEserviceSuspension();');
 
 Yii::$app->session->set('backUrl', Url::current([], TRUE));
 ?>
-fghfgfd
+
 <section class="widget__wrapper">
     <div class="is__review-container">
         <div class="fullwidth">

@@ -15,7 +15,7 @@ if (in_array($model->stream_code, [Stream::STREAM_5CODE])) {
 }
 
 ?>
-<div class="page-main-content">
+<div class="adm-c-mainContainer">
     <div class="container">
         <div class="row">
             <div class="col-md-12 col-xs-12">
@@ -25,11 +25,16 @@ if (in_array($model->stream_code, [Stream::STREAM_5CODE])) {
                     $form = ActiveForm::begin([
                                 'id' => 'ShortFee',
                                 'options' => [
-                                    'class' => 'widget__wrapper-searchFilter',
+                                    'class' => '',
                                     'autocomplete' => 'off'
                                 ],
                     ]);
                     ?>
+
+
+
+
+
 
                     <div class="row">
                         <div class="col-md-12 col-sm-12 col-xs-12">
