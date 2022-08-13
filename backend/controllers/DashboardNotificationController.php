@@ -11,11 +11,13 @@ Use Yii;
 use common\models\Permission;
 use common\models\DashboardNotification;
 use common\models\search\DashboardNotificationSearch;
+use common\models\caching\ModelCache;
+use Exception;
 use yii\web\UploadedFile;
 /**
  * Description of NotificationController
  *
- * @author Pankaj
+ * @author Jasbeer Singh
  */
 class DashboardNotificationController extends \backend\controllers\AdminController
 {
@@ -64,22 +66,31 @@ class DashboardNotificationController extends \backend\controllers\AdminControll
         }        
         
         if (Yii::$app->request->isPost) {
-            $postParms = Yii::$app->request->post();
-            $postParms["DashboardNotification"]["start_date"] = date("Y-m-d", strtotime($postParms["DashboardNotification"]["start_date"]));
-            $postParms["DashboardNotification"]["end_date"] = date("Y-m-d" , strtotime($postParms["DashboardNotification"]["end_date"]));
-            $model->load($postParms);
-            $model->file = UploadedFile::getInstance($model, 'file');
-            if(!empty($model->file)){
-                $model->media_id = $model->saveMedia();
+            $transaction = Yii::$app->db->beginTransaction();
+            try {
+                $postParms = Yii::$app->request->post();
+                $postParms["DashboardNotification"]["start_date"] = date("Y-m-d", strtotime($postParms["DashboardNotification"]["start_date"]));
+                $postParms["DashboardNotification"]["end_date"] = date("Y-m-d" , strtotime($postParms["DashboardNotification"]["end_date"]));
+                $model->load($postParms);
+                $model->file = UploadedFile::getInstance($model, 'file');
+                if(!empty($model->file)){
+                    $model->media_id = $model->saveMedia();
+                }
+                // if(empty($model->media_id)){
+                //     $this->setSuccessMessage('Media Id can not be blank');
+                // }
+                if ($model->save(false)) {
+                    $model->saveNotificationDetails();
+                    $this->setSuccessMessage('Dashboard Notification Data saved successfully.');
+                    $transaction->commit();
+                    return $this->redirect(\yii\helpers\Url::toRoute(['dashboard-notification/index']));
+                }
+                $transaction->rollBack();
+                $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
+            } catch (Exception $e) {
+                $transaction->rollBack();
             }
-            // if(empty($model->media_id)){
-            //     $this->setSuccessMessage('Media Id can not be blank');
-            // }
-            if ($model->save(false)) {
-                $this->setSuccessMessage('Event Data saved successfully.');
-                return $this->redirect(\yii\helpers\Url::toRoute(['event/index']));
-            }
-            $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
+            
         }
         
         return $this->render('save', ['model' => $model]);
@@ -92,13 +103,13 @@ class DashboardNotificationController extends \backend\controllers\AdminControll
         ]);
 
         if ($model === NULL) {
-            throw new \components\exceptions\AppException("Invalid Academic Year!");
+            throw new \components\exceptions\AppException("Invalid Dashboard Notification!");
         }
             
         try {
             $model->delete();
-            $this->setSuccessMessage('Event deleted successfully.');
-            return $this->redirect(\yii\helpers\Url::toRoute(['event/index']));
+            $this->setSuccessMessage('Dashboard Notification deleted successfully.');
+            return $this->redirect(\yii\helpers\Url::toRoute(['dashboard-notification/index']));
         }
         catch (\Exception $ex) {
             throw new \components\exceptions\AppException($ex->getMessage());

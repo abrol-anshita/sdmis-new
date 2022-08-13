@@ -1,5 +1,5 @@
 <?php
-$this->title = (isset($model->guid) && $model->id > 0) ? "Update DashboardNotification" : "Add DashboardNotification";
+$this->title = (isset($model->guid) && $model->id > 0) ? "Update Dashboard Notification" : "Add Dashboard Notification";
 ?>
 <?= $this->render('/layouts/partials/_breadcrumb.php') ?>
 <div class="page-main-content">

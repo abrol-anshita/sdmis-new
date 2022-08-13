@@ -567,7 +567,7 @@ class StudentReports extends Model
     public function getStudyCenterListCount($params)
     {
         $academic = StudyCenter::CATEGORY_ACADEMIC;
-        $vocational = StudyCenter::CATEGORUY_VOCATIONAL;
+        $vocational = StudyCenter::CATEGORY_VOCATIONAL;
         $obe = StudyCenter::CATEGORY_OBE;
         $jail = StudyCenter::TYPE_IS_JAIL;
         $minority = StudyCenter::TYPE_IS_SPQEM;

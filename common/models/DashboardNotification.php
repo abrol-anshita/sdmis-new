@@ -4,7 +4,7 @@ namespace common\models;
 
 use Yii;
 use common\models\base\DashboardNotification as BaseDashboardNotification;
-
+use common\models\base\DashboardNotificationDetail;
 
 /**
  * Description of DashboardNotification
@@ -16,15 +16,56 @@ class DashboardNotification extends BaseDashboardNotification
     /**
      * @inheritdoc
      */
+    const TYPE_REGIONAL = 1;
+    const TYPE_AI = 2;
+    const TYPE_AVI = 3;
+    const TYPE_AA = 4;
+    const TYPE_STUDENT = 5;
+
     public $file;
+    public $regional;
+    public $ai;
+    public $avi;
+    public $aa;
+    public $academicYearCode;
+    public $streamCode;
+    public $blockCode;
+    public $courseCode;
+    public $applicationStatus;
+    public $payStatus;
 
     public function rules()
     {
         $baseRules = parent::rules();
-        $fileRules = [
+        $myRules = [
             [['file'], 'file', 'extensions' => ['png', 'jpg', 'jpeg', 'gif','pdf'], 'maxSize' => 1024 * 1024],
+            ['regional', 'required', 'when' => function($model) {
+                return $model->type == self::TYPE_REGIONAL;
+            }, 'whenClient' => "function (attribute, value) {
+                return $('#dashboardnotification-type').val() == 1;
+            }"],
+            ['ai', 'required', 'when' => function($model) {
+                return $model->type == self::TYPE_AI;
+            }, 'whenClient' => "function (attribute, value) {
+                return $('#dashboardnotification-type').val() == 2;
+            }"],
+            ['avi', 'required', 'when' => function($model) {
+                return $model->type == self::TYPE_AVI;
+            }, 'whenClient' => "function (attribute, value) {
+                return $('#dashboardnotification-type').val() == 3;
+            }"],
+            ['aa', 'required', 'when' => function($model) {
+                return $model->type == self::TYPE_AA;
+            }, 'whenClient' => "function (attribute, value) {
+                return $('#dashboardnotification-type').val() == 4;
+            }"],
+            [['academicYearCode', 'streamCode', 'blockCode', 'courseCode', 'applicationStatus', 'payStatus'], 'required', 'when' => function($model) {
+                return $model->type == self::TYPE_STUDENT;
+            }, 'whenClient' => "function (attribute, value) {
+                return $('#dashboardnotification-type').val() == 5;
+            }"]
         ];
-        return \yii\helpers\ArrayHelper::merge($baseRules, $fileRules);
+        return \yii\helpers\ArrayHelper::merge($baseRules, $myRules);
     }
 
     public function behaviors()
@@ -144,5 +185,84 @@ class DashboardNotification extends BaseDashboardNotification
             $queryParams['mediaId'] = $mediaId;
         }
         return self::findByParams($queryParams);
+    }
+
+    public static function getNotificationTypeDropDown() {
+        return [
+            self::TYPE_REGIONAL => 'Regional',
+            self::TYPE_AI => 'AI',
+            self::TYPE_AVI => 'AVI',
+            self::TYPE_AA => 'AA',
+            self::TYPE_STUDENT => 'Student',
+        ];
+    }
+
+    public function saveNotificationDetails() {
+        DashboardNotificationDetail::deleteAll(['notification_id' => $this->id]);  
+        if ($this->type == self::TYPE_REGIONAL) {
+            foreach($this->regional as $regionalCode) {
+                $dashboardNotificationDetailModel = new DashboardNotificationDetail();
+                $dashboardNotificationDetailModel->notification_id = $this->id;
+                $dashboardNotificationDetailModel->reference_type = self::TYPE_REGIONAL;
+                $dashboardNotificationDetailModel->reference_id = $regionalCode;
+                $dashboardNotificationDetailModel->created_by = Yii::$app->user->id;
+                if(!$dashboardNotificationDetailModel->save()) {
+                    return false;
+                }
+            }
+            return true;
+        } elseif ($this->type == self::TYPE_AI) {
+            foreach($this->ai as $aiCode) {
+                $dashboardNotificationDetailModel = new DashboardNotificationDetail();
+                $dashboardNotificationDetailModel->notification_id = $this->id;
+                $dashboardNotificationDetailModel->reference_type = self::TYPE_AI;
+                $dashboardNotificationDetailModel->reference_id = $aiCode;
+                $dashboardNotificationDetailModel->created_by = Yii::$app->user->id;
+                if(!$dashboardNotificationDetailModel->save()) {
+                    return false;
+                }
+            }
+            return true;
+        } elseif ($this->type == self::TYPE_AA) {
+            foreach($this->aa as $aaCode) {
+                $dashboardNotificationDetailModel = new DashboardNotificationDetail();
+                $dashboardNotificationDetailModel->notification_id = $this->id;
+                $dashboardNotificationDetailModel->reference_type = self::TYPE_AA;
+                $dashboardNotificationDetailModel->reference_id = $aaCode;
+                $dashboardNotificationDetailModel->created_by = Yii::$app->user->id;
+                if(!$dashboardNotificationDetailModel->save()) {
+                    return false;
+                }
+            }
+            return true;
+        } elseif ($this->type == self::TYPE_AVI) {
+            foreach($this->avi as $aviCode) {
+                $dashboardNotificationDetailModel = new DashboardNotificationDetail();
+                $dashboardNotificationDetailModel->notification_id = $this->id;
+                $dashboardNotificationDetailModel->reference_type = self::TYPE_AVI;
+                $dashboardNotificationDetailModel->reference_id = $aviCode;
+                $dashboardNotificationDetailModel->created_by = Yii::$app->user->id;
+                if(!$dashboardNotificationDetailModel->save()) {
+                    return false;
+                }
+            }
+            return true;
+        } elseif ($this->type == self::TYPE_STUDENT) {
+            $dashboardNotificationDetailModel = new DashboardNotificationDetail();
+            $dashboardNotificationDetailModel->notification_id = $this->id;
+            $dashboardNotificationDetailModel->reference_type = self::TYPE_STUDENT;
+            $dashboardNotificationDetailModel->reference_id = 0;
+            $dashboardNotificationDetailModel->academic_year_code = $this->academicYearCode;
+            $dashboardNotificationDetailModel->stream_code = $this->streamCode;
+            $dashboardNotificationDetailModel->block_code = $this->blockCode;
+            $dashboardNotificationDetailModel->course_code = $this->courseCode;
+            $dashboardNotificationDetailModel->application_status = $this->applicationStatus;
+            $dashboardNotificationDetailModel->pay_status = $this->payStatus;
+            $dashboardNotificationDetailModel->created_by = Yii::$app->user->id;
+            if(!$dashboardNotificationDetailModel->save()) {
+                return false;
+            }
+            return true;
+        }
     }
 }

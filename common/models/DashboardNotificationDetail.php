@@ -16,6 +16,7 @@ class Fee extends BaseDashboardNotification
     /**
      * @inheritdoc
      */
+    const ALL_REFERENCE_ID = 0;
     public function behaviors()
     {
         return [

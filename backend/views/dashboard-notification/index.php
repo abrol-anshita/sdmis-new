@@ -119,13 +119,13 @@ $notificationType = \common\models\ListType::getListTypeDropdown(\common\models\
                                         'template' => '{update} {delete}',
                                         'buttons' => [
                                             'update' => function ($url, $model, $key) {
-                                                return Html::a('<i class="fa fa-pencil"></i>', yii\helpers\Url::toRoute(['dashboardNotification/save', 'guid' => $model->guid]), [
+                                                return Html::a('<i class="fa fa-pencil"></i>', yii\helpers\Url::toRoute(['dashboard-notification/save', 'guid' => $model->guid]), [
                                                     'title' => Yii::t('yii', 'Update'),
                                                     'class' => 'update'
                                                 ]);
                                             },
                                             'delete' => function ($url, $model, $key) {
-                                                return Html::a('<i class="fa fa-trash"></i>', yii\helpers\Url::toRoute(['dashboardNotification/delete', 'guid' => $model->guid]), [
+                                                return Html::a('<i class="fa fa-trash"></i>', yii\helpers\Url::toRoute(['dashboard-notification/delete', 'guid' => $model->guid]), [
                                                     'title' => Yii::t('yii', 'Delete'),
                                                     'data-confirm' => Yii::t('yii', 'Are you sure to delete this record?'),
                                                     'data-method' => 'post',

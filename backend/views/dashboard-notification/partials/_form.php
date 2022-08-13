@@ -3,8 +3,10 @@
 use yii\helpers\Url;
 use yii\helpers\Html;
 use yii\bootstrap\ActiveForm;
+use common\models\StudyCenter;
 
-$this->registerJs('ExaminerController.upload()');
+
+$this->registerJs('DashboardNotificationController.summary()');
 ?>
 <?php
 $form = ActiveForm::begin([
@@ -46,13 +48,128 @@ $form = ActiveForm::begin([
     </div>
     <div class="col-md-4 col-sm-12">
         <?=
-                $form->field($model, 'type', [
+                $form->field($model, 'category_id', [
                     'template' => "{label}\n{input}\n{hint}\n{error}",
                 ])
                 ->dropDownList(
                         \common\models\ListType::getListTypeDropdown(\common\models\ListType::DASH_NOTIFICATION), ['class' => 'chzn-select']
+                )->label('Category');
+        ?>
+    </div>
+    <div class="col-md-4 col-sm-12">
+        <?=
+                $form->field($model, 'type', [
+                    'template' => "{label}\n{input}\n{hint}\n{error}",
+                ])
+                ->dropDownList(
+                        \common\models\DashboardNotification::getNotificationTypeDropDown(), ['class' => 'chzn-select']
                 )->label('Notification Type');
         ?>
+    </div>
+    <div class="col-md-4 col-sm-12" id="regionalBox" style="display: none;">
+        <?=
+                $form->field($model, 'regional', [
+                    'template' => "{label}\n{input}\n{hint}\n{error}",
+                ])
+                ->dropDownList(
+                    array_merge(['0' => 'All'],\common\models\Regional::getRegionalCenterDropdown()), ['class' => 'chzn-select', 'multiple' => true]
+                )->label('Regional');
+        ?>
+    </div>
+    <div class="col-md-4 col-sm-12" id="aiBox" style="display: none;">
+        <?=
+                $form->field($model, 'ai', [
+                    'template' => "{label}\n{input}\n{hint}\n{error}",
+                ])
+                ->dropDownList(
+                    array_merge(['0' => 'All'],StudyCenter::getStudyCenterDropdown(['studyCenterCategory' => StudyCenter::CATEGORY_ACADEMIC])), ['class' => 'chzn-select', 'multiple' => true]
+                )->label('AI');
+        ?>
+    </div>
+    <div class="col-md-4 col-sm-12" id="aviBox" style="display: none;">
+        <?=
+                $form->field($model, 'avi', [
+                    'template' => "{label}\n{input}\n{hint}\n{error}",
+                ])
+                ->dropDownList(
+                        array_merge(['0' => 'All'], StudyCenter::getStudyCenterDropdown(['studyCenterCategory' => StudyCenter::CATEGORY_VOCATIONAL])), ['class' => 'chzn-select', 'multiple' => true]
+                )->label('AVI');
+        ?>
+    </div>
+    <div class="col-md-4 col-sm-12" id="aaBox" style="display: none;">
+        <?=
+                $form->field($model, 'aa', [
+                    'template' => "{label}\n{input}\n{hint}\n{error}",
+                ])
+                ->dropDownList(
+                    array_merge(['0' => 'All'],StudyCenter::getStudyCenterDropdown(['studyCenterCategory' => StudyCenter::CATEGORY_OBE])), ['class' => 'chzn-select', 'multiple' => true]
+                )->label('AA');
+        ?>
+    </div>
+    <div id="studentBox" style="display: none;">
+        <div class="col-md-4 col-sm-12">
+            <?=
+                    $form->field($model, 'academicYearCode', [
+                        'template' => "{label}\n{input}\n{hint}\n{error}",
+                    ])
+                    ->dropDownList(
+                            \common\models\AcademicYear::getAcademicYearDropdown(), ['class' => 'chzn-select']
+                    )->label('Academic Year Code');
+            ?>
+        </div>
+        <div class="col-md-4 col-sm-12">
+            <?=
+                    $form->field($model, 'streamCode', [
+                        'template' => "{label}\n{input}\n{hint}\n{error}",
+                    ])
+                    ->dropDownList(
+                            \common\models\Stream::getStreamDropdown(), ['class' => 'chzn-select']
+                    )->label('Stream Code');
+            ?>
+        </div>
+        <div class="col-md-4 col-sm-12">
+            <?=
+                    $form->field($model, 'blockCode', [
+                        'template' => "{label}\n{input}\n{hint}\n{error}",
+                    ])
+                    ->dropDownList(
+                            \common\models\Block::getBlockDropdown(), ['class' => 'chzn-select']
+                    )->label('Block Code');
+            ?>
+        </div>
+        <div class="col-md-4 col-sm-12">
+            <?=
+                    $form->field($model, 'courseCode', [
+                        'template' => "{label}\n{input}\n{hint}\n{error}",
+                    ])
+                    ->dropDownList(
+                            \common\models\Course::getCourseDropdown(), ['class' => 'chzn-select']
+                    )->label('Course Code');
+            ?>
+        </div>
+        <div class="col-md-4 col-sm-12">
+            <?=
+                    $form->field($model, 'applicationStatus', [
+                        'template' => "{label}\n{input}\n{hint}\n{error}",
+                    ])
+                    ->dropDownList(
+                            \common\models\Student::getStatusDropdown(), ['class' => 'chzn-select']
+                    )->label('Application Status');
+            ?>
+        </div>
+        <div class="col-md-4 col-sm-12">
+            <?=
+                    $form->field($model, 'payStatus', [
+                        'template' => "{label}\n{input}\n{hint}\n{error}",
+                    ])
+                    ->dropDownList(
+                        [
+                            \common\models\Student::PAY_STATUS_PAID => 'Paid',
+                            \common\models\Student::PAY_STATUS_UNPAID => 'Payment Pending'
+                        ], ['class' => 'chzn-select']
+                    )->label('Pay Status');
+            ?>
+        </div>
     </div>
     <div class="col-md-4 col-sm-12">
         <?=
