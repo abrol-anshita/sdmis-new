@@ -328,6 +328,11 @@ use common\models\Student;
                                                 </li> 
                                             </ul>
                                         </li>
+                                        <li>
+                                            <a href="<?= Url::toRoute(['/home/check-student']) ?>"> 
+                                               Check Student 
+                                            </a>
+                                                </li> 
                                         <!-- <li class="dropdown">
                                             <a href="javascript:;"> 
                                                 ORMAS Project (Odisha)

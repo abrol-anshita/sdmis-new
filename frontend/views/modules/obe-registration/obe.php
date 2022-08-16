@@ -82,7 +82,7 @@
                                 <div class="imgwrap">
                                     <img class="u-img" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/obe/prospectus-icon.png"/>
                                 </div>
-                                <p class="text">Prospectus</p>
+                                <p class="text"><a href=" https://nios.ac.in/student-information-section/prospectus.aspx" target="_blank">Prospectus</a></p>
                             </a>
                         </li>
                         <li class="item">
@@ -90,7 +90,7 @@
                                 <div class="imgwrap">
                                     <img class="u-img" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/obe/img2.png"/>
                                 </div>
-                                <p class="text">Study Centre Near you</p>
+                                <p class="text"><a href="/registration/locate-study-center">Study Centre Near you</a></p>
                             </a>
                         </li>
                         <li class="item">
@@ -98,7 +98,7 @@
                                 <div class="imgwrap">
                                     <img class="u-img" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/obe/img3.png"/>
                                 </div>
-                                <p class="text">OBE Registrations</p>
+                                <p class="text"><a href="/modules/obe-registration/index?stream_code=5&block_code=51">OBE Registrations</a></p>
                             </a>
                         </li>
                         <li class="item">
@@ -106,7 +106,7 @@
                                 <div class="imgwrap">
                                     <img class="u-img" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/obe/img4.png"/>
                                 </div>
-                                <p class="text">Online Study Material</p>
+                                <p class="text"><a href="https://nios.ac.in/departmentsunits/academic/open-basic-education-(obe)/obesimen.aspx" target="_blank">Online Study Material</a></p>
                             </a>
                         </li>
                         <li class="item">
@@ -114,7 +114,7 @@
                                 <div class="imgwrap">
                                     <img class="u-img" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/obe/img5.png"/>
                                 </div>
-                                <p class="text">Guidelines for Learners</p>
+                                <p class="text"><a href="https://nios.ac.in//departmentsunits/academic/open-basic-education-(obe).aspx" target="_blank">Guidelines for Learners</a></p>
                             </a>
                         </li>
                         <li class="item">
@@ -122,7 +122,7 @@
                                 <div class="imgwrap">
                                     <img class="u-img" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/obe/img6.png"/>
                                 </div>
-                                <p class="text">Advocacy Material </p>
+                                <p class="text"><a href="https://nios.ac.in//departmentsunits/academic/open-basic-education-(obe).aspx" target="_blank">Advocacy Material</a> </p>
                             </a>
                         </li>
                         <li class="item">
@@ -130,7 +130,7 @@
                                 <div class="imgwrap">
                                     <img class="u-img" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/obe/img7.png"/>
                                 </div>
-                                <p class="text">GOI circular for Equivalence</p>
+                                <p class="text"><a href="https://nios.ac.in//departmentsunits/academic/open-basic-education-(obe).aspx" target="_blank">GOI circular for Equivalence</a></p>
                             </a>
                         </li>
                         <li class="item">
@@ -138,7 +138,7 @@
                                 <div class="imgwrap">
                                     <img class="u-img" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/obe/img8.png"/>
                                 </div>
-                                <p class="text">Notification/ Circular</p>
+                                <p class="text"><a href="https://nios.ac.in//departmentsunits/academic/open-basic-education-(obe).aspx" target="_blank">Notification/ Circular</a></p>
                             </a>
                         </li>
                     </ul>

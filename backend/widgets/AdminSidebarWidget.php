@@ -1768,7 +1768,7 @@ class AdminSidebarWidget extends Widget
                 ],
             ],
             'student-connection' => [
-                'icon' => '',
+                'icon' => 'fa fa-comment-o',
                 'url' => Url::toRoute(['/student-connection/index']),
                 'name' => 'Message Log',
             ],
