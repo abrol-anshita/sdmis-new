@@ -103,6 +103,9 @@ class FeeDetail extends BaseFeeDetail
     const TYPE_OOSC_REGISTRATION_FEE = 45;
 
     const RE_UPLOAD_TMA = 46;
+    const REMOVE_TOC = 48;
+    const CHANGE_COURSE = 49;
+    const CHANGE_PART_ADMISSION = 50;
    
     //recheck : 300 : reval - 800
     
@@ -288,7 +291,10 @@ class FeeDetail extends BaseFeeDetail
             self::CHANGE_BOARD_FEE => 'Change Board Fee',
             self::TRANSCRIPT_FEE => 'Apply Trascript Fee',
             self::TOC_LATE_FEE => 'TOC Late Fee',
-            self::CHANGE_SIGNATURE => 'Change Student Signature'     
+            self::CHANGE_SIGNATURE => 'Change Student Signature',
+            self::REMOVE_TOC => 'Remove TOC',
+            self::CHANGE_COURSE => 'Change Course'
+            
         ];
     }
 }
