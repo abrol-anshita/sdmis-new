@@ -4,6 +4,7 @@ use yii\helpers\Html;
 use common\models\Course;
 use common\models\Medium;
 use common\models\Subject;
+use common\models\VideoGallery;
 
 $courses = Course::getCourseDropdown();
 $mediums = Medium::getStudyMediumDropdown();
@@ -100,7 +101,9 @@ $form = \yii\bootstrap\ActiveForm::begin([
                                                 <div class="galleryWrap videogallery">
                                                     <?php $records = $dataProvider->getModels(); ?>
                                                     <?php if (!empty($records)): ?>
-                                                        <?php foreach ($records as $record): ?>
+                                                        <?php foreach ($records as $record): 
+                                                            if($record->is_active == \common\models\caching\ModelCache::IS_ACTIVE_YES){
+                                                            ?>
                                                             <section class="categoriesBox">
                                                                 <h2 class="text-center"><span><?= $record->title; ?></span></h2>
                                                                 <figure> 
@@ -110,10 +113,15 @@ $form = \yii\bootstrap\ActiveForm::begin([
                                                                 </figure>
                                                                 <div class="galleryPostWrap"> <i class="fa fa-calendar"></i> <span class="marqq">Posted Date :</span> <?= date('d-M-Y', $record->created_on); ?> </div>
                                                             </section>
-                                                        <?php endforeach; ?>
+                                                        <?php 
+                                                            }
+                                                        endforeach; ?>
                                                     <?php endif; ?>
                                                 </div>
                                             </div>
+                                            <?php // }else{
+                                                //echo "No Video Found";
+                                            //} ?>
                                         </div>
                                     </div>
                                 </div>

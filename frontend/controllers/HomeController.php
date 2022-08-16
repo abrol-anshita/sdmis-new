@@ -7,6 +7,7 @@ use common\models\Block;
 use common\models\caching\ModelCache;
 use common\models\ExistingStudent;
 use common\models\search\VideoGallerySearch;
+use common\models\search\LabPracticalSearch;
 use common\models\Stream;
 use common\models\Student;
 use common\models\StudentExamSubject;
@@ -322,10 +323,23 @@ class HomeController extends AppController
 
     public function actionVideoGallery()
     {
-        $searchModel = new VideoGallerySearch;
+        $searchModel = new VideoGallerySearch;   
         $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
-
+        
         return $this->render('video-gallery', [
+            'dataProvider' => $dataProvider,
+            'model' => $searchModel,
+            
+        ]);
+        
+    }
+    
+    public function actionLabPractical()
+    {
+        $searchModel = new LabPracticalSearch;
+        $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
+       
+        return $this->render('lab-practical', [
             'dataProvider' => $dataProvider,
             'model' => $searchModel,
         ]);

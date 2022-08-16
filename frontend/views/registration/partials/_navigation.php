@@ -328,6 +328,11 @@ use common\models\Student;
                                                 </li> 
                                             </ul>
                                         </li>
+                                        <li>
+                                            <a href="<?= Url::toRoute(['/home/check-student']) ?>"> 
+                                               Check Student 
+                                            </a>
+                                                </li> 
                                         <!-- <li class="dropdown">
                                             <a href="javascript:;"> 
                                                 ORMAS Project (Odisha)
@@ -543,6 +548,11 @@ use common\models\Student;
                                     <li class="">
                                         <a href="<?= Url::toRoute(['/home/video-gallery']); ?>" target="_blank"> 
                                             Course Video Gallery
+                                        </a> 
+                                    </li>
+                                    <li class="">
+                                        <a href="<?= Url::toRoute(['/home/lab-practical']); ?>" target="_blank"> 
+                                            Lab Practicals
                                         </a> 
                                     </li>
                                     <li class="">
