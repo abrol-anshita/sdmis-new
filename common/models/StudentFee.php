@@ -969,10 +969,10 @@ class StudentFee extends BaseStudentFee
 
         if (isset($feesData['eserviceId']) && !empty($feesData['eserviceId'])) {
             if ($feesData['eserviceId'] == Eservice::DIVYANG) {
-                $model->status = StudentFee::STATUS_PAID;
+                $model->status = StudentFee::STATUS_PAID;               
             }
         }
-
+        
         $accountHeadArr = AccountHead::getEserviceAccountHeadData(Yii::$app->student->identity, [
             'eserviceId' => $feesData['eserviceId'],
         ]);
