@@ -47,17 +47,19 @@ class CheckStudent extends Model
             ->select([
                 'name', 'father_name as fatherName', 'mother_name as motherName', 
                 'enrollment_no as enrollmentNumber',
-                'reference_no as referenceNumber','date_of_birth as dob',
+                'reference_no as referenceNumber',
+                'academic_year_code as academicYear',
+                'course_code as course',
                 new \yii\db\Expression('"false" fromExisting')
             ]);
         if(!empty($this->name)){
-            $queryStudent->andWhere('student.name LIKE :studentName',[':studentName' => $this->name]);
+            $queryStudent->andWhere('student.name LIKE :studentName',[':studentName' => '%'.$this->name.'%']);
         }
         if(!empty($this->father_name)){
-            $queryStudent->andWhere('student.father_name LIKE :fatherName',[':fatherName' => $this->father_name]);
+            $queryStudent->andWhere('student.father_name LIKE :fatherName',[':fatherName' => '%'.$this->father_name.'%']);
         }
         if(!empty($this->mother_name)){
-            $queryStudent->andWhere('student.mother_name LIKE :motherName',[':motherName' => $this->mother_name]);
+            $queryStudent->andWhere('student.mother_name LIKE :motherName',[':motherName' => '%'.$this->mother_name.'%']);
         }
             // ->andFilterWhere(['OR',
             //     ['like', 'student.name', $this->name],
@@ -72,7 +74,9 @@ class CheckStudent extends Model
             ->select([
                 'NAME as name', 
                 'FNAME as fatherName','MNAME as motherName',
-                'ENROL_N as enrollmentNumber','ENROL as referenceNumber','BDATE as dob',
+                'ENROL_N as enrollmentNumber','ENROL as referenceNumber',
+                'YEAR as academicYear',
+                'COURSE as course',
                 new \yii\db\Expression('"true" fromExistingStudent')
             ]);
             // ->andFilterWhere(['OR',
@@ -81,13 +85,13 @@ class CheckStudent extends Model
             //     ['like', 'existing_student.MNAME', $this->mother_name],
             // ]);
         if(!empty($this->name)){
-            $queryExistingStudent->andWhere('existing_student.NAME LIKE :existingStudentName',[':existingStudentName' => $this->name]);
+            $queryExistingStudent->andWhere('existing_student.NAME LIKE :existingStudentName',[':existingStudentName' => '%'.$this->name.'%']);
         }
         if(!empty($this->father_name)){
-            $queryExistingStudent->andWhere('existing_student.FNAME LIKE :existingStudentFatherName',[':existingStudentFatherName' => $this->father_name]);
+            $queryExistingStudent->andWhere('existing_student.FNAME LIKE :existingStudentFatherName',[':existingStudentFatherName' => '%'.$this->father_name.'%']);
         }
         if(!empty($this->mother_name)){
-            $queryExistingStudent->andWhere('existing_student.MNAME LIKE :existingStudentMotherName',[':existingStudentMotherName' => $this->mother_name]);
+            $queryExistingStudent->andWhere('existing_student.MNAME LIKE :existingStudentMotherName',[':existingStudentMotherName' => '%'.$this->mother_name.'%']);
         }
 
         // $query = $queryStudent->union($queryExistingStudent);
@@ -95,7 +99,7 @@ class CheckStudent extends Model
                 ->select('*')
                 ->from([ 'unionQuery' => $queryStudent->union($queryExistingStudent)])
                 ->groupBy([
-                    'name', 'fatherName', 'motherName', 'dob'
+                    'name', 'fatherName', 'motherName', 'course'
                 ]);
 
         if (isset($params['offset']) && $params['offset'] >= 0) {
