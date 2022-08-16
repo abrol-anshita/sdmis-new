@@ -35,57 +35,87 @@ elseif (Yii::$app->user->hasNepiaCheckerRole()) {
     $url = 'nepia/checker';
 }
 
-
 ?>
-<section class="widget__wrapper">
-    <div class="is__review-container">
+
         <?php if (!empty(\Yii::$app->session->has('backUrl'))): ?> 
-        
             <div class="fullwidth">
-                <a class="button blue pull-right small" href="<?= \Yii::$app->session->get('backUrl') ?>"> <i class="fa fa-arrow-left" aria-hidden="true"></i> Back </a>
+                <a class="btn btn-info pull-right small text-white" href="<?= \Yii::$app->session->get('backUrl') ?>"> <i class="fa fa-arrow-left" aria-hidden="true"></i> Back </a>
             </div> 
         <?php endif; ?>
-       
+        <div class="clearfix"></div>
+
         <div class="is__review-section has-margin-top-20">
+        <div class="u-generic__box design2 cmt-15">
+           <div class="adm-c-readOnly__screen design1">
+                <div class="adm-c-sectionHeader design4">
+                    <div class="adm-c-sectionHeader__container">
+                        <div class="adm-c-sectionHeader__label">
+                            <div class="adm-c-sectionHeader__label__title fs16__medium">Admission Details</div>
+                        </div>
+                    </div>
+                </div>
          
             <div class="clearfix"></div>
-<div class="is__review-section--title has-margin-top-10"><span class="text">Admission Details </span>
-
-</div>
-            <div class="clearfix"></div>
-           
-            <ul class="is__review-section__list">
-                <li>
-                    <span class="is__review-section__list--field">Reference No</span>
-                    <span class="is__review-section__list--detail"><?= $model->reference_no ?></span>
-                </li>
-                <li>
-                    <span class="is__review-section__list--field">Enrollment No</span>
-                    <span class="is__review-section__list--detail"><?= $model->enrollment_no ?></span>
-                </li>
-                <li>
-                    <span class="is__review-section__list--field">Course</span>
-                    <span class="is__review-section__list--detail"><?= $model->courseCode->name ?></span>
-                </li>
-                <li>
-                    <span class="is__review-section__list--field">Stream</span>
-                    <span class="is__review-section__list--detail">
-                        <?= $model->streamCode->name . ' - ' . $model->blockCode->name ?>
-                        <?php
-                        if ($model->pay_status == Student::PAY_STATUS_UNPAID && $model->stream_code == \common\models\Stream::STREAM_1CODE && $model->block_code == \common\models\Block::BLOCK_1CODE && (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole())):
-                            ?>
-                            <button data-guid="<?= $model->guid; ?>" class="changeBlock btn btn-primary">Change Block <span class="fa fa-exchange"></span></button>
-                        <?php endif; ?>
-                    </span>
-                </li>
-                <?php if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()): ?>
-                    <li>
-                        <span class="is__review-section__list--field">Email</span>
-                        <span class="is__review-section__list--detail">
-                            <?= \components\Helper::emailMasking($model->email); ?>
-                        </span>
+            <div class="adm-c-readOnly__screen__container">
+                <ul class="adm-c-readOnly__screen__container__grid col2">
+                    <li class="adm-c-readOnly__screen__container__list">
+                        <div class="field-label">Reference No</div>
+                            <div class="field-value">
+                            <?= $model->reference_no ?>
+                            </div>
                     </li>
-                <?php else: ?>
+
+            
+                    <li class="adm-c-readOnly__screen__container__list">
+                        <div class="field-label">Enrollment No</div>
+                            <div class="field-value">
+                            <?= $model->enrollment_no ?>
+                            </div>
+                    </li>
+              
+         
+                    <li class="adm-c-readOnly__screen__container__list">
+                        <div class="field-label">Course</div>
+                            <div class="field-value">
+                            <?= $model->courseCode->name ?>
+                            </div>
+                    </li>
+              
+         
+                    <li class="adm-c-readOnly__screen__container__list">
+                        <div class="field-label">Stream</div>
+                            <div class="field-value">
+                                <?= $model->streamCode->name . ' - ' . $model->blockCode->name ?>
+                                <?php
+                                if ($model->pay_status == Student::PAY_STATUS_UNPAID && $model->stream_code == \common\models\Stream::STREAM_1CODE && $model->block_code == \common\models\Block::BLOCK_1CODE && (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole())):
+                                    ?>
+                                    <button data-guid="<?= $model->guid; ?>" class="changeBlock btn btn-primary">Change Block <span class="fa fa-exchange"></span></button>
+                                <?php endif; ?>
+                            </div>
+                    </li>
+                    <?php if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()): ?>
+                    <li class="adm-c-readOnly__screen__container__list">
+                        <div class="field-label">Email</div>
+                            <div class="field-value">
+                            <?php
+                            if (!empty($model->email)) {
+                                $emailArr = explode('@', $model->email);
+                                $maskData = \components\Helper::mask($emailArr[0], 0, (strlen($emailArr[0]) - 3));
+                                echo $maskData . '@' . $emailArr[1];
+                            }
+                            ?>
+                              
+                            </div>
+                    </li>
+                    <?php else: ?>
+                
+                  
+                    
+                </ul>
+             </div>
+           
+     
+           
                     <li>
                         <span class="is__review-section__list--field">Email</span>
                         <span class="is__review-section__list--detail">
@@ -166,8 +196,7 @@ elseif (Yii::$app->user->hasNepiaCheckerRole()) {
             <?= $this->render('partials/_result-subjects.php', ['model' => $model]) ?>
            
         </div>
-    </div>
-</section>
+
 <?=
 $this->render('partials/_previous-subjects-modal.php', [
     'model' => $model
