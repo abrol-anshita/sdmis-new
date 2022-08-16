@@ -1646,6 +1646,8 @@ class AuthController extends AdminController
 
     public function actionTmaAllocationAndEvaluationStatusReport()
     {
+        ini_set("memory_limit", "-1");
+        set_time_limit(0);
         $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
 
         $regionalCenterCode = null;
@@ -1704,6 +1706,8 @@ class AuthController extends AdminController
 
     public function actionTmaAllocationAndEvaluationStatusReportAiWise($regionalCenterCode = null)
     {
+        ini_set("memory_limit", "-1");
+        set_time_limit(0);
         $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
 
         $studyCenterCode = null;
