@@ -6,435 +6,622 @@ use yii\helpers\ArrayHelper;
 use yii\bootstrap\ActiveForm;
 
 ?>
+
+
 <?php
 $form = ActiveForm::begin([
             'id' => 'existingStudentForm',
             'options' => [
-                'class' => 'widget__wrapper-searchFilter',
+                'class' => '',
                 'autocomplete' => 'off'
             ],
         ]);
 ?>
-<div class="row">
-    <div class="col-md-12 col-sm-12 col-xs-12">
-        <?=
-        $form->field($model, 'ENROL_N')->textInput([
-            'autofocus' => false,
-            'class' => 'c9n-ippt',
-            'placeholder' => 'ENROL_N',
-            'readOnly' => 'readOnly'
+
+
+<div class="adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col2">
+
+    
+    <?=
+        $form->field($model, 'ENROL_N', [
+            'options' => ['class' => 'form-grider cop-form design1'],
+            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+            'errorOptions' => ['class' => ' cop-form--help-block'],
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'>{input}</div>{hint}\n{error}"
+        ])->textInput([
+            'autofocus' => true,
+            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+            'autocomplete' => 'off',
+            'readonly' => 'readOnly',
+            'placeholder' => 'ENROL_N'
         ])->label('ENROL_N');
-        ?>
-    </div>  
-</div>
-<div class="row">
-    <div class="col-md-6 col-sm-12 col-xs-12">
-        <?=
-        $form->field($model, 'REGION')->textInput([
-            'autofocus' => false,
-            'class' => 'c9n-ippt',
+    ?>
+
+        
+    <?=
+        $form->field($model, 'REGION', [
+            'options' => ['class' => 'form-grider cop-form design1'],
+            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+            'errorOptions' => ['class' => ' cop-form--help-block'],
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'>{input}</div>{hint}\n{error}"
+        ])->textInput([
+            'autofocus' => true,
+            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+            'autocomplete' => 'off',
+            'readonly' => 'readOnly',
             'placeholder' => 'REGION'
         ])->label('REGION');
-        ?>
-    </div>  
-    <div class="col-md-6 col-sm-12 col-xs-12">
-        <?=
-        $form->field($model, 'AINO_N')->textInput([
-            'autofocus' => false,
-            'class' => 'c9n-ippt',
+    ?>
+
+  <?=
+        $form->field($model, 'AINO_N', [
+            'options' => ['class' => 'form-grider cop-form design1'],
+            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+            'errorOptions' => ['class' => ' cop-form--help-block'],
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'>{input}</div>{hint}\n{error}"
+        ])->textInput([
+            'autofocus' => true,
+            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+            'autocomplete' => 'off',
+            'readonly' => 'readOnly',
             'placeholder' => 'AINO_N'
         ])->label('AINO_N');
-        ?>
-    </div>
-</div>
-<div class="row">
-    <div class="col-md-6 col-sm-12 col-xs-12">
-        <?=
-        $form->field($model, 'NAME')->textInput([
-            'autofocus' => false,
-            'class' => 'c9n-ippt',
+    ?>
+    <?=
+        $form->field($model, 'NAME', [
+            'options' => ['class' => 'form-grider cop-form design1'],
+            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+            'errorOptions' => ['class' => ' cop-form--help-block'],
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'>{input}</div>{hint}\n{error}"
+        ])->textInput([
+            'autofocus' => true,
+            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+            'autocomplete' => 'off',
             'placeholder' => 'NAME'
         ])->label('NAME');
-        ?>
-    </div>  
-    <div class="col-md-6 col-sm-12 col-xs-12">
-        <?=
-        $form->field($model, 'FNAME')->textInput([
-            'autofocus' => false,
-            'class' => 'c9n-ippt',
+    ?>
+
+   <?=
+        $form->field($model, 'FNAME', [
+            'options' => ['class' => 'form-grider cop-form design1'],
+            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+            'errorOptions' => ['class' => ' cop-form--help-block'],
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'>{input}</div>{hint}\n{error}"
+        ])->textInput([
+            'autofocus' => true,
+            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+            'autocomplete' => 'off',
             'placeholder' => 'FNAME'
         ])->label('FNAME');
-        ?>
-    </div>
-</div>
-<div class="row">
-    <div class="col-md-6 col-sm-12 col-xs-12">
-        <?=
-        $form->field($model, 'MNAME')->textInput([
-            'autofocus' => false,
-            'class' => 'c9n-ippt',
+    ?>
+    
+   <?=
+        $form->field($model, 'MNAME', [
+            'options' => ['class' => 'form-grider cop-form design1'],
+            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+            'errorOptions' => ['class' => ' cop-form--help-block'],
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'>{input}</div>{hint}\n{error}"
+        ])->textInput([
+            'autofocus' => true,
+            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+            'autocomplete' => 'off',
             'placeholder' => 'MNAME'
         ])->label('MNAME');
-        ?>
-    </div>  
-    <div class="col-md-6 col-sm-12 col-xs-12">
-        <?=
-        $form->field($model, 'GNAME')->textInput([
-            'autofocus' => false,
-            'class' => 'c9n-ippt',
+    ?>
+    <?=
+        $form->field($model, 'MNAME', [
+            'options' => ['class' => 'form-grider cop-form design1'],
+            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+            'errorOptions' => ['class' => ' cop-form--help-block'],
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'>{input}</div>{hint}\n{error}"
+        ])->textInput([
+            'autofocus' => true,
+            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+            'autocomplete' => 'off',
+            'placeholder' => 'MNAME'
+        ])->label('MNAME');
+    ?>
+   <?=
+        $form->field($model, 'GNAME', [
+            'options' => ['class' => 'form-grider cop-form design1'],
+            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+            'errorOptions' => ['class' => ' cop-form--help-block'],
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'>{input}</div>{hint}\n{error}"
+        ])->textInput([
+            'autofocus' => true,
+            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+            'autocomplete' => 'off',
             'placeholder' => 'GNAME'
         ])->label('GNAME');
-        ?>
-    </div>
-</div>
-<div class="row">
-    <div class="col-md-6 col-sm-12 col-xs-12">
-        <?=
-        $form->field($model, 'STRM')->textInput([
-            'autofocus' => false,
-            'class' => 'c9n-ippt',
+    ?>
+
+    <?=
+        $form->field($model, 'STRM', [
+            'options' => ['class' => 'form-grider cop-form design1'],
+            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+            'errorOptions' => ['class' => ' cop-form--help-block'],
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'>{input}</div>{hint}\n{error}"
+        ])->textInput([
+            'autofocus' => true,
+            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+            'autocomplete' => 'off',
             'placeholder' => 'STRM'
         ])->label('STRM');
-        ?>
-    </div>  
-    <div class="col-md-6 col-sm-12 col-xs-12">
-        <?=
-        $form->field($model, 'YEAR')->textInput([
-            'autofocus' => false,
-            'class' => 'c9n-ippt',
+    ?>
+
+<?=
+        $form->field($model, 'YEAR', [
+            'options' => ['class' => 'form-grider cop-form design1'],
+            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+            'errorOptions' => ['class' => ' cop-form--help-block'],
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'>{input}</div>{hint}\n{error}"
+        ])->textInput([
+            'autofocus' => true,
+            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+            'autocomplete' => 'off',
             'placeholder' => 'YEAR'
         ])->label('YEAR');
-        ?>
-    </div>
-</div>
-<div class="row">
-    <div class="col-md-6 col-sm-12 col-xs-12">
-        <?=
-        $form->field($model, 'BDATE')->textInput([
+    ?>
+   <?=
+        $form->field($model, 'BDATE', [
+            'options' => ['class' => 'form-grider cop-form design1'],
+            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+            'errorOptions' => ['class' => ' cop-form--help-block'],
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'>{input}</div>{hint}\n{error}"
+        ])->textInput([
             'autofocus' => false,
-            'class' => 'c9n-ippt',
+            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+            'autocomplete' => 'off',
             'placeholder' => 'BDATE'
         ])->label('BDATE');
-        ?>
-    </div>  
-    <div class="col-md-6 col-sm-12 col-xs-12">
-        <?=
-        $form->field($model, 'SEX')->textInput([
+    ?>
+       <?=
+        $form->field($model, 'SEX', [
+            'options' => ['class' => 'form-grider cop-form design1'],
+            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+            'errorOptions' => ['class' => ' cop-form--help-block'],
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'>{input}</div>{hint}\n{error}"
+        ])->textInput([
             'autofocus' => false,
-            'class' => 'c9n-ippt',
+            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+            'autocomplete' => 'off',
             'placeholder' => 'SEX'
         ])->label('SEX');
-        ?>
-    </div>
-</div>
-<div class="row">
-    <div class="col-md-6 col-sm-12 col-xs-12">
-        <?=
-        $form->field($model, 'YR_PASS_X')->textInput([
+    ?>
+     <?=
+        $form->field($model, 'YR_PASS_X', [
+            'options' => ['class' => 'form-grider cop-form design1'],
+            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+            'errorOptions' => ['class' => ' cop-form--help-block'],
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'>{input}</div>{hint}\n{error}"
+        ])->textInput([
             'autofocus' => false,
-            'class' => 'c9n-ippt',
+            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+            'autocomplete' => 'off',
             'placeholder' => 'YR_PASS_X'
         ])->label('YR_PASS_X');
-        ?>
-    </div>  
-    <div class="col-md-6 col-sm-12 col-xs-12">
-        <?=
-        $form->field($model, 'ADD1')->textInput([
+    ?>
+     <?=
+        $form->field($model, 'ADD1', [
+            'options' => ['class' => 'form-grider cop-form design1'],
+            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+            'errorOptions' => ['class' => ' cop-form--help-block'],
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'>{input}</div>{hint}\n{error}"
+        ])->textInput([
             'autofocus' => false,
-            'class' => 'c9n-ippt',
+            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+            'autocomplete' => 'off',
             'placeholder' => 'ADD1'
         ])->label('ADD1');
-        ?>
-    </div>
-</div>
-<div class="row">
-    <div class="col-md-6 col-sm-12 col-xs-12">
+    ?>
         <?=
-        $form->field($model, 'ADD2')->textInput([
+        $form->field($model, 'ADD2', [
+            'options' => ['class' => 'form-grider cop-form design1'],
+            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+            'errorOptions' => ['class' => ' cop-form--help-block'],
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'>{input}</div>{hint}\n{error}"
+        ])->textInput([
             'autofocus' => false,
-            'class' => 'c9n-ippt',
+            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+            'autocomplete' => 'off',
             'placeholder' => 'ADD2'
         ])->label('ADD2');
-        ?>
-    </div>  
-    <div class="col-md-6 col-sm-12 col-xs-12">
-        <?=
-        $form->field($model, 'ADD3')->textInput([
+    ?>
+       <?=
+        $form->field($model, 'ADD3', [
+            'options' => ['class' => 'form-grider cop-form design1'],
+            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+            'errorOptions' => ['class' => ' cop-form--help-block'],
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'>{input}</div>{hint}\n{error}"
+        ])->textInput([
             'autofocus' => false,
-            'class' => 'c9n-ippt',
+            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+            'autocomplete' => 'off',
             'placeholder' => 'ADD3'
         ])->label('ADD3');
-        ?>
-    </div>
-</div>
-<div class="row">
-    <div class="col-md-6 col-sm-12 col-xs-12">
-        <?=
-        $form->field($model, 'DISTT')->textInput([
+    ?>
+    <?=
+        $form->field($model, 'DISTT', [
+            'options' => ['class' => 'form-grider cop-form design1'],
+            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+            'errorOptions' => ['class' => ' cop-form--help-block'],
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'>{input}</div>{hint}\n{error}"
+        ])->textInput([
             'autofocus' => false,
-            'class' => 'c9n-ippt',
+            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+            'autocomplete' => 'off',
             'placeholder' => 'DISTT'
         ])->label('DISTT');
-        ?>
-    </div>  
-    <div class="col-md-6 col-sm-12 col-xs-12">
-        <?=
-        $form->field($model, 'STATE')->textInput([
+    ?>
+       <?=
+        $form->field($model, 'STATE', [
+            'options' => ['class' => 'form-grider cop-form design1'],
+            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+            'errorOptions' => ['class' => ' cop-form--help-block'],
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'>{input}</div>{hint}\n{error}"
+        ])->textInput([
             'autofocus' => false,
-            'class' => 'c9n-ippt',
+            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+            'autocomplete' => 'off',
             'placeholder' => 'STATE'
         ])->label('STATE');
-        ?>
-    </div>
-</div>
-<div class="row">
-    <div class="col-md-6 col-sm-12 col-xs-12">
-        <?=
-        $form->field($model, 'PIN')->textInput([
+    ?>
+     <?=
+        $form->field($model, 'STATE', [
+            'options' => ['class' => 'form-grider cop-form design1'],
+            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+            'errorOptions' => ['class' => ' cop-form--help-block'],
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'>{input}</div>{hint}\n{error}"
+        ])->textInput([
             'autofocus' => false,
-            'class' => 'c9n-ippt',
+            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+            'autocomplete' => 'off',
+            'placeholder' => 'STATE'
+        ])->label('STATE');
+    ?>
+         <?=
+        $form->field($model, 'PIN', [
+            'options' => ['class' => 'form-grider cop-form design1'],
+            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+            'errorOptions' => ['class' => ' cop-form--help-block'],
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'>{input}</div>{hint}\n{error}"
+        ])->textInput([
+            'autofocus' => false,
+            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+            'autocomplete' => 'off',
             'placeholder' => 'PIN'
         ])->label('PIN');
-        ?>
-    </div>  
-    <div class="col-md-6 col-sm-12 col-xs-12">
-        <?=
-        $form->field($model, 'COURSE')->textInput([
+    ?>
+       <?=
+        $form->field($model, 'COURSE', [
+            'options' => ['class' => 'form-grider cop-form design1'],
+            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+            'errorOptions' => ['class' => ' cop-form--help-block'],
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'>{input}</div>{hint}\n{error}"
+        ])->textInput([
             'autofocus' => false,
-            'class' => 'c9n-ippt',
+            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+            'autocomplete' => 'off',
             'placeholder' => 'COURSE'
         ])->label('COURSE');
-        ?>
-    </div>
-</div>
-<div class="row">
-    <div class="col-md-6 col-sm-12 col-xs-12">
-        <?=
-        $form->field($model, 'MEDIUM')->textInput([
+    ?>
+      <?=
+        $form->field($model, 'MEDIUM', [
+            'options' => ['class' => 'form-grider cop-form design1'],
+            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+            'errorOptions' => ['class' => ' cop-form--help-block'],
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'>{input}</div>{hint}\n{error}"
+        ])->textInput([
             'autofocus' => false,
-            'class' => 'c9n-ippt',
+            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+            'autocomplete' => 'off',
             'placeholder' => 'MEDIUM'
         ])->label('MEDIUM');
-        ?>
-    </div>  
-    <div class="col-md-6 col-sm-12 col-xs-12">
-        <?=
-        $form->field($model, 'SUBJECT1')->textInput([
+    ?>
+     <?=
+        $form->field($model, 'SUBJECT1', [
+            'options' => ['class' => 'form-grider cop-form design1'],
+            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+            'errorOptions' => ['class' => ' cop-form--help-block'],
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'>{input}</div>{hint}\n{error}"
+        ])->textInput([
             'autofocus' => false,
-            'class' => 'c9n-ippt',
+            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+            'autocomplete' => 'off',
             'placeholder' => 'SUBJECT1'
         ])->label('SUBJECT1');
-        ?>
-    </div>
-</div>
-<div class="row">
-    <div class="col-md-6 col-sm-12 col-xs-12">
-        <?=
-        $form->field($model, 'SUBJECT2')->textInput([
+    ?>
+      <?=
+        $form->field($model, 'SUBJECT2', [
+            'options' => ['class' => 'form-grider cop-form design1'],
+            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+            'errorOptions' => ['class' => ' cop-form--help-block'],
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'>{input}</div>{hint}\n{error}"
+        ])->textInput([
             'autofocus' => false,
-            'class' => 'c9n-ippt',
+            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+            'autocomplete' => 'off',
             'placeholder' => 'SUBJECT2'
         ])->label('SUBJECT2');
-        ?>
-    </div>  
-    <div class="col-md-6 col-sm-12 col-xs-12">
-        <?=
-        $form->field($model, 'SUBJECT3')->textInput([
+    ?>
+       <?=
+        $form->field($model, 'SUBJECT3', [
+            'options' => ['class' => 'form-grider cop-form design1'],
+            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+            'errorOptions' => ['class' => ' cop-form--help-block'],
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'>{input}</div>{hint}\n{error}"
+        ])->textInput([
             'autofocus' => false,
-            'class' => 'c9n-ippt',
+            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+            'autocomplete' => 'off',
             'placeholder' => 'SUBJECT3'
         ])->label('SUBJECT3');
-        ?>
-    </div>
-</div>
-<div class="row">
-    <div class="col-md-6 col-sm-12 col-xs-12">
+    ?>
         <?=
-        $form->field($model, 'SUBJECT4')->textInput([
+        $form->field($model, 'SUBJECT4', [
+            'options' => ['class' => 'form-grider cop-form design1'],
+            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+            'errorOptions' => ['class' => ' cop-form--help-block'],
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'>{input}</div>{hint}\n{error}"
+        ])->textInput([
             'autofocus' => false,
-            'class' => 'c9n-ippt',
+            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+            'autocomplete' => 'off',
             'placeholder' => 'SUBJECT4'
         ])->label('SUBJECT4');
-        ?>
-    </div>  
-    <div class="col-md-6 col-sm-12 col-xs-12">
-        <?=
-        $form->field($model, 'SUBJECT5')->textInput([
+    ?>
+     <?=
+        $form->field($model, 'SUBJECT5', [
+            'options' => ['class' => 'form-grider cop-form design1'],
+            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+            'errorOptions' => ['class' => ' cop-form--help-block'],
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'>{input}</div>{hint}\n{error}"
+        ])->textInput([
             'autofocus' => false,
-            'class' => 'c9n-ippt',
+            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+            'autocomplete' => 'off',
             'placeholder' => 'SUBJECT5'
         ])->label('SUBJECT5');
-        ?>
-    </div>
-</div>
-<div class="row">
-    <div class="col-md-6 col-sm-12 col-xs-12">
-        <?=
-        $form->field($model, 'ADDSUB1')->textInput([
+    ?>
+     <?=
+        $form->field($model, 'ADDSUB1', [
+            'options' => ['class' => 'form-grider cop-form design1'],
+            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+            'errorOptions' => ['class' => ' cop-form--help-block'],
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'>{input}</div>{hint}\n{error}"
+        ])->textInput([
             'autofocus' => false,
-            'class' => 'c9n-ippt',
+            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+            'autocomplete' => 'off',
             'placeholder' => 'ADDSUB1'
         ])->label('ADDSUB1');
-        ?>
-    </div>  
-    <div class="col-md-6 col-sm-12 col-xs-12">
-        <?=
-        $form->field($model, 'ADDSUB2')->textInput([
+    ?>
+    <?=
+        $form->field($model, 'ADDSUB2', [
+            'options' => ['class' => 'form-grider cop-form design1'],
+            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+            'errorOptions' => ['class' => ' cop-form--help-block'],
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'>{input}</div>{hint}\n{error}"
+        ])->textInput([
             'autofocus' => false,
-            'class' => 'c9n-ippt',
+            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+            'autocomplete' => 'off',
             'placeholder' => 'ADDSUB2'
         ])->label('ADDSUB2');
-        ?>
-    </div>
-</div>
-<div class="row">
-    <div class="col-md-6 col-sm-12 col-xs-12">
-        <?=
-        $form->field($model, 'EXT_STAT_1')->textInput([
+    ?>
+     <?=
+        $form->field($model, 'EXT_STAT_1', [
+            'options' => ['class' => 'form-grider cop-form design1'],
+            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+            'errorOptions' => ['class' => ' cop-form--help-block'],
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'>{input}</div>{hint}\n{error}"
+        ])->textInput([
             'autofocus' => false,
-            'class' => 'c9n-ippt',
+            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+            'autocomplete' => 'off',
             'placeholder' => 'EXT_STAT_1'
         ])->label('EXT_STAT_1');
-        ?>
-    </div>  
-    <div class="col-md-6 col-sm-12 col-xs-12">
-        <?=
-        $form->field($model, 'EXT_STAT_2')->textInput([
+    ?>
+     <?=
+        $form->field($model, 'EXT_STAT_2', [
+            'options' => ['class' => 'form-grider cop-form design1'],
+            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+            'errorOptions' => ['class' => ' cop-form--help-block'],
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'>{input}</div>{hint}\n{error}"
+        ])->textInput([
             'autofocus' => false,
-            'class' => 'c9n-ippt',
+            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+            'autocomplete' => 'off',
             'placeholder' => 'EXT_STAT_2'
         ])->label('EXT_STAT_2');
-        ?>
-    </div>
-</div>
-<div class="row">
-    <div class="col-md-6 col-sm-12 col-xs-12">
-        <?=
-        $form->field($model, 'EXT_STAT_3')->textInput([
+    ?>
+     <?=
+        $form->field($model, 'EXT_STAT_2', [
+            'options' => ['class' => 'form-grider cop-form design1'],
+            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+            'errorOptions' => ['class' => ' cop-form--help-block'],
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'>{input}</div>{hint}\n{error}"
+        ])->textInput([
             'autofocus' => false,
-            'class' => 'c9n-ippt',
+            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+            'autocomplete' => 'off',
+            'placeholder' => 'EXT_STAT_2'
+        ])->label('EXT_STAT_2');
+    ?>
+     <?=
+        $form->field($model, 'EXT_STAT_3', [
+            'options' => ['class' => 'form-grider cop-form design1'],
+            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+            'errorOptions' => ['class' => ' cop-form--help-block'],
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'>{input}</div>{hint}\n{error}"
+        ])->textInput([
+            'autofocus' => false,
+            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+            'autocomplete' => 'off',
             'placeholder' => 'EXT_STAT_3'
         ])->label('EXT_STAT_3');
-        ?>
-    </div>  
-    <div class="col-md-6 col-sm-12 col-xs-12">
-        <?=
-        $form->field($model, 'EXT_STAT_4')->textInput([
+    ?>
+     <?=
+        $form->field($model, 'EXT_STAT_4', [
+            'options' => ['class' => 'form-grider cop-form design1'],
+            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+            'errorOptions' => ['class' => ' cop-form--help-block'],
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'>{input}</div>{hint}\n{error}"
+        ])->textInput([
             'autofocus' => false,
-            'class' => 'c9n-ippt',
+            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+            'autocomplete' => 'off',
             'placeholder' => 'EXT_STAT_4'
         ])->label('EXT_STAT_4');
-        ?>
-    </div>
-</div>
-<div class="row">
-    <div class="col-md-6 col-sm-12 col-xs-12">
-        <?=
-        $form->field($model, 'EXT_STAT_5')->textInput([
+    ?>
+      <?=
+        $form->field($model, 'EXT_STAT_5', [
+            'options' => ['class' => 'form-grider cop-form design1'],
+            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+            'errorOptions' => ['class' => ' cop-form--help-block'],
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'>{input}</div>{hint}\n{error}"
+        ])->textInput([
             'autofocus' => false,
-            'class' => 'c9n-ippt',
+            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+            'autocomplete' => 'off',
             'placeholder' => 'EXT_STAT_5'
         ])->label('EXT_STAT_5');
-        ?>
-    </div>  
-    <div class="col-md-6 col-sm-12 col-xs-12">
-        <?=
-        $form->field($model, 'EXT_STAT_6')->textInput([
+    ?>
+      <?=
+        $form->field($model, 'EXT_STAT_6', [
+            'options' => ['class' => 'form-grider cop-form design1'],
+            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+            'errorOptions' => ['class' => ' cop-form--help-block'],
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'>{input}</div>{hint}\n{error}"
+        ])->textInput([
             'autofocus' => false,
-            'class' => 'c9n-ippt',
+            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+            'autocomplete' => 'off',
             'placeholder' => 'EXT_STAT_6'
         ])->label('EXT_STAT_6');
-        ?>
-    </div>
-</div>
-<div class="row">
-    <div class="col-md-6 col-sm-12 col-xs-12">
-        <?=
-        $form->field($model, 'EXT_STAT_7')->textInput([
+    ?>
+      <?=
+        $form->field($model, 'EXT_STAT_7', [
+            'options' => ['class' => 'form-grider cop-form design1'],
+            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+            'errorOptions' => ['class' => ' cop-form--help-block'],
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'>{input}</div>{hint}\n{error}"
+        ])->textInput([
             'autofocus' => false,
-            'class' => 'c9n-ippt',
+            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+            'autocomplete' => 'off',
             'placeholder' => 'EXT_STAT_7'
         ])->label('EXT_STAT_7');
-        ?>
-    </div>  
-    <div class="col-md-6 col-sm-12 col-xs-12">
-        <?=
-        $form->field($model, 'ENROL')->textInput([
+    ?>
+      <?=
+        $form->field($model, 'ENROL', [
+            'options' => ['class' => 'form-grider cop-form design1'],
+            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+            'errorOptions' => ['class' => ' cop-form--help-block'],
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'>{input}</div>{hint}\n{error}"
+        ])->textInput([
             'autofocus' => false,
-            'class' => 'c9n-ippt',
+            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+            'autocomplete' => 'off',
             'placeholder' => 'ENROL'
         ])->label('ENROL');
-        ?>
-    </div>
-</div>
-<div class="row">
-    <div class="col-md-6 col-sm-12 col-xs-12">
-        <?=
-        $form->field($model, 'TOT_RES')->textInput([
+    ?>
+      <?=
+        $form->field($model, 'TOT_RES', [
+            'options' => ['class' => 'form-grider cop-form design1'],
+            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+            'errorOptions' => ['class' => ' cop-form--help-block'],
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'>{input}</div>{hint}\n{error}"
+        ])->textInput([
             'autofocus' => false,
-            'class' => 'c9n-ippt',
+            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+            'autocomplete' => 'off',
             'placeholder' => 'TOT_RES'
         ])->label('TOT_RES');
-        ?>
-    </div>  
-    <div class="col-md-6 col-sm-12 col-xs-12">
-        <?=
-        $form->field($model, 'PREX')->textInput([
+    ?>
+      <?=
+        $form->field($model, 'PREX', [
+            'options' => ['class' => 'form-grider cop-form design1'],
+            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+            'errorOptions' => ['class' => ' cop-form--help-block'],
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'>{input}</div>{hint}\n{error}"
+        ])->textInput([
             'autofocus' => false,
-            'class' => 'c9n-ippt',
+            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+            'autocomplete' => 'off',
             'placeholder' => 'PREX'
         ])->label('PREX');
-        ?>
-    </div>
-</div>
-<div class="row">
-    <div class="col-md-6 col-sm-12 col-xs-12">
-        <?=
-        $form->field($model, 'ODESValidUpto')->textInput([
+    ?>
+      <?=
+        $form->field($model, 'ODESValidUpto', [
+            'options' => ['class' => 'form-grider cop-form design1'],
+            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+            'errorOptions' => ['class' => ' cop-form--help-block'],
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'>{input}</div>{hint}\n{error}"
+        ])->textInput([
             'autofocus' => false,
-            'class' => 'c9n-ippt',
+            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+            'autocomplete' => 'off',
             'placeholder' => 'ODESValidUpto'
         ])->label('ODESValidUpto');
-        ?>
-    </div>  
-    <div class="col-md-6 col-sm-12 col-xs-12">
-        <?=
-        $form->field($model, 'ExamValidUpto')->textInput([
+    ?>
+     <?=
+        $form->field($model, 'ExamValidUpto', [
+            'options' => ['class' => 'form-grider cop-form design1'],
+            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+            'errorOptions' => ['class' => ' cop-form--help-block'],
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'>{input}</div>{hint}\n{error}"
+        ])->textInput([
             'autofocus' => false,
-            'class' => 'c9n-ippt',
+            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+            'autocomplete' => 'off',
             'placeholder' => 'ExamValidUpto'
         ])->label('ExamValidUpto');
-        ?>
-    </div>
-</div>
-<div class="row">
-    <div class="col-md-6 col-sm-12 col-xs-12">
-        <?=
-        $form->field($model, 'STCODE')->textInput([
+    ?>
+     <?=
+        $form->field($model, 'STCODE', [
+            'options' => ['class' => 'form-grider cop-form design1'],
+            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+            'errorOptions' => ['class' => ' cop-form--help-block'],
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'>{input}</div>{hint}\n{error}"
+        ])->textInput([
             'autofocus' => false,
-            'class' => 'c9n-ippt',
-            'placeholder' => 'State Code'
-        ])->label('State Code');
-        ?>
-    </div>  
-    <div class="col-md-6 col-sm-12 col-xs-12">
-        <?=
-        $form->field($model, 'DTCODE')->textInput([
+            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+            'autocomplete' => 'off',
+            'placeholder' => 'STCODE'
+        ])->label('STCODE');
+    ?>
+     <?=
+        $form->field($model, 'DTCODE', [
+            'options' => ['class' => 'form-grider cop-form design1'],
+            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+            'errorOptions' => ['class' => ' cop-form--help-block'],
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'>{input}</div>{hint}\n{error}"
+        ])->textInput([
             'autofocus' => false,
-            'class' => 'c9n-ippt',
+            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+            'autocomplete' => 'off',
+            'placeholder' => 'DTCODE'
+        ])->label('DTCODE');
+    ?>
+       <?=
+        $form->field($model, 'DTCODE', [
+            'options' => ['class' => 'form-grider cop-form design1'],
+            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+            'errorOptions' => ['class' => ' cop-form--help-block'],
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'>{input}</div>{hint}\n{error}"
+        ])->textInput([
+            'autofocus' => false,
+            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+            'autocomplete' => 'off',
             'placeholder' => 'District Code'
         ])->label('District Code');
-        ?>
-    </div>
+    ?>
+  
 </div>
-<div class="row">
-    <div class="col-md-12 col-xs-12">
-        <div class="form-group">
-            <div class="grouping equal-button grouping__leftAligned">
-                <?= Html::submitButton('Update', ['class' => 'button blue small', 'name' => 'button']) ?>
-                <a href="<?= Url::toRoute(['existing-student/index']) ?>" class="button grey small">Cancel</a>            
-            </div>
-        </div>
-    </div>
+<div class="adm-u-flexed adm-u-justify-start cmt-20">
+    <?= Html::submitButton('Update', ['class' => 'btn btn-primary adm-u-pad10_30 theme-button mb-3', 'name' => 'button']) ?>
+    <a href="<?= Url::toRoute(['existing-student/index']) ?>" class="btn  adm-u-pad10_30 ml-3 mb-3 btn-secondary ">Cancel</a>            
 </div>
+
 <?php ActiveForm::end(); ?>
