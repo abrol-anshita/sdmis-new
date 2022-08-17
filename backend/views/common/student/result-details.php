@@ -93,23 +93,66 @@ elseif (Yii::$app->user->hasNepiaCheckerRole()) {
                                 <?php endif; ?>
                             </div>
                     </li>
-                    <?php if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()): ?>
-                    <li class="adm-c-readOnly__screen__container__list">
-                        <div class="field-label">Email</div>
-                            <div class="field-value">
-                            <?php
-                            if (!empty($model->email)) {
-                                $emailArr = explode('@', $model->email);
-                                $maskData = \components\Helper::mask($emailArr[0], 0, (strlen($emailArr[0]) - 3));
-                                echo $maskData . '@' . $emailArr[1];
-                            }
-                            ?>
-                              
-                            </div>
-                    </li>
-                    <?php else: ?>
-                
-                  
+                        <?php if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()): ?>
+                            <li class="adm-c-readOnly__screen__container__list">
+                                <div class="field-label">Email</div>
+                                    <div class="field-value">
+                                    <?php
+                                    if (!empty($model->email)) {
+                                        $emailArr = explode('@', $model->email);
+                                        $maskData = \components\Helper::mask($emailArr[0], 0, (strlen($emailArr[0]) - 3));
+                                        echo $maskData . '@' . $emailArr[1];
+                                    }
+                                    ?>
+                                    
+                                    </div>
+                            </li>
+                        <?php else: ?>
+                            <li class="adm-c-readOnly__screen__container__list">
+                                <div class="field-label">Email</div>
+                                    <div class="field-value">
+                                        <?php
+                                    if (!empty($model->email)) {
+                                        $emailArr = explode('@', $model->email);
+                                        $maskData = \components\Helper::mask($emailArr[0], 0, (strlen($emailArr[0]) - 3));
+                                        echo $maskData . '@' . $emailArr[1];
+                                        }
+                                        ?>
+                                    
+                                </div>
+                        </li>
+                        <?php if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()): ?>
+                            <li class="adm-c-readOnly__screen__container__list">
+                            <div class="field-label">Mobile</div>
+                                <div class="field-value">
+                                <?= $model->mobile_no ?>
+                                </div>
+                        </li>
+                        <?php else: ?>
+                            <li class="adm-c-readOnly__screen__container__list">
+                            <div class="field-label">Mobile</div>
+                                <div class="field-value">
+                                <?= \components\Helper::mask($model->mobile_no, 0, 7) ?>
+                                </div>
+                        </li>
+                        <li class="adm-c-readOnly__screen__container__list">
+                            <div class="field-label">Name Of Candidate</div>
+                                <div class="field-value">
+                                <?= strtoupper($model->name) ?>
+                                </div>
+                        </li>
+                        <li class="adm-c-readOnly__screen__container__list">
+                            <div class="field-label">Father's Name</div>
+                                <div class="field-value">
+                                <?= strtoupper($model->father_name); ?>
+                                </div>
+                        </li>
+                        <li class="adm-c-readOnly__screen__container__list">
+                            <div class="field-label">Mother's Name</div>
+                                <div class="field-value">
+                              <?= strtoupper($model->mother_name); ?>
+                                </div>
+                        </li>
                     
                 </ul>
              </div>
@@ -117,7 +160,7 @@ elseif (Yii::$app->user->hasNepiaCheckerRole()) {
      
            
                     <li>
-                        <span class="is__review-section__list--field">Email</span>
+                        <span class="is__review-section__list--field">Mobile</span>
                         <span class="is__review-section__list--detail">
                             <?php
                             if (!empty($model->email)) {
