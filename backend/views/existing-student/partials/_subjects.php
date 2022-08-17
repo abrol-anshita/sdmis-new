@@ -48,7 +48,8 @@ $tmaStatus = StudentSubject::getTmaStatusList();
                                             </tr>
                                         <?php endforeach; ?>
                                     <?php else: ?> 
-                                            <tr>No subject(s) Found.</tr>   
+                                            <tr>
+                                                <td colspan="5">No subject(s) Found.</td></tr>   
                                 <?php endif; ?>
                 
                     </tbody>
