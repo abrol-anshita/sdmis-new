@@ -353,6 +353,12 @@ class AdminSidebarWidget extends Widget
                 'url' => Url::toRoute(['/otp-log/index']),
                 'name' => 'OTP Log Summary',
             ],
+            'lab-practical' => [
+                'icon' => 'fa fa-list',
+                'url' => Url::toRoute(['/lab-practical/index']),
+                'name' => 'Lab Practical',
+                    ]
+
         ];
 
         if (Yii::$app->user->hasModulePermission(Permission::STUDENT)) {
