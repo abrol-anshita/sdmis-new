@@ -67,7 +67,7 @@ $form = \yii\bootstrap\ActiveForm::begin([
                                                             'template' => "{label}\n <div class=''>{input} </div> \n{hint}\n{error}",
                                                             'options' => ['class' => 'form-group'],
                                                             'labelOptions' => ['class' => 'is__form__label']])
-                                                        ->dropDownList($model->getChapters(), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select'])
+                                                        ->dropDownList($model->getChapters(), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Chapter'])
                                                         ->label('<span class="is__form__label--title">Is Chapter</span>');
                                                 ?>
                                             </div>
@@ -78,7 +78,7 @@ $form = \yii\bootstrap\ActiveForm::begin([
                                                         $form->field($model, 'title', [
                                                             'template' => "{label}\n {input}\n {hint}\n{error}",
                                                             'labelOptions' => ['class' => 'is__form__label']])
-                                                        ->textInput(['maxlength' => true, 'class' => 'form-control is__form__field', 'placeholder' => 'Search By title'])
+                                                        ->textInput(['maxlength' => true, 'class' => 'form-control is__form__field', 'placeholder' => 'Search By Title'])
                                                         ->label('<span class="is__form__label--title">Title</span>');
                                                 ?>
                                             </div>

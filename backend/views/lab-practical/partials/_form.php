@@ -87,7 +87,7 @@ $form = ActiveForm::begin([
                     'template' => "{label}\n{input}\n{hint}\n{error}",
                 ])
                 ->dropDownList(
-                        LabPractical::getType(), ['class' => 'chzn-select subject_code']
+                        LabPractical::getType(), ['class' => 'chzn-select']
                 )->label('Content Type');
         ?>
     </div>
