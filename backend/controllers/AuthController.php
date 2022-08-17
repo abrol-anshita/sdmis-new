@@ -1662,7 +1662,7 @@ class AuthController extends AdminController
             
         }
 
-        $blockData = \common\models\BlockDate::getActiveTmaBlock();
+        $blockData = \common\models\BlockDate::getActiveTmaBlockForLateFee();
         $queryParams = Yii::$app->request->queryParams;
         $params = [];
 
@@ -1724,7 +1724,7 @@ class AuthController extends AdminController
             $regionalCenterCode = $studyCenterModel['regional_center_code'];
         }
 
-        $blockData = \common\models\BlockDate::getActiveTmaBlock();
+        $blockData = \common\models\BlockDate::getActiveTmaBlockForLateFee();
         $queryParams = Yii::$app->request->queryParams;
         $params = [];
 
