@@ -10,7 +10,7 @@ $form = \yii\bootstrap\ActiveForm::begin([
             ],
         ]);
 ?>
-<div class="adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col2">
+<div class="adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr col">
     <div class="form-grider design1">
         <!-- <div class="head-wrapper">
             <div class="head-wrapper__title label-required">
@@ -48,6 +48,7 @@ $form = \yii\bootstrap\ActiveForm::begin([
             ?>
     
         </div>
+        <?= \yii\helpers\Html::submitButton('Export', ['class' => 'btn btn-primary adm-u-pad10_30 theme-button mb-3 ', 'name' => 'button']) ?>
  </div>
 
 
@@ -57,7 +58,7 @@ $form = \yii\bootstrap\ActiveForm::begin([
     <div class="col-md-12 col-xs-12">
         <div class="form-group">
             <div class="grouping equal-button grouping__leftAligned">
-                <?= \yii\helpers\Html::submitButton('Export', ['class' => 'btn btn-primary adm-u-pad10_30 theme-button mb-3 ', 'name' => 'button']) ?>
+              
 
             </div>
         </div>
