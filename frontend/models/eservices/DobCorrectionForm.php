@@ -102,10 +102,10 @@ class DobCorrectionForm extends Model
             return false;
         }
         
-        if(strtotime($this->new_details) < strtotime($this->start_date)){
-            $this->addError('new_details', 'Year or Month cannot be changed in Correction');
-            return false;
-        }
+//        if(strtotime($this->new_details) < strtotime($this->start_date)){
+//            $this->addError('new_details', 'Year or Month cannot be changed in Correction');
+//            return false;
+//        }
         
         if(strtotime($this->new_details) > strtotime($this->end_date)){
             $this->addError('new_details', 'Correction or Change not valid');
