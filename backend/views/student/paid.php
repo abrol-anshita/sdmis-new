@@ -2,9 +2,8 @@
 $this->title = 'Paid Student Manager';
 ?>
 <?= $this->render('/layouts/partials/_breadcrumb.php') ?>
-<div class="page-main-content">
-    <section class="container" >
-        <div class="content-wrap">
+<div class="adm-c-mainContainer">
+     <div class="content-wrap">
             <?=
             $this->render('/common/student/index.php', [
                 'searchModel' => $searchModel,
@@ -16,5 +15,4 @@ $this->title = 'Paid Student Manager';
             ]);
             ?>
         </div>
-    </section>
-</div>
+  </div>
