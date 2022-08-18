@@ -634,11 +634,11 @@ use common\models\Student;
                                             TMA Submission Report
                                         </a> 
                                     </li>
-                                    <li class="">
+<!--                                    <li class="">
                                         <a href="https://sdmisadmin.nios.ac.in/auth/tma-allocation-and-evaluation-status-report" target="_blank" > 
                                             TMA Allocation & Evaluation Status Report
                                         </a> 
-                                    </li>
+                                    </li>-->
                                 </ul>
                             </li>
                         </ul>

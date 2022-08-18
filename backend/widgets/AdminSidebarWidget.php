@@ -935,12 +935,12 @@ class AdminSidebarWidget extends Widget
                         'name' => 'TMA Monitoring Report',
                         'target' => '_blank',
                     ],
-                    [
-						'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/auth/tma-allocation-and-evaluation-status-report']),
-                        'name' => 'TMA Allocation and Evaluation Status',
-                        'target' => '_blank',
-                    ],
+//                    [
+//						'icon' => 'fa fa-angle-double-right',
+//                        'url' => Url::toRoute(['/auth/tma-allocation-and-evaluation-status-report']),
+//                        'name' => 'TMA Allocation and Evaluation Status',
+//                        'target' => '_blank',
+//                    ],
                 ],
             ],
         ];
