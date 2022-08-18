@@ -99,7 +99,7 @@
             </div>
 
  <div class="adm-c-tableGrid__container adm-c-tableGrid__container--scrolling">
-    <div class="table__structure table__structure-scrollable"> 
+    <div class="table__structure"> 
         <?php
             $gridView = GridView::begin([
                     'tableOptions' => [
