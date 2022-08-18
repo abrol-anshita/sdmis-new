@@ -74,6 +74,7 @@ $form = \yii\bootstrap\ActiveForm::begin([
                                         </div>
                                         <div class="row">
                                             <div class="col-12 col-md-6">
+                                                
                                                 <?=
                                                         $form->field($model, 'title', [
                                                             'template' => "{label}\n {input}\n {hint}\n{error}",
