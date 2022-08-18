@@ -22,29 +22,31 @@ $this->params['breadcrumbMenu'][] = ['label' => 'New', 'icon' => 'fa fa-plus', '
         <div class="adm-c-tableGrid  adm-c-tableGrid-xs design2">
             <div class="adm-c-tableGrid__wrapper">
                 <div class="adm-c-tableGrid__wrapper__head">
+                   <?=  $this->render('partials/_search-form.php', ['model' => $searchModel]) ?>
+                  </div> 
                  
                     <section class="adm-c-tableGrid__container">
-                        <div class="adm-c-tableGrid__box table-responsive">
-                            <div class="table__structure__head">
-                                <?=  $this->render('partials/_search-form.php', ['model' => $searchModel]) ?>
-                            </div>
+                        <div class="">
+                            <div class="table__structure table__structure-scrollable">
+                              
+                           
                             <?php
-                            $gridView = GridView::begin([
-                                        'tableOptions' => [
-                                            'class' => 'table'
-                                        ],
-                                        'dataProvider' => $dataProvider,
-                                        'summary' => "<div class=''>Showing <strong>{begin} - {end}</strong> of <strong>{totalCount}</strong> items.</div>",
-                                       'layout' => "<div class='summary adm-u-flexed adm-u-align-center adm-u-justify-btw cmb-15'><div class='grid__results-summary'>{summary}</div><div class='summary-actions'>{pager}</div></div><div class='adm-c-tableGrid__box table-responsive withScroll $noDataClass'>{items}</div><div class='summary adm-u-flexed adm-u-align-center adm-u-justify-btw cmb-15'><div class='grid__results-summary'>{summary}</div><div class='summary-actions'>{pager}</div></div>",
-                                        'filterSelector' => "input[name='ExamCenterSearch[search]']",
-                                        'emptyTextOptions' => ['class' => 'empty text-center'],
-                                        'pager' => [
-                                            'options' => ['class' =>  'pagination  cmr-10'],
-                                            'prevPageLabel' => 'Previous',
-                                            'nextPageLabel' => 'Next',
-                                            'linkOptions' => ['class' => 'page-link'],
-                                            'linkContainerOptions' => ['class' => 'page-item']
-                                        ],
+                             $gridView = GridView::begin([
+                                'tableOptions' => [
+                                    'class' => 'table'
+                                ],
+                                'dataProvider' => $dataProvider,
+                                'summary' => "<div class='summary'>Showing <strong>{begin} - {end}</strong> of <strong>{totalCount}</strong> items.</div>",
+                                'layout' => "<div class='summary adm-u-flexed adm-u-align-center adm-u-justify-btw cmb-15'><div class='grid__results-summary'>{summary}</div><div class='summary-actions'>{pager}</div></div><div class='adm-c-tableGrid__box table-responsive withScroll $noDataClass'>{items}</div><div class='summary adm-u-flexed adm-u-align-center adm-u-justify-btw cmb-15'><div class='grid__results-summary'>{summary}</div><div class='summary-actions'>{pager}</div></div>",
+                                'emptyTextOptions' => ['class' => 'empty text-center'],
+                                'formatter' => ['class' => 'yii\i18n\Formatter', 'nullDisplay' => ''],
+                                'pager' => [
+                                    'options' => ['class' =>  'pagination  cmr-10'],
+                                    'prevPageLabel' => 'Previous',
+                                    'nextPageLabel' => 'Next',
+                                    'linkOptions' => ['class' => 'page-link'],
+                                    'linkContainerOptions' => ['class' => 'page-item']
+                                ],
                                         'columns' => [
                                             [
                                                 'attribute' => 'code',
@@ -117,13 +119,13 @@ $this->params['breadcrumbMenu'][] = ['label' => 'New', 'icon' => 'fa fa-plus', '
                                                     'calendar' => function ($url, $model, $key) {
                                                         return Html::a('<i class="far fa-calendar-alt"></i>', yii\helpers\Url::toRoute(['exam-center/calendar', 'guid' => $model->guid]), [
                                                                     'title' => Yii::t('yii', 'calendar'),
-                                                                    'class' => 'view'
+                                                                    'class' => 'update  action-bars__link'
                                                         ]);
                                                     },
                                                     'update' => function ($url, $model, $key) {
-                                                        return Html::a('<i class="far fa-edit"></i>', yii\helpers\Url::toRoute(['exam-center/edit', 'guid' => $model->guid]), [
+                                                        return Html::a('<i class="icon far fa-edit"></i>', yii\helpers\Url::toRoute(['exam-center/edit', 'guid' => $model->guid]), [
                                                                     'title' => Yii::t('yii', 'Update'),
-                                                                    'class' => 'update'
+                                                                    'class' => ' update action-bars__link'
                                                         ]);
                                                     },
                                                     'delete' => function ($url, $model, $key) {
@@ -132,13 +134,13 @@ $this->params['breadcrumbMenu'][] = ['label' => 'New', 'icon' => 'fa fa-plus', '
                                                                     'data-confirm' => Yii::t('yii', 'Are you sure to delete this record?'),
                                                                     'data-method' => 'post',
                                                                     'data-pjax' => '0',
-                                                                    'class' => 'delete'
+                                                                    'class' => 'delete update action-bars__link'
                                                         ]);
                                                     },
                                                 ],
                                                 'headerOptions' => [
                                                     'width' => '15%',
-                                                    'class' => 'scrolling__element head'
+                                                    'class' => 'scrolling__element'
                                                 ],
                                                 'contentOptions' => [
                                                     'class' => 'scrolling__element'
@@ -150,9 +152,9 @@ $this->params['breadcrumbMenu'][] = ['label' => 'New', 'icon' => 'fa fa-plus', '
                             $gridView->end();
                             ?>
                         </div>
-                    </section>
-                </div> 
+                    </div>
+                </section>
+                       
             </div>
         </div>
-     
-</div>
+     </div>

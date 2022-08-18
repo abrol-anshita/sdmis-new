@@ -59,10 +59,10 @@ $this->registerJs('StudentEserviceController.bulkApprove();');
     <?= $this->render('/layouts/partials/flash-message.php') ?>
 </div>
         <div class="adm-c-tableGrid  adm-c-tableGrid-xs design2">
-            <div class="row">
-                <div class="col-md-12 col-sm-12 col-xs-12">
+            <div class="adm-c-tableGrid__wrapper">
+                <div class="adm-c-tableGrid__wrapper__head">
                     
-                    <section class="widget__wrapper">
+                    <section class="adm-c-tableGrid__container">
                         <div class="table__structure table__structure-scrollable">
                             <div class="table__structure__head">
                                 <div class="section-head">
