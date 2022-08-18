@@ -90,7 +90,7 @@
 						modal.layout();
 
 						modal.$element
-							.addClass('in')
+							.addClass('in show')
 							.attr('aria-hidden', false);
 
 						var complete = function () {
@@ -268,7 +268,7 @@
 
 				if (doAnimate) modal.$backdrop[0].offsetWidth; // force reflow
 
-				modal.$backdrop.addClass('in');
+				modal.$backdrop.addClass('in show');
 
 				this.backdropCount += 1;
 
@@ -277,7 +277,7 @@
 					callback();
 
 			} else if (!modal.isShown && modal.$backdrop) {
-				modal.$backdrop.removeClass('in');
+				modal.$backdrop.removeClass('in show');
 
 				this.backdropCount -= 1;
 
@@ -321,12 +321,12 @@
 
 				this.$backdropHandle
 					.css('z-index', getzIndex('backdrop', openModals.length + 1))
-					.addClass('in');
+					.addClass('in show');
 
 				var $spinner = $(this.options.spinner)
 					.css('z-index', getzIndex('modal', openModals.length + 1))
 					.appendTo(this.$element)
-					.addClass('in');
+					.addClass('in show');
 
 				this.$spinner = $(this.createContainer())
 					.append($spinner)
@@ -339,7 +339,7 @@
 					callback();
 
 			} else if (this.isLoading && this.$backdropHandle) {
-				this.$backdropHandle.removeClass('in');
+				this.$backdropHandle.removeClass('in show');
 
 				var that = this;
 				$.support.transition ?
