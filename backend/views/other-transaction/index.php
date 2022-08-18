@@ -33,7 +33,7 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
                                             'class' => 'table'
                                         ],
                                         'dataProvider' => $dataProvider,
-                                        'summary' => "<div class='summary'>Showing <b>{begin} - {end}</b> of <b>{totalCount}</b> items.</div>",
+                                        'summary' => "<div class=''>Showing <b>{begin} - {end}</b> of <b>{totalCount}</b> items.</div>",
                                         'layout' => "<div class='summary adm-u-flexed adm-u-align-center adm-u-justify-btw cmb-15'><div class='grid__results-summary'>{summary}</div><div class='summary-actions'>{pager}</div></div><div class='adm-c-tableGrid__box table-responsive withScroll $noDataClass'>{items}</div><div class='summary adm-u-flexed adm-u-align-center adm-u-justify-btw cmb-15'><div class='grid__results-summary'>{summary}</div><div class='summary-actions'>{pager}</div></div>",
                                         'formatter' => ['class' => 'yii\i18n\Formatter', 'nullDisplay' => ''],
                                         'emptyTextOptions' => ['class' => 'empty text-center'],

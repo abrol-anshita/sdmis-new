@@ -21,7 +21,7 @@ $this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
                  <a href="<?= \yii\helpers\Url::toRoute(['report/student-reports/rc-wise-students']) ?>"></a>
 
                     <section class="adm-c-tableGrid__container">
-                        <div class="table__structure table__structure-scrollable">
+                        <div class="adm-c-tableGrid__box table-responsive">
                             <div class="table__structure__head">
     
                                 <?=

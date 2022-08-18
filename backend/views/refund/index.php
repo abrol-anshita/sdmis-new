@@ -26,7 +26,7 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
                 <div class="adm-c-tableGrid__wrapper__head">
                   
                     <section class="adm-c-tableGrid__container">
-                        <div class="table__structure table__structure-scrollable">
+                        <div class="table__structure">
                             <div class="table__structure__head">
                                 <?= $this->render('partials/_search-form.php', ['model' => $searchModel, 'initiate' => true, 'export' => '/refund/export-transaction']) ?>
                             </div>
@@ -36,7 +36,7 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
                                             'class' => 'table'
                                         ],
                                         'dataProvider' => $dataProvider,
-                                        'summary' => "<div class='summary'>Showing <strong>{begin} - {end}</strong> of <strong>{totalCount}</strong> items.</div>",
+                                        'summary' => "<div class=''>Showing <strong>{begin} - {end}</strong> of <strong>{totalCount}</strong> items.</div>",
                                       'layout' => "<div class='summary adm-u-flexed adm-u-align-center adm-u-justify-btw cmb-15'><div class='grid__results-summary'>{summary}</div><div class='summary-actions'>{pager}</div></div><div class='adm-c-tableGrid__box table-responsive withScroll $noDataClass'>{items}</div><div class='summary adm-u-flexed adm-u-align-center adm-u-justify-btw cmb-15'><div class='grid__results-summary'>{summary}</div><div class='summary-actions'>{pager}</div></div>",
                                         'formatter' => ['class' => 'yii\i18n\Formatter', 'nullDisplay' => ''],
                                         'emptyTextOptions' => ['class' => 'empty text-center'],

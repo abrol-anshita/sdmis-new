@@ -21,7 +21,7 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
                 <div class="adm-c-tableGrid__wrapper__head flash_message-ajax">
                <a href="<?= \yii\helpers\Url::toRoute(['report/student-reports/subject-wise-examfee']) ?>"></a>
                     <section class="adm-c-tableGrid__container">
-                        <div class="table__structure table__structure-scrollable">
+                        <div class="adm-c-tableGrid__box table-responsive">
                             <div class="table__structure__head">
         
                                 <?=
