@@ -107,7 +107,7 @@ $form = \yii\bootstrap\ActiveForm::begin([
                                                             <section class="categoriesBox">
                                                                 <h2 class="text-center"><span><?= $record->title; ?></span></h2>
                                                                 <figure> 
-                                                                    <a data-fancybox="" href="<?= $record->url; ?>">
+                                                                    <a <?php if($record->type==1): ?> data-fancybox="" <?php endif; ?> href="<?= $record->url; ?>">
                                                                         <img src="<?= Yii::$app->amazons3->getPrivateMediaUrl($record->media->cdn_path) ?>">
                                                                     </a>
                                                                 </figure>
