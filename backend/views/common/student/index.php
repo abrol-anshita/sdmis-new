@@ -99,101 +99,7 @@
             </div>
 
 
-use yii\helpers\Html;
-use yii\grid\GridView;
-use \yii\helpers\Url;
-use common\models\Student;
-use yii\bootstrap\ActiveForm;
 
-$studyCenterIsNodal = (isset($isNodal)) ? true : false;
-Yii::$app->session->set('backUrl', Url::current([], TRUE));
-$noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
-
-$queryString = '';
-if(!empty(\Yii::$app->request->queryParams)) {
-    $queryString = '?'.http_build_query(\Yii::$app->request->queryParams);
-}
-
-$actionDropdown = '';
-if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasOnDemandMakerRole()) {
-
-    $role = Yii::$app->user->hasOnDemandMakerRole() ? 'maker' : '';
-
-    $actionDropdown = "<div class='cog-select'>"
-            . "<select class='chzn-select selectAction' data-role='$role'>"
-            . "<option value=''>Select Action</option>"
-            . "<option value='confirm'>Confirm Admission</option>"
-            . "<option value='provisionalConfirm'>Provisional Confirm Admission</option>"
-            . "<option value='sendMessage'>Send Message</option>"
-            . "<option value='sendEmail'>Send Email</option>"
-            . "<option value='buldIdCard'>Bulk Id-Card</option>";
-            if(\Yii::$app->user->hasAdminRole() ){
-                $actionDropdown .= "<option value='assignVerifier'>Assign Verifier</option>";
-                $actionDropdown .= "<option value='assignApprover'>Assign Approver</option>";
-                $actionDropdown .= "<option value='downloadAddress'>Download Address</option>";
-                
-            }
-            $actionDropdown .= "</select>"
-            . "</div>"
-            . "<a href='javascript:;' class='button small grey triggerAction'>Apply</a>";
-}
-
-if (Yii::$app->user->hasMakerRole()) {
-    $role = Yii::$app->user->hasOnDemandMakerRole() ? 'rcmaker' : '';
-    $actionDropdown = "<div class='cog-select'>"
-            . "<select class='chzn-select selectAction' data-role='$role'>"
-            . "<option value=''>Select Action</option>"
-            . "<option value='sendMessage'>Send Message</option>"
-            . "<option value='sendEmail'>Send Email</option>"
-            . "</select>"
-            . "</div>"
-            . "<a href='javascript:;' class='button small grey triggerAction'>Apply</a>";
-}
-
-if (Yii::$app->user->hasNodalCenterRole()) {
-    $actionDropdown = "<div class='cog-select'>"
-            . "<select class='chzn-select selectAction'>"
-            . "<option value=''>Select Action</option>"
-            . "<option value='buldIdCard'>Bulk Id-Card</option>"
-            . "<option value='sendMessage'>Send Message</option>"
-            . "<option value='sendEmail'>Send Email</option>"
-            . "</select>"
-            . "</div>"
-            . "<a href='javascript:;' class='button small grey triggerAction'>Apply</a>";
-}
-
-if (Yii::$app->user->hasStudyCenterRole()) {
-    $actionDropdown = "<div class='cog-select'>"
-            . "<select class='chzn-select selectAction'>"
-            . "<option value=''>Select Action</option>"
-            . "<option value='sendMessage'>Send Message</option>"
-            . "<option value='sendEmail'>Send Email</option>";
-    
-            if(!empty($searchModel->unpaid)&& Yii::$app->user->isForeignStudyCenter()){
-                // $actionDropdown .= "<option value='bulkPayment' data-user='studycent'>Bulk Payment</option>";
-            }
-
-            if(!empty($searchModel->ooscUnpaid)){
-                // $actionDropdown .= "<option value='bulkPayment' data-user='studycent'>Bulk Payment</option>";
-            }
-            
-            $actionDropdown .= "</select>"
-            . "</div>"
-            . "<a href='javascript:;' class='button small grey triggerAction'>Apply</a>";
-}
-if (Yii::$app->user->hasProjectManagerRole()) {
-    $actionDropdown = "<div class='cog-select'>"
-            . "<select class='chzn-select selectAction'>";
-    if (Yii::$app->controller->action->id == 'approved') {
-        // $actionDropdown .= "<option value='pmBulkPaymentExamFee'>Bulk Payment Exam Fee</option>";
-    }
-    if (Yii::$app->controller->action->id == 'unpaid') {
-        // $actionDropdown .= "<option value='pmBulkPayment'>Bulk Payment Admission</option>";
-    }    
-    $actionDropdown .= "</select></div><a href='javascript:;' class='button small grey triggerAction'>Apply</a>";
-}
-$this->registerJs('CommonStudentController.listing();');
-?>
 <div class="row">
     <div class="col-md-12 col-sm-12 col-xs-12">
         <?= $this->render('/layouts/partials/flash-message.php') ?>
@@ -217,6 +123,8 @@ $this->registerJs('CommonStudentController.listing();');
                     </div>
                     <?= $this->render('partials/_search-form.php', ['model' => $searchModel, 'url' => isset($searchUrl) ? $searchUrl : '']) ?>
                 </div>
+                <div class="adm-c-tableGrid__container adm-c-tableGrid__container--scrolling">
+                <div class="table__structure"> 
                 <?php
                 $gridView = GridView::begin([
                             'tableOptions' => [
@@ -587,5 +495,7 @@ $this->registerJs('CommonStudentController.listing();');
             
             $gridView->end();
             ?>
+            </div>
+            </div>
     </div>
 </div>
