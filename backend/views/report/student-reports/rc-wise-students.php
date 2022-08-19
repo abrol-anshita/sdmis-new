@@ -3,36 +3,40 @@
 use yii\helpers\Html;
 use yii\helpers\Url;
 use yii\data\Pagination;
+$this->title = 'Regional Center Wise'; 
 
-$this->title = 'Regional Center Wise';
+$this->params['breadcrumb'][] = ['label' => 'Dashboard / Student Reports', 'url' => Url::toRoute(['home/index'])];
+$this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
+
 ?>
-<?= $this->render('/layouts/partials/_breadcrumb.php') ?>
-<div class="page-main-content">
-    <section class="container" >
-        <div class="content-wrap">
-            <div class="row">
-                <div class="col-md-12 col-sm-12 col-xs-12 flash_message-ajax">
-                    <?= $this->render('/layouts/partials/flash-message.php') ?>
-                    <ul class="nav nav-tabs" style="background: #ddd;">
-                        <li class="active"><a href="<?= \yii\helpers\Url::toRoute(['report/student-reports/rc-wise-students']) ?>"><?= $this->title; ?></a></li>
 
-                    </ul>
-                    <section class="widget__wrapper">
-                        <div class="table__structure table__structure-scrollable">
+<?= \backend\widgets\breadcrumb\BreadcrumbWidget::widget() ?>
+<div class="adm-c-mainContainer">
+    <div class="adm-c-alert__customized" >
+      <?= $this->render('/layouts/partials/flash-message.php') ?>
+    </div>
+        <div class="adm-c-tableGrid  adm-c-tableGrid-xs design2">
+            <div class="adm-c-tableGrid__wrapper">
+                <div class="adm-c-tableGrid__wrapper__head flash_message-ajax">
+                 <a href="<?= \yii\helpers\Url::toRoute(['report/student-reports/rc-wise-students']) ?>"></a>
+
+                    <section class="adm-c-tableGrid__container">
+                        <div class="adm-c-tableGrid__box table-responsive">
                             <div class="table__structure__head">
-                                <div class="section-head">
-                                    <div class="section-head--title"><?= $this->title; ?></div>
-                                    <div class="section-head__optionSets">
-                                        <div class="section-head__optionSets--filter" style="flex:none;"><i class="fa fa-search hide"></i>Filters <i class="icon fa fa-search"></i></div>
-                                    </div>
-                                </div>
+    
                                 <?=
                                 $this->render('partials/_search-form.php', [
                                     'model' => $model,
                                     'target' => 'rc-wise-students',
                                     'export' => '/report/student-reports/rc-wise-students-export'])
                                 ?>
-                            </div><div class="table-responsive scrolling">
+                            </div>
+                            <div class="summary adm-u-flexed adm-u-align-center adm-u-justify-btw cmb-15"><div class="grid__results-summary"><div class="summary"><div class="summary">Showing <strong>1 - 20</strong> of <strong>28</strong> items.</div></div></div><div class="summary-actions"><ul class="pagination  cmr-10"><li class="page-item prev disabled"><span>Previous</span></li>
+                            <li class="page-item active"><a class="page-link" href="/admin/cms/page/index?page=1" data-page="0">1</a></li>
+                            <li class="page-item"><a class="page-link" href="/admin/cms/page/index?page=2" data-page="1">2</a></li>
+                            <li class="page-item next"><a class="page-link" href="/admin/cms/page/index?page=2" data-page="1">Next</a></li></ul></div></div>
+                            
+                            <div class="table-responsive">
                                 <table class="table">
                                     <thead>
                                         <tr>
@@ -85,7 +89,7 @@ $this->title = 'Regional Center Wise';
                                                     <?= $total; ?>
                                                 </td>
                                             </tr>
-                                            <?= \yii\widgets\LinkPager::widget(['pagination' => $pagination]) ?> 
+                                          
                                         <?php else: ?>
                                             <tr><td colspan="5"><p class="no-data text-center">No data found.</p></td></tr>
                                         <?php endif; ?>
@@ -97,6 +101,6 @@ $this->title = 'Regional Center Wise';
                 </div> 
             </div>
         </div>
-    </section>
+                                      
 </div>
 

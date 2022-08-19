@@ -1,5 +1,18 @@
 <div class="clearfix"></div>
-<div class="is__review-section--title has-margin-top-10"><span class="text">Eservice Additional Details </span></div> 
+
+<div class="u-generic__box design2">
+  <div class="adm-c-readOnly__screen design1">
+    <div class="adm-c-sectionHeader design4">
+      <div class="adm-c-sectionHeader__container">
+        <div class="adm-c-sectionHeader__label">
+          <div class="adm-c-sectionHeader__label__title fs16__medium">Eservice Additional Details</div>
+         
+        </div>
+                 
+      </div>
+    </div>
+
+
 <?php if (isset($model->previous_details) || isset($model->updated_details)) : ?>
     <?php if (in_array($model->eservice_id, array(common\models\Eservice::CHANGE_PERMANENT_ADDRESS, common\models\Eservice::CHANGE_CORRESPONDENCE_ADDRESS))): ?>
         <?php
@@ -7,7 +20,9 @@
         $new_details = json_decode($model->updated_details);
         ?>
 
-        <ul class="is__review-section__list">
+        <div class="adm-c-readOnly__screen__container">
+            <ul class="adm-c-readOnly__screen__container__grid col2">
+
             <li><span class="is__review-section__list--field">Previous Details </span>
                 <span class="is__review-section__list--detail"></span>
             </li>
@@ -76,15 +91,24 @@
                 <span class="is__review-section__list--field">Telephone</span>
                 <span class="is__review-section__list--detail"> <?= isset($new_details->telephone) ? $new_details->telephone : ''; ?></span>
             </li>
-        </ul>
+    </ul>
+    </div>
     <?php else: ?>
-        <table class="table">
-            <tr>
-                <th>Previous Details</th>
-                <th>Updated Details</th>
-            </tr>
-            <tbody>
-                <tr>
+
+        <section class="adm-c-tableGrid  adm-c-tableGrid-xs design2">
+            <div class="adm-c-tableGrid__wrapper">
+                <div class="adm-c-tableGrid__container">
+                 <div class="adm-c-tableGrid__box table-responsive withScroll">
+                    <table class="table">
+                        <thead>
+                                <tr>
+                                    
+                                    <th>Previous Details</th>
+                                        <th>Updated Details</th>
+                                    </tr>
+                                </thead>
+                        <tbody>
+                    <tr>
 
                     <td>
                         <?php
@@ -154,5 +178,9 @@
                 <?php endif; ?>
             </tbody>
         </table>
+        </div>
+     </div>
+    </div>
+ </section>
     <?php endif; ?>
 <?php endif; ?>

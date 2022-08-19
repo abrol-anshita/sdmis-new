@@ -8,7 +8,7 @@ $this->title = 'Academic Year';
 $url =  Url::toRoute(['/academic-year/save']);
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
 
-$this->params['breadcrumb'][] = ['label' => 'Dashboard / Masters', 'url' => Url::toRoute(['home/index'])];
+$this->params['breadcrumb'][] = ['label' => 'Dashboard / Setup', 'url' => Url::toRoute(['home/index'])];
 $this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
 $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-search', 'url' => "javascript:;", 'class' => 'js-searchBreadcrumb'];
 $this->params['breadcrumbMenu'][] = ['label' => 'New', 'icon' => 'fa fa-plus', 'url' => $url];

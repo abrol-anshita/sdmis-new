@@ -20,32 +20,38 @@ $subjectParams = [
 ];
 $studentSubjects = StudentSubject::findByStudentId($model->id, $subjectParams);
 ?>
-<div class="is__review-section">
-        <div class="is__review-section--title"><span class="text">Subject Details</span></div>
-        <div class="table__structure">
-            <div class="table-responsive">
-                <table class="table">
-                    <thead>
-                        <tr>
-                            <th>#</th>
-                            <th>Subject</th>
-                            <th>Result Status</th>
-                             <?php if($model->stream_code == Stream::STREAM_1CODE): ?>
-                            <th>Applied For TMA</th>
-                           
-                            <th>TMA Submission Status</th>
-                            <th>TMA Upload Date</th>
-                            <th>TMA Allocation Status</th>
-                            <th>TMA Evaluation Status</th>
-                            <th>TMA Marks</th>
-                            <th>TMA File</th>
-                            
-                            <?php endif; ?>
-                            
-                            
-                        </tr>
-                    </thead>
-                    <tbody>
+
+<div class="u-generic__box design2 cmt-15">
+    <div class="adm-c-readOnly__screen design1">
+        <div class="adm-c-sectionHeader design4">
+            <div class="adm-c-sectionHeader__container">
+                <div class="adm-c-sectionHeader__label">
+                <div class="adm-c-sectionHeader__label__title fs16__medium">Subject Details</div>
+                </div>
+            </div>
+        </div>
+        <section class="adm-c-tableGrid  adm-c-tableGrid-xs design2">
+                    <div class="adm-c-tableGrid__wrapper">
+                        <div class="adm-c-tableGrid__container">
+                            <div class="adm-c-tableGrid__box table-responsive withScroll">
+                                <table class="table">
+                                    <thead>
+                                        <tr>
+                                            <th>#</th>
+                                            <th>Subject</th>
+                                            <th>Result Status</th>
+                                            <?php if($model->stream_code == Stream::STREAM_1CODE): ?>
+                                            <th>Applied For TMA</th>
+                                        
+                                            <th>TMA Submission Status</th>
+                                            <th>TMA Allocation Status</th>
+                                            <th>TMA Evaluation Status</th>
+                                            <th>TMA Marks</th>
+                                            <th>TMA File</th>
+                                            <?php endif; ?>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
                         <?php if(!empty($studentSubjects)): ?>
                             <?php foreach($studentSubjects as $key => $subject): ?>
                                 <tr>
@@ -142,7 +148,14 @@ $studentSubjects = StudentSubject::findByStudentId($model->id, $subjectParams);
                                     <?php if ((Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole())
                                             && $subject->result != StudentSubject::IS_RESULT_PASS
                                             && Student::deleteSubjectValidation($model->id)): ?>
-                                        <td><a href="javascript:;" class="deleteSubject" style="color:#e73c51" data-url="<?= $url ?>" data-guid="<?= $model->guid ?>" data-subjectCode="<?= $subject->subject_code ?>"><i class="fa fa-trash"></i></a></td>
+                                        <td>
+                                            <div class="action-bars">
+                                            <a class="delete action-bars__link" href="javascript:;" title="View" data-url="<?= $url ?>" data-guid="<?= $model->guid ?>" data-subjectCode="<?= $subject->subject_code ?>">
+                                                        <i class="far fa-trash-alt"></i>
+                                                    </a>    
+                                           
+                                            </div>
+                                        </td>
                                     <?php endif; ?>
                                     
                                 </tr>
@@ -151,7 +164,19 @@ $studentSubjects = StudentSubject::findByStudentId($model->id, $subjectParams);
                                 <tr>No subject(s) Found.</tr>   
                     <?php endif; ?>
                 </tbody>
-            </table>
-        </div>
-    </div>   
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+    </div>
 </div>
+
+
+
+
+
+
+
+
+

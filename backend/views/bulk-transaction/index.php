@@ -10,40 +10,40 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
 $this->registerJs("TransactionController.summary();");
 
 $accountHead = common\models\AccountHead::getAccountHeadTitleDropdown();
-?>
 
-<?= $this->render('/layouts/partials/_breadcrumb.php') ?>
-<div class="page-main-content">
-    <section class="container" >
-        <div class="content-wrap">
-            <div class="row">
-                <div class="col-md-12 col-sm-12 col-xs-12">
-                    <?= $this->render('/layouts/partials/flash-message.php') ?>
-                    <section class="widget__wrapper">
-                        <div class="table__structure table__structure-scrollable">
-                            <div class="table__structure__head">
-                                <div class="section-head">
-                                    <div class="section-head--title"><?= $this->title?></div>
-                                    <div class="section-head__optionSets">
-                                        <div class="section-head__optionSets--filter" style="flex:none;">Search <i class="icon fa fa-angle-down"></i></div>
-                                    </div>
-                                </div>
-                                <?= $this->render('partials/_search-form.php', [
+$this->params['breadcrumb'][] = ['label' => 'Dashboard ', 'url' => Url::toRoute(['home/index'])];
+$this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
+$this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-search', 'url' => "javascript:;", 'class' => 'js-searchBreadcrumb'];
+
+?>
+<?= \backend\widgets\breadcrumb\BreadcrumbWidget::widget() ?>
+<div class="adm-c-mainContainer">
+    <div class="adm-c-alert__customized" >
+    <?= $this->render('/layouts/partials/flash-message.php') ?>
+</div>
+        <div class="adm-c-tableGrid  adm-c-tableGrid-xs design2">
+            <div class="adm-c-tableGrid__wrapper">
+                <div class="adm-c-tableGrid__wrapper__head">
+                <?= $this->render('partials/_search-form.php', [
                                     'searchModel' => $searchModel,
                                      'export' => '/bulk-transaction/export',            
                                     ]);
                                 ?>
-                            </div>
+                
+                    <section class="adm-c-tableGrid__container">
+                        <div class="table__structure table__structure-scrollable">
+                            
                             <?php
                             $gridView = GridView::begin([
                             'tableOptions' => [
                                 'class' => 'table'
                             ],
                             'dataProvider' => $dataProvider,
-                            'summary' => "<div class='summary'>Showing <b>{begin} - {end}</b> of <b>{totalCount}</b> items.</div>",
-                            'layout' => "<div class='c-table__elements c-table__elements--withborder'><div class='c-table__elements-gridinfo'><div class='grid__results'><div class='grid__results-summary'>{summary}</div><div class='grid__results-pagination'><div class='c-pagination'>{pager}</div></div></div></div></div><div class='table-responsive table-responsive-xl js-table-scrolling $noDataClass'>{items}</div>",
+                            'summary' => "<div class=''>Showing <strong>{begin} - {end}</strong> of <strong>{totalCount}</strong> items.</div>",
+                            'layout' => "<div class='summary adm-u-flexed adm-u-align-center adm-u-justify-btw cmb-15'><div class='grid__results-summary'>{summary}</div><div class='summary-actions'>{pager}</div></div><div class='adm-c-tableGrid__box table-responsive withScroll $noDataClass'>{items}</div><div class='summary adm-u-flexed adm-u-align-center adm-u-justify-btw cmb-15'><div class='grid__results-summary'>{summary}</div><div class='summary-actions'>{pager}</div></div>",
                             'emptyTextOptions' => ['class' => 'empty text-center'],
                             'pager' => [
+                                'options' => ['class' =>  'pagination  cmr-10'],
                                 'prevPageLabel' => 'Previous',
                                 'nextPageLabel' => 'Next',
                                 'linkOptions' => ['class' => 'page-link'],
@@ -145,7 +145,7 @@ $accountHead = common\models\AccountHead::getAccountHeadTitleDropdown();
                                     'template' => '{view} {transaction}',
                                     'buttons' => [
                                         'view' => function ($url, $model, $key) {
-                                            return Html::a('<i class="fa fa-eye"></i>', Url::toRoute(['view-details', 'id' => $model->id]), [
+                                            return Html::a('<i class="far fa-eye"></i>', Url::toRoute(['view-details', 'id' => $model->id]), [
                                                             'title' => Yii::t('yii', 'View Details'),
                                                             'data-pjax' => '0',
                                                             'class' => 'update'
@@ -183,6 +183,6 @@ $accountHead = common\models\AccountHead::getAccountHeadTitleDropdown();
                 </div> 
             </div>
         </div>
-    </section>
+                  
     <div id="viewTransactionModal" class="modal modal__wrapper fade" tabindex="-1" role="dialog"  aria-labelledby="viewTransactionModal"></div>
 </div>

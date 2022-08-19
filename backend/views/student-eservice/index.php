@@ -4,9 +4,17 @@ use yii\helpers\Html;
 use yii\grid\GridView;
 use \yii\helpers\Url;
 use common\models\StudentEservice;
-
 $this->title = 'Student E-Service Manager';
+
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
+
+$this->params['breadcrumb'][] = ['label' => 'Dashboard / Study Center Manager', 'url' => Url::toRoute(['home/index'])];
+$this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
+$this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-search', 'url' => "javascript:;", 'class' => 'js-searchBreadcrumb'];
+if(Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasStudyCenterAccrediationRole()){
+
+}
+
 $typeArr = \common\models\Eservice::getList();
 $params['selectCols'] = array('id', 'guid');
 $historyUrl = 'history';
@@ -54,13 +62,15 @@ $this->registerJs('StudentEserviceController.callStudent();');
 
 ?>
 <?= $this->render('/layouts/partials/_breadcrumb.php') ?>
-<div class="page-main-content">
-    <section class="container" >
-        <div class="content-wrap">
-            <div class="row">
-                <div class="col-md-12 col-sm-12 col-xs-12">
-                    <?= $this->render('/layouts/partials/flash-message.php') ?>
-                    <section class="widget__wrapper">
+<div class="adm-c-mainContainer">
+    <div class="adm-c-alert__customized" >
+    <?= $this->render('/layouts/partials/flash-message.php') ?>
+</div>
+        <div class="adm-c-tableGrid  adm-c-tableGrid-xs design2">
+            <div class="adm-c-tableGrid__wrapper">
+                <div class="adm-c-tableGrid__wrapper__head">
+                    
+                    <section class="adm-c-tableGrid__container">
                         <div class="table__structure table__structure-scrollable">
                             <div class="table__structure__head">
                                 <div class="section-head">
@@ -330,7 +340,7 @@ $this->registerJs('StudentEserviceController.callStudent();');
                             $gridView->end();
                             ?>
                         </div>
-                    </section>
+                   
                 </div> 
             </div>
         </div>

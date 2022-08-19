@@ -6,43 +6,72 @@ $form = \yii\bootstrap\ActiveForm::begin([
             'method' => 'GET',
         ]);
 ?>
-<div class="filters-wrapper" <?= (isset($searchParams['UserSearch']) && !empty($searchParams['UserSearch'])) ? "style='display:block;'": "" ?>>
-    <ul>
-        <li>
-            <?=
-            $form->field($model, 'search')->textInput([
-                'placeholder' => 'Username/Name'
-            ])->label(FALSE)
-            ?>
-        </li>
-         <li>
-            <?=
-            $form->field($model, 'email')->textInput([
-                'placeholder' => 'Email'
-            ])->label(FALSE)
-            ?>
-        </li>
-        <li>
-            <?=
+
+
+<div class="filters-wrapper hide adm-u-pad7_10"  <?= (isset($searchParams['UserSearch']) && !empty($searchParams['UserSearch'])) ? "style='display:block;'": "" ?>>
+    <div class="adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col4 col4--withButton">
+        <div class="form-grider design1">
+            <div class="cop-form--container">
+                <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+                     
+                     <?=
+                        $form->field($model, 'search')->textInput([
+                            'placeholder' => 'Username/Name',
+                            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+                        ])->label(FALSE)
+                   ?>
+                </div>
+            </div>
+        </div>
+        <div class="form-grider design1">
+            <div class="cop-form--container">
+                <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+                     
+                <?=
+                    $form->field($model, 'email')->textInput([
+                        'placeholder' => 'Email',
+                        'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48'
+                    ])->label(FALSE)
+                 ?>
+                </div>
+            </div>
+        </div>
+        <div class="form-grider design1">
+            <div class="cop-form--container">
+                <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+                     
+                <?=
                 $form->field($model, 'role_id', [
                     'template' => "{label}\n{input}\n{hint}\n{error}",
                 ])
                 ->dropDownList(common\models\Role::rolesArr(), ['class' => 'chzn-select', 'prompt' => 'Select Role']
                 )->label(FALSE);
             ?>
-        </li>
-        <li>
-            <?=
+                </div>
+            </div>
+        </div>
+        <div class="form-grider design1">
+            <div class="cop-form--container">
+                <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+                     
+                <?=
                 $form->field($model, 'status', [
                     'template' => "{label}\n{input}\n{hint}\n{error}",
                 ])
                 ->dropDownList([0 => 'Inactive', 10 => 'Active'], ['class' => 'chzn-select', 'prompt' => 'Select Status']
                 )->label(FALSE);
             ?>
-        </li>
-        <li class="action-button">
-            <?= \yii\helpers\Html::submitButton('Search', ['class' => 'button blue small', 'type' => 'submit']) ?>
-        </li>
-    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <div class="action-button">
+            <div class="adm-c-button cml-10">
+            <?= \yii\helpers\Html::submitButton('Search', ['class' => 'btn theme-button adm-u-pad15_22 text-light mb-1', 'type' => 'submit']) ?>
+            </div>
+        </diV>
+    </div>
 </div>
+
+
 <?php \yii\bootstrap\ActiveForm::end(); ?>

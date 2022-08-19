@@ -15,27 +15,30 @@ $form = ActiveForm::begin([
         ]);
 ?>
 
-<div class="row">
-    <div class="col-md-6 col-sm-6 col-xs-12">
-        <?=
-                $form->field($model, 'regional_center_code', [
-                    'template' => "{label}\n{input}\n{error}",
-                ])
-                ->dropDownList(
-                        \common\models\Regional::getRegionalCenterDropdown(), ['class' => 'chzn-select', 'prompt' => 'All']
-                )->label('Regional');
-        ?>
-    </div>
-    <div class="col-md-6 col-sm-6 col-xs-12">
-        <?=
-                $form->field($model, 'category', [
-                    'template' => "{label}\n{input}\n{error}",
-                ])
-                ->dropDownList(
-                        \common\models\StudyCenter::getStudyCenterCategories(), ['class' => 'chzn-select']
-                )->label('Category');
-        ?>
-    </div>
+<div class="adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col2">
+   <?=
+        $form->field($model, 'regional_center_code', [
+            'options' => ['class' => 'form-grider cop-form design1'],
+            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+            'errorOptions' => ['class' => ' cop-form--help-block'],
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title '>{label}</div></div><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48'>{input}</div></div>{hint}\n{error}"
+        ])->dropDownList( \common\models\Regional::getRegionalCenterDropdown(),['class' => 'chzn-select country', 'prompt' => 'All']
+        )->label('Regional');
+    ?>
+
+    <?=
+        $form->field($model, 'category', [
+            'options' => ['class' => 'form-grider cop-form design1'],
+            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+            'errorOptions' => ['class' => ' cop-form--help-block'],
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title '>{label}</div></div><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48'>{input}</div></div>{hint}\n{error}"
+        ])->dropDownList( \common\models\StudyCenter::getStudyCenterCategories(),['class' => 'chzn-select country', 'prompt' => 'Academic']
+        )->label('Category');
+    ?>
+
+</div>
+
+
     <div class="col-md-6 col-sm-12 col-xs-12">
         <?=
         $form->field($model, 'user_prefix')->textInput([

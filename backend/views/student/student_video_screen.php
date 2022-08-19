@@ -31,7 +31,7 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
             </div>
             <div class="adm-c-tableGrid__container adm-c-tableGrid__container--scrolling">
 
-              <div class="table__structure table__structure-scrollable"> 
+              <div class="table__structure "> 
                     <?php
                     $gridView = GridView::begin([
                         'tableOptions' => [
@@ -158,12 +158,12 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
                                     'approveRequest' => function ($url, $model, $key) {
                                         if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()): 
                                         if ($model->is_approved != StudentDocument::IS_APPROVED_YES && $model->is_approved != StudentDocument::IS_REJECTED_YES):
-                                            return '<li><a href="javascript:;" class=" dropdown-item" data-guid="'.$model->student->guid.'" data-mediaid="'.$model->media_id.'"><i class="icon fa fa-diamond"></i>Approve Video</a></li>';
+                                            return '<li><a href="javascript:;" class=" dropdown-item" data-guid="'.$model->student->guid.'" data-mediaid="'.$model->media_id.'"><i class="icon fas fa-video"></i>Approve Video</a></li>';
                                         endif; endif;  return ''; } ,
                                     'rejectRequest' => function ($url, $model, $key) {
                                         if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()): 
                                         if ($model->is_approved != StudentDocument::IS_APPROVED_YES && $model->is_approved != StudentDocument::IS_REJECTED_YES):
-                                            return '<li><a href="javascript:;" class=" dropdown-item rejectVideo" data-guid="'.$model->student->guid.'" data-mediaid="'.$model->media_id.'"><i class="icon fa fa-thumbs-o-down"></i>Reject Video</a></li>';
+                                            return '<li><a href="javascript:;" class=" dropdown-item rejectVideo" data-guid="'.$model->student->guid.'" data-mediaid="'.$model->media_id.'"><i class="icon fas fa-video"></i>Reject Video</a></li>';
                                         endif; endif;   return ''; } ,
                                         // return '';
                                     
@@ -172,7 +172,7 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
                                     },
                                     
                                     'download' => function ($url, $model, $key)  {
-                                        return '<li><a class=" dropdown-item" href="'.Yii::$app->amazons3->getDownloadMediaUrl($model->media->cdn_path, $model->media->filename).'"><i class="icon fa fa-diamond" aria-hidden="true"></i> Download Video</a></li>';
+                                        return '<li><a class=" dropdown-item" href="'.Yii::$app->amazons3->getDownloadMediaUrl($model->media->cdn_path, $model->media->filename).'"><i class="icon fas fa-video" aria-hidden="true"></i> Download Video</a></li>';
                                     },
                                     // 'delete' => function ($url, $model, $key) {
                                     //     return '<li class="red"><a href="' . yii\helpers\Url::toRoute(['student/delete-student-video-screen', 'studentId' => $model->student_id, 'mediaId' => $model->media_id]) . '" class ="deleteRecord"><i class="icon fa fa-trash"></i> Delete</a></li>';

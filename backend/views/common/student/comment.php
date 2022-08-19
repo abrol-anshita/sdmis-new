@@ -1,28 +1,27 @@
 <?php
-$this->title = "Admin Comments";
+use yii\helpers\Html;
+use yii\grid\GridView;
+use yii\helpers\Url;
+$this->title = 'Admin Comments';
+$this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
 ?>
-<?= $this->render('/layouts/partials/_breadcrumb.php') ?>
-<div class="page-main-content">
-    <div class="container">
-        <div class="row">
-            <div class="col-md-12 col-xs-12">
-                <?= $this->render('/layouts/partials/flash-message.php') ?>
-                <section class="widget__wrapper">
-                    <?php if (!empty($comments)) { ?>
-                            <div class="is__review-section--title"><span class="text">Admin Comments</span></div>
-                            <div class="table__structure">
-                                <div class="table-responsive">
-                                    <table class="table">
-                                        <thead>
-                                            <tr>
+<?= \backend\widgets\breadcrumb\BreadcrumbWidget::widget() ?>
+ <div class="adm-basicBlock white adm-u-pad20_25">
+    <section class="adm-c-tableGrid  adm-c-tableGrid-xs design2">
+        <div class="adm-c-tableGrid__wrapper">
+            <div class="adm-c-tableGrid__container adm-c-tableGrid__container--scrolling">
+                <div class="">
+                 <table class="table">
+                                                <thead>
+                                                <tr>
                                                 <th>#</th>
                                                 <th>Comment</th>
                                                 <th>Date</th>
                                                 <th>Role</th>
                                                 <th>User</th>
                                             </tr>
-                                        </thead>
-                                        <tbody>
+                                                </thead>
+                                                <tbody>
                                             <?php $i = 0; foreach($comments as $key => $value): ?>
                                                 <?php
                                                     $class = '';
@@ -38,21 +37,20 @@ $this->title = "Admin Comments";
                                                         $class = 'bg__orange';
                                                     }
                                                 ?>
-                                                <tr>
+                                                <tr class="table-success">
                                                     <td class="<?= $class ?>"><?= ++$key; ?></td>
                                                     <td class="<?= $class ?>"><?= !empty($value['message']) ? $value['message']: $value['type'] ; ?></td>
                                                     <td class="<?= $class ?>"><?= date('d-m-Y', $value['created_on']); ?></td>
                                                     <td class="<?= $class ?>"><?= \common\models\Role::getRoleNameByUserId($value['user_created_by']) ?></td>
                                                     <td class="<?= $class ?>"><?= \common\models\User::getUserNameById($value['user_created_by']); ?></td>
+                                                    
                                                 </tr>
                                             <?php endforeach; ?>
                                         </tbody>
-                                    </table>
+                                            </table>
+                                        </div>
+                                    </div>
                                 </div>
-                            </div>
-                    <?php } ?>
-                </section>
-            </div>
-        </div>
-    </div>
-</div>
+                            </section>
+                        </div>
+              

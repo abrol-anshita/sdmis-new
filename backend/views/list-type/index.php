@@ -2,32 +2,33 @@
 
 use yii\helpers\Html;
 use yii\grid\GridView;
-
+use \yii\helpers\Url;
 $this->title = 'List Type Manager';
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
 
 $listTypeArr = \common\models\ListType::getTypeList();
+$url =  Url::toRoute(['list-type/create']);
+$this->params['breadcrumb'][] = ['label' => 'Dashboard / Setup', 'url' => Url::toRoute(['location/add-country'])];
+$this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
+$this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-search', 'url' => "javascript:;", 'class' => 'js-searchBreadcrumb'];
+$this->params['breadcrumbMenu'][] = ['label' => 'New', 'icon' => 'fa fa-plus', 'url' => $url];
 ?>
-<?= $this->render('/layouts/partials/_breadcrumb.php') ?>
-<div class="page-main-content">
-    <section class="container" >
-        <div class="content-wrap">
-            <div class="row">
-                <div class="col-md-12 col-sm-12 col-xs-12 flash_message-ajax">
-                    <?= $this->render('/layouts/partials/flash-message.php') ?>
-                    <section class="widget__wrapper">
+<!-- Main container -->
+<?= \backend\widgets\breadcrumb\BreadcrumbWidget::widget() ?>
+
+<div class="adm-c-mainContainer">
+    <div class="adm-c-alert__customized" >
+         <?= $this->render('/layouts/partials/flash-message.php') ?>
+    </div>
+        <div class="adm-c-tableGrid  adm-c-tableGrid-xs design2">
+            <div class="adm-c-tableGrid__wrapper">
+                <div class="adm-c-tableGrid__wrapper__head flash_message-ajax">
+                    <?= $this->render('partials/_search-form.php', ['model' => $searchModel, 'listTypeArr' => $listTypeArr]) ?>
+                </div>
+                  
+                    <section class="adm-c-tableGrid__container">
                         <div class="table__structure table__structure-scrollable">
                             <div class="table__structure__head">
-                                <div class="section-head">
-                                    <div class="section-head--title"><?= $this->title ?></div>
-                                    <div class="section-head__optionSets">
-                                        <div class="section-head__optionSets--filter" style="flex: none">Search <i class="icon fa fa-angle-down"></i></div>
-                                        <div class="section-head__optionSets--addButton">
-                                            <a class="" href="<?= yii\helpers\Url::toRoute(['list-type/create']) ?>"><i class="fa fa-plus"></i> New</a>
-                                        </div>
-                                    </div>
-                                </div>
-                                <?= $this->render('partials/_search-form.php', ['model' => $searchModel, 'listTypeArr' => $listTypeArr]) ?>
                             </div>
                             <?php
                             $gridView = GridView::begin([
@@ -40,8 +41,11 @@ $listTypeArr = \common\models\ListType::getTypeList();
                                         'filterSelector' => "input[name='ListTypeSearch[name]'],input[name='ListTypeSearch[type]']",
                                         'emptyTextOptions' => ['class' => 'empty text-center'],
                                         'pager' => [
+                                            'options' => ['class' =>  'pagination  cmr-10'],
                                             'prevPageLabel' => 'Previous',
                                             'nextPageLabel' => 'Next',
+                                            'linkOptions' => ['class' => 'page-link'],
+                                            'linkContainerOptions' => ['class' => 'page-item']
                                         ],
                                         'columns' => [
                                             [
@@ -79,13 +83,13 @@ $listTypeArr = \common\models\ListType::getTypeList();
                                                 'template' => '{update} {delete}',
                                                 'buttons' => [
                                                     'update' => function ($url, $model, $key) {
-                                                        return Html::a('<i class="fa fa-pencil"></i>', yii\helpers\Url::toRoute(['list-type/edit', 'guid' => $model->guid]), [
+                                                        return Html::a('<i class="far fa-edit"></i>', yii\helpers\Url::toRoute(['list-type/edit', 'guid' => $model->guid]), [
                                                                     'title' => Yii::t('yii', 'Update'),
                                                                     'class' => 'update'
                                                         ]);
                                                     },
                                                     'delete' => function ($url, $model, $key) {
-                                                        return Html::a('<i class="fa fa-trash"></i>', yii\helpers\Url::toRoute(['list-type/delete', 'guid' => $model->guid]), [
+                                                        return Html::a('<i class="far fa-trash-alt"></i>', yii\helpers\Url::toRoute(['list-type/delete', 'guid' => $model->guid]), [
                                                                     'title' => Yii::t('yii', 'Delete'),
                                                                     'class' => 'delete deleteRecord'
                                                         ]);
@@ -108,6 +112,5 @@ $listTypeArr = \common\models\ListType::getTypeList();
                     </section>
                 </div> 
             </div>
-        </div>
-    </section>
+
 </div>

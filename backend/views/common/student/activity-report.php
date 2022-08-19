@@ -19,19 +19,17 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
 <?= \backend\widgets\breadcrumb\BreadcrumbWidget::widget() ?>
 
 <div class="adm-c-mainContainer">
-<div class="adm-c-alert__customized">
-<?= $this->render('/layouts/partials/flash-message.php') ?>
-</div>
+    <div class="adm-c-alert__customized">
+    <?= $this->render('/layouts/partials/flash-message.php') ?>
+    </div>
     <section class="adm-c-tableGrid  adm-c-tableGrid-xs design2" >
         <div class="adm-c-tableGrid__wrapper">
             <div class="adm-c-tableGrid__wrapper__head">
             <?= $this->render('partials/_search-activity-form.php', ['model' => $searchModel]) ?>
             
-                    <section class="adm-c-tableGrid__container">
-                        <div class="table__structure table__structure-scrollable">
-                            
-                            <div class="adm-c-tableGrid__box table-responsive withScroll ">
-                                <table class="table">
+                    <div class="adm-c-tableGrid__container">
+                        <div class="">
+                                  <table class="table">
                                     <thead>
                                         <tr>
                                             <th>#</th>
@@ -106,9 +104,8 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
                                         <?php endif; ?>
                                     </tbody>
                                 </table>
-                            </div>
-                        </div>
-                    </section>
+                         </div>
+                    </div>
                
                     
             </div>

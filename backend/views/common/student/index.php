@@ -1,106 +1,105 @@
 <?php
+   use yii\helpers\Html;
+   use yii\grid\GridView;
+   use \yii\helpers\Url;
+   use common\models\Student;
+   use yii\bootstrap\ActiveForm;
+   
+   $studyCenterIsNodal = (isset($isNodal)) ? true : false;
+   Yii::$app->session->set('backUrl', Url::current([], TRUE));
+   $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
+   
+   $queryString = '';
+   if(!empty(\Yii::$app->request->queryParams)) {
+       $queryString = '?'.http_build_query(\Yii::$app->request->queryParams);
+   }
+   
+   $actionDropdown = '';
+   if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasOnDemandMakerRole()) {
+   
+       $role = Yii::$app->user->hasOnDemandMakerRole() ? 'maker' : '';
+   
+       $actionDropdown = "<div class='adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col2 col2--withButton p-2'><div class='form-grider cop-form design1 mb-0'><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48 '>"
+               . "<select class='chzn-select selectAction' data-role='$role'>"
+               . "<option value=''>Select Action</option>"
+               . "<option value='confirm'>Confirm Admission</option>"
+               . "<option value='provisionalConfirm'>Provisional Confirm Admission</option>"
+               . "<option value='sendMessage'>Send Message</option>"
+               . "<option value='sendEmail'>Send Email</option>"
+               . "<option value='buldIdCard'>Bulk Id-Card</option>";
+               if(\Yii::$app->user->hasAdminRole() ){
+                   $actionDropdown .= "<option value='assignVerifier'>Assign Verifier</option>";
+                   $actionDropdown .= "<option value='assignApprover'>Assign Approver</option>";
+                   $actionDropdown .= "<option value='downloadAddress'>Download Address</option>";
+                   
+               }
+               $actionDropdown .= "</select>"
+               . "</div></div></div>"
+               . "<div class='filters-wrapper__action mb-0'><div class='adm-c-button cml-10'><a href='javascript:;' class='btn theme-button adm-u-pad15_22 text-light mb-1'>Apply</a></div></div></div>";
+   }
+   
+   if (Yii::$app->user->hasMakerRole()) {
+       $role = Yii::$app->user->hasOnDemandMakerRole() ? 'rcmaker' : '';
+       $actionDropdown = "<div class='cog-select'>"
+               . "<select class='chzn-select selectAction' data-role='$role'>"
+               . "<option value=''>Select Action</option>"
+               . "<option value='sendMessage'>Send Message</option>"
+               . "<option value='sendEmail'>Send Email</option>"
+               . "</select>"
+               . "</div>"
+               . "<a href='javascript:;' class='button small grey triggerAction'>Apply</a>";
+   }
+   
+   if (Yii::$app->user->hasNodalCenterRole()) {
+       $actionDropdown = "<div class='cog-select'>"
+               . "<select class='chzn-select selectAction'>"
+               . "<option value=''>Select Action</option>"
+               . "<option value='buldIdCard'>Bulk Id-Card</option>"
+               . "<option value='sendMessage'>Send Message</option>"
+               . "<option value='sendEmail'>Send Email</option>"
+               . "</select>"
+               . "</div>"
+               . "<a href='javascript:;' class='button small grey triggerAction'>Apply</a>";
+   }
+   
+   if (Yii::$app->user->hasStudyCenterRole()) {
+       $actionDropdown = "<div class='cog-select'>"
+               . "<select class='chzn-select selectAction'>"
+               . "<option value=''>Select Action</option>"
+               . "<option value='sendMessage'>Send Message</option>"
+               . "<option value='sendEmail'>Send Email</option>";
+       
+               if(!empty($searchModel->unpaid)&& Yii::$app->user->isForeignStudyCenter()){
+                   $actionDropdown .= "<option value='bulkPayment' data-user='studycent'>Bulk Payment</option>";
+               }
+   
+               if(!empty($searchModel->ooscUnpaid)){
+                   $actionDropdown .= "<option value='bulkPayment' data-user='studycent'>Bulk Payment</option>";
+               }
+               
+               $actionDropdown .= "</select>"
+               . "</div>"
+               . "<a href='javascript:;' class='button small grey triggerAction'>Apply</a>";
+              }
+                if (Yii::$app->user->hasProjectManagerRole()) {
+                    $actionDropdown = "<div class='cog-select'>"
+                            . "<select class='chzn-select selectAction'>";
+                    if (Yii::$app->controller->action->id == 'approved') {
+                        $actionDropdown .= "<option value='pmBulkPaymentExamFee'>Bulk Payment Exam Fee</option>";
+                    }
+                    if (Yii::$app->controller->action->id == 'unpaid') {
+                        $actionDropdown .= "<option value='pmBulkPayment'>Bulk Payment Admission</option>";
+                    }    
+                    $actionDropdown .= "</select></div><a href='javascript:;' class='button small grey triggerAction'>Apply</a>";
+                }
+                $this->registerJs('CommonStudentController.listing();');
+                ?>
+            <div class="adm-c-tableGrid__wrapper__head">
+                <?= $this->render('partials/_search-form.php', ['model' => $searchModel, 'url' => isset($searchUrl) ? $searchUrl : '']) ?>
+            </div>
 
-use yii\helpers\Html;
-use yii\grid\GridView;
-use \yii\helpers\Url;
-use common\models\Student;
-use yii\bootstrap\ActiveForm;
-
-$studyCenterIsNodal = (isset($isNodal)) ? true : false;
-Yii::$app->session->set('backUrl', Url::current([], TRUE));
-$noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
-
-$queryString = '';
-if(!empty(\Yii::$app->request->queryParams)) {
-    $queryString = '?'.http_build_query(\Yii::$app->request->queryParams);
-}
-
-$actionDropdown = '';
-if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasOnDemandMakerRole()) {
-
-    $role = Yii::$app->user->hasOnDemandMakerRole() ? 'maker' : '';
-
-    $actionDropdown = "<div class='adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col2 col2--withButton p-2'><div class='form-grider cop-form design1 mb-0'><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48 '>"
-            . "<select class='chzn-select selectAction' data-role='$role'>"
-            . "<option value=''>Select Action</option>"
-            . "<option value='confirm'>Confirm Admission</option>"
-            . "<option value='provisionalConfirm'>Provisional Confirm Admission</option>"
-            . "<option value='sendMessage'>Send Message</option>"
-            . "<option value='sendEmail'>Send Email</option>"
-            . "<option value='buldIdCard'>Bulk Id-Card</option>";
-            if(\Yii::$app->user->hasAdminRole() ){
-                $actionDropdown .= "<option value='assignVerifier'>Assign Verifier</option>";
-                $actionDropdown .= "<option value='assignApprover'>Assign Approver</option>";
-                $actionDropdown .= "<option value='downloadAddress'>Download Address</option>";
-                
-            }
-            $actionDropdown .= "</select>"
-            . "</div></div></div>"
-            . "<div class='filters-wrapper__action mb-0'><div class='adm-c-button cml-10'><a href='javascript:;' class='btn theme-button adm-u-pad15_22 text-light mb-1'>Apply</a></div></div></div>";
-}
-
-if (Yii::$app->user->hasMakerRole()) {
-    $role = Yii::$app->user->hasOnDemandMakerRole() ? 'rcmaker' : '';
-    $actionDropdown = "<div class='cog-select'>"
-            . "<select class='chzn-select selectAction' data-role='$role'>"
-            . "<option value=''>Select Action</option>"
-            . "<option value='sendMessage'>Send Message</option>"
-            . "<option value='sendEmail'>Send Email</option>"
-            . "</select>"
-            . "</div>"
-            . "<a href='javascript:;' class='button small grey triggerAction'>Apply</a>";
-}
-
-if (Yii::$app->user->hasNodalCenterRole()) {
-    $actionDropdown = "<div class='cog-select'>"
-            . "<select class='chzn-select selectAction'>"
-            . "<option value=''>Select Action</option>"
-            . "<option value='buldIdCard'>Bulk Id-Card</option>"
-            . "<option value='sendMessage'>Send Message</option>"
-            . "<option value='sendEmail'>Send Email</option>"
-            . "</select>"
-            . "</div>"
-            . "<a href='javascript:;' class='button small grey triggerAction'>Apply</a>";
-}
-
-if (Yii::$app->user->hasStudyCenterRole()) {
-    $actionDropdown = "<div class='cog-select'>"
-            . "<select class='chzn-select selectAction'>"
-            . "<option value=''>Select Action</option>"
-            . "<option value='sendMessage'>Send Message</option>"
-            . "<option value='sendEmail'>Send Email</option>";
-    
-            if(!empty($searchModel->unpaid)&& Yii::$app->user->isForeignStudyCenter()){
-                // $actionDropdown .= "<option value='bulkPayment' data-user='studycent'>Bulk Payment</option>";
-            }
-
-            if(!empty($searchModel->ooscUnpaid)){
-                // $actionDropdown .= "<option value='bulkPayment' data-user='studycent'>Bulk Payment</option>";
-            }
-            
-            $actionDropdown .= "</select>"
-            . "</div>"
-            . "<a href='javascript:;' class='button small grey triggerAction'>Apply</a>";
-}
-if (Yii::$app->user->hasProjectManagerRole()) {
-    $actionDropdown = "<div class='cog-select'>"
-            . "<select class='chzn-select selectAction'>";
-    if (Yii::$app->controller->action->id == 'approved') {
-        // $actionDropdown .= "<option value='pmBulkPaymentExamFee'>Bulk Payment Exam Fee</option>";
-    }
-    if (Yii::$app->controller->action->id == 'unpaid') {
-        // $actionDropdown .= "<option value='pmBulkPayment'>Bulk Payment Admission</option>";
-    }    
-    $actionDropdown .= "</select></div><a href='javascript:;' class='button small grey triggerAction'>Apply</a>";
-}
-$this->registerJs('CommonStudentController.listing();');
-?>
-
-<div class="adm-c-tableGrid__wrapper__head">
-    <?= $this->render('partials/_search-form.php', ['model' => $searchModel, 'url' => isset($searchUrl) ? $searchUrl : '']) ?>
-</div>
-
-<div class="adm-c-tableGrid__container adm-c-tableGrid__container--scrolling">
+ <div class="adm-c-tableGrid__container adm-c-tableGrid__container--scrolling">
+    <div class="table__structure"> 
         <?php
             $gridView = GridView::begin([
                     'tableOptions' => [
@@ -129,25 +128,25 @@ $this->registerJs('CommonStudentController.listing();');
                             return ['class' => ''];
                         }
                         elseif ($model->application_status == common\models\Student::APPLICATION_STATUS_VERIFIED) {
-                            return ['class' => 'bg__green'];
+                            return ['class' => ''];
                         }
                         elseif ($model->application_status == common\models\Student::APPLICATION_STATUS_REJECTED) {
-                            return ['class' => 'bg__red'];
+                            return ['class' => ''];
                         }
                         elseif ($model->application_status == common\models\Student::APPLICATION_PERMANENTLY_REJECTED) {
-                            return ['class' => 'bg__red'];
+                            return ['class' => ''];
                         }
                         elseif ($model->application_status == common\models\Student::APPLICATION_STATUS_DOC_REQUIRED) {
                             if (common\models\StudentDocument::isReUploadedDocument($model->id)) {
-                                return ['class' => 'bg__orange'];
+                                return ['class' => ''];
                             }
-                            return ['class' => 'bg__yellow'];
+                            return ['class' => ''];
                         }
                         else if (common\models\StudentDocument::isRejectedDocument($model->id)) {
-                            return ['class' => 'bg__yellow'];
+                            return ['class' => ''];
                         }
                         else if (common\models\StudentDocument::isReUploadedDocument($model->id)) {
-                            return ['class' => 'bg__orange'];
+                            return ['class' => ''];
                         }  
                     },
                     'columns' => [
@@ -155,7 +154,7 @@ $this->registerJs('CommonStudentController.listing();');
                             'class' => 'yii\grid\SerialColumn',
                             'contentOptions' => function($model) {
                                 return [
-                                    'class' => $model->course_code == common\models\Course::SECONDARY ? 'course-secondary' : 'course-senior-secondary',
+                                    'class' => $model->course_code == common\models\Course::SECONDARY ? '' : '',
                                     ];
                                 }
                         ],
@@ -194,7 +193,7 @@ $this->registerJs('CommonStudentController.listing();');
                             'sortLinkOptions' => ['class' => 'sort'],
                             'value' => function ($model) {
                                 if ($model->application_status === common\models\Student::APPLICATION_STATUS_APPROVED) {
-                                    return '<div class="check-status green__color">Approved</div>';
+                                    return '<div class="badge badge-success">Approved</div>';
                                 }
                                 elseif ($model->application_status === common\models\Student::APPLICATION_STATUS_VERIFIED) {
                                     return '<div class="check-status orange__color">Verified</div>';
@@ -206,15 +205,15 @@ $this->registerJs('CommonStudentController.listing();');
                                     return '<div class="check-status red__color">Permanently Rejected</div>';
                                 }
                                 elseif ($model->application_status === common\models\Student::APPLICATION_STATUS_PENDING) {
-                                    return '<div class="check-status red__color">Pending</div>';
+                                    return '<div class="badge badge-danger">Pending</div>';
                                 }
                                 elseif ($model->application_status === common\models\Student::APPLICATION_STATUS_DOC_REQUIRED) {
-                                    return '<div class="check-status red__color">Doc Required</div>';
+                                    return '<div class="badge badge-warning">Doc Required</div>';
                                 }
                                 elseif ($model->application_status === common\models\Student::APPLICATION_STATUS_PROVISIONAL_APPROVED) {
                                     return '<div class="check-status green__color">Provisional Approved</div>';
                                 }
-
+            
                                 return '-';
                             },
                         ],
@@ -408,13 +407,13 @@ $this->registerJs('CommonStudentController.listing();');
                                 },
                                 'pcp-hall-ticket' => function ($url, $model, $key) {
                                     if($model->application_status == common\models\Student::APPLICATION_STATUS_APPROVED){
-                                        return '<li><a  class="dropdown-item"  href="' . yii\helpers\Url::toRoute(['/modules/pcp-allocation/hall-ticket', 'guid' => $model->guid]) . '" target="_blank"><i class="icon fa fa-ticket"></i>PCP Hall Ticket</a></li>';
+                                        return '<li><a  class="dropdown-item"  href="' . yii\helpers\Url::toRoute(['/modules/pcp-allocation/hall-ticket', 'guid' => $model->guid]) . '" target="_blank"><i class="icon fa fa-address-card"></i>PCP Hall Ticket</a></li>';
                                     }
                                     return '';
                                 },
                                 'hall-ticket' => function ($url, $model, $key) {
                                     if($model->application_status == common\models\Student::APPLICATION_STATUS_APPROVED){
-                                        return '<li><a  class="dropdown-item"  href="' . yii\helpers\Url::toRoute(['hall-ticket', 'guid' => $model->guid]) . '" target="_blank"><i class="icon fa fa-ticket"></i> Hall Ticket</a></li>';
+                                        return '<li><a  class="dropdown-item"  href="' . yii\helpers\Url::toRoute(['hall-ticket', 'guid' => $model->guid]) . '" target="_blank"><i class="icon fa fa-address-card"></i> Hall Ticket</a></li>';
                                     }
                                     return '';
                                 },
@@ -458,7 +457,8 @@ $this->registerJs('CommonStudentController.listing();');
                                 },
                             ],
                             'headerOptions' => [
-                                'class' => 'scrolling__element head'
+                                'class' => 'action__column'
+                                
                             ],
                             'contentOptions' => [
                                 'class' => 'action__column'
@@ -466,10 +466,8 @@ $this->registerJs('CommonStudentController.listing();');
                         ],
                     ],
                 ]);
-
+            
             $gridView->end();
-        ?>
+            ?>
+    </div>
 </div>
-
-
-

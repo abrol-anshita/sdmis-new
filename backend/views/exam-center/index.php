@@ -2,45 +2,51 @@
 
 use yii\helpers\Html;
 use yii\grid\GridView;
+use yii\helpers\Url;
 
-$this->title = 'Exam Center Manager';
+$this->title = 'Exam Center';
+$url =  Url::toRoute(['exam-center/create']);
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
+$this->params['breadcrumb'][] = ['label' => 'Dashboard / Exam Center Manager', 'url' => Url::toRoute(['home/index'])];
+$this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
+$this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-search', 'url' => "javascript:;", 'class' => 'js-searchBreadcrumb'];
+$this->params['breadcrumbMenu'][] = ['label' => 'New', 'icon' => 'fa fa-plus', 'url' => $url];
+
+
 ?>
-<?= $this->render('/layouts/partials/_breadcrumb.php') ?>
-<div class="page-main-content">
-    <section class="container" >
-        <div class="content-wrap">
-            <div class="row">
-                <div class="col-md-12 col-sm-12 col-xs-12">
-                    <?= $this->render('/layouts/partials/flash-message.php') ?>
-                    <section class="widget__wrapper">
-                        <div class="table__structure table__structure-scrollable">
-                            <div class="table__structure__head">
-                                <div class="section-head">
-                                    <div class="section-head--title"><?= $this->title ?></div>
-                                    <div class="section-head__optionSets">
-                                        <div class="section-head__optionSets--filter" style="flex: none;">Search <i class="icon fa fa-angle-down"></i></div>
-                                        <div class="section-head__optionSets--addButton">
-                                            <a class="" href="<?= yii\helpers\Url::toRoute(['exam-center/create']) ?>"><i class="fa fa-plus"></i> New</a>
-                                        </div>
-                                    </div>
-                                </div>
-                                <?=  $this->render('partials/_search-form.php', ['model' => $searchModel]) ?>
-                            </div>
+<?= \backend\widgets\breadcrumb\BreadcrumbWidget::widget() ?>
+<div class="adm-c-mainContainer">
+    <div class="adm-c-alert__customized" >
+        <?= $this->render('/layouts/partials/flash-message.php') ?>
+    </div>
+        <div class="adm-c-tableGrid  adm-c-tableGrid-xs design2">
+            <div class="adm-c-tableGrid__wrapper">
+                <div class="adm-c-tableGrid__wrapper__head">
+                   <?=  $this->render('partials/_search-form.php', ['model' => $searchModel]) ?>
+                  </div> 
+                 
+                    <section class="adm-c-tableGrid__container">
+                        <div class="">
+                            <div class="table__structure table__structure-scrollable">
+                              
+                           
                             <?php
-                            $gridView = GridView::begin([
-                                        'tableOptions' => [
-                                            'class' => 'table'
-                                        ],
-                                        'dataProvider' => $dataProvider,
-                                        'summary' => "<div class='summary'>Showing <b>{begin} - {end}</b> of <b>{totalCount}</b> items.</div>",
-                                        'layout' => "<div class='table-responsive scrolling $noDataClass'>{items}</div>\n<div class='table__bottom-section'><div class='summary'>{summary}</div>\n<div class='table__bottom-section--pagination'>{pager}</div></div>",
-                                        'filterSelector' => "input[name='ExamCenterSearch[search]']",
-                                        'emptyTextOptions' => ['class' => 'empty text-center'],
-                                        'pager' => [
-                                            'prevPageLabel' => 'Previous',
-                                            'nextPageLabel' => 'Next',
-                                        ],
+                             $gridView = GridView::begin([
+                                'tableOptions' => [
+                                    'class' => 'table'
+                                ],
+                                'dataProvider' => $dataProvider,
+                                'summary' => "<div class='summary'>Showing <strong>{begin} - {end}</strong> of <strong>{totalCount}</strong> items.</div>",
+                                'layout' => "<div class='summary adm-u-flexed adm-u-align-center adm-u-justify-btw cmb-15'><div class='grid__results-summary'>{summary}</div><div class='summary-actions'>{pager}</div></div><div class='adm-c-tableGrid__box table-responsive withScroll $noDataClass'>{items}</div><div class='summary adm-u-flexed adm-u-align-center adm-u-justify-btw cmb-15'><div class='grid__results-summary'>{summary}</div><div class='summary-actions'>{pager}</div></div>",
+                                'emptyTextOptions' => ['class' => 'empty text-center'],
+                                'formatter' => ['class' => 'yii\i18n\Formatter', 'nullDisplay' => ''],
+                                'pager' => [
+                                    'options' => ['class' =>  'pagination  cmr-10'],
+                                    'prevPageLabel' => 'Previous',
+                                    'nextPageLabel' => 'Next',
+                                    'linkOptions' => ['class' => 'page-link'],
+                                    'linkContainerOptions' => ['class' => 'page-item']
+                                ],
                                         'columns' => [
                                             [
                                                 'attribute' => 'code',
@@ -111,30 +117,30 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
                                                 'template' => '{calendar}{update} {delete}',
                                                 'buttons' => [
                                                     'calendar' => function ($url, $model, $key) {
-                                                        return Html::a('<i class="fa fa-calendar"></i>', yii\helpers\Url::toRoute(['exam-center/calendar', 'guid' => $model->guid]), [
+                                                        return Html::a('<i class="far fa-calendar-alt"></i>', yii\helpers\Url::toRoute(['exam-center/calendar', 'guid' => $model->guid]), [
                                                                     'title' => Yii::t('yii', 'calendar'),
-                                                                    'class' => 'view'
+                                                                    'class' => 'update  action-bars__link'
                                                         ]);
                                                     },
                                                     'update' => function ($url, $model, $key) {
-                                                        return Html::a('<i class="fa fa-pencil"></i>', yii\helpers\Url::toRoute(['exam-center/edit', 'guid' => $model->guid]), [
+                                                        return Html::a('<i class="icon far fa-edit"></i>', yii\helpers\Url::toRoute(['exam-center/edit', 'guid' => $model->guid]), [
                                                                     'title' => Yii::t('yii', 'Update'),
-                                                                    'class' => 'update'
+                                                                    'class' => ' update action-bars__link'
                                                         ]);
                                                     },
                                                     'delete' => function ($url, $model, $key) {
-                                                        return Html::a('<i class="fa fa-trash"></i>', yii\helpers\Url::toRoute(['exam-center/delete', 'guid' => $model->guid]), [
+                                                        return Html::a('<i class="far fa-trash-alt"></i>', yii\helpers\Url::toRoute(['exam-center/delete', 'guid' => $model->guid]), [
                                                                     'title' => Yii::t('yii', 'Delete'),
                                                                     'data-confirm' => Yii::t('yii', 'Are you sure to delete this record?'),
                                                                     'data-method' => 'post',
                                                                     'data-pjax' => '0',
-                                                                    'class' => 'delete'
+                                                                    'class' => 'delete update action-bars__link'
                                                         ]);
                                                     },
                                                 ],
                                                 'headerOptions' => [
                                                     'width' => '15%',
-                                                    'class' => 'scrolling__element head'
+                                                    'class' => 'scrolling__element'
                                                 ],
                                                 'contentOptions' => [
                                                     'class' => 'scrolling__element'
@@ -146,9 +152,9 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
                             $gridView->end();
                             ?>
                         </div>
-                    </section>
-                </div> 
+                    </div>
+                </section>
+                       
             </div>
         </div>
-    </section>
-</div>
+     </div>

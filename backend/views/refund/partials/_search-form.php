@@ -17,60 +17,88 @@ if(!empty($initiate)){
     $status = TransactionRefund::getStatus();
 }
 ?>
-<div class="filters-wrapper" <?= (isset($searchParams['TransactionSearch']) && !empty($searchParams['TransactionSearch'])) ? "style='display:block;'": "" ?>>
-    <ul>
-        <li>
-            <?=
-            $form->field($model, 'reference_no')->textInput([
-                'class' => 'c9n-ippt',
-                'placeholder' => 'Reference No'
-            ])->label(FALSE);
-            ?>
-        </li>
-        <li>
-            <?=
-            $form->field($model, 'enrollment_no')->textInput([
-                'class' => 'c9n-ippt',
-                'placeholder' => 'Enrollment No'
-            ])->label(FALSE);
-            ?>
-        </li>
-        <li>
-            <?=
-            $form->field($model, 'email')->textInput([
-                'class' => 'c9n-ippt',
-                'placeholder' => 'Email'
-            ])->label(FALSE);
-            ?>
-        </li>
-        <li>
-            <?=
+
+
+<div class="filters-wrapper hide adm-u-pad7_10"  <?= (isset($searchParams['TransactionSearch']) && !empty($searchParams['TransactionSearch'])) ? "style='display:block;'": "" ?>>
+    <div class="adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col4 col4--withButton">
+        <div class="form-grider design1">
+            <div class="cop-form--container">
+                <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+                        <?=
+                          $form->field($model, 'reference_no')->textInput([
+                        'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+                        'placeholder' => 'Reference No'
+                        ])->label(FALSE);
+                    ?>
+                </div>
+            </div>
+        </div>
+        <div class="form-grider design1">
+            <div class="cop-form--container">
+                <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+                    <?=
+                    $form->field($model, 'enrollment_no')->textInput([
+                        'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+                        'placeholder' => 'Enrollment No'
+                    ])->label(FALSE);
+                    ?>
+                </div>
+            </div>
+        </div>
+        <div class="form-grider design1">
+            <div class="cop-form--container">
+                <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+                    <?=
+                    $form->field($model, 'email')->textInput([
+                        'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+                        'placeholder' => 'Email'
+                    ])->label(FALSE);
+                    ?>
+                </div>
+            </div>
+        </div>
+        <div class="form-grider design1">
+            <div class="cop-form--container">
+                <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+                <?=
                     $form->field($model, 'regional_code', [
                         'template' => "{label}\n{input}\n{hint}\n{error}",
                     ])
                     ->dropDownList(
                     Regional::getRegionalCenterDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Regional Centre']
                     )->label(FALSE);
-            ?>
-        </li>
-        <li>
-            <?=
-            $form->field($model, 'transaction_id')->textInput([
-                'class' => 'c9n-ippt',
-                'placeholder' => 'Transaction No'
-            ])->label(FALSE);
-            ?>
-        </li>
-        <li>
-            <?=
-            $form->field($model, 'gateway_id')->textInput([
-                'class' => 'c9n-ippt',
-                'placeholder' => 'Gateway Id'
-            ])->label(FALSE);
-            ?>
-        </li>
-        <li>
-            <?=
+               ?>
+                </div>
+            </div>
+        </div>
+        <div class="form-grider design1">
+            <div class="cop-form--container">
+                <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+                <?=
+                    $form->field($model, 'transaction_id')->textInput([
+                        'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+                        'placeholder' => 'Transaction No'
+                    ])->label(FALSE);
+                  ?>
+                </div>
+            </div>
+        </div>
+        <div class="form-grider design1">
+            <div class="cop-form--container">
+                <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+                <?=
+                $form->field($model, 'gateway_id')->textInput([
+                    'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+                    'placeholder' => 'Gateway Id'
+                ])->label(FALSE);
+                ?>
+                </div>
+            </div>
+        </div>
+        <div class="form-grider design1">
+            <div class="cop-form--container">
+                <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+                <?=
                     $form->field($model, 'type', [
                         'template' => "{label}\n{input}\n{hint}\n{error}",
                     ])
@@ -78,60 +106,88 @@ if(!empty($initiate)){
                             common\models\Transaction::getTypeDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Bank']
                     )->label(FALSE);
             ?>
-        </li>
-        <li>
-            <?=
+                </div>
+            </div>
+        </div>
+        <div class="form-grider design1">
+            <div class="cop-form--container">
+                <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+                <?=
                     $form->field($model, 'status', [
                         'template' => "{label}\n{input}\n{hint}\n{error}",
                     ])
                     ->dropDownList($status, ['class' => 'chzn-select', 'prompt' => 'Select Status']
                     )->label(FALSE);
-            ?>
-        </li>
-        <li>
-            <?=
+              ?>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-grider design1">
+            <div class="cop-form--container">
+                <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+                <?=
                     $form->field($model, 'is_consumed', [
                         'template' => "{label}\n{input}\n{hint}\n{error}",
                     ])
                     ->dropDownList(Transaction::getIsconsumedStatus(), ['class' => 'chzn-select', 'prompt' => 'Select Consumed Status']
                     )->label(FALSE);
             ?>
-        </li>
-        <li>
-            <?=
+                </div>
+            </div>
+        </div>
+
+        <div class="form-grider design1">
+            <div class="cop-form--container">
+                <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+                <?=
             $form->field($model, 'amount')->textInput([
-                'class' => 'c9n-ippt',
+                'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
                 'placeholder' => 'Amount'
             ])->label(FALSE);
             ?>
-        </li>
-        <li>
-            <?=
+                </div>
+            </div>
+        </div>
+
+        <div class="form-grider design1">
+            <div class="cop-form--container">
+                <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+                <?=
                 $form->field($model, 'from_date')->textInput([
                     'autofocus' => false,
-                    'class' => 'c9n-ippt from__date',
+                    'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 from__date',
                     'placeholder' => 'From Date'
                 ])->label(FALSE);
             ?>
-        </li>
-        <li>
-            <?=
+                </div>
+            </div>
+        </div>
+        
+        <div class="form-grider design1">
+            <div class="cop-form--container">
+                <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+                <?=
                 $form->field($model, 'to_date')->textInput([
                     'autofocus' => false,
-                    'class' => 'c9n-ippt to__date',
+                    'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 to__date',
                     'placeholder' => 'To Date'
                 ])->label(FALSE);
             ?>
-        </li>
-        <li class="action-button">
-            <?= \yii\helpers\Html::submitButton('Search', ['class' => 'button blue small', 'type' => 'submit']) ?>
-        </li>
-        <li class="action-button">
-            <?= \yii\helpers\Html::a('Reset', [''], ['class' => 'button blue small', 'type' => 'submit']) ?>
-        </li>
-        <li>
-            <input type="submit" class="button blue small" value="Export" formaction="<?= Url::to([$export]); ?>">           
-        </li>
-    </ul>
-</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="action-button">
+            <div class="adm-c-button cml-10">
+            <?= \yii\helpers\Html::submitButton('Search', ['class' => 'btn theme-button adm-u-pad15_22 text-light mb-1', 'type' => 'submit']) ?>
+          <?= \yii\helpers\Html::a('Reset', [''], ['class' => 'btn btn-dark  adm-u-pad15_22 mb-1', 'type' => 'submit']) ?>
+            <input type="submit" class="btn theme-button adm-u-pad15_22 text-light mb-1" value="Export" formaction="<?= Url::to([$export]); ?>">           
+            </div>
+        </diV>
+    </div>
+ </div>
+
+        
+           
 <?php \yii\bootstrap\ActiveForm::end(); ?>

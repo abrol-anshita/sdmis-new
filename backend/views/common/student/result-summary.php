@@ -41,7 +41,7 @@ $this->registerJs('ObeResultController.createUpdate();');
                 <?= $this->render('partials/_result-search-form.php', ['model' => $searchModel, 'url' => isset($searchUrl) ? $searchUrl : '']) ?>
             </div>
             <div class="adm-c-tableGrid__container">
-                <div class="table__structure">
+                <div class="adm-c-tableGrid__box table-responsive">
                     
                     <?php
                         $gridView = GridView::begin([
@@ -49,7 +49,7 @@ $this->registerJs('ObeResultController.createUpdate();');
                             'class' => 'table'
                         ],
                         'dataProvider' => $dataProvider,
-                        'summary' => "<div class='summary'>Showing <strong>{begin} - {end}</strong> of <strong>{totalCount}</strong> items.</div>",
+                        'summary' => "<div class=''>Showing <strong>{begin} - {end}</strong> of <strong>{totalCount}</strong> items.</div>",
                         'layout' => "<div class='summary adm-u-flexed adm-u-align-center adm-u-justify-btw cmb-15'><div class='grid__results-summary'>{summary}</div><div class='summary-actions'>{pager}</div></div><div class='adm-c-tableGrid__box table-responsive withScroll $noDataClass'>{items}</div><div class='summary adm-u-flexed adm-u-align-center adm-u-justify-btw cmb-15'><div class='grid__results-summary'>{summary}</div><div class='summary-actions'>{pager}</div></div>",
                         'emptyTextOptions' => ['class' => 'empty text-center'],
                         'formatter' => ['class' => 'yii\i18n\Formatter', 'nullDisplay' => ''],
@@ -65,7 +65,7 @@ $this->registerJs('ObeResultController.createUpdate();');
                                 'class' => 'yii\grid\SerialColumn',
                                 'contentOptions' => function($model) {
                                    return [
-                                        'class' => $model->course_code == common\models\Course::SECONDARY ? 'course-secondary' : 'course-senior-secondary',
+                                        'class' => $model->course_code == common\models\Course::SECONDARY ? '' : '  ',
                                     ];
                                  }
                             ],
@@ -120,16 +120,7 @@ $this->registerJs('ObeResultController.createUpdate();');
                                     return $model->mobile_no;
                                 },
                             ],
-//                                 [
-//                                    'attribute' => 'is_result',
-//                                     'label' => 'Result',
-//                                    'filter' => false,
-//                                    'sortLinkOptions' => ['class' => 'sort'],
-//                                    'value' => function ($model) {
-//                                        return StudentResult::getResultDropDown()[$model->is_result];
-//                                    },
-//                                ],            
-                         
+
                             [
                                 'attribute' => 'result_details',
                                 'filter' => false,

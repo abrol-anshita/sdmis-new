@@ -38,74 +38,77 @@ $form = \yii\bootstrap\ActiveForm::begin([
             'method' => 'GET',
         ]);
 ?>
-<div class="filters-wrapper" <?= (isset($searchParams['OdeReport']) && !empty($searchParams['OdeReport'])) ? "style='display:block;'" : "" ?>>
-    <ul>
-        <li>
-            <?=
+
+
+<div class="filters-wrapper hide adm-u-pad7_10" <?= (isset($searchParams['OdeReport']) && !empty($searchParams['OdeReport'])) ? "style='display:block;'" : "" ?>>
+    <div class="adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col4 col4--withButton">
+        <div class="form-grider design1">
+            <div class="cop-form--container">
+                <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+                <?=
                     $form->field($model, 'regional_code', [
                         'template' => "{label}\n{input}\n{hint}\n{error}",
                     ])
                     ->dropDownList(
                       $regionalList  , ['class' => 'chzn-select', 'prompt' => 'Select Regional Center']
                     )->label(FALSE);
-            ?>
-        </li>
-        <li>
-            <?=
+               ?>
+                </div>
+            </div>
+        </div>
+        <div class="form-grider design1">
+            <div class="cop-form--container">
+                <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+                <?=
                     $form->field($model, 'exam_center_code', [
                         'template' => "{label}\n{input}\n{hint}\n{error}",
                     ])
                     ->dropDownList($examCenterList, ['class' => 'chzn-select', 'prompt' => 'Select Exam Centre']
                     )->label(FALSE);
-            ?>
-        </li>
-        <li>
-            <?=
-            $form->field($model, 'exam_date')->textInput([
-                'class' => 'c9n-ippt from__date js-examDate',
-                'placeholder' => 'Exam Date',
-                'autocomplete' => 'off'
-            ])->label(FALSE);
-            ?>
-        </li>
-        <li>
-            <?=
-                    $form->field($model, 'course_code', [
-                        'template' => "{label}\n{input}\n{hint}\n{error}",
-                    ])
-                    ->dropDownList(\common\models\Course::getCourseDropdown(), [
-                        'class' => 'chzn-select course_code', 
-                        'data-exam-date' => !empty($model->exam_date) ? $model->exam_date : '',
-                        'data-exam-center-code' => !empty($model->exam_center_code) ? $model->exam_center_code : '',
-                        'prompt' => 'Select Course'
-                        ]
-                    )->label(FALSE);
-            ?>
-        </li>
-        <li>
-            <?=
+               ?>
+                </div>
+            </div>
+        </div>
+        <div class="form-grider design1">
+            <div class="cop-form--container">
+                <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+                <?=
                     $form->field($model, 'subject_code', [
                         'template' => "{label}\n{input}\n{hint}\n{error}",
                     ])
-                    ->dropDownList($subjectList, ['class' => 'chzn-select subject_code', 'prompt' => 'Select Subject']
+                    ->dropDownList($subjectList, ['class' => 'chzn-select', 'prompt' => 'Select Subject']
                     )->label(FALSE);
-            ?>
-        </li>
-        
+                 ?>
+                </div>
+            </div>
+        </div>
 
-        <li class="action-button">
-            <?= \yii\helpers\Html::submitButton('Search', ['class' => 'button blue small', 'type' => 'submit']) ?>
-        </li>
+        <div class="form-grider design1">
+            <div class="cop-form--container">
+                <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+                <?=
+                $form->field($model, 'exam_date')->textInput([
+                    'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 from__date',
+                    'placeholder' => 'Exam Date',
+                    'autocomplete' => 'off'
+                ])->label(FALSE);
+                ?>
+                </div>
+            </div>
+        </div>
 
 
-        <!-- <li class="action-button">
-            <input type="submit" class="button blue small exportStudent" value="Export" formaction="<?= Url::to([$export]); ?>">
-        </li> -->
-        <li class="action-button">
-            <?= \yii\helpers\Html::a('Reset', $target, ['class' => 'button blue small resetForm', 'type' => 'reset']) ?>
-        </li>
+        <div class="filters-wrapper__action">
+              <div class="adm-c-button cml-10">
+              <?= \yii\helpers\Html::submitButton('Search', ['class' => 'btn theme-button adm-u-pad15_22 text-light mb-1', 'type' => 'submit']) ?>
+              <?= \yii\helpers\Html::a('Reset', $target, ['class' => 'btn btn-dark  adm-u-pad15_22 mb-1 resetForm', 'type' => 'reset']) ?>
+            </div>
+        </div>
 
-    </ul>
+    </div>
 </div>
+
+
+
 <?php \yii\bootstrap\ActiveForm::end(); ?>
 
