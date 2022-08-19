@@ -87,7 +87,7 @@ $form = ActiveForm::begin([
                     'template' => "{label}\n{input}\n{hint}\n{error}",
                 ])
                 ->dropDownList(
-                VideoGallery::getType(), ['class' => 'chzn-select subject_code']
+                VideoGallery::getType(), ['class' => 'chzn-select']
                 )->label('Content Type');
         ?>
     </div>

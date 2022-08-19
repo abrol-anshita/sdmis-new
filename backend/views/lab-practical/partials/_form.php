@@ -43,7 +43,7 @@ $form = ActiveForm::begin([
         $form->field($model, 'url')->textInput([
             'autofocus' => false,
             'class' => 'c9n-ippt',
-            'placeholder' => 'YouTube Video Url'
+            'placeholder' => 'Enter Url Links or Video Links'
         ]); 
         ?>
     </div>
