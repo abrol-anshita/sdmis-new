@@ -49,12 +49,12 @@ class LoginForm extends Model
         return [
             // username and password are both required
             [['username'], 'required','message' => 'Username or email cannot be blank.'],
-            [[ 'password'], 'required'],
-            [[ 'captcha'], 'required'],
+            // [[ 'password'], 'required'],
+            // [[ 'captcha'], 'required'],
             [['ip_address'], 'string'],
-            [['captcha'], 'captcha', 
-                'captchaAction' => \yii\helpers\Url::toRoute('auth/captcha'),
-                'message' => 'The captcha code is incorrect.', 'caseSensitive' => true],
+            // [['captcha'], 'captcha', 
+            //     'captchaAction' => \yii\helpers\Url::toRoute('auth/captcha'),
+            //     'message' => 'The captcha code is incorrect.', 'caseSensitive' => true],
             // rememberMe must be a boolean value
             ['rememberMe', 'boolean'],
             // password is validated by validatePassword()
