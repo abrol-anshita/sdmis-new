@@ -75,7 +75,7 @@ $form = ActiveForm::begin([
                     'template' => "{label}\n{input}\n{hint}\n{error}",
                 ])
                 ->dropDownList(
-                Subject::getSubjectDropdown(), ['class' => 'chzn-select subject_code', 'prompt' => 'Select']
+                Subject::getSubjectDropdown(NULL,['isSecSrSecOnly'=>TRUE,'isPractical'=>1]), ['class' => 'chzn-select', 'prompt' => 'Select']
                 )->label('Subject');
         ?>
     </div>
