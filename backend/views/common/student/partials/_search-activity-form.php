@@ -16,9 +16,11 @@ $form = yii\bootstrap\ActiveForm::begin([
             ]
         ]);
 ?>
-<div class="filters-wrapper" <?= (isset($searchParams['StudentSearch']) && !empty($searchParams['StudentSearch'])) ? "style='display:block;'" : "" ?>>
-    <ul>
-        <li>
+<div class="filters-wrapper hide adm-u-pad7_10">
+<div class="adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col4 col4--withButton" <?= (isset($searchParams['StudentSearch']) && !empty($searchParams['StudentSearch'])) ? "style='display:block;'" : "" ?>>
+<div class="form-grider cop-form design1 field-formSearch-media_directory_id">
+            <div class="cop-form--container">
+            <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
             <?=
                     $form->field($model, 'academic_year_code', [
                         'template' => "{label}\n{input}\n{hint}\n{error}",
@@ -28,8 +30,12 @@ $form = yii\bootstrap\ActiveForm::begin([
                                 'isAllowFilter' => 1]), ['class' => 'chzn-select', 'prompt' => 'Select Academic Year']
                     )->label(FALSE);
             ?>
-        </li>
-        <li> 
+        </div>
+     </div>    
+    </div>
+    <div class="form-grider cop-form design1 field-formSearch-media_directory_id">
+        <div class="cop-form--container">
+            <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48"> 
             <?=
                     $form->field($model, 'stream_code', [
                         'template' => "{label}\n{input}\n{hint}\n{error}",
@@ -42,8 +48,12 @@ $form = yii\bootstrap\ActiveForm::begin([
                             ]), ['class' => 'chzn-select', 'prompt' => 'Select Stream']
                     )->label(FALSE);
             ?>
-        </li>
-        <li>
+            </div>
+        </div>
+    </div>
+    <div class="form-grider cop-form design1 field-formSearch-media_directory_id">
+            <div class="cop-form--container">
+            <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
             <?=
                     $form->field($model, 'regional_center_code', [
                         'template' => "{label}\n{input}\n{hint}\n{error}",
@@ -53,26 +63,36 @@ $form = yii\bootstrap\ActiveForm::begin([
                                 'cacheTime' => common\components\caching\base\Cache::CACHE_FOR_1DAY]), ['class' => 'chzn-select regionalCenter', 'prompt' => 'Select Regional Center']
                     )->label(FALSE);
             ?>
-        </li>
-        <li>
+       </div>
+    </div>
+  </div>
+  <div class="form-grider cop-form design1 field-formSearch-media_directory_id">
+            <div class="cop-form--container">
+            <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
             <?=
             $form->field($model, 'reference_no')->textInput([
-                'class' => 'c9n-ippt',
+                'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
                 'placeholder' => 'Reference No',
                 'autocomplete' => 'off'
             ])->label(FALSE);
             ?>
-        </li>
-        <li>
+        </div>
+     </div>
+</div>
+<div class="form-grider cop-form design1 field-formSearch-media_directory_id">
+            <div class="cop-form--container">
             <?=
             $form->field($model, 'enrollment_no')->textInput([
-                'class' => 'c9n-ippt',
+                'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
                 'placeholder' => 'Enrollment No',
                 'autocomplete' => 'off'
             ])->label(FALSE);
             ?>
-        </li>
-        <li>
+      </div>
+            </div>
+            <div class="form-grider cop-form design1 field-formSearch-media_directory_id">
+            <div class="cop-form--container">
+            <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
             <?=
                     $form->field($model, 'application_status', [
                         'template' => "{label}\n{input}\n{hint}\n{error}",
@@ -81,8 +101,12 @@ $form = yii\bootstrap\ActiveForm::begin([
                         , 'prompt' => 'Select Application Status']
                     )->label(FALSE);
             ?>
-        </li>
-        <li>
+      </div>
+   </div>
+ </div>
+ <div class="form-grider cop-form design1 field-formSearch-media_directory_id">
+            <div class="cop-form--container">
+            <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
             <?=
                     $form->field($model, 'user_by', [
                         'template' => "{label}\n{input}\n{hint}\n{error}",
@@ -98,8 +122,13 @@ $form = yii\bootstrap\ActiveForm::begin([
                         , 'prompt' => 'Select User']
                     )->label(FALSE);
             ?>
-        </li>
-        <li>
+      </div>
+</div>
+</div>
+
+<div class="form-grider cop-form design1 field-formSearch-media_directory_id">
+            <div class="cop-form--container">
+            <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
             <?=
                     $form->field($model, 'role_id', [
                         'template' => "{label}\n{input}\n{hint}\n{error}",
@@ -108,26 +137,40 @@ $form = yii\bootstrap\ActiveForm::begin([
                         , 'prompt' => 'Select Role']
                     )->label(FALSE);
             ?>
-        </li>
-        <li>
+            </div>
+        </div>
+  </div>
+
+       <div class="form-grider cop-form design1 field-formSearch-media_directory_id">
+            <div class="cop-form--container">
+            <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
             <?=
             $form->field($model, 'from_date')->textInput([
-                'class' => 'c9n-ippt from__date',
+                'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 js-datetimepicker from__date',
                 'placeholder' => 'From Date',
                 'autocomplete' => 'off'
             ])->label(FALSE);
             ?>
-        </li>
-        <li>
+     </div>
+</div>
+ </div>
+ <div class="form-grider cop-form design1 field-formSearch-media_directory_id">
+            <div class="cop-form--container">
+            <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+            
             <?=
             $form->field($model, 'to_date')->textInput([
-                'class' => 'c9n-ippt from__date',
+                'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 js-datetimepicker from__date',
                 'placeholder' => 'To Date',
                 'autocomplete' => 'off'
             ])->label(FALSE);
             ?>
-        </li>
-        <li>
+          </div>
+</div>
+ </div>
+ <div class="form-grider cop-form design1 field-formSearch-media_directory_id">
+            <div class="cop-form--container">
+            <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
             <?=
                     $form->field($model, 'device_type', [
                         'template' => "{label}\n{input}\n{hint}\n{error}",
@@ -136,14 +179,21 @@ $form = yii\bootstrap\ActiveForm::begin([
                         , 'prompt' => 'Select Device Type']
                     )->label(FALSE);
             ?>
-        </li>
+             </div>
+</div>
+ </div>
 
-        <li class="action-button">
-<?= \yii\helpers\Html::submitButton('Search', ['class' => 'button blue small', 'type' => 'submit']) ?>
-        </li>
-        <li class="action-button">
-            <a href="<?= yii\helpers\Url::toRoute(['/' . Yii::$app->request->getPathInfo()]) ?>" class="button grey small has-margin-left-10">Reset</a>
-        </li>
-    </ul>
+        <div class="filters-wrapper__action">
+            <div class="adm-c-button cml-10">
+                  <?= \yii\helpers\Html::submitButton('Search', ['class' => 'btn theme-button adm-u-pad15_22 text-light mb-1', 'type' => 'submit']) ?>
+            </div>
+             </div>
+          <div class="filters-wrapper__action">
+            <div class="adm-c-button cml-10">
+            <a href="<?= yii\helpers\Url::toRoute(['/' . Yii::$app->request->getPathInfo()]) ?>" class="btn btn-dark  adm-u-pad15_22 mb-1">Reset</a>
+            </div>
+            </div>
+
 </div>
 <?php \yii\bootstrap\ActiveForm::end(); ?>
+</div>

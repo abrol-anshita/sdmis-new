@@ -14,130 +14,191 @@ if(!empty($regionalCode)){
     }
 }
 ?>
-
 <?php
-$form = ActiveForm::begin([
+
+$searchParams = Yii::$app->request->queryParams;
+
+$showSearchCls = (isset($searchParams['OndemandSearch']) && array_filter($searchParams['OndemandSearch'])) ? "" : "hide";
+?>
+<div class="filters-wrapper hide adm-u-pad7_10 " <?= $showSearchCls ?>>
+    <?php
+    
+        $form = \yii\bootstrap\ActiveForm::begin([
             'id' => 'OndemandSearchForm',
             'action' => \yii\helpers\Url::toRoute(['award-entry/index']),
             'method' => 'GET',
         ]);
-?>
-<div class="filters-wrapper">
-    <ul>
-        <li>
-         <?=
+    ?>
+    <div class="adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col4 col4--withButton">
+        
+        <div class="form-grider design1">
+            <div class="cop-form--container">
+                <div class="form-group dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+                
+                <?=
                     $form->field($model, 'academic_year_code', [
                         'template' => "{label}\n{input}\n{hint}\n{error}",
                     ])
-                    ->dropDownList(common\models\AcademicYear::getAcademicYearDropdown(['disallowStatus' => true]), ['class' => 'chzn-select academic-year', 'prompt' => 'Select Academic Year']
+                    ->dropDownList(
+                        common\models\AcademicYear::getAcademicYearDropdown(['disallowStatus' => true]), ['class' => 'chzn-select academic-year' , 'prompt' => 'Select Academic Year']
                     )->label(FALSE);
-            ?>               
-        </li>
-        <li>
-            <?=
+                ?>
+                </div>
+            </div>
+        </div>
+        <div class="form-grider design1">
+            <div class="cop-form--container">
+                <div class="form-group dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+                
+                <?=
                     $form->field($model, 'block_code', [
                         'template' => "{label}\n{input}\n{hint}\n{error}",
                     ])
-                    ->dropDownList(common\models\Block::getOdeBlock(), ['class' => 'chzn-select block', 'prompt' => 'Select Block ']
+                    ->dropDownList(
+                        common\models\Block::getOdeBlock(), ['class' => 'chzn-select block' , 'prompt' => 'Select Block']
                     )->label(FALSE);
-            ?>
-        </li>
-        <?php if(Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()): ?>
-            <li>
-                <?=
-                        $form->field($model, 'regional_code', [
-                            'template' => "{label}\n{input}\n{hint}\n{error}",
-                        ])
-                        ->dropDownList($regionalArr, ['class' => 'chzn-select regional_code', 'prompt' => 'Select Regional code']
-                        )->label(FALSE);
                 ?>
-            </li>
+                </div>
+            </div>
+        </div>
+        <?php if(Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()): ?>
+        <div class="form-grider design1">
+            <div class="cop-form--container">
+                <div class="form-group dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+                
+                <?=
+                    $form->field($model, 'regional_code', [
+                        'template' => "{label}\n{input}\n{hint}\n{error}",
+                    ])
+                    ->dropDownList(
+                        $regionalArr, ['class' => 'chzn-select regional_code' , 'prompt' => 'Select Regional code']
+                    )->label(FALSE);
+                ?>
+                </div>
+            </div>
+        </div>
         <?php endif;?>
-        <li>
-            <?=
+        <div class="form-grider design1">
+            <div class="cop-form--container">
+                <div class="form-group dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+                
+                <?=
                     $form->field($model, 'course_code', [
                         'template' => "{label}\n{input}\n{hint}\n{error}",
                     ])
-                    ->dropDownList(\common\models\Course::getCourseDropdown(), ['class' => 'chzn-select course_code', 'prompt' => 'Select Course']
+                    ->dropDownList(
+                        \common\models\Course::getCourseDropdown(), ['class' => 'chzn-select course_code' , 'prompt' => 'Select Course']
                     )->label(FALSE);
-            ?>
-        </li>
-        <li>
-            <?=
+                ?>
+                </div>
+            </div>
+        </div>
+        <div class="form-grider design1">
+            <div class="cop-form--container">
+                <div class="form-group dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+                
+                <?=
                     $form->field($model, 'subject_code', [
                         'template' => "{label}\n{input}\n{hint}\n{error}",
                     ])
-                    ->dropDownList(\common\models\Subject::getSubjectDropdown(NULL, [
-                        'onDemand' => \common\models\Subject::IS_ON_DEMAND_YES,
-                        'tradeIsNull' => true
-                    ]), ['class' => 'chzn-select subject_code', 'prompt' => 'Select Subject']
+                    ->dropDownList(
+                        \common\models\Subject::getSubjectDropdown(NULL, [
+                            'onDemand' => \common\models\Subject::IS_ON_DEMAND_YES,
+                            'tradeIsNull' => true
+                        ]), ['class' => 'chzn-select subject_code' , 'prompt' => 'Select Subject']
                     )->label(FALSE);
-            ?>
-        </li>
-        <li>
-            <?=
-            $form->field($model, 'sheet_serial_no', [
+                ?>
+                </div>
+            </div>
+        </div>
+        <div class="form-grider design1">
+            <div class="cop-form--container">
+                <div class="form-group dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+                
+                <?=
+                    $form->field($model, 'sheet_serial_no', [
                         'template' => "{label}\n{input}\n{hint}\n{error}",
                     ])
-                    ->dropDownList([], [
-                        'class' => 'chzn-select sheet_serial_no', 
-                        'prompt' => 'Select Serial No', 
+                    ->dropDownList([], ['class' => 'chzn-select sheet_serial_no', 
                         'autocomplete' => 'off',
-                        'data-value' => $model->sheet_serial_no
-                    ])->label(FALSE);
-            ?>
-        </li>
-        <li>
-            <?=
-            $form->field($model, 'marks_type', [
+                        'data-value' => $model->sheet_serial_no , 
+                        'prompt' => 'Select Serial No'
+                    ]
+                    )->label(FALSE);
+                ?>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-grider design1">
+            <div class="cop-form--container">
+                <div class="form-group dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+                
+                <?=
+                    $form->field($model, 'marks_type', [
                         'template' => "{label}\n{input}\n{hint}\n{error}",
                     ])
-                    ->dropDownList(\common\models\OndemandAward::getMarksTypeDropdown(), ['class' => 'chzn-select']
+                    ->dropDownList(\common\models\OndemandAward::getMarksTypeDropdown(), ['class' => 'chzn-select ']
                     )->label(FALSE);
-            ?>
-        </li>
-        <li>
-            <?=
-            $form->field($model, 'ifMarks', [
+                ?>
+                </div>
+            </div>
+        </div>
+        <div class="form-grider design1">
+            <div class="cop-form--container">
+                <div class="form-group dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+                
+                <?=
+                    $form->field($model, 'ifMarks', [
                         'template' => "{label}\n{input}\n{hint}\n{error}",
                     ])
-                    ->dropDownList(\common\models\OndemandAward::getIfMarksDropdown(), ['class' => 'chzn-select']
+                    ->dropDownList(\common\models\OndemandAward::getIfMarksDropdown(), ['class' => 'chzn-select ']
                     )->label(FALSE);
-            ?>
-        </li>
-        <li>
-            <?=
-            $form->field($model, 'fictitious_rollno')->textInput([
-                'placeholder' => 'Fictitious Roll No.'
-            ])->label(FALSE)
-            ?>
-        </li>
-        <li>
-            <?=
-            $form->field($model, 'exam_date')->textInput([
-                'placeholder' => 'Exam Date',
-                'class'=>'selectdatePicker', 
-                'autocomplete' => 'off'
-            ])->label(FALSE)
-            ?>
-        </li>
+                ?>
+                </div>
+            </div>
+        </div>
         
-        <li class="action-button">
-            <?= \yii\helpers\Html::submitButton('Search', ['class' => 'button blue small', 'type' => 'submit']) ?>
-        </li>
-        <li class="action-button">
-            <a href="<?= yii\helpers\Url::toRoute(['/award-entry/index']) ?>" class="button grey small">Reset</a>
-        </li>
+        <div class="form-grider design1">
+            <div class="cop-form--container">
+                <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+                    <?=
+                        $form->field($model, 'fictitious_rollno')->textInput([
+                            'class'  => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+                            'placeholder' => 'Fictitious Roll No.'
+                        ])->label(FALSE)
+                    ?>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-grider design1">
+            <div class="cop-form--container">
+                <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+                    <?=
+                        $form->field($model, 'exam_date')->textInput([
+                            'class'  => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 selectdatePicker',
+                            'placeholder' => 'Exam Date'
+                            
+                        ])->label(FALSE)
+                    ?>
+                </div>
+            </div>
+        </div>
         <?php 
             $exportLink = '/award-entry/get-award-entry-export'; 
             $printLink = '/award-entry/award-entry-print';
         ?>
-        <li class="action-button">
-            <input type="submit" class="button blue small exportStudent" value="Export" formaction="<?= $exportLink; ?>">
-        </li>
-        <li class="action-button">
-            <input type="submit" class="button blue small printReord" value="Print" formaction="<?= $printLink; ?>">
-        </li>
-    </ul>
+        <div class="filters-wrapper__action">
+            <div class="adm-c-button cml-10">
+                <?= \yii\helpers\Html::submitButton('Search', ['class' => 'btn theme-button adm-u-pad15_22 text-light mb-1', 'type' => 'submit']) ?>
+                <a href="/award-entry/index" class="btn btn-dark  adm-u-pad15_22 mb-1">Reset</a>
+                <input type="submit" class="btn theme-button adm-u-pad15_22 text-light mb-1 exportStudent" value="Export" formaction="<?= $exportLink; ?>">
+                <input type="submit" class="btn theme-button adm-u-pad15_22 text-light mb-1 printReord" value="Print" formaction="<?= $printLink; ?>">
+            </div>
+        </div>
+        
+    </div>
+    <?php \yii\bootstrap\ActiveForm::end(); ?>
+	
 </div>
-<?php \yii\bootstrap\ActiveForm::end(); ?>

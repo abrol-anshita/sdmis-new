@@ -16,7 +16,7 @@ $activeExamBlock = \common\models\BlockDate::getActiveExamBlock(\common\models\S
         'academicYearCode' => $activeExamBlock['academicYearCode'],
         'blockCode' => $activeExamBlock['blockCode']
     ]);
-}
+ }
 
 $examSubjectsArchive = common\models\StudentExamSubjectArchieve::findByStudentId($model->id, [
             'selectCols' => ['student_exam_subject_archieve.*', 'subject.name as subjectName'],

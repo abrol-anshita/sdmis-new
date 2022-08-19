@@ -100,7 +100,7 @@ class AdminSidebarWidget extends Widget
     {
         return $this->menu = [
             'home' => [
-                'icon' => 'fa fa-tachometer',
+                'icon' => 'fas fa-tv',
                 'url' => Url::toRoute(['/home/index']),
                 'name' => 'Dashboard',
             ],
@@ -327,7 +327,7 @@ class AdminSidebarWidget extends Widget
     {
         $this->menu = [
             'study-center' => [
-                'icon' => 'fa fa-snowflake-o',
+                'icon' => 'fa fa-book',
                 'url' => Url::toRoute(['/study-center/index']),
                 'name' => 'Study Center',
             ],
@@ -1038,12 +1038,12 @@ class AdminSidebarWidget extends Widget
     {
         $this->menu = [
             'dashboard' => [
-                'icon' => 'fa fa-tachometer',
+                'icon' => 'fas fa-tv',
                 'url' => Url::toRoute(['/home/index']),
                 'name' => 'Dashboard',
             ],
             'registraion-dashboard' => [
-                'icon' => 'fa fa-tachometer',
+                'icon' => 'fa fa-tachometer-alt',
                 'url' => Url::toRoute(['/home/registration-dashboard']),
                 'name' => 'Stream Wise Counters',
             ],
@@ -1131,7 +1131,7 @@ class AdminSidebarWidget extends Widget
                 ],
             ],
             'tma-upload' => [
-                'icon' => 'fa fa-list',
+                'icon' => 'fa fa-file-upload',
                 'url' => 'javascript:void()',
                 'name' => 'TMA Upload',
                 'children' => [
@@ -1185,7 +1185,7 @@ class AdminSidebarWidget extends Widget
 //                ],
 //            ],
             'tma-marking' => [
-                'icon' => 'fa fa-list',
+                'icon' => 'fa fa-check-circle',
                 'url' => 'javascript:void()',
                 'name' => 'TMA Marking',
                 'children' => [
@@ -1260,12 +1260,12 @@ class AdminSidebarWidget extends Widget
                 'target' => '_blank',
             ],
             'regional' => [
-                'icon' => 'fa fa-ravelry',
+                'icon' => 'fa fa-outdent',
                 'url' => Url::toRoute(['/regional/index']),
                 'name' => 'Regional Center',
             ],
             'study-center' => [
-                'icon' => 'fa fa-snowflake-o',
+                'icon' => 'fa fa-outdent',
                 'url' => 'javascript:void(0);',
                 'name' => 'Study Center Manager',
                 'children' => [
@@ -1324,7 +1324,7 @@ class AdminSidebarWidget extends Widget
                 ],
             ],
             'transaction' => [
-                'icon' => 'fa fa-money',
+                'icon' => 'fa fa-money-bill-alt',
                 'url' => Url::toRoute(['/transaction/index']),
                 'name' => 'Transaction Status',
             ],
@@ -1347,7 +1347,7 @@ class AdminSidebarWidget extends Widget
             ],
 
             'other-transaction' => [
-                'icon' => 'fa fa-money',
+                'icon' => 'fa fa-money-bill-alt',
                 'url' => Url::toRoute(['/other-transaction/index']),
                 'name' => 'AI Transactions',
             ],
@@ -1490,42 +1490,42 @@ class AdminSidebarWidget extends Widget
                 'children' => [
                     [
                         'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/course']),
+                        'url' => Url::toRoute(['/course/index']),
                         'name' => 'Course',
                     ],
                     [
                         'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/course-group']),
+                        'url' => Url::toRoute(['/course-group/index']),
                         'name' => 'Course Group',
                     ],
                     [
                         'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/subject']),
+                        'url' => Url::toRoute(['/subject/index']),
                         'name' => 'Subject',
                     ],
                     [
                         'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/course-group-subject']),
+                        'url' => Url::toRoute(['/course-group-subject/index']),
                         'name' => 'Course Group Subject',
                     ],
                     [
                         'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/course-medium']),
+                        'url' => Url::toRoute(['/course-medium/index']),
                         'name' => 'Course Medium',
                     ],
                     [
                         'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/board']),
+                        'url' => Url::toRoute(['/board/index']),
                         'name' => 'Board',
                     ],
                     [
                         'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/medium']),
+                        'url' => Url::toRoute(['/medium/index']),
                         'name' => 'Medium',
                     ],
                     [
                         'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/block-date']),
+                        'url' => Url::toRoute(['/block-date/index']),
                         'name' => 'Block Date',
                     ],
                     [
@@ -1557,33 +1557,33 @@ class AdminSidebarWidget extends Widget
                 'children' => [
                     [
                         'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/academic-year']),
+                        'url' => Url::toRoute(['/academic-year/index']),
                         'name' => 'Academic Year',
                     ],
                     [
                         'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/stream']),
+                        'url' => Url::toRoute(['/stream/index']),
                         'name' => 'Stream',
                     ],
                     [
                         'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/block']),
+                        'url' => Url::toRoute(['/block/index']),
                         'name' => 'Block',
                     ],
                     [
                         'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/block-date']),
+                        'url' => Url::toRoute(['/block-date/index']),
                         'name' => 'Block Date',
                     ],
                     [
                         'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/list-type']),
+                        'url' => Url::toRoute(['/list-type/index']),
                         'name' => 'List Type',
                     ],
                 ],
             ],
             'pcp-allocation' => [
-                'icon' => 'fa fa-list',
+                'icon' => 'fa fa-tasks',
                 'url' => 'javascript:void()',
                 'name' => 'PCP Centre Allocation',
                 'children' => [
@@ -1629,7 +1629,7 @@ class AdminSidebarWidget extends Widget
                 ],
             ],
             'report' => [
-                'icon' => 'fa fa-bar-chart',
+                'icon' => 'fa fa-file-alt',
                 'url' => 'javascript:void()',
                 'name' => 'Reports',
                 'children' => [
@@ -1751,7 +1751,7 @@ class AdminSidebarWidget extends Widget
                 ],
             ],
             'studentreports' => [
-                'icon' => 'fa fa-bar-chart',
+                'icon' => 'fa fa-file-alt',
                 'url' => 'javascript:void()',
                 'name' => 'Student Reports',
                 'children' => [
@@ -1779,7 +1779,7 @@ class AdminSidebarWidget extends Widget
                 ],
             ],
             'student-connection' => [
-                'icon' => 'fa fa-comment-o',
+                'icon' => 'fa fa-envelope',
                 'url' => Url::toRoute(['/student-connection/index']),
                 'name' => 'Message Log',
             ],

@@ -1,82 +1,92 @@
 <?php
 
+use yii\helpers\Url;
 use yii\helpers\Html;
 use yii\bootstrap\ActiveForm;
-use yii\helpers\Url;
-
-/* @var $this yii\web\View */
-/* @var $model common\models\Block */
-/* @var $form yii\widgets\ActiveForm */
 ?>
 <?php
 $form = ActiveForm::begin([
-            'id' => 'blockForm',
-            'options' => [
-                'class' => 'widget__wrapper-searchFilter',
-                'autocomplete' => 'off'
-            ],
-        ]);
-?>
-<div class="row">
-    <div class="col-md-6 col-sm-6 col-xs-12">
-        <?=
-        $form->field($model, 'code')->textInput([
-            'autofocus' => false,
-            'readonly' => !$model->isNewRecord,
-            'class' => 'c9n-ippt',
-            'placeholder' => 'Code'
-        ]);
-        ?>
+    'id' => 'blockForm',
+    'options' => [
         
-    </div>
-    <div class="col-md-6 col-sm-6 col-xs-12">
-        <?=
-            $form->field($model, 'stream_code', [
-                'template' => "{label}\n{input}\n{hint}\n{error}",
-            ])
-            ->dropDownList(common\models\Stream::getStreamDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Stream']
-            )->label('Stream');
-        ?>
-    </div>
-</div>
-<div class="row">
-    <div class="col-md-6 col-sm-6 col-xs-12">
-        <?=
-        $form->field($model, 'name')->textInput([
-            'autofocus' => false,
-            'class' => 'c9n-ippt',
+        'autocomplete' => 'off'
+    ],
+]);
+
+$this->registerJs('AcademicYearController.createUpdate();');
+?>
+<div class="adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col2">
+    
+    <?=
+        $form->field($model, 'code', [
+            'options' => ['class' => 'form-grider cop-form design1'],
+            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+            'errorOptions' => ['class' => ' cop-form--help-block'],
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'>{input}</div>{hint}\n{error}"
+        ])->textInput([
+            'autofocus' => true,
+            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+            'autocomplete' => 'off',
+            'readonly' => !$model->isNewRecord,
+            'placeholder' => 'Code'
+        ])->label('Code');
+    ?>
+
+    <?=
+        $form->field($model, 'stream_code', [
+            'options' => ['class' => 'form-grider cop-form design1'],
+            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+            'errorOptions' => ['class' => ' cop-form--help-block'],
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48'>{input}</div></div>{hint}\n{error}"
+        ])->dropDownList(common\models\Stream::getStreamDropdown(),['class' => 'chzn-select', 'prompt' => 'Select Stream']
+        )->label('Stream Code');
+    ?>
+    <?=
+        $form->field($model, 'name', [
+            'options' => ['class' => 'form-grider cop-form design1'],
+            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+            'errorOptions' => ['class' => ' cop-form--help-block'],
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'>{input}</div>{hint}\n{error}"
+        ])->textInput([
+            'autofocus' => true,
+            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+            'autocomplete' => 'off',
             'placeholder' => 'Name'
-        ]);
-        ?>
-    </div>
-    <div class="col-md-6 col-sm-6 col-xs-12">
-        <?=
-        $form->field($model, 'reference_code')->textInput([
-            'autofocus' => false,
-            'class' => 'c9n-ippt',
+        ])->label('Name');
+    ?>
+
+    <?=
+        $form->field($model, 'reference_code', [
+            'options' => ['class' => 'form-grider cop-form design1'],
+            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+            'errorOptions' => ['class' => ' cop-form--help-block'],
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title'>{label}</div></div><div class='cop-form--container'>{input}</div>{hint}\n{error}"
+        ])->textInput([
+            'type' => 'number',
+            'autofocus' => true,
+            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+            'autocomplete' => 'off',
             'placeholder' => 'Reference Code'
-        ]);
-        ?>
-    </div>
-    <div class="col-md-6 col-sm-6 col-xs-12">
-        <?=
-                $form->field($model, 'is_active', [
-                    'template' => "{label}\n{input}\n{hint}\n{error}",
-                ])
-                ->dropDownList(
-                        ['1' => 'Active', '0' => 'Inactive'], ['class' => 'chzn-select']
-                )->label('Status');
-        ?>
-    </div>
+        ])->label('Reference Code');
+    ?>
+
+    <?=
+        $form->field($model, 'is_active', [
+            'options' => ['class' => 'form-grider cop-form design1'],
+            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+            'errorOptions' => ['class' => ' cop-form--help-block'],
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48'>{input}</div></div>{hint}\n{error}"
+        ])->dropDownList(
+            ['1' => 'Active', '0' => 'Inactive'],
+            ['class' => 'chzn-select']
+        )->label('Status');
+    ?>
+    
 </div>
-<div class="row">
-    <div class="col-md-12 col-xs-12">
-        <div class="form-group">
-            <div class="grouping equal-button grouping__leftAligned">
-                <?= Html::submitButton(!$model->isNewRecord ? 'Update' : 'Create', ['class' => 'button blue small', 'name' => 'button']) ?>
-                <a href="<?= Url::toRoute(['block/index']) ?>" class="button grey small">Cancel</a>            
-            </div>
-        </div>
-    </div>
+
+<div class="adm-u-flexed adm-u-justify-start cmt-20">
+    <?= Html::submitButton($model->isNewRecord ? 'Create' : 'Update', ['class' => 'btn btn-primary adm-u-pad10_30 theme-button mb-3', 'name' => 'user-button']) ?>
+    <a href="<?= Url::toRoute(['block/index']) ?>" class="btn  adm-u-pad10_30 ml-3 mb-3 btn-secondary ">Cancel</a>
 </div>
+
 <?php ActiveForm::end(); ?>
