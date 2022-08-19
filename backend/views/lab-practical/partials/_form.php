@@ -9,7 +9,7 @@ use common\models\Subject;
 use common\models\LabPractical;
 
 $this->registerJs('ExaminerController.upload()');
-$this->registerJs('CommonStudentController.getSubject()');
+$this->registerJs('CommonStudentController.getlabSubject()');
 ?>
 <?php
 $form = ActiveForm::begin([
@@ -75,7 +75,7 @@ $form = ActiveForm::begin([
                     'template' => "{label}\n{input}\n{hint}\n{error}",
                 ])
                 ->dropDownList(
-                Subject::getSubjectDropdown(NULL,['isSecSrSecOnly'=>TRUE,'isPractical'=>1]), ['class' => 'chzn-select', 'prompt' => 'Select']
+                Subject::getSubjectDropdown(), ['class' => 'chzn-select subject_code', 'prompt' => 'Select']
                 )->label('Subject');
         ?>
     </div>

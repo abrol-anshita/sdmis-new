@@ -41,4 +41,24 @@ class DropdownListController extends \backend\controllers\AdminController
         
         return \components\Helper::outputJsonResponse(['success' => 1, 'template' => $template]);
     }
+    public function actionGetLabSubject()
+    {
+        $courseCode = Yii::$app->request->post('courseCode');
+        if (empty($courseCode)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
+        }
+        
+        $subject = \common\models\Subject::getSubjectDropdown($courseCode, [
+            'tradeIsNull' => true,
+            'isSecSrSecOnly'=>TRUE,
+            'isPractical'=> 1
+        ]);
+        if(empty($subject)){
+            return \components\Helper::outputJsonResponse(['success' => 0]);
+        }
+        
+        $template = $this->renderAjax('_dropdown', ['dropdownArr' => $subject, 'prompt' => 'Select Subject']);
+        
+        return \components\Helper::outputJsonResponse(['success' => 1, 'template' => $template]);
+    }
 }
