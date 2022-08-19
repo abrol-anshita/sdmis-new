@@ -25,6 +25,36 @@ if(Yii::$app->user->hasStudentEserviceViewerRole()){
 }
 
 ?>
+
+<div class="filters-wrapper hide adm-u-pad7_10" <?= (isset($searchParams['StudentEserviceSearch']) && !empty($searchParams['StudentEserviceSearch'])) ? "style='display:block;'": "" ?>>
+    <div class="adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col4 col4--withButton">
+        <div class="form-grider design1">
+            <div class="cop-form--container">
+                <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+                    <?=
+                        $form->field($model, 'eservice_id', [
+                            'template' => "{label}\n{input}\n{hint}\n{error}",
+                        ])
+                        ->dropDownList($eserviceList, ['class' => 'chzn-select', 'prompt' => 'Select EService'])->label(FALSE)
+                    ?>
+                </div>
+            </div>
+        </div>
+     </div>
+ </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
 <div class="filters-wrapper" <?= (isset($searchParams['StudentEserviceSearch']) && !empty($searchParams['StudentEserviceSearch'])) ? "style='display:block;'": "" ?>>
     <ul>
        <li>
