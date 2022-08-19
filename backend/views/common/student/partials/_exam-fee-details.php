@@ -16,7 +16,7 @@ $activeExamBlock = \common\models\BlockDate::getActiveExamBlock(\common\models\S
         'academicYearCode' => $activeExamBlock['academicYearCode'],
         'blockCode' => $activeExamBlock['blockCode']
     ]);
-}
+ }
 
 $examSubjectsArchive = common\models\StudentExamSubjectArchieve::findByStudentId($model->id, [
             'selectCols' => ['student_exam_subject_archieve.*', 'subject.name as subjectName'],
@@ -25,53 +25,89 @@ $examSubjectsArchive = common\models\StudentExamSubjectArchieve::findByStudentId
             'orderBy' => ['subject.code' => SORT_ASC]
         ]);
 ?>
-<div class="clearfix"></div>
-<div class="is__review-section--title"><span class="text">Public Exam Subjects</span></div> 
-<ul class="is__review-section__list">
-    <?php if (!empty($examSubjects)): ?>
-        
-        <li class="fourth vertical">
-        <table class="table">
-            <thead>
-                <tr>
-                    <th>#</th>
-                    <th>Subject Name</th>
-                    
-                </tr>
-            </thead>
-            <tbody>
-                <?php foreach($examSubjects as $key => $subject): ?>
-                    <tr>
-                        <td><?= ++$key; ?></td>
-                        <td><?= $subject['subjectName']."-".$subject['subject_code']; ?></td>
-                    </tr>
-                <?php endforeach; ?>
-            </tbody>
-        </table>
-            <!-- <span class="is__review-section__list--field"></?= $subject['subjectName'] ?>-</?= $subject['subject_code'] ?></span> -->
-        </li>
-        
-    <?php else: ?> 
-        <li class="fourth vertical">
-            <span class="is__review-section__list--field">No Exam subject(s) Found.</span>
-        </li>
-    <?php endif; ?>
-</ul>
 
+<div class="clearfix"></div>
+<div class="u-generic__box design2 cmt-15">
+  <div class="adm-c-readOnly__screen design1">
+    <div class="adm-c-sectionHeader design4">
+      <div class="adm-c-sectionHeader__container">
+        <div class="adm-c-sectionHeader__label">
+          <div class="adm-c-sectionHeader__label__title fs16__medium">Public Exam Subjects</div>
+        </div>
+      </div>
+    </div>
+    <section class="adm-c-tableGrid  adm-c-tableGrid-xs design2">
+      <div class="adm-c-tableGrid__wrapper">
+        <div class="adm-c-tableGrid__container">
+          <div class="adm-c-tableGrid__box table-responsive withScroll">
+            <?php if (!empty($examSubjects)): ?>
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Subject Name</th>
+                </tr>
+              </thead>
+              <tbody>
+                <?php foreach($examSubjects as $key => $subject): ?>
+                <tr>
+                  <td><?= ++$key; ?></td>
+                  <td><?= $subject['subjectName']."-".$subject['subject_code']; ?></td>
+                </tr>
+                <?php endforeach; ?>
+              </tbody>
+            </table>
+            <?php else: ?>
+            <table class="table">
+              <tbody>
+                <tr>
+                  <td>Public Exam Subjects</td>
+                </tr>
+              </tbody>
+            </table>
+            <?php endif; ?>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
 <?php if(!empty($examSubjectsArchive)): ?>
-    <div class="clearfix"></div>
-    <div class="is__review-section--title"><span class="text">Archived Public Exam Subjects</span></div> 
-    <ul class="is__review-section__list">
-        <?php if (!empty($examSubjectsArchive)): ?>
-            <?php foreach ($examSubjectsArchive as $subject): ?>
-                <li class="fourth vertical">
-                    <span class="is__review-section__list--field"><?= $subject['subjectName'] ?>-<?= $subject['subject_code'] ?></span>
-                </li>
-            <?php endforeach; ?>
-        <?php else: ?> 
-            <li class="fourth vertical">
-                <span class="is__review-section__list--field">No Exam subject(s) Found.</span>
-            </li>
-        <?php endif; ?>
-    </ul>
+<div class="clearfix"></div>
+<div class="u-generic__box design2 cmt-15">
+  <div class="adm-c-readOnly__screen design1">
+    <div class="adm-c-sectionHeader design4">
+      <div class="adm-c-sectionHeader__container">
+        <div class="adm-c-sectionHeader__label">
+          <div class="adm-c-sectionHeader__label__title fs16__medium">Archived Public Exam Subjects</div>
+        </div>
+      </div>
+    </div>
+    <section class="adm-c-tableGrid  adm-c-tableGrid-xs design2">
+    <div class="adm-c-tableGrid__wrapper">
+      <div class="adm-c-tableGrid__container">
+        <div class="adm-c-tableGrid__box table-responsive withScroll">
+          <table class="table">
+            <tbody>
+              <?php if (!empty($examSubjectsArchive)): ?>
+              <?php foreach ($examSubjectsArchive as $subject): ?>
+              <tr>
+                <td><?= $subject['subjectName'] ?>
+                  -
+                  <?= $subject['subject_code'] ?></td>
+              </tr>
+              <?php endforeach; ?>
+              <?php else: ?>
+              <tr>
+                <td>No Exam subject(s) Found.</td>
+              </tr>
+              <?php endif; ?>
+            </tbody>
+          </table>
+          </section>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
 <?php endif; ?>

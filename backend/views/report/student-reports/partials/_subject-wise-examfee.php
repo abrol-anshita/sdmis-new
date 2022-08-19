@@ -10,10 +10,14 @@ $form = \yii\bootstrap\ActiveForm::begin([
             'method' => 'GET',
         ]);
 ?>
-<div class="filters-wrapper" <?= (isset($searchParams['AccountSearchForm']) && !empty($searchParams['AccountSearchForm'])) ? "style='display:block;'" : "" ?>>
-    <ul>
-        <li>
-            <?=
+
+
+<div class="filters-wrapper hide adm-u-pad7_10"> <?= (isset($searchParams['AccountSearchForm']) && !empty($searchParams['AccountSearchForm'])) ? "style='display:block;'" : "" ?>
+    <div class="adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col4 col4--withButton">
+        <div class="form-grider design1">
+            <div class="cop-form--container">
+                <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+                <?=
                     $form->field($model, 'regional_code', [
                         'template' => "{label}\n{input}\n{hint}\n{error}",
                     ])
@@ -21,18 +25,24 @@ $form = \yii\bootstrap\ActiveForm::begin([
                             common\models\Regional::getRegionalCenterDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Regional Center']
                     )->label(FALSE);
             ?>
-        </li>
-        <li class="action-button">
-            <?= \yii\helpers\Html::submitButton('Search', ['class' => 'button blue small', 'type' => 'submit']) ?>
-        </li>
-        <li class="action-button">
-            <input type="submit" class="button blue small exportStudent" value="Export" formaction="<?= Url::to([$export]); ?>">
-        </li>
-        <li class="action-button">
-            <?= \yii\helpers\Html::a('Reset', $target, ['class' => 'button blue small resetForm', 'type' => 'reset']) ?>
-        </li>
+                </div>
+             </div>
 
-    </ul>
-</div>
+
+             <div class="filters-wrapper__action mt-3">
+            <div class="adm-c-button cml-10">
+             
+
+            <?= \yii\helpers\Html::submitButton('Search', ['class' => 'btn theme-button adm-u-pad15_22 text-light mb-1', 'type' => 'submit']) ?>
+
+            <input type="submit" class="btn btn-dark  adm-u-pad15_22 mb-1 exportStudent" value="Export" formaction="<?= Url::to([$export]); ?>">
+            <?= \yii\helpers\Html::a('Reset', $target, ['class' => 'btn theme-button adm-u-pad15_22 text-light mb-1  resetForm', 'type' => 'reset']) ?>     
+        </div>
+        </div>
+         </div>
+     </div>
+
+
+
 <?php \yii\bootstrap\ActiveForm::end(); ?>
 

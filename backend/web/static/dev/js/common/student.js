@@ -1922,7 +1922,7 @@ CommonStudentController.CreateUpdate = (function ($) {
         CommonStudentController.verifyStudentFromDigiLocker();
         
         //Filter Validation
-        $.each($('.studentSummaryFilters > li').not('.action-button'), function (index, obj) {
+        $.each($('.studentSummaryFilters > div').not('.action-button'), function (index, obj) {
             if (index >= 11) {
                 $(obj).hide();
             }
@@ -1932,11 +1932,11 @@ CommonStudentController.CreateUpdate = (function ($) {
             e.preventDefault();
             var elem = $(this);
             if (elem.hasClass('more')) {
-                $('.studentSummaryFilters > li').show(1000);
+                $('.studentSummaryFilters > div').show(1000);
                 elem.removeClass('more').addClass('less');
                 elem.html('Less advance filter <i class="fa fa-caret-up"></i>');
             } else {
-                $.each($('.studentSummaryFilters > li').not('.action-button'), function (index, obj) {
+                $.each($('.studentSummaryFilters > div').not('.action-button'), function (index, obj) {
                     if (index >= 11) {
                         $(obj).hide(1000);
                     }
@@ -1957,31 +1957,31 @@ CommonStudentController.CreateUpdate = (function ($) {
         var courseCode = $(".date_of_birth").data('course');
         var initialDate = $(".date_of_birth").data('initial');
         if(courseCode){
-            $(".date_of_birth").datepicker({
-                format: 'dd-mm-yyyy',
-                autoclose: true,
+            $(".date_of_birth").datetimepicker({
+                format: 'DD-MM-YYYY',
+                
                 endDate: initialDate
             });
         }
         
-        $(".exam__fromDate").datepicker({
-            format: 'dd-mm-yyyy',
-            autoclose: true
+        $(".exam__fromDate").datetimepicker({
+            format: 'DD-MM-YYYY',
+            
         }).on('changeDate', function (selected) {
             var startDate = new Date(selected.date.valueOf());
-            $('.exam__toDate').datepicker('setStartDate', startDate);
+            $('.exam__toDate').datetimepicker('setStartDate', startDate);
         }).on('clearDate', function (selected) {
-            $('.exam__toDate').datepicker('setStartDate', null);
+            $('.exam__toDate').datetimepicker('setStartDate', null);
         });
 
-        $(".exam__toDate").datepicker({
-            format: 'dd-mm-yyyy',
-            autoclose: true
+        $(".exam__toDate").datetimepicker({
+            format: 'DD-MM-YYYY',
+            
         }).on('changeDate', function (selected) {
             var endDate = new Date(selected.date.valueOf());
-            $('.exam__fromDate').datepicker('setEndDate', endDate);
+            $('.exam__fromDate').datetimepicker('setEndDate', endDate);
         }).on('clearDate', function (selected) {
-            $('.exam__fromDate').datepicker('setEndDate', null);
+            $('.exam__fromDate').datetimepicker('setEndDate', null);
         });
 
         $(".toc_subject").on("change", function() {

@@ -1,27 +1,15 @@
-<div class="pageHeader hidden-print">
-    <div class="pageHeader__inner">
-        <div class="open-menu">
-            <span class="sr-only">Toggle navigation</span>
-            <span class="item-1"></span>
-            <span class="item-2"></span>
-            <span class="item-3"></span>
-        </div>
-        <div class="skew-menu">
-            <span class="sr-only">Toggle navigation</span>
-            <span class="item-1"></span>
-            <span class="item-2"></span>
-            <span class="item-3"></span>
-        </div>
-        <div class="pageHeader__inner-logo">
-            <a href="/">
-                <span class="desktop"><?= strtoupper(Yii::$app->params['brand']) ?></span>
-                <span class="responsive">NIOS</span>
-                <?php if (\Yii::$app->user->isGuest): ?>
-                    <span class="logo"><img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/logo.png" alt="National institute of open learning" class="img-responsive" /></span>
-                <?php endif; ?>
-            </a>
-        </div>
-        <?php if (!\Yii::$app->user->isGuest && Yii::$app->user->hasSubjectExpertRole() && Yii::$app->user->identity->status == 10) { ?>
+<div class="adm-c-header__wrapper adm-c-header__wrapper-xs design2">
+    <div class="adm-c-header__wrapper__ls">
+        <a href="javascript:;" class="adm-c-header__wrapper__responsiveLogo">
+            <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/logo.png" class="img-fluid" alt="National institute of open learning">
+        </a>
+        <div class="adm-c-header__wrapper__brandingName"><?= strtoupper(Yii::$app->params['brand']) ?></div>
+    </div>
+    <div class="adm-c-header__wrapper__rs">
+        <a href="javascript:;" class="adm-c-header__wrapper__hamburgerIcon">
+            <span class="fa fa-bars icon"></span>
+        </a>
+        <!-- <?php if (!\Yii::$app->user->isGuest && Yii::$app->user->hasSubjectExpertRole() && Yii::$app->user->identity->status == 10) { ?>
             <div class="pageHeader__inner-top-menu">
                 <ul>
                     <li class="hide">
@@ -62,7 +50,22 @@
                     </li>
                 </ul>
             </div>
-        <?php } ?>
+        <?php } ?> -->
+        <div class="mr-3 d-none d-md-flex font-weight-bold text-info"><?php echo (!empty(\Yii::$app->session->get('ip_address'))) ? 'IP : '.\Yii::$app->session->get('ip_address') : '' ;?></div>
+        <div class="adm-c-header__wrapper__userInfo dropdown">
+            <a href="javascript:;" class="dropdown-toggle user-image u-radius50 image-covered" data-toggle="dropdown" style="background-image: url('<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/person.jpg')"><!-- Blank text --></a>
+            <div class="dropdown-menu dropdown-menu-right">
+                <div class="user-info">
+                
+                    <div class="user-info__image u-radius50 image-covered" style="background-image: url('<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/person.jpg')"></div>
+                    <div class="user-info__content">
+                        <div class="user-info__content__label"><?= ucfirst(\Yii::$app->user->identity->firstname) . ' ' . ucfirst(\Yii::$app->user->identity->lastname) ?> </div>
+                    </div>
+                </div>
+                <div class="dropdown-divider"></div>
+                <a class="dropdown-item logout" href="<?= yii\helpers\Url::toRoute(['auth/logout']) ?>">Logout</a>
+            </div>
+        </div>
     </div>
 </div>
 <?= $this->render('_study-center-info.php') ?>

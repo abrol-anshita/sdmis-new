@@ -1,4 +1,103 @@
 <?php
+   use yii\helpers\Html;
+   use yii\grid\GridView;
+   use \yii\helpers\Url;
+   use common\models\Student;
+   use yii\bootstrap\ActiveForm;
+   
+   $studyCenterIsNodal = (isset($isNodal)) ? true : false;
+   Yii::$app->session->set('backUrl', Url::current([], TRUE));
+   $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
+   
+   $queryString = '';
+   if(!empty(\Yii::$app->request->queryParams)) {
+       $queryString = '?'.http_build_query(\Yii::$app->request->queryParams);
+   }
+   
+   $actionDropdown = '';
+   if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasOnDemandMakerRole()) {
+   
+       $role = Yii::$app->user->hasOnDemandMakerRole() ? 'maker' : '';
+   
+       $actionDropdown = "<div class='adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col2 col2--withButton p-2'><div class='form-grider cop-form design1 mb-0'><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48 '>"
+               . "<select class='chzn-select selectAction' data-role='$role'>"
+               . "<option value=''>Select Action</option>"
+               . "<option value='confirm'>Confirm Admission</option>"
+               . "<option value='provisionalConfirm'>Provisional Confirm Admission</option>"
+               . "<option value='sendMessage'>Send Message</option>"
+               . "<option value='sendEmail'>Send Email</option>"
+               . "<option value='buldIdCard'>Bulk Id-Card</option>";
+               if(\Yii::$app->user->hasAdminRole() ){
+                   $actionDropdown .= "<option value='assignVerifier'>Assign Verifier</option>";
+                   $actionDropdown .= "<option value='assignApprover'>Assign Approver</option>";
+                   $actionDropdown .= "<option value='downloadAddress'>Download Address</option>";
+                   
+               }
+               $actionDropdown .= "</select>"
+               . "</div></div></div>"
+               . "<div class='filters-wrapper__action mb-0'><div class='adm-c-button cml-10'><a href='javascript:;' class='btn theme-button adm-u-pad15_22 text-light mb-1'>Apply</a></div></div></div>";
+   }
+   
+   if (Yii::$app->user->hasMakerRole()) {
+       $role = Yii::$app->user->hasOnDemandMakerRole() ? 'rcmaker' : '';
+       $actionDropdown = "<div class='cog-select'>"
+               . "<select class='chzn-select selectAction' data-role='$role'>"
+               . "<option value=''>Select Action</option>"
+               . "<option value='sendMessage'>Send Message</option>"
+               . "<option value='sendEmail'>Send Email</option>"
+               . "</select>"
+               . "</div>"
+               . "<a href='javascript:;' class='button small grey triggerAction'>Apply</a>";
+   }
+   
+   if (Yii::$app->user->hasNodalCenterRole()) {
+       $actionDropdown = "<div class='cog-select'>"
+               . "<select class='chzn-select selectAction'>"
+               . "<option value=''>Select Action</option>"
+               . "<option value='buldIdCard'>Bulk Id-Card</option>"
+               . "<option value='sendMessage'>Send Message</option>"
+               . "<option value='sendEmail'>Send Email</option>"
+               . "</select>"
+               . "</div>"
+               . "<a href='javascript:;' class='button small grey triggerAction'>Apply</a>";
+   }
+   
+   if (Yii::$app->user->hasStudyCenterRole()) {
+       $actionDropdown = "<div class='cog-select'>"
+               . "<select class='chzn-select selectAction'>"
+               . "<option value=''>Select Action</option>"
+               . "<option value='sendMessage'>Send Message</option>"
+               . "<option value='sendEmail'>Send Email</option>";
+       
+               if(!empty($searchModel->unpaid)&& Yii::$app->user->isForeignStudyCenter()){
+                   $actionDropdown .= "<option value='bulkPayment' data-user='studycent'>Bulk Payment</option>";
+               }
+   
+               if(!empty($searchModel->ooscUnpaid)){
+                   $actionDropdown .= "<option value='bulkPayment' data-user='studycent'>Bulk Payment</option>";
+               }
+               
+               $actionDropdown .= "</select>"
+               . "</div>"
+               . "<a href='javascript:;' class='button small grey triggerAction'>Apply</a>";
+              }
+                if (Yii::$app->user->hasProjectManagerRole()) {
+                    $actionDropdown = "<div class='cog-select'>"
+                            . "<select class='chzn-select selectAction'>";
+                    if (Yii::$app->controller->action->id == 'approved') {
+                        $actionDropdown .= "<option value='pmBulkPaymentExamFee'>Bulk Payment Exam Fee</option>";
+                    }
+                    if (Yii::$app->controller->action->id == 'unpaid') {
+                        $actionDropdown .= "<option value='pmBulkPayment'>Bulk Payment Admission</option>";
+                    }    
+                    $actionDropdown .= "</select></div><a href='javascript:;' class='button small grey triggerAction'>Apply</a>";
+                }
+                $this->registerJs('CommonStudentController.listing();');
+                ?>
+            <div class="adm-c-tableGrid__wrapper__head">
+                <?= $this->render('partials/_search-form.php', ['model' => $searchModel, 'url' => isset($searchUrl) ? $searchUrl : '']) ?>
+            </div>
+
 
 use yii\helpers\Html;
 use yii\grid\GridView;
@@ -471,71 +570,22 @@ $this->registerJs('CommonStudentController.listing();');
                                              if($model->stream_code == \common\models\Stream::STREAM_5CODE  && $model->academic_year_code != \common\models\AcademicYear::getActiveAcademicYearCode(\common\models\Stream::STREAM_1CODE)){
                                             return '<li><a href="'. yii\helpers\Url::toRoute(['result-entry', 'guid' => $model->guid] ).'"><i class="icon fa fa-laptop"></i> Result Entry</a></li>';
                                              }else{
-                                                 return '';
-                                             }
-                                        },
-                                    ],
-                                    'headerOptions' => [
-                                        'width' => '15%',
-                                        'class' => 'scrolling__element head'
-                                    ],
-                                    'contentOptions' => [
-                                        'class' => 'scrolling__element no-padding'
-                                    ]
-                                ],
+                                            return '';
+                                        }
+                                },
                             ],
+                            'headerOptions' => [
+                                'class' => 'action__column'
+                                
+                            ],
+                            'contentOptions' => [
+                                'class' => 'action__column'
+                            ]
+                        ],
+                    ],
                 ]);
-
-                $gridView->end();
-                ?>
-            </div>
-        </section>
+            
+            $gridView->end();
+            ?>
     </div>
 </div>
-
-<div id="exportModal" class="modal modal__wrapper fade">
-    <div class="modal-dialog">
-        <div class="modal-content">
-            <div class="modal-header">
-                <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
-                <h4 class="modal-title">Export Options</h4>
-            </div>
-            <div class="modal-body">
-                <table class="table">
-                    <tbody>
-                        <tr>
-                            <td><label><input type="checkbox" class="export--options" name="export[option]" value="reference_no"> <span>Reference Number</span></label></td>
-                            <td><label><input type="checkbox" class="export--options" name="export[option]" value="enrollment_no"> <span>Enrollment Number</span></label></td>
-                            <td><label><input type="checkbox" class="export--options" name="export[option]" value="name"> <span>Name</span></label></td>
-                        </tr>
-                        <tr>
-                            <td><label><input type="checkbox" class="export--options" name="export[option]" value="stream_code"> <span>Stream</span></label></td>
-                            <td><label><input type="checkbox" class="export--options" name="export[option]" value="course_code"> <span>Course</span></label></td>
-                            <td><label><input type="checkbox" class="export--options" name="export[option]" value="medium_code"> <span>Medium</span></label></td>
-                        </tr>
-                       <tr>
-                            <td><label><input type="checkbox" class="export--options" name="export[option]" value="application_staus"> <span>Status</span></label></td>
-                            <td><label><input type="checkbox" class="export--options" name="export[option]" value="state_code"> <span>State</span></label></td>
-                            <td><label><input type="checkbox" class="export--options" name="export[option]" value="created_on"> <span>Date</span></label></td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="button grey small" data-dismiss="modal">Close</button>
-                <button type="button" class="button blue small exportForm">Export</button>
-            </div>
-        </div>
-    </div>
-</div>
-<?php
-    $form = ActiveForm::begin([
-        'id' => 'indexForm',
-        'action' => ['/student/download-address'],
-        'options' => [
-            'autocomplete' => 'off'
-        ],
-    ]);
-?>
-<?= Html::hiddenInput('studentIds', '', ['id' => 'selectedStudents'])?>
-<?php ActiveForm::end(); ?>

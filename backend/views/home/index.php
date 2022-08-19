@@ -61,58 +61,73 @@ else {
                                 <?php endif;?>    
                             <?php endif; ?>
                         </div>
-                        <div class="col-xs-12">
-                            <div class="counters__wrapper__main">
-                                <div class="counters__wrapper__main--tile clr4">
-                                    <div class="box">
-                                        <div class="counters__wrapper__main--tile--icon"><span class="fa fa-users"></span></div>
-                                        <div class="counters__wrapper__main--tile--content">
-                                            <span class="counter"><?= $totalStudents ?></span>
-                                            <div class="title__wrap">
-                                                <span class="title">Total Students</span>
-                                                <a href="javascript:;" class="link hide">View all</a>
+                        <div class="col-12">
+                            <div class="row mt-4">
+                                <div class="col-12 col-sm-6 col-md-4">
+                                    <div class="adm-c-counter__wrapper-item u-purple adm-u-radius30">
+                                        <div class="adm-c-counter__wrapper-item__top">
+                                            <div class="adm-c-counter__wrapper-item__image">
+                                                <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/icons/icon.svg" alt="image">
                                             </div>
+                                            <div class="adm-c-counter__wrapper-item__title">Total Students</div>
                                         </div>
+                                        <div class="adm-c-counter__wrapper-item__bottom">
+                                            <aside class="adm-c-counter__wrapper-item__bottom-ls">
+                                                <div class="adm-c-counter__wrapper-item__count"><?= $totalStudents ?></div>
+                                            </aside>
+                                        </div>  
                                     </div>
                                 </div>
                                 <?php if (!Yii::$app->user->hasStudyCenterRole()): ?>
-                                    <div class="counters__wrapper__main--tile clr1">
-                                        <div class="box">
-                                            <div class="counters__wrapper__main--tile--icon"><span class="fa fa-television"></span></div>
-                                            <div class="counters__wrapper__main--tile--content">
-                                                <span class="counter"> <?= $totalUnpaidStudents ?></span>
-                                                <div class="title__wrap">
-                                                    <span class="title">Unpaid Students</span>
-                                                    <a href="javascript:;" class="link hide">View all</a>
+                                    <div class="col-12 col-sm-6 col-md-4">
+                                        <div class="adm-c-counter__wrapper-item u-yellow adm-u-radius30">
+                                            <div class="adm-c-counter__wrapper-item__top">
+                                                <div class="adm-c-counter__wrapper-item__image">
+                                                    <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/icons/icon.svg" alt="image">
                                                 </div>
+                                                <div class="adm-c-counter__wrapper-item__title">Unpaid Students</div>
                                             </div>
+                                            <div class="adm-c-counter__wrapper-item__bottom">
+                                                <aside class="adm-c-counter__wrapper-item__bottom-ls">
+                                                    <div class="adm-c-counter__wrapper-item__count"><?= $totalUnpaidStudents ?></div>
+                                                </aside>
+                                            </div>  
                                         </div>
                                     </div>
                                 <?php endif; ?>
-                                <div class="counters__wrapper__main--tile clr2">
-                                    <div class="box">
-                                        <div class="counters__wrapper__main--tile--icon"><span class="fa fa-street-view"></span></div>
-                                        <div class="counters__wrapper__main--tile--content">
-                                            <span class="counter"><?= $totalPaidStudents ?></span>
-                                            <div class="title__wrap">
-                                                <span class="title">Paid Students</span>
-                                                <a href="javascript:;" class="link hide">View all</a>
+
+                                <div class="col-12 col-sm-6 col-md-4">
+                                    <div class="adm-c-counter__wrapper-item u-green adm-u-radius30">
+                                        <div class="adm-c-counter__wrapper-item__top">
+                                            <div class="adm-c-counter__wrapper-item__image">
+                                                <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/icons/icon.svg" alt="image">
                                             </div>
+                                            <div class="adm-c-counter__wrapper-item__title">Paid Students</div>
+                                            
                                         </div>
+                                        <div class="adm-c-counter__wrapper-item__bottom">
+                                            <aside class="adm-c-counter__wrapper-item__bottom-ls">
+                                                <div class="adm-c-counter__wrapper-item__count"><?= $totalPaidStudents ?></div>
+                                            </aside>
+                                        </div>  
                                     </div>
                                 </div>
-                                
+
                                 <?php if (Yii::$app->user->hasStudyCenterRole()): ?>
-                                    <div class="counters__wrapper__main--tile clr1">
-                                        <div class="box">
-                                            <div class="counters__wrapper__main--tile--icon"><span class="fa fa-television"></span></div>
-                                            <div class="counters__wrapper__main--tile--content">
-                                                <span class="counter"> Eservices</span>
-                                                <div class="title__wrap">
-                                                    <span class="title"><a href="<?=  '/study-center/other-login?guid=' . $studyCenterModel['guid']?>" >Click Here</a></span>
-                                                    <a href="javascript:;" class="link hide">View all</a>
+                                    <div class="col-12 col-sm-6 col-md-4">
+                                        <div class="adm-c-counter__wrapper-item u-pink adm-u-radius30">
+                                            <div class="adm-c-counter__wrapper-item__top">
+                                                <div class="adm-c-counter__wrapper-item__image">
+                                                    <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/icons/icon.svg" alt="image">
                                                 </div>
+                                                <div class="adm-c-counter__wrapper-item__title">Eservices</div>
                                             </div>
+                                            <div class="adm-c-counter__wrapper-item__bottom">
+                                                <aside class="adm-c-counter__wrapper-item__bottom-ls">
+                                                    <a href="<?=  '/study-center/other-login?guid=' . $studyCenterModel['guid']?>" class="adm-c-counter__wrapper-item__cat-txt">Click Here</a>
+                                                    <div class="adm-c-counter__wrapper-item__count"><?= $totalPaidStudents ?></div>
+                                                </aside>
+                                            </div>  
                                         </div>
                                     </div>
                                 <?php endif; ?>

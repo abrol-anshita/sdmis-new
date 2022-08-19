@@ -142,7 +142,14 @@ $studentSubjects = StudentSubject::findByStudentId($model->id, $subjectParams);
                                     <?php if ((Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole())
                                             && $subject->result != StudentSubject::IS_RESULT_PASS
                                             && Student::deleteSubjectValidation($model->id)): ?>
-                                        <td><a href="javascript:;" class="deleteSubject" style="color:#e73c51" data-url="<?= $url ?>" data-guid="<?= $model->guid ?>" data-subjectCode="<?= $subject->subject_code ?>"><i class="fa fa-trash"></i></a></td>
+                                        <td>
+                                            <div class="action-bars">
+                                            <a class="delete action-bars__link" href="javascript:;" title="View" data-url="<?= $url ?>" data-guid="<?= $model->guid ?>" data-subjectCode="<?= $subject->subject_code ?>">
+                                                        <i class="far fa-trash-alt"></i>
+                                                    </a>    
+                                           
+                                            </div>
+                                        </td>
                                     <?php endif; ?>
                                     
                                 </tr>
@@ -151,7 +158,19 @@ $studentSubjects = StudentSubject::findByStudentId($model->id, $subjectParams);
                                 <tr>No subject(s) Found.</tr>   
                     <?php endif; ?>
                 </tbody>
-            </table>
-        </div>
-    </div>   
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+    </div>
 </div>
+
+
+
+
+
+
+
+
+

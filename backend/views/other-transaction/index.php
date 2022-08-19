@@ -5,6 +5,11 @@ use yii\helpers\Html;
 $this->title = 'AI Transactions';
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
 $referenceTypes = \common\models\OtherFee::getReferenceTypeDropdown();
+
+$this->params['breadcrumb'][] = ['label' => 'Dashboard ', 'url' => Url::toRoute(['home/index'])];
+$this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
+$this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-search', 'url' => "javascript:;", 'class' => 'js-searchBreadcrumb'];
+
 ?>
 <div class="page-main-content">
     <section class="container" >
@@ -34,8 +39,11 @@ $referenceTypes = \common\models\OtherFee::getReferenceTypeDropdown();
                                         'formatter' => ['class' => 'yii\i18n\Formatter', 'nullDisplay' => ''],
                                         'emptyTextOptions' => ['class' => 'empty text-center'],
                                         'pager' => [
+                                            'options' => ['class' =>  'pagination  cmr-10'],
                                             'prevPageLabel' => 'Previous',
                                             'nextPageLabel' => 'Next',
+                                            'linkOptions' => ['class' => 'page-link'],
+                                            'linkContainerOptions' => ['class' => 'page-item']
                                         ],
                                         'columns' => [
                                             ['class' => 'yii\grid\SerialColumn'],

@@ -10,30 +10,53 @@
             $(elem).on('click', function (e) {
                 e.preventDefault();
                 e.stopPropagation();
-                var url = $(this).attr('href');
-                if (typeof url === "undefined" || url === "") {
+                // alert();
+                // console.log($(this).attr('href'));
+                var url = baseHttpPath + $(this).attr('href');
+                if (typeof url == "undefined" || url == "") {
                     return;
                 }
                 bootbox.confirm({
-                    title: opts.title,
-                    message: opts.message,
-                    className: "modal__wrapper",
+                    title: "Confirm",
+                    message: 'Do you really want to delete this record?',
+                    className: "modal__wrapper adm-u-bootbox-customizedV2 design2",
                     buttons: {
                         confirm: {
                             label: 'Yes',
-                            className: 'button small blue'
+                            className: 'btn c-button c-button-rounded c-button-success bootbox-accept btn-primary'
                         },
                         cancel: {
                             label: 'Cancel',
-                            className: 'button small grey'
+                            className: 'btn c-button c-button-rounded c-button-inverse bootbox-cancel btn-default '
                         }
                     },
                     callback: function (result) {
-                        if (result === true) {
+                        if (result == true) {
                             window.location = url;
                         }
+        
                     }
                 });
+                // bootbox.confirm({
+                //     title: opts.title,
+                //     message: opts.message,
+                //     className: "modal__wrapper",
+                //     buttons: {
+                //         confirm: {
+                //             label: 'Yes',
+                //             className: 'button small blue'
+                //         },
+                //         cancel: {
+                //             label: 'Cancel',
+                //             className: 'button small grey'
+                //         }
+                //     },
+                //     callback: function (result) {
+                //         if (result === true) {
+                //             window.location.reload();
+                //         }
+                //     }
+                // });
             });
         });
 
@@ -173,11 +196,11 @@
             selectNone: 'Deselect all' 
         }
     });
-      $(".selectdatePicker").datepicker({
-        format: 'dd-mm-yyyy'
+      $(".selectdatePicker").datetimepicker({
+        format:'DD-MM-YYYY'
     });
     
-    $('.deleteRecord').confirmMessage();
+    $('.deleteConfirmation').confirmMessage();
     
        // Nice scrolling issue fixed.
     $('.section-head__optionSets--filter').on('click', function () {
@@ -188,9 +211,9 @@
         }, 500);
     });
     
-    $(".datePicker").datepicker({
-        format: 'dd-mm-yyyy',
-        autoclose: true
+    $(".datePicker").datetimepicker({
+        format:'DD-MM-YYYY'
+        
     });
     
     

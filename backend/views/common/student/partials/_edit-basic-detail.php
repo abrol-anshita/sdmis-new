@@ -26,149 +26,177 @@ if($studentModel->course_code == Course::SECONDARY){
 $form = ActiveForm::begin([
             'id' => 'BasicDetailForm',
             'options' => [
-                'class' => 'widget__wrapper-searchFilter',
+
                 'autocomplete' => 'off'
             ],
         ]);
 ?>
-<div class="row">
-    <div class="col-md-6 col-sm-12">
+<div class="adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col2">
+<?=
+        $form->field($model, 'name', [
+            'options' => ['class' => 'form-grider cop-form design1'],
+            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+            'errorOptions' => ['class' => ' cop-form--help-block'],
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'>{input}</div>{hint}\n{error}"
+        ])->textInput([
+            'autofocus' => true,
+            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+            'autocomplete' => 'off',
+            'placeholder' => 'Name'
+        ])  ->label('<span class="is__form__label--title">Name of Candidate</span>');
+    ?>
+    <?=
+        $form->field($model, 'father_name', [
+            'options' => ['class' => 'form-grider cop-form design1'],
+            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+            'errorOptions' => ['class' => ' cop-form--help-block'],
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'>{input}</div>{hint}\n{error}"
+        ])->textInput([
+            'autofocus' => true,
+            'maxlength' => true, 
+            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+            'autocomplete' => 'off',
+            'placeholder' => 'Father\'s Name'
+        ])  ->label('<span class="is__form__label--title">Father\'s Name</span>');
+    ?>
+     <?=
+        $form->field($model, 'mother_name', [
+            'options' => ['class' => 'form-grider cop-form design1'],
+            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+            'errorOptions' => ['class' => ' cop-form--help-block'],
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'>{input}</div>{hint}\n{error}"
+        ])->textInput([
+            'autofocus' => true,
+            'maxlength' => true, 
+            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+            'autocomplete' => 'off',
+            'placeholder' => 'Mother\'s Name'
+        ])  ->label('<span class="is__form__label--title">Mother\'s Name</span>');
+    ?>
+     <?=
+        $form->field($model, 'date_of_birth', [
+            'options' => ['class' => 'form-grider cop-form design1'],
+            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+            'errorOptions' => ['class' => ' cop-form--help-block'],
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'>{input}</div>{hint}\n{error}"
+        ])->textInput([
+            'autofocus' => true,
+            'maxlength' => true, 
+            'class' => 'date_of_birth cop-form--container-field fs14__regular adm-u-fieldHeight48',
+            'autocomplete' => 'off',
+            'placeholder' => 'dd-mm-yyyy'
+        ])  ->label('<span class="is__form__label--title">Date of Birth</span>');
+    ?>
+    <?=
+        $form->field($model, 'gender', [
+            'options' => ['class' => 'form-grider cop-form design1'],
+            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+            'errorOptions' => ['class' => ' cop-form--help-block'],
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48'>{input}</div></div>{hint}\n{error}"
+        ])
+        ->dropDownList(\frontend\models\RegistrationForm::getGender(), ['class' => 'chzn-select chznSearchSingle', 'prompt' => 'Select Gender'])
+        ->label('<span class="is__form__label--title">Gender</span>');
+    ?> 
         <?=
-                $form->field($model, 'name', [
-                    'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                ->textInput(['maxlength' => true, 'class' => 'form-control is__form__field', 'placeholder' => 'Candidate\'s Full Name'])
-                ->label('<span class="is__form__label--title">Name of Candidate</span>');
-        ?>
-    </div>
-    <div class="col-md-6 col-sm-12">
-        <?=
-                $form->field($model, 'father_name', [
-                    'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']])
-                ->textInput(['maxlength' => true, 'class' => 'form-control is__form__field', 'placeholder' => 'Father\'s Name'])
-                ->label('<span class="is__form__label--title">Father\'s Name</span>');
-        ?>
-    </div>
-</div>
-<div class="row">
-    <div class="col-md-6 col-sm-12">
-        <?=
-                $form->field($model, 'mother_name', [
-                    'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']])
-                ->textInput(['maxlength' => true, 'class' => 'form-control is__form__field', 'placeholder' => 'Mother\'s Name'])
-                ->label('<span class="is__form__label--title">Mother\'s Name</span>');
-        ?>
-    </div>
-    <div class="col-md-6 col-sm-12">
-        <?=
-                $form->field($model, 'date_of_birth', [
-                    'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']])
-                ->textInput(['maxlength' => true, 'class' => 'date_of_birth form-control is__form__field', 'placeholder' => 'dd-mm-yyyy', 'data-course' => $model->course_code, 'data-initial' => date('d-m-Y', strtotime($initialDate))])
-                ->label('<span class="is__form__label--title">Date of Birth</span>');
-        ?>
-    </div>
-</div>
-<div class="row">
-    <div class="col-md-6 col-sm-12">
-        <?=
-                $form->field($model, 'gender', [
-                    'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
-                    'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                ->dropDownList(\frontend\models\RegistrationForm::getGender(), ['class' => 'chzn-select chznSearchSingle', 'prompt' => 'Select Gender'])
-                ->label('<span class="is__form__label--title">Gender</span>');
-        ?>
-    </div>
-    <div class="col-md-6 col-sm-12">
-        <?=
-                $form->field($model, 'guardian_name', [
-                    'labelOptions' => ['class' => 'is__form__label is__form__label__with-info']])
-                ->textInput(['maxlength' => true, 'class' => 'form-control is__form__field', 'placeholder' => 'Guardian\'s/Institution\'s Name'])
-                ->label('<span class="is__form__label--title">Guardian\'s/Institution\'s Name</span>');
-        ?>
-    </div>
-</div>
-<div class="row">
-    <div class="col-md-6 col-sm-12">
-        <?=
-                $form->field($model, 'social_class_id', [
-                    'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
-                    'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                ->dropDownList(\common\models\ListType::getListTypeDropdown(\common\models\ListType::CATEGORY), ['class' => 'chzn-select chznSearchSingle'])
-                ->label('<span class="is__form__label--title">Social Category/Caste</span>');
-        ?>
-    </div>
-    <div class="col-md-6 col-sm-12">
-        <?=
-                $form->field($model, 'disadvantage_group_id', [
-                    'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
-                    'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                ->dropDownList(\common\models\ListType::getListTypeDropdown(\common\models\ListType::DISADVANTAGED_GROUP), ['class' => 'chzn-select chznSearchSingle'])
-                ->label('<span class="is__form__label--title">Disadvantaged Group</span>');
-        ?>
-    </div>
-</div>
-<div class="row">
-    <div class="col-md-6 col-sm-12">
-        <?=
-                $form->field($model, 'part_admission', [
-                    'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
-                    'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                ->dropDownList([Student::IS_PART_ADMISSION_YES => 'Yes', Student::IS_PART_ADMISSION_NO => 'No'], ['class' => 'chzn-select chznSearchSingle'])
-                ->label('<span class="is__form__label--title">Part Admission</span>');
-        ?>
-    </div>
-    <div class="col-md-6 col-sm-12">
-        <?=
-                $form->field($model, 'persuing_pilot_licence', [
-                    'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
-                    'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                ->dropDownList([Student::IS_PILOT_YES => 'Yes', Student::IS_PILOT_NO => 'No'], ['class' => 'chzn-select chznSearchSingle'])
-                ->label('<span class="is__form__label--title">Persuing Pilot Licence</span>');
-        ?>
-    </div>
+        $form->field($model, 'guardian_name', [
+            'options' => ['class' => 'form-grider cop-form design1'],
+            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+            'errorOptions' => ['class' => ' cop-form--help-block'],
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'>{input}</div>{hint}\n{error}"
+        ])->textInput([
+            'autofocus' => true,
+            'maxlength' => true, 
+            'class' => 'date_of_birth cop-form--container-field fs14__regular adm-u-fieldHeight48',
+            'autocomplete' => 'off',
+            'placeholder' =>  'Guardian\'s/Institution\'s Name'
+        ])  ->label('<span class="is__form__label--title">Guardian\'s/Institution\'s Name</span>');
+    ?>
 
-</div>
-<div class="row">
-    <div class="col-md-6 col-sm-12">
         <?=
-                $form->field($model, 'previous_qualification_id', [
-                    'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
-                    'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                ->dropDownList(\common\models\ListType::getListTypeDropdown(\common\models\ListType::PREVIOUS_QUAL, ['courseCode' => $model->course_code]), ['class' => 'chzn-select chznSearchSingle'])
-                ->label('<span class="is__form__label--title">Previous Qualification</span>');
-        ?>
-    </div>
-    <div class="col-md-6 col-sm-12">
+        $form->field($model, 'social_class_id', [
+            'options' => ['class' => 'form-grider cop-form design1'],
+            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+            'errorOptions' => ['class' => ' cop-form--help-block'],
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48'>{input}</div></div>{hint}\n{error}"
+        ])
+        ->dropDownList(\common\models\ListType::getListTypeDropdown(\common\models\ListType::CATEGORY), ['class' => 'chzn-select chznSearchSingle'])
+        ->label('<span class="is__form__label--title">Social Category/Caste</span>');
+      ?> 
+    <?=
+        $form->field($model, 'disadvantage_group_id', [
+            'options' => ['class' => 'form-grider cop-form design1'],
+            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+            'errorOptions' => ['class' => ' cop-form--help-block'],
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48'>{input}</div></div>{hint}\n{error}"
+        ])
+        ->dropDownList(\common\models\ListType::getListTypeDropdown(\common\models\ListType::DISADVANTAGED_GROUP), ['class' => 'chzn-select chznSearchSingle'])
+        ->label('<span class="is__form__label--title">Disadvantaged Group</span>');
+    ?> 
+    <?=
+        $form->field($model, 'part_admission', [
+            'options' => ['class' => 'form-grider cop-form design1'],
+            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+            'errorOptions' => ['class' => ' cop-form--help-block'],
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48'>{input}</div></div>{hint}\n{error}"
+        ])
+        ->dropDownList([Student::IS_PART_ADMISSION_YES => 'Yes', Student::IS_PART_ADMISSION_NO => 'No'], ['class' => 'chzn-select chznSearchSingle'])
+        ->label('<span class="is__form__label--title">Part Admission</span>');
+    ?> 
         <?=
-                $form->field($model, 'previous_qualification_status', [
-                    'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
-                    'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                ->dropDownList([Student::PREVIOS_QUAL_STATUS_PASS => 'Passed', ModelCache::IS_ACTIVE_NO => 'Failed/Compartment'], ['class' => 'chzn-select chznSearchSingle'])
-                ->label('<span class="is__form__label--title">Previous Qualification Status</span>');
-        ?>
-    </div>
+        $form->field($model, 'persuing_pilot_licence', [
+            'options' => ['class' => 'form-grider cop-form design1'],
+            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+            'errorOptions' => ['class' => ' cop-form--help-block'],
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48'>{input}</div></div>{hint}\n{error}"
+        ])
+        ->dropDownList([Student::IS_PILOT_YES => 'Yes', Student::IS_PILOT_NO => 'No'], ['class' => 'chzn-select chznSearchSingle'])
+        ->label('<span class="is__form__label--title">Persuing Pilot Licence</span>');
+    ?> 
+     <?=
+        $form->field($model, 'previous_qualification_id', [
+            'options' => ['class' => 'form-grider cop-form design1'],
+            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+            'errorOptions' => ['class' => ' cop-form--help-block'],
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48'>{input}</div></div>{hint}\n{error}"
+        ])
+        ->dropDownList(\common\models\ListType::getListTypeDropdown(\common\models\ListType::PREVIOUS_QUAL, ['courseCode' => $model->course_code]), ['class' => 'chzn-select chznSearchSingle'])
+        ->label('<span class="is__form__label--title">Previous Qualification</span>');
+    ?> 
+     <?=
+        $form->field($model, 'previous_qualification_status', [
+            'options' => ['class' => 'form-grider cop-form design1'],
+            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+            'errorOptions' => ['class' => ' cop-form--help-block'],
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48'>{input}</div></div>{hint}\n{error}"
+        ])
+        ->dropDownList([Student::PREVIOS_QUAL_STATUS_PASS => 'Passed', ModelCache::IS_ACTIVE_NO => 'Failed/Compartment'], ['class' => 'chzn-select chznSearchSingle'])
+        ->label('<span class="is__form__label--title">Previous Qualification Status</span>');
+    ?> 
+
+    <?php if(Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()) : ?>
+     <?=
+        $form->field($model, 'master_name', [
+            'options' => ['class' => 'form-grider cop-form design1'],
+            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+            'errorOptions' => ['class' => ' cop-form--help-block'],
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'>{input}</div>{hint}\n{error}"
+        ])->textInput([
+            'autofocus' => true,
+            'maxlength' => true, 
+            'class' => 'date_of_birth cop-form--container-field fs14__regular adm-u-fieldHeight48',
+            'autocomplete' => 'off',
+            'placeholder' =>  'Guardian\'s/Institution\'s Name'
+        ])  ->label('<span class="is__form__label--title">Master Name</span>');;
+    ?>
+    <?php endif; ?>
+  
 </div>
-<div class="row">
-<?php if(Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()) : ?>
-    <div class="col-md-6 col-sm-12">
-        <?=
-                $form->field($model, 'master_name', [
-                    'labelOptions' => ['class' => 'is__form__label is__form__label__with-info']])
-                ->textInput(['maxlength' => true, 'class' => 'form-control is__form__field', 'placeholder' => 'Master Name'])
-                ->label('<span class="is__form__label--title">Master Name</span>');
-        ?>
-    </div>
-<?php endif; ?>
+<div class="adm-u-flexed adm-u-justify-start cmt-20">
+ <?= Html::submitButton('Update', ['class' => 'btn btn-primary adm-u-pad10_30 theme-button mb-3', 'name' => 'button']) ?>
+ <?php if (!empty(\Yii::$app->session->has('backUrl'))): ?> 
+     <a class="btn  adm-u-pad10_30 ml-3 mb-3 btn-secondary " href="<?= \Yii::$app->session->get('backUrl') ?>">Cancel</a>
+    <?php endif; ?>  
 </div>
-<div class="row">
-    <div class="col-md-12 col-xs-12">
-        <div class="form-group">
-            <div class="grouping equal-button grouping__leftAligned">
-                <?= Html::submitButton('Update', ['class' => 'button blue small', 'name' => 'button']) ?>
-                <?php if (!empty(\Yii::$app->session->has('backUrl'))): ?> 
-                    <a class="button grey small" href="<?= \Yii::$app->session->get('backUrl') ?>">Cancel</a>
-                <?php endif; ?>            
-            </div>
-        </div>
-    </div>
-</div>
+
+   
 <?php ActiveForm::end(); ?>

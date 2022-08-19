@@ -13,21 +13,11 @@
         License URI	: TBA
 */
 
-/* Force Firefox to show broken/missing image placeholders
-------------------------------------------------------------------*/
-// @-moz-document url-prefix(http), url-prefix(file) {
-//     img:-moz-broken {
-//         -moz-force-broken-image-icon:1;
-//         width:100%;
-//         height:100%;
-//     }
-// }
-
 /*! ATTENTION:This project uses SASS! Please make your CSS edits in sass/default.scss. */
 
 // Includes
 // ================================
-@import 'vendors/bootstrap/stylesheets/bootstrap';
+/* @import 'vendors/bootstrap/stylesheets/bootstrap'; */
 @import 'vendors/font-awesome-4.7.0/stylesheets/font-awesome';
 @import 'vendors/insphere-icons/stylesheets/insphere-icons';
 @import 'vendors/switchery/stylesheets/switchery';

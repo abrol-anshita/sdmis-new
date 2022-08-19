@@ -7,55 +7,65 @@ $this->registerJs('CommonStudentController.createUpdate();');
 $studentTransaction = Transaction::getAllSuccessfulTransaction($model->id);
 ?>
 
-<div class="is__review-section">
-    <div class="is__review-section--title"><span class="text">Transaction Details</span></div>
-    <div class="table__structure">
-        <div class="table-responsive">
-            <table class="table">
-                <thead>
-                    <tr>
-                        <th>#</th>
-                        <th>Transaction ID</th>
-                        <th>Gateway ID</th>
-                        <th>Module</th>
-                        <th>Bank</th>
-                        <th>Amount</th>
-                        <th>Mode</th>
-                        <th>Status</th>
-                        <th>Is Consumed</th>
-                        <th>Transaction Date</th>
-                        <th>Action</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <?php if (!empty($studentTransaction)): ?>
-                        <?php foreach ($studentTransaction as $key => $value): ?>
-                            <tr class="<?= $value['status'] == common\models\Transaction::TYPE_STATUS_PAID ? 'bg-success' : '' ?>">
-                                <td><?= ++$key; ?></td>
-                                <td><?= $value['transaction_id']; ?></td>
-                                <td><?= $value['gateway_id']; ?></td>
-                                <td><?= ($value['module'] == \common\models\StudentFee::MODULE_RECHECK_FEE) ? 'RECHECK/RE-EVALUATION' : $value['module']; ?> <?= !empty($value['eservice_id']) ? ' (' . common\models\Eservice::getName($value['eservice_id']) . ')' : '' ?></td>
-                                <td><?= $value['type'] ?></td>
-                                <td><?= common\models\Student::currencySign($model->admission_type) . $value['amount'] ?></td>
-                                <td><?= $value['payment_mode'] ?></td>
-                                <td><?= $value['status'] ?></td>
-                                <td><?= !empty(Transaction::getIsconsumedStatus()[$value['is_consumed']]) ? Transaction::getIsconsumedStatus()[$value['is_consumed']] : ''; ?></td>
-                                <td><?= !empty($value['modified_on']) ? date('d-m-Y H:i:s', $value['modified_on']) : '' ?></td>
-                                <td><?=
+<div class="u-generic__box design2 cmt-15">
+<div class="adm-c-readOnly__screen design1">
+<div class="adm-c-sectionHeader design4">
+  <div class="adm-c-sectionHeader__container">
+    <div class="adm-c-sectionHeader__label">
+      <div class="adm-c-sectionHeader__label__title fs16__medium">Subject Details</div>
+    </div>
+  </div>
+</div>
+<section class="adm-c-tableGrid  adm-c-tableGrid-xs design2">
+<div class="adm-c-tableGrid__wrapper">
+  <div class="adm-c-tableGrid__container">
+    <div class="adm-c-tableGrid__box table-responsive withScroll">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Transaction ID</th>
+            <th>Gateway ID</th>
+            <th>Module</th>
+            <th>Bank</th>
+            <th>Amount</th>
+            <th>Mode</th>
+            <th>Status</th>
+            <th>Is Consumed</th>
+            <th>Transaction Date</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <?php if (!empty($studentTransaction)): ?>
+          <?php foreach ($studentTransaction as $key => $value): ?>
+          <tr class="<?= $value['status'] == common\models\Transaction::TYPE_STATUS_PAID ? 'bg-success' : '' ?>">
+            <td><?= ++$key; ?></td>
+            <td><?= $value['transaction_id']; ?></td>
+            <td><?= $value['gateway_id']; ?></td>
+            <td><?= ($value['module'] == \common\models\StudentFee::MODULE_RECHECK_FEE) ? 'RECHECK/RE-EVALUATION' : $value['module']; ?>
+              <?= !empty($value['eservice_id']) ? ' (' . common\models\Eservice::getName($value['eservice_id']) . ')' : '' ?></td>
+            <td><?= $value['type'] ?></td>
+            <td><?= common\models\Student::currencySign($model->admission_type) . $value['amount'] ?></td>
+            <td><?= $value['payment_mode'] ?></td>
+            <td><?= $value['status'] ?></td>
+            <td><?= !empty(Transaction::getIsconsumedStatus()[$value['is_consumed']]) ? Transaction::getIsconsumedStatus()[$value['is_consumed']] : ''; ?></td>
+            <td><?= !empty($value['modified_on']) ? date('d-m-Y H:i:s', $value['modified_on']) : '' ?></td>
+            <td><?=
                                     $value['status'] == Transaction::TYPE_STATUS_FAILED ?
                                             Html::a('<i class="fa fa-reply"></i>', ['student/schedule', 
                                                 'transactionId' => $value['transaction_id']], [
                                                 'title' => Yii::t('yii', 'Update Transaction'),
                                                 'class' => 'update',
                                             ]) : '';
-                                    ?>
-                                </td>
-                            </tr>
-                        <?php endforeach; ?>
-                    <?php endif; ?>
-                </tbody>
-            </table>
-        </div>
-    </div>   
+                                    ?></td>
+          </tr>
+          <?php endforeach; ?>
+          <?php endif; ?>
+        </tbody>
+      </table>
+      <div> </div>
+    </div>
+    </section>
+  </div>
 </div>
-

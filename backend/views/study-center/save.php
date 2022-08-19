@@ -3,16 +3,17 @@ $this->title = (isset($model->id) && $model->id > 0) ? "Update Study Center" : "
 
 ?>
 <?= $this->render('/layouts/partials/_breadcrumb.php') ?>
-<div class="page-main-content">
-    <div class="container">
-        <div class="row">
-            <div class="col-md-12 col-xs-12">
-                <?= $this->render('/layouts/partials/flash-message.php') ?>
-                <section class="widget__wrapper">
-                    <?= $this->render('partials/_form.php',['model' => $model]) ?>
-                </section>
+<div class="adm-c-mainContainer">
+    <div class="adm-c-alert__customized">
+      <?= $this->render('/layouts/partials/flash-message.php') ?>
+    </div>
+    <div class="adm-c-tableGrid  adm-c-tableGrid-xs design2">
+        <div class="adm-c-tableGrid__wrapper">
+            <div class="adm-c-tableGrid__wrapper__head">
+               <?= $this->render('partials/_form.php',['model' => $model]) ?>
             </div>
         </div>
     </div>
 </div>
+
 

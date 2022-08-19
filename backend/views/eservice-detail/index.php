@@ -2,102 +2,110 @@
 
 use yii\helpers\Html;
 use yii\grid\GridView;
+use yii\helpers\Url;
 
-$this->title = 'E-Service Detail Manager  ';
+$this->title = 'E-Service Detail';
+
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
+$typeArr = \common\models\Eservice::getTypeList();
+$validationList = \common\models\Eservice::getValidationType();
+
+$this->params['breadcrumb'][] = ['label' => 'Dashboard ', 'url' => Url::toRoute(['home/index'])];
+$this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
+
 ?>
-<?= $this->render('/layouts/partials/_breadcrumb.php') ?>
-<div class="page-main-content">
-    <section class="container" >
-        <div class="content-wrap">
-            <div class="row">
-                <div class="col-md-12 col-sm-12 col-xs-12">
-                    <?= $this->render('/layouts/partials/flash-message.php') ?>
-                    <section class="widget__wrapper">
-                        <div class="table__structure table__structure-scrollable">
-                            <div class="table__structure__head">
-                                <?= $this->render('partials/_form.php', ['model' => $model, 'eserviceId' => $eserviceId]) ?>
-                                <div class="section-head">
-                                    <div class="section-head--title"><?= $this->title?></div>
-                                </div>
-                            </div>
-                            <?php
-                            $gridView = GridView::begin([
-                                'tableOptions' => [
-                                    'class' => 'table'
+
+<!-- Main container -->
+<?= \backend\widgets\breadcrumb\BreadcrumbWidget::widget() ?>
+<div class="adm-c-mainContainer">
+    <div class="adm-c-alert__customized">
+        <?= $this->render('/layouts/partials/flash-message.php') ?>
+    </div>
+    <section class="adm-c-tableGrid  adm-c-tableGrid-xs design2" >
+        <div class="adm-c-tableGrid__wrapper">  
+            <div class="adm-c-tableGrid__wrapper__head">
+            <?= $this->render('partials/_form.php', ['model' => $model, 'eserviceId' => $eserviceId]) ?>
+            </div>
+                
+            <div class="adm-c-tableGrid__container">
+                <div class="table__structure table__structure-scrollable">
+                    <div class="table__structure__head"></div>
+                    <?php
+                        $gridView = GridView::begin([
+                            'tableOptions' => [
+                                'class' => 'table'
+                            ],
+                            'dataProvider' => $dataProvider,
+                            'summary' => "<div class='summary'>Showing <strong>{begin} - {end}</strong> of <strong>{totalCount}</strong> items.</div>",
+                            'layout' => "<div class='summary adm-u-flexed adm-u-align-center adm-u-justify-btw cmb-15'><div class='grid__results-summary'>{summary}</div><div class='summary-actions'>{pager}</div></div><div class='adm-c-tableGrid__box table-responsive withScroll $noDataClass'>{items}</div><div class='summary adm-u-flexed adm-u-align-center adm-u-justify-btw cmb-15'><div class='grid__results-summary'>{summary}</div><div class='summary-actions'>{pager}</div></div>",
+                            'emptyTextOptions' => ['class' => 'empty text-center'],
+                            'formatter' => ['class' => 'yii\i18n\Formatter', 'nullDisplay' => ''],
+                            'pager' => [
+                                'options' => ['class' =>  'pagination  cmr-10'],
+                                'prevPageLabel' => 'Previous',
+                                'nextPageLabel' => 'Next',
+                                'linkOptions' => ['class' => 'page-link'],
+                                'linkContainerOptions' => ['class' => 'page-item']
+                            ],
+                            'columns' => [
+                                [
+                                    'attribute' => 'fee'
                                 ],
-                                'dataProvider' => $dataProvider,
-                                'summary' => "<div class='summary'>Showing <b>{begin} - {end}</b> of <b>{totalCount}</b> items.</div>",
-                                'layout' => "<div class='table-responsive scrolling $noDataClass'>{items}</div>\n<div class='table__bottom-section'><div class='summary'>{summary}</div>\n<div class='table__bottom-section--pagination'>{pager}</div></div>",
-                                'filterSelector' => "input[name='ListTypeSearch[name]'],input[name='ListTypeSearch[type]']",
-                                'emptyTextOptions' => ['class' => 'empty text-center'],
-                                'pager' => [
-                                    'prevPageLabel' => 'Previous',
-                                    'nextPageLabel' => 'Next',
+                                [
+                                    'attribute' => 'international_fee'
                                 ],
-                                'columns' => [
-                                    [
-                                        'attribute' => 'fee'
-                                    ],
-                                    [
-                                        'attribute' => 'international_fee'
-                                    ],
-                                    [
-                                        'attribute' => 'with_effect_date'
-                                    ],
-                                    [
-                                        'attribute' => 'is_active',
-                                        'header' => 'Status',
-                                        'format' => 'raw',
-                                        'filter' => false,
-                                        'sortLinkOptions' => ['class' => 'sort'],
-                                        'value' => function ($model) {
-                                            if ($model->is_active) {
-                                                return Html::a("<span class='badge badge-success'><span class='title'>Active</span> <i class='fa fa-spin fa-spinner spinner'></i></span>", "javascript:;", ['class' => 'updateStatus', 'title' => 'Active', 'data-url' => yii\helpers\Url::toRoute(['eservice-detail/status', 'id' => $model->id])]);
-                                            }
-                                            else {
-                                                return Html::a("<span class='badge badge-danger'><span class='title'>Inactive</span> <i class='fa fa-spin fa-spinner spinner'></i></span>", 'javascript:;', ['class' => 'updateStatus', 'title' => 'Inactive', 'data-url' => yii\helpers\Url::toRoute(['eservice-detail/status', 'id' => $model->id])]);
-                                            }
+                                [
+                                    'attribute' => 'with_effect_date'
+                                ],
+                                [
+                                    'attribute' => 'is_active',
+                                    'header' => 'Status',
+                                    'format' => 'raw',
+                                    'filter' => false,
+                                    'sortLinkOptions' => ['class' => 'sort'],
+                                    'value' => function ($model) {
+                                        if ($model->is_active) {
+                                            return Html::a("<span class='badge badge-success'><span class='title'>Active</span> <i class='fa fa-spin fa-spinner spinner'></i></span>", "javascript:;", ['class' => 'updateStatus', 'title' => 'Active', 'data-url' => yii\helpers\Url::toRoute(['eservice-detail/status', 'guid' => $model->guid])]);
+                                        }
+                                        else {
+                                            return Html::a("<span class='badge badge-danger'><span class='title'>Inactive</span> <i class='fa fa-spin fa-spinner spinner'></i></span>", 'javascript:;', ['class' => 'updateStatus', 'title' => 'Inactive', 'data-url' => yii\helpers\Url::toRoute(['eservice-detail/status', 'guid' => $model->guid])]);
+                                        }
+                                    },
+                                ],
+                                
+                                [
+                                    'header' => 'Action',
+                                    'class' => 'yii\grid\ActionColumn',
+                                    'template' => '{update} {delete}',
+                                    'buttons' => [
+                                        'update' => function ($url, $model, $key) {
+                                            return Html::a('<i class="far fa-edit"></i>', yii\helpers\Url::toRoute(['eservice-detail/update', 'guid' => $model->guid]), [
+                                                'title' => Yii::t('yii', 'Update'),
+                                                'class' => 'update action-bars__link'
+                                            ]);
+                                        },
+                                        'delete' => function ($url, $model, $key) {
+                                            return Html::a('<i class="far fa-trash-alt"></i>', yii\helpers\Url::toRoute(['eservice-detail/delete', 'guid' => $model->guid]), [
+                                                'title' => Yii::t('yii', 'Delete'),
+                                                'class' => 'delete action-bars__link deleteConfirmation',
+                                            ]);
                                         },
                                     ],
-                                    [
-                                        'header' => 'Action',
-                                        'class' => 'yii\grid\ActionColumn',
-                                        'template' => '{update} {delete}',
-                                        'buttons' => [
-                                            'update' => function ($url, $model, $key) {
-                                                return Html::a('<i class="fa fa-pencil"></i>', yii\helpers\Url::toRoute(['eservice-detail/update', 'guid' => $model->guid]), [
-                                                    'title' => Yii::t('yii', 'Update'),
-                                                    'class' => 'update'
-                                                ]);
-                                            },
-                                            'delete' => function ($url, $model, $key) {
-                                                return Html::a('<i class="fa fa-trash"></i>', yii\helpers\Url::toRoute(['eservice-detail/delete', 'guid' => $model->guid]), [
-                                                    'title' => Yii::t('yii', 'Delete'),
-                                                    'data-confirm' => Yii::t('yii', 'Are you sure to delete this record?'),
-                                                    'data-method' => 'post',
-                                                    'data-pjax' => '0',
-                                                    'class' => 'delete'
-                                                ]);
-                                            },
-                                        ],
-                                        'headerOptions' => [
-                                            'width' => '15%',
-                                            'class' => 'scrolling__element head'
-                                        ],
-                                        'contentOptions' => [
-                                            'class' => 'scrolling__element'
-                                        ]
+                                    'headerOptions' => [
+                                        'width' => '15%',
+                                        'class' => 'scrolling__element head'
                                     ],
+                                    'contentOptions' => [
+                                        'class' => 'scrolling__element'
+                                    ]
                                 ],
-                            ]);
+                            ],
+                        ]);
 
-                            $gridView->end();
-                            ?>
-                        </div>
-                    </section>
-                </div> 
-            </div>
+                        $gridView->end();
+                    ?>
+                </div>
+            </div>   
         </div>
     </section>
 </div>

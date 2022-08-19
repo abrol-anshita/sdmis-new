@@ -7,22 +7,32 @@ $params = [
 $examOnDemandModel = \common\models\ExamOnDemand::findByStudentId($model->id, $params);
 ?>
 
-<div class="is__review-section--title"><span class="text">Exam Details</span></div> 
-<div class="table__structure">
-    <div class="table-responsive">
-        <table class="table">
-            <thead>
-                <tr>
-                    <th>#</th>
-                    <th>Exam Center</th>
-                    <th>Subject</th>
-                    <th>Academic Year</th>
-                    <th>Block</th>
-                    <th>Proposed Date</th>
-                    <th>Confirm Date</th>
-                </tr>
-            </thead>
-            <tbody>
+<div class="u-generic__box design2 cmt-15">
+    <div class="adm-c-readOnly__screen design1">
+        <div class="adm-c-sectionHeader design4">
+            <div class="adm-c-sectionHeader__container">
+                <div class="adm-c-sectionHeader__label">
+                <div class="adm-c-sectionHeader__label__title fs16__medium">Exam Details</div>
+                </div>
+            </div>
+        </div>
+        <section class="adm-c-tableGrid  adm-c-tableGrid-xs design2">
+                    <div class="adm-c-tableGrid__wrapper">
+                        <div class="adm-c-tableGrid__container">
+                            <div class="adm-c-tableGrid__box table-responsive withScroll">
+                                <table class="table">
+                                    <thead>
+                                        <tr>
+                                            <th>#</th>
+                                            <th>Exam Center</th>
+                                            <th>Subject</th>
+                                            <th>Academic Year</th>
+                                            <th>Block</th>
+                                            <th>Proposed Date</th>
+                                            <th>Confirm Date</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
                 <?php if (!empty($examOnDemandModel)): ?>
                     <?php
                     $i = 1;
@@ -53,6 +63,11 @@ $examOnDemandModel = \common\models\ExamOnDemand::findByStudentId($model->id, $p
                     </tr>
                 <?php endif; ?>
             </tbody>
-        </table>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
     </div>
 </div>
+
