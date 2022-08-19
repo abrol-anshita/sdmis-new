@@ -188,13 +188,26 @@ class DashboardNotification extends BaseDashboardNotification
     }
 
     public static function getNotificationTypeDropDown() {
-        return [
-            self::TYPE_REGIONAL => 'Regional',
-            self::TYPE_AI => 'AI',
-            self::TYPE_AVI => 'AVI',
-            self::TYPE_AA => 'AA',
-            self::TYPE_STUDENT => 'Student',
-        ];
+        if (Yii::$app->user->hasAdminRole()) {
+            return [
+                self::TYPE_REGIONAL => 'Regional',
+                self::TYPE_AI => 'AI',
+                self::TYPE_AVI => 'AVI',
+                self::TYPE_AA => 'AA',
+                self::TYPE_STUDENT => 'Student',
+            ];
+        } elseif (Yii::$app->user->hasRegionalCenterRole()) {
+            return [
+                self::TYPE_AI => 'AI',
+                self::TYPE_AVI => 'AVI',
+                self::TYPE_AA => 'AA',
+                self::TYPE_STUDENT => 'Student',
+            ];
+        } elseif (Yii::$app->user->hasStudyCenterRole()) {
+            return [
+                self::TYPE_STUDENT => 'Student',
+            ];
+        }        
     }
 
     public function saveNotificationDetails() {

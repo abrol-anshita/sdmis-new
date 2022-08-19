@@ -66,6 +66,7 @@ $form = ActiveForm::begin([
                 )->label('Notification Type');
         ?>
     </div>
+    <?php if (Yii::$app->user->hasAdminRole()): ?>
     <div class="col-md-4 col-sm-12" id="regionalBox" style="display: none;">
         <?=
                 $form->field($model, 'regional', [
@@ -76,6 +77,8 @@ $form = ActiveForm::begin([
                 )->label('Regional');
         ?>
     </div>
+    <?php endif; ?>
+    <?php if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasRegionalCenterRole()): ?>
     <div class="col-md-4 col-sm-12" id="aiBox" style="display: none;">
         <?=
                 $form->field($model, 'ai', [
@@ -106,6 +109,7 @@ $form = ActiveForm::begin([
                 )->label('AA');
         ?>
     </div>
+    <?php endif; ?>
     <div id="studentBox" style="display: none;">
         <div class="col-md-4 col-sm-12">
             <?=
