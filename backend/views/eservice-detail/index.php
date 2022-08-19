@@ -87,6 +87,9 @@ $this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
                                         'delete' => function ($url, $model, $key) {
                                             return Html::a('<i class="far fa-trash-alt"></i>', yii\helpers\Url::toRoute(['eservice-detail/delete', 'guid' => $model->guid]), [
                                                 'title' => Yii::t('yii', 'Delete'),
+                                                'data-confirm' => Yii::t('yii', 'Are you sure to delete this record?'),
+                                                'data-method' => 'post',
+                                                'data-pjax' => '0',
                                                 'class' => 'delete action-bars__link deleteConfirmation',
                                             ]);
                                         },
