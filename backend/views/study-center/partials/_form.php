@@ -26,73 +26,102 @@ $all_medium_array = \common\models\Medium::getStudyMediumDropdown();
 $form = ActiveForm::begin([
             'id' => 'studyCenterForm',
             'options' => [
-                'class' => 'widget__wrapper-searchFilter',
+                'class' => '',
                 'autocomplete' => 'off'
             ],
         ]);
 ?>
 
-<div class="row">
-    <div class="col-md-6 col-sm-6 col-xs-12">
-        <?=
-                $form->field($model, 'category', [
-                    'template' => "{label}\n{input}\n{hint}\n{error}",
-                ])
-                ->dropDownList(
-                        \common\models\StudyCenter::getStudyCenterCategories(), ['class' => 'chzn-select']
-                )->label('Category');
-        ?>
-    </div>
-     <div class="col-md-6 col-sm-12 col-xs-12">
-        <?=
-        $form->field($model, 'code')->textInput([
+<div class="adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col2">
+    <?=
+        $form->field($model, 'category', [
+            'options' => ['class' => 'form-grider cop-form design1'],
+            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+            'errorOptions' => ['class' => ' cop-form--help-block'],
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48'>{input}</div></div>{hint}\n{error}"
+        ])->dropDownList(
+            \common\models\StudyCenter::getStudyCenterCategories(), ['class' => 'chzn-select']
+        )->label('Category');
+    ?>
+
+    <?=
+        $form->field($model, 'code', [
+            'options' => ['class' => 'form-grider cop-form design1'],
+            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+            'errorOptions' => ['class' => ' cop-form--help-block'],
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'>{input}</div>{hint}\n{error}"
+        ])->textInput([
+            'type' => 'text',
             'autofocus' => false,
             'maxlength' => true,
-            'class' => 'c9n-ippt',
+            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+            'autocomplete' => 'off',
             'placeholder' => 'Code'
-        ]);
-        ?>
-    </div>
-
-    <div class="col-md-6 col-sm-12 col-xs-12">
-        <?=
-        $form->field($model, 'name')->textInput([
+        ])->label('Code');
+    ?>
+   
+   <?=
+        $form->field($model, 'name', [
+            'options' => ['class' => 'form-grider cop-form design1'],
+            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+            'errorOptions' => ['class' => ' cop-form--help-block'],
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'>{input}</div>{hint}\n{error}"
+        ])->textInput([
+            'type' => 'text',
             'autofocus' => false,
-            'class' => 'c9n-ippt',
+            'maxlength' => true,
+            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+            'autocomplete' => 'off',
             'placeholder' => 'Study Center Name'
         ])->label('Study Center Name');
-        ?>
-    </div>  
-    <div class="col-md-6 col-sm-12 col-xs-12">
-        <?=
-        $form->field($model, 'seat')->textInput([
+    ?>
+     <?=
+        $form->field($model, 'seat', [
+            'options' => ['class' => 'form-grider cop-form design1'],
+            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+            'errorOptions' => ['class' => ' cop-form--help-block'],
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'>{input}</div>{hint}\n{error}"
+        ])->textInput([
+            'type' => 'text',
             'autofocus' => false,
-            'class' => 'c9n-ippt',
+            'maxlength' => true,
+            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+            'autocomplete' => 'off',
             'placeholder' => 'Enter Seats'
         ])->label('Seats');
-        ?>
-    </div> 
+    ?>
 
-    <div class="col-md-6 col-sm-12 col-xs-12">
-        <?=
-            $form->field($model, 'course_code', [
-                    'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
-                    'labelOptions' => ['class' => 'is__form__label ']])
-                ->dropDownList(\common\models\Course::getAllCourseDropdown(), [
-                    'class' => 'chzn-multi chzn-search', 
-                    'multiple' => 'multiple',
-                    'data-id' => !empty($model->id) ? $model->id : ''
-                    ])
-                ->label('Course');
+     <?=
+        $form->field($model, 'course_code', [
+            'options' => ['class' => 'form-grider cop-form design1'],
+            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+            'errorOptions' => ['class' => ' cop-form--help-block'],
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48'>{input}</div></div>{hint}\n{error}"
+        ])->dropDownList(\common\models\Course::getAllCourseDropdown(),  ['class' => 'chzn-select']
+        )->label('Course');
         ?>
-        
-    </div>
+
+    <?=
+        $form->field($model, 'study_medium_code', [
+            'options' => ['class' => 'form-grider cop-form design1'],
+            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+            'errorOptions' => ['class' => ' cop-form--help-block'],
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48'>{input}</div></div>{hint}\n{error}"
+        ])->dropDownList(\common\models\Medium::getStudyMediumDropdown(),  ['class' => 'chzn-select' ]
+        )->label('Medium');
+        ?>
+
+ 
+
+</div>
+
+
     <div class="col-md-6 col-sm-6 col-xs-12">
         <?=
             $form->field($model, 'study_medium_code', [
                     'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
                     'labelOptions' => ['class' => 'is__form__label ']])
-                ->dropDownList(\common\models\Medium::getStudyMediumDropdown(), ['class' => 'chzn-multi chzn-search', 'multiple' => 'multiple'])
+                ->dropDownList(\common\modelsStudyCenter::getGenderForList(), ['class' => 'chzn-multi chzn-search', 'prompt' => 'Select Gender'])
                 ->label('Medium');
         ?>
     </div>  

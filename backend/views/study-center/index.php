@@ -5,9 +5,16 @@ use yii\grid\GridView;
 use yii\helpers\Url;
 use yii\widgets\Pjax;
 
-$this->title = 'Study Center';
+$this->title = 'Summary';
 $url =  Url::toRoute(['/study-center/save']);
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
+
+$this->params['breadcrumb'][] = ['label' => 'Dashboard / Study Center Manager', 'url' => Url::toRoute(['home/index'])];
+$this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
+$this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-search', 'url' => "javascript:;", 'class' => 'js-searchBreadcrumb'];
+if(Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasStudyCenterAccrediationRole()){
+$this->params['breadcrumbMenu'][] = ['label' => 'New', 'icon' => 'fa fa-plus', 'url' => $url];
+}
 
 $genderList = \common\models\StudyCenter::getGenderForList();
 $studyCenterTypes = common\models\StudyCenter::getStudyCenterType();
@@ -23,16 +30,10 @@ if(Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()){
 if(Yii::$app->user->hasMakerRole() || Yii::$app->user->hasStudyCenterAccrediationRole()){
     $actions = '{update}';
 }
-
-$this->params['breadcrumb'][] = ['label' => 'Dashboard / Study Center Manager', 'url' => Url::toRoute(['home/index'])];
-$this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
-$this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-search', 'url' => "javascript:;", 'class' => 'js-searchBreadcrumb'];
-if(Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasStudyCenterAccrediationRole()){
-$this->params['breadcrumbMenu'][] = ['label' => 'New', 'icon' => 'fa fa-plus', 'url' => $url];
-}
 ?>
 
-<!-- Main container -->
+
+
 <?= \backend\widgets\breadcrumb\BreadcrumbWidget::widget() ?>
 <div class="adm-c-mainContainer">
     <div class="adm-c-alert__customized">
@@ -46,7 +47,7 @@ $this->params['breadcrumbMenu'][] = ['label' => 'New', 'icon' => 'fa fa-plus', '
             </div>
                 
             <div class="adm-c-tableGrid__container">
-                <div class="table__structure table__structure-scrollable">
+                <div class="table__structure">
                     <div class="table__structure__head"></div>
                     <?php Pjax::begin(['id' => 'studyCenterList']); ?>
                     <?php
