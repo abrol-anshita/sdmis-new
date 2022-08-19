@@ -3,7 +3,7 @@
 namespace common\models;
 
 use Yii;
-use common\models\base\DashboardNotification as BaseDashboardNotification;
+use common\models\base\DashboardNotificationLog as BaseDashboardNotificationLog;
 
 
 /**
@@ -11,7 +11,7 @@ use common\models\base\DashboardNotification as BaseDashboardNotification;
  *
  * @author Jasbeer Singh
  */
-class Fee extends BaseDashboardNotification
+class DashboardNotificationLog extends BaseDashboardNotificationLog
 {
     /**
      * @inheritdoc
@@ -26,7 +26,6 @@ class Fee extends BaseDashboardNotification
                     \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => ['modified_on'],
                 ],
             ],
-            \components\behaviors\GuidBehavior::className()
         ];
     }
 
@@ -45,28 +44,13 @@ class Fee extends BaseDashboardNotification
         if (isset($params['id'])) {
             $modelAQ->andWhere($tableName.'.id =:id', [':id' => $params['id']]);
         }
-
-        if (isset($params['guid'])) {
-            $modelAQ->andWhere($tableName.'.guid =:guid', [':guid' => $params['guid']]);
-        }
-        if (isset($params['academicYearCode'])) {
-            $modelAQ->andWhere($tableName.'.academic_year_code =:academicYearCode', [':academicYearCode' => $params['academicYearCode']]);
-        }
-        
-        if (isset($params['streamCode'])) {
-            $modelAQ->andWhere($tableName.'.stream_code =:streamCode', [':streamCode' => $params['streamCode']]);
-        }
-        
-        if (isset($params['courseCode'])) {
-            $modelAQ->andWhere($tableName.'.course_code =:courseCode', [':courseCode' => $params['courseCode']]);
-        }
-        
-        if (isset($params['admissionType'])) {
-            $modelAQ->andWhere($tableName.'.admission_type =:admissionType', [':admissionType' => $params['admissionType']]);
+      
+        if (isset($params['referenceType'])) {
+            $modelAQ->andWhere($tableName.'.reference_type =:referenceType', [':referenceType' => $params['referenceType']]);
         }
 
-        if (isset($params['categoryId'])) {
-            $modelAQ->andWhere($tableName.'.category_id =:categoryId', [':categoryId' => $params['categoryId']]);
+        if (isset($params['referenceId'])) {
+            $modelAQ->andWhere($tableName.'.reference_id =:referenceId', [':referenceId' => $params['referenceId']]);
         }
 
         // echo $modelAQ->createCommand()->getRawSql();die;

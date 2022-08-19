@@ -46,6 +46,29 @@ class DashboardNotificationController extends \backend\controllers\AdminControll
         ]);
     }
 
+    public function actionView($guid)
+    {
+        $model = DashboardNotification::findByGuid($guid, [
+            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+        ]);
+
+        $referenceType = \common\models\DashboardNotification::TYPE_STUDENT;
+        $referenceId = Yii::$app->student->id;
+        $exists = \common\models\DashboardNotificationLog::find()->where(['notification_id' => $model->id, 'reference_type' => $referenceType, 'reference_id' => $referenceId])->exists();
+        if (!$exists) {
+            $dashboardNotificationLogModel = new \common\models\DashboardNotificationLog();
+            $dashboardNotificationLogModel->notification_id = $model->id;
+            $dashboardNotificationLogModel->reference_type = $referenceType;
+            $dashboardNotificationLogModel->reference_id = $referenceId;
+            $dashboardNotificationLogModel->is_viewed = 1;
+            $dashboardNotificationLogModel->save();
+        }
+
+        return $this->render('view', [
+            'model' => $model
+        ]);
+    }
+
     public function actionSave($guid = NULL)
     {
         

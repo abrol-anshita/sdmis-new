@@ -23,6 +23,7 @@ use Yii;
  * @property int|null $modified_on
  *
  * @property ListType $category
+ * @property User $createdBy
  * @property DashboardNotificationDetail[] $dashboardNotificationDetails
  * @property DashboardNotificationLog[] $dashboardNotificationLogs
  * @property Media $media
@@ -50,6 +51,7 @@ class DashboardNotification extends \yii\db\ActiveRecord
             [['title', 'external_link'], 'string', 'max' => 255],
             [['guid'], 'unique'],
             [['category_id'], 'exist', 'skipOnError' => true, 'targetClass' => ListType::className(), 'targetAttribute' => ['category_id' => 'id']],
+            [['created_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['created_by' => 'id']],
             [['media_id'], 'exist', 'skipOnError' => true, 'targetClass' => Media::className(), 'targetAttribute' => ['media_id' => 'id']],
         ];
     }
@@ -85,6 +87,16 @@ class DashboardNotification extends \yii\db\ActiveRecord
     public function getCategory()
     {
         return $this->hasOne(ListType::className(), ['id' => 'category_id']);
+    }
+
+    /**
+     * Gets query for [[CreatedBy]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getCreatedBy()
+    {
+        return $this->hasOne(User::className(), ['id' => 'created_by']);
     }
 
     /**

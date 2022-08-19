@@ -3,6 +3,7 @@
 namespace frontend\controllers;
 
 use common\models\AcademicYear;
+use common\models\base\DashboardNotificationLog;
 use common\models\Block;
 use common\models\caching\ModelCache;
 use common\models\ExistingStudent;
@@ -1366,6 +1367,41 @@ class HomeController extends AppController
     public function actionDigitalLibrary()
     {
         return $this->render('digital-library');
+    }
+
+    public function actionDashboardNotifications() {
+        $searchModel = new \common\models\search\DashboardNotificationSearch();
+        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+
+        return $this->render('dashboard-notification/index', [
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider,
+        ]);
+    }
+
+    public function actionDashboardNotificationDetail($guid) {
+        $model = \common\models\DashboardNotification::findByGuid($guid, [
+            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+        ]);
+
+        if (empty($model)) {
+            throw new \components\exceptions\AppException('Oops!! No record found');
+        }
+        $referenceType = \common\models\DashboardNotification::TYPE_STUDENT;
+        $referenceId = Yii::$app->student->id;
+        $exists = \common\models\DashboardNotificationLog::find()->where(['notification_id' => $model->id, 'reference_type' => $referenceType, 'reference_id' => $referenceId])->exists();
+        if (!$exists) {
+            $dashboardNotificationLogModel = new \common\models\DashboardNotificationLog();
+            $dashboardNotificationLogModel->notification_id = $model->id;
+            $dashboardNotificationLogModel->reference_type = $referenceType;
+            $dashboardNotificationLogModel->reference_id = $referenceId;
+            $dashboardNotificationLogModel->is_viewed = 1;
+            $dashboardNotificationLogModel->save();
+        }
+
+        return $this->render('dashboard-notification/view', [
+            'model' => $model
+        ]);
     }
 
 }

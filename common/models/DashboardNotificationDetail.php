@@ -3,7 +3,7 @@
 namespace common\models;
 
 use Yii;
-use common\models\base\DashboardNotification as BaseDashboardNotification;
+use common\models\base\DashboardNotificationDetail as BaseDashboardNotificationDetail;
 
 
 /**
@@ -11,7 +11,7 @@ use common\models\base\DashboardNotification as BaseDashboardNotification;
  *
  * @author Jasbeer Singh
  */
-class Fee extends BaseDashboardNotification
+class DashboardNotificationDetail extends BaseDashboardNotificationDetail
 {
     /**
      * @inheritdoc

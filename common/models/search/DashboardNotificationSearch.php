@@ -19,6 +19,7 @@ class DashboardNotificationSearch extends DashboardNotification
     {
         return [
             [['created_on', 'created_by', 'modified_on', 'modified_by'], 'integer'],
+            [['title', 'start_date', 'end_date'], 'string'],
             [['is_active'], 'safe'],
         ];
     }
@@ -58,6 +59,46 @@ class DashboardNotificationSearch extends DashboardNotification
             // uncomment the following line if you do not want to return any records when validation fails
             // $query->where('0=1');
             return $dataProvider;
+        }
+
+        if (Yii::$app->student->id) {
+            $studentModel = Yii::$app->student->identity;
+            $query->innerJoin('dashboard_notification_detail', 'dashboard_notification_detail.notification_id = dashboard_notification.id');
+            $query->andFilterWhere([
+                'dashboard_notification.type' => DashboardNotification::TYPE_STUDENT,
+                'dashboard_notification_detail.academic_year_code' => $studentModel->academic_year_code,
+                'dashboard_notification_detail.stream_code' => $studentModel->stream_code,
+                'dashboard_notification_detail.block_code' => $studentModel->block_code,
+                'dashboard_notification_detail.course_code' => $studentModel->course_code,
+                'dashboard_notification_detail.application_status' => $studentModel->application_status,
+                'dashboard_notification_detail.pay_status' => $studentModel->pay_status,
+            ]);
+            $query->andFilterWhere(['<=', 'start_date', date('Y-m-d')]);
+            $query->andFilterWhere(['>=', 'end_date', date('Y-m-d')]);
+        } elseif (Yii::$app->user->identity->role_id == \common\models\Role::ROLE_REGIONALCENTER) {
+            $userConnection = \common\models\UserConnection::findByUserId(Yii::$app->user->identity->id);
+            if ($userConnection && isset($userConnection['regional_code']) && !empty($userConnection['regional_code'])) {
+                $query->leftJoin('dashboard_notification_detail', 'dashboard_notification_detail.notification_id = dashboard_notification.id and dashboard_notification_detail.reference_type=' . DashboardNotification::TYPE_REGIONAL);
+                $query->andWhere(['or', ['dashboard_notification_detail.reference_id' => [0, $userConnection['regional_code']]], ['dashboard_notification.created_by' => Yii::$app->user->id]]);
+            }
+        } elseif (Yii::$app->user->identity->role_id == \common\models\Role::ROLE_STUDYCENTER) {
+            $userConnection = \common\models\UserConnection::findByUserId(Yii::$app->user->identity->id);
+            if ($userConnection && isset($userConnection['study_center_id']) && !empty($userConnection['study_center_id'])) {
+                $query->innerJoin('dashboard_notification_detail', 'dashboard_notification_detail.notification_id = dashboard_notification.id');
+                $query->andFilterWhere([
+                    'in',
+                    'dashboard_notification_detail.reference_type', [DashboardNotification::TYPE_AI, DashboardNotification::TYPE_AVI, DashboardNotification::TYPE_AA]
+                ]);
+                $query->andWhere(['or', ['dashboard_notification_detail.reference_id' => [0, $userConnection['study_center_id']]], ['dashboard_notification.created_by' => Yii::$app->user->id]]);
+            }            
+        }
+
+        if (!empty($this->start_date)) {
+            $query->andFilterWhere(['>=', 'start_date', $this->start_date]);
+        }
+
+        if (!empty($this->end_date)) {
+            $query->andFilterWhere(['>=', 'end_date', $this->end_date]);
         }
 
         // grid filtering conditions

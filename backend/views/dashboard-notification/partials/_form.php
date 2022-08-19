@@ -204,7 +204,7 @@ $form = ActiveForm::begin([
         <div class="form-group">
             <div class="grouping equal-button grouping__leftAligned">
                 <?= Html::submitButton((isset($model->guid) && !empty($model->guid)) ? 'Update' : 'Create', ['class' => 'button blue small', 'name' => 'button']) ?>
-                <a href="<?= Url::toRoute(['dashboardNotification/index']) ?>" class="button grey small">Cancel</a>            
+                <a href="<?= Url::toRoute(['dashboard-notification/index']) ?>" class="button grey small">Cancel</a>            
             </div>
         </div>
     </div>

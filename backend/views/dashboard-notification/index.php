@@ -116,23 +116,38 @@ $notificationType = \common\models\ListType::getListTypeDropdown(\common\models\
                                     [
                                         'header' => 'Action',
                                         'class' => 'yii\grid\ActionColumn',
-                                        'template' => '{update} {delete}',
+                                        'template' => '{update} {delete} {view}',
                                         'buttons' => [
                                             'update' => function ($url, $model, $key) {
-                                                return Html::a('<i class="fa fa-pencil"></i>', yii\helpers\Url::toRoute(['dashboard-notification/save', 'guid' => $model->guid]), [
-                                                    'title' => Yii::t('yii', 'Update'),
-                                                    'class' => 'update'
-                                                ]);
+                                                if ($model->created_by == Yii::$app->user->id) {
+                                                    return Html::a('<i class="fa fa-pencil"></i>', yii\helpers\Url::toRoute(['dashboard-notification/save', 'guid' => $model->guid]), [
+                                                        'title' => Yii::t('yii', 'Update'),
+                                                        'class' => 'update'
+                                                    ]);
+                                                }
+                                                return '';
+                                                
                                             },
                                             'delete' => function ($url, $model, $key) {
-                                                return Html::a('<i class="fa fa-trash"></i>', yii\helpers\Url::toRoute(['dashboard-notification/delete', 'guid' => $model->guid]), [
-                                                    'title' => Yii::t('yii', 'Delete'),
-                                                    'data-confirm' => Yii::t('yii', 'Are you sure to delete this record?'),
-                                                    'data-method' => 'post',
-                                                    'data-pjax' => '0',
-                                                    'class' => 'delete'
-                                                ]);
+                                                if ($model->created_by == Yii::$app->user->id) {
+                                                    return Html::a('<i class="fa fa-trash"></i>', yii\helpers\Url::toRoute(['dashboard-notification/delete', 'guid' => $model->guid]), [
+                                                        'title' => Yii::t('yii', 'Delete'),
+                                                        'data-confirm' => Yii::t('yii', 'Are you sure to delete this record?'),
+                                                        'data-method' => 'post',
+                                                        'data-pjax' => '0',
+                                                        'class' => 'delete'
+                                                    ]);
+                                                }
                                             },
+                                            'view' => function ($url, $model, $key) {
+                                                if ($model->created_by != Yii::$app->user->id) {
+                                                    return Html::a('<i class="icon fa fa-eye"></i>', yii\helpers\Url::toRoute(['dashboard-notification/view', 'guid' => $model->guid]), [
+                                                        'title' => Yii::t('yii', 'View'),
+                                                        'class' => 'view'
+                                                    ]);
+                                                }
+                                                return '';
+                                            }
                                         ],
                                         'headerOptions' => [
                                             'width' => '15%',
