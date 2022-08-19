@@ -2,7 +2,7 @@
 $searchParams = Yii::$app->request->queryParams;
 $form = \yii\bootstrap\ActiveForm::begin([
     'id' => 'LabPracticalForm',
-    'action' => \yii\helpers\Url::toRoute(['video-gallery/index']),
+    'action' => \yii\helpers\Url::toRoute(['lab-practical/index']),
     'method' => 'GET',
 ]);
 ?>

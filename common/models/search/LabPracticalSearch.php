@@ -74,7 +74,7 @@ class LabPracticalSearch extends Model
             'is_chapter' => SORT_ASC,
         ]);
 
-        $query->andFilterWhere(['like', 'lab_pratical.title', $this->title]);
+        $query->andFilterWhere(['like', 'lab_practical.title', $this->title]);
 
         return $dataProvider;
     }
