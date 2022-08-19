@@ -10,12 +10,12 @@
    $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
    
    $queryString = '';
-   if(!empty(\Yii::$app->request->queryParams)) {
+    if(!empty(\Yii::$app->request->queryParams)) {
        $queryString = '?'.http_build_query(\Yii::$app->request->queryParams);
-   }
+    }
    
-   $actionDropdown = '';
-   if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasOnDemandMakerRole()) {
+    $actionDropdown = '';
+    if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasOnDemandMakerRole()) {
    
        $role = Yii::$app->user->hasOnDemandMakerRole() ? 'maker' : '';
    
@@ -35,10 +35,10 @@
                }
                $actionDropdown .= "</select>"
                . "</div></div></div>"
-               . "<div class='filters-wrapper__action mb-0'><div class='adm-c-button cml-10'><a href='javascript:;' class='btn theme-button adm-u-pad15_22 text-light mb-1'>Apply</a></div></div></div>";
-   }
+               . "<div class='filters-wrapper__action mb-0'><div class='adm-c-button cml-10'><a href='javascript:;' class='btn theme-button adm-u-pad15_22 text-light mb-1 triggerAction'>Apply</a></div></div></div>";
+    }
    
-   if (Yii::$app->user->hasMakerRole()) {
+    if (Yii::$app->user->hasMakerRole()) {
        $role = Yii::$app->user->hasOnDemandMakerRole() ? 'rcmaker' : '';
        $actionDropdown = "<div class='cog-select'>"
                . "<select class='chzn-select selectAction' data-role='$role'>"
@@ -48,9 +48,9 @@
                . "</select>"
                . "</div>"
                . "<a href='javascript:;' class='button small grey triggerAction'>Apply</a>";
-   }
+    }
    
-   if (Yii::$app->user->hasNodalCenterRole()) {
+    if (Yii::$app->user->hasNodalCenterRole()) {
        $actionDropdown = "<div class='cog-select'>"
                . "<select class='chzn-select selectAction'>"
                . "<option value=''>Select Action</option>"
@@ -60,45 +60,43 @@
                . "</select>"
                . "</div>"
                . "<a href='javascript:;' class='button small grey triggerAction'>Apply</a>";
-   }
+    }
    
    if (Yii::$app->user->hasStudyCenterRole()) {
        $actionDropdown = "<div class='cog-select'>"
-               . "<select class='chzn-select selectAction'>"
-               . "<option value=''>Select Action</option>"
-               . "<option value='sendMessage'>Send Message</option>"
-               . "<option value='sendEmail'>Send Email</option>";
-       
-               if(!empty($searchModel->unpaid)&& Yii::$app->user->isForeignStudyCenter()){
-                   $actionDropdown .= "<option value='bulkPayment' data-user='studycent'>Bulk Payment</option>";
-               }
-   
-               if(!empty($searchModel->ooscUnpaid)){
-                   $actionDropdown .= "<option value='bulkPayment' data-user='studycent'>Bulk Payment</option>";
-               }
-               
-               $actionDropdown .= "</select>"
-               . "</div>"
-               . "<a href='javascript:;' class='button small grey triggerAction'>Apply</a>";
-              }
-                if (Yii::$app->user->hasProjectManagerRole()) {
-                    $actionDropdown = "<div class='cog-select'>"
-                            . "<select class='chzn-select selectAction'>";
-                    if (Yii::$app->controller->action->id == 'approved') {
-                        $actionDropdown .= "<option value='pmBulkPaymentExamFee'>Bulk Payment Exam Fee</option>";
-                    }
-                    if (Yii::$app->controller->action->id == 'unpaid') {
-                        $actionDropdown .= "<option value='pmBulkPayment'>Bulk Payment Admission</option>";
-                    }    
-                    $actionDropdown .= "</select></div><a href='javascript:;' class='button small grey triggerAction'>Apply</a>";
-                }
-                $this->registerJs('CommonStudentController.listing();');
-                ?>
-            <div class="adm-c-tableGrid__wrapper__head">
-                <?= $this->render('partials/_search-form.php', ['model' => $searchModel, 'url' => isset($searchUrl) ? $searchUrl : '']) ?>
-            </div>
+        . "<select class='chzn-select selectAction'>"
+        . "<option value=''>Select Action</option>"
+        . "<option value='sendMessage'>Send Message</option>"
+        . "<option value='sendEmail'>Send Email</option>";
 
+        if(!empty($searchModel->unpaid)&& Yii::$app->user->isForeignStudyCenter()){
+            $actionDropdown .= "<option value='bulkPayment' data-user='studycent'>Bulk Payment</option>";
+        }
 
+        if(!empty($searchModel->ooscUnpaid)){
+            $actionDropdown .= "<option value='bulkPayment' data-user='studycent'>Bulk Payment</option>";
+        }
+        
+        $actionDropdown .= "</select>"
+        . "</div>"
+        . "<a href='javascript:;' class='button small grey triggerAction'>Apply</a>";
+        }
+        if (Yii::$app->user->hasProjectManagerRole()) {
+            $actionDropdown = "<div class='cog-select'>"
+                    . "<select class='chzn-select selectAction'>";
+            if (Yii::$app->controller->action->id == 'approved') {
+                $actionDropdown .= "<option value='pmBulkPaymentExamFee'>Bulk Payment Exam Fee</option>";
+            }
+            if (Yii::$app->controller->action->id == 'unpaid') {
+                $actionDropdown .= "<option value='pmBulkPayment'>Bulk Payment Admission</option>";
+            }    
+            $actionDropdown .= "</select></div><a href='javascript:;' class='button small grey triggerAction'>Apply</a>";
+        }
+    $this->registerJs('CommonStudentController.listing();');
+?>
+<div class="adm-c-tableGrid__wrapper__head">
+    <?= $this->render('partials/_search-form.php', ['model' => $searchModel, 'url' => isset($searchUrl) ? $searchUrl : '']) ?>
+</div>
 
 <div class="row">
     <div class="col-md-12 col-sm-12 col-xs-12">
@@ -123,23 +121,22 @@
                     </div>
                     <?= $this->render('partials/_search-form.php', ['model' => $searchModel, 'url' => isset($searchUrl) ? $searchUrl : '']) ?>
                 </div>
-                <div class="adm-c-tableGrid__container adm-c-tableGrid__container--scrolling">
-                <div class="table__structure"> 
                 <?php
                 $gridView = GridView::begin([
                             'tableOptions' => [
                                 'class' => 'table'
                             ],
                             'dataProvider' => $dataProvider,
-                            'summary' => "<div class='summary'>Showing <b>{begin} - {end}</b> of <b>{totalCount}</b> items.</div>",
-                            'layout' => "<div class='table--additionalOptions'><div class='select-section'>$actionDropdown</div><div class='badges'><span class='bg__grey badge_color__element'>Missing AI Center</span><span class='bg__green badge_color__element'>Verified</span><span class='bg__red badge_color__element'>Rejected</span><span class='bg__yellow badge_color__element'>Doc Required</span><span class='bg__orange badge_color__element'>Doc Reuploaded</span></div></div><div class='table__bottom-section table__bottom-section--border-bottom'><div class='summary'>{summary}</div>\n<div class='table__bottom-section--pagination'>{pager}</div></div>\n<div class='table-responsive scrolling $noDataClass'>{items}</div>\n<div class='table__bottom-section'><div class='summary'>{summary}</div>\n<div class='table__bottom-section--pagination'>{pager}</div></div>",
-                            'formatter' => ['class' => 'yii\i18n\Formatter', 'nullDisplay' => ''],
-                            'emptyTextOptions' => ['class' => 'empty text-center'],
-                            'pager' => [
-                                'prevPageLabel' => 'Previous',
-                                'nextPageLabel' => 'Next',
-                                'firstPageLabel' => '<<',
-                                'lastPageLabel' => '>>',
+                            'summary' => "<div class=''>Showing <strong>{begin} - {end}</strong> of <strong>{totalCount}</strong> items.</div>",
+                            'layout' => "<div class='adm-u-flexed adm-u-align-center flex-column flex-md-row adm-u-justify-btw'><div class='w100p col-12 col-md-5'>$actionDropdown</div><div class='badges w100p adm-u-flexed flex-column flex-md-row adm-u-justify-end'><span class='bg__grey badge_color__element'>Missing AI Center</span><span class='bg__green badge_color__element'>Verified</span><span class='bg__red badge_color__element'>Rejected</span><span class='bg__yellow badge_color__element'>Doc Required</span><span class='bg__orange badge_color__element'>Doc Reuploaded</span></div></div><div class='summary adm-u-flexed adm-u-align-center adm-u-justify-btw cmb-15'><div class='grid__results-summary'>{summary}</div><div class='summary-actions'>{pager}</div></div><div class='adm-c-tableGrid__box table-responsive withScroll $noDataClass'>{items}</div><div class='summary adm-u-flexed adm-u-align-center adm-u-justify-btw cmb-15'><div class='grid__results-summary'>{summary}</div><div class='summary-actions'>{pager}</div></div>",
+                                'emptyTextOptions' => ['class' => 'empty text-center'],
+                                'formatter' => ['class' => 'yii\i18n\Formatter', 'nullDisplay' => ''],
+                                'pager' => [
+                                    'options' => ['class' =>  'pagination  cmr-10'],
+                                    'prevPageLabel' => 'Previous',
+                                    'nextPageLabel' => 'Next',
+                                    'linkOptions' => ['class' => 'page-link'],
+                                    'linkContainerOptions' => ['class' => 'page-item']
                             ],
                             'rowOptions' => function ($model) {
                     
@@ -495,7 +492,5 @@
             
             $gridView->end();
             ?>
-            </div>
-            </div>
     </div>
 </div>
