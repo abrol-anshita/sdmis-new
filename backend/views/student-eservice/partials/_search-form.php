@@ -327,21 +327,24 @@ if(Yii::$app->user->hasStudentEserviceViewerRole()){
                 </div>
             </div>
         </div>
+
+        <div class="action-button">
+        <?= \yii\helpers\Html::submitButton('Search', ['class' => 'btn btn-primary adm-u-pad10_30 theme-button ml-3 mb-3', 'type' => 'submit']) ?>
+      
+      <?= \yii\helpers\Html::submitButton('Export', ['class' => 'btn  adm-u-pad10_30 ml-3 mb-3 btn-secondary   eservice_export']) ?>
+
+
+      <?= \yii\helpers\Html::submitButton('Address', ['class' => 'btn btn-primary adm-u-pad10_30 theme-button ml-3 mb-3 eservice_address_export']) ?>
+
+
+      <a href="<?= yii\helpers\Url::toRoute(['/'.Yii::$app->request->getPathInfo()]) ?>" class="btn  adm-u-pad10_30 ml-3 mb-3 btn-secondary ">Reset</a>
+        </div>
+
+
      </div>
  </div>
 
-        <li class="action-button">
-            <?= \yii\helpers\Html::submitButton('Search', ['class' => 'button blue small', 'type' => 'submit']) ?>
-        </li>
-         <li class="action-button">
-            <?= \yii\helpers\Html::submitButton('Export', ['class' => 'button blue small eservice_export']) ?>
-        </li>
-        <li class="action-button">
-            <?= \yii\helpers\Html::submitButton('Address', ['class' => 'button blue small eservice_address_export']) ?>
-        </li>
-        <li class="action-button">
-            <a href="<?= yii\helpers\Url::toRoute(['/'.Yii::$app->request->getPathInfo()]) ?>" class="button grey small has-margin-left-10">Reset</a>
-         </li>
-    </ul>
+           
+     
 </div>
 <?php \yii\bootstrap\ActiveForm::end(); ?>
