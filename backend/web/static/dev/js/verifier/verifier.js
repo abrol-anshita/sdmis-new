@@ -242,11 +242,11 @@ var VerifierController = (function ($) {
                     buttons: {
                         confirm: {
                             label: 'Yes',
-                            className: 'button blue small'
+                            className: 'btn btn-info text-white'
                         },
                         cancel: {
                             label: 'Cancel',
-                            className: 'button grey small'
+                            className: 'btn btn-secondary text-white'
                         }
                     },
                     callback: function (result) {
