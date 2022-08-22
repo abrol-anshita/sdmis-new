@@ -22,7 +22,7 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
                 <div class="adm-c-tableGrid__wrapper__head flash_message-ajax">
                    
                     <section class="adm-c-tableGrid__container">
-                        <div class="table__structure table__structure-scrollable">
+                        <div class="">
                             <div class="table__structure__head">
             
                                 <?= $this->render('partials/_search-form.php', ['model' => $searchModel]) ?>
@@ -147,10 +147,10 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
                                                 ],
                                                 'headerOptions' => [
                                                     'width' => '15%',
-                                                    'class' => 'scrolling__element head'
+                                                    'class' => 'action__column'
                                                 ],
                                                 'contentOptions' => [
-                                                    'class' => 'scrolling__element'
+                                                    'class' => 'action__column'
                                                 ]
                                             ],
                                         ],
