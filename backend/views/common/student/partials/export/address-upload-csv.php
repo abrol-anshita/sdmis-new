@@ -52,9 +52,18 @@ $this->registerJS('CommonStudentController.addressExport();');
             ->label('Upload CSV');
       ?>
     </div>
-
-      
-        <?= \yii\helpers\Html::submitButton('Download CSV Format', ['class' => 'btn btn-primary adm-u-pad10_30 theme-button mb-3 pull-left', 'name' => 'submit', 'value' => 'csvFormat', 'onclick' => 'this.form.submitted=this.value']) ?>
+    <div class="row">
+    <div class="col-md-12 col-xs-12">
+        <div class="form-group">
+            <div class="grouping equal-button grouping__leftAligned">
+            <?= \yii\helpers\Html::submitButton('Download CSV Format', ['class' => 'btn btn-primary adm-u-pad10_30 theme-button mb-3 pull-left', 'name' => 'submit', 'value' => 'csvFormat', 'onclick' => 'this.form.submitted=this.value']) ?>
         <?= \yii\helpers\Html::submitButton('Export', ['class' => 'btn btn-primary adm-u-pad10_30 theme-button mb-3 pull-right', 'name' => 'submit', 'value' => 'export', 'onclick' => 'this.form.submitted=this.value']) ?>
 
+
+            </div>
+        </div>
+    </div>
+</div>
+      
+      
 <?php \yii\bootstrap\ActiveForm::end(); ?>

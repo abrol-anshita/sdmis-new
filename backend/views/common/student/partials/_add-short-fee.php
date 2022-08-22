@@ -48,7 +48,7 @@ if (in_array($model->stream_code, [Stream::STREAM_5CODE])) {
             ->label('Account_head');
         ?>
 
-<?=
+   <?=
         $form->field($model, 'amount', [
             'options' => ['class' => 'form-grider cop-form design1'],
             'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
@@ -73,20 +73,23 @@ if (in_array($model->stream_code, [Stream::STREAM_5CODE])) {
             'maxlength' => true, 
             'class' => 'date_of_birth cop-form--container-field fs14__regular adm-u-fieldHeight48',
             'autocomplete' => 'off',
-            'placeholder' =>  'comment'
+            'placeholder' =>  'Comment'
         ])  ->label('Comment');
     ?>
-  <?=
+
+    <?=
             $form->field($model, 'short_fee_type', [
                 'options' => ['class' => 'form-grider cop-form design1'],
                 'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
                 'errorOptions' => ['class' => ' cop-form--help-block'],
                 'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48'>{input}</div></div>{hint}\n{error}"
             ])
-            ->dropDownList([AccountHead::DOMESTIC_SHORT_FEE => 'Domestic',AccountHead::FOREIGN_SHORT_FEE => 'Foreign' ])
-            ->label('Select Short Fee Type');
+            ->dropDownList([AccountHead::DOMESTIC_SHORT_FEE => 'Domestic',AccountHead::FOREIGN_SHORT_FEE => 'Foreign'] ,[
+                'class' => 'chzn-select',
+                'prompt' => 'Select Short Fee Type'
+            ]);
         ?>
-        
+
  
 
                         <div class="col-md-4 col-sm-12 col-xs-4 short-fee-type hide">
@@ -135,8 +138,8 @@ if (in_array($model->stream_code, [Stream::STREAM_5CODE])) {
                         <div class="col-md-12 col-xs-12">
                             <div class="form-group">
                                 <div class="grouping equal-button grouping__leftAligned">
-                                    <?= Html::submitButton('Submit', ['class' => 'button blue small', 'name' => 'button']) ?>
-                                    <a href="<?= yii\helpers\Url::toRoute([$backUrl]) ?>" class="button small grey">Back</a>
+                                    <?= Html::submitButton('Submit', ['class' => 'btn btn-primary adm-u-pad10_30 theme-button mt-3 mb-3', 'name' => 'button']) ?>
+                                    <a href="<?= yii\helpers\Url::toRoute([$backUrl]) ?>" class="btn  adm-u-pad10_30 ml-3 mb-3 mt-3 btn-secondary ">Back</a>
                                 </div>
                             </div>
                         </div>

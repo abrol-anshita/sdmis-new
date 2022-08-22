@@ -14,8 +14,9 @@
    </div>
    <div class="adm-c-tabbing adm-c-tabbing-xs design5 withBorder">
       <ul class="adm-c-tabbing__nav js-navTabs nav-tabs nav u-flexed">
-         <li class="<?= (isset($tab) && $tab === 'form') ? 'active' : '' ?>"><a  class="adm-c-tabbing__nav__link  active" href="<?= \yii\helpers\Url::toRoute(['address-export/index']) ?>">Form</a></li>
-         <li class="<?= (isset($tab) && $tab === 'uploadCSV') ? 'active' : '' ?>"><a class="adm-c-tabbing__nav__link  " href="<?= \yii\helpers\Url::toRoute(['address-export/upload-csv']) ?>">Upload CSV</a></li>
+      <li><a class="adm-c-tabbing__nav__link  <?= (isset($tab) && $tab === 'form')  ? 'active' : '' ?>"  href="<?= \yii\helpers\Url::toRoute(['address-export/index']) ?>">Form</a></li>
+      <li><a class="adm-c-tabbing__nav__link  <?= (isset($tab) && $tab === 'uploadCSV')  ? 'active' : '' ?>"  href="<?= \yii\helpers\Url::toRoute(['address-export/upload-csv']) ?>">Upload CSV</a></li>
+      
       </ul>
       <div class="adm-basicBlock white adm-u-pad20_25">
          <?php if (isset($tab) && $tab == 'form'): ?>
