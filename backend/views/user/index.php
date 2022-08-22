@@ -141,7 +141,7 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
 //                                                                    'data-confirm' => Yii::t('yii', 'Are you sure to delete this record?'),
 //                                                                    'data-method' => 'post',
                                                                     'data-pjax' => '0',
-                                                                   'class' => ' dropdown-item delete deleteRecord'
+                                                                   'class' => ' dropdown-item delete deleteRecord deleteConfirmation'
                                                         ]).'</li>';
                                                     },
                                                 ],

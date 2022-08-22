@@ -14,7 +14,7 @@ $form = ActiveForm::begin([
     ],
 ]);
 ?>
-<div class="adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col3">
+<div class="adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col2">
   
     <?=
         $form->field($model, 'name', [
@@ -41,27 +41,42 @@ $form = ActiveForm::begin([
             'autocomplete' => 'off',
             'placeholder' => 'External Link'
         ]); 
-        ?>
-    </div>
-    <div class="col-md-4 col-sm-12">
-        <?=
-                $form->field($model, 'is_active', [
-                    'template' => "{label}\n{input}\n{hint}\n{error}",
-                ])
-                ->dropDownList(
-                        ['1' => 'Active', '0' => 'Inactive'], ['class' => 'chzn-select']
-                )->label('Status');
-        ?>
-    </div>
-    <div class="col-md-4 col-sm-12">
-        <?=
-        $form->field($model, 'display_order')->textInput([
+    ?>
+    <?=
+        $form->field($model, 'is_active', [
+            'options' => ['class' => 'form-grider cop-form design1'],
+            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+            'errorOptions' => ['class' => ' cop-form--help-block'],
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title '>{label}</div></div><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48'>{input}</div></div>{hint}\n{error}"
+        ])->dropDownList(
+            ['1' => 'Active', '0' => 'Inactive'],
+            ['class' => 'chzn-select']
+        )->label('Status');
+    ?>
+    <?=
+        $form->field($model, 'display_order', [
+            'options' => ['class' => 'form-grider cop-form design1'],
+            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+            'errorOptions' => ['class' => ' cop-form--help-block'],
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title'>{label}</div></div><div class='cop-form--container'>{input}</div>{hint}\n{error}"
+        ])->textInput([
             'autofocus' => false,
-            'class' => 'c9n-ippt',
+            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+            'autocomplete' => 'off',
             'placeholder' => 'Display Order'
-        ]); 
-        ?>
-    </div>
+        ])->label('Display Order');
+    ?>
+
+    <?=
+        $form->field($model, 'file', [
+            'template' => "{label}\n <div class='form-group'>
+                            <div class='cop-form--container'><div class='cop-form__uploader design2 design2--auto'id='supportDocument'><span class='cop-form__uploader--btn'><i class='fa fa-arrow-up' ></i></span><p class='cop-form__uploader--text'><span>Upload images, pdf &amp; doc extra</span></p> {input} \n{error}</div></div> </div> \n{hint}",
+            'options' => ['class' => 'form-grider cop-form design1'],
+            'labelOptions' => ['class' => 'head-wrapper']])
+        ->fileInput(['class' => 'd-none upload',])
+        ->label('Select File (Click here to upload)');
+    ?>
+    
 </div>
 
   
