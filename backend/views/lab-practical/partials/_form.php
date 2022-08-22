@@ -9,7 +9,7 @@ use common\models\Subject;
 use common\models\LabPractical;
 
 $this->registerJs('ExaminerController.upload()');
-$this->registerJs('CommonStudentController.getSubject()');
+$this->registerJs('CommonStudentController.getlabSubject()');
 ?>
 <?php
 $form = ActiveForm::begin([
