@@ -10,7 +10,7 @@ $feeLabels = \common\models\FeeDetail::getFeeType();
 ?>
 
 <div class="clearfix"></div>
-<div class="u-generic__box design2 cmt-10">
+<div class="u-generic__box design2">
   <div class="adm-c-readOnly__screen design1">
     <div class="adm-c-sectionHeader design4">
       <div class="adm-c-sectionHeader__container">

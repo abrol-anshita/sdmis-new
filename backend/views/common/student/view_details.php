@@ -466,7 +466,6 @@ $this->registerJs('CropController.crop();');
     <?php endif; ?>
     <?php if (yii\helpers\ArrayHelper::isIn($model->stream_code, [common\models\Stream::STREAM_1CODE, common\models\Stream::STREAM_2CODE, common\models\Stream::STREAM_5CODE]) && !\Yii::$app->user->hasStudyCenterRole() && !\Yii::$app->user->hasTocManagerRole()): ?>
         <?= $this->render('partials/_study_center_details.php', ['model' => $model]) ?>
-        <?= $this->render('partials/_previous_qualification.php', ['model' => $model]) ?>
     <?php endif; ?>
         <?= $this->render('partials/_previous_qualification.php', ['model' => $model]) ?>
         <?= $this->render('partials/_subjects.php', ['model' => $model]) ?>
@@ -481,7 +480,7 @@ $this->registerJs('CropController.crop();');
         <?= $this->render('partials/_transaction-details', ['model' => $model]) ?>
     <?php endif; ?>
     <?php if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasOnDemandMakerRole() || Yii::$app->user->hasOnDemandCheckerRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasNepiaMakerRole() || Yii::$app->user->hasNepiaCheckerRole()): ?>
-        <a href="<?= yii\helpers\Url::toRoute(['add-short-fee', 'guid' => $model->guid]) ?>" class="btn btn-info mb-3 pull-right ">Add Short Fee</a>
+        <a href="<?= yii\helpers\Url::toRoute(['add-short-fee', 'guid' => $model->guid]) ?>" class="btn btn-info mb-3 text-white pull-right ">Add Short Fee</a>
     <?php endif; ?>
 </div>
 <?=

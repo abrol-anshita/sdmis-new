@@ -22,7 +22,7 @@ if (Yii::$app->user->hasVerifierRole()) {
 }
 ?>
 <div class="clearfix"></div>
-<div class="u-generic__box design2 cmt-15">
+<div class="u-generic__box design2">
     <div class="adm-c-readOnly__screen design1">
         <div class="adm-c-sectionHeader design4">
             <div class="adm-c-sectionHeader__container">
