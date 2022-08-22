@@ -113,7 +113,7 @@
          </div>
       </div>
    </div>
-   <?php
+    <?php
       $gridView = GridView::begin([
         'tableOptions' => [
          'class' => 'table'
@@ -459,7 +459,7 @@
                                        return '';
                                    },
                                    'delete' => function ($url, $model, $key) {
-                                       return '<li class="red"><a  class="dropdown-item"href="' . yii\helpers\Url::toRoute(['delete', 'guid' => $model->guid]) . '" class ="deleteRecord"><i class="icon fa fa-trash"></i> Delete</a></li>';
+                                       return '<li class="red"><a  class="dropdown-item"href="' . yii\helpers\Url::toRoute(['delete', 'guid' => $model->guid]) . '" class =" deleteConfirmation"><i class="icon fa fa-trash"></i> Delete</a></li>';
                                    },
                                    'result_entry' => function ($url, $model, $key) {
                                        if($model->stream_code == \common\models\Stream::STREAM_5CODE  && $model->academic_year_code != \common\models\AcademicYear::getActiveAcademicYearCode(\common\models\Stream::STREAM_1CODE)){
@@ -481,6 +481,53 @@
                ],
            ]);
            
-           $gridView->end();
-           ?>
+    $gridView->end();
+    ?>
 </div>
+
+<div id="exportModal" class="modal modal__wrapper fade">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                <h4 class="modal-title">Export Options</h4>
+            </div>
+            <div class="modal-body">
+                <table class="table">
+                    <tbody>
+                        <tr>
+                            <td><label><input type="checkbox" class="export--options" name="export[option]" value="reference_no"> <span>Reference Number</span></label></td>
+                            <td><label><input type="checkbox" class="export--options" name="export[option]" value="enrollment_no"> <span>Enrollment Number</span></label></td>
+                            <td><label><input type="checkbox" class="export--options" name="export[option]" value="name"> <span>Name</span></label></td>
+                        </tr>
+                        <tr>
+                            <td><label><input type="checkbox" class="export--options" name="export[option]" value="stream_code"> <span>Stream</span></label></td>
+                            <td><label><input type="checkbox" class="export--options" name="export[option]" value="course_code"> <span>Course</span></label></td>
+                            <td><label><input type="checkbox" class="export--options" name="export[option]" value="medium_code"> <span>Medium</span></label></td>
+                        </tr>
+                       <tr>
+                            <td><label><input type="checkbox" class="export--options" name="export[option]" value="application_staus"> <span>Status</span></label></td>
+                            <td><label><input type="checkbox" class="export--options" name="export[option]" value="state_code"> <span>State</span></label></td>
+                            <td><label><input type="checkbox" class="export--options" name="export[option]" value="created_on"> <span>Date</span></label></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="button grey small" data-dismiss="modal">Close</button>
+                <button type="button" class="button blue small exportForm">Export</button>
+            </div>
+        </div>
+    </div>
+</div>
+<?php
+    $form = ActiveForm::begin([
+        'id' => 'indexForm',
+        'action' => ['/student/download-address'],
+        'options' => [
+            'autocomplete' => 'off'
+        ],
+    ]);
+?>
+<?= Html::hiddenInput('studentIds', '', ['id' => 'selectedStudents'])?>
+<?php ActiveForm::end(); ?>
