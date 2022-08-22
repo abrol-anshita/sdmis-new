@@ -111,14 +111,8 @@ $form = ActiveForm::begin([
         ?>
     </div>
 </div>
-<div class="row">
-    <div class="col-md-12 col-xs-12">
-        <div class="form-group">
-            <div class="grouping equal-button grouping__leftAligned">
-                <?= Html::submitButton((isset($model->guid) && !empty($model->guid)) ? 'Update' : 'Create', ['class' => 'button blue small', 'name' => 'button']) ?>
-                <a href="<?= Url::toRoute(['lab-practical/index']) ?>" class="button grey small">Cancel</a>            
-            </div>
-        </div>
-    </div>
+<div class="adm-u-flexed adm-u-justify-start cmt-20">
+    <?= Html::submitButton($model->isNewRecord ? 'Create' : 'Update', ['class' => 'btn btn-primary adm-u-pad10_30 theme-button mb-3', 'name' => 'user-button']) ?>
+    <a href="<?= Url::toRoute(['lab-practical/index']) ?>" class="btn  adm-u-pad10_30 ml-3 mb-3 btn-secondary ">Cancel</a>
 </div>
 <?php ActiveForm::end(); ?>
