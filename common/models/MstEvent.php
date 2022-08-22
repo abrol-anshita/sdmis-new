@@ -113,6 +113,8 @@ class MstEvent extends BaseMstEvent
             $modelAQ->andWhere('mst_event.type =:type', [':type' => $params['type']]);
         }
 
+        // echo $modelAQ->createCommand()->rawSql; die;
+
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
 

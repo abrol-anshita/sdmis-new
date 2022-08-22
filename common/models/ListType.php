@@ -30,6 +30,7 @@ class ListType extends BaseListType
     const EX_SERVICEMAN = 'EX_SERVICEMAN';
     const PART_ADMISSION = 'PART_ADMISSION';
     const PREVIOUS_QUAL = 'PREVIOUS_QUAL';
+    const DASH_NOTIFICATION = 'DASH_NOTIFICATION';
     
     const IS_DELETED_YES = 1;
     const IS_DELETED_NO = 0;
@@ -190,6 +191,7 @@ class ListType extends BaseListType
             self::EX_SERVICEMAN => 'Ex-Serviceman',
             self::PART_ADMISSION => 'Part Admission',
             self::PREVIOUS_QUAL => 'Previous Qualification',
+            self::DASH_NOTIFICATION => 'Dashboard Notificaiton',
         ];
     }
     

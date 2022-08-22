@@ -78,6 +78,7 @@
     <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dev/js/summative-assessment/summative.js"></script>
     <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dev/js/pcp-allocation/pcp-allocation.js"></script>
     <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dev/js/subject-expert/subject-expert.js"></script>
+    <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dev/js/dashboard-notification/index.js"></script>
 
 <?php endif; ?>
     

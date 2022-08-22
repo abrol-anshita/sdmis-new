@@ -6,9 +6,13 @@ use common\models\Course;
 $controller  = Yii::$app->controller->id;
 $action = Yii::$app->controller->action->id;
 
-$dashboardCls = $resultsCls = $eservicesCls = '';
+$dashboardCls = $resultsCls = $eservicesCls = $notificationCols = '';
 if($controller === 'home' && $action === 'dashboard') {
     $dashboardCls = 'active';
+}
+
+if($controller === 'home' && $action === 'dashboard-notifications') {
+    $notificationCols = 'active';
 }
 
 if($controller === 'result') {
@@ -24,6 +28,10 @@ $studentData = Yii::$app->student->identity;
     <ul class="menu-section">
         <li class="<?= $dashboardCls?>">
             <a href="<?= \yii\helpers\Url::toRoute(['/home/dashboard']) ?>"><span class="fa fa-clipboard"></span> Admission</a>
+        </li>
+        <li class="<?= $notificationCols?>">
+            <a href="<?= \yii\helpers\Url::toRoute(['/home/dashboard-notifications']) ?>">
+                <span class="fa fa-bell"></span>  Notifications</a>
         </li>
         <li class="<?= $resultsCls ?> hide">
             <a href="javascript:;"><span class="fa fa-bullhorn"></span> Exam &amp; Results</a>

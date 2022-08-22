@@ -126,7 +126,7 @@ class StudyCenterController extends AdminController
         {
             $prefix = 'AA';
         }
-        else if($studyCenter->category == StudyCenter::CATEGORUY_VOCATIONAL)
+        else if($studyCenter->category == StudyCenter::CATEGORY_VOCATIONAL)
         {
             $prefix = 'AVI';
         }

@@ -52,7 +52,7 @@ class StudyCenter extends BaseStudyCenter {
     
     const CATEGORY_ACADEMIC = 1;
     const CATEGORY_OBE = 2;
-    const CATEGORUY_VOCATIONAL = 3;
+    const CATEGORY_VOCATIONAL = 3;
     
     const STATUS_ACTIVE = 1;
     const STATUS_INACTIVE = 0;
@@ -981,7 +981,7 @@ class StudyCenter extends BaseStudyCenter {
         return [
             self::CATEGORY_ACADEMIC => 'Academic',
             self::CATEGORY_OBE => 'OBE',
-            self::CATEGORUY_VOCATIONAL => 'Vocational',
+            self::CATEGORY_VOCATIONAL => 'Vocational',
         ];
     }
     
@@ -1183,7 +1183,7 @@ class StudyCenter extends BaseStudyCenter {
         $prefix = 'AI';
         if ($this->category == self::CATEGORY_OBE) {
             $prefix = 'AA';
-        } else if ($this->category == self::CATEGORUY_VOCATIONAL) {
+        } else if ($this->category == self::CATEGORY_VOCATIONAL) {
             $prefix = 'AVI';
         }
         $userModel = new \frontend\modules\admin\models\UserForm;

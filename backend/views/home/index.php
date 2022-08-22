@@ -116,6 +116,21 @@ else {
                                         </div>
                                     </div>
                                 <?php endif; ?>
+
+                                <?php if (Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasStudyCenterRole()): ?>
+                                    <div class="counters__wrapper__main--tile clr1">
+                                        <div class="box">
+                                            <div class="counters__wrapper__main--tile--icon"><span class="fa fa-bell"></span></div>
+                                            <div class="counters__wrapper__main--tile--content">
+                                                <span class="counter"> Notifications</span>
+                                                <div class="title__wrap">
+                                                    <span class="title"><a href="<?=  'dashboard-notification/index'?>" >Click Here</a></span>
+                                                    <a href="javascript:;" class="link hide">View all</a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                <?php endif; ?>
                             </div>
                         </div>
                     </div> 
