@@ -13,7 +13,7 @@ $subject = Subject::getSubjectDropdown(null, [
             'isPractical'=> 1
         ]);
 
-$this->registerJs("RegistrationController.getlabSubject()");
+$this->registerJs("RegistrationController.getLabSubject()");
 
 $this->title = 'Lab Practical';
 ?>
