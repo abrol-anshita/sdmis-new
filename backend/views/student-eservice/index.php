@@ -4,13 +4,7 @@ use yii\helpers\Html;
 use yii\grid\GridView;
 use \yii\helpers\Url;
 use common\models\StudentEservice;
-$this->title = 'Student E-Service Manager';
 
-$noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
-
-$this->params['breadcrumb'][] = ['label' => 'Dashboard / Study Center Manager', 'url' => Url::toRoute(['home/index'])];
-$this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
-$this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-search', 'url' => "javascript:;", 'class' => 'js-searchBreadcrumb'];
 if(Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasStudyCenterAccrediationRole()){
 
 }
@@ -59,9 +53,15 @@ $this->registerJs('StudentEserviceController.bulkApprove();');
 $this->registerJs('StudentEserviceController.callStudent();');
 //$this->registerJs('StudentEserviceController.sendMessage();');
 //$this->registerJs('StudentEserviceController.sendEmail();');
+$this->title = 'Student E-Service Manager';
 
+$noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
+
+$this->params['breadcrumb'][] = ['label' => 'Dashboard / Study Center Manager', 'url' => Url::toRoute(['home/index'])];
+$this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
+$this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-search', 'url' => "javascript:;", 'class' => 'js-searchBreadcrumb'];
 ?>
-<?= $this->render('/layouts/partials/_breadcrumb.php') ?>
+<?= \backend\widgets\breadcrumb\BreadcrumbWidget::widget() ?>
 <div class="adm-c-mainContainer">
     <div class="adm-c-alert__customized" >
     <?= $this->render('/layouts/partials/flash-message.php') ?>
@@ -69,18 +69,10 @@ $this->registerJs('StudentEserviceController.callStudent();');
         <div class="adm-c-tableGrid  adm-c-tableGrid-xs design2">
             <div class="adm-c-tableGrid__wrapper">
                 <div class="adm-c-tableGrid__wrapper__head">
-                    
-                    <section class="adm-c-tableGrid__container">
+                    <?= $this->render('partials/_search-form.php', ['model' => $searchModel]) ?>
+                </div>
+                    <section class="adm-c-tableGrid__container adm-c-tableGrid__container--scrolling">
                         <div class="table__structure table__structure-scrollable">
-                            <div class="table__structure__head">
-                                <div class="section-head">
-                                    <div class="section-head--title"><?= $this->title?></div>
-                                    <div class="section-head__optionSets">
-                                        <div class="section-head__optionSets--filter" style="flex:none;"><i class="fa fa-search"></i>&nbsp;&nbsp;Search <i class="icon fa fa-angle-down"></i></div>
-                                    </div>
-                                </div>
-                                <?= $this->render('partials/_search-form.php', ['model' => $searchModel]) ?>
-                            </div>
                             <?php
                             $gridView = GridView::begin([
                                 'tableOptions' => [
@@ -93,9 +85,12 @@ $this->registerJs('StudentEserviceController.callStudent();');
                                 'filterSelector' => "input[name='ListTypeSearch[name]'],input[name='ListTypeSearch[type]']",
                                 'emptyTextOptions' => ['class' => 'empty text-center'],
                                 'pager' => [
-                                    'prevPageLabel' => 'Previous',
-                                    'nextPageLabel' => 'Next',
-                                ],
+                                    'options' => ['class' =>  'pagination  cmr-10'],
+                                      'prevPageLabel' => 'Previous',
+                                      'nextPageLabel' => 'Next',
+                                       'linkOptions' => ['class' => 'page-link'],
+                                         'linkContainerOptions' => ['class' => 'page-item']
+                                          ],
                                 'columns' => [
                                     [
                                         'class' => 'yii\grid\SerialColumn',
@@ -238,7 +233,7 @@ $this->registerJs('StudentEserviceController.callStudent();');
                                         'filter' => false,
                                         'format' => 'raw',
                                         'visible' => (Yii::$app->user->hasAdminRole()  || Yii::$app->user->hasStudentEserviceApproverRole()
-                || Yii::$app->user->hasAsstSSSRole() || Yii::$app->user->hasSOSSSRole()),
+                                       || Yii::$app->user->hasAsstSSSRole() || Yii::$app->user->hasSOSSSRole()),
                                         'sortLinkOptions' => ['class' => 'sort'],
                                         'value' => function ($model) {
                                             return Html::a("<span class='badge badge-info'><span class='title'>logs</span></span>", [yii\helpers\Url::toRoute(['activity', 'guid' => $model->guid])], ['class' => 'FeeDetail', 'title' => 'View Detail', 'target' => '_blank']);
@@ -251,29 +246,33 @@ $this->registerJs('StudentEserviceController.callStudent();');
                                         'approveRequest' => (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasStudentEserviceApproverRole()),
                                         'rejectRequest' => (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasStudentEserviceApproverRole() ),
                                     ],
-                                    'template' => '<div class="dropdown scrolling__element--dropdown">'
-                                    . '<a data-toggle="dropdown" class="dropdown-toggle" href="javascript:;" aria-expanded="false"><span class="icon fa fa-cog"></span>Action</a>'
-                                    . '<ul class="dropdown-menu dropdown-withArrow dropdown-menu-right">'
-                                    . '{view}{print}{view-eservices}{approveRequest}{rejectRequest}{result}{call}'
-                                    . '</ul>'
-                                    . '</div>',
+                                    'template' => '<div class="action-bars dropdown show">'
+                               . '<a data-toggle="dropdown" class="dropdown-toggle" href="javascript:;" aria-expanded="false"><div class="action-bars__label"> <span class="icon fa fa-cog"></span> Action</div></a>'
+                               . '<ul class="dropdown-menu dropdown-withArrow dropdown-menu-right">'
+                               . '{view}{bookStatus}{pcp-hall-ticket}{hall-ticket}{id-card}{transaction}{print}{login}{call}{processPayment}{processReference}{delete}{result_entry}'
+                               . '</ul>'
+                               . '</div>',
                                     'buttons' => [
                                         'view' => function ($url, $model, $key) use($actionUrl) {
-                                            return '<li><a href="'.(isset($actionUrl) ? yii\helpers\Url::toRoute([$actionUrl, 'guid' => $model->guid]) : 'javascript:void(0);' ).'"><i class="icon fa fa-eye"></i> View Details</a></li>';
+                                            return '<li><a  class="dropdown-item" href="'.(isset($actionUrl) ? yii\helpers\Url::toRoute([$actionUrl, 'guid' => $model->guid]) : 'javascript:void(0);' ).'"><i class="icon fa fa-eye"></i> View Details</a></li>';
                                         },
-                                        'print' => function ($url, $model, $key) use($printUrl){
-                                            return '<li><a href="' .(isset($printUrl)? yii\helpers\Url::toRoute(['print-form', 'guid' => $model->guid]): 'javascript:void(0);') . '" target ="_blank"><i class="icon fa fa-print"></i> Print</a></li>';
+
+                                        'print' => function ($url, $model, $key) use($actionUrl) {
+                                            return '<li><a  class="dropdown-item" href="'.(isset($printUrl)? yii\helpers\Url::toRoute(['print-form', 'guid' => $model->guid]): 'javascript:void(0);') . '" target ="_blank"><i class="icon fa fa-print"></i> Print</a></li>';
                                         },
-                                                
-                                        'view-eservices' => function ($url, $model, $key) use($historyUrl){
-                                            return '<li><a href="' .(isset($historyUrl) ? yii\helpers\Url::toRoute([$historyUrl, 'guid' => $model->student->guid]) : 'javascript:void(0);' ) . '" target ="_blank"><i class="icon fa fa-eye"></i> View History</a></li>';
+ 
+                                        'view-eservices' => function ($url, $model, $key) use($historyUrl) {
+                                            return '<li><a  class="dropdown-item" href="'.(isset($historyUrl) ? yii\helpers\Url::toRoute([$historyUrl, 'guid' => $model->student->guid]) : 'javascript:void(0);' ) . '" target ="_blank"><i class="icon fa fa-eye"></i> View History</a></li>';
                                         },
+ 
+                                     
                                         'approveRequest' => function ($url, $model, $key) {
                                             if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()  
                                                     ||  Yii::$app->user->hasStudentEserviceApproverRole()): 
                                             if ($model->status != StudentEservice::STATUS_APPROVED && $model->status != StudentEservice::STATUS_REJECTED):
-                                                return '<li><a href="javascript:;" class="confirmEservice" data-guid="'.$model->guid.'"><i class="fa fa fa-diamond"></i>Approve Request</a></li>';
+                                                return '<li><a class="dropdown-item" href="javascript:;" class="confirmEservice" data-guid="'.$model->guid.'"><i class="fa fa fa-diamond"></i>Approve Request</a></li>';
                                          endif; endif;  return ''; } ,
+
                                         'rejectRequest' => function ($url, $model, $key) {
                                             if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()  
                                                     ||  Yii::$app->user->hasStudentEserviceApproverRole()): 
@@ -283,8 +282,9 @@ $this->registerJs('StudentEserviceController.callStudent();');
                                          'result' => function ($url, $model, $key) {
                                             return '<li><a href="https://results.nios.ac.in/" target ="_blank"><i class="icon fa fa-eye"></i> View Result</a></li>';
                                         },
+
                                         'call' => function ($url, $model, $key) {
-                                            return '<li><a href="javascript:;" class="callStudent" data-guid="'.$model->guid.'"><i class="icon fa fa-phone"></i>Call Student</a></li>';
+                                            return '<li><a class="dropdown-item"  href="javascript:;" class="callStudent" data-guid="'.$model->guid.'"><i class="icon fa fa-phone"></i>Call Student</a></li>';
                                         }
                                                 
                                            // return '';
@@ -293,10 +293,10 @@ $this->registerJs('StudentEserviceController.callStudent();');
                                     ],
                                     'headerOptions' => [
                                         'width' => '15%',
-                                        'class' => 'scrolling__element head'
+                                        'class' => 'action__column'
                                     ],
                                     'contentOptions' => [
-                                        'class' => 'scrolling__element no-padding'
+                                        'class' => 'action__column'
                                     ]
                                 ],        
 //                                    [
@@ -339,8 +339,7 @@ $this->registerJs('StudentEserviceController.callStudent();');
                                     
                             $gridView->end();
                             ?>
-                        </div>
-                   
+                       
                 </div> 
             </div>
         </div>
