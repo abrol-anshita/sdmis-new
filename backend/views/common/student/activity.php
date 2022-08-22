@@ -81,22 +81,22 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
                                 'sortLinkOptions' => ['class' => 'sort'],
                                 'value' => function ($model) {
                                     if ($model->application_status === common\models\Student::APPLICATION_STATUS_APPROVED) {
-                                            return '<div class="check-status green__color">Approved</div>';
+                                            return '<div class="badge badge-success">Approved</div>';
                                         }
                                         elseif ($model->application_status === common\models\Student::APPLICATION_STATUS_VERIFIED) {
-                                            return '<div class="check-status orange__color">Verified</div>';
+                                            return '<div class="badge badge-success">Verified</div>';
                                         }
                                         elseif ($model->application_status === common\models\Student::APPLICATION_STATUS_REJECTED) {
-                                            return '<div class="check-status red__color">Rejected</div>';
+                                            return '<div class="badge badge-danger">Rejected</div>';
                                         }
                                         elseif ($model->application_status === common\models\Student::APPLICATION_STATUS_PENDING) {
-                                            return '<div class="check-status red__color">Pending</div>';
+                                            return '<div class="badge badge-warning">Pending</div>';
                                         }
                                         elseif ($model->application_status === common\models\Student::APPLICATION_STATUS_DOC_REQUIRED) {
-                                            return '<div class="check-status red__color">Doc Required</div>';
+                                            return '<div class="badge badge-danger">Doc Required</div>';
                                         }
                                         elseif ($model->application_status === common\models\Student::APPLICATION_STATUS_PROVISIONAL_APPROVED) {
-                                            return '<div class="check-status green__color">Provisional Approved</div>';
+                                            return '<div class="badge badge-success">Provisional Approved</div>';
                                         }
 
                                         return '-';
