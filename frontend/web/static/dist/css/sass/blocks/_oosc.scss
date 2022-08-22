@@ -51,6 +51,7 @@
         color:#333;
         margin-bottom: 15px;
         padding-left:20px;
+        line-height: 25px;
         &:before {
             position: absolute;
             background: url(../images/icons/check-blue.svg) no-repeat 0px 0px;
@@ -60,13 +61,24 @@
             margin-left: -20px;
         }
     }
+    &.whitetext {
+        & .dotslist__item{
+            color:white;
+            padding-left:25px;
+            &:before {
+                background: url(../images/white-checkmark.png) no-repeat 0px 0px;
+                width: 16px;
+                height: 16px;
+                background-size: 16px 15px; 
+            }
+        }
+    }
 }
 
 .implementation {
     width: 100%;
     background:  url(../images/geometry-bg.jpg) no-repeat center center;
     background-attachment: fixed;
-    min-height: 200px;
     position: relative;
     &__overlay {
         background-color: #5F5AF0;
@@ -82,7 +94,29 @@
     &__content {
         position: relative;
         z-index: 2;
-        
+        padding-top:40px;
+        padding-bottom: 40px;
+        & .head {
+            @include font-size(18);  
+            @extend .font-exBold;
+            text-transform: uppercase;
+            background: $act_Orange;
+            color:$white;
+            position: relative;
+            margin-bottom:5px;
+            text-align: center;
+            margin:auto;
+            width: 300px;
+            padding:8px;
+            margin-bottom: 20px;
+        }
+        .text {
+            width: 100%;
+            color: $white;
+            margin-bottom: 12px;
+            padding:0px 15px;
+            text-align: center;
+        }
     }
 }
 
