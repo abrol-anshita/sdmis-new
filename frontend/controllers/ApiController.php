@@ -36,7 +36,19 @@ class ApiController extends AppController
         $template = $this->renderPartial('/registration/partials/_dropdown.php', ['dropdownArr' => $subjects, 'prompt' => 'Select Subject']);
         return \components\Helper::outputJsonResponse(['success' => 1, 'template' => $template]);
     }
-
+    public function actionGetLabSubject()
+    {
+        $params = [];
+        $courseCode = Yii::$app->request->post('courseCode');
+        $subjects = \common\models\Subject::getSubjectDropdown($courseCode, [
+            'tradeIsNull' => true,
+            'isSecSrSecOnly'=>TRUE,
+            'isPractical'=> 1
+        ]);
+        $template = $this->renderPartial('/registration/partials/_dropdown.php', ['dropdownArr' => $subjects, 'prompt' => 'Select Subject']);
+        return \components\Helper::outputJsonResponse(['success' => 1, 'template' => $template]);
+    }
+    
     public function actionCropMediaModal($mediaId, $studentGuid)
     {
         if (empty($mediaId) || empty($studentGuid)) {

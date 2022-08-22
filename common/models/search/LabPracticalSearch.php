@@ -65,6 +65,7 @@ class LabPracticalSearch extends Model
             'medium_code' => $this->medium_code,
             'is_chapter' => $this->is_chapter,
             'subject_code' => $this->subject_code,
+            
         ]);
         
         $query->orderBy([
@@ -73,12 +74,13 @@ class LabPracticalSearch extends Model
             'subject_code' => SORT_ASC,
             'is_chapter' => SORT_ASC,
         ]);
+        
 
         $query->andFilterWhere(['like', 'lab_practical.title', $this->title]);
 
         return $dataProvider;
     }
-
+    
     public function getChapters()
     {
         $chapters = LabPractical::find()->select([

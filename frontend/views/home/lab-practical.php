@@ -7,8 +7,13 @@ use common\models\Subject;
 
 $courses = Course::getCourseDropdown();
 $mediums = Medium::getStudyMediumDropdown();
+$subject = Subject::getSubjectDropdown(null, [
+            'tradeIsNull' => true,
+            'isSecSrSecOnly'=>TRUE,
+            'isPractical'=> 1
+        ]);
 
-$this->registerJs("RegistrationController.getSubject()");
+$this->registerJs("RegistrationController.getlabSubject()");
 
 $this->title = 'Lab Practical';
 ?>
@@ -37,7 +42,7 @@ $form = \yii\bootstrap\ActiveForm::begin([
                                                             'template' => "{label}\n <div class=''>{input} </div> \n{hint}\n{error}",
                                                             'options' => ['class' => 'form-group'],
                                                             'labelOptions' => ['class' => 'is__form__label']])
-                                                        ->dropDownList(\common\models\Course::getCourseDropdown(), ['class' => 'chzn-search chznSearchSingle course_code', 'prompt' => 'Select Course'])
+                                                        ->dropDownList(\common\models\Course::getCourseDropdown(), ['class' => 'chzn-search course_code chznSearchSingle', 'prompt' => 'Select Course'])
                                                         ->label('<span class="is__form__label--title">Course</span>');
                                                 ?>
                                             </div>
@@ -57,7 +62,7 @@ $form = \yii\bootstrap\ActiveForm::begin([
                                                             'template' => "{label}\n <div class=''>{input} </div> \n{hint}\n{error}",
                                                             'options' => ['class' => 'form-group'],
                                                             'labelOptions' => ['class' => 'is__form__label']])
-                                                        ->dropDownList(Subject::getSubjectDropdown(), ['class' => 'chzn-search chznSearchSingle subject_code', 'prompt' => 'Select Subject'])
+                                                        ->dropDownList($subject, ['class' => 'chzn-search chznSearchSingle subject_code', 'prompt' => 'Select Subject'])
                                                         ->label('<span class="is__form__label--title">Subject</span>');
                                                 ?>
                                             </div>
