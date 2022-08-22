@@ -181,6 +181,17 @@ $(document).ready(function () {
         autoplaySpeed: 2000,
         slidesToShow: 1
     });
+
+    $('.ooscbanner').slick({
+        dots: true,
+        infinite: true,
+        arrows: false,
+        speed: 1000,
+        autoplay: true,
+        autoplaySpeed: 2000,
+        slidesToShow: 1
+    });
+
 });
 
 

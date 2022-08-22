@@ -844,4 +844,8 @@ public function actionObe()
     {
         return $this->render('obe');
     }
+	public function actionOosc()
+    {
+        return $this->render('oosc');
+    }
 }
