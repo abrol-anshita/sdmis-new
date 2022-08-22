@@ -1,0 +1,90 @@
+/* OBE Banner section
+================================ */
+.ooscbanner {
+   margin-top: -20px;
+   &__imgsection {
+        width: 100%;
+        & .u-img {
+            width: 100%;
+            height: auto;
+        }
+    }
+
+    
+}
+
+.ooschead {
+    width: 100%;
+    text-align: center;
+    padding:15px;
+    @include font-size(25);  
+    @extend .font-exBold;
+    color: $darkBlue;
+}
+.oosctext {
+    &__section {
+        width: 100%;
+        padding-top:20px;
+        padding-bottom: 20px;
+        & .head {
+            @include font-size(15);  
+            @extend .font-exBold;
+            text-transform: uppercase;
+            color: $act_Red;
+            position: relative;
+            margin-bottom:5px;
+        }
+        & .text {
+            width: 100%;
+            color:#333;
+            margin-bottom: 12px;
+        }
+    }
+}
+
+.dotslist {
+    &__item {
+        width: 100%;
+        position: relative;
+        font-family: $primary-fonts-regular;
+        @include font-size(16);
+        color:#333;
+        margin-bottom: 15px;
+        padding-left:20px;
+        &:before {
+            position: absolute;
+            background: url(../images/icons/check-blue.svg) no-repeat 0px 0px;
+            content: "";
+            width: 20px;
+            height: 20px;
+            margin-left: -20px;
+        }
+    }
+}
+
+.implementation {
+    width: 100%;
+    background:  url(../images/geometry-bg.jpg) no-repeat center center;
+    background-attachment: fixed;
+    min-height: 200px;
+    position: relative;
+    &__overlay {
+        background-color: #5F5AF0;
+        opacity: 0.98;
+        transition: background 0.3s, border-radius 0.3s, opacity 0.3s;
+        height: 100%;
+        width: 100%;
+        top: 0;
+        left: 0;
+        position: absolute;
+        z-index: 1;
+    }
+    &__content {
+        position: relative;
+        z-index: 2;
+        
+    }
+}
+
+
+
