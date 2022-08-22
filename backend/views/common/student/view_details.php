@@ -236,42 +236,42 @@ $this->registerJs('CropController.crop();');
             </div>
             
                 
-                
-                <ul class="is__review-section__list">
-                    <li>
-                        <span class="is__review-section__list--field">Admission Type</span>
+                <div class="adm-c-readOnly__screen__container">
+                <ul class="adm-c-readOnly__screen__container__grid col2">
+                    <li class="adm-c-readOnly__screen__container__list">
+                        <div class="field-label">Admission Type</div>
                     
-                        <span class="is__review-section__list--detail">
+                        <div class="field-value">
                         <?php $admissionType =  Student::getAdmissionType(); 
                         echo $admissionType[$model->admission_type];
                         ?>
-                    </span>
+                        </div>
                     </li>
-                    <li>
-                        <span class="is__review-section__list--field">Regional Centre</span>
+                    <li class="adm-c-readOnly__screen__container__list">
+                        <div class="field-label">Regional Centre</div>
                     
-                        <span class="is__review-section__list--detail"><?= $model->regional_code. ' - '. $model->regionalCode->name ?></span>
+                        <div class="field-value"><?= $model->regional_code. ' - '. $model->regionalCode->name ?></div>
                     </li>
-                    <li>
-                        <span class="is__review-section__list--field">Reference No</span>
+                    <li class="adm-c-readOnly__screen__container__list">
+                        <div class="field-label">Reference No</div>
                     
-                        <span class="is__review-section__list--detail"><?= $model->reference_no ?></span>
+                        <div class="field-value"><?= $model->reference_no ?></div>
                     </li>
-                    <li>
-                        <span class="is__review-section__list--field">Enrollment No</span>
-                        <span class="is__review-section__list--detail"><?= $model->enrollment_no ?></span>
+                    <li class="adm-c-readOnly__screen__container__list">
+                        <div class="field-label">Enrollment No</span>
+                        <div  class="field-value"><?= $model->enrollment_no ?></div>
                     </li>
-                    <li>
-                        <span class="is__review-section__list--field">Allocated Study Centre</span>
-                        <span class="is__review-section__list--detail"><?= !empty($model->study_center_id) ?  $model->studyCenter->code. '-'.$model->studyCenter->name : ''?></span>
+                    <li  class="adm-c-readOnly__screen__container__list">
+                        <div class="field-label">Allocated Study Centre</div>
+                        <div class="field-value"><?= !empty($model->study_center_id) ?  $model->studyCenter->code. '-'.$model->studyCenter->name : ''?></div>
                     </li>
-                    <li>
-                        <span class="is__review-section__list--field">Course</span>
-                        <span class="is__review-section__list--detail"><?= $model->courseCode->name ?></span>
+                    <li class="adm-c-readOnly__screen__container__list">
+                        <div  class="field-label">Course</div>
+                        <div class="field-value"><?= $model->courseCode->name ?></div>
                     </li>
-                    <li>
-                        <span class="is__review-section__list--field">Stream</span>
-                        <span class="is__review-section__list--detail">
+                    <li class="adm-c-readOnly__screen__container__list">
+                        <div  class="field-label">Stream</div>
+                        <div  class="field-value">
                             <?= $model->streamCode->name . ' - ' . $model->blockCode->name ?>
                             <?= '- ' . $model->academic_year_code; ?>
                             <?php
@@ -279,8 +279,8 @@ $this->registerJs('CropController.crop();');
                                 ?>
                                 <button data-guid="<?= $model->guid; ?>" class="changeBlock btn btn-primary">Change Block <span class="fa fa-exchange"></span></button>
                             <?php endif; ?>
-                </div>
-            </li>
+                        </div>
+                    </li>
             <?php if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()): ?>
             <li class="adm-c-readOnly__screen__container__list">
                 <div class="field-label">Email</div>
@@ -403,6 +403,7 @@ $this->registerJs('CropController.crop();');
             </li>
             <?php endif; ?>
             </ul>
+            </div>
         </div>
         </div>
     </div>
@@ -465,6 +466,7 @@ $this->registerJs('CropController.crop();');
     <?php endif; ?>
     <?php if (yii\helpers\ArrayHelper::isIn($model->stream_code, [common\models\Stream::STREAM_1CODE, common\models\Stream::STREAM_2CODE, common\models\Stream::STREAM_5CODE]) && !\Yii::$app->user->hasStudyCenterRole() && !\Yii::$app->user->hasTocManagerRole()): ?>
         <?= $this->render('partials/_study_center_details.php', ['model' => $model]) ?>
+        <?= $this->render('partials/_previous_qualification.php', ['model' => $model]) ?>
     <?php endif; ?>
         <?= $this->render('partials/_previous_qualification.php', ['model' => $model]) ?>
         <?= $this->render('partials/_subjects.php', ['model' => $model]) ?>
