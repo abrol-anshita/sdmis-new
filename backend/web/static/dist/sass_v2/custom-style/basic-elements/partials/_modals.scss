@@ -161,9 +161,9 @@
        @include transition(all 0.3s ease-in);
        transform: translate(0,0);
     }
-    & .modal-header {
-       @include flex-direction(row-reverse, horizontal);
-    }
+    //& .modal-header {
+     //  @include flex-direction(row-reverse, horizontal);
+    //}
    }
    
    .modal-backdrop.fade {
