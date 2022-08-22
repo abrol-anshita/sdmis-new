@@ -682,7 +682,7 @@ class Student extends BaseStudent implements IdentityInterface
             
             if (isset($params['joinStudentSubjectTmaLog'])) {
                 $modelAQ->{$params['joinStudentSubjectTmaLog']}('student_subject_tma_log', 'student_subject.subject_code = student_subject_tma_log.subject_code');
-                $modelAQ->andWhere('student_subject_tma_log.student_id = student.id');
+                // $modelAQ->andWhere('student_subject_tma_log.student_id = student.id');
                 if (isset($params['uploadYear'])) {
                     $modelAQ->andWhere('student_subject_tma_log.academic_year_code = :uploadYear', [':uploadYear' => $params['uploadYear']]);
                 }

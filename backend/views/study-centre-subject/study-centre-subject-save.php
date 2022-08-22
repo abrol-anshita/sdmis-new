@@ -110,6 +110,7 @@ if (Yii::$app->user->hasStudyCenterRole()) {
                         <thead>
                             <tr>
                                 <th>Sr No</th>
+                                <th>Course</th>
                                 <th>Subject</th>
                                 
                             </tr>
@@ -118,10 +119,24 @@ if (Yii::$app->user->hasStudyCenterRole()) {
                             <?php 
                             $subjectArr = [];
                             if(!empty($model->subject_code)){
+                                $subjectCodes = [];
+                                foreach( $model->subject_code as $codes){
+                                    $subjectCodes = array_merge($subjectCodes,array_values($codes));
+                                }
+
+                            
                                 $subjectArr = \common\models\Subject::getSubjectDropdown(NULL, [
-                                    'isvocational' => \common\models\Subject::IS_VOCATIONAL_YES,
-                                    'code' => $model->subject_code
-                                ]); 
+                                    'selectCols' => [
+                                        'subject.*',
+                                        'course.code as courseCode',
+                                        'course.name as courseName'
+                                    ],
+                                    'joinWithCourse' => 'leftJoin',
+                                    'code' => $subjectCodes,
+                                    ],
+                                    true
+                                ); 
+                            
                             }else{
                             ?> 
                                 <tr>
@@ -130,10 +145,11 @@ if (Yii::$app->user->hasStudyCenterRole()) {
                             <?php    
                                 }
                             ?>
-                            <?php $srNo=1; foreach($subjectArr as $subjectName): ?>
+                            <?php $srNo=1; foreach($subjectArr as $data): ?>
                                 <tr>
                                     <td><?=($srNo++)?></td>
-                                    <td><?=($subjectName)?></td>
+                                    <td><?=($data['courseCode'] . '-' . $data['courseName'])?></td>
+                                    <td><?=($data['code'] . '-' . $data['name'])?></td>
                                     
                                 </tr>
                             <?php endforeach; ?>

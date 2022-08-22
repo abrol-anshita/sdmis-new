@@ -247,6 +247,37 @@ var RegistrationController = (function ($) {
                 });
             });
         },
+        getLabSubject: function() {
+            $('.course_code').on('change', function (){
+                var elem = $(this);
+                var courseCode = elem.val();
+                if (typeof courseCode === "undefined" || courseCode === "") {
+                    return;
+                }
+                $.ajax({
+                    type: 'POST',
+                    url: baseHttpPath + '/api/get-lab-subject',
+                    dataType: 'json',
+                    data: {courseCode: courseCode, _csrf: yii.getCsrfToken()},
+                    success: function (data, textStatus, jqXHR) {
+                        if (data.success == "1") {
+                            $('.subject_code').html(data.template);
+                            $(".subject_code").trigger("chosen:updated");
+                            $(".chzn-search").chosen({width: '100%'});
+                        }
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+//                        $().General_ShowErrorMessage({message: jqXHR.responseText});
+                    },
+                    beforeSend: function (jqXHR, settings) {
+//                        $().showScreenLoader();
+                    },
+                    complete: function (jqXHR, textStatus) {
+//                        $().hideScreenLoader();
+                    }
+                });
+            });
+        },
         deleteStudyCenters: function() {
             $('.delete-ai').on('click', function (e){
                 e.preventDefault()
@@ -2422,6 +2453,7 @@ RegistrationController.CreateUpdate = (function ($) {
             RegistrationController.changeDetails();
             RegistrationController.getGuidlines();
             RegistrationController.getSubject();
+            RegistrationController.getLabSubject();
             RegistrationController.deleteStudyCenters();
             RegistrationController.showAlerts();
             RegistrationController.getStateByCountry();

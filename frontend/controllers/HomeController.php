@@ -8,6 +8,7 @@ use common\models\Block;
 use common\models\caching\ModelCache;
 use common\models\ExistingStudent;
 use common\models\search\VideoGallerySearch;
+use common\models\search\LabPracticalSearch;
 use common\models\Stream;
 use common\models\Student;
 use common\models\StudentExamSubject;
@@ -323,10 +324,23 @@ class HomeController extends AppController
 
     public function actionVideoGallery()
     {
-        $searchModel = new VideoGallerySearch;
+        $searchModel = new VideoGallerySearch;   
         $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
-
+        
         return $this->render('video-gallery', [
+            'dataProvider' => $dataProvider,
+            'model' => $searchModel,
+            
+        ]);
+        
+    }
+    
+    public function actionLabPractical()
+    {
+        $searchModel = new LabPracticalSearch;
+        $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
+       
+        return $this->render('lab-practical', [
             'dataProvider' => $dataProvider,
             'model' => $searchModel,
         ]);
@@ -1401,6 +1415,42 @@ class HomeController extends AppController
 
         return $this->render('dashboard-notification/view', [
             'model' => $model
+        ]);
+    }
+    public function actionCheckStudent()
+    {
+        $model = new \frontend\models\CheckStudent();
+
+        if ($model->load(Yii::$app->request->queryParams) && $model->validate() && $model->validateForm()) {
+
+            $params = [
+                'resultCount' => ModelCache::RETURN_ALL
+            ];
+            $studentData = [];
+            $params['isDeleted'] = 0;
+
+            $records = [];
+            $recordCountParams = $params;
+            $recordCountParams['countOnly'] = true;
+            $recordCountAll = $model->searchStudent($recordCountParams);
+            $pages = new \yii\data\Pagination(['totalCount' => $recordCountAll, 'pageSize' => \Yii::$app->params['paginationLimit']]);
+
+            $params['offset'] = $pages->offset; 
+            $params['limit'] = $pages->limit;
+            $params['printQ'] = 1;
+            $records = $model->searchStudent($params);
+
+            // echo "<pre>";
+            // print_r($records);
+            // die;
+
+            return $this->render('partials/_student-data', [
+                        'records' => $records,
+                        'pages' => $pages
+            ]);
+        }
+        return $this->render('check-student', [
+                    'model' => $model
         ]);
     }
 

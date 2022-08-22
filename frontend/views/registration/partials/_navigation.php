@@ -316,6 +316,11 @@ use common\models\Student;
                                                 OBE Registrations
                                             </a>
                                             <ul class="sub-sub-menu">
+                                                    <li>
+                                                    <a href="<?= Url::toRoute(['modules/obe-registration/obe']) ?>"> 
+                                                       OBE 
+                                                    </a>
+                                                </li> 
                                                 <li>
                                                     <a href="<?= Url::toRoute(['modules/obe-registration/index', 'stream_code' => Stream::STREAM_5CODE, 'block_code' => $obeBlockCode]) ?>"> 
                                                         Apply for OBE Registration <?= $academicYearCode; ?> - <?= $academicYearCode + 1; ?>
@@ -323,6 +328,11 @@ use common\models\Student;
                                                 </li> 
                                             </ul>
                                         </li>
+                                        <li>
+                                            <a href="<?= Url::toRoute(['/home/check-student']) ?>"> 
+                                               Check Student 
+                                            </a>
+                                                </li> 
                                         <!-- <li class="dropdown">
                                             <a href="javascript:;"> 
                                                 ORMAS Project (Odisha)
@@ -541,6 +551,11 @@ use common\models\Student;
                                         </a> 
                                     </li>
                                     <li class="">
+                                        <a href="<?= Url::toRoute(['/home/lab-practical']); ?>" target="_blank"> 
+                                            Lab Practicals
+                                        </a> 
+                                    </li>
+                                    <li class="">
                                         <a href="<?= Url::toRoute(['/home/fees']); ?>" target="_blank"> 
                                             Fee Related Queries
                                         </a> 
@@ -614,16 +629,16 @@ use common\models\Student;
                                             AI Wise Students
                                         </a> 
                                     </li>
-                                    <li class="">
+<!--                                    <li class="">
                                         <a href="https://sdmisadmin.nios.ac.in/auth/rc-wise-tma-report" target="_blank" > 
                                             TMA Submission Report
                                         </a> 
-                                    </li>
-                                    <li class="">
+                                    </li>-->
+<!--                                    <li class="">
                                         <a href="https://sdmisadmin.nios.ac.in/auth/tma-allocation-and-evaluation-status-report" target="_blank" > 
                                             TMA Allocation & Evaluation Status Report
                                         </a> 
-                                    </li>
+                                    </li>-->
                                 </ul>
                             </li>
                         </ul>

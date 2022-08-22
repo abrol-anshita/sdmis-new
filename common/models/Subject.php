@@ -157,6 +157,10 @@ class Subject extends BaseSubject
             }
         }
 
+        if (isset($params['joinWithCourse'])) {
+            $modelAQ->{$params['joinWithCourse']}('course', 'course.code = subject.course_code');
+        }
+
         // echo $modelAQ->createCommand()->getRawSql();die;
 
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
@@ -177,7 +181,7 @@ class Subject extends BaseSubject
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['courseCode' => $courseCode], $params));
     }
 
-    public static function getSubjectDropdown($courseCode = null, $options = [])
+    public static function getSubjectDropdown($courseCode = null, $options = [], $returnData = false)
     {
         $params = [
             'forceCache' => true,
@@ -228,10 +232,23 @@ class Subject extends BaseSubject
             $params['code'] = $options['code'];
         }
 
+        if (isset($options['selectCols'])) {
+            $params['selectCols'] = $options['selectCols'];
+        }
+
+        if (isset($options['joinWithCourse'])) {
+            $params['joinWithCourse'] = $options['joinWithCourse'];
+        }
+
         $subjects = self::findByParams($params);
         $subjectArr = [];
-        foreach ($subjects as $list) {
-            $subjectArr[$list['code']] = $list['code'] . '-' . $list['name'];
+
+        if($returnData == true){
+            return $subjects;
+        } else {
+            foreach ($subjects as $list) {
+                $subjectArr[$list['code']] = $list['code'] . '-' . $list['name'];
+            }
         }
         return $subjectArr;
     }

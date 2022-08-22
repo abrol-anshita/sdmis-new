@@ -353,6 +353,12 @@ class AdminSidebarWidget extends Widget
                 'url' => Url::toRoute(['/otp-log/index']),
                 'name' => 'OTP Log Summary',
             ],
+            'lab-practical' => [
+                'icon' => 'fa fa-list',
+                'url' => Url::toRoute(['/lab-practical/index']),
+                'name' => 'Lab Practical',
+                    ]
+
         ];
 
         if (Yii::$app->user->hasModulePermission(Permission::STUDENT)) {
@@ -906,7 +912,7 @@ class AdminSidebarWidget extends Widget
                         'target' => '_blank',
                     ],
                     [
-						'icon' => 'fa fa-angle-double-right',
+			            'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/auth/student-and-subject-expert-report']),
                         'name' => 'Tma Uploaded And Subject Expert Report',
                         'target' => '_blank',
@@ -929,12 +935,12 @@ class AdminSidebarWidget extends Widget
                         'name' => 'TMA Monitoring Report',
                         'target' => '_blank',
                     ],
-                    [
-						'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/auth/tma-allocation-and-evaluation-status-report']),
-                        'name' => 'TMA Allocation and Evaluation Status',
-                        'target' => '_blank',
-                    ],
+//                    [
+//						'icon' => 'fa fa-angle-double-right',
+//                        'url' => Url::toRoute(['/auth/tma-allocation-and-evaluation-status-report']),
+//                        'name' => 'TMA Allocation and Evaluation Status',
+//                        'target' => '_blank',
+//                    ],
                 ],
             ],
         ];
@@ -1537,6 +1543,11 @@ class AdminSidebarWidget extends Widget
                         'url' => Url::toRoute(['/video-gallery/index']),
                         'name' => 'Video Gallery',
                     ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/lab-practical/index']),
+                        'name' => 'Lab Practical',
+                    ]
                 ],
             ],
             'setup' => [
@@ -1768,7 +1779,7 @@ class AdminSidebarWidget extends Widget
                 ],
             ],
             'student-connection' => [
-                'icon' => '',
+                'icon' => 'fa fa-comment-o',
                 'url' => Url::toRoute(['/student-connection/index']),
                 'name' => 'Message Log',
             ],
