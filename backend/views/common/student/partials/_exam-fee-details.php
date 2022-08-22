@@ -58,13 +58,7 @@ $examSubjectsArchive = common\models\StudentExamSubjectArchieve::findByStudentId
               </tbody>
             </table>
             <?php else: ?>
-            <table class="table">
-              <tbody>
-                <tr>
-                  <td>Public Exam Subjects</td>
-                </tr>
-              </tbody>
-            </table>
+       
             <?php endif; ?>
           </div>
         </div>

@@ -12,7 +12,7 @@ $studentTransaction = Transaction::getAllSuccessfulTransaction($model->id);
 <div class="adm-c-sectionHeader design4">
   <div class="adm-c-sectionHeader__container">
     <div class="adm-c-sectionHeader__label">
-      <div class="adm-c-sectionHeader__label__title fs16__medium">Subject Details</div>
+      <div class="adm-c-sectionHeader__label__title fs16__medium"></div>
     </div>
   </div>
 </div>
