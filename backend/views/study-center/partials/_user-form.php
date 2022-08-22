@@ -35,31 +35,42 @@ $form = ActiveForm::begin([
         ])->dropDownList( \common\models\StudyCenter::getStudyCenterCategories(),['class' => 'chzn-select country', 'prompt' => 'Academic']
         )->label('Category');
     ?>
-
-</div>
-
-
-    <div class="col-md-6 col-sm-12 col-xs-12">
-        <?=
-        $form->field($model, 'user_prefix')->textInput([
+         <?=
+        $form->field($model, 'user_prefix', [
+            'options' => ['class' => 'form-grider cop-form design1'],
+            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+            'errorOptions' => ['class' => ' cop-form--help-block'],
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'>{input}</div>{hint}\n{error}"
+        ])->textInput([
+            'type' => 'text',
             'autofocus' => false,
             'maxlength' => true,
-            'class' => 'c9n-ippt',
+            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+            'autocomplete' => 'off',
             'placeholder' => 'User Prefix'
-        ]);
-        ?>
-    </div>
-
-    <div class="col-md-6 col-sm-12 col-xs-12">
-        <?=
-        $form->field($model, 'password_postfix')->textInput([
+        ])->label('User Prefix');
+    ?>
+      <?=
+        $form->field($model, 'password_postfix', [
+            'options' => ['class' => 'form-grider cop-form design1'],
+            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+            'errorOptions' => ['class' => ' cop-form--help-block'],
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'>{input}</div>{hint}\n{error}"
+        ])->textInput([
+            'type' => 'text',
             'autofocus' => false,
-            'class' => 'c9n-ippt',
-            'placeholder' => 'Password Postfix'
-        ]);
-        ?>
-    </div>
+            'maxlength' => true,
+            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+            'autocomplete' => 'off',
+            'placeholder' => 'Password_postfix'
+        ])->label('Password_postfix');
+    ?>
+
+
+
 </div>
+
+
 <div class="row">
     <div class="col-md-12 col-xs-12">
         <div class="form-group">
