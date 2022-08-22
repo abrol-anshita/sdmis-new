@@ -1,5 +1,6 @@
+<?= $this->render('/registration/partials/_navigation.php') ; ?>
 
-<nav class="navigation__wrapper" style="margin-top:-20px;">
+<!--<nav class="navigation__wrapper" style="margin-top:-20px;">
     <div class="container">
         <div class="row">
             <div class="col-md-12 col-xs-12 p-0">
@@ -60,16 +61,16 @@
                                                         Stream 1 (APRIL 2023)
                                                     </a>
                                                 </li>
-                                                <!--                                                 <li>
+                                                                                                 <li>
                                                                                                     <a href="/registration/index?stream_code=1&block_code=11"> 
                                                                                                         Stream 1 ( Block 1 Open ) 
                                                                                                     </a>
-                                                                                                </li>-->
-                                                <!--                                                <li>
+                                                                                                </li>
+                                                                                                <li>
                                                                                                     <a href="javascript:;"> 
                                                                                                         Stream 1 ( Block 2 Closed ) 
                                                                                                     </a>
-                                                                                                </li>-->
+                                                                                                </li>
 
                                                                                                     <li>
                                                     <a href="/registration/index?stream_code=2&amp;block_code=0"> 
@@ -140,11 +141,11 @@
                                                     JAIL
                                                     </a>
                                                     <ul class="sub-sub-sub-menu">
-                                                        <!--                                                <li>
+                                                                                                        <li>
                                                                                                             <a href="/registration/index?stream_code=1&block_code=11&is_special_category=1"> 
                                                                                                                 Jail Inmates - (Apr. 2020)
                                                                                                             </a>
-                                                                                                        </li> -->
+                                                                                                        </li> 
                                                         <li>
                                                             <a href="#JailInmatesModal" data-toggle="modal"> 
                                                                 Jail Inmates - (APRIL 2023)
@@ -234,7 +235,7 @@
                                                 </li>
                                             </ul>
                                         </li>
-                                        <!-- <li class="dropdown">
+                                         <li class="dropdown">
                                             <a href="javascript:;"> 
                                                 NEPIA Project
                                             </a>
@@ -245,8 +246,8 @@
                                                     </a>
                                                 </li> 
                                             </ul>
-                                        </li> -->
-                                        <!-- <li class="dropdown">
+                                        </li> 
+                                         <li class="dropdown">
                                             <a href="javascript:;"> 
                                                 JAIL
                                             </a>
@@ -267,8 +268,8 @@
                                                     </a>
                                                 </li> 
                                             </ul>
-                                        </li> -->
-                                        <!-- <li class="dropdown">
+                                        </li> 
+                                         <li class="dropdown">
                                             <a href="javascript:;"> 
                                                 ITI Learners
                                             </a>
@@ -279,8 +280,8 @@
                                                     </a>
                                                 </li> 
                                             </ul>
-                                        </li> -->
-                                        <!-- <li class="dropdown">
+                                        </li> 
+                                         <li class="dropdown">
                                             <a href="javascript:;"> 
                                                 SPQEM
                                             </a>
@@ -291,7 +292,7 @@
                                                     </a>
                                                 </li> 
                                             </ul>
-                                        </li> -->
+                                        </li> 
                                             <li class="dropdown">
                                             <a href="javascript:;"> 
                                                 OBE Registrations
@@ -313,7 +314,7 @@
                                                Check Student 
                                             </a>
                                                 </li> 
-                                        <!-- <li class="dropdown">
+                                         <li class="dropdown">
                                             <a href="javascript:;"> 
                                                 ORMAS Project (Odisha)
                                             </a>
@@ -324,8 +325,8 @@
                                                     </a>
                                                 </li> 
                                             </ul>
-                                        </li> -->
-                                        <!-- <li class="dropdown">
+                                        </li> 
+                                         <li class="dropdown">
                                             <a href="javascript:;"> 
                                                 SSSLSG Project (Sri Sathya Sai Loka Seva Gurukulam)
                                             </a>
@@ -358,7 +359,7 @@
                                                     </a>
                                                 </li> 
                                             </ul>
-                                        </li> -->
+                                        </li> 
                                       
                                     </ul>
                                 </li>
@@ -371,16 +372,16 @@
                                             Examination
                                         </a>
                                         <ul class="sub-sub-menu"> 
-                                            <!-- <li class="">
+                                             <li class="">
                                                 <a href="https://dq4kzxd7fbbni.cloudfront.net/static/dist/images/pdf/DateSheet-2019(Aprtil-May)revised.pdf" target="_blank"> 
                                                     Date Sheet
                                                 </a> 
-                                            </li> -->
-                                            <!--                                            <li class="">
+                                            </li> 
+                                                                                        <li class="">
                                                                                             <a href="#feeDetailDateProcess" data-toggle="modal"> 
                                                                                                 Fee Details/Dates/Process
                                                                                             </a> 
-                                                                                        </li> -->
+                                                                                        </li> 
                                                                                             <li class="">
                                                     <a href="/registration/exam"> 
                                                         Pay Exam Fee - Oct 2022                                                    </a>
@@ -412,7 +413,7 @@
                                                     Previous Result
                                                 </a> 
                                             </li>
-                                                                                        <!--  <li class="">
+                                                                                          <li class="">
                                                     <a href="/registration/recheck-reval"> 
                                                         Recheck/Re-evaluation (On Demand Only)
                                                     </a> 
@@ -421,7 +422,7 @@
                                                                                                     <a href="/registration/public-exam-recheck-reval"> 
                                                                                                         Recheck/Re-evaluation (Public Exam Oct-Nov 2019)
                                                                                                     </a> 
-                                                                                                </li>-->
+                                                                                                </li>
 
                                         </ul>
                                     </li>
@@ -469,16 +470,16 @@
                             </li>
                             <li>
                                 <a href="/registration/home-notifications">Notifications</a>
-                                <!-- <ul class="sub-menu">  -->
-                                    <!-- <li class="">
+                                 <ul class="sub-menu">  
+                                     <li class="">
                                         <a href="</?= Url::toRoute(['/home/headquarter']); ?>" target="_blank"> 
                                             Headquarter
                                         </a> 
-                                    </li> -->
-                                    <!-- <li class="">
+                                    </li> 
+                                     <li class="">
                                         <a href="</?= Url::toRoute(['/home/regional-center']); ?>">Regional Centres</a> 
-                                    </li>  -->
-                                    <!--<li class="dropdown">
+                                    </li>  
+                                    <li class="dropdown">
                                         <a href="javascript:;">Study Centres</a>
                                         <ul class="sub-sub-menu"> 
                                             <li class="">
@@ -487,8 +488,8 @@
                                                 </a> 
                                             </li>
                                         </ul>
-                                    </li>-->
-                                    <!-- <li class="">
+                                    </li>
+                                     <li class="">
                                         <a href="</?= Url::toRoute(['/home/query-related']); ?>" target="_blank"> 
                                             For Books / Study Material
                                         </a> 
@@ -497,8 +498,8 @@
                                         <a href="Javascript:;"> 
                                             Learner Support Centre
                                         </a> 
-                                    </li> -->
-                                <!-- </ul> -->
+                                    </li> 
+                                 </ul> 
                             </li>
                             <li class="dropdown">
                                 <a href="javascript:;">Important Links</a>
@@ -556,9 +557,9 @@
                                     </li>
                                 </ul>
                             </li>
-                            <!-- <li class="">
+                             <li class="">
                                 <a href="/subject-expert/basic-details">Subject Expert Registration</a>
-                            </li> -->
+                            </li> 
                             <li class="dropdown">
                                 <a href="javascript:;">Reports</a>
                                 <ul class="sub-menu"> 
@@ -592,16 +593,16 @@
                                             AI Wise Students
                                         </a> 
                                     </li>
-<!--                                    <li class="">
+                                    <li class="">
                                         <a href="https://sdmisadmin.nios.ac.in/auth/rc-wise-tma-report" target="_blank" > 
                                             TMA Submission Report
                                         </a> 
-                                    </li>-->
-<!--                                    <li class="">
+                                    </li>
+                                    <li class="">
                                         <a href="https://sdmisadmin.nios.ac.in/auth/tma-allocation-and-evaluation-status-report" target="_blank" > 
                                             TMA Allocation & Evaluation Status Report
                                         </a> 
-                                    </li>-->
+                                    </li>
                                 </ul>
                             </li>
                         </ul>
@@ -610,7 +611,7 @@
             </div>
         </div>
     </div>
-</nav>
+</nav>-->
 
 <div class="ooscbanner">
     <div class="ooscbanner__imgsection">
