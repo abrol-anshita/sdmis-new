@@ -247,7 +247,7 @@ var RegistrationController = (function ($) {
                 });
             });
         },
-        getlabSubject: function() {
+        getLabSubject: function() {
             $('.course_code').on('change', function (){
                 var elem = $(this);
                 var courseCode = elem.val();
@@ -2453,7 +2453,7 @@ RegistrationController.CreateUpdate = (function ($) {
             RegistrationController.changeDetails();
             RegistrationController.getGuidlines();
             RegistrationController.getSubject();
-            RegistrationController.getlabSubject();
+            RegistrationController.getLabSubject();
             RegistrationController.deleteStudyCenters();
             RegistrationController.showAlerts();
             RegistrationController.getStateByCountry();
