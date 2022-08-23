@@ -84,7 +84,7 @@ $this->title = 'Student E-Service Manager';
 
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
 
-$this->params['breadcrumb'][] = ['label' => 'Dashboard / Study Center Manager', 'url' => Url::toRoute(['home/index'])];
+$this->params['breadcrumb'][] = ['label' => 'Dashboard ', 'url' => Url::toRoute(['home/index'])];
 $this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
 $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-search', 'url' => "javascript:;", 'class' => 'js-searchBreadcrumb'];
 ?>
