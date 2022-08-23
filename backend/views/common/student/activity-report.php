@@ -28,7 +28,7 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
             <?= $this->render('partials/_search-activity-form.php', ['model' => $searchModel]) ?>
             
                     <div class="adm-c-tableGrid__container">
-                        <div class="">
+                        <div class="adm-c-tableGrid__box table-responsive withScroll ">
                                   <table class="table">
                                     <thead>
                                         <tr>
