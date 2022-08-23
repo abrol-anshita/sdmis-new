@@ -18,7 +18,15 @@ $actionDropdown = '';
 $role = '';
 if(Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasAdminRole()|| Yii::$app->user->hasStudentEserviceApproverRole()){
 
-
+// $actionDropdown = "<div class='cog-select'>"
+//         . "<select class='chzn-select selectAction' data-role='$role'>"
+//         . "<option value='approve'>Approve Request</option>"
+//         . "<option value='reject'>Reject Request</option>"
+//         . "<option value='sendMessage'>Send Message</option>"
+//         . "<option value='sendEmail'>Send Email</option>"
+//         . "</select>"
+//         . "</div>"
+//         . "<a href='javascript:;' class='button small grey triggerAction'>Apply</a>";
 
 $actionDropdown = "<div class='adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col2 col2--withButton p-2'><div class='form-grider cop-form design1 mb-0'><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48 '>"
         . "<select class='chzn-select selectAction' data-role='$role'>"
@@ -30,7 +38,14 @@ $actionDropdown = "<div class='adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u
         . "</div></div></div>"
         . "<div class='filters-wrapper__action mb-0'><div class='adm-c-button cml-10'><a href='javascript:;' class='btn theme-button adm-u-pad15_22 text-light mb-1 triggerAction'>Apply</a></div></div></div>";
 } elseif(Yii::$app->user->hasStudentEserviceViewerRole()){
-   
+    // $actionDropdown = "<div class='cog-select'>"
+    //     . "<select class='chzn-select selectAction' data-role='$role'>"
+    //     . "<option value='sendMessage'>Send Message</option>"
+    //     . "<option value='sendEmail'>Send Email</option>"
+    //     . "<option value='exportAddress'>Export Address</option>"
+    //     . "</select>"
+    //     . "</div>"
+    //     . "<a href='javascript:;' class='button small grey triggerAction'>Apply</a>";
 
         $actionDropdown = "<div class='adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col2 col2--withButton p-2'><div class='form-grider cop-form design1 mb-0'><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48 '>"
         . "<select class='chzn-select selectAction' data-role='$role'>"
@@ -93,7 +108,7 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
                                 'dataProvider' => $dataProvider,
                                 'summary' => "<div class='summary'>Showing <b>{begin} - {end}</b> of <b>{totalCount}</b> items.</div>",
                                 //'layout' => "<div class='table-responsive scrolling $noDataClass'>{items}</div>\n<div class='table__bottom-section'><div class='summary'>{summary}</div>\n<div class='table__bottom-section--pagination'>{pager}</div></div>",
-                                'layout' => "<div class='adm-u-flexed adm-u-align-center flex-column flex-md-row adm-u-justify-btw'><div class='w100p col-12 col-md-5'>$actionDropdown</div></div><div class='adm-c-tableGrid__box  scrolling $noDataClass'>{items}</div>\n<div class='table__bottom-section'><div class='summary'>{summary}</div>\n<div class='table__bottom-section--pagination'>{pager}</div></div>",
+                                'layout' => "<div class='table--additionalOptions'><div class='select-section'>$actionDropdown</div></div><div class='table-responsive scrolling $noDataClass'>{items}</div>\n<div class='table__bottom-section'><div class='summary'>{summary}</div>\n<div class='table__bottom-section--pagination'>{pager}</div></div>",
                                 'filterSelector' => "input[name='ListTypeSearch[name]'],input[name='ListTypeSearch[type]']",
                                 'emptyTextOptions' => ['class' => 'empty text-center'],
                                 'pager' => [
@@ -305,7 +320,7 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
                                     ],
                                     'headerOptions' => [
                                         'width' => '15%',
-                                        'class' => 'action__column'
+                                        'class' => '    '
                                     ],
                                     'contentOptions' => [
                                         'class' => 'action__column'

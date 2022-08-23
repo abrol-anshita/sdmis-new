@@ -2,11 +2,16 @@
 
 use yii\bootstrap\ActiveForm;
 
-$this->title = 'Download Sheet';
+$this->title = 'User Manager';
 $this->params['breadcrumbs'][] = ['label' => 'Download Sheet'];
 $roleId = Yii::$app->user->identity->role_id;
 $this->registerJs("AttendanceController.getSubExamCenter()");
+
+$this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
+$this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-search', 'url' => "javascript:;", 'class' => 'js-searchBreadcrumb'];
+
 ?>
+<?= \backend\widgets\breadcrumb\BreadcrumbWidget::widget() ?>
 <div class="page__bar">
     <div class="container">
         <div class="row">
