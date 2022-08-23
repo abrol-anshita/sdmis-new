@@ -258,7 +258,7 @@ $this->registerJs('CropController.crop();');
                         <div class="field-value"><?= $model->reference_no ?></div>
                     </li>
                     <li class="adm-c-readOnly__screen__container__list">
-                        <div class="field-label">Enrollment No</span>
+                        <div class="field-label">Enrollment No</div>
                         <div  class="field-value"><?= $model->enrollment_no ?></div>
                     </li>
                     <li  class="adm-c-readOnly__screen__container__list">
