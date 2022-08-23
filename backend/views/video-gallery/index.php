@@ -122,13 +122,13 @@ $this->params['breadcrumbMenu'][] = ['label' => 'New', 'icon' => 'fa fa-plus', '
                                         'template' => '{update} {delete}',
                                         'buttons' => [
                                             'update' => function ($url, $model, $key) {
-                                                return Html::a('<i class="fa fa-edit"></i>', yii\helpers\Url::toRoute(['video-gallery/save', 'guid' => $model->guid]), [
+                                                return Html::a('<i class="far fa-edit"></i>', yii\helpers\Url::toRoute(['video-gallery/save', 'guid' => $model->guid]), [
                                                     'title' => Yii::t('yii', 'Update'),
                                                     'class' => 'update'
                                                 ]);
                                             },
                                             'delete' => function ($url, $model, $key) {
-                                                return Html::a('<i class="fa fa-trash"></i>', yii\helpers\Url::toRoute(['video-gallery/delete', 'guid' => $model->guid]), [
+                                                return Html::a('<i class="far fa-trash-alt"></i>', yii\helpers\Url::toRoute(['video-gallery/delete', 'guid' => $model->guid]), [
                                                     'title' => Yii::t('yii', 'Delete'),
                                                     'data-confirm' => Yii::t('yii', 'Are you sure to delete this record?'),
                                                     'data-method' => 'post',

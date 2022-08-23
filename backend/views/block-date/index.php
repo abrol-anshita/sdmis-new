@@ -119,12 +119,12 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
                                             'class' => 'update action-bars__link'
                                         ]);
                                     },
-                                    // 'delete' => function ($url, $model, $key) {
-                                    //     return Html::a('<i class="far fa-trash-alt"></i>', yii\helpers\Url::toRoute(['block-date/delete', 'streamCode' => $model->stream_code, 'blockCode' => $model->block_code, 'academicYearCode' => $model->academic_year_code]), [
-                                    //         'title' => Yii::t('yii', 'Delete'),
-                                    //         'class' => 'delete deleteRecord action-bars__link deleteConfirmation',
-                                    //     ]);
-                                    // },
+                                    'delete' => function ($url, $model, $key) {
+                                        return Html::a('<i class="far fa-trash-alt"></i>', yii\helpers\Url::toRoute(['block-date/delete', 'streamCode' => $model->stream_code, 'blockCode' => $model->block_code, 'academicYearCode' => $model->academic_year_code]), [
+                                            'title' => Yii::t('yii', 'Delete'),
+                                            'class' => 'delete deleteRecord action-bars__link deleteConfirmation',
+                                        ]);
+                                    },
                                 ],
                                 'headerOptions' => [
                                     'width' => '15%',
