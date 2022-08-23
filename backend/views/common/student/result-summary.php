@@ -7,10 +7,10 @@ use common\models\Student;
 use common\models\StudentResult;
 use yii\bootstrap\ActiveForm;
 
-$this->title = ' Student Result Manager';
+$this->title = ' OBE Result Manager';
 
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
-$this->params['breadcrumb'][] = ['label' => 'Dashboard / Student', 'url' => Url::toRoute(['home/index'])];
+$this->params['breadcrumb'][] = ['label' => 'Dashboard / Student Manager', 'url' => Url::toRoute(['home/index'])];
 $this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
 $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-search', 'url' => "javascript:;", 'class' => 'js-searchBreadcrumb'];
 

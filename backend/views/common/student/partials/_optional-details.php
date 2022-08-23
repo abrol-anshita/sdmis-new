@@ -107,7 +107,7 @@ $list = yii\helpers\ArrayHelper::map($listTypeModel, 'id', 'name');
           </div>
         </li>
         <li class="adm-c-readOnly__screen__container__list">
-          <div class="field-label">Previous Qualification Status</div>
+          <div class="field-label">Previous Qualification <br> Status</div>
           <div class="field-value">
             <?= !empty($model->previous_qualification_status) ? 'Passed' : 'Failed/Compartment' ?>
           </div>

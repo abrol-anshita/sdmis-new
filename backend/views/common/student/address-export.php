@@ -3,11 +3,15 @@
    use yii\grid\GridView;
    use yii\helpers\Url;
    
-   $this->title = 'Address Export';
-   $this->registerJs('AdminExamCenterController.calendar();');
-   
-   
-   ?>
+  
+$this->title = ' Address-Export';
+
+
+$this->params['breadcrumb'][] = ['label' => 'Dashboard / Student Manager', 'url' => Url::toRoute(['home/index'])];
+$this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
+$this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-search', 'url' => "javascript:;", 'class' => 'js-searchBreadcrumb'];
+?>
+   <?= \backend\widgets\breadcrumb\BreadcrumbWidget::widget() ?>
 <div class="adm-c-mainContainer">
    <div class="adm-c-alert__customized">
       <?= $this->render('/layouts/partials/flash-message.php') ?>  

@@ -57,7 +57,7 @@ $form = ActiveForm::begin([
                     'autofocus' => true,
                     'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
                     'autocomplete' => 'off',
-                    'placeholder' => 'NaEnrollment Codeme'
+                    'placeholder' => 'Enrollment Code'
                 ])->label('Enrollment Code');
             ?>
                 
@@ -68,7 +68,7 @@ $form = ActiveForm::begin([
                         'options' => ['class' => 'form-grider cop-form design1'],
                         'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
                         'errorOptions' => ['class' => ' cop-form--help-block'],
-                        'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48'>{input}</div></div>{hint}\n{error}"
+                        'template' => "<div class='head-wrapper'><div class='head-wrapper__title'>{label}</div></div><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48'>{input}</div></div>{hint}\n{error}"
                         ]) ->dropDownList(
                             ['1' => 'Active', '0' => 'Inactive'], ['class' => 'chzn-select']
                         )->label('Status');

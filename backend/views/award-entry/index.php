@@ -13,7 +13,7 @@ $this->registerJs('AwardEntryController.addMarks()');
 $this->registerJs('AwardEntryController.getSubjectCode()');
 $this->registerJs('AwardEntryController.getSerialCode()');
 
-$this->params['breadcrumb'][] = ['label' => 'Dashboard / Masters', 'url' => Url::toRoute(['home/index'])];
+$this->params['breadcrumb'][] = ['label' => 'Dashboard ', 'url' => Url::toRoute(['home/index'])];
 $this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
 $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-search', 'url' => "javascript:;", 'class' => 'js-searchBreadcrumb'];
 if(Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()){

@@ -90,8 +90,8 @@ $studentModel = \common\models\Student::findById($model->student_id, $params);
          
             <?php if ($model->status != common\models\StudentEservice::IS_NOT_PROCESS): ?>
                 <li>
-                    <a href="<?= \yii\helpers\Url::toRoute(['comment', 'guid' => $model->guid]) ?>" target="_blank">
-                        <i class="fa fa-comments-o"></i>&nbsp;&nbsp;Comments
+                    <a class="dropdown-item" href="<?= \yii\helpers\Url::toRoute(['comment', 'guid' => $model->guid]) ?>" target="_blank">
+                        <i class="fa fa-view"></i>&nbsp;&nbsp;Comments
                     </a>
                 </li>
             <?php endif; ?>

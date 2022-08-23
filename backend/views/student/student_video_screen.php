@@ -4,7 +4,7 @@
    use common\models\StudentDocument;
    use \yii\helpers\Url;
    
-   $this->title = 'Student video Manager';
+   $this->title = 'Student Video Manager';
    $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
    
    $this->registerJs('CommonStudentController.createUpdate();');

@@ -1,7 +1,7 @@
 <?php
 use \yii\helpers\Url;
 $this->title = (isset($model->code) && $model->code > 0) ? "Update Stream" : "Create Stream";
-$this->params['breadcrumb'][] = ['label' => 'Dashboard / Location Manager', 'url' => Url::toRoute(['location/add-country'])];
+
 $this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
 
 ?>
