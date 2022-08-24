@@ -150,7 +150,7 @@ function generate(layout) {
 var tableScroll;
 var sidebarScroll;
 if ($(window).width() > 992) {
-    tableScroll = $(".table__structure-scrollable .scrolling, .scrollingEvent, .category__list ul, .table-responsive").niceScroll({
+    tableScroll = $(".table__structure-scrollable .scrolling, .scrollingEvent, .category__list ul, .table-responsive.withScroll").niceScroll({
         cursorwidth: '6px',
         zindex: 999,
         cursorcolor: "#999",
