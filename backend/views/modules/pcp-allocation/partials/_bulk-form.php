@@ -34,59 +34,59 @@
 <div class="adm-c-mainContainer">
    <div class="adm-basicBlock white p-2">
       <div class="adm-c-readOnly__screen design1">
-         <div class="adm-c-sectionHeader design4">
-            <div class="adm-c-sectionHeader__container">
-               <div class="adm-c-sectionHeader__label">
-                  <div class="adm-c-sectionHeader__label__title fs16__medium">Select PCP Centre</div>
-               </div>
-            </div>
-         </div>
-         <div class="adm-c-readOnly__screen__container">
-            <ul  class="adm-c-readOnly__screen__container__grid col2">
-               <li class="adm-c-readOnly__screen__container__list">
-                  <div class="field-label">Name</div>
-                  <div class="field-value">
-                     <?= $studyCentre['code'] . '-' . $studyCentre['name']; ?>
-                  </div>
-               </li>
-               <li class="adm-c-readOnly__screen__container__list">
-                  <div class="field-label">Address</div>
-                  <div class="field-value">
-                     <?=
-                        $studyCentre['address1'] .
-                        ' ' . $studyCentre['address2'] .
-                        ' ' . $studyCentre['address3'] .
-                        ' ' . State::getName($studyCentre['state_code']) .
-                        ' ' . District::getName($studyCentre['district_code']);
-                        ?>
-                  </div>
-               </li>
-               <li class="adm-c-readOnly__screen__container__list">
-                  <div class="field-label">Is Active</div>
-                  <div class="field-value">
-                     <?= ($studyCentre['is_active'] == 1) ? "<div class='check-status'><span class='badge badge-success'>Active</span></div>" : "<div class='check-status'><span class='badge badge-danger'>Inactive</span></div>" ?>
-                  </div>
-               </li>
-               <li class="adm-c-readOnly__screen__container__list">
-                  <div class="field-label">Is Science</div>
-                  <div class="field-value">
-                     <?= ($studyCentre['is_science'] == 1) ? "<div class='check-status'><span class='badge badge-success'>Yes</span></div>" : "<div class='check-status'><span class='badge badge-danger'>No</span></div>" ?>
-                  </div>
-               </li>
-               <li class="adm-c-readOnly__screen__container__list">
-                  <div class="field-label">Is Disabled</div>
-                  <div class="field-value">
-                     <?= ($studyCentre['is_disabled'] == 1) ? "<div class='check-status'><span class='badge badge-success'>Yes</span></div>" : "<div class='check-status'><span class='badge badge-danger'>No</span></div>" ?>
-                  </div>
-               </li>
-               <li class="adm-c-readOnly__screen__container__list">
-                  <div class="field-label">Is Jail</div>
-                  <div class="field-value">
-                     <?= ($studyCentre['jail'] == 1) ? "<div class='check-status'><span class='badge badge-success'>Yes</span></div>" : "<div class='check-status'><span class='badge badge-danger'>No</span></div>" ?>
-                  </div>
-               </li>
-            </ul>
-         </div>
+          <div class="adm-c-sectionHeader design4">
+              <div class="adm-c-sectionHeader__container">
+                <div class="adm-c-sectionHeader__label">
+                    <div class="adm-c-sectionHeader__label__title fs16__medium">Select PCP Centre</div>
+                </div>
+              </div>
+          </div>
+          <div class="adm-c-readOnly__screen__container">
+              <ul  class="adm-c-readOnly__screen__container__grid col2">
+                <li class="adm-c-readOnly__screen__container__list">
+                    <div class="field-label">Name</div>
+                    <div class="field-value">
+                      <?= $studyCentre['code'] . '-' . $studyCentre['name']; ?>
+                    </div>
+                </li>
+                <li class="adm-c-readOnly__screen__container__list">
+                    <div class="field-label">Address</div>
+                    <div class="field-value">
+                      <?=
+                          $studyCentre['address1'] .
+                          ' ' . $studyCentre['address2'] .
+                          ' ' . $studyCentre['address3'] .
+                          ' ' . State::getName($studyCentre['state_code']) .
+                          ' ' . District::getName($studyCentre['district_code']);
+                          ?>
+                    </div>
+                </li>
+                <li class="adm-c-readOnly__screen__container__list">
+                    <div class="field-label">Is Active</div>
+                    <div class="field-value">
+                      <?= ($studyCentre['is_active'] == 1) ? "<div class='check-status'><span class='badge badge-success'>Active</span></div>" : "<div class='check-status'><span class='badge badge-danger'>Inactive</span></div>" ?>
+                    </div>
+                </li>
+                <li class="adm-c-readOnly__screen__container__list">
+                    <div class="field-label">Is Science</div>
+                    <div class="field-value">
+                      <?= ($studyCentre['is_science'] == 1) ? "<div class='check-status'><span class='badge badge-success'>Yes</span></div>" : "<div class='check-status'><span class='badge badge-danger'>No</span></div>" ?>
+                    </div>
+                </li>
+                <li class="adm-c-readOnly__screen__container__list">
+                    <div class="field-label">Is Disabled</div>
+                    <div class="field-value">
+                      <?= ($studyCentre['is_disabled'] == 1) ? "<div class='check-status'><span class='badge badge-success'>Yes</span></div>" : "<div class='check-status'><span class='badge badge-danger'>No</span></div>" ?>
+                    </div>
+                </li>
+                <li class="adm-c-readOnly__screen__container__list">
+                    <div class="field-label">Is Jail</div>
+                    <div class="field-value">
+                      <?= ($studyCentre['jail'] == 1) ? "<div class='check-status'><span class='badge badge-success'>Yes</span></div>" : "<div class='check-status'><span class='badge badge-danger'>No</span></div>" ?>
+                    </div>
+                </li>
+              </ul>
+          </div>
          <div class="clearfix"></div>
          <div class="adm-c-accordion withIcon withArrow IconSize20 infoBg colorLight mt-3">
             <div id="accordion8" class="according">
@@ -243,8 +243,8 @@
               <a href="<?= Yii::$app->request->referrer; ?>" class="btn  adm-u-pad10_30 ml-3 mb-3 btn-secondary">Cancel</a> 
          </div>  
     </div>
-   </div>
   </div>
+</div>
 
 <!--Page content end-->
 <div class="clearfix"></div>

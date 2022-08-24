@@ -19,7 +19,7 @@ $form = ActiveForm::begin([
 <?= Html::activeHiddenInput($model, 'guid') ?>
 
 
-<div class="adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col3">
+<div class="adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col2">
    <?=
         $form->field($model, 'username', [
             'options' => ['class' => 'form-grider cop-form design1 '],
