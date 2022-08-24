@@ -471,11 +471,11 @@
                            },
                        ],
                        'headerOptions' => [
-                           'class' => 'action__column border-bottom-0'
+                           'class' => 'action__column border-bottom-0 pt-3 '
                            
                        ],
                        'contentOptions' => [
-                           'class' => 'action__column border-bottom-0'
+                           'class' => 'action__column border-bottom-0 pt-3'
                        ]
                    ],
                ],
