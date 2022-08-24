@@ -50,6 +50,10 @@ return [
             //to be defined in each area (front or back)
             ],
         ],
+        'jwt' => [
+            'class' => \sizeg\jwt\Jwt::class,
+            'key'   => '3khQDzFdwKiVj4PoMGn16yC2xO7RUNsZ',
+        ],
         'assetManager' => [
             'bundles' => [
                 'yii\web\JqueryAsset' => [
