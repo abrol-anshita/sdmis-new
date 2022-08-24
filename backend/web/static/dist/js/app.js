@@ -150,12 +150,12 @@ function generate(layout) {
 var tableScroll;
 var sidebarScroll;
 if ($(window).width() > 992) {
-    tableScroll = $(".table__structure-scrollable .scrolling, .scrollingEvent, .category__list ul").niceScroll({
+    tableScroll = $(".table__structure-scrollable .scrolling, .scrollingEvent, .category__list ul, .table-responsive").niceScroll({
         cursorwidth: '6px',
         zindex: 999,
         cursorcolor: "#999",
         cursoropacitymin:0.4,
-        preventmultitouchscrolling: false,
+        preventmultitouchscrolling: true,
         autohidemode:'leave'
     });
     sidebarScroll = $(".page__sidebar-standaloneNav").niceScroll({
