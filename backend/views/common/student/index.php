@@ -95,7 +95,7 @@
         if (Yii::$app->user->hasProjectManagerRole()) {
             
             $actionDropdown = "<div class='adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col2 col2--withButton p-2'><div class='form-grider cop-form design1 mb-0'><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48 '>"
-                    . "<select class='chzn-select selectAction' data-role='$role'>";
+                    . "<select class='chzn-select selectAction' ";
                     
             if (Yii::$app->controller->action->id == 'approved') {
                 $actionDropdown .= "<option value='pmBulkPaymentExamFee'>Bulk Payment Exam Fee</option>";
