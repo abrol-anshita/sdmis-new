@@ -7,17 +7,23 @@ $form = yii\bootstrap\ActiveForm::begin([
     ],
 ]);
 ?>
-<div class="filters-wrapper" <?= (isset($searchParams['TransactionSearch']) && !empty($searchParams['TransactionSearch'])) ? "style='display:block;'": "" ?>>
-    <ul>
-        <li>
-            <?=
-            $form->field($model, 'transaction_id')->textInput([
-                'class' => 'c9n-ippt',
-                'placeholder' => 'Transaction No'
-            ])->label(FALSE);
-            ?>
-        </li>
-        <li>
+
+<div class="filters-wrapper hide adm-u-pad7_10" <?= (isset($searchParams['TransactionSearch']) && !empty($searchParams['TransactionSearch'])) ? "style='display:block;'": "" ?>>
+    <div class="adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col3 col3--withButton">
+        <div class="form-grider design1">
+            <div class="cop-form--container">
+                    <?=
+                    $form->field($model, 'transaction_id')->textInput([
+                        'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+                        'placeholder' => 'Transaction No'
+                    ])->label(FALSE);
+                    ?>
+            </div>
+        </div>
+      
+        <div class="form-grider design1">
+            <div class="cop-form--container">
+            <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
             <?=
                     $form->field($model, 'type', [
                         'template' => "{label}\n{input}\n{hint}\n{error}",
@@ -26,8 +32,13 @@ $form = yii\bootstrap\ActiveForm::begin([
                             common\models\Transaction::getTypeDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Bank']
                     )->label(FALSE);
             ?>
-        </li>
-        <li>
+            </div>
+        </div>
+  </div>
+      
+        <div class="form-grider design1">
+            <div class="cop-form--container">
+            <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
             <?=
                     $form->field($model, 'is_consumed', [
                         'template' => "{label}\n{input}\n{hint}\n{error}",
@@ -35,8 +46,13 @@ $form = yii\bootstrap\ActiveForm::begin([
                     ->dropDownList(common\models\Transaction::getIsconsumedStatus(), ['class' => 'chzn-select', 'prompt' => 'Select Consumed Status']
                     )->label(FALSE);
             ?>
-        </li>
-        <li>
+            </div>
+        </div>
+    </div>
+        
+        <div class="form-grider design1">
+            <div class="cop-form--container">
+            <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
             <?=
                     $form->field($model, 'status', [
                         'template' => "{label}\n{input}\n{hint}\n{error}",
@@ -45,21 +61,31 @@ $form = yii\bootstrap\ActiveForm::begin([
                             common\models\Transaction::getStatusDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Status']
                     )->label(FALSE);
             ?>
-        </li>
-        <li>
+            </div>
+        </div>
+  </div>
+
+        <div class="form-grider design1">
+            <div class="cop-form--container">
             <?=
             $form->field($model, 'amount')->textInput([
-                'class' => 'c9n-ippt',
+                'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
                 'placeholder' => 'Amount'
             ])->label(FALSE);
             ?>
-        </li>
-        <li class="action-button">
-            <?= \yii\helpers\Html::a('Clear', [''], ['class' => 'button blue small', 'type' => 'submit']) ?>
-        </li>
-        <li class="action-button">
-            <?= \yii\helpers\Html::submitButton('Search', ['class' => 'button blue small', 'type' => 'submit']) ?>
-        </li>
-    </ul>
+            </div>
+        </div>
+            
+        <div class="filters-wrapper__action">
+            <div class="adm-c-button cml-10">
+            <?= \yii\helpers\Html::a('Clear', [''], ['class' => 'btn theme-button adm-u-pad15_22 text-light mb-1', 'type' => 'submit']) ?>
+            <?= \yii\helpers\Html::submitButton('Search', ['class' => 'btn btn-dark  adm-u-pad15_22 mb-1', 'type' => 'submit']) ?>
+        </div>
+        </div>
+
+
+
+    </div>
 </div>
+                
 <?php \yii\bootstrap\ActiveForm::end(); ?>

@@ -28,6 +28,10 @@ $(".responsive-standalone-overlay").on('click', function () {
     $('body').removeClass('noscroll');
 });
 
+$('.js-searchBreadcrumb').on('click', function () {
+        $('.adm-c-tableGrid__wrapper__head').find('.filters-wrapper').toggleClass('hide');
+    });
+
 
 /***********************************/
 /* Dropdown switchery clickable function */
@@ -146,12 +150,12 @@ function generate(layout) {
 var tableScroll;
 var sidebarScroll;
 if ($(window).width() > 992) {
-    tableScroll = $(".table__structure-scrollable .scrolling, .scrollingEvent, .category__list ul").niceScroll({
+    tableScroll = $(".table__structure-scrollable .scrolling, .scrollingEvent, .category__list ul, .table-responsive.withScroll").niceScroll({
         cursorwidth: '6px',
         zindex: 999,
         cursorcolor: "#999",
         cursoropacitymin:0.4,
-        preventmultitouchscrolling: false,
+        preventmultitouchscrolling: true,
         autohidemode:'leave'
     });
     sidebarScroll = $(".page__sidebar-standaloneNav").niceScroll({

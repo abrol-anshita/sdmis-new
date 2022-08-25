@@ -21,11 +21,11 @@ $this->registerJs('CommonStudentController.docRequiredAdmission();');
 $this->registerJs('CommonStudentController.rejectAdmission();');
 $this->registerJs('CommonStudentController.createUpdate();');
 ?>
-<section class="widget__wrapper">
-    <div class="is__review-container">
+<section class="adm-c-mainContainer">
+    <div class="">
         <?php if (!empty(\Yii::$app->session->has('backUrl'))): ?> 
-            <div class="fullwidth">
-                <a class="button blue pull-right small" href="<?= \Yii::$app->session->get('backUrl') ?>"> <i class="fa fa-arrow-left" aria-hidden="true"></i> Back </a>
+            <div class="adm-u-flexed adm-u-justify-end">
+                <a class="btn theme-button adm-u-pad15_22 text-light mb-3 " href="<?= \Yii::$app->session->get('backUrl') ?>"> <i class="fa fa-arrow-left" aria-hidden="true"></i> Back </a>
             </div> 
         <?php endif; ?>
         <div class="is__review-section has-margin-top-20">

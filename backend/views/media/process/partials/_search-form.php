@@ -6,6 +6,7 @@ $form = \yii\bootstrap\ActiveForm::begin([
     'method' => 'GET',
 ]);
 ?>
+
 <div class="filters-wrapper" <?= (isset($searchParams['MissingDocumentSearch']) && !empty($searchParams['MissingDocumentSearch'])) ? "style='display:block;'" : "" ?>>
     <ul>
         <li>

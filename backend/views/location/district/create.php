@@ -5,26 +5,16 @@ use \yii\helpers\Url;
 $title = (isset($model->code) && $model->code > 0) ? 'Edit District' : 'Create District';
 $this->title = $title;
 ?>
-<div class="page__bar">
-    <div class="container">
-        <div class="row">
-            <div class="col-md-12 col-sm-12 col-xs-12">
-                <div class="section">
-                    <h2 class="section__heading"> <?= $title ?></h2>
-                </div>
-            </div>
-        </div>
+
+<div class="adm-c-mainContainer">
+    <div class="adm-c-alert__customized">
+       <?= $this->render('/layouts/partials/flash-message.php') ?>
     </div>
-</div>
-<div class="page-main-content">
-    <div class="container">
-        <div class="row">
-            <div class="col-md-12 col-xs-12">
-                <?= $this->render('/layouts/partials/flash-message.php') ?>
-                <section class="widget__wrapper">
+        <div class="adm-c-tableGrid  adm-c-tableGrid-xs design2">
+            <div class="adm-c-tableGrid__container">
+               <div class="adm-basicBlock white adm-u-pad20_25">
                     <?= $this->render('/location/partials/_district-form.php', ['model' => $model]) ?>
-                </section>
-            </div>
+               </div>
+           </div>
         </div>
-    </div>
-</div>
+ </div>

@@ -1,112 +1,121 @@
 <?php
+
 use yii\helpers\Html;
 use yii\grid\GridView;
-$this->title = 'On Demand Award Entry Media';
-$noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
-$actionUrl = 'award-entry/index';
-?>
-<?= $this->render('/layouts/partials/_breadcrumb.php') ?>
-<div class="page-main-content">
-    <section class="container" >
-        <div class="content-wrap">
-            <div class="row">
-                <div class="col-md-12 col-sm-12 col-xs-12">
-                    <?= $this->render('/layouts/partials/flash-message.php') ?>
-                    <section class="widget__wrapper">
-                        <div class="table__structure table__structure-scrollable">
-                            <div class="table__structure__head">
-                                <div class="section-head">
-                                    <div class="section-head--title"><?= $this->title ?></div>
-                                    <div class="section-head__optionSets">
-                                        <div class="section-head__optionSets--filter"><i class="fa fa-search"></i>&nbsp;&nbsp;Search <i class="icon fa fa-angle-down"></i></div>
-                                    </div>
-                                </div>
-                                <?=$this->render('partials/media_search-form.php', ['model' => $searchModel, 'url' => isset($searchUrl) ? $searchUrl : '']) ?>
-                            </div>
-                            <?php
-                            $actionDropdown = 0; //to be made change
-                            $gridView = GridView::begin([
-                                        'tableOptions' => [
-                                            'class' => 'table'
-                                        ],
-                                        'dataProvider' => $dataProvider,
-                                        'summary' => "<div class='summary'>Showing <b>{begin} - {end}</b> of <b>{totalCount}</b> items.</div>",
-                                        'layout' => "<div class='table--additionalOptions'></div><div class='table__bottom-section table__bottom-section--border-bottom'><div class='summary'>{summary}</div>\n<div class='table__bottom-section--pagination'>{pager}</div></div>\n<div class='table-responsive scrolling $noDataClass'>{items}</div>\n<div class='table__bottom-section'><div class='summary'>{summary}</div>\n<div class='table__bottom-section--pagination'>{pager}</div></div>",
-                                        'formatter' => ['class' => 'yii\i18n\Formatter', 'nullDisplay' => ''],
-                                        'emptyTextOptions' => ['class' => 'empty text-center'],
-                                        'pager' => [
-                                            'prevPageLabel' => 'Previous',
-                                            'nextPageLabel' => 'Next',
-                                            'firstPageLabel' => '<<',
-                                            'lastPageLabel' => '>>',
-                                        ],
-                                        'columns' => [
-                                            [
-                                                'class' => 'yii\grid\SerialColumn',
-                                                'contentOptions' => function($model) {
-                                                   return [
-                                                        //'class' => $model->course_code == \common\models\Course::SECONDARY ? 'course-secondary' : 'course-senior-secondary',
-                                                    ];
-                                                 }
-                                            ],
+use yii\helpers\Url;
 
-                                            [
-                                                'attribute' => 'filename',
-                                                'label' => 'Filename', 
-                                                'filter' => false,
-                                                'sortLinkOptions' => ['class' => 'sort'],
-                                                'value' => function($model){
-                                                    return $model->filename;
+$this->title = 'On Demand Award Entry Media';
+$actionUrl = 'award-entry/index';
+$noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
+
+$actionUrl = 'award-entry/index';
+
+$this->params['breadcrumb'][] = ['label' => 'Dashboard / Masters', 'url' => Url::toRoute(['home/index'])];
+$this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
+$this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-search', 'url' => "javascript:;", 'class' => 'js-searchBreadcrumb'];
+
+?>
+
+<!-- Main container -->
+<?= \backend\widgets\breadcrumb\BreadcrumbWidget::widget() ?>
+<div class="adm-c-mainContainer">
+    <div class="adm-c-alert__customized">
+        <?= $this->render('/layouts/partials/flash-message.php') ?>
+    </div>
+    <section class="adm-c-tableGrid  adm-c-tableGrid-xs design2" >
+        <div class="adm-c-tableGrid__wrapper">  
+            <div class="adm-c-tableGrid__wrapper__head">
+                
+                <?= $this->render('partials/media_search-form.php', ['model' => $searchModel, 'url' => isset($searchUrl) ? $searchUrl : '']) ?>
+            </div>
+                
+            <div class="adm-c-tableGrid__container">
+                <div class="table__structure table__structure-scrollable">
+                    <div class="table__structure__head"></div>
+                    <?php
+                        $gridView = GridView::begin([
+                            'tableOptions' => [
+                                'class' => 'table'
+                            ],
+                            'dataProvider' => $dataProvider,
+                            'summary' => "<div class='summary'>Showing <strong>{begin} - {end}</strong> of <strong>{totalCount}</strong> items.</div>",
+                            'layout' => "<div class='summary adm-u-flexed adm-u-align-center adm-u-justify-btw cmb-15'><div class='grid__results-summary'>{summary}</div><div class='summary-actions'>{pager}</div></div><div class='adm-c-tableGrid__box table-responsive withScroll $noDataClass'>{items}</div><div class='summary adm-u-flexed adm-u-align-center adm-u-justify-btw cmb-15'><div class='grid__results-summary'>{summary}</div><div class='summary-actions'>{pager}</div></div>",
+                            'emptyTextOptions' => ['class' => 'empty text-center'],
+                            'formatter' => ['class' => 'yii\i18n\Formatter', 'nullDisplay' => ''],
+                            'pager' => [
+                                'options' => ['class' =>  'pagination  cmr-10'],
+                                'prevPageLabel' => 'Previous',
+                                'nextPageLabel' => 'Next',
+                                'linkOptions' => ['class' => 'page-link'],
+                                'linkContainerOptions' => ['class' => 'page-item']
+                            ],
+                            'columns' => [
+                                [
+                                    'class' => 'yii\grid\SerialColumn',
+                                    'contentOptions' => function($model) {
+                                       return [
+                                            //'class' => $model->course_code == \common\models\Course::SECONDARY ? 'course-secondary' : 'course-senior-secondary',
+                                        ];
+                                     }
+                                ],
+
+                                [
+                                    'attribute' => 'filename',
+                                    'label' => 'Filename', 
+                                    'filter' => false,
+                                    'sortLinkOptions' => ['class' => 'sort'],
+                                    'value' => function($model){
+                                        return $model->filename;
+                                    }
+                                    
+                                ], 
+                                [
+                                    'attribute' => 'total_rows',
+                                    'label' => 'Total rows', 
+                                    'filter' => false,
+                                    'format' => 'raw', 
+                                    'sortLinkOptions' => ['class' => 'sort'],
+                                    'value' => function($model) {
+                                     return $model->total_rows;
+                                    }
+                                ],
+                                [
+                                    'attribute' => 'processed_rows',
+                                    'label' => 'Proccessed Rows',
+                                    'filter' => false,
+                                    'sortLinkOptions' => ['class' => 'sort'],
+                                    'value' => function ($model) {
+                                        return $model->processed_rows;
+                                    }
+                                ],      
+                                [
+                                    'attribute' => 'success_rows',
+                                    'label' => 'Success Rows',
+                                    'filter' => false,
+                                    'sortLinkOptions' => ['class' => 'sort'],
+                                    'value' => function($model){
+                                        return $model->success_rows;
+                                    }
+                                ],
+                                
+                                [
+                                    'attribute' => 'failed_rows',
+                                    'label' => 'Failed Rows',
+                                    'filter' => false,
+                                    'sortLinkOptions' => ['class' => 'sort'],
+                                    'value' => function ($model) {
+                                        return $model->failed_rows;
+                                    }
+                                ],
+                                [
+                                    'attribute' => 'created_on',
+                                    'label' => 'Created On',
+                                    'filter' => false,
+                                    'sortLinkOptions' => ['class' => 'sort'],
+                                    'value' =>  function ($model) {
+                                                    return \components\Helper::convertNetworkTimeZone($model->created_on, 'd-m-Y', Yii::$app->timeZone, 'UTC');
                                                 }
-                                                
-                                            ], 
-                                            [
-                                                'attribute' => 'total_rows',
-                                                'label' => 'Total rows', 
-                                                'filter' => false,
-                                                'format' => 'raw', 
-                                                'sortLinkOptions' => ['class' => 'sort'],
-                                                'value' => function($model) {
-                                                 return $model->total_rows;
-                                                }
-                                            ],
-                                            [
-                                                'attribute' => 'processed_rows',
-                                                'label' => 'Proccessed Rows',
-                                                'filter' => false,
-                                                'sortLinkOptions' => ['class' => 'sort'],
-                                                'value' => function ($model) {
-                                                    return $model->processed_rows;
-                                                }
-                                            ],      
-                                            [
-                                                'attribute' => 'success_rows',
-                                                'label' => 'Success Rows',
-                                                'filter' => false,
-                                                'sortLinkOptions' => ['class' => 'sort'],
-                                                'value' => function($model){
-                                                    return $model->success_rows;
-                                                }
-                                            ],
-                                            
-                                            [
-                                                'attribute' => 'failed_rows',
-                                                'label' => 'Failed Rows',
-                                                'filter' => false,
-                                                'sortLinkOptions' => ['class' => 'sort'],
-                                                'value' => function ($model) {
-                                                    return $model->failed_rows;
-                                                }
-                                            ],
-                                            [
-                                                'attribute' => 'created_on',
-                                                'label' => 'Created On',
-                                                'filter' => false,
-                                                'sortLinkOptions' => ['class' => 'sort'],
-                                                'value' =>  function ($model) {
-                                                                return \components\Helper::convertNetworkTimeZone($model->created_on, 'd-m-Y', Yii::$app->timeZone, 'UTC');
-                                                            }
-                                            ],
+                                ],
 //                                            [
 //                                                'header' => 'Action',
 //                                                'class' => 'yii\grid\ActionColumn',
@@ -183,15 +192,13 @@ $actionUrl = 'award-entry/index';
 //                                                    'class' => 'scrolling__element no-padding'
 //                                                ]
 //                                            ],
-                                        ],
-                            ]);
+                            ],
+                        ]);
 
-                            $gridView->end();
-                            ?>
-                        </div>
-                    </section>
+                        $gridView->end();
+                    ?>
                 </div>
-            </div>
+            </div>   
         </div>
     </section>
 </div>

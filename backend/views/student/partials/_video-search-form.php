@@ -5,51 +5,76 @@ $form = \yii\bootstrap\ActiveForm::begin([
             'method' => 'GET',
         ]);
 ?>
-<div class="filters-wrapper">
-    <ul>
-        
-        
-        <li>
+<div class="filters-wrapper hide adm-u-pad7_10" <?= (isset($searchParams['BlockDateSearch']) && !empty($searchParams['BlockDateSearch'])) ? "style='display:block;'": "" ?>>
+<div class="adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col3">
+    <div class="form-grider design1">
+        <div class="cop-form--container">
+         <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
             <?=
             $form->field($model, 'reference_no')->textInput([
-                'placeholder' => 'Reference No'
+                'placeholder' => 'Reference No',
+                'class'      =>  'cop-form--container-field fs14__regular adm-u-fieldHeight48'
             ])->label(FALSE)
             ?>
-        </li>
-        <li>
+            </div>
+        </div>
+    </div>
+    <div class="form-grider design1">
+        <div class="cop-form--container">
+         <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
             <?=
             $form->field($model, 'enrollment_no')->textInput([
-                'placeholder' => 'Enrollment No'
+                'placeholder' => 'Enrollment No',
+                'class'      =>  'cop-form--container-field fs14__regular adm-u-fieldHeight48'
             ])->label(FALSE)
             ?>
-        </li>
-        <li>
+      </div>
+    </div>
+    </div>
+        
+    <div class="form-grider design1">
+         <div class="cop-form--container">
+         <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
             <?=
             $form->field($model, 'from_date')->textInput([
                 'placeholder' => 'From Date',
-                'class'=>'selectdatePicker'
+                'class'      =>  'cop-form--container-field fs14__regular adm-u-fieldHeight48 js-datetimepicker from__date'
             ])->label(FALSE)
             ?>
-        </li>
-        <li>
+    </div>
+  </div>
+ </div>
+ <div class="form-grider design1">
+         <div class="cop-form--container">
+         <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
             <?=
             $form->field($model, 'to_date')->textInput([
                 'placeholder' => 'To Date',
-                'class'=>'selectdatePicker'
+                'class'      =>  'cop-form--container-field fs14__regular adm-u-fieldHeight48 js-datetimepicker to__date'
             ])->label(FALSE)
             ?>
-        </li>
-        <li>
+            </div>
+        </div>
+    </div>
+
+        <div class="form-grider design1">
+         <div class="cop-form--container">
+         <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
             <?=
             $form->field($model, 'name')->textInput([
-                'placeholder' => 'Student Name'
+                'placeholder' => 'Student Name',
+                'class'      =>  'cop-form--container-field fs14__regular adm-u-fieldHeight48'
             ])->label(FALSE)
             ?>
-        </li>
+            </div>
+         </div>
+     </div>
         
-        <li class="action-button">
-            <?= \yii\helpers\Html::submitButton('Search', ['class' => 'button blue small', 'type' => 'submit']) ?>
-        </li>
-    </ul>
+        <div class="filters-wrapper__action">
+        <div class="adm-c-button cml-10">
+            <?= \yii\helpers\Html::submitButton('Search', ['class' => 'btn theme-button adm-u-pad15_22 text-light mb-1 js-formSearchBtn', 'type' => 'submit']) ?>
+            </div>
+            </div>
+        </div>
 </div>
 <?php \yii\bootstrap\ActiveForm::end(); ?>

@@ -5,11 +5,14 @@ module.exports = function (grunt) {
         sass: {// Task
             dist: {// Target
                 options: {// Target options
-                    style: 'compressed'
+                    style: 'compressed',
+                    sourcemap: false
                 },
                 files: {// Dictionary of files
                     'backend/web/static/dist/css/vendor.css': 'backend/web/static/dist/sass/vendors.scss',
                     'backend/web/static/dist/css/default.css': 'backend/web/static/dist/sass/default.scss',
+                    'backend/web/static/dist/css/vendor_v2.css': 'backend/web/static/dist/sass_v2/vendors_v2.scss',
+                    'backend/web/static/dist/css/default_v2.css': 'backend/web/static/dist/sass_v2/default_v2.scss',
                     'frontend/web/static/dist/css/vendors.css': 'frontend/web/static/dist/css/sass/vendors.scss',
                     'frontend/web/static/dist/css/default.css': 'frontend/web/static/dist/css/sass/default.scss',
                     'ai/web/static/dist/css/vendors.css': 'ai/web/static/dist/css/sass/vendors.scss',
@@ -21,6 +24,7 @@ module.exports = function (grunt) {
             css: {
                 files: [
                     'backend/web/static/dist/sass/**/*.scss',
+                    'backend/web/static/dist/sass_v2/**/*.scss',
                     'frontend/web/static/dist/css/sass/**/*.scss',
                     'ai/web/static/dist/css/sass/**/*.scss'
                 ],
@@ -48,8 +52,8 @@ module.exports = function (grunt) {
                         "backend/web/static/dist/vendors/bootstrap-modal.js",
                         "backend/web/static/dist/vendors/bootstrap-modalmanager.js",
                         "backend/web/static/dist/vendors/bootbox.min.js",
-                        "backend/web/static/dist/vendors/bootstrap-datepicker/js/bootstrap-datepicker.js",
-                        "backend/web/static/dist/vendors/bootstrap-datetimepicker/js/bootstrap-datetimepicker.min.js",
+                        "backend/web/static/dist/vendors/bootstrap-datepicker/js/moment.js",
+                        "backend/web/static/dist/vendors/bootstrap-datetimepicker/js/bootstrap-datetimepicker.js",
                         "backend/web/static/dist/vendors/handlebars-v4.0.5.js",
                         "backend/web/static/dist/vendors/toaster/toastr.min.js",
                         "backend/web/static/dist/vendors/multiselect-bootstrap/dist/js/bootstrap-select.min.js",
@@ -218,6 +222,8 @@ module.exports = function (grunt) {
                     'backend/web/static/dist/deploy/app.min.css': [
                         "backend/web/static/dist/css/vendor.css",
                         "backend/web/static/dist/css/default.css",
+                        "backend/web/static/dist/css/vendor_v2.css",
+                        "backend/web/static/dist/css/default_v2.css",
                         "backend/web/static/dist/vendors/dropzone/css/dropzone.css",
                         "backend/web/static/dist/vendors/toaster/toastr.css",
                         "backend/web/static/dist/vendors/multiselect-bootstrap/dist/css/bootstrap-select.min.css",

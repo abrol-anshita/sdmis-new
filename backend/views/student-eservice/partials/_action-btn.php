@@ -19,7 +19,7 @@ $studentModel = \common\models\Student::findById($model->student_id, $params);
         || Yii::$app->user->hasJDSSSRole()
         ): ?>
     <div class="dropdown pull-right"> 
-        <a class="button blue small dropdown-toggle" href="javascript:;" data-toggle="dropdown">Action <i class="fa fa-angle-down" aria-hidden="true"></i></a>
+        <a class="btn btn-flat mb-3 btn-warning mb-3 text-light adm-u-pad19_14 small pull-right has-margin-right-10 small dropdown-toggle" href="javascript:;" data-toggle="dropdown">Action <i class="fa fa-angle-down" aria-hidden="true"></i></a>
         <ul class="dropdown-menu" data-guid='<?= $model->guid ?>'>
            
             
@@ -90,8 +90,8 @@ $studentModel = \common\models\Student::findById($model->student_id, $params);
          
             <?php if ($model->status != common\models\StudentEservice::IS_NOT_PROCESS): ?>
                 <li>
-                    <a href="<?= \yii\helpers\Url::toRoute(['comment', 'guid' => $model->guid]) ?>" target="_blank">
-                        <i class="fa fa-comments-o"></i>&nbsp;&nbsp;Comments
+                    <a class="dropdown-item" href="<?= \yii\helpers\Url::toRoute(['comment', 'guid' => $model->guid]) ?>" target="_blank">
+                        <i class="fa fa-view"></i>&nbsp;&nbsp;Comments
                     </a>
                 </li>
             <?php endif; ?>
@@ -154,6 +154,6 @@ $studentModel = \common\models\Student::findById($model->student_id, $params);
     </div>
 <?php endif; ?>
 <?php if (!Yii::$app->user->hasStudentEserviceViewerRole()) : ?>
-<a href="<?php echo isset($actionUrl) ? yii\helpers\Url::toRoute([$actionUrl, 'guid' => $studentModel['guid']]) : 'javascript:void(0);'; ?>" class="button blue small pull-right has-margin-right-10" data-guid='<?= $studentModel['guid']?>'> View Student</a>
+<a href="<?php echo isset($actionUrl) ? yii\helpers\Url::toRoute([$actionUrl, 'guid' => $studentModel['guid']]) : 'javascript:void(0);'; ?>" class="btn btn-flat mb-3 btn-primary mb-3 text-light adm-u-pad19_14  small pull-right has-margin-right-10" data-guid='<?= $studentModel['guid']?>'> View Student</a>
 <?php endif; ?>
-<a href="<?php echo isset($historyUrl) ? yii\helpers\Url::toRoute([$historyUrl, 'guid' => $studentModel['guid']]) : 'javascript:void(0);'; ?>" class="button yellow small pull-right has-margin-right-10" data-guid='<?= $studentModel['guid']?>'> View Student Eservices</a>
+<a href="<?php echo isset($historyUrl) ? yii\helpers\Url::toRoute([$historyUrl, 'guid' => $studentModel['guid']]) : 'javascript:void(0);'; ?>" class="btn btn-flat mb-3 btn-warning mb-3 text-light adm-u-pad19_14 small pull-right has-margin-right-10" data-guid='<?= $studentModel['guid']?>'> View Student Eservices</a>

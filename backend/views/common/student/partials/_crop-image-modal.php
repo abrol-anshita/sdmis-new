@@ -14,16 +14,16 @@
                 </div>
             </div>
             <div class="modal-footer text-center">
-                <button type="button" class="button red rotateReset"  title="Reset">
+                <button type="button" class="btn btn-danger  rotateReset"  title="Reset">
                     <i class="fa fa-refresh"></i> Reset
                 </button>
-                <button type="button" class="button grey rotateImage" title="Rotate">
+                <button type="button" class="btn btn-secondary rotateImage" title="Rotate">
                     <i class="fa fa-repeat"></i> Rotate
                 </button>
-                <button type="button" class="button blue btnSubmitCrop" title="Crop Image">
+                <button type="button" class="btn btn-primary  btnSubmitCrop" title="Crop Image">
                     <i class="fa fa-save"></i> Save
                 </button>
-                <button type="button" class="button grey" data-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
             </div>
         </div>
     </div>

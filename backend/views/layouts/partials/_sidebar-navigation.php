@@ -1,32 +1,23 @@
-<aside class="page__sidebar hidden-print">
-    <div class="page__sidebar-wrapper navbar-collapse ">
-        <!--        <div class="page__sidebar--logo">
-                    <figure>
-                        <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/images/nios-logo.png" alt="Redox Logo" />
-                    </figure>
-                </div>-->
-        <div class="page__sidebar-profile text-center image-covered" style="background-image: url('<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/profile_Bg.png');">
-            <div class="caption">
-                <a href="<?= \yii\helpers\Url::toRoute(['user/profile']) ?>">
-                    <div class="caption__avatar">
-                        <img class="caption__avatar-picture image-covered profileIcon" data-name="<?= ucfirst(\Yii::$app->user->identity->firstname) . ' ' . ucfirst(\Yii::$app->user->identity->lastname) ?>"/>
-                    </div>
-                    <div class="caption__username">
-                        <span class="profile__wrapper-name"><?= ucfirst(\Yii::$app->user->identity->firstname) . ' ' . ucfirst(\Yii::$app->user->identity->lastname) ?></span>
-                    </div>
-                </a>
-            </div>
+<div class="adm-c-sideBar adm-c-sideBar-xs">
+    <div class="adm-c-sideBar__overlay"></div>
+    <div class="adm-c-sideBar__container">
+        <div class="close-icon">
+            <a class="icon--responsive" href="javascript:;">
+                <span class="fa fa-times"></span>
+            </a>
+            <a class="icon--expanded" href="javascript:;">
+                <span class="fa fa-bars"></span>
+            </a>
+            <a class="icon--colapsed" href="javascript:;">
+                <span class="icon fas fa-times"></span>
+            </a>
+        </div>
+        <div class="adm-c-sideBar__header">
+            <a href="<?= \yii\helpers\Url::toRoute(['user/profile']) ?>" class="adm-c-sideBar__header__logo">
+                <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/logo.png" class="img-fluid logo-large" alt="NIOS logo">
+                <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/logo.png" class="img-fluid logo-small" alt="NIOS logo">
+            </a>
         </div>
         <?= \backend\widgets\AdminSidebarWidget::widget(); ?>
     </div>
-</aside>
-
-
-
-<!-- Begin Responsive Profile -->
-<div class="responsive-standalone">
-    <a href="javascript:;" class="responsive-standalone-close"><span class="close-text">Close</span><span class="fa fa-close" aria-hidden="true"></span></a>
-    <div class="standalone-menu"></div>
 </div>
-<div class="responsive-standalone-overlay"></div>
-<!-- //End Responsive Profile -->
