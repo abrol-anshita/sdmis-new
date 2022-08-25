@@ -10,11 +10,8 @@ width:100%;
 }
 .sumoselectbox .SumoSelect>.optWrapper>.options li.opt:hover {
 	background:#efefef;
-
 }
 
-.sumoselectbox   {
- select[multiple], select[size] {
+.sumoselectbox select[multiple], select[size] {
 	height:34px;
- }
 }
