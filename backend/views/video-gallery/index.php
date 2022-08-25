@@ -157,6 +157,5 @@ $this->params['breadcrumbMenu'][] = ['label' => 'New', 'icon' => 'fa fa-plus', '
                 </div>
             </div>
         </div>
-    
     </section>
 </div>

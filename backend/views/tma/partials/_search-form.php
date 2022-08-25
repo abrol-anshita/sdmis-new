@@ -6,56 +6,79 @@ $form = \yii\bootstrap\ActiveForm::begin([
     'method' => 'GET',
 ]);
 ?>
-<div class="filters-wrapper"  <?= (isset($searchParams['TmaSearch']) && !empty($searchParams['TmaSearch'])) ? "style='display:block;'": "" ?>>
-    <ul>
-        
-        <li>
-            <?=
-                $form->field($model, 'academic_year_code', [
-                    'template' => "{label}\n{input}\n{hint}\n{error}",
-                ])
-                ->dropDownList(common\models\AcademicYear::getAcademicYearDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Academic Year']
-                )->label(FALSE)
-            ?>
-        </li>
-        <li>
-            <?=
-                $form->field($model, 'subject_code', [
-                    'template' => "{label}\n{input}\n{hint}\n{error}",
-                ])
-                ->dropDownList(common\models\Subject::getSubjectDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Subject']
-                )->label(FALSE)
-            ?>         
-        </li>
-        <li>
-            <?=
-                $form->field($model, 'medium_code', [
-                    'template' => "{label}\n{input}\n{hint}\n{error}",
-                ])
-                ->dropDownList(
+<div class="filters-wrapper hide adm-u-pad7_10"  <?= (isset($searchParams['TmaSearch']) && !empty($searchParams['TmaSearch'])) ? "style='display:block;'": "" ?>>
+    <div class="adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col4 col4--withButton">
+        <div class="form-grider cop-form design1">
+             <div class="cop-form--container">
+                <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+                     <?=
+                        $form->field($model, 'academic_year_code', [
+                            'template' => "{label}\n{input}\n{hint}\n{error}",
+                        ])
+                        ->dropDownList(common\models\AcademicYear::getAcademicYearDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Academic Year']
+                        )->label(FALSE)
+                     ?>
+                  </div>
+             </div>
+        </div>
+        <div class="form-grider cop-form design1">
+             <div class="cop-form--container">
+                <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+                    <?=
+                    $form->field($model, 'subject_code', [
+                        'template' => "{label}\n{input}\n{hint}\n{error}",
+                    ])
+                    ->dropDownList(common\models\Subject::getSubjectDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Subject']
+                    )->label(FALSE)
+                    ?>
+                  </div>
+             </div>
+        </div>
+        <div class="form-grider cop-form design1">
+             <div class="cop-form--container">
+                <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+                    <?=
+                    $form->field($model, 'medium_code', [
+                        'template' => "{label}\n{input}\n{hint}\n{error}",
+                    ])
+                    ->dropDownList(
                         common\models\Medium::getStudyMediumDropdown(NULL, [
                             'forceCache' => TRUE,
                             'cacheTime' => common\components\caching\base\Cache::CACHE_FOR_1DAY
                         ]), ['class' => 'chzn-select', 'prompt' => 'Select Medium']
-                )->label(FALSE);
-            ?>
-        </li>
-        <li>
-            <?=
+                    )->label(FALSE);
+                    ?>
+                  </div>
+             </div>
+        </div>
+        <div class="form-grider cop-form design1">
+             <div class="cop-form--container">
+                <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+                    <?=
                     $form->field($model, 'is_verified', [
                         'template' => "{label}\n{input}\n{hint}\n{error}",
                     ])
-                    ->dropDownList(\common\models\Tma::getStatusDropdown(), ['class' => 'chosen-select', 'prompt' => 'Select Status']
+                    ->dropDownList(\common\models\Tma::getStatusDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Status']
                     )->label(False)
-            ?>
-        </li>
+                    ?>
+                  </div>
+             </div>
+        </div>
+        <div class="grouping equal-button grouping__leftAligned">
         
-        <li class="action-button">
-            <?= \yii\helpers\Html::submitButton('Search', ['class' => 'button blue small', 'type' => 'submit']) ?>
-        </li>
-        <li class="action-button">
-            <a href="<?= yii\helpers\Url::toRoute(['/tma/index']) ?>" class="button grey small">Reset</a>
-        </li>
-    </ul>
+                <?= \yii\helpers\Html::submitButton('Search', ['class' => 'class="btn theme-button adm-u-pad15_22 text-light mb-1', 'type' => 'submit']) ?>
+                <a href="<?= yii\helpers\Url::toRoute(['/tma/index']) ?>" class="btn btn-dark adm-u-pad15_22 mb-1 ">Reset</a>
+            </div>
+
+            <div class="filters-wrapper__action">
+            <div class="adm-c-button cml-10">
+                <button type="submit" class="btn theme-button adm-u-pad15_22 text-light mb-1 js-formSearchBtn">Search</button>        
+                 <a href="/board/index" class="btn btn-dark  adm-u-pad15_22 mb-1">Reset</a>
+            </div>
+        </div>
+            
+        </div>
+    </div>
 </div>
+
 <?php \yii\bootstrap\ActiveForm::end(); ?>
