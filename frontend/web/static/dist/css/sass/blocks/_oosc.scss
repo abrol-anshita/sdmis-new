@@ -37,6 +37,13 @@
             width: 100%;
             color:#333;
             margin-bottom: 12px;
+            strong {
+                @extend .font-exBold; 
+            }
+            & .link {
+                color:blue;
+                @extend .font-exBold; 
+            }
         }
     }
 }
