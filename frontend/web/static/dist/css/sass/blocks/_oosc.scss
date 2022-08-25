@@ -20,11 +20,21 @@
     @extend .font-exBold;
     color: $darkBlue;
 }
+.joural-img {
+    width: 100%;
+    text-align: center;
+    img {
+        width: 90%;
+        height: auto;
+        display: inline-block;
+    }
+}
 .oosctext {
     &__section {
         width: 100%;
         padding-top:20px;
         padding-bottom: 20px;
+       
         & .head {
             @include font-size(15);  
             @extend .font-exBold;
@@ -40,8 +50,8 @@
             strong {
                 @extend .font-exBold; 
             }
-            & .link {
-                color:blue;
+            & .text-link {
+                color: $act_Red;
                 @extend .font-exBold; 
             }
         }
@@ -96,6 +106,9 @@
         left: 0;
         position: absolute;
         z-index: 1;
+        &.v2 {
+            background-color: #55bbbd;
+        }
     }
     &__content {
         position: relative;
