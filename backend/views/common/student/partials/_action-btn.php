@@ -23,7 +23,7 @@ $streamCodes = [
         <?php else: ?>
             <button href="javascript:void(0);" class="btn btn-info small pull-right verifyAdmission" data-guid='<?= $model->guid ?>'> Verify Admission</button>
             <button href="javascript:void(0);" class="btn btn-danger small pull-right rejectAdmission has-margin-right-10" data-guid='<?= $model->guid ?>'>Reject Admission</button>
-            <button href="javascript:void(0);" class="btn btn-secondary small pull-right docRequibtn-dangerAdmission has-margin-right-10" data-guid='<?= $model->guid ?>'>Document Required</button>
+            <button href="javascript:void(0);" class="btn btn-secondary small pull-right docRequiredAdmission has-margin-right-10" data-guid='<?= $model->guid ?>'>Document Required</button>
         <?php endif; ?>
     </div>
 <?php endif; ?>
@@ -43,7 +43,7 @@ $streamCodes = [
             <button href="javascript:void(0);" class="btn btn-info small pull-right confirmAdmission has-margin-right-10" data-status='<?= Student::APPLICATION_STATUS_APPROVED ?>' data-guid='<?= $model->guid ?>'> Confirm Admission</button>
             <button href="javascript:void(0);" class="btn btn-danger small pull-right rejectAdmission has-margin-right-10" data-guid='<?= $model->guid ?>'>Reject Admission</button>
 
-            <button href="javascript:void(0);" class="btn btn-secondary small pull-right docRequibtn-dangerAdmission has-margin-right-10" data-guid='<?= $model->guid ?>'>Document Required</button>
+            <button href="javascript:void(0);" class="btn btn-secondary small pull-right docRequiredAdmission has-margin-right-10" data-guid='<?= $model->guid ?>'>Document Required</button>
             
             <?php if($model->application_status === Student::APPLICATION_STATUS_VERIFIED): ?>
                 <button href="javascript:void(0);" class="btn btn-danger small pull-right cancelVerification has-margin-right-10" data-guid='<?= $model->guid ?>'>Cancel Verification</button>
@@ -64,7 +64,7 @@ $streamCodes = [
             <button href="javascript:void(0);" class="btn btn-info small pull-right confirmAdmission has-margin-right-10" data-status="<?= Student::APPLICATION_STATUS_APPROVED ?>" data-guid='<?= $model->guid ?>'> Confirm Admission</button>
             <button href="javascript:void(0);" class="btn btn-danger small pull-right rejectAdmission has-margin-right-10" data-guid='<?= $model->guid ?>'>Reject Admission</button>
 
-            <button href="javascript:void(0);" class="btn btn-secondary small pull-right docRequibtn-dangerAdmission has-margin-right-10" data-guid='<?= $model->guid ?>'>Document Required</button>
+            <button href="javascript:void(0);" class="btn btn-secondary small pull-right docRequiredAdmission has-margin-right-10" data-guid='<?= $model->guid ?>'>Document Required</button>
             
             <?php if($model->application_status === Student::APPLICATION_STATUS_VERIFIED): ?>
                 <button href="javascript:void(0);" class="btn btn-danger small pull-right cancelVerification has-margin-right-10" data-guid='<?= $model->guid ?>'>Cancel Verification</button>
@@ -87,7 +87,7 @@ $streamCodes = [
             <button href="javascript:void(0);" class="btn btn-info small pull-right verifyAdmission" data-guid='<?= $model->guid ?>'> Verify Admission</button>
             <button href="javascript:void(0);" class="btn btn-danger small pull-right rejectAdmission has-margin-right-10" data-guid='<?= $model->guid ?>'>Reject Admission</button>
 
-            <button href="javascript:void(0);" class="btn btn-secondary small pull-right docRequibtn-dangerAdmission has-margin-right-10" data-guid='<?= $model->guid ?>'>Document Required</button>
+            <button href="javascript:void(0);" class="btn btn-secondary small pull-right docRequiredAdmission has-margin-right-10" data-guid='<?= $model->guid ?>'>Document Required</button>
 
         <?php endif; ?>
     </div>
@@ -104,7 +104,7 @@ $streamCodes = [
             <button href="javascript:void(0);" class="btn btn-info small pull-right confirmAdmission has-margin-right-10" data-status="<?= Student::APPLICATION_STATUS_APPROVED ?>" data-guid='<?= $model->guid ?>'> Confirm Admission</button>
             <button href="javascript:void(0);" class="btn btn-danger small pull-right rejectAdmission has-margin-right-10" data-guid='<?= $model->guid ?>'>Reject Admission</button>
 
-            <button href="javascript:void(0);" class="btn btn-secondary small pull-right docRequibtn-dangerAdmission has-margin-right-10" data-guid='<?= $model->guid ?>'>Document Required</button>
+            <button href="javascript:void(0);" class="btn btn-secondary small pull-right docRequiredAdmission has-margin-right-10" data-guid='<?= $model->guid ?>'>Document Required</button>
             
             <?php if($model->application_status === Student::APPLICATION_STATUS_VERIFIED): ?>
                 <button href="javascript:void(0);" class="btn btn-danger small pull-right cancelVerification has-margin-right-10" data-guid='<?= $model->guid ?>'>Cancel Verification</button>
@@ -127,7 +127,7 @@ $streamCodes = [
             <button href="javascript:void(0);" class="btn btn-info small pull-right verifyAdmission" data-guid='<?= $model->guid ?>'> Verify Admission</a>
             <button href="javascript:void(0);" class="btn btn-danger small pull-right rejectAdmission has-margin-right-10" data-guid='<?= $model->guid ?>'>Reject Admission</button>
 
-            <button href="javascript:void(0);" class="btn btn-secondary small pull-right docRequibtn-dangerAdmission has-margin-right-10" data-guid='<?= $model->guid ?>'>Document Required</button>
+            <button href="javascript:void(0);" class="btn btn-secondary small pull-right docRequiredAdmission has-margin-right-10" data-guid='<?= $model->guid ?>'>Document Required</button>
 
         <?php endif; ?>
     </div>
@@ -164,7 +164,7 @@ $streamCodes = [
             <button href="javascript:void(0);" class="btn btn-info small pull-right confirmAdmission has-margin-right-10" data-status='<?= Student::APPLICATION_STATUS_APPROVED ?>' data-guid='<?= $model->guid ?>'> Confirm Admission</button>
             <button href="javascript:void(0);" class="btn btn-danger small pull-right rejectAdmission has-margin-right-10" data-guid='<?= $model->guid ?>'>Reject Admission</button>
 
-            <button href="javascript:void(0);" class="btn btn-secondary small pull-right docRequibtn-dangerAdmission has-margin-right-10" data-guid='<?= $model->guid ?>'>Document Required</button>
+            <button href="javascript:void(0);" class="btn btn-secondary small pull-right docRequiredAdmission has-margin-right-10" data-guid='<?= $model->guid ?>'>Document Required</button>
 
         <?php endif; ?>
     </div>
