@@ -18,6 +18,7 @@
         &__heading {
             @include text-md($letter-spacing: 0.2px, $font-multiplier: 1.15, $line-height: 1);
             font-family: $primarysmBold;
+            margin-bottom: 0;
         }
         &__sub-link {
             @include text-md($letter-spacing: 0.2px, $font-multiplier: 1, $line-height: 1);

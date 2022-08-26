@@ -98,7 +98,7 @@ input[type="text"], input[type="password"], input[type="tel"], input[type="email
     padding: 4px 15px;
     outline: none;
     line-height: 28px;
-    @include text-md($color: $blk50, $font-weight: 300, $font-multiplier: 1.15);
+    @include text-md($color: $blk50, $font-weight: 400, $font-multiplier: 1.15);
     @include transition(all 0.25s);
     box-shadow: none!important;
     /* font-family: $montserratlight; */
@@ -112,7 +112,6 @@ input[type="text"], input[type="password"], input[type="tel"], input[type="email
 input {
     &[type="text"], &[type="password"], &[type="tel"], &[type="email"], &[type="search"], &[type="url"], &[type="number"] {
         height: 34px;
-        font-size: ($baseFontSize * 1) - 1;
     }
     &[type="text"]:focus, &[type="password"]:focus, &[type="tel"]:focus, &[type="number"]:focus, &[type="url"]:focus, &[type="email"]:focus, &[type="search"]:focus {
         @include border-radius(1px);
