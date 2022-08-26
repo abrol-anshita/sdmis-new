@@ -2,8 +2,6 @@
 
 use yii\helpers\Html;
 use yii\grid\GridView;
-use \yii\helpers\Url;
-use yii\widgets\Pjax;
 use yii\bootstrap\ActiveForm;
 
 $this->title = 'Allocated and Evaluation Pending TMA List';
@@ -23,21 +21,26 @@ $actionDropdown = "<div class='cog-select'>"
             . "</div>"
             . "<a href='javascript:;' class='button small grey js-bulk_unallocate_student_tma'>Apply</a>";
 ?>
-<div class="row">
-    <div class="col-md-12 col-sm-12 col-xs-12">
+<div class="adm-c-mainContainer">
+    <div class="adm-c-alert__customized">
         <?= $this->render('/layouts/partials/flash-message.php') ?>
-        <section class="widget__wrapper">
-            <div class="table__structure table__structure-scrollable">
-                <div class="table__structure__head">
-                    <div class="section-head">
+         </div>
+        <section class="adm-c-tableGrid  adm-c-tableGrid-xs design2">
+        <div class="adm-c-tableGrid__wrapper">
+            <div class="adm-c-tableGrid__wrapper__head">
+<!--                    <div class="section-head">
                         <div class="section-head--title"><?= $this->title ?></div>
                         <div class="section-head__optionSets">
                             <div class="section-head__optionSets--filter"><i class="fa fa-search"></i>&nbsp;&nbsp;Search <i class="icon fa fa-angle-down"></i></div>
                              
                         </div>
-                    </div>
+                    </div>-->
                     <?= $this->render('partials/_tma-allocated-and-unevaluated-search-form.php', ['model' => $searchModel, 'regionalCenterCode' => $regionalCenterCode]) ?>
                 </div>
+             <div class="adm-c-tableGrid__container">
+                <div class="table__structure table__structure-scrollable">
+                    <div class="table__structure__head">
+                    </div>
                 <?php
                 // echo "<pre>"; print_r($dataProvider);
                 // die;
@@ -177,8 +180,8 @@ $actionDropdown = "<div class='cog-select'>"
                 ?>
             </div>
         </section>
-    </div>
-</div>
+    
+
 
 
 <?php
