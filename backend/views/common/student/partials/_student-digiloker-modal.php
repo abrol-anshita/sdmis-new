@@ -35,7 +35,7 @@
                           ],
               ]);
             ?>
-            <div class="row">
+            <div class="adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2">
               <div class="col-md-12 col-xs-12">
                 <div class="form-group field-student-x_passing_year">
                   <label class="control-label" for="student-x_passing_year">X Passing Year</label>
