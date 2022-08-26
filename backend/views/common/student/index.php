@@ -149,32 +149,32 @@
                
                            if($model->block_code == common\models\Block::STREAM_1BLOCK_1_CODE
                                    && ! \common\models\StudentStudyCenter::findByStudentId($model->id, ['existOnly' => TRUE])) {
-                               return ['class' => ''];
+                               return ['class' => 'bg__grey'];
                            }
                            
                            if ($model->application_status == common\models\Student::APPLICATION_STATUS_APPROVED) {
                                return ['class' => ''];
                            }
                            elseif ($model->application_status == common\models\Student::APPLICATION_STATUS_VERIFIED) {
-                               return ['class' => ''];
+                               return ['class' => 'bg__green'];
                            }
                            elseif ($model->application_status == common\models\Student::APPLICATION_STATUS_REJECTED) {
-                               return ['class' => ''];
+                               return ['class' => 'bg__red'];
                            }
                            elseif ($model->application_status == common\models\Student::APPLICATION_PERMANENTLY_REJECTED) {
-                               return ['class' => ''];
+                               return ['class' => 'bg__red'];
                            }
                            elseif ($model->application_status == common\models\Student::APPLICATION_STATUS_DOC_REQUIRED) {
                                if (common\models\StudentDocument::isReUploadedDocument($model->id)) {
-                                   return ['class' => ''];
+                                   return ['class' => 'bg__orange'];
                                }
-                               return ['class' => ''];
+                               return ['class' => 'bg__yellow'];
                            }
                            else if (common\models\StudentDocument::isRejectedDocument($model->id)) {
-                               return ['class' => ''];
+                               return ['class' => 'bg__yellow'];
                            }
                            else if (common\models\StudentDocument::isReUploadedDocument($model->id)) {
-                               return ['class' => ''];
+                               return ['class' => 'bg__orange'];
                            }  
                        },
                        'columns' => [
