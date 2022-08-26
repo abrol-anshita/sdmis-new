@@ -9,7 +9,7 @@
  */
 ?>
 <?php foreach (Yii::$app->session->getAllFlashes() as $key => $message): ?>
-    <div class="alert <?=($key === 'success') ? 'alert-success' : 'alert-danger' ?> alert-dismissible fade in" role="alert">
+    <div class="alert <?=($key === 'success') ? 'alert-success' : 'alert-danger' ?> alert-dismissible" role="alert">
         <button class="close" aria-label="Close" data-dismiss="alert" type="button"><span aria-hidden="true">×</span></button>
         <p><?= $message ?></p>
     </div>

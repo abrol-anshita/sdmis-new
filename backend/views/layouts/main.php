@@ -34,7 +34,9 @@ use yii\helpers\Html;
             <link type="text/css" rel="stylesheet" href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/deploy/app.min.css?rel=<?= Yii::$app->params['cacheBustingTimestamp']?>" />
         <?php else: ?>
             <link type="text/css" rel="stylesheet" href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/css/vendor.css" />
-            <link type="text/css" rel="stylesheet" href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/css/default.css" media="screen" />
+            <link type="text/css" rel="stylesheet" href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/css/default.css" />
+            <link type="text/css" rel="stylesheet" href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/css/vendor_v2.css" />
+            <link type="text/css" rel="stylesheet" href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/css/default_v2.css" />
             <link type="text/css" rel="stylesheet" href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/vendors/dropzone/css/dropzone.css" />
             <link type="text/css" rel="stylesheet" href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/vendors/toaster/toastr.css" />
             <link type="text/css" rel="stylesheet" href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/vendors/multiselect-bootstrap/dist/css/bootstrap-select.min.css" />
@@ -48,23 +50,16 @@ use yii\helpers\Html;
 
         <?php $this->head() ?>
     </head>
-    <body class="<?= isset($this->params['bodyClass']) ? $this->params['bodyClass'] : '' ?>">
+    <body class="themeClr-1 <?= isset($this->params['bodyClass']) ? $this->params['bodyClass'] : '' ?>">
         <?php $this->beginBody() ?>
-        <section id="viewport">
-            <div class="page-container">
-                <!-- sidebar section -->
-                <?= (!\Yii::$app->user->isGuest) ? $this->render('partials/_sidebar-navigation.php') : '' ?>
-
-                <div class="page__content-wrapper">
-                    <div class="page__content-inner">
-                        <!-- Top header section -->
-                        <?= $this->render('partials/_header.php') ?>
-                        <!-- Inner pages body render here -->
-                        <?= $content ?>
-                    </div>
-                </div>
+        <div class="<?= (!\Yii::$app->user->isGuest) ? 'adm-c-pageContainer adm-c-pageContainer-xs' : '' ?>">
+            <?= (!\Yii::$app->user->isGuest) ? $this->render('partials/_sidebar-navigation.php') : '' ?>
+            <div class="adm-c-pageContainer__wrapper">
+                <?= (!\Yii::$app->user->isGuest) ?  $this->render('partials/_header.php') : '' ?>
+                <!-- Inner pages body render here -->
+                <?= $content ?>
             </div>
-        </section>    
+        </div>   
         <div id="uploadImageModal"  class="modal modal__wrapper fade" tabindex="-1" role="dialog"  aria-labelledby="gridSystemModalLabel"></div>
         <div id="studyCenterModal"  class="modal modal__wrapper fade" tabindex="-1" role="dialog"  aria-labelledby="gridSystemModalLabel"></div>
         <div id="globalLoader" style="display:none">

@@ -3,26 +3,28 @@ use yii\helpers\Html;
 use yii\grid\GridView;
 use common\models\TransactionRefund;
 use common\models\Transaction;
+use yii\helpers\Url;
 
 $this->title = 'Transaction Refund Summary';
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
 $this->registerJs("TransactionController.processRefund()");
+$this->params['breadcrumb'][] = ['label' => 'Dashboard / Study Centre Refund Manager', 'url' => Url::toRoute(['home/index'])];
+$this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
+$this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-search', 'url' => "javascript:;", 'class' => 'js-searchBreadcrumb'];
+
 ?>
-<div class="page-main-content">
-    <section class="container" >
-        <div class="content-wrap">
-            <div class="row">
-                <div class="col-md-12 col-sm-12 col-xs-12">
-                    <?= $this->render('/layouts/partials/flash-message.php') ?>
-                    <section class="widget__wrapper">
+<?= \backend\widgets\breadcrumb\BreadcrumbWidget::widget() ?>
+<div class="adm-c-mainContainer">
+    <div class="adm-c-alert__customized" >
+        <?= $this->render('/layouts/partials/flash-message.php') ?>
+   </div>
+        <div class="adm-c-tableGrid  adm-c-tableGrid-xs design2">
+            <div class="adm-c-tableGrid__wrapper">
+                <div class="adm-c-tableGrid__wrapper__head">
+                  
+                    <section class="adm-c-tableGrid__container">
                         <div class="table__structure table__structure-scrollable">
                             <div class="table__structure__head">
-                                <div class="section-head">
-                                    <div class="section-head--title"><?= $this->title ?></div>
-                                    <div class="section-head__optionSets">
-                                        <div class="section-head__optionSets--filter"><i class="fa fa-search"></i>&nbsp;&nbsp;Search <i class="icon fa fa-angle-down"></i></div>
-                                    </div>
-                                </div>
                                 <?= $this->render('partials/_search-form.php', ['model' => $searchModel, 'export' => '/refund/refund-export']) ?>
                             </div>
                             <?php
@@ -36,8 +38,11 @@ $this->registerJs("TransactionController.processRefund()");
                                         'formatter' => ['class' => 'yii\i18n\Formatter', 'nullDisplay' => ''],
                                         'emptyTextOptions' => ['class' => 'empty text-center'],
                                         'pager' => [
+                                            'options' => ['class' =>  'pagination  cmr-10'],
                                             'prevPageLabel' => 'Previous',
                                             'nextPageLabel' => 'Next',
+                                            'linkOptions' => ['class' => 'page-link'],
+                                            'linkContainerOptions' => ['class' => 'page-item']
                                         ],
                                         'columns' => [
                                             ['class' => 'yii\grid\SerialColumn'],
@@ -163,7 +168,7 @@ $this->registerJs("TransactionController.processRefund()");
                 </div> 
             </div>
         </div>
-    </section>
+   
 </div>
 <?=
 $this->render('partials/_process-modal.php', [

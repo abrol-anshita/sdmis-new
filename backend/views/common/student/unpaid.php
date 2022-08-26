@@ -3,7 +3,7 @@ $this->title = 'Unpaid Student Manager';
 ?>
 <?= $this->render('/layouts/partials/_breadcrumb.php') ?>
 <div class="page-main-content">
-    <section class="container" >
+    <section class="adm-c-mainContainer" >
         <div class="content-wrap">
             <?=
             $this->render('index.php', [

@@ -1,0 +1,21 @@
+@include themeColorVarient(themeClr-1, #2e3281, #709eff, #2e3281, #bbbef7, #746b66, #050505);
+//@include themeColorVarient(themeClr-2, #34364f, #746b66, #746b66);
+
+.themeClr-1 {
+    .adm-c-formSelectors {
+        &.design1 {
+
+            input[type='checkbox'],
+            input[type='radio'] {
+                --active: #2e3281;
+                --active-inner: #fff;
+                --focus: 2px rgba(137, 228, 123, .3);
+                --border: #89e47b;
+                --border-hover: #2e3281;
+                --background: #fff;
+                --disabled: #F6F8FF;
+                --disabled-inner: #E1E6F9;
+            }
+        }
+    }
+}

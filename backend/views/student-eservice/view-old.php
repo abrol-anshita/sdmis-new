@@ -11,8 +11,8 @@ $this->registerJs('StudentEserviceController.verifyEservice();');
 $this->registerJs('StudentEserviceController.rejectEservice();');
 $this->registerJs('StudentEserviceController.confirmEservice();');
 ?>
-<section class="widget__wrapper">
-    <div class="is__review-container">
+<section class="adm-c-mainContainer">
+
         <div class="fullwidth">
             <?php if (!empty(\Yii::$app->session->has('backUrl'))): ?> 
                 <a class="button blue pull-left small" href="<?= \Yii::$app->session->get('backUrl') ?>"> <i class="fa fa-arrow-left" aria-hidden="true"></i> Back </a>
@@ -49,6 +49,28 @@ $this->registerJs('StudentEserviceController.confirmEservice();');
             <?php endif; ?>
             
             <div class="clearfix"></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+            
             <ul class="is__review-section__list">
                 <li>
                     <span class="is__review-section__list--field">Request ID</span>
@@ -306,7 +328,7 @@ $this->registerJs('StudentEserviceController.confirmEservice();');
                 </ul>
             <?php endif; ?>
         </div>
-    </div>
+   
 </section>
 
 <div id="eserviceModal"  class="modal modal__wrapper fade" tabindex="-1" role="dialog"  aria-labelledby="gridSystemModalLabel">

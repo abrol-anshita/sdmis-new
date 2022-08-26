@@ -5,6 +5,17 @@ use yii\grid\GridView;
 use common\models\Course;
 use \yii\helpers\Url;
 
+$this->title = 'Subject Expert Manager';
+$url =  Url::toRoute(['/course/save']);
+$noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
+
+$this->params['breadcrumb'][] = ['label' => 'Dashboard / Masters', 'url' => Url::toRoute(['home/index'])];
+$this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
+$this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-search', 'url' => "javascript:;", 'class' => 'js-searchBreadcrumb'];
+$this->params['breadcrumbMenu'][] = ['label' => 'New', 'icon' => 'fa fa-plus', 'url' => $url];
+?>
+<?php
+
 Yii::$app->session->set('backUrl', Url::current([], TRUE));
 
 $this->title = 'Subject Expert Manager';

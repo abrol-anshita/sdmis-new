@@ -21,44 +21,32 @@ if(Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()){
 if(Yii::$app->user->hasMakerRole() || Yii::$app->user->hasStudyCenterAccrediationRole()){
     $actions = '{update}';
 }
-
+   
+$this->title = 'Summary';
+$this->params['breadcrumbs'][] = ['label' => 'Country'];
+$url =  Url::toRoute(['study-center/save']);
+$noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
+$this->registerJs('LocationController.createUpdate();');
+$this->params['breadcrumb'][] = ['label' => 'Dashboard / Study Center Manager', 'url' => Url::toRoute(['study-center/save'])];
+$this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
+$this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-search', 'url' => "javascript:;", 'class' => 'js-searchBreadcrumb'];
+$this->params['breadcrumbMenu'][] = ['label' => 'New', 'icon' => 'fa fa-plus', 'url' => $url];
 ?>
-<div class="page__bar">
-<div class="container">
-    <div class="row">
-        <div class="col-md-12 col-sm-12 col-xs-12">
-            <div class="section">
-                <h2 class="section__heading"><?= $this->title ?></h2>
-            </div>
-        </div>
+<!-- Main container -->
+<?= \backend\widgets\breadcrumb\BreadcrumbWidget::widget() ?>
+
+
+<div class="adm-c-mainContainer">
+    <div class="adm-c-alert__customized" >
+        <?= $this->render('/layouts/partials/flash-message.php') ?>
     </div>
-</div>
-</div>
-<div class="page-main-content">
-    <section class="container" >
-        <div class="content-wrap">
-            <div class="row">
-                <div class="col-md-12 col-sm-12 col-xs-12">
-                    <?= $this->render('/layouts/partials/flash-message.php') ?>
-                    <section class="widget__wrapper">
+        <div class="adm-c-tableGrid  adm-c-tableGrid-xs design2">
+            <div class="adm-c-tableGrid__wrapper">
+                <div class="adm-c-tableGrid__wrapper__head">
+                    <?= $this->render('/study-center/partials/_search-form.php', ['model' => $searchModel]) ?>
+                    <section class="adm-c-tableGrid__container">
                         <div class="table__structure table__structure-scrollable">
-                            <div class="table__structure__head">
-                                <div class="section-head">
-                                    <div class="section-head--title"><?= $this->title; ?></div>
-                                    <div class="section-head__optionSets">
-                                        <div class="section-head__optionSets--filter" style="flex:none;"><i class="fa fa-search"></i>&nbsp;&nbsp;Search <i class="icon fa fa-angle-down"></i></div>
-                                        <?php if(Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasStudyCenterAccrediationRole()) : ?>
-                                        <div class="section-head__optionSets--addButton">
-                                            <a class="" href="<?= yii\helpers\Url::toRoute(['study-center/save']) ?>"><i class="fa fa-plus"></i> New</a>
-                                        </div>
-                                         <?php endif; ?>
-<!--                                        <div class="section-head__optionSets--addButton">
-                                            <a class="" href="<?= yii\helpers\Url::toRoute(['study-center/import']) ?>">Import</a>
-                                        </div>-->
-                                    </div>
-                                </div>
-                                <?= $this->render('/study-center/partials/_search-form.php', ['model' => $searchModel]) ?>
-                            </div>
+                            
                             <?php Pjax::begin(['id' => 'studyCenterList']); ?>
                             <?php
                             $gridView = GridView::begin([
@@ -66,14 +54,16 @@ if(Yii::$app->user->hasMakerRole() || Yii::$app->user->hasStudyCenterAccrediatio
                                             'class' => 'table'
                                         ],
                                         'summary' => "<div class='summary'>Showing <b>{begin} - {end}</b> of <b>{totalCount}</b> items.</div>",
-                                        'layout' => "<div class='table__bottom-section table__bottom-section--border-bottom'><div class='summary'>{summary}</div>\n<div class='table__bottom-section--pagination'>{pager}</div></div>\n<div class='table-responsive scrolling $noDataClass'>{items}</div>\n<div class='table__bottom-section'><div class='summary'>{summary}</div>\n<div class='table__bottom-section--pagination'>{pager}</div></div>",
+                                        'layout' => "<div class='summary adm-u-flexed adm-u-align-center adm-u-justify-btw cmb-15'><div class='grid__results-summary'>{summary}</div><div class='summary-actions'>{pager}</div></div><div class='adm-c-tableGrid__box table-responsive withScroll $noDataClass'>{items}</div><div class='summary adm-u-flexed adm-u-align-center adm-u-justify-btw cmb-15'><div class='grid__results-summary'>{summary}</div><div class='summary-actions'>{pager}</div></div>",
                                         'dataProvider' => $dataProvider,
+                                        'filterSelector' => "input[name='CountrySearch[search]']",
                                         'emptyTextOptions' => ['class' => 'empty text-center'],
                                         'pager' => [
+                                            'options' => ['class' =>  'pagination  cmr-10'],
                                             'prevPageLabel' => 'Previous',
                                             'nextPageLabel' => 'Next',
-                                            'firstPageLabel' => '<<',
-                                            'lastPageLabel' => '>>',
+                                            'linkOptions' => ['class' => 'page-link'],
+                                            'linkContainerOptions' => ['class' => 'page-item']
                                         ],
                                         'columns' => [
                                             [
@@ -414,4 +404,3 @@ if(Yii::$app->user->hasMakerRole() || Yii::$app->user->hasStudyCenterAccrediatio
             </div>
         </div>
     </div>
-</div>

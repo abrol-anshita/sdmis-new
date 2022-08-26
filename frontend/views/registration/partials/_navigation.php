@@ -220,7 +220,11 @@ use common\models\Student;
                                                     <a href="javascript:;"> 
                                                         OoSC
                                                     </a>
-                                                    <ul class="sub-sub-sub-menu">                                                       
+                                                    <ul class="sub-sub-sub-menu">    
+                                                        <li>
+                                                            <a href="<?= Url::toRoute(['/modules/oosc/oosc']) ?>" > OoSC
+                                                            </a>
+                                                        </li> 
                                                         <li>
                                                             <a href="<?= Url::toRoute(['/registration/verify-password','block_code' => $blockCode, 'special_category' => Student::SPECIAL_CATEGORY_OOSC]) ?>"> 
                                                                 Sec/Sr.Sec  - (<?= !empty($blockCode) && $blockCode == Block::BLOCK_1CODE ? 'APRIL' : 'OCT.' ?> <?= $academicYearCode + 1; ?>)

@@ -10,122 +10,161 @@ $disbled = $profile && !empty($model->guid) ? true : false;
 $form = ActiveForm::begin([
             'id' => 'userForm',
             'options' => [
-                'class' => 'widget__wrapper-searchFilter',
+                'class' => '',
                 'autocomplete' => 'off'
             ],
         ]);
 ?>
 <?= Html::activeHiddenInput($model, 'id') ?>
 <?= Html::activeHiddenInput($model, 'guid') ?>
-<div class="row">
-    <div class="col-md-12 col-xs-12">
-        <?=
-        $form->field($model, 'username')->textInput([
-            'autofocus' => true,
-            'class' => 'c9n-ippt',
-            'placeholder' => 'Username',
-            'disabled' => $disbled
-        ])
-        ?>
-    </div>
-</div>
-<div class="row">
-    <div class="col-md-6 col-sm-6 col-xs-6">
-        <?=
-        $form->field($model, 'firstname')->textInput([
-            'autofocus' => true,
-            'class' => 'c9n-ippt',
-            'placeholder' => 'Firstname',
-            'disabled' => $disbled
-        ])->label("First Name");
-        ?>
-    </div>
-    <div class="col-md-6 col-sm-6 col-xs-6">
-        <?=
-        $form->field($model, 'lastname')->textInput([
-            'autofocus' => true,
-            'class' => 'c9n-ippt',
-            'placeholder' => 'Firstname',
-            'disabled' => $disbled
-        ])->label("Last Name");
-        ?>
-    </div>
-    <div class="col-md-6 col-sm-6 col-xs-6">
-        <?=
-        $form->field($model, 'email')->textInput([
-            'autofocus' => true,
-            'class' => 'c9n-ippt',
-            'placeholder' => 'Email',
-            'disabled' => $disbled
-        ])
-        ?>
-    </div>
-    <div class="col-md-6 col-sm-6 col-xs-6">
-        <?=
-        $form->field($model, 'mobile')->textInput([
-            'autofocus' => true,
-            'maxlength' => 10,
-            'class' => 'c9n-ippt',
-            'placeholder' => 'Mobile',
-            'disabled' => $disbled
-        ])
-        ?>
-    </div>
-    <div class="col-md-6 col-sm-6 col-xs-6">
-        <?=
-        $form->field($model, 'password')->passwordInput([
-            'autofocus' => true,
-            'class' => 'c9n-ippt',
+
+
+<div class="adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col2">
+   <?=
+        $form->field($model, 'username', [
+            'options' => ['class' => 'form-grider cop-form design1 '],
+            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium '],
+            'errorOptions' => ['class' => ' cop-form--help-block'],
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title'>{label}</div></div><div class='cop-form--container '>{input}</div>{hint}\n{error}"
+        ])->textInput([
+            'type' => 'text',
+            'autofocus' => False,
+            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 from__date',
+            'autocomplete' => 'off',
+            'placeholder' => 'Username'
+        ])->label('Username');
+    ?>
+    
+<?=
+        $form->field($model, 'firstname', [
+            'options' => ['class' => 'form-grider cop-form design1 '],
+            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium '],
+            'errorOptions' => ['class' => ' cop-form--help-block'],
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title'>{label}</div></div><div class='cop-form--container '>{input}</div>{hint}\n{error}"
+        ])->textInput([
+            'type' => 'text',
+            'autofocus' => False,
+            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 from__date',
+            'autocomplete' => 'off',
+            'placeholder' => 'Firstname'
+        ])->label('Firstname');
+    ?>
+    <?=
+        $form->field($model, 'lastname', [
+            'options' => ['class' => 'form-grider cop-form design1 '],
+            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium '],
+            'errorOptions' => ['class' => ' cop-form--help-block'],
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title'>{label}</div></div><div class='cop-form--container '>{input}</div>{hint}\n{error}"
+        ])->textInput([
+            'type' => 'text',
+            'autofocus' => False,
+            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 from__date',
+            'autocomplete' => 'off',
+            'placeholder' => 'Last Name'
+        ])->label('Last Name');
+    ?>
+    <?=
+        $form->field($model, 'email', [
+            'options' => ['class' => 'form-grider cop-form design1 '],
+            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium '],
+            'errorOptions' => ['class' => ' cop-form--help-block'],
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title'>{label}</div></div><div class='cop-form--container '>{input}</div>{hint}\n{error}"
+        ])->textInput([
+            'type' => 'text',
+            'autofocus' => False,
+            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 from__date',
+            'autocomplete' => 'off',
+            'placeholder' => 'Email'
+        ])->label('Email');
+    ?>
+     <?=
+        $form->field($model, 'mobile', [
+            'options' => ['class' => 'form-grider cop-form design1 '],
+            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium '],
+            'errorOptions' => ['class' => ' cop-form--help-block'],
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title'>{label}</div></div><div class='cop-form--container '>{input}</div>{hint}\n{error}"
+        ])->textInput([
+            'type' => 'text',
+            'autofocus' => False,
+            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 from__date',
+            'autocomplete' => 'off',
+            'placeholder' => 'Mobile'
+        ])->label('Mobile');
+    ?>
+    <?=
+        $form->field($model, 'password', [
+            'options' => ['class' => 'form-grider cop-form design1 '],
+            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium '],
+            'errorOptions' => ['class' => ' cop-form--help-block'],
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title'>{label}</div></div><div class='cop-form--container '>{input}</div>{hint}\n{error}"
+        ])->textInput([
+            'type' => 'text',
+            'autofocus' => False,
+            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 from__date',
+            'autocomplete' => 'off',
             'placeholder' => 'Password'
-        ])
-        ?>
-    </div>
-    <div class="col-md-6 col-sm-6 col-xs-6">
-        <?=
-        $form->field($model, 'verifypassword')->passwordInput([
-            'autofocus' => true,
-            'class' => 'c9n-ippt',
+        ])->label('Password');
+    ?>
+    <?=
+        $form->field($model, 'verifypassword', [
+            'options' => ['class' => 'form-grider cop-form design1 '],
+            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium '],
+            'errorOptions' => ['class' => ' cop-form--help-block'],
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title'>{label}</div></div><div class='cop-form--container '>{input}</div>{hint}\n{error}"
+        ])->textInput([
+            'type' => 'text',
+            'autofocus' => False,
+            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 from__date',
+            'autocomplete' => 'off',
             'placeholder' => 'Verify Password'
-        ])->label('Verify Password')
-        ?>
-    </div>
-</div>
+        ])->label('Verify Password');
+    ?>
+    
+
 <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole()): ?>
-    <div class="row">
-        <?php if (!$profile): ?>
-            <div class="col-md-6 col-sm-6 col-xs-12">
-                <?=
-                        $form->field($model, 'status', [
-                            'template' => "{label}\n{input}\n{hint}\n{error}",
-                        ])
-                        ->dropDownList([10 => 'Active', 0 => 'Inactive'], ['class' => 'chzn-select']
-                        )->label('Status');
-                ?>
-            </div>
-            <div class="col-md-6 col-sm-6 col-xs-12">
-                <div>
-                    <?=
-                            $form->field($model, 'role_id', [
-                                'template' => "{label}\n{input}\n{hint}\n{error}",
-                            ])
-                            ->dropDownList(\common\models\Role::rolesArr(), ['class' => 'chzn-select', 'prompt' => 'Select Role']
-                            )->label('Role');
-                    ?>
-                </div>
-            </div>
-            <div class="col-md-6 col-sm-6 col-xs-6 capacity <?=
+    <?php if (!$profile): ?>
+        <?=
+        $form->field($model, 'status', [
+            'options' => ['class' => 'form-grider cop-form design1'],
+            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+            'errorOptions' => ['class' => ' cop-form--help-block'],
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48'>{input}</div></div>{hint}\n{error}"
+        ]) ->dropDownList([10 => 'Active', 0 => 'Inactive'], ['class' => 'chzn-select']
+        )->label('Status');
+    ?> 
+    <?=
+        $form->field($model, 'role_id', [
+            'options' => ['class' => 'form-grider cop-form design1'],
+            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+            'errorOptions' => ['class' => ' cop-form--help-block'],
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48'>{input}</div></div>{hint}\n{error}"
+        ])  ->dropDownList(\common\models\Role::rolesArr(), ['class' => 'chzn-select', 'prompt' => 'Select Role']
+        )->label('Role');
+    ?>
+</div>
+ <div class=" capacity <?=
             (!empty($model->role_id) && in_array($model->role_id, [
                 \common\models\Role::ROLE_ADMISSION_VERIFIER, \common\models\Role::ROLE_ADMISSION_APPROVER])) ? '' : 'hide'
             ?>">
-                     <?=
-                     $form->field($model, 'student_capacity')->textInput([
-                         'autofocus' => true,
-                         'class' => 'c9n-ippt',
-                         'placeholder' => 'Student Capacity'
-                     ])->label('Student Capacity')
-                     ?>
-            </div>
-            <div class="col-md-6 col-sm-6 col-xs-12 stream <?=
+
+                <?=
+                        $form->field($model, 'student_capacity', [
+                            'options' => ['class' => 'form-grider cop-form design1 '],
+                            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium '],
+                            'errorOptions' => ['class' => ' cop-form--help-block'],
+                            'template' => "<div class='head-wrapper'><div class='head-wrapper__title'>{label}</div></div><div class='cop-form--container '>{input}</div>{hint}\n{error}"
+                        ])->textInput([
+                            'type' => 'text',
+                            'autofocus' => False,
+                            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+                            'autocomplete' => 'off',
+                            'placeholder' => 'Student Capacity'
+                        ])->label('Student Capacity');
+                    ?>
+</div>
+
+
+            <div class="stream <?=
             (!empty($model->role_id) && in_array($model->role_id, [
                 \common\models\Role::ROLE_ADMISSION_VERIFIER, \common\models\Role::ROLE_ADMISSION_APPROVER])) ? '' : 'hide'
             ?>">

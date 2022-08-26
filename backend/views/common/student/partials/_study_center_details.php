@@ -22,27 +22,35 @@ if (Yii::$app->user->hasVerifierRole()) {
 }
 ?>
 <div class="clearfix"></div>
-<div class="is__review-section--title has-margin-top-10"><span class="text">Study Center Details
-    <?php if ($updateOrDelete): ?>
-        <a href="javascript:;" class="link-blue loadStudyCenter pull-right" data-guid="<?= $model->guid ?>" data-url="<?= $url ?>"><i class="fa fa-edit"></i></a>
-    <?php endif; ?>
-</span>
-</div> 
-<div class="table__structure">
-    <div class="table-responsive">
-        <table class="table">
-            <thead>
-                <tr>
-                    <th>#</th>
-                    <th>Al Code</th>
-                    <th>State</th>
-                    <th>District</th>
-                    <th>Center Name</th>
-                    <th>Address</th>
-                    <?php if ($updateOrDelete): ?><th></th><?php endif; ?>
-                </tr>
-            </thead>
-            <tbody>
+<div class="u-generic__box design2">
+    <div class="adm-c-readOnly__screen design1">
+        <div class="adm-c-sectionHeader design4">
+            <div class="adm-c-sectionHeader__container">
+                <div class="adm-c-sectionHeader__label">
+                <div class="adm-c-sectionHeader__label__title fs16__medium">Study Center Details </div>
+                </div>
+                <?php if ($updateOrDelete): ?>
+                    <a href="javascript:;" class="text-primary  loadStudyCenter pull-right" data-guid="<?= $model->guid ?>" data-url="<?= $url ?>"><i class="far fa-edit"></i></a>
+                <?php endif; ?>
+            </div>
+        </div>
+        <section class="adm-c-tableGrid  adm-c-tableGrid-xs design2">
+                    <div class="adm-c-tableGrid__wrapper">
+                        <div class="adm-c-tableGrid__container">
+                            <div class="adm-c-tableGrid__box table-responsive withScroll">
+                                <table class="table">
+                                    <thead>
+                                        <tr>
+                                            <th>#</th>
+                                            <th>Al Code</th>
+                                            <th>State</th>
+                                            <th>District</th>
+                                            <th>Center Name</th>
+                                            <th>Address</th>
+                                            <?php if ($updateOrDelete): ?><th></th><?php endif; ?>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
                 <?php if ($studentStudyCenters !== NULL): ?>
                     <?php
                     $i = 1;
@@ -56,7 +64,7 @@ if (Yii::$app->user->hasVerifierRole()) {
                             <td><?= $center->studyCenter->name ?></td>
                             <td><?= $center->studyCenter->address1 ?></td>
                             <?php if ($updateOrDelete && $center->perference !== 1): ?>
-                                <td><a href="javascript:;" class="deleteStudyCenter" style="color:#e73c51" data-url="<?= $url ?>" data-guid="<?= $model->guid ?>" data-id="<?= $center['study_center_id'] ?>"><i class="fa fa-trash"></i></a></td>
+                                <td><div class="action-bars"><a href="javascript:;" class="deleteStudyCenter" style="color:#e73c51" data-url="<?= $url ?>" data-guid="<?= $model->guid ?>" data-id="<?= $center['study_center_id'] ?>"><i class="far fa-trash-alt"></i></a></div></td>
                             <?php endif; ?>
                             <?php if ($updateOrDelete && $center->perference == 1): ?>
                                 <td>&nbsp;</td>
@@ -71,7 +79,14 @@ if (Yii::$app->user->hasVerifierRole()) {
                         <td colspan="4">No Study Center Found.</td>
                     </tr>
                 <?php endif; ?>
-            </tbody>
-        </table>
+                </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
     </div>
 </div>
+
+
+

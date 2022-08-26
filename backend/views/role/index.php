@@ -1,21 +1,25 @@
 <?php
+use \yii\helpers\Url;
+
 $this->title = 'Role Manager';
+$this->params['breadcrumb'][] = ['label' => 'Dashboard / User Manager ', 'url' => Url::toRoute(['home/index'])];
+$this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
+
 ?>
-<?= $this->render('/layouts/partials/_breadcrumb.php') ?>
-<div class="page-main-content">
-    <section class="container" >
-        <div class="content-wrap">
-            <div class="row">
-                <div class="col-md-12 col-sm-12 col-xs-12 flash_message-ajax">
-                    <?= $this->render('/layouts/partials/flash-message.php') ?>
-                    <section class="widget__wrapper">
+<?= \backend\widgets\breadcrumb\BreadcrumbWidget::widget() ?>
+
+<div class="adm-c-mainContainer">
+    <div class="adm-c-alert__customized" >
+    <?= $this->render('/layouts/partials/flash-message.php') ?>
+    </div>
+        <div class="adm-c-tableGrid  adm-c-tableGrid-xs design2">
+            <div class="adm-c-tableGrid__wrapper">
+                <div class="adm-c-tableGrid__wrapper__head flash_message-ajax">
+                  
+                    <section class="adm-c-tableGrid__container">
                         <?php // $this->render('partials/_form.php',['model' => $model]) ?>
                         <div class="table__structure table__structure-scrollable">
-                            <div class="table__structure__head">
-                                <div class="section-head">
-                                    <div class="section-head--title"><?= $this->title ?></div>
-                                </div>
-                            </div>
+                           
                             <!-- start -->
                             <div class="table-responsive">
                                 <table class="table">
@@ -47,5 +51,5 @@ $this->title = 'Role Manager';
                 </div> 
             </div>
         </div>
-    </section>
+    
 </div>

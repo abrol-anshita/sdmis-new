@@ -1,0 +1,157 @@
+/* Begin counters design elements files
+   ======================== */
+
+
+   .adm-c-counter__wrapper {
+    $counters: &;
+      &-item {
+        background: $white none repeat scroll 0 0;
+        width: 100%;
+        overflow: hidden;
+        display: block;
+        margin-bottom: 25px;
+
+        &__top {
+          /* min-height: 225px; */
+          @include flexbox;
+          @include flex-direction(column,vertical);
+          @include align-items(center);
+          @include justify-content(center);
+          position: relative;
+          padding: 15px;
+
+          &:before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            background-image: url('../images/icons/wave.svg');
+            background-size: cover;
+            background-position: right;
+            @include size(100%);
+          }
+        }
+
+        &__updates {
+          color: $white;
+          @include font-size(16);
+          margin-top: 10px;
+        }
+        
+        &__title {
+          color: $white;
+          margin-top: 10px;
+          @include font-size(28);
+          @extend .pf-bold;
+        }
+
+        &__bottom {
+          @include flexbox;
+          @include align-items(center);
+          @include justify-content(center);
+          padding: 10px 20px;
+        }
+
+        &__cat-txt {
+          color: #495058;
+          @include font-size(14);
+        }
+
+        &__count {
+          color: #495058;
+          @include font-size(45);
+          @extend .pf-bold;
+        }
+
+        &__link {
+          @extend .adm-u-radius30;
+          border: none;
+          outline: none;
+          cursor: pointer;
+          cursor: pointer;
+          padding: 15px 25px;
+
+          .txt {
+            color: $white;
+            @include font-size(16);
+            margin-right: 10px;
+          }
+        }
+
+        &.u-orange {
+          #{$counters} {
+            &-item {
+              &__top, &__link {
+                background-color: #FF834E;
+              }
+            }
+          }
+        }
+        &.u-green {
+          #{$counters} {
+            &-item {
+              &__top, &__link {
+                background-color: #2DAD83;
+              }
+            }
+          }
+        }
+        &.u-blue {
+          #{$counters} {
+            &-item {
+              &__top, &__link {
+                background-color: #5530F8;
+              }
+            }
+          }
+        }
+        &.u-yellow {
+          #{$counters} {
+            &-item {
+              &__top, &__link {
+                background-color: #FAA121;
+              }
+            }
+          }
+        }
+        &.u-skyBlue {
+          #{$counters} {
+            &-item {
+              &__top, &__link {
+                background-color: #20B8FB;
+              }
+            }
+          }
+        }
+        &.u-pink {
+          #{$counters} {
+            &-item {
+              &__top, &__link {
+                background-color: #F83090;
+              }
+            }
+          }
+        }
+        &.u-lightGreen {
+          #{$counters} {
+            &-item {
+              &__top, &__link {
+                background-color: #90C916;
+              }
+            }
+          }
+        }
+        &.u-purple {
+          #{$counters} {
+            &-item {
+              &__top, &__link {
+                background-color: #A821FA;
+              }
+            }
+          }
+        }
+      }
+   }
+
+/* Begin counters design elements files
+   ======================== */

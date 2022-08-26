@@ -1,20 +1,30 @@
 <?php
-$this->title = "Reset Student Password";
+
+use yii\helpers\Html;
+use yii\grid\GridView;
+use yii\helpers\Url;
+
+$this->title = 'Reset Student Password';
+$this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
+
 ?>
-<?= $this->render('/layouts/partials/_breadcrumb.php') ?>
-<div class="page-main-content">
-    <div class="container">
-        <div class="row">
-            <div class="col-md-12 col-xs-12">
-                <?= $this->render('/layouts/partials/flash-message.php') ?>
-                <section class="widget__wrapper">
-                    <?=  $this->render('partials/_change-password.php', [
-                    'model' => $model,
-                    'guid' => $guid
-                    ]); 
-                    ?>
+<?= \backend\widgets\breadcrumb\BreadcrumbWidget::widget() ?>
+<div class="adm-c-mainContainer">
+    <div class="adm-c-alert__customized">
+       <?= $this->render('/layouts/partials/flash-message.php') ?>
+      </div>
+        <div class="adm-c-tableGrid  adm-c-tableGrid-xs design2">
+            <div class="adm-c-tableGrid__wrapper">
+              
+                <section class="adm-c-tableGrid__wrapper__head">
+                    <div class="adm-basicBlock white adm-u-pad20_25">
+                        <?=  $this->render('partials/_change-password.php', [
+                        'model' => $model,
+                        'guid' => $guid
+                        ]); 
+                        ?>
+                    </div>
                 </section>
             </div>
         </div>
     </div>
-</div>

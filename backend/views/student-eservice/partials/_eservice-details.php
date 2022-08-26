@@ -3,38 +3,48 @@
  $deliveryTypeArr = \common\models\Eservice::getDeliveryType();
  ?>
 <div class="clearfix"></div>
-<div class="is__review-section--title has-margin-top-10"><span class="text">Eservice Details </span></div> 
-<ul class="is__review-section__list">
-    <li>
-        <span class="is__review-section__list--field">Request ID</span>
-        <span class="is__review-section__list--detail"><?= $model->request_id ?></span>
-    </li>
-
-    <li>
-        <span class="is__review-section__list--field">Request Date</span>
-        <span class="is__review-section__list--detail"><?= \components\Helper::convertNetworkTimeZone($model->created_on, 'd-m-Y', Yii::$app->timeZone, 'UTC'); ?></span>
-    </li>
-
-    <li>
-        <span class="is__review-section__list--field">E-Service</span>
-        <span class="is__review-section__list--detail"><?= $model->eservice->title ?></span>
-    </li>
-
-   
-    <?php if(in_array($model->eservice_id, array(
+<div class="u-generic__box design2">
+  <div class="adm-c-readOnly__screen design1">
+    <div class="adm-c-sectionHeader design4">
+      <div class="adm-c-sectionHeader__container">
+        <div class="adm-c-sectionHeader__label">
+          <div class="adm-c-sectionHeader__label__title fs16__medium">Eservice Details</div>
+         
+        </div>
+                 
+      </div>
+    </div>
+    <div class="adm-c-readOnly__screen__container">
+              <ul class="adm-c-readOnly__screen__container__grid col2">
+                <li class="adm-c-readOnly__screen__container__list">
+                  <div class="field-label">Request ID</div>
+                  <div class="field-value">220706320006</div>
+                </li>
+                <li class="adm-c-readOnly__screen__container__list">
+                  <div class="field-label">Request Date</div>
+                  <div class="field-value"><?= \components\Helper::convertNetworkTimeZone($model->created_on, 'd-m-Y', Yii::$app->timeZone, 'UTC'); ?></div>
+                </li>
+                <li class="adm-c-readOnly__screen__container__list">
+                  <div class="field-label">E-Service</div>
+                  <div class="field-value"><?= $model->eservice->title ?></div>
+                </li>
+                <?php if(in_array($model->eservice_id, array(
                                     Eservice::PASS_CERTIFICATE,
                                     Eservice::MIGRATION_CERTIFICATE,
                                     Eservice::MARK_SHEET,
                                     Eservice::PROVISIONAL_CERTIFICATE,
                                     Eservice::ORIGINAL_MARKSHEET_PART_ADMISSION)) && isset($model->comments)):?>
-     <li>
-        <span class="is__review-section__list--field">Delivery Mode</span>
-        <span class="is__review-section__list--detail"><?= isset($model->delivery_mode) ? $deliveryTypeArr[$model->delivery_mode]: '' ?></span>
-    </li>
-    <li>
-        <span class="is__review-section__list--field">Postal Address</span>
-        <span class="is__review-section__list--detail"><?= isset($model->comments) ? $model->comments: '' ?></span>
-    </li>
-    <?php endif; ?>
-                     
-</ul>
+
+
+                <li class="adm-c-readOnly__screen__container__list">
+                                <div class="field-label">Delivery Mode</div>
+                                <div class="field-value"><?= isset($model->delivery_mode) ? $deliveryTypeArr[$model->delivery_mode]: '' ?></div>
+                </li>
+                <li class="adm-c-readOnly__screen__container__list">
+                                <div class="field-label">Postal Address</div>
+                                <div class="field-value"><?= isset($model->comments) ? $model->comments: '' ?></div>
+                </li>
+                <?php endif; ?>
+              </ul>
+            </div>
+  </div> 

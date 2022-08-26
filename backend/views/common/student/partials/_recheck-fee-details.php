@@ -22,33 +22,72 @@ foreach($recheckSubjects as $key => $subject){
 
 <div class="clearfix"></div>
 <?php if (!empty($recheckSubjects)): ?>
-<div class="is__review-section--title"><span class="text">Recheck Subjects</span></div> 
-<ul class="is__review-section__list">
-    <?php if (!empty($subjectList[\common\models\StudentRecheckSubject::TYPE_RECHECK])): ?>
-        <?php foreach ($subjectList[\common\models\StudentRecheckSubject::TYPE_RECHECK] as $subject): ?>
-            <li class="fourth vertical">
-                <span class="is__review-section__list--field"><?= $subject ?></span>
-            </li>
-        <?php endforeach; ?>
-    <?php else: ?> 
-        <li class="fourth vertical">
-            <span class="is__review-section__list--field">No Recheck subject(s) Found.</span>
-        </li>
-    <?php endif; ?>
-</ul>
-
-<div class="is__review-section--title"><span class="text">Re-evaluation Subjects</span></div> 
-<ul class="is__review-section__list">
-    <?php if (!empty($subjectList[\common\models\StudentRecheckSubject::TYPE_REVALUATE])): ?>
-        <?php foreach ($subjectList[\common\models\StudentRecheckSubject::TYPE_REVALUATE] as $subject): ?>
-            <li class="fourth vertical">
-                <span class="is__review-section__list--field"><?= $subject?></span>
-            </li>
-        <?php endforeach; ?>
-    <?php else: ?> 
-        <li class="fourth vertical">
-            <span class="is__review-section__list--field">No Recheck subject(s) Found.</span>
-        </li>
-    <?php endif; ?>
-</ul>
+<div class="u-generic__box design2 cmt-15">
+  <div class="adm-c-readOnly__screen design1">
+    <div class="adm-c-sectionHeader design4">
+      <div class="adm-c-sectionHeader__container">
+        <div class="adm-c-sectionHeader__label">
+          <div class="adm-c-sectionHeader__label__title fs16__medium">Recheck Subjects</div>
+        </div>
+      </div>
+    </div>
+    <section class="adm-c-tableGrid  adm-c-tableGrid-xs design2">
+      <div class="adm-c-tableGrid__wrapper">
+        <div class="adm-c-tableGrid__container">
+          <div class="adm-c-tableGrid__box table-responsive withScroll">
+            <table class="table">
+              <tbody>
+                <?php if (!empty($subjectList[\common\models\StudentRecheckSubject::TYPE_RECHECK])): ?>
+                <?php foreach ($subjectList[\common\models\StudentRecheckSubject::TYPE_RECHECK] as $subject): ?>
+                <tr>
+                  <td><?= $subject ?></td>
+                </tr>
+                <?php endforeach; ?>
+                <?php else: ?>
+                <tr>
+                  <td>No Recheck subject(s) Found.</td>
+                </tr>
+                <?php endif; ?>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+<div class="u-generic__box design2 cmt-15">
+  <div class="adm-c-readOnly__screen design1">
+    <div class="adm-c-sectionHeader design4">
+      <div class="adm-c-sectionHeader__container">
+        <div class="adm-c-sectionHeader__label">
+          <div class="adm-c-sectionHeader__label__title fs16__medium">Re-evaluation Subjects</div>
+        </div>
+      </div>
+    </div>
+    <section class="adm-c-tableGrid  adm-c-tableGrid-xs design2">
+      <div class="adm-c-tableGrid__wrapper">
+        <div class="adm-c-tableGrid__container">
+          <div class="adm-c-tableGrid__box table-responsive withScroll">
+            <table class="table">
+              <tbody>
+                <?php if (!empty($subjectList[\common\models\StudentRecheckSubject::TYPE_REVALUATE])): ?>
+                <?php foreach ($subjectList[\common\models\StudentRecheckSubject::TYPE_REVALUATE] as $subject): ?>
+                <tr>
+                  <td><?= $subject?></td>
+                </tr>
+                <?php endforeach; ?>
+                <?php else: ?>
+                <tr>
+                  <td>No Recheck subject(s) Found.</td>
+                </tr>
+                <?php endif; ?>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
 <?php endif; ?>
