@@ -10,7 +10,7 @@ $this->title = "Change Subject Expert Password";
 $form = ActiveForm::begin([
             'id' => 'userForm',
             'options' => [
-                'class' => 'widget__wrapper-searchFilter',
+                'class' => '',
                 'autocomplete' => 'off'
             ],
         ]);

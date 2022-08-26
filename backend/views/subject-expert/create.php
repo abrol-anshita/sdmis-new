@@ -11,7 +11,7 @@ $this->registerJs("SubjectExpertController.createUpdate()");
                     <div class="fullwidth">
                     <a class="button blue pull-right small" href="<?= \Yii::$app->session->get('backUrl') ?>"> <i class="fa fa-arrow-left" aria-hidden="true"></i> Back </a>
                     </div>               
-                    <section class="widget__wrapper">
+                    <section class="">
                         <?= $this->render('partials/_form.php', ['model' => $model, 'profile' => (isset($profile) ? $profile : FALSE)]) ?>
                     </section>  
                 <!-- End tabbing section -->
