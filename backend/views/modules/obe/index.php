@@ -51,10 +51,13 @@ $this->registerJs('CommonStudentController.listing();');
                                         'formatter' => ['class' => 'yii\i18n\Formatter', 'nullDisplay' => ''],
                                         'emptyTextOptions' => ['class' => 'empty text-center'],
                                         'pager' => [
+                                            'options' => ['class' =>  'pagination  cmr-10'],
                                             'prevPageLabel' => 'Previous',
                                             'nextPageLabel' => 'Next',
                                             'firstPageLabel' => '<<',
                                             'lastPageLabel' => '>>',
+                                            'linkOptions' => ['class' => 'page-link'],
+                                            'linkContainerOptions' => ['class' => 'page-item']
                                         ],
                                         'rowOptions' => function ($model) {
 
