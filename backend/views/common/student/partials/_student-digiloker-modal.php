@@ -13,9 +13,12 @@
         <h4 class="modal-title"><i class="fa fa-check"></i> Verify student from DigiLocker</h4>
       </div>
       <div class="modal-body">
-        <ul class="nav nav-tabs" role="tablist">
-          <li role="presentation" class="active"><a href="#xthclass-tab" aria-controls="xthclass" role="tab" data-toggle="tab">Xth Class</a></li>
-          <li role="presentation"><a href="#xiithclass-tab" aria-controls="xiithclass" role="tab" data-toggle="tab">XIIth Class</a></li>
+
+        <div class="adm-c-tabbing adm-c-tabbing-xs design5 withBorder">
+
+        <ul class="adm-c-tabbing__nav js-navTabs nav-tabs nav u-flexed" role="tablist">
+          <li role="presentation"><a class="adm-c-tabbing__nav__link  active" href="#xthclass-tab" aria-controls="xthclass" role="tab" data-toggle="tab">Xth Class</a></li>
+          <li role="presentation"><a class="adm-c-tabbing__nav__link" href="#xiithclass-tab" aria-controls="xiithclass" role="tab" data-toggle="tab">XIIth Class</a></li>
         </ul>
         <!-- Tab panes -->
         <div class="tab-content widget__wrapper" style="padding:10px">
@@ -112,6 +115,7 @@
             </div>
             <?php ActiveForm::end(); ?>
           </div>
+        </div>
         </div>
       </div>      
     </div>   
