@@ -6,7 +6,7 @@ $form = \yii\bootstrap\ActiveForm::begin([
     'method' => 'GET',
 ]);
 ?>
-<div class="filters-wrapper"  style='display:block;'>
+<div class="filters-wrapper hide adm-u-pad7_10"  style='display:block;'>
     <ul>
         <div class="col-sm-12 col-md-6 col-lg-4 mb-3 ">
             <li>

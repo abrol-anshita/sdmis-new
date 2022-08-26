@@ -10,25 +10,25 @@ $this->title = 'Tma Upload Summary';
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
 
 $this->registerJs('TmaController.createUpdate()');
+
+$this->params['breadcrumb'][] = ['label' => 'Dashboard / Masters', 'url' => Url::toRoute(['home/index'])];
+$this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
+$this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-search', 'url' => "javascript:;", 'class' => 'js-searchBreadcrumb'];
 ?>
-<?= $this->render('/layouts/partials/_breadcrumb.php') ?>
-<div class="page-main-content">
-    <section class="container" >
-        <div class="content-wrap">
-            <div class="row">
-                <div class="col-md-12 col-sm-12 col-xs-12 flash_message-ajax">
-                    <?= $this->render('/layouts/partials/flash-message.php') ?>
-                    <section class="widget__wrapper">
-                        <div class="table__structure table__structure-scrollable">
-                            <div class="table__structure__head">
-                                <div class="section-head">
-                                    <div class="section-head--title"><?= $this->title ?></div>
-                                    <div class="section-head__optionSets">
-                                        <div class="section-head__optionSets--filter" style="flex: none">Search <i class="icon fa fa-angle-down"></i></div>
-                                    </div>
-                                </div>
-                                <?= $this->render('partials/_search-form.php', ['model' => $searchModel]) ?>
-                            </div>
+<?= \backend\widgets\breadcrumb\BreadcrumbWidget::widget() ?>
+<div class="adm-c-mainContainer">
+    <div class="adm-c-alert__customized">
+        <?= $this->render('/layouts/partials/flash-message.php') ?>
+    </div>
+        <section class="adm-c-tableGrid  adm-c-tableGrid-xs design2">
+        <div class="adm-c-tableGrid__wrapper">
+            <div class="adm-c-tableGrid__wrapper__head">
+                <?= $this->render('partials/_search-form.php', ['model' => $searchModel]) ?>
+            </div>
+             <div class="adm-c-tableGrid__container">
+                <div class="table__structure table__structure-scrollable">
+                    <div class="table__structure__head">
+                    </div>
                             <?php
                             $gridView = GridView::begin([
                             'tableOptions' => [
@@ -136,10 +136,6 @@ $this->registerJs('TmaController.createUpdate()');
                         $gridView->end();
                         ?> 
                         </div>
-                    </section>
-                </div> 
-            </div>
-        </div>
-    </section>
-</div>
+                </section>
+                
 
