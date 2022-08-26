@@ -19,4 +19,8 @@ public function actionIjos()
     {
         return $this->render('ijos');
     }
+	public function actionAboutJournal()
+    {
+     return $this->render('about-the-journal');
+    }
 }
