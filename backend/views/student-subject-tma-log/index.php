@@ -7,7 +7,7 @@ use \yii\helpers\Url;
 $this->title = 'TMA Upload By Student Activity';
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
 //Yii::$app->session->set('backUrl', Url::current([], TRUE));
-$this->params['breadcrumb'][] = ['label' => 'Dashboard / Masters', 'url' => Url::toRoute(['student-subject-tma-log/index'])];
+$this->params['breadcrumb'][] = ['label' => 'Dashboard / TMA Upload', 'url' => Url::toRoute(['student-subject-tma-log/index'])];
 $this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
 $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-search', 'url' => "javascript:;", 'class' => 'js-searchBreadcrumb'];
 

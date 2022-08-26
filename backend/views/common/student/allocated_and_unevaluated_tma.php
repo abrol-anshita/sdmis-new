@@ -13,13 +13,16 @@ $this->registerJs('TmaController.createUpdate()');
 
 
 
-$actionDropdown = "<div class='cog-select'>"
+$actionDropdown = "<div class='adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col4 col4--withButton'>"
+            ."<div class='form-grider design1'>"
+            . "<div class='cop-form--container'>"
+            . "<div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48'>"
             . "<select class='chzn-select selectAction'"
             . "<option value=''>Select Action</option>"
             . "<option value='bulkTmaUnallocate'>Un-Allocate Tma</option>";
             $actionDropdown .= "</select>"
-            . "</div>"
-            . "<a href='javascript:;' class='button small grey js-bulk_unallocate_student_tma'>Apply</a>";
+            . "</div></div></div></div>"
+            . "<a href='javascript:;' class='btn  adm-u-pad10_30 ml-3 mb-3 btn-secondary js-bulk_unallocate_student_tma'>Apply</a>";
 ?>
 <div class="adm-c-mainContainer">
     <div class="adm-c-alert__customized">
