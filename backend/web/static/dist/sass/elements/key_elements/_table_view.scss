@@ -171,7 +171,7 @@
                     background: $white none repeat scroll 0 0; 
                     width: 120px;
                     line-height: 1;
-                    @include padding(12px);
+                    @include padding(0);
                     @media #{$media-phone} {
                         width: 115px;
                     }
@@ -207,6 +207,7 @@
                                 position: absolute;
                                 right: 10px;
                                 font-family: $iconfont; 
+                                border: none;
 
                             }
                         }
@@ -370,16 +371,16 @@
             }
             tbody>tr:first-child td.scrolling__element {
                 margin-top: 1px;
-                @include padding(10px 12px);
+                @include padding(0);
             }
             @-moz-document url-prefix() {
                 tbody>tr:first-child td.scrolling__element {
                     margin-top: 0px;
-                    @include padding(10.5px 12px);
+                    @include padding(0);
                 }
             }
             tbody>tr:last-child td.scrolling__element {
-                @include padding(12px);
+                @include padding(0);
                 .dropdown-menu {
                     top: auto;
                     bottom: 110%;

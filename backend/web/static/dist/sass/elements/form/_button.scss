@@ -16,7 +16,7 @@
     cursor: pointer;
     background-image: none;
     white-space: normal;
-    @include text-md($letter-spacing: -0.0135em, $font-weight: 300, $line-height: 1.46, $font-multiplier: 1);
+    @include text-md($letter-spacing: -0.0135em, $font-weight: 400, $line-height: 1.46, $font-multiplier: 1);
     @include padding(8px 22px);
     line-height: 1.42857;
     -webkit-user-select: none;

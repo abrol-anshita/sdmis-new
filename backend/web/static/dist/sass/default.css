@@ -1912,6 +1912,7 @@ body {
   letter-spacing: 0.2px;
   color: #666666;
   font-family: "NunitoSemiBold", Arial, sans-serif;
+  margin-bottom: 0;
 }
 
 .page__bar .section__sub-link {
