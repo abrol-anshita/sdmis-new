@@ -10,23 +10,21 @@ use yii\bootstrap\ActiveForm;
 $this->title = 'Tma Upload';
 $this->registerJs('ExaminerController.summary()');
 
+$this->params['breadcrumb'][] = ['label' => 'Dashboard / Masters', 'url' => Url::toRoute(['home/index'])];
+$this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
+$this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-search', 'url' => "javascript:;", 'class' => 'js-searchBreadcrumb'];
 ?>
 
-
-<div class="clearfix"></div>
-<div class="c-page-container c-page-container-md">
-    <div class="clearfix"></div>
+<!-- Main container -->
+<?= \backend\widgets\breadcrumb\BreadcrumbWidget::widget() ?>
+<div class="adm-c-mainContainer">
+    <div class="adm-c-alert__customized">
     <?= $this->render('/layouts/partials/flash-message.php') ?>
+        </div>
     <!--Page content start-->
-    <section class="widget__wrapper">
-        <div class="table__structure table__structure-scrollable">
-            <div class="table__structure__head">
-                <div class="section-head">
-                    <div class="section-head--title"><?= $this->title ?></div>
-                    <div class="section-head__optionSets">
-                        <div class="section-head__optionSets--filter" style="flex: none">Search <i class="icon fa fa-angle-down"></i></div>
-                    </div>
-                </div>
+    <section class="adm-c-tableGrid  adm-c-tableGrid-xs design2" >
+        <div class="adm-c-tableGrid__wrapper">  
+            <div class="adm-c-tableGrid__wrapper__head">
                 <?= $this->render('partials/_course-form.php') ?>
             </div>
             <?php
