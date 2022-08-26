@@ -135,7 +135,7 @@
            ],
            'dataProvider' => $dataProvider,
             'summary' => "<div class=''>Showing <strong>{begin} - {end}</strong> of <strong>{totalCount}</strong> items.</div>",
-            'layout' => "<div class='adm-u-flexed adm-u-align-center flex-column flex-md-row adm-u-justify-btw'><div class='w100p col-12 col-md-5'>$actionDropdown</div><div class='badges w100p adm-u-flexed flex-column flex-md-row adm-u-justify-end'><span class='bg__grey badge_color__element'>Missing AI Center</span><span class='bg__green badge_color__element'>Verified</span><span class='bg__red badge_color__element'>Rejected</span><span class='bg__yellow badge_color__element'>Doc Required</span><span class='bg__orange badge_color__element'>Doc Reuploaded</span></div></div><div class='summary adm-u-flexed adm-u-align-center adm-u-justify-btw cmb-15'><div class='grid__results-summary'>{summary}</div><div class='summary-actions'>{pager}</div></div><div class='clearfix'></div><div class='adm-c-tableGrid__box table-responsive  clearfix $noDataClass'>{items}</div><div class='summary adm-u-flexed adm-u-align-center adm-u-justify-btw cmb-15'><div class='grid__results-summary'>{summary}</div><div class='summary-actions'>{pager}</div></div>",
+            'layout' => "<div class='adm-u-flexed adm-u-align-center flex-column flex-md-row adm-u-justify-btw'><div class='w100p col-12 col-md-5'>$actionDropdown</div><div class='badges w100p adm-u-flexed flex-column flex-md-row adm-u-justify-end'><span class='bg__grey badge_color__element'>Missing AI Center</span><span class='bg__green badge_color__element'>Verified</span><span class='bg__red badge_color__element'>Rejected</span><span class='bg__yellow badge_color__element'>Doc Required</span><span class='bg__orange badge_color__element'>Doc Reuploaded</span></div></div><div class='summary adm-u-flexed adm-u-align-center adm-u-justify-btw cmb-15'><div class='grid__results-summary'>{summary}</div><div class='summary-actions'>{pager}</div></div><div class='clearfix'></div><div class='adm-c-tableGrid__box table-responsive  clearfix withrowcolor $noDataClass'>{items}</div><div class='summary adm-u-flexed adm-u-align-center adm-u-justify-btw cmb-15'><div class='grid__results-summary'>{summary}</div><div class='summary-actions'>{pager}</div></div>",
              'emptyTextOptions' => ['class' => 'empty text-center'],
                'formatter' => ['class' => 'yii\i18n\Formatter', 'nullDisplay' => ''],
                 'pager' => [
@@ -149,32 +149,32 @@
                
                            if($model->block_code == common\models\Block::STREAM_1BLOCK_1_CODE
                                    && ! \common\models\StudentStudyCenter::findByStudentId($model->id, ['existOnly' => TRUE])) {
-                               return ['class' => ''];
+                               return ['class' => 'bg__grey'];
                            }
                            
                            if ($model->application_status == common\models\Student::APPLICATION_STATUS_APPROVED) {
                                return ['class' => ''];
                            }
                            elseif ($model->application_status == common\models\Student::APPLICATION_STATUS_VERIFIED) {
-                               return ['class' => ''];
+                               return ['class' => 'bg__green'];
                            }
                            elseif ($model->application_status == common\models\Student::APPLICATION_STATUS_REJECTED) {
-                               return ['class' => ''];
+                               return ['class' => 'bg__red'];
                            }
                            elseif ($model->application_status == common\models\Student::APPLICATION_PERMANENTLY_REJECTED) {
-                               return ['class' => ''];
+                               return ['class' => 'bg__red'];
                            }
                            elseif ($model->application_status == common\models\Student::APPLICATION_STATUS_DOC_REQUIRED) {
                                if (common\models\StudentDocument::isReUploadedDocument($model->id)) {
-                                   return ['class' => ''];
+                                   return ['class' => 'bg__orange'];
                                }
-                               return ['class' => ''];
+                               return ['class' => 'bg__yellow'];
                            }
                            else if (common\models\StudentDocument::isRejectedDocument($model->id)) {
-                               return ['class' => ''];
+                               return ['class' => 'bg__yellow'];
                            }
                            else if (common\models\StudentDocument::isReUploadedDocument($model->id)) {
-                               return ['class' => ''];
+                               return ['class' => 'bg__orange'];
                            }  
                        },
                        'columns' => [
