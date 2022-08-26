@@ -7,7 +7,7 @@ $subjectExpertEmployment = \common\models\SubjectExpertEmployment::findBySubject
     <div class="clearfix"></div>
     <div class="is__review-section--title has-margin-top-10">
         <span class="text">Employment Details </span>
-        <a class="icon" href="<?=\yii\helpers\Url::toRoute(['subject-expert/other-details', 'guid' => $model->guid])?>"><span class="fa fa-pencil"></span></a>
+        <a class="icon" href="<?=\yii\helpers\Url::toRoute(['subject-expert/other-details', 'guid' => $model->guid])?>"><span class="fa fa-edit"></span></a>
     </div>
     <?php foreach($subjectExpertEmployment as $employment): ?>
         <ul class="is__review-section__list">

@@ -74,8 +74,11 @@ $this->registerJs('ExaminerController.summary()');
                                         'filterSelector' => "select[name='ExaminationPaperSearch[pagesize]'],input[name='ExaminationPaperSearch[search]']",
                                         'emptyTextOptions' => ['class' => 'empty text-center'],
                                         'pager' => [
+                                            'options' => ['class' =>  'pagination  cmr-10'],
                                             'prevPageLabel' => 'Previous',
                                             'nextPageLabel' => 'Next',
+                                            'linkOptions' => ['class' => 'page-link'],
+                                            'linkContainerOptions' => ['class' => 'page-item']
                                         ],
                                         'columns' => [
                                             [

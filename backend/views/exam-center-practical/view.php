@@ -16,7 +16,7 @@ $subjectsDropdown = Subject::getSubjectDropdown(NULL, ['isPractical' => 1, 'onDe
                 <section class="widget__wrapper">
                     <div class="is__review-container">
                         <div class="is__review-section">
-                            <div class="is__review-section--title"><span class="text">Basic Details</span> <a class="icon" href="<?= \yii\helpers\Url::toRoute(['exam-center/edit', 'guid' => $model->guid]) ?>"><span class="fa fa-pencil"></span></a></div> 
+                            <div class="is__review-section--title"><span class="text">Basic Details</span> <a class="icon" href="<?= \yii\helpers\Url::toRoute(['exam-center/edit', 'guid' => $model->guid]) ?>"><span class="fa fa-edit"></span></a></div> 
                             <ul class="is__review-section__list">
                                 <li>
                                     <span class="is__review-section__list--field">Exam Center Name</span>
