@@ -39,7 +39,7 @@ if ($this->context->action->id == SubjectExpertForm::SCENARIO_REVIEW && $model->
         <div class="is__review-section has-margin-top-20">        
             <div class="is__review-section--title has-margin-top-10">
                 <span class="text">Basic Details </span>
-                <a class="icon" href="<?=Url::toRoute(['subject-expert/basic-details', 'guid' => $model->guid])?>"><span class="fa fa-pencil"></span></a>
+                <a class="icon" href="<?=Url::toRoute(['subject-expert/basic-details', 'guid' => $model->guid])?>"><span class="fa fa-edit"></span></a>
             </div> 
             <ul class="is__review-section__list">
                 <li>

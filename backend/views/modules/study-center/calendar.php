@@ -165,7 +165,7 @@ $this->registerJs('PcpController.calendarScreen();');
                                                 . '</div>',
                                                 'buttons' => [
                                                     'edit' => function ($url, $model, $key) {
-                                                        return '<li><a class="updateClass" href="javascript:;" data-url="'.yii\helpers\Url::toRoute(['modules/study-center/update-calendar', 'guid' => $model->guid]).'"><i class="icon fa fa-pencil"></i> Edit</a></li>';
+                                                        return '<li><a class="updateClass" href="javascript:;" data-url="'.yii\helpers\Url::toRoute(['modules/study-center/update-calendar', 'guid' => $model->guid]).'"><i class="icon fa fa-edit"></i> Edit</a></li>';
                                                     },
                                                     'delete' => function ($url, $model, $key) {
                                                         return '<li class="red"><a  href="' . yii\helpers\Url::toRoute(['modules/study-center/pcp-calendar-delete', 'guid' => $model->guid]) . '" class ="deleteRecord"><i class="icon fa fa-trash"></i> Delete</a></li>';

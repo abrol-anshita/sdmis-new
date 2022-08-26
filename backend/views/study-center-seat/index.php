@@ -127,7 +127,7 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                                 'template' => '{update}',
                                                 'buttons' => [
                                                     'update' => function ($url, $model, $key) {
-                                                        return Html::a('<i class="fa fa-pencil"></i>', Url::toRoute(['study-center-seat/save', 
+                                                        return Html::a('<i class="fa fa-edit"></i>', Url::toRoute(['study-center-seat/save', 
                                                                     'studyCenterId' => $model->study_center_id,
                                                                     'streamCode' => $model->stream_code,
                                                                     'blockCode' => $model->block_code,

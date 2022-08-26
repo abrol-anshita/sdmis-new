@@ -167,7 +167,7 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                                         ]).'</li>';
                                                     },
                                                     'update' => function ($url, $model, $key) {
-                                                        return '<li>'.Html::a('<i class="fa fa-pencil"></i> update', yii\helpers\Url::toRoute(['subject-expert/basic-details', 'id' => $model->id]), [
+                                                        return '<li>'.Html::a('<i class="fa fa-edit"></i> update', yii\helpers\Url::toRoute(['subject-expert/basic-details', 'id' => $model->id]), [
                                                                     'title' => Yii::t('yii', 'Update'),
 //                                                                    'class' => 'update'
                                                         ]).'</li>';

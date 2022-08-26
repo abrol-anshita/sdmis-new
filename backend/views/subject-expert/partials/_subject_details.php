@@ -27,7 +27,7 @@ foreach($subjectExpertDetail as $subject) {
     <div class="clearfix"></div>
     <div class="is__review-section--title has-margin-top-10">
         <span class="text">Subject Details </span>
-        <a class="icon" href="<?=\yii\helpers\Url::toRoute(['subject-expert/other-details', 'guid' => $model->guid])?>"><span class="fa fa-pencil"></span></a>
+        <a class="icon" href="<?=\yii\helpers\Url::toRoute(['subject-expert/other-details', 'guid' => $model->guid])?>"><span class="fa fa-edit"></span></a>
     </div>
     <div class="grid-view">
         <div class="table-responsive scrolling ">

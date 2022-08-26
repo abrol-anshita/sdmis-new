@@ -5,7 +5,7 @@ $subjectExpertAddress = \common\models\SubjectExpertAddress::getSubjectExpertAdd
     <div class="clearfix"></div>
     <div class="is__review-section--title has-margin-top-10">
         <span class="text">Correspondence Address Details </span>
-        <a class="icon" href="<?=\yii\helpers\Url::toRoute(['subject-expert/basic-details', 'guid' => $model->guid])?>"><span class="fa fa-pencil"></span></a>
+        <a class="icon" href="<?=\yii\helpers\Url::toRoute(['subject-expert/basic-details', 'guid' => $model->guid])?>"><span class="fa fa-edit"></span></a>
     </div> 
     <ul class="is__review-section__list">
         <li>
