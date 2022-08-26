@@ -9,12 +9,10 @@ $this->registerJs('TemplateController.editor();');
     <div class="adm-c-alert__customized">
          <?= $this->render('/layouts/partials/flash-message.php') ?>
       </div>
-      <div class="adm-c-tableGrid  adm-c-tableGrid-xs design2">
-         <div class="adm-c-tableGrid__container">
-             <div class="adm-basicBlock white adm-u-pad20_25">
+      
+             <div class="adm-basicBlock white">
                     <?= $this->render('partials/_form.php', ['model' => $model, 'source' => (isset($source)) ?  $source : '']) ?>
              </div>
-            </div>
-        </div>
+          
     </div>
 </div>
