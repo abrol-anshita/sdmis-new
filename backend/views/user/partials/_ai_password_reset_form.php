@@ -23,7 +23,7 @@ $studyCenters = \common\models\StudyCenter::getStudyCenterDropdown([
                         <li class="active"><a  href="#transactionTab">Reset AI Password</a></li>
                     </ul>
                     <div class="tab-content">
-                        <div id="transactionTab" class="tab-pane fade active in">
+                        <div id="transactionTab" class="tab-pane fade active in show">
                             <div class="row">
                                 <div class="col-md-4 col-sm-12 col-xs-12">
                                     <?=
