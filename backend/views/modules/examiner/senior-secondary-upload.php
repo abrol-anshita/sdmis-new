@@ -21,7 +21,7 @@ $this->registerJs('ExaminerController.upload()');
                             <li class="active"><a href="<?= yii\helpers\Url::toRoute(['modules/examiner/upload-senior-secondary-exam']) ?>">Senior Secondary</a></li>
                         </ul>
                         <div class="tab-content">
-                            <div id="srsecondary" class="tab-pane fade in active">
+                            <div id="srsecondary" class="tab-pane fade in active show">
                                 <?php
                                 $form = ActiveForm::begin([
                                             'options' => ['enctype' => 'multipart/form-data']
