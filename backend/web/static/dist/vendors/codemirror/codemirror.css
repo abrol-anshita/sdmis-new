@@ -6,6 +6,23 @@
   height: 300px;
   color: black;
   direction: ltr;
+  -webkit-box-shadow: 0 3px 3px 0 rgb(221 221 221 / 50%) !important;
+  -moz-box-shadow: 0 3px 3px 0 rgba(221,221,221,.5) !important;
+  -ms-box-shadow: 0 3px 3px 0 rgba(221,221,221,.5) !important;
+  box-shadow: 0 3px 3px 0 rgb(221 221 221 / 50%) !important;
+  border: 1px solid #d5d5d5;
+  padding: 4px 16px;
+  color: #6f6f6f;
+  outline: none;
+  background-color: #fff none repeat scroll 0 0 !important;
+  width: 100%;
+  border-color: #e7e7e7;
+  -moz-border-radius: 8px;
+  -o-border-radius: 8px;
+  -webkit-border-radius: 8px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-family: "RobotoRegular";
 }
 
 /* PADDING */
