@@ -32,7 +32,7 @@ class LoginForm extends Model
     public function behaviors()
     {
         return [
-            \components\behaviors\LoginBehavior::className()
+            \components\behaviors\LoginBehavior::class
         ];
     }
     

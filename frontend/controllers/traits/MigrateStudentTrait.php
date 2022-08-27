@@ -292,7 +292,7 @@ trait MigrateStudentTrait
         }
         if($studentModel->pay_status == Student::PAY_STATUS_UNPAID){
             $activeAcademicYear = AcademicYear::getActiveAcademicYearCode($studentModel->stream_code);
-            if(!empty($activeAcademicYear) && $activeAcademicYear != $studentModel->academic_year_code){
+            if(!empty($studentModel) && !empty($activeAcademicYear) && $activeAcademicYear != $studentModel->academic_year_code){
                 $studentModel->academic_year_code = $activeAcademicYear;
             }
             $studentModel->block_code = $updated_details;
