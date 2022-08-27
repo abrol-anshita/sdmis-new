@@ -34,7 +34,6 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
                       <div class="adm-c-tableGrid__wrapper">
                          <div class="adm-c-tableGrid__container">
                            <div class="adm-c-tableGrid__box table-responsive withScroll">
-                       
                                 <table class="table">
                                     <thead>
                                         <tr>
@@ -80,7 +79,7 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
                                             $total = $total + $report['amount'];
                                             endforeach;?>
                                         
-                                        <tr class="bg__grey"><td colspan="4" ><b>Grand Total</b></td><td class="scrolling__element bg__grey pull-right"><strong><?= number_format($total, 2)?></strong></td></tr>
+                                        <tr class="bg__grey"><td colspan="2" ><b>Grand Total</b></td><td  class="scrolling__element pull"><strong><?= number_format($total, 2)?></strong></td></tr>
                                         <?php else:?>
                                             <tr><td colspan="5"><p class="no-data text-center">No data found.</p></td></tr>
                                         <?php endif;?>
@@ -89,7 +88,7 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
                             </div>
                         </div>
                     </div>
-                    </section>
+                </section>
                <div>
             </div>
         </div>
