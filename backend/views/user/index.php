@@ -21,7 +21,7 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
             <div class="adm-c-tableGrid__wrapper">
                 <div class="adm-c-tableGrid__wrapper__head flash_message-ajax">
                    
-                    <section class="adm-c-tableGrid__container">
+                    <section class="adm-c-tableGrid__container adm-c-tableGrid__container--scrolling">
                         <div class="">
                             <div class="table__structure__head">
             
