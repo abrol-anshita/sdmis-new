@@ -220,7 +220,7 @@ $this->registerJs('CropController.crop();');
                             <a class="icon text-primary " href="javascript:void(0)" onclick="$('#updateBasicDetailsModal').modal('show')"><i class="far fa-edit"></i></a>
                         <?php endif; ?>
                         <?php if ($model->pay_status == \common\models\Student::PAY_STATUS_PAID && $model->existing_learner !== 1): ?>
-                            <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole() || \Yii::$app->user->hasOnDemandMakerRole() || Yii::$app->user->hasMakerRole() || \Yii::$app->user->hasNodalCenterRole() || \Yii::$app->user->hasProjectManagerRole()): ?>
+                            <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole() || \Yii::$app->user->hasOnDemandMakerRole() || \Yii::$app->user->hasNodalCenterRole() || \Yii::$app->user->hasProjectManagerRole()): ?>
                                 <a class="icon text-primary " href="<?= \yii\helpers\Url::toRoute(['update', 'guid' => $model->guid]) ?>"><i class="far fa-edit"></i></a>
                             <?php endif; ?>
                         <?php else: ?>
