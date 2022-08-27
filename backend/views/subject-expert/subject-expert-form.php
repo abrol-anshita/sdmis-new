@@ -29,7 +29,7 @@ $this->registerJs("SubjectExpertController.createUpdate()");
         <?= $this->render('/layouts/partials/flash-message.php') ?> 
      </div>
      <div class="fullwidth">
-              <a class="btn btn-info pull-right small text-white" href="<?= \Yii::$app->session->get('backUrl') ?>"> <i class="fa fa-arrow-left" aria-hidden="true"></i> Back </a>
+              <a class=" btn theme-button adm-u-pad15_10 text-light mb-2 pull-right " href="<?= \Yii::$app->session->get('backUrl') ?>"> <i class="fa fa-arrow-left" aria-hidden="true"></i> Back </a>
      </div>   
      <div class="clearfix"></div>
      <div class="has-margin-top-20">       

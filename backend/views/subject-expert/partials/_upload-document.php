@@ -31,18 +31,24 @@ $form = ActiveForm::begin([
             'id' => 'userForm',
             'action' => Url::toRoute(['subject-expert/upload-document', 'guid' => $model->guid]),
             'options' => [
-                'class' => 'widget__wrapper-searchFilter',
+                'class' => '',
                 'autocomplete' => 'off'
             ],
         ]);
 ?>
 <?= Html::activeHiddenInput($model, 'id') ?>
 <?= Html::activeHiddenInput($model, 'guid') ?>
-
-<div class="row">
-    <div class="col-md-12 col-sm-12 col-xs-12">
-        <div class="is__review-section--title has-margin-top-10">Upload Documents</div>
+<div class="adm-c-readOnly__screen design1">
+    <div class="adm-c-sectionHeader design4">
+        <div class="adm-c-sectionHeader__container">
+            <div class="adm-c-sectionHeader__label">
+                <div class="adm-c-sectionHeader__label__title fs16__medium">Upload Documents</div>
+            </div>
+        </div>
     </div>
+ </div>
+<div class="row">
+   
     <div class="col-12 col-md-3">        
         <?= 
             $form->field($model, "profile_media", [
@@ -113,8 +119,8 @@ $form = ActiveForm::begin([
     <div class="col-md-12 col-xs-12">
         <div class="form-group">
             <div class="grouping equal-button grouping__leftAligned">
-                <a href="<?= Url::toRoute(['other-details', 'guid' => $model->guid]) ?>" class="button grey small">Back</a> 
-                <?= Html::submitButton('Next', ['class' => 'button blue small pull-right', 'name' => 'button']) ?>                
+                <a href="<?= Url::toRoute(['other-details', 'guid' => $model->guid]) ?>" class="btn theme-button adm-u-pad15_22 text-light mb-1">Back</a> 
+                <?= Html::submitButton('Next', ['class' => 'btn btn-dark  adm-u-pad15_22 mb-1 pull-right', 'name' => 'button']) ?>                
             </div>
         </div>
     </div>
