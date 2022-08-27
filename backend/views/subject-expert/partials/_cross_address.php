@@ -3,6 +3,7 @@ $subjectExpertAddress = \common\models\SubjectExpertAddress::getSubjectExpertAdd
 ?>
 <?php if(!empty($subjectExpertAddress) && !empty($subjectExpertAddress['correspondenceAddress'])): ?>
     <div class="clearfix"></div>
+
 <div class="u-generic__box design2">
    <div class="adm-c-readOnly__screen design1">
       <div class="adm-c-sectionHeader design4">
@@ -48,4 +49,5 @@ $subjectExpertAddress = \common\models\SubjectExpertAddress::getSubjectExpertAdd
       </div>
    </div>
 </div>
+
 <?php endif; ?>

@@ -110,33 +110,32 @@
         }
     $this->registerJs('CommonStudentController.listing();');
    ?>
+
 <div class="adm-c-tableGrid__wrapper__head">
-   <?= $this->render('partials/_search-form.php', ['model' => $searchModel, 'url' => isset($searchUrl) ? $searchUrl : '']) ?>
+  <?= $this->render('partials/_search-form.php', ['model' => $searchModel, 'url' => isset($searchUrl) ? $searchUrl : '']) ?>
 </div>
 <div class="adm-c-tableGrid__container adm-c-tableGrid__container--scrolling">
-   <?= $this->render('/layouts/partials/flash-message.php') ?>
-   <div class="table__structure__head">
-      <div class="section-head">
-         <div class="section-head__optionSets">
-            <?php if (Yii::$app->user->hasOnDemandMakerRole() || Yii::$app->user->hasMakerRole()): ?>
-            <div class="adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col2 col2--withButton p-2">
-               <select class="chzn-select moreActionPerform" data-url="<?= isset($exportUrl) ? $exportUrl.''.$queryString : Url::toRoute(['student/download']) ?>">
-                  <option value="">More Action</option>
-                  <option value="export">Export</option>
-               </select>
+  <?= $this->render('/layouts/partials/flash-message.php') ?>
+        <?php if (Yii::$app->user->hasOnDemandMakerRole() || Yii::$app->user->hasMakerRole()): ?>
+        <div class="adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col2 col2--withButton p-2 pl-4">
+          <div class="form-grider cop-form design1">
+            <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+              <select class="chzn-select selectAction moreActionPerform" data-url="<?= isset($exportUrl) ? $exportUrl.''.$queryString : Url::toRoute(['student/download']) ?>">
+                <option value="">More Action</option>
+                <option value="export">Export</option>
+              </select>
             </div>
-            <?php endif;?>
-         </div>
-      </div>
-   </div>
-    <?php
+          </div>
+        </div>
+        <?php endif;?>
+  <?php
       $gridView = GridView::begin([
         'tableOptions' => [
          'class' => 'table'
            ],
            'dataProvider' => $dataProvider,
             'summary' => "<div class=''>Showing <strong>{begin} - {end}</strong> of <strong>{totalCount}</strong> items.</div>",
-            'layout' => "<div class='adm-u-flexed adm-u-align-center flex-column flex-md-row adm-u-justify-btw'><div class='w100p col-12 col-md-5'>$actionDropdown</div><div class='badges w100p adm-u-flexed flex-column flex-md-row adm-u-justify-end'><span class='bg__grey badge_color__element'>Missing AI Center</span><span class='bg__green badge_color__element'>Verified</span><span class='bg__red badge_color__element'>Rejected</span><span class='bg__yellow badge_color__element'>Doc Required</span><span class='bg__orange badge_color__element'>Doc Reuploaded</span></div></div><div class='summary adm-u-flexed adm-u-align-center adm-u-justify-btw cmb-15'><div class='grid__results-summary'>{summary}</div><div class='summary-actions'>{pager}</div></div><div class='adm-c-tableGrid__box table-responsive withScroll $noDataClass'>{items}</div><div class='summary adm-u-flexed adm-u-align-center adm-u-justify-btw cmb-15'><div class='grid__results-summary'>{summary}</div><div class='summary-actions'>{pager}</div></div>",
+            'layout' => "<div class='adm-u-flexed adm-u-align-center flex-column flex-md-row adm-u-justify-btw'><div class='w100p col-12 col-md-5'>$actionDropdown</div><div class='badges w100p adm-u-flexed flex-column flex-md-row adm-u-justify-end'><span class='bg__grey badge_color__element'>Missing AI Center</span><span class='bg__green badge_color__element'>Verified</span><span class='bg__red badge_color__element'>Rejected</span><span class='bg__yellow badge_color__element'>Doc Required</span><span class='bg__orange badge_color__element'>Doc Reuploaded</span></div></div><div class='summary adm-u-flexed adm-u-align-center adm-u-justify-btw cmb-15'><div class='grid__results-summary'>{summary}</div><div class='summary-actions'>{pager}</div></div><div class='clearfix'></div><div class='adm-c-tableGrid__box table-responsive  clearfix withrowcolor $noDataClass'>{items}</div><div class='summary adm-u-flexed adm-u-align-center adm-u-justify-btw cmb-15'><div class='grid__results-summary'>{summary}</div><div class='summary-actions'>{pager}</div></div>",
              'emptyTextOptions' => ['class' => 'empty text-center'],
                'formatter' => ['class' => 'yii\i18n\Formatter', 'nullDisplay' => ''],
                 'pager' => [
@@ -150,32 +149,32 @@
                
                            if($model->block_code == common\models\Block::STREAM_1BLOCK_1_CODE
                                    && ! \common\models\StudentStudyCenter::findByStudentId($model->id, ['existOnly' => TRUE])) {
-                               return ['class' => ''];
+                               return ['class' => 'bg__grey'];
                            }
                            
                            if ($model->application_status == common\models\Student::APPLICATION_STATUS_APPROVED) {
                                return ['class' => ''];
                            }
                            elseif ($model->application_status == common\models\Student::APPLICATION_STATUS_VERIFIED) {
-                               return ['class' => ''];
+                               return ['class' => 'bg__green'];
                            }
                            elseif ($model->application_status == common\models\Student::APPLICATION_STATUS_REJECTED) {
-                               return ['class' => ''];
+                               return ['class' => 'bg__red'];
                            }
                            elseif ($model->application_status == common\models\Student::APPLICATION_PERMANENTLY_REJECTED) {
-                               return ['class' => ''];
+                               return ['class' => 'bg__red'];
                            }
                            elseif ($model->application_status == common\models\Student::APPLICATION_STATUS_DOC_REQUIRED) {
                                if (common\models\StudentDocument::isReUploadedDocument($model->id)) {
-                                   return ['class' => ''];
+                                   return ['class' => 'bg__orange'];
                                }
-                               return ['class' => ''];
+                               return ['class' => 'bg__yellow'];
                            }
                            else if (common\models\StudentDocument::isRejectedDocument($model->id)) {
-                               return ['class' => ''];
+                               return ['class' => 'bg__yellow'];
                            }
                            else if (common\models\StudentDocument::isReUploadedDocument($model->id)) {
-                               return ['class' => ''];
+                               return ['class' => 'bg__orange'];
                            }  
                        },
                        'columns' => [
@@ -500,41 +499,58 @@
     $gridView->end();
     ?>
 </div>
-
 <div id="exportModal" class="modal modal__wrapper fade">
-    <div class="modal-dialog">
-        <div class="modal-content">
-            <div class="modal-header">
-                <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
-                <h4 class="modal-title">Export Options</h4>
-            </div>
-            <div class="modal-body">
-                <table class="table">
-                    <tbody>
-                        <tr>
-                            <td><label><input type="checkbox" class="export--options" name="export[option]" value="reference_no"> <span>Reference Number</span></label></td>
-                            <td><label><input type="checkbox" class="export--options" name="export[option]" value="enrollment_no"> <span>Enrollment Number</span></label></td>
-                            <td><label><input type="checkbox" class="export--options" name="export[option]" value="name"> <span>Name</span></label></td>
-                        </tr>
-                        <tr>
-                            <td><label><input type="checkbox" class="export--options" name="export[option]" value="stream_code"> <span>Stream</span></label></td>
-                            <td><label><input type="checkbox" class="export--options" name="export[option]" value="course_code"> <span>Course</span></label></td>
-                            <td><label><input type="checkbox" class="export--options" name="export[option]" value="medium_code"> <span>Medium</span></label></td>
-                        </tr>
-                       <tr>
-                            <td><label><input type="checkbox" class="export--options" name="export[option]" value="application_staus"> <span>Status</span></label></td>
-                            <td><label><input type="checkbox" class="export--options" name="export[option]" value="state_code"> <span>State</span></label></td>
-                            <td><label><input type="checkbox" class="export--options" name="export[option]" value="created_on"> <span>Date</span></label></td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="button grey small" data-dismiss="modal">Close</button>
-                <button type="button" class="button blue small exportForm">Export</button>
-            </div>
-        </div>
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+        <h4 class="modal-title">Export Options</h4>
+      </div>
+      <div class="modal-body">
+        <table class="table">
+          <tbody>
+            <tr>
+              <td><label>
+                  <input type="checkbox" class="export--options" name="export[option]" value="reference_no">
+                  <span>Reference Number</span></label></td>
+              <td><label>
+                  <input type="checkbox" class="export--options" name="export[option]" value="enrollment_no">
+                  <span>Enrollment Number</span></label></td>
+              <td><label>
+                  <input type="checkbox" class="export--options" name="export[option]" value="name">
+                  <span>Name</span></label></td>
+            </tr>
+            <tr>
+              <td><label>
+                  <input type="checkbox" class="export--options" name="export[option]" value="stream_code">
+                  <span>Stream</span></label></td>
+              <td><label>
+                  <input type="checkbox" class="export--options" name="export[option]" value="course_code">
+                  <span>Course</span></label></td>
+              <td><label>
+                  <input type="checkbox" class="export--options" name="export[option]" value="medium_code">
+                  <span>Medium</span></label></td>
+            </tr>
+            <tr>
+              <td><label>
+                  <input type="checkbox" class="export--options" name="export[option]" value="application_staus">
+                  <span>Status</span></label></td>
+              <td><label>
+                  <input type="checkbox" class="export--options" name="export[option]" value="state_code">
+                  <span>State</span></label></td>
+              <td><label>
+                  <input type="checkbox" class="export--options" name="export[option]" value="created_on">
+                  <span>Date</span></label></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="button grey small" data-dismiss="modal">Close</button>
+        <button type="button" class="button blue small exportForm">Export</button>
+      </div>
     </div>
+  </div>
 </div>
 <?php
     $form = ActiveForm::begin([

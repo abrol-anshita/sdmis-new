@@ -281,12 +281,12 @@ $this->params['breadcrumbMenu'][] = ['label' => 'New', 'icon' => 'fa fa-plus', '
                                     . '</div>',
                                                 'buttons' => [
                                                     'update' => function ($url, $model, $key) {
-//                                                        return Html::a('<i class="fa fa-pencil"></i>', Url::toRoute(['study-center/save', 'guid' => $model->guid]), [
+//                                                        return Html::a('<i class="fa fa-edit"></i>', Url::toRoute(['study-center/save', 'guid' => $model->guid]), [
 //                                                                    'title' => Yii::t('yii', 'Update'),
 //                                                                    'data-pjax' => '0',
 //                                                                    'class' => 'update'
 //                                                        ]);
-                                                       return '<li><a class="update"  href="' . yii\helpers\Url::toRoute(['study-center/save', 'guid' => $model->guid]) . '" target="_blank"><i class="fa fa-pencil"></i> Update Details </a></li>'; 
+                                                       return '<li><a class="update"  href="' . yii\helpers\Url::toRoute(['study-center/save', 'guid' => $model->guid]) . '" target="_blank"><i class="fa fa-edit"></i> Update Details </a></li>'; 
                                                     },
                                                     'delete' => function ($url, $model, $key) {
 //                                                            return Html::a('<i class="fa fa-trash"></i>', yii\helpers\Url::toRoute(['study-center/delete', 'guid' => $model->guid]), [
@@ -321,7 +321,7 @@ $this->params['breadcrumbMenu'][] = ['label' => 'New', 'icon' => 'fa fa-plus', '
                                                     },
                                                     'vocational-subjects' => function ($url, $model, $key) {
                                                       if($model->category == \common\models\StudyCenter::CATEGORY_OBE){
-                                                        return '<li><a class="update"  href="' . yii\helpers\Url::toRoute(['study-centre-subject/study-centre-subject-save', 'guid' => $model->guid]) . '" target="_blank"><i class="fa fa-pencil"></i> Vocational Subject Details </a></li>'; 
+                                                        return '<li><a class="update"  href="' . yii\helpers\Url::toRoute(['study-centre-subject/study-centre-subject-save', 'guid' => $model->guid]) . '" target="_blank"><i class="fa fa-edit"></i> Vocational Subject Details </a></li>'; 
                                                       }
                                                     },
                                                     
