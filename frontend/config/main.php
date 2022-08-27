@@ -37,7 +37,6 @@ return [
             'identityClass' => 'common\models\User',
             'enableAutoLogin' => false,
             'loginUrl' => ['admin/auth/login'],
-            'identityCookie' => ['name' => 'NIOSUSERSID']
         ],
         'errorHandler' => [
             'errorAction' => 'app/error',
