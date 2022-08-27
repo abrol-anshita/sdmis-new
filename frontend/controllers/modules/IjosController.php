@@ -35,4 +35,8 @@ public function actionIjos()
     {
      return $this->render('guidelines-authors');
     }
+    public function actionContact()
+    {
+     return $this->render('contact');
+    }
 }

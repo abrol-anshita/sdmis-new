@@ -41,7 +41,7 @@ use common\models\Student;
                                 <li><a href="<?= Url::toRoute(['/modules/ijos/guidelines-authors']) ?>">Authors’ Guidelines</a></li>
                                 <li><a href="javascript:;">Issues</a></li>
                                 <li><a href="javascript:;">Announcement</a></li>
-                                <li><a href="javascript:;">Contact</a></li>
+                                <li><a href="<?= Url::toRoute(['/modules/ijos/contact']) ?>">Contact</a></li>
                             </ul>
                     </div> 
                 </div>
