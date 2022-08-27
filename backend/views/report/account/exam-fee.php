@@ -33,16 +33,9 @@ $this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
                             <li><a  class="adm-c-tabbing__nav__link" href="<?= \yii\helpers\Url::toRoute(['report/account/tma-fee']) ?>">TMA</a></li>
                         </ul>
                     <section class="dm-c-tableGrid  adm-c-tableGrid-xs design2">
-                        <div class="table__structure table__structure-scrollable">
-                            <div class="table__structure__head">
-                                <div class="section-head">
-                                    <div class="section-head--title">Exam Fee Report</div>
-                                    <div class="section-head__optionSets">
-                                        <div class="section-head__optionSets--filter" style="flex:none;"><i class="fa fa-search"></i>&nbsp;&nbsp;Search <i class="icon fa fa-angle-down"></i></div>
-                                    </div>
-                                </div>
-                               
-                            </div><div class="table-responsive scrolling">
+                       <div class="adm-c-tableGrid__wrapper">
+                        <div class="adm-c-tableGrid__container">
+                         <div class="adm-c-tableGrid__box table-responsive withScroll">
                                 <table class="table">
                                     <thead>
                                         <tr>
@@ -84,13 +77,15 @@ $this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
                                             $total = $total + $report['amount'];
                                             endforeach;?>
                                         
-                                        <tr class="bg__grey"><td colspan="4" ><b>Grand Total</b></td><td class="scrolling__element bg__grey pull-right"><strong><?= number_format($total, 2)?></strong></td></tr>
+                                        <tr class="bg__grey"><td colspan="4" ><b>Grand Total</b></td><td class="scrolling__element"><strong><?= number_format($total, 2)?></strong></td></tr>
                                         <?php else:?>
                                             <tr><td colspan="5"><p class="no-data text-center">No data found.</p></td></tr>
                                         <?php endif;?>
                                     </tbody>
                                 </table>
+
                             </div>
+                        </div>
                         </div>
                     </section>
                 </div>

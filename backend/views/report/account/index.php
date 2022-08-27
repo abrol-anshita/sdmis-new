@@ -118,12 +118,12 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
                                     </tbody>
                                 </table>
                                 <div class="adm-c-sectionHeader design4">
-                                <div class="adm-c-sectionHeader__container">
-                                    <div class="adm-c-sectionHeader__label">
-                                    <div class="adm-c-sectionHeader__label__title fs16__medium text-center">Grand Total <?= number_format((int)$total, 2) ?></div>
+                                    <div class="adm-c-sectionHeader__container">
+                                        <div class="adm-c-sectionHeader__label">
+                                        <div class="adm-c-sectionHeader__label__title fs16__medium text-center">Grand Total <?= number_format((int)$total, 2) ?></div>
+                                        </div>
                                     </div>
                                 </div>
-                            </div>
                                
                             </div>
                         </div>
