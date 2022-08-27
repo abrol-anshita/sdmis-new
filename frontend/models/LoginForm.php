@@ -49,10 +49,10 @@ class LoginForm extends Model
             [['reference_no'], 'string'],
             [['ip_address'], 'string'],
             [['password'], 'required'],
-            [['captcha'], 'required'],
-            [['captcha'], 'captcha', 
-                'captchaAction' => \yii\helpers\Url::toRoute('auth/captcha'),
-                'message' => 'The captcha code is incorrect.', 'caseSensitive' => true],
+            // [['captcha'], 'required'],
+            // [['captcha'], 'captcha', 
+            //     'captchaAction' => \yii\helpers\Url::toRoute('auth/captcha'),
+            //     'message' => 'The captcha code is incorrect.', 'caseSensitive' => true],
             // rememberMe must be a boolean value
             ['rememberMe', 'boolean'],
             // password is validated by validatePassword()
@@ -62,7 +62,7 @@ class LoginForm extends Model
     
     public function scenarios() {
         $scenarios = parent::scenarios();
-        $scenarios[self::SCENARIO_OTHER_LOGIN] = ['date_of_birth', 'captcha', 'enrollment_no', 'reference_no'];
+        $scenarios[self::SCENARIO_OTHER_LOGIN] = ['date_of_birth', 'enrollment_no', 'reference_no'];
         return $scenarios;
     }
 
