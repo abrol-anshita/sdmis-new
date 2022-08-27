@@ -64,21 +64,14 @@ $form = \yii\bootstrap\ActiveForm::begin([
                   </div>
              </div>
         </div>
-        <div class="grouping equal-button grouping__leftAligned">
-        
-                <?= \yii\helpers\Html::submitButton('Search', ['class' => 'class="btn theme-button adm-u-pad15_22 text-light mb-1', 'type' => 'submit']) ?>
-                <a href="<?= yii\helpers\Url::toRoute(['/tma/index']) ?>" class="btn btn-dark adm-u-pad15_22 mb-1 ">Reset</a>
-            </div>
-
             <div class="filters-wrapper__action">
             <div class="adm-c-button cml-10">
-                <button type="submit" class="btn theme-button adm-u-pad15_22 text-light mb-1 js-formSearchBtn">Search</button>        
-                 <a href="/board/index" class="btn btn-dark  adm-u-pad15_22 mb-1">Reset</a>
+               <?= \yii\helpers\Html::submitButton('Search', ['class' => 'btn theme-button adm-u-pad15_22 text-light mb-1', 'type' => 'submit']) ?>       
+                 <a href="/tma/index" class="btn btn-dark  adm-u-pad15_22 mb-1">Reset</a>
             </div>
         </div>
-            
-        </div>
-    </div>
+    </div>        
 </div>
+  
 
 <?php \yii\bootstrap\ActiveForm::end(); ?>
