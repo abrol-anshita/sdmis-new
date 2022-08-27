@@ -82,7 +82,7 @@ $form = ActiveForm::begin([
         ])->textInput([
             'autofocus' => true,
             'maxlength' => true, 
-            'class' => 'date_of_birth cop-form--container-field fs14__regular adm-u-fieldHeight48',
+            'class' => 'date_of_birth cop-form--container-field fs14__regular adm-u-fieldHeight48 from__date',
             'autocomplete' => 'off',
             'placeholder' => 'dd-mm-yyyy'
         ])  ->label('<span class="is__form__label--title">Date of Birth</span>');
