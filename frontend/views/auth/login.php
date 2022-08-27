@@ -30,7 +30,7 @@ $this->registerJs("AuthController.authenticate()");
                 ->passwordInput(['placeholder' => 'Password', 'class' => 'form-control is__form__field'])
                 ->label('<span class="is__form__label--title">Password</span>');
         ?>
-        <?=
+        <!-- </?=
         $form->field($model, 'captcha', [
             'labelOptions' => [ 'class' => 'is__form__label fullwidth']
         ])->widget(yii\captcha\Captcha::className(), [
@@ -43,7 +43,7 @@ $this->registerJs("AuthController.authenticate()");
                 'id' => 'captcha-image'
             ]
         ])->label(FALSE)
-        ?>
+        ?> -->
        <div class="form-group section__inline">
             <div class="checkbox pull-left field-RememberMe">
                 <label>
