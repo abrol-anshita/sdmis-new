@@ -8,6 +8,7 @@ $this->registerJs("AccountController.summary();");
 
 $this->params['breadcrumb'][] = ['label' => 'Dashboard / Report', 'url' => Url::toRoute(['home/index'])];
 $this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
+$this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-search', 'url' => "javascript:;", 'class' => 'js-searchBreadcrumb'];
 
 ?>
 <!-- Main container -->
@@ -32,7 +33,7 @@ $this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
                             <li><a  class="adm-c-tabbing__nav__link " href="<?= \yii\helpers\Url::toRoute(['report/account/recheck']) ?>">Recheck</a></li>
                             <li><a  class="adm-c-tabbing__nav__link" href="<?= \yii\helpers\Url::toRoute(['report/account/tma-fee']) ?>">TMA</a></li>
                         </ul>
-                    <section class="dm-c-tableGrid  adm-c-tableGrid-xs design2">
+                      <section class="adm-c-tableGrid  adm-c-tableGrid-xs design2">
                        <div class="adm-c-tableGrid__wrapper">
                         <div class="adm-c-tableGrid__container">
                          <div class="adm-c-tableGrid__box table-responsive withScroll">
