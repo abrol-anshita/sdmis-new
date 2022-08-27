@@ -1,26 +1,38 @@
 <?php
+ use \yii\helpers\Url;
 $this->title = 'Exam Fee Report';
 
 $streamList = common\models\Stream::getStreamDropdown();
 $blockList = \common\models\Block::getBlockDropdown();
 $this->registerJs("AccountController.summary();");
+
+$this->params['breadcrumb'][] = ['label' => 'Dashboard / Report', 'url' => Url::toRoute(['home/index'])];
+$this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
+
 ?>
-<?= $this->render('/layouts/partials/_breadcrumb.php') ?>
-<div class="page-main-content">
-    <section class="container" >
-        <div class="content-wrap">
-            <div class="row">
-                <div class="col-md-12 col-sm-12 col-xs-12 flash_message-ajax">
-                    <?= $this->render('/layouts/partials/flash-message.php') ?>
-                     <ul class="nav nav-tabs" style="background: #ddd;">
-                        <li ><a href="<?= \yii\helpers\Url::toRoute(['report/account/index']) ?>">All Fee</a></li>
-                        <li><a href="<?= \yii\helpers\Url::toRoute(['report/account/registration']) ?>">Admission</a></li>
-                        <li class="active"><a href="<?= \yii\helpers\Url::toRoute(['report/account/exam-fee']) ?>">Exam Fee</a></li>
-                        <li><a href="<?= \yii\helpers\Url::toRoute(['report/account/eservice']) ?>">Eservice</a></li>
-                        <li><a href="<?= \yii\helpers\Url::toRoute(['report/account/recheck']) ?>">Recheck</a></li>
-                        <li><a href="<?= \yii\helpers\Url::toRoute(['report/account/tma-fee']) ?>">TMA</a></li>
-                    </ul>
-                    <section class="widget__wrapper">
+<!-- Main container -->
+<?= \backend\widgets\breadcrumb\BreadcrumbWidget::widget() ?>
+<div class="adm-c-mainContainer">
+    <div class="adm-c-alert__customized" > <?= $this->render('/layouts/partials/flash-message.php') ?></div>
+        <div class="adm-c-tableGrid  adm-c-tableGrid-xs design2">
+            <div class="adm-c-tableGrid__wrapper">
+                <div class="adm-c-tableGrid__wrapper__head">
+                   <?= $this->render('partials/_search-common-form.php', [
+                                    'model' => $model, 
+                                    'formName' => 'ExamFeeSearchForm',
+                                    'actionUrl' => 'report/account/exam-fee'
+                                ]) ?>
+                  </div>
+                  <div class="adm-c-tabbing adm-c-tabbing-xs design5 withBorder flash_message-ajax">
+                        <ul class="adm-c-tabbing__nav js-navTabs nav-tabs nav u-flexed">
+                            <li ><a class="adm-c-tabbing__nav__link" href="<?= \yii\helpers\Url::toRoute(['report/account/index']) ?>">All Fee</a></li>
+                            <li><a class="adm-c-tabbing__nav__link" href="<?= \yii\helpers\Url::toRoute(['report/account/registration']) ?>">Admission</a></li>
+                            <li><a class="adm-c-tabbing__nav__link active" href="<?= \yii\helpers\Url::toRoute(['report/account/exam-fee']) ?>">Exam Fee</a></li>
+                            <li><a  class="adm-c-tabbing__nav__link" href="<?= \yii\helpers\Url::toRoute(['report/account/eservice']) ?>">Eservice</a></li>
+                            <li><a  class="adm-c-tabbing__nav__link " href="<?= \yii\helpers\Url::toRoute(['report/account/recheck']) ?>">Recheck</a></li>
+                            <li><a  class="adm-c-tabbing__nav__link" href="<?= \yii\helpers\Url::toRoute(['report/account/tma-fee']) ?>">TMA</a></li>
+                        </ul>
+                    <section class="dm-c-tableGrid  adm-c-tableGrid-xs design2">
                         <div class="table__structure table__structure-scrollable">
                             <div class="table__structure__head">
                                 <div class="section-head">
@@ -29,11 +41,7 @@ $this->registerJs("AccountController.summary();");
                                         <div class="section-head__optionSets--filter" style="flex:none;"><i class="fa fa-search"></i>&nbsp;&nbsp;Search <i class="icon fa fa-angle-down"></i></div>
                                     </div>
                                 </div>
-                                <?= $this->render('partials/_search-common-form.php', [
-                                    'model' => $model, 
-                                    'formName' => 'ExamFeeSearchForm',
-                                    'actionUrl' => 'report/account/exam-fee'
-                                ]) ?>
+                               
                             </div><div class="table-responsive scrolling">
                                 <table class="table">
                                     <thead>
@@ -85,8 +93,7 @@ $this->registerJs("AccountController.summary();");
                             </div>
                         </div>
                     </section>
-                </div> 
+                </div>
             </div>
         </div>
-    </section>
 </div>
