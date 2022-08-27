@@ -13,7 +13,6 @@ var TmaAllocationController = (function ($) {
                 if (typeof url === 'undefined' || url === "") {
                     return;
                 }
-                alert(url);
                  bootbox.confirm({
                     title: "Allocate TMA",
                     message: 'Are You sure You want To allocate TMA to Subject Expert?',
