@@ -5,29 +5,44 @@ $subjectExpertEmployment = \common\models\SubjectExpertEmployment::findBySubject
 ?>
 <?php if(!empty($subjectExpertEmployment)): ?>
     <div class="clearfix"></div>
-    <div class="is__review-section--title has-margin-top-10">
-        <span class="text">Employment Details </span>
-        <a class="icon" href="<?=\yii\helpers\Url::toRoute(['subject-expert/other-details', 'guid' => $model->guid])?>"><span class="fa fa-edit"></span></a>
-    </div>
-    <?php foreach($subjectExpertEmployment as $employment): ?>
-        <ul class="is__review-section__list">
-            <li>
-                <span class="is__review-section__list--field">Office Name</span>
-                <span class="is__review-section__list--detail"><?=$employment['office_name'] ?></span>
+    
+<div class="u-generic__box design2">
+   <div class="adm-c-readOnly__screen design1">
+      <div class="adm-c-sectionHeader design4">
+         <div class="adm-c-sectionHeader__container">
+            <div class="adm-c-sectionHeader__label">
+               <div class="adm-c-sectionHeader__label__title fs16__medium">Employment Details
+               <a class="icon" href="<?=\yii\helpers\Url::toRoute(['subject-expert/other-details', 'guid' => $model->guid])?>"><span class="fa fa-pencil"></span></a>
+               </div>
+            </div>
+         </div>
+      </div>
+      <?php foreach($subjectExpertEmployment as $employment): ?>
+      <div class="adm-c-readOnly__screen__container">
+         <ul class="adm-c-readOnly__screen__container__grid col2">
+            <li class="adm-c-readOnly__screen__container__list">
+               <div class="field-label">Office Name</div>
+               <div class="field-value"><?=$employment['office_name'] ?></div>
             </li>
-            <li>
-                <span class="is__review-section__list--field">Designation</span>
-                <span class="is__review-section__list--detail"><?= $employment['designation'] ?></span>
+            <li class="adm-c-readOnly__screen__container__list">
+               <div class="field-label">Designatione</div>
+               <div class="field-value"><?= $employment['designation'] ?></div>
             </li>
-            <li>
-                <span class="is__review-section__list--field">Start Date</span>
-                <span class="is__review-section__list--detail"><?= date('d-m-Y', strtotime($employment['start_date'])) ?></span>
+            <li class="adm-c-readOnly__screen__container__list">
+               <div class="field-label">Start Date</div>
+               <div class="field-value"><?= date('d-m-Y', strtotime($employment['start_date'])) ?></div>
             </li>
-            <li>
-                <span class="is__review-section__list--field">End Date</span>
-                <span class="is__review-section__list--detail"><?= date('d-m-Y', strtotime($employment['end_date'])) ?></span>
+            <li class="adm-c-readOnly__screen__container__list">
+               <div class="field-label">End Date</div>
+               <div class="field-value"><?= date('d-m-Y', strtotime($employment['end_date'])) ?></div>
             </li>
-
-        </ul>
-    <?php endforeach; ?>
+          
+         </ul>
+      </div>
+      <?php endforeach; ?>
+   </div>
+</div>
+ 
+ 
+  
 <?php endif; ?>

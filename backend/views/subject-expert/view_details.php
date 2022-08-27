@@ -29,81 +29,107 @@ if ($this->context->action->id == SubjectExpertForm::SCENARIO_REVIEW && $model->
     echo Html::activeHiddenInput($model, 'guid');
 }
 ?>
-<section class="widget__wrapper">
-    <div class="is__review-container">
+<section class="adm-c-mainContainer">
         <?php if (!empty(\Yii::$app->session->has('backUrl'))): ?>        
             <div class="fullwidth">
-                <a class="button blue pull-right small" href="<?= \Yii::$app->session->get('backUrl') ?>"> <i class="fa fa-arrow-left" aria-hidden="true"></i> Back </a>
+                <a class=" btn theme-button adm-u-pad15_10 text-light mb-2 pull-right " href="<?= \Yii::$app->session->get('backUrl') ?>"> <i class="fa fa-arrow-left" aria-hidden="true"></i> Back </a>
             </div> 
         <?php endif; ?>       
-        <div class="is__review-section has-margin-top-20">        
-            <div class="is__review-section--title has-margin-top-10">
-                <span class="text">Basic Details </span>
-                <a class="icon" href="<?=Url::toRoute(['subject-expert/basic-details', 'guid' => $model->guid])?>"><span class="fa fa-edit"></span></a>
-            </div> 
-            <ul class="is__review-section__list">
-                <li>
-                    <span class="is__review-section__list--field">Applying For</span>
-                    <span class="is__review-section__list--detail">
-                        <?php     
-                            $i = 1;             
-                            foreach($memberTypes as $memberType) { 
-                                echo SubjectExpert::getTypeDrodown()[$memberType['type']]; 
-                                if($i < count($memberTypes)){
-                                    echo ", ";
-                                } 
-                                $i++;
-                            } 
-                        ?>
-                    </span>
-                </li>
-                <li>
-                    <span class="is__review-section__list--field">Name</span>
-                    <span class="is__review-section__list--detail"><?= strtoupper($model->name) ?></span>
-                </li>
-                <li>
-                    <span class="is__review-section__list--field">Application No</span>
-                    <span class="is__review-section__list--detail"><?= !empty($model->application_no) ? $model->application_no : "-"; ?></span>
-                </li>
-                <li>
-                    <span class="is__review-section__list--field">Date Of Birth</span>
-                    <span class="is__review-section__list--detail"><?= date('d-m-Y', strtotime($model->date_of_birth)) ?></span>
-                </li>
-                <li>
-                    <span class="is__review-section__list--field">Gender</span>
-                    <span class="is__review-section__list--detail"><?= $genderArr[$model->gender]; ?></span>
-                </li>
-                <li>
-                    <span class="is__review-section__list--field">Mobile</span>
-                    <span class="is__review-section__list--detail"> <?= $model->user->mobile; ?></span>
-                </li>                
-                <li>
-                    <span class="is__review-section__list--field">Email</span>
-                    <span class="is__review-section__list--detail">
-                        <?= \components\Helper::emailMasking($model->user->email); ?>
-                    </span>
-                </li>                
-                <li>
-                    <span class="is__review-section__list--field">Designation</span>
-                    <span class="is__review-section__list--detail"><?= !empty($model->designation) ? $model->designation : "-"; ?></span>
-                </li>
-                <li>
-                    <span class="is__review-section__list--field">Level</span>
-                    <span class="is__review-section__list--detail"><?= !empty($model->level) ? Course::getSubjectExpertCourseDropDown()[$model->level] : '' ?></span>
-                </li>            
-                <li>
-                    <span class="is__review-section__list--field">Years Of Experience</span>
-                    <span class="is__review-section__list--detail"><?= $model->experience_year; ?></span>
-                </li>                
-                <li>
-                    <span class="is__review-section__list--field">Aadhaar No</span>
-                    <span class="is__review-section__list--detail"><?= \components\Helper::mask($model->aadhaar_no); ?></span>
-                </li>
-                <li>
-                    <span class="is__review-section__list--field">Retirement Date</span>
-                    <span class="is__review-section__list--detail"><?= !empty($model->retirement_date) ? date('d-m-Y', strtotime($model->retirement_date)) : "-"; ?></span>
-                </li>                
-            </ul>           
+  <div class="clearfix"></div>   
+  <div class="adm-c-readOnly__screen design1">
+    <div class="adm-c-sectionHeader design4">
+        <div class="adm-c-sectionHeader__container">
+            <div class="adm-c-sectionHeader__label">
+                <div class="adm-c-sectionHeader__label__title fs16__medium">Basic Details</div>
+            </div>
+        </div>
+    </div>
+     <div class="adm-c-readOnly__screen__container">
+                <ul class="adm-c-readOnly__screen__container__grid col2">
+                    <li class="adm-c-readOnly__screen__container__list">
+                    <div class="field-label">Applying For</div>
+                    <div class="field-value">
+                                <?php     
+                                        $i = 1;             
+                                        foreach($memberTypes as $memberType) { 
+                                            echo SubjectExpert::getTypeDrodown()[$memberType['type']]; 
+                                            if($i < count($memberTypes)){
+                                                echo ", ";
+                                            } 
+                                            $i++;
+                                        } 
+                                    ?>      
+                    </div>
+                    </li>
+                    <li class="adm-c-readOnly__screen__container__list">
+                    <div class="field-label">Name</div>
+                    <div class="field-value">
+                    <?= strtoupper($model->name) ?> 
+                    </div>
+                    </li>
+                    <li class="adm-c-readOnly__screen__container__list">
+                    <div class="field-label">Application No</div>
+                    <div class="field-value">
+                    <?= !empty($model->application_no) ? $model->application_no : "-"; ?>    
+                    </div>
+                    </li>
+                    <li class="adm-c-readOnly__screen__container__list">
+                    <div class="field-label">Date Of Birth</div>
+                    <div class="field-value">
+                    <?= date('d-m-Y', strtotime($model->date_of_birth)) ?>      
+                    </div>
+                    </li>
+                    <li class="adm-c-readOnly__screen__container__list">
+                    <div class="field-label">Gender</div>
+                    <div class="field-value">
+                    <?= $genderArr[$model->gender]; ?>
+                    </div>
+                    </li>
+                    <li class="adm-c-readOnly__screen__container__list">
+                    <div class="field-label">Mobile</div>
+                    <div class="field-value">
+                    <?= $model->user->mobile; ?>
+                    </div>
+                    </li>
+                    <li class="adm-c-readOnly__screen__container__list">
+                    <div class="field-label">Email</div>
+                    <div class="field-value">
+                    <?= \components\Helper::emailMasking($model->user->email); ?>     
+                    </div>
+                    </li>
+                    <li class="adm-c-readOnly__screen__container__list">
+                    <div class="field-label">Designation</div>
+                    <div class="field-value">
+                    <?= !empty($model->designation) ? $model->designation : "-"; ?>    
+                    </div>
+                    </li>
+                    <li class="adm-c-readOnly__screen__container__list">
+                    <div class="field-label">Level</div>
+                    <div class="field-value">
+                    <?= !empty($model->level) ? Course::getSubjectExpertCourseDropDown()[$model->level] : '' ?>      
+                    </div>
+                    </li>
+                    <li class="adm-c-readOnly__screen__container__list">
+                    <div class="field-label">Years Of Experience</div>
+                    <div class="field-value">
+                    <?= $model->experience_year; ?>
+                    </div>
+                    </li>
+                    <li class="adm-c-readOnly__screen__container__list">
+                    <div class="field-label">Aadhaar No</div>
+                    <div class="field-value">
+                    <?= \components\Helper::mask($model->aadhaar_no); ?>
+                    </div>
+                    </li>
+                    <li class="adm-c-readOnly__screen__container__list">
+                    <div class="field-label">Retirement Date</div>
+                    <div class="field-value">
+                    <?= !empty($model->retirement_date) ? date('d-m-Y', strtotime($model->retirement_date)) : "-"; ?>
+                    </div>
+                    </li>
+                
+                </ul>
+    
             <?= $this->render('partials/_parmanent_address.php', ['model' => $model]) ?>
             <?= $this->render('partials/_cross_address.php', ['model' => $model]) ?>
             <?= $this->render('partials/_subject_details.php', ['model' => $model]) ?>  
@@ -135,6 +161,7 @@ if ($this->context->action->id == SubjectExpertForm::SCENARIO_REVIEW && $model->
             <?php endif;?>
         </div>
     </div>
+   
 </section>
 <?php if ($isActionReview && $model->form_step != SubjectExpertForm::FORM_STEP_4): ?>
 <?php ActiveForm::end(); ?>
