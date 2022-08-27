@@ -506,7 +506,7 @@ $form = yii\bootstrap\ActiveForm::begin([
                     <?=
                         $form->field($model, 'exam_from_date')->textInput([
                             'placeholder' => 'Exam From Date',
-                            'class'      =>  'cop-form--container-field fs14__regular adm-u-fieldHeight48 from_date'
+                            'class'      =>  'cop-form--container-field fs14__regular adm-u-fieldHeight48 from__date'
                         ])->label(FALSE)
                     ?>
                 </div>
@@ -520,7 +520,7 @@ $form = yii\bootstrap\ActiveForm::begin([
                     <?=
                         $form->field($model, 'exam_to_date')->textInput([
                             'placeholder' => 'Exam to Date',
-                            'class'      =>  'cop-form--container-field fs14__regular adm-u-fieldHeight48 to_date'
+                            'class'      =>  'cop-form--container-field fs14__regular adm-u-fieldHeight48 to__date'
                         ])->label(FALSE)
                     ?>
                 </div>
