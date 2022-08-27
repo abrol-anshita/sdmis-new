@@ -1963,6 +1963,11 @@ class AdminSidebarWidget extends Widget
                         'url' => Url::toRoute(['/modules/maker/admission-export']),
                         'name' => 'Export',
                     ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['address-export/index']),
+                        'name' => 'Address Export',
+                    ],
 //                    [
                     //                        'icon' => 'fa fa-angle-double-right',
                     //                        'url' => Url::toRoute(['/modules/maker/tma-list']),
@@ -2722,6 +2727,13 @@ class AdminSidebarWidget extends Widget
                 'icon' => 'fa fa-book',
                 'url' => $urlAdd,
                 'name' => 'Practical Attendance',
+                'target' => '_blank',
+            ];
+
+            $this->menu['fa-entry'] = [
+                'icon' => 'fa fa-book',
+                'url' => $urlAdd,
+                'name' => 'FA Entry',
                 'target' => '_blank',
             ];
 
