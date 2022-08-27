@@ -4,7 +4,7 @@
    use common\models\Course;
    use \yii\helpers\Url;
    
-   $this->title = 'Summary';
+   $this->title = 'Change Subject Expert Password';
    $url =  Url::toRoute(['/subject-expert/basic-details']);
    $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
    
@@ -15,9 +15,7 @@
    ?>
 <?php
    Yii::$app->session->set('backUrl', Url::current([], TRUE));
-   
-   $this->title = 'Subject Expert Manager';
-   $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
+
    // echo '<pre>'; print_r($dataProvider);die;
    
    $this->registerJs("SubjectExpertController.createUpdate()");
