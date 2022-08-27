@@ -290,7 +290,7 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
                                         },
 
                                         'call' => function ($url, $model, $key) {
-                                            return '<li><a class="dropdown-item"  href="javascript:;" class="callStudent" data-guid="'.$model->guid.'"><i class="icon fa fa-phone"></i>Call Student</a></li>';
+                                            return '<li><a class="dropdown-item callStudent"  href="javascript:;"  data-guid="'.$model->guid.'"><i class="icon fa fa-phone"></i>Call Student</a></li>';
                                         }
                                                 
                                            // return '';
