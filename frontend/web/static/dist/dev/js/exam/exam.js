@@ -9,7 +9,7 @@ var ExamFeeController = (function ($) {
                 }
                 var message = "Do you really want to reset the subject(s)";
                 bootbox.confirm({
-                    title: "Confirm",
+                    title: "Confirm ",
                     message: message,
                     className: "modal__wrapper-bootBox",
                     buttons: {
