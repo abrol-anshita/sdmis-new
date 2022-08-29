@@ -75,7 +75,7 @@ cp -f $CONF_DIR/php/php-7.0.ini /etc/php-worker-7.0
 ###########
 #PHP-FPM
 ###########
-cp -f $CONF_DIR/php-fpm/$DEPLOYMENT_GROUP_NAME_ENV/www.conf /etc/php-fpm.d/www.conf
+cp -f $CONF_DIR/php-fpm/NIOS/www.conf /etc/php-fpm.d/www.conf
 
 ##################################################################
 
