@@ -58,7 +58,7 @@ $form = \yii\bootstrap\ActiveForm::begin([
                 $form->field($model, 'status', [
                     'template' => "{label}\n{input}\n{hint}\n{error}",
                 ])
-                ->dropDownList([0 => 'Inactive', 10 => 'Active'], ['class' => 'chzn-select', 'prompt' => 'Select Status']
+                ->dropDownList(['0' => 'Inactive', '10' => 'Active'], ['class' => 'chzn-select', 'prompt' => 'Select Status']
                 )->label(FALSE);
             ?>
                 </div>
