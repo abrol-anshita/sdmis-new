@@ -4,12 +4,13 @@ use yii\helpers\Html;
 use yii\grid\GridView;
 use \yii\helpers\Url;
 
-$this->title = 'User Manager';
+$this->title = 'Summary';
+$url =  Url::toRoute(['/user/create']);
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
-$this->params['breadcrumb'][] = ['label' => 'Dashboard / Summary ', 'url' => Url::toRoute(['home/index'])];
+$this->params['breadcrumb'][] = ['label' => 'Dashboard / User ', 'url' => Url::toRoute(['home/index'])];
 $this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
 $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-search', 'url' => "javascript:;", 'class' => 'js-searchBreadcrumb'];
-
+$this->params['breadcrumbMenu'][] = ['label' => 'New', 'icon' => 'fa fa-plus', 'url' => $url];
 ?>
 <?= \backend\widgets\breadcrumb\BreadcrumbWidget::widget() ?>
 

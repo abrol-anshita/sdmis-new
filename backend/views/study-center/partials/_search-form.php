@@ -73,10 +73,11 @@ $form = \yii\bootstrap\ActiveForm::begin([
                 </div>
             </div>
         </div> 
+        <?php if(Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()) : ?>
         <div class="form-grider design1">
             <div class="cop-form--container">
                 <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">  
-                <?php if(Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()) : ?>    
+                    
                    <?=
                         $form->field($model, 'regional_center_code', [
                             'template' => "{input}",
@@ -84,10 +85,11 @@ $form = \yii\bootstrap\ActiveForm::begin([
                         ->dropDownList(\common\models\Regional::getRegionalCenterDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Regional Center']
                         )->label(false)
                    ?>
-                 <?php endif; ?>
+                
                 </div>
             </div>
         </div> 
+        <?php endif; ?>
         <div class="form-grider design1">
             <div class="cop-form--container">
                 <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">  

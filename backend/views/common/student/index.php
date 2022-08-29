@@ -465,16 +465,16 @@
                                        return '<li><a  class="dropdown-item" href="' . yii\helpers\Url::toRoute([Yii::$app->controller->id.'/auto-login', 'guid' => $model->guid]) . '" target ="_blank"><i class="icon fa fa-key"></i> Auto Login</a></li>';
                                    },
                                    'processPayment' => function ($url, $model, $key) {
-                                       return '<li><a  class="dropdown-item" href="javascript:;" class="queueTransaction" data-guid="'.$model->guid.'"><i class="icon fa fa-rocket"></i>Update Payment</a></li>';
+                                       return '<li><a  class="dropdown-item queueTransaction" href="javascript:;" data-guid="'.$model->guid.'"><i class="icon fa fa-rocket"></i>Update Payment</a></li>';
                                    },
                                    'processReference' => function ($url, $model, $key) {
                                        if($model->pay_status == Student::PAY_STATUS_PAID && $model->reference_no == "" && $model->application_status == Student::APPLICATION_STATUS_PENDING) {
-                                           return '<li><a  class="dropdown-item" href="javascript:;" class="queueReference" data-guid="'.$model->guid.'"><i class="icon fa fa-exchange"></i>Generate Ref Number</a></li>';
+                                           return '<li><a  class="dropdown-item queueReference" href="javascript:;" data-guid="'.$model->guid.'"><i class="icon fa fa-exchange"></i>Generate Ref Number</a></li>';
                                        }
                                        return '';
                                    },
                                    'delete' => function ($url, $model, $key) {
-                                       return '<li class="red"><a  class="dropdown-item"href="' . yii\helpers\Url::toRoute(['delete', 'guid' => $model->guid]) . '" class =" deleteConfirmation"><i class="icon fa fa-trash"></i> Delete</a></li>';
+                                       return '<li class="red"><a  class="dropdown-item deleteConfirmation" href="' . yii\helpers\Url::toRoute(['delete', 'guid' => $model->guid]) . '"><i class="icon fa fa-trash"></i> Delete</a></li>';
                                    },
                                    'result_entry' => function ($url, $model, $key) {
                                        if($model->stream_code == \common\models\Stream::STREAM_5CODE  && $model->academic_year_code != \common\models\AcademicYear::getActiveAcademicYearCode(\common\models\Stream::STREAM_1CODE)){
