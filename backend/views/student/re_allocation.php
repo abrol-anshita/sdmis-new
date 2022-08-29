@@ -118,8 +118,8 @@ $this->registerJs('TmaAllocationController.createUpdate();');
                 </div>
             </div>                
         </div>
-        <div class="adm-c-readOnly__screen__container has-margin-top-20 subjectExpertBlock d-none"> 
-            <div class="col-md-12 has-padding-top-15 has-padding-bottom-20 ">
+        <div class="adm-c-readOnly__screen__container has-margin-top-20 "> 
+            <div class="col-md-12 has-padding-top-15 has-padding-bottom-20 subjectExpertBlock">
                 <div class="sumoselectbox">
                     <div>  <select class="js-subjectExpert sumo-select" name="subjectExpert" multiple="multiple" placeholder = "Select Subject Expert">
                 
