@@ -113,18 +113,11 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
                                             <?php $total = floatval($total) + floatval($account['amount']) ?>
                                             <?php $i++; ?>
                                         <?php endforeach; ?>
-                                     
+                                        <tr class="bg__grey"><td colspan="1" ><b>Grand Total</b></td><td class="scrolling__element"><strong><?= number_format((int)$total, 2) ?></strong></td></tr>
                                     </tbody>
                                     </tbody>
                                 </table>
-                                <div class="adm-c-sectionHeader design4">
-                                    <div class="adm-c-sectionHeader__container">
-                                        <div class="adm-c-sectionHeader__label">
-                                        <div class="adm-c-sectionHeader__label__title fs16__medium text-center">Grand Total <?= number_format((int)$total, 2) ?></div>
-                                        </div>
-                                    </div>
-                                </div>
-                               
+                        
                             </div>
                         </div>
                     </div>
