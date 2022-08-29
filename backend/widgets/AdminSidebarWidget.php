@@ -1775,6 +1775,11 @@ class AdminSidebarWidget extends Widget
                         'url' => Url::toRoute(['/report/student-reports/subject-wise-examfee']),
                         'name' => 'Student list who paid exam fee with subjects',
                     ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/report/student-reports/age-wise-students']),
+                        'name' => 'Student list age wise',
+                    ],
 
                 ],
             ],

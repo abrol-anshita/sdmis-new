@@ -850,4 +850,12 @@ $headerFields = [
             return $str;
         }
     }
+
+    public function actionAgeWiseStudents() {
+        return $this->render('age-wise-students', [
+            // 'model' => $model,
+            // 'reports' => $dataProvider,
+            // 'pagination' => $model->pagination
+        ]);   
+    }
 }
