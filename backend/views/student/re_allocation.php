@@ -75,7 +75,7 @@ $this->registerJs('TmaAllocationController.createUpdate();');
                     <div class="adm-c-sectionHeader__label__title fs16__medium">Select Regional Center</div>
                 </div>
             </div>
-            <div class="adm-c-readOnly__screen__container regionalDiv hid">
+            <div class="adm-c-readOnly__screen__container regionalDiv hide">
                 <select class="chzn-select chznSearchSingle regionalCenter js-regionalCenterSelect" name="regionalCode" aria-required="true" style="display: none;">
                     <option value="">Select Regional</option>
                     <?php foreach ($rcList as $code => $rcName): ?>
@@ -111,7 +111,6 @@ $this->registerJs('TmaAllocationController.createUpdate();');
             <div class="adm-c-readOnly__screen__container js-allocateToAi hide">
                 <div class="sumoselectbox">
                     <select class="sumo-select dropdownStudyCenter" multiple="multiple" name="studyCenterCode" placeholder = "Select Study Centre">
-                                            
                         <?php foreach ($studyCenterList as $code => $studyCenterName): ?>
                             <option value="<?= $code ?>" <?= (isset($queryParams['studyCenterCode']) && $queryParams['studyCenterCode'] == $code) ? 'selected' : '' ?>><?= $studyCenterName ?></option>
                         <?php endforeach; ?>
@@ -119,13 +118,12 @@ $this->registerJs('TmaAllocationController.createUpdate();');
                 </div>
             </div>                
         </div>
-        <div class="adm-c-readOnly__screen__container has-margin-top-20">
-            <div class="col-md-12 has-padding-top-15 has-padding-bottom-20 subjectExpertBlock ">
+        <div class="adm-c-readOnly__screen__container has-margin-top-20 subjectExpertBlock d-none"> 
+            <div class="col-md-12 has-padding-top-15 has-padding-bottom-20 ">
                 <div class="sumoselectbox">
-                    <div>  
-                        <select class="js-subjectExpert sumo-select" name="subjectExpert" multiple="multiple" placeholder = "Select Subject Expert">
-                        </select>
-                    </div>
+                    <div>  <select class="js-subjectExpert sumo-select" name="subjectExpert" multiple="multiple" placeholder = "Select Subject Expert">
+                
+                    </select></div>
                 </div>
             </div>    
         </div>
