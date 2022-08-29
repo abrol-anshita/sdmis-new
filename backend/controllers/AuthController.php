@@ -1833,4 +1833,13 @@ class AuthController extends AdminController
         ]);
     }
 
+    public function actionAgeWiseStudents() {
+        $this->layout = "public-report";
+        return $this->render('age-wise-students', [
+            // 'model' => $model,
+            // 'reports' => $dataProvider,
+            // 'pagination' => $model->pagination
+        ]);   
+    }
+
 }
