@@ -36,7 +36,7 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
                     <li><a class="adm-c-tabbing__nav__link " href="<?= \yii\helpers\Url::toRoute(['report/account/Exam Fee']) ?>">Exam Fee</a></li>        
                     <li><a class="adm-c-tabbing__nav__link " href="<?= \yii\helpers\Url::toRoute(['report/account/eservice']) ?>">Eservice</a></li>             
                     <li><a class="adm-c-tabbing__nav__link " href="<?= \yii\helpers\Url::toRoute(['report/account/index']) ?>">Recheck</a></li>             
-                    <li><a class="adm-c-tabbing__nav__link " href="<?= \yii\helpers\Url::toRoute(['report/account/index']) ?>">Recheck</a></li>   
+                    <li><a class="adm-c-tabbing__nav__link" href="<?= \yii\helpers\Url::toRoute(['report/account/tma-fee']) ?>">TMA</a></li>
                 </ul>
 
                 <div class="adm-c-readOnly__screen design1">

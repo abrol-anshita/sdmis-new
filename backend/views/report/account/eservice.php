@@ -32,8 +32,8 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
                     </ul>
                     <section class="adm-c-tableGrid  adm-c-tableGrid-xs design2">
                       <div class="adm-c-tableGrid__wrapper">
-                         <div class="adm-c-tableGrid__container">
-                           <div class="adm-c-tableGrid__box table-responsive withScroll">
+                         <div class="adm-c-tableGrid__container adm-c-tableGrid__container--scrolling">
+                           <div class="">
                                 <table class="table">
                                     <thead>
                                         <tr>
@@ -51,7 +51,7 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
                                                 <th>Name</th>
                                             <?php endif; ?>
                                             <th>Total Students</th>
-                                            <th class="scrolling__element head">Amount</th>
+                                            <th class="">Amount</th>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -79,9 +79,9 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
                                             $total = $total + $report['amount'];
                                             endforeach;?>
                                         
-                                        <tr class="bg__grey"><td colspan="2" ><b>Grand Total</b></td><td  class="scrolling__element pull"><strong><?= number_format($total, 2)?></strong></td></tr>
+                                        <tr class="bg__grey"><td colspan="2" ><b>Grand Total</b></td><td  class="scrolling__element"><strong><?= number_format($total, 2)?></strong></td></tr>
                                         <?php else:?>
-                                            <tr><td colspan="5"><p class="no-data text-center">No data found.</p></td></tr>
+                                            <tr><td colspan="2"><p class="no-data text-center">No data found.</p></td></tr>
                                         <?php endif;?>
                                     </tbody>
                                 </table>
