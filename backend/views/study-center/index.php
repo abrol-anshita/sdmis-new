@@ -80,7 +80,7 @@ $this->params['breadcrumbMenu'][] = ['label' => 'New', 'icon' => 'fa fa-plus', '
                                                 'sortLinkOptions' => ['class' => 'sort'],
                                                 'value' => function ($model) {
                                                     //if ($model->is_active == 1) {
-                                                        return Html::a("<span class='badge badge' ><span class='title'>Change Status</span> <i class='fa fa-spin fa-spinner spinner'></i></span>", "javascript:;", ['class' => 'updateStatus', 'title' => 'Active','data-guid' => $model->guid, 'data-status' => $model->is_active]);
+                                                        return Html::a("<span class='badge badge-success' ><span class='title'>Change Status</span> <i class='fa fa-spin fa-spinner spinner'></i></span>", "javascript:;", ['class' => 'updateStatus', 'title' => 'Active','data-guid' => $model->guid, 'data-status' => $model->is_active]);
 //                                                    }
 //                                                    elseif($model->is_active == 0) {
 //                                                        return Html::a("<span class='badge badge-danger'><span class='title'>Inactive</span> <i class='fa fa-spin fa-spinner spinner'></i></span>", 'javascript:;', ['class' => 'updateStatus', 'title' => 'Inactive','data-guid' => $model->guid]);

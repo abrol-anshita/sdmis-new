@@ -198,11 +198,6 @@ $form = \yii\bootstrap\ActiveForm::begin([
         </div>
     </div>
 </div>
-        </li>
-        <li class="action-button">
-            <?= \yii\helpers\Html::submitButton('Search', ['class' => 'button blue small', 'type' => 'submit']) ?>
-        </li>
-    </ul>
 </div>
 <?php \yii\bootstrap\ActiveForm::end(); ?>
 <?php
