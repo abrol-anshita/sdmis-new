@@ -18,49 +18,46 @@ $rcList = \common\models\Regional::getRegionalCenterDropdown();
 $this->registerJs('TmaAllocationController.createUpdate();');
 ?>
 <div class="adm-c-mainContainer">
-<div class="u-generic__box design2">
-  <div class="adm-c-readOnly__screen design1">
-    <div class="adm-c-sectionHeader design4">
-      <div class="adm-c-sectionHeader__container">
-        <div class="adm-c-sectionHeader__label">
-          <div class="adm-c-sectionHeader__label__title fs16__medium">Details</div>
+    <div class="u-generic__box design2">
+        <div class="adm-c-readOnly__screen design1">
+            <div class="adm-c-sectionHeader design4">
+                <div class="adm-c-sectionHeader__container">
+                    <div class="adm-c-sectionHeader__label">
+                    <div class="adm-c-sectionHeader__label__title fs16__medium">Details</div>
+                </div>
+            </div>
         </div>
-    </div>
-</div>
-     <div class="adm-c-readOnly__screen__container">
+        <div class="adm-c-readOnly__screen__container">
             <?php 
-                        $mediumName = \common\models\Medium::getName($mediumCode);
-                        $subjectName = \common\models\Subject::getName($subjectCode); 
-                    ?>
-              <ul class="adm-c-readOnly__screen__container__grid col2">
+                $mediumName = \common\models\Medium::getName($mediumCode);
+                $subjectName = \common\models\Subject::getName($subjectCode); 
+            ?>
+            <ul class="adm-c-readOnly__screen__container__grid col2">
                 <li class="adm-c-readOnly__screen__container__list">
-                  <div class="field-label">Subject</div>
-                  <div class="field-value"><?=$subjectCode.'-'.$subjectName?></div>
+                    <div class="field-label">Subject</div>
+                    <div class="field-value"><?=$subjectCode.'-'.$subjectName?></div>
                 </li>
                 <li class="adm-c-readOnly__screen__container__list">
-                  <div class="field-label">Medium</div>
-                  <div class="field-value"><?=$mediumName?></div>
+                    <div class="field-label">Medium</div>
+                    <div class="field-value"><?=$mediumName?></div>
                 </li>
                 <li class="adm-c-readOnly__screen__container__list">
-                  <div class="field-label">Un-Allocated Students</div>
-                  <div class="field-value"><?=$unAllocatedStudents?> </div>
+                    <div class="field-label">Un-Allocated Students</div>
+                    <div class="field-value"><?=$unAllocatedStudents?> </div>
                 </li>   
-              </ul>
-            </div> 
-      <?php if (Yii::$app->user->hasAdminRole()): ?> 
-      <div class="adm-c-sectionHeader design4">
-        <div class="adm-c-sectionHeader__container">
-            <div class="adm-c-sectionHeader__label">
-            <div class="adm-c-sectionHeader__label__title fs16__medium">Select RC Level</div>
-        </div>
-    </div>
-    </div>
-      <div class="adm-c-readOnly__screen__container">
-            <?php 
-                        $mediumName = \common\models\Medium::getName($mediumCode);
-                        $subjectName = \common\models\Subject::getName($subjectCode); 
-                    ?>
-              <ul class="is__review-section__list">
+            </ul>
+        </div> 
+        <?php if (Yii::$app->user->hasAdminRole()): ?> 
+            <div class="adm-c-sectionHeader design4">
+                <div class="adm-c-sectionHeader__container">
+                    <div class="adm-c-sectionHeader__label">
+                    <div class="adm-c-sectionHeader__label__title fs16__medium">Select RC Level</div>
+                </div>
+            </div>
+    
+            <div class="adm-c-readOnly__screen__container">
+                    
+                <ul class="is__review-section__list">
                     <li>
                         <span class="is__review-section__list--field "><input type="radio" name="radio" value="self" id="selfRC" class="js-tmaChecked" checked = "true"> Self RC</span>
                         
@@ -71,70 +68,71 @@ $this->registerJs('TmaAllocationController.createUpdate();');
                     </li>                
                 </ul>     
             </div> 
-            <?php endif; ?>
-    <div class="adm-c-sectionHeader design4 js-tmaListContainer hide">
-      <div class="adm-c-sectionHeader__container">
-        <div class="adm-c-sectionHeader__label">
-          <div class="adm-c-sectionHeader__label__title fs16__medium">Select Regional Center</div>
+        <?php endif; ?>
+        <div class="adm-c-sectionHeader design4 js-tmaListContainer hide"> 
+            <div class="adm-c-sectionHeader__container">
+                <div class="adm-c-sectionHeader__label">
+                    <div class="adm-c-sectionHeader__label__title fs16__medium">Select Regional Center</div>
+                </div>
+            </div>
+            <div class="adm-c-readOnly__screen__container regionalDiv hid">
+                <select class="chzn-select chznSearchSingle regionalCenter js-regionalCenterSelect" name="regionalCode" aria-required="true" style="display: none;">
+                    <option value="">Select Regional</option>
+                    <?php foreach ($rcList as $code => $rcName): ?>
+                        <option class="<?= (isset($queryParams['regionalCode']) && $queryParams['regionalCode'] == $code) ? 'js-self' : 'js-rcOthers hide' ?>" value="<?= $code ?>" <?= (isset($queryParams['regionalCode']) && $queryParams['regionalCode'] == $code) ? 'selected' : '' ?>><?= $code.'-'.$rcName ?></option>
+                    <?php endforeach; ?>
+                </select>
+            </div>
         </div>
-    </div>
-    <div class="adm-c-readOnly__screen__container">
-            <select class="chzn-select chznSearchSingle regionalCenter js-regionalCenterSelect" name="regionalCode" aria-required="true" style="display: none;">
-                <option value="">Select Regional</option>
-                <?php foreach ($rcList as $code => $rcName): ?>
-                    <option class="<?= (isset($queryParams['regionalCode']) && $queryParams['regionalCode'] == $code) ? 'js-self' : 'js-rcOthers hide' ?>" value="<?= $code ?>" <?= (isset($queryParams['regionalCode']) && $queryParams['regionalCode'] == $code) ? 'selected' : '' ?>><?= $code.'-'.$rcName ?></option>
-                <?php endforeach; ?>
-            </select>
-    </div>
-    </div>
      
-    <div class="adm-c-sectionHeader design4">
-      <div class="adm-c-sectionHeader__container">
-        <div class="adm-c-sectionHeader__label">
-          <div class="adm-c-sectionHeader__label__title fs16__medium">Select Allocation Option</div>
+        <div class="adm-c-sectionHeader design4">
+            <div class="adm-c-sectionHeader__container">
+                <div class="adm-c-sectionHeader__label">
+                <div class="adm-c-sectionHeader__label__title fs16__medium">Select Allocation Option</div>
+                </div>
+            </div>
+            <div class="adm-c-readOnly__screen__container">
+                <ul class="is__review-section__list">
+                    <li>
+                        <span class="is__review-section__list--field " style = "max-width: 300px;"><input type="radio" name="radio1" value="rc" id="rcLevel" class="js-tmaLevel" data-medium-code="<?=$mediumCode?>" data-subject-code="<?=$subjectCode?>"  checked = "true"> Allocate to Subject Expert at RC level</span>
+                    </li> 
+                    <li>
+                        <span class="is__review-section__list--field "><input type="radio" name="radio1" value="ai" id="aiLevel" class="js-tmaLevel"> Allocate to AI</span>
+                    </li>            
+                </ul> 
+            </div>
         </div>
-    </div>
-    <div class="adm-c-readOnly__screen__container">
-            <ul class="is__review-section__list">
-                <li>
-                    <span class="is__review-section__list--field " style = "max-width: 300px;"><input type="radio" name="radio1" value="rc" id="rcLevel" class="js-tmaLevel" data-medium-code="<?=$mediumCode?>" data-subject-code="<?=$subjectCode?>"  checked = "true"> Allocate to Subject Expert at RC level</span>
-                </li> 
-                <li>
-                    <span class="is__review-section__list--field "><input type="radio" name="radio1" value="ai" id="aiLevel" class="js-tmaLevel"> Allocate to AI</span>
-                </li>            
-            </ul> 
-    </div>
-    </div>
         <div class="adm-c-sectionHeader design4 js-tmaListContainer hide">
             <div class="adm-c-sectionHeader__container">
                 <div class="adm-c-sectionHeader__label">
-                <div class="adm-c-sectionHeader__label__title fs16__medium">Details</div>
+                    <div class="adm-c-sectionHeader__label__title fs16__medium">Details</div>
+                </div>
             </div>
+            <div class="adm-c-readOnly__screen__container js-allocateToAi hide">
+                <div class="sumoselectbox">
+                    <select class="sumo-select dropdownStudyCenter" multiple="multiple" name="studyCenterCode" placeholder = "Select Study Centre">
+                                            
+                        <?php foreach ($studyCenterList as $code => $studyCenterName): ?>
+                            <option value="<?= $code ?>" <?= (isset($queryParams['studyCenterCode']) && $queryParams['studyCenterCode'] == $code) ? 'selected' : '' ?>><?= $studyCenterName ?></option>
+                        <?php endforeach; ?>
+                    </select>
+                </div>
+            </div>                
         </div>
-     <div class="adm-c-readOnly__screen__container js-allocateToAi hide">
-        <select class="sumo-select dropdownStudyCenter" multiple="multiple" name="studyCenterCode" placeholder = "Select Study Centre">
-                                
-            <?php foreach ($studyCenterList as $code => $studyCenterName): ?>
-                <option value="<?= $code ?>" <?= (isset($queryParams['studyCenterCode']) && $queryParams['studyCenterCode'] == $code) ? 'selected' : '' ?>><?= $studyCenterName ?></option>
-            <?php endforeach; ?>
-        </select>
-    </div>                
-    </div>
         <div class="adm-c-readOnly__screen__container has-margin-top-20">
-        <div class="col-md-12 has-padding-top-15 has-padding-bottom-20 subjectExpertBlock d-none">
-            <div class="sumoselectbox">
-            <div>  
-                <select class="js-subjectExpert sumo-select" name="subjectExpert" multiple="multiple" placeholder = "Select Subject Expert">
-                </select>
-            </div>
-            </div>
-        </div>    
+            <div class="col-md-12 has-padding-top-15 has-padding-bottom-20 subjectExpertBlock ">
+                <div class="sumoselectbox">
+                    <div>  
+                        <select class="js-subjectExpert sumo-select" name="subjectExpert" multiple="multiple" placeholder = "Select Subject Expert">
+                        </select>
+                    </div>
+                </div>
+            </div>    
         </div>
         <div class="adm-c-readOnly__screen__container">
-        <a href="" class="btn btn-dark  adm-u-pad15_22 mb-1">Cancel</a>
-            <?php $url = Url::toRoute(['re-allocate-tma']); ?>
-        <a href=" <?= $url ?>" class="btn theme-button adm-u-pad15_22 text-light mb-1 js-reallocateTma" data-url = "<?=$url?>" data-medium-code="<?=$mediumCode?>" data-subject-code="<?=$subjectCode?>" data-study-centre="<?=$studyCentre?>" data-regional-code="<?=$regionalCode?>">Re-Allocate</a>
-      </div>
+            <a href="" class="btn btn-dark  adm-u-pad15_22 mb-1">Cancel</a>
+                <?php $url = Url::toRoute(['re-allocate-tma']); ?>
+            <a href=" <?= $url ?>" class="btn theme-button adm-u-pad15_22 text-light mb-1 js-reallocateTma" data-url = "<?=$url?>" data-medium-code="<?=$mediumCode?>" data-subject-code="<?=$subjectCode?>" data-study-centre="<?=$studyCentre?>" data-regional-code="<?=$regionalCode?>">Re-Allocate</a>
+        </div>
     </div>
-    </div>  
-</div>   
+</div>
