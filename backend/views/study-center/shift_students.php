@@ -19,15 +19,17 @@ $actionDropdown = '';
 if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasOnDemandMakerRole()) {
 
     $role = Yii::$app->user->hasOnDemandMakerRole() ? 'maker' : '';
-
-    $actionDropdown = "<div class='cog-select'>"
+    
+    $actionDropdown = "<div class='adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col4 col4--withButton ml-3 mt-3'>"
+            ."<div class='form-grider design1'>"
+            . "<div class='cop-form--container'>"
+            . "<div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48'>"
             . "<select class='chzn-select selectAction' data-role='$role'>"
-//            . "<option value=''>Select Action</option>"
             . "<option value='shift'>Shift Students</option>"
             . "</select>"
-            . "</div>"
-            . "<a href='javascript:;' class='button small grey triggerAction'>Update</a>";
-}
+            . "</div></div></div></div>"
+            . "<div class='filters-wrapper__action mb-0'><div class='adm-c-button cml-10'><a href='javascript:;' class='btn adm-u-pad10_30 ml-3 mb-3 btn-secondary mb-1 triggerAction'>Apply</a></div></div>";
+    }
 
 $this->registerJs('StudyCenterController.listing();');
 
