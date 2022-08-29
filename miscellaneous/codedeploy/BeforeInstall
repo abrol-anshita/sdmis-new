@@ -9,15 +9,21 @@ DEPLOYMENT_GROUP_NAME_ENV=$(echo "$DEPLOYMENT_GROUP_NAME" | cut -d- -f1)
 #############################
 #Install Apache(httpd24)
 #############################
-yum install -y mod24_ssl
+#yum install -y mod24_ssl
+yum install  -y mod_ssl.x86_64
+yum clean metadata
+yum install -y php-fpm php-mbstring php-gd php-cli php-mcrypt php-opcache php-pdo php-mysqlnd php-zip php-xml
+
+yum install -y git --nogpgcheck    
 
 #############################
 #Install php (7.0)
 #############################
-yum remove -y php70
-yum install -y php70-fpm php70-mbstring php70-gd php70-cli php70-mcrypt php70-opcache php70-pdo php70-mysqlnd php70-zip
-yum install -y git --nogpgcheck
-
+#yum remove -y php70
+#yum install -y php70-fpm php70-mbstring php70-gd php70-cli php70-mcrypt php70-opcache php70-pdo php70-mysqlnd php70-zip
+#yum install -y git --nogpgcheck
+yum clean metadata
+yum install -y php-fpm php-mbstring php-gd php-cli php-mcrypt php-opcache php-pdo php-mysqlnd php-zip php-xml
 
 #############################
 #Install composer
@@ -99,6 +105,8 @@ cp -f $CONF_DIR/supervisord/supervisord.conf /etc/supervisord.conf
 SUPERVISOR_CONF_FILE="nios_workers.conf"
 
 cp -f $CONF_DIR/supervisord/LIVE/$SUPERVISOR_CONF_FILE /etc/supervisord.d/$SUPERVISOR_CONF_FILE
+
+cp /usr/bin/supervisorctl /usr/bin/supervisord /usr/local/bin/
 
 ###########################################
 #  END INSTALL SUPERVISORD FOR SQS WORKER
