@@ -1,4 +1,9 @@
 (function () {
+    $('.testSelAll2').SumoSelect({
+        selectAll: true,
+        csvDispCount : 10
+    });
+
 
     $(".chzn-select").chosen();
 
