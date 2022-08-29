@@ -4,7 +4,7 @@
    use common\models\Course;
    use \yii\helpers\Url;
    
-   $this->title = 'Change Subject Expert Password';
+   $this->title = 'Summary';
    $url =  Url::toRoute(['/subject-expert/basic-details']);
    $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
    
@@ -189,14 +189,14 @@
                                          
                                           
                                              'delete' => function ($url, $model, $key) {
-                                                 return '<li><a class="dropdown-item" href="'.Html::a('<i class="icon far fa-trash-alt"></i> Delete', yii\helpers\Url::toRoute(['subject-expert/delete', 'guid' => $model->guid]), [
-                                                             'title' => Yii::t('yii', 'Delete'),
-                     //                                                                    'data-confirm' => Yii::t('yii', 'Are you sure to delete this record?'),
-                     //                                                                    'data-method' => 'post',
-                                                             'data-pjax' => '0',
-                     //                                                                    'class' => 'delete deleteRecord'
-                                                 ]).'</li>';
-                                             },
+                                                return Html::a('<i class="far fa-trash-alt">Delete</i>', yii\helpers\Url::toRoute(['subject-expert/delete', 'guid' => $model->guid]), [
+                                                    'title' => Yii::t('yii', 'Delete'),
+                                                    'data-confirm' => Yii::t('yii', 'Are you sure to delete this record?'),
+                                                    'data-method' => 'post',
+                                                    'data-pjax' => '0',
+                                                    'class' => 'dropdown-item delete action-bars__link deleteConfirmation',
+                                                ]);
+                                            },
                      
                      
                                                  
