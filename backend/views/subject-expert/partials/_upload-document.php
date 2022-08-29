@@ -72,7 +72,6 @@
             </div>
          </div>
       </div>
-    
       <div class="col-md-4 mt-3">
          <?= 
             $form->field($model, "aadhaar_media", [
@@ -88,10 +87,9 @@
                <div class="cop-form--container">
                   <div class="cop-form__uploader design2 design2--auto">
                      <a target="_blank" type="button" href="<?= !empty($documents[SubjectExpertDocument::TYPE_AADHAAR]['url']) ? $documents[SubjectExpertDocument::TYPE_AADHAAR]['url'] : "javascript:;" ?>"  class="trash"><i class="icon fa fa-eye"></i></a>
-
                      <div class="cop-form__uploader--placeholder">
-                     <?php if(!empty($documents[SubjectExpertDocument::TYPE_AADHAAR]['url'])): ?>
-                       <img width="100%" src="<?= !empty($documents[SubjectExpertDocument::TYPE_AADHAAR]['url']) ? $documents[SubjectExpertDocument::TYPE_AADHAAR]['url'] : "javascript:;" ?>">
+                        <?php if(!empty($documents[SubjectExpertDocument::TYPE_AADHAAR]['url'])): ?>
+                        <img width="100%" src="<?= !empty($documents[SubjectExpertDocument::TYPE_AADHAAR]['url']) ? $documents[SubjectExpertDocument::TYPE_AADHAAR]['url'] : "javascript:;" ?>">
                         <?php endif; ?>
                      </div>
                   </div>
@@ -115,11 +113,10 @@
                <div class="cop-form--container">
                   <div class="cop-form__uploader design2 design2--auto">
                      <a target="_blank" type="button" href="<?= !empty($documents[SubjectExpertDocument::TYPE_DOCUMENT]['url']) ? $documents[SubjectExpertDocument::TYPE_DOCUMENT]['url'] : "javascript:;" ?>"   class="trash"><i class="icon fa fa-eye"></i></a>
-
                      <div class="cop-form__uploader--placeholder">
-                     <?php if(!empty($documents[SubjectExpertDocument::TYPE_DOCUMENT]['url'])): ?>
-                   <img width="100%" src="<?= !empty($documents[SubjectExpertDocument::TYPE_DOCUMENT]['url']) ? $documents[SubjectExpertDocument::TYPE_DOCUMENT]['url'] : "javascript:;" ?>">
-                 <?php endif; ?>
+                        <?php if(!empty($documents[SubjectExpertDocument::TYPE_DOCUMENT]['url'])): ?>
+                        <img width="100%" src="<?= !empty($documents[SubjectExpertDocument::TYPE_DOCUMENT]['url']) ? $documents[SubjectExpertDocument::TYPE_DOCUMENT]['url'] : "javascript:;" ?>">
+                        <?php endif; ?>
                      </div>
                   </div>
                </div>
@@ -127,7 +124,6 @@
             </div>
          </div>
       </div>
-     
       <div class="col-md-4 mt-3">
          <?= 
             $form->field($model, "employment_media", [
@@ -143,11 +139,10 @@
                <div class="cop-form--container">
                   <div class="cop-form__uploader design2 design2--auto">
                      <a target="_blank" type="button" href="<?= !empty($documents[SubjectExpertDocument::TYPE_EMPLOYMENT]['url']) ? $documents[SubjectExpertDocument::TYPE_EMPLOYMENT]['url'] : "javascript:;" ?>"   class="trash"><i class="icon fa fa-eye"></i></a>
-
                      <div class="cop-form__uploader--placeholder">
-                     <?php if(!empty($documents[SubjectExpertDocument::TYPE_EMPLOYMENT]['url'])): ?>
-                     <img width="100%" src="<?=$documents[SubjectExpertDocument::TYPE_EMPLOYMENT]['url']?>">
-                     <?php endif; ?>
+                        <?php if(!empty($documents[SubjectExpertDocument::TYPE_EMPLOYMENT]['url'])): ?>
+                        <img width="100%" src="<?=$documents[SubjectExpertDocument::TYPE_EMPLOYMENT]['url']?>">
+                        <?php endif; ?>
                      </div>
                   </div>
                </div>
@@ -155,10 +150,8 @@
             </div>
          </div>
       </div>
-
    </div>
 </div>
-
 <hr/>
 <div class="row">
    <div class="col-md-12 col-xs-12">

@@ -40,27 +40,43 @@ $form = ActiveForm::begin([
             'id' => 'userForm',
             'action' => Url::toRoute(['subject-expert/other-details', 'guid' => $model->guid]),
             'options' => [
-                'class' => 'widget__wrapper-searchFilter',
+                'class' => '',
                 'autocomplete' => 'off'
             ],
         ]);
 ?>
 <?= Html::activeHiddenInput($model, 'id') ?>
 <?= Html::activeHiddenInput($model, 'guid') ?>
+<div class="adm-c-readOnly__screen design1">
+      <div class="adm-c-sectionHeader design4">
+         <div class="adm-c-sectionHeader__container">
+            <div class="adm-c-sectionHeader__label">
+               <div class="adm-c-sectionHeader__label__title fs16__medium">Subject Details</div>
+            </div>
+         </div>
+      </div>
+</div>
+
+
+
 <div class="row">
-    <div class="col-md-12 col-sm-12 col-xs-12">
-        <div class="is__review-section--title has-margin-top-10">Subject Details</div>
-    </div>
+  
     <div class="col-md-12 col-sm-12 col-xs-12">
         <div id="subject-form-container" class="is__form white--bg">
             <div class="subject-div" id="template-subject" data-form="<?=$subjectCount?>">
-                <div class="row" id="subjectRow_0">
-                    <div class="col-12 col-md-3 col-lg-3">
-                        <div class="form-group field-subject_name-input required">
-                            <label class="is__form__label" for="subject_name-input"><span class="is__form__label--title">Subject</span></label>
-                            <div class="">
-                                <select id="subject_name-input" class="chzn-select chznSearchSingle subject-form" name="SubjectExpertForm[subjects][0][subject_name]" onchange="SubjectExpertController.updateSubjectCodeCourse(this)" >
-                                    <option value="">Select Subject</option>
+             <div class="adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr3 col3 " id="subjectRow_0">
+
+                 <div class="form-grider cop-form design1">
+                     <div class="head-wrapper">
+                        <div class="head-wrapper__title">
+                          <div class="head-wrapper__title-label fs14__medium">Subject</div>
+                        </div>
+
+                      </div>
+                      <div class="cop-form--container">
+                        <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+                            <select id="subject_name-input" class="chzn-select chznSearchSingle subject-form" name="SubjectExpertForm[subjects][0][subject_code]" onchange="SubjectExpertController.updateSubjectCodeCourse(this)" >
+                                  <option value="">Select Subject</option>
                                     <?php $subjectCodeCourseArr=[]; foreach($subjectDropdown as $subjectCodeCourseStr => $subjectName): ?>
                                         <?php $selected = '';
                                             if ($subjectCount > 0 && $subjectName == $model['subjects'][0]['subject_name']):
@@ -70,11 +86,62 @@ $form = ActiveForm::begin([
                                         ?>
                                         <option value="<?=$subjectCodeCourseStr?>" <?=$selected?>><?=$subjectName?></option>
                                     <?php endforeach; ?>
-                                </select>
-                            </div>
-                            <p class="help-block help-block-error"></p>
+                            
+                          </select>
                         </div>
+                     </div>
+                      <p class="help-block help-block-error"></p>
                     </div>
+
+
+
+                    <div class="form-grider cop-form design1">
+                     <div class="head-wrapper">
+                        <div class="head-wrapper__title">
+                          <div class="head-wrapper__title-label fs14__medium">Course</div>
+                        </div>
+
+                      </div>
+                      <div class="cop-form--container">
+                        <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+                        <select id="subject_code-input" class="chzn-select subject-code" name="SubjectExpertForm[subjects][0][subject_code][]" multiple >
+                            <?php  if($subjectCount > 0): ?>
+                                    <?php foreach($subjectCodeCourseArr as $subjectCode => $courseName): ?>
+                                    <?php $selected = (array_key_exists($subjectCode, $model->subjects[0]['subject_code'])?'selected':''); ?>
+                                        <option value="<?=$subjectCode?>" <?=$selected?>><?=$courseName?></option>
+                                    <?php endforeach; ?>
+                                    <?php endif; ?>
+                          </select>
+                        </div>
+                     </div>
+                      <p class="help-block help-block-error"></p>
+                    </div>
+
+                    <div class="form-grider cop-form design1">
+                     <div class="head-wrapper">
+                        <div class="head-wrapper__title">
+                          <div class="head-wrapper__title-label fs14__medium">Course</div>
+                        </div>
+                      </div>
+                      <div class="cop-form--container">
+                        <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+                            <select id="subject_code-input" class="chzn-select subject-code" name="SubjectExpertForm[subjects][0][subject_code][]" multiple >
+                            <?php  if($subjectCount > 0): ?>
+                                    <?php foreach($subjectCodeCourseArr as $subjectCode => $courseName): ?>
+                                    <?php $selected = (array_key_exists($subjectCode, $model->subjects[0]['subject_code'])?'selected':''); ?>
+                                        <option value="<?=$subjectCode?>" <?=$selected?>><?=$courseName?></option>
+                                    <?php endforeach; ?>
+                                    <?php endif; ?>
+                          </select>
+                        </div>
+                     </div>
+                      <p class="help-block help-block-error"></p>
+                    </div>
+
+
+
+                <div class="row" id="subjectRow_0">
+
                     <div class="col-12 col-md-4 col-lg-4">
                         <div class="form-group field-subject_code-input required">
                             <label class="is__form__label" for="subject_code-input"><span class="is__form__label--title">Course</span></label>
@@ -106,6 +173,7 @@ $form = ActiveForm::begin([
                             <p class="help-block help-block-error"></p>
                         </div>
                     </div>
+                </div>
                 </div>
             </div>
             <div class="subject-data">
