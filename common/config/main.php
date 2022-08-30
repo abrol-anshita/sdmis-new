@@ -58,9 +58,9 @@ return [
                 'yii\web\YiiAsset' => [
                     'js' => []
                 ],
-                'yii\captcha\CaptchaAsset' => [
-                    'js' => []
-                ],
+//                'yii\captcha\CaptchaAsset' => [
+//                    'js' => []
+//                ],
                 'yii\grid\GridViewAsset' => [
                     'js' => []
                 ],
