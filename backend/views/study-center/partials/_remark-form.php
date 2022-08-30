@@ -13,7 +13,7 @@ $form = ActiveForm::begin([
     ],
 ]);
 ?>
-    <div class="adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col2">
+    <div class="adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col12">
         <?=
         $form->field($model, 'message')->textInput([
             'autofocus' => true,

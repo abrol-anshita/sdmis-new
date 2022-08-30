@@ -1,7 +1,7 @@
 <?php
 use yii\helpers\Url;
-$this->title = (isset($model->id) && $model->id > 0) ? "Update Study Center" : "Create Study Center";
-$this->params['breadcrumb'][] = ['label' => 'Dashboard / Study Center / Summary ', 'url' => Url::toRoute(['study-center/view'])];
+$this->title = (isset($model->id) && $model->id > 0) ? "Update" : "Create";
+$this->params['breadcrumb'][] = ['label' => 'Dashboard / Study Center ', 'url' => Url::toRoute(['study-center/view'])];
 $this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
 ?>
    <!-- Main container -->

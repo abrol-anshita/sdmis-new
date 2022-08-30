@@ -5,11 +5,11 @@ use yii\grid\GridView;
 use \yii\helpers\Url;
 use yii\widgets\Pjax;
 
-$this->title = 'Study Center Seat Manager';
+$this->title = 'Study Center Seat';
 $this->params['breadcrumbs'][] = ['label' => $this->title];
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
 
-$this->params['breadcrumb'][] = ['label' => 'Dashboard / Study Center Manager', 'url' => Url::toRoute(['study-center-seat/index'])];
+$this->params['breadcrumb'][] = ['label' => 'Dashboard / Study Center', 'url' => Url::toRoute(['study-center-seat/index'])];
 $this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
 ?>
 

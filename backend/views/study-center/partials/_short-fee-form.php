@@ -3,8 +3,7 @@
 use yii\helpers\Html;
 use yii\bootstrap\ActiveForm;
 
-$this->title = 'Add Short Fee';
-$this->params['breadcrumbs'][] = $this->title;
+
 ?>
 <?php $form = ActiveForm::begin([
     'id' => 'short-fee-form',
@@ -12,7 +11,7 @@ $this->params['breadcrumbs'][] = $this->title;
         'class' => 'widget__wrapper-searchFilter',
         'autocomplete' => 'off'
     ]]); ?>
-    <div class="adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col2">
+    <div class="adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col12">
         <?=
                 $form->field($model, 'amount', [
                     'labelOptions' => ['class' => 'is__form__label is__form__label__required']])

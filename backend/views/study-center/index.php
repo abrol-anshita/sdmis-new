@@ -5,8 +5,7 @@ use yii\grid\GridView;
 use \yii\helpers\Url;
 use yii\widgets\Pjax;
 
-$this->title = 'Study Center Manager';
-$this->params['breadcrumbs'][] = ['label' => $this->title];
+
 $genderList = \common\models\StudyCenter::getGenderForList();
 $studyCenterTypes = common\models\StudyCenter::getStudyCenterType();
 $studyCenterCategories = common\models\StudyCenter::getStudyCenterCategories();
@@ -21,18 +20,18 @@ if(Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()){
 if(Yii::$app->user->hasMakerRole() || Yii::$app->user->hasStudyCenterAccrediationRole()){
     $actions = '{update}';
 }
-   
-$this->title = 'Summary';
-$this->params['breadcrumbs'][] = ['label' => 'Country'];
+
 $url =  Url::toRoute(['study-center/save']);
-$noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
-$this->registerJs('LocationController.createUpdate();');
-$this->params['breadcrumb'][] = ['label' => 'Dashboard / Study Center Manager', 'url' => Url::toRoute(['study-center/save'])];
+
+$this->title = 'Summary';
+
+$this->params['breadcrumb'][] = ['label' => 'Dashboard / Study Center', 'url' => Url::toRoute(['study-center/save'])];
 $this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
 $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-search', 'url' => "javascript:;", 'class' => 'js-searchBreadcrumb'];
-if(!Yii::$app->user->hasMakerRole()){
+if(Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasStudyCenterAccrediationRole()){
 $this->params['breadcrumbMenu'][] = ['label' => 'New', 'icon' => 'fa fa-plus', 'url' => $url];
 }
+
 ?>
 <!-- Main container -->
 <?= \backend\widgets\breadcrumb\BreadcrumbWidget::widget() ?>
@@ -284,42 +283,23 @@ $this->params['breadcrumbMenu'][] = ['label' => 'New', 'icon' => 'fa fa-plus', '
                                     . '</div>',
                                                 'buttons' => [
                                                     'update' => function ($url, $model, $key) {
-//                                                        return Html::a('<i class="fa fa-edit"></i>', Url::toRoute(['study-center/save', 'guid' => $model->guid]), [
-//                                                                    'title' => Yii::t('yii', 'Update'),
-//                                                                    'data-pjax' => '0',
-//                                                                    'class' => 'update action-bars__link'
-//                                                        ]);
+//                                                       
                                                        return '<li><a class="dropdown-item action-bars__link update"  href="' . yii\helpers\Url::toRoute(['study-center/save', 'guid' => $model->guid]) . '" target="_blank"><i class="fa fa-edit"></i> Update Details </a></li>'; 
                                                     },
                                                     'delete' => function ($url, $model, $key) {
-//                                                            return Html::a('<i class="fa fa-trash"></i>', yii\helpers\Url::toRoute(['study-center/delete', 'guid' => $model->guid]), [
-//                                                                'title' => Yii::t('yii', 'Delete'),
-//                                                                'class' => 'delete deleteRecord action-bars__link deleteConfirmation'
-//                                                            ]);
+//                                                            
                                                         return '<li><a class="dropdown-item action-bars__link delete deleteConfirmation " href="' . yii\helpers\Url::toRoute(['study-center/delete', 'guid' => $model->guid]) . '" target="_blank"><i class="fa fa-trash"></i> Delete </a></li>';   
                                                         },
                                                     'logs' => function ($url, $model, $key) {
-//                                                        return Html::a('<i class="fa fa-eye"></i>', Url::toRoute(['study-center/view', 'guid' => $model->guid]), [
-//                                                                    'title' => Yii::t('yii', 'Status Logs'),
-//                                                                    'data-pjax' => '0',
-//                                                                    'class' => 'update action-bars__link'
-//                                                        ]);
+//                                                       
                                                         return '<li><a class="dropdown-item action-bars__link update" href="' . yii\helpers\Url::toRoute(['study-center/view', 'guid' => $model->guid]) . '" target="_blank"><i class="fa fa-eye"></i> Status Logs </a></li>';   
                                                     },
                                                     'comment' => function ($url, $model, $key) {
-//                                                        return Html::a('<i class="fa fa-comment"></i>', Url::toRoute(['study-center/add-remark', 'guid' => $model->guid]), [
-//                                                                    'title' => Yii::t('yii', 'Add Remark'),
-//                                                                    'data-pjax' => '0',
-//                                                                    'class' => 'update action-bars__link'
-//                                                        ]);
+//                                                        
                                                         return '<li><a class="dropdown-item action-bars__link update" href="' . yii\helpers\Url::toRoute(['study-center/add-remark', 'guid' => $model->guid]) . '" target="_blank"><i class="fa fa-comment"></i> Add Remark </a></li>';
                                                     },
                                                     'view' => function ($url, $model, $key) {
-//                                                        return Html::a('<i class="fa fa-eye"></i>', Url::toRoute(['study-center/remark', 'guid' => $model->guid]), [
-//                                                                    'title' => Yii::t('yii', 'View Remark'),
-//                                                                    'data-pjax' => '0',
-//                                                                    'class' => 'update action-bars__link'
-//                                                        ]);
+//                                                        
                                                         return '<li><a class="dropdown-item action-bars__link update" href="' . yii\helpers\Url::toRoute(['study-center/remark', 'guid' => $model->guid]) . '" target="_blank"><i class="fa fa-eye"></i> View Remark </a></li>';
                                                     },
                                                     'vocational-subjects' => function ($url, $model, $key) {

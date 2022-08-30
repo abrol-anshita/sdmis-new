@@ -1,7 +1,7 @@
 <?php
 use yii\helpers\Url;
-$this->title =  "Update Study Center Seat";
-$this->params['breadcrumb'][] = ['label' => 'Dashboard / Study Center / Summary ', 'url' => Url::toRoute(['study-center/view'])];
+$this->title =  "Study Center Seat Update";
+$this->params['breadcrumb'][] = ['label' => 'Dashboard / Study Center ', 'url' => Url::toRoute(['study-center/view'])];
 $this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
 ?>
    <!-- Main container -->

@@ -2,7 +2,7 @@
 use yii\helpers\Url;
 
 $this->title = "Add Short Fee";
-$this->params['breadcrumb'][] = ['label' => 'Dashboard / Study Center / Add Short Fee', 'url' => Url::toRoute(['home/index'])];
+$this->params['breadcrumb'][] = ['label' => 'Dashboard / Study Center', 'url' => Url::toRoute(['home/index'])];
 $this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
 ?>
 <!-- Main container -->

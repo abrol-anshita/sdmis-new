@@ -7,7 +7,7 @@ use yii\helpers\Url;
 $this->title = 'View Remark';
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
 
-$this->params['breadcrumb'][] = ['label' => 'Dashboard / Study Center / Summary', 'url' => Url::toRoute(['study-center/add-remark'])];
+$this->params['breadcrumb'][] = ['label' => 'Dashboard / Study Center', 'url' => Url::toRoute(['study-center/add-remark'])];
 $this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
 ?>
 <!-- Main container -->

@@ -3,7 +3,7 @@ use yii\helpers\Url;
 
 $this->title = 'Add Remark';
 
-$this->params['breadcrumb'][] = ['label' => 'Dashboard / Study Center / Summary', 'url' => Url::toRoute(['study-center/add-remark'])];
+$this->params['breadcrumb'][] = ['label' => 'Dashboard / Study Center', 'url' => Url::toRoute(['study-center/add-remark'])];
 $this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
 ?>
 <!-- Main container -->
