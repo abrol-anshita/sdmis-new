@@ -200,7 +200,7 @@ $form = ActiveForm::begin([
             </div>
             <div class="clearfix"></div>
             <div class="">
-                <span class="button blue small add-subject">ADD</span>            
+                <span class=" btn theme-button adm-u-pad15_10 text-light mb-2 add-subject">ADD</span>            
             </div>
             <div class="clearfix"></div>
         </div>
@@ -212,46 +212,63 @@ $form = ActiveForm::begin([
         <div class="is__review-section--title has-margin-top-10">Qualification Details</div>
     </div>
     <div class="col-md-12 col-sm-12 col-xs-12">
-        <div class="is__form white--bg">
+        <div class="">
             <div class="qualification-div" id="template-university" data-form= <?=$qualificationCount - 1?>>
-                <div class="row" id="row_0">                    
-                    <div class="col-12 col-md-3 col-lg-3">
-                        <?=
-                            $form->field($model, 'qualifications[0][board_university]', [
-                                'template' => "{label}\n <div class=''>{input} </div> \n{hint}\n{error}",
-                                'labelOptions' => ['class' => 'is__form__label']])
-                                ->textInput(['maxlength' => true, 'class' => 'form-control is__form__field', 'placeholder' => 'University', 'id' => 'university-input'])
-                            ->label('<span class="is__form__label--title">University</span>');
-                        ?>
-                    </div>
-                    <div class="col-12 col-md-3 col-lg-3">
-                        <?=
-                            $form->field($model, 'qualifications[0][qualification_degree]', [
-                                'template' => "{label}\n <div class=''>{input} </div> \n{hint}\n{error}",
-                                'labelOptions' => ['class' => 'is__form__label']])
-                                ->textInput(['maxlength' => true, 'class' => 'form-control is__form__field', 'placeholder' => 'Degree', 'id' => 'degree-input'])
-                            ->label('<span class="is__form__label--title">Degree</span>');
-                        ?>
-                    </div>
-                    <div class="col-12 col-md-3 col-lg-3">
-                        <?=
-                            $form->field($model, 'qualifications[0][subject]', [
-                                'template' => "{label}\n <div class=''>{input} </div> \n{hint}\n{error}",
-                                'labelOptions' => ['class' => 'is__form__label']])
-                                ->textInput(['maxlength' => true, 'class' => 'form-control is__form__field', 'placeholder' => 'Subjects', 'id' => 'subject-input'])
-                            ->label('<span class="is__form__label--title">Subject</span>');
-                        ?>
-                    </div>
-                    <div class="col-12 col-md-3 col-lg-3">
-                        <?=
-                            $form->field($model, 'qualifications[0][division]', [
-                                'template' => "{label}\n <div class=''>{input} </div> \n{hint}\n{error}",
-                                'labelOptions' => ['class' => 'is__form__label']])
-                                ->dropDownList(SubjectExpertQualification::getDivisionDropdown(), ['class' => 'chzn-select chznSearchSingle', 'prompt' => 'Select Division',  'id' => 'division-input'])
-                            ->label('<span class="is__form__label--title">Division</span>');
-                        ?>
-                    </div>
-                </div>  
+            <div class="adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr4 col4 " id="row_0">
+            <?=
+                $form->field($model, 'qualifications[0][board_university', [
+                    'options' => ['class' => 'form-grider cop-form design1'],
+                    'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+                    'errorOptions' => ['class' => ' cop-form--help-block'],
+                    'template' => "<div class='head-wrapper'><div class='head-wrapper__title'>{label}</div></div><div class='cop-form--container'>{input}</div>{hint}\n{error}"
+                ])->textInput([
+                    'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+                    'autocomplete' => 'off',
+                    'placeholder' =>'University',
+                    'maxlength' => true,
+                    'id' => 'university-input'
+                ])->label('University');
+            ?>
+              <?=
+                $form->field($model, 'qualifications[0][qualification_degree', [
+                    'options' => ['class' => 'form-grider cop-form design1'],
+                    'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+                    'errorOptions' => ['class' => ' cop-form--help-block'],
+                    'template' => "<div class='head-wrapper'><div class='head-wrapper__title'>{label}</div></div><div class='cop-form--container'>{input}</div>{hint}\n{error}"
+                ])->textInput([
+                    'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+                    'autocomplete' => 'off',
+                    'placeholder' =>'Degree',
+                    'maxlength' => true,
+                    'id' => 'degree-input'
+                ])->label('Degree');
+            ?>
+             <?=
+                $form->field($model, 'qualifications[0][subject]', [
+                    'options' => ['class' => 'form-grider cop-form design1'],
+                    'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+                    'errorOptions' => ['class' => ' cop-form--help-block'],
+                    'template' => "<div class='head-wrapper'><div class='head-wrapper__title'>{label}</div></div><div class='cop-form--container'>{input}</div>{hint}\n{error}"
+                ])->textInput([
+                    'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+                    'autocomplete' => 'off',
+                    'placeholder' =>'Subjects',
+                    'maxlength' => true,
+                    'id' => 'subject-input'
+                ])->label('Subject');
+            ?>
+                
+                <?=
+            $form->field($model, 'qualifications[0][division]', [
+                'options' => ['class' => 'form-grider cop-form design1'],
+                'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+                'errorOptions' => ['class' => ' cop-form--help-block'],
+                'template' => "<div class='head-wrapper'><div class='head-wrapper__title '>{label}</div></div><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48'>{input}</div></div>{hint}\n{error}"
+            ])  ->dropDownList(SubjectExpertQualification::getDivisionDropdown(),['class' => 'chzn-select chznSearchSingle', 'prompt' => 'Select Division']
+            )->label('Division');
+            ?>
+           </div>
+          
             </div>
             <div class="qualification-data">
                 <?php
@@ -262,51 +279,67 @@ $form = ActiveForm::begin([
                             $divisionString = 'qualifications['. $i .'][division]';
                             $subjectString = 'qualifications['. $i .'][subject]';
                 ?>
-                <div  class="row" id="row<?=$i ?>">                   
-                    <div class="col-12 col-md-3 col-lg-3">
+           
+                  <div class="adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr4 col4 " id="row<?=$i ?>">  
                         <?=
-                            $form->field($model, $universityString, [
-                                'template' => "{label}\n <div class=''>{input} </div> \n{hint}\n{error}",
-                                'labelOptions' => ['class' => 'is__form__label']])
-                                ->textInput(['maxlength' => true, 'class' => 'form-control is__form__field', 'placeholder' => 'University', 'id' => 'university-input'])
-                            ->label('<span class="is__form__label--title">University</span>');
-                        ?>
-                    </div>
-                    <div class="col-12 col-md-3 col-lg-3">
-                        <?=
-                            $form->field($model, $degreeString, [
-                                'template' => "{label}\n <div class=''>{input} </div> \n{hint}\n{error}",
-                                'labelOptions' => ['class' => 'is__form__label']])
-                                ->textInput(['maxlength' => true, 'class' => 'form-control is__form__field', 'placeholder' => 'Degree', 'id' => 'degree-input'])
-                            ->label('<span class="is__form__label--title">Degree</span>');
-                        ?>
-                    </div>
-                    <div class="col-12 col-md-3 col-lg-3">
-                        <?=
-                            $form->field($model, $subjectString, [
-                                'template' => "{label}\n <div class=''>{input} </div> \n{hint}\n{error}",
-                                'labelOptions' => ['class' => 'is__form__label']])
-                                ->textInput(['maxlength' => true, 'class' => 'form-control is__form__field', 'placeholder' => 'Subjects', 'id' => 'subject-input'])
-                            ->label('<span class="is__form__label--title">Subject</span>');
-                        ?>
-                    </div>
-                    <div class="col-12 col-md-3 col-lg-3">
-                        <?=
-                            $form->field($model, $divisionString, [
-                                'template' => "{label}\n <div class=''>{input} </div> \n{hint}\n{error}",
-                                'labelOptions' => ['class' => 'is__form__label']])
-                                ->dropDownList(SubjectExpertQualification::getDivisionDropdown(), ['class' => 'chzn-select chznSearchSingle', 'prompt' => 'Select Division',  'id' => 'division-input'])
-                            ->label('<span class="is__form__label--title">Division</span>');
-                        ?>
-                    </div>
-                </div>
+                        $form->field($model,  $universityString, [
+                            'options' => ['class' => 'form-grider cop-form design1'],
+                            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+                            'errorOptions' => ['class' => ' cop-form--help-block'],
+                            'template' => "<div class='head-wrapper'><div class='head-wrapper__title'>{label}</div></div><div class='cop-form--container'>{input}</div>{hint}\n{error}"
+                        ])->textInput([
+                            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+                            'placeholder' =>'University',
+                            'maxlength' => true,
+                            'id' => 'University-input'
+                        ])->label('University');
+                    ?>     
+                    <?=
+                        $form->field($model,  $degreeString, [
+                            'options' => ['class' => 'form-grider cop-form design1'],
+                            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+                            'errorOptions' => ['class' => ' cop-form--help-block'],
+                            'template' => "<div class='head-wrapper'><div class='head-wrapper__title'>{label}</div></div><div class='cop-form--container'>{input}</div>{hint}\n{error}"
+                        ])->textInput([
+                            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+                            'placeholder' =>'Degree',
+                            'maxlength' => true,
+                            'id' => 'degree-input'
+                        ])->label('Degree');
+                    ?>     
+                   <?=
+                        $form->field($model,  $subjectString, [
+                            'options' => ['class' => 'form-grider cop-form design1'],
+                            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+                            'errorOptions' => ['class' => ' cop-form--help-block'],
+                            'template' => "<div class='head-wrapper'><div class='head-wrapper__title'>{label}</div></div><div class='cop-form--container'>{input}</div>{hint}\n{error}"
+                        ])->textInput([
+                            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+                            'placeholder' =>'Subjects',
+                            'maxlength' => true,
+                            'id' => 'subject-input'
+                        ])->label('Subject');
+                    ?>     
+            
+                <?=
+                $form->field($model, $divisionString, [
+                    'options' => ['class' => 'form-grider cop-form design1'],
+                    'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+                    'errorOptions' => ['class' => ' cop-form--help-block'],
+                    'template' => "<div class='head-wrapper'><div class='head-wrapper__title '>{label}</div></div><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48'>{input}</div></div>{hint}\n{error}"
+                ])  ->dropDownList(SubjectExpertQualification::getDivisionDropdown(),['class' => 'chzn-select chznSearchSingle', 'prompt' => 'Select Division', 'id' => 'division-input']
+                )->label('Division');
+                ?>
+            
+            
+            </div>
             <?php endfor; endif; ?>
-        </div>
-        <div class="clearfix"></div>
-        <div class="">
-            <span class="button button--left-res-full button--small button--radius blue add-qualification">ADD</span> 
-            <div class="clearfix"></div>
-        </div>
+          </div>
+          <div class="clearfix"></div>
+            <div class="">
+                <span class="btn theme-button adm-u-pad15_10 text-light mb-2  blue add-qualification">ADD</span> 
+                <div class="clearfix"></div>
+            </div>
         </div>
     </div>
 </div>

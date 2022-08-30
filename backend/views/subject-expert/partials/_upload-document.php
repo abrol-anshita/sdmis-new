@@ -138,7 +138,7 @@
             <div class="form-grider cop-form design1">
                <div class="cop-form--container">
                   <div class="cop-form__uploader design2 design2--auto">
-                     <a target="_blank" type="button" href="<?= !empty($documents[SubjectExpertDocument::TYPE_EMPLOYMENT]['url']) ? $documents[SubjectExpertDocument::TYPE_EMPLOYMENT]['url'] : "javascript:;" ?>"   class="trash"><i class="icon fa fa-eye"></i></a>
+                     <a target="_blank" type="button" href="<?= !empty($documents[SubjectExpertDocument::TYPE_EMPLOYMENT]['url']) ? $documents[SubjectExpertDocument::TYPE_EMPLOYMENT]['url'] : "javascript:;" ?>" class="trash"><i class="icon fa fa-eye"></i></a>
                      <div class="cop-form__uploader--placeholder">
                         <?php if(!empty($documents[SubjectExpertDocument::TYPE_EMPLOYMENT]['url'])): ?>
                         <img width="100%" src="<?=$documents[SubjectExpertDocument::TYPE_EMPLOYMENT]['url']?>">
