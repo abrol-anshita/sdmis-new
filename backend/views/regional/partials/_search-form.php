@@ -6,7 +6,7 @@ $this->registerJs("ExamCenterController.getState()");
 $this->registerJs("ExamCenterController.getDistrict()");
 $showSearchCls = (isset($searchParams['RegionalSearch']) && array_filter($searchParams['RegionalSearch'])) ? "" : "hide";
 ?>
-<div class="filters-wrapper hide adm-u-pad7_10 " <?= $showSearchCls ?>>
+<div class="filters-wrapper adm-u-pad7_10  <?= $showSearchCls ?>">
     <?php
     
         $form = \yii\bootstrap\ActiveForm::begin([

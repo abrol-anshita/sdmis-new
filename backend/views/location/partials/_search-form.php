@@ -1,15 +1,18 @@
 <?php
-   $searchParams = Yii::$app->request->queryParams;
+$searchParams = Yii::$app->request->queryParams;
     
-   $countryDropDownList = common\models\location\Country::getCountryDropdown();
-   $stateDropDownList = common\models\location\State::getStateDropdown();
-   $form = \yii\bootstrap\ActiveForm::begin([
-               'id' => 'SearchForm',
-               'action' => $url,
-               'method' => 'GET',
-           ]);
-   ?>
-<div class="filters-wrapper hide adm-u-pad7_10" <?= (isset($searchParams['CountrySearch']) || isset($searchParams['DistrictSearch']) || isset($searchParams['StateSearch'])) ? "style='display:block'" : "" ?>>
+$countryDropDownList = common\models\location\Country::getCountryDropdown();
+$stateDropDownList = common\models\location\State::getStateDropdown();
+$form = \yii\bootstrap\ActiveForm::begin([
+            'id' => 'SearchForm',
+            'action' => $url,
+            'method' => 'GET',
+         ]);
+
+$showSearchCls = (isset($searchParams['CountrySearch']) && array_filter($searchParams['CountrySearch'])) ? "" : "hide";
+?>
+
+<div class="filters-wrapper adm-u-pad7_10 <?= $showSearchCls ?>">
 <div class="adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col4 col4--withButton">
    <?php if (isset($showCountry)): ?>     
    <div class="form-grider cop-form design1">

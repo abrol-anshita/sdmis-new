@@ -20,7 +20,7 @@ $searchParams = Yii::$app->request->queryParams;
 
 $showSearchCls = (isset($searchParams['OndemandSearch']) && array_filter($searchParams['OndemandSearch'])) ? "" : "hide";
 ?>
-<div class="filters-wrapper hide adm-u-pad7_10 " <?= $showSearchCls ?>>
+<div class="filters-wrapper adm-u-pad7_10 <?= $showSearchCls ?>" >
     <?php
     
         $form = \yii\bootstrap\ActiveForm::begin([
