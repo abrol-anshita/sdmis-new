@@ -2,9 +2,9 @@
 use yii\helpers\Url;
 $searchParams = Yii::$app->request->queryParams;
 
-$showSearchCls = (isset($searchParams['CourseSearch']) && array_filter($searchParams['CourseSearch'])) ? "" : "hide";
+$showSearchCls = (isset($searchParams['BoardSearch']) && array_filter($searchParams['BoardSearch'])) ? "" : "hide";
 ?>
-<div class="filters-wrapper hide adm-u-pad7_10 " <?= $showSearchCls ?>>
+<div class="filters-wrapper adm-u-pad7_10 <?= $showSearchCls ?>" >
     <?php
         $form = \yii\bootstrap\ActiveForm::begin([
             'id' => 'BoardSearchForm',

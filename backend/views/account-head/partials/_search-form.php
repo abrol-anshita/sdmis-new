@@ -4,7 +4,7 @@ $searchParams = Yii::$app->request->queryParams;
 
 $showSearchCls = (isset($searchParams['AccountHeadSearch']) && array_filter($searchParams['AccountHeadSearch'])) ? "" : "hide";
 ?>
-<div class="filters-wrapper hide adm-u-pad7_10 " <?= $showSearchCls ?>>
+<div class="filters-wrapper adm-u-pad7_10 <?= $showSearchCls ?>" >
     <?php
     
         $form = \yii\bootstrap\ActiveForm::begin([

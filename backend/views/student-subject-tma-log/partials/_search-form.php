@@ -7,7 +7,7 @@ use yii\bootstrap\ActiveForm;
 $this->registerJs('CommonStudentController.createUpdate();');
 $showSearchCls = (isset($searchParams['StudentSubjectTmaLogSearch']) && array_filter($searchParams['StudentSubjectTmaLogSearch'])) ? "" : "hide";
 ?>
-<div class="filters-wrapper hide adm-u-pad7_10 " <?= $showSearchCls ?>>
+<div class="filters-wrapper adm-u-pad7_10  <?= $showSearchCls ?>">
 <?php
 $form = ActiveForm::begin([
             'id' => 'searchForm',

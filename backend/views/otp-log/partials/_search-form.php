@@ -13,11 +13,14 @@ $form = ActiveForm::begin([
                 'autocomplete' => 'off'
             ],
         ]);
+
+$searchParams = Yii::$app->request->queryParams;
+$showSearchCls = (isset($searchParams['OtpSearch']) && array_filter($searchParams['OtpSearch'])) ? "" : "hide";
 ?>
 <div class="clearfix"></div>
 
 
-<div class="filters-wrapper hide adm-u-pad7_10 ">
+<div class="filters-wrapper adm-u-pad7_10 <?= $showSearchCls ?> ">
   <div class="adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col4 col4--withButton">
     <div class="form-grider design1">
       <div class="cop-form--container">
