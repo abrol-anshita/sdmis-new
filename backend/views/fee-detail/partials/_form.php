@@ -19,53 +19,66 @@ $form = ActiveForm::begin([
             ],
         ]);
 ?>
-<div class="row">
-    <div class="col-md-4 col-sm-4 col-xs-12">
-        <?=
-            $form->field($model, 'fee_type', [
-                'template' => "{label}\n{input}\n{hint}\n{error}",
-            ])
-            ->dropDownList(\common\models\FeeDetail::getFeeType(), ['class' => 'chzn-select', 'prompt' => 'Select Fee Type']
-            )->label('Fee Type');
-        ?>
-    </div>
-    <div class="col-md-2 col-sm-2 col-xs-12">
-        <?=
-        $form->field($model, 'amount')->textInput([
-            'autofocus' => false,
-            'class' => 'c9n-ippt',
-            'placeholder' => 'Amount'
-        ]);
-        ?>
-    </div>
-    <div class="col-md-2 col-sm-2 col-xs-12">
-        <?=
-        $form->field($model, 'no_of_days')->textInput([
-            'autofocus' => false,
-            'class' => 'c9n-ippt',
-            'placeholder' => 'No. of Days'
-        ]);
-        ?>
-    </div>
-    <div class="col-md-4 col-sm-4 col-xs-12">
-        <?=
+<div class="filters-wrapper adm-u-pad7_10">
+    <div class="adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col4 col4--withButton">
+        <div class="form-grider design1">
+            <div class="cop-form--container">
+                <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+                    <?=
+                        $form->field($model, 'fee_type', [
+                            'template' => "{label}\n{input}\n{hint}\n{error}",
+                        ])
+                        ->dropDownList(\common\models\FeeDetail::getFeeType(), ['class' => 'chzn-select', 'prompt' => 'Select Fee Type']
+                        )->label(FALSE)
+                    ?>
+                </div>
+            </div>
+        </div>
+        <div class="form-grider design1">
+            <div class="cop-form--container">
+                <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+                    <?=
+                    $form->field($model, 'amount')->textInput([
+                        'autofocus' => false,
+                        'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+                        'placeholder' => 'Amount'
+                    ])->label(FALSE)
+                    ?>
+                </div>
+            </div>
+        </div>    
+        <div class="form-grider design1">
+            <div class="cop-form--container">
+                <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+                    <?=
+                    $form->field($model, 'no_of_days')->textInput([
+                        'autofocus' => false,
+                        'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+                        'placeholder' => 'No. of Days'
+                    ])->label(FALSE)
+                    ?>
+                </div>
+            </div>
+        </div>   
+        <div class="form-grider design1">
+            <div class="cop-form--container">
+                <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+                <?=
                 $form->field($model, 'is_active', [
                     'template' => "{label}\n{input}\n{hint}\n{error}",
                 ])
                 ->dropDownList(
                         ['1' => 'Active', '0' => 'Inactive'], ['class' => 'chzn-select']
-                )->label('Status');
-        ?>
-    </div>
-</div>
-
-<div class="row">
-    <div class="col-md-12 col-xs-12">
-        <div class="form-group">
-            <div class="grouping equal-button grouping__leftAligned">
-                <?= Html::submitButton(!$model->isNewRecord ? 'Update' : 'Create', ['class' => 'button blue small', 'name' => 'button']) ?>
+                )->label(FALSE)
+                ?>
+                </div>
+            </div>
+        </div>   
+        <div class="filters-wrapper__action">
+            <div class="adm-c-button cml-10">   
+                <?= Html::submitButton(!$model->isNewRecord ? 'Update' : 'Create', ['class' => 'btn theme-button adm-u-pad15_22 text-light mb-1', 'name' => 'button']) ?>
             </div>
         </div>
     </div>
-</div>
+</div>   
 <?php ActiveForm::end(); ?>

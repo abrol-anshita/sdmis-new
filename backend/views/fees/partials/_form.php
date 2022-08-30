@@ -18,65 +18,69 @@ $form = ActiveForm::begin([
             ],
         ]);
 ?>
-<div class="row">
-    <div class="col-md-4 col-sm-4 col-xs-12">
+<div class="adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col2">
         <?=
             $form->field($model, 'admission_type', [
-                'template' => "{label}\n{input}\n{hint}\n{error}",
+                'options' => ['class' => 'form-grider cop-form design1'],
+                'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+                'errorOptions' => ['class' => ' cop-form--help-block'],
+                'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48'>{input}</div></div>{hint}\n{error}"
             ])
             ->dropDownList(common\models\Fee::getAdmissionType(), ['class' => 'chzn-select', 'prompt' => 'Select Admission Type']
             )->label('Type');
         ?>
-    </div>
-    <div class="col-md-4 col-sm-4 col-xs-12">
+    
         <?=
             $form->field($model, 'academic_year_code', [
-                'template' => "{label}\n{input}\n{hint}\n{error}",
+                'options' => ['class' => 'form-grider cop-form design1'],
+                'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+                'errorOptions' => ['class' => ' cop-form--help-block'],
+                'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48'>{input}</div></div>{hint}\n{error}"
+
             ])
             ->dropDownList(common\models\AcademicYear::getAcademicYearDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Academic Year']
             )->label('Academic Year');
         ?>
-    </div>
-    <div class="col-md-4 col-sm-4 col-xs-12">
+    
         <?=
             $form->field($model, 'stream_code', [
-                'template' => "{label}\n{input}\n{hint}\n{error}",
+                'options' => ['class' => 'form-grider cop-form design1'],
+                'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+                'errorOptions' => ['class' => ' cop-form--help-block'],
+                'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48'>{input}</div></div>{hint}\n{error}"
+
             ])
             ->dropDownList(common\models\Stream::getStreamDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Stream']
             )->label('Stream');
         ?>
-    </div>
-</div>
-<div class="row">
-    <div class="col-md-6 col-sm-6 col-xs-12">
+    
         <?=
                 $form->field($model, 'course_code', [
-                    'template' => "{label}\n{input}\n{hint}\n{error}",
+                    'options' => ['class' => 'form-grider cop-form design1'],
+                    'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+                    'errorOptions' => ['class' => ' cop-form--help-block'],
+                    'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48'>{input}</div></div>{hint}\n{error}"
+
                 ])
                 ->dropDownList(common\models\Course::getCourseDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Course']
                 )->label('Course');
         ?>
-    </div>
-    <div class="col-md-6 col-sm-6 col-xs-12">
+    
         <?=
                 $form->field($model, 'is_active', [
-                    'template' => "{label}\n{input}\n{hint}\n{error}",
+                    'options' => ['class' => 'form-grider cop-form design1'],
+                    'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+                    'errorOptions' => ['class' => ' cop-form--help-block'],
+                    'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48'>{input}</div></div>{hint}\n{error}"
+
                 ])
                 ->dropDownList(
                         ['1' => 'Active', '0' => 'Inactive'], ['class' => 'chzn-select']
                 )->label('Status');
         ?>
-    </div>
-</div>
-
-<div class="row">
-    <div class="col-md-12 col-xs-12">
-        <div class="form-group">
-            <div class="grouping equal-button grouping__leftAligned">
-                <?= Html::submitButton(!$model->isNewRecord ? 'Update' : 'Create', ['class' => 'button blue small', 'name' => 'button']) ?>
-                <a href="<?= Url::toRoute(['fees/index']) ?>" class="button grey small">Cancel</a>            
             </div>
-        </div>
-    </div>
-</div>
+            <div class="adm-u-flexed adm-u-justify-start cmt-20">
+                <?= Html::submitButton(!$model->isNewRecord ? 'Update' : 'Create', ['class' => 'btn btn-primary adm-u-pad10_30 theme-button mb-3', 'name' => 'button']) ?>
+                <a href="<?= Url::toRoute(['fees/index']) ?>" class="btn  adm-u-pad10_30 ml-3 mb-3 btn-secondary">Cancel</a>            
+            </div>
 <?php ActiveForm::end(); ?>
