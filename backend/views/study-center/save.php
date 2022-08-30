@@ -1,8 +1,11 @@
 <?php
+use yii\helpers\Url;
 $this->title = (isset($model->id) && $model->id > 0) ? "Update Study Center" : "Create Study Center";
-
+$this->params['breadcrumb'][] = ['label' => 'Dashboard / Study Center / Summary ', 'url' => Url::toRoute(['study-center/view'])];
+$this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
 ?>
-<?= $this->render('/layouts/partials/_breadcrumb.php') ?>
+   <!-- Main container -->
+<?= \backend\widgets\breadcrumb\BreadcrumbWidget::widget() ?>
 <div class="adm-c-mainContainer">
     <div class="adm-c-alert__customized">
       <?= $this->render('/layouts/partials/flash-message.php') ?>

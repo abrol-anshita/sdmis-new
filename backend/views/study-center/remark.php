@@ -2,24 +2,25 @@
 
 use yii\helpers\Html;
 use yii\grid\GridView;
+use yii\helpers\Url;
 
 $this->title = 'View Remark';
+$noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
 
+$this->params['breadcrumb'][] = ['label' => 'Dashboard / Study Center / Summary', 'url' => Url::toRoute(['study-center/add-remark'])];
+$this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
 ?>
-<?= $this->render('/layouts/partials/_breadcrumb.php') ?>
-<div class="page-main-content">
-    <section class="container" >
-        <div class="content-wrap">
-            <div class="row">
-                <div class="col-md-12 col-sm-12 col-xs-12">
+<!-- Main container -->
+<?= \backend\widgets\breadcrumb\BreadcrumbWidget::widget() ?>
+<div class="adm-c-mainContainer">
+    <div class="adm-c-alert__customized">
                     <?= $this->render('/layouts/partials/flash-message.php') ?>
-                    <section class="widget__wrapper">
-                        <div class="table__structure table__structure-scrollable">
-                            <div class="table__structure__head">
-                                <div class="section-head">
-                                    <div class="section-head--title"><?= $this->title?></div>
-                                </div>
-                            </div>
+    </div>
+                   <section class="adm-c-tableGrid  adm-c-tableGrid-xs design2" >
+                        <div class="adm-c-tableGrid__wrapper">
+                            <div class="adm-c-tableGrid__container">
+                                <div class="table__structure table__structure-scrollable">
+                                    <div class="table__structure__head"></div>
                             <?php
                             $gridView = GridView::begin([
                                 'tableOptions' => [
@@ -50,9 +51,7 @@ $this->title = 'View Remark';
                             $gridView->end();
                             ?>
                         </div>
-                    </section>
-                </div> 
-            </div>
-        </div>
-    </section>
+                    </div>   
+                </div>
+        </section>
 </div>
