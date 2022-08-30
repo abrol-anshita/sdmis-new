@@ -1,40 +1,41 @@
 <?php
-   use yii\helpers\Url;
-   use yii\helpers\Html;
-   use yii\bootstrap\ActiveForm;
-   use common\models\SubjectExpert;
-   use common\models\Course;
-   use common\models\SubjectExpertDocument;
-   
-   $documents = [];
-   if ($model->id > 0) {    
-       $DocModel = common\models\SubjectExpertDocument::findBySubjectExpertId($model->id, [
-                   'selectCols' => [
-                       'subject_expert_document.*', 'media.cdn_path', 'media.filename'
-                   ],
-                   'joinMedia' => 'innerJoin',
-                   'resultCount' => common\models\caching\ModelCache::RETURN_ALL
-       ]);
-       if (!empty($DocModel)) {
-           foreach ($DocModel as $doc) {
-               $documents[$doc['type']]['url'] = Yii::$app->amazons3->getPrivateMediaUrl($doc['cdn_path']);
-               $documents[$doc['type']]['name'] = $doc['filename'];
-           }
-   
-       }
-   }
-   
-   $disbled = !empty($model->guid) ? true : false;
-   
-   $form = ActiveForm::begin([
-               'id' => 'userForm',
-               'action' => Url::toRoute(['subject-expert/upload-document', 'guid' => $model->guid]),
-               'options' => [
-                   'class' => '',
-                   'autocomplete' => 'off'
-               ],
-           ]);
-   ?>
+
+use yii\helpers\Url;
+use yii\helpers\Html;
+use yii\bootstrap\ActiveForm;
+use common\models\SubjectExpert;
+use common\models\Course;
+use common\models\SubjectExpertDocument;
+
+$documents = [];
+if ($model->id > 0) {    
+    $DocModel = common\models\SubjectExpertDocument::findBySubjectExpertId($model->id, [
+                'selectCols' => [
+                    'subject_expert_document.*', 'media.cdn_path', 'media.filename'
+                ],
+                'joinMedia' => 'innerJoin',
+                'resultCount' => common\models\caching\ModelCache::RETURN_ALL
+    ]);
+    if (!empty($DocModel)) {
+        foreach ($DocModel as $doc) {
+            $documents[$doc['type']]['url'] = Yii::$app->amazons3->getPrivateMediaUrl($doc['cdn_path']);
+            $documents[$doc['type']]['name'] = $doc['filename'];
+        }
+
+    }
+}
+
+$disbled = !empty($model->guid) ? true : false;
+
+$form = ActiveForm::begin([
+            'id' => 'userForm',
+            'action' => Url::toRoute(['subject-expert/upload-document', 'guid' => $model->guid]),
+            'options' => [
+                'class' => 'widget__wrapper-searchFilter',
+                'autocomplete' => 'off'
+            ],
+        ]);
+?>
 <?= Html::activeHiddenInput($model, 'id') ?>
 <?= Html::activeHiddenInput($model, 'guid') ?>
 <div class="adm-c-readOnly__screen design1">

@@ -184,7 +184,7 @@
                                          
                      
                                              'autoLogin' => function ($url, $model, $key) {
-                                                 return '<li><a  class="dropdown-item" href="' .yii\helpers\Url::toRoute(['user/auto-login', 'guid' => $model->guid]). '" target ="_blank"><i class="icon fas fa-key"></i> Auto Login </a></li>';
+                                                 return '<li><a  class="dropdown-item" href="' .yii\helpers\Url::toRoute(['user/auto-login', 'guid' => $model->user->guid]). '" target ="_blank"><i class="icon fas fa-key"></i> Auto Login </a></li>';
                                              },
                                              
      
