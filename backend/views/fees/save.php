@@ -1,6 +1,6 @@
 <?php
 use yii\helpers\Url;
-$this->title = (isset($model->id) && $model->id > 0) ? "Update Fees" : "Create Fees";
+$this->title = (isset($model->id) && $model->id > 0) ? "Update" : "Create";
 $this->params['breadcrumb'][] = ['label' => 'Dashboard / Fees  ', 'url' => Url::toRoute(['Fees/save'])];
 $this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
 ?>

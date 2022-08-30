@@ -7,10 +7,10 @@ use \yii\helpers\Url;
 /* @var $searchModel common\models\search\FeeDetailSearch */
 /* @var $dataProvider yii\data\ActiveDataProvider */
 
-$this->title = 'Fee Detail Manager | '. \common\models\Stream::getStreamName($fee['stream_code']). '-'. \common\models\Course::getNameByCode($fee['course_code']);
+$this->title = 'Summary | '. \common\models\Stream::getStreamName($fee['stream_code']). '-'. \common\models\Course::getNameByCode($fee['course_code']);
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
 
-$this->params['breadcrumb'][] = ['label' => 'Dashboard', 'url' => Url::toRoute(['fees/index'])];
+$this->params['breadcrumb'][] = ['label' => 'Dashboard / Fee Detail', 'url' => Url::toRoute(['fees/index'])];
 $this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
 ?>
 <!-- Main container -->

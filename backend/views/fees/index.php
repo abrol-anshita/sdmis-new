@@ -7,10 +7,10 @@ use \yii\helpers\Url;
 /* @var $searchModel common\models\search\FeesSearch */
 /* @var $dataProvider yii\data\ActiveDataProvider */
 
-$this->title = 'Fees Manager';
+$this->title = 'Summary';
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
 $url =  Url::toRoute(['fees/save']);
-$this->params['breadcrumb'][] = ['label' => 'Dashboard', 'url' => Url::toRoute(['fees/index'])];
+$this->params['breadcrumb'][] = ['label' => 'Dashboard / Fees', 'url' => Url::toRoute(['fees/index'])];
 $this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
 $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-search', 'url' => "javascript:;", 'class' => 'js-searchBreadcrumb'];
 $this->params['breadcrumbMenu'][] = ['label' => 'New', 'icon' => 'fa fa-plus', 'url' => $url];

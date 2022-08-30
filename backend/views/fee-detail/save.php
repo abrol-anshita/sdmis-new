@@ -1,5 +1,7 @@
 <?php
-$this->title = (isset($model->id) && $model->id > 0) ? "Update Fee Detail" : "Create Fee Detail";
+use yii\helpers\Url;
+$this->title = (isset($model->id) && $model->id > 0) ? "Update" : "Create";
+$this->params['breadcrumb'][] = ['label' => 'Dashboard / Fee Detail ', 'url' => Url::toRoute(['fee-detail/save'])];
 $this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
 ?>
 <?= \backend\widgets\breadcrumb\BreadcrumbWidget::widget() ?>

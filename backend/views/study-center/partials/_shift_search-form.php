@@ -9,7 +9,7 @@ $form = \yii\bootstrap\ActiveForm::begin([
         'autocomplete' => 'off'
     ]
         ]);
-        $showSearchCls = (isset($searchParams['StudyCenterSearch']) && array_filter($searchParams['StudyCenterSearch'])) ? "" : "hide";
+$showSearchCls = (isset($searchParams['StudyCenterSearch']) && array_filter($searchParams['StudyCenterSearch'])) ? "" : "hide";
 ?>
 
 

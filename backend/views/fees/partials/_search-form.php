@@ -4,8 +4,9 @@ $form = \yii\bootstrap\ActiveForm::begin([
     'action' => \yii\helpers\Url::toRoute(['fees/index']),
     'method' => 'GET',
 ]);
+$showSearchCls = (isset($searchParams['FeesSearch']) && array_filter($searchParams['FeesSearch'])) ? "" : "hide";
 ?>
-<div class="filters-wrapper adm-u-pad7_10">
+<div class="filters-wrapper adm-u-pad7_10 <?= $showSearchCls ?>">
     <div class="adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col4 col4--withButton">
         <div class="form-grider design1">
             <div class="cop-form--container">
