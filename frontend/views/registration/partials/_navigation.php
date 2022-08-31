@@ -653,6 +653,16 @@ use common\models\Student;
                                                     Enrollment by Age
                                                 </a> 
                                             </li>
+                                            <li class="">
+                                                <a href="<?= \Yii::$app->params['adminDomain'] ?>/auth/social-category-wise-students" target="_blank"> 
+                                                    Enrollment by Social Category
+                                                </a> 
+                                            </li>
+                                            <li class="">
+                                                <a href="<?= \Yii::$app->params['adminDomain'] ?>/auth/disability-wise-students" target="_blank"> 
+                                                    Enrollment by Disability
+                                                </a> 
+                                            </li>
                                         </ul>                                     
                                     </li>
                                 </ul>
