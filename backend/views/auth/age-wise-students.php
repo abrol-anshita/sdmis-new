@@ -29,7 +29,7 @@ SUM(CASE WHEN `rpt_enrollment`.`course_code` = 31 AND `rpt_enrollment`.gender = 
 SUM(CASE WHEN `rpt_enrollment`.`course_code` = 31 AND `rpt_enrollment`.gender = 3 THEN 	rpt_enrollment_detail.`no_of_student`	END) obe_c_transgender
 FROM rpt_enrollment
 JOIN rpt_enrollment_detail ON rpt_enrollment.id = rpt_enrollment_detail.`rpt_enrollment_id`
-WHERE rpt_enrollment.`academic_year_code`= 2021
+WHERE rpt_enrollment_detail.rpt_type=1 and rpt_enrollment.`academic_year_code`= 2021
 GROUP BY CASE WHEN `rpt_enrollment_detail`.`rpt_sub_type` <8 THEN '<8'
 WHEN `rpt_enrollment_detail`.`rpt_sub_type` >40 THEN '>40' ELSE `rpt_enrollment_detail`.`rpt_sub_type` END
 ORDER BY  `rpt_enrollment_detail`.`rpt_sub_type`");
