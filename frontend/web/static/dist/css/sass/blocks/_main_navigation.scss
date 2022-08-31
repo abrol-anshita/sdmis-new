@@ -2,6 +2,9 @@
 ================================ */
 .navigation {
     &__wrapper {
+        &.mt-up-20 {
+            margin-top: -20px;
+        }
         background: $blue none repeat scroll 0 0;
         @include margin-top(10);
         &-main {
