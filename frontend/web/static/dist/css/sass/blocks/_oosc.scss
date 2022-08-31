@@ -139,5 +139,25 @@
     }
 }
 
-
+.contact-text {
+    padding-top:10px;
+    padding-bottom: 20px;
+    &__head {
+        @include font-size(18);  
+        @extend .font-exBold;
+        text-transform: uppercase;
+        color: $act_Orange;
+        margin-bottom: 12px;
+    }
+    &__text{
+        width: 100%;
+        position: relative;
+        font-family: $primary-fonts-regular;
+        @include font-size(16);
+        color:#333;
+        margin-bottom: 15px;
+        line-height: 25px;
+    }
+    
+}
 

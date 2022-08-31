@@ -23,4 +23,20 @@ public function actionIjos()
     {
      return $this->render('about-the-journal');
     }
+    public function actionPolicy()
+    {
+     return $this->render('policy');
+    }
+    public function actionPublishingEthics()
+    {
+     return $this->render('publishing-ethics');
+    }
+    public function actionGuidelinesAuthors()
+    {
+     return $this->render('guidelines-authors');
+    }
+    public function actionContact()
+    {
+     return $this->render('contact');
+    }
 }

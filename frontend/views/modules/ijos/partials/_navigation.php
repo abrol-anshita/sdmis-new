@@ -17,13 +17,31 @@ use common\models\Student;
                     <div class="navigation__wrapper-menu">
                         <div class="navigation__wrapper-menu-icon">Menu <i class="fa fa-bars"></i></div>
                             <ul class="menu-section">
-                                <li><a href="javascript:;">Home</a></li>
-                                <li><a href="javascript:;">About the Journal</a></li>
+                                <li><a href="<?= Url::toRoute(['/modules/ijos/ijos']) ?>">Home</a></li>
+                                <li  class="dropdown"><a href="javascript:;">About the Journal</a>
+                                        <ul class="sub-menu"> 
+                                           <li>
+                                                <a href="<?= Url::toRoute(['/modules/ijos/about-journal']) ?>">About Us</a>
+                                            </li>
+                                            <li>
+                                                <a href="javascript:;">Frequency of Publication</a>
+                                            </li>
+                                            <li>
+                                                <a href="javascript:;">Format of Publication</a>
+                                            </li>
+                                            <li>
+                                                <a href="<?= Url::toRoute(['/modules/ijos/policy']) ?>">Policy</a>
+                                            </li>
+                                            <li>
+                                                <a href="<?= Url::toRoute(['/modules/ijos/publishing-ethics']) ?>">Publishing Ethics </a>
+                                            </li>
+                                        </ul>
+                                </li>
                                 <li><a href="javascript:;">Editorial Board</a></li>
-                                <li><a href="javascript:;">Authors’ Guidelines</a></li>
+                                <li><a href="<?= Url::toRoute(['/modules/ijos/guidelines-authors']) ?>">Authors’ Guidelines</a></li>
                                 <li><a href="javascript:;">Issues</a></li>
                                 <li><a href="javascript:;">Announcement</a></li>
-                                <li><a href="javascript:;">Contact</a></li>
+                                <li><a href="<?= Url::toRoute(['/modules/ijos/contact']) ?>">Contact</a></li>
                             </ul>
                     </div> 
                 </div>

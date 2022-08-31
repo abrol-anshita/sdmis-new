@@ -1,3 +1,10 @@
+<?php
+
+use yii\helpers\Url;
+
+?>
+
+
 <?= $this->render('partials/_navigation.php') ; ?>
 
 
@@ -81,7 +88,7 @@
                     <h2 class="head">Important Section</h2>
                     <ul class="itemlist">
                         <li class="item">
-                            <a class="link" href="javascript:;">  
+                            <a class="link" href="<?= Url::toRoute(['/modules/ijos/policy']) ?>">  
                                 <div class="imgwrap">
                                     <img class="u-img" src="http://frontend.sdmis.com/static/dist/images/obe/prospectus-icon.png">
                                 </div>
@@ -90,7 +97,7 @@
                         </li>
 
                         <li class="item">
-                            <a class="link" href="javascript:;">  
+                            <a class="link" href="<?= Url::toRoute(['/modules/ijos/policy']) ?>">  
                                 <div class="imgwrap">
                                     <img class="u-img" src="http://frontend.sdmis.com/static/dist/images/obe/img10.png">
                                 </div>
@@ -100,7 +107,7 @@
                       
                        
                         <li class="item">
-                            <a class="link" href="javascript:;">  
+                            <a class="link" href="<?= Url::toRoute(['/modules/ijos/guidelines-authors']) ?>">  
                                 <div class="imgwrap">
                                     <img class="u-img" src="http://frontend.sdmis.com/static/dist/images/obe/img5.png">
                                 </div>
@@ -108,7 +115,7 @@
                             
                         </li>
                         <li class="item">
-                            <a class="link" href="javascript:;">  
+                            <a class="link" href="<?= Url::toRoute(['/modules/ijos/publishing-ethics']) ?>">  
                                 <div class="imgwrap">
                                     <img class="u-img" src="http://frontend.sdmis.com/static/dist/images/obe/img9.png">
                                 </div>
