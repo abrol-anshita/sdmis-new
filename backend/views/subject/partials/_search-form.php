@@ -57,7 +57,7 @@ $url =  Url::toRoute(['/subject/index']);
                 </div>
             </div>
 
-             <select id="subjectsearch-is_practical"  name="SubjectSearch[is_practical]" >
+             <select id="subjectsearch-is_practical" class="chzn-select" name="SubjectSearch[is_practical]" style="display: none;">
                 <option value="">Is Practical</option>
                 <?php $data = ['1' => 'Yes', '0' => 'No']; ?>
                 <?php foreach($data as $value => $title) : ?>
