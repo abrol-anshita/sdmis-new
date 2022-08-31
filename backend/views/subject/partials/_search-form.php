@@ -57,16 +57,16 @@ $url =  Url::toRoute(['/subject/index']);
                 </div>
             </div>
 
-             <select id="subjectsearch-is_practical" class="chzn-select" name="SubjectSearch[is_practical]" style="display: none;">
+<!--             <select id="subjectsearch-is_practical" class="chzn-select" name="SubjectSearch[is_practical]" style="display: none;">
                 <option value="">Is Practical</option>
                 <?php $data = ['1' => 'Yes', '0' => 'No']; ?>
                 <?php foreach($data as $value => $title) : ?>
                     <option value="<?= $value ?>" <?= (!in_array($model->is_practical,[null,""],true) && $model->is_practical == $value) ? 'selected' : '' ?> ><?= $title;?></option>
                 <?php endforeach; ?>
-                <!-- <option value="1">Yes</option>
-                <option value="0">No</option> -->
-            </select>
-<!--            <div class="form-grider design1">
+                 <option value="1">Yes</option>
+                <option value="0">No</option> 
+            </select>-->
+            <div class="form-grider design1">
                 <div class="form-group dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
                     <div class="form-group field-subjectsearch-is_practical">
 
@@ -85,7 +85,7 @@ $url =  Url::toRoute(['/subject/index']);
                     </div>            
                 </div>
             </div>
-            <div class="form-grider design1">
+           <!-- <div class="form-grider design1">
                 <div class="form-group dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
                     <div class="form-group field-subjectsearch-is_vocational">
 
