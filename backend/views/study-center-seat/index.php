@@ -5,43 +5,32 @@ use yii\grid\GridView;
 use \yii\helpers\Url;
 use yii\widgets\Pjax;
 
-$this->title = 'Study Center Seat Manager';
+$this->title = 'Study Center Seat';
 $this->params['breadcrumbs'][] = ['label' => $this->title];
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
+
+$this->params['breadcrumb'][] = ['label' => 'Dashboard / Study Center', 'url' => Url::toRoute(['study-center-seat/index'])];
+$this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
 ?>
-<div class="page__bar">
-<div class="container">
-    <div class="row">
-        <div class="col-md-12 col-sm-12 col-xs-12">
-            <div class="section">
-                <h2 class="section__heading"><?= $this->title ?></h2>
-            </div>
-        </div>
+
+<!-- Main container -->
+<?= \backend\widgets\breadcrumb\BreadcrumbWidget::widget() ?>
+<div class="adm-c-mainContainer">
+    <div class="adm-c-alert__customized">
+        <?= $this->render('/layouts/partials/flash-message.php') ?>
     </div>
-</div>
-</div>
-<div class="page-main-content">
-    <section class="container" >
-        <?php if(!empty(Yii::$app->request->referrer)): ?> 
-            <div class="fullwidth">
-                <a class="button blue pull-right small" href="<?= Yii::$app->request->referrer; ?>"> <i class="fa fa-arrow-left" aria-hidden="true"></i> Back </a>
-            </div> 
+    <section class="adm-c-tableGrid  adm-c-tableGrid-xs design2" >
+        <div class="adm-c-tableGrid__wrapper"> 
+            <div class="adm-c-tableGrid__wrapper__head">
+                <?php if(!empty(Yii::$app->request->referrer)): ?> 
+            <a class="button blue pull-right small" href="<?= Yii::$app->request->referrer; ?>"> <i class="fa fa-arrow-left" aria-hidden="true"></i> Back </a>
         <?php endif;?>
-        <div class="content-wrap">
-            <div class="row">
-                <div class="col-md-12 col-sm-12 col-xs-12">
-                    <?= $this->render('/layouts/partials/flash-message.php') ?>
-                    <section class="widget__wrapper">
-                        <div class="table__structure table__structure-scrollable">
-                            <div class="table__structure__head">
-                                <div class="section-head">
-                                    <div class="section-head--title"><?= $this->title; ?></div>
-                                    <div class="section-head__optionSets">
-                                        <div class="section-head__optionSets--filter" style="flex:none;"><i class="fa fa-search"></i>&nbsp;&nbsp;Search <i class="icon fa fa-angle-down"></i></div>
-                                    </div>
-                                </div>
-                                <?php //echo$this->render('/study-center-seat/partials/_search-form.php', ['model' => $searchModel]) ?>
-                            </div>
+            </div>
+                
+            <div class="adm-c-tableGrid__container">
+                <div class="adm-c-tableGrid__box table-responsive">
+                <div class="table__structure table__structure-scrollable">
+                    <div class="table__structure__head"></div>
                             <?php Pjax::begin(['id' => 'studyCenterList']); ?>
                             <?php
                             $gridView = GridView::begin([
@@ -125,7 +114,7 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                                 },
                                             ],
                                             [
-                                                'header' => 'ACTION',
+                                                'header' => 'Action',
                                                 'class' => 'yii\grid\ActionColumn',
                                                 'template' => '{update}',
                                                 'buttons' => [
@@ -138,7 +127,7 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                                                 ]), [
                                                                     'title' => Yii::t('yii', 'Update'),
                                                                     'data-pjax' => '0',
-                                                                    'class' => 'update'
+                                                                    'class' => 'update action-bars__link'
                                                         ]);
                                                     },
                                                         ],
@@ -157,9 +146,7 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                     ?>
                                     <?php Pjax::end() ?>
                         </div>
-                    </section>
-                </div> 
-            </div>
-        </div>
-    </section>
-</div>
+                    </div>
+                </div>
+         
+     

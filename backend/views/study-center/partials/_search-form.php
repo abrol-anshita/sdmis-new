@@ -15,12 +15,13 @@ $form = \yii\bootstrap\ActiveForm::begin([
 
         
     ]
-]);
+        ]);
+
 $showSearchCls = (isset($searchParams['StudyCenterSearch']) && array_filter($searchParams['StudyCenterSearch'])) ? "" : "hide";
 ?>
 
 
-<div class="filters-wrapper adm-u-pad7_10  <?= $showSearchCls ?>">
+<div class="filters-wrapper adm-u-pad7_10 <?= $showSearchCls ?>">
     <div class="adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col4 col4--withButton">
         <div class="form-grider design1">
             <div class="cop-form--container">
@@ -199,11 +200,6 @@ $showSearchCls = (isset($searchParams['StudyCenterSearch']) && array_filter($sea
         </div>
     </div>
 </div>
-        </li>
-        <li class="action-button">
-            <?= \yii\helpers\Html::submitButton('Search', ['class' => 'button blue small', 'type' => 'submit']) ?>
-        </li>
-    </ul>
 </div>
 <?php \yii\bootstrap\ActiveForm::end(); ?>
 <?php

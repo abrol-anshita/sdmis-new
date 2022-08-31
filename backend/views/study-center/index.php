@@ -5,8 +5,7 @@ use yii\grid\GridView;
 use \yii\helpers\Url;
 use yii\widgets\Pjax;
 
-$this->title = 'Study Center Manager';
-$this->params['breadcrumbs'][] = ['label' => $this->title];
+
 $genderList = \common\models\StudyCenter::getGenderForList();
 $studyCenterTypes = common\models\StudyCenter::getStudyCenterType();
 $studyCenterCategories = common\models\StudyCenter::getStudyCenterCategories();
@@ -21,18 +20,18 @@ if(Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()){
 if(Yii::$app->user->hasMakerRole() || Yii::$app->user->hasStudyCenterAccrediationRole()){
     $actions = '{update}';
 }
-   
-$this->title = 'Summary';
-$this->params['breadcrumbs'][] = ['label' => 'Country'];
+
 $url =  Url::toRoute(['study-center/save']);
-$noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
-$this->registerJs('LocationController.createUpdate();');
-$this->params['breadcrumb'][] = ['label' => 'Dashboard / Study Center Manager', 'url' => Url::toRoute(['study-center/save'])];
+
+$this->title = 'Summary';
+
+$this->params['breadcrumb'][] = ['label' => 'Dashboard / Study Center', 'url' => Url::toRoute(['study-center/save'])];
 $this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
 $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-search', 'url' => "javascript:;", 'class' => 'js-searchBreadcrumb'];
-if(!Yii::$app->user->hasMakerRole()){
+if(Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasStudyCenterAccrediationRole()){
 $this->params['breadcrumbMenu'][] = ['label' => 'New', 'icon' => 'fa fa-plus', 'url' => $url];
 }
+
 ?>
 <!-- Main container -->
 <?= \backend\widgets\breadcrumb\BreadcrumbWidget::widget() ?>
@@ -55,11 +54,12 @@ $this->params['breadcrumbMenu'][] = ['label' => 'New', 'icon' => 'fa fa-plus', '
                                         'tableOptions' => [
                                             'class' => 'table'
                                         ],
-                                        'summary' => "<div class='summary'>Showing <b>{begin} - {end}</b> of <b>{totalCount}</b> items.</div>",
+                                        'summary' => "<div class=''>Showing <strong>{begin} - {end}</strong> of <strong>{totalCount}</strong> items.</div>",
                                         'layout' => "<div class='summary adm-u-flexed adm-u-align-center adm-u-justify-btw cmb-15'><div class='grid__results-summary'>{summary}</div><div class='summary-actions'>{pager}</div></div><div class='adm-c-tableGrid__box table-responsive withScroll $noDataClass'>{items}</div><div class='summary adm-u-flexed adm-u-align-center adm-u-justify-btw cmb-15'><div class='grid__results-summary'>{summary}</div><div class='summary-actions'>{pager}</div></div>",
                                         'dataProvider' => $dataProvider,
                                         'filterSelector' => "input[name='CountrySearch[search]']",
                                         'emptyTextOptions' => ['class' => 'empty text-center'],
+                                        'formatter' => ['class' => 'yii\i18n\Formatter', 'nullDisplay' => ''],
                                         'pager' => [
                                             'options' => ['class' =>  'pagination  cmr-10'],
                                             'prevPageLabel' => 'Previous',
@@ -80,7 +80,7 @@ $this->params['breadcrumbMenu'][] = ['label' => 'New', 'icon' => 'fa fa-plus', '
                                                 'sortLinkOptions' => ['class' => 'sort'],
                                                 'value' => function ($model) {
                                                     //if ($model->is_active == 1) {
-                                                        return Html::a("<span class='badge badge' ><span class='title'>Change Status</span> <i class='fa fa-spin fa-spinner spinner'></i></span>", "javascript:;", ['class' => 'updateStatus', 'title' => 'Active','data-guid' => $model->guid, 'data-status' => $model->is_active]);
+                                                        return Html::a("<span class='badge badge-info' ><span class='title'>Change Status</span> <i class='fa fa-spin fa-spinner spinner'></i></span>", "javascript:;", ['class' => 'updateStatus', 'title' => 'Active','data-guid' => $model->guid, 'data-status' => $model->is_active]);
 //                                                    }
 //                                                    elseif($model->is_active == 0) {
 //                                                        return Html::a("<span class='badge badge-danger'><span class='title'>Inactive</span> <i class='fa fa-spin fa-spinner spinner'></i></span>", 'javascript:;', ['class' => 'updateStatus', 'title' => 'Inactive','data-guid' => $model->guid]);
@@ -275,55 +275,36 @@ $this->params['breadcrumbMenu'][] = ['label' => 'New', 'icon' => 'fa fa-plus', '
                                                 'class' => 'yii\grid\ActionColumn',
                                                 'template' => $actions,
                                                 'visible' => Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasStudyCenterAccrediationRole()  ,
-                                                'template' => '<div class="dropdown scrolling__element--dropdown">'
-                                    . '<a data-toggle="dropdown" class="dropdown-toggle" href="javascript:;" aria-expanded="false"><span class="icon fa fa-cog"></span>Action</a>'
+                                                'template' => '<div class="action-bars dropdown show">'
+                                    . '<a data-toggle="dropdown" class="dropdown-toggle" href="javascript:;" aria-expanded="false"><div class="action-bars__label"> <span class="icon fa fa-cog"></span> Action</div></a>'
                                     . '<ul class="dropdown-menu dropdown-withArrow dropdown-menu-right">'
                                     . '{update}{delete}{logs}{comment}{view}{vocational-subjects}'
                                     . '</ul>'
                                     . '</div>',
                                                 'buttons' => [
                                                     'update' => function ($url, $model, $key) {
-//                                                        return Html::a('<i class="fa fa-edit"></i>', Url::toRoute(['study-center/save', 'guid' => $model->guid]), [
-//                                                                    'title' => Yii::t('yii', 'Update'),
-//                                                                    'data-pjax' => '0',
-//                                                                    'class' => 'update'
-//                                                        ]);
-                                                       return '<li><a class="update"  href="' . yii\helpers\Url::toRoute(['study-center/save', 'guid' => $model->guid]) . '" target="_blank"><i class="fa fa-edit"></i> Update Details </a></li>'; 
+//                                                       
+                                                       return '<li><a class="dropdown-item action-bars__link update"  href="' . yii\helpers\Url::toRoute(['study-center/save', 'guid' => $model->guid]) . '" target="_blank"><i class="fa fa-edit"></i> Update Details </a></li>'; 
                                                     },
                                                     'delete' => function ($url, $model, $key) {
-//                                                            return Html::a('<i class="fa fa-trash"></i>', yii\helpers\Url::toRoute(['study-center/delete', 'guid' => $model->guid]), [
-//                                                                'title' => Yii::t('yii', 'Delete'),
-//                                                                'class' => 'delete deleteRecord'
-//                                                            ]);
-                                                        return '<li><a class="delete deleteRecord" href="' . yii\helpers\Url::toRoute(['study-center/delete', 'guid' => $model->guid]) . '" target="_blank"><i class="fa fa-trash"></i> Delete </a></li>';   
+//                                                            
+                                                        return '<li><a class="dropdown-item action-bars__link delete deleteConfirmation " href="' . yii\helpers\Url::toRoute(['study-center/delete', 'guid' => $model->guid]) . '" target="_blank"><i class="fa fa-trash"></i> Delete </a></li>';   
                                                         },
                                                     'logs' => function ($url, $model, $key) {
-//                                                        return Html::a('<i class="fa fa-eye"></i>', Url::toRoute(['study-center/view', 'guid' => $model->guid]), [
-//                                                                    'title' => Yii::t('yii', 'Status Logs'),
-//                                                                    'data-pjax' => '0',
-//                                                                    'class' => 'update'
-//                                                        ]);
-                                                        return '<li><a class="update" href="' . yii\helpers\Url::toRoute(['study-center/view', 'guid' => $model->guid]) . '" target="_blank"><i class="fa fa-eye"></i> Status Logs </a></li>';   
+//                                                       
+                                                        return '<li><a class="dropdown-item action-bars__link update" href="' . yii\helpers\Url::toRoute(['study-center/view', 'guid' => $model->guid]) . '" target="_blank"><i class="fa fa-eye"></i> Status Logs </a></li>';   
                                                     },
                                                     'comment' => function ($url, $model, $key) {
-//                                                        return Html::a('<i class="fa fa-comment"></i>', Url::toRoute(['study-center/add-remark', 'guid' => $model->guid]), [
-//                                                                    'title' => Yii::t('yii', 'Add Remark'),
-//                                                                    'data-pjax' => '0',
-//                                                                    'class' => 'update'
-//                                                        ]);
-                                                        return '<li><a class="update" href="' . yii\helpers\Url::toRoute(['study-center/add-remark', 'guid' => $model->guid]) . '" target="_blank"><i class="fa fa-comment"></i> Add Remark </a></li>';
+//                                                        
+                                                        return '<li><a class="dropdown-item action-bars__link update" href="' . yii\helpers\Url::toRoute(['study-center/add-remark', 'guid' => $model->guid]) . '" target="_blank"><i class="fa fa-comment"></i> Add Remark </a></li>';
                                                     },
                                                     'view' => function ($url, $model, $key) {
-//                                                        return Html::a('<i class="fa fa-eye"></i>', Url::toRoute(['study-center/remark', 'guid' => $model->guid]), [
-//                                                                    'title' => Yii::t('yii', 'View Remark'),
-//                                                                    'data-pjax' => '0',
-//                                                                    'class' => 'update'
-//                                                        ]);
-                                                        return '<li><a class="update" href="' . yii\helpers\Url::toRoute(['study-center/remark', 'guid' => $model->guid]) . '" target="_blank"><i class="fa fa-eye"></i> View Remark </a></li>';
+//                                                        
+                                                        return '<li><a class="dropdown-item action-bars__link update" href="' . yii\helpers\Url::toRoute(['study-center/remark', 'guid' => $model->guid]) . '" target="_blank"><i class="fa fa-eye"></i> View Remark </a></li>';
                                                     },
                                                     'vocational-subjects' => function ($url, $model, $key) {
                                                       if($model->category == \common\models\StudyCenter::CATEGORY_OBE){
-                                                        return '<li><a class="update"  href="' . yii\helpers\Url::toRoute(['study-centre-subject/study-centre-subject-save', 'guid' => $model->guid]) . '" target="_blank"><i class="fa fa-edit"></i> Vocational Subject Details </a></li>'; 
+                                                        return '<li><a class="dropdown-item action-bars__link update"  href="' . yii\helpers\Url::toRoute(['study-centre-subject/study-centre-subject-save', 'guid' => $model->guid]) . '" target="_blank"><i class="fa fa-edit"></i> Vocational Subject Details </a></li>'; 
                                                       }
                                                     },
                                                     
@@ -338,7 +319,7 @@ $this->params['breadcrumbMenu'][] = ['label' => 'New', 'icon' => 'fa fa-plus', '
                                                     ],
                                                             
                                                     [
-                                                'header' => 'ACTION',
+                                                'header' => 'Action',
                                                 'class' => 'yii\grid\ActionColumn',
                                                 'template' => '{password}',
                                                 'visible' => Yii::$app->user->hasMakerRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasRegionalCenterRole(),
@@ -371,7 +352,6 @@ $this->params['breadcrumbMenu'][] = ['label' => 'New', 'icon' => 'fa fa-plus', '
                 </div> 
             </div>
         </div>
-    </section>
 </div>
 <div id="statusModal"  class="modal modal__wrapper fade" tabindex="-1" role="dialog"  aria-labelledby="gridSystemModalLabel">
     <div class="modal-dialog" role="document">

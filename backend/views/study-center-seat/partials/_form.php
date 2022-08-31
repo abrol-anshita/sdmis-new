@@ -15,85 +15,69 @@ $form = ActiveForm::begin([
             ],
         ]);
 ?>
-<div class="row">
-        <div class="is__review-container">
-            <div class="is__review-section">
-                <div class="is__review-section--title"><span class="text">Study Center Seat</span></div> 
-                <ul class="is__review-section__list">
-                    <li>
-                        <span class="is__review-section__list--field">Study Center Name</span>
-                        <span class="is__review-section__list--detail">
-                            <?=
-                                isset($model->study_center_id) ? $model->studyCenter->name : '';
-                            ?>
-                        </span>
-                    </li>
-                    <li>
-                        <span class="is__review-section__list--field">Stream</span>
-                        <span class="is__review-section__list--detail">
-                            <?=
+<div class="clearfix"></div>
+<div class="u-generic__box design2">
+  <div class="adm-c-readOnly__screen design1">
+    <div class="adm-c-sectionHeader design4">
+      <div class="adm-c-sectionHeader__container">
+        <div class="adm-c-sectionHeader__label">
+          <div class="adm-c-sectionHeader__label__title fs16__medium">Study Center Seat</div>   
+        </div>
+      </div>
+    </div>
+            <div class="adm-c-readOnly__screen__container">
+              <ul class="adm-c-readOnly__screen__container__grid col2">
+                <li class="adm-c-readOnly__screen__container__list">
+                  <div class="field-label">Study Center Name</div>
+                  <div class="field-value"><?= isset($model->study_center_id) ? $model->studyCenter->name : '';?></div>
+                </li>
+                <li class="adm-c-readOnly__screen__container__list">
+                  <div class="field-label">Stream</div>
+                  <div class="field-value"><?=
                                 isset($model->stream_code) ? $model->streamCode->name : '';
-                            ?>
-                        </span>
-                    </li>
-                    <li>
-                        <span class="is__review-section__list--field">Block</span>
-                        <span class="is__review-section__list--detail">
-                            <?=
+                            ?> </div>
+                </li>
+                <li class="adm-c-readOnly__screen__container__list">
+                  <div class="field-label">Block</div>
+                  <div class="field-value"><?=
                                 isset($model->block_code) ? $model->blockCode->name : '-';
-                            ?>
-                        </span>
-                    </li>
-                    <li>
-                        <span class="is__review-section__list--field">Academic Year</span>
-                        <span class="is__review-section__list--detail">
-                            <?=
+                            ?> </div>
+                </li>
+                <li class="adm-c-readOnly__screen__container__list">
+                  <div class="field-label">Academic Year</div>
+                  <div class="field-value"><?=
                                 isset($model->academic_year_code) ? $model->academicYearCode->name : '-';
-                            ?>
-                        </span>
-                    </li>
-                    <li>
-                        <span class="is__review-section__list--field">Seats Consumed</span>
-                        <span class="is__review-section__list--detail">
-                            <?=
+                            ?> </div>
+                </li>
+                <li class="adm-c-readOnly__screen__container__list">
+                  <div class="field-label">Seats Consumed</div>
+                  <div class="field-value"><?=
                                 isset($model->seats_consumed) ? $model->seats_consumed : '-';
-                            ?>
-                        </span>
-                    </li>
-                    <li>
-                        <span class="is__review-section__list--field">Preference 1</span>
-                        <span class="is__review-section__list--detail">
-                            <?=
+                            ?> </div>
+                </li>
+                <li class="adm-c-readOnly__screen__container__list">
+                  <div class="field-label">Preference 1</div>
+                  <div class="field-value"><?=
                                 isset($model->preference1) ? $model->preference1 : '-';
-                            ?>
-                        </span>
-                    </li>
-                    <li>
-                        <span class="is__review-section__list--field">Seats Available</span>
-                        <span class="is__review-section__list--detail">
-                            <?=
+                            ?> </div>
+                </li>
+                <li class="adm-c-readOnly__screen__container__list">
+                  <div class="field-label">Seats Available</div>
+                  <div class="field-value"><?=
                                 $form->field($model, 'seats_available')->textInput([
                                     'autofocus' => false,
                                     'maxlength' => true,
                                     'class' => 'c9n-ippt',
                                     'placeholder' => 'Code'
                                 ])->label(false);
-                            ?>
-                        </span>
-                    </li>
-                </ul>
-            </div>
-    </div>
-</div>
-
-<div class="row">
-    <div class="col-md-12 col-xs-12">
-        <div class="form-group">
-            <div class="grouping equal-button grouping__leftAligned">
-                <?= Html::submitButton((!isset($model->id) || $model->id <= 0) ? 'Create' : 'Update', ['class' => 'button blue small', 'name' => 'button']) ?>
-                <a href="<?= Url::toRoute(['study-center-seat/index', 'studyCenterId' => $studyCenterId]) ?>" class="button grey small">Cancel</a>            
+                            ?> </div>
+                        </li>
+                    </ul>
+                </div>
             </div>
         </div>
-    </div>
-</div>
+        <div class="adm-u-flexed adm-u-justify-start cmt-20">
+            <?= Html::submitButton((!isset($model->id) || $model->id <= 0) ? 'Create' : 'Update', ['class' => 'btn btn-primary adm-u-pad10_30 theme-button mb-3', 'name' => 'button']) ?>
+            <a href="<?= Url::toRoute(['study-center-seat/index', 'studyCenterId' => $studyCenterId]) ?>" class="btn adm-u-pad10_30 ml-3 mb-3 btn-secondary">Cancel</a>            
+        </div>    
 <?php ActiveForm::end(); ?>

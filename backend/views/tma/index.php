@@ -139,6 +139,9 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
                         $gridView->end();
                         ?> 
                         </div>
-                </section>
-                
+                    </div>
+                </div>
+            </section>
+        </div>
+      
 

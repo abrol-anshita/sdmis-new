@@ -17,7 +17,7 @@ $actionDropdown = "<div class='adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u
             ."<div class='form-grider design1'>"
             . "<div class='cop-form--container'>"
             . "<div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48'>"
-            . "<select class='chzn-select selectAction'"
+            . "<select class='chzn-select selectAction'>"
             . "<option value=''>Select Action</option>"
             . "<option value='bulkTmaUnallocate'>Un-Allocate Tma</option>";
             $actionDropdown .= "</select>"
