@@ -6,12 +6,14 @@ use yii\bootstrap\ActiveForm;
 use yii\helpers\ArrayHelper;
 
 $searchParams = Yii::$app->request->queryParams;
-$showSearchCls = (isset($searchParams['SubjectSearch']) && !empty($searchParams['SubjectSearch'])) ? "" : "hide";
-
-$url =  Url::toRoute(['/subject/index']);
-
+$form = \yii\bootstrap\ActiveForm::begin([
+            'id' => 'userSearchForm',
+            'action' => \yii\helpers\Url::toRoute(['subject/index']),
+            'method' => 'GET',
+        ]);
+$showSearchCls = (isset($searchParams['SubjectSearch']) && array_filter($searchParams['SubjectSearch'])) ? "" : "hide";
 ?>
- <form id="SubjectSearchForm" class="widget__wrapper-searchFilter" action=<?=$url ?> method="GET" >    
+    
 <div class="filters-wrapper  adm-u-pad7_10 <?= $showSearchCls ?>">
    
         <div class="adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col4 col4--withButton">
@@ -20,9 +22,15 @@ $url =  Url::toRoute(['/subject/index']);
                 <div class="form-group dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
                     <div class="form-group field-subjectsearch-code">
 
-                        <input type="text" id="subjectsearch-code" class="cop-form--container-field fs14__regular adm-u-fieldHeight48" name="SubjectSearch[code]" autofocus="" placeholder="Code">
+<!--                        <input type="text" id="subjectsearch-code" class="cop-form--container-field fs14__regular adm-u-fieldHeight48" name="SubjectSearch[code]" autofocus="" placeholder="Code">
 
-                        <p class="help-block help-block-error"></p>
+                        <p class="help-block help-block-error"></p>-->
+                         <?=
+                            $form->field($model, 'code')->textInput([
+                                'placeholder' => 'Code',
+                                'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+                            ])->label(FALSE)
+                        ?>
                     </div>  
                 </div>
             </div>
@@ -30,19 +38,23 @@ $url =  Url::toRoute(['/subject/index']);
                 <div class="form-group dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
                     <div class="form-group field-subjectsearch-course_code">
 
-                        <select id="subjectsearch-course_code" class="chzn-select" name="SubjectSearch[course_code]" style="display: none;">
+<!--                        <select id="subjectsearch-course_code" class="chzn-select" name="SubjectSearch[course_code]" style="display: none;">
                             <option value="">Select Course</option>
                             <?php $data = common\models\Course::getCourseDropdown(); ?>
                             <?php foreach($data as $value => $title) : ?>
                                 <option value="<?= $value ?>" <?= $model->course_code == $value ? 'selected' : '' ?> ><?= $title;?></option>
                             <?php endforeach; ?>
-                            <!-- <option value="">Select Course</option>
+                             <option value="">Select Course</option>
                             <option value="2">Secondary</option>
-                            <option value="3">Senior Secondary</option> -->
-                        </select>
-                        
-
-                        <p class="help-block help-block-error"></p>
+                            <option value="3">Senior Secondary</option> 
+                        </select>-->
+                        <?=
+                            $form->field($model, 'course_code', [
+                                'template' => "{label}\n{input}\n{hint}\n{error}",
+                            ])
+                            ->dropDownList(common\models\Course::getCourseDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Course']
+                            )->label(FALSE);
+                        ?>
                     </div>            
                 </div>
             </div>
@@ -50,9 +62,15 @@ $url =  Url::toRoute(['/subject/index']);
                 <div class="form-group dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
                     <div class="form-group field-subjectsearch-name">
 
-                        <input type="text" id="subjectsearch-name" class="cop-form--container-field fs14__regular adm-u-fieldHeight48" name="SubjectSearch[name]" autofocus="" placeholder="Name">
+<!--                        <input type="text" id="subjectsearch-name" class="cop-form--container-field fs14__regular adm-u-fieldHeight48" name="SubjectSearch[name]" autofocus="" placeholder="Name">
 
-                        <p class="help-block help-block-error"></p>
+                        <p class="help-block help-block-error"></p>-->
+                        <?=
+                            $form->field($model, 'name')->textInput([
+                                'placeholder' => 'Name',
+                                'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+                            ])->label(FALSE)
+                        ?>
                     </div>            
                 </div>
             </div>
@@ -63,14 +81,21 @@ $url =  Url::toRoute(['/subject/index']);
                 <div class="form-group dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
                     <div class="form-group field-subjectsearch-is_practical">
 
-                        <select id="subjectsearch-is_practical" class="chzn-select" name="SubjectSearch[is_practical]" style="display: none;">
+<!--                        <select id="subjectsearch-is_practical" class="chzn-select" name="SubjectSearch[is_practical]" style="display: none;">
                             <option value="">Is Practical</option>
                             <?php $data = ['1' => 'Yes', '0' => 'No']; ?>
                             <?php foreach($data as $value => $title) : ?>
                                 <option value="<?= $value ?>" <?= (!in_array($model->is_practical,[null,""],true) && $model->is_practical == $value) ? 'selected' : '' ?> ><?= $title;?></option>
                             <?php endforeach; ?>
                         </select>
-                        <p class="help-block help-block-error"></p>
+                        <p class="help-block help-block-error"></p>-->
+                        <?=
+                          $form->field($model, 'is_practical', [
+                                'template' => "{label}\n{input}\n{hint}\n{error}",
+                            ])
+                            ->dropDownList(['1' => 'Yes', '0' => 'No'], ['class' => 'chzn-select', 'prompt' => 'Is Practical']
+                            )->label(FALSE);
+                          ?>
                     </div>            
                 </div>
                 </div>
@@ -85,4 +110,4 @@ $url =  Url::toRoute(['/subject/index']);
         </div>
    
 </div>
-      </form>
+      <?php \yii\bootstrap\ActiveForm::end(); ?>
