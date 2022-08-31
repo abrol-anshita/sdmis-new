@@ -57,7 +57,16 @@ $url =  Url::toRoute(['/subject/index']);
                 </div>
             </div>
 
-            <div class="form-grider design1">
+             <select id="subjectsearch-is_practical"  name="SubjectSearch[is_practical]" >
+                <option value="">Is Practical</option>
+                <?php $data = ['1' => 'Yes', '0' => 'No']; ?>
+                <?php foreach($data as $value => $title) : ?>
+                    <option value="<?= $value ?>" <?= (!in_array($model->is_practical,[null,""],true) && $model->is_practical == $value) ? 'selected' : '' ?> ><?= $title;?></option>
+                <?php endforeach; ?>
+                <!-- <option value="1">Yes</option>
+                <option value="0">No</option> -->
+            </select>
+<!--            <div class="form-grider design1">
                 <div class="form-group dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
                     <div class="form-group field-subjectsearch-is_practical">
 
@@ -67,8 +76,8 @@ $url =  Url::toRoute(['/subject/index']);
                             <?php foreach($data as $value => $title) : ?>
                                 <option value="<?= $value ?>" <?= (!in_array($model->is_practical,[null,""],true) && $model->is_practical == $value) ? 'selected' : '' ?> ><?= $title;?></option>
                             <?php endforeach; ?>
-                            <!-- <option value="1">Yes</option>
-                            <option value="0">No</option> -->
+                             <option value="1">Yes</option>
+                            <option value="0">No</option> 
                         </select>
                         
 
@@ -86,8 +95,8 @@ $url =  Url::toRoute(['/subject/index']);
                             <?php foreach($data as $value => $title) : ?>
                                 <option value="<?= $value ?>" <?= (!in_array($model->is_vocational,[null,""],true) && $model->is_vocational == $value) ? 'selected' : '' ?> ><?= $title;?></option>
                             <?php endforeach; ?>
-                            <!-- <option value="1">Yes</option>
-                            <option value="0">No</option> -->
+                             <option value="1">Yes</option>
+                            <option value="0">No</option> 
                         </select>
                         
 
@@ -105,15 +114,15 @@ $url =  Url::toRoute(['/subject/index']);
                             <?php foreach($data as $value => $title) : ?>
                                 <option value="<?= $value ?>" <?= (!in_array($model->on_demand,[null,""],true) && $model->on_demand == $value) ? 'selected' : '' ?> ><?= $title;?></option>
                             <?php endforeach; ?>
-                            <!-- <option value="1">Yes</option>
-                            <option value="0">No</option> -->
+                             <option value="1">Yes</option>
+                            <option value="0">No</option> 
                         </select>
                         
 
                         <p class="help-block help-block-error"></p>
                     </div>            
                 </div>
-            </div>
+            </div>-->
 
             <div class="filters-wrapper__action">
                 <div class="adm-c-button cml-10">
