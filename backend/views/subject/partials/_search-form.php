@@ -11,9 +11,9 @@ $showSearchCls = (isset($searchParams['SubjectSearch']) && !empty($searchParams[
 $url =  Url::toRoute(['/subject/index']);
 
 ?>
-
+ <form id="SubjectSearchForm" class="widget__wrapper-searchFilter" action=<?=$url ?> method="GET" >    
 <div class="filters-wrapper  adm-u-pad7_10 <?= $showSearchCls ?>">
-    <form id="SubjectSearchForm" class="widget__wrapper-searchFilter" action="/subject/index" method="GET" autocomplete="off">    
+   
         <div class="adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col4 col4--withButton">
         
             <div class="form-grider design1">
@@ -83,5 +83,6 @@ $url =  Url::toRoute(['/subject/index']);
                 </div>
             </div>
         </div>
-    </form>
+   
 </div>
+      </form>
