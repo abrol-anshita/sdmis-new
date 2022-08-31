@@ -12,7 +12,27 @@ $showSearchCls = (isset($searchParams['SubjectExpertSearch']) && array_filter($s
 
 <div class="filters-wrapper adm-u-pad7_10 <?= $showSearchCls ?>">
     <div class="adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col4 col4--withButton">
-        <div class="form-grider design1">
+    <div class="form-grider design1">
+            <div class="cop-form--container">
+                <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+                <?php if(Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole()) : ?>
+                  <?=
+                        $form->field($model, 'regionalCenterCode', [
+                            'template' => "{label}\n{input}\n{hint}\n{error}",
+                        ])
+                        ->dropDownList(
+                            \common\models\Regional::getRegionalCenterDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Regional Centre']
+                        )->label(FALSE);
+                  ?>
+                   <?php endif; ?>
+                       
+                </div>
+            </div>
+        </div>  
+    
+    
+    
+    <!-- <div class="form-grider design1">
             <div class="cop-form--container">
                 <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
                 <?php if(Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()) : ?>
@@ -26,7 +46,7 @@ $showSearchCls = (isset($searchParams['SubjectExpertSearch']) && array_filter($s
                  <?php endif; ?> 
                 </div>
             </div>
-        </div>
+        </div> -->
         <div class="form-grider design1">
             <div class="cop-form--container">
                 <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
@@ -56,7 +76,7 @@ $showSearchCls = (isset($searchParams['SubjectExpertSearch']) && array_filter($s
                 </div>
             </div>
         </div>
-        <div class="form-grider design1">
+        <div c+lass="form-grider design1">
             <div class="cop-form--container">
                 <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
                 <?=
@@ -74,7 +94,7 @@ $showSearchCls = (isset($searchParams['SubjectExpertSearch']) && array_filter($s
                 <?=
                 $form->field($model, 'email')->textInput([
                     'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
-                    'placeholder' => 'email'
+                    'placeholder' => 'Email'
                 ])->label(FALSE);
                 ?>
                 </div>
@@ -86,7 +106,7 @@ $showSearchCls = (isset($searchParams['SubjectExpertSearch']) && array_filter($s
                 <?=
                 $form->field($model, 'mobile')->textInput([
                     'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
-                    'placeholder' => 'mobile'
+                    'placeholder' => 'Mobile'
                 ])->label(FALSE);
                 ?>
                 </div>

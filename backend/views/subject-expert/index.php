@@ -186,11 +186,13 @@
                                              'autoLogin' => function ($url, $model, $key) {
                                                  return '<li><a  class="dropdown-item" href="' .yii\helpers\Url::toRoute(['user/auto-login', 'guid' => $model->user->guid]). '" target ="_blank"><i class="icon fas fa-key"></i> Auto Login </a></li>';
                                              },
-                                         
-                                          
                                              
-                                            'delete' => function ($url, $model, $key) {
-                                                return Html::a('<i class="far fa-trash-alt">Delete</i>', yii\helpers\Url::toRoute(['subject-expert/delete', 'guid' => $model->guid]), [
+     
+                                          
+
+                                             'delete' => function ($url, $model, $key) {
+                                                return Html::a('<i class="icon far fa-trash-alt"> Delete</i>', yii\helpers\Url::toRoute(['subject-expert/delete', 'guid' => $model->guid]), [
+
                                                     'title' => Yii::t('yii', 'Delete'),
                                                     'data-confirm' => Yii::t('yii', 'Are you sure to delete this record?'),
                                                     'data-method' => 'post',

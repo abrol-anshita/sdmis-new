@@ -34,11 +34,10 @@ $form = ActiveForm::begin([
                             'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
                             'errorOptions' => ['class' => ' cop-form--help-block'],
                             'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'>{input}</div>{hint}\n{error}"
-                        ])->textInput([
+                        ])->passwordInput([
                             'autofocus' => true,
                             'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
                             'autocomplete' => 'off',
-                            
                             'placeholder' => 'New Password'
                         ])->label('New Password');
                     ?>   
@@ -48,11 +47,10 @@ $form = ActiveForm::begin([
                             'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
                             'errorOptions' => ['class' => ' cop-form--help-block'],
                             'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'>{input}</div>{hint}\n{error}"
-                        ])->textInput([
+                        ])->passwordInput([
                             'autofocus' => true,
                             'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
                             'autocomplete' => 'off',
-                            
                             'placeholder' => 'Confirm New Password'
                         ])->label('Confirm New Password');
                     ?>   
