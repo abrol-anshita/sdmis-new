@@ -584,7 +584,7 @@ $this->title = 'Dashboard';
                                     </div>
                                     <div class="counters__wrapper__main--tile clr3">  
                                         <div class="counters__wrapper__main--tile--title">
-                                            Edmingle Resources
+                                            Live Classes
                                         </div>
                                         <div class="counters__wrapper__main--tile__action">
                                             <ul>
