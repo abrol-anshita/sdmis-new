@@ -5,9 +5,11 @@ $form = \yii\bootstrap\ActiveForm::begin([
     'action' => \yii\helpers\Url::toRoute(['course-group-subject/index']),
     'method' => 'GET',
 ]);
+
+$showSearchCls = (isset($searchParams['CourseGroupSubjectSearch']) && array_filter($searchParams['CourseGroupSubjectSearch'])) ? "" : "hide";
 ?>
 
-<div class="filters-wrapper  hide adm-u-pad7_10 " <?= (isset($searchParams['CourseGroupSubjectSearch']) && !empty($searchParams['CourseGroupSubjectSearch'])) ? "style='display:block;'": "" ?>>
+<div class="filters-wrapper adm-u-pad7_10 <?= $showSearchCls ?>">
   <div class="adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col4 col4--withButton">
     <div class="form-grider design1">
       <div class="cop-form--container">

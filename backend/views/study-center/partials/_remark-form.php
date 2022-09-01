@@ -13,26 +13,18 @@ $form = ActiveForm::begin([
     ],
 ]);
 ?>
-<div class="row">
-    <div class="col-md-12 col-sm-12 col-xs-12">
+    <div class="adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col12">
         <?=
         $form->field($model, 'message')->textInput([
             'autofocus' => true,
-            'class' => 'c9n-ippt',
+            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
             // 'readonly' => !$model->isNewRecord,
             'placeholder' => 'Add Remark'
         ])->label('Remark');
         ?>
     </div>
-</div>
-<div class="row">
-    <div class="col-md-12 col-xs-12">
-        <div class="form-group">
-            <div class="grouping equal-button grouping__leftAligned">
-                <?= Html::submitButton('Add', ['class' => 'button blue small', 'name' => 'button']) ?>
-                <a href="<?= Url::toRoute(['study-center/index']) ?>" class="button grey small">Cancel</a>            
-            </div>
-        </div>
+    <div class="adm-u-flexed adm-u-justify-start cmt-20">    
+        <?= Html::submitButton('Add', ['class' => 'btn btn-primary adm-u-pad10_30 theme-button mb-3', 'name' => 'button']) ?>
+        <a href="<?= Url::toRoute(['study-center/index']) ?>" class="btn  adm-u-pad10_30 ml-3 mb-3 btn-secondary">Cancel</a>            
     </div>
-</div>
 <?php ActiveForm::end(); ?>

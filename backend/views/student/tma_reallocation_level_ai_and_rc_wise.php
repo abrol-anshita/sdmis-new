@@ -47,9 +47,9 @@ $form = \yii\bootstrap\ActiveForm::begin([
             <div class="col-md-12 col-xs-12">
                 <div class="form-group">
                     <div class="grouping equal-button grouping__leftAligned">
-                    <a href="" class="button grey small">Cancel</a>
+                    <a href="" class="btn  adm-u-pad10_30 ml-3 mb-3 btn-secondary">Cancel</a>
                     
-                    <?= \yii\helpers\Html::submitButton('Proceed', ['class' => 'button blue small pull-right', 'type' => 'submit']) ?>               
+                    <?= \yii\helpers\Html::submitButton('Proceed', ['class' => 'btn btn-primary adm-u-pad10_30 theme-button ml-3 mb-3', 'type' => 'submit']) ?>               
                     </div>
                 </div>
             </div>

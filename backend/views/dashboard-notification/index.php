@@ -120,7 +120,7 @@ $notificationType = \common\models\ListType::getListTypeDropdown(\common\models\
                                         'buttons' => [
                                             'update' => function ($url, $model, $key) {
                                                 if ($model->created_by == Yii::$app->user->id) {
-                                                    return Html::a('<i class="fa fa-pencil"></i>', yii\helpers\Url::toRoute(['dashboard-notification/save', 'guid' => $model->guid]), [
+                                                    return Html::a('<i class="fa fa-edit"></i>', yii\helpers\Url::toRoute(['dashboard-notification/save', 'guid' => $model->guid]), [
                                                         'title' => Yii::t('yii', 'Update'),
                                                         'class' => 'update'
                                                     ]);

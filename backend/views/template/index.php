@@ -52,8 +52,11 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                         'filterSelector' => "input[name='MessageTemplateSearch[search]']",
                                         'emptyTextOptions' => ['class' => 'empty text-center'],
                                         'pager' => [
+                                            'options' => ['class' =>  'pagination  cmr-10'],
                                             'prevPageLabel' => 'Previous',
                                             'nextPageLabel' => 'Next',
+                                            'linkOptions' => ['class' => 'page-link'],
+                                            'linkContainerOptions' => ['class' => 'page-item']
                                         ],
                                         'columns' => [
                                              ['class' => 'yii\grid\SerialColumn'],
@@ -98,7 +101,7 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                                 'template' => '{update} {delete}',
                                                 'buttons' => [
                                                     'update' => function ($url, $model, $key) {
-                                                        return Html::a('<i class="fa fa-pencil"></i>', Url::toRoute(['template/update', 'guid' => $model->guid]), [
+                                                        return Html::a('<i class="fa fa-edit"></i>', Url::toRoute(['template/update', 'guid' => $model->guid]), [
                                                                     'title' => Yii::t('yii', 'Update'),
                                                                     'data-pjax' => '0',
                                                                     'class' => 'update'

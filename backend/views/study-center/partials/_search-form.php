@@ -16,10 +16,12 @@ $form = \yii\bootstrap\ActiveForm::begin([
         
     ]
         ]);
+
+$showSearchCls = (isset($searchParams['StudyCenterSearch']) && array_filter($searchParams['StudyCenterSearch'])) ? "" : "hide";
 ?>
 
 
-<div class="filters-wrapper hide adm-u-pad7_10"<?= (isset($searchParams['StudyCenterSearch']) && !empty($searchParams['StudyCenterSearch'])) ? "style='display:block;'": "" ?>>
+<div class="filters-wrapper adm-u-pad7_10 <?= $showSearchCls ?>">
     <div class="adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col4 col4--withButton">
         <div class="form-grider design1">
             <div class="cop-form--container">
@@ -73,10 +75,11 @@ $form = \yii\bootstrap\ActiveForm::begin([
                 </div>
             </div>
         </div> 
+        <?php if(Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()) : ?>
         <div class="form-grider design1">
             <div class="cop-form--container">
                 <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">  
-                <?php if(Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()) : ?>    
+                    
                    <?=
                         $form->field($model, 'regional_center_code', [
                             'template' => "{input}",
@@ -84,10 +87,11 @@ $form = \yii\bootstrap\ActiveForm::begin([
                         ->dropDownList(\common\models\Regional::getRegionalCenterDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Regional Center']
                         )->label(false)
                    ?>
-                 <?php endif; ?>
+                
                 </div>
             </div>
         </div> 
+        <?php endif; ?>
         <div class="form-grider design1">
             <div class="cop-form--container">
                 <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">  
@@ -196,11 +200,6 @@ $form = \yii\bootstrap\ActiveForm::begin([
         </div>
     </div>
 </div>
-        </li>
-        <li class="action-button">
-            <?= \yii\helpers\Html::submitButton('Search', ['class' => 'button blue small', 'type' => 'submit']) ?>
-        </li>
-    </ul>
 </div>
 <?php \yii\bootstrap\ActiveForm::end(); ?>
 <?php

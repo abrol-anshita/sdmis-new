@@ -5,8 +5,10 @@ $form = \yii\bootstrap\ActiveForm::begin([
     'action' => \yii\helpers\Url::toRoute(['tma/index']),
     'method' => 'GET',
 ]);
+
+$showSearchCls = (isset($searchParams['TmaSearch']) && array_filter($searchParams['TmaSearch'])) ? "" : "hide";
 ?>
-<div class="filters-wrapper hide adm-u-pad7_10"  <?= (isset($searchParams['TmaSearch']) && !empty($searchParams['TmaSearch'])) ? "style='display:block;'": "" ?>>
+<div class="filters-wrapper adm-u-pad7_10 <?= $showSearchCls ?>">
     <div class="adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col4 col4--withButton">
         <div class="form-grider cop-form design1">
              <div class="cop-form--container">
@@ -64,21 +66,14 @@ $form = \yii\bootstrap\ActiveForm::begin([
                   </div>
              </div>
         </div>
-        <div class="grouping equal-button grouping__leftAligned">
-        
-                <?= \yii\helpers\Html::submitButton('Search', ['class' => 'class="btn theme-button adm-u-pad15_22 text-light mb-1', 'type' => 'submit']) ?>
-                <a href="<?= yii\helpers\Url::toRoute(['/tma/index']) ?>" class="btn btn-dark adm-u-pad15_22 mb-1 ">Reset</a>
-            </div>
-
             <div class="filters-wrapper__action">
             <div class="adm-c-button cml-10">
-                <button type="submit" class="btn theme-button adm-u-pad15_22 text-light mb-1 js-formSearchBtn">Search</button>        
-                 <a href="/board/index" class="btn btn-dark  adm-u-pad15_22 mb-1">Reset</a>
+               <?= \yii\helpers\Html::submitButton('Search', ['class' => 'btn theme-button adm-u-pad15_22 text-light mb-1', 'type' => 'submit']) ?>       
+                 <a href="/tma/index" class="btn btn-dark  adm-u-pad15_22 mb-1">Reset</a>
             </div>
         </div>
-            
-        </div>
-    </div>
+    </div>        
 </div>
+  
 
 <?php \yii\bootstrap\ActiveForm::end(); ?>

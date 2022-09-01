@@ -30,7 +30,7 @@ $this->registerJs("AuthController.authenticate()");
                 ->passwordInput(['placeholder' => 'Password', 'class' => 'form-control is__form__field'])
                 ->label('<span class="is__form__label--title">Password</span>');
         ?>
-        <?=
+        <!-- </?=
         $form->field($model, 'captcha', [
             'labelOptions' => [ 'class' => 'is__form__label fullwidth']
         ])->widget(yii\captcha\Captcha::className(), [
@@ -43,7 +43,7 @@ $this->registerJs("AuthController.authenticate()");
                 'id' => 'captcha-image'
             ]
         ])->label(FALSE)
-        ?>
+        ?> -->
        <div class="form-group section__inline">
             <div class="checkbox pull-left field-RememberMe">
                 <label>
@@ -76,12 +76,14 @@ $this->registerJs("AuthController.authenticate()");
         </div>
     </div>
 </div>
-<?php $this->registerJs("
-    $('#loginform-captcha').val('');
-    $('#captcha-image').yiiCaptcha('refresh');
-    $('#refresh-captcha').on('click', function(e){
-        e.preventDefault();
-        $('#loginform-captcha').val('');
-        $('#captcha-image').yiiCaptcha('refresh');
-    })
-"); ?>
+<?php 
+//$this->registerJs("
+//    $('#loginform-captcha').val('');
+//    $('#captcha-image').yiiCaptcha('refresh');
+//    $('#refresh-captcha').on('click', function(e){
+//        e.preventDefault();
+//        $('#loginform-captcha').val('');
+//        $('#captcha-image').yiiCaptcha('refresh');
+//    })
+//"); 
+?>

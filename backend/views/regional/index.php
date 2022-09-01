@@ -133,7 +133,7 @@ $this->params['breadcrumbMenu'][] = ['label' => 'New', 'icon' => 'fa fa-plus', '
                                     'template' => '{update} {delete}',
                                     'buttons' => [
                                         'update' => function ($url, $model, $key) {
-                                            return Html::a('<i class="far fa-edit"></i>', yii\helpers\Url::toRoute(['regional/edit', 'guid' => $model->guid]), [
+                                            return Html::a('<i class="fa fa-edit"></i>', yii\helpers\Url::toRoute(['regional/edit', 'guid' => $model->guid]), [
                                                 'title' => Yii::t('yii', 'Update'),
                                                 'class' => 'update action-bars__link'
                                             ]);

@@ -1,5 +1,6 @@
 <?php
 $searchParams = Yii::$app->request->queryParams;
+$showSearchCls = (isset($searchParams['BlockDateSearch']) && array_filter($searchParams['BlockDateSearch'])) ? "" : "hide";
 
 $studyCenterDropdownParams = [];
 if(!empty($regionalCenterCode)){
@@ -20,10 +21,13 @@ $form = \yii\bootstrap\ActiveForm::begin([
             'method' => 'GET',
         ]);
 ?>
-<div class="filters-wrapper" <?= (isset($searchParams['BlockDateSearch']) && !empty($searchParams['BlockDateSearch'])) ? "style='display:block;'": "" ?>>
-    <ul>
-        <?php if (Yii::$app->user->hasAdminRole()): ?>
-        <li>
+<div class="filters-wrapper hide adm-u-pad7_10 " <?= $showSearchCls ?>>
+     <div class="adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col4 col4--withButton">
+                <?php if (Yii::$app->user->hasAdminRole()): ?>
+         <div class="form-grider design1">
+            <div class="cop-form--container">
+                <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+
             <?=
                     $form->field($model, 'regional_code', [
                         'template' => "{label}\n{input}\n{hint}\n{error}",
@@ -31,10 +35,15 @@ $form = \yii\bootstrap\ActiveForm::begin([
                     ->dropDownList(\common\models\Regional::getRegionalCenterDropdown(), ['class' => 'chzn-select regionalCenter', 'prompt' => 'Select Regional Centre']
                     )->label(FALSE);
             ?>
-        </li>
+                </div>
+            </div>
+        </div>
         <?php endif; ?>
         <?php if (Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasAdminRole()) : ?>
-        <li>
+        <div class="form-grider design1">
+            <div class="cop-form--container">
+                <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+
             <?=
                     $form->field($model, 'study_center_id', [
                         'template' => "{label}\n{input}\n{hint}\n{error}",
@@ -42,9 +51,15 @@ $form = \yii\bootstrap\ActiveForm::begin([
                     ->dropDownList($studyCenterList, ['class' => 'chzn-select dropdownStudyCenter', 'prompt' => 'Select Study Centre']
                     )->label(FALSE);
             ?>
-        </li>
+                </div>
+            </div>
+        </div>
+        
         <?php endif; ?>
-        <li>
+        <div class="form-grider design1">
+            <div class="cop-form--container">
+                <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+
             <?=
                     $form->field($model, 'subject_code', [
                         'template' => "{label}\n{input}\n{hint}\n{error}",
@@ -52,8 +67,12 @@ $form = \yii\bootstrap\ActiveForm::begin([
                     ->dropDownList(\common\models\Subject::getSubjectDropdown(null,['isSecSrSecOnly'=>true]), ['class' => 'chzn-select', 'prompt' => 'Select Subject']
                     )->label(FALSE);
             ?>
-        </li>
-        <li>
+                </div>
+            </div>
+        </div>
+        <div class="form-grider design1">
+            <div class="cop-form--container">
+                <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
             <?=
                     $form->field($model, 'medium_code', [
                         'template' => "{label}\n{input}\n{hint}\n{error}",
@@ -61,8 +80,12 @@ $form = \yii\bootstrap\ActiveForm::begin([
                     ->dropDownList(\common\models\Medium::getStudyMediumDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Medium']
                     )->label(FALSE);
             ?>
-        </li>
-        <li>
+                </div>
+            </div>
+        </div>
+        <div class="form-grider design1">
+            <div class="cop-form--container">
+                <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">        
             <?=
                     $form->field($model, 'allocation_status', [
                         'template' => "{label}\n{input}\n{hint}\n{error}",
@@ -70,9 +93,12 @@ $form = \yii\bootstrap\ActiveForm::begin([
                     ->dropDownList($tmaAllocatedList, ['class' => 'chzn-select', 'prompt' => 'Select Allocation Status']
                     )->label(FALSE);
             ?>
-        </li>
-
-        <li>
+                </div>
+            </div>
+        </div>
+        <div class="form-grider design1">
+            <div class="cop-form--container">
+                <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">        
             <?=
                     $form->field($model, 'academicYearCode', [
                         'template' => "{label}\n{input}\n{hint}\n{error}",
@@ -80,8 +106,13 @@ $form = \yii\bootstrap\ActiveForm::begin([
                     ->dropDownList($academicList, ['class' => 'chzn-select', 'prompt' => 'Select Academic Year']
                     )->label(FALSE);
             ?>
-        </li>
-        <li>
+                </div>
+            </div>
+        </div>
+        <div class="form-grider design1">
+            <div class="cop-form--container">
+                <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+            
             <?=
                     $form->field($model, 'blockCode', [
                         'template' => "{label}\n{input}\n{hint}\n{error}",
@@ -89,13 +120,16 @@ $form = \yii\bootstrap\ActiveForm::begin([
                     ->dropDownList($blockCodeList, ['class' => 'chzn-select', 'prompt' => 'Select Block']
                     )->label(FALSE);
             ?>
-        </li>
-        
-        
-        <li class="action-button">
-            <?= \yii\helpers\Html::submitButton('Search', ['class' => 'button blue small', 'type' => 'submit']) ?>
-        </li>
-        <li class="action-btn"><a href="<?= \yii\helpers\Url::toRoute($route) ?>" class="small button grey">Reset</a></li>
-    </ul>
+                </div>
+            </div>
+        </div>
+         <div class="filters-wrapper__action">
+            <div class="adm-c-button cml-10">
+                <?= \yii\helpers\Html::submitButton('Search', ['class' => 'btn theme-button adm-u-pad15_22 text-light mb-1', 'type' => 'submit']) ?>
+                <a href="<?= \yii\helpers\Url::toRoute($route) ?>" class="btn btn-dark  adm-u-pad15_22 mb-1">Reset</a>
+                </div>
+            </div>
+        </div>
+    <?php \yii\bootstrap\ActiveForm::end(); ?>	
 </div>
-<?php \yii\bootstrap\ActiveForm::end(); ?>
+

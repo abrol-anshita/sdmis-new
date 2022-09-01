@@ -145,11 +145,11 @@ $this->title = 'Dashboard';
                                         <?php endif;?>
                                     </div>
                                     <?php if ($studentModel->pay_status == Student::PAY_STATUS_PAID && !empty($studentModel->reference_no) && in_array($studentModel->course_code,[\common\models\Course::SECONDARY, \common\models\Course::SENIOR_SECONDARY])): ?>
-                                    <?php if ($studentModel->vos_pay_status == Student::VOS_PAY_STATUS_PAID): ?>                            
-                                        <a style="margin-right:20%" class="btn btn-danger white--color btn-sm" href=" https://www.bleap.app?refId=<?=$studentModel->reference_no?>" target="_blank">Visit Virtual Open School</a>
-                                    <?php else: ?>
+                                    <!-- </?php if ($studentModel->vos_pay_status == Student::VOS_PAY_STATUS_PAID): ?>                            
+                                        <a style="margin-right:20%" class="btn btn-danger white--color btn-sm" href=" https://www.bleap.app?refId=</?=$studentModel->reference_no?>" target="_blank">Visit Virtual Open School</a>
+                                    </?php else: ?>
                                         <button style="margin-right:20%" type="button" class="btn btn-danger white--color btn-sm" onclick="$('#checkStudentModal').modal('show');"> Visit Virtual Open School </button>
-                                    <?php endif; ?>
+                                    </?php endif; ?> -->
                                     <?php endif; ?>
                                     <div class="page__head-action">
                                         <?php if (($result['status'] === true && empty($result['message'])) || (($resultChangeStream['status'] === true && empty($resultChangeStream['message'])))): ?>

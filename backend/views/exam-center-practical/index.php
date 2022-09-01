@@ -110,7 +110,7 @@ $this->params['breadcrumbMenu'][] = ['label' => 'New', 'icon' => 'fa fa-plus', '
                                                 'template' => '{calendar}{update} {delete}',
                                                 'buttons' => [
                                                     'update' => function ($url, $model, $key) {
-                                                        return Html::a('<i class="fa fa-pencil"></i>', yii\helpers\Url::toRoute(['exam-center-practical/edit', 'guid' => $model->guid]), [
+                                                        return Html::a('<i class="fa fa-edit"></i>', yii\helpers\Url::toRoute(['exam-center-practical/edit', 'guid' => $model->guid]), [
                                                                     'title' => Yii::t('yii', 'Update'),
                                                                     'class' => 'update'
                                                         ]);

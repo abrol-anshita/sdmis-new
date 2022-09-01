@@ -643,6 +643,28 @@ use common\models\Student;
                                             TMA Allocation & Evaluation Status Report
                                         </a> 
                                     </li>-->
+                                    <li class="dropdown">
+                                        <a href="javascript:void(0)"> 
+                                            Statistical Reports
+                                        </a>
+                                        <ul class="sub-sub-menu"> 
+                                            <li class="">
+                                                <a href="<?= \Yii::$app->params['adminDomain'] ?>/auth/age-wise-students" target="_blank"> 
+                                                    Enrollment by Age
+                                                </a> 
+                                            </li>
+                                            <li class="">
+                                                <a href="<?= \Yii::$app->params['adminDomain'] ?>/auth/social-category-wise-students" target="_blank"> 
+                                                    Enrollment by Social Category
+                                                </a> 
+                                            </li>
+                                            <li class="">
+                                                <a href="<?= \Yii::$app->params['adminDomain'] ?>/auth/disability-wise-students" target="_blank"> 
+                                                    Enrollment by Disability
+                                                </a> 
+                                            </li>
+                                        </ul>                                     
+                                    </li>
                                 </ul>
                             </li>
                         </ul>

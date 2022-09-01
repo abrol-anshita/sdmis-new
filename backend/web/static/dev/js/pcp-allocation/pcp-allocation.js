@@ -136,7 +136,6 @@ var PcpAllocationController = (function ($) {
             });
             
             $('.updateStudentCentre').on('click', function (e) {
-                alert("clicked");
                 e.preventDefault();
                 e.stopPropagation();
                 var elem = $(this);

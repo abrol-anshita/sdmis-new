@@ -29,24 +29,24 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
             <div class="adm-c-tableGrid__wrapper__head">
             <?= $this->render('partials/_search-form.php', ['model' => $model]) ?>
             </div>
-                <div class="adm-c-tabbing adm-c-tabbing-xs design5 withBorder flash_message-ajax">
+            <div class="adm-c-tabbing adm-c-tabbing-xs design5 withBorder flash_message-ajax">
                 <ul class="adm-c-tabbing__nav js-navTabs nav-tabs nav u-flexed">
                     <li><a class="adm-c-tabbing__nav__link  active" href="<?= \yii\helpers\Url::toRoute(['report/account/index']) ?>">All Fee</a></li>
-                    <li><a class="adm-c-tabbing__nav__link  active" href="<?= \yii\helpers\Url::toRoute(['report/account/registration']) ?>">Admission</a></li>   
-                    <li><a class="adm-c-tabbing__nav__link  active" href="<?= \yii\helpers\Url::toRoute(['report/account/Exam Fee']) ?>">Exam Fee</a></li>        
-                    <li><a class="adm-c-tabbing__nav__link  active" href="<?= \yii\helpers\Url::toRoute(['report/account/eservice']) ?>">Eservice</a></li>             
-                    <li><a class="adm-c-tabbing__nav__link  active" href="<?= \yii\helpers\Url::toRoute(['report/account/index']) ?>">Recheck</a></li>             
-                    <li><a class="adm-c-tabbing__nav__link  active" href="<?= \yii\helpers\Url::toRoute(['report/account/index']) ?>">Recheck</a></li>   
+                    <li><a class="adm-c-tabbing__nav__link  " href="<?= \yii\helpers\Url::toRoute(['report/account/registration']) ?>">Admission</a></li>   
+                    <li><a class="adm-c-tabbing__nav__link " href="<?= \yii\helpers\Url::toRoute(['report/account/Exam Fee']) ?>">Exam Fee</a></li>        
+                    <li><a class="adm-c-tabbing__nav__link " href="<?= \yii\helpers\Url::toRoute(['report/account/eservice']) ?>">Eservice</a></li>             
+                    <li><a class="adm-c-tabbing__nav__link " href="<?= \yii\helpers\Url::toRoute(['report/account/index']) ?>">Recheck</a></li>             
+                    <li><a class="adm-c-tabbing__nav__link" href="<?= \yii\helpers\Url::toRoute(['report/account/tma-fee']) ?>">TMA</a></li>
                 </ul>
 
                 <div class="adm-c-readOnly__screen design1">
-                    <div class="adm-c-sectionHeader design4">
+                 <div class="adm-c-sectionHeader design4">
                     <div class="adm-c-sectionHeader__container">
                         <div class="adm-c-sectionHeader__label">
                         <div class="adm-c-sectionHeader__label__title fs16__medium">Account Reports</div>
                         </div>
                     </div>
-                </div>
+                 </div>
                  <section class="adm-c-tableGrid  adm-c-tableGrid-xs design2">
                     <div class="adm-c-tableGrid__wrapper">
                         <div class="adm-c-tableGrid__container">
@@ -113,17 +113,17 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
                                             <?php $total = floatval($total) + floatval($account['amount']) ?>
                                             <?php $i++; ?>
                                         <?php endforeach; ?>
-                                     
+                                        <tr class="bg__grey"><td colspan="1" ><b>Grand Total</b></td><td class="scrolling__element"><strong><?= number_format((int)$total, 2) ?></strong></td></tr>
                                     </tbody>
                                     </tbody>
                                 </table>
-                                <div class="adm-c-sectionHeader__label__title fs16__medium">Grand Total <?= number_format((int)$total, 2) ?></strong></div>
-                                       
+                        
                             </div>
                         </div>
                     </div>
                 </section>
             </div>
         </div>
-     </section>
+    </div>
+ </section>
 </div>

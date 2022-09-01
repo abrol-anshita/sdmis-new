@@ -31,7 +31,8 @@ $form = ActiveForm::begin([
             'autofocus' => False,
             'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 from__date',
             'autocomplete' => 'off',
-            'placeholder' => 'Username'
+            'placeholder' => 'Username',
+            'disabled' => $disbled
         ])->label('Username');
     ?>
     
@@ -46,6 +47,7 @@ $form = ActiveForm::begin([
             'autofocus' => False,
             'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 from__date',
             'autocomplete' => 'off',
+            'disabled' => $disbled,
             'placeholder' => 'Firstname'
         ])->label('Firstname');
     ?>
@@ -60,6 +62,7 @@ $form = ActiveForm::begin([
             'autofocus' => False,
             'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 from__date',
             'autocomplete' => 'off',
+            'disabled' => $disbled,
             'placeholder' => 'Last Name'
         ])->label('Last Name');
     ?>
@@ -74,6 +77,7 @@ $form = ActiveForm::begin([
             'autofocus' => False,
             'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 from__date',
             'autocomplete' => 'off',
+            'disabled' => $disbled,
             'placeholder' => 'Email'
         ])->label('Email');
     ?>
@@ -88,6 +92,7 @@ $form = ActiveForm::begin([
             'autofocus' => False,
             'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 from__date',
             'autocomplete' => 'off',
+            'disabled' => $disbled,
             'placeholder' => 'Mobile'
         ])->label('Mobile');
     ?>
@@ -97,8 +102,7 @@ $form = ActiveForm::begin([
             'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium '],
             'errorOptions' => ['class' => ' cop-form--help-block'],
             'template' => "<div class='head-wrapper'><div class='head-wrapper__title'>{label}</div></div><div class='cop-form--container '>{input}</div>{hint}\n{error}"
-        ])->textInput([
-            'type' => 'text',
+        ])->passwordInput([
             'autofocus' => False,
             'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 from__date',
             'autocomplete' => 'off',
@@ -111,8 +115,7 @@ $form = ActiveForm::begin([
             'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium '],
             'errorOptions' => ['class' => ' cop-form--help-block'],
             'template' => "<div class='head-wrapper'><div class='head-wrapper__title'>{label}</div></div><div class='cop-form--container '>{input}</div>{hint}\n{error}"
-        ])->textInput([
-            'type' => 'text',
+        ])->passwordInput([
             'autofocus' => False,
             'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 from__date',
             'autocomplete' => 'off',

@@ -285,14 +285,14 @@
                                             <a data-toggle="dropdown" class="dropdown-toggle" href="javascript:;" aria-expanded="false"><span class="icon fa fa-cog"></span>
                                                 Action</a>
                                             <ul class="dropdown-menu dropdown-withArrow dropdown-menu-right">
-                                                <li><a href="javascript:void(0);" class="updatePlannerBoard"><i class="icon fa fa-pencil"></i>Edit</a></li>
+                                                <li><a href="javascript:void(0);" class="updatePlannerBoard"><i class="icon fa fa-edit"></i>Edit</a></li>
                                                 <li><a href="javascript:void(0);" class="copyPlannerBoard"><i class="icon fa fa-copy"></i>Duplicate</a></li>
                                                 <li><a href="javascript:void(0);" class="deletePlannerBoard"><i class="icon fa fa-trash"></i>Delete</a></li>
                                             </ul>
                                         </div>
                                         <!-- <a href="javascript:;" class="external"><i class="fa fa-external-link"></i></a>
                                         <a href="javascript:;" class="view"><i class="fa fa-eye"></i></a>
-                                        <a href="javascript:;" class="update"><i class="fa fa-pencil"></i></a>
+                                        <a href="javascript:;" class="update"><i class="fa fa-edit"></i></a>
                                         <a href="javascript:;" class="delete"><i class="fa fa-trash"></i></a> -->
                                     </td>
                                 </tr>
@@ -344,7 +344,7 @@
                                             <a data-toggle="dropdown" class="dropdown-toggle" href="javascript:;" aria-expanded="false"><span class="icon fa fa-cog"></span>
                                                 Action</a>
                                             <ul class="dropdown-menu dropdown-withArrow dropdown-menu-right">
-                                                <li><a href="javascript:void(0);" class="updatePlannerBoard"><i class="icon fa fa-pencil"></i>Edit</a></li>
+                                                <li><a href="javascript:void(0);" class="updatePlannerBoard"><i class="icon fa fa-edit"></i>Edit</a></li>
                                                 <li><a href="javascript:void(0);" class="copyPlannerBoard"><i class="icon fa fa-copy"></i>Duplicate</a></li>
                                                 <li><a href="javascript:void(0);" class="deletePlannerBoard"><i class="icon fa fa-trash"></i>Delete</a></li>
                                             </ul>
@@ -524,7 +524,7 @@
                 <!-- Begin review section -->
                 <div class="is__review-container">
                     <div class="is__review-section">
-                        <div class="is__review-section--title"><span class="text">Please Confirm The Details Entered By You: (Basic Details)</span> <a class="icon" href="javascript:;"><span class="fa fa-pencil"></span></a></div> 
+                        <div class="is__review-section--title"><span class="text">Please Confirm The Details Entered By You: (Basic Details)</span> <a class="icon" href="javascript:;"><span class="fa fa-edit"></span></a></div> 
                         <ul class="is__review-section__list">
                             <li>
                                 <span class="is__review-section__list--field">Name of Candidate</span>

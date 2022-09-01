@@ -6,6 +6,8 @@ use common\models\Student;
 
 $this->registerJs('CommonStudentController.createUpdate();');
 $searchParams = Yii::$app->request->queryParams;
+$showSearchCls = (isset($searchParams['StudentSearch']) && array_filter($searchParams['StudentSearch'])) ? "" : "hide";
+
 $form = yii\bootstrap\ActiveForm::begin([
             'action' => (isset($url) && !empty($url)) ? yii\helpers\Url::toRoute([$url]) : '',
             'method' => 'GET',
@@ -15,11 +17,9 @@ $form = yii\bootstrap\ActiveForm::begin([
             ]
         ]);
 ?>
-
-<div class="filters-wrapper hide adm-u-pad7_10"
-    <?= (isset($searchParams['StudentSearch']) && !empty($searchParams['StudentSearch'])) ? "style='display:block;'" : "" ?>>
-    <div
-        class="adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col4 col4--withButton studentSummaryFilters">
+<div class="filters-wrapper adm-u-pad7_10 <?= $showSearchCls ?>">
+    
+    <div class="adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col4 col4--withButton studentSummaryFilters">
         <div class="form-grider design1" data-index='1'>
             <div class="cop-form--container">
                 <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
@@ -164,7 +164,7 @@ $form = yii\bootstrap\ActiveForm::begin([
         </div>
         <?php endif; ?>
 
-        <?php if (Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasAdminRole()): ?>
+        <?php if (Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasAdminRole() ||  Yii::$app->user->hasMakerRole() || Yii::$app->user->hasVerifierRole()): ?>
         <div class="form-grider design1" data-index='8'>
             <div class="cop-form--container">
                 <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
@@ -427,7 +427,7 @@ $form = yii\bootstrap\ActiveForm::begin([
                     <?=
                         $form->field($model, 'part_admission', [
                             'template' => "{label}\n{input}\n{hint}\n{error}",
-                        ])->dropDownList(\common\models\StudyCenter::getNodalCenters(), ['class' => 'chzn-select', 'prompt' => 'Select Part Admission']
+                        ])->dropDownList([0 => 'No', 1 => 'Yes'], ['class' => 'chzn-select', 'prompt' => 'Select Part Admission']
                         )->label(FALSE);
                     ?>
                 </div>
@@ -506,7 +506,7 @@ $form = yii\bootstrap\ActiveForm::begin([
                     <?=
                         $form->field($model, 'exam_from_date')->textInput([
                             'placeholder' => 'Exam From Date',
-                            'class'      =>  'cop-form--container-field fs14__regular adm-u-fieldHeight48 from_date'
+                            'class'      =>  'cop-form--container-field fs14__regular adm-u-fieldHeight48 from__date'
                         ])->label(FALSE)
                     ?>
                 </div>
@@ -520,7 +520,7 @@ $form = yii\bootstrap\ActiveForm::begin([
                     <?=
                         $form->field($model, 'exam_to_date')->textInput([
                             'placeholder' => 'Exam to Date',
-                            'class'      =>  'cop-form--container-field fs14__regular adm-u-fieldHeight48 to_date'
+                            'class'      =>  'cop-form--container-field fs14__regular adm-u-fieldHeight48 to__date'
                         ])->label(FALSE)
                     ?>
                 </div>

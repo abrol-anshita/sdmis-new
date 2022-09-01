@@ -6,9 +6,10 @@ $form = yii\bootstrap\ActiveForm::begin([
         'autocomplete' => 'off',
     ],
 ]);
+$showSearchCls = (isset($searchParams['StudyCenterRefundSearch']) && array_filter($searchParams['StudyCenterRefundSearch'])) ? "" : "hide";
 ?>
 
-<div class="filters-wrapper hide adm-u-pad7_10" <?= (isset($searchParams['TransactionSearch']) && !empty($searchParams['TransactionSearch'])) ? "style='display:block;'": "" ?>>
+<div class="filters-wrapper adm-u-pad7_10 <?= $showSearchCls ?>">
     <div class="adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col3 col3--withButton">
         <div class="form-grider design1">
             <div class="cop-form--container">

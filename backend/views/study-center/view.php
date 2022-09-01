@@ -2,34 +2,31 @@
 
 use yii\grid\GridView;
 use common\models\StudyCenterLog;
+use yii\helpers\Url;
 $this->title = 'View Details';
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
+
+$this->params['breadcrumb'][] = ['label' => 'Dashboard / Study Center', 'url' => Url::toRoute(['study-center/view'])];
+$this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
 ?>
-   
-<?= $this->render('/layouts/partials/_breadcrumb.php') ?>
-
-<div class="page-main-content">
-
-    <section class="container" >
-        <div class="content-wrap">
-        <?php if (!empty(\Yii::$app->session->has('backUrl'))): ?> 
-         
-                <a class="button blue pull-right small" href="<?= \Yii::$app->session->get('backUrl') ?>"> <i class="fa fa-arrow-left" aria-hidden="true"></i> Back </a>
+   <!-- Main container -->
+<?= \backend\widgets\breadcrumb\BreadcrumbWidget::widget() ?>
+    <div class="adm-c-mainContainer">
+        <div class="adm-c-alert__customized">
+            <?= $this->render('/layouts/partials/flash-message.php') ?>
+        </div>
         
-        <?php endif; ?>
-            <div class="row">
-                <div class="col-md-12 col-sm-12 col-xs-12">
-                    <?= $this->render('/layouts/partials/flash-message.php') ?>
-                    <section class="widget__wrapper">
+            <section class="adm-c-tableGrid  adm-c-tableGrid-xs design2" >
+                <div class="adm-c-tableGrid__wrapper">  
+                    <div class="adm-c-tableGrid__wrapper__head">
+                        <?php if (!empty(\Yii::$app->session->has('backUrl'))): ?> 
+                            <a class="button blue pull-right small" href="<?= \Yii::$app->session->get('backUrl') ?>"> <i class="fa fa-arrow-left" aria-hidden="true"></i> Back </a>
+                        <?php endif; ?>
+                    </div>
+                <div class="adm-c-tableGrid__container">
+                    <div class="adm-c-tableGrid__box table-responsive">
                         <div class="table__structure table__structure-scrollable">
-                            <div class="table__structure__head">
-                                <div class="section-head">
-                                    <div class="section-head--title">Status Activity</div>
-                                    <div class="section-head__optionSets">
-                                        
-                                    </div>
-                                </div>
-                            </div>
+                            <div class="table__structure__head"></div>
                             <?php
                             $gridView = GridView::begin([
                                 'tableOptions' => [
@@ -115,14 +112,14 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                             $gridView->end();
                             ?>
                         </div>
-                    </section>
-                </div> 
-            </div>
-            <div class="row">
-                <div class="col-md-12 col-sm-12 col-xs-12">
+                    </div>   
+                </div>
+            
+            <div class="adm-c-mainContainer">
+                <div class="adm-c-alert__customized">
                     <?= $this->render('partials/_transaction-details', ['model' => $model]) ?>
                 </div>
             </div>
+        </section>
         </div>
-    </section>
-</div>
+   

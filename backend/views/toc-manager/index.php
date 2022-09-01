@@ -58,10 +58,13 @@ if (Yii::$app->user->hasJDSSSRole()) {
                                         'formatter' => ['class' => 'yii\i18n\Formatter', 'nullDisplay' => ''],
                                         'emptyTextOptions' => ['class' => 'empty text-center'],
                                         'pager' => [
+                                            'options' => ['class' =>  'pagination  cmr-10'],
                                             'prevPageLabel' => 'Previous',
                                             'nextPageLabel' => 'Next',
                                             'firstPageLabel' => '<<',
                                             'lastPageLabel' => '>>',
+                                            'linkOptions' => ['class' => 'page-link'],
+                                            'linkContainerOptions' => ['class' => 'page-item']
                                         ],
                                         'columns' => [
                                             [
@@ -347,7 +350,7 @@ if (Yii::$app->user->hasJDSSSRole()) {
 //                                                . '</div>',
 //                                                'buttons' => [
 //                                                    'editRow' => function ($url, $model, $key) {
-//                                                        return '<li><a href="javascript:void(0);" class="edit-row" title="Edit Row" id="' . $model->student_id . $model->subject_code . '_edit" subjectCode="' . $model->subject_code . '" studentId="' . $model->student_id . '"><i class="icon fa fa-pencil"></i> Edit Row</a></li>';
+//                                                        return '<li><a href="javascript:void(0);" class="edit-row" title="Edit Row" id="' . $model->student_id . $model->subject_code . '_edit" subjectCode="' . $model->subject_code . '" studentId="' . $model->student_id . '"><i class="icon fa fa-edit"></i> Edit Row</a></li>';
 //                                                    },
 //                                                    'saveRow' => function ($url, $model, $key) {
 //                                                        return '<li><a href="javascript:void(0);" class="save-row hide" title="Save Row" id="' . $model->student_id . $model->subject_code . '_save" subjectCode="' . $model->subject_code . '" studentId="' . $model->student_id . '"><i class="icon fa fa-save"></i> Save Row</a></li>';
@@ -378,7 +381,7 @@ if (Yii::$app->user->hasJDSSSRole()) {
                                                 'template' => '{editRow}{saveRow}{upload}{view}{comment}',
                                                 'buttons' => [
                                                     'editRow' => function ($url, $model, $key) {
-                                                        return '<a href="javascript:void(0);" class="edit-row update" title="Edit Row" id="' . $model->student_id . $model->subject_code . '_edit" subjectCode="' . $model->subject_code . '" studentId="' . $model->student_id . '"><i class="icon fa fa-pencil"></i></a>';
+                                                        return '<a href="javascript:void(0);" class="edit-row update" title="Edit Row" id="' . $model->student_id . $model->subject_code . '_edit" subjectCode="' . $model->subject_code . '" studentId="' . $model->student_id . '"><i class="icon fa fa-edit"></i></a>';
                                                     },
                                                     'saveRow' => function ($url, $model, $key) {
                                                         return '<a href="javascript:void(0);" class="save-row update hide" title="Save Row" id="' . $model->student_id . $model->subject_code . '_save" subjectCode="' . $model->subject_code . '" studentId="' . $model->student_id . '"><i class="icon fa fa-save"></i></a>';

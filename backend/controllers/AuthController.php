@@ -1833,4 +1833,22 @@ class AuthController extends AdminController
         ]);
     }
 
+    public function actionAgeWiseStudents() {
+        $this->layout = "public-report";
+        return $this->render('age-wise-students', [
+            // 'model' => $model,
+            // 'reports' => $dataProvider,
+            // 'pagination' => $model->pagination
+        ]);   
+    }
+    public function actionSocialCategoryWiseStudents() {
+        $this->layout = "public-report";
+        return $this->render('social-cat-wise-students', []);   
+    }
+
+    public function actionDisabilityWiseStudents() {
+        $this->layout = "public-report";
+        return $this->render('disability-wise-students', []);   
+    }
+
 }
