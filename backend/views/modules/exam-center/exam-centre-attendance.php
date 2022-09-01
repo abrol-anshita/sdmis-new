@@ -6,49 +6,32 @@ use \yii\helpers\Url;
 use yii\widgets\Pjax;
 
 $this->title = 'Attendance Manager';
-$this->params['breadcrumbs'][] = ['label' => 'Attendance'];
+$this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
 $this->registerJs('ExamCenterController.attendance();');
 ?>
-<div class="page__bar">
-<div class="container">
-    <div class="row">
-        <div class="col-md-12 col-sm-12 col-xs-12">
-            <div class="section">
-                <h2 class="section__heading"><?= $this->title ?></h2>
+<?= \backend\widgets\breadcrumb\BreadcrumbWidget::widget() ?>
+<div class="filters-wrapper adm-u-pad7_10"  style='display:block;'>
+    <div class="adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col4 col4--withButton">
+        <div class="form-grider design1">
+            <div class="cop-form--container">
+                <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+                    <form id="practicalAttendanceForm" action="<?= \yii\helpers\Url::toRoute(['modules/exam-center/attendance']) ?>" method="post" >
+                    <?=yii\helpers\Html::hiddenInput(Yii::$app->request->csrfParam, Yii::$app->request->csrfToken)?>
+                            <select class="chzn-select" name="course" required="required">
+                            <option>Select Course</option>
+                            <option value="2">SECONDARY</option>
+                            <option value="3"> SENIOR SECONDARY</option>
+                            <option value = "all">All</option>
+                            </select>   
+                        </form> 
+                </div>
+            </div>
+        </div>
+        <div class="filters-wrapper__action">
+            <div class="adm-c-button cml-10">
+                <button type="submit" class="btn theme-button adm-u-pad15_22 text-light mb-1">EXPORT PDF</button>
+                  
             </div>
         </div>
     </div>
-</div>
-</div>
-<div class="page-main-content">
-    <section class="container" >
-        <div class="content-wrap">
-            <div class="row">
-                <div class="col-md-12 col-sm-12 col-xs-12">
-                    <div class="clearfix"></div>
-                    <!-- Begin calendar view -->
-                    <div class="is__calendar examcenter">
-                        <div class="row has-margin-bottom-20">
-                            <form id="practicalAttendanceForm" action="<?= \yii\helpers\Url::toRoute(['modules/exam-center/attendance']) ?>" method="post" >
-                            <?=yii\helpers\Html::hiddenInput(Yii::$app->request->csrfParam, Yii::$app->request->csrfToken)?>
-
-                                <div  class="col-md-4 col-sm-6 has-margin-bottom-15">
-                                    <select name="course" required="required">
-                                    <option>Select Course</option>
-                                    <option value="2">SECONDARY</option>
-                                    <option value="3"> SENIOR SECONDARY</option>
-                                    <option value = "all">All</option>
-                                    </select>
-                                </div>
-                                <div class="col-md-4 col-sm-6 has-margin-bottom-15">
-                                    <button type="submit" class="button blue small">EXPORT PDF</button>
-                                </div>
-                            </form>
-                        </div>
-                    </div>
-                    <!-- End calendar view -->
-                </div> 
-            </div>
-        </div>
-    </section>
 </div>

@@ -19,44 +19,57 @@ $form = ActiveForm::begin([
             ],
         ]);
 ?>
-<div class="row">
+<div class="col-md-12 col-sm-12 col-xs12 cmt-20">
+    <div class="adm-basicBlock white adm-u-pad20_25">
+        <div class="adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col2">
 <?= Html::activeHiddenInput($model, 'examCentreCode', ['class' => 'examCentreCode']) ?>
-<div class="col-md-6 col-sm-6 col-xs-12">
+
         <?=
             $form->field($model, 'course', [
-                'template' => "{label}\n{input}\n{hint}\n{error}",
+                'options' => ['class' => 'form-grider cop-form design1'],
+                'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+                'errorOptions' => ['class' => ' cop-form--help-block'],
+                'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48'>{input}</div></div>{hint}\n{error}"
             ])
             ->dropDownList([3 => 'Secondary' , 4 => 'Sr Secondary'], ['class' => 'chzn-select course', 'prompt' => 'Select Course']
             )->label('Course');
         ?>
-    </div>
-    <div class="col-md-6 col-sm-6 col-xs-12">
+    
+  
         <?=
             $form->field($model, 'subject_code', [
-                'template' => "{label}\n{input}\n{hint}\n{error}",
+                'options' => ['class' => 'form-grider cop-form design1'],
+                'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+                'errorOptions' => ['class' => ' cop-form--help-block'],
+                'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48'>{input}</div></div>{hint}\n{error}"
             ])
             ->dropDownList($subjectList, ['class' => 'chzn-select subject', 'prompt' => 'Select Subject']
             )->label('Subjects');
         ?>
-    </div>
-    <div class="col-md-6 col-sm-6 col-xs-12">
+ 
         <?=
             $form->field($model, 'examPracticalCenterCode', [
-                'template' => "{label}\n{input}\n{hint}\n{error}",
+                'options' => ['class' => 'form-grider cop-form design1'],
+                'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+                'errorOptions' => ['class' => ' cop-form--help-block'],
+                'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48'>{input}</div></div>{hint}\n{error}"
             ])
             ->dropDownList([], ['class' => 'chzn-select practicalCentre', 'prompt' => 'Select Prcatical Centre']
             )->label('Practical Centre');
         ?>
-    </div>
-    <div class="col-md-6 col-sm-6 col-xs-12">
+ 
             <?=
-                $form->field($model, 'date')->textInput([
+                $form->field($model, 'date', [
+                'options' => ['class' => 'form-grider cop-form design1'],
+                'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+                'errorOptions' => ['class' => ' cop-form--help-block'],
+                'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48'>{input}</div></div>{hint}\n{error}"
+           ])->textInput([
                     'autofocus' => false,
-                    'class' => 'start__date',
+                    'class' => 'start__date cop-form--container-field fs14__regular adm-u-fieldHeight48',
                     'placeholder' => 'Date'
                 ])->label("Practical Date");
-            ?>
-    </div>
+            ?>    
     <div class="col-md-12 col-sm-12 col-xs-12">
         <div class="form-group field-mappracticalcentreform-student">
             <label class="control-label" for="mappracticalcentreform-student">Students</label>
@@ -65,16 +78,13 @@ $form = ActiveForm::begin([
             </div>
         </div>        
     </div>
-    
 </div>
-<div class="row">
-    <div class="col-md-12 col-xs-12">
-        <div class="form-group">
-            <div class="grouping equal-button grouping__leftAligned">
-                <?= Html::submitButton('Create' , ['class' => 'button blue small', 'name' => 'button']) ?>
-                <a href="<?= Url::toRoute(['modules/exam-center/map-practical-centre/index']) ?>" class="button grey small">Cancel</a>            
-            </div>
-        </div>
+        <div class="adm-u-flexed adm-u-justify-start cmt-20">
+        <?= Html::submitButton('Create' , ['class' => 'btn btn-primary adm-u-pad10_30 theme-button mb-3', 'name' => 'button']) ?>
+        <a href="<?= Url::toRoute(['modules/exam-center/map-practical-centre/index']) ?>" class="btn adm-u-pad10_30 ml-3 mb-3 btn-secondary">Cancel</a>            
+    </div>
     </div>
 </div>
+    
+        
 <?php ActiveForm::end(); ?>
