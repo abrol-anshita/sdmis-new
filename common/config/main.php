@@ -52,7 +52,8 @@ return [
         ],
         'jwt' => [
             'class' => \sizeg\jwt\Jwt::class,
-            'key'   => '3khQDzFdwKiVj4PoMGn16yC2xO7RUNsZ',
+            // 'key'   => '3khQDzFdwKiVj4PoMGn16yC2xO7RUNsZ',
+            'key' => 'dy3M9npcGeogZkFaVAmL451bYP2hQC7J'
         ],
         'assetManager' => [
             'bundles' => [
