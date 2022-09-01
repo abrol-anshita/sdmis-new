@@ -294,45 +294,48 @@ class AuthController extends AppController
         if (empty($studentModel->enrollment_no)) {
             throw new \components\exceptions\AppException("Not a valid student");
         }
-        // echo '<pre>'; print_r($studentModel);die;
-        $name = $studentModel->name;
-        $parts = explode(" ", $name);
-        $lastname = array_pop($parts);
-        $firstname = implode(" ", $parts);
-        $email = $studentModel->enrollment_no . "@nios.ac.in";
-        $redirectUrl = Yii::$app->request->get('redirect_url');
-        // echo $redirectUrl;die;
-        // die;
-        $signer = Yii::$app->jwt->getSigner('HS256');
-        $key = Yii::$app->jwt->getKey();
-        $time = time();
-        $token = Yii::$app->jwt->getBuilder()
-            ->issuedBy(\Yii::$app->params['domain']) // Configures the issuer (iss claim)
-            ->issuedAt($time) // Configures the time that the token was issue (iat claim)
-            ->canOnlyBeUsedAfter($time + 0) // Configures the time that the token can be used (nbf claim)
-            ->expiresAt($time + 120) // Configures the expiration time of the token (exp claim)
-            ->withClaim('first_name', $firstname)
-            ->withClaim('last_name', $lastname)
-            ->withClaim('email', $email)
-            ->getToken($signer, $key); // Retrieves the generated token
-        $strToken = (string) $token;
-        // print_r($strToken);
-        // $payload = [
-        //     "iss" => "http://frontend.sdmis.com",
-        //     // "aud" => "http://example.com",
-        //     "iat" => $time,
-        //     "nbf" => $time + 0,
-        //     "exp" => $time + 120,
-        //     "first_name" => Yii::$app->student->identity->name,
-        //     "last_name" => Yii::$app->student->identity->name,
-        //     "email" => Yii::$app->student->identity->reference_no . "@nios.ac.in",
-        // ];
-        // $decoded = JWT::decode($strToken, new Key($key, 'HS256'));
-        // print_r($decoded);
-        // $jwt = JWT::encode($payload, $key, 'HS256');
-        // $strToken = (string) $jwt;
-        // echo $strToken; die;
-        header("Location: https://$redirectUrl?jwt=$strToken");
-        exit;
+        try {
+            // echo '<pre>'; print_r($studentModel);die;
+            $name = $studentModel->name;
+            $parts = explode(" ", $name);
+            $lastname = array_pop($parts);
+            $firstname = implode(" ", $parts);
+            $email = $studentModel->enrollment_no . "@nios.ac.in";
+            $redirectUrl = Yii::$app->request->get('redirect_url');
+            // echo $redirectUrl;die;
+            $signer = Yii::$app->jwt->getSigner('HS256');
+            $key = Yii::$app->jwt->getKey();
+            $time = time();
+            $token = Yii::$app->jwt->getBuilder()
+                ->issuedBy(\Yii::$app->params['domain']) // Configures the issuer (iss claim)
+                ->issuedAt($time) // Configures the time that the token was issue (iat claim)
+                ->canOnlyBeUsedAfter($time + 0) // Configures the time that the token can be used (nbf claim)
+                ->expiresAt($time + 120) // Configures the expiration time of the token (exp claim)
+                ->withClaim('first_name', $firstname)
+                ->withClaim('last_name', $lastname)
+                ->withClaim('email', $email)
+                ->getToken($signer, $key); // Retrieves the generated token
+            $strToken = (string) $token;
+            // print_r($strToken);die;
+            // $payload = [
+            //     "iss" => "http://frontend.sdmis.com",
+            //     // "aud" => "http://example.com",
+            //     "iat" => $time,
+            //     "nbf" => $time + 0,
+            //     "exp" => $time + 120,
+            //     "first_name" => Yii::$app->student->identity->name,
+            //     "last_name" => Yii::$app->student->identity->name,
+            //     "email" => Yii::$app->student->identity->reference_no . "@nios.ac.in",
+            // ];
+            // $decoded = JWT::decode($strToken, new Key($key, 'HS256'));
+            // print_r($decoded);
+            // $jwt = JWT::encode($payload, $key, 'HS256');
+            // $strToken = (string) $jwt;
+            // echo $strToken; die;
+            header("Location: https://$redirectUrl?jwt=$strToken");
+            exit;
+        } catch (\Exception $e) {
+            throw new \components\exceptions\AppException($e->getMessage());
+        }
     }
 }

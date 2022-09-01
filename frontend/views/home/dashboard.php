@@ -588,7 +588,7 @@ $this->title = 'Dashboard';
                                         </div>
                                         <div class="counters__wrapper__main--tile__action">
                                             <ul>
-                                                <li><a class="counters__wrapper__main--tile__action--item" target="_blank" href="<?=yii\helpers\Url::toRoute(['/auth/edmingle-sso-login?redirect_url=', 'redirect_url' => \Yii::$app->params['edmingle.redirectUrl']])?>">Click Here</a></li> 
+                                                <li><a class="counters__wrapper__main--tile__action--item" target="_blank" href="<?=yii\helpers\Url::toRoute(['/auth/edmingle-sso-login', 'redirect_url' => \Yii::$app->params['edmingle.redirectUrl']])?>">Click Here</a></li> 
                                             </ul> 
                                         </div>
                                     </div>
