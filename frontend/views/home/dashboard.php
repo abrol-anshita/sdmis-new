@@ -582,16 +582,18 @@ $this->title = 'Dashboard';
                                             </ul> 
                                         </div>
                                     </div>
-                                    <div class="counters__wrapper__main--tile clr3">  
-                                        <div class="counters__wrapper__main--tile--title">
-                                            Live Classes
+                                    <?php if(($studentModel->course_code == \common\models\Course::SECONDARY || $studentModel->course_code == \common\models\Course::SENIOR_SECONDARY) && $studentModel->application_status == \common\models\Student::APPLICATION_STATUS_APPROVED): ?>
+                                        <div class="counters__wrapper__main--tile clr3">  
+                                            <div class="counters__wrapper__main--tile--title">
+                                                Live Classes
+                                            </div>
+                                            <div class="counters__wrapper__main--tile__action">
+                                                <ul>
+                                                    <li><a class="counters__wrapper__main--tile__action--item" target="_blank" href="<?=yii\helpers\Url::toRoute(['/auth/edmingle-sso-login', 'redirect_url' => \Yii::$app->params['edmingle.redirectUrl']])?>">Click Here</a></li> 
+                                                </ul> 
+                                            </div>
                                         </div>
-                                        <div class="counters__wrapper__main--tile__action">
-                                            <ul>
-                                                <li><a class="counters__wrapper__main--tile__action--item" target="_blank" href="<?=yii\helpers\Url::toRoute(['/auth/edmingle-sso-login', 'redirect_url' => \Yii::$app->params['edmingle.redirectUrl']])?>">Click Here</a></li> 
-                                            </ul> 
-                                        </div>
-                                    </div>
+                                    <?php endif; ?>
                                     <!-- The Modal for AKAM Mobile App -->
                                     <div class="modal__wrapper">
                                         <!-- The Modal -->
