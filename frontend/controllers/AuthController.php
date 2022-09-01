@@ -287,7 +287,8 @@ class AuthController extends AppController
         if (Yii::$app->student->isGuest) {
             throw new \components\exceptions\AppException("User is logged out");
         }
-        $studentModel = Student::find(['id' => Yii::$app->student->id])->one();
+        // $studentModel = Student::find(['id' => Yii::$app->student->id])->one();
+        $studentModel = Yii::$app->student->identity;
         if (!$studentModel) {
             throw new \components\exceptions\AppException("Not a valid student ID");
         }
