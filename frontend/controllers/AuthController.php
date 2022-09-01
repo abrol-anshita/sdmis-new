@@ -2,10 +2,14 @@
 
 namespace frontend\controllers;
 
+use common\models\base\Student;
 use Yii;
 use yii\base\InvalidParamException;
 use yii\web\BadRequestHttpException;
 use components\Security;
+
+use Firebase\JWT\JWT;
+use Firebase\JWT\Key;
 
 /**
  * Description of AuthController
@@ -20,17 +24,17 @@ class AuthController extends AppController
     public function behaviors()
     {
         return \yii\helpers\ArrayHelper::merge(parent::behaviors(), [
-                    'access' => [
-                        'class' => \components\behaviors\AccessControl::className(),
-                        'only' => ['logout', 'change-password'],
-                        'rules' => [
-                            [
-                                'actions' => ['logout', 'change-password'],
-                                'allow' => true,
-                                'roles' => ['@'],
-                            ],
-                        ],
+            'access' => [
+                'class' => \components\behaviors\AccessControl::className(),
+                'only' => ['logout', 'change-password'],
+                'rules' => [
+                    [
+                        'actions' => ['logout', 'change-password'],
+                        'allow' => true,
+                        'roles' => ['@'],
                     ],
+                ],
+            ],
         ]);
     }
 
@@ -48,7 +52,7 @@ class AuthController extends AppController
                 'width' => 150,
                 'height' => 70,
                 //'padding' => 20,
-                'fontFile' => Yii::getAlias('@webroot'). '/static/dist/deploy/times-new-roman.ttf',
+                'fontFile' => Yii::getAlias('@webroot') . '/static/dist/deploy/times-new-roman.ttf',
                 'fixedVerifyCode' => YII_ENV_TEST ? 'testme' : null,
             ],
         ];
@@ -75,8 +79,8 @@ class AuthController extends AppController
         if (!Yii::$app->student->isGuest && empty($getParams['otp'])) {
             return $this->goHome();
         }
-        
-        
+
+
         $model = new \frontend\models\LoginForm();
         if (!empty($getParams['otp']) && !empty($getParams['email'])) {
             $model->username = $getParams['email'];
@@ -92,20 +96,20 @@ class AuthController extends AppController
             $postParams = Yii::$app->request->post();
             $postParams['LoginForm']['username'] = Security::cryptoAesDecrypt($postParams['LoginForm']['username'], Yii::$app->params['hashKey']);
             $postParams['LoginForm']['password'] = Security::cryptoAesDecrypt($postParams['LoginForm']['password'], Yii::$app->params['hashKey']);
-            
-            if($model->load($postParams) && $model->login()){
+
+            if ($model->load($postParams) && $model->login()) {
                 Yii::$app->session->set('student_logged_in_dashboard_notification', true);
                 return $this->redirect(['home/dashboard']);
             }
             $this->setErrorMessage(\components\Helper::convertModelErrorsToString($model->getErrors()));
         }
-        
+
         $model->password = '';
         return $this->render('login', [
-                    'model' => $model,
+            'model' => $model,
         ]);
     }
-    
+
     /**
      * Logs in a user via reference No or enrollment No.
      *
@@ -116,26 +120,26 @@ class AuthController extends AppController
         if (!Yii::$app->student->isGuest) {
             return $this->goHome();
         }
-        
-        
+
+
         $model = new \frontend\models\LoginForm();
         $model->scenario = \frontend\models\LoginForm::SCENARIO_OTHER_LOGIN;
-        
-        
+
+
         if ($model->load(Yii::$app->request->post()) && $model->validate()) {
-            if(empty($model->reference_no) && empty($model->enrollment_no)){
+            if (empty($model->reference_no) && empty($model->enrollment_no)) {
                 $this->setErrorMessage('Please select either Reference No or Enrollment No');
                 return $this->refresh();
             }
             $result = $model->otherLogin();
-            if(!$result){
+            if (!$result) {
                 $this->setErrorMessage('Unable to login. Please provide the correct information');
                 return $this->refresh();
             }
             return $this->redirect(['home/dashboard']);
         }
         return $this->render('other-login', [
-                    'model' => $model,
+            'model' => $model,
         ]);
     }
 
@@ -161,15 +165,14 @@ class AuthController extends AppController
         if ($model->load(Yii::$app->request->post()) && $model->validate()) {
             if ($model->sendEmail()) {
                 Yii::$app->session->setFlash('success', 'If you are registered with us, please check your registered email for further instructions.');
-            }
-            else {
+            } else {
                 Yii::$app->session->setFlash('error', 'Sorry, we are unable to reset password for the provided email address.');
             }
             return $this->redirect('/auth/request-password-reset');
         }
 
         return $this->render('requestPasswordResetToken', [
-                    'model' => $model,
+            'model' => $model,
         ]);
     }
 
@@ -184,8 +187,7 @@ class AuthController extends AppController
     {
         try {
             $model = new \frontend\models\ResetPasswordForm($token);
-        }
-        catch (InvalidParamException $e) {
+        } catch (InvalidParamException $e) {
             throw new BadRequestHttpException($e->getMessage());
         }
 
@@ -195,10 +197,10 @@ class AuthController extends AppController
         }
 
         return $this->render('resetPassword', [
-                    'model' => $model,
+            'model' => $model,
         ]);
     }
-    
+
     public function actionChangePassword()
     {
         $model = new \frontend\models\ChangePasswordForm();
@@ -207,24 +209,24 @@ class AuthController extends AppController
             if ($model->validate() && $model->resetPassword()) {
                 Yii::$app->session->setFlash('success', 'Your Password has been changed successfully.');
                 return $this->redirect(['/home/dashboard']);
-            }
-            else {
+            } else {
                 Yii::$app->session->setFlash('error', \yii\helpers\Html::errorSummary($model, ['header' => '']));
             }
         }
         return $this->render('_change-password', [
-                    'model' => $model,
+            'model' => $model,
         ]);
     }
-    
+
     public function actionTest()
     {
-        $path = Yii::getAlias('@frontend').'/web/4706001176006.jpg';
+        $path = Yii::getAlias('@frontend') . '/web/4706001176006.jpg';
         $result = Yii::$app->amazonImage->detectFace($path);
         print "<pre>";
-        print_r($result);die;
+        print_r($result);
+        die;
     }
-    
+
     public function actionImpersonate($guid, $studentguid = NULL, $streamCode = NULL)
     {
         if (empty($guid)) {
@@ -235,31 +237,31 @@ class AuthController extends AppController
         if (empty($user)) {
             throw new \components\exceptions\AppException("Oops! You trying to access user doesn't exists.");
         }
-        
-        $token = \common\models\User::setApiAuthToken($user['id']);     
-        
+
+        $token = \common\models\User::setApiAuthToken($user['id']);
+
         Yii::$app->student->logout();
         if (!empty($studentguid)) {
             $model = \common\models\Student::findByGuid($studentguid, [
-                        'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
+                'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
             ]);
             if (empty($model)) {
                 throw new \components\exceptions\AppException("Invalid Request.");
             }
             Yii::$app->student->login($model, 3600 * 60 * 60);
         }
-        if(empty($streamCode)){
+        if (empty($streamCode)) {
             $streamCode = \common\models\Stream::STREAM_1CODE;
         }
         $blockCode = \common\models\Block::getActiveBlock($streamCode);
-        
-        if(empty($blockCode)){
+
+        if (empty($blockCode)) {
             throw new \components\exceptions\AppException('No Active block found for stream 1');
         }
 
-        $userConnectionModel = \common\models\UserConnection::findByUserId($user['id']); 
+        $userConnectionModel = \common\models\UserConnection::findByUserId($user['id']);
         if (isset($userConnectionModel)  && !empty($userConnectionModel)) {
-            if(!empty($userConnectionModel['study_center_id'])){
+            if (!empty($userConnectionModel['study_center_id'])) {
                 $studyCenterModel = \common\models\StudyCenter::findById($userConnectionModel['study_center_id']);
                 if ($studyCenterModel['study_center_type'] == \common\models\StudyCenter::TYPE_OOSC) {
                     if ($streamCode == \common\models\Stream::STREAM_5CODE) {
@@ -267,9 +269,9 @@ class AuthController extends AppController
                     } else {
                         $redirectUrl = Yii::$app->params['domain'] . "/registration/verify-password?stream_code=$streamCode&block_code=$blockCode&special_category=" . \common\models\Student::SPECIAL_CATEGORY_OOSC . "&token=$token";
                     }
-                    
-                    return $this->redirect($redirectUrl);            
-                }else{
+
+                    return $this->redirect($redirectUrl);
+                } else {
                     if ($studyCenterModel['student_registration_enabled'] != 1) {
                         throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
                     }
@@ -278,7 +280,62 @@ class AuthController extends AppController
                 }
             }
         }
-
     }
 
+    public function actionEdmingleSsoLogin()
+    {
+        if (Yii::$app->student->isGuest) {
+            throw new \components\exceptions\AppException("User is logged out");
+        }
+        $studentModel = Student::find(['id' => Yii::$app->student->id])->one();
+        if (!$studentModel) {
+            throw new \components\exceptions\AppException("Not a valid student ID");
+        }
+        if (empty($studentModel->enrollment_no)) {
+            throw new \components\exceptions\AppException("Not a valid student");
+        }
+        try {
+            // echo '<pre>'; print_r($studentModel);die;
+            $name = $studentModel->name;
+            $parts = explode(" ", $name);
+            $lastname = array_pop($parts);
+            $firstname = implode(" ", $parts);
+            $email = $studentModel->enrollment_no . "@nios.ac.in";
+            $redirectUrl = Yii::$app->request->get('redirect_url');
+            // echo $redirectUrl;die;
+            $signer = Yii::$app->jwt->getSigner('HS256');
+            $key = Yii::$app->jwt->getKey();
+            $time = time();
+            $token = Yii::$app->jwt->getBuilder()
+                ->issuedBy(\Yii::$app->params['domain']) // Configures the issuer (iss claim)
+                ->issuedAt($time) // Configures the time that the token was issue (iat claim)
+                ->canOnlyBeUsedAfter($time + 0) // Configures the time that the token can be used (nbf claim)
+                ->expiresAt($time + 120) // Configures the expiration time of the token (exp claim)
+                ->withClaim('first_name', $firstname)
+                ->withClaim('last_name', $lastname)
+                ->withClaim('email', $email)
+                ->getToken($signer, $key); // Retrieves the generated token
+            $strToken = (string) $token;
+            // print_r($strToken);die;
+            // $payload = [
+            //     "iss" => "http://frontend.sdmis.com",
+            //     // "aud" => "http://example.com",
+            //     "iat" => $time,
+            //     "nbf" => $time + 0,
+            //     "exp" => $time + 120,
+            //     "first_name" => Yii::$app->student->identity->name,
+            //     "last_name" => Yii::$app->student->identity->name,
+            //     "email" => Yii::$app->student->identity->reference_no . "@nios.ac.in",
+            // ];
+            // $decoded = JWT::decode($strToken, new Key($key, 'HS256'));
+            // print_r($decoded);
+            // $jwt = JWT::encode($payload, $key, 'HS256');
+            // $strToken = (string) $jwt;
+            // echo $strToken; die;
+            header("Location: https://$redirectUrl?jwt=$strToken");
+            exit;
+        } catch (\Exception $e) {
+            throw new \components\exceptions\AppException($e->getMessage());
+        }
+    }
 }

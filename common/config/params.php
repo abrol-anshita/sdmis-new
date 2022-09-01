@@ -183,6 +183,7 @@ return [
     //     'access_token' => '67a5e8dbf1a3358eb0609dd7a0bdd6ab',
     //     'unique_id' => '1602669780.149'
     // ],
+    'edmingle.redirectUrl' => 'niosopen.edmingle.com',
     'c2c_call_api' => [
         'url' => 'http://125.16.147.178/C2CAPI/webresources/Click2CallPost',
         'sourcetype' => '0',
