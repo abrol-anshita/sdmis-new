@@ -4,12 +4,19 @@ use yii\helpers\Url;
 use yii\helpers\Html;
 use yii\bootstrap\ActiveForm;
 $this->registerJs('TmaController.createUpdate()');
+
+$this->title = 'TMA Marking';
+$this->params['breadcrumb'][] = ['label' => 'Dashboard / Listing', 'url' => Url::toRoute(['home/index'])];
+$this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
+
 ?>
+<?= \backend\widgets\breadcrumb\BreadcrumbWidget::widget() ?>
 <div class="row">
     <?php if (!empty(\Yii::$app->session->has('backUrl'))): ?>        
-        <div class="fullwidth">
-            <a class="button blue pull-right small" style="margin-bottom: 15px;" href="<?= \Yii::$app->session->get('backUrl') ?>"> <i class="fa fa-arrow-left" aria-hidden="true"></i> Back </a>
-        </div> 
+        
+    <div class="adm-c-button cml-10">
+        <a class="btn theme-button adm-u-pad15_22 text-light mb-1" style="margin-bottom: 15px;" href="<?= \Yii::$app->session->get('backUrl') ?>"> <i class="fa fa-arrow-left" aria-hidden="true"></i> Back </a>
+    </div>
     <?php endif; ?> 
     <div class="col-lg-12">
     <?= $this->render('/layouts/partials/flash-message.php') ?>
@@ -178,14 +185,9 @@ $this->registerJs('TmaController.createUpdate()');
         
     </div>
     <?php if(Yii::$app->user->hasSubjectExpertRole() && $model->tma_evaluation_status == \common\models\StudentSubject::IS_TMA_EVALUATED_NO) : ?>
-        <div class="row">
-            <div class="col-md-12 col-xs-12">
-                <div class="form-group">
-                    <div class="grouping equal-button grouping__leftAligned">
-                        <?= Html::submitButton('Submit', ['class' => 'button blue small js-confirmSubmitMarks', 'name' => 'button']) ?>
-                        
-                    </div>
-                </div>
+        <div class="filters-wrapper__action">
+            <div class="adm-c-button cml-10">
+                <?= Html::submitButton('Submit', ['class' => 'btn theme-button adm-u-pad15_22 text-light mb-1 js-confirmSubmitMarks', 'name' => 'button']) ?>
             </div>
         </div>
     <?php endif; ?>
