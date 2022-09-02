@@ -6,12 +6,10 @@ $form = \yii\bootstrap\ActiveForm::begin([
             'action' => \yii\helpers\Url::toRoute(['exam-center/exam-seats']),
             'method' => 'GET',
         ]);
-
-$showSearchCls = (isset($searchParams['ExamCenterCalendarSearch']) && array_filter($searchParams['ExamCenterCalendarSearch'])) ? "" : "hide";
 ?>
 
 
-<div class="filters-wrapper adm-u-pad7_10 <?= $showSearchCls ?>">
+<div class="filters-wrapper adm-u-pad7_10 <?= (isset($searchParams['ExamCenterCalendarSearch']) && !empty($searchParams['ExamCenterCalendarSearch'])) ? "style='display:block;'": "" ?>">
     <div class="adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col4 col4--withButton">
         <div class="form-grider design1">
             <div class="cop-form--container">

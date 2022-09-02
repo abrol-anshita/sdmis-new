@@ -17,7 +17,8 @@ $showSearchCls = (isset($searchParams['EserviceSearch']) && array_filter($search
     <div class="adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col4 col4--withButton">
         
         <div class="form-grider design1">
-            <div class="form-group dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+            <div class="cop-form--container">
+                <div class="form-group dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
                 <?=
                 $form->field($model, 'type', [
                     'template' => "{label}\n{input}\n{hint}\n{error}",
@@ -27,6 +28,7 @@ $showSearchCls = (isset($searchParams['EserviceSearch']) && array_filter($search
                 ?>
             </div>
         </div>
+    </div>
         <div class="form-grider design1">
             <div class="cop-form--container">
                 <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">

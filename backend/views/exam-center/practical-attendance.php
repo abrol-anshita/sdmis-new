@@ -1,5 +1,5 @@
 <?php
-$this->title = 'Practical Attendance Manager';
+$this->title = 'Practical Attendance';
 $this->params['breadcrumbs'][] = ['label' => 'Practical Attendance'];
 $this->registerJs('ExamCenterController.attendance();');
 ?>
