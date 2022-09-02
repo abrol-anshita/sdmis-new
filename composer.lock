@@ -4,11 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-<<<<<<< HEAD
-    "content-hash": "e2e5696ef6aeb98f2a5f3def51d8f1ee",
-=======
-    "content-hash": "eee32c30a18d6ef547945cb61ee8d364",
->>>>>>> master
+    "content-hash": "9eccdf606f953d7d6ea022219ecfb06c",
     "packages": [
         {
             "name": "2amigos/qrcode-library",
@@ -133,7 +129,6 @@
         },
         {
             "name": "aws/aws-sdk-php",
-<<<<<<< HEAD
             "version": "3.235.0",
             "source": {
                 "type": "git",
@@ -144,18 +139,6 @@
                 "type": "zip",
                 "url": "https://api.github.com/repos/aws/aws-sdk-php/zipball/03294ecd13463d4ac46ac866ed918b4aad186bd4",
                 "reference": "03294ecd13463d4ac46ac866ed918b4aad186bd4",
-=======
-            "version": "3.234.7",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/aws/aws-sdk-php.git",
-                "reference": "325931ead99e794657f88393c5b7cdf56723aadb"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/aws/aws-sdk-php/zipball/325931ead99e794657f88393c5b7cdf56723aadb",
-                "reference": "325931ead99e794657f88393c5b7cdf56723aadb",
->>>>>>> master
                 "shasum": ""
             },
             "require": {
@@ -232,15 +215,9 @@
             "support": {
                 "forum": "https://forums.aws.amazon.com/forum.jspa?forumID=80",
                 "issues": "https://github.com/aws/aws-sdk-php/issues",
-<<<<<<< HEAD
                 "source": "https://github.com/aws/aws-sdk-php/tree/3.235.0"
             },
             "time": "2022-09-01T18:19:51+00:00"
-=======
-                "source": "https://github.com/aws/aws-sdk-php/tree/3.234.7"
-            },
-            "time": "2022-08-31T18:25:01+00:00"
->>>>>>> master
         },
         {
             "name": "bacon/bacon-qr-code",
@@ -1743,7 +1720,6 @@
             ],
             "support": {
                 "source": "https://github.com/sendgrid/sendgrid-php/tree/8.0.1"
-<<<<<<< HEAD
             },
             "time": "2022-08-10T18:37:45+00:00"
         },
@@ -1797,10 +1773,6 @@
                 "source": "https://github.com/sizeg/yii2-jwt/tree/master"
             },
             "time": "2020-08-21T04:46:14+00:00"
-=======
-            },
-            "time": "2022-08-10T18:37:45+00:00"
->>>>>>> master
         },
         {
             "name": "spipu/html2pdf",
@@ -2465,16 +2437,16 @@
         },
         {
             "name": "yiisoft/yii2",
-            "version": "2.0.45",
+            "version": "2.0.46",
             "source": {
                 "type": "git",
                 "url": "https://github.com/yiisoft/yii2-framework.git",
-                "reference": "e2223d4085e5612aa616635f8fcaf478607f62e8"
+                "reference": "d73259c3bc886648a6875109f9f09cddeff03708"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/yiisoft/yii2-framework/zipball/e2223d4085e5612aa616635f8fcaf478607f62e8",
-                "reference": "e2223d4085e5612aa616635f8fcaf478607f62e8",
+                "url": "https://api.github.com/repos/yiisoft/yii2-framework/zipball/d73259c3bc886648a6875109f9f09cddeff03708",
+                "reference": "d73259c3bc886648a6875109f9f09cddeff03708",
                 "shasum": ""
             },
             "require": {
@@ -2583,7 +2555,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2022-02-11T13:12:40+00:00"
+            "time": "2022-08-18T22:18:45+00:00"
         },
         {
             "name": "yiisoft/yii2-bootstrap",
@@ -3545,5 +3517,5 @@
         "php": ">=5.4.0"
     },
     "platform-dev": [],
-    "plugin-api-version": "2.2.0"
+    "plugin-api-version": "2.3.0"
 }
