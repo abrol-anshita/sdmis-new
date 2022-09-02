@@ -292,7 +292,7 @@ class AuthController extends AppController
     public function actionEdmingleSsoLogin()
     {
         if (Yii::$app->student->isGuest) {
-            // throw new \components\exceptions\AppException("User is logged out");
+            throw new \components\exceptions\AppException("User is logged out");
         }
         $studentModel = \common\models\Student::findById(2098607, ['resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
         // print_r($studentModel);die;
