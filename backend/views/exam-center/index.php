@@ -4,10 +4,10 @@ use yii\helpers\Html;
 use yii\grid\GridView;
 use yii\helpers\Url;
 
-$this->title = 'Exam Center';
+$this->title = 'Summary';
 $url =  Url::toRoute(['exam-center/create']);
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
-$this->params['breadcrumb'][] = ['label' => 'Dashboard / Exam Center Manager', 'url' => Url::toRoute(['home/index'])];
+$this->params['breadcrumb'][] = ['label' => 'Dashboard / Exam Center', 'url' => Url::toRoute(['home/index'])];
 $this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
 $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-search', 'url' => "javascript:;", 'class' => 'js-searchBreadcrumb'];
 $this->params['breadcrumbMenu'][] = ['label' => 'New', 'icon' => 'fa fa-plus', 'url' => $url];
@@ -131,10 +131,10 @@ $this->params['breadcrumbMenu'][] = ['label' => 'New', 'icon' => 'fa fa-plus', '
                                                     'delete' => function ($url, $model, $key) {
                                                         return Html::a('<i class="far fa-trash-alt"></i>', yii\helpers\Url::toRoute(['exam-center/delete', 'guid' => $model->guid]), [
                                                                     'title' => Yii::t('yii', 'Delete'),
-                                                                    'data-confirm' => Yii::t('yii', 'Are you sure to delete this record?'),
-                                                                    'data-method' => 'post',
-                                                                    'data-pjax' => '0',
-                                                                    'class' => 'delete update action-bars__link'
+                                                                    // 'data-confirm' => Yii::t('yii', 'Are you sure to delete this record?'),
+                                                                    // 'data-method' => 'post',
+                                                                    // 'data-pjax' => '0',
+                                                                    'class' => 'delete action-bars__link deleteConfirmation'
                                                         ]);
                                                     },
                                                 ],
