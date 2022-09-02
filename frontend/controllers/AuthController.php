@@ -3,6 +3,7 @@
 namespace frontend\controllers;
 
 use common\models\base\Student;
+use common\models\caching\ModelCache;
 use Yii;
 use yii\base\InvalidParamException;
 use yii\web\BadRequestHttpException;
@@ -94,13 +95,19 @@ class AuthController extends AppController
 
         if (Yii::$app->request->isPost) {
             $postParams = Yii::$app->request->post();
+            
             $postParams['LoginForm']['username'] = Security::cryptoAesDecrypt($postParams['LoginForm']['username'], Yii::$app->params['hashKey']);
             $postParams['LoginForm']['password'] = Security::cryptoAesDecrypt($postParams['LoginForm']['password'], Yii::$app->params['hashKey']);
 
+            // print_r($postParams);die;
+
             if ($model->load($postParams) && $model->login()) {
-                Yii::$app->session->set('student_logged_in_dashboard_notification', true);
+                // print_r(Yii::$app->student->identity);
+                // die('sdfsf');
+                // Yii::$app->session->set('student_logged_in_dashboard_notification', true);
                 return $this->redirect(['home/dashboard']);
             }
+            die('22');
             $this->setErrorMessage(\components\Helper::convertModelErrorsToString($model->getErrors()));
         }
 
@@ -285,12 +292,13 @@ class AuthController extends AppController
     public function actionEdmingleSsoLogin()
     {
         if (Yii::$app->student->isGuest) {
-            throw new \components\exceptions\AppException("User is logged out");
+            // throw new \components\exceptions\AppException("User is logged out");
         }
-        // $studentModel = Student::find(['id' => Yii::$app->student->id])->one();
-        $studentModel = Yii::$app->student->identity;
+        $studentModel = \common\models\Student::findById(2098607, ['resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
+        // print_r($studentModel);die;
+        // $studentModel = Yii::$app->student->identity;
         if (!$studentModel) {
-            throw new \components\exceptions\AppException("Not a valid student ID");
+            // throw new \components\exceptions\AppException("Not a valid student ID");
         }
         if (empty($studentModel->enrollment_no)) {
             throw new \components\exceptions\AppException("Not a valid student");
@@ -303,14 +311,16 @@ class AuthController extends AppController
             $firstname = implode(" ", $parts);
             $email = $studentModel->enrollment_no . "@nios.ac.in";
             $redirectUrl = Yii::$app->request->get('redirect_url');
+            // print_r($_REQUEST);die;
             // echo $redirectUrl;die;
             $signer = Yii::$app->jwt->getSigner('HS256');
             $key = Yii::$app->jwt->getKey();
             $time = time();
             $token = Yii::$app->jwt->getBuilder()
                 ->issuedBy(\Yii::$app->params['domain']) // Configures the issuer (iss claim)
+                ->permittedFor(\Yii::$app->params['domain']) // permitted for (aud)
                 ->issuedAt($time) // Configures the time that the token was issue (iat claim)
-                ->canOnlyBeUsedAfter($time + 0) // Configures the time that the token can be used (nbf claim)
+                // ->canOnlyBeUsedAfter($time + 0) // Configures the time that the token can be used (nbf claim)
                 ->expiresAt($time + 120) // Configures the expiration time of the token (exp claim)
                 ->withClaim('first_name', $firstname)
                 ->withClaim('last_name', $lastname)
@@ -318,21 +328,29 @@ class AuthController extends AppController
                 ->getToken($signer, $key); // Retrieves the generated token
             $strToken = (string) $token;
             // print_r($strToken);die;
-            // $payload = [
-            //     "iss" => "http://frontend.sdmis.com",
-            //     // "aud" => "http://example.com",
-            //     "iat" => $time,
-            //     "nbf" => $time + 0,
-            //     "exp" => $time + 120,
-            //     "first_name" => Yii::$app->student->identity->name,
-            //     "last_name" => Yii::$app->student->identity->name,
-            //     "email" => Yii::$app->student->identity->reference_no . "@nios.ac.in",
-            // ];
+            $key = "3khQDzFdwKiVj4PoMGn16yC2xO7RUNsZ";
+            $payload = [
+                "iss" => "http://frontend.sdmis.com",
+                // "aud" => "http://example.com",
+                "iat" => $time,
+                "nbf" => $time + 0,
+                "exp" => $time + 120,
+                "first_name" => $studentModel->name,
+                "last_name" => $studentModel->name,
+                "email" => $studentModel->reference_no . "@nios.ac.in",
+            ];
             // $decoded = JWT::decode($strToken, new Key($key, 'HS256'));
-            // print_r($decoded);
-            // $jwt = JWT::encode($payload, $key, 'HS256');
-            // $strToken = (string) $jwt;
+            // echo '<pre>';
+            // var_dump($decoded);
+            $jwt = JWT::encode($payload, $key, 'HS256');
+            $strToken = (string) $jwt;
             // echo $strToken; die;
+            // echo "https://$redirectUrl?jwt=$strToken";die;
+            // $strToken = "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJPbmxpbmUgSldUIEJ1aWxkZXIiLCJpYXQiOjE2NjIxMjczOTYsImV4cCI6MTY2MjEyODU5OSwiYXVkIjoid3d3LmV4YW1wbGUuY29tIiwic3ViIjoianJvY2tldEBleGFtcGxlLmNvbSIsImZpcnN0X25hbWUiOiJKb2hubnkiLCJsYXN0X25hbWUiOiJSb2NrZXQiLCJlbWFpbCI6Imluc3BoZXJlLmphc2JlZXJAbmlvcy5hLmMuaW4ifQ.r9AiNzxh4MJcuwfu_7vXP0gDscdA-V7ePupCvt9QFDo";
+            // $decoded = JWT::decode($strToken, new Key($key, 'HS256'));
+            // var_dump($decoded);
+            // die;
+
             header("Location: https://$redirectUrl?jwt=$strToken");
             exit;
         } catch (\Exception $e) {
