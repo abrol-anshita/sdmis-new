@@ -11,8 +11,12 @@ Yii::$app->session->set('backUrl', Url::current([], TRUE));
 $this->title = 'Summary';
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
 // echo '<pre>'; print_r($dataProvider);die;
+$this->params['breadcrumb'][] = ['label' => 'Dashboard / Masters', 'url' => Url::toRoute(['home/index'])];
+$this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
+
 ?>
-<?= $this->render('/layouts/partials/_breadcrumb.php') ?>
+<!-- Main container -->
+<?= \backend\widgets\breadcrumb\BreadcrumbWidget::widget() ?>
 <div class="page-main-content">
     <section class="container" >
         <div class="content-wrap">

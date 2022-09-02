@@ -6,70 +6,101 @@ $form = \yii\bootstrap\ActiveForm::begin([
             'method' => 'GET',
         ]);
 ?>
-<div class="filters-wrapper" <?= (isset($searchParams['LogStudentProfileSearch']) && !empty($searchParams['LogStudentProfileSearch'])) ? "style='display:block;'": "" ?>>
-    <ul>        
+<div class="filters-wrapper adm-u-pad7_10" <?= (isset($searchParams['LogStudentProfileSearch']) && !empty($searchParams['LogStudentProfileSearch'])) ? "style='display:block;'": "" ?>>
+    <div class="adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col4 col4--withButton">      
         <?php if(Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole()) : ?>
-            <li>
-                <?=
-                        $form->field($model, 'studyCenterId', [
+            <div class="form-grider design1">
+                <div class="cop-form--container">
+                    <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+                        <?=
+                                $form->field($model, 'studyCenterId', [
+                                    'template' => "{label}\n{input}\n{hint}\n{error}",
+                                ])
+                                ->dropDownList(
+                                        common\models\StudyCenter::getStudyCenterDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Study Centre']
+                                )->label(FALSE);
+                        ?>
+                        </div>
+                </div>
+            </div>
+                            
+        <?php endif; ?>
+        <div class="form-grider design1">
+            <div class="cop-form--container">
+                <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+                    <?=
+                    $form->field($model, 'name')->textInput([
+                        'class'  => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+                        'placeholder' => 'Name'
+                    ])->label(FALSE)
+                    ?>
+                </div>
+            </div>
+        </div>    
+        <div class="form-grider design1">
+            <div class="cop-form--container">
+                <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+                    <?=
+                    $form->field($model, 'email')->textInput([
+                        'class'  => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+                        'placeholder' => 'Email'
+                    ])->label(FALSE)
+                    ?>
+                </div>
+            </div>
+        </div>    
+        <div class="form-grider design1">
+            <div class="cop-form--container">
+                <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+                    <?=
+                    $form->field($model, 'mobile')->textInput([
+                        'class'  => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+                        'autofocus' => true,
+                        'placeholder' => 'Mobile',
+                    ])->label(False)
+                    ?>
+                </div>
+            </div>
+        </div>    
+        <div class="form-grider design1">
+            <div class="cop-form--container">
+                <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">            
+                    <?=
+                        $form->field($model, 'medium_code', [
                             'template' => "{label}\n{input}\n{hint}\n{error}",
                         ])
                         ->dropDownList(
-                                common\models\StudyCenter::getStudyCenterDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Study Centre']
+                                common\models\Medium::getStudyMediumDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Medium']
                         )->label(FALSE);
-                ?>
-            </li>
-        <?php endif; ?>
-        <li>
-            <?=
-            $form->field($model, 'name')->textInput([
-                'placeholder' => 'Name'
-            ])->label(FALSE)
-            ?>
-        </li>        
-        <li>
-            <?=
-            $form->field($model, 'email')->textInput([
-                'placeholder' => 'Email'
-            ])->label(FALSE)
-            ?>
-        </li>
-        <li>
-            <?=
-            $form->field($model, 'mobile')->textInput([
-                'autofocus' => true,
-                'placeholder' => 'Mobile',
-            ])->label(False)
-            ?>
-        </li>        
-        <li>
-        <?=
-            $form->field($model, 'medium_code', [
-                'template' => "{label}\n{input}\n{hint}\n{error}",
-            ])
-            ->dropDownList(
-                    common\models\Medium::getStudyMediumDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Medium']
-            )->label(FALSE);
-        ?>
-        </li>
-        <li>
-            <?=
-                $form->field($model, 'status', [
-                    'template' => "{label}\n{input}\n{hint}\n{error}",
-                ])
-                ->dropDownList([0 => 'Pending', 1 => 'Approved', '2' => 'Rejected'], ['class' => 'chzn-select', 'prompt' => 'Select Status']
-                )->label(FALSE);
-            ?>
-        </li>
-        <li class="action-button">
-            <?= \yii\helpers\Html::submitButton('Search', ['class' => 'button blue small', 'type' => 'submit']) ?>
-        </li>
-        <li class="action-button">
-            <a href="<?= yii\helpers\Url::toRoute(['tejasvini/index']) ?>" class="button grey small has-margin-left-10">Reset</a>
-         </li>
-        <li class="action-button">
-            <a href="<?= yii\helpers\Url::toRoute(['tejasvini/export']) ?>" class="button yellow small has-margin-left-10">Export</a>
-         </li>
-    </ul>
+                    ?>
+                </div>
+            </div>
+        </div>    
+        <div class="form-grider design1">
+            <div class="cop-form--container">
+                <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+                    <?=
+                        $form->field($model, 'status', [
+                            'template' => "{label}\n{input}\n{hint}\n{error}",
+                        ])
+                        ->dropDownList([0 => 'Pending', 1 => 'Approved', '2' => 'Rejected'], ['class' => 'chzn-select', 'prompt' => 'Select Status']
+                        )->label(FALSE);
+                    ?>
+                </div>
+            </div>
+        </div>
+        <div class="filters-wrapper__action">
+            <div class="adm-c-button cml-10">
+                <?= \yii\helpers\Html::submitButton('Search', ['class' => 'btn theme-button adm-u-pad15_22 text-light mb-1', 'type' => 'submit']) ?>
+
+                <a href="<?= yii\helpers\Url::toRoute(['tejasvini/index']) ?>" class="btn btn-dark  adm-u-pad15_22 mb-1">Reset</a>
+
+                <a href="<?= yii\helpers\Url::toRoute(['tejasvini/export']) ?>" class="btn theme-button adm-u-pad15_22 text-light mb-1">Export</a>
+            </div>
+            
+        </div>
+        
+    </div>
+    <?php \yii\bootstrap\ActiveForm::end(); ?>
+	
 </div>
-<?php \yii\bootstrap\ActiveForm::end(); ?>
