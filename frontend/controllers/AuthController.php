@@ -328,22 +328,22 @@ class AuthController extends AppController
                 ->getToken($signer, $key); // Retrieves the generated token
             $strToken = (string) $token;
             // print_r($strToken);die;
-            // $key = "3khQDzFdwKiVj4PoMGn16yC2xO7RUNsZ";
-            // $payload = [
-            //     "iss" => "http://frontend.sdmis.com",
-            //     // "aud" => "http://example.com",
-            //     "iat" => $time,
-            //     "nbf" => $time + 0,
-            //     "exp" => $time + 120,
-            //     "first_name" => $studentModel->name,
-            //     "last_name" => $studentModel->name,
-            //     "email" => $studentModel->reference_no . "@nios.ac.in",
-            // ];
+            $key = "3khQDzFdwKiVj4PoMGn16yC2xO7RUNsZ";
+            $payload = [
+                "iss" => "http://frontend.sdmis.com",
+                // "aud" => "http://example.com",
+                "iat" => $time,
+                "nbf" => $time + 0,
+                "exp" => $time + 120,
+                "first_name" => $studentModel->name,
+                "last_name" => $studentModel->name,
+                "email" => $studentModel->reference_no . "@nios.ac.in",
+            ];
             // $decoded = JWT::decode($strToken, new Key($key, 'HS256'));
             // echo '<pre>';
             // var_dump($decoded);
-            // $jwt = JWT::encode($payload, $key, 'HS256');
-            // $strToken = (string) $jwt;
+            $jwt = JWT::encode($payload, $key, 'HS256');
+            $strToken = (string) $jwt;
 
             header("Location: https://$redirectUrl?jwt=$strToken");
             exit;
