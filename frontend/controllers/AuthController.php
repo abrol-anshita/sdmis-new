@@ -305,10 +305,11 @@ class AuthController extends AppController
         }
         try {
             // echo '<pre>'; print_r($studentModel);die;
-            $name = $studentModel->name;
+            $name = trim($studentModel->name);
             $parts = explode(" ", $name);
-            $lastname = array_pop($parts);
-            $firstname = implode(" ", $parts);
+            // print_r($parts);
+            $firstname = array_pop($parts);
+            $lastname = implode(" ", $parts);
             $email = $studentModel->enrollment_no . "@nios.ac.in";
             $redirectUrl = Yii::$app->request->get('redirect_url');
             // print_r($_REQUEST);die;
@@ -328,22 +329,23 @@ class AuthController extends AppController
                 ->getToken($signer, $key); // Retrieves the generated token
             $strToken = (string) $token;
             // print_r($strToken);die;
-            $key = "3khQDzFdwKiVj4PoMGn16yC2xO7RUNsZ";
-            $payload = [
-                "iss" => "http://frontend.sdmis.com",
-                // "aud" => "http://example.com",
-                "iat" => $time,
-                "nbf" => $time + 0,
-                "exp" => $time + 120,
-                "first_name" => $studentModel->name,
-                "last_name" => $studentModel->name,
-                "email" => $studentModel->reference_no . "@nios.ac.in",
-            ];
+            // $key = "3khQDzFdwKiVj4PoMGn16yC2xO7RUNsZ";
+            // $payload = [
+            //     "iss" => "http://frontend.sdmis.com",
+            //     // "aud" => "http://example.com",
+            //     "iat" => $time,
+            //     "nbf" => $time + 0,
+            //     "exp" => $time + 120,
+            //     "first_name" => $studentModel->name,
+            //     "last_name" => $studentModel->name,
+            //     "email" => $studentModel->reference_no . "@nios.ac.in",
+            // ];
             // $decoded = JWT::decode($strToken, new Key($key, 'HS256'));
             // echo '<pre>';
-            // var_dump($decoded);
-            $jwt = JWT::encode($payload, $key, 'HS256');
-            $strToken = (string) $jwt;
+            // print_r($decoded); 
+            //die;
+            // $jwt = JWT::encode($payload, $key, 'HS256');
+            // $strToken = (string) $jwt;
 
             header("Location: https://$redirectUrl?jwt=$strToken");
             exit;
