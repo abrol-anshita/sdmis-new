@@ -16,7 +16,7 @@
     "prefer-stable": true,
     "require": {
         "php": ">=5.4.0",
-        "yiisoft/yii2": ">=2.0.6",
+        "yiisoft/yii2": ">=2.0.14",
         "yiisoft/yii2-bootstrap": "*",
         "yiisoft/yii2-swiftmailer": "*",
         "yiisoft/yii2-redis": "*",
@@ -36,23 +36,20 @@
         "yiisoft/yii2-debug": "*",
         "yiisoft/yii2-gii": "*",
         "yiisoft/yii2-faker": "*"
-    },
-    "config": {
+      },
+      "config": {
         "process-timeout": 1800,
+        "fxp-asset": {
+          "enabled": false
+        },
         "allow-plugins": {
-            "yiisoft/yii2-composer": true
+          "yiisoft/yii2-composer": true
         }
-    },
-     "extra": {
-        "asset-installer-paths": {
-            "npm-asset-library": "vendor/npm",
-            "bower-asset-library": "vendor/bower"
-        }
-    },
-    "repositories": [
+      },
+      "repositories": [
         {
-            "type": "composer",
-            "url": "https://asset-packagist.org"
+          "type": "composer",
+          "url": "https://asset-packagist.org"
         }
-    ]
+      ]
 }

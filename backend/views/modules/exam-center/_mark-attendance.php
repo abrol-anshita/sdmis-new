@@ -39,14 +39,13 @@ HTML;
 }
 
 $this->registerJs('ExamCenterController.summary()');
+$this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
 ?>
-<?= $this->render('/layouts/partials/_breadcrumb.php') ?>
-<div class="page-main-content">
-    <section class="container" >
-        <div class="content-wrap">
-            <div class="row">
-                <div class="col-md-12 col-sm-12 col-xs-12">
-                    <?= $this->render('/layouts/partials/flash-message.php') ?>
+<?= \backend\widgets\breadcrumb\BreadcrumbWidget::widget() ?>
+<div class="adm-c-mainContainer">
+    <div class="adm-c-alert__customized">
+        <?= $this->render('/layouts/partials/flash-message.php') ?>
+    </div>   
                     <section class="widget__wrapper">
                         <div class="table__structure table__structure-scrollable">
                             <div class="table__structure__head">

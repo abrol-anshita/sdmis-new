@@ -45,7 +45,7 @@ $form = ActiveForm::begin([
             'placeholder' => 'Exam Center Name'
         ])->label('Exam Center Name');
     ?>
-       <?=
+    <?=
         $form->field($model, 'code', [
             'options' => ['class' => 'form-grider cop-form design1'],
             'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
@@ -73,7 +73,7 @@ $form = ActiveForm::begin([
             'placeholder' => 'Code'
         ])->label('Regional');
     ?>
-        <?=
+    <?=
         $form->field($model, 'address', [
             'options' => ['class' => 'form-grider cop-form design1'],
             'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],

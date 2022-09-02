@@ -9,11 +9,10 @@ $form = \yii\bootstrap\ActiveForm::begin([
             'action' => \yii\helpers\Url::toRoute(['exam-center/index']),
             'method' => 'GET',
         ]);
-$showSearchCls = (isset($searchParams['ExamCenterSearch']) && array_filter($searchParams['ExamCenterSearch'])) ? "" : "hide";
 ?>
 
 
-<div class="filters-wrapper adm-u-pad7_10 <?= $showSearchCls ?>">
+<div class="filters-wrapper adm-u-pad7_10 <?= (isset($searchParams['ExamCenterSearch']) && !empty($searchParams['ExamCenterSearch'])) ? "style='display:block;'": "" ?>" >
     <div class="adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col4 col4--withButton">
         <div class="form-grider design1">
             <div class="cop-form--container">
@@ -75,8 +74,8 @@ $showSearchCls = (isset($searchParams['ExamCenterSearch']) && array_filter($sear
                 
             </div>
         </div>
-     </div>
- </div>
+    </div>
+</div>
 
 
 <?php \yii\bootstrap\ActiveForm::end(); ?>

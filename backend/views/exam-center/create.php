@@ -4,9 +4,9 @@ use yii\helpers\Html;
 use yii\grid\GridView;
 use yii\helpers\Url;
 
-$this->title = (isset($model->code) && $model->code > 0) ? "Update Exam Center" : "Create Exam Center";
+$this->title = (isset($model->code) && $model->code > 0) ? "Update" : "Create ";
 $this->registerJs('AdminExamCenterController.summary()');
-$this->params['breadcrumb'][] = ['label' => 'Dashboard / Exam Center Manager', 'url' => Url::toRoute(['home/index'])];
+$this->params['breadcrumb'][] = ['label' => 'Dashboard / Exam Center', 'url' => Url::toRoute(['home/index'])];
 $this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
 
 ?>

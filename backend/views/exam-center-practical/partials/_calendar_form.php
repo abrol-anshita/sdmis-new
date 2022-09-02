@@ -27,66 +27,70 @@ $model->exam_center_code = $examCenterModel['code'];
 $form = ActiveForm::begin([
             'id' => 'examCenterCalForm',
             'options' => [
-                'class' => 'widget__wrapper-searchFilter',
+                
                 'autocomplete' => 'off'
             ],
         ]);
 ?>
 
-<?php if (Yii::$app->user->hasAdminRole()): ?>
-    <?=
+<div class="adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col2">
+    <?php if (Yii::$app->user->hasAdminRole()): ?> 
+        <?=
             $form->field($model, 'exam_center_code', [
-                'template' => "{label}\n{input}\n{hint}\n{error}",
-            ])
-            ->dropDownList(
-                    common\models\ExamCentrePractical::getExamCenterDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Exam Center']
-            )->label('Exam Center Name');
+                'options' => ['class' => 'form-grider cop-form design1'],
+                'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+                'errorOptions' => ['class' => ' cop-form--help-block'],
+                'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48'>{input}</div></div>{hint}\n{error}"
+            ])  ->dropDownList(
+                \common\models\ExamCenter::getExamCenterDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Exam Center']
+        )->label('Exam Center Name');
+        ?>
+
+    <?php else: ?> 
+        <?= Html::activeHiddenInput($model, 'exam_center_code') ?>
+    <?php endif; ?>
+    <?=
+        $form->field($model, 'start_month', [
+            'options' => ['class' => 'form-grider cop-form design1'],
+            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+            'errorOptions' => ['class' => ' cop-form--help-block'],
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48'>{input}</div></div>{hint}\n{error}"
+        ])  ->dropDownList(
+            $monthPickerList, ['class' => 'chzn-select', 'prompt' => 'Select Month']
+    )->label('Start Month');
     ?>
-<?php else: ?> 
-    <?= Html::activeHiddenInput($model, 'exam_center_code') ?>
-<?php endif; ?>
-<div class="row">
-    <div class="col-md-6 col-sm-12 col-xs-12">
-        <?=
-                $form->field($model, 'start_month', [
-                    'template' => "{label}\n{input}\n{hint}\n{error}",
-                ])
-                ->dropDownList(
-                        $monthPickerList, ['class' => 'chzn-select', 'prompt' => 'Select Month']
-                )->label('Start Month');
-        ?>
-    </div>
-    <div class="col-md-6 col-sm-12 col-xs-12">
-        <?=
-                $form->field($model, 'end_month', [
-                    'template' => "{label}\n{input}\n{hint}\n{error}",
-                ])
-                ->dropDownList(
-                        $monthPickerList, ['class' => 'chzn-select', 'prompt' => 'Select Month']
-                )->label('End Month');
-        ?>
-    </div>
-</div>
-<div class="row">
-    <div class="col-md-12 col-sm-12 col-xs-12 custom-multiSelect">
-        <?=
-                $form->field($model, 'days', [
-                    'template' => "{label}\n{input}\n{hint}\n{error}",
-                ])
-                ->dropDownList(
-                        $days, ['class' => 'multiSelect', 'multiple' => 'multiple']
-                )->label('Days');
-        ?>
-    </div>
-</div>
-<div class="row">
-    <div class="col-md-12 col-xs-12">
-        <div class="form-group">
-            <div class="grouping equal-button grouping__leftAligned">
-                <?= Html::submitButton('Create', ['class' => 'button blue small', 'name' => 'button']) ?> 
-                <a href="<?= yii\helpers\Url::toRoute(['exam-center-practical/calendar',  'guid' => $examCenterModel['guid']]) ?>" class="button small grey">Back</a>
+
+    <?=
+        $form->field($model, 'end_month', [
+            'options' => ['class' => 'form-grider cop-form design1'],
+            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+            'errorOptions' => ['class' => ' cop-form--help-block'],
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48'>{input}</div></div>{hint}\n{error}"
+        ])  ->dropDownList(
+            $monthPickerList, ['class' => 'chzn-select', 'prompt' => 'Select Month']
+    )->label('End Month');
+    ?>
+ 
+    <?=
+        $form->field($model, 'days', [
+            'options' => ['class' => 'form-grider cop-form design1 sumoselectbox'],
+            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+            'errorOptions' => ['class' => ' cop-form--help-block'],
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48'>{input}</div></div>{hint}\n{error}"
+        ])  ->dropDownList(
+            $days, ['class' => 'sumo-select', 'multiple' => 'multiple']
+    )->label('Days');
+    ?>
+
+
+    <div class="row">
+        <div class="col-md-12 col-xs-12">
+            <div class="form-group">
+                <div class="grouping equal-button grouping__leftAligned">
+                    <?= Html::submitButton((isset($model->guid) && !empty($model->guid)) ? 'Update' : 'Create', ['class' => 'btn theme-button adm-u-pad15_22 text-light', 'name' => 'button']) ?>
+                    <a href="<?= yii\helpers\Url::toRoute(['exam-center/calendar',  'guid' => $examCenterModel['guid']]) ?>" class="btn btn-dark  adm-u-pad15_22 mb-1">Back</a>         
+                </div>
             </div>
         </div>
     </div>
-</div>
 <?php ActiveForm::end(); ?>
