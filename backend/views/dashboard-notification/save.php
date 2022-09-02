@@ -1,6 +1,19 @@
 <?php
-$this->title = (isset($model->guid) && $model->id > 0) ? "Update Dashboard Notification" : "Add Dashboard Notification";
-$this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
+
+use \yii\helpers\Url;
+use yii\helpers\Html;
+use yii\bootstrap\ActiveForm;
+
+$label = "Dashboard Notification";
+$url =  Url::toRoute(['/dashboard-notification/index']);
+
+
+$title = (isset($model->guid) && !empty($model->guid)) ? 'Update' : 'Create';
+$this->title = $title;
+
+$this->params['breadcrumb'][] = ['label' => 'Dashboard ', 'url' => Url::toRoute(['/home/index'])];
+$this->params['breadcrumb'][] = ['label' => $label, 'url' =>$url];
+$this->params['breadcrumb'][] = ['label' => $title, 'class' => 'active'];
 ?>
 <?= \backend\widgets\breadcrumb\BreadcrumbWidget::widget() ?>
 
