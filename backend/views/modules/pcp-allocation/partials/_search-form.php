@@ -5,6 +5,9 @@ use common\models\location\State;
 use common\models\Regional;
 
 $searchParams = Yii::$app->request->queryParams;
+?>
+<div class="filters-wrapper adm-u-pad7_10"><?= (isset($searchParams['PcpAllocationSearch']) && !empty($searchParams['PcpAllocationSearch'])) ? "style='display:block;'": "" ?>
+<?php
 $form = \yii\bootstrap\ActiveForm::begin([
     'id' => 'PcpAllocationForm',
     'action' => \yii\helpers\Url::toRoute(['modules/pcp-allocation/index']),
@@ -13,10 +16,8 @@ $form = \yii\bootstrap\ActiveForm::begin([
 $this->registerJs("PcpAllocationController.createUpdate()");
 $this->registerJs("PcpAllocationController.locationUpdate()");
 ?>
-
-
-<div class="filters-wrapper hide adm-u-pad7_10"><?= (isset($searchParams['PcpAllocationSearch']) && !empty($searchParams['PcpAllocationSearch'])) ? "style='display:block;'": "" ?>
-    <div class="adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col4 col4--withButton">
+<div class="adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col4 col4--withButton">
+        
         <div class="form-grider design1">
             <div class="cop-form--container">
                 <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">

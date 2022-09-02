@@ -1,13 +1,18 @@
 <?php
-$this->title = 'Dashboard';
+use \yii\helpers\Url;
+$this->title = 'Summary';
+$this->params['breadcrumb'][] = ['label' => 'Dashboard ', 'url' => Url::toRoute(['modules/regional/index'])];
+$this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
+
 ?>
-<?= $this->render('/layouts/partials/_breadcrumb.php') ?>
+<!-- Main container -->
+<?= \backend\widgets\breadcrumb\BreadcrumbWidget::widget() ?>
 <div class="page-main-content">
     <section class="container" >
         <div class="content-wrap">
             <div class="row">
                 <div class="col-md-12 col-sm-12 col-xs-12">
-                    <?= $this->render('/layouts/partials/flash-message.php') ?>
+                     <?= $this->render('/layouts/partials/flash-message.php') ?>
                     <section class="widget__wrapper">
                         <div class="table__structure">
                             <div class="table-responsive">
