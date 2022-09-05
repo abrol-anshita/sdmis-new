@@ -1,10 +1,12 @@
 <?php
+use \yii\helpers\Url;
 $this->title = 'Recheck Fee Report';
 
 $streamList = common\models\Stream::getStreamDropdown();
 $blockList = \common\models\Block::getBlockDropdown();
 $this->registerJs("AccountController.summary();");
 
+$this->params['breadcrumb'][] = ['label' => 'Dashboard / Report', 'url' => Url::toRoute(['home/index'])];
 $this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
 $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-search', 'url' => "javascript:;", 'class' => 'js-searchBreadcrumb'];
 

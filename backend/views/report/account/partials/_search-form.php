@@ -17,7 +17,7 @@ $showSearchCls = (isset($searchParams['AccountSearchForm']) && array_filter($sea
                 <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
                 <?=
                         $form->field($model, 'from_date')->textInput([
-                            'class'  => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 from__date',
+                            'class'  => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 from_date',
                             'placeholder' => 'From Date'
                         ])->label(FALSE)
                     ?>
@@ -27,9 +27,9 @@ $showSearchCls = (isset($searchParams['AccountSearchForm']) && array_filter($sea
         <div class="form-grider cop-form design1">
             <div class="cop-form--container">
                 <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
-                <?=
+                    <?=
                         $form->field($model, 'to_date')->textInput([
-                            'class'  => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 to__date',
+                            'class'  => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 to_date',
                             'placeholder' => 'To Date'
                            
                         ])->label(FALSE)
@@ -37,22 +37,24 @@ $showSearchCls = (isset($searchParams['AccountSearchForm']) && array_filter($sea
               </div>
             </div>
         </div>
+        <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole()):?>
         <div class="form-grider design1">
             <div class="cop-form--container">
                 <div class="form-group dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
-                <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole()):?>
-                <?=
-                    $form->field($model, 'regional_code', [
-                        'template' => "{label}\n{input}\n{hint}\n{error}",
-                    ])
-                    ->dropDownList(
-                        common\models\Regional::getRegionalCenterDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Regional Center']
-                    )->label(FALSE);
-                ?>
-                  <?php endif;?>
+                
+                    <?=
+                        $form->field($model, 'regional_code', [
+                            'template' => "{label}\n{input}\n{hint}\n{error}",
+                        ])
+                        ->dropDownList(
+                            common\models\Regional::getRegionalCenterDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Regional Center']
+                        )->label(FALSE);
+                    ?>
+                  
                 </div>
             </div>
         </div>
+        <?php endif;?>
         <div class="form-grider design1">
             <div class="cop-form--container">
                 <div class="form-group dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
@@ -72,14 +74,14 @@ $showSearchCls = (isset($searchParams['AccountSearchForm']) && array_filter($sea
             <div class="cop-form--container">
                 <div class="form-group dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
                 
-                <?=
-                    $form->field($model, 'account_head', [
-                        'template' => "{label}\n{input}\n{hint}\n{error}",
-                    ])
-                    ->dropDownList(
-                        common\models\report\AccountSearchForm::accountHeadList(), ['class' => 'chzn-select', 'prompt' => 'Select Account Head']
-                        )->label(FALSE);
-                ?>
+                    <?=
+                        $form->field($model, 'account_head', [
+                            'template' => "{label}\n{input}\n{hint}\n{error}",
+                        ])
+                        ->dropDownList(
+                            common\models\report\AccountSearchForm::accountHeadList(), ['class' => 'chzn-select', 'prompt' => 'Select Account Head']
+                            )->label(FALSE);
+                    ?>
                 </div>
             </div>
         </div>
@@ -87,18 +89,18 @@ $showSearchCls = (isset($searchParams['AccountSearchForm']) && array_filter($sea
             <div class="cop-form--container">
                 <div class="form-group dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
                 
-                <?=
-                    $form->field($model, 'type', [
-                        'template' => "{label}\n{input}\n{hint}\n{error}",
-                    ])
-                    ->dropDownList(
+                    <?=
+                        $form->field($model, 'type', [
+                            'template' => "{label}\n{input}\n{hint}\n{error}",
+                        ])
+                        ->dropDownList(
                         [
-                    common\models\Transaction::PAYMENT_TYPE_UBI => 'UBI',
-                    common\models\Transaction::PAYMENT_TYPE_IDBI => 'IDBI',
-                    common\models\Transaction::PAYMENT_TYPE_HDFC => 'HDFC'
+                            common\models\Transaction::PAYMENT_TYPE_UBI => 'UBI',
+                            common\models\Transaction::PAYMENT_TYPE_IDBI => 'IDBI',
+                            common\models\Transaction::PAYMENT_TYPE_HDFC => 'HDFC'
                         ], ['class' => 'chzn-select', 'prompt' => 'Select Payment Type']
-                   )->label(FALSE);
-                ?>
+                    )->label(FALSE);
+                    ?>
                 </div>
             </div>
         </div>
@@ -111,10 +113,10 @@ $showSearchCls = (isset($searchParams['AccountSearchForm']) && array_filter($sea
                         'template' => "{label}\n{input}\n{hint}\n{error}",
                     ])
                     ->dropDownList(
-                        [
-                    'male' => 'Male',
-                    'female' => 'Female',
-                        ], ['class' => 'chzn-select', 'prompt' => 'Select Gender']
+                    [
+                        'male' => 'Male',
+                        'female' => 'Female',
+                    ], ['class' => 'chzn-select', 'prompt' => 'Select Gender']
                    )->label(FALSE);
                 ?>
                 </div>
@@ -129,10 +131,10 @@ $showSearchCls = (isset($searchParams['AccountSearchForm']) && array_filter($sea
                         'template' => "{label}\n{input}\n{hint}\n{error}",
                     ])
                     ->dropDownList(
-                        [
-                    '1' => 'Yes',
-                    '2' => 'No',
-                        ], ['class' => 'chzn-select', 'prompt' => 'Select Disablity']
+                    [
+                        '1' => 'Yes',
+                        '2' => 'No',
+                    ], ['class' => 'chzn-select', 'prompt' => 'Select Disablity']
                     )->label(FALSE);
                 ?>
                 </div>

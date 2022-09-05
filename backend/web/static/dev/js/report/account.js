@@ -10,17 +10,15 @@ var AccountController = (function ($) {
 AccountController.Summary = (function ($) {
     var attachEvents = function () {
 
-        $(".from_date").datepicker({
-            format: 'dd-mm-yyyy',
-            autoclose: true
+        $(".from_date").datetimepicker({
+            format:'DD-MM-YYYY'
         }).on('changeDate', function (selected) {
             var startDate = new Date(selected.date.valueOf());
-            $('.to_date').datepicker('setStartDate', startDate);
+            $('.to_date').datetimepicker('setStartDate', startDate);
         });
 
-        $(".to_date").datepicker({
-            format: 'dd-mm-yyyy',
-            autoclose: true
+        $(".to_date").datetimepicker({
+            format:'DD-MM-YYYY'
         });
     };
     return {
