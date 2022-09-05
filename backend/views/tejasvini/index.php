@@ -27,12 +27,13 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
         <div class="adm-c-tableGrid__wrapper">  
             <div class="adm-c-tableGrid__wrapper__head">
                 <?= $this->render('partials/_search-form.php', ['model' => $searchModel]) ?>
-                <div class="section-head__optionSets--addButton">
-                <a class="" href="<?= yii\helpers\Url::toRoute(['tejasvini/get-data']) ?>"> Get Data</a>
-            </div>
-            <div class="section-head__optionSets--addButton">
-                <a class="" href="<?= yii\helpers\Url::toRoute(['tejasvini/sync-data']) ?>"> Sync Data</a>
-            </div>
+                <div class="filters-wrapper__action" style="float: right;">
+                    <div class = "adm-c-button cml-10">
+                        <a class="btn theme-button adm-u-pad15_22 text-light mb-1" href="<?= yii\helpers\Url::toRoute(['tejasvini/get-data']) ?>"> Get Data</a>
+                    
+                        <a class="btn theme-button adm-u-pad15_22 text-light mb-1" href="<?= yii\helpers\Url::toRoute(['tejasvini/sync-data']) ?>"> Sync Data</a>
+                    </div>
+                </div>
             </div>
         
             <div class="adm-c-tableGrid__container">

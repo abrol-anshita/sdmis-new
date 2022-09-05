@@ -9,7 +9,7 @@ use frontend\models\RegistrationForm;
 use yii\bootstrap\ActiveForm;
 use yii\helpers\Url;
 
-$this->title = 'TOC Manager';
+$this->title = 'Summary';
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
 $actionUrl = 'award-entry/index';
 $this->registerJs('TocController.summary()');
@@ -21,7 +21,7 @@ if (Yii::$app->user->hasMakerRole() || Yii::$app->user->hasOnDemandMakerRole()) 
 if (Yii::$app->user->hasJDSSSRole()) {
     $statusList = StudentSubject::getJDSSSTocStatus();
 }
-$this->params['breadcrumb'][] = ['label' => 'Dashboard', 'url' => Url::toRoute(['home/index'])];
+$this->params['breadcrumb'][] = ['label' => 'Dashboard / TOC Manager', 'url' => Url::toRoute(['home/index'])];
 $this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
 $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-search', 'url' => "javascript:;", 'class' => 'js-searchBreadcrumb'];
 ?>

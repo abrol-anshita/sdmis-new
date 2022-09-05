@@ -5,8 +5,9 @@ $form = \yii\bootstrap\ActiveForm::begin([
             'action' => \yii\helpers\Url::toRoute(['tejasvini/index']),
             'method' => 'GET',
         ]);
+$showSearchCls = (isset($searchParams['CourseSearch']) && array_filter($searchParams['CourseSearch'])) ? "" : "hide";
 ?>
-<div class="filters-wrapper adm-u-pad7_10" <?= (isset($searchParams['LogStudentProfileSearch']) && !empty($searchParams['LogStudentProfileSearch'])) ? "style='display:block;'": "" ?>>
+<div class="filters-wrapper adm-u-pad7_10 <?= $showSearchCls ?>" >
     <div class="adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col4 col4--withButton">      
         <?php if(Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole()) : ?>
             <div class="form-grider design1">

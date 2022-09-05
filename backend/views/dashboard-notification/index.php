@@ -4,7 +4,7 @@ use yii\helpers\Html;
 use yii\grid\GridView;
 use yii\helpers\Url;
 
-$this->title = 'Dashboard Notification Manager';
+$this->title = 'Dashboard Notification';
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
 $url =  Url::toRoute(['dashboard-notification/save']);
 $notificationType = \common\models\ListType::getListTypeDropdown(\common\models\ListType::DASH_NOTIFICATION);
