@@ -125,7 +125,6 @@ $this->registerJs("$(document).ready(function () {
                             
                             <div class="filters-wrapper__action">
                                 <div class="adm-c-button cml-10">
-                                                 
                                     <a href="<?= \yii\helpers\Url::toRoute(['auth/rc-wise-report']) ?>" class="btn btn-dark  adm-u-pad15_22 mb-1" style="color: #fff;">Reset</a>
                                 </div>
                             </div>

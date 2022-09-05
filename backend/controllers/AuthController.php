@@ -335,7 +335,7 @@ class AuthController extends AdminController
     public function actionStudyCenterWiseReport()
     {
 //        throw new \components\exceptions\AppException('this report is closed for now');
-        $this->layout = false;
+        $this->layout = 'public-report';
 
         $queryParams = Yii::$app->request->queryParams;
         $params = [];
