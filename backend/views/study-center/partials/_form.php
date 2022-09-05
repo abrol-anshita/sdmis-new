@@ -1,4 +1,4 @@
-<?php
+    <?php
 
 use yii\helpers\Url;
 use yii\helpers\Html;
@@ -97,7 +97,8 @@ $form = ActiveForm::begin([
             'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
             'errorOptions' => ['class' => ' cop-form--help-block'],
             'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48'>{input}</div></div>{hint}\n{error}"
-        ])->dropDownList(\common\models\Course::getAllCourseDropdown(),  ['class' => 'chzn-select']
+        ])->dropDownList(\common\models\Course::getAllCourseDropdown(),  ['class' => 'chzn-select','multiple' => 'multiple',
+                    'data-id' => !empty($model->id) ? $model->id : '']
         )->label('Course');
         ?>
 
@@ -107,7 +108,7 @@ $form = ActiveForm::begin([
             'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
             'errorOptions' => ['class' => ' cop-form--help-block'],
             'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48'>{input}</div></div>{hint}\n{error}"
-        ])->dropDownList(\common\models\Medium::getStudyMediumDropdown(),  ['class' => 'chzn-select' ]
+        ])->dropDownList(\common\models\Medium::getStudyMediumDropdown(),  ['class' => 'chzn-multi chzn-search', 'multiple' => 'multiple']
         )->label('Medium');
         ?>
           <?=
