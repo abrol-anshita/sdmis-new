@@ -585,7 +585,7 @@ $this->title = 'Dashboard';
                                     <?php if(($studentModel->course_code == \common\models\Course::SECONDARY || $studentModel->course_code == \common\models\Course::SENIOR_SECONDARY) && $studentModel->application_status == \common\models\Student::APPLICATION_STATUS_APPROVED): ?>
                                         <div class="counters__wrapper__main--tile clr3">  
                                             <div class="counters__wrapper__main--tile--title">
-                                                Live Classes
+                                                Virtual Interactive Open School 
                                             </div>
                                             <div class="counters__wrapper__main--tile__action">
                                                 <ul>
