@@ -1,4 +1,4 @@
-<?php
+    <?php
 
 use yii\helpers\Url;
 use yii\helpers\Html;
@@ -97,7 +97,8 @@ $form = ActiveForm::begin([
             'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
             'errorOptions' => ['class' => ' cop-form--help-block'],
             'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48'>{input}</div></div>{hint}\n{error}"
-        ])->dropDownList(\common\models\Course::getAllCourseDropdown(),  ['class' => 'chzn-select']
+        ])->dropDownList(\common\models\Course::getAllCourseDropdown(),  ['class' => 'chzn-multi','multiple' => 'multiple',
+                    'data-id' => !empty($model->id) ? $model->id : '']
         )->label('Course');
         ?>
 
@@ -107,7 +108,7 @@ $form = ActiveForm::begin([
             'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
             'errorOptions' => ['class' => ' cop-form--help-block'],
             'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48'>{input}</div></div>{hint}\n{error}"
-        ])->dropDownList(\common\models\Medium::getStudyMediumDropdown(),  ['class' => 'chzn-select' ]
+        ])->dropDownList(\common\models\Medium::getStudyMediumDropdown(),  ['class' => 'chzn-multi chzn-search', 'multiple' => 'multiple']
         )->label('Medium');
         ?>
           <?=
@@ -119,71 +120,198 @@ $form = ActiveForm::begin([
         ])->dropDownList( \common\models\StudyCenter::getGenderForList(), ['class' => 'chzn-select',  'prompt' => 'Select Gender']
         )->label('Gender');
         ?>
-        
-    <?=
-        $form->field($model, 'study_medium_code', [
-            'options' => ['class' => 'form-grider cop-form design1'],
-            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
-            'errorOptions' => ['class' => ' cop-form--help-block'],
-            'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48'>{input}</div></div>{hint}\n{error}"
-        ])->dropDownList(\common\models\Medium::getStudyMediumDropdown(),  ['class' => 'chzn-select' ]
-        )->label('Medium');
+        <?=
+                $form->field($model, 'type', [
+                    'options' => ['class' => 'form-grider cop-form design1'],
+                    'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+                    'errorOptions' => ['class' => ' cop-form--help-block'],
+                    'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48'>{input}</div></div>{hint}\n{error}"
+                ])
+                ->dropDownList(
+                        \common\models\StudyCenter::getStudyCenterSeatTypes(), ['class' => 'chzn-select']
+                )->label('Seat Type');
+        ?>   
+        <?=
+            $form->field($model, 'study_center_type', [
+                'options' => ['class' => 'form-grider cop-form design1'],
+                'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+                'errorOptions' => ['class' => ' cop-form--help-block'],
+                'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48'>{input}</div></div>{hint}\n{error}"
+            ]) ->dropDownList(
+                common\models\StudyCenter::getStudyCenterType(), ['class' => 'chzn-select','prompt' => 'Please Select']
+                )->label('Study Center Type');
         ?>
          <?=
-        $form->field($model, 'gender_for', [
-            'options' => ['class' => 'form-grider cop-form design1'],
-            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
-            'errorOptions' => ['class' => ' cop-form--help-block'],
-            'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48'>{input}</div></div>{hint}\n{error}"
-        ])->dropDownList( \common\models\StudyCenter::getGenderForList(), ['class' => 'chzn-select',  'prompt' => 'Select Gender']
-        )->label('Gender');
-        ?>
-    <?=
-        $form->field($model, 'type', [
-            'options' => ['class' => 'form-grider cop-form design1'],
-            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
-            'errorOptions' => ['class' => ' cop-form--help-block'],
-            'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48'>{input}</div></div>{hint}\n{error}"
-        ])->dropDownList( \common\models\StudyCenter::getStudyCenterSeatTypes(), ['class' => 'chzn-select',  'prompt' => '']
-        )->label('Seat Type');
+            $form->field($model, 'is_science', [
+                'options' => ['class' => 'form-grider cop-form design1'],
+                'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+                'errorOptions' => ['class' => ' cop-form--help-block'],
+                'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48'>{input}</div></div>{hint}\n{error}"
+            ])  ->dropDownList(
+                [0 => 'No', 1 => 'Yes'], ['class' => 'chzn-select']
+            )->label('Is Science');
         ?>
         <?=
-        $form->field($model, 'study_center_type', [
-            'options' => ['class' => 'form-grider cop-form design1'],
-            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
-            'errorOptions' => ['class' => ' cop-form--help-block'],
-            'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48'>{input}</div></div>{hint}\n{error}"
-        ]) ->dropDownList(
-            common\models\StudyCenter::getStudyCenterType(), ['class' => 'chzn-select','prompt' => 'Please Select']
-            )->label('Study Center Type');
-        ?>
-         <?=
-        $form->field($model, 'is_science', [
-            'options' => ['class' => 'form-grider cop-form design1'],
-            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
-            'errorOptions' => ['class' => ' cop-form--help-block'],
-            'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48'>{input}</div></div>{hint}\n{error}"
-        ])  ->dropDownList(
-            [0 => 'No', 1 => 'Yes'], ['class' => 'chzn-select']
-        )->label('Is Science');
+            $form->field($model, 'regional_center_code', [
+                'options' => ['class' => 'form-grider cop-form design1'],
+                'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+                'errorOptions' => ['class' => ' cop-form--help-block'],
+                'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48'>{input}</div></div>{hint}\n{error}"
+            ])   ->dropDownList(
+                \common\models\Regional::getRegionalCenterDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Region']
+             )->label('Regional');
         ?>
         <?=
-        $form->field($model, 'regional_center_code', [
+            $form->field($model, 'command_id', [
+                'options' => ['class' => 'form-grider cop-form design1'],
+                'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+                'errorOptions' => ['class' => ' cop-form--help-block'],
+                'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48'>{input}</div></div>{hint}\n{error}"
+            ])
+            ->dropDownList(
+                    \frontend\models\RegistrationForm::getCommandCenter(), ['class' => 'chzn-select', 'prompt' => 'Select Command Center']
+            )->label('Command Center Name');
+        ?>
+        <?=
+            $form->field($model, 'head_name', [
+                'options' => ['class' => 'form-grider cop-form design1'],
+                'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+                'errorOptions' => ['class' => ' cop-form--help-block'],
+                'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48'>{input}</div></div>{hint}\n{error}"
+            ])->textInput([
+                'autofocus' => false,
+                'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+            ])->label('Head Name');
+            ?>
+        <?=
+            $form->field($model, 'designation', [
+                'options' => ['class' => 'form-grider cop-form design1'],
+                'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+                'errorOptions' => ['class' => ' cop-form--help-block'],
+                'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48'>{input}</div></div>{hint}\n{error}"
+            ])->textInput([
+                'autofocus' => false,
+                'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+            ])->label('Designation');
+        ?>
+        <?=
+            $form->field($model, 'address1', [
+                'options' => ['class' => 'form-grider cop-form design1'],
+                'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+                'errorOptions' => ['class' => ' cop-form--help-block'],
+                'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48'>{input}</div></div>{hint}\n{error}"
+            ])->textInput([
+                'autofocus' => false,
+                'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+            ])->label('Address Line 1');
+            ?>
+        <?=
+            $form->field($model, 'address2', [
+                'options' => ['class' => 'form-grider cop-form design1'],
+                'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+                'errorOptions' => ['class' => ' cop-form--help-block'],
+                'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48'>{input}</div></div>{hint}\n{error}"
+            ])->textInput([
+                'autofocus' => false,
+                'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+            ])->label('Address Line 2');
+            ?>
+        <?=
+            $form->field($model, 'address3', [
+                'options' => ['class' => 'form-grider cop-form design1'],
+                'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+                'errorOptions' => ['class' => ' cop-form--help-block'],
+                'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48'>{input}</div></div>{hint}\n{error}"
+            ])->textInput([
+                'autofocus' => false,
+                'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+            ])->label('Address Line 3');
+            ?>
+        <?=
+            $form->field($model, 'country_code', [
+                'options' => ['class' => 'form-grider cop-form design1'],
+                'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+                'errorOptions' => ['class' => ' cop-form--help-block'],
+                'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48'>{input}</div></div>{hint}\n{error}"
+                ])
+                ->dropDownList(common\models\location\Country::getCountryDropdown(), ['class' => 'chzn-select country', 'prompt' => 'Select Country']
+                )->label('Country');
+            ?>
+        <?=
+        $form->field($model, 'state_code', [
             'options' => ['class' => 'form-grider cop-form design1'],
             'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
             'errorOptions' => ['class' => ' cop-form--help-block'],
             'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48'>{input}</div></div>{hint}\n{error}"
-        ])   ->dropDownList(
-            \common\models\Regional::getRegionalCenterDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Region']
-         )->label('Regional');
+,
+                ])
+                ->dropDownList(
+                        $stateList, ['class' => 'chzn-select state', 'prompt' => 'Select State']
+                )->label('State');
+        ?>
+        <?=
+        $form->field($model, 'district_code', [
+            'options' => ['class' => 'form-grider cop-form design1'],
+            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+            'errorOptions' => ['class' => ' cop-form--help-block'],
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48'>{input}</div></div>{hint}\n{error}"
+
+                ])
+                ->dropDownList(
+                        $districtList, ['class' => 'chzn-select district', 'prompt' => 'Select District']
+                )->label('District');
+        ?>
+        <?=
+            $form->field($model, 'pincode', [
+                'options' => ['class' => 'form-grider cop-form design1'],
+                'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+                'errorOptions' => ['class' => ' cop-form--help-block'],
+                'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48'>{input}</div></div>{hint}\n{error}"
+            ])->textInput([
+                'autofocus' => false,
+                'maxlength' => 6,
+                'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+                'placeholder' => 'Pin code'
+            ]);
+        ?>
+        <?=
+            $form->field($model, 'phone_no', [
+                'options' => ['class' => 'form-grider cop-form design1'],
+                'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+                'errorOptions' => ['class' => ' cop-form--help-block'],
+                'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48'>{input}</div></div>{hint}\n{error}"
+        ])->textInput([
+                    'autofocus' => false,
+                    'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+                ])->label('Phone Number');
+        ?>
+        <?=
+            $form->field($model, 'email', [
+                'options' => ['class' => 'form-grider cop-form design1'],
+                'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+                'errorOptions' => ['class' => ' cop-form--help-block'],
+                'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48'>{input}</div></div>{hint}\n{error}"
+        ])->textInput([
+                    'autofocus' => false,
+                    'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+                ])->label('Email Id');
+        ?>
+        <?=
+            $form->field($model, 'renewal_required', [
+                'options' => ['class' => 'form-grider cop-form design1'],
+                'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+                'errorOptions' => ['class' => ' cop-form--help-block'],
+                'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48'>{input}</div></div>{hint}\n{error}"
+                ])
+                ->dropDownList(
+                        [0 => 'No', 1 => 'Yes'], ['class' => 'chzn-select']
+                )->label('Is Renewal Required');
         ?>
 </div>
-
-
-            <div class="adm-u-flexed adm-u-justify-start cmt-20">
-                <?= Html::submitButton((!isset($model->id) || $model->id <= 0) ? 'Create' : 'Update', ['class' => 'btn btn-primary adm-u-pad10_30 theme-button mb-3', 'name' => 'button']) ?>
-                <a href="<?= Url::toRoute(['study-center/index']) ?>" class="btn  adm-u-pad10_30 ml-3 mb-3 btn-secondary">Cancel</a>            
-            </div>
+    <div class="adm-u-flexed adm-u-justify-start cmt-20">
+        <?= Html::submitButton((!isset($model->id) || $model->id <= 0) ? 'Create' : 'Update', ['class' => 'btn btn-primary adm-u-pad10_30 theme-button mb-3', 'name' => 'button']) ?>
+        <a href="<?= Url::toRoute(['study-center/index']) ?>" class="btn  adm-u-pad10_30 ml-3 mb-3 btn-secondary">Cancel</a>            
+    </div>
 <?php ActiveForm::end(); ?>
 <?php
 $this->registerJs('
