@@ -18,48 +18,66 @@ $this->registerJs("$(document).ready(function () {
     });*/
 })");
 ?>
-<div class="container">
+<div class="adm-c-mainContainer">
     <div class="row">
         <div class="col-12">
             <div class="body-content__wrapper">
                 <h1 class="main-title"><?= $this->title ?> (<?= date('d-M-Y H:i:s') ?>)</h1>
-                <div class="filters">
+                <div class="filters-wrapper  adm-u-pad7_10">
                     <form action="<?= \yii\helpers\Url::toRoute(['auth/sc-wise-dril-down-report']) ?>" method="get" id="sc-wise-report">
                         <input type="hidden" value="<?= isset($queryParam['regionalCode']) ? $queryParam['regionalCode'] : '' ?>" name="regionalCode" />
-                        <ul>
-                            <li>
-                                <div class="form-group">
-                                    <select name="academicYearCode" class="form-control" required="required">
+                        <div class="adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col4 col4--withButton">
+                            
+                            <div class="form-grider design1">
+                                <div class="form-group dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+                                    <div class="form-group ">
+
+                                        <select class="chzn-select" name="academicYearCode" required="required">
                                         <option value="">Academic Year</option>
                                         <?php foreach ($academicList as $year => $text): ?>
                                             <option value="<?= $year ?>" <?= (isset($queryParam['academicYearCode']) && $queryParam['academicYearCode'] == $year) ? 'selected' : '' ?>><?= $text ?></option>
                                         <?php endforeach; ?>
-                                    </select>                
+                                        </select>
+                                        
+                                    </div>            
                                 </div>
-                            </li>
-                            <li>
-                                <div class="form-group">
-                                    <select name="stream" class="form-control" required="required">
+                            </div>
+                            
+                            <div class="form-grider design1">
+                                <div class="form-group dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+                                    <div class="form-group ">
+
+                                        <select class="chzn-select" name="stream" required="required">
                                         <option value="">All Stream</option>
                                         <option value="11" <?= (isset($queryParam['stream']) && $queryParam['stream'] == 11) ? 'selected' : '' ?>>Stream 1 - Block 1</option>
                                         <option value="12" <?= (isset($queryParam['stream']) && $queryParam['stream'] == 12) ? 'selected' : '' ?>>Stream 1 - Block 2</option>
                                         <option value="<?= Stream::STREAM_5CODE ?>" <?= (isset($queryParam['stream']) && $queryParam['stream'] == Stream::STREAM_5CODE) ? 'selected' : '' ?>>OBE</option>
-                                    </select>                
+                                        </select>
+                                        
+                                    </div>            
                                 </div>
-                            </li>
-                            <li>
-                                <div class="form-group">
-                                    <select name="regionalCode" class="form-control" required="required">
+                            </div>
+                            
+                            <div class="form-grider design1">
+                                <div class="form-group dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+                                    <div class="form-group ">
+
+                                        <select class="chzn-select" name="regionalCode" required="required">
                                         <option value="">Please Select</option>
                                         <?php foreach ($regionalCentre as $key => $value): ?>
                                             <option value="<?= $key ?>" <?= (isset($queryParam['regionalCode']) && $queryParam['regionalCode'] == $key) ? 'selected' : '' ?>><?= $key.'-'.$value ?></option>
                                         <?php endforeach; ?>
-                                    </select>                
+                                        </select>
+                                        
+                                    </div>            
                                 </div>
-                            </li>
-                            <li>
-                                <div class="form-group">
-                                    <select name="column" class="form-control">
+                            </div>
+                            
+                            <div class="form-grider design1">
+                                <div class="form-group dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+                                    <div class="form-group ">
+
+                                        <select class="chzn-select" name="column">
                                         <option value="">Select Column</option>
                                         <option value="<?= 'ai_code' ?>" <?= (isset($queryParam['column']) && $queryParam['column'] == 'ai_code') ? 'selected' : '' ?>>AI CODE</option>
                                         <option value="<?= 'ai_name' ?>" <?= (isset($queryParam['column']) && $queryParam['column'] == 'ai_name') ? 'selected' : '' ?>>AI NAME</option>
@@ -68,20 +86,32 @@ $this->registerJs("$(document).ready(function () {
                                         <option value="<?= 'secondary' ?>" <?= (isset($queryParam['column']) && $queryParam['column'] == 'secondary') ? 'selected' : '' ?>>SECONDARY</option>
                                         <option value="<?= 'sec_secondary' ?>" <?= (isset($queryParam['column']) && $queryParam['column'] == 'sec_secondary') ? 'selected' : '' ?>>SENIOR SECONDARY</option>
                                         <option value="<?= 'total' ?>" <?= (isset($queryParam['column']) && $queryParam['column'] == 'total') ? 'selected' : '' ?>>TOTAL</option>
-                                    </select>                
+                                        </select>
+                                        
+                                    </div>            
                                 </div>
-                            </li>
-                            <li>
-                                <div class="form-group">
-                                    <select name="order" class="form-control">
+                            </div>
+                            
+                            <div class="form-grider design1">
+                                <div class="form-group dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+                                    <div class="form-group ">
+
+                                        <select class="chzn-select" name="order">
                                         <option value="<?= 'SORT_ASC' ?>" <?= (isset($queryParam['order']) && $queryParam['order'] == 'SORT_ASC') ? 'selected' : '' ?>>SORT_ASC</option>
                                         <option value="<?= 'SORT_DESC' ?>" <?= (isset($queryParam['order']) && $queryParam['order'] == 'SORT_DESC') ? 'selected' : '' ?>>SORT_DESC</option>
-                                    </select>                
+                                        </select>
+                                        
+                                    </div>            
                                 </div>
-                            </li>
-                            <li class="action-btn"><input type="submit" value="Search" class="btn button" /></li>
-                            <li class="action-btn"><a href="<?= \yii\helpers\Url::toRoute(['auth/sc-wise-dril-down-report']) ?>" class="btn button blue">Reset</a></li>
-                        </ul>
+                            </div>
+                            <div class="filters-wrapper__action">
+                                <div class="adm-c-button cml-10">
+                                    <?= \yii\helpers\Html::submitButton('Search', ['class' => 'btn theme-button adm-u-pad15_22 text-light mb-1', 'style'=>"background: #193170;", 'type' => 'submit']) ?>
+                                    <!-- <input type="submit" value="Search" class="btn theme-button adm-u-pad15_22 text-light mb-1" /> -->
+                                    <a href="<?= \yii\helpers\Url::toRoute(['auth/sc-wise-dril-down-report']) ?>" class="btn btn-dark  adm-u-pad15_22 mb-1" style="color: #fff;">Reset</a>
+                                </div>
+                            </div>
+                        </div>
                     </form>
                 </div>
                 <div class="table-responsive">
