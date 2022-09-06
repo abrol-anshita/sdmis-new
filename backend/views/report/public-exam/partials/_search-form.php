@@ -244,7 +244,7 @@ $showSearchCls = (isset($searchParams['AccountSearchForm']) && array_filter($sea
                         $form->field($model, 'sort_type', [
                             'template' => "{label}\n{input}\n{hint}\n{error}",
                         ])
-                        ->dropDownList([4 => 'SORT_ASC', 3 => 'SORT_DESC']
+                        ->dropDownList([4 => 'SORT_ASC', 3 => 'SORT_DESC'],['class' => 'chzn-select']
                         )->label(FALSE);
                     ?>
                 </div>
@@ -408,7 +408,7 @@ $showSearchCls = (isset($searchParams['AccountSearchForm']) && array_filter($sea
                         $form->field($model, 'sort_type', [
                             'template' => "{label}\n{input}\n{hint}\n{error}",
                         ])
-                        ->dropDownList([4 => 'SORT_ASC', 3 => 'SORT_DESC']
+                        ->dropDownList([4 => 'SORT_ASC', 3 => 'SORT_DESC'],['class' => 'chzn-select']
                         )->label(FALSE);
                     ?>
                 </div>
