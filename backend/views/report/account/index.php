@@ -16,18 +16,19 @@ $this->params['breadcrumb'][] = ['label' => 'Dashboard / Report', 'url' => Url::
 $this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
 $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-search', 'url' => "javascript:;", 'class' => 'js-searchBreadcrumb'];
 
+$this->registerJs("AccountController.summary();");
 ?>
 <!-- Main container -->
 <?= \backend\widgets\breadcrumb\BreadcrumbWidget::widget() ?>
 
 <div class="adm-c-mainContainer">
     <div class="adm-c-alert__customized">
-    <?= $this->render('/layouts/partials/flash-message.php') ?>
+        <?= $this->render('/layouts/partials/flash-message.php') ?>
     </div>
     <section class="adm-c-tableGrid  adm-c-tableGrid-xs design2" >
         <div class="adm-c-tableGrid__wrapper">
             <div class="adm-c-tableGrid__wrapper__head">
-            <?= $this->render('partials/_search-form.php', ['model' => $model]) ?>
+                <?= $this->render('partials/_search-form.php', ['model' => $model]) ?>
             </div>
             <div class="adm-c-tabbing adm-c-tabbing-xs design5 withBorder flash_message-ajax">
                 <ul class="adm-c-tabbing__nav js-navTabs nav-tabs nav u-flexed">

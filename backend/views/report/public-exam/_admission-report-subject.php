@@ -1,36 +1,58 @@
 <?php
+
+use yii\helpers\Html;
+use yii\grid\GridView;
+use \yii\helpers\Url;
+
+
 $this->title = 'Admission Report Subject Wise';
+
+
+$this->params['breadcrumb'][] = ['label' => 'Dashboard / Report', 'url' => Url::toRoute(['home/index'])];
+$this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
+$this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-search', 'url' => "javascript:;", 'class' => 'js-searchBreadcrumb'];
+
 ?>
-<?= $this->render('/layouts/partials/_breadcrumb.php') ?>
-<div class="page-main-content">
-    <section class="container" >
-        <div class="content-wrap">
-            <div class="row">
-                <div class="col-md-12 col-sm-12 col-xs-12 flash_message-ajax">
-                    <?= $this->render('/layouts/partials/flash-message.php') ?>
-                    <ul class="nav nav-tabs" style="background: #ddd;">
-                        <li><a href="<?= \yii\helpers\Url::toRoute(['report/public-exam/admission-course-wise']) ?>"><?= 'Admission Report Course Wise'; ?></a></li>
-                        <li class="active"><a href="<?= \yii\helpers\Url::toRoute(['report/public-exam/admission-subject-wise']) ?>"><?= $this->title; ?></a></li>
-                    </ul>
-                    <section class="widget__wrapper">
-                        <div class="table__structure table__structure-scrollable">
-                            <div class="table__structure__head">
-                                <div class="section-head">
-                                    <div class="section-head--title"><?= $this->title; ?></div>
-                                    <div class="section-head__optionSets">
-                                        <div class="section-head__optionSets--filter" style="flex:none;"><i class="fa fa-search hide"></i>Filters <i class="icon fa fa-search"></i></div>
-                                    </div>
-                                </div>
-                                <?=
-                                $this->render('partials/_search-form.php', [
-                                    'model' => $model,
-                                    'isExamFee' => true,
-                                    'isPractical' => true,
-                                    'subjectExport' => true,
-                                    'isAdmissionReport' => true
-                                ])
-                                ?>
-                            </div><div class="table-responsive scrolling">
+<!-- Main container -->
+<?= \backend\widgets\breadcrumb\BreadcrumbWidget::widget() ?>
+
+<div class="adm-c-mainContainer">
+    <div class="adm-c-alert__customized">
+        <?= $this->render('/layouts/partials/flash-message.php') ?>
+    </div>
+    <section class="adm-c-tableGrid  adm-c-tableGrid-xs design2" >
+        <div class="adm-c-tableGrid__wrapper">
+            <div class="adm-c-tableGrid__wrapper__head">
+                <?=
+                $this->render('partials/_search-form.php', [
+                    'model' => $model,
+                    'isExamFee' => true,
+                    'isPractical' => true,
+                    'subjectExport' => true,
+                    'isAdmissionReport' => true,
+                    'target' => 'admission-subject-wise',
+                ])
+                ?>
+            </div>
+            <div class="adm-c-tabbing adm-c-tabbing-xs design5 withBorder flash_message-ajax">
+                <ul class="adm-c-tabbing__nav js-navTabs nav-tabs nav u-flexed">
+                    <li><a class="adm-c-tabbing__nav__link  " href="<?= \yii\helpers\Url::toRoute(['report/public-exam/admission-course-wise']) ?>">Admission Report Course Wise</a></li>
+                    <li><a class="adm-c-tabbing__nav__link active " href="<?= \yii\helpers\Url::toRoute(['report/public-exam/admission-subject-wise']) ?>"><?= $this->title; ?></a></li>   
+                    
+                </ul>
+
+                <div class="adm-c-readOnly__screen design1">
+                 <div class="adm-c-sectionHeader design4">
+                    <div class="adm-c-sectionHeader__container">
+                        <div class="adm-c-sectionHeader__label">
+                        <div class="adm-c-sectionHeader__label__title fs16__medium"><?= $this->title; ?></div>
+                        </div>
+                    </div>
+                 </div>
+                 <section class="adm-c-tableGrid  adm-c-tableGrid-xs design2">
+                    <div class="adm-c-tableGrid__wrapper">
+                        <div class="adm-c-tableGrid__container">
+                            <div class="adm-c-tableGrid__box table-responsive withScroll">
                                 <table class="table">
                                     <thead>
                                         <tr>
@@ -81,11 +103,13 @@ $this->title = 'Admission Report Subject Wise';
                                         <?php endif; ?>
                                     </tbody>
                                 </table>
+                        
                             </div>
                         </div>
-                    </section>
-                </div> 
+                    </div>
+                </section>
             </div>
         </div>
-    </section>
+    </div>
+ </section>
 </div>

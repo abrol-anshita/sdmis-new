@@ -14,8 +14,9 @@ $form = yii\bootstrap\ActiveForm::begin([
         'id' => 'StudentResultSearchForm',
     ]
 ]);
+$showSearchCls = (isset($searchParams['StudentResultSearch']) && array_filter($searchParams['StudentResultSearch'])) ? "" : "hide";
 ?>
-<div class="filters-wrapper hide adm-u-pad7_10" <?= (isset($searchParams['StudentResultSearch']) && !empty($searchParams['StudentResultSearch'])) ? "style='display:block;'" : "" ?>>
+<div class="filters-wrapper adm-u-pad7_10 <?= $showSearchCls ?>">
     <div class="adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col3">
         <div class="form-grider design1">
             <div class="cop-form--container">
@@ -127,20 +128,26 @@ $form = yii\bootstrap\ActiveForm::begin([
         <?php endif; ?>
             
         <?php if ( \Yii::$app->user->hasRcExaminationRole() ): ?>
-            <li  data-index='6'>
-                <?=
-                    $form->field($model, 'study_center_id', [
-                        'template' => "{label}\n{input}\n{hint}\n{error}",
-                    ])
-                    ->dropDownList(common\models\StudyCenter::getStudyCenterDropdown([
+        <div class="form-grider design1">
+            <div class="cop-form--container">
+                <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48"> 
+                    <div  data-index='6'>
+                        <?=
+                            $form->field($model, 'study_center_id', [
+                                'template' => "{label}\n{input}\n{hint}\n{error}",
+                            ])
+                            ->dropDownList(common\models\StudyCenter::getStudyCenterDropdown([
                                 'forceCache' => TRUE,
                                 'cacheTime' => common\components\caching\base\Cache::CACHE_FOR_1DAY,
                                 'studyCenterCategory' => \common\models\StudyCenter::CATEGORY_OBE,
                                 'regionalCenterCode' => $model->regional_code
                             ]), ['class' => 'chzn-select dropdownStudyCenter', 'prompt' => 'Select Study Center']
-                    )->label(FALSE);
-                ?>
-            </li>
+                            )->label(FALSE);
+                        ?>
+                    </div>
+                </div>
+            </div>
+        </div>
         <?php endif; ?>
      
         <div  class="filters-wrapper__action">

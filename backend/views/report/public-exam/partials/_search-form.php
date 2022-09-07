@@ -11,162 +11,208 @@ $form = \yii\bootstrap\ActiveForm::begin([
             'id' => 'publicExamSearchForm',
             'method' => 'GET',
         ]);
+$showSearchCls = (isset($searchParams['AccountSearchForm']) && array_filter($searchParams['AccountSearchForm'])) ? "" : "hide";
 ?>
-<div class="filters-wrapper" <?= (isset($searchParams['AccountSearchForm']) && !empty($searchParams['AccountSearchForm'])) ? "style='display:block;'" : "" ?>>
-    <ul>
+<div class="filters-wrapper adm-u-pad7_10 <?= $showSearchCls ?>">
+    <div class="adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col4 col4--withButton">
         <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole()): ?>
-            <li>
-                <?=
+        <div class="form-grider design1">
+            <div class="cop-form--container">
+                <div class="form-group dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+                    <?=
                         $form->field($model, 'regional_code', [
                             'template' => "{label}\n{input}\n{hint}\n{error}",
                         ])
-                        ->dropDownList(
-                                common\models\Regional::getRegionalCenterDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Regional Center']
+                        ->dropDownList(common\models\Regional::getRegionalCenterDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Regional Center']
                         )->label(FALSE);
-                ?>
-            </li>
+                    ?>
+                </div>
+            </div>
+        </div>
         <?php endif; ?>
         <?php if (!empty($isAdmissionReport)): ?>
-            <li>
-                <?=
+        <div class="form-grider design1">
+            <div class="cop-form--container">
+                <div class="form-group dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+                    <?=
                         $form->field($model, 'academic_year_code', [
                             'template' => "{label}\n{input}\n{hint}\n{error}",
                         ])
-                        ->dropDownList(
-                                common\models\AcademicYear::getAcademicYearDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Academic Year']
+                        ->dropDownList(common\models\AcademicYear::getAcademicYearDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Academic Year']
                         )->label(FALSE);
-                ?>
-            </li>
-            <li>
-                <?=
+                    ?>
+                </div>
+            </div>
+        </div>
+        <div class="form-grider design1">
+            <div class="cop-form--container">
+                <div class="form-group dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+                    <?=
                         $form->field($model, 'stream__block_code', [
                             'template' => "{label}\n{input}\n{hint}\n{error}",
                         ])
-                        ->dropDownList(
-                                common\models\Stream::getStreamDropdown([
-                                    'showBlock' => TRUE,
-                                    'forceCache' => TRUE,
-                                    'cacheTime' => common\components\caching\base\Cache::CACHE_FOR_1DAY
-                                ]), ['class' => 'chzn-select', 'prompt' => 'Select Stream']
+                        ->dropDownList(common\models\Stream::getStreamDropdown([
+                            'showBlock' => TRUE,
+                            'forceCache' => TRUE,
+                            'cacheTime' => common\components\caching\base\Cache::CACHE_FOR_1DAY
+                        ]), ['class' => 'chzn-select', 'prompt' => 'Select Stream']
                         )->label(FALSE);
-                ?>
-            </li>
+                    ?>
+                </div>
+            </div>
+        </div>
         <?php endif; ?>
         <?php if (!empty($isExamFee)): ?>
-            <li>
-                <?=
+        <div class="form-grider design1">
+            <div class="cop-form--container">
+                <div class="form-group dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+                    <?=
                         $form->field($model, 'academic_year_code', [
                             'template' => "{label}\n{input}\n{hint}\n{error}",
                         ])
-                        ->dropDownList(
-                                common\models\AcademicYear::getAcademicYearDropdown([
-                                    'disallowStatus' => true
-                                ]), ['class' => 'chzn-select', 'prompt' => 'Select Academic Year']
+                        ->dropDownList(common\models\AcademicYear::getAcademicYearDropdown([
+                            'disallowStatus' => true
+                        ]), ['class' => 'chzn-select', 'prompt' => 'Select Academic Year']
                         )->label(FALSE);
-                ?>
-            </li>
-            <li>
-                <?=
+                    ?>
+                </div>
+            </div>
+        </div>
+        <div class="form-grider design1">
+            <div class="cop-form--container">
+                <div class="form-group dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+                    <?=
                         $form->field($model, 'stream_block_code', [
                             'template' => "{label}\n{input}\n{hint}\n{error}",
                         ])
-                        ->dropDownList(
-                                [StudentExamSubject::APRIL_EXAM => 'April', StudentExamSubject::OCTOBER_EXAM => 'October'], ['class' => 'chzn-select', 'prompt' => 'Select Session']
+                        ->dropDownList([StudentExamSubject::APRIL_EXAM => 'April', StudentExamSubject::OCTOBER_EXAM => 'October'], ['class' => 'chzn-select', 'prompt' => 'Select Session']
                         )->label(FALSE);
-                ?>
-            </li>
-            <li>
-                <?=
+                    ?>
+                </div>
+            </div>
+        </div>
+        <div class="form-grider design1">
+            <div class="cop-form--container">
+                <div class="form-group dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+                    <?=
                         $form->field($model, 'state_code', [
                             'template' => "{label}\n{input}\n{hint}\n{error}",
                         ])
-                        ->dropDownList(
-                                common\models\location\State::getStateDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select State']
+                        ->dropDownList(common\models\location\State::getStateDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select State']
                         )->label(FALSE);
-                ?>
-            </li>
-            <li>
-                <?=
+                    ?>
+                </div>
+            </div>
+        </div>
+        <div class="form-grider design1">
+            <div class="cop-form--container">
+                <div class="form-group dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+                    <?=
                         $form->field($model, 'district_code', [
                             'template' => "{label}\n{input}\n{hint}\n{error}",
                         ])
-                        ->dropDownList(
-                                common\models\location\District::getDistrictDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select District']
+                        ->dropDownList(common\models\location\District::getDistrictDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select District']
                         )->label(FALSE);
-                ?>
-            </li>
-            <li>
-                <?=
+                    ?>
+                </div>
+            </div>
+        </div>
+        <div class="form-grider design1">
+            <div class="cop-form--container">
+                <div class="form-group dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+                    <?=
                         $form->field($model, 'study_center_id', [
                             'template' => "{label}\n{input}\n{hint}\n{error}",
                         ])
-                        ->dropDownList(
-                                common\models\StudyCenter::getStudyCenterDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Study Centre']
+                        ->dropDownList(common\models\StudyCenter::getStudyCenterDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Study Centre']
                         )->label(FALSE);
-                ?>
-            </li>
+                    ?>
+                </div>
+            </div>
+        </div>
         <?php endif; ?>
         <?php if (!empty($isExamFee) || !empty($isTmaFee)): ?>
-            <li>
-                <?=
+        <div class="form-grider design1">
+            <div class="cop-form--container">
+                <div class="form-group dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+                    <?=
                         $form->field($model, 'course_code', [
                             'template' => "{label}\n{input}\n{hint}\n{error}",
                         ])
-                        ->dropDownList(
-                                common\models\Course::getCourseDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Course']
+                        ->dropDownList(common\models\Course::getCourseDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Course']
                         )->label(FALSE);
-                ?>
-            </li>
-            <?php if (!empty($isPractical)): ?>
-                <li>
-                    <?=
-                            $form->field($model, 'is_practical', [
-                                'template' => "{label}\n{input}\n{hint}\n{error}",
-                            ])
-                            ->dropDownList([1 => 'Yes']
-                                    , ['class' => 'chzn-select', 'prompt' => 'Is Practical']
-                            )->label(FALSE);
                     ?>
-                </li>
-            <?php endif; ?>
+                </div>
+            </div>
+        </div>
+        <?php if (!empty($isPractical)): ?>
+        <div class="form-grider design1">
+            <div class="cop-form--container">
+                <div class="form-group dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+                    <?=
+                        $form->field($model, 'is_practical', [
+                            'template' => "{label}\n{input}\n{hint}\n{error}",
+                        ])
+                        ->dropDownList([1 => 'Yes'], ['class' => 'chzn-select', 'prompt' => 'Is Practical']
+                        )->label(FALSE);
+                    ?>
+                </div>
+            </div>
+        </div>
+        <?php endif; ?>
         <?php endif; ?>
         <?php if (!empty($isTmaFee)): ?>
-            <li>
-                <?=
+        <div class="form-grider design1">
+            <div class="cop-form--container">
+                <div class="form-group dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+                    <?=
                         $form->field($model, 'subject_code', [
                             'template' => "{label}\n{input}\n{hint}\n{error}",
                         ])
-                        ->dropDownList(
-                                common\models\Subject::getSubjectDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Subject']
+                        ->dropDownList(common\models\Subject::getSubjectDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Subject']
                         )->label(FALSE);
-                ?>
-            </li>
-            <li>
-                <?=
-                        $form->field($model, 'enrollment_no', [
-                            'template' => "{label}\n{input}\n{hint}\n{error}",
-                        ])
-                        ->textInput(['placeholder' => 'Enrollment No'])->label(FALSE);
-                ?>
-            </li>
-            <li>
-                <?=
-                $form->field($model, 'from_date')->textInput([
-                    'class' => 'c9n-ippt from__date',
-                    'placeholder' => 'From Date',
-                    'autocomplete' => 'off'
-                ])->label(FALSE);
-                ?>
-            </li>
-            <li>
-                <?=
-                $form->field($model, 'to_date')->textInput([
-                    'class' => 'c9n-ippt to__date',
-                    'placeholder' => 'To Date',
-                    'autocomplete' => 'off'
-                ])->label(FALSE);
-                ?>
-            </li>
+                    ?>
+                </div>
+            </div>
+        </div>
+        <div class="form-grider design1">
+            <div class="cop-form--container">
+                <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+                    <?=
+                        $form->field($model, 'enrollment_no')->textInput([
+                            'class'  => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+                            'placeholder' => 'Enrollment No'
+                        ])->label(FALSE)
+                    ?>
+                </div>
+            </div>
+        </div>
+        <div class="form-grider design1">
+            <div class="cop-form--container">
+                <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+                    <?=
+                        $form->field($model, 'from_date')->textInput([
+                            'class'  => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 from__date',
+                            'placeholder' => 'From Date',
+                            'autocomplete' => 'off'
+                        ])->label(FALSE)
+                    ?>
+                </div>
+            </div>
+        </div>
+        <div class="form-grider design1">
+            <div class="cop-form--container">
+                <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+                    <?=
+                        $form->field($model, 'to_date')->textInput([
+                            'class'  => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 to__date',
+                            'placeholder' => 'To Date',
+                            'autocomplete' => 'off'
+                        ])->label(FALSE)
+                    ?>
+                </div>
+            </div>
+        </div>
         <?php endif; ?>
         <?php if (!empty($isExamFee) || !empty($isTmaFee)): ?>
             <?php
@@ -177,142 +223,162 @@ $form = \yii\bootstrap\ActiveForm::begin([
             elseif (!empty($isTmaFee)) {
                 $list = PublicExamSearch::getSortDropDown(PublicExamSearch::TYPE_TMA_FEE);
             }
-            ?>
-            <li>
-                <?=
+        ?>
+        <div class="form-grider design1">
+            <div class="cop-form--container">
+                <div class="form-group dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+                    <?=
                         $form->field($model, 'sort', [
                             'template' => "{label}\n{input}\n{hint}\n{error}",
                         ])
-                        ->dropDownList($list
-                                , ['class' => 'chzn-select', 'prompt' => 'Sort']
+                        ->dropDownList($list, ['class' => 'chzn-select', 'prompt' => 'Sort']
                         )->label(FALSE);
-                ?>
-            </li>
-            <li>
-                <?=
+                    ?>
+                </div>
+            </div>
+        </div>
+        <div class="form-grider design1">
+            <div class="cop-form--container">
+                <div class="form-group dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+                    <?=
                         $form->field($model, 'sort_type', [
                             'template' => "{label}\n{input}\n{hint}\n{error}",
                         ])
-                        ->dropDownList([4 => 'SORT_ASC', 3 => 'SORT_DESC']
+                        ->dropDownList([4 => 'SORT_ASC', 3 => 'SORT_DESC'],['class' => 'chzn-select']
                         )->label(FALSE);
-                ?>
-            </li>
+                    ?>
+                </div>
+            </div>
+        </div>
         <?php endif; ?>
         <?php if (!empty($isRecheckReval)): ?>
             <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole()): ?>
-                <li>
-                    <?=
+            <div class="form-grider design1">
+                <div class="cop-form--container">
+                    <div class="form-group dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+                        <?=
                             $form->field($model, 'state_code', [
                                 'template' => "{label}\n{input}\n{hint}\n{error}",
                             ])
-                            ->dropDownList(
-                                    common\models\location\State::getStateDropdown(), ['class' => 'chzn-select state', 'prompt' => 'Select State']
+                            ->dropDownList(common\models\location\State::getStateDropdown(), ['class' => 'chzn-select state', 'prompt' => 'Select State']
                             )->label(FALSE);
-                    ?>
-                </li>
-                <li>
-                    <?=
+                        ?>
+                    </div>
+                </div>
+            </div>
+            <div class="form-grider design1">
+                <div class="cop-form--container">
+                    <div class="form-group dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+                        <?=
                             $form->field($model, 'district_code', [
                                 'template' => "{label}\n{input}\n{hint}\n{error}",
                             ])
-                            ->dropDownList(
-                                    common\models\location\District::getDistrictDropdown(), ['class' => 'chzn-select district', 'prompt' => 'Select District']
+                            ->dropDownList(common\models\location\District::getDistrictDropdown(), ['class' => 'chzn-select district', 'prompt' => 'Select District']
                             )->label(FALSE);
-                    ?>
-                </li>
+                        ?>
+                    </div>
+                </div>
+            </div>
             <?php endif; ?>
-            <li>
-                <?=
+        <div class="form-grider design1">
+            <div class="cop-form--container">
+                <div class="form-group dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+                    <?=
                         $form->field($model, 'exam_type', [
                             'template' => "{label}\n{input}\n{hint}\n{error}",
                         ])
                         ->dropDownList([
                             StudentRecheckSubject::TYPE_ONDEMAND_EXAM => 'On Demand',
                             StudentRecheckSubject::TYPE_PUBLIC_EXAM => 'Public Exam',
-                                ]
-                               // , ['class' => 'chzn-select', 'prompt' => 'Exam Type']
-                        )->label(FALSE);
-                ?>
-            <?php // echo
-//                    $form->field($model, 'block_code', [
-//                        'template' => "{label}\n{input}\n{hint}\n{error}",
-//                    ])
-//                    ->dropDownList(
-//                            [common\models\Block::STREAM_1BLOCK_1_CODE => 'Stream 1 Block 1',
-//                             common\models\Block::STREAM_1BLOCK_2_CODE => 'Stream 1 Block 2', 
-//                             common\models\Block::STREAM_3BLOCK_1_CODE => 'Stream 3 Block 1',
-//                             common\models\Block::STREAM_3BLOCK_2_CODE => 'Stream 3 Block 2',
-//                             common\models\Block::STREAM_4BLOCK_1_CODE => 'Stream 4 Block 1',
-//                             common\models\Block::STREAM_4BLOCK_2_CODE => 'Stream 4 Block 2',
-//                            ],
-//                            ['class' => 'chzn-select', 'prompt' => 'Select Block']
-//                    )->label(FALSE);
-            ?>
-        </li>
-         <li>
-            <?=
-            $form->field($model, 'exam_from_date')->textInput([
-                'class' => 'c9n-ippt from__date',
-                'placeholder' => 'Exam From Date',
-                'autocomplete' => 'off'
-            ])->label(FALSE);
-            ?>
-        </li>
-        <li>
-            <?=
-            $form->field($model, 'exam_to_date')->textInput([
-                'class' => 'c9n-ippt from__date',
-                'placeholder' => 'Exam To Date',
-                'autocomplete' => 'off'
-            ])->label(FALSE);
-            ?>
-        </li>
-         <li>
-            <?=
-            $form->field($model, 'application_from_date')->textInput([
-                'class' => 'c9n-ippt from__date',
-                'placeholder' => 'Application From Date',
-                'autocomplete' => 'off'
-            ])->label(FALSE);
-            ?>
-        </li>
-        <li>
-            <?=
-            $form->field($model, 'application_to_date')->textInput([
-                'class' => 'c9n-ippt from__date',
-                'placeholder' => 'Application To Date',
-                'autocomplete' => 'off'
-            ])->label(FALSE);
-            ?>
-        </li>
-        <li>
-                <?=
+                        ])->label(FALSE);
+                    ?>
+                </div>
+            </div>
+        </div>
+        <div class="form-grider design1">
+            <div class="cop-form--container">
+                <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+                    <?=
+                        $form->field($model, 'exam_from_date')->textInput([
+                            'class'  => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 from__date',
+                            'placeholder' => 'Exam From Date',
+                            'autocomplete' => 'off'
+                        ])->label(FALSE)
+                    ?>
+                </div>
+            </div>
+        </div>
+        <div class="form-grider design1">
+            <div class="cop-form--container">
+                <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+                    <?=
+                        $form->field($model, 'exam_to_date')->textInput([
+                            'class'  => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 from__date',
+                            'placeholder' => 'Exam To Date',
+                            'autocomplete' => 'off'
+                        ])->label(FALSE)
+                    ?>
+                </div>
+            </div>
+        </div>
+        <div class="form-grider design1">
+            <div class="cop-form--container">
+                <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+                    <?=
+                        $form->field($model, 'application_from_date')->textInput([
+                            'class'  => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 from__date',
+                            'placeholder' => 'Application From Date',
+                            'autocomplete' => 'off'
+                        ])->label(FALSE)
+                    ?>
+                </div>
+            </div>
+        </div>
+        <div class="form-grider design1">
+            <div class="cop-form--container">
+                <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+                    <?=
+                        $form->field($model, 'application_to_date')->textInput([
+                            'class'  => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 from__date',
+                            'placeholder' => 'Application To Date',
+                            'autocomplete' => 'off'
+                        ])->label(FALSE)
+                    ?>
+                </div>
+            </div>
+        </div>
+        <div class="form-grider design1">
+            <div class="cop-form--container">
+                <div class="form-group dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+                    <?=
                         $form->field($model, 'exam_year', [
                             'template' => "{label}\n{input}\n{hint}\n{error}",
                         ])
                         ->dropDownList(\common\models\AcademicYear::getAcademicYearDropdown([
-                                'disallowStatus' => true,
-//                                'forceCache' => TRUE,
-//                                'cacheTime' => common\components\caching\base\Cache::CACHE_FOR_1DAY,
-                                'isAllowFilter' => 1])
-                                , ['class' => 'chzn-select', 'prompt' => 'Exam Year']
+                            'disallowStatus' => true,
+                            'isAllowFilter' => 1]), ['class' => 'chzn-select', 'prompt' => 'Exam Year']
                         )->label(FALSE);
-                ?>
-        </li>
-        <li>
-                <?=
+                    ?>
+                </div>
+            </div>
+        </div>
+        <div class="form-grider design1">
+            <div class="cop-form--container">
+                <div class="form-group dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+                    <?=
                         $form->field($model, 'exam_month', [
                             'template' => "{label}\n{input}\n{hint}\n{error}",
                         ])
                         ->dropDownList([
                             common\models\PublicExamAttendance::APRIL_EXAM => 'April',
                             common\models\PublicExamAttendance::OCTOBER_EXAM => 'October',
-                                ]
-                                , ['class' => 'chzn-select', 'prompt' => 'Exam Month']
+                        ], ['class' => 'chzn-select', 'prompt' => 'Exam Month']
                         )->label(FALSE);
-                ?>
-        </li>
-         <?php
+                    ?>
+                </div>
+            </div>
+        </div>
+        <?php
             $list = [];
             if (!empty($isRecheckReval)) {
                 $list = PublicExamSearch::getSortDropDown(PublicExamSearch::TYPE_RECHECK_FEE);
@@ -322,61 +388,72 @@ $form = \yii\bootstrap\ActiveForm::begin([
             }
             ?>
         <?php if (empty($isRecheckReval)): ?>
-            <li>
-                <?=
+        <div class="form-grider design1">
+            <div class="cop-form--container">
+                <div class="form-group dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+                    <?=
                         $form->field($model, 'sort', [
                             'template' => "{label}\n{input}\n{hint}\n{error}",
                         ])
-                        ->dropDownList($list
-                                , ['class' => 'chzn-select', 'prompt' => 'Sort']
+                        ->dropDownList($list, ['class' => 'chzn-select', 'prompt' => 'Sort']
                         )->label(FALSE);
-                ?>
-            </li>
-            <li>
-                <?=
+                    ?>
+                </div>
+            </div>
+        </div>
+        <div class="form-grider design1">
+            <div class="cop-form--container">
+                <div class="form-group dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+                    <?=
                         $form->field($model, 'sort_type', [
                             'template' => "{label}\n{input}\n{hint}\n{error}",
                         ])
-                        ->dropDownList([4 => 'SORT_ASC', 3 => 'SORT_DESC']
+                        ->dropDownList([4 => 'SORT_ASC', 3 => 'SORT_DESC'],['class' => 'chzn-select']
                         )->label(FALSE);
-                ?>
-            </li>
+                    ?>
+                </div>
+            </div>
+        </div>
         <?php endif; ?>
             
         <?php endif; ?>
-        <li class="action-button">
-            <?= \yii\helpers\Html::submitButton('Search', ['class' => 'button blue small', 'type' => 'submit']) ?>
-        </li>
-        <?php if (!empty($isExamFee) || !empty($isTmaFee) || $isRecheckReval): ?>
-            <?php
-            $link = '#';
-            if (!empty($isExamFee)) {
-                if (!empty($subjectExport)) {
-                    $link = "/report/public-exam/exam-fee-subject-wise-export";
-                }
-                else {
-                    $link = "/report/public-exam/exam-fee-export";
-                }
-            }
-            elseif (!empty($isTmaFee)) {
-                $link = "/report/public-exam/tma-export";
-            }elseif ($isRecheckReval) {
-                if($isRecheckReval == \common\models\StudentRecheckSubject::TYPE_RECHECK){
-                    $link = "/report/public-exam/recheck-fee-export";
-                }else{
-                    $link = "/report/public-exam/re-eval-fee-export";
-                }
-            }
-            ?>
-            <li class="action-button">
-                <input type="submit" class="button blue small exportStudent" value="Export" formaction="<?= $link; ?>">
-            </li>
-            <li class="action-button">
-               <?= \yii\helpers\Html::a('Reset', $target, ['class' => 'button blue small resetForm', 'type' => 'reset']) ?>
-           </li>
-        <?php endif; ?>
 
-    </ul>
+        <div class="filters-wrapper__action">
+            <div class="adm-c-button cml-10">
+                <?= \yii\helpers\Html::submitButton('Search', ['class' => 'btn theme-button adm-u-pad15_22 text-light mb-1', 'type' => 'submit']) ?>
+            </div>
+        
+            <?php if (!empty($isExamFee) || !empty($isTmaFee) || $isRecheckReval): ?>
+                <?php
+                $link = '#';
+                if (!empty($isExamFee)) {
+                    if (!empty($subjectExport)) {
+                        $link = "/report/public-exam/exam-fee-subject-wise-export";
+                    }
+                    else {
+                        $link = "/report/public-exam/exam-fee-export";
+                    }
+                }
+                elseif (!empty($isTmaFee)) {
+                    $link = "/report/public-exam/tma-export";
+                }elseif ($isRecheckReval) {
+                    if($isRecheckReval == \common\models\StudentRecheckSubject::TYPE_RECHECK){
+                        $link = "/report/public-exam/recheck-fee-export";
+                    }else{
+                        $link = "/report/public-exam/re-eval-fee-export";
+                    }
+                }
+            ?>
+            <div class="adm-c-button cml-10">
+                <input type="submit" class="btn theme-button adm-u-pad15_22 text-light mb-1 exportStudent" value="Export" formaction="<?= $link; ?>">
+                
+            </div>
+            <div class="adm-c-button cml-10">
+                <?= \yii\helpers\Html::a('Reset', $target, ['class' => 'btn btn-dark  adm-u-pad15_22 mb-1 resetForm', 'type' => 'reset']) ?>
+            </div>
+            <?php endif; ?>
+        </div>
+    </div>
+    
 </div>
 <?php \yii\bootstrap\ActiveForm::end(); ?>
-
