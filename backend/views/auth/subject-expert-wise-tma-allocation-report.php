@@ -39,8 +39,8 @@ $this->registerJs('CommonStudentController.listing();');
                     <div class="filters-wrapper  adm-u-pad7_10">
                         <form action="<?= \yii\helpers\Url::toRoute(['/auth/subject-expert-wise-tma-allocation-report']) ?>" method="get" id="student-and-subject-expert-report">
                             <div class="adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col4 col4--withButton">                                   
-                            <?php if (Yii::$app->user->hasAdminRole()) { ?>
-                            <div class="form-grider design1">
+                                <?php if (Yii::$app->user->hasAdminRole()) { ?>
+                                <div class="form-grider design1">
                                     <div class="form-group dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">            
                                         <div class="form-group">
                                             <select name="regionalCode" class="form-control chzn-select regionalCenter">
@@ -68,16 +68,16 @@ $this->registerJs('CommonStudentController.listing();');
                                     </div>
                                 </div>
 
-                                    <?php
-                                        $route = ['/auth/subject-expert-wise-tma-allocation-report'];
-                                    ?> 
-                                    <div class="filters-wrapper__action">
-                                        <div class="adm-c-button cml-10">
-                                            <?= \yii\helpers\Html::submitButton('Search', ['class' => 'btn theme-button adm-u-pad15_22 text-light mb-1', 'style'=>"background: #193170;", 'type' => 'submit']) ?>
-                                       <!--    <input type="submit" value="Search" class="btn button" />-->
-                                           <a href="<?= \yii\helpers\Url::toRoute($route) ?>" class="btn btn-dark  adm-u-pad15_22 mb-1" style="color: #fff;">Reset</a>
-                                       </div>
+                                <?php
+                                    $route = ['/auth/subject-expert-wise-tma-allocation-report'];
+                                ?> 
+                                <div class="filters-wrapper__action">
+                                    <div class="adm-c-button cml-10">
+                                        <?= \yii\helpers\Html::submitButton('Search', ['class' => 'btn theme-button adm-u-pad15_22 text-light mb-1', 'style'=>"background: #193170;", 'type' => 'submit']) ?>
+                                    <!--    <input type="submit" value="Search" class="btn button" />-->
+                                        <a href="<?= \yii\helpers\Url::toRoute($route) ?>" class="btn btn-dark  adm-u-pad15_22 mb-1" style="color: #fff;">Reset</a>
                                     </div>
+                                </div>
                                 <?php } ?>
                             </div>
                         </form>

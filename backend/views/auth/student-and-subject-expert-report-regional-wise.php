@@ -45,61 +45,62 @@ $this->registerJs('CommonStudentController.listing();');
                         <form action="<?= \yii\helpers\Url::toRoute(['/auth/student-and-subject-expert-report-regional-wise']) ?>" method="get" id="student-and-subject-expert-report">
                             <div class="adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col4 col4--withButton">                               
                                 <div class="form-grider design1">
-                                <div class="form-group dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
-                                    <div class="form-group">
-                                        <select name="regionalCode" class="chzn-select regionalCenter">
-                                            <option value="" >Select Regional Centre</option>
-                                            <?php foreach ($rcList as $code => $rcName): ?>
-                                                <option value="<?= $code ?>" <?= (isset($queryParams['regionalCode']) && $queryParams['regionalCode'] == $code) ? 'selected' : '' ?>><?= $code.'-'.$rcName ?></option>
-                                            <?php endforeach; ?>
-                                        </select>                
+                                    <div class="form-group dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+                                        <div class="form-group">
+                                            <select name="regionalCode" class="chzn-select regionalCenter">
+                                                <option value="" >Select Regional Centre</option>
+                                                <?php foreach ($rcList as $code => $rcName): ?>
+                                                    <option value="<?= $code ?>" <?= (isset($queryParams['regionalCode']) && $queryParams['regionalCode'] == $code) ? 'selected' : '' ?>><?= $code.'-'.$rcName ?></option>
+                                                <?php endforeach; ?>
+                                            </select>                
+                                        </div>
                                     </div>
                                 </div>
-                            </div>
-                            <div class="form-grider design1">
-                                <div class="form-group dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">    
-                                    <div class="form-group">
-                                        <select name="subjectCode" class="chzn-select">
-                                            <option value="">Subjects</option>
-                                            <?php foreach ($subject as $code => $subjectName): ?>
-                                                <option value="<?= $code ?>" <?= (isset($queryParams['subjectCode']) && $queryParams['subjectCode'] == $code) ? 'selected' : '' ?>><?= $subjectName ?></option>
-                                            <?php endforeach; ?>
-                                        </select>                
+                                <div class="form-grider design1">
+                                    <div class="form-group dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">    
+                                        <div class="form-group">
+                                            <select name="subjectCode" class="chzn-select">
+                                                <option value="">Subjects</option>
+                                                <?php foreach ($subject as $code => $subjectName): ?>
+                                                    <option value="<?= $code ?>" <?= (isset($queryParams['subjectCode']) && $queryParams['subjectCode'] == $code) ? 'selected' : '' ?>><?= $subjectName ?></option>
+                                                <?php endforeach; ?>
+                                            </select>                
+                                        </div>
                                     </div>
                                 </div>
-                            </div>
-                            <div class="form-grider design1">
-                                <div class="form-group dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
-                                    <div class="form-group">
-                                        <select name="tmaMediumCode" class="chzn-select">
-                                            <option value="">Medium</option>
-                                            <?php foreach ($medium as $code => $mediumName): ?>
-                                                <option value="<?= $code ?>" <?= (isset($queryParams['tmaMediumCode']) && $queryParams['tmaMediumCode'] == $code) ? 'selected' : '' ?>><?= $mediumName ?></option>
-                                            <?php endforeach; ?>
-                                        </select>                
+                                <div class="form-grider design1">
+                                    <div class="form-group dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+                                        <div class="form-group">
+                                            <select name="tmaMediumCode" class="chzn-select">
+                                                <option value="">Medium</option>
+                                                <?php foreach ($medium as $code => $mediumName): ?>
+                                                    <option value="<?= $code ?>" <?= (isset($queryParams['tmaMediumCode']) && $queryParams['tmaMediumCode'] == $code) ? 'selected' : '' ?>><?= $mediumName ?></option>
+                                                <?php endforeach; ?>
+                                            </select>                
+                                        </div>
                                     </div>
                                 </div>
-                            </div>
-                            <div class="form-grider design1">
-                                <div class="form-group dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
-                                    <div class="form-group">
-                                        <select name="tmaAllocationStatus" class="chzn-select">
-                                            <option value="">Select Allocated List</option>
-                                            <?php foreach ($tmaAllocatedList as $code => $tmaAllocatedListName): ?>
-                                                <option value="<?= $code ?>" <?= (isset($queryParams['tmaAllocationStatus']) && $queryParams['tmaAllocationStatus'] == $code) ? 'selected' : '' ?>><?= $tmaAllocatedListName ?></option>
-                                            <?php endforeach; ?>
-                                        </select>                
+                                <div class="form-grider design1">
+                                    <div class="form-group dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+                                        <div class="form-group">
+                                            <select name="tmaAllocationStatus" class="chzn-select">
+                                                <option value="">Select Allocated List</option>
+                                                <?php foreach ($tmaAllocatedList as $code => $tmaAllocatedListName): ?>
+                                                    <option value="<?= $code ?>" <?= (isset($queryParams['tmaAllocationStatus']) && $queryParams['tmaAllocationStatus'] == $code) ? 'selected' : '' ?>><?= $tmaAllocatedListName ?></option>
+                                                <?php endforeach; ?>
+                                            </select>                
+                                        </div>
                                     </div>
                                 </div>
-                            </div>
                                 <?php
                                     $route = ['/auth/student-and-subject-expert-report-regional-wise'];
 
                                 ?>
-                            <div class="filters-wrapper__action">
-                                <div class="adm-c-button cml-10">    
-                                    <?= \yii\helpers\Html::submitButton('Search', ['class' => 'btn theme-button adm-u-pad15_22 text-light mb-1', 'style'=>"background: #193170;", 'type' => 'submit']) ?>
-                                    <a href="<?= \yii\helpers\Url::toRoute($route) ?>" class="btn btn-dark  adm-u-pad15_22 mb-1" style="color: #fff;">Reset</a></li>
+                                <div class="filters-wrapper__action">
+                                    <div class="adm-c-button cml-10">    
+                                        <?= \yii\helpers\Html::submitButton('Search', ['class' => 'btn theme-button adm-u-pad15_22 text-light mb-1', 'style'=>"background: #193170;", 'type' => 'submit']) ?>
+                                        <a href="<?= \yii\helpers\Url::toRoute($route) ?>" class="btn btn-dark  adm-u-pad15_22 mb-1" style="color: #fff;">Reset</a></li>
+                                    </div>
                                 </div>
                             </div>
                         </form>

@@ -101,15 +101,15 @@ $this->registerJs('CommonStudentController.listing();');
 
                                 ?> 
                                 <div class="filters-wrapper__action">
-                                <div class="adm-c-button cml-10">
-                                     <?= \yii\helpers\Html::submitButton('Search', ['class' => 'btn theme-button adm-u-pad15_22 text-light mb-1', 'style'=>"background: #193170;", 'type' => 'submit']) ?>
-                                <!--    <input type="submit" value="Search" class="btn button" />-->
-                                    <a href="<?= \yii\helpers\Url::toRoute($route) ?>" class="btn btn-dark  adm-u-pad15_22 mb-1" style="color: #fff;">Reset</a>
+                                    <div class="adm-c-button cml-10">
+                                        <?= \yii\helpers\Html::submitButton('Search', ['class' => 'btn theme-button adm-u-pad15_22 text-light mb-1', 'style'=>"background: #193170;", 'type' => 'submit']) ?>
+                                    <!--    <input type="submit" value="Search" class="btn button" />-->
+                                        <a href="<?= \yii\helpers\Url::toRoute($route) ?>" class="btn btn-dark  adm-u-pad15_22 mb-1" style="color: #fff;">Reset</a>
+                                    </div>
                                 </div>
                             </div>
-                        </div>
-                    </form>
-                </div>
+                        </form>
+                    </div>
                     <div class="table-responsive scrolling" style="width: 99%;">
                         <table class="table-customized table-bordered table table-striped">
                             <thead>

@@ -918,7 +918,7 @@ class AuthController extends AdminController
 
     public function actionTmaReportSubjectWise()
     {
-        $this->layout = "tma-report";
+        
         $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
 
         $studyCenterCode = null;
@@ -1048,7 +1048,7 @@ class AuthController extends AdminController
 
     public function actionSubjectExpertSubjectAndMediumWise()
     {
-        $this->layout = "tma-report";
+        
         $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
 
         $studyCenterCode = null;
@@ -1215,7 +1215,7 @@ class AuthController extends AdminController
 
     public function actionMergedPcpCentreReport()
     {
-        $this->layout = "tma-report";
+        
         $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
 
         
@@ -1293,7 +1293,7 @@ class AuthController extends AdminController
 
     public function actionStudentAndSubjectExpertReportRegionalWise($regionalCenterCode = null)
     {
-        $this->layout = "tma-report";
+        
         if (!Yii::$app->user->hasAdminRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
@@ -1435,7 +1435,7 @@ class AuthController extends AdminController
 
     public function actionAggregateTmaUploadReport()
     {
-        $this->layout = "tma-report";
+       
         if (!Yii::$app->user->hasAdminRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
@@ -1778,7 +1778,7 @@ class AuthController extends AdminController
 
     public function actionSubjectExpertWiseTmaAllocationReport()
     {
-        $this->layout = "tma-report";
+        
         $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
 
         $regionalCenterCode = null;

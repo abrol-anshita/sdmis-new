@@ -127,7 +127,7 @@ $this->registerJs("$(document).ready(function () {
                                 </tr>
                             <?php else: ?>
                                 <tr>
-                                    <td colspan="7" align="center" class="total-highlight"><strong>No Record Found!</strong></td>
+                                    <td colspan="4" align="center" class="total-highlight"><strong>No Record Found!</strong></td>
                                 </tr>
                             <?php endif; ?>
                         </tbody>
