@@ -91,11 +91,15 @@ $studyCenterList = \common\models\StudyCenter::getStudyCenterDropdown([],true);
                             <?php endif; ?>
                             </tbody>
                         </table>
-                        <div class="grid__results-pagination">
-                            <div class="c-pagination">
-                                <?= LinkPager::widget(['pagination' => $pages, 'linkOptions' => ['class' => 'page-link'], 'prevPageLabel' => 'Previous', 'nextPageLabel' => 'Next']) ?>
+                        <div class="summary adm-u-flexed adm-u-align-center adm-u-justify-btw cmb-15 cmt-15">
+                            <div class="grid__results-summary">
+                                
                             </div>
-                        </div>      
+                            <div class="summary-actions">
+                                
+                                <?= LinkPager::widget(['pagination' => $pages, 'linkContainerOptions' => ['class' => 'page-item'], 'linkOptions' => ['class' => 'page-link'], 'prevPageLabel' => 'Previous', 'nextPageLabel' => 'Next']) ?>
+                            </div>
+                        </div>     
                     </div>
                 </div>
             </div> 
