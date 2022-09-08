@@ -878,7 +878,7 @@ class AuthController extends AdminController
     {
         // throw new \components\exceptions\AppException('this report is closed for now');
         $this->layout = "tma-report";
-
+        $blockData = \common\models\BlockDate::getActiveTmaBlock();
         $queryParams = Yii::$app->request->queryParams;
         $params = [];
 
