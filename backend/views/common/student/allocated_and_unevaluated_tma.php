@@ -4,8 +4,7 @@ use yii\helpers\Html;
 use yii\grid\GridView;
 use yii\bootstrap\ActiveForm;
 
-$this->title = 'Allocated and Evaluation Pending TMA List';
-$this->params['breadcrumbs'][] = ['label' => $this->title];
+
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
 
 $params['selectCols'] = array('id', 'subjectCode');
@@ -24,26 +23,13 @@ $actionDropdown = "<div class='adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u
             . "</div></div></div></div>"
             . "<a href='javascript:;' class='btn  adm-u-pad10_30 ml-3 mb-3 btn-secondary js-bulk_unallocate_student_tma'>Apply</a>";
 ?>
-<div class="adm-c-mainContainer">
-    <div class="adm-c-alert__customized">
-        <?= $this->render('/layouts/partials/flash-message.php') ?>
-         </div>
-        <section class="adm-c-tableGrid  adm-c-tableGrid-xs design2">
-        <div class="adm-c-tableGrid__wrapper">
-            <div class="adm-c-tableGrid__wrapper__head">
-<!--                    <div class="section-head">
-                        <div class="section-head--title"><?= $this->title ?></div>
-                        <div class="section-head__optionSets">
-                            <div class="section-head__optionSets--filter"><i class="fa fa-search"></i>&nbsp;&nbsp;Search <i class="icon fa fa-angle-down"></i></div>
-                             
-                        </div>
-                    </div>-->
-                    <?= $this->render('partials/_tma-allocated-and-unevaluated-search-form.php', ['model' => $searchModel, 'regionalCenterCode' => $regionalCenterCode]) ?>
-                </div>
-             <div class="adm-c-tableGrid__container">
-                <div class="table__structure table__structure-scrollable">
-                    <div class="table__structure__head">
-                    </div>
+<div class="adm-c-tableGrid  adm-c-tableGrid-xs design2">
+    <div class="adm-c-tableGrid__wrapper">
+        <div class="adm-c-tableGrid__wrapper__head">
+            <?= $this->render('partials/_tma-allocated-and-unevaluated-search-form.php', ['model' => $searchModel, 'regionalCenterCode' => $regionalCenterCode]) ?>
+        </div>
+        <div class="adm-c-tableGrid__container">
+            <div class="adm-c-tableGrid__box table-responsive">
                 <?php
                 // echo "<pre>"; print_r($dataProvider);
                 // die;
@@ -52,15 +38,16 @@ $actionDropdown = "<div class='adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u
                                 'class' => 'table'
                             ],
                             'dataProvider' => $dataProvider,
-                            'summary' => "<div class='summary'>Showing <b>{begin} - {end}</b> of <b>{totalCount}</b> items.</div>",
-                            'layout' => "<div class='table--additionalOptions'><div class='select-section'>$actionDropdown </div></div><div class='table-responsive scrolling $noDataClass'>{items}</div>\n<div class='table__bottom-section'><div class='summary'>{summary}</div>\n<div class='table__bottom-section--pagination'>{pager}</div></div>",
+                            'summary' => "<div class=''>Showing <strong>{begin} - {end}</strong> of <strong>{totalCount}</strong> items.</div>",
+                            'layout' => "<div class='summary adm-u-flexed adm-u-align-center adm-u-justify-btw cmb-15'><div class='grid__results-summary'>{summary}</div><div class='summary-actions'>{pager}</div></div><div class='adm-c-tableGrid__box table-responsive withScroll $noDataClass'>{items}</div><div class='summary adm-u-flexed adm-u-align-center adm-u-justify-btw cmb-15'><div class='grid__results-summary'>{summary}</div><div class='summary-actions'>{pager}</div></div>",
                             'filterSelector' => "input[name='ListTypeSearch[name]'],input[name='ListTypeSearch[type]']",
                             'emptyTextOptions' => ['class' => 'empty text-center'],
                             'pager' => [
+                                'options' => ['class' =>  'pagination  cmr-10'],
                                 'prevPageLabel' => 'Previous',
                                 'nextPageLabel' => 'Next',
-                                'firstPageLabel' => '<<',
-                                'lastPageLabel' => '>>',
+                                'linkOptions' => ['class' => 'page-link'],
+                                'linkContainerOptions' => ['class' => 'page-item']
                             ],
                             
                             'columns' => [
