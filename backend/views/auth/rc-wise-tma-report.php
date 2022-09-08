@@ -6,6 +6,7 @@ use yii\helpers\Html;
 use common\models\Stream;
 use common\models\Course;
 use common\models\Student;
+use yii\helpers\Url;
 
 $queryParam = Yii::$app->request->queryParams;
 $queryString = "";
@@ -19,6 +20,8 @@ $queryString =  substr($queryString, 0, -1);
 $blockCodeList = common\models\Block::getBlockStreamDropdown(['streamCode' => Stream::STREAM_1CODE]);
 $academicList = ['2021' => 2021];
 $this->title = "Regional Centre Wise Tma Status";
+$this->params['breadcrumb'][] = ['label' => 'Dashboard', 'url' => Url::toRoute(['home/index'])];
+$this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
 
 $this->registerJs("$(document).ready(function () {
     // $('select').on('change', '', function (e) {

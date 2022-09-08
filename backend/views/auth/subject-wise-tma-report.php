@@ -66,8 +66,6 @@ $this->registerJs('CommonStudentController.listing();');
                                     </div>
                                 </div>
                                 <?php } ?>
-                            
-                                
                                 <div class="form-grider design1">
                                     <div class="form-group dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">    
                                         <div class="form-group">
@@ -80,12 +78,11 @@ $this->registerJs('CommonStudentController.listing();');
                                         </div>
                                     </div>
                                 </div>
-                            
-                            
+                                
                                 <?php
                                     $route = ['/auth/tma-report-subject-wise'];
-
                                 ?>
+                                
                                 <div class="filters-wrapper__action">
                                     <div class="adm-c-button cml-10">
                                         <?= \yii\helpers\Html::submitButton('Search', ['class' => 'btn theme-button adm-u-pad15_22 text-light mb-1', 'style'=>"background: #193170;", 'type' => 'submit']) ?>
@@ -111,14 +108,10 @@ $this->registerJs('CommonStudentController.listing();');
 
                                     <th>SUBJECT NAME</th>
                                     <th>TOTAL STUDENTS</th>
-
-
-
                                 </tr>
                             </thead>
                             <tbody>
-
-                                <?php
+                            <?php
                                 if (!empty($records)):
                                     $count = 1;
                                     $grandTotal = [];
@@ -136,9 +129,6 @@ $this->registerJs('CommonStudentController.listing();');
                                             <?php } ?>
                                             <td><a target="_blank" style="color:#0000FF" href="/auth/student-tma-subject-wise?<?= empty($queryString) ? '' : $queryString.'&' ?>subjectCode=<?= $record['subject_code'] ?>&regionalCode=<?= $record['RCCode'] ?>&studyCenterCode=<?= $record['AICode'] ?>"><?= $record['subject_code'] . "-" . $record['SubName']; ?></a></td>
                                             <td align="right"><?= $record['TotStudents']; ?></td>
-
-
-
                                         </tr>
                                         <?php
                                     endforeach;

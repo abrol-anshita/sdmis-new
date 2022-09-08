@@ -1,8 +1,16 @@
 <?php
 use yii\helpers\Html;
-//$this->title = (isset($model->stream_code) && $model->stream_code > 0) ? "Update Block Date" : "Create Block Date";
-$this->title = 'Dashboard / Master / Block Date / Create';
-$this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
+use \yii\helpers\Url;
+
+$label = "Block Date";
+$url =  Url::toRoute(['/block-date/index']);
+
+$this->title = (isset($model->stream_code) && $model->stream_code > 0) ? "Update Block Date" : "Create Block Date";
+$this->title = $title;
+
+$this->params['breadcrumb'][] = ['label' => 'Dashboard / Masters', 'url' => Url::toRoute(['/home/index'])];
+$this->params['breadcrumb'][] = ['label' => $label, 'url' =>$url];
+$this->params['breadcrumb'][] = ['label' => $title, 'class' => 'active'];
 ?>
 <?= \backend\widgets\breadcrumb\BreadcrumbWidget::widget() ?>
 <div class="adm-c-mainContainer">

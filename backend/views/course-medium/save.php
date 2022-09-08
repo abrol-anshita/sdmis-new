@@ -1,8 +1,16 @@
 <?php
 use yii\helpers\Html;
-//$this->title = (isset($model->course_code) && $model->course_code > 0) ? "Update Course Group" : "Create Course Medium";
-$this->title = 'Dashboard / Master / Course Medium / Create';
-$this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
+use \yii\helpers\Url;
+
+$label = "Course Medium";
+$url =  Url::toRoute(['/course-medium/index']);
+
+$this->title = (isset($model->course_code) && $model->course_code > 0) ? "Update Course Group" : "Create Course Medium";
+$this->title = $title;
+
+$this->params['breadcrumb'][] = ['label' => 'Dashboard / Masters', 'url' => Url::toRoute(['/home/index'])];
+$this->params['breadcrumb'][] = ['label' => $label, 'url' =>$url];
+$this->params['breadcrumb'][] = ['label' => $title, 'class' => 'active'];
 ?>
 <?= \backend\widgets\breadcrumb\BreadcrumbWidget::widget() ?>
 <div class="adm-c-mainContainer">
