@@ -384,3 +384,46 @@
     
    
 }
+
+
+.pagination {
+    .page-item {
+        span, .page-link {
+            padding: 8px 12px; 
+            @extend .fs14;
+            @extend .pf-regular; 
+            @extend .adm-u-flexed; 
+        }
+        span {
+            background: $white none repeat scroll 0 0;
+            border: 1px solid #dee2e6;
+            cursor: pointer;
+            &:hover {
+                background-color:#e9ecef;
+                border-color:#dee2e6;
+            }
+        }
+        &.disabled  {
+            .page-link, span {
+                @extend .fs14;
+                @extend .pf-regular; 
+                pointer-events: none; 
+                cursor: auto;
+                background-color:#fff;
+                border-color:#dee2e6;
+            }
+        }
+        &:first-child {
+            span, .page-link {
+                border-top-left-radius: 4px; 
+                border-bottom-left-radius: 4px;
+            }
+        }
+        &:last-child {
+            span, .page-link {
+                border-top-right-radius: 4px; 
+                border-bottom-right-radius: 4px;
+            }
+        }
+    }
+}
