@@ -4181,7 +4181,7 @@ class Student extends BaseStudent implements IdentityInterface
             'tmaUploadDateGreaterThanEqualTo' => '2022-06-01',
             
             //'printQ' => 1,
-            //'studentSubjectTmaRecieved' => \common\models\StudentSubject::TMA_UPLOADED_ONLINE,
+            'tmaStatus' => \common\models\StudentSubjectTmaLog::TMA_UPLOAD,
             'groupBy' => ['student.regional_code','regional.name'],
             'orderBy' => [
                            'COUNT( student_subject.subject_code )' => SORT_DESC
