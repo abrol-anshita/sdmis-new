@@ -44,6 +44,7 @@ $this->registerJs("$(document).ready(function () {
                     <div class="filters-wrapper  adm-u-pad7_10">
                         <div class="adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col4 col4--withButton">                               
                     <form action="<?= \yii\helpers\Url::toRoute(['auth/sc-wise-tma-report']) ?>" method="get" id="rc-wise-report">
+                        <div class="adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col4 col4--withButton">  
                         <input type="hidden" value="<?=!empty($queryParam['regionalCode']) ? $queryParam['regionalCode']:''?>" name="regionalCode">
                             <!-- <li>
                                 <div class="form-group">
