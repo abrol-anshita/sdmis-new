@@ -15,23 +15,20 @@ $this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
 $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-search', 'url' => "javascript:;", 'class' => 'js-searchBreadcrumb'];
 
 ?>
-
 <!-- Main container -->
 <?= \backend\widgets\breadcrumb\BreadcrumbWidget::widget() ?>
 <div class="adm-c-mainContainer">
-    <div class="adm-c-alert__customized">
-        <?= $this->render('/layouts/partials/flash-message.php') ?>
+    <div class="adm-c-alert__customized" >
+    <?= $this->render('/layouts/partials/flash-message.php') ?>
     </div>
-    <section class="adm-c-tableGrid  adm-c-tableGrid-xs design2" >
-        <div class="adm-c-tableGrid__wrapper">  
-            <div class="adm-c-tableGrid__wrapper__head">
-                
+
+        <div class="adm-c-tableGrid  adm-c-tableGrid-xs design2">
+            <div class="adm-c-tableGrid__wrapper">
+                <div class="adm-c-tableGrid__wrapper__head"> 
                 <?= $this->render('partials/media_search-form.php', ['model' => $searchModel, 'url' => isset($searchUrl) ? $searchUrl : '']) ?>
             </div>
-                
-            <div class="adm-c-tableGrid__container">
-                <div class="table__structure table__structure-scrollable">
-                    <div class="table__structure__head"></div>
+                <div class="adm-c-tableGrid__container">
+                    <div class="adm-c-tableGrid__box table-responsive">
                     <?php
                         $gridView = GridView::begin([
                             'tableOptions' => [

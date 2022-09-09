@@ -15,47 +15,50 @@ $this->title = "Transaction Details";
         <div class="fullwidth">
             <a class="button blue pull-right small" href="<?= Yii::$app->request->referrer; ?>"> <i class="fa fa-arrow-left"></i> Back </a>
         </div>
-        <div class="is__review-section">
-            <div class="clearfix"></div>
-            <div class="is__review-section--title has-margin-top-10">
-                <span class="text"><?= $this->title; ?> </span>
+    </div>
+        <div class="adm-c-readOnly__screen design1">
+            <div class="adm-c-sectionHeader design4">
+                <div class="adm-c-sectionHeader__container">
+                    <div class="adm-c-sectionHeader__label">
+                        <div class="adm-c-sectionHeader__label__title fs16__medium"><?= $this->title; ?></div>
+                    </div>
+                </div>
             </div>
-            <ul class="is__review-section__list">
-                <li>
-                    <span class="is__review-section__list--field">Student Name</span>
-                    <span class="is__review-section__list--detail"><?= StudyCenter::getName($otherTransactionModel->reference_id) . '-' . StudyCenter::getCode($otherTransactionModel->reference_id); ?></span>
+            <div class="adm-c-readOnly__screen__container">
+                <li class="adm-c-readOnly__screen__container__list">               
+                    <div class="field-label">Student Name</div>
+                    <div class="field-value"><?= StudyCenter::getName($otherTransactionModel->reference_id) . '-' . StudyCenter::getCode($otherTransactionModel->reference_id); ?></div>
                 </li>
-                <li>
-                    <span class="is__review-section__list--field">Transaction No</span>
-                    <span class="is__review-section__list--detail"><?= $otherTransactionModel->transaction_id; ?></span>
+                <li class="adm-c-readOnly__screen__container__list">
+                    <div class="field-label">Transaction No</div>
+                    <div class="field-value"><?= $otherTransactionModel->transaction_id; ?></div>
                 </li>
-                <li>
-                    <span class="is__review-section__list--field">Gateway Id</span>
-                    <span class="is__review-section__list--detail"><?= $otherTransactionModel->gateway_id; ?></span>
+                <li class="adm-c-readOnly__screen__container__list">
+                    <div class="field-label">Gateway Id</div>
+                    <div class="field-value"><?= $otherTransactionModel->gateway_id; ?></div>
                 </li>
-                <li>
-                    <span class="is__review-section__list--field">Reference Type</span>
-                    <span class="is__review-section__list--detail"><?= OtherFee::getReferenceTypeDropdown()[$otherTransactionModel->reference_type] ?></span>
+                <li class="adm-c-readOnly__screen__container__list">
+                    <div class="field-label">Reference Type</div>
+                    <div class="field-value"><?= OtherFee::getReferenceTypeDropdown()[$otherTransactionModel->reference_type] ?></div>
                 </li>
-                <li>
-                    <span class="is__review-section__list--field">Amount</span>
-                    <span class="is__review-section__list--detail"><?= $otherTransactionModel->amount; ?></span>
+                <li class="adm-c-readOnly__screen__container__list">
+                    <div class="field-label">Amount</div>
+                    <div class="field-value"><?= $otherTransactionModel->amount; ?></div>
                 </li>
-                <li>
-                    <span class="is__review-section__list--field">Status</span>
-                    <span class="is__review-section__list--detail"><?= $otherTransactionModel->status; ?></span>
+                <li class="adm-c-readOnly__screen__container__list">
+                    <div class="field-label">Status</div>
+                    <div class="field-value"><?= $otherTransactionModel->status; ?></div>
                 </li>
-                <li>
-                    <span class="is__review-section__list--field">Is Consumed</span>
-                    <span class="is__review-section__list--detail"><?= !empty(Transaction::getIsconsumedStatus()[$otherTransactionModel->is_consumed]) ? Transaction::getIsconsumedStatus()[$otherTransactionModel->is_consumed] : '';; ?></span>
+                <li class="adm-c-readOnly__screen__container__list">
+                    <div class="field-label">Is Consumed</div>
+                    <div class="field-value"><?= !empty(Transaction::getIsconsumedStatus()[$otherTransactionModel->is_consumed]) ? Transaction::getIsconsumedStatus()[$otherTransactionModel->is_consumed] : ''; ?></div>
                 </li>
             </ul>
         </div>
         <?php if(!empty($transactionRefundModel)): ?>
             <?= $this->render('partials/_view-refund.php', ['transactionRefundModel' => $transactionRefundModel])?>
             <?= $this->render('partials/_view-refund-activity.php', ['transactionRefundModel' => $transactionRefundModel])?>
-        <?php endif;?>
-        
+        <?php endif;?>      
     </div>
 </section>
 

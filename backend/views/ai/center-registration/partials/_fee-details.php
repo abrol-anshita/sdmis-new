@@ -9,7 +9,17 @@ $otherFeeModel = \common\models\OtherFee::findByReferenceId($model->id, $params)
 $feeLabels = \common\models\OtherFeeDetail::getOtherFeeType();
 ?>
 <div class="clearfix"></div>
-<div class="is__review-section--title has-margin-top-10"><span class="text">Registration Fee Details</span></div> 
+
+<div class="adm-c-readOnly__screen design1">
+    <div class="adm-c-sectionHeader design4">
+        <div class="adm-c-sectionHeader__container">
+            <div class="adm-c-sectionHeader__label">
+                <div class="adm-c-sectionHeader__label__title fs16__medium">Registration Fee Details</div>
+
+            </div>
+
+        </div>
+    </div>
 <div class="table__structure">
     <div class="table-responsive">
 
@@ -57,4 +67,5 @@ $feeLabels = \common\models\OtherFeeDetail::getOtherFeeType();
             <tr><td colspan="3">No Fee details Found.</td></tr>
         <?php endif; ?>
     </div>
+</div>
 </div>

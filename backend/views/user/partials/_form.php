@@ -255,9 +255,9 @@ $form = ActiveForm::begin([
     <div class="col-md-12 col-xs-12">
         <div class="form-group">
             <div class="grouping equal-button grouping__leftAligned">
-                <?= Html::submitButton((!isset($model->id) || $model->id <= 0) ? 'Create' : 'Update', ['class' => 'button blue small', 'name' => 'button']) ?>
+                <?= Html::submitButton((!isset($model->id) || $model->id <= 0) ? 'Create' : 'Update', ['class' => 'btn theme-button adm-u-pad15_22 text-light mb-1', 'name' => 'button']) ?>
                 <?php if (!$profile): ?>
-                    <a href="<?= Url::toRoute(['user/index']) ?>" class="button grey small">Cancel</a> 
+                    <a href="<?= Url::toRoute(['user/index']) ?>" class="btn btn-dark  adm-u-pad15_22 mb-1">Cancel</a> 
                 <?php endif; ?>
             </div>
         </div>

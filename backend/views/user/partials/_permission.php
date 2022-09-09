@@ -37,7 +37,7 @@ $assignedPermission =yii\helpers\ArrayHelper::getColumn($userPermissions, 'permi
         </div>
         <div class="form-group">
             <div class="grouping equal-button grouping__leftAligned">
-                <button class="button blue small" type="submit">Save</button>
+                <button class="btn theme-button adm-u-pad15_22 text-light mb-1" type="submit">Save</button>
              </div>
         </div>
     </form>

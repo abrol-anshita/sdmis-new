@@ -20,27 +20,24 @@ if(Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()){
 $this->params['breadcrumbMenu'][] = ['label' => 'New', 'icon' => 'fa fa-plus', 'url' => $url];
 }
 ?>
-
 <!-- Main container -->
 <?= \backend\widgets\breadcrumb\BreadcrumbWidget::widget() ?>
 <div class="adm-c-mainContainer">
-    <div class="adm-c-alert__customized">
-        <?= $this->render('/layouts/partials/flash-message.php') ?>
+    <div class="adm-c-alert__customized" >
+    <?= $this->render('/layouts/partials/flash-message.php') ?>
     </div>
-    <section class="adm-c-tableGrid  adm-c-tableGrid-xs design2" >
-        <div class="adm-c-tableGrid__wrapper">  
-            <div class="adm-c-tableGrid__wrapper__head">
-                
+
+        <div class="adm-c-tableGrid  adm-c-tableGrid-xs design2">
+            <div class="adm-c-tableGrid__wrapper">
+                <div class="adm-c-tableGrid__wrapper__head">
                 <?= $this->render('partials/_search-form.php', [
                     'model' => $searchModel, 
                     'url' => isset($searchUrl) ? $searchUrl : '',
                     'regionalCode' => $regionalCode
                 ]) ?>
             </div>
-                
-            <div class="adm-c-tableGrid__container">
-                <div class="table__structure table__structure-scrollable">
-                    <div class="table__structure__head"></div>
+                <div class="adm-c-tableGrid__container">
+                    <div class="adm-c-tableGrid__box table-responsive">
                     <?php
                         $gridView = GridView::begin([
                             'tableOptions' => [

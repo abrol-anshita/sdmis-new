@@ -19,7 +19,7 @@ $studentModel = \common\models\Student::findById($model->student_id, $params);
         || Yii::$app->user->hasJDSSSRole()
         ): ?>
     <div class="dropdown pull-right"> 
-        <a class="btn btn-flat mb-3 btn-warning mb-3 text-light adm-u-pad19_14 small pull-right has-margin-right-10 small dropdown-toggle" href="javascript:;" data-toggle="dropdown">Action <i class="fa fa-angle-down" aria-hidden="true"></i></a>
+        <a class="btn btn-flat mb-3 btn-warning mb-3 text-light adm-u-pad19_14 small pull-right has-margin-right-10 small" href="javascript:;" data-toggle="dropdown">Action <i class="fa fa-angle-down" aria-hidden="true"></i></a>
         <ul class="dropdown-menu" data-guid='<?= $model->guid ?>'>
            
             
