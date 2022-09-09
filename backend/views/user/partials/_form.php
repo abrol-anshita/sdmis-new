@@ -144,7 +144,6 @@ $form = ActiveForm::begin([
         ])  ->dropDownList(\common\models\Role::rolesArr(), ['class' => 'chzn-select', 'prompt' => 'Select Role']
         )->label('Role');
     ?>
-</div>
  <div class=" capacity <?=
             (!empty($model->role_id) && in_array($model->role_id, [
                 \common\models\Role::ROLE_ADMISSION_VERIFIER, \common\models\Role::ROLE_ADMISSION_APPROVER])) ? '' : 'hide'
@@ -174,7 +173,10 @@ $form = ActiveForm::begin([
                 <div>
                     <?=
                             $form->field($model, 'stream', [
-                                'template' => "{label}\n{input}\n{hint}\n{error}",
+                                'options' => ['class' => 'form-grider cop-form design1'],
+                                'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+                                'errorOptions' => ['class' => ' cop-form--help-block'],
+                                'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48'>{input}</div></div>{hint}\n{error}"
                             ])
                             ->dropDownList(\common\models\Stream::getStreamDropdown(), ['class' => 'chzn-select', 'multiple' => 'multiple']
                             )->label('Stream');
@@ -188,7 +190,10 @@ $form = ActiveForm::begin([
                 <div>
                     <?=
                             $form->field($model, 'is_overflow', [
-                                'template' => "{label}\n{input}\n{hint}\n{error}",
+                                'options' => ['class' => 'form-grider cop-form design1'],
+                                'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+                                'errorOptions' => ['class' => ' cop-form--help-block'],
+                                'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48'>{input}</div></div>{hint}\n{error}"
                             ])
                             ->dropDownList([0 => 'No', 1 => 'Yes'], ['class' => 'chzn-select', 'prompt' => 'Is Overflow Allowed']
                             )->label('Is Overflow Allowed');
@@ -200,7 +205,10 @@ $form = ActiveForm::begin([
             <div>
                 <?=
                         $form->field($model, 'regional_code', [
-                            'template' => "{label}\n{input}\n{hint}\n{error}",
+                            'options' => ['class' => 'form-grider cop-form design1'],
+                            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+                            'errorOptions' => ['class' => ' cop-form--help-block'],
+                            'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48'>{input}</div></div>{hint}\n{error}"
                         ])
                         ->dropDownList(common\models\Regional::getRegionalCenterDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Regional Center']
                         )->label('Regional Center');
@@ -211,7 +219,10 @@ $form = ActiveForm::begin([
             <div>
                 <?=
                         $form->field($model, 'exam_center_code', [
-                            'template' => "{label}\n{input}\n{hint}\n{error}",
+                            'options' => ['class' => 'form-grider cop-form design1'],
+                            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+                            'errorOptions' => ['class' => ' cop-form--help-block'],
+                            'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48'>{input}</div></div>{hint}\n{error}"
                         ])
                         ->dropDownList(common\models\ExamCenter::getExamCenterDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Exam Center']
                         )->label('Exam Center');
@@ -222,7 +233,10 @@ $form = ActiveForm::begin([
             <div>
                 <?=
                         $form->field($model, 'public_exam_center_code', [
-                            'template' => "{label}\n{input}\n{hint}\n{error}",
+                            'options' => ['class' => 'form-grider cop-form design1'],
+                            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+                            'errorOptions' => ['class' => ' cop-form--help-block'],
+                            'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48'>{input}</div></div>{hint}\n{error}"
                         ])
                         ->dropDownList(common\models\PublicExamCenter::getExamCenterDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Public Exam Center']
                         )->label('Public Exam Center');
@@ -233,7 +247,10 @@ $form = ActiveForm::begin([
             <div>
                 <?=
                         $form->field($model, 'study_center_id', [
-                            'template' => "{label}\n{input}\n{hint}\n{error}",
+                            'options' => ['class' => 'form-grider cop-form design1'],
+                            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+                            'errorOptions' => ['class' => ' cop-form--help-block'],
+                            'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48'>{input}</div></div>{hint}\n{error}"
                         ])
                         ->dropDownList(common\models\StudyCenter::getStudyCenterDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Study Center']
                         )->label('Study Center');
@@ -243,9 +260,12 @@ $form = ActiveForm::begin([
         <div class="col-md-6 col-sm-6 col-xs-12 co-ordinator <?= (isset($model->co_ordinator_rc) && !empty($model->co_ordinator_rc)) ? '' : 'hide' ?>"">
             <?=
                     $form->field($model, 'co_ordinator_rc', [
-                        'template' => "{label}\n{input}\n{hint}\n{error}",
-                        'labelOptions' => ['class' => 'is__form__label ']])
-                    ->dropDownList(common\models\Regional::getRegionalCenterDropdown(), ['class' => 'chzn-multi chzn-search', 'multiple' => 'multiple'])
+                        'options' => ['class' => 'form-grider cop-form design1'],
+                        'labelOptions' => ['class' => 'is__form__label head-wrapper__title-label fs14__medium'],
+                        'errorOptions' => ['class' => ' cop-form--help-block'],
+                        'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48'>{input}</div></div>{hint}\n{error}"                                                
+                    ])
+                            ->dropDownList(common\models\Regional::getRegionalCenterDropdown(), ['class' => 'chzn-multi chzn-search', 'multiple' => 'multiple'])
                     ->label('Regional Center');
             ?>
         </div>
