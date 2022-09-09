@@ -175,6 +175,7 @@ class SearchController extends AppController
                 }
                 $studentPhoto = '';
                 $studentModel = Student::findByEnrollment($model->roll_number);
+                //print_r($studentModel);exit;
                 // Added temporarily for Bhopal & Gandhi Nagar RC
 //                if($studentModel['regional_code'] ==105 || $studentModel['study_center_district'] == 912409 ){
 //                    throw new AppException("Hall Ticket is Closed");
@@ -200,7 +201,9 @@ class SearchController extends AppController
                         $this->layout = FALSE;
                         return $this->render('practical-hall-ticket', [
                                     'student' => $studentHallTicket,
-                                    'studentPhoto' => $studentPhoto
+                                    'studentPhoto' => $studentPhoto,
+                                    'passingYear' =>$studentModel['x_passing_year'],
+                                    'passingMonth' => $studentModel['x_passing_month']
                         ]);
                     }
                 }

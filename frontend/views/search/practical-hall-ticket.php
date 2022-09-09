@@ -183,7 +183,18 @@ $ip_address = \components\Helper::GetUserIp();
                                             <td valign="top" style="width:25%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt;">Mother’s Name</td>
                                             <td valign="top"  align="left" style="width:4%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt;"> :</td>
                                             <td valign="top"  style="width:71%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt; text-transform:uppercase;"><?= $student['motherName'] ?></td>
-                                        </tr>  
+                                        </tr> 
+                                        <tr>
+                                            <td valign="top" colspan="3"><div style="height:3mm"></div></td>
+                                        </tr>
+                                        <?php if($student['course'] == 'Senior Secondary'): ?>
+                                         <tr>
+                                            <td valign="top" style="width:25%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt;">X Passing Year</td>
+                                            <td valign="top"  align="left" style="width:4%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt;"> :</td>
+                                            <td valign="top"  style="width:71%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt; text-transform:uppercase;"><?= $passingMonth ." ".$passingYear ?></td>
+                                        </tr> 
+                                        <?php endif; ?>
+                                        
                                     </table>
                                 </td>
                                 <td style="width: 18%; background:#fff; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm;" valign="top" align="left">
@@ -298,6 +309,13 @@ $ip_address = \components\Helper::GetUserIp();
                                 <td valign="top" align="left" style="width:15px; font-size:8pt; padding:1mm; line-height:150%;">4.</td>
                                 <td valign="top" align="left" style="font-size:9pt; padding:1mm; line-height:150%;">Candidates are advised to contact the Centre Superintendent/Coordinator of Als well in advance of the commencement of the practical examination to know the specified dates as well as batch allotted to them.</td>
                             </tr>
+                            
+                            <?php if($student['course'] == 'Senior Secondary'): ?>
+                             <tr> 
+                                <td valign="top" align="left" style="width:15px; font-size:8pt; padding:1mm; line-height:150%;">5.</td>
+                                <td valign="top" align="left" style="font-size:9pt; padding:1mm; line-height:150%;">There should be a gap of minimum two years between passing 10th and 12th. The result will not be declared if this condition is not satisfied.</td>
+                            </tr>
+                            <?php endif; ?>
                             <tr>
                                 <td colspan="2" style=""></td>
                             </tr>
