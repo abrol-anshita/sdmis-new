@@ -78,12 +78,12 @@ class LoginBehavior extends \yii\base\Behavior
                 return false;
             }
 
-            // if ($this->owner->hasErrors($this->passwordAttribute)) {
-            //     $this->saveLoginHistory(LogUserActivity::FAILED);
-            // } else if (!$this->owner->hasErrors($this->usernameAttribute) && !$this->owner->hasErrors($this->passwordAttribute)) {
-            //     $this->saveLoginHistory(LogUserActivity::SUCCESS);
-            //     return false;
-            // }
+            if ($this->owner->hasErrors($this->passwordAttribute)) {
+                $this->saveLoginHistory(LogUserActivity::FAILED);
+            } else if (!$this->owner->hasErrors($this->usernameAttribute) && !$this->owner->hasErrors($this->passwordAttribute)) {
+                $this->saveLoginHistory(LogUserActivity::SUCCESS);
+                return false;
+            }
         }
         return true;
     }
