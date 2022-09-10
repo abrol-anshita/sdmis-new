@@ -1,15 +1,15 @@
 <?php
 
-$this->title = "Tma Status Report";
+$this->title = "RC Wise Tma Status Report";
 
 ?>
 
-<div class="container">
+<div class="adm-c-mainContainer">
     <div class="row">
         <div class="col-12">
             <div class="body-content__wrapper">
-                <h1 class="main-title">RC Wise Tma Status Report</h1>
-                <div class="filters">
+                <h1 class="main-title"><?= $this->title ?> (<?= date('d-M-Y H:i:s') ?>)</h1>
+                <div class="filters-wrapper  adm-u-pad7_10">
                     <?= $this->render('partials/_tma_status_search-form')?>
                 </div>
                 <div class="table-responsive scrolling withFixHeight">

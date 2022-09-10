@@ -2,7 +2,7 @@
 use yii\helpers\Html;
 use yii\helpers\Url;
 ?>
-
+<section class="widget__wrapper">
 <div class="adm-c-mainContainer">
     <div class="fullwidth">
         <a class="button blue pull-right small" href="<?= Url::toRoute(['dashboard-notification/index']) ?>"> <i class="fa fa-arrow-left" aria-hidden="true"></i> Back </a>
@@ -45,3 +45,4 @@ use yii\helpers\Url;
   </div>
 </div>
 </div>
+</section>

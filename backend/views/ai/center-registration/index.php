@@ -3,7 +3,7 @@
 use yii\helpers\Html;
 use yii\grid\GridView;
 use \yii\helpers\Url;
-$this->title = 'Center Registration Manager';
+$this->title = 'Center Registration';
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
 $this->registerJs("CenterRegistrationController.summary()");
 $listTypeArr = \common\models\ListType::getTypeList();

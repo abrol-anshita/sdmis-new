@@ -1,7 +1,16 @@
 <?php
 use yii\helpers\Html;
+use \yii\helpers\Url;
+
+$label = "Lab Practical";
+$url =  Url::toRoute(['/lab-practical/index']);
+
 $this->title = (isset($model->guid) && $model->id > 0) ? "Update Lab Practical" : "Add Lab Practical";
-$this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
+$this->title = $title;
+
+$this->params['breadcrumb'][] = ['label' => 'Dashboard / Masters', 'url' => Url::toRoute(['/home/index'])];
+$this->params['breadcrumb'][] = ['label' => $label, 'url' =>$url];
+$this->params['breadcrumb'][] = ['label' => $title, 'class' => 'active'];
 ?>
 <?= \backend\widgets\breadcrumb\BreadcrumbWidget::widget() ?>
 <div class="adm-c-mainContainer">

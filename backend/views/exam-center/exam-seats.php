@@ -11,30 +11,29 @@ $this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
 $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-search', 'url' => "javascript:;", 'class' => 'js-searchBreadcrumb'];
 
 ?>
-
-
+<!-- Main container -->
 <?= \backend\widgets\breadcrumb\BreadcrumbWidget::widget() ?>
 <div class="adm-c-mainContainer">
     <div class="adm-c-alert__customized" >
     <?= $this->render('/layouts/partials/flash-message.php') ?>
     </div>
+
         <div class="adm-c-tableGrid  adm-c-tableGrid-xs design2">
             <div class="adm-c-tableGrid__wrapper">
-                <div class="adm-c-tableGrid__wrapper__head flash_message-ajax">
-                  
-                    <section class="adm-c-tableGrid__container">
-                        <div class="table__structure table__structure-scrollable">
-                            <div class="table__structure__head">
-                                <?= $this->render('partials/_search-form-exam-seats.php', ['model' => $searchModel]) ?>
-                            </div>
+                <div class="adm-c-tableGrid__wrapper__head">
+                    <?= $this->render('partials/_search-form-exam-seats.php', ['model' => $searchModel]) ?>
+                </div>
+                <div class="adm-c-tableGrid__container">
+                    <div class="adm-c-tableGrid__box table-responsive">
                             <?php
                             $gridView = GridView::begin([
                                         'tableOptions' => [
                                             'class' => 'table'
                                         ],
                                         'dataProvider' => $dataProvider,
-                                        'summary' => "<div class='summary'>Showing <strong>{begin} - {end}</strong> of <strong>{totalCount}</strong> items.</div>",
-                                       'layout' => "<div class='summary adm-u-flexed adm-u-align-center adm-u-justify-btw cmb-15'><div class='grid__results-summary'>{summary}</div><div class='summary-actions'>{pager}</div></div><div class='adm-c-tableGrid__box table-responsive withScroll $noDataClass'>{items}</div><div class='summary adm-u-flexed adm-u-align-center adm-u-justify-btw cmb-15'><div class='grid__results-summary'>{summary}</div><div class='summary-actions'>{pager}</div></div>",
+                                        'summary' => "<div class=''>Showing <strong>{begin} - {end}</strong> of <strong>{totalCount}</strong> items.</div>",
+                                        'layout' => "<div class='summary adm-u-flexed adm-u-align-center adm-u-justify-btw cmb-15'><div class='grid__results-summary'>{summary}</div><div class='summary-actions'>{pager}</div></div><div class='adm-c-tableGrid__box table-responsive withScroll $noDataClass'>{items}</div><div class='summary adm-u-flexed adm-u-align-center adm-u-justify-btw cmb-15'><div class='grid__results-summary'>{summary}</div><div class='summary-actions'>{pager}</div></div>",
+                                        'formatter' => ['class' => 'yii\i18n\Formatter', 'nullDisplay' => ''],
                                         'filterSelector' => "input[name='ExamCenterSearch[search]']",
                                         'emptyTextOptions' => ['class' => 'empty text-center'],
                                         'pager' => [
@@ -99,9 +98,7 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
                             $gridView->end();
                             ?>
                         </div>
-                    </section>
-                </div> 
+                    </div> 
+                </div>
             </div>
         </div>
-
-</div>

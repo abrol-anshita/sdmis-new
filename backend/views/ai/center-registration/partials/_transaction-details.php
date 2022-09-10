@@ -5,8 +5,16 @@ use common\models\OtherTransaction;
 
 $centerTransaction = OtherTransaction::getAllTransaction($model->id);
 ?>
-<div class="is__review-section">
-    <div class="is__review-section--title"><span class="text">Transaction Details</span></div>
+<div class="adm-c-readOnly__screen design1">
+    <div class="adm-c-sectionHeader design4">
+        <div class="adm-c-sectionHeader__container">
+            <div class="adm-c-sectionHeader__label">
+                <div class="adm-c-sectionHeader__label__title fs16__medium">Transaction Details</div>
+
+            </div>
+
+        </div>
+    </div>
     <div class="table__structure">
         <div class="table-responsive">
             <table class="table">

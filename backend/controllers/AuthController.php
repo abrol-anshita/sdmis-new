@@ -878,7 +878,7 @@ class AuthController extends AdminController
     {
         // throw new \components\exceptions\AppException('this report is closed for now');
         $this->layout = "tma-report";
-
+        $blockData = \common\models\BlockDate::getActiveTmaBlock();
         $queryParams = Yii::$app->request->queryParams;
         $params = [];
 
@@ -918,6 +918,7 @@ class AuthController extends AdminController
 
     public function actionTmaReportSubjectWise()
     {
+        
         $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
 
         $studyCenterCode = null;
@@ -1047,6 +1048,7 @@ class AuthController extends AdminController
 
     public function actionSubjectExpertSubjectAndMediumWise()
     {
+        
         $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
 
         $studyCenterCode = null;
@@ -1213,6 +1215,7 @@ class AuthController extends AdminController
 
     public function actionMergedPcpCentreReport()
     {
+        
         $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
 
         
@@ -1290,6 +1293,7 @@ class AuthController extends AdminController
 
     public function actionStudentAndSubjectExpertReportRegionalWise($regionalCenterCode = null)
     {
+        
         if (!Yii::$app->user->hasAdminRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
@@ -1431,6 +1435,7 @@ class AuthController extends AdminController
 
     public function actionAggregateTmaUploadReport()
     {
+       
         if (!Yii::$app->user->hasAdminRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
@@ -1773,6 +1778,7 @@ class AuthController extends AdminController
 
     public function actionSubjectExpertWiseTmaAllocationReport()
     {
+        
         $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
 
         $regionalCenterCode = null;

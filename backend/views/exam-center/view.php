@@ -1,56 +1,77 @@
 <?php
+use yii\helpers\Url;
 $this->title = 'View Exam Center';
+
+$this->params['breadcrumb'][] = ['label' => 'Dashboard', 'url' => Url::toRoute(['home/index'])];
+$this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
 ?>
-<?= $this->render('/layouts/partials/_breadcrumb.php', ['backUrl' => \yii\helpers\Url::toRoute(['exam-center/index'])]) ?>
-<div class="page-main-content">
-    <div class="container">
-        <div class="row">
-            <div class="col-md-12 col-xs-12">
-                <?= $this->render('/layouts/partials/flash-message.php') ?>
-                <section class="widget__wrapper">
-                    <div class="is__review-container">
-                        <div class="is__review-section">
-                            <div class="is__review-section--title"><span class="text">Basic Details</span> <a class="icon" href="<?= \yii\helpers\Url::toRoute(['exam-center/edit', 'guid' => $model->guid]) ?>"><span class="fa fa-edit"></span></a></div> 
-                            <ul class="is__review-section__list">
-                                <li>
-                                    <span class="is__review-section__list--field">Exam Center Name</span>
-                                    <span class="is__review-section__list--detail"><?= $model->name ?></span>
-                                </li>
-                                <li>
-                                    <span class="is__review-section__list--field">Exam Center Code</span>
-                                    <span class="is__review-section__list--detail"><?= $model->code ?></span>
-                                </li>
-                                <li>
-                                    <span class="is__review-section__list--field">Regional Code</span>
-                                    <span class="is__review-section__list--detail"><?= $model->regional_code ?></span>
-                                </li>
-                                <li>
-                                    <span class="is__review-section__list--field">Seat Available</span>
-                                    <span class="is__review-section__list--detail"><?= $model->seats_available ?></span>
-                                </li>
-                            </ul>
-                            <div class="is__review-section--title"><span class="text">Address</span></div> 
-                            <ul class="is__review-section__list">
-                                <li class="fourth vertical">
-                                    <span class="is__review-section__list--field">Steets/Landmark</span>
-                                    <span class="is__review-section__list--detail"><?= $model->address ?></span>
-                                </li>
-                                <li class="fourth vertical">
-                                    <span class="is__review-section__list--field">Country</span>
-                                    <span class="is__review-section__list--detail"><?= $model->country_code ?></span>
-                                </li>
-                                <li class="fourth vertical">
-                                    <span class="is__review-section__list--field">State</span>
-                                    <span class="is__review-section__list--detail"><?= $model->state_code ?></span>
-                                </li>
-                                <li class="fourth vertical">
-                                    <span class="is__review-section__list--field">District</span>
-                                    <span class="is__review-section__list--detail"><?= $model->district_code ?></span>
-                                </li>
-                            </ul> 
-                        </div>
+<div class="adm-c-mainContainer">
+    <div class="clearfix"></div>
+        <div class="fullwidth"> 
+            <a class="btn btn-info pull-right small text-white" href="/exam-center/index"> <i class="fa fa-arrow-left" aria-hidden="true"></i> Back </a> 
+        </div>
+    <div class="clearfix"></div>
+    <div class="has-margin-top-20">
+        <div class="adm-c-readOnly__screen design1">
+            <div class="adm-c-sectionHeader design4">
+                <div class="adm-c-sectionHeader__container">
+                    <div class="adm-c-sectionHeader__label">
+                        <div class="adm-c-sectionHeader__label__title fs16__medium"><span class="text">Basic Details</span> <a class="icon" href="<?= \yii\helpers\Url::toRoute(['exam-center/edit', 'guid' => $model->guid]) ?>"><span class="fa fa-edit"></span></a></div>
+
                     </div>
-                </section>
+
+                </div>
+            </div>
+            <div class="adm-c-readOnly__screen__container">
+                <ul class="adm-c-readOnly__screen__container__grid col2">
+                     <li class="adm-c-readOnly__screen__container__list">
+                        <div class="field-label">Exam Center Name</div>
+                        <div class="field-value"><?= $model->name ?></div>
+                    </li>
+                     <li class="adm-c-readOnly__screen__container__list">
+                        <div class="field-label">Exam Center Code</div>
+                        <div class="field-value"><?= $model->code ?></div>
+                    </li>
+                     <li class="adm-c-readOnly__screen__container__list">
+                        <div class="field-label">Regional Code</div>
+                        <div class="field-value"><?= $model->regional_code ?></div>
+                    </li>
+                     <li class="adm-c-readOnly__screen__container__list">
+                        <div class="field-label">Seat Available</div>
+                        <div class="field-value"><?= $model->seats_available ?></div>
+                    </li>
+                </ul>
+            </div>
+        </div>                
+        <div class="adm-c-readOnly__screen design1">
+            <div class="adm-c-sectionHeader design4">
+                <div class="adm-c-sectionHeader__container">
+                    <div class="adm-c-sectionHeader__label">
+                        <div class="adm-c-sectionHeader__label__title fs16__medium">Address</div>
+
+                    </div>
+
+                </div>
+            </div>    
+            <div class="adm-c-readOnly__screen__container">
+                <ul class="adm-c-readOnly__screen__container__grid col2">
+                    <li class="adm-c-readOnly__screen__container__list">
+                        <div class="field-label">Steets/Landmark</div>
+                        <div class="field-value"><?= $model->address ?></div>
+                    </li>
+                    <li class="adm-c-readOnly__screen__container__list">
+                        <div class="field-label">Country</div>
+                        <div class="field-value"><?= $model->country_code ?></div>
+                    </li>
+                    <li class="adm-c-readOnly__screen__container__list">
+                        <div class="field-label">State</div>
+                        <div class="field-value"><?= $model->state_code ?></div>
+                    </li>
+                    <li class="adm-c-readOnly__screen__container__list">
+                        <div class="field-label">District</div>
+                        <div class="field-value"><?= $model->district_code ?></div>
+                    </li>
+                </ul> 
             </div>
         </div>
     </div>

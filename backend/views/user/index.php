@@ -12,20 +12,20 @@ $this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
 $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-search', 'url' => "javascript:;", 'class' => 'js-searchBreadcrumb'];
 $this->params['breadcrumbMenu'][] = ['label' => 'New', 'icon' => 'fa fa-plus', 'url' => $url];
 ?>
+<!-- Main container -->
 <?= \backend\widgets\breadcrumb\BreadcrumbWidget::widget() ?>
-
 <div class="adm-c-mainContainer">
-    <div class="adm-c-alert__customized">
+    <div class="adm-c-alert__customized" >
     <?= $this->render('/layouts/partials/flash-message.php') ?>
     </div>
-       <div class="adm-c-tableGrid  adm-c-tableGrid-xs design2">
-      <div class="adm-c-tableGrid__wrapper">
-         <div class="adm-c-tableGrid__wrapper__head">
-            <section class="adm-c-tableGrid__container adm-c-tableGrid__container--scrolling">
-               <div class="table__structure table__structure-scrollable">
-                  <div class="table__structure__head">
-                     <?= $this->render('partials/_search-form.php', ['model' => $searchModel]) ?>
-                  </div>
+
+        <div class="adm-c-tableGrid  adm-c-tableGrid-xs design2">
+            <div class="adm-c-tableGrid__wrapper">
+                <div class="adm-c-tableGrid__wrapper__head">
+                    <?= $this->render('partials/_search-form.php', ['model' => $searchModel]) ?>
+                </div>
+                <div class="adm-c-tableGrid__container">
+                    <div class="adm-c-tableGrid__box table-responsive">
                   <?php
                      $gridView = GridView::begin([
                          'tableOptions' => [
@@ -33,7 +33,7 @@ $this->params['breadcrumbMenu'][] = ['label' => 'New', 'icon' => 'fa fa-plus', '
                          ],
                              'dataProvider' => $dataProvider,
                              'summary' => "<div class=''>Showing <strong>{begin} - {end}</strong> of <strong>{totalCount}</strong> items.</div>",
-                             'layout' => "<div class='summary adm-u-flexed adm-u-align-center adm-u-justify-btw cmb-15'><div class='grid__results-summary'>{summary}</div><div class='summary-actions'>{pager}</div></div><div class='adm-c-tableGrid__box table-responsive $noDataClass'>{items}</div><div class='summary adm-u-flexed adm-u-align-center adm-u-justify-btw cmb-15'><div class='grid__results-summary'>{summary}</div><div class='summary-actions'>{pager}</div></div>",
+                            'layout' => "<div class='summary adm-u-flexed adm-u-align-center adm-u-justify-btw cmb-15'><div class='grid__results-summary'>{summary}</div><div class='summary-actions'>{pager}</div></div><div class='adm-c-tableGrid__box table-responsive withScroll $noDataClass'>{items}</div><div class='summary adm-u-flexed adm-u-align-center adm-u-justify-btw cmb-15'><div class='grid__results-summary'>{summary}</div><div class='summary-actions'>{pager}</div></div>",
                              'formatter' => ['class' => 'yii\i18n\Formatter', 'nullDisplay' => ''],
                              'emptyTextOptions' => ['class' => 'empty text-center'],
                                  'pager' => [
