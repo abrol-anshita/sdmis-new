@@ -683,6 +683,11 @@ class Student extends BaseStudent implements IdentityInterface
             if (isset($params['joinStudentSubjectTmaLog'])) {
                 $modelAQ->{$params['joinStudentSubjectTmaLog']}('student_subject_tma_log', 'student_subject.subject_code = student_subject_tma_log.subject_code');
                 // $modelAQ->andWhere('student_subject_tma_log.student_id = student.id');
+
+                if (isset($params['joinStudentSubjectTmaLogWithStudentId'])) {
+                    $modelAQ->{$params['joinStudentSubjectTmaLogWithStudentId']}('student_subject_tma_log studentLogWithId', 'student.id = studentLogWithId.student_id');
+        
+                }
                 if (isset($params['uploadYear'])) {
                     $modelAQ->andWhere('student_subject_tma_log.academic_year_code = :uploadYear', [':uploadYear' => $params['uploadYear']]);
                 }
@@ -4177,11 +4182,12 @@ class Student extends BaseStudent implements IdentityInterface
             'joinStudentSubject' => 'innerJoin',
             'joinStudentSubjectTmaLog' => 'innerJoin',
             'joinRegional' => 'innerjoin',
+            'joinStudentSubjectTmaLogWithStudentId' => 'innerJoin',
             'applicationStatus' => 1,
             'tmaUploadDateGreaterThanEqualTo' => '2022-06-01',
             
             //'printQ' => 1,
-            //'studentSubjectTmaRecieved' => \common\models\StudentSubject::TMA_UPLOADED_ONLINE,
+            'tmaStatus' => \common\models\StudentSubjectTmaLog::TMA_UPLOAD,
             'groupBy' => ['student.regional_code','regional.name'],
             'orderBy' => [
                            'COUNT( student_subject.subject_code )' => SORT_DESC
@@ -4235,11 +4241,13 @@ class Student extends BaseStudent implements IdentityInterface
             'joinRegional' => 'innerjoin',
             'joinStudyCenter' => 'leftJoin',
             'joinStudentSubjectTmaLog' => 'innerJoin',
+            'joinStudentSubjectTmaLogWithStudentId' => 'innerJoin',
             'regionalCode' => $regionalCode,
             'applicationStatus' => 1,
             'tmaUploadDateGreaterThanEqualTo' => '2022-06-01',
             //'printQ' => 1,
             //'studentSubjectTmaRecieved' => \common\models\StudentSubject::TMA_UPLOADED_ONLINE,
+            'tmaStatus' => \common\models\StudentSubjectTmaLog::TMA_UPLOAD,
             'groupBy' => ['student.regional_code','regional.name','study_center.code', 'study_center.name'],
             'orderBy' => [
                 'COUNT( student_subject.subject_code )' => SORT_DESC

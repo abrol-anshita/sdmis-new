@@ -1648,127 +1648,127 @@ class AuthController extends AdminController
     {
         ini_set("memory_limit", "-1");
         set_time_limit(0);
-//        $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
-//
-//        $regionalCenterCode = null;
-//        
-//
-//        if (Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole()) {
-//            if ($userConnectionModel == NULL || empty($userConnectionModel['regional_code'])) {
-//                throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
-//            }
-//
-//            $regionalCenterCode = $userConnectionModel['regional_code'];
-//            
-//        }
-//
-//        $blockData = \common\models\BlockDate::getActiveTmaBlockForLateFee();
-//        $queryParams = Yii::$app->request->queryParams;
-//        $params = [];
-//
-//        if (isset($queryParams['regionalCode']) && !empty($queryParams['regionalCode'])) {
-//            $regionalCenterCode = $queryParams['regionalCode'];
-//        }
-//
-//        if (isset($queryParams['academicYearCode']) && !empty($queryParams['academicYearCode'])) {
-//            $params['uploadYear'] = $queryParams['academicYearCode'];
-//        }
-//        else{
-//            $params['uploadYear'] = $blockData['academicYearCode'];
-//        }
-//        
-//        if (isset($queryParams['blockCode']) && !empty($queryParams['blockCode'])) {
-//            $params['uploadBlock'] = $queryParams['blockCode'];
-//        }else{
-//             $params['uploadBlock'] = $blockData['blockCode'];
-//        }
-//
-//        $records = [];
-//
-//        $recordCountParams = $params;
-//        $recordCountParams['countOnly'] = true;
-//        $recordCountAll = \common\models\Student::getTmaAllocationAndEvaluationStatusReport($regionalCenterCode, $recordCountParams);
-//        $pages = new \yii\data\Pagination(['totalCount' => $recordCountAll, 'pageSize' => \Yii::$app->params['paginationLimit']]);
-//
-//        $params['offset'] = $pages->offset; 
-//        $params['limit'] = $pages->limit;
-//
-//        $records = \common\models\Student::getTmaAllocationAndEvaluationStatusReport($regionalCenterCode, $params);
-//        
-//        // echo "<pre>";
-//        // print_r($records);die;
-//        return $this->render('tma-allocation-and-evaluation-status-report.php', [
-//                    'records' =>  $records,
-//                    'regionalCenterCode' => $regionalCenterCode,
-//                    'pages' =>  $pages
-//        ]);
+       $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
+
+       $regionalCenterCode = null;
+       
+
+       if (Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole()) {
+           if ($userConnectionModel == NULL || empty($userConnectionModel['regional_code'])) {
+               throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+           }
+
+           $regionalCenterCode = $userConnectionModel['regional_code'];
+           
+       }
+
+       $blockData = \common\models\BlockDate::getActiveTmaBlockForLateFee();
+       $queryParams = Yii::$app->request->queryParams;
+       $params = [];
+
+       if (isset($queryParams['regionalCode']) && !empty($queryParams['regionalCode'])) {
+           $regionalCenterCode = $queryParams['regionalCode'];
+       }
+
+       if (isset($queryParams['academicYearCode']) && !empty($queryParams['academicYearCode'])) {
+           $params['uploadYear'] = $queryParams['academicYearCode'];
+       }
+       else{
+           $params['uploadYear'] = $blockData['academicYearCode'];
+       }
+       
+       if (isset($queryParams['blockCode']) && !empty($queryParams['blockCode'])) {
+           $params['uploadBlock'] = $queryParams['blockCode'];
+       }else{
+            $params['uploadBlock'] = $blockData['blockCode'];
+       }
+
+       $records = [];
+
+       $recordCountParams = $params;
+       $recordCountParams['countOnly'] = true;
+       $recordCountAll = \common\models\Student::getTmaAllocationAndEvaluationStatusReport($regionalCenterCode, $recordCountParams);
+       $pages = new \yii\data\Pagination(['totalCount' => $recordCountAll, 'pageSize' => \Yii::$app->params['paginationLimit']]);
+
+       $params['offset'] = $pages->offset; 
+       $params['limit'] = $pages->limit;
+
+       $records = \common\models\Student::getTmaAllocationAndEvaluationStatusReport($regionalCenterCode, $params);
+       
+       // echo "<pre>";
+       // print_r($records);die;
+       return $this->render('tma-allocation-and-evaluation-status-report.php', [
+                   'records' =>  $records,
+                   'regionalCenterCode' => $regionalCenterCode,
+                   'pages' =>  $pages
+       ]);
     }
 
     public function actionTmaAllocationAndEvaluationStatusReportAiWise($regionalCenterCode = null)
     {
         ini_set("memory_limit", "-1");
         set_time_limit(0);
-//        $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
-//
-//        $studyCenterCode = null;
-//        
-//        if (Yii::$app->user->hasStudyCenterRole()) {
-//            if ($userConnectionModel == NULL || empty($userConnectionModel['study_center_id'])) {
-//                throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
-//            }
-//    
-//            $studyCenterId = $userConnectionModel['study_center_id'];
-//            $studyCenterModel = \common\models\StudyCenter::findById($studyCenterId);
-//            //print_r($studyCenterModel);die;
-//            $studyCenterCode = $studyCenterModel['code'];
-//            $regionalCenterCode = $studyCenterModel['regional_center_code'];
-//        }
-//
-//        $blockData = \common\models\BlockDate::getActiveTmaBlockForLateFee();
-//        $queryParams = Yii::$app->request->queryParams;
-//        $params = [];
-//
-//        if (isset($queryParams['regionalCode']) && !empty($queryParams['regionalCode'])) {
-//            $regionalCenterCode = $queryParams['regionalCode'];
-//        }
-//
-//        if (isset($queryParams['studyCenterCode']) && !empty($queryParams['studyCenterCode'])) {
-//            $studyCenterCode = $queryParams['studyCenterCode'];
-//        }
-//
-//        if (isset($queryParams['academicYearCode']) && !empty($queryParams['academicYearCode'])) {
-//            $params['uploadYear'] = $queryParams['academicYearCode'];
-//        }
-//        else{
-//            $params['uploadYear'] = $blockData['academicYearCode'];
-//        }
-//        
-//        if (isset($queryParams['blockCode']) && !empty($queryParams['blockCode'])) {
-//            $params['uploadBlock'] = $queryParams['blockCode'];
-//        }else{
-//             $params['uploadBlock'] = $blockData['blockCode'];
-//        }
-//
-//        $records = [];
-//
-//        $recordCountParams = $params;
-//        $recordCountParams['countOnly'] = true;
-//        $recordCountAll = \common\models\Student::getTmaAllocationAndEvaluationStatusReportAiWise($regionalCenterCode, $studyCenterCode, $recordCountParams);
-//        $pages = new \yii\data\Pagination(['totalCount' => $recordCountAll, 'pageSize' => \Yii::$app->params['paginationLimit']]);
-//
-//        $params['offset'] = $pages->offset; 
-//        $params['limit'] = $pages->limit;
-//
-//        $records = \common\models\Student::getTmaAllocationAndEvaluationStatusReportAiWise($regionalCenterCode, $studyCenterCode, $params);
-//        
-//        // echo "<pre>";
-//        // print_r($records);die;
-//        return $this->render('tma-allocation-and-evaluation-status-report-ai-wise.php', [
-//                    'records' =>  $records,
-//                    'regionalCenterCode' => $regionalCenterCode,
-//                    'studyCenterCode' => $studyCenterCode,
-//                    'pages' =>  $pages
-//        ]);
+       $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
+
+       $studyCenterCode = null;
+       
+       if (Yii::$app->user->hasStudyCenterRole()) {
+           if ($userConnectionModel == NULL || empty($userConnectionModel['study_center_id'])) {
+               throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+           }
+   
+           $studyCenterId = $userConnectionModel['study_center_id'];
+           $studyCenterModel = \common\models\StudyCenter::findById($studyCenterId);
+           //print_r($studyCenterModel);die;
+           $studyCenterCode = $studyCenterModel['code'];
+           $regionalCenterCode = $studyCenterModel['regional_center_code'];
+       }
+
+       $blockData = \common\models\BlockDate::getActiveTmaBlockForLateFee();
+       $queryParams = Yii::$app->request->queryParams;
+       $params = [];
+
+       if (isset($queryParams['regionalCode']) && !empty($queryParams['regionalCode'])) {
+           $regionalCenterCode = $queryParams['regionalCode'];
+       }
+
+       if (isset($queryParams['studyCenterCode']) && !empty($queryParams['studyCenterCode'])) {
+           $studyCenterCode = $queryParams['studyCenterCode'];
+       }
+
+       if (isset($queryParams['academicYearCode']) && !empty($queryParams['academicYearCode'])) {
+           $params['uploadYear'] = $queryParams['academicYearCode'];
+       }
+       else{
+           $params['uploadYear'] = $blockData['academicYearCode'];
+       }
+       
+       if (isset($queryParams['blockCode']) && !empty($queryParams['blockCode'])) {
+           $params['uploadBlock'] = $queryParams['blockCode'];
+       }else{
+            $params['uploadBlock'] = $blockData['blockCode'];
+       }
+
+       $records = [];
+
+       $recordCountParams = $params;
+       $recordCountParams['countOnly'] = true;
+       $recordCountAll = \common\models\Student::getTmaAllocationAndEvaluationStatusReportAiWise($regionalCenterCode, $studyCenterCode, $recordCountParams);
+       $pages = new \yii\data\Pagination(['totalCount' => $recordCountAll, 'pageSize' => \Yii::$app->params['paginationLimit']]);
+
+       $params['offset'] = $pages->offset; 
+       $params['limit'] = $pages->limit;
+
+       $records = \common\models\Student::getTmaAllocationAndEvaluationStatusReportAiWise($regionalCenterCode, $studyCenterCode, $params);
+       
+       // echo "<pre>";
+       // print_r($records);die;
+       return $this->render('tma-allocation-and-evaluation-status-report-ai-wise.php', [
+                   'records' =>  $records,
+                   'regionalCenterCode' => $regionalCenterCode,
+                   'studyCenterCode' => $studyCenterCode,
+                   'pages' =>  $pages
+       ]);
     }
 
     public function actionSubjectExpertWiseTmaAllocationReport()
