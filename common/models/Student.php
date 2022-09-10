@@ -4157,7 +4157,7 @@ class Student extends BaseStudent implements IdentityInterface
             'selectCols' => [
                 new \yii\db\Expression('DISTINCT student.regional_code RCCode'),
                 'regional.name RCName',
-                new \yii\db\Expression("COUNT(DISTINCT CASE WHEN student_subject.tma_received = 4 THEN student.enrollment_no END ) TotStudents_UploadedTMA"),
+                new \yii\db\Expression("COUNT(DISTINCT CASE WHEN student_subject.tma_received = 4 THEN student.id END ) TotStudents_UploadedTMA"),
                 new \yii\db\Expression("COUNT(CASE WHEN student_subject.tma_received = 4 THEN student_subject.subject_code END ) TotTMA_Uploaded"),
                 new \yii\db\Expression("COUNT(CASE WHEN student_subject.tma_received = 4 AND student_subject.tma_allocation_status = 1 THEN student_subject.student_id END) TotAllocatedSubjects"),
                 new \yii\db\Expression("COUNT(CASE WHEN student_subject.tma_received = 4 AND student_subject.tma_allocation_status = 0 THEN student_subject.student_id END) TotUnAllocatedSubjects"),
@@ -4187,6 +4187,7 @@ class Student extends BaseStudent implements IdentityInterface
             'tmaUploadDateGreaterThanEqualTo' => '2022-06-01',
             
             //'printQ' => 1,
+            'studentSubjectTmaRecieved' => \common\models\StudentSubject::TMA_UPLOADED_ONLINE,
             'tmaStatus' => \common\models\StudentSubjectTmaLog::TMA_UPLOAD,
             'groupBy' => ['student.regional_code','regional.name'],
             'orderBy' => [
@@ -4214,7 +4215,7 @@ class Student extends BaseStudent implements IdentityInterface
                 'regional.name RCName',
                 'study_center.code AICode',
                 'study_center.name AIName',
-                new \yii\db\Expression("COUNT(DISTINCT CASE WHEN student_subject.tma_received = 4 THEN student.enrollment_no END ) TotStudents_UploadedTMA"),
+                new \yii\db\Expression("COUNT(DISTINCT CASE WHEN student_subject.tma_received = 4 THEN student.id END ) TotStudents_UploadedTMA"),
                 new \yii\db\Expression("COUNT(CASE WHEN student_subject.tma_received = 4 THEN student_subject.subject_code END ) TotTMA_Uploaded"),
                 new \yii\db\Expression("COUNT(CASE WHEN student_subject.tma_received = 4 AND student_subject.tma_allocation_status = 1 THEN student_subject.student_id END) TotAllocatedSubjects"),
                 new \yii\db\Expression("COUNT(CASE WHEN student_subject.tma_received = 4 AND student_subject.tma_allocation_status = 0 THEN student_subject.student_id END) TotUnAllocatedSubjects"),
@@ -4246,7 +4247,7 @@ class Student extends BaseStudent implements IdentityInterface
             'applicationStatus' => 1,
             'tmaUploadDateGreaterThanEqualTo' => '2022-06-01',
             //'printQ' => 1,
-            //'studentSubjectTmaRecieved' => \common\models\StudentSubject::TMA_UPLOADED_ONLINE,
+            'studentSubjectTmaRecieved' => \common\models\StudentSubject::TMA_UPLOADED_ONLINE,
             'tmaStatus' => \common\models\StudentSubjectTmaLog::TMA_UPLOAD,
             'groupBy' => ['student.regional_code','regional.name','study_center.code', 'study_center.name'],
             'orderBy' => [
