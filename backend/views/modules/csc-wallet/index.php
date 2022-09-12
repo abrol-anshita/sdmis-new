@@ -5,45 +5,32 @@ use \yii\helpers\Url;
 
 $this->title = 'MIS CSC Wallet Manager';
 $this->params['breadcrumbs'][] = ['label' => 'MIS CSC Wallet'];
+$this->params['breadcrumb'][] = ['label' => 'Dashboard / Masters', 'url' => Url::toRoute(['home/index'])];
+$this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
 $this->registerJs('CscWalletController.summary();');
 ?>
-<div class="page__bar">
-<div class="container">
-    <div class="row">
-        <div class="col-md-12 col-sm-12 col-xs-12">
-            <div class="section">
-                <h2 class="section__heading"><?= $this->title ?></h2>
-            </div>
+<!-- Main container -->
+<?= \backend\widgets\breadcrumb\BreadcrumbWidget::widget() ?>
+<div class="adm-c-mainContainer">
+    <div class="clearfix"></div>
+    <!-- Begin calendar view -->
+    <div class="is__calendar examcenter">
+        <div class="row has-margin-bottom-20">
+            <form action="<?= \yii\helpers\Url::toRoute(['modules/csc-wallet/index']) ?>">
+                <div class="adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col2">
+                <div class="col-md-4 col-sm-6 ">
+                    <input type="hidden" name="csv" value="1" />
+                    <input type="text" name="start" value="" class=" start__date cop-form--container-field fs14__regular adm-u-fieldHeight48" required="required" placeholder="FROM DATE" />
+                </div>
+                <div class="col-md-4 col-sm-6 ">
+                    <input type="text" name="end" value="" class="end__date cop-form--container-field fs14__regular adm-u-fieldHeight48" required="required" placeholder="TO DATE" />
+                </div>
+                <div class="col-md-4 col-sm-6 ">
+                    <button type="submit" class="btn theme-button adm-u-pad15_22 text-light mb-1">Search</button>
+                </div>
+                </div>
+            </form>
         </div>
     </div>
-</div>
-</div>
-<div class="page-main-content">
-    <section class="container" >
-        <div class="content-wrap">
-            <div class="row">
-                <div class="col-md-12 col-sm-12 col-xs-12">
-                    <div class="clearfix"></div>
-                    <!-- Begin calendar view -->
-                    <div class="is__calendar examcenter">
-                        <div class="row has-margin-bottom-20">
-                            <form action="<?= \yii\helpers\Url::toRoute(['modules/csc-wallet/index']) ?>">
-                                <div class="col-md-4 col-sm-6 ">
-                                    <input type="hidden" name="csv" value="1" />
-                                    <input type="text" name="start" value="" class="start__date" required="required" placeholder="FROM DATE" />
-                                </div>
-                                <div class="col-md-4 col-sm-6 ">
-                                    <input type="text" name="end" value="" class="end__date" required="required" placeholder="TO DATE" />
-                                </div>
-                                <div class="col-md-4 col-sm-6 ">
-                                    <button type="submit" class="button blue small">Search</button>
-                                </div>
-                            </form>
-                        </div>
-                    </div>
-                    <!-- End calendar view -->
-                </div> 
-            </div>
-        </div>
-    </section>
-</div>
+    <!-- End calendar view -->
+</div> 
