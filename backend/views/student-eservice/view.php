@@ -29,7 +29,7 @@ Yii::$app->session->set('backUrl', Url::current([], TRUE));
     <div class="is__review-container">
         <div class="fullwidth">
             <?php if (!empty(\Yii::$app->session->has('summaryUrl'))): ?> 
-                <a class="button blue pull-left small" href="<?= \Yii::$app->session->get('summaryUrl') ?>"> <i class="fa fa-arrow-left" aria-hidden="true"></i> Back </a>
+                <a class="btn btn-info pull-right small text-white" href="<?= \Yii::$app->session->get('summaryUrl') ?>"> <i class="fa fa-arrow-left" aria-hidden="true"></i> Back </a>
             <?php endif; ?>
             <?= $this->render('partials/_action-btn.php', ['model' => $model, 'actionUrl' => $actionUrl, 'historyUrl' => $historyUrl, 'existMastername' => $existMastername]) ?>
         </div>  

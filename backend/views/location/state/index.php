@@ -103,7 +103,7 @@ $this->params['breadcrumbMenu'][] = ['label' => 'New', 'icon' => 'fa fa-plus', '
                                                         return Html::a('<i class="far fa-trash-alt"></i>','javascript:;', [
                                                                     'title' => Yii::t('yii', 'Delete'),
                                                                     'data-url' => Url::toRoute(['location/delete', 'guid' => $model->guid ,'type'=>'state']),
-                                                                    'class' => 'delete deleteLocRecord'
+                                                                    'class' => 'delete deleteLocRecord delete action-bars__link deleteConfirmation'
                                                         ]);
                                                     },
                                                         ],

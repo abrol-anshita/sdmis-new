@@ -5,7 +5,7 @@ use \yii\helpers\Url;
 $label = "Course Medium";
 $url =  Url::toRoute(['/course-medium/index']);
 
-$this->title = (isset($model->course_code) && $model->course_code > 0) ? "Update Course Group" : "Create Course Medium";
+$title = (isset($model->course_code) && $model->course_code > 0) ? "Update Course Group" : "Create Course Medium";
 $this->title = $title;
 
 $this->params['breadcrumb'][] = ['label' => 'Dashboard / Masters', 'url' => Url::toRoute(['/home/index'])];

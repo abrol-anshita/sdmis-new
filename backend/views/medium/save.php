@@ -5,7 +5,7 @@ use \yii\helpers\Url;
 $label = "Medium";
 $url =  Url::toRoute(['/medium/index']);
 
-$this->title = (isset($model->code) && $model->code > 0) ? "Update Medium" : "Create Medium";
+$title = (isset($model->code) && $model->code > 0) ? "Update Medium" : "Create Medium";
 $this->title = $title;
 
 $this->params['breadcrumb'][] = ['label' => 'Dashboard / Masters', 'url' => Url::toRoute(['/home/index'])];
