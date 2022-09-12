@@ -679,6 +679,14 @@ class Student extends BaseStudent implements IdentityInterface
             if (isset($params['tmaUploadDateGreaterThanEqualTo'])) {
                 $modelAQ->andWhere('student_subject.tma_upload_date >= :tmaUploadDateGreaterThanEqualTo', [':tmaUploadDateGreaterThanEqualTo' => $params['tmaUploadDateGreaterThanEqualTo']]);
             }
+
+            if (isset($params['tmaUploadStartFromBlockDate'])) {
+                $modelAQ->andWhere('student_subject.tma_upload_date >= :tmaUploadStartFromBlockDate', [':tmaUploadStartFromBlockDate' => $params['tmaUploadStartFromBlockDate']]);
+            }
+
+            if (isset($params['tmaUploadEndFromBlockDate'])) {
+                $modelAQ->andWhere('student_subject.tma_upload_date <= :tmaUploadEndFromBlockDate', [':tmaUploadEndFromBlockDate' => $params['tmaUploadEndFromBlockDate']]);
+            }
             
             if (isset($params['joinStudentSubjectTmaLog'])) {
                 $modelAQ->{$params['joinStudentSubjectTmaLog']}('student_subject_tma_log', 'student_subject.subject_code = student_subject_tma_log.subject_code');
@@ -4150,14 +4158,14 @@ class Student extends BaseStudent implements IdentityInterface
         return $records;
     }
 
-    public static function getTmaAllocationAndEvaluationStatusReport($regionalCode = null, $params = [])
+    public static function getTmaAllocationAndEvaluationStatusReport($regionalCode = null, $params = [], $blockData = [])
     {
        
         $queryParams = [
             'selectCols' => [
                 new \yii\db\Expression('DISTINCT student.regional_code RCCode'),
                 'regional.name RCName',
-                new \yii\db\Expression("COUNT(DISTINCT CASE WHEN student_subject.tma_received = 4 THEN student.id END ) TotStudents_UploadedTMA"),
+                new \yii\db\Expression("COUNT(DISTINCT CASE WHEN student_subject.tma_received = 4 THEN student.enrollment_no END ) TotStudents_UploadedTMA"),
                 new \yii\db\Expression("COUNT(CASE WHEN student_subject.tma_received = 4 THEN student_subject.subject_code END ) TotTMA_Uploaded"),
                 new \yii\db\Expression("COUNT(CASE WHEN student_subject.tma_received = 4 AND student_subject.tma_allocation_status = 1 THEN student_subject.student_id END) TotAllocatedSubjects"),
                 new \yii\db\Expression("COUNT(CASE WHEN student_subject.tma_received = 4 AND student_subject.tma_allocation_status = 0 THEN student_subject.student_id END) TotUnAllocatedSubjects"),
@@ -4180,15 +4188,11 @@ class Student extends BaseStudent implements IdentityInterface
                 new \yii\db\Expression("COUNT(CASE WHEN student_subject.tma_received = 4 AND student_subject.tma_allocation_status = 1 AND student_subject.tma_evaluation_status = 1 THEN student_subject.student_id END) as tmaPreEvaluatedCount"),
             ],
             'joinStudentSubject' => 'innerJoin',
-            'joinStudentSubjectTmaLog' => 'innerJoin',
             'joinRegional' => 'innerjoin',
-            'joinStudentSubjectTmaLogWithStudentId' => 'innerJoin',
             'applicationStatus' => 1,
-            'tmaUploadDateGreaterThanEqualTo' => '2022-06-01',
-            
+            //'tmaUploadDateGreaterThanEqualTo' => '2022-06-01',
             //'printQ' => 1,
             'studentSubjectTmaRecieved' => \common\models\StudentSubject::TMA_UPLOADED_ONLINE,
-            'tmaStatus' => \common\models\StudentSubjectTmaLog::TMA_UPLOAD,
             'groupBy' => ['student.regional_code','regional.name'],
             'orderBy' => [
                            'COUNT( student_subject.subject_code )' => SORT_DESC
@@ -4196,7 +4200,11 @@ class Student extends BaseStudent implements IdentityInterface
             'resultCount' => caching\ModelCache::RETURN_ALL
         ];
 
-        
+        if(!empty($blockData)){
+            $queryParams['tmaUploadStartFromBlockDate'] = $blockData['tmaStartDate'];
+            $queryParams['tmaUploadEndFromBlockDate'] = $blockData['tmaEndDate'];
+        }
+
         if(!empty($regionalCode)){
             $queryParams['regionalCode'] = $regionalCode;
         }
@@ -4206,7 +4214,7 @@ class Student extends BaseStudent implements IdentityInterface
         return $records;
     }
 
-    public static function getTmaAllocationAndEvaluationStatusReportAiWise($regionalCode = null, $studyCenterCode = null, $params = [])
+    public static function getTmaAllocationAndEvaluationStatusReportAiWise($regionalCode = null, $studyCenterCode = null, $params = [], $blockData = [])
     {
         
         $queryParams = [
@@ -4215,7 +4223,7 @@ class Student extends BaseStudent implements IdentityInterface
                 'regional.name RCName',
                 'study_center.code AICode',
                 'study_center.name AIName',
-                new \yii\db\Expression("COUNT(DISTINCT CASE WHEN student_subject.tma_received = 4 THEN student.id END ) TotStudents_UploadedTMA"),
+                new \yii\db\Expression("COUNT(DISTINCT CASE WHEN student_subject.tma_received = 4 THEN student.enrollment_no END ) TotStudents_UploadedTMA"),
                 new \yii\db\Expression("COUNT(CASE WHEN student_subject.tma_received = 4 THEN student_subject.subject_code END ) TotTMA_Uploaded"),
                 new \yii\db\Expression("COUNT(CASE WHEN student_subject.tma_received = 4 AND student_subject.tma_allocation_status = 1 THEN student_subject.student_id END) TotAllocatedSubjects"),
                 new \yii\db\Expression("COUNT(CASE WHEN student_subject.tma_received = 4 AND student_subject.tma_allocation_status = 0 THEN student_subject.student_id END) TotUnAllocatedSubjects"),
@@ -4241,14 +4249,12 @@ class Student extends BaseStudent implements IdentityInterface
             'joinStudentSubject' => 'innerJoin',
             'joinRegional' => 'innerjoin',
             'joinStudyCenter' => 'leftJoin',
-            'joinStudentSubjectTmaLog' => 'innerJoin',
-            'joinStudentSubjectTmaLogWithStudentId' => 'innerJoin',
             'regionalCode' => $regionalCode,
             'applicationStatus' => 1,
-            'tmaUploadDateGreaterThanEqualTo' => '2022-06-01',
+            //'tmaUploadDateGreaterThanEqualTo' => '2022-06-01',
             //'printQ' => 1,
             'studentSubjectTmaRecieved' => \common\models\StudentSubject::TMA_UPLOADED_ONLINE,
-            'tmaStatus' => \common\models\StudentSubjectTmaLog::TMA_UPLOAD,
+            
             'groupBy' => ['student.regional_code','regional.name','study_center.code', 'study_center.name'],
             'orderBy' => [
                 'COUNT( student_subject.subject_code )' => SORT_DESC
@@ -4259,6 +4265,11 @@ class Student extends BaseStudent implements IdentityInterface
         
         if(!empty($studyCenterCode)){
             $queryParams['studyCenterCode'] = $studyCenterCode;
+        }
+
+        if(!empty($blockData)){
+            $queryParams['tmaUploadStartFromBlockDate'] = $blockData['tmaStartDate'];
+            $queryParams['tmaUploadEndFromBlockDate'] = $blockData['tmaEndDate'];
         }
 
         $records = self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));

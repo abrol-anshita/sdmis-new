@@ -1648,52 +1648,52 @@ class AuthController extends AdminController
     {
         ini_set("memory_limit", "-1");
         set_time_limit(0);
-       $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
+        $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
 
-       $regionalCenterCode = null;
-       
+        $regionalCenterCode = null;
+        
 
-       if (Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole()) {
-           if ($userConnectionModel == NULL || empty($userConnectionModel['regional_code'])) {
-               throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
-           }
+        if (Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole()) {
+            if ($userConnectionModel == NULL || empty($userConnectionModel['regional_code'])) {
+                throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+            }
 
-           $regionalCenterCode = $userConnectionModel['regional_code'];
-           
-       }
+            $regionalCenterCode = $userConnectionModel['regional_code'];
+            
+        }
 
-       $blockData = \common\models\BlockDate::getActiveTmaBlockForLateFee();
        $queryParams = Yii::$app->request->queryParams;
        $params = [];
 
-       if (isset($queryParams['regionalCode']) && !empty($queryParams['regionalCode'])) {
+        if (isset($queryParams['regionalCode']) && !empty($queryParams['regionalCode'])) {
            $regionalCenterCode = $queryParams['regionalCode'];
-       }
+        }
 
-       if (isset($queryParams['academicYearCode']) && !empty($queryParams['academicYearCode'])) {
-           $params['uploadYear'] = $queryParams['academicYearCode'];
-       }
-       else{
-           $params['uploadYear'] = $blockData['academicYearCode'];
-       }
-       
-       if (isset($queryParams['blockCode']) && !empty($queryParams['blockCode'])) {
-           $params['uploadBlock'] = $queryParams['blockCode'];
-       }else{
-            $params['uploadBlock'] = $blockData['blockCode'];
-       }
+        if (empty($queryParams['academicYearCode']) && !empty($queryParams['blockCode']) ||
+        ( !empty($queryParams['academicYearCode']) && empty($queryParams['blockCode'])) ) {
+            throw new \components\exceptions\AppException("Academic Year and Block cant be empty.");
+        }
+
+        if (isset($queryParams['academicYearCode']) && !empty($queryParams['academicYearCode']) &&
+        isset($queryParams['blockCode']) && !empty($queryParams['blockCode']) ) {
+
+            $blockData = \common\models\BlockDate::getBlockAndAcademicYear($queryParams);
+        } else {
+            $blockData = \common\models\BlockDate::getActiveTmaBlockForLateFee();
+        }
+        
 
        $records = [];
 
        $recordCountParams = $params;
        $recordCountParams['countOnly'] = true;
-       $recordCountAll = \common\models\Student::getTmaAllocationAndEvaluationStatusReport($regionalCenterCode, $recordCountParams);
+       $recordCountAll = \common\models\Student::getTmaAllocationAndEvaluationStatusReport($regionalCenterCode, $recordCountParams , $blockData);
        $pages = new \yii\data\Pagination(['totalCount' => $recordCountAll, 'pageSize' => \Yii::$app->params['paginationLimit']]);
 
        $params['offset'] = $pages->offset; 
        $params['limit'] = $pages->limit;
 
-       $records = \common\models\Student::getTmaAllocationAndEvaluationStatusReport($regionalCenterCode, $params);
+       $records = \common\models\Student::getTmaAllocationAndEvaluationStatusReport($regionalCenterCode, $params, $blockData);
        
        // echo "<pre>";
        // print_r($records);die;
@@ -1736,30 +1736,30 @@ class AuthController extends AdminController
            $studyCenterCode = $queryParams['studyCenterCode'];
        }
 
-       if (isset($queryParams['academicYearCode']) && !empty($queryParams['academicYearCode'])) {
-           $params['uploadYear'] = $queryParams['academicYearCode'];
-       }
-       else{
-           $params['uploadYear'] = $blockData['academicYearCode'];
-       }
-       
-       if (isset($queryParams['blockCode']) && !empty($queryParams['blockCode'])) {
-           $params['uploadBlock'] = $queryParams['blockCode'];
-       }else{
-            $params['uploadBlock'] = $blockData['blockCode'];
-       }
+       if (empty($queryParams['academicYearCode']) && !empty($queryParams['blockCode']) ||
+        ( !empty($queryParams['academicYearCode']) && empty($queryParams['blockCode'])) ) {
+            throw new \components\exceptions\AppException("Academic Year and Block cant be empty.");
+        }
+
+        if (isset($queryParams['academicYearCode']) && !empty($queryParams['academicYearCode']) &&
+        isset($queryParams['blockCode']) && !empty($queryParams['blockCode']) ) {
+
+            $blockData = \common\models\BlockDate::getBlockAndAcademicYear($queryParams);
+        } else {
+            $blockData = \common\models\BlockDate::getActiveTmaBlockForLateFee();
+        }
 
        $records = [];
 
        $recordCountParams = $params;
        $recordCountParams['countOnly'] = true;
-       $recordCountAll = \common\models\Student::getTmaAllocationAndEvaluationStatusReportAiWise($regionalCenterCode, $studyCenterCode, $recordCountParams);
+       $recordCountAll = \common\models\Student::getTmaAllocationAndEvaluationStatusReportAiWise($regionalCenterCode, $studyCenterCode, $recordCountParams, $blockData);
        $pages = new \yii\data\Pagination(['totalCount' => $recordCountAll, 'pageSize' => \Yii::$app->params['paginationLimit']]);
 
        $params['offset'] = $pages->offset; 
        $params['limit'] = $pages->limit;
 
-       $records = \common\models\Student::getTmaAllocationAndEvaluationStatusReportAiWise($regionalCenterCode, $studyCenterCode, $params);
+       $records = \common\models\Student::getTmaAllocationAndEvaluationStatusReportAiWise($regionalCenterCode, $studyCenterCode, $params, $blockData);
        
        // echo "<pre>";
        // print_r($records);die;
