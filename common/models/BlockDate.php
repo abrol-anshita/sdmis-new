@@ -652,4 +652,40 @@ class BlockDate extends BaseBlockDate
         
     }
 
+    public static function getBlockAndAcademicYear($params = [])
+    {
+        $blockData = BlockDate::findByStreamCode(Stream::STREAM_1CODE, [
+            'resultCount' => \common\models\caching\ModelCache::RETURN_ALL
+        ]);
+        if(empty($blockData)){
+            return false;
+        }
+        if(empty($params['academicYearCode']) || empty($params['blockCode'])){
+            throw new \components\exceptions\AppException("Academic Year and Block cant be empty.");
+        }
+        $paramsAcademicYearCode = $params['academicYearCode'];
+        $paramsBlockCode = $params['blockCode'];
+        $activeBlock = [];
+        foreach ($blockData as $key => $value) {
+
+            $academicYearCode =  $value['academic_year_code'];
+            $blockCode = $value['block_code'];
+            
+            if($academicYearCode == $paramsAcademicYearCode && $blockCode == $paramsBlockCode){
+                $activeBlock = $value;
+                break;
+            }
+        }
+        if(empty($activeBlock)){
+            return false;
+        }
+        return [
+            'academicYearCode' => $activeBlock['academic_year_code'],
+            'blockCode' => $activeBlock['block_code'],
+            'tmaStartDate' => $activeBlock['tma_receiving_start_date'],
+            'tmaEndDate' => $activeBlock['tma_receiving_end_date'],
+            
+        ];
+    }
+
 }
