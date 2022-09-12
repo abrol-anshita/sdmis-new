@@ -20,7 +20,7 @@ $this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
                 <div class="adm-c-tableGrid__wrapper">  
                     <div class="adm-c-tableGrid__wrapper__head">
                         <?php if (!empty(\Yii::$app->session->has('backUrl'))): ?> 
-                            <a class="button blue pull-right small" href="<?= \Yii::$app->session->get('backUrl') ?>"> <i class="fa fa-arrow-left" aria-hidden="true"></i> Back </a>
+                            <a class="btn btn-info pull-right small text-white" href="<?= \Yii::$app->session->get('backUrl') ?>"> <i class="fa fa-arrow-left" aria-hidden="true"></i> Back </a>
                         <?php endif; ?>
                     </div>
                 <div class="adm-c-tableGrid__container">

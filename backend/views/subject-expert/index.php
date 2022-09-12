@@ -197,7 +197,7 @@
                                           
 
                                              'delete' => function ($url, $model, $key) {
-                                                return Html::a('<i class="icon far fa-trash-alt"> Delete</i>', yii\helpers\Url::toRoute(['subject-expert/delete', 'guid' => $model->guid]), [
+                                                return Html::a('<i class="icon far fa-trash-alt"> Delete </i>', yii\helpers\Url::toRoute(['subject-expert/delete', 'guid' => $model->guid]), [
 
                                                     'title' => Yii::t('yii', 'Delete'),
                                                     'data-confirm' => Yii::t('yii', 'Are you sure to delete this record?'),
