@@ -853,7 +853,7 @@ class Student extends BaseStudent implements IdentityInterface
         if (strpos($rawSql, $string) !== false) {
              throw new \components\exceptions\AppException('Student dob parameter empty case.');
         }
-         print_R($rawSql);die;
+         //print_R($rawSql);die;
         // if (isset($params['printQ'])) {
         //     print_R($rawSql);die;
         // }
@@ -4189,7 +4189,7 @@ class Student extends BaseStudent implements IdentityInterface
             ],
             'joinStudentSubject' => 'innerJoin',
             'joinRegional' => 'innerjoin',
-            'applicationStatus' => 1,
+            'applicationStatus' => Student::APPLICATION_STATUS_APPROVED,
             //'tmaUploadDateGreaterThanEqualTo' => '2022-06-01',
             //'printQ' => 1,
             'studentSubjectTmaRecieved' => \common\models\StudentSubject::TMA_UPLOADED_ONLINE,
@@ -4250,7 +4250,7 @@ class Student extends BaseStudent implements IdentityInterface
             'joinRegional' => 'innerjoin',
             'joinStudyCenter' => 'innerJoin',
             'regionalCode' => $regionalCode,
-            'applicationStatus' => 1,
+            'applicationStatus' => Student::APPLICATION_STATUS_APPROVED,
             //'tmaUploadDateGreaterThanEqualTo' => '2022-06-01',
             //'printQ' => 1,
             'studentSubjectTmaRecieved' => \common\models\StudentSubject::TMA_UPLOADED_ONLINE,
