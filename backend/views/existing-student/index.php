@@ -9,7 +9,7 @@ use yii\helpers\Url;
 /* @var $dataProvider yii\data\ActiveDataProvider */
 
 
-$this->title = 'Existing Student';
+$this->title = 'Student Manager / Existing Student';
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
 $this->params['breadcrumb'][] = ['label' => 'Dashboard ', 'url' => Url::toRoute(['home/index'])];
 $this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];

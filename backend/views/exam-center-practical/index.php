@@ -7,7 +7,7 @@ use yii\helpers\Url;
 $this->title = 'Exam Centre Practical';
 $url =  Url::toRoute(['exam-center-practical/create']);
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
-$this->params['breadcrumb'][] = ['label' => 'Dashboard / Exam Centre', 'url' => Url::toRoute(['home/index'])];
+$this->params['breadcrumb'][] = ['label' => 'Dashboard / Exam Centre Manager', 'url' => Url::toRoute(['home/index'])];
 $this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
 $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-search', 'url' => "javascript:;", 'class' => 'js-searchBreadcrumb'];
 $this->params['breadcrumbMenu'][] = ['label' => 'New', 'icon' => 'fa fa-plus', 'url' => $url];

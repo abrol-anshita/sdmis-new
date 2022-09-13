@@ -7,7 +7,7 @@ use common\models\Student;
 use common\models\StudentResult;
 use yii\bootstrap\ActiveForm;
 
-$this->title = ' OBE Result Manager';
+$this->title = ' OBE Result';
 
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
 $this->params['breadcrumb'][] = ['label' => 'Dashboard / Student Manager', 'url' => Url::toRoute(['home/index'])];
