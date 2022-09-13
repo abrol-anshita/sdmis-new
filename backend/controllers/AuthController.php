@@ -1674,34 +1674,45 @@ class AuthController extends AdminController
            $regionalCenterCode = $queryParams['regionalCode'];
         }
 
-        if (empty($queryParams['academicYearCode']) && !empty($queryParams['blockCode']) ||
-        ( !empty($queryParams['academicYearCode']) && empty($queryParams['blockCode'])) ) {
+        if(!empty($queryParams && (empty($queryParams['academicYearCode']) || empty($queryParams['blockCode'])))){
             throw new \components\exceptions\AppException("Academic Year and Block cant be empty.");
         }
-
-        if (isset($queryParams['academicYearCode']) && !empty($queryParams['academicYearCode']) &&
-        isset($queryParams['blockCode']) && !empty($queryParams['blockCode']) ) {
-
-            $blockData = \common\models\BlockDate::getBlockAndAcademicYear($queryParams);
-        } else {
-            $blockData = \common\models\BlockDate::getActiveTmaBlockForLateFee();
-        }
+//        if (empty($queryParams['academicYearCode']) && !empty($queryParams['blockCode']) ||
+//        ( !empty($queryParams['academicYearCode']) && empty($queryParams['blockCode'])) ) {
+//            throw new \components\exceptions\AppException("Academic Year and Block cant be empty.");
+//        }
+        $blockData = \common\models\BlockDate::getBlockAndAcademicYear($queryParams);
+        
+//        if(!empty($queryParams)){
+//           $blockData = \common\models\BlockDate::getBlockAndAcademicYear($queryParams); 
+//        }else{
+//            $blockData = \common\models\BlockDate::getActiveTmaBlockForLateFee();
+//        }
+//        print_r($blockData);exit;
+//        if (isset($queryParams['academicYearCode']) && !empty($queryParams['academicYearCode']) &&
+//        isset($queryParams['blockCode']) && !empty($queryParams['blockCode']) ) {
+//
+//            
+//        } else {
+//            $blockData = \common\models\BlockDate::getActiveTmaBlockForLateFee();
+//        }
         
 
        $records = [];
 
        $recordCountParams = $params;
        $recordCountParams['countOnly'] = true;
-       $recordCountAll = \common\models\Student::getTmaAllocationAndEvaluationStatusReport($regionalCenterCode, $recordCountParams , $blockData);
-       $pages = new \yii\data\Pagination(['totalCount' => $recordCountAll, 'pageSize' => \Yii::$app->params['paginationLimit']]);
+//       $recordCountAll = \common\models\Student::getTmaAllocationAndEvaluationStatusReport($regionalCenterCode, $recordCountParams , $blockData);
+//       $pages = new \yii\data\Pagination(['totalCount' => $recordCountAll, 'pageSize' => \Yii::$app->params['paginationLimit']]);
+//
+//       $params['offset'] = $pages->offset; 
+//       $params['limit'] = $pages->limit;
 
-       $params['offset'] = $pages->offset; 
-       $params['limit'] = $pages->limit;
-
+      // print_r($recordCountAll);exit;
        $records = \common\models\Student::getTmaAllocationAndEvaluationStatusReport($regionalCenterCode, $params, $blockData);
        
        // echo "<pre>";
-       // print_r($records);die;
+       //print_r($records);die;
        return $this->render('tma-allocation-and-evaluation-status-report.php', [
                    'records' =>  $records,
                    'regionalCenterCode' => $regionalCenterCode,

@@ -853,7 +853,7 @@ class Student extends BaseStudent implements IdentityInterface
         if (strpos($rawSql, $string) !== false) {
              throw new \components\exceptions\AppException('Student dob parameter empty case.');
         }
-         //print_R($rawSql);die;
+         print_R($rawSql);die;
         // if (isset($params['printQ'])) {
         //     print_R($rawSql);die;
         // }
@@ -4177,7 +4177,7 @@ class Student extends BaseStudent implements IdentityInterface
                     )*100, 2) 
                     PerAllocated"
                 ), 
-                new \yii\db\Expression("COUNT(CASE WHEN student_subject.tma_received = 4 AND student_subject.tma_allocation_status = 1 THEN student_subject.student_id END) as tmaPreAllocatedCount"),
+               // new \yii\db\Expression("COUNT(CASE WHEN student_subject.tma_received = 4 AND student_subject.tma_allocation_status = 1 THEN student_subject.student_id END) as tmaPreAllocatedCount"),
                 new \yii\db\Expression("COUNT( student_subject.subject_code ) as tmaSubjectCount"),
                 new \yii\db\Expression('ROUND( 
                     (COUNT(
@@ -4185,7 +4185,7 @@ class Student extends BaseStudent implements IdentityInterface
                         COUNT( student_subject.subject_code ))*100, 2
                     ) PerEvaluated'
                 ),
-                new \yii\db\Expression("COUNT(CASE WHEN student_subject.tma_received = 4 AND student_subject.tma_allocation_status = 1 AND student_subject.tma_evaluation_status = 1 THEN student_subject.student_id END) as tmaPreEvaluatedCount"),
+              //  new \yii\db\Expression("COUNT(CASE WHEN student_subject.tma_received = 4 AND student_subject.tma_allocation_status = 1 AND student_subject.tma_evaluation_status = 1 THEN student_subject.student_id END) as tmaPreEvaluatedCount"),
             ],
             'joinStudentSubject' => 'innerJoin',
             'joinRegional' => 'innerjoin',
@@ -4248,7 +4248,7 @@ class Student extends BaseStudent implements IdentityInterface
             ],
             'joinStudentSubject' => 'innerJoin',
             'joinRegional' => 'innerjoin',
-            'joinStudyCenter' => 'leftJoin',
+            'joinStudyCenter' => 'innerJoin',
             'regionalCode' => $regionalCode,
             'applicationStatus' => 1,
             //'tmaUploadDateGreaterThanEqualTo' => '2022-06-01',
