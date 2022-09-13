@@ -98,7 +98,7 @@
                                            return Html::a('<i class="far fa-trash-alt"></i>', 'javascript:void(0);', [
                                                        'title' => Yii::t('yii', 'Delete'),
                                                        'data-url' => Url::toRoute(['location/delete', 'guid' => $model->guid ,'type'=>'country']),
-                                                       'class' => 'delete deleteLocRecord delete action-bars__link deleteConfirmation'
+                                                       'class' => 'delete deleteLocRecord action-bars__link'
                                            ]);
                                        },
                                            ],
