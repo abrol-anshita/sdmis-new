@@ -1667,45 +1667,32 @@ class AuthController extends AdminController
             
         }
 
-       $queryParams = Yii::$app->request->queryParams;
-       $params = [];
+        $records = [];
+        $pages = new \yii\data\Pagination(['totalCount' => 0, 'pageSize' => \Yii::$app->params['paginationLimit']]);
+        $queryParams = Yii::$app->request->queryParams;
+        if (!empty($queryParams)) {
+            $params = [];
 
-        if (isset($queryParams['regionalCode']) && !empty($queryParams['regionalCode'])) {
-           $regionalCenterCode = $queryParams['regionalCode'];
-        }
+             if (isset($queryParams['regionalCode']) && !empty($queryParams['regionalCode'])) {
+                $regionalCenterCode = $queryParams['regionalCode'];
+             }
 
-        if (empty($queryParams['academicYearCode']) && !empty($queryParams['blockCode']) ||
-        ( !empty($queryParams['academicYearCode']) && empty($queryParams['blockCode'])) ) {
-            throw new \components\exceptions\AppException("Academic Year and Block cant be empty.");
-        }
-
-        if (isset($queryParams['academicYearCode']) && !empty($queryParams['academicYearCode']) &&
-        isset($queryParams['blockCode']) && !empty($queryParams['blockCode']) ) {
-
+             if(!empty($queryParams) && (empty($queryParams['academicYearCode']) || empty($queryParams['blockCode']))){
+                 throw new \components\exceptions\AppException("Academic Year and Block can't be empty.");
+             }
             $blockData = \common\models\BlockDate::getBlockAndAcademicYear($queryParams);
-        } else {
-            $blockData = \common\models\BlockDate::getActiveTmaBlockForLateFee();
+            $records = \common\models\Student::getTmaAllocationAndEvaluationStatusReport($regionalCenterCode, $params, $blockData);
+            $recordCountAll = count($records);
+            $pages = new \yii\data\Pagination(['totalCount' => $recordCountAll, 'pageSize' => \Yii::$app->params['paginationLimit']]);
+
+            $params['offset'] = $pages->offset; 
+            $params['limit'] = $pages->limit;
         }
-        
-
-       $records = [];
-
-       $recordCountParams = $params;
-       $recordCountParams['countOnly'] = true;
-       $recordCountAll = \common\models\Student::getTmaAllocationAndEvaluationStatusReport($regionalCenterCode, $recordCountParams , $blockData);
-       $pages = new \yii\data\Pagination(['totalCount' => $recordCountAll, 'pageSize' => \Yii::$app->params['paginationLimit']]);
-
-       $params['offset'] = $pages->offset; 
-       $params['limit'] = $pages->limit;
-
-       $records = \common\models\Student::getTmaAllocationAndEvaluationStatusReport($regionalCenterCode, $params, $blockData);
-       
-       // echo "<pre>";
-       // print_r($records);die;
        return $this->render('tma-allocation-and-evaluation-status-report.php', [
                    'records' =>  $records,
                    'regionalCenterCode' => $regionalCenterCode,
-                   'pages' =>  $pages
+                   'pages' =>  $pages,
+                   'queryParam' => $queryParams
        ]);
     }
 
@@ -1713,7 +1700,7 @@ class AuthController extends AdminController
     {
         ini_set("memory_limit", "-1");
         set_time_limit(0);
-       $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
+        $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
 
        $studyCenterCode = null;
        
@@ -1724,55 +1711,44 @@ class AuthController extends AdminController
    
            $studyCenterId = $userConnectionModel['study_center_id'];
            $studyCenterModel = \common\models\StudyCenter::findById($studyCenterId);
-           //print_r($studyCenterModel);die;
            $studyCenterCode = $studyCenterModel['code'];
            $regionalCenterCode = $studyCenterModel['regional_center_code'];
        }
 
-       $blockData = \common\models\BlockDate::getActiveTmaBlockForLateFee();
-       $queryParams = Yii::$app->request->queryParams;
-       $params = [];
+        $records = [];
+        $pages = new \yii\data\Pagination(['totalCount' => 0, 'pageSize' => \Yii::$app->params['paginationLimit']]);
+        $queryParams = Yii::$app->request->queryParams;
+        if (!empty($queryParams)) {
+            $params = [];
 
-       if (isset($queryParams['regionalCode']) && !empty($queryParams['regionalCode'])) {
-           $regionalCenterCode = $queryParams['regionalCode'];
-       }
+            if (isset($queryParams['regionalCode']) && !empty($queryParams['regionalCode'])) {
+                $regionalCenterCode = $queryParams['regionalCode'];
+            }
 
-       if (isset($queryParams['studyCenterCode']) && !empty($queryParams['studyCenterCode'])) {
-           $studyCenterCode = $queryParams['studyCenterCode'];
-       }
+            if (isset($queryParams['studyCenterCode']) && !empty($queryParams['studyCenterCode'])) {
+                $studyCenterCode = $queryParams['studyCenterCode'];
+            }
 
-       if (empty($queryParams['academicYearCode']) && !empty($queryParams['blockCode']) ||
-        ( !empty($queryParams['academicYearCode']) && empty($queryParams['blockCode'])) ) {
-            throw new \components\exceptions\AppException("Academic Year and Block cant be empty.");
-        }
-
-        if (isset($queryParams['academicYearCode']) && !empty($queryParams['academicYearCode']) &&
-        isset($queryParams['blockCode']) && !empty($queryParams['blockCode']) ) {
+            if(!empty($queryParams) && (empty($queryParams['academicYearCode']) || empty($queryParams['blockCode']))){
+                      throw new \components\exceptions\AppException("Academic Year and Block can't be empty.");
+                  }
 
             $blockData = \common\models\BlockDate::getBlockAndAcademicYear($queryParams);
-        } else {
-            $blockData = \common\models\BlockDate::getActiveTmaBlockForLateFee();
+
+            $records = \common\models\Student::getTmaAllocationAndEvaluationStatusReportAiWise($regionalCenterCode, $studyCenterCode, $params, $blockData);
+            $recordCountAll = count($records);
+            $pages = new \yii\data\Pagination(['totalCount' => $recordCountAll, 'pageSize' => \Yii::$app->params['paginationLimit']]);
+
+            $params['offset'] = $pages->offset; 
+            $params['limit'] = $pages->limit;
+
         }
-
-       $records = [];
-
-       $recordCountParams = $params;
-       $recordCountParams['countOnly'] = true;
-       $recordCountAll = \common\models\Student::getTmaAllocationAndEvaluationStatusReportAiWise($regionalCenterCode, $studyCenterCode, $recordCountParams, $blockData);
-       $pages = new \yii\data\Pagination(['totalCount' => $recordCountAll, 'pageSize' => \Yii::$app->params['paginationLimit']]);
-
-       $params['offset'] = $pages->offset; 
-       $params['limit'] = $pages->limit;
-
-       $records = \common\models\Student::getTmaAllocationAndEvaluationStatusReportAiWise($regionalCenterCode, $studyCenterCode, $params, $blockData);
-       
-       // echo "<pre>";
-       // print_r($records);die;
-       return $this->render('tma-allocation-and-evaluation-status-report-ai-wise.php', [
+     return $this->render('tma-allocation-and-evaluation-status-report-ai-wise.php', [
                    'records' =>  $records,
                    'regionalCenterCode' => $regionalCenterCode,
                    'studyCenterCode' => $studyCenterCode,
-                   'pages' =>  $pages
+                   'pages' =>  $pages,
+                   'queryParam' => $queryParams
        ]);
     }
 
@@ -1784,7 +1760,6 @@ class AuthController extends AdminController
         $regionalCenterCode = null;
         $studyCenterCode = null;
         
-
         if (Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole()) {
             if ($userConnectionModel == NULL || empty($userConnectionModel['regional_code'])) {
                 throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
@@ -1828,9 +1803,7 @@ class AuthController extends AdminController
         $params['limit'] = $pages->limit;
 
         $records = \common\models\Student::getSubjectExpertWiseTmaAllocationReport($regionalCenterCode, $studyCenterCode, $params);
-        
-        // echo "<pre>";
-        // print_r($records);die;
+       
         return $this->render('subject-expert-wise-tma-allocation-report.php', [
                     'records' =>  $records,
                     'regionalCenterCode' => $regionalCenterCode,

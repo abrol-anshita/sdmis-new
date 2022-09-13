@@ -95,8 +95,8 @@ $this->registerJs('CommonStudentController.listing();');
                                     <th>TOTAL UN-ALLOCATED SUBJECTS</th>
                                     <th>TOTAL EVALUATED SUBJECTS</th>
                                     <th>TOTAL ALLOCATED UN-EVALUATED SUBJECTS</th>
-                                    <th>PRE-ALLOCATED</th>
-                                    <th>PRE-EVALUATED</th>
+                                    <th>PER-ALLOCATED</th>
+                                    <th>PER-EVALUATED</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -114,9 +114,9 @@ $this->registerJs('CommonStudentController.listing();');
                                             $grandTotal['TotEvaluatedSubjects'] = (isset($grandTotal['TotEvaluatedSubjects'])) ? $grandTotal['TotEvaluatedSubjects'] + $record['TotEvaluatedSubjects'] : $record['TotEvaluatedSubjects'];
                                             $grandTotal['TotAllocated_UnEvaluatedSubjects'] = (isset($grandTotal['TotAllocated_UnEvaluatedSubjects'])) ? $grandTotal['TotAllocated_UnEvaluatedSubjects'] + $record['TotAllocated_UnEvaluatedSubjects'] : $record['TotAllocated_UnEvaluatedSubjects'];
                                             // $grandTotal['PerAllocated'] = (isset($grandTotal['PerAllocated'])) ? $grandTotal['PerAllocated'] + $record['PerAllocated'] : $record['PerAllocated'];
-                                            $totalPreAllocated += (int)$record['tmaPreAllocatedCount'];
+                                            //$totalPreAllocated += (int)$record['tmaPreAllocatedCount'];
                                             $totalTmaSubjectCount += (int)$record['tmaSubjectCount'];
-                                            $totalPreEvaluated += (int)$record['tmaPreEvaluatedCount'];
+                                           // $totalPreEvaluated += (int)$record['tmaPreEvaluatedCount'];
                                             //$grandTotal['PerEvaluated'] = (isset($grandTotal['PerEvaluated'])) ? $grandTotal['PerEvaluated'] + $record['PerEvaluated'] : $record['PerEvaluated'];
                                         ?>
                                         <tr>
