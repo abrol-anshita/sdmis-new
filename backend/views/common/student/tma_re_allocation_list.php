@@ -16,25 +16,25 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
 <?= \backend\widgets\breadcrumb\BreadcrumbWidget::widget() ?>
 <div class="adm-c-mainContainer">
     <div class="adm-c-alert__customized">
-                    <?= $this->render('/layouts/partials/flash-message.php') ?>
+        <?= $this->render('/layouts/partials/flash-message.php') ?>
     </div>
-     <section class="adm-c-tableGrid  adm-c-tableGrid-xs design2" >
+     <div class="adm-c-tableGrid  adm-c-tableGrid-xs design2" >
         <div class="adm-c-tableGrid__wrapper">  
             <div class="adm-c-tableGrid__wrapper__head">
                 <?= $this->render('partials/_tma-re-allocation-search-form.php', ['model' => $searchModel, 'regionalCenterCode' => $regionalCenterCode]) ?>
             </div>
             <div class="adm-c-tableGrid__container">
-                <div class="table__structure table__structure-scrollable">
-                    <div class="table__structure__head"></div>
+                    <div class="adm-c-tableGrid__box table-responsive">
                             <?php
                             $gridView = GridView::begin([
                                         'tableOptions' => [
                                             'class' => 'table'
                                         ],
-                                        'summary' => "<div class='summary'>Showing <b>{begin} - {end}</b> of <b>{totalCount}</b> items.</div>",
-                                        'layout' => "<div class='summary adm-u-flexed adm-u-align-center adm-u-justify-btw cmb-15'><div class='grid__results-summary'>{summary}</div><div class='summary-actions'>{pager}</div></div><div class='adm-c-tableGrid__box table-responsive withScroll $noDataClass'>{items}</div><div class='summary adm-u-flexed adm-u-align-center adm-u-justify-btw cmb-15'><div class='grid__results-summary'>{summary}</div><div class='summary-actions'>{pager}</div></div>",
                                         'dataProvider' => $dataProvider,
+                                        'summary' => "<div class=''>Showing <strong>{begin} - {end}</strong> of <strong>{totalCount}</strong> items.</div>",
+                                        'layout' => "<div class='summary adm-u-flexed adm-u-align-center adm-u-justify-btw cmb-15'><div class='grid__results-summary'>{summary}</div><div class='summary-actions'>{pager}</div></div><div class='adm-c-tableGrid__box table-responsive withScroll $noDataClass'>{items}</div><div class='summary adm-u-flexed adm-u-align-center adm-u-justify-btw cmb-15'><div class='grid__results-summary'>{summary}</div><div class='summary-actions'>{pager}</div></div>", 
                                         'emptyTextOptions' => ['class' => 'empty text-center'],
+                                        'formatter' => ['class' => 'yii\i18n\Formatter', 'nullDisplay' => ''],
                                         'pager' => [
                                             'options' => ['class' =>  'pagination  cmr-10'],
                                             'prevPageLabel' => 'Previous',
@@ -148,13 +148,9 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
 
                                     $gridView->end();
                                     ?>
-                                    
-
-                                    <div id="ShowModal" class="modal modal__wrapper modal__wrapper--large fade" tabindex="-1" role="dialog"  aria-labelledby="ShowModal"></div>
+                                <div id="ShowModal" class="modal modal__wrapper modal__wrapper--large fade" tabindex="-1" role="dialog"  aria-labelledby="ShowModal"></div>
                         </div>
-                    </section>
-                </div> 
+                    </div>
+                </div>
             </div>
         </div>
-    </section>
-</div>
