@@ -29,6 +29,17 @@ $(".responsive-standalone-overlay").on('click', function () {
 });
 
 $('.js-searchBreadcrumb').on('click', function () {
+        setTimeout(function(){
+            $(".table__structure-scrollable .scrolling, .scrollingEvent, .category__list ul, .table-responsive.withScroll,.page__sidebar-standaloneNav").niceScroll().remove();
+            $(".table__structure-scrollable .scrolling, .scrollingEvent, .category__list ul, .table-responsive.withScroll,.page__sidebar-standaloneNav").niceScroll({
+                cursorwidth: '6px',
+                zindex: 999,
+                cursorcolor: "#999",
+                cursoropacitymin:0.4,
+                preventmultitouchscrolling: true,
+                autohidemode:'leave'
+            });
+        },10);
         $('.adm-c-tableGrid__wrapper__head').find('.filters-wrapper').toggleClass('hide');
     });
 
