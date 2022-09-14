@@ -151,6 +151,7 @@
         </div>
         <?= $content ?>
         <!-- Optional JavaScript -->
+        
         <?= $this->render('partials/_javascript.php') ?>
         <?php $this->endBody() ?>
     </body>
