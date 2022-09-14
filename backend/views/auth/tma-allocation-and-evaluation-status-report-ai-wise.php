@@ -42,7 +42,7 @@ $this->registerJs('CommonStudentController.listing();');
                         <form action="<?= \yii\helpers\Url::toRoute(['/auth/tma-allocation-and-evaluation-status-report-ai-wise']) ?>" method="get" id="student-and-subject-expert-report">
                             <div class="adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col4 col4--withButton">                               
                                 <input type="hidden" value="<?=!empty($queryParams['regionalCode']) ? $queryParams['regionalCode']:''?>" name="regionalCode">
-                                <?php if (Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasAdminRole()) { ?>
+                                <?php if (!Yii::$app->user->id || Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasAdminRole()) { ?>
                                 <div class="form-grider design1">
                                     <div class="form-group dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
                                         <div class="form-group">

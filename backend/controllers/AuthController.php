@@ -1701,20 +1701,22 @@ class AuthController extends AdminController
         ini_set("memory_limit", "-1");
         set_time_limit(0);
 
-        $studyCenterCode = null;
+        $studyCenterCode = null;        
 
-        $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);      
+        if (!empty(Yii::$app->user->id)) {
+            $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);      
        
-       if (Yii::$app->user->hasStudyCenterRole()) {
-           if ($userConnectionModel == NULL || empty($userConnectionModel['study_center_id'])) {
-               throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
-           }
-   
-           $studyCenterId = $userConnectionModel['study_center_id'];
-           $studyCenterModel = \common\models\StudyCenter::findById($studyCenterId);
-           $studyCenterCode = $studyCenterModel['code'];
-           $regionalCenterCode = $studyCenterModel['regional_center_code'];
-       }
+            if (Yii::$app->user->hasStudyCenterRole()) {
+                if ($userConnectionModel == NULL || empty($userConnectionModel['study_center_id'])) {
+                    throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+                }
+        
+                $studyCenterId = $userConnectionModel['study_center_id'];
+                $studyCenterModel = \common\models\StudyCenter::findById($studyCenterId);
+                $studyCenterCode = $studyCenterModel['code'];
+                $regionalCenterCode = $studyCenterModel['regional_center_code'];
+            }
+        }        
 
         $records = [];
         $pages = new \yii\data\Pagination(['totalCount' => 0, 'pageSize' => \Yii::$app->params['paginationLimit']]);
@@ -1729,7 +1731,7 @@ class AuthController extends AdminController
             if (isset($queryParams['studyCenterCode']) && !empty($queryParams['studyCenterCode'])) {
                 $studyCenterCode = $queryParams['studyCenterCode'];
             }
-
+            
             if(!empty($queryParams) && (empty($queryParams['academicYearCode']) || empty($queryParams['blockCode']))){
                       throw new \components\exceptions\AppException("Academic Year and Block can't be empty.");
                   }
@@ -1744,7 +1746,8 @@ class AuthController extends AdminController
             $params['limit'] = $pages->limit;
 
         }
-     return $this->render('tma-allocation-and-evaluation-status-report-ai-wise.php', [
+        // die('sdfsdssssd');
+        return $this->render('tma-allocation-and-evaluation-status-report-ai-wise.php', [
                    'records' =>  $records,
                    'regionalCenterCode' => $regionalCenterCode,
                    'studyCenterCode' => $studyCenterCode,
