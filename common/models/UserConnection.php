@@ -62,6 +62,13 @@ class UserConnection extends BaseUserConnection
         if (isset($params['notNullstudyCenterId'])) {
             $modelAQ->andWhere($tableName . '.study_center_id IS NOT NULL');
         }
+
+        $rawSQL = $modelAQ->createCommand()->getRawSql();
+
+        if ($rawSQL == 'SELECT `user_connection`.* FROM `user_connection`') {
+            throw new \components\exceptions\AppException('UserConnection Model parameter empty case.');
+        }
+
         
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }

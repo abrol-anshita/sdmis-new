@@ -1651,22 +1651,21 @@ class AuthController extends AdminController
 
     public function actionTmaAllocationAndEvaluationStatusReport()
     {
-        $this->layout = "public-report";
         ini_set("memory_limit", "-1");
         set_time_limit(0);
-        $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
 
         $regionalCenterCode = null;
-        
+        if (!empty(Yii::$app->user->id)) {
+            $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);                
 
-        if (Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole()) {
-            if ($userConnectionModel == NULL || empty($userConnectionModel['regional_code'])) {
-                throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+            if (Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole()) {
+                if ($userConnectionModel == NULL || empty($userConnectionModel['regional_code'])) {
+                    throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+                }
+                $regionalCenterCode = $userConnectionModel['regional_code'];            
             }
-
-            $regionalCenterCode = $userConnectionModel['regional_code'];
-            
         }
+        
 
         $records = [];
         $pages = new \yii\data\Pagination(['totalCount' => 0, 'pageSize' => \Yii::$app->params['paginationLimit']]);
@@ -1701,9 +1700,10 @@ class AuthController extends AdminController
     {
         ini_set("memory_limit", "-1");
         set_time_limit(0);
-        $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
 
-       $studyCenterCode = null;
+        $studyCenterCode = null;
+
+        $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);      
        
        if (Yii::$app->user->hasStudyCenterRole()) {
            if ($userConnectionModel == NULL || empty($userConnectionModel['study_center_id'])) {
