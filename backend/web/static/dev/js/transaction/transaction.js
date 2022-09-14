@@ -20,24 +20,22 @@ var TransactionController = (function ($) {
             });
         },
         initialiseDate: function(){
-            $(".from__date").datepicker({
-                format: 'dd-mm-yyyy',
-                autoclose: true
+            $(".from__date").datetimepicker({
+                format: 'DD-MM-YYYY',
             }).on('changeDate', function (selected) {
                 var startDate = new Date(selected.date.valueOf());
-                $('.to__date').datepicker('setStartDate', startDate);
+                $('.to__date').datetimepicker('setStartDate', startDate);
             }).on('clearDate', function (selected) {
-                $('.to__date').datepicker('setStartDate', null);
+                $('.to__date').datetimepicker('setStartDate', null);
             });
             
-            $(".to__date").datepicker({
-                format: 'dd-mm-yyyy',
-                autoclose: true
+            $(".to__date").datetimepicker({
+                format: 'DD-MM-YYYY',
             }).on('changeDate', function (selected) {
                 var endDate = new Date(selected.date.valueOf());
-                $('.from__date').datepicker('setEndDate', endDate);
+                $('.from__date').datetimepicker('setEndDate', endDate);
             }).on('clearDate', function (selected) {
-                $('.from__date').datepicker('setEndDate', null);
+                $('.from__date').datetimepicker('setEndDate', null);
             });
         },
         checkTransaction: function () {
