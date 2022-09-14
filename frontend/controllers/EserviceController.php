@@ -1057,26 +1057,26 @@ class EserviceController extends AppController
         $blockCode = Yii::$app->student->identity->block_code;
         $academicYearCode = Yii::$app->student->identity->academic_year_code;
         $courseCode = Yii::$app->student->identity->course_code;
-        if($eserviceId == Eservice::DOB_CORRECTION){
-            $startDate =  date("01-m-Y", strtotime($previous_dob));
-            $endDate =  date("t-m-Y", strtotime($previous_dob));
-            $title = "DOB Correction";
-            
-            if($previous_dob == '1970-01-01'){
-                $endDate = \common\models\StudentEservice::getMinDOBForBlock($blockCode, $academicYearCode, $courseCode);
-                $startDate = '01-01-1900';
-            }
-        }
-        
-        if($eserviceId == Eservice::DOB_CHANGE){
+//        if($eserviceId == Eservice::DOB_CORRECTION){
+//            $startDate =  date("01-m-Y", strtotime($previous_dob));
+//            $endDate =  date("t-m-Y", strtotime($previous_dob));
+//            $title = "DOB Correction";
+//            
+//            if($previous_dob == '1970-01-01'){
+//                $endDate = \common\models\StudentEservice::getMinDOBForBlock($blockCode, $academicYearCode, $courseCode);
+//                $startDate = '01-01-1900';
+//            }
+//        }
+//        
+       // if($eserviceId == Eservice::DOB_CHANGE){
             $endDate = \common\models\StudentEservice::getMinDOBForBlock($blockCode, $academicYearCode, $courseCode);
             $startDate = '01-01-1900';
-            $title = "DOB Change";
+            $title = "DOB Correction";
             $previousApprovedRequest = StudentEservice::checkOnceApprovedRequest(Yii::$app->student->identity->id, Eservice::DOB_CHANGE);
             if($previousApprovedRequest >= 1){
                 throw new \components\exceptions\AppException('You have already availed this eservice ', 403);
             }
-        }
+       // }
         
         $label1 = "DOB Cerificate from the concerned authority as per the Notification";
         $label2 = 'Sworn Affidavit on a non-judicial stamp paper'; 
