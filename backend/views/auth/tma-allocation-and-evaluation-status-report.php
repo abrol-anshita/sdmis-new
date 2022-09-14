@@ -27,19 +27,20 @@ $this->registerJs('CommonStudentController.listing();');
                     <div class="filters-wrapper  adm-u-pad7_10">
                         <form action="<?= \yii\helpers\Url::toRoute(['/auth/tma-allocation-and-evaluation-status-report']) ?>" method="get" id="student-and-subject-expert-report">
                             <div class="adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col4 col4--withButton">                               
-                                <?php if (Yii::$app->user->hasAdminRole()) { ?>
-                                    <div class="form-grider design1">
-                                        <div class="form-group dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">    
-                                            <div class="form-group">
-                                                <select name="regionalCode" class="chzn-select regionalCenter">
-                                                    <option value="" >Select Regional Centre</option>
-                                                    <?php foreach ($rcList as $code => $rcName): ?>
-                                                        <option value="<?= $code ?>" <?= (isset($queryParams['regionalCode']) && $queryParams['regionalCode'] == $code) ? 'selected' : '' ?>><?= $code.'-'.$rcName ?></option>
-                                                    <?php endforeach; ?>
-                                                </select>                
+                                    <?php if (Yii::$app->user->hasAdminRole()) { ?>
+                                        <div class="form-grider design1">
+                                            <div class="form-group dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">    
+                                                <div class="form-group">
+                                                    <select name="regionalCode" class="chzn-select regionalCenter">
+                                                        <option value="" >Select Regional Centre</option>
+                                                        <?php foreach ($rcList as $code => $rcName): ?>
+                                                            <option value="<?= $code ?>" <?= (isset($queryParams['regionalCode']) && $queryParams['regionalCode'] == $code) ? 'selected' : '' ?>><?= $code.'-'.$rcName ?></option>
+                                                        <?php endforeach; ?>
+                                                    </select>                
+                                                </div>
                                             </div>
                                         </div>
-                                    </div>
+                                    <?php } ?>
                                     <div class="form-grider design1">
                                         <div class="form-group dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">    
                                             <div class="form-group">
@@ -73,7 +74,7 @@ $this->registerJs('CommonStudentController.listing();');
                                             <a href="<?= \yii\helpers\Url::toRoute($route) ?>" class="btn btn-dark  adm-u-pad15_22 mb-1" style="color: #fff;">Reset</a></li>
                                         </div>
                                     </div>
-                                    <?php } ?>
+                                    
                                 </div>
                             </form>
                         </div>
