@@ -9,11 +9,11 @@ use yii\helpers\Url;
 /* @var $dataProvider yii\data\ActiveDataProvider */
 
 
-$this->title = 'Deleted Paid Student Manager';
+$this->title = 'Deleted Paid Student';
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
 $url =  Url::toRoute(['/course-medium/save']);
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
-$this->params['breadcrumb'][] = ['label' => 'Dashboard / Student', 'url' => Url::toRoute(['home/index'])];
+$this->params['breadcrumb'][] = ['label' => 'Dashboard / Student Manager', 'url' => Url::toRoute(['home/index'])];
 $this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
 $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-search', 'url' => "javascript:;", 'class' => 'js-searchBreadcrumb'];
 

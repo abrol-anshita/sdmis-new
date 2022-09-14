@@ -22,7 +22,7 @@ $studentFeeModel = \common\models\StudentFee::findByStudentId($model->id, $param
     <div class="adm-c-sectionHeader design4">
       <div class="adm-c-sectionHeader__container">
         <div class="adm-c-sectionHeader__label">
-          <div class="adm-c-sectionHeader__label__title fs16__medium">Other Fee Detailss</div>
+          <div class="adm-c-sectionHeader__label__title fs16__medium">Other Fee Details</div>
         </div>
       </div>
     </div>

@@ -1651,6 +1651,7 @@ class AuthController extends AdminController
 
     public function actionTmaAllocationAndEvaluationStatusReport()
     {
+        $this->layout = "public-report";
         ini_set("memory_limit", "-1");
         set_time_limit(0);
         $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
