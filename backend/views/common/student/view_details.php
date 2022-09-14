@@ -485,7 +485,7 @@ $this->registerJs('CropController.crop();');
                 <?= $this->render('partials/_transaction-details', ['model' => $model]) ?>
             <?php endif; ?>
             <?php if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasOnDemandMakerRole() || Yii::$app->user->hasOnDemandCheckerRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasNepiaMakerRole() || Yii::$app->user->hasNepiaCheckerRole()): ?>
-                <a href="<?= yii\helpers\Url::toRoute(['add-short-fee', 'guid' => $model->guid]) ?>" class="button blue pull-right has-margin-top-20">Add Short Fee</a>
+                <a href="<?= yii\helpers\Url::toRoute(['add-short-fee', 'guid' => $model->guid]) ?>" class="btn btn-info pull-right small text-white">Add Short Fee</a>
             <?php endif; ?>
 </div>
 <?=

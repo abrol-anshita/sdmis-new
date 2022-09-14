@@ -31,7 +31,7 @@
 <section class="adm-c-mainContainer">
    <?php if (!empty(\Yii::$app->session->has('backUrl'))): ?>        
    <div class="fullwidth">
-      <a class=" btn theme-button adm-u-pad15_10 text-light mb-2 pull-right " href="<?= \Yii::$app->session->get('backUrl') ?>"> <i class="fa fa-arrow-left" aria-hidden="true"></i> Back </a>
+      <a class="btn btn-info pull-right small text-white " href="<?= \Yii::$app->session->get('backUrl') ?>"> <i class="fa fa-arrow-left" aria-hidden="true"></i> Back </a>
    </div>
    <?php endif; ?>       
    <div class="clearfix"></div>

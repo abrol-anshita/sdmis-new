@@ -10,48 +10,59 @@ use yii\bootstrap\ActiveForm;
         'class' => 'widget__wrapper-searchFilter',
         'autocomplete' => 'off'
     ]]); ?>
-<?= $this->render('/layouts/partials/flash-message.php') ?>
-<div class="row">
-    <div class="col-md-4 col-sm-12">
+<div class="adm-c-tableGrid__wrapper__head">
+    <?= $this->render('/layouts/partials/flash-message.php') ?>
+</div>
+<div class="adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col2">
         <?=
                 $form->field($model, 'csc_transaction_id', [
-                    'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                ->textInput(['placeholder' => 'CSC Txn Id', 'class' => 'form-control is__form__field'])
+                    'options' => ['class' => 'form-grider cop-form design1'],
+            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+            'errorOptions' => ['class' => ' cop-form--help-block'],
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title '>{label}</div></div><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48'>{input}</div></div>{hint}\n{error}"
+              ])  ->textInput(['placeholder' => 'CSC Txn Id',
+                  'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+                  ])
                 ->label('<label class="is__form__label">CSC Txn Id</label>');
         ?>
-    </div>
-    <div class="col-md-4 col-sm-12">
+    
         <?=
                 $form->field($model, 'transaction_id', [
-                    'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                ->textInput(['placeholder' => 'Merchamt Txn Id', 'class' => 'form-control is__form__field'])
+                    'options' => ['class' => 'form-grider cop-form design1'],
+            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+            'errorOptions' => ['class' => ' cop-form--help-block'],
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title '>{label}</div></div><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48'>{input}</div></div>{hint}\n{error}"
+               ]) ->textInput(['placeholder' => 'Merchamt Txn Id',
+                   'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+                   ])
                 ->label('<label class="is__form__label">Merchamt Txn Id</label>');
         ?>
-    </div>
-    <div class="col-md-2 col-sm-12">
+    
         <?=
                 $form->field($model, 'csc_id', [
-                    'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                ->textInput(['placeholder' => 'CSC Id', 'class' => 'form-control is__form__field'])
+                    'options' => ['class' => 'form-grider cop-form design1'],
+            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+            'errorOptions' => ['class' => ' cop-form--help-block'],
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title '>{label}</div></div><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48'>{input}</div></div>{hint}\n{error}"
+            ])    ->textInput(['placeholder' => 'CSC Id',
+                'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+                ])
                 ->label('<label class="is__form__label">CSC Id</label>');
         ?>
-    </div>
-    <div class="col-md-2 col-sm-12">
+    
         <?=
                 $form->field($model, 'amount', [
-                    'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                ->textInput(['placeholder' => 'Transaction Amount', 'class' => 'form-control is__form__field'])
+                    'options' => ['class' => 'form-grider cop-form design1'],
+            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+            'errorOptions' => ['class' => ' cop-form--help-block'],
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title '>{label}</div></div><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48'>{input}</div></div>{hint}\n{error}"
+            ])   ->textInput(['placeholder' => 'Transaction Amount',
+                'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+                ])
                 ->label('<label class="is__form__label">Transaction Amount</label>');
         ?>
-    </div>
 </div>
-<div class="row">
-    <div class="col-md-12 col-xs-12">
-        <div class="form-group">
-            <div class="grouping equal-button grouping__leftAligned">
-                <?= Html::submitButton('Submit', ['class' => 'button blue small', 'name' => 'button']) ?>
-            </div>
-        </div>
-    </div>
-</div>
+<div class="adm-u-flexed adm-u-justify-start cmt-20">    
+    <?= Html::submitButton('Submit', ['class' => 'btn theme-button adm-u-pad15_22 text-light mb-1', 'name' => 'button']) ?>
+</div>            
 <?php ActiveForm::end(); ?>

@@ -12,7 +12,7 @@ $disableClass = $disableClassP1 = '';
 $disableClass = !empty($model->email_verified) && !empty($model->mobile_verified) ? ' disabled' : '';
 $disableClassP1 = !empty($model->application_status) ? ' disabled' : '';
 $bannerUrl = Yii::$app->params['staticHttpPath'] . "/images/banner/default-banner.jpg"; 
-$this->title = 'Basic -Details';
+$this->title = 'Basic Details';
 $url =  Url::toRoute(['/subject-expert/basic-details']);
 
 
@@ -27,7 +27,7 @@ $this->registerJs("SubjectExpertController.createUpdate()");
         <?= $this->render('/layouts/partials/flash-message.php') ?> 
      </div>
      <div class="fullwidth">
-              <a class=" btn theme-button adm-u-pad15_10 text-light mb-2 pull-right " href="<?= \Yii::$app->session->get('backUrl') ?>"> <i class="fa fa-arrow-left" aria-hidden="true"></i> Back </a>
+              <a class="btn btn-info pull-right small text-white" href="<?= \Yii::$app->session->get('backUrl') ?>"> <i class="fa fa-arrow-left" aria-hidden="true"></i> Back </a>
      </div>   
      <div class="clearfix"></div>
      <div class="has-margin-top-20">       

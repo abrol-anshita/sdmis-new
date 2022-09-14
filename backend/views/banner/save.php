@@ -4,7 +4,7 @@ use \yii\helpers\Url;
 
 $label = "Banner";
 $url =  Url::toRoute(['/banner/index']);
-$this->title = (isset($model->code) && $model->code > 0) ? "Update Course" : "Create Course";
+$title = (isset($model->code) && $model->code > 0) ? "Update Course" : "Create Course";
 $this->title = $title;
 
 $this->params['breadcrumb'][] = ['label' => 'Dashboard / Masters', 'url' => Url::toRoute(['/home/index'])];

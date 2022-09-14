@@ -5,7 +5,7 @@ use \yii\helpers\Url;
 $label = "Block Date";
 $url =  Url::toRoute(['/block-date/index']);
 
-$this->title = (isset($model->stream_code) && $model->stream_code > 0) ? "Update Block Date" : "Create Block Date";
+$title = (isset($model->stream_code) && $model->stream_code > 0) ? "Update Block Date" : "Create Block Date";
 $this->title = $title;
 
 $this->params['breadcrumb'][] = ['label' => 'Dashboard / Masters', 'url' => Url::toRoute(['/home/index'])];

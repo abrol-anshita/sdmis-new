@@ -67,7 +67,7 @@ $form = ActiveForm::begin([
                                 $form->field($model, 'seats_available')->textInput([
                                     'autofocus' => false,
                                     'maxlength' => true,
-                                    'class' => 'c9n-ippt',
+                                    'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
                                     'placeholder' => 'Code'
                                 ])->label(false);
                             ?> </div>

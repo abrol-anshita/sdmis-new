@@ -173,7 +173,7 @@ class AdminSidebarWidget extends Widget
                 ],
             ],
             'result-summary' => [
-                'icon' => 'fa fa-tachometer',
+                'icon' => 'fas fa-tv',
                 'url' => Url::toRoute(['/modules/maker/result-summary']),
                 'name' => 'Result Summary',
             ],
@@ -189,7 +189,7 @@ class AdminSidebarWidget extends Widget
     {
         return $this->menu = [
             'home' => [
-                'icon' => 'fa fa-tachometer',
+                'icon' => 'fas fa-tv',
                 'url' => Url::toRoute(['/home/index']),
                 'name' => 'Dashboard',
             ],
@@ -268,7 +268,7 @@ class AdminSidebarWidget extends Widget
                 ],
             ],
             'result-summary' => [
-                'icon' => 'fa fa-tachometer',
+                'icon' => 'fas fa-tv',
                 'url' => Url::toRoute(['/modules/maker/result-summary']),
                 'name' => 'Result Summary',
             ],
@@ -284,7 +284,7 @@ class AdminSidebarWidget extends Widget
     {
         $this->menu = [
             'home' => [
-                'icon' => 'fa fa-tachometer',
+                'icon' => 'fas fa-tv',
                 'url' => Url::toRoute(['/home/exam-center']),
                 'name' => 'Dashboard',
             ],
@@ -339,7 +339,7 @@ class AdminSidebarWidget extends Widget
     {
         $this->menu = [
             'dashboard' => [
-                'icon' => 'fa fa-tachometer',
+                'icon' => 'fas fa-tv',
                 'url' => Url::toRoute(['/home/index']),
                 'name' => 'Dashboard',
             ],
@@ -529,28 +529,28 @@ class AdminSidebarWidget extends Widget
         }
         if (Yii::$app->user->hasModulePermission(Permission::STUDY_CENTER)) {
             $this->menu['study-center'] = [
-                'icon' => 'fa fa-tachometer',
+                'icon' => 'fas fa-tv',
                 'url' => Url::toRoute(['/study-center/index']),
                 'name' => 'Study Center',
             ];
         }
         if (Yii::$app->user->hasModulePermission(Permission::REGIONAL_CENTER)) {
             $this->menu['regional'] = [
-                'icon' => 'fa fa-tachometer',
+                'icon' => 'fas fa-tv',
                 'url' => Url::toRoute(['/regional/index']),
                 'name' => 'Regional Center',
             ];
         }
         if (Yii::$app->user->hasModulePermission(Permission::EXISTING_STUDENT)) {
             $this->menu['existing-student'] = [
-                'icon' => 'fa fa-tachometer',
+                'icon' => 'fas fa-tv',
                 'url' => Url::toRoute(['/existing-student/index']),
                 'name' => 'Existing Student',
             ];
         }
         if (Yii::$app->user->hasModulePermission(Permission::EXAM_CENTER)) {
             $this->menu['exam-center'] = [
-                'icon' => 'fa fa-tachometer',
+                'icon' => 'fas fa-tv',
                 'url' => Url::toRoute(['/exam-center/index']),
                 'name' => 'Exam Center',
             ];
@@ -646,7 +646,7 @@ class AdminSidebarWidget extends Widget
     {
         $this->menu = [
             'dashboard' => [
-                'icon' => 'fa fa-tachometer',
+                'icon' => 'fas fa-tv',
                 'url' => Url::toRoute(['/home/index']),
                 'name' => 'Dashboard',
             ],
@@ -679,7 +679,7 @@ class AdminSidebarWidget extends Widget
     {
         $this->menu = [
             'dashboard' => [
-                'icon' => 'fa fa-tachometer',
+                'icon' => 'fas fa-tv',
                 'url' => Url::toRoute(['/home/index']),
                 'name' => 'Dashboard',
             ],
@@ -707,7 +707,7 @@ class AdminSidebarWidget extends Widget
     {
         $this->menu = [
             'dashboard' => [
-                'icon' => 'fa fa-tachometer',
+                'icon' => 'fas fa-tv',
                 'url' => Url::toRoute(['/home/index']),
                 'name' => 'Dashboard',
             ],
@@ -780,7 +780,7 @@ class AdminSidebarWidget extends Widget
     {
         $this->menu = [
             'dashboard' => [
-                'icon' => 'fa fa-tachometer',
+                'icon' => 'fas fa-tv',
                 'url' => Url::toRoute(['/home/index']),
                 'name' => 'Dashboard',
             ],
@@ -813,17 +813,17 @@ class AdminSidebarWidget extends Widget
     {
         $this->menu = [
             'dashboard' => [
-                'icon' => 'fa fa-tachometer',
+                'icon' => 'fas fa-tv',
                 'url' => Url::toRoute(['/home/index']),
                 'name' => 'Dashboard',
             ],
             'registraion-dashboard' => [
-                'icon' => 'fa fa-tachometer',
+                'icon' => 'fas fa-tv',
                 'url' => Url::toRoute(['/home/registration-dashboard']),
                 'name' => 'Stream Wise Counters',
             ],
             'summary' => [
-                'icon' => 'fa fa-tachometer',
+                'icon' => 'fas fa-tv',
                 'url' => Url::toRoute(['/modules/regional/index']),
                 'name' => 'Summary',
             ],
@@ -950,12 +950,12 @@ class AdminSidebarWidget extends Widget
     {
         $this->menu = [
             'dashboard' => [
-                'icon' => 'fa fa-tachometer',
+                'icon' => 'fas fa-tv',
                 'url' => Url::toRoute(['/modules/exam-center/index']),
                 'name' => 'Dashboard',
             ],
             'summary' => [
-                'icon' => 'fa fa-tachometer',
+                'icon' => 'fas fa-tv',
                 'url' => Url::toRoute(['/modules/exam-center/summary']),
                 'name' => 'Summary',
             ],
@@ -1022,12 +1022,12 @@ class AdminSidebarWidget extends Widget
     {
         $this->menu = [
             'dashboard' => [
-                'icon' => 'fa fa-tachometer',
+                'icon' => 'fas fa-tv',
                 'url' => Url::toRoute(['/modules/examiner/index']),
                 'name' => 'Dashboard',
             ],
             'summary' => [
-                'icon' => 'fa fa-tachometer',
+                'icon' => 'fas fa-tv',
                 'url' => Url::toRoute(['/modules/examiner/summary']),
                 'name' => 'Summary',
             ],
@@ -1043,7 +1043,7 @@ class AdminSidebarWidget extends Widget
                 'name' => 'Dashboard',
             ],
             'registraion-dashboard' => [
-                'icon' => 'fa fa-tachometer-alt',
+                'icon' => 'fas fa-tv',
                 'url' => Url::toRoute(['/home/registration-dashboard']),
                 'name' => 'Stream Wise Counters',
             ],
@@ -1700,44 +1700,44 @@ class AdminSidebarWidget extends Widget
                         'name' => 'Tma Status Report',
                         'target' => '_blank',
 					],
-					[
-						'icon' => 'fa fa-angle-double-right',
+			[
+			'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/auth/merged-pcp-centre-report']),
                         'name' => 'Mapped Center Report',
                         'target' => '_blank',
                     ],
                     [
-						'icon' => 'fa fa-angle-double-right',
+			'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/auth/student-and-subject-expert-report-regional-wise']),
                         'name' => 'Tma Uploaded And Subject Expert Report',
                         'target' => '_blank',
                     ],
                     [
-						'icon' => 'fa fa-angle-double-right',
+			'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/auth/aggregate-tma-upload-report']),
                         'name' => 'Aggregate TMA upload report',
                         'target' => '_blank',
                     ],
                     [
-						'icon' => 'fa fa-angle-double-right',
+			'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/auth/subject-expert-and-student-name-tma-report']),
                         'name' => 'Subject Expert & Student Name Tma Report',
                         'target' => '_blank',
                     ],
                     [
-						'icon' => 'fa fa-angle-double-right',
+			'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/auth/subject-and-subject-expert-name-report-student-wise']),
                         'name' => 'TMA Monitoring Report',
                         'target' => '_blank',
                     ],
                     [
-						'icon' => 'fa fa-angle-double-right',
+			'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/auth/tma-allocation-and-evaluation-status-report']),
                         'name' => 'TMA Allocation and Evaluation Status',
                         'target' => '_blank',
                     ],
                     [
-						'icon' => 'fa fa-angle-double-right',
+			'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/auth/subject-expert-wise-tma-allocation-report']),
                         'name' => 'Subject Expert wise TMA allocation',
                         'target' => '_blank',
@@ -1779,7 +1779,7 @@ class AdminSidebarWidget extends Widget
                 ],
             ],
             'student-connection' => [
-                'icon' => 'fa fa-comment-o',
+                'icon' => 'fa fa-comment',
                 'url' => Url::toRoute(['/student-connection/index']),
                 'name' => 'Message Log',
             ],
@@ -1831,7 +1831,7 @@ class AdminSidebarWidget extends Widget
     {
         return $this->menu = [
             'home' => [
-                'icon' => 'fa fa-tachometer',
+                'icon' => 'fas fa-tv',
                 'url' => Url::toRoute(['/home/index']),
                 'name' => 'Dashboard',
             ],
@@ -1889,7 +1889,7 @@ class AdminSidebarWidget extends Widget
     {
         return $this->menu = [
             'home' => [
-                'icon' => 'fa fa-tachometer',
+                'icon' => 'fas fa-tv',
                 'url' => Url::toRoute(['/home/index']),
                 'name' => 'Dashboard',
             ],
@@ -1923,7 +1923,7 @@ class AdminSidebarWidget extends Widget
     {
         return $this->menu = [
             'studymaterial' => [
-                'icon' => 'fa fa-tachometer',
+                'icon' => 'fas fa-tv',
                 'url' => Url::toRoute(['/modules/mpdd/index']),
                 'name' => 'Study Material Dispatch',
             ],
@@ -1934,7 +1934,7 @@ class AdminSidebarWidget extends Widget
     {
         $this->menu = [
             'home' => [
-                'icon' => 'fa fa-tachometer',
+                'icon' => 'fas fa-tv',
                 'url' => Url::toRoute(['/home/index']),
                 'name' => 'Dashboard',
             ],
@@ -2192,7 +2192,7 @@ class AdminSidebarWidget extends Widget
     {
         return $this->menu = [
             'home' => [
-                'icon' => 'fa fa-tachometer',
+                'icon' => 'fas fa-tv',
                 'url' => Url::toRoute(['/home/index']),
                 'name' => 'Dashboard',
             ],
@@ -2307,7 +2307,7 @@ class AdminSidebarWidget extends Widget
     {
         $this->menu = [
             'home' => [
-                'icon' => 'fa fa-tachometer',
+                'icon' => 'fas fa-tv',
                 'url' => Url::toRoute(['/home/index']),
                 'name' => 'Dashboard',
             ],
@@ -2453,7 +2453,7 @@ class AdminSidebarWidget extends Widget
     {
         return $this->menu = [
             'home' => [
-                'icon' => 'fa fa-tachometer',
+                'icon' => 'fas fa-tv',
                 'url' => Url::toRoute(['/home/index']),
                 'name' => 'Dashboard',
             ],
@@ -2497,7 +2497,7 @@ class AdminSidebarWidget extends Widget
     {
         return $this->menu = [
             'studymaterial' => [
-                'icon' => 'fa fa-tachometer',
+                'icon' => 'fas fa-tv',
                 'url' => Url::toRoute(['/modules/csc-wallet/index']),
                 'name' => 'MIS CSC Wallet',
             ],
@@ -2540,7 +2540,7 @@ class AdminSidebarWidget extends Widget
         }
         $this->menu = [
             'dashboard' => [
-                'icon' => 'fa fa-tachometer',
+                'icon' => 'fas fa-tv',
                 'url' => Url::toRoute(['/home/index']),
                 'name' => 'Dashboard',
             ],
@@ -2575,7 +2575,7 @@ class AdminSidebarWidget extends Widget
                 ],
             ],
             'result-summary' => [
-                'icon' => 'fa fa-tachometer',
+                'icon' => 'fas fa-tv',
                 'url' => Url::toRoute(['/modules/study-center/result-summary']),
                 'name' => 'Result Summary',
             ],
@@ -2614,7 +2614,7 @@ class AdminSidebarWidget extends Widget
             //     'name' => 'Tma Report Subject Wise',
             // ],
             'studymaterial' => [
-                'icon' => 'fa fa-tachometer',
+                'icon' => 'fas fa-tv',
                 'url' => Url::toRoute(['/modules/study-center/study-material-dispatch']),
                 'name' => 'Study Material Dispatch',
             ],
@@ -2809,7 +2809,7 @@ class AdminSidebarWidget extends Widget
     {
         $this->menu = [
             'dashboard' => [
-                'icon' => 'fa fa-tachometer',
+                'icon' => 'fas fa-tv',
                 'url' => Url::toRoute(['/home/index']),
                 'name' => 'Dashboard',
             ],
@@ -2943,7 +2943,7 @@ class AdminSidebarWidget extends Widget
     {
         $this->menu = [
             'dashboard' => [
-                'icon' => 'fa fa-tachometer',
+                'icon' => 'fas fa-tv',
                 'url' => Url::toRoute(['/home/index']),
                 'name' => 'Dashboard',
             ],
@@ -2967,7 +2967,7 @@ class AdminSidebarWidget extends Widget
     {
         $this->menu = [
             'dashboard' => [
-                'icon' => 'fa fa-tachometer',
+                'icon' => 'fas fa-tv',
                 'url' => Url::toRoute(['/home/index']),
                 'name' => 'Dashboard',
             ],
@@ -3063,7 +3063,7 @@ class AdminSidebarWidget extends Widget
     {
         $this->menu = [
             'dashboard' => [
-                'icon' => 'fa fa-tachometer',
+                'icon' => 'fas fa-tv',
                 'url' => Url::toRoute(['/home/index']),
                 'name' => 'Dashboard',
             ],
