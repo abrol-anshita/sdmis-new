@@ -59,7 +59,7 @@ class TmaReAllocationSearch extends Student
             'subject.name subjectName',
             'student_subject.tma_medium_code',
             'medium.name mediumName',
-            new \yii\db\Expression('COUNT(DISTINCT student.enrollment_no) AS TotStudents'),
+            new \yii\db\Expression('COUNT(student.enrollment_no) AS TotStudents'),
             // new \yii\db\Expression('COUNT( student_subject.subject_code ) AS TotSubjects'),
             new \yii\db\Expression('COUNT(Case When student_subject.tma_allocation_status = 1 Then student_subject.student_id End) TotAllocatedSubjects'),
             new \yii\db\Expression('COUNT(Case When student_subject.tma_allocation_status = 0 Then student_subject.student_id End) TotUnAllocatedSubjects'),
@@ -131,7 +131,7 @@ class TmaReAllocationSearch extends Student
             $query->andWhere('student_subject_tma_log.block_code =:blockCode', [':blockCode' => $blockData['blockCode']]);
         }
         //  echo "hi";exit;
-        // echo $query->createCommand()->rawSql;exit;
+        //echo $query->createCommand()->rawSql;exit;
         return $dataProvider;
     }
 
