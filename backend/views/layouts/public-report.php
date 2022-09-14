@@ -151,12 +151,7 @@
         </div>
         <?= $content ?>
         <!-- Optional JavaScript -->
-        <!-- jQuery first, then Popper.js, then Bootstrap JS -->
-        <?php if (isset(\Yii::$app->params['applicationEnv']) && \Yii::$app->params['applicationEnv'] === 'PROD'): ?>
-            <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/deploy/app.min.js?rel=<?= Yii::$app->params['cacheBustingTimestamp'] ?>"></script>
-        <?php endif; ?>
         <?= $this->render('partials/_javascript.php') ?>
-
         <?php $this->endBody() ?>
     </body>
 </html>
