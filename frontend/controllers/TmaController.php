@@ -120,22 +120,7 @@ class TmaController extends AppController
     {
         $blockData = \common\models\BlockDate::getActiveTmaBlock(\common\models\Stream::STREAM_1CODE);
         if(empty($blockData)){
-
-            //Process to check tma late fee paid or not
-            $blockData = \common\models\BlockDate::getActiveTmaBlockForLateFee(\common\models\Stream::STREAM_1CODE);
-            if(empty($blockData)){
-                throw new \components\exceptions\AppException('TMA Uploading has been stopped', 403);
-            }else{
-                $subjectModelForLateFee = StudentSubject::findByStudentId($this->_studentModel->id, [ 
-                    'isTmaReceived' => StudentSubject::TMA_FEE_RECEIVED,
-                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT, 
-                    'resultCount' => ModelCache::RETURN_ALL,
-                ]);
-                if(empty($subjectModelForLateFee)){
-                    throw new \components\exceptions\AppException('TMA Uploading has been stopped', 403);
-                }
-            }
-            
+            throw new \components\exceptions\AppException('TMA Uploading has been stopped', 403);
         }
         
         // get uploaded TMA by Admin 
@@ -341,7 +326,15 @@ class TmaController extends AppController
         
         $eligible_year = $current_tma_academic_year - 4;
         $current_tma_block = $blockData['blockCode'];
-       
+        $currentDateTime = date('Y-m-d H:i:s');
+        $tmaEndDate = date('Y-m-d 00:00:00', strtotime($blockData['tmaEndDate']));
+        $tmaEndDateWithLateFee = date('Y-m-d 00:00:00', strtotime($blockData['tmaWithLateFeeEndDate']));
+        
+      
+        if($currentDateTime > $tmaEndDateWithLateFee){
+             $eligible = false;
+        }
+        
         if($student_academic_year == $current_tma_academic_year && $student_block == $current_tma_block ){
             $eligible = true;
         }
@@ -365,7 +358,6 @@ class TmaController extends AppController
             $eligible = false;
         }
         
-        
         // Check if exam Fee paid by previous year student
         if($prev_student){
             $params['academicYearCode'] = $blockData['examYear'];
@@ -377,10 +369,14 @@ class TmaController extends AppController
             $studentExamSubjects = \common\models\StudentExamSubject::findByStudentId($this->_studentModel->id, $params );
             if(!empty($studentExamSubjects)){
                 return $studentExamSubjects;
-            }else{
-                $eligible = $this->_checkTmaLateFeePaid($blockData); 
             }
         }
+       
+        if($currentDateTime > $tmaEndDate && $currentDateTime < $tmaEndDateWithLateFee){
+            $eligible = $this->_checkTmaLateFeePaid($blockData);
+        }
+        
+       
         return $eligible;
     }
 
