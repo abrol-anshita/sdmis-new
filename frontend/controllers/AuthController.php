@@ -107,7 +107,6 @@ class AuthController extends AppController
                 // Yii::$app->session->set('student_logged_in_dashboard_notification', true);
                 return $this->redirect(['home/dashboard']);
             }
-            die('22');
             $this->setErrorMessage(\components\Helper::convertModelErrorsToString($model->getErrors()));
         }
 
