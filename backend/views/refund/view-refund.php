@@ -10,7 +10,7 @@ $this->title = "Transaction Refund Details";
 <section class="widget__wrapper">
     <div class="is__review-container">
         <div class="fullwidth">
-            <a class="button blue pull-right small" href="<?= Yii::$app->request->referrer; ?>"> <i class="fa fa-arrow-left"></i> Back </a>
+            <a class="btn btn-info pull-right small text-white" href="<?= Yii::$app->request->referrer; ?>"> <i class="fa fa-arrow-left"></i> Back </a>
         </div>
         <?php if(!empty($transactionRefundModel)): ?>
             <?= $this->render('partials/_view-refund.php', ['transactionRefundModel' => $transactionRefundModel])?>

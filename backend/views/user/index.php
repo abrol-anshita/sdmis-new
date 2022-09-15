@@ -4,10 +4,10 @@ use yii\helpers\Html;
 use yii\grid\GridView;
 use \yii\helpers\Url;
 
-$this->title = 'Summary';
+$this->title = 'User Manager / Summary';
 $url =  Url::toRoute(['/user/create']);
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
-$this->params['breadcrumb'][] = ['label' => 'Dashboard / User ', 'url' => Url::toRoute(['home/index'])];
+$this->params['breadcrumb'][] = ['label' => 'Dashboard', 'url' => Url::toRoute(['home/index'])];
 $this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
 $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-search', 'url' => "javascript:;", 'class' => 'js-searchBreadcrumb'];
 $this->params['breadcrumbMenu'][] = ['label' => 'New', 'icon' => 'fa fa-plus', 'url' => $url];
@@ -16,7 +16,7 @@ $this->params['breadcrumbMenu'][] = ['label' => 'New', 'icon' => 'fa fa-plus', '
 <?= \backend\widgets\breadcrumb\BreadcrumbWidget::widget() ?>
 <div class="adm-c-mainContainer">
     <div class="adm-c-alert__customized" >
-    <?= $this->render('/layouts/partials/flash-message.php') ?>
+        <?= $this->render('/layouts/partials/flash-message.php') ?>
     </div>
 
         <div class="adm-c-tableGrid  adm-c-tableGrid-xs design2">
