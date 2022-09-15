@@ -1774,7 +1774,7 @@ class RegistrationController extends AppController
                 'message' => 'After Six Days: You can not select this date'
             ];
         }
-
+       
         $params = [
             'proposeDate' => $proposeDate,
             'examCenterCode' => $postData['centerId'],
@@ -1784,25 +1784,23 @@ class RegistrationController extends AppController
         ];
         
         // Condition for ODE Consent
-        $examOnDemandModels = \common\models\ExamOnDemand::findByStudentId($this->studentId, [
-                    'resultCount' => ModelCache::RETURN_ALL,
-                    'subjectCode' => $postData['subjectCode'],
-                    'confirmDateIsNotNull' => true
-        ]);
-        
-        $activeBlockDate = BlockDate::getActiveExamBlock($this->_studentModel->stream_code);
-        
-        if(!empty($examOnDemandModels)){
-            foreach ($examOnDemandModels as $key => $examOnDemandModel) {
-                if(!empty($examOnDemandModel['confirm_date']) 
-                        && ($examOnDemandModel['confirm_date'] >= $activeBlockDate['examStartDate'] && $examOnDemandModel['confirm_date'] <= $activeBlockDate['examExtensionDate'])){
-                    return [
-                        'status' => 0,
-                        'message' => 'You have already selected this subject on '. $examOnDemandModel['confirm_date']
-                    ];
-                }
-            }
-        }
+//        $examOnDemandModels = \common\models\ExamOnDemand::findByStudentId($this->studentId, [
+//                    'resultCount' => ModelCache::RETURN_ALL,
+//                    'subjectCode' => $postData['subjectCode'],
+//                    'confirmDateIsNotNull' => true
+//        ]);
+//        $activeBlockDate = BlockDate::getActiveExamBlock($this->_studentModel->stream_code);
+//        if(!empty($examOnDemandModels)){
+//            foreach ($examOnDemandModels as $key => $examOnDemandModel) {
+//                if(!empty($examOnDemandModel['confirm_date']) 
+//                        && ($examOnDemandModel['confirm_date'] >= $activeBlockDate['examStartDate'] && $examOnDemandModel['confirm_date'] <= $activeBlockDate['examExtensionDate'])){
+//                    return [
+//                        'status' => 0,
+//                        'message' => 'You have already selected this subject on '. $examOnDemandModel['confirm_date']
+//                    ];
+//                }
+//            }
+//        }
         
         $studentExamSubjects = \common\models\StudentExamSubjectApril20::findByStudentId($this->_studentModel->id, [
             'isConsent' => \common\models\StudentExamSubjectApril20::IS_CONSENT_YES,
