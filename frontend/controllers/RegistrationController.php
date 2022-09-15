@@ -1651,7 +1651,7 @@ class RegistrationController extends AppController
         if (empty($examCenterCalendarData)) {
             return [
                 'status' => 0,
-                'message' => 'Exam Center: You can not select this date !!'
+                'message' => 'Exam Centre: You cannot select this date !!'
             ];
         }
 
