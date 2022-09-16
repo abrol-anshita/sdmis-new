@@ -1692,41 +1692,51 @@ class EserviceController extends AppController
     }
         
     public function actionRemoveToc($guid){
-//        \common\models\StudentEservice::processAfterEServicePayment([
-//                    'studentId' => 2137392,
-//                    'studentFeeId' => 8430527
-//                ]);exit;
+        \common\models\StudentEservice::processAfterEServicePayment([
+                    'studentId' => 2660841,
+                    'studentFeeId' => 9219032
+                ]);exit;
         $streamCode = Yii::$app->student->identity->stream_code;
         $mobileNo = Yii::$app->student->identity->mobile_no;
         $email = Yii::$app->student->identity->email;
-         $eserviceModel = $this->_validateEservice($guid, [Eservice::REMOVE_TOC]);
-         $eserviceId = $eserviceModel['id'];
-         $model = new \frontend\models\eservices\RemoveToc;
-         $params['isToc'] = 1; 
-         $previous_subject = \common\models\StudentSubject::getStudentSubject($this->studentId,$params);
-         $subject = \common\models\StudentSubject::getStudentSubject(Yii::$app->student->identity->id, 
-                 ['notToc' => 1]);
-         $temp = array();
+        
+        $eserviceModel = $this->_validateEservice($guid, [Eservice::REMOVE_TOC]);
+        $eserviceId = $eserviceModel['id'];
+        $model = new \frontend\models\eservices\RemoveToc;
+        $params['isToc'] = Student::IS_TOC_YES;
+        $previous_subject = \common\models\StudentSubject::getStudentSubject($this->studentId, $params);
+        
+        if(empty($previous_subject)){
+            throw new \components\exceptions\AppException('You are not allowed to perform this action', 404);
+        }
+//        $subject = \common\models\StudentSubject::getStudentSubject(Yii::$app->student->identity->id, 
+//                ['notToc' => 1]);
+        $temp = array();
+        
+        
         if (Yii::$app->request->isPost) {   
-            $postParams = Yii::$app->request->post();      
-            $subject_code = $postParams['remove_subject'];
-            $eserviceId = Eservice::REMOVE_TOC;
+            $postParams = Yii::$app->request->post();    
+            
+            if (empty($postParams['remove_subject'])) {
+                $this->setErrorMessage('Please Choose TOC subject to remove');
+                return $this->redirect(\yii\helpers\Url::toRoute(['eservice/remove-toc?guid='.$guid]));
+            }
+            
             if (empty($postParams['paymentMethod'])) {
                 $this->setErrorMessage('Before payment please select a payment method.');
                 return $this->redirect(\yii\helpers\Url::toRoute(['eservice/remove-toc?guid='.$guid]));
             }
             
-            if (empty($postParams['remove_subject'])) {
-                $this->setErrorMessage('Please Choose atleast one subject');
-                return $this->redirect(\yii\helpers\Url::toRoute(['eservice/remove-toc?guid='.$guid]));
-            }
+            $subject_code = $postParams['remove_subject'];
+            $eserviceId = Eservice::REMOVE_TOC;
             
             $noOfUnits = 1;
 
             $eserviceFees = Eservice::calculateEserviceFees($eserviceId, $noOfUnits, NULL, [
                         'studentModel' => $this->_studentModel
                     ]);
-                 // Save Student Fee & Student Fee Detail
+            
+            // Save Student Fee & Student Fee Detail
             $feesData = array();
             $feesData['totalFees'] = $eserviceFees['totalFees'];
             $feesData[\common\models\FeeDetail::REMOVE_TOC] = $eserviceFees['eservice_fee'];
@@ -2116,26 +2126,26 @@ class EserviceController extends AppController
         $status = $eserviceModel['is_active'];
         $studentId = Yii::$app->student->identity->id;
 
-        if($status == false || !in_array($eserviceId, $eserviceIds)){
-            throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
-        }
-        
-        //Unpaid students cannot apply for eservices
-        $payStatus = Yii::$app->student->identity->pay_status;
-        if ($payStatus == \common\models\Student::PAY_STATUS_UNPAID) {
-            throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
-        }
-        
-        //Rejected Students can't apply eservices
-        $applicationStatus = Yii::$app->student->identity->application_status;
-        if ($applicationStatus == \common\models\Student::APPLICATION_STATUS_REJECTED || $applicationStatus == \common\models\Student::APPLICATION_PERMANENTLY_REJECTED ) {
-            throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
-        }
-        
-        $courseCode = Yii::$app->student->identity->course_code;
-        if($courseCode == \common\models\Course::SECONDARY && $eserviceId == Eservice::X_PASSING_YEAR_CHANGE){
-            throw new \components\exceptions\AppException('You are not allowed to access this eservice ', 403);
-        }
+//        if($status == false || !in_array($eserviceId, $eserviceIds)){
+//            throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
+//        }
+//        
+//        //Unpaid students cannot apply for eservices
+//        $payStatus = Yii::$app->student->identity->pay_status;
+//        if ($payStatus == \common\models\Student::PAY_STATUS_UNPAID) {
+//            throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
+//        }
+//        
+//        //Rejected Students can't apply eservices
+//        $applicationStatus = Yii::$app->student->identity->application_status;
+//        if ($applicationStatus == \common\models\Student::APPLICATION_STATUS_REJECTED || $applicationStatus == \common\models\Student::APPLICATION_PERMANENTLY_REJECTED ) {
+//            throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
+//        }
+//        
+//        $courseCode = Yii::$app->student->identity->course_code;
+//        if($courseCode == \common\models\Course::SECONDARY && $eserviceId == Eservice::X_PASSING_YEAR_CHANGE){
+//            throw new \components\exceptions\AppException('You are not allowed to access this eservice ', 403);
+//        }
         
         /*$existingLearner = Yii::$app->student->identity->existing_learner;
         if ($existingLearner == \common\models\Student::IS_EXISTING_LEARNER_YES && in_array($eserviceId, array(
