@@ -361,7 +361,7 @@ class PublicExamController extends \backend\controllers\AdminController
     
     public function actionAdmissionCourseWise()
     {
-        $this->layout = "public-report";
+
         ini_set("memory_limit", "-1");
         set_time_limit(0);       
         
