@@ -52,15 +52,16 @@ $showSearchCls = (isset($searchParams['StudentEserviceSearch']) && array_filter(
                 </div>
             </div>
         </div>
-        <?php
-            $statusArr = common\models\StudentEservice::getStatus();
-            if (Yii::$app->user->hasAsstSSSRole() || Yii::$app->user->hasSOSSSRole()) {
-                unset($statusArr[1]);
-                 }
-               ?>
+        
         <div class="form-grider design1">
             <div class="cop-form--container">
                 <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+                    <?php
+                        $statusArr = common\models\StudentEservice::getStatus();
+                        if (Yii::$app->user->hasAsstSSSRole() || Yii::$app->user->hasSOSSSRole()) {
+                            unset($statusArr[1]);
+                            }
+                    ?>
                     <?=
                         $form->field($model, 'status', [
                             'template' => "{label}\n{input}\n{hint}\n{error}",
@@ -115,7 +116,7 @@ $showSearchCls = (isset($searchParams['StudentEserviceSearch']) && array_filter(
                         $form->field($model, 'from_date')->textInput([
                             'class'  => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 from__date',
                             'placeholder' => 'Request From Date'
-                        ])->label(FALSE)
+                        ])->label(FALSE);
                     ?>
                 </div>
             </div>
@@ -136,13 +137,13 @@ $showSearchCls = (isset($searchParams['StudentEserviceSearch']) && array_filter(
             <div class="cop-form--container">
                 <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
                 <?=
-                        $form->field($model, 'academic_year_code', [
-                            'template' => "{label}\n{input}\n{hint}\n{error}",
-                        ])
-                        ->dropDownList(\common\models\AcademicYear::getAcademicYearDropdown([
-                            'disallowStatus' => true,
-                            'isAllowFilter' => 1]), ['class' => 'chzn-select', 'prompt' => 'Select Academic Year']
-                )->label(FALSE);
+                    $form->field($model, 'academic_year_code', [
+                        'template' => "{label}\n{input}\n{hint}\n{error}",
+                    ])
+                    ->dropDownList(\common\models\AcademicYear::getAcademicYearDropdown([
+                        'disallowStatus' => true,
+                        'isAllowFilter' => 1]), ['class' => 'chzn-select', 'prompt' => 'Select Academic Year']
+                    )->label(FALSE);
                     ?>
                 </div>
             </div>
@@ -203,15 +204,16 @@ $showSearchCls = (isset($searchParams['StudentEserviceSearch']) && array_filter(
                 </div>
             </div>
         </div>
-                <?php
-                $statusArr = common\models\Student::getStatusDropdown();
-                if (\Yii::$app->user->hasOnDemandMakerRole() || \Yii::$app->user->hasOnDemandCheckerRole() || \Yii::$app->user->hasVerifierRole() || \Yii::$app->user->hasMakerRole()) {
-                    $statusArr = common\models\Student::getOnDemandStatusDropdown();
-                }
-                ?>
+                
         <div class="form-grider design1">
             <div class="cop-form--container">
                 <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+                    <?php
+                        $statusArr = common\models\Student::getStatusDropdown();
+                        if (\Yii::$app->user->hasOnDemandMakerRole() || \Yii::$app->user->hasOnDemandCheckerRole() || \Yii::$app->user->hasVerifierRole() || \Yii::$app->user->hasMakerRole()) {
+                            $statusArr = common\models\Student::getOnDemandStatusDropdown();
+                        }
+                    ?>
                     <?=
                         $form->field($model, 'application_status', [
                             'template' => "{label}\n{input}\n{hint}\n{error}",
@@ -224,18 +226,13 @@ $showSearchCls = (isset($searchParams['StudentEserviceSearch']) && array_filter(
                 </div>
             </div>
         </div>
-                <?php
-                $statusArr = common\models\Student::getStatusDropdown();
-                if (\Yii::$app->user->hasOnDemandMakerRole() || \Yii::$app->user->hasOnDemandCheckerRole() || \Yii::$app->user->hasVerifierRole() || \Yii::$app->user->hasMakerRole()) {
-                    $statusArr = common\models\Student::getOnDemandStatusDropdown();
-                }
-                ?>
+                
         <div class="form-grider design1">
             <div class="cop-form--container">
                 <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
                     <?=
                         $form->field($model, 'approved_from_date')->textInput([
-                            'class'  => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 from__date',
+                            'class'  => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 approved_from__date',
                             'placeholder' => 'Approved From Date'
                         ])->label(FALSE)
                     ?>
@@ -243,18 +240,13 @@ $showSearchCls = (isset($searchParams['StudentEserviceSearch']) && array_filter(
                 </div>
             </div>
         </div>
-                <?php
-                $statusArr = common\models\Student::getStatusDropdown();
-                if (\Yii::$app->user->hasOnDemandMakerRole() || \Yii::$app->user->hasOnDemandCheckerRole() || \Yii::$app->user->hasVerifierRole() || \Yii::$app->user->hasMakerRole()) {
-                    $statusArr = common\models\Student::getOnDemandStatusDropdown();
-                }
-                ?>
+                
         <div class="form-grider design1">
             <div class="cop-form--container">
                 <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
                     <?=
                         $form->field($model, 'approved_to_date')->textInput([
-                            'class'  => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 to__date',
+                            'class'  => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 approved_to__date',
                             'placeholder' => 'Approved To Date',
                             'autocomplete' => 'off'
                         ])->label(FALSE)
@@ -308,13 +300,14 @@ $showSearchCls = (isset($searchParams['StudentEserviceSearch']) && array_filter(
                 </div>
             </div>
         </div>
-                <?php
-                $statusArr = common\models\Eservice::getDeliveryType()
-                ?>
+                
         <div class="form-grider design1">
             <div class="cop-form--container">
                 <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
-                   <?=
+                    <?php
+                        $statusArr = common\models\Eservice::getDeliveryType()
+                    ?>
+                    <?=
                         $form->field($model, 'delivery_mode', [
                             'template' => "{label}\n{input}\n{hint}\n{error}",
                         ])
