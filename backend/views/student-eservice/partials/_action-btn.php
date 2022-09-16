@@ -31,8 +31,8 @@ $studentModel = \common\models\Student::findById($model->student_id, $params);
                 ?>
            
                 <li>
-                    <a href="javascript:;" class="verifyEservice">
-                        <i class="icon fa fa-thumbs-o-up"></i>&nbsp;&nbsp;Verify Request
+                    <a class="dropdown-item" href="javascript:;" class="verifyEservice">
+                        <i class="fa fa-thumbs-up"></i>&nbsp;&nbsp;Verify Request
                     </a>
                 </li>
             <?php endif; ?>
@@ -41,8 +41,8 @@ $studentModel = \common\models\Student::findById($model->student_id, $params);
                      ):
                 ?>
                 <li>
-                    <a href="javascript:;" class="reverifyEservice">
-                        <i class="icon fa fa-sign-in"></i>&nbsp;&nbsp;Re-Verify Request
+                    <a class="dropdown-item" href="javascript:;" class="reverifyEservice">
+                        <i class="fa fa-share-square"></i>&nbsp;&nbsp;Re-Verify Request
                     </a>
                 </li>
             <?php endif; ?>
@@ -53,8 +53,8 @@ $studentModel = \common\models\Student::findById($model->student_id, $params);
                         || $model->status == StudentEservice::STATUS_REVERIFIED)):
                 ?>
                 <li>
-                    <a href="javascript:;" class="finalVerifyEservice">
-                        <i class="icon fa fa-sign-out"></i>&nbsp;&nbsp;Final Verify Request
+                    <a class="dropdown-item" href="javascript:;" class="finalVerifyEservice">
+                        <i class="fa fa-share-square"></i>&nbsp;&nbsp;Final Verify Request
                     </a>
                 </li>
             <?php endif; ?>
@@ -67,8 +67,8 @@ $studentModel = \common\models\Student::findById($model->student_id, $params);
                     ):
                 ?>
                 <li>
-                    <a href="javascript:;" class="forwardEservice">
-                        <i class="icon fa fa-mail-forward"></i>&nbsp;&nbsp;Forward to DIR
+                    <a class="dropdown-item" href="javascript:;" class="forwardEservice">
+                        <i class="fa fa-share"></i>&nbsp;&nbsp;Forward to DIR
                     </a>
                 </li>
             <?php endif; ?>
@@ -80,8 +80,8 @@ $studentModel = \common\models\Student::findById($model->student_id, $params);
             if ($model->status != StudentEservice::STATUS_APPROVED && $model->status != StudentEservice::STATUS_REJECTED && !$existMastername):
                 ?>
                 <li>
-                    <a href="javascript:;" class="confirmEservice">
-                        <i class="fa fa fa-diamond"></i>&nbsp;&nbsp;Confirm Request
+                    <a class="dropdown-item" href="javascript:;" class="confirmEservice">
+                        <i class="fa fa-check"></i>&nbsp;&nbsp;Confirm Request
                     </a>
                 </li>
             <?php endif; endif; ?>
@@ -91,7 +91,7 @@ $studentModel = \common\models\Student::findById($model->student_id, $params);
             <?php if ($model->status != common\models\StudentEservice::IS_NOT_PROCESS): ?>
                 <li>
                     <a class="dropdown-item" href="<?= \yii\helpers\Url::toRoute(['comment', 'guid' => $model->guid]) ?>" target="_blank">
-                        <i class="fa fa-view"></i>&nbsp;&nbsp;Comments
+                        <i class="fa fa-comment"></i>&nbsp;&nbsp;Comments
                     </a>
                 </li>
             <?php endif; ?>
@@ -116,8 +116,8 @@ $studentModel = \common\models\Student::findById($model->student_id, $params);
                     )
            :?>
                 <li class="red">
-                    <a href="javascript:;" class="rejectEservice">
-                        <i class="fa fa fa-thumbs-o-down"></i>&nbsp;&nbsp;Reject Request
+                    <a class="dropdown-item" href="javascript:;" class="rejectEservice">
+                        <i class="fa fa-times"></i>&nbsp;&nbsp;Reject Request
                     </a>
                 </li>
            
@@ -127,16 +127,16 @@ $studentModel = \common\models\Student::findById($model->student_id, $params);
                     ):
                 ?>
                 <li>
-                    <a href="javascript:;" class="toPending">
-                        <i class="icon fa fa-mail-forward"></i>&nbsp;&nbsp;Move to Pending
+                    <a class="dropdown-item" href="javascript:;" class="toPending">
+                        <i class="fa fa-share"></i>&nbsp;&nbsp;Move to Pending
                     </a>
                 </li>
             <?php endif; ?>    
                 <?php   if ($existMastername && $model->status != StudentEservice::STATUS_HIGHLIGHTED):
                 ?>
                 <li>
-                    <a href="javascript:;" class="markMastername" data-name ="<?=$existMastername ?>">
-                        <i class="fa fa fa-diamond"></i>&nbsp;&nbsp;Mark Master Name Exist
+                    <a class="dropdown-item" href="javascript:;" class="markMastername" data-name ="<?=$existMastername ?>">
+                        <i class="fa fa-check"></i>&nbsp;&nbsp;Mark Master Name Exist
                     </a>
                 </li>
             <?php endif; ?>
@@ -145,8 +145,8 @@ $studentModel = \common\models\Student::findById($model->student_id, $params);
             if ($model->status != StudentEservice::STATUS_APPROVED && $model->status != StudentEservice::STATUS_REJECTED ):
                 ?>
                 <li>
-                    <a href="javascript:;" class="checkEserviceSuspension" data-name = "<?= $existMastername?>">
-                        <i class="fa fa fa-diamond"></i>&nbsp;&nbsp;Check Eservice Suspension
+                    <a class="dropdown-item" href="javascript:;" class="checkEserviceSuspension" data-name = "<?= $existMastername?>">
+                        <i class="fa fa-check"></i>&nbsp;&nbsp;Check Eservice Suspension
                     </a>
                 </li>
             <?php endif; ?> 

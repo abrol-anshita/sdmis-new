@@ -278,10 +278,18 @@ class AuthController extends AppController
 
                     return $this->redirect($redirectUrl);
                 } else {
+
                     if ($studyCenterModel['student_registration_enabled'] != 1) {
                         throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
                     }
-                    $redirectUrl = Yii::$app->params['domain'] . "/registration/index?stream_code=$streamCode&block_code=$blockCode&token=$token";
+
+                    if($studyCenterModel['category'] == \common\models\StudyCenter::CATEGORY_OBE){
+                        $streamCode == \common\models\Stream::STREAM_5CODE;
+                        $redirectUrl = Yii::$app->params['domain'] . "/modules/obe-registration/index?stream_code=$streamCode&block_code=$blockCode&token=$token";
+                    }else{
+                        $redirectUrl = Yii::$app->params['domain'] . "/registration/index?stream_code=$streamCode&block_code=$blockCode&token=$token";
+                    }
+                    
                     return $this->redirect($redirectUrl);
                 }
             }
