@@ -10,132 +10,167 @@ $form = \yii\bootstrap\ActiveForm::begin([
             'method' => 'GET',
         ]);
 $academicYearList = \common\models\AcademicYear::getAllAcademicYears([
-                            'forceCache' => TRUE,
-                            'cacheTime' => common\components\caching\base\Cache::CACHE_FOR_1DAY,
-                            'startCode' => date('Y') - 5,
-                        ]);
+    'forceCache' => TRUE,
+    'cacheTime' => common\components\caching\base\Cache::CACHE_FOR_1DAY,
+    'startCode' => date('Y') - 5,
+    'streamCode' => \common\models\Stream::STREAM_1CODE
+]);
 
-
+$showSearchCls = (isset($searchParams['TmaSearch']) && !empty($searchParams['TmaSearch'])) ? "style='display:block;'" : "";
 ?>
-<div class="filters-wrapper" <?= (isset($searchParams['TmaSearch']) && !empty($searchParams['TmaSearch'])) ? "style='display:block;'" : "" ?>>
-    <ul>
+<div class="filters-wrapper" <?= $showSearchCls ?>>
+    <div class="adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col4 col4--withButton">
        <?php if($type != \common\models\Student::TMA_CURRENT_SESSION): ?>
-        <li>
-            <?=
-                $form->field($model, 'academic_year_code', [
-                    'template' => "{label}\n{input}\n{hint}\n{error}",
-                ])
-                ->dropDownList($academicYearList, ['class' => 'chzn-select', 'prompt' => 'Select Academic Year','disabled']
-                )->label(FALSE);
-            ?>
-        </li> 
+        <div class="form-grider design1">
+            <div class="cop-form--container">
+                <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+                    <?=
+                        $form->field($model, 'academic_year_code', [
+                            'template' => "{label}\n{input}\n{hint}\n{error}",
+                        ])
+                        ->dropDownList($academicYearList, ['class' => 'chzn-select', 'prompt' => 'Select Academic Year','disabled']
+                        )->label(FALSE);
+                    ?>
+                </div>
+            </div>
+        </div>
         <?php endif; ?>
         <?php if (Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasAdminRole()): ?>
-            <li>
-                <?=
-                    $form->field($model, 'regional_code', [
-                        'template' => "{label}\n{input}\n{hint}\n{error}",
-                    ])
-                    ->dropDownList(common\models\Regional::getRegionalCenterDropdown([
-                                'forceCache' => TRUE,
-                                'cacheTime' => common\components\caching\base\Cache::CACHE_FOR_1DAY]), ['class' => 'chzn-select regionalCenter', 'prompt' => 'Select Regional Center']
-                    )->label(FALSE);
-                ?>
-            </li>
+        <div class="form-grider design1">
+            <div class="cop-form--container">
+                <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+                    <?=
+                        $form->field($model, 'regional_code', [
+                            'template' => "{label}\n{input}\n{hint}\n{error}",
+                        ])
+                        ->dropDownList(common\models\Regional::getRegionalCenterDropdown([
+                                    'forceCache' => TRUE,
+                                    'cacheTime' => common\components\caching\base\Cache::CACHE_FOR_1DAY]), ['class' => 'chzn-select regionalCenter', 'prompt' => 'Select Regional Center']
+                        )->label(FALSE);
+                    ?>
+                </div>
+            </div>
+        </div>
         <?php endif; ?>
-        <li>
-            <?=
-                $form->field($model, 'course_code', [
-                    'template' => "{label}\n{input}\n{hint}\n{error}",
-                ])
-                ->dropDownList([ExistingStudent::SECONDARY => 'Secondary', ExistingStudent::SENIOR_SECONDARY => 'Sr. Secondary'], 
-                        ['class' => 'chzn-select course-code', 'prompt' => 'Select Course']
-                )->label(FALSE);
-            ?>
-        </li>
-        <li>
-            <?=
-                $form->field($model, 'enrollment_no')->textInput([
-                    'class' => 'c9n-ippt',
-                    'placeholder' => 'Enrollment Number',
-                    'autocomplete' => 'off'
-                ])->label(FALSE);
-            ?>
-        </li>
-        <li>
-            <?=
-                $form->field($model, 'reference_no')->textInput([
-                    'class' => 'c9n-ippt',
-                    'placeholder' => 'Reference Number',
-                    'autocomplete' => 'off'
-                ])->label(FALSE);
-            ?>
-        </li>
-        <li>
-            <?=
-                $form->field($model, 'name')->textInput([
-                    'class' => 'c9n-ippt',
-                    'placeholder' => 'Student Name',
-                    'autocomplete' => 'off'
-                ])->label(FALSE);
-            ?>
-        </li>
-        <li>
-            <?=
-                $form->field($model, 'father_name')->textInput([
-                    'class' => 'c9n-ippt',
-                    'placeholder' => 'Father Name',
-                    'autocomplete' => 'off'
-                ])->label(FALSE);
-            ?>
-        </li>
-        <li>
-            <?=
-                $form->field($model, 'mother_name')->textInput([
-                    'class' => 'c9n-ippt',
-                    'placeholder' => 'Mother Name',
-                    'autocomplete' => 'off'
-                ])->label(FALSE);
-            ?>
-        </li>
-
-        <li>
-            <?=
-                $form->field($model, 'subject_code', [
-                    'template' => "{label}\n{input}\n{hint}\n{error}",
-                ])
-                ->dropDownList(common\models\Subject::getSubjectDropdown([
-                        ]), ['class' => 'chzn-select dropdownSubject', 'prompt' => 'Select Subject']
-                )->label(FALSE);
-            ?>
-        </li>
+        <div class="form-grider design1">
+            <div class="cop-form--container">
+                <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+                    <?=
+                        $form->field($model, 'course_code', [
+                            'template' => "{label}\n{input}\n{hint}\n{error}",
+                        ])
+                        ->dropDownList([ExistingStudent::SECONDARY => 'Secondary', ExistingStudent::SENIOR_SECONDARY => 'Sr. Secondary'], 
+                                ['class' => 'chzn-select course-code', 'prompt' => 'Select Course']
+                        )->label(FALSE);
+                    ?>
+                </div>
+            </div>
+        </div>
+        <div class="form-grider design1">
+            <div class="cop-form--container">
+                <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+                    <?=
+                        $form->field($model, 'enrollment_no')->textInput([
+                            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+                            'placeholder' => 'Enrollment Number',
+                            'autocomplete' => 'off'
+                        ])->label(FALSE);
+                    ?>
+                </div>
+            </div>
+        </div>
+        <div class="form-grider design1">
+            <div class="cop-form--container">
+                <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+                    <?=
+                        $form->field($model, 'reference_no')->textInput([
+                            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+                            'placeholder' => 'Reference Number',
+                            'autocomplete' => 'off'
+                        ])->label(FALSE);
+                    ?>
+                </div>
+            </div>
+        </div>
+        <div class="form-grider design1">
+            <div class="cop-form--container">
+                <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+                    <?=
+                        $form->field($model, 'name')->textInput([
+                            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+                            'placeholder' => 'Student Name',
+                            'autocomplete' => 'off'
+                        ])->label(FALSE);
+                    ?>
+                </div>
+            </div>
+        </div>
+        <div class="form-grider design1">
+            <div class="cop-form--container">
+                <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+                    <?=
+                        $form->field($model, 'father_name')->textInput([
+                            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+                            'placeholder' => 'Father Name',
+                            'autocomplete' => 'off'
+                        ])->label(FALSE);
+                    ?>
+                </div>
+            </div>
+        </div>
+        <div class="form-grider design1">
+            <div class="cop-form--container">
+                <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+                    <?=
+                        $form->field($model, 'mother_name')->textInput([
+                            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+                            'placeholder' => 'Mother Name',
+                            'autocomplete' => 'off'
+                        ])->label(FALSE);
+                    ?>
+                </div>
+            </div>
+        </div>
+        <div class="form-grider design1">
+            <div class="cop-form--container">
+                <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+                    <?=
+                        $form->field($model, 'subject_code', [
+                            'template' => "{label}\n{input}\n{hint}\n{error}",
+                        ])
+                        ->dropDownList(common\models\Subject::getSubjectDropdown([
+                                ]), ['class' => 'chzn-select dropdownSubject', 'prompt' => 'Select Subject']
+                        )->label(FALSE);
+                    ?>
+                </div>
+            </div>
+        </div>
         <?php if (Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasAdminRole()): ?>
-            <li>
-                <?=
-                    $form->field($model, 'tma_status', [
-                        'template' => "{label}\n{input}\n{hint}\n{error}",
-                    ])
-                    ->dropDownList($tmaStatusList, ['class' => 'chzn-select', 'prompt' => 'Select TMA Status']
-                    )->label(FALSE);
-                ?>
-            </li>
-        <?php endif; ?></ul>
-    <ul>
-        <li class="action-button">
-            <?= \yii\helpers\Html::submitButton('Search', ['class' => 'button blue small', 'type' => 'submit']) ?>
-        </li>
-        <li class="action-button">
-            <?= \yii\helpers\Html::a('Reset', ['/existing-student/tma-list'], ["class" => "button blue small"]) ?>
-        </li>
-        <li class="action-button">
-            <?= \yii\helpers\Html::submitButton('Export', ["class" => "button blue small tma_export"]) ?>
-        </li>
-        <li class="action-button">
-            <input type="submit" class="button blue small" value="<?= 'Print'; ?>" formaction="<?= Url::to(['/existing-student/print-tma']); ?>">
-        </li>
-        
-          
+        <div class="form-grider design1">
+            <div class="cop-form--container">
+                <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+                    <?=
+                        $form->field($model, 'tma_status', [
+                            'template' => "{label}\n{input}\n{hint}\n{error}",
+                        ])
+                        ->dropDownList($tmaStatusList, ['class' => 'chzn-select', 'prompt' => 'Select TMA Status']
+                        )->label(FALSE);
+                    ?>
+                </div>
+            </div>
+        </div>
+        <?php endif; ?>
+        <div class="filters-wrapper__action">
+            <div class="adm-c-button cml-10">
+                <?= \yii\helpers\Html::submitButton('Search', ['class' => 'btn theme-button adm-u-pad15_22 text-light mb-1', 'type' => 'submit']) ?>
 
-    </ul>
+                <?= \yii\helpers\Html::a('Reset', ['/existing-student/tma-list'], ["class" => "btn btn-dark  adm-u-pad15_22 mb-1"]) ?>
+
+                <?= \yii\helpers\Html::submitButton('Export', ["class" => "btn theme-button adm-u-pad15_22 text-light mb-1 tma_export"]) ?>
+
+                <input type="submit" class="btn theme-button adm-u-pad15_22 text-light mb-1" value="<?= 'Print'; ?>" formaction="<?= Url::to(['/existing-student/print-tma']); ?>">
+            </div>
+        </div>
+    </div>
+    <?php \yii\bootstrap\ActiveForm::end(); ?>
 </div>
-<?php \yii\bootstrap\ActiveForm::end(); ?>

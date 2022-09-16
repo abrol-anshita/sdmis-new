@@ -10,6 +10,11 @@ $this->registerJs('TmaController.createUpdate()');
 $this->registerJs('TmaController.listing();');
 $this->title = 'Existing Student TMA Manager';
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
+
+$this->params['breadcrumb'][] = ['label' => 'Dashboard', 'url' => Url::toRoute(['home/index'])];
+$this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
+$this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-search', 'url' => "javascript:;", 'class' => 'js-searchBreadcrumb'];
+
 $params['selectCols'] = array('id', 'guid');
 $tmaStatusList = common\models\StudentSubject::getTmaStatusList();
 $actionUrl = '';
@@ -19,43 +24,46 @@ Yii::$app->session->set('backUrl', Url::current([], TRUE));
 $actionDropdown = '';
 if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasRcExaminationRole() || Yii::$app->user->hasStudyCenterRole()) {
     $role = '';
-    $actionDropdown = "<div class='cog-select'>"
-            . "<select class='chzn-select selectAction' data-existing='1' data-role='$role'>"
-            . "<option value='freeze'>Freeze Marks</option>"
-            . "</select>"
-            . "</div>"
-            . "<a href='javascript:;' class='button small grey triggerAction'>Apply</a>";
+    $actionDropdown = "<div class='adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col2 col2--withButton p-2'><div class='form-grider cop-form design1 mb-0'><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48 '>"
+                        . "<select class='chzn-select selectAction' data-existing='1' data-role='$role'>"
+                        . "<option value='freeze'>Freeze Marks</option>"
+                        . "</select>"
+                        . "</div></div></div>"
+                        . "<div class='filters-wrapper__action mb-0'><div class='adm-c-button ml-5'><a href='javascript:;' class='btn theme-button adm-u-pad15_22 text-light mb-1 triggerAction'>Apply</a></div></div></div>";
 }
 ?>
-<?= $this->render('/layouts/partials/_breadcrumb.php') ?>
-
-<div class="row">
-    <div class="col-md-12 col-sm-12 col-xs-12">
+<!-- Main container -->
+<?= \backend\widgets\breadcrumb\BreadcrumbWidget::widget() ?>
+<div class="adm-c-mainContainer">
+    <div class="adm-c-alert__customized">
         <?= $this->render('/layouts/partials/flash-message.php') ?>
-        <section class="widget__wrapper">
-            <div class="table__structure table__structure-scrollable">
-                <div class="table__structure__head">
-                    <div class="section-head">
-                        <div class="section-head--title">Note: TMA Marks will be added on Entry itself. </div>
-                        <div class="section-head__optionSets">
-                            <div class="section-head__optionSets--filter" style="flex:none;"><i class="fa fa-search"></i>&nbsp;&nbsp;Search <i class="icon fa fa-angle-down"></i></div>
-                        </div>
-                    </div>
-                    <?= $this->render('partials/_tma-search-form.php', ['model' => $searchModel, 'type' => $type]) ?>
-                </div>
+    </div>
+    <section class="adm-c-tableGrid  adm-c-tableGrid-xs design2" >
+        <div class="adm-c-tableGrid__wrapper">  
+            <div class="section-head--title">Note: TMA Marks will be added on Entry itself. </div>
+            <div class="adm-c-tableGrid__wrapper__head">
+                <?= $this->render('partials/_tma-search-form.php', ['model' => $searchModel, 'type' => $type]) ?>
+            </div>
+                
+            <div class="adm-c-tableGrid__container">
+                <div class="table__structure table__structure-scrollable">
                 <?php
                 $gridView = GridView::begin([
                             'tableOptions' => [
                                 'class' => 'table'
                             ],
                             'dataProvider' => $dataProvider,
-                            'summary' => "<div class='summary'>Showing <b>{begin} - {end}</b> of <b>{totalCount}</b> items.</div>",
-                            'layout' => "<div class='table--additionalOptions'><div class='select-section'>$actionDropdown</div></div><div class='table-responsive scrolling $noDataClass'>{items}</div>\n<div class='table__bottom-section'><div class='summary'>{summary}</div>\n<div class='table__bottom-section--pagination'>{pager}</div></div>",
-                            'filterSelector' => "input[name='ListTypeSearch[name]'],input[name='ListTypeSearch[type]']",
+                            'summary' => "<div class='summary'>Showing <strong>{begin} - {end}</strong> of <strong>{totalCount}</strong> items.</div>",
+                            'layout' => "<div class='adm-u-flexed adm-u-align-center adm-u-justify-btw flex-column flex-md-row'><div class='w100p col-12 col-md-5'>$actionDropdown</div></div><div class='adm-u-flexed adm-u-align-center adm-u-justify-btw flex-column flex-md-row'><div class='grid__results-summary'>{summary}</div><div class='summary-actions'>{pager}</div></div><div class='adm-c-tableGrid__box table-responsive withScroll $noDataClass'>{items}</div><div class='summary adm-u-flexed adm-u-align-center adm-u-justify-btw cmb-15'><div class='grid__results-summary'>{summary}</div><div class='summary-actions'>{pager}</div></div>",
                             'emptyTextOptions' => ['class' => 'empty text-center'],
+                            'formatter' => ['class' => 'yii\i18n\Formatter', 'nullDisplay' => ''],
+                            'filterSelector' => "input[name='ListTypeSearch[name]'],input[name='ListTypeSearch[type]']",
                             'pager' => [
+                                'options' => ['class' =>  'pagination  cmr-10'],
                                 'prevPageLabel' => 'Previous',
                                 'nextPageLabel' => 'Next',
+                                'linkOptions' => ['class' => 'page-link'],
+                                'linkContainerOptions' => ['class' => 'page-item']
                             ],
                             'columns' => [
                                 [
@@ -224,7 +232,8 @@ if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii
 
                 $gridView->end();
                 ?>
+                </div>
             </div>
-        </section>
-    </div> 
-</div>
+        </div>
+    </section>
+</div> 
