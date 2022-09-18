@@ -1068,17 +1068,21 @@ class StudentEserviceController extends AdminController
         if ($model->eservice_id == \common\models\Eservice::CHANGE_STUDENT_SIGNATURE) {
             $this->_updateDocument($model, $studentId);
         }
-         if ($model->eservice_id == \common\models\Eservice::CHANGE_PART_ADMISSION) {
-             $subjects = \common\models\StudentSubject::getStudentSubject($studentModel->id, ['notToc' => 1,
-        ]);
-             $mainSubjectsCount = count($subjects);
+        if ($model->eservice_id == \common\models\Eservice::CHANGE_PART_ADMISSION) {
+            $subjects = \common\models\StudentSubject::getStudentSubject($studentModel->id, ['notToc' => 1,
+            ]);
+            $mainSubjectsCount = count($subjects);
             if ($mainSubjectsCount < 5) {
                 $studentModel->part_admission = 1; 
                 $studentModel->modified_by = Yii::$app->user->id;
                 if (!$studentModel->save()) {
-                throw new \components\exceptions\AppException('Oops! Unable to save ' . json_encode($studentModel->errors));
+                    throw new \components\exceptions\AppException('Oops! Unable to save ' . json_encode($studentModel->errors));
+                }
             }
-            }
+        }
+        
+        if ($model->eservice_id == \common\models\Eservice::REMOVE_TOC) {
+            StudentEservice::removeSubject($model, $studentId);
         }
         
         if ($model->eservice_id == \common\models\Eservice::CHANGE_COURSE) {

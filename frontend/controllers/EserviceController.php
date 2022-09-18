@@ -1692,10 +1692,10 @@ class EserviceController extends AppController
     }
         
     public function actionRemoveToc($guid){
-        \common\models\StudentEservice::processAfterEServicePayment([
-                    'studentId' => 2660841,
-                    'studentFeeId' => 9219032
-                ]);exit;
+//        \common\models\StudentEservice::processAfterEServicePayment([
+//                    'studentId' => 2660841,
+//                    'studentFeeId' => 9219032
+//                ]);exit;
         $streamCode = Yii::$app->student->identity->stream_code;
         $mobileNo = Yii::$app->student->identity->mobile_no;
         $email = Yii::$app->student->identity->email;
@@ -2126,26 +2126,26 @@ class EserviceController extends AppController
         $status = $eserviceModel['is_active'];
         $studentId = Yii::$app->student->identity->id;
 
-//        if($status == false || !in_array($eserviceId, $eserviceIds)){
-//            throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
-//        }
-//        
-//        //Unpaid students cannot apply for eservices
-//        $payStatus = Yii::$app->student->identity->pay_status;
-//        if ($payStatus == \common\models\Student::PAY_STATUS_UNPAID) {
-//            throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
-//        }
-//        
-//        //Rejected Students can't apply eservices
-//        $applicationStatus = Yii::$app->student->identity->application_status;
-//        if ($applicationStatus == \common\models\Student::APPLICATION_STATUS_REJECTED || $applicationStatus == \common\models\Student::APPLICATION_PERMANENTLY_REJECTED ) {
-//            throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
-//        }
-//        
-//        $courseCode = Yii::$app->student->identity->course_code;
-//        if($courseCode == \common\models\Course::SECONDARY && $eserviceId == Eservice::X_PASSING_YEAR_CHANGE){
-//            throw new \components\exceptions\AppException('You are not allowed to access this eservice ', 403);
-//        }
+        if($status == false || !in_array($eserviceId, $eserviceIds)){
+            throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
+        }
+        
+        //Unpaid students cannot apply for eservices
+        $payStatus = Yii::$app->student->identity->pay_status;
+        if ($payStatus == \common\models\Student::PAY_STATUS_UNPAID) {
+            throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
+        }
+        
+        //Rejected Students can't apply eservices
+        $applicationStatus = Yii::$app->student->identity->application_status;
+        if ($applicationStatus == \common\models\Student::APPLICATION_STATUS_REJECTED || $applicationStatus == \common\models\Student::APPLICATION_PERMANENTLY_REJECTED ) {
+            throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
+        }
+        
+        $courseCode = Yii::$app->student->identity->course_code;
+        if($courseCode == \common\models\Course::SECONDARY && $eserviceId == Eservice::X_PASSING_YEAR_CHANGE){
+            throw new \components\exceptions\AppException('You are not allowed to access this eservice ', 403);
+        }
         
         /*$existingLearner = Yii::$app->student->identity->existing_learner;
         if ($existingLearner == \common\models\Student::IS_EXISTING_LEARNER_YES && in_array($eserviceId, array(
