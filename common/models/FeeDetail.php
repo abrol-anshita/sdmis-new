@@ -105,7 +105,7 @@ class FeeDetail extends BaseFeeDetail
     const RE_UPLOAD_TMA = 46;
     const REMOVE_TOC = 48;
     const CHANGE_COURSE = 49;
-    const CHANGE_PART_ADMISSION = 50;
+    const CHANGE_PART_ADMISSION = 51;
    
     //recheck : 300 : reval - 800
     
