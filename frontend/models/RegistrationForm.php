@@ -2116,13 +2116,13 @@ class RegistrationForm extends \yii\base\Model
 
         if (!empty($this->subjects)) {
             foreach ($this->subjects as $courseGroupId => $subjects) {
-                if (empty($subjects)) {
-                    if ((($courseGroupId  == \common\models\CourseGroup::SEC_VOCATIONAL_GROUP) || ($courseGroupId  == \common\models\CourseGroup::SR_SEC_VOCATIONAL_GROUP)) && ($studentModel->part_admission == Student::IS_PART_ADMISSION_NO) && $courseModel['maximum_subjects'] > 5) {
-                        $this->addError("subjects[$courseGroupId]", 'Vocational subject is required.');
-                        return false;
-                    }
-                    continue;
-                }
+                // if (empty($subjects)) {
+                //     if ((($courseGroupId  == \common\models\CourseGroup::SEC_VOCATIONAL_GROUP) || ($courseGroupId  == \common\models\CourseGroup::SR_SEC_VOCATIONAL_GROUP)) && ($studentModel->part_admission == Student::IS_PART_ADMISSION_NO) && $courseModel['maximum_subjects'] > 5) {
+                //         $this->addError("subjects[$courseGroupId]", 'Vocational subject is required.');
+                //         return false;
+                //     }
+                //     continue;
+                // }
                 if (!is_array($subjects)) {
                     $mainSubjectCount[] = $subjects;
                 } else {
