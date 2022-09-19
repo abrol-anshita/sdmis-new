@@ -256,19 +256,23 @@ class AuthController extends AppController
             }
             Yii::$app->student->login($model, 3600 * 60 * 60);
         }
-        if (empty($streamCode)) {
-            $streamCode = \common\models\Stream::STREAM_1CODE;
-        }
-        $blockCode = \common\models\Block::getActiveBlock($streamCode);
-
-        if (empty($blockCode)) {
-            throw new \components\exceptions\AppException('No Active block found for stream 1');
-        }
-
+        
         $userConnectionModel = \common\models\UserConnection::findByUserId($user['id']);
         if (isset($userConnectionModel)  && !empty($userConnectionModel)) {
             if (!empty($userConnectionModel['study_center_id'])) {
                 $studyCenterModel = \common\models\StudyCenter::findById($userConnectionModel['study_center_id']);
+
+                if($studyCenterModel['category'] != \common\models\StudyCenter::CATEGORY_OBE){
+                    if (empty($streamCode)) {
+                        $streamCode = \common\models\Stream::STREAM_1CODE;
+                    }
+                    $blockCode = \common\models\Block::getActiveBlock($streamCode);
+            
+                    if (empty($blockCode)) {
+                        throw new \components\exceptions\AppException('No Active block found for stream 1');
+                    }
+                }
+
                 if ($studyCenterModel['study_center_type'] == \common\models\StudyCenter::TYPE_OOSC) {
                     if ($streamCode == \common\models\Stream::STREAM_5CODE) {
                         $redirectUrl = Yii::$app->params['domain'] . "/modules/obe-registration/verify-password?stream_code=$streamCode&block_code=$blockCode&special_category=" . \common\models\Student::SPECIAL_CATEGORY_OOSC . "&token=$token";
@@ -284,7 +288,8 @@ class AuthController extends AppController
                     }
 
                     if($studyCenterModel['category'] == \common\models\StudyCenter::CATEGORY_OBE){
-                        $streamCode == \common\models\Stream::STREAM_5CODE;
+                        $streamCode = \common\models\Stream::STREAM_5CODE;
+                        $blockCode = \common\models\Block::getActiveBlock($streamCode);
                         $redirectUrl = Yii::$app->params['domain'] . "/modules/obe-registration/index?stream_code=$streamCode&block_code=$blockCode&token=$token";
                     }else{
                         $redirectUrl = Yii::$app->params['domain'] . "/registration/index?stream_code=$streamCode&block_code=$blockCode&token=$token";
