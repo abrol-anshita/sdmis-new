@@ -1,9 +1,13 @@
 <?php
 use \yii\helpers\Url;
-$this->title = (isset($model->code) && $model->code > 0) ? "Update Stream" : "Create Stream";
 
-$this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
+$label = "Stream";
+$url =  Url::toRoute(['/stream/index']);
+$title = (isset($model->code) && $model->code > 0) ? "Update Stream" : "Create Stream";
 
+$this->params['breadcrumb'][] = ['label' => 'Dashboard / Setup', 'url' => Url::toRoute(['/home/index'])];
+$this->params['breadcrumb'][] = ['label' => $label, 'url' =>$url];
+$this->params['breadcrumb'][] = ['label' => $title, 'class' => 'active'];
 ?>
 <!-- Main container -->
 <?= \backend\widgets\breadcrumb\BreadcrumbWidget::widget() ?>

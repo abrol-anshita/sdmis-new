@@ -13,7 +13,7 @@ $this->title = "Transaction Details";
 <section class="widget__wrapper">
     <div class="is__review-container">
         <div class="fullwidth">
-            <a class="button blue pull-right small" href="<?= Yii::$app->request->referrer; ?>"> <i class="fa fa-arrow-left"></i> Back </a>
+            <a class="btn btn-info pull-right small text-white" href="<?= Yii::$app->request->referrer; ?>"> <i class="fa fa-arrow-left"></i> Back </a>
         </div>
     </div>
         <div class="adm-c-readOnly__screen design1">

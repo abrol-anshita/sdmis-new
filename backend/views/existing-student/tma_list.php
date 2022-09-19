@@ -9,6 +9,11 @@ use common\models\ExistingStudentSubject;
 $this->registerJs('TmaController.createUpdate()');
 $this->registerJs('TmaController.listing();');
 $this->title = 'Existing Student TMA Manager';
+
+$this->params['breadcrumb'][] = ['label' => 'Dashboard ', 'url' => Url::toRoute(['home/index'])];
+$this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
+$this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-search', 'url' => "javascript:;", 'class' => 'js-searchBreadcrumb'];
+
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
 $params['selectCols'] = array('id', 'guid');
 $tmaStatusList = common\models\StudentSubject::getTmaStatusList();
@@ -27,35 +32,44 @@ if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii
             . "<a href='javascript:;' class='button small grey triggerAction'>Apply</a>";
 }
 ?>
-<?= $this->render('/layouts/partials/_breadcrumb.php') ?>
-
-<div class="row">
-    <div class="col-md-12 col-sm-12 col-xs-12">
+<!-- Main container -->
+<?= \backend\widgets\breadcrumb\BreadcrumbWidget::widget() ?>
+<div class="adm-c-mainContainer">
+    <div class="adm-c-alert__customized" >
         <?= $this->render('/layouts/partials/flash-message.php') ?>
-        <section class="widget__wrapper">
-            <div class="table__structure table__structure-scrollable">
-                <div class="table__structure__head">
-                    <div class="section-head">
-                        <div class="section-head--title">Note: TMA Marks will be added on Entry itself. </div>
+    </div>
+    <div class="adm-c-tableGrid  adm-c-tableGrid-xs design2">
+        <div class="adm-c-tableGrid__wrapper">
+            <div class="adm-c-tableGrid__wrapper__head">
+                <div class="section-head">
+                    <div class="section-head--title">Note: TMA Marks will be added on Entry itself. </div>
                         <div class="section-head__optionSets">
-                            <div class="section-head__optionSets--filter" style="flex:none;"><i class="fa fa-search"></i>&nbsp;&nbsp;Search <i class="icon fa fa-angle-down"></i></div>
+                            <div class="section-head__optionSets--filter" style="flex:none;">
+                                <?= $this->render('partials/_tma-search-form.php', ['model' => $searchModel, 'type' => $type]) ?>
+                            </div>
                         </div>
-                    </div>
-                    <?= $this->render('partials/_tma-search-form.php', ['model' => $searchModel, 'type' => $type]) ?>
-                </div>
+                </div>           
+            </div>
+        </div>
+        <div class="adm-c-tableGrid__container">
+            <div class="adm-c-tableGrid__box table-responsive">
                 <?php
                 $gridView = GridView::begin([
                             'tableOptions' => [
                                 'class' => 'table'
                             ],
                             'dataProvider' => $dataProvider,
-                            'summary' => "<div class='summary'>Showing <b>{begin} - {end}</b> of <b>{totalCount}</b> items.</div>",
-                            'layout' => "<div class='table--additionalOptions'><div class='select-section'>$actionDropdown</div></div><div class='table-responsive scrolling $noDataClass'>{items}</div>\n<div class='table__bottom-section'><div class='summary'>{summary}</div>\n<div class='table__bottom-section--pagination'>{pager}</div></div>",
-                            'filterSelector' => "input[name='ListTypeSearch[name]'],input[name='ListTypeSearch[type]']",
+                            'summary' => "<div class=''>Showing <strong>{begin} - {end}</strong> of <strong>{totalCount}</strong> items.</div>",
+                            'layout' => "<div class='summary adm-u-flexed adm-u-align-center adm-u-justify-btw cmb-15'><div class='grid__results-summary'>{summary}</div><div class='summary-actions'>{pager}</div></div><div class='adm-c-tableGrid__box table-responsive withScroll $noDataClass'>{items}</div><div class='summary adm-u-flexed adm-u-align-center adm-u-justify-btw cmb-15'><div class='grid__results-summary'>{summary}</div><div class='summary-actions'>{pager}</div></div>",
                             'emptyTextOptions' => ['class' => 'empty text-center'],
+                            'formatter' => ['class' => 'yii\i18n\Formatter', 'nullDisplay' => ''],
+                            'filterSelector' => "input[name='ListTypeSearch[name]'],input[name='ListTypeSearch[type]']",
                             'pager' => [
+                                'options' => ['class' =>  'pagination  cmr-10'],
                                 'prevPageLabel' => 'Previous',
                                 'nextPageLabel' => 'Next',
+                                'linkOptions' => ['class' => 'page-link'],
+                                'linkContainerOptions' => ['class' => 'page-item']
                             ],
                             'columns' => [
                                 [
@@ -225,6 +239,6 @@ if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii
                 $gridView->end();
                 ?>
             </div>
-        </section>
-    </div> 
+        </div>
+    </div>
 </div>

@@ -420,8 +420,8 @@ $showSearchCls = (isset($searchParams['AccountSearchForm']) && array_filter($sea
 
         <div class="filters-wrapper__action">
             <div class="adm-c-button cml-10">
-                <?= \yii\helpers\Html::submitButton('Search', ['class' => 'btn theme-button adm-u-pad15_22 text-light mb-1', 'type' => 'submit']) ?>
-            </div>
+                <?= \yii\helpers\Html::submitButton('Search', ['class' => 'btn theme-button adm-u-pad15_22 text-light mb-1','style'=>'background-color: #2e3281' , 'type' => 'submit']) ?>
+            
         
             <?php if (!empty($isExamFee) || !empty($isTmaFee) || $isRecheckReval): ?>
                 <?php
@@ -444,15 +444,10 @@ $showSearchCls = (isset($searchParams['AccountSearchForm']) && array_filter($sea
                     }
                 }
             ?>
-            <div class="adm-c-button cml-10">
-                <input type="submit" class="btn theme-button adm-u-pad15_22 text-light mb-1 exportStudent" value="Export" formaction="<?= $link; ?>">
-                
-            </div>
-            <div class="adm-c-button cml-10">
-                <?= \yii\helpers\Html::a('Reset', $target, ['class' => 'btn btn-dark  adm-u-pad15_22 mb-1 resetForm', 'type' => 'reset']) ?>
-            </div>
-            <?php endif; ?>
-        </div>
+            <input type="submit" class="btn theme-button adm-u-pad15_22 text-light mb-1 exportStudent" style="background-color: #2e3281" value="Export" formaction="<?= $link; ?>">
+            <?= \yii\helpers\Html::a('Reset', $target, ['class' => 'btn btn-dark  adm-u-pad15_22 mb-1 resetForm', 'style'=>'color: #fff', 'type' => 'reset']) ?>
+        <?php endif; ?>
+       </div>
     </div>
     
 </div>

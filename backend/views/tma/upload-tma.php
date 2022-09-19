@@ -10,7 +10,7 @@ use yii\bootstrap\ActiveForm;
 $this->title = 'Tma Upload';
 $this->registerJs('ExaminerController.summary()');
 
-$this->params['breadcrumb'][] = ['label' => 'Dashboard/TMA Upload', 'url' => Url::toRoute(['tma/upload-tma'])];
+$this->params['breadcrumb'][] = ['label' => 'Dashboard / TMA Upload', 'url' => Url::toRoute(['tma/upload-tma'])];
 $this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
 $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-search', 'url' => "javascript:;", 'class' => 'js-searchBreadcrumb'];
 ?>
