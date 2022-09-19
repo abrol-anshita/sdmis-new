@@ -149,8 +149,9 @@ $sign = Student::currencySign($studentModel->admission_type);
                                         <div class="counters__wrapper__main--tile__action">
                                             <ul>
                                                 <?php $relatedEservices = common\models\Eservice::getSubjectChange() ?>
-                                                <?php foreach ($relatedEservices as $eservice): ?>
-                                                    <?php if ($eservices[$eservice]['is_active'] == ModelCache::IS_ACTIVE_YES && $eservices[$eservice]['is_deleted'] == ModelCache::IS_DELETED_NO) { ?>
+                                                <?php foreach ($relatedEservices as $eservice):     
+                                                    ?>
+                                                    <?php if (isset($eservices[$eservice]) && $eservices[$eservice]['is_active'] == ModelCache::IS_ACTIVE_YES && $eservices[$eservice]['is_deleted'] == ModelCache::IS_DELETED_NO) { ?>
                                                         <?php $fee = $studentModel->admission_type == Student::ADMISSION_TYPE_DOMESTIC ? $eservices[$eservice]['fee'] : $eservices[$eservice]['international_fee'] ?>
                                                         <?php if(!empty($fee)): ?>
                                                             <li>
@@ -173,7 +174,7 @@ $sign = Student::currencySign($studentModel->admission_type);
                                             <ul>
                                                 <?php $relatedEservices = common\models\Eservice::getDocumentChange(); ?>
                                                 <?php foreach ($relatedEservices as $eservice): ?>
-                                                    <?php if ($eservices[$eservice]['is_active'] == ModelCache::IS_ACTIVE_YES && $eservices[$eservice]['is_deleted'] == ModelCache::IS_DELETED_NO) { ?>
+                                                    <?php if (isset($eservices[$eservice]) && $eservices[$eservice]['is_active'] == ModelCache::IS_ACTIVE_YES && $eservices[$eservice]['is_deleted'] == ModelCache::IS_DELETED_NO) { ?>
                                                         <?php $fee = $studentModel->admission_type == Student::ADMISSION_TYPE_DOMESTIC ? $eservices[$eservice]['fee'] : $eservices[$eservice]['international_fee'] ?>
                                                         <?php if(!empty($fee)): ?>
                                                             <li>
@@ -207,7 +208,7 @@ $sign = Student::currencySign($studentModel->admission_type);
                                             <ul>
                                                 <?php $relatedEservices = common\models\Eservice::getTmaChange(); ?>
                                                 <?php foreach ($relatedEservices as $eservice): ?>
-                                                    <?php if ($eservices[$eservice]['is_active'] == ModelCache::IS_ACTIVE_YES && $eservices[$eservice]['is_deleted'] == ModelCache::IS_DELETED_NO) { ?>
+                                                    <?php if (isset($eservices[$eservice]) && $eservices[$eservice]['is_active'] == ModelCache::IS_ACTIVE_YES && $eservices[$eservice]['is_deleted'] == ModelCache::IS_DELETED_NO) { ?>
                                                         <?php $fee = $studentModel->admission_type == Student::ADMISSION_TYPE_DOMESTIC ? $eservices[$eservice]['fee'] : $eservices[$eservice]['international_fee'] ?>
                                                         <?php if(!empty($fee)): ?>
                                                             <li>
