@@ -3,18 +3,22 @@
 $actionId = Yii::$app->controller->action->id;
 $this->registerJs('AiController.createUpdate();');
 $searchParams = Yii::$app->request->queryParams;
-$form = \yii\bootstrap\ActiveForm::begin([
-            'id' => 'OtherTransactionSearchForm',
-            'action' => (isset($url) && !empty($url)) ? yii\helpers\Url::toRoute([$url]) : '',
-            'method' => 'GET',
-    'options' => [
-        'autocomplete' => 'off'
-    ]
-        ]);
 
-$showSearchCls = ((isset($searchParams['OtherTransactionSearch']) && !empty($searchParams['OtherTransactionSearch'])) || (isset($searchParams['PcpCalendarSearch']) && !empty($searchParams['PcpCalendarSearch']))) ? "style='display:block;'": "";
+$showSearchCls = (isset($searchParams['OtherTransactionSearch']) && array_filter($searchParams['OtherTransactionSearch'])) ? "" : "hide";
+
 ?>
-<div class="filters-wrapper adm-u-pad7_10" <?= $showSearchCls ?>>
+<div class="filters-wrapper adm-u-pad7_10 <?= $showSearchCls ?>" >
+    <?php
+    
+    $form = \yii\bootstrap\ActiveForm::begin([
+        'id' => 'OtherTransactionSearchForm',
+        'action' => (isset($url) && !empty($url)) ? yii\helpers\Url::toRoute([$url]) : '',
+        'method' => 'GET',
+        'options' => [
+            'autocomplete' => 'off'
+        ]
+    ]);
+    ?>
     <div class="adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col4 col4--withButton">
         <div class="form-grider design1">
             <div class="cop-form--container">
@@ -76,5 +80,5 @@ $showSearchCls = ((isset($searchParams['OtherTransactionSearch']) && !empty($sea
             </div>
         </diV>
     </div>
+    <?php \yii\bootstrap\ActiveForm::end(); ?>
 </div>
-<?php \yii\bootstrap\ActiveForm::end(); ?>

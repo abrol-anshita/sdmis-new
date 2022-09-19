@@ -11,10 +11,10 @@ $form = \yii\bootstrap\ActiveForm::begin([
         'autocomplete' => 'off'
     ]
         ]);
+$showSearchCls = (isset($searchParams['PcpBatchSearch']) && array_filter($searchParams['PcpBatchSearch'])) ? "" : "hide";
 
-$showSearchCls = ((isset($searchParams['PcpBatchSearch']) && !empty($searchParams['PcpBatchSearch'])) || (isset($searchParams['PcpCalendarSearch']) && !empty($searchParams['PcpCalendarSearch']))) ? "style='display:block;'": "";
 ?>
-<div class="filters-wrapper adm-u-pad7_10 " <?= $showSearchCls  ?>>
+<div class="filters-wrapper adm-u-pad7_10 <?= $showSearchCls  ?>" >
     <div class="adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col4 col4--withButton">
 
         <?php if(!\Yii::$app->user->hasStudyCenterRole()): ?>

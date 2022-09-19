@@ -72,22 +72,20 @@ $form = \yii\bootstrap\ActiveForm::begin([
             </div>
         </div>
     </div>
+    <?php if (Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasAdminRole()): ?>
     <div class="form-grider design1">
         <div class="cop-form--container">
             <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
-                <?php if (Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasAdminRole()): ?>
-
-                            <?=
-                            yii\bootstrap\Html::dropDownList('regional_code', NULL, common\models\Regional::getRegionalCenterDropdown(), [
-                                'prompt' => 'Select Regional Center',
-                                'class' => 'chzn-select',
-                            ]);
-                            ?>
-                
-                <?php endif; ?>
+                <?=
+                yii\bootstrap\Html::dropDownList('regional_code', NULL, common\models\Regional::getRegionalCenterDropdown(), [
+                    'prompt' => 'Select Regional Center',
+                    'class' => 'chzn-select',
+                ]);
+                ?>
             </div>
         </div>    
-    </div>    
+    </div>
+    <?php endif; ?>    
     <div class="filters-wrapper__action">
         <div class="adm-c-button cml-10"> 
            <?= \yii\helpers\Html::submitButton('Export', ['class' => 'btn theme-button adm-u-pad15_22 text-light mb-1', 'name' => 'button']) ?>
