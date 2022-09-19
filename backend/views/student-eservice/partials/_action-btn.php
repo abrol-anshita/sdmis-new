@@ -19,7 +19,7 @@ $studentModel = \common\models\Student::findById($model->student_id, $params);
         || Yii::$app->user->hasJDSSSRole()
         ): ?>
     <div class="dropdown pull-right"> 
-        <a class="btn btn-flat mb-3 btn-warning mb-3 text-light adm-u-pad19_14 small pull-right has-margin-right-10 small" href="javascript:;" data-toggle="dropdown">Action <i class="fa fa-angle-down" aria-hidden="true"></i></a>
+        <a class="btn btn-flat mb-3 btn-warning mb-3 text-light adm-u-pad19_14 small pull-right has-margin-right-10 small dropdown-toggle" href="javascript:;" data-toggle="dropdown">Action </a>
         <ul class="dropdown-menu" data-guid='<?= $model->guid ?>'>
            
             
@@ -31,7 +31,7 @@ $studentModel = \common\models\Student::findById($model->student_id, $params);
                 ?>
            
                 <li>
-                    <a class="dropdown-item" href="javascript:;" class="verifyEservice">
+                    <a class="dropdown-item verifyEservice" href="javascript:;">
                         <i class="fa fa-thumbs-up"></i>&nbsp;&nbsp;Verify Request
                     </a>
                 </li>
@@ -41,7 +41,7 @@ $studentModel = \common\models\Student::findById($model->student_id, $params);
                      ):
                 ?>
                 <li>
-                    <a class="dropdown-item" href="javascript:;" class="reverifyEservice">
+                    <a class="dropdown-item reverifyEservice" href="javascript:;">
                         <i class="fa fa-share-square"></i>&nbsp;&nbsp;Re-Verify Request
                     </a>
                 </li>
@@ -53,7 +53,7 @@ $studentModel = \common\models\Student::findById($model->student_id, $params);
                         || $model->status == StudentEservice::STATUS_REVERIFIED)):
                 ?>
                 <li>
-                    <a class="dropdown-item" href="javascript:;" class="finalVerifyEservice">
+                    <a class="dropdown-item finalVerifyEservice" href="javascript:;">
                         <i class="fa fa-share-square"></i>&nbsp;&nbsp;Final Verify Request
                     </a>
                 </li>
@@ -67,7 +67,7 @@ $studentModel = \common\models\Student::findById($model->student_id, $params);
                     ):
                 ?>
                 <li>
-                    <a class="dropdown-item" href="javascript:;" class="forwardEservice">
+                    <a class="dropdown-item forwardEservice" href="javascript:;">
                         <i class="fa fa-share"></i>&nbsp;&nbsp;Forward to DIR
                     </a>
                 </li>
@@ -80,7 +80,7 @@ $studentModel = \common\models\Student::findById($model->student_id, $params);
             if ($model->status != StudentEservice::STATUS_APPROVED && $model->status != StudentEservice::STATUS_REJECTED && !$existMastername):
                 ?>
                 <li>
-                    <a class="dropdown-item" href="javascript:;" class="confirmEservice">
+                    <a class="dropdown-item confirmEservice" href="javascript:;">
                         <i class="fa fa-check"></i>&nbsp;&nbsp;Confirm Request
                     </a>
                 </li>
@@ -116,7 +116,7 @@ $studentModel = \common\models\Student::findById($model->student_id, $params);
                     )
            :?>
                 <li class="red">
-                    <a class="dropdown-item" href="javascript:;" class="rejectEservice">
+                    <a class="dropdown-item rejectEservice" href="javascript:;">
                         <i class="fa fa-times"></i>&nbsp;&nbsp;Reject Request
                     </a>
                 </li>
@@ -127,7 +127,7 @@ $studentModel = \common\models\Student::findById($model->student_id, $params);
                     ):
                 ?>
                 <li>
-                    <a class="dropdown-item" href="javascript:;" class="toPending">
+                    <a class="dropdown-item toPending" href="javascript:;">
                         <i class="fa fa-share"></i>&nbsp;&nbsp;Move to Pending
                     </a>
                 </li>
@@ -135,7 +135,7 @@ $studentModel = \common\models\Student::findById($model->student_id, $params);
                 <?php   if ($existMastername && $model->status != StudentEservice::STATUS_HIGHLIGHTED):
                 ?>
                 <li>
-                    <a class="dropdown-item" href="javascript:;" class="markMastername" data-name ="<?=$existMastername ?>">
+                    <a class="dropdown-item markMastername" href="javascript:;" data-name ="<?=$existMastername ?>">
                         <i class="fa fa-check"></i>&nbsp;&nbsp;Mark Master Name Exist
                     </a>
                 </li>
@@ -145,7 +145,7 @@ $studentModel = \common\models\Student::findById($model->student_id, $params);
             if ($model->status != StudentEservice::STATUS_APPROVED && $model->status != StudentEservice::STATUS_REJECTED ):
                 ?>
                 <li>
-                    <a class="dropdown-item" href="javascript:;" class="checkEserviceSuspension" data-name = "<?= $existMastername?>">
+                    <a class="dropdown-item checkEserviceSuspension" href="javascript:;" data-name = "<?= $existMastername?>">
                         <i class="fa fa-check"></i>&nbsp;&nbsp;Check Eservice Suspension
                     </a>
                 </li>
