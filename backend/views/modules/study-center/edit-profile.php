@@ -33,83 +33,96 @@ $form = ActiveForm::begin([
         ]);
 ?>
 
-<div class="row">
-    <div class="col-md-6 col-sm-12 col-xs-12">
+<div class="adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col2">
         <?=
             $form->field($model, 'mobile_no', [
-                'options' => ['class' => 'form-group'],
-                'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']])
-            ->textInput(['maxlength' => true, 'class' => 'form-control is__form__field', 'placeholder' => 'Mobile Number', 'id' => 'studycenter-mobile_no'])
+                'options' => ['class' => 'form-grider cop-form design1'],
+                'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+                'errorOptions' => ['class' => ' cop-form--help-block'],
+                'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48'>{input}</div></div>{hint}\n{error}"
+            ])->textInput(['maxlength' => true,
+                    'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+                    'placeholder' => 'Mobile Number',
+                    'id' => 'studycenter-mobile_no'])
             ->label('<span class="is__form__label--title">Mobile Number</span>
-        <span class="is__form__label--info" data-toggle="tooltip" title="You can register only three times with a single mobile no."><i class="fa fa-question-circle-o"></i></span>');
+            <span class="is__form__label--info" data-toggle="tooltip" title="You can register only three times with a single mobile no."><i class="fa fa-question-circle-o"></i></span>');
         ?>
-    </div>  
-    <div class="col-md-6 col-sm-12 col-xs-12">
+   
         <?=
             $form->field($model, 'email', [
-                'options' => ['class' => 'form-group '],
-                'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']])
-            ->textInput(['maxlength' => true, 'class' => 'form-control is__form__field', 'placeholder' => 'Email', 'id' => 'studycenter-email'])
+                'options' => ['class' => 'form-grider cop-form design1'],
+                'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+                'errorOptions' => ['class' => ' cop-form--help-block'],
+                'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48'>{input}</div></div>{hint}\n{error}"
+           ])  ->textInput(['maxlength' => true,
+                    'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+                    'placeholder' => 'Email',
+                    'id' => 'studycenter-email'])
             ->label('<span class="is__form__label--title">Email id</span>
-        <span class="is__form__label--info" data-toggle="tooltip" title="Email should be a valid email and unique. It would be used for further updates"><i class="fa fa-question-circle-o"></i></span>');
+            <span class="is__form__label--info" data-toggle="tooltip" title="Email should be a valid email and unique. It would be used for further updates"><i class="fa fa-question-circle-o"></i></span>');
     ?>
     
     <?= $form->field($model, 'is_email_verified')->hiddenInput(['id' => 'studycenter-is_email_verified'])->label(false); ?>
     <?= $form->field($model, 'is_mobile_verified')->hiddenInput(['id' => 'studycenter-is_mobile_verified'])->label(false); ?>
-    </div>   
-</div>
 
-<div class="row">
-    <div class="col-md-12 col-xs-12">
-        <div class="form-group">
-            <div class="grouping equal-button grouping__leftAligned">
-                <?= Html::button('Generate OTP', ['class' => 'button button--right-res-full button--small button--radius blue', 'id' => 'GenerateOTP']) ?>
-            </div>
-        </div>
+</div>
+    <div class="adm-u-flexed adm-u-justify-start cmt-20">
+        <?= Html::button('Generate OTP', ['class' => 'btn btn-primary adm-u-pad10_30 theme-button mb-3', 'id' => 'GenerateOTP']) ?>
     </div>
-</div>
+    <div class="adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col2">
 
-<div class="row">  
-    <div class="col-md-6 col-sm-12 col-xs-12">
         <?=
-        $form->field($model, 'bank_name')->textInput([
-            'autofocus' => false,
-            'class' => 'c9n-ippt',
-            'placeholder' => 'Bank Name'
+        $form->field($model, 'bank_name', [
+            'options' => ['class' => 'form-grider cop-form design1'],
+            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+            'errorOptions' => ['class' => ' cop-form--help-block'],
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48'>{input}</div></div>{hint}\n{error}"
+        ])->textInput([
+                'autofocus' => false,
+                'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+                'placeholder' => 'Bank Name'
         ])->label('Bank Name');
         ?>
-    </div>   
-    <div class="col-md-6 col-sm-12 col-xs-12">
+    
         <?=
-        $form->field($model, 'bank_account_holder_name')->textInput([
-            'autofocus' => false,
-            'class' => 'c9n-ippt',
-            'placeholder' => 'Account Holder Name'
+        $form->field($model, 'bank_account_holder_name', [
+            'options' => ['class' => 'form-grider cop-form design1'],
+            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+            'errorOptions' => ['class' => ' cop-form--help-block'],
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48'>{input}</div></div>{hint}\n{error}"
+        ])->textInput([
+                'autofocus' => false,
+                'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+                'placeholder' => 'Account Holder Name'
         ])->label('Account Holder Name');
         ?>
-    </div>
-</div>
-
-<div class="row">  
-    <div class="col-md-6 col-sm-12 col-xs-12">
+    
         <?=
-        $form->field($model, 'bank_account_number')->textInput([
-            'autofocus' => false,
-            'class' => 'c9n-ippt',
-            'placeholder' => 'Account Number'
+        $form->field($model, 'bank_account_number', [
+            'options' => ['class' => 'form-grider cop-form design1'],
+            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+            'errorOptions' => ['class' => ' cop-form--help-block'],
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48'>{input}</div></div>{hint}\n{error}"
+        ])->textInput([
+                'autofocus' => false,
+                'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+                'placeholder' => 'Account Number'
         ])->label('Account Number');
         ?>
-    </div>   
-    <div class="col-md-6 col-sm-12 col-xs-12">
+    
         <?=
-        $form->field($model, 'ifsc_code')->textInput([
-            'autofocus' => false,
-            'class' => 'c9n-ippt',
-            'placeholder' => 'IFSC Code'
+        $form->field($model, 'ifsc_code', [
+            'options' => ['class' => 'form-grider cop-form design1'],
+            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+            'errorOptions' => ['class' => ' cop-form--help-block'],
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48'>{input}</div></div>{hint}\n{error}"
+        ])->textInput([
+                'autofocus' => false,
+                'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+                'placeholder' => 'IFSC Code'
         ])->label('IFSC Code');
         ?>
-    </div>
-    <div class="col-md-6 col-sm-12">
+    
         <?php if (empty($model->media_id1)): ?>
             <?=
             $form->field($model, 'media_id1', [
@@ -120,15 +133,26 @@ $form = ActiveForm::begin([
         <?php else:
             $cdn = common\models\Media::getCdnPathById($model->media_id1);
             ?>
-            <div class="form-group">
-                <label class="control-label">Copy of passbook</label>
-                <figure data-fancybox="gallery" href="<?= $cdn ?>">
-                    <img height="100" width="200" src="<?= $cdn ?>" alt="image">
-                </figure>
+            <div class="form-grider cop-form design1 required has-success">
+                <div class="head-wrapper">
+                    <div class="head-wrapper__title label-required">
+                        <label class="head-wrapper__title-label fs14__medium">
+                        Copy of passbook
+                        </label>
+                    </div>
+                </div>
+            <div class="cop-form--container">
+                <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+                    <figure data-fancybox="gallery" href="<?= $cdn ?>">
+                        <img height="100" width="200" src="<?= $cdn ?>" alt="image">
+                    </figure>
+                </div>
+            </div>
+            <p class="cop-form--help-block"></p>
             </div>
         <?php endif; ?>
-    </div>
-    <div class="col-md-6 col-sm-12">
+  
+   
         <?php if (empty($model->media_id2)): ?>
             <?=
             $form->field($model, 'media_id2', [
@@ -140,192 +164,229 @@ $form = ActiveForm::begin([
         else:
             $cdn = common\models\Media::getCdnPathById($model->media_id2);
             ?>
-            <div class="form-group">
-                <label class="control-label">Other Media</label>
-                <figure data-fancybox="gallery" href="<?= Yii::$app->amazons3->getPrivateMediaUrl($cdn) ?>">
-                    <img height="100" width="200" src="<?= Yii::$app->amazons3->getPrivateMediaUrl($cdn) ?>" alt="image">
-                </figure>
+            <div class="form-grider cop-form design1 required has-success">
+                <div class="head-wrapper">
+                    <div class="head-wrapper__title label-required">
+                        <label class="head-wrapper__title-label fs14__medium">
+                        Other Media
+                        </label>
+                    </div>
+                </div>
+                <div class="cop-form--container">
+                    <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+                        <figure data-fancybox="gallery" href="<?= Yii::$app->amazons3->getPrivateMediaUrl($cdn) ?>">
+                            <img height="100" width="200" src="<?= Yii::$app->amazons3->getPrivateMediaUrl($cdn) ?>" alt="image">
+                        </figure>
+                    </div>
+                </div>
+                <p class="cop-form--help-block"></p>
             </div>
         <?php endif; ?>
     </div>
-    
-</div>
-
-<div class="row">
-    <div class="col-md-12 col-xs-12">
-        <div class="form-group">
-            <div class="grouping equal-button grouping__leftAligned">
-                <?= Html::submitButton('Update', ['class' => 'button blue small', 'name' => 'class-button']) ?>
-                <a href="<?= Url::toRoute(['/modules/study-center/approved']) ?>" class="button grey small">Close</a>            
-            </div>
-        </div>
+    <div class="adm-u-flexed adm-u-justify-start cmt-20">
+        <?= Html::submitButton('Update', ['class' => 'btn btn-primary adm-u-pad10_30 theme-button mb-3', 'name' => 'class-button']) ?>
+        <a href="<?= Url::toRoute(['/modules/study-center/approved']) ?>" class="btn  adm-u-pad10_30 ml-3 mb-3 btn-secondary">Close</a>            
     </div>
-</div>
-
-<div class="row">
-    <div class="col-md-6 col-sm-12 col-xs-12">
+    <div class="adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col2">
         <?=
-        $form->field($model, 'name')->textInput([
+        $form->field($model, 'name', [
+            'options' => ['class' => 'form-grider cop-form design1'],
+            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+            'errorOptions' => ['class' => ' cop-form--help-block'],
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48'>{input}</div></div>{hint}\n{error}"
+        ])->textInput([
             'autofocus' => false,
-            'class' => 'c9n-ippt',
+            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
             'placeholder' => 'Study Center Name',
             'readonly' => true,
             'id' => 'studycenter-name'
         ])->label('Study Center Name');
         ?>
-    </div>  
-    <div class="col-md-6 col-sm-6 col-xs-12">
+    
         <?=
-        $form->field($model, 'school')->textInput([
+        $form->field($model, 'school', [
+            'options' => ['class' => 'form-grider cop-form design1'],
+            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+            'errorOptions' => ['class' => ' cop-form--help-block'],
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48'>{input}</div></div>{hint}\n{error}"
+        ])->textInput([
             'autofocus' => false,
-            'class' => 'c9n-ippt',
+            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
             'readonly' => true
         ])->label('School');
         ?>
-    </div>
-</div>
-
-<div class="row">
-    <div class="col-md-6 col-sm-6 col-xs-12">
+    
         <?=
-        $form->field($model, 'address1')->textInput([
+        $form->field($model, 'address1', [
+            'options' => ['class' => 'form-grider cop-form design1'],
+            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+            'errorOptions' => ['class' => ' cop-form--help-block'],
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48'>{input}</div></div>{hint}\n{error}"
+        ])->textInput([
             'autofocus' => false,
-            'class' => 'c9n-ippt',
+            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
             'readonly' => true
         ])->label('Address Line 1');
         ?>
-    </div>
-    <div class="col-md-6 col-sm-6 col-xs-12">
+    
         <?=
-        $form->field($model, 'address2')->textInput([
+        $form->field($model, 'address2', [
+            'options' => ['class' => 'form-grider cop-form design1'],
+            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+            'errorOptions' => ['class' => ' cop-form--help-block'],
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48'>{input}</div></div>{hint}\n{error}"
+        ])->textInput([
             'autofocus' => false,
-            'class' => 'c9n-ippt',
+            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
             'readonly' => true
         ])->label('Address Line 2');
         ?>
-    </div>
-</div>
-<div class="row">
-    <div class="col-md-6 col-sm-6 col-xs-12">
+    
         <?=
-                $form->field($model, 'country_code', [
-                'template' => "{label}\n{input}\n{hint}\n{error}",
+        $form->field($model, 'country_code', [
+            'options' => ['class' => 'form-grider cop-form design1'],
+            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+            'errorOptions' => ['class' => ' cop-form--help-block'],
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title '>{label}</div></div><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48'>{input}</div></div>{hint}\n{error}"
+
             ])
             ->dropDownList(common\models\location\Country::getCountryDropdown(), ['class' => 'chzn-select country', 'prompt' => 'Select Country', 'disabled' => true]
             )->label('Country');
         ?>
-    </div>
-    <div class="col-md-6 col-sm-6 col-xs-12">
+    
         <?=
-                $form->field($model, 'state_code', [
-                    'template' => "{label}\n{input}\n{hint}\n{error}",
+        $form->field($model, 'state_code', [
+            'options' => ['class' => 'form-grider cop-form design1'],
+            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+            'errorOptions' => ['class' => ' cop-form--help-block'],
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title '>{label}</div></div><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48'>{input}</div></div>{hint}\n{error}"
+
                 ])
                 ->dropDownList(
                         $stateList, ['class' => 'chzn-select state', 'prompt' => 'Select State', 'disabled' => true]
                 )->label('State');
         ?>
-    </div>
-    <div class="col-md-6 col-sm-6 col-xs-12">
+    
         <?=
-                $form->field($model, 'district_code', [
-                    'template' => "{label}\n{input}\n{hint}\n{error}",
+        $form->field($model, 'district_code', [
+            'options' => ['class' => 'form-grider cop-form design1'],
+            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+            'errorOptions' => ['class' => ' cop-form--help-block'],
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title '>{label}</div></div><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48'>{input}</div></div>{hint}\n{error}"
+
                 ])
                 ->dropDownList(
                         $districtList, ['class' => 'chzn-select district', 'prompt' => 'Select District', 'disabled' => true]
                 )->label('District');
         ?>
-    </div>
-    <div class="col-md-6 col-sm-6 col-xs-12">
+    
         <?=
-        $form->field($model, 'pincode')->textInput([
+        $form->field($model, 'pincode', [
+            'options' => ['class' => 'form-grider cop-form design1'],
+            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+            'errorOptions' => ['class' => ' cop-form--help-block'],
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48'>{input}</div></div>{hint}\n{error}"
+        ])->textInput([
             'autofocus' => false,
             'maxlength' => 6,
-            'class' => 'c9n-ippt',
+            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
             'placeholder' => 'Pin code',
             'readonly' => true
         ]);
         ?>
-    </div> 
-</div>
-<div class="row">
-    <div class="col-md-6 col-sm-6 col-xs-12">
+    
         <?=
-                $form->field($model, 'gender_for', [
-                    'template' => "{label}\n{input}\n{hint}\n{error}",
+        $form->field($model, 'gender_for', [
+            'options' => ['class' => 'form-grider cop-form design1'],
+            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+            'errorOptions' => ['class' => ' cop-form--help-block'],
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title '>{label}</div></div><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48'>{input}</div></div>{hint}\n{error}"
+
                 ])
                 ->dropDownList(
                         \common\models\StudyCenter::getGenderForList(), ['class' => 'chzn-select',  'prompt' => 'Select Gender', 'disabled' => true]
                 )->label('Gender');
         ?>
-    </div>    
-    <div class="col-md-6 col-sm-6 col-xs-12">
+    
         <?=
-                $form->field($model, 'is_science', [
-                    'template' => "{label}\n{input}\n{hint}\n{error}",
+        $form->field($model, 'is_science', [
+            'options' => ['class' => 'form-grider cop-form design1'],
+            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+            'errorOptions' => ['class' => ' cop-form--help-block'],
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title '>{label}</div></div><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48'>{input}</div></div>{hint}\n{error}"
+
                 ])
                 ->dropDownList(
                         ['N' => 'No', 'Y' => 'Yes'], ['class' => 'chzn-select', 'disabled' => true]
                 )->label('Is Science');
         ?>
-    </div>
-</div>
-<div class="row">
-    <div class="col-md-6 col-sm-6 col-xs-12">
+    
         <?=
-                $form->field($model, 'jail', [
-                    'template' => "{label}\n{input}\n{hint}\n{error}",
+        $form->field($model, 'jail', [
+            'options' => ['class' => 'form-grider cop-form design1'],
+            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+            'errorOptions' => ['class' => ' cop-form--help-block'],
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title '>{label}</div></div><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48'>{input}</div></div>{hint}\n{error}"
+
                 ])
                 ->dropDownList(
                         [ 'N' => 'No', 'Y' => 'Yes'], ['class' => 'chzn-select', 'disabled' => true]
                 )->label('Is Jail');
         ?>
-    </div>
-    <div class="col-md-6 col-sm-6 col-xs-12">
+    
         <?=
-                $form->field($model, 'type', [
-                    'template' => "{label}\n{input}\n{hint}\n{error}",
+        $form->field($model, 'type', [
+            'options' => ['class' => 'form-grider cop-form design1'],
+            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+            'errorOptions' => ['class' => ' cop-form--help-block'],
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title '>{label}</div></div><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48'>{input}</div></div>{hint}\n{error}"
+
                 ])
                 ->dropDownList(
                         [ '1' => 'Type 1', '2' => 'Type 2', '3' => 'Type 3'], ['class' => 'chzn-select', 'disabled' => true]
                 )->label('Type');
         ?>
-    </div>
-</div>
-<div class="row">
-    <div class="col-md-6 col-sm-6 col-xs-12">
+    
         <?=
-                $form->field($model, 'is_army', [
-                    'template' => "{label}\n{input}\n{hint}\n{error}",
+        $form->field($model, 'is_army', [
+            'options' => ['class' => 'form-grider cop-form design1'],
+            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+            'errorOptions' => ['class' => ' cop-form--help-block'],
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title '>{label}</div></div><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48'>{input}</div></div>{hint}\n{error}"
+
                 ])
                 ->dropDownList(
                         [ 0 => 'No', 1 => 'Yes'], ['class' => 'chzn-select', 'disabled' => true]
                 )->label('Is Army');
         ?>
-    </div>
-    <div class="col-md-6 col-sm-6 col-xs-12">
+    
         <?=
-                $form->field($model, 'command_id', [
-                    'template' => "{label}\n{input}\n{hint}\n{error}",
+        $form->field($model, 'command_id', [
+            'options' => ['class' => 'form-grider cop-form design1'],
+            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+            'errorOptions' => ['class' => ' cop-form--help-block'],
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title '>{label}</div></div><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48'>{input}</div></div>{hint}\n{error}"
+
                 ])
                 ->dropDownList(
                         \frontend\models\RegistrationForm::getCommandCenter(), ['class' => 'chzn-select', 'prompt' => 'Select Command Center', 'disabled' => true]
                 )->label('Command Center Name');
         ?>
-    </div>
-</div>
-<div class="row">  
-    <div class="col-md-6 col-sm-6 col-xs-12">
+    
         <?=
-                $form->field($model, 'phone_no')->textInput([
-                    'autofocus' => false,
-                    'class' => 'c9n-ippt',
-                    'readonly' => true
+        $form->field($model, 'phone_no', [
+            'options' => ['class' => 'form-grider cop-form design1'],
+            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+            'errorOptions' => ['class' => ' cop-form--help-block'],
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48'>{input}</div></div>{hint}\n{error}"
+        ])->textInput([
+            'autofocus' => false,
+            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+            'readonly' => true
                 ])->label('Phone Number');
         ?>
     
     </div>
-</div>
-
 <?php ActiveForm::end(); ?>
 
 <div id="ShowModal" data-email="" data-mobile="" data-guid="<?= $model->guid ?>"></div>

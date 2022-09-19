@@ -3,67 +3,75 @@
 use yii\helpers\Html;
 use yii\grid\GridView;
 use yii\widgets\Pjax;
+use yii\helpers\Url;
 
-$this->title = 'Examination Paper Summary';
+$this->title = 'Examination Paper Summary / Examination Papers';
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
+
+$this->params['breadcrumb'][] = ['label' => 'Dashboard', 'url' => Url::toRoute(['home/index'])];
+$this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
 
 $this->registerJs('ExaminerController.summary()');
 ?>
-<?= $this->render('/layouts/partials/_breadcrumb.php') ?>
-<div class="page-main-content">
-    <section class="container" >
-        <div class="content-wrap">
-            <div class="row">
-                <div class="col-md-12 col-sm-12 col-xs-12">
-                    <?= $this->render('/layouts/partials/flash-message.php') ?>
-                    <section class="widget__wrapper">
-                        <div class="table__structure table__structure-scrollable">
-                            <div class="table__structure__head">
-                                <div class="section-head res-just-end">
-                                    <div class="section-head--title section-head--title-only">Examination Papers</div>
-                                    <div class="section-head__optionSets">
-                                        <div class="section-head__optionSets--addButton">
-                                        <?php if(Yii::$app->user->hasExaminerRole()):?>
-                                            <a href="<?= yii\helpers\Url::toRoute(['modules/examiner/upload-secondary-exam']) ?>">Upload</a>
-                                        <?php endif;?>
-                                        </div>
-                                        <div class="section-head__optionSets--dropdown cog-select">
-                                            <select class="chzn-select moreActionPerform">
-                                                <option value="">More Options</option>
-                                                <?php if(Yii::$app->user->hasExaminerRole()):?>
-                                                    <option value="delete-all">Delete All</option>
-                                                <?php endif;?>
-                                                <option value="download-all">Download All</option>
-                                                <option value="verified-all">Mark As Verified</option>
-                                            </select>
-                                        </div>
-                                    </div>
+<!-- Main container -->
+<?= \backend\widgets\breadcrumb\BreadcrumbWidget::widget() ?>
+<div class="adm-c-mainContainer">
+    <div class="adm-c-alert__customized">
+        <?= $this->render('/layouts/partials/flash-message.php') ?>
+    </div>
+    <section class="adm-c-tableGrid  adm-c-tableGrid-xs design2" >
+        <div class="adm-c-tableGrid__wrapper">  
+             <div class="adm-c-tableGrid__wrapper__head">                
+                <div class="table__structure__head">
+                    <div class="section-head res-just-end">
+                        <div class="section-head--title section-head--title-only">Examination Papers</div>
+                        <div class="section-head__optionSets">
+                            <div class="section-head__optionSets--addButton">
+                            <?php if(Yii::$app->user->hasExaminerRole()):?>
+                                <a href="<?= yii\helpers\Url::toRoute(['modules/examiner/upload-secondary-exam']) ?>">Upload</a>
+                            <?php endif;?>
+                            </div>
+                            <div class="section-head__optionSets--dropdown cog-select">
+                                <select class="chzn-select moreActionPerform">
+                                    <option value="">More Options</option>
+                                    <?php if(Yii::$app->user->hasExaminerRole()):?>
+                                        <option value="delete-all">Delete All</option>
+                                    <?php endif;?>
+                                    <option value="download-all">Download All</option>
+                                    <option value="verified-all">Mark As Verified</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="table__structure__head second">
+                    <div class="section-head">
+                        <div class="section-head--title">
+                            <div class="section-head--title--txt">Show</div>
+                            <div class="section-head--title--dropdown cog-select">
+                                <select class="chzn-select" name="ExaminationPaperSearch[pagesize]">
+                                    <option value="10" <?= ($searchModel->pagesize == 10) ? 'selected="selected"' : '' ?>>10</option> 
+                                    <option value="30" <?= ($searchModel->pagesize == 30) ? 'selected="selected"' : '' ?>>30</option>
+                                    <option value="50" <?= ($searchModel->pagesize == 50 || empty($searchModel->pagesize)) ? 'selected="selected"' : '' ?>>50</option>
+                                    <option value="100" <?= ($searchModel->pagesize == 100) ? 'selected="selected"' : '' ?>>100</option>
+                                </select>
+                            </div>
+                            <div class="section-head--title--txt section-head--title--res-hide480">entries</div>
+                        </div>
+                        <div class="section-head__optionSets">
+                            <div class="section-head__optionSets--search">
+                                <div class="form-group">
+                                    <input type="text" name="ExaminationPaperSearch[search]" placeholder="Search here..." />
+                                    <button type="button" class="search-btn"><i class="fa fa-search"></i></button>
                                 </div>
                             </div>
-                            <div class="table__structure__head second">
-                                <div class="section-head">
-                                    <div class="section-head--title">
-                                        <div class="section-head--title--txt">Show</div>
-                                        <div class="section-head--title--dropdown cog-select">
-                                            <select class="chzn-select" name="ExaminationPaperSearch[pagesize]">
-                                                <option value="10" <?= ($searchModel->pagesize == 10) ? 'selected="selected"' : '' ?>>10</option> 
-                                                <option value="30" <?= ($searchModel->pagesize == 30) ? 'selected="selected"' : '' ?>>30</option>
-                                                <option value="50" <?= ($searchModel->pagesize == 50 || empty($searchModel->pagesize)) ? 'selected="selected"' : '' ?>>50</option>
-                                                <option value="100" <?= ($searchModel->pagesize == 100) ? 'selected="selected"' : '' ?>>100</option>
-                                            </select>
-                                        </div>
-                                        <div class="section-head--title--txt section-head--title--res-hide480">entries</div>
-                                    </div>
-                                    <div class="section-head__optionSets">
-                                        <div class="section-head__optionSets--search">
-                                            <div class="form-group">
-                                                <input type="text" name="ExaminationPaperSearch[search]" placeholder="Search here..." />
-                                                <button type="button" class="search-btn"><i class="fa fa-search"></i></button>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="adm-c-tableGrid__container">
+                <div class="table__structure table__structure-scrollable">
+                   
                             <?php
                             Pjax::begin(['id' => 'examinerSubjectList']);
                             $gridView = GridView::begin([
@@ -167,9 +175,10 @@ $this->registerJs('ExaminerController.summary()');
                             ?>
                             <?php Pjax::end() ?>
                         </div>
-                    </section>
-                </div> 
-            </div>
-        </div>
-    </section>
-</div> 
+                    </div>
+                </div>
+        </section>
+    </div>
+
+            
+   
