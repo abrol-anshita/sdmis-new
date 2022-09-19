@@ -257,7 +257,6 @@ class AuthController extends AppController
             Yii::$app->student->login($model, 3600 * 60 * 60);
         }
         
-
         $userConnectionModel = \common\models\UserConnection::findByUserId($user['id']);
         if (isset($userConnectionModel)  && !empty($userConnectionModel)) {
             if (!empty($userConnectionModel['study_center_id'])) {
