@@ -185,7 +185,7 @@ $actionDropdown = "<div class='cog-select'>"
                                                         return '<li><a  class="dropdown-item" href="' . yii\helpers\Url::toRoute(['auto-login', 'guid' => $model->guid]) . '" target ="_blank"><i class="icon fa fa-key"></i> Auto Login</a></li>';
                                                     },
                                                     'delete' => function ($url, $model, $key) {
-                                                        return '<li  class="dropdown-item" class="red"><a href="' . yii\helpers\Url::toRoute(['delete', 'guid' => $model->guid]) . '" class ="deleteRecord"><i class="icon fa fa-trash"></i> Delete</a></li>';
+                                                        return '<li  class="dropdown-item" class="red"><a href="' . yii\helpers\Url::toRoute(['delete', 'guid' => $model->guid]) . '" class ="dropdown-item deleteConfirmation"><i class="icon fa fa-trash"></i> Delete</a></li>';
                                                     },
                                                 ],
                                                 'headerOptions' => [

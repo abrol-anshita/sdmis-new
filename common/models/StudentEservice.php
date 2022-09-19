@@ -337,6 +337,26 @@ class StudentEservice extends BaseStudentEservice
         $studentSubjectModel = new StudentSubject();
         $studentSubjectModel->saveRecord($data);
     }
+    
+    public static function removeSubject($model, $studentId)
+    {
+        $params = [
+            'resultCount' => ModelCache::RETURN_ONE,
+           // 'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+            'subjectCode' => $model->updated_details
+        ];
+        $studentSubject = StudentSubject::findByStudentId($studentId, $params);
+       // print_r($model);exit;
+        $model->comments = json_encode($studentSubject);
+        $model->save();
+        $params = [
+            'resultCount' => ModelCache::RETURN_ONE,
+            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+            'subjectCode' => $model->updated_details
+        ];
+        $studentSubject = StudentSubject::findByStudentId($studentId, $params);
+        $studentSubject->delete();
+    }
 
     public static function changeSubjects($model, $studentId)
     {

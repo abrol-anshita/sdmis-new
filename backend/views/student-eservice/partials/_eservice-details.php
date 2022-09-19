@@ -18,7 +18,7 @@
               <ul class="adm-c-readOnly__screen__container__grid col2">
                 <li class="adm-c-readOnly__screen__container__list">
                   <div class="field-label">Request ID</div>
-                  <div class="field-value">220706320006</div>
+                  <div class="field-value"><?= $model->request_id ?></div>
                 </li>
                 <li class="adm-c-readOnly__screen__container__list">
                   <div class="field-label">Request Date</div>

@@ -5,61 +5,54 @@ use yii\helpers\ArrayHelper;
 use yii\bootstrap\ActiveForm;
 
 $this->title =  "Accreditation Form";
+$this->params['breadcrumb'][] = ['label' => 'Dashboard', 'url' => Url::toRoute(['home/index'])];
+$this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
+
 $this->registerJs('ExaminerController.upload()');
 ?>
 <?php
 $form = ActiveForm::begin([
-            'id' => 'studyCenterForm',
-            'options' => [
-                'class' => 'widget__wrapper-searchFilter',
-                'autocomplete' => 'off'
-            ],
-        ]);
+    'id' => 'studyCenterForm',
+    'options' => [
+    'class' => 'widget__wrapper-searchFilter',
+    'autocomplete' => 'off'
+    ],
+]);
 ?>
-<?= $this->render('/layouts/partials/_breadcrumb.php') ?>
-<div class="page-main-content">
-    <div class="container">
-        <div class="row">
-            <div class="col-md-12 col-xs-12">
-                <?= $this->render('/layouts/partials/flash-message.php') ?>
-                <section class="widget__wrapper">
-                    <div class="row">
-                        
-                        <div class="col-md-6 col-xs-6">
+<!-- Main container -->
+<?= \backend\widgets\breadcrumb\BreadcrumbWidget::widget() ?>
+<div class="adm-c-mainContainer">
+    <div class="adm-c-alert__customized">
+        <?= $this->render('/layouts/partials/flash-message.php') ?>
+    </div>
+    <div class="adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col2">
                             <?=
-                            $form->field($model, 'accreditation_date')->textInput([
+                            $form->field($model, 'accreditation_date', [
+                                'options' => ['class' => 'form-grider cop-form design1'],
+                                'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+                                'errorOptions' => ['class' => ' cop-form--help-block'],
+                                'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'>{input}</div>{hint}\n{error}"
+                            ])->textInput([
                                 'autofocus' => false,
                                 'data-date-end-date'=> "0d",
-                                'class' => 'c9n-ippt selectdatePicker',
+                                'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 selectdatePicker',
                                 'placeholder' => 'Accreditation Date'
                             ]);
                             ?>
-                        </div>
-                        <div class="col-md-6 col-sm-6">
+        
                             <?=
                                 $form->field($model, 'file', [
-                                    'template' => "{label}\n<div class='custom-upload'><input  type='text' class='showFile' placeholder='Upload Image/Pdf file...' /><label><span class='custom-upload--button'><i class='fa fa-upload'></i>Browse… 
-                                {input}</span></label></div>\n{error}",
-                                ])->fileInput(['class' => 'hide filepicker'])->label('Select File')
+                                    'options' => ['class' => 'form-grider cop-form design1'],
+                                    'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+                                    'errorOptions' => ['class' => ' cop-form--help-block'],
+                                    'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container custom-upload'><input  type='text' class='cop-form--container-field fs14__regular adm-u-fieldHeight48 showFile' placeholder='Upload Image/Pdf file...' /><label><span class='custom-upload--button'><i class='fa fa-upload'></i>Browse… 
+                                        {input}</span></label></div>\n{error}",
+                                ])->fileInput(['class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 hide filepicker'])->label('Select File')
                             ?>
-                        </div>
-                        
-                    </div>
-                    <div class="row">
-                        <div class="col-md-12 col-xs-12">
-                            <div class="form-group">
-                                <div class="grouping equal-button grouping__leftAligned">
-                                    <?= Html::submitButton('Save' , ['class' => 'button blue small', 'name' => 'button']) ?>
-                                    <a href="<?= Url::toRoute(['/modules/study-center/accreditation-save']) ?>" class="button grey small">Cancel</a>            
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    
-                </section>
+            <div class="adm-u-flexed adm-u-justify-start cmt-20">
+                <?= Html::submitButton('Save' , ['class' => 'btn btn-primary adm-u-pad10_30 theme-button mb-3', 'name' => 'button']) ?>
+                <a href="<?= Url::toRoute(['/modules/study-center/accreditation-save']) ?>" class="btn  adm-u-pad10_30 ml-3 mb-3 btn-secondary">Cancel</a>            
             </div>
         </div>
     </div>
-</div>
-
 <?php ActiveForm::end(); ?>

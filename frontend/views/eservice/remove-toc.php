@@ -20,7 +20,7 @@ $form = \yii\bootstrap\ActiveForm::begin([
 <div class="container">
     <div class="row">
         <div class="col-12">
-            <div class="is__section-head">Add Subject Form For Stream <?= Yii::$app->student->identity->stream_code ?> | 
+            <div class="is__section-head">Remove TOC Subject Form For Stream <?= Yii::$app->student->identity->stream_code ?> | 
                 <?= \common\models\Course::getNameByCode(Yii::$app->student->identity->course_code) ?></div>
             <?= $this->render('/layouts/partials/flash-message.php') ?>
             <div class="is__accordion">
@@ -93,7 +93,7 @@ $form = \yii\bootstrap\ActiveForm::begin([
                             <h5 class="mb-0">
                                 <button class="btn btn-link" data-toggle="collapse" data-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
                                     <span class="is__accordion__header--icon"><i class="fa fa-bars"></i></span>
-                                    <span class="is__accordion__header--title">TOC Subjects</span>
+                                    <span class="is__accordion__header--title">Already Taken TOC Subjects</span>
                                 </button>
                             </h5>
                         </div>
@@ -124,7 +124,7 @@ $form = \yii\bootstrap\ActiveForm::begin([
                             <h5 class="mb-0">
                                 <button class="btn btn-link" data-toggle="collapse" data-target="#collapseThree" aria-expanded="true" aria-controls="collapseThree">
                                     <span class="is__accordion__header--icon"><i class="fa fa-minus"></i></span>
-                                    <span class="is__accordion__header--title">Remove Subjects</span>
+                                    <span class="is__accordion__header--title">Choose any Subject to remove</span>
                                 </button>
                             </h5>
                         </div>
@@ -146,7 +146,6 @@ $form = \yii\bootstrap\ActiveForm::begin([
                                         </div>
                          </div>
                        <?= $this->render('partials/_payment-gateway'); ?>
-                        <?= \yii\helpers\Html::submitButton('Remove Subject', ['class' => 'button blue small pull-right', 'name' => 'button']) ?>
                         </div> 
                     </div>
             </div>

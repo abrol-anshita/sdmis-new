@@ -6,6 +6,7 @@
                 overflow: auto;
                 @include calc(height, '100%');
                 @extend .scrollBar-smallWidth;
+                min-height: 400px;
             }
         }
     }
