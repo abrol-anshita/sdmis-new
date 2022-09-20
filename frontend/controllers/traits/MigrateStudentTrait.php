@@ -30,24 +30,42 @@ trait MigrateStudentTrait
 
     public function actionMigrateStudent()
     {
-        if($this->_studentModel->stream_code == Stream::STREAM_5CODE){
+        if ($this->_studentModel->stream_code == Stream::STREAM_5CODE) {
             $isEligibleForLevelChange = Student::isEligibleForLevelChange($this->_studentModel->id);
-            if($isEligibleForLevelChange['status'] == false){
+            if ($isEligibleForLevelChange['status'] == false) {
                 throw new \components\exceptions\AppException($isEligibleForLevelChange['message']);
             }
-        }else{
+        } else {
             $isEligibleForSrSecondary = \common\models\Student::isEligibleForSrSecondary($this->studentId);
-            if($isEligibleForSrSecondary['status'] == false){
+            if ($isEligibleForSrSecondary['status'] == false) {
                 throw new \components\exceptions\AppException($isEligibleForSrSecondary['message']);
             }
         }
-        
+
+        $nameParams = [
+            'name' => strtolower($this->_studentModel->name),
+            'motherName' => strtolower($this->_studentModel->mother_name),
+            'fatherName' => strtolower($this->_studentModel->father_name),
+            'dob' => date('Y-m-d', strtotime($this->_studentModel->date_of_birth)),
+            'gender' => strtolower($this->_studentModel->gender),
+        ];
+        $newStudentDataString = \components\Helper::convertParamsToString($nameParams);
+        $existStudentModel = Student::findByMasterName($newStudentDataString, [
+            'courseCode' => \common\models\Course::SENIOR_SECONDARY,
+            // 'existOnly' => true,
+            'isDeleted' => false,
+        ]);
+
+        if ($existStudentModel) {
+            return $this->render('/registration/partials/_duplicate-student-modal', ['studentModel' => $existStudentModel, 'showBackBtn' => true]);
+        }
+
         $transaction = Yii::$app->db->beginTransaction();
         try {
             $studentModel = new Student;
             $this->_copyBasicDetails($studentModel, $this->_studentModel);
             $this->_copyOtherDetails($studentModel, $this->_studentModel);
-            if(!$studentModel->validate()){
+            if (!$studentModel->validate()) {
                 throw new \components\exceptions\AppException(\components\Helper::convertModelErrorsToString($studentModel->getErrors()));
                 $transaction->rollBack();
             }
@@ -56,10 +74,9 @@ trait MigrateStudentTrait
             $this->_copyDocument($studentModel->id);
             $this->_updateParent($studentModel->id);
             $transaction->commit();
-            $this->setSuccessMessage('Your details have been successfully copied for '. Course::getNameByCode($studentModel->course_code) .'. Please go to your dashboard and fill the other form details');
+            $this->setSuccessMessage('Your details have been successfully copied for ' . Course::getNameByCode($studentModel->course_code) . '. Please go to your dashboard and fill the other form details');
             return $this->redirect(['/home/dashboard']);
-        }
-        catch (\Exception $ex) {
+        } catch (\Exception $ex) {
             $transaction->rollBack();
             throw new \components\exceptions\AppException($ex->getMessage());
         }
@@ -67,26 +84,26 @@ trait MigrateStudentTrait
 
     private function _copyBasicDetails($studentModel, $studentExistingData, $params = [])
     {
-        if($studentExistingData->stream_code == Stream::STREAM_5CODE){
+        if ($studentExistingData->stream_code == Stream::STREAM_5CODE) {
             $nextCourse = Student::getNextObeCourse($studentExistingData->course_code);
             $streamCode = in_array($nextCourse, [Course::OBE_LEVEL_A, Course::OBE_LEVEL_B, Course::OBE_LEVEL_C]) ? Stream::STREAM_5CODE : Stream::STREAM_1CODE;
             $blockCode = Block::getActiveBlock($streamCode);
-            
-            if(empty($blockCode)){
-                throw new \components\exceptions\AppException('No active block found for stream-'. $streamCode);
+
+            if (empty($blockCode)) {
+                throw new \components\exceptions\AppException('No active block found for stream-' . $streamCode);
             }
-            
+
             $studentModel->academic_year_code = AcademicYear::getActiveAcademicYearCode($streamCode);
             $studentModel->stream_code = $streamCode;
             $studentModel->block_code = $blockCode;
             $studentModel->course_code = $nextCourse;
-        }else{
+        } else {
             $studentModel->academic_year_code = !empty($params['academicYearCode']) ? $params['academicYearCode'] : AcademicYear::getActiveAcademicYearCode(Stream::STREAM_1CODE);
             $studentModel->stream_code = !empty($params['streamCode']) ? $params['streamCode'] : Stream::STREAM_1CODE;
             $studentModel->block_code = !empty($params['blockCode']) ? $params['blockCode'] : \common\models\Block::getActiveBlock(Stream::STREAM_1CODE);
             $studentModel->course_code = !empty($params['courseCode']) ? $params['courseCode'] : \common\models\Course::SENIOR_SECONDARY;
         }
-        
+
         $studentModel->regional_code = $studentExistingData->regional_code;
         $studentModel->identity_type = $studentExistingData->identity_type;
         $studentModel->identity_no = $studentExistingData->identity_no;
@@ -103,21 +120,21 @@ trait MigrateStudentTrait
         $studentModel->mobile_no = $studentExistingData->mobile_no;
         $studentModel->same_as_permanent_address = $studentExistingData->same_as_permanent_address;
         $studentModel->master_name = \components\Helper::convertParamsToString([
-                                        'name' => strtolower($studentModel->name),
-                                        'motherName' => strtolower($studentModel->mother_name),
-                                        'fatherName' => strtolower($studentModel->father_name),
-                                        'dob' => date('Y-m-d', strtotime($studentModel->date_of_birth)),
-                                        'gender' => strtolower($studentModel->gender),
-                                    ]);
+            'name' => strtolower($studentModel->name),
+            'motherName' => strtolower($studentModel->mother_name),
+            'fatherName' => strtolower($studentModel->father_name),
+            'dob' => date('Y-m-d', strtotime($studentModel->date_of_birth)),
+            'gender' => strtolower($studentModel->gender),
+        ]);
     }
-    
+
     private function _copyAddressDetails($studentId)
     {
         $studentAddress = \common\models\StudentAddress::findByStudentId($this->studentId, [
             'resultCount' => \common\models\caching\ModelCache::RETURN_ALL
         ]);
-        
-        if(empty($studentAddress)){
+
+        if (empty($studentAddress)) {
             return;
         }
         foreach ($studentAddress as $key => $address) {
@@ -134,7 +151,7 @@ trait MigrateStudentTrait
             $addressModel->address_type = $address['address_type'];
             $addressModel->std_code = $address['std_code'];
             $addressModel->telephone = $address['telephone'];
-            if(!$addressModel->validate()){
+            if (!$addressModel->validate()) {
                 throw new \components\exceptions\AppException(\components\Helper::convertModelErrorsToString($addressModel->getErrors()));
             }
             $addressModel->save(true);
@@ -194,13 +211,13 @@ trait MigrateStudentTrait
         $studentModel->ip_address = \components\Helper::GetUserIp();
         $studentModel->device_type = \common\models\StudentActivity::getDeviceType();
     }
-    
+
     private function _copyDocument($studentId)
     {
         $documents = \common\models\StudentDocument::findByStudentId($this->studentId, [
             'resultCount' => \common\models\caching\ModelCache::RETURN_ALL
         ]);
-        if(empty($documents)){
+        if (empty($documents)) {
             return;
         }
         foreach ($documents as $key => $value) {
@@ -208,7 +225,7 @@ trait MigrateStudentTrait
             $studentDocumentModel->setAttributes($value);
             $studentDocumentModel->student_id = $studentId;
             $studentDocumentModel->is_approved = \common\models\StudentDocument::IS_APPROVED_NO;
-            if(!$studentDocumentModel->validate()){
+            if (!$studentDocumentModel->validate()) {
                 throw new \components\exceptions\AppException(\components\Helper::convertModelErrorsToString($studentDocumentModel->getErrors()));
             }
             $studentDocumentModel->save(true);
@@ -220,79 +237,79 @@ trait MigrateStudentTrait
         $studentModel = Student::findById($this->studentId, [
             'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
         ]);
-        if(!empty($studentModel->parent_child_id)){
+        if (!empty($studentModel->parent_child_id)) {
             throw new \components\exceptions\AppException('You have already registered in senior secondary.');
         }
         $studentModel->parent_child_id = $studentId;
-        if(!$studentModel->save(true, ['parent_child_id'])){
+        if (!$studentModel->save(true, ['parent_child_id'])) {
             throw new \components\exceptions\AppException(\components\Helper::convertModelErrorsToString($studentModel->getErrors()));
         }
     }
-    
+
     public function actionMigrateStudentLogin()
     {
-        if(empty($this->studentId)){
+        if (empty($this->studentId)) {
             return $this->redirect(['/home/dashboard']);
         }
-        
+
         $studentModel = Student::findById($this->studentId);
         $loginModel = Student::findById($studentModel['parent_child_id'], [
             'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
         ]);
-        if(empty($loginModel)){
+        if (empty($loginModel)) {
             throw new \components\exceptions\AppException('Oops!! Something went wrong while loggin in');
         }
         Yii::$app->student->login($loginModel, 3600 * 60 * 60);
         return $this->redirect(['/home/dashboard']);
     }
-    
+
     public function actionChangeDetails()
     {
         $result = Student::isChangeAllowed($this->studentId);
         $resultChangeStream = Student::isStreamChangeAllowed($this->studentId);
-        if($result['status'] == false && $resultChangeStream['status'] == false){
+        if ($result['status'] == false && $resultChangeStream['status'] == false) {
             throw new \components\exceptions\AppException('You are not allowed to change your details');
         }
         $changeList = [];
-        if($result['status'] == true){
+        if ($result['status'] == true) {
             $changeList[Eservice::CHANGE_BLOCK] = 'Change Block';
         }
-        if($resultChangeStream['status'] == true){
+        if ($resultChangeStream['status'] == true) {
             $changeList[Eservice::CHANGE_STREAM] = 'Change Stream';
         }
         $model = new \frontend\models\ChangeDetailsForm;
-        if(Yii::$app->request->isPost){
+        if (Yii::$app->request->isPost) {
             $postData = Yii::$app->request->post();
             $model->load($postData);
-            if($model->change_attribute == Eservice::CHANGE_BLOCK){
+            if ($model->change_attribute == Eservice::CHANGE_BLOCK) {
                 $blockCode = \common\models\Block::getActiveBlock($this->_studentModel->stream_code);
                 return $this->redirect(['/home/change-block', 'updated_details' => Yii::$app->security->hashData($blockCode, Yii::$app->params['hashKey'])]);
             }
-            if($model->change_attribute == Eservice::CHANGE_STREAM){
+            if ($model->change_attribute == Eservice::CHANGE_STREAM) {
                 return $this->redirect(['/home/change-stream', 'updated_details' => Yii::$app->security->hashData($model->stream_code, Yii::$app->params['hashKey'])]);
             }
         }
-        
+
         return $this->render('change-details/index', [
-            'model' => $model, 
+            'model' => $model,
             'changeList' => $changeList,
             'streamCode' => $this->_studentModel->stream_code,
             'courseCode' => $this->_studentModel->course_code
         ]);
     }
-    
+
     public function actionChangeBlock($updated_details)
     {
         $studentModel = Student::findById($this->studentId, [
             'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
         ]);
         $updated_details = Yii::$app->security->validateData($updated_details, Yii::$app->params['hashKey']);
-        if(empty($updated_details)){
+        if (empty($updated_details)) {
             throw new \components\exceptions\AppException('No details to be updated found');
         }
-        if($studentModel->pay_status == Student::PAY_STATUS_UNPAID){
+        if ($studentModel->pay_status == Student::PAY_STATUS_UNPAID) {
             $activeAcademicYear = AcademicYear::getActiveAcademicYearCode($studentModel->stream_code);
-            if(!empty($studentModel) && !empty($activeAcademicYear) && $activeAcademicYear != $studentModel->academic_year_code){
+            if (!empty($studentModel) && !empty($activeAcademicYear) && $activeAcademicYear != $studentModel->academic_year_code) {
                 $studentModel->academic_year_code = $activeAcademicYear;
             }
             $studentModel->block_code = $updated_details;
@@ -300,21 +317,21 @@ trait MigrateStudentTrait
             $this->setSuccessMessage("Your application has been successfully moved to Stream 1 Block {$updated_details}");
             return $this->redirect(['/home/dashboard']);
         }
-        
+
         $studentFee = StudentFee::calculateChangeDetailsFee($this->studentId, [
             'eserviceType' => \common\models\Eservice::CHANGE_BLOCK,
             'updated_details' => $updated_details
         ]);
-        return $this->render('change-details/_view-change-details',[
+        return $this->render('change-details/_view-change-details', [
             'model' => $this->_studentModel,
             'studentFee' => $studentFee,
         ]);
     }
-    
+
     public function actionChangeStream($updated_details)
     {
         $updated_details = Yii::$app->security->validateData($updated_details, Yii::$app->params['hashKey']);
-        if(empty($updated_details)){
+        if (empty($updated_details)) {
             throw new \components\exceptions\AppException('No details to be updated found');
         }
         $studentModel = Student::findById($this->studentId, [
@@ -324,19 +341,19 @@ trait MigrateStudentTrait
             'eserviceType' => \common\models\Eservice::CHANGE_STREAM,
             'updated_details' => $updated_details
         ]);
-        return $this->render('change-details/_view-change-details',[
+        return $this->render('change-details/_view-change-details', [
             'model' => $this->_studentModel,
             'studentFee' => $studentFee,
         ]);
     }
-    
+
     public function actionChangeExamCenter()
     {
         ini_set("memory_limit", "-1");
         set_time_limit(0);
-        
+
         $isEligibleForChange = Student::isEligibleForExamCenterChange($this->studentId);
-        if($isEligibleForChange['status'] == false){
+        if ($isEligibleForChange['status'] == false) {
             $this->setErrorMessage($isEligibleForChange['message']);
             return $this->redirect(['/home/dashboard']);
         }
@@ -349,8 +366,8 @@ trait MigrateStudentTrait
         $model->student_id = $this->studentId;
         $model->examCenterData = $centerData;
         $model->mobile_no = $this->_studentModel->mobile_no;
-        
-        if(Yii::$app->request->isPost && $model->load(Yii::$app->request->post())){
+
+        if (Yii::$app->request->isPost && $model->load(Yii::$app->request->post())) {
             $centerData = ChangeExamCenterModel::getCenterData($this->_studentModel->enrollment_no, [
                 'regionalCenterCode' => $model->regional_center_code
             ]);
@@ -358,7 +375,7 @@ trait MigrateStudentTrait
             $result = $model->validateData();
             $model->supporting_document = UploadedFile::getInstance($model, 'supporting_document');
             $mediaId = $model->uploadFile();
-            if($result['status'] == true && !empty($mediaId)){
+            if ($result['status'] == true && !empty($mediaId)) {
                 $studentFee = StudentFee::calculateChangeExamCentreFee($this->studentId, [
                     'eserviceType' => Eservice::CHANGE_EXAM_CENTER,
                     'currentExamCenter' => $model->current_exam_center_id,
@@ -372,35 +389,35 @@ trait MigrateStudentTrait
                     'centerData' => $centerData,
                     'selectedCentreId' => $model->exam_center_id
                 ]);
-            }else{
+            } else {
                 $this->setErrorMessage($result['message']);
                 return $this->redirect(['/home/dashboard']);
             }
         }
-        
+
         return $this->render('exam-center/_change-exam-center.php', [
             'model' => $model,
             'centerData' => $centerData
         ]);
     }
-    
-    
+
+
     public function actionGetExamCentre()
     {
         $postData = Yii::$app->request->post();
-        if(empty($postData) || empty($postData['regionalCenterCode'])){
+        if (empty($postData) || empty($postData['regionalCenterCode'])) {
             return \components\Helper::outputJsonResponse(['success' => 0]);
         }
-        
+
         $centerData = ChangeExamCenterModel::getCenterData($this->_studentModel->enrollment_no, [
             'regionalCenterCode' => $postData['regionalCenterCode']
         ]);
         $centerList = [];
-        if(!empty($centerData) &&  !empty($centerData['listOfExamCenters'])){
+        if (!empty($centerData) &&  !empty($centerData['listOfExamCenters'])) {
             $centerList = yii\helpers\ArrayHelper::map($centerData['listOfExamCenters'], 'id', 'name');
         }
-        
-        if(empty($centerList)){
+
+        if (empty($centerList)) {
             return  \components\Helper::outputJsonResponse(['success' => 0]);
         }
         asort($centerList);
@@ -412,7 +429,7 @@ trait MigrateStudentTrait
     public function actionSendOtp()
     {
         $email = Yii::$app->student->identity->email;
-        if(!empty(Yii::$app->student->identity->parent_child_id)){
+        if (!empty(Yii::$app->student->identity->parent_child_id)) {
             $email = Yii::$app->student->identity->alternate_email;
         }
         try {
@@ -421,20 +438,19 @@ trait MigrateStudentTrait
                 'email' => $email,
                 'mobile' => Yii::$app->student->identity->mobile_no,
             ]);
-        }
-        catch (\Exception $ex) {
+        } catch (\Exception $ex) {
             throw new \components\exceptions\AppException("While sending email or otp raise error.");
         }
 
         return \components\Helper::outputJsonResponse([
-                    'status' => 1,
-                    'modal' => $this->renderAjax('partials/_otp_modal'),
-                    'emailOtpId' => $sendOtp['emailOtpId'],
-                    'mobileOtpId' => $sendOtp['mobileOtpId'],
-                    'message' => 'Otp Send successfully to Mobile: ' . Yii::$app->student->identity->mobile_no. ' and email: '.$email 
+            'status' => 1,
+            'modal' => $this->renderAjax('partials/_otp_modal'),
+            'emailOtpId' => $sendOtp['emailOtpId'],
+            'mobileOtpId' => $sendOtp['mobileOtpId'],
+            'message' => 'Otp Send successfully to Mobile: ' . Yii::$app->student->identity->mobile_no . ' and email: ' . $email
         ]);
     }
-    
+
     private function generateAndSendOtp($params = [])
     {
         //Send OTP in email
@@ -442,7 +458,7 @@ trait MigrateStudentTrait
             $emailOtpLogModel = \common\models\OtpLogs::generateOtp(\common\models\OtpLogs::EMAIL_OTP, $params['email']);
             Yii::$app->email->sendRegistrationOtpEmail($params['email'], $params['name'], $emailOtpLogModel->otp);
         }
-        
+
         // Send OTP in mobile
         if (!empty($params['mobile'])) {
             $mobileOtpModel = \common\models\OtpLogs::generateOtp(\common\models\OtpLogs::MOBILE_OTP, $params['mobile']);
@@ -455,7 +471,7 @@ trait MigrateStudentTrait
             'mobileOtpId' => !empty($mobileOtpModel->id) ? $mobileOtpModel->id : 0
         ];
     }
-    
+
     public function actionValidateOtp()
     {
         if (Yii::$app->request->isAjax) {
@@ -477,8 +493,7 @@ trait MigrateStudentTrait
                 $validateOtp = \common\models\OtpLogs::validateOtp($params);
                 if ($validateOtp) {
                     $data['emailValidated'] = 1;
-                }
-                else {
+                } else {
                     $data['emailValidated'] = 0;
                 }
             }
@@ -494,8 +509,7 @@ trait MigrateStudentTrait
                 $validateOtp = \common\models\OtpLogs::validateOtp($params);
                 if ($validateOtp) {
                     $data['mobileValidated'] = 1;
-                }
-                else {
+                } else {
                     $data['mobileValidated'] = 0;
                 }
             }
@@ -503,24 +517,24 @@ trait MigrateStudentTrait
             return $data;
         }
     }
-    
+
     public function actionReRegister()
     {
         $result = Student::isReRegisterAllowed($this->studentId);
-        if($result['status'] == false){
+        if ($result['status'] == false) {
             throw new \components\exceptions\AppException('You are not allowed to re-register.');
         }
 
         $model = new \frontend\models\ChangeDetailsForm;
-        if(Yii::$app->request->isPost){
+        if (Yii::$app->request->isPost) {
             $postData = Yii::$app->request->post();
             $model->load($postData);
             $academicYearCode = AcademicYear::getActiveAcademicYearCode($model->stream_code);
             $blockCode = Block::getActiveBlock($model->stream_code);
-            if(empty($academicYearCode) || empty($blockCode)){
+            if (empty($academicYearCode) || empty($blockCode)) {
                 throw new \components\exceptions\AppException('Active academic year or block is missing.');
             }
-            
+
 
             $transaction = Yii::$app->db->beginTransaction();
             try {
@@ -528,9 +542,9 @@ trait MigrateStudentTrait
                     'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
                 ]);
 
-                $oldStudentModel->master_name = $this->_studentModel->master_name.'R';
+                $oldStudentModel->master_name = $this->_studentModel->master_name . 'R';
                 $oldStudentModel->save(true, ['master_name']);
-            
+
                 $studentModel = new Student;
                 $this->_copyBasicDetails($studentModel, $this->_studentModel, [
                     'streamCode' => $model->stream_code,
@@ -539,7 +553,7 @@ trait MigrateStudentTrait
                     'courseCode' => $this->_studentModel->course_code
                 ]);
                 $this->_copyOtherDetails($studentModel, $this->_studentModel);
-                if(!$studentModel->validate()){
+                if (!$studentModel->validate()) {
                     throw new \components\exceptions\AppException(\components\Helper::convertModelErrorsToString($studentModel->getErrors()));
                     $transaction->rollBack();
                 }
@@ -550,20 +564,19 @@ trait MigrateStudentTrait
                 $transaction->commit();
                 $this->setSuccessMessage('Your details have been successfully copied. Please go to your dashboard and fill the other form details');
                 return $this->redirect(['/home/dashboard']);
-            }
-            catch (\Exception $ex) {
+            } catch (\Exception $ex) {
                 $transaction->rollBack();
                 throw new \components\exceptions\AppException($ex->getMessage());
             }
         }
-        
+
         return $this->render('re-register/index', [
-            'model' => $model, 
+            'model' => $model,
             'streamCode' => $this->_studentModel->stream_code,
             'courseCode' => $this->_studentModel->course_code
         ]);
     }
-    
+
     public function actionPayChangeExamCenterFee()
     {
         $studentEservice = \common\models\StudentEservice::findByStudentId($this->studentId, [
@@ -571,15 +584,15 @@ trait MigrateStudentTrait
             'studentFeeIdIsNull' => true,
             'createdOn' => strtotime(Student::CHANGE_EXAM_CENTER_START_DATE)
         ]);
-        
-        if(empty($studentEservice)){
+
+        if (empty($studentEservice)) {
             return $this->redirect(['dashboard']);
         }
-        
+
         $hallTicketModel = new \frontend\models\HallTicketForm();
         $hallTicketModel->roll_number = $this->_studentModel->enrollment_no;
         $centerData = $hallTicketModel->getCenterData();
-        
+
         $studentFee = StudentFee::calculateChangeExamCentreFee($this->studentId, [
             'eserviceType' => Eservice::CHANGE_EXAM_CENTER,
             'currentExamCenter' => $studentEservice['previous_details'],
@@ -587,7 +600,7 @@ trait MigrateStudentTrait
             'mediaId' => $studentEservice['media_id'],
             'updatedRecords' => []
         ]);
-        
+
         return $this->render('exam-center/_view.php', [
             'model' => $this->_studentModel,
             'studentFee' => $studentFee,
@@ -595,5 +608,4 @@ trait MigrateStudentTrait
             'selectedCentreId' => $studentEservice['updated_details']
         ]);
     }
-
 }

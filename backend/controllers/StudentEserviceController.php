@@ -2,6 +2,7 @@
 
 namespace backend\controllers;
 
+use common\models\base\Student;
 use Yii;
 use common\models\StudentEservice;
 use common\models\caching\ModelCache;
@@ -93,17 +94,20 @@ class StudentEserviceController extends AdminController
         $actionUrl = "/student/view-details";
         $historyUrl = 'history';
         $existMastername = $this->_checkMasternameExists($model);
+        $existStudentModel = null;
+        if ($existMastername) {
+            $existStudentModel = \common\models\Student::findByMasterName($existMastername);
+        }
         // var_dump($existMastername);die;
         return $this->render('view', [
                     'model' => $model,
                     'studentDocuments' => $studentDocuments,
                     'actionUrl' => $actionUrl,
                     'historyUrl' => $historyUrl,
-                    'existMastername' => $existMastername
+                    'existMastername' => $existMastername,
+                    'existStudentModel' => $existStudentModel
         ]);
     }
-    
-   
 
     public function actionRejectEservice()
     {
