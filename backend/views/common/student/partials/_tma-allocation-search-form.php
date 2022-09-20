@@ -13,8 +13,9 @@ $tmaAllocatedList = \common\models\StudentSubject::getTmaAllocatedUnAllocated();
 $academicList = common\models\AcademicYear::getAcademicYearsForFilter();
 $blockCodeList = common\models\Block::getBlockStreamDropdown(['streamCode' => common\models\Stream::STREAM_1CODE]);
 $this->registerJs('CommonStudentController.listing();');
+$this->registerJs('TmaAllocationController.createUpdate();');
 
-$route = ['modules/study-center/tma-student-subject-list'];
+$route = ['/student/tma-student-subject-list'];
 $form = \yii\bootstrap\ActiveForm::begin([
             'id' => 'BlockDateForm',
             'action' => \yii\helpers\Url::toRoute(['tma-student-subject-list']),
@@ -32,7 +33,7 @@ $form = \yii\bootstrap\ActiveForm::begin([
                     $form->field($model, 'regional_code', [
                         'template' => "{label}\n{input}\n{hint}\n{error}",
                     ])
-                    ->dropDownList(\common\models\Regional::getRegionalCenterDropdown(), ['class' => 'chzn-select regionalCenter', 'prompt' => 'Select Regional Centre']
+                    ->dropDownList(\common\models\Regional::getRegionalCenterDropdown(), ['class' => 'chzn-select js-regionalCenterFilter', 'prompt' => 'Select Regional Centre']
                     )->label(FALSE);
             ?>
                 </div>
@@ -48,7 +49,7 @@ $form = \yii\bootstrap\ActiveForm::begin([
                     $form->field($model, 'study_center_id', [
                         'template' => "{label}\n{input}\n{hint}\n{error}",
                     ])
-                    ->dropDownList($studyCenterList, ['class' => 'chzn-select dropdownStudyCenter', 'prompt' => 'Select Study Centre']
+                    ->dropDownList($studyCenterList, ['class' => 'chzn-select js-dropdownStudyCenterFilter', 'prompt' => 'Select Study Centre']
                     )->label(FALSE);
             ?>
                 </div>
