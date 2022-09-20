@@ -101,12 +101,13 @@ class ObeRegistrationController extends AppController
             Yii::$app->session->remove('indexList');
         }
 
-
+        $model->is_ai_register = Student::IS_AI_REGISTER_NO;
         $token = null;
         $countryCode = null;
         $aiUserInfo = $this->_validateAiRegistration();
         if (!empty($aiUserInfo)) {
             $token = $aiUserInfo['token'];
+            $model->is_ai_register = Student::IS_AI_REGISTER_YES;
             $countryCode = $aiUserInfo['country_code'];
         }
 
@@ -119,7 +120,7 @@ class ObeRegistrationController extends AppController
                     throw new \components\exceptions\AppException('Invalid state selected');
                 }
                 $model->setIndexData();
-                return $this->redirect(['basic-detail']);
+                return $this->redirect(['basic-detail','token' => $token]);
             }
             $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
         }
