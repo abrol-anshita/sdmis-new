@@ -380,9 +380,14 @@ class StudentEservice extends BaseStudentEservice
         }
 
         $studentSubject = StudentSubject::findByStudentId($studentId, $params);
+        
+        
         if ($studentSubject->result == StudentSubject::IS_RESULT_PASS || $studentSubject->result == StudentSubject::IS_ATTEMPTED) {
             throw new \components\exceptions\AppException("Not Eligible for change of Subject!!", 403);
         }
+        
+        $model->comments = json_encode($studentSubject);
+        $model->save();
         if (!empty($studentSubject)) {
             $studentSubject->subject_code = $model->updated_details;
             $studentSubject->tma_marks = '';
@@ -390,6 +395,21 @@ class StudentEservice extends BaseStudentEservice
             $studentSubject->tma_media_id = NULL;
             $studentSubject->tma_medium_code = NULL;
             $studentSubject->tma_received = StudentSubject::TMA_NOT_RECEIVE;
+            $studentSubject->subject_expert_id = NULL;
+            $studentSubject->subject_expert_detail_id = NULL;
+            $studentSubject->tma_allocation_status = 0;
+            $studentSubject->tma_evaluation_status = 0;
+            $studentSubject->tma_comments = NULL;
+            $studentSubject->tma_upload_date = NULL;
+            $studentSubject->tma_reupload_date = NULL;
+            $studentSubject->tma_q1_mark = NULL;
+            $studentSubject->tma_q2_mark = NULL;
+            $studentSubject->tma_q3_mark = NULL;
+            $studentSubject->tma_q4_mark = NULL;
+            $studentSubject->tma_q5_mark = NULL;
+            $studentSubject->tma_q5_mark = NULL;
+            $studentSubject->tma_allocated_date = NULL;
+            $studentSubject->tma_evaluation_date = NULL;
             $studentSubject->tma_status = StudentSubject::TMA_STATUS_PENDING;
             $studentSubject->result = $studentSubject->result == StudentSubject::IS_APPLIED_FOR_CHANGE ? 0 : $studentSubject->result;
             $studentSubject->modified_by = Yii::$app->user->id;
