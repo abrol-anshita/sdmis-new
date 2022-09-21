@@ -1898,9 +1898,28 @@ class RegistrationController extends AppController
             }
 
             if ($result == 3) {
+                $nameParams = [
+                    'name' => strtolower($postData['name']),
+                    'motherName' => strtolower($postData['mname']),
+                    'fatherName' => strtolower($postData['fname']),
+                    'dob' => date('Y-m-d', strtotime($postData['dob'])),
+                    'gender' => strtolower($postData['gender']),
+                ];
+                $newStudentDataString = \components\Helper::convertParamsToString($nameParams);
+                $studentModel = Student::findByMasterName($newStudentDataString, [
+                    'courseCode' => $postData['courseCode'],
+                    // 'existOnly' => true,
+                    'isDeleted' => false,
+                ]);
+                
+                $html = $this->renderPartial('partials/_duplicate-student-modal', [                    
+                    'studentModel' => $studentModel,
+                ]);
+
                 return [
                     'status' => $result,
-                    'message' => 'Student Unique check failed. There is already a student exists with same Name, Father\'s Name, Mother\'s Name, Date of birth and Gender.'
+                    'message' => $html
+                    // 'message' => 'Student Unique check failed. There is already a student exists with same Name, Father\'s Name, Mother\'s Name, Date of birth and Gender.'
                 ];
             }
         }
