@@ -516,7 +516,13 @@ $this->title = 'Dashboard';
                                                 <ul>
                                                     <li class="secondary_course"><a class="counters__wrapper__main--tile__action--item" href="/tma/download" ><span class="fa fa-book"></span>Download TMA<span class="new--highlighterV2">New</span></a></li>
                                                     <li class="secondary_course"><a class="counters__wrapper__main--tile__action--item" href="/tma/index" ><span class="fa fa-book"></span>Upload TMA<span class="new--highlighterV2">New</span></a></li>  
-                                                    <li class="secondary_course"><a class="counters__wrapper__main--tile__action--item" href="javascript:;" data-toggle="modal" data-target="#tmaStatus"><span class="fa fa-book"></span>TMA Status</a></li> 
+                                                    <li class="secondary_course"><a class="counters__wrapper__main--tile__action--item" href="javascript:;" data-toggle="modal" data-target="#tmaStatus"><span class="fa fa-book"></span>TMA Status</a></li>
+                                                    <li class="secondary_course">
+                                                        <form id="viewMyFaForm" action="<?=Yii::$app->params['examPortalDomain']?>/auth/view-student-formative-assessment" method="post" target="_blank">
+                                                            <input type="hidden" name="enrollment_no" value="<?=$studentModel->enrollment_no?>">
+                                                        </form>
+                                                        <a class="counters__wrapper__main--tile__action--item" href="javascript:;" onclick="document.getElementById('viewMyFaForm').submit();"><span class="fa fa-book"></span>View My Fomative Assessment</a>
+                                                    </li> 
                                                 </ul>
                                             </div>
                                         </div>
