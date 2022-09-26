@@ -33,6 +33,7 @@ $this->registerJs("AuthController.authenticate()");
                             </div>
                         </div>
                     </div>
+                    
                     <div class="adm-c-login__wrap__form">
                         <div class="adm-c-login__wrap__container">
                             <div class="adm-c-form adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2">
@@ -44,6 +45,9 @@ $this->registerJs("AuthController.authenticate()");
                                         ],
                                     ]);
                                 ?>
+                                    <div class="adm-c-alert__customized">
+                                        <?= $this->render('/layouts/partials/flash-message.php') ?>
+                                    </div>
                                     <?= Html::activeHiddenInput($model, 'public_token_id') ?>
                                     <?=
                                         $form->field($model, 'username', [
@@ -72,7 +76,7 @@ $this->registerJs("AuthController.authenticate()");
                                         ])->label('Password');
                                     ?>
 
-                                    <?=
+                                    <!-- </?=
                                         $form->field($model, 'captcha', [
                                             'options' => ['class' => 'form-grider cop-form design1'],
                                             'labelOptions' => [ 'class' => 'is__form__label fullwidth' ],
@@ -90,7 +94,11 @@ $this->registerJs("AuthController.authenticate()");
                                             ]
                                         ])->label(FALSE)
                                         
-                                    ?>
+                                    ?> -->
+                                  
+                                    <div class="g-recaptcha" data-sitekey="<?= Yii::$app->params['siteKey'] ?>">
+                                    </div>
+                                    
 
                                     <div class="row">
                                         <div class="col-md-6 col-sm-6 col-12">
@@ -124,7 +132,7 @@ $this->registerJs("AuthController.authenticate()");
 
 <!-- //End Login container -->
 
-<?php $this->registerJs("
+<!-- </?php $this->registerJs("
     $('#loginform-captcha').val('');
     $('#captcha-image').yiiCaptcha('refresh');
     $('#refresh-captcha').on('click', function(e){
@@ -132,7 +140,7 @@ $this->registerJs("AuthController.authenticate()");
         $('#loginform-captcha').val('');
         $('#captcha-image').yiiCaptcha('refresh');
     })
-"); ?>
+"); ?> -->
 
 
 

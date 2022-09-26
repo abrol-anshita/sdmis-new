@@ -142,6 +142,10 @@ return [
     'nonexisting.learner.exam.date' => "+6 days",
     'hashKey' => "27kozQaXwGuNJ35t",
     'enableGlobalCaching' => TRUE,
+
+    //keys for google re-captcha
+    'siteKey' => "6LfKBiciAAAAAOFSiwrGkNOQwj2QxmD2VISmQl9T",
+    'secretKey' => "6LfKBiciAAAAAKKaoTahD_VttD9KlCBRQ6Nvum1Y",
     
     //8 Hours in seconds
     'exam.center.login.time' => 28800,
