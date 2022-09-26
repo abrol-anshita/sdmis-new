@@ -24,9 +24,8 @@ class GoogleReCaptcha extends Action
         return parent::init();
     }
 
-    public function verify()
+    public function verify($userToken)
     {
-        $userToken = Yii::$app->request->post('g-recaptcha-response');
         $post_data = "secret=".$this->secretKey."&response=$userToken";
         return $this->verifyUserToken($post_data);
     }
@@ -56,7 +55,7 @@ class GoogleReCaptcha extends Action
         if($responseCode == 200) {
             try {
                 $response = json_decode($response,true);
-                return isset($response['success']) ? (boolean) $response['success'] : false;
+                return isset($response['success']) && $response["score"] >= 0.5 ? (boolean) $response['success'] : false;
             } catch (\Exception $th) {
             }
         }

@@ -2,7 +2,6 @@
     <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/deploy/app.min.js?rel=<?= Yii::$app->params['cacheBustingTimestamp']?>"></script>
 <?php else: ?>
 
-    <script src="https://www.google.com/recaptcha/api.js" async defer></script>
     <!-- Begin Core Plugins -->
     <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/js/jquery.min.js"></script>
     <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/js/moment.js"></script>
@@ -95,3 +94,18 @@
     var staticPath = '<?= \Yii::$app->params['staticHttpPath'] ?>';
     var encriptionKey = '<?= \Yii::$app->params['hashKey'] ?>';
 </script>
+<?php
+$siteKey = Yii::$app->params['siteKey'];
+
+$this->registerJsFile("https://www.google.com/recaptcha/api.js?render=$siteKey", ['position' => \yii\web\View::POS_HEAD]);
+$googleCaptchaJs=<<<JS
+
+    grecaptcha.ready(function() {
+        grecaptcha.execute("{$siteKey}").then(function(token) {
+           document.getElementById("google_recapcha_response").value= token; 
+        });
+   });
+   
+JS;
+   $this->registerJs($googleCaptchaJs, \yii\web\View::POS_HEAD);
+?>

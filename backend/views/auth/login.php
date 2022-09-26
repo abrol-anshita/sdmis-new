@@ -40,7 +40,7 @@ $this->registerJs("AuthController.authenticate()");
                                 <?php
                                     $form = ActiveForm::begin(['id' => 'admin-login-form',
                                         'options' => [
-                                            'class' => 'login__content-form',
+                                            'class' => 'login__content-form js-google-re-captcha',
                                             'autocomplete' => 'off'
                                         ],
                                     ]);
@@ -96,10 +96,9 @@ $this->registerJs("AuthController.authenticate()");
                                         
                                     ?> -->
                                   
-                                    <div class="g-recaptcha" data-sitekey="<?= Yii::$app->params['siteKey'] ?>">
-                                    </div>
+                                    <!-- recaptcha-token -->
+                                    <?php echo Html::activeHiddenInput($model, 'google_recapcha_response',['id' => 'google_recapcha_response']) ?>
                                     
-
                                     <div class="row">
                                         <div class="col-md-6 col-sm-6 col-12">
                                             <?=

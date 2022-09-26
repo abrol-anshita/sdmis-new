@@ -560,4 +560,13 @@ class Helper
         // The Roman numeral should be built, return it
         return $result;
     }
+
+    public static function isDevlopmentApplication()
+    {
+        if (isset(Yii::$app->params['applicationEnv'] )&& Yii::$app->params['applicationEnv']  === "DEV") { 
+            return TRUE;
+        }
+
+        return FALSE;
+    }
 }
