@@ -373,6 +373,21 @@ class StudentSearch extends \common\models\Student
             }
         }
 
+        if (Yii::$app->user->hasProjectManagerJEURole()) {
+            $query->andwhere('student.is_special_category = :isSpecialCategory', [':isSpecialCategory' => Student::SPECIAL_CATEGORY_JAMAAT_E_ULEMA]);
+            // $query->andFilterWhere(['student.pay_status' => Student::PAY_STATUS_UNPAID]);
+            $query->andFilterWhere(['student.form_step' => Student::FORM_STEP_FINAL_SUBMITTED]);
+            if ($this->paid) {
+                $query->andWhere('student.pay_status = :payStatus', [':payStatus' => Student::PAY_STATUS_PAID]);
+            }
+            if ($this->unpaid) {
+                $query->andWhere('student.pay_status = :payStatus', [':payStatus' => Student::PAY_STATUS_UNPAID]);
+            }
+            if ($this->approved) {
+                $query->andWhere(['IN', 'student.application_status', [Student::APPLICATION_STATUS_APPROVED, Student::APPLICATION_STATUS_PROVISIONAL_APPROVED]]);
+            }
+        }
+
         if ($this->ooscUnpaid == true) {
             $query->andwhere('student.is_special_category = :isSpecialCategory', [':isSpecialCategory' => Student::SPECIAL_CATEGORY_OOSC]);
             $query->andFilterWhere(['student.form_step' => Student::FORM_STEP_FINAL_SUBMITTED]);            

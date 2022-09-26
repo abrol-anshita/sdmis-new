@@ -27,7 +27,7 @@ $this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
                      
 
                         <div class="tab-content">
-                            <div id="addUpdateUser" class="tab-pane fade <?= (isset($tab) && $tab === 'user') ? 'active in' : (!isset($tab)) ? 'active show' : '' ?>">
+                            <div id="addUpdateUser" class="tab-pane fade <?= (isset($tab) && $tab === 'user') ? 'active in' : (!isset($tab) ? 'active show' : '') ?>">
                                 <?= $this->render('partials/_form.php', ['model' => $model, 'profile' => (isset($profile) ? $profile : FALSE)]) ?> 
                             </div>
                             <?php if (\Yii::$app->user->hasAdminRole() && (isset($model->id) && $model->id > 0)): ?>

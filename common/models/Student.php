@@ -76,6 +76,7 @@ class Student extends BaseStudent implements IdentityInterface
     const SPECIAL_CATEGORY_SSSLSG = 10;
     const SPECIAL_CATEGORY_OOSC = 11;
     const SPECIAL_CATEGORY_TEJASVINI = 12;
+    const SPECIAL_CATEGORY_JAMAAT_E_ULEMA= 14;
     const IS_TOC_YES = 1;
     const IS_TOC_NO = 0;
     const PREVIOS_QUAL_STATUS_PASS = 1;

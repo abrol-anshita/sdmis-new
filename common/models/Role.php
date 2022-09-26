@@ -53,7 +53,7 @@ class Role extends BaseRole
     const ROLE_PROJECT_MANAGER = 38;
     const ROLE_SUBJECT_EXPERT = 39;
     const ROLE_MEDIA_USER = 40;
-    
+    const ROLE_PROJECT_MANAGER_JEU = 42;
     
     const RESERVED_ROLE = [
         'SuperAdmin', 'Admin', 'RegionalCenter', 'OnDemand', 'ExamCenter', 'Examiner', 'Accountant', 'MPDD'
@@ -212,7 +212,8 @@ class Role extends BaseRole
             self::ROLE_ACCOUNTS_MAKER => "Accounts Maker",
             self::ROLE_PROJECT_MANAGER => "Project Manager",
             self::ROLE_SUBJECT_EXPERT => "Subject Expert",
-            self::ROLE_MEDIA_USER => 'Media User'
+            self::ROLE_MEDIA_USER => 'Media User',
+            self::ROLE_PROJECT_MANAGER_JEU => "Project Manager JEU",
         ];
     }
     
