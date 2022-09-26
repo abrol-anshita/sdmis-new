@@ -20,7 +20,7 @@ return [
         'student' => [
             'class' => 'yii\web\User',
             'identityClass' => 'common\models\Student',
-            'enableAutoLogin' => true,
+            'enableAutoLogin' => false,
             'loginUrl' => ['auth/login'],
             'identityCookie' => ['name' => 'NIOSSTUDENTSID'],
         ],
