@@ -33,7 +33,7 @@ $studentSubjects = StudentSubject::findByStudentId($model->id, $subjectParams);
     <section class="adm-c-tableGrid  adm-c-tableGrid-xs design2">
       <div class="adm-c-tableGrid__wrapper">
         <div class="adm-c-tableGrid__container">
-          <div class="adm-c-tableGrid__box table-responsive withScroll">
+          <div class="adm-c-tableGrid__box table-responsive">
             <table class="table">
               <thead>
                   <tr>
