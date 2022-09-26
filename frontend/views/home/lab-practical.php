@@ -66,20 +66,20 @@ $form = \yii\bootstrap\ActiveForm::begin([
                                                         ->label('<span class="is__form__label--title">Subject</span>');
                                                 ?>
                                             </div>
-                                            <div class="col-12 col-md-3">
-                                                <?=
-                                                        $form->field($model, 'is_chapter', [
-                                                            'template' => "{label}\n <div class=''>{input} </div> \n{hint}\n{error}",
-                                                            'options' => ['class' => 'form-group'],
-                                                            'labelOptions' => ['class' => 'is__form__label']])
-                                                        ->dropDownList($model->getChapters(), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Chapter'])
-                                                        ->label('<span class="is__form__label--title">Is Chapter</span>');
+                                           <!-- <div class="col-12 col-md-3">
+                                                <?php 
+//                                                        $form->field($model, 'is_chapter', [
+//                                                            'template' => "{label}\n <div class=''>{input} </div> \n{hint}\n{error}",
+//                                                            'options' => ['class' => 'form-group'],
+//                                                            'labelOptions' => ['class' => 'is__form__label']])
+//                                                        ->dropDownList($model->getChapters(), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Chapter'])
+//                                                        ->label('<span class="is__form__label--title">Is Chapter</span>');
                                                 ?>
-                                            </div>
-                                        </div>
-                                        <div class="row">
-                                            <div class="col-12 col-md-6">
-                                                
+                                            </div>-->
+                                        
+                                        
+                                            
+                                               <div class="col-12 col-md-3"> 
                                                 <?=
                                                         $form->field($model, 'title', [
                                                             'template' => "{label}\n {input}\n {hint}\n{error}",
@@ -87,7 +87,8 @@ $form = \yii\bootstrap\ActiveForm::begin([
                                                         ->textInput(['maxlength' => true, 'class' => 'form-control is__form__field', 'placeholder' => 'Search By Title'])
                                                         ->label('<span class="is__form__label--title">Title</span>');
                                                 ?>
-                                            </div>
+                                            
+                                        </div>
                                             <div class="col-12 col-md-6 mt-lg-4">
                                                 <div class="is__button__container is__button__container--right">
                                                     <?= Html::submitButton('Submit', ['class' => 'button button--right-res-full button--small button--radius blue']) ?>
