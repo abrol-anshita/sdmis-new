@@ -11,6 +11,8 @@ $this->params['breadcrumbs'][] = $this->title;
 
 $this->registerJs("AuthController.authenticate()");
 ?>
+
+<?= $this->render('@common/views/google-re-captcha/google-re-captcha.php') ?>
 <?= $this->render('/layouts/partials/flash-message.php') ?>
 <?php $form = ActiveForm::begin(['id' => 'login-form', 'options'=>['class'=> 'login__main', 'autocomplete' => 'off']]); ?>
 <div class="login__content is__form">
@@ -24,7 +26,7 @@ $this->registerJs("AuthController.authenticate()");
                 ->label('<span class="is__form__label--title">Email</span>');
         ?>
         
-        <?=
+        <!-- </?=
         $form->field($model, 'captcha', [
             'labelOptions' => [ 'class' => 'is__form__label fullwidth']
         ])->widget(yii\captcha\Captcha::className(), [
@@ -37,7 +39,9 @@ $this->registerJs("AuthController.authenticate()");
                 'id' => 'captcha-image'
             ]
         ])->label(FALSE)
-        ?>
+        ?> -->
+
+        <?php echo Html::activeHiddenInput($model, 'google_recapcha_response',['id' => 'google_recapcha_response']) ?>
        
         
         <?= Html::submitButton('Login', ['class' => 'button blue button--small button--block button--radius', 'name' => 'login-button']) ?>

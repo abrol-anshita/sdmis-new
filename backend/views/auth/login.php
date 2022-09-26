@@ -12,7 +12,7 @@ $this->params['breadcrumbs'][] = $this->title;
 $this->registerJs("AuthController.authenticate()");
 ?>
 
-
+<?= $this->render('@common/views/google-re-captcha/google-re-captcha.php') ?>
 <div class="adm-c-login__container adm-c-login__container-xs">
     <div class="container-fluid">
         <div class="row">

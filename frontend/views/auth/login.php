@@ -11,6 +11,7 @@ $this->params['breadcrumbs'][] = $this->title;
 
 $this->registerJs("AuthController.authenticate()");
 ?>
+<?= $this->render('@common/views/google-re-captcha/google-re-captcha.php') ?>
 <?= $this->render('/layouts/partials/flash-message.php') ?>
 <?php $form = ActiveForm::begin(['id' => 'login-form', 'options'=>['class'=> 'login__main', 'autocomplete' => 'off']]); ?>
 <div class="login__content is__form">
@@ -44,6 +45,7 @@ $this->registerJs("AuthController.authenticate()");
             ]
         ])->label(FALSE)
         ?> -->
+        <?php echo Html::activeHiddenInput($model, 'google_recapcha_response',['id' => 'google_recapcha_response']) ?>
        <div class="form-group section__inline">
             <div class="checkbox pull-left field-RememberMe">
                 <label>
