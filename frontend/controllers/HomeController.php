@@ -1385,6 +1385,7 @@ class HomeController extends AppController
 
     public function actionDashboardNotifications() {
         $searchModel = new \common\models\search\DashboardNotificationSearch();
+        $searchModel->studentLogin = true;
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
 
         return $this->render('dashboard-notification/index', [
