@@ -107,18 +107,18 @@ $form = ActiveForm::begin([
          )->label('Content Type');
         ?>
         
-    <?=
-        $form->field($model, 'is_chapter', [
-            'options' => ['class' => 'form-grider cop-form design1'],
-            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
-            'errorOptions' => ['class' => ' cop-form--help-block'],
-            'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'>{input}</div>{hint}\n{error}"
-        ])->textInput([
-            'autofocus' => true,
-            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
-            'autocomplete' => 'off',
-            'placeholder' => 'Chapter No'
-        ])->label('Chapter No');
+    <?php
+//        $form->field($model, 'is_chapter', [
+//            'options' => ['class' => 'form-grider cop-form design1'],
+//            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+//            'errorOptions' => ['class' => ' cop-form--help-block'],
+//            'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'>{input}</div>{hint}\n{error}"
+//        ])->textInput([
+//            'autofocus' => true,
+//            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+//            'autocomplete' => 'off',
+//            'placeholder' => 'Chapter No'
+//        ])->label('Chapter No');
     ?>
        <?=
         $form->field($model, 'is_active', [
