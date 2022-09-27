@@ -22,7 +22,7 @@ $feeLabels = \common\models\FeeDetail::getFeeType();
     <section class="adm-c-tableGrid  adm-c-tableGrid-xs design2">
       <div class="adm-c-tableGrid__wrapper">
         <div class="adm-c-tableGrid__container">
-          <div class="adm-c-tableGrid__box table-responsive withScroll">
+          <div class="adm-c-tableGrid__box table-responsive">
             <?php if ($studentFeeModel !== NULL) : ?>
             <?php foreach ($studentFeeModel as $studentFee): ?>
             <?php $studentFeeDetails = common\models\StudentFeeDetail::findByKeys($studentFee['id'], $params); ?>
