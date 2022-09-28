@@ -124,6 +124,29 @@ ul li, ol li {
     overflow:hidden;
     color: red;
 }
+.new__field {
+    border: 1px solid #d5d5d5;
+    padding: 4px 16px;
+    height: 48px;
+    border-radius: 5px!important;
+    color: #6f6f6f;
+    outline: none;
+    width: 100%;
+}
+.new_select{
+    .chosen-container {
+        .chosen-single{height:48px!important; border-radius: 5px!important;}
+      
+        
+    }
+}
+table.table.new-table-header th {
+    background: #56bdea;
+    color: #fff;
+}
+// .chosen-single span{   line-height: 45px!important;
+
+// }
 .new--highlighterV2 {
     -webkit-animation-name: newHighlighterV2;  
     -webkit-animation-duration: 2.5s;  

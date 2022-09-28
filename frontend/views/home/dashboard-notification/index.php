@@ -19,9 +19,9 @@ $allNotifications = $dataProvider->query->all();
                     <section class="widget__wrapper">                        
                         <div class="portal__wrapper">
                             <div class="row">
-                                <div class="col-md-6 col-sm-12 col-xs-12">
-                                    <div class="portal__wrapper__main1">
-                                        <div class="portal__wrapper__main--tile">
+                                <div class="col-md-4 col-sm-12 col-xs-12">
+                                    <div class="portal__wrapper__main1 m-0">
+                                        <div class="portal__wrapper__main--tile m-0">
                                             <div class="portal__wrapper__main--tile--head">
                                                 From HQ
                                             </div>
@@ -51,9 +51,9 @@ $allNotifications = $dataProvider->query->all();
                                         </div>               
                                     </div>
                                 </div>
-                                <div class="col-md-6 col-sm-12 col-xs-12">
+                                <div class="col-md-4 col-sm-12 col-xs-12">
                                     <div class="portal__wrapper__main1">
-                                        <div class="portal__wrapper__main--tile">
+                                        <div class="portal__wrapper__main--tile m-0">
                                             <div class="portal__wrapper__main--tile--head">
                                                 From Regional Center
                                             </div>
@@ -83,9 +83,9 @@ $allNotifications = $dataProvider->query->all();
                                         </div>               
                                     </div>
                                 </div>
-                                <div class="col-md-6 col-sm-12 col-xs-12">
+                                <div class="col-md-4 col-sm-12 col-xs-12">
                                     <div class="portal__wrapper__main1">
-                                        <div class="portal__wrapper__main--tile">
+                                        <div class="portal__wrapper__main--tile m-0">
                                             <div class="portal__wrapper__main--tile--head">
                                                 From Study Center
                                             </div>
@@ -129,11 +129,11 @@ $allNotifications = $dataProvider->query->all();
                             <?php
                             $gridView = GridView::begin([
                                 'tableOptions' => [
-                                    'class' => 'table'
+                                    'class' => 'table new-table-header'
                                 ],
                                 'dataProvider' => $dataProvider,
                                 'summary' => "<div class='summary'>Showing <b>{begin} - {end}</b> of <b>{totalCount}</b> items.</div>",
-                                'layout' => "<div class='table-responsive scrolling $noDataClass'>{items}</div>\n<div class='table__bottom-section'><div class='summary'>{summary}</div>\n<div class='table__bottom-section--pagination'>{pager}</div></div>",
+                                'layout' => "<div class='table-responsive scrolling $noDataClass'>{items}</div>\n<div class='table__bottom-section mb-3'><div class='summary'>{summary}</div>\n<div class='table__bottom-section--pagination'>{pager}</div></div>",
                                 'emptyTextOptions' => ['class' => 'empty text-center'],
                                 'formatter' => ['class' => 'yii\i18n\Formatter', 'nullDisplay' => ''],
                                 'pager' => [
