@@ -159,7 +159,6 @@ class TmaController extends AppController
             ],
             'isTmaReUploadDateNull' => true
         ]); 
-        
         if(empty($subjectModel)){
             throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
         }
@@ -175,7 +174,7 @@ class TmaController extends AppController
         }
 
         // Check If TMA Late Fee paid for the subject in current year
-        if(($currentDateTime > $blockData['tmaEndDate'] && $subjectModel['tma_received'] == StudentSubject::TMA_FEE_RECEIVED )){
+        if(($currentDateTime > $blockData['tmaWithLateFeeEndDate'] && $subjectModel['tma_received'] == StudentSubject::TMA_FEE_RECEIVED )){
             $hasSubjectFees = $this->_checkTmaFeePaid($subjectCode, $blockData);
             if(!$hasSubjectFees){
                 throw new \components\exceptions\AppException("Sorry, Currently we are not allowing you to upload Tma. \n As due date to upload tma was - [".$tmaReceivingEndDate."]\n To upload tma pay tma late fee",0,0,null,true);
@@ -257,9 +256,8 @@ class TmaController extends AppController
             'resultCount' => ModelCache::RETURN_ALL,
             'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
         ]);
-
         foreach($studentFeesModel as $feeModel){
-            if ($feeModel['created_on'] > strtotime($blockData['tmaEndDate'])){
+            if ($feeModel['created_on'] > strtotime($blockData['tmaWithLateFeeEndDate'])){
                 $otherDetails = \yii\helpers\Json::decode($feeModel['other_details']);
                 if(in_array($subjectCode, $otherDetails['selectedSubjects'])){
                     $hasSubjectFees = true;
@@ -267,7 +265,6 @@ class TmaController extends AppController
                 }
             }
         }
-        
         return $hasSubjectFees;
 
 //        if(!$hasSubjectFees){
