@@ -334,7 +334,7 @@ use common\models\Student;
                                         </li>
                                         <li>
                                             <a href="<?= Url::toRoute(['/home/check-student']) ?>"> 
-                                               Check Student 
+                                               Find My Details (Students of 1990 - 2017) 
                                             </a>
                                                 </li> 
                                         <!-- <li class="dropdown">
@@ -472,11 +472,11 @@ use common\models\Student;
                                 </ul>
                             </li>  
                             <li class="dropdown">
-                                <a href="javascript:;"> E-Services</a>
+                                <a href="javascript:;"> Student Section</a>
                                 <ul class="sub-menu"> 
                                     <li class="">
                                         <a href="<?= Url::toRoute(['/registration/existing-eservice-registration']); ?>" target="_blank"> 
-                                            Apply for E-Services
+                                            Old Student Registration
                                         </a> 
                                     </li>
                                     <li class="">
