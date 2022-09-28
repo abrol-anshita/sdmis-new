@@ -10,6 +10,7 @@
    $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
    
    $queryString = '';
+   $role = '';
     if(!empty(\Yii::$app->request->queryParams)) {
        $queryString = '?'.http_build_query(\Yii::$app->request->queryParams);
     }
@@ -77,8 +78,8 @@
         . "<option value='sendMessage'>Send Message</option>"
         . "<option value='sendEmail'>Send Email</option>";
         
-
-        if(!empty($searchModel->unpaid)&& Yii::$app->user->isForeignStudyCenter()){
+        // && Yii::$app->user->isForeignStudyCenter() - This conditon removed on Sep 28,2022
+        if(!empty($searchModel->unpaid)){
             $actionDropdown .= "<option value='bulkPayment' data-user='studycent'>Bulk Payment</option>";
         }
 
