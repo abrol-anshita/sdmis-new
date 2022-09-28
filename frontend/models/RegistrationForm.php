@@ -214,6 +214,7 @@ class RegistrationForm extends \yii\base\Model
 
     const PROJECT_PASSWORD = 'Project@123';
     const PROJECT_PASSWORD_TEJASWINI = 'Tej@sw1ni@1978#';
+    const PROJECT_JEU_PASSWORD = 'JEU@123';
     
     public function rules()
     {
@@ -2355,7 +2356,8 @@ class RegistrationForm extends \yii\base\Model
     {
         return [
             Student::SPECIAL_CATEGORY_OOSC,
-            Student::SPECIAL_CATEGORY_TEJASVINI
+            Student::SPECIAL_CATEGORY_TEJASVINI,
+            Student::SPECIAL_CATEGORY_JAMAAT_E_ULEMA
         ];
     }
 

@@ -2274,6 +2274,11 @@ class RegistrationController extends AppController
                 return $this->redirect(Url::toRoute(['registration/index', 'stream_code' => Stream::STREAM_1CODE, 'block_code' => $block_code, 'is_special_category' => $special_category,'token' => $token]) );
             }
             
+            if($special_category == Student::SPECIAL_CATEGORY_JAMAAT_E_ULEMA && $model->project_password == RegistrationForm::PROJECT_JEU_PASSWORD){
+                return $this->redirect(Url::toRoute(['registration/index', 'stream_code' => Stream::STREAM_1CODE, 'block_code' => $block_code, 'is_special_category' => $special_category,'token' => $token]) );
+            }
+            
+            
             $this->setErrorMessage('Your Password does not match with Project Registration Password. Please contact the Project Administrator for any queries.');
         }
         
