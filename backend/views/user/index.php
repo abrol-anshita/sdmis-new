@@ -24,8 +24,8 @@ $this->params['breadcrumbMenu'][] = ['label' => 'New', 'icon' => 'fa fa-plus', '
                 <div class="adm-c-tableGrid__wrapper__head">
                     <?= $this->render('partials/_search-form.php', ['model' => $searchModel]) ?>
                 </div>
-                <div class="adm-c-tableGrid__container">
-                    <div class="adm-c-tableGrid__box table-responsive">
+                <div class="adm-c-tableGrid__container adm-c-tableGrid__container--scrolling">
+                <div class="table__structure table__structure-scrollable">
                   <?php
                      $gridView = GridView::begin([
                          'tableOptions' => [
