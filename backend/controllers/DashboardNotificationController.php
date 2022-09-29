@@ -53,7 +53,7 @@ class DashboardNotificationController extends \backend\controllers\AdminControll
         ]);
 
         $referenceType = \common\models\DashboardNotification::TYPE_STUDENT;
-        $referenceId = Yii::$app->student->id;
+        $referenceId = Yii::$app->user->id;
         $exists = \common\models\DashboardNotificationLog::find()->where(['notification_id' => $model->id, 'reference_type' => $referenceType, 'reference_id' => $referenceId])->exists();
         if (!$exists) {
             $dashboardNotificationLogModel = new \common\models\DashboardNotificationLog();

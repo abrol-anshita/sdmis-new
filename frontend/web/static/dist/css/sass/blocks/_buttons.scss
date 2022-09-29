@@ -146,3 +146,8 @@
         @include margin-bottom(3);
     }
 }
+.search-button.blue.small {
+    box-shadow: none!important;border-radius: 5px;
+    margin-top: 33px;
+    float: right;
+}

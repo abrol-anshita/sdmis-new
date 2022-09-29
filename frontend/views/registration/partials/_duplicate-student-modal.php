@@ -1,0 +1,68 @@
+<?php
+use common\models\Student;
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+?>
+<section class="widget__wrapper" style="background: white;">
+    <div class="is__review-container">
+        <?php if (isset($showBackBtn) && $showBackBtn): ?>
+        <div class="fullwidth">
+            <a class="button blue pull-right small" href="<?= \yii\helpers\Url::toRoute(['home/dashboard']) ?>"> <i class="fa fa-arrow-left" aria-hidden="true"></i> Back </a>
+        </div> 
+        <?php endif; ?>
+        <div class="is__review-section has-margin-top-20"> 
+            <div class="is__review-section--title mt-4">
+                <span class="text">Student Unique check failed. There is already a student exists with below details:</span>
+            </div>
+            <ul class="is__review-section__list">
+                <li style="flex: 0 0 100%;">
+                    <span class="is__review-section__list--field">Name</span>
+                    <span class="is__review-section__list--detail"><?=$studentModel['name']?></span>
+                </li>
+                <li style="flex: 0 0 100%;">
+                    <span class="is__review-section__list--field">Father Name</span>
+                    <span class="is__review-section__list--detail"><?=$studentModel['father_name']?></span>
+                </li>
+                <li style="flex: 0 0 100%;">
+                    <span class="is__review-section__list--field">Mother Name</span>
+                    <span class="is__review-section__list--detail"><?=$studentModel['mother_name']?></span>
+                </li>
+                <li style="flex: 0 0 100%;">
+                    <span class="is__review-section__list--field">DOB</span>
+                    <span class="is__review-section__list--detail"><?=$studentModel['date_of_birth']?></span>
+                </li>
+                <li style="flex: 0 0 100%;">
+                    <span class="is__review-section__list--field">Gender</span>
+                    <span class="is__review-section__list--detail"><?=$studentModel['gender']?></span>
+                </li>
+                <li style="flex: 0 0 100%;">
+                    <span class="is__review-section__list--field">Application Status</span>
+                    <span class="is__review-section__list--detail"><?=Student::getApplicationStatusNameById($studentModel)?></span>
+                </li>
+                <li style="flex: 0 0 100%;">
+                    <span class="is__review-section__list--field">Payment Status</span>
+                    <span class="is__review-section__list--detail"><?=Student::getPaymentStatus($studentModel['pay_status'])?></span>
+                </li>
+                <li style="flex: 0 0 100%;">
+                    <span class="is__review-section__list--field">Email</span>
+                    <span class="is__review-section__list--detail">
+                        <?php
+                            if (!empty($studentModel['email'])) {
+                                $emailArr = explode('@', $studentModel['email']);
+                                $maskData = \components\Helper::mask($emailArr[0], 0, (strlen($emailArr[0]) - 3));
+                                echo $maskData . '@' . $emailArr[1];
+                            }
+                        ?>
+                    </span>
+                </li>
+                <li style="flex: 0 0 100%;">
+                    <span class="is__review-section__list--field">Mobile</span>
+                    <span class="is__review-section__list--detail"><?=\components\Helper::mask($studentModel['mobile_no'],0,7)?></span>
+                </li>
+            </ul>
+        </div>
+    </div>
+</section>

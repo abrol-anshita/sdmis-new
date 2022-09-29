@@ -10,6 +10,7 @@
    $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
    
    $queryString = '';
+   $role = '';
     if(!empty(\Yii::$app->request->queryParams)) {
        $queryString = '?'.http_build_query(\Yii::$app->request->queryParams);
     }
@@ -77,11 +78,11 @@
         . "<option value='sendMessage'>Send Message</option>"
         . "<option value='sendEmail'>Send Email</option>";
         
-   
-        if(!empty($searchModel->unpaid)&& Yii::$app->user->isForeignStudyCenter()){
+        // && Yii::$app->user->isForeignStudyCenter() - This conditon removed on Sep 28,2022
+        if(!empty($searchModel->unpaid)){
             $actionDropdown .= "<option value='bulkPayment' data-user='studycent'>Bulk Payment</option>";
         }
-   
+
         if(!empty($searchModel->ooscUnpaid)){
             $actionDropdown .= "<option value='bulkPayment' data-user='studycent'>Bulk Payment</option>";
         }
@@ -89,25 +90,25 @@
         $actionDropdown .= "</select>"
         . "</div></div></div>"
         . "<div class='filters-wrapper__action mb-0'><div class='adm-c-button cml-10'><a href='javascript:;' class='btn theme-button adm-u-pad15_22 text-light mb-1 triggerAction'>Apply</a></div></div></div>";
-    
-        
-        }
-        if (Yii::$app->user->hasProjectManagerRole()) {
-            
-            $actionDropdown = "<div class='adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col2 col2--withButton p-2'><div class='form-grider cop-form design1 mb-0'><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48 '>"
-                    . "<select class='chzn-select selectAction' >";
 
-            if (Yii::$app->controller->action->id == 'approved') {
-                $actionDropdown .= "<option value='pmBulkPaymentExamFee'>Bulk Payment Exam Fee</option>";
-            }
-            if (Yii::$app->controller->action->id == 'unpaid') {
-                $actionDropdown .= "<option value='pmBulkPayment'>Bulk Payment Admission</option>";
-            }    
-            $actionDropdown .= "</select>"
-                . "</div></div></div>"
-                . "<div class='filters-wrapper__action mb-0'><div class='adm-c-button cml-10'><a href='javascript:;' class='btn theme-button adm-u-pad15_22 text-light mb-1 triggerAction'>Apply</a></div></div></div>";
     
+    }
+    if (Yii::$app->user->hasProjectManagerRole() || Yii::$app->user->hasProjectManagerJEURole()) {
+        
+        $actionDropdown = "<div class='adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col2 col2--withButton p-2'><div class='form-grider cop-form design1 mb-0'><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48 '>"
+                . "<select class='chzn-select selectAction' >";
+
+        if (Yii::$app->controller->action->id == 'approved') {
+            $actionDropdown .= "<option value='pmBulkPaymentExamFee'>Bulk Payment Exam Fee</option>";
         }
+        if (Yii::$app->controller->action->id == 'unpaid') {
+            $actionDropdown .= "<option value='pmBulkPayment'>Bulk Payment Admission</option>";
+        }    
+        $actionDropdown .= "</select>"
+            . "</div></div></div>"
+            . "<div class='filters-wrapper__action mb-0'><div class='adm-c-button cml-10'><a href='javascript:;' class='btn theme-button adm-u-pad15_22 text-light mb-1 triggerAction'>Apply</a></div></div></div>";
+
+    }
     $this->registerJs('CommonStudentController.listing();');
    ?>
 <div class="adm-c-mainContainer">
@@ -132,8 +133,8 @@
         </div>
     </div>
     <?php endif;?>
-    <div class="adm-c-tableGrid__container">
-        <div class="table__structure">
+    <div class="adm-c-tableGrid__container adm-c-tableGrid__container--scrolling">
+        <div class="table__structure table__structure-scrollable">
             <div class="table__structure__head"></div>
                 <?php
                     $gridView = GridView::begin([
@@ -198,7 +199,7 @@
                                     'name' => 'id',
                                     'checkboxOptions' => ['class' => 'checkboxMessages', 'label' => '<span></span>', 'labelOptions' => ['class' => 'custom-checkbox']],
                                     'visible' => (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasOnDemandMakerRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasNodalCenterRole() || 
-                                    Yii::$app->user->hasProjectManagerRole() || 
+                                    Yii::$app->user->hasProjectManagerRole() || Yii::$app->user->hasProjectManagerJEURole() ||
                                     Yii::$app->user->hasStudyCenterRole()),
                                     'header' => Html::checkBox('id_all', false, [
                                         'class' => 'select-on-check-all',

@@ -15,6 +15,9 @@ class DashboardNotificationSearch extends DashboardNotification
     /**
      * @inheritdoc
      */
+    
+    public $studentLogin = false;
+
     public function rules()
     {
         return [
@@ -61,7 +64,7 @@ class DashboardNotificationSearch extends DashboardNotification
             return $dataProvider;
         }
 
-        if (Yii::$app->student->id) {
+        if ($this->studentLogin) {
             $studentModel = Yii::$app->student->identity;
             $query->innerJoin('dashboard_notification_detail', 'dashboard_notification_detail.notification_id = dashboard_notification.id');
             $query->andFilterWhere([

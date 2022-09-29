@@ -15,7 +15,8 @@ $this->render('/student-eservice/view.php', [
             'actionUrl' => $actionUrl,
             'searchUrl' => 'modules/eservice-verifier/index',
             'historyUrl' => 'modules/eservice-verifier/history',
-            'existMastername' => $existMastername
+            'existMastername' => $existMastername,
+    'existStudentModel' => $existStudentModel
         ]);
 ?>
 

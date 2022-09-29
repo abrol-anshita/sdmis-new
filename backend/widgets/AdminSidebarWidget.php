@@ -86,7 +86,7 @@ class AdminSidebarWidget extends Widget
             $this->studentEserviceJDSSSMenu();
         } elseif (Yii::$app->user->hasEvalVerifierRole()) {
             $this->studentEserviceEvalVerifierMenu();
-        } elseif (Yii::$app->user->hasProjectManagerRole()) {
+        } elseif (Yii::$app->user->hasProjectManagerRole() || Yii::$app->user->hasProjectManagerJEURole()) {
             $this->projectManagerMenu();
         } else if (Yii::$app->user->hasSubjectExpertRole()) {
             $this->subjectExpertMenu();

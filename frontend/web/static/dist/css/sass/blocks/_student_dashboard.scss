@@ -175,6 +175,7 @@
                         @include padding(15);
                         @include font-size(20);
                         @extend .font-exBold;
+                        border-radius: 5px;
                         
                         a {
                             @include font-size(14);
@@ -336,3 +337,13 @@
     }
     
 }   
+
+
+.dashboard-notification{
+    .portal__wrapper__main--tile--head{
+       font-size:18px;
+    }
+   
+
+}
+

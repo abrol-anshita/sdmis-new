@@ -401,16 +401,30 @@ class CscWallet extends Component
 
     public function connectEncrypt($in_t)
     {
-        $key = $this->clientToken;
         $pre = ":";
         $post = "@";
         $plaintext = rand(10, 99) . $pre . $in_t . $post . rand(10, 99);
-        $iv = "0000000000000000";
         $pval = 16 - (strlen($plaintext) % 16);
-        $ptext = $plaintext . str_repeat(chr($pval), $pval);
-        $dec = @mcrypt_encrypt(MCRYPT_RIJNDAEL_128, $key, $ptext, MCRYPT_MODE_CBC, $iv);
-        return bin2hex($dec);
+        $data = $plaintext . str_repeat(chr($pval), $pval);
+        $method = 'AES-128-CBC';
+        $key = $this->clientToken;
+        $iv = "0000000000000000";
+        $encrypted = openssl_encrypt($data, $method, $key, OPENSSL_RAW_DATA, $iv);
+        return bin2hex($encrypted);
     }
+    
+//    public function connectEncrypt($in_t)
+//    {
+//        $key = $this->clientToken;
+//        $pre = ":";
+//        $post = "@";
+//        $plaintext = rand(10, 99) . $pre . $in_t . $post . rand(10, 99);
+//        $iv = "0000000000000000";
+//        $pval = 16 - (strlen($plaintext) % 16);
+//        $ptext = $plaintext . str_repeat(chr($pval), $pval);
+//        $dec = @mcrypt_encrypt(MCRYPT_RIJNDAEL_128, $key, $ptext, MCRYPT_MODE_CBC, $iv);
+//        return bin2hex($dec);
+//    }
 
     public function createTransactionId()
     {
