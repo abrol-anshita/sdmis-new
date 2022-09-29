@@ -143,9 +143,9 @@ return [
     'hashKey' => "27kozQaXwGuNJ35t",
     'enableGlobalCaching' => TRUE,
 
-    //keys for google re-captcha v3 for local testing
-    'siteKey' => "6Lf70S8iAAAAAF8SP4Axa_gmmrEEZxCpMy5YD-Lg",
-    'secretKey' => "6Lf70S8iAAAAAPWcw1uI4WXv9ej00Zy7wDgfjHzP",
+    //keys for google re-captcha v3
+    'siteKey' => "6Lc07T4iAAAAADsnW1ZXbEz0GUissRcasTnSS4Nj",
+    'secretKey' => "6Lc07T4iAAAAAAGh-6l1JaFPu1y1erQ4VHTnpJX1",
     
     //8 Hours in seconds
     'exam.center.login.time' => 28800,
