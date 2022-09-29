@@ -2,7 +2,7 @@
 $searchParams = Yii::$app->request->queryParams;
 $form = \yii\bootstrap\ActiveForm::begin([
     'id' => 'DashboardNotificationForm',
-    'action' => \yii\helpers\Url::toRoute(['dashboardNotification/index']),
+    'action' => \yii\helpers\Url::toRoute(['home/dashboard-notifications']),
     'method' => 'GET',
 ]);
 
