@@ -136,7 +136,12 @@ ul li, ol li {
 .new_select{
     .chosen-container {
         .chosen-single{height:48px!important; border-radius: 5px!important;}
-      
+        .chosen-single span{
+            line-height: 48px!important;
+        }
+        .chosen-single div:before{
+            line-height: 2.125rem!important;
+        }
         
     }
 }

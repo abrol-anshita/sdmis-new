@@ -132,8 +132,8 @@
         </div>
     </div>
     <?php endif;?>
-    <div class="adm-c-tableGrid__container">
-        <div class="table__structure">
+    <div class="adm-c-tableGrid__container adm-c-tableGrid__container--scrolling">
+        <div class="table__structure table__structure-scrollable">
             <div class="table__structure__head"></div>
                 <?php
                     $gridView = GridView::begin([
