@@ -25,13 +25,27 @@ class DigitalLibraryLoginForm extends Model
             \components\behaviors\LoginBehavior::className()
         ];
     }
+
+    public function beforeValidate()
+    {
+        
+        //Verify Re-Captcha only for Production Environments
+        if (!\components\Helper::isDevlopmentApplication()) {
+            $googleValidation = $this->validateGoogleReCaptcha($this->google_recapcha_response);
+            if(!$googleValidation){
+                return false;
+            }
+        }
+
+        return parent::beforeValidate();
+    }
     
     /**
      * @inheritdoc
      */
     public function rules()
     {
-        $rules = [
+        return [
             
             [['email'], 'required', 'message' => 'email cannot be blank.'],
             [['google_recapcha_response'], 'string'],
@@ -42,12 +56,6 @@ class DigitalLibraryLoginForm extends Model
             //     'message' => 'The captcha code is incorrect.', 'caseSensitive' => true],
         ];
 
-        //Verify Re-Captcha only for Production Environment
-        if (!\components\Helper::isDevlopmentApplication()) {
-            $rules[] = ['google_recapcha_response', 'validateGoogleReCaptcha'];
-        }
-
-        return $rules;
     }
 
     public function validateGoogleReCaptcha($token)

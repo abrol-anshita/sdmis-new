@@ -40,6 +40,14 @@ class LoginForm extends Model
             return false;
         }
 
+        //Verify Re-Captcha only for Production Environments
+        if (!\components\Helper::isDevlopmentApplication()) {
+            $googleValidation = $this->validateGoogleReCaptcha($this->google_recapcha_response);
+            if(!$googleValidation){
+                return false;
+            }
+        }
+
         return parent::beforeValidate();
     }
     
@@ -48,7 +56,7 @@ class LoginForm extends Model
      */
     public function rules()
     {
-        $rules = [
+        return [
             // username and password are both required
             [['username'], 'required','message' => 'Username or email cannot be blank.'],
             [[ 'password'], 'required'],
@@ -64,12 +72,6 @@ class LoginForm extends Model
             
         ];
 
-        //Verify Re-Captcha only for Production Environment
-        if (!\components\Helper::isDevlopmentApplication()) {
-            $rules[] = ['google_recapcha_response', 'validateGoogleReCaptcha'];
-        }
-
-        return $rules;
     }
 
     /**

@@ -37,13 +37,27 @@ class LoginForm extends Model
             \components\behaviors\LoginBehavior::class
         ];
     }
+
+    public function beforeValidate()
+    {
+        
+        //Verify Re-Captcha only for Production Environments
+        if (!\components\Helper::isDevlopmentApplication()) {
+            $googleValidation = $this->validateGoogleReCaptcha($this->google_recapcha_response);
+            if(!$googleValidation){
+                return false;
+            }
+        }
+
+        return parent::beforeValidate();
+    }
     
     /**
      * @inheritdoc
      */
     public function rules()
     {
-        $rules = [
+        return [
             // username and password are both required
             [['username'], 'required', 'message' => 'Username or email cannot be blank.'],
             [['date_of_birth', 'captcha'], 'required', 'on' => self::SCENARIO_OTHER_LOGIN, 'message' => 'Date of Birth cannot be blank.'],
@@ -61,12 +75,6 @@ class LoginForm extends Model
             ['password', 'validatePassword'],
         ];
 
-        //Verify Re-Captcha only for Production Environment
-        if (!\components\Helper::isDevlopmentApplication()) {
-            $rules[] = ['google_recapcha_response', 'validateGoogleReCaptcha'];
-        }
-
-        return $rules;
     }
     
     public function scenarios() {
