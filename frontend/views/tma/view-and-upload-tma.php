@@ -142,13 +142,20 @@ if(!empty($model->tma_media_id)){
                           <div class="cop-form--container">
                             <div class="dropdowns-customized chosen fs14__regular">
                               <select name="mediumCode" data-placeholder="Choose medium" class="chzn-search chznSearchSingle ">
-                              <?php
+                              <!-- </?php
                               $mediumOptions =  common\models\Medium::getStudyMediumDropdown();
                               foreach ($mediumOptions as $key => $medium) :
                                 
                                 ?>
-                                <option value="<?= $key ?>"><?= $medium; ?></option>
-                              <?php endforeach; ?>  
+                                <option value="</?= $key ?>"></?= $medium; ?></option>
+                              </?php endforeach; ?>   -->
+
+                              <?php
+                              foreach ($tmaPapers as $key => $medium) :
+                                $key = !empty($medium->medium_code) ?  $medium->medium_code : NULL ;
+                                ?>
+                                <option value="<?= $key ?>"><?php echo !empty($medium->mediumCode) ? $medium->mediumCode->name : $medium->subjectCode->name ; ?></option>
+                              <?php endforeach; ?> 
                               </select>
                             </div>
                             
