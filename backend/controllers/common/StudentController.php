@@ -2207,5 +2207,33 @@ class StudentController extends \backend\controllers\AdminController
     //     return $this->redirect(\yii\helpers\Url::toRoute(['student/student-video-screen']));
     // }
 
+    public function actionReRegisterStudent()
+    {
+        if (Yii::$app->request->isAjax) {
+            $postData = Yii::$app->request->post();
+            $studentGuid = $postData['guid'];
+
+            if(empty($studentGuid)){
+                throw new \components\exceptions\AppException("No student found with this guid");
+            }
+            
+            try {
+                $student = Student::findByGuid($studentGuid, [
+                   'resultFormat' =>  ModelCache::RETURN_TYPE_OBJECT
+                ]);
+
+                $masterName = ;
+                $student->master_name = $masterName;
+                $student->save(true, ['master_name']);
+                
+            }
+            catch (\Exception $ex) {
+                throw new \components\exceptions\AppException($ex->getMessage());
+            }
+            return \components\Helper::outputJsonResponse(['success' => 1]);
+        }
+     
+    }
+
     
 }

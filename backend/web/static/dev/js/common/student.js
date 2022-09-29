@@ -1867,6 +1867,61 @@ var CommonStudentController = (function ($) {
                 }
             });
         },
+        reRegisterActive: function() {
+            
+            $('.js-re-register').on('click', function(e) {
+              e.preventDefault();
+              var elem = $(this);
+              var guid = elem.data('guid');
+              if(typeof guid === "undefined" || guid === "") {
+                  return;
+              }
+              
+              bootbox.confirm({
+                title: "Confirm",
+                message: 'Do you really want to allow student to re-register?',
+                className: "modal__wrapper",
+                buttons: {
+                    confirm: {
+                        label: 'Yes',
+                        className: 'button blue small'
+                    },
+                    cancel: {
+                        label: 'No',
+                        className: 'button grey small'
+                    }
+                },
+                callback: function (result) {
+                    if (result == true) {
+                        var url = baseHttpPath + '/student/re-register-student';
+                        $.ajax({
+                            type: 'POST',
+                            url: url,
+                            dataType: 'json',
+                            data: {guid: guid, _csrf: yii.getCsrfToken()},
+                            success: function (data, textStatus, jqXHR) {
+                                if (data.success == "1") {
+                                    $.fn.ShowFlashMessages({
+                                        type: 'success',
+                                        message: 'Student is allowed to re-register.'
+                                    });
+                                }
+                            },
+                            error: function (jqXHR, textStatus, errorThrown) {
+                                $().General_ShowErrorMessage({message: jqXHR.responseText});
+                            },
+                            beforeSend: function (jqXHR, settings) {
+                                $().showScreenLoader();
+                            },
+                            complete: function (jqXHR, textStatus) {
+                                $().hideScreenLoader();
+                            }
+                        });
+                    }
+                }
+            });
+          });
+        },
         
     };
 }(jQuery));
@@ -1951,6 +2006,7 @@ CommonStudentController.CreateUpdate = (function ($) {
         CommonStudentController.getStudyCenter();
         CommonStudentController.callStudent();
         CommonStudentController.verifyStudentFromDigiLocker();
+        CommonStudentController.reRegisterActive();
         
         //Filter Validation
         $.each($('.studentSummaryFilters > div').not('.action-button'), function (index, obj) {
