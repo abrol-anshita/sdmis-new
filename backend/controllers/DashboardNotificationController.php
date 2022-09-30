@@ -80,6 +80,7 @@ class DashboardNotificationController extends \backend\controllers\AdminControll
             if ($model === NULL) {
                 throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
             }
+            $model->loadDetails();
             $model->modified_by = Yii::$app->user->id;
         }
         else {
