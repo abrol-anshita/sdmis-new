@@ -4,10 +4,10 @@ $params = [
 ];
 $docReasonList = \common\models\MessageTemplate::findByType(\common\models\MessageTemplate::TEMPLATE_DOC_REASON, $params);
 ?>
-<div id="notificationModal"  class="modal modal__wrapper fade" tabindex="-1" role="dialog"  aria-labelledby="gridSystemModalLabel">
+<div id="notificationModal"  class="modal modal__wrapper fade" tabindex="-1" role="dialog"  aria-labelledby="gridSystemModalLabel" style="z-index: 1060;">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
-            <div class="modal-header">
+            <div class="modal-header"> 
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                     <span aria-hidden="true">&times;</span>
                 </button>
