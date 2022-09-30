@@ -1901,10 +1901,11 @@ var CommonStudentController = (function ($) {
                             data: {guid: guid, _csrf: yii.getCsrfToken()},
                             success: function (data, textStatus, jqXHR) {
                                 if (data.success == "1") {
-                                    $.fn.ShowFlashMessages({
-                                        type: 'success',
-                                        message: 'Student is allowed to re-register.'
-                                    });
+                                    alert('Student is allowed to re-register.');
+                                    // $.fn.ShowFlashMessages({
+                                    //     type: 'success',
+                                    //     message: 'Student is allowed to re-register.'
+                                    // });
                                 }
                             },
                             error: function (jqXHR, textStatus, errorThrown) {

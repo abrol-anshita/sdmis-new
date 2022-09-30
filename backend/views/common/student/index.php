@@ -492,7 +492,13 @@
 
                                         },
                                         're-register' => function ($url, $model, $key) {
-                                            return '<li class="red"><a  class="dropdown-item js-re-register" href="javascript:;" data-guid="'.$model->guid.'"><i class="icon fa fa-exchange"></i> Re-Register Student</a></li>';
+
+                                            $activeAcademicYear = \common\models\AcademicYear::getActiveAcademicYearCode($model->stream_code);
+                                            $activeBlock = \common\models\Block::getActiveBlock($model->stream_code);
+                                            $yearDiff = $activeAcademicYear - $model->academic_year_code;
+                                            if ($yearDiff >= 5 && $activeBlock == $model->block_code) {
+                                                return '<li class="red"><a  class="dropdown-item js-re-register" href="javascript:;" data-guid="'.$model->guid.'"><i class="icon fa fa-registered"></i> Re-Register Student</a></li>';
+                                            }
                                         },
                             ],
                             'headerOptions' => [
