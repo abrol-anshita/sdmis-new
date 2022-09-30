@@ -428,7 +428,7 @@
                                     'template' => '<div class="action-bars dropdown show">'
                                     . '<a data-toggle="dropdown" class="dropdown-toggle" href="javascript:;" aria-expanded="false"><div class="action-bars__label"> <span class="icon fa fa-cog"></span> Action</div></a>'
                                     . '<ul class="dropdown-menu dropdown-withArrow dropdown-menu-right">'
-                                    . '{view}{bookStatus}{pcp-hall-ticket}{hall-ticket}{id-card}{transaction}{print}{login}{call}{processPayment}{processReference}{delete}{result_entry}'
+                                    . '{view}{bookStatus}{pcp-hall-ticket}{hall-ticket}{id-card}{transaction}{print}{login}{call}{processPayment}{processReference}{delete}{result_entry}{re-register}'
                                     . '</ul>'
                                     . '</div>',
                                     'buttons' => [
@@ -491,7 +491,16 @@
                                                 return '';
                                             }
 
-                                },
+                                        },
+                                        're-register' => function ($url, $model, $key) {
+
+                                            $activeAcademicYear = \common\models\AcademicYear::getActiveAcademicYearCode($model->stream_code);
+                                            $activeBlock = \common\models\Block::getActiveBlock($model->stream_code);
+                                            $yearDiff = $activeAcademicYear - $model->academic_year_code;
+                                            if ($yearDiff >= 5 && $activeBlock == $model->block_code) {
+                                                return '<li class="red"><a  class="dropdown-item js-re-register" href="javascript:;" data-guid="'.$model->guid.'"><i class="icon fa fa-registered"></i> Re-Register Student</a></li>';
+                                            }
+                                        },
                             ],
                             'headerOptions' => [
                                 'class' => 'action__column border-bottom-0 pt-3 '

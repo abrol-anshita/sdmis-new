@@ -2207,5 +2207,45 @@ class StudentController extends \backend\controllers\AdminController
     //     return $this->redirect(\yii\helpers\Url::toRoute(['student/student-video-screen']));
     // }
 
+    public function actionReRegisterStudent()
+    {
+        if (Yii::$app->request->isAjax) {
+            $postData = Yii::$app->request->post();
+            $studentGuid = $postData['guid'];
+
+            if(empty($studentGuid)){
+                throw new \components\exceptions\AppException("No student found with this guid");
+            }
+
+            $studentModel = Student::findByGuid($studentGuid, [
+                'resultFormat' =>  ModelCache::RETURN_TYPE_OBJECT
+            ]);
+
+            //Checking student is elegible for re-register or not
+            $activeAcademicYear = \common\models\AcademicYear::getActiveAcademicYearCode($studentModel->stream_code);
+            $activeBlock = \common\models\Block::getActiveBlock($studentModel->stream_code);
+            $yearDiff = $activeAcademicYear - $studentModel->academic_year_code;
+            
+            if($yearDiff < 5){
+                throw new \components\exceptions\AppException("Student is not eligible for re-register.");
+            }
+            if ($yearDiff >= 5 && $activeBlock == $studentModel->block_code) {
+                try {
+                    $masterName = $studentModel->master_name;
+
+                    //master name changed to allow student re-register
+                    $newMasterName = '_'.$masterName;
+                    $studentModel->master_name = $newMasterName;
+                    $studentModel->save(true, ['master_name']);
+                }
+                catch (\Exception $ex) {
+                    throw new \components\exceptions\AppException($ex->getMessage());
+                }
+                return \components\Helper::outputJsonResponse(['success' => 1]);
+            }
+        }
+     
+    }
+
     
 }
