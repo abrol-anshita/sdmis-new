@@ -139,7 +139,13 @@ $form = ActiveForm::begin([
                         'template' => "<div class='head-wrapper'><div class='head-wrapper__title '>{label}</div></div><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48'>{input}</div></div>{hint}\n{error}"
                     ])
                     ->dropDownList(
-                            \common\models\Stream::getStreamDropdown(), ['class' => 'chzn-select']
+                            \common\models\Stream::getStreamDropdown(), ['class' => 'chzn-select', 'onchange' => '
+                            $.post( "' . Yii::$app->urlManager->createUrl('block-date/get-block?streamCode=') . '"+$(this).val(), function( data ) {
+                                var oldVal = $("select#dashboardnotification-blockcode").val();
+                                $( "select#dashboardnotification-blockcode" ).html( data );
+                                $( "select#dashboardnotification-blockcode" ).val(oldVal);
+                                $("#dashboardnotification-blockcode").trigger("chosen:updated");
+                            });']
                     )->label('Stream Code');
             ?>        
             <?=
@@ -256,3 +262,8 @@ $form = ActiveForm::begin([
     </div>
 </div>
 <?php ActiveForm::end(); ?>
+<?php $this->registerJs("
+    $(document).ready(function(){
+        $('#dashboardnotification-streamcode').trigger('change');
+    })
+"); ?>

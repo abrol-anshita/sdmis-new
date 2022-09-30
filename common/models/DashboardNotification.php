@@ -278,4 +278,24 @@ class DashboardNotification extends BaseDashboardNotification
             return true;
         }
     }
+
+    public function loadDetails() {        
+        foreach($this->dashboardNotificationDetails as $dashboardNotificationDetail) {
+            if ($this->type == self::TYPE_REGIONAL) {
+                $this->regional[] = $dashboardNotificationDetail->reference_id;
+            } elseif ($this->type == self::TYPE_AI) {
+                $this->ai[] = $dashboardNotificationDetail->reference_id;
+            } elseif ($this->type == self::TYPE_AA) {
+                $this->aa[] = $dashboardNotificationDetail->reference_id;
+            } elseif ($this->type == self::TYPE_AVI) {
+                $this->avi[] = $dashboardNotificationDetail->reference_id;
+            } elseif ($this->type == self::TYPE_STUDENT) {
+                $this->streamCode = $dashboardNotificationDetail->stream_code;
+                $this->blockCode = $dashboardNotificationDetail->block_code;
+                $this->courseCode = $dashboardNotificationDetail->course_code;
+                $this->applicationStatus = $dashboardNotificationDetail->application_status;
+                $this->payStatus = $dashboardNotificationDetail->pay_status;
+            }
+        }
+    }
 }
