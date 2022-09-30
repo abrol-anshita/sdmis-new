@@ -638,7 +638,6 @@ use common\models\Student;
                                             TMA Submission Report
                                         </a> 
                                     </li>-->
-
                                     <li class="">
                                         <a href="https://sdmisadmin.nios.ac.in/auth/tma-allocation-and-evaluation-status-report" target="_blank" > 
                                             TMA Allocation & Evaluation Status Report
@@ -665,6 +664,11 @@ use common\models\Student;
                                                 </a> 
                                             </li>
                                         </ul>                                     
+                                    </li>
+                                    <li class="">
+                                        <a href="<?= \Yii::$app->params['examPortalDomain'] ?>/auth/view-student-formative-assessment" target="_blank" > 
+                                            View Student Formative and Summative Assessment Report
+                                        </a> 
                                     </li>
                                 </ul>
                             </li>
