@@ -25,7 +25,7 @@ class AccountHead extends BaseAccountHead
     const FOREIGN_REGISTRATION = 3;
     const OCTOBER_PUBLIC_EXAM = '10';
     const APRIL_PUBLIC_EXAM = '04';
-    
+    const PUBLIC_EXAM_ACCOUNT_HEAD = 131101; 
     //SubAccountHead For Result
     const RECHECK_ON_DEMAND_JAN_A_SHORT_FEE = 141012;
     const RECHECK_ON_DEMAND_FEB_A_SHORT_FEE = 141022;

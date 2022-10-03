@@ -299,7 +299,32 @@ $this->title = 'Dashboard';
                                                         ?>
                                                         <!-- <li><a href="< Url::toRoute(['home/ode-consent-instructions']) ?>" ><strong>ODE Consent < $isConsent ? ' (Submitted)' : '';?><span class="new--highlighterV2">New</span></strong></a></li> -->
                                                     <?php //endif;?>
-                                                    <li><a href="<?= Url::toRoute(['/search/hall-ticket']) ?>" target="_blank"><strong>Hall Ticket(Theory)<span class="new--highlighterV2">New</span></strong></a></li>
+                                                    <li>
+                                                     <?php 
+                                                    $examFeePaid = StudentFee::checkStudentFeeStatus([
+                                                                'studentId' => $studentModel->id,
+                                                                'module' => StudentFee::MODULE_EXAM_FEE
+                                                    ]); 
+                                                    $studentAccount = StudentFee::findByStudentId($studentModel->id,[
+                                                        'accountHead' =>\common\models\AccountHead::TYPE_PUBLIC_EXAMINATION,
+                                                        'accountSubHead'=>\common\models\AccountHead::PUBLIC_EXAM_ACCOUNT_HEAD
+                                                    ]);
+                                                   $accountHeadArr = \common\models\AccountHead::getPublicExamAccountHeadData($studentModel);
+                                                   $studentFeeModel = \common\models\StudentFee::findByStudentId($studentModel->id);
+                                                   $date = date('Y-m-d', $studentFeeModel['created_on']);
+                                                   $currentDateTime = date('Y-m-d');     
+                                                  $startDateTime = $blockDateModel['exam_fee_start_date'] ;
+                                                  $endDateTime = $blockDateModel['exam_fee_extended_date'];
+                                                    ?>
+                                                    <?php if($examFeePaid && $studentAccount)  { 
+                                                        if($currentDateTime > $startDateTime && $currentDateTime > $endDateTime){ ?>
+                                                        <a href="<?= Url::toRoute(['/search/hall-ticket']) ?>" target="_blank"><strong>Hall Ticket(Theory)
+                                                                <span class="new--highlighterV2">New</span></strong></a>  
+                                                      <?php }
+                                                     }
+                                                     ?>           
+                                                    </li>
+                                                    
                                                     <?php 
                                                     $examFeeStatusPaid = StudentFee::checkStudentFeeStatus([
                                                                 'studentId' => $studentModel->id,

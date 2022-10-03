@@ -1699,6 +1699,10 @@ class EserviceController extends AppController
         $streamCode = Yii::$app->student->identity->stream_code;
         $mobileNo = Yii::$app->student->identity->mobile_no;
         $email = Yii::$app->student->identity->email;
+        $isresult = Yii::$app->student->identity->is_result;
+       if($isresult == Student::IS_RESULT_PASS){
+           throw new \components\exceptions\AppException('You are not allowed to apply eservice');
+       }
         
         $eserviceModel = $this->_validateEservice($guid, [Eservice::REMOVE_TOC]);
         $eserviceId = $eserviceModel['id'];
