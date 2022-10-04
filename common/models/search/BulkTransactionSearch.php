@@ -68,7 +68,7 @@ class BulkTransactionSearch extends BulkTransaction
             $query->andFilterWhere(['<=', 'bulk_transaction.created_on', strtotime(date('Y-m-d H:i:s', strtotime($this->to_date)))]);
         }
 
-        if (Yii::$app->user->hasProjectManagerRole() || Yii::$app->user->hasOoscManagerRole()) {
+        if (Yii::$app->user->hasProjectManagerRole() || Yii::$app->user->hasOoscManagerRole() || Yii::$app->user->hasProjectManagerJEURole()) {
             $query->andFilterWhere(['bulk_transaction.created_by' => Yii::$app->user->id]);
         }
         

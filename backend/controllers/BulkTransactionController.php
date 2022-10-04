@@ -24,7 +24,7 @@ class BulkTransactionController extends AdminController
 {
     public function beforeAction($action)
     {
-        if(!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasProjectManagerRole() && !Yii::$app->user->hasOoscManagerRole()){
+        if(!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasProjectManagerRole() && !Yii::$app->user->hasOoscManagerRole() && !Yii::$app->user->hasProjectManagerJEURole()){
                 throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         return parent::beforeAction($action);
@@ -82,7 +82,7 @@ class BulkTransactionController extends AdminController
         if ($model->status == BulkTransaction::TYPE_STATUS_PAID) {
             throw new \components\exceptions\AppException('Oops! You have already paid');
         }
-        if (strtolower($model->type) !== strtolower(BulkTransaction::TYPE_PAYU)) {
+        if (strtolower($model->type) !== strtolower(BulkTransaction::PAYU)) {
             throw new \components\exceptions\AppException('Oops! You are not authorised to access this page');
         }
 
