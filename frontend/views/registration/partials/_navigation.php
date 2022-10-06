@@ -468,6 +468,12 @@ use common\models\Student;
                                                     Previous Result
                                                 </a> 
                                             </li>
+                                            
+                                             <li class="">
+                                                <a href="<?= \Yii::$app->params['examPortalDomain'] ?>/auth/view-student-formative-assessment" target="_blank"> 
+                                                   View Assessment
+                                                </a> 
+                                            </li>
                                             <?php if (Yii::$app->student->isGuest): ?>
                                             <!--  <li class="">
                                                     <a href="<?= Url::toRoute(['/registration/recheck-reval']); ?>"> 
@@ -681,11 +687,6 @@ use common\models\Student;
                                                 </a> 
                                             </li>
                                         </ul>                                     
-                                    </li>
-                                    <li class="">
-                                        <a href="<?= \Yii::$app->params['examPortalDomain'] ?>/auth/view-student-formative-assessment" target="_blank" > 
-                                            View Student Formative and Summative Assessment Report
-                                        </a> 
                                     </li>
                                 </ul>
                             </li>
