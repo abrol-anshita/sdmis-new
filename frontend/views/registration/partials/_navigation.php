@@ -218,7 +218,7 @@ use common\models\Student;
                                                 </li>
                                                  <li class="dropdown">
                                                     <a href="javascript:;"> 
-                                                        Jamaat-e-Ulema Project
+                                                        Jamiat Ulama-i-Hind Project
                                                     </a>
                                                     <ul class="sub-sub-sub-menu">
                                                         <li>
