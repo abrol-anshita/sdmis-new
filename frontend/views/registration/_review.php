@@ -530,7 +530,7 @@ $form = ActiveForm::begin([
                         </div>
                     <?php else: ?>
                         <div class="is__review-section">
-                            <?php if($studentModel->is_special_category != Student::SPECIAL_CATEGORY_JAMAAT_E_ULEMA ): ?>
+                            
                             <div class="is__review-section--title"><span class="text">Payment Gateways</span></div>
                             <div class="row mt-2">
                                 <div class="col-12">
@@ -588,11 +588,19 @@ $form = ActiveForm::begin([
                                 
                             </ul>
                             <p class="info-csc-wallet hide">NOTE: Rs. 55 would be paid by citizen as facilitation charge to VLE.</p>
-                            <?php endif; ?>
                             <?php if(empty($studentModel->reference_no) 
                             && $studentModel->pay_status == Student::PAY_STATUS_UNPAID 
                             && $studentModel->form_step != Student::FORM_STEP_FINAL_SUBMITTED 
-                            && ($studentModel->is_special_category == Student::SPECIAL_CATEGORY_SSSLSG || $studentModel->is_special_category == Student::SPECIAL_CATEGORY_OOSC || $studentModel->is_special_category == Student::SPECIAL_CATEGORY_JAMAAT_E_ULEMA )
+                            && ( $studentModel->is_special_category == Student::SPECIAL_CATEGORY_JAMAAT_E_ULEMA )
+                            ):?>
+                            <span></span>
+                                <?= Html::a('Pay Later', ['/home/final-submit'], ['class' => 'button button--right-res-full button--small button--radius blue']) ?>
+                                <?= Html::submitButton('Pay Now', ['class' => 'button button--right-res-full button--small button--radius blue', 'id' => 'payNow']) ?>
+                                
+                            <?php elseif(empty($studentModel->reference_no) 
+                            && $studentModel->pay_status == Student::PAY_STATUS_UNPAID 
+                            && $studentModel->form_step != Student::FORM_STEP_FINAL_SUBMITTED 
+                            && ($studentModel->is_special_category == Student::SPECIAL_CATEGORY_SSSLSG || $studentModel->is_special_category == Student::SPECIAL_CATEGORY_OOSC)
                             ):?>
                             <span></span>
                                 <?= Html::a('Final Submit', ['/home/final-submit'], ['class' => 'button button--right-res-full button--small button--radius blue']) ?>
