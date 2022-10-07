@@ -519,24 +519,32 @@ $form = ActiveForm::begin([
                                     </div>
                                     <input class="payu" name="appModule" value="<?= \common\models\StudentFee::MODULE_REGISTRATION; ?>" type="hidden">
                                 </li>
-                                 <li class="is__form is__form__check-inc">
+<!--                                 <li class="is__form is__form__check-inc">
                                     <div class="radio pull-left">
                                         <label>
                                             <input class="payu" name="paymentMethod" id="exampleRadios5" value="<?= \common\models\StudentFee::PAYMENT_MODE_ICICI ?>" type="radio" >
                                             <span for="exampleRadios4">ICICI</span>
                                         </label>
                                     </div>
-                                </li>
+                                </li>-->
                             </ul>
                             <p class="info-csc-wallet hide">NOTE: Rs. 55 would be paid by citizen as facilitation charge to VLE.</p>
                             <?= Html::submitButton('Pay Now', ['class' => 'button button--right-res-full button--small button--radius blue', 'id' => 'payNow']) ?>
                              <?php if(empty($studentModel->reference_no) 
                             && $studentModel->pay_status == Student::PAY_STATUS_UNPAID 
                             && $studentModel->form_step != Student::FORM_STEP_FINAL_SUBMITTED 
-                            && ($studentModel->is_special_category == Student::SPECIAL_CATEGORY_SSSLSG ||$studentModel->is_special_category == Student::SPECIAL_CATEGORY_OOSC || $studentModel->is_special_category == Student::SPECIAL_CATEGORY_JAMAAT_E_ULEMA )
+                            && ($studentModel->is_special_category == Student::SPECIAL_CATEGORY_SSSLSG ||$studentModel->is_special_category == Student::SPECIAL_CATEGORY_OOSC  )
                             ):?>
                             <span></span>
                             <?= Html::a('Final Submit', ['/home/final-submit'], ['class' => 'button button--right-res-full button--small button--radius blue']) ?>
+                        <?php endif;?>
+                              <?php if(empty($studentModel->reference_no) 
+                            && $studentModel->pay_status == Student::PAY_STATUS_UNPAID 
+                            && $studentModel->form_step != Student::FORM_STEP_FINAL_SUBMITTED 
+                            && ( $studentModel->is_special_category == Student::SPECIAL_CATEGORY_JAMAAT_E_ULEMA )
+                            ):?>
+                            <span></span>
+                            <?= Html::a('Pay Later', ['/home/final-submit'], ['class' => 'button button--right-res-full button--small button--radius blue']) ?>
                         <?php endif;?>
                         </div>
                     <?php }else{ ?>
