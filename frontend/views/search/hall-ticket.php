@@ -225,12 +225,12 @@ $ip_address = \components\Helper::GetUserIp();
                 
                 <?php if (!empty($student['subjects'])): ?>
                     <tr>
-                        <td style="padding-top:5mm; padding-bottom:4mm">
+                        <td style="padding-top:5mm; padding-bottom:3mm">
                             <table  cellspacing="0" style="width:100%;  border: solid 0.264583333mm #000000;">
                                 <tr>
                                     <td align="center"  style="width:14%; font-size:9pt; font-weight:bold; padding:2mm; text-align:center;">Subject Code</td>
                                     <td align="center" style="width:40%; text-align: left; border-left: solid 0.264583333mm #000000; font-size:9pt;  font-weight:bold; padding:2mm; font-weight:bold;">Subject Name</td>
-                                    <td align="center" style="width:22%; text-align: left; border-left: solid 0.264583333mm #000000; font-size:9pt;  font-weight:bold; padding:2mm; font-weight:bold;">Date of Exam</td>
+                                    <td align="center" style="width:22%; text-align: left; border-left: solid 0.264583333mm #000000; font-size:9pt;  font-weight:bold; padding:2mm; font-weight:bold;">Date/Time of Exam</td>
                                 </tr> 
                                 <?php foreach ($student['subjects'] as $key => $value): ?>
                                      <?php 
@@ -256,7 +256,7 @@ $ip_address = \components\Helper::GetUserIp();
                 
                 <?php if (!empty($restrictedSubjects)): ?>
                 <tr>
-                    <td style="padding-top:5mm; padding-bottom:4mm"><table  cellspacing="0" style="width:100%;  border: solid 0.264583333mm #000000;">
+                    <td style="padding-top:3mm; padding-bottom:4mm"><table  cellspacing="0" style="width:100%;  border: solid 0.264583333mm #000000;">
                             <tr>
                                 <td align="center"  style="width:14%; font-size:9pt; font-weight:bold; padding:2mm; text-align:center;">Subject Code</td>
                                 <td align="center" style="width:40%; text-align: left; border-left: solid 0.264583333mm #000000; font-size:9pt;  font-weight:bold; padding:2mm; font-weight:bold;">Subject Name</td>
@@ -266,7 +266,7 @@ $ip_address = \components\Helper::GetUserIp();
                                     <tr>
                                         <td align="center" style="  font-size:9pt; border-top: solid 0.264583333mm #000000; padding:2mm; text-align:center;"><?php $data = explode('-', $val['name']); echo $data[0] ?></td>
                                         <td align="left" style="border-top: solid 0.264583333mm #000000; text-align: left; font-size:9pt; padding:2mm; border-left: solid 0.264583333mm #000000;"><?= $val['name'] ?></td>
-                                        <td align="left" style="border-top: solid 0.264583333mm #000000; text-align: left; font-size:9pt; padding:2mm; border-left: solid 0.264583333mm #000000;"><?= $val['restricted_category'] ?></td>
+                                        <td align="left" style="border-top: solid 0.264583333mm #000000; text-align: left; font-size:9pt; padding:2mm; border-left: solid 0.264583333mm #000000;"><?= $val['restricted_category'] ?> - (Not allowed to appear in this subject)</td>
                                     </tr>
                                 <?php endforeach;?>
                         </table>
