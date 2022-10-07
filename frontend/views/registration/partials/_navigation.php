@@ -435,7 +435,7 @@ use common\models\Student;
                                                 </li>
                                                 <li>
                                                     <a href="<?= Url::toRoute(['/search']) ?>" target="_blank">
-                                                    Public Exam Hall Ticket (Sep/Oct 2022)
+                                                    Public Exam Hall Ticket (Oct/Nov 2022)
                                                     </a>
                                                 </li>
                                             <?php endif; ?>
