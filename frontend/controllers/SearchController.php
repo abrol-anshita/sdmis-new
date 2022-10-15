@@ -33,6 +33,7 @@ class SearchController extends AppController
             $model->roll_number = \Yii::$app->student->identity->enrollment_no;
             $model->type = \frontend\models\HallTicketForm::TYPE_THEORY;
         }
+      
         if (Yii::$app->request->isPost) {
             if ($model->load(Yii::$app->request->post()) && $model->validate()) {
                 $studentHallTicket = $model->search();
@@ -41,7 +42,15 @@ class SearchController extends AppController
                     return $this->refresh();
                 }
                 $studentModel = Student::findByEnrollment($model->roll_number);
-                
+                $studentFeeModel = \common\models\StudentFee::findByStudentId($studentModel['id'], [
+                            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+                            'module' => StudentFee::MODULE_SHORT_FEE,
+                            'payStatus' => StudentFee::STATUS_UNPAID
+                ]);
+                // Restricting Hall Ticket of the students who have penfing short fee
+                if(isset($studentFeeModel) && !empty($studentFeeModel)){
+                    throw new \components\exceptions\AppException('Short Fee payment is pending. Please pay to download Hall Ticket.',401);
+                }
                 // Added temporarily for closng hall ticket of 105
 //                if($studentModel['regional_code'] ==105 || $studentModel['district_code'] == 912409 ){
 //                    throw new AppException("Hall Ticket is Closed");
@@ -154,17 +163,16 @@ class SearchController extends AppController
             $model->roll_number = \Yii::$app->student->identity->enrollment_no;
             $model->type = \frontend\models\HallTicketForm::TYPE_THEORY;
         }
-//        $studentId = \Yii::$app->student->identity->id;
-//        $studentFeeModel = \common\models\StudentFee::findByStudentId($studentId, [
-//                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
-//                    'module' => StudentFee::MODULE_SHORT_FEE,
-//                    'payStatus' => StudentFee::STATUS_UNPAID
-//        ]);
-//       
+        $studentId = \Yii::$app->student->identity->id;
+        $studentFeeModel = \common\models\StudentFee::findByStudentId($studentId, [
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+                    'module' => StudentFee::MODULE_SHORT_FEE,
+                   // 'payStatus' => StudentFee::STATUS_UNPAID
+        ]);
         // Restricting Hall Ticket of the students who have penfing short fee
-//        if(isset($studentFeeModel) && !empty($studentFeeModel)){
-//            throw new \components\exceptions\AppException('Short Fee payment is pending. Please pay to download Hall Ticket.',401);
-//        }
+        if(isset($studentFeeModel) && !empty($studentFeeModel)){
+            throw new \components\exceptions\AppException('Short Fee payment is pending. Please pay to download Hall Ticket.',401);
+        }
         
         if (Yii::$app->request->isPost) {
             if ($model->load(Yii::$app->request->post()) && $model->validate()) {
