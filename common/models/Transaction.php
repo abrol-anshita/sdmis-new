@@ -38,6 +38,7 @@ class Transaction extends BaseTransaction
     const PAYMENT_MODE_SYNDICATE = 'SYNDICATE';
     const PAYMENT_TYPE_ICICI = 'ICICI';
     const PAYMENT_TYPE_CSC = 'CSC';
+    const PAYMENT_TYPE_BOI = 'BOI';
     
     const PAYMENT_SUCCESS = 'success';
     const PAYMENT_FAILURE = 'failure';
@@ -46,6 +47,7 @@ class Transaction extends BaseTransaction
     const ICICI_SUCCESS_2 = 'RIP';
     const ICICI_SUCCESS_3 = 'SIP';
     const CSC_STATUS_SUCCESS = 'Success';
+    const BOI_STATUS_SUCCESS = 'SUCCESS';
     
     const IS_CONSUMED_YES = 1;
     const IS_CONSUMED_NO = 0;

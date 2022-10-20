@@ -26,6 +26,7 @@ class TransactionRefund extends BaseTransactionRefund
     const LIMIT = 200;
     
     const REFUND_SUCCESS = 'success';
+    const SABPAISA_REFUND_SUCCESS_CODE = '0000';
     
     public $schedulerJobError;
     
@@ -196,7 +197,7 @@ class TransactionRefund extends BaseTransactionRefund
     }
     
     public function processRefund($refundId)
-    {
+    {        
         $model = self::findById($refundId, [
             'resultFormat' => caching\ModelCache::RETURN_TYPE_OBJECT
         ]);
@@ -331,7 +332,41 @@ class TransactionRefund extends BaseTransactionRefund
                 $transactionModel->is_consumed = Transaction::IS_CONSUMED_REFUND_FAILED;
                 $transactionModel->save(TRUE, ['is_consumed']);
             }
-        }else{
+        } elseif($transactionModel->type == Transaction::PAYMENT_TYPE_BOI) {
+            $sabPaisaObj = new \components\SabPaisa(['paymentMethod' => $transactionModel->type]);
+            $sabPaisaObj->refundPayment($transactionModel->gateway_id, $transactionModel->transaction_id, $transactionModel->amount);
+            // echo '<pre>'; print_r($sabPaisaObj->response);die;
+            // empty payu response
+            if (empty($sabPaisaObj->response)) {
+                TransactionRefund::updateAll(['is_processed' => self::IS_PROCESSED_FAILED], 'id =:id', [':id' => $refundId]);
+                Transaction::updateAll(['is_consumed' => Transaction::IS_CONSUMED_REFUND_FAILED], 'id =:id', [':id' => $transactionModel->id]);
+                
+                throw new \components\exceptions\AppException('No Response Captured from sabpaisa');
+            }
+            if ($sabPaisaObj->response['responseCode'] == self::SABPAISA_REFUND_SUCCESS_CODE){
+                $model->refund_reference_no = $sabPaisaObj->response['refundId'];
+                $model->refund_date = date('Y-m-d');
+                $model->response = \yii\helpers\Json::encode($sabPaisaObj->response);
+                $model->is_processed = self::IS_PROCESSED;
+                $model->modified_on = time();
+                $model->save(TRUE, ['refund_reference_no', 'refund_date', 'response', 'is_processed', 'modified_on']);
+                
+                $transactionModel->is_consumed = Transaction::IS_CONSUMED_REFUND;
+                $transactionModel->refund_date = date('Y-m-d');
+                $transactionModel->save(TRUE, ['is_consumed', 'refund_date']);
+            } else {
+                $model->refund_reference_no = !empty($sabPaisaObj->response['refundId']) ? $sabPaisaObj->response['refundId'] : NULL;
+                $model->response = \yii\helpers\Json::encode($sabPaisaObj->response);
+                $model->is_processed = self::IS_PROCESSED_FAILED;
+                $model->modified_on = time();
+                $model->save(TRUE, ['refund_reference_no', 'response', 'is_processed', 'modified_on']);
+                
+                $transactionModel->is_consumed = Transaction::IS_CONSUMED_REFUND_FAILED;
+                $transactionModel->save(TRUE, ['is_consumed']);
+            }
+            
+            return true;
+        } else{
             $this->schedulerJobError = 'Invalid gateway: '.$transactionModel->type;
             return false;
         }
@@ -363,7 +398,8 @@ class TransactionRefund extends BaseTransactionRefund
                     StudentFee::PAYMENT_MODE_UBI, 
                     StudentFee::PAYMENT_MODE_IDBI, 
                     StudentFee::PAYMENT_MODE_HDFC, 
-                    StudentFee::PAYMENT_MODE_IHDFC])){
+                    StudentFee::PAYMENT_MODE_IHDFC,
+                    ])){
                     
                     $this->checkPayuRefund($model);
                 }

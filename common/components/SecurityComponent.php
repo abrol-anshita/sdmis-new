@@ -13,6 +13,7 @@ class SecurityComponent extends \yii\base\Component
 
     private $iv; 
     private $key;
+    private $cipher_algo = 'AES-256-CBC';
     
     public function init()
     {
@@ -28,6 +29,10 @@ class SecurityComponent extends \yii\base\Component
     public function setKey($key) {
         $this->key = $key;
     }
+
+    public function setCipherAlgo($cipher_algo) {
+        $this->cipher_algo = $cipher_algo;
+    }
     
     /**
      * @param string $str
@@ -38,7 +43,8 @@ class SecurityComponent extends \yii\base\Component
     
     function encrypt($str)
     {
-        $encrypt = openssl_encrypt($str, 'AES-256-CBC', $this->key, 0, $this->iv);
+        // $encrypt = openssl_encrypt($str, 'AES-256-CBC', $this->key, 0, $this->iv);
+        $encrypt = openssl_encrypt($str, $this->cipher_algo, $this->key, 0, $this->iv);
         return $encrypt;
     }
 
@@ -49,7 +55,8 @@ class SecurityComponent extends \yii\base\Component
      */
     function decrypt($str)
     {
-        $decrypt = openssl_decrypt($str, 'AES-256-CBC', $this->key, 0, $this->iv);
+        // $decrypt = openssl_decrypt($str, 'AES-256-CBC', $this->key, 0, $this->iv);
+        $decrypt = openssl_decrypt($str, $this->cipher_algo, $this->key, 0, $this->iv);
         return $decrypt;
     }
 
