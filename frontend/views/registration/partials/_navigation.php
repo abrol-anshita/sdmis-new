@@ -656,13 +656,18 @@ use common\models\Student;
                                             AI Wise Students
                                         </a> 
                                     </li>
+                                    <li class="">
+                                        <a href="http://admin.nios.com/auth/aiwise-seats-allocated-and-utilized-report" target="_blank" > 
+                                            AI Wise Seats Allocated and Utilized 
+                                        </a> 
+                                    </li>
 <!--                                    <li class="">
                                         <a href="https://sdmisadmin.nios.ac.in/auth/rc-wise-tma-report" target="_blank" > 
                                             TMA Submission Report
                                         </a> 
                                     </li>-->
                                     <li class="">
-                                        <a href="https://sdmisadmin.nios.ac.in/auth/tma-allocation-and-evaluation-status-report" target="_blank" > 
+                                        <a href="http://admin.nios.com/auth/tma-allocation-and-evaluation-status-report" target="_blank" > 
                                             TMA Allocation & Evaluation Status Report
                                         </a> 
                                     </li>
