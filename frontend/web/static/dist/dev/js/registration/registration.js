@@ -2440,6 +2440,34 @@ RegistrationController.CreateUpdate = (function ($) {
                 $('.info-csc-wallet-exam').addClass('hide');
             }
         });
+        $(".is__review-section__payment-mode input[name='paymentMethod']").ready(function(){
+       
+            if($('input:radio[name=paymentMethod]:checked').val() == "CSC"){
+                $('#ReviewDetailForm').attr('action', '/payment/csc/connect');
+                $('.info-csc-wallet').removeClass('hide');
+                
+                $('#PayExamFeeForm').attr('action', '/payment/csc/connect');
+                $('.info-csc-wallet-exam').removeClass('hide');
+            }else if($('input:radio[name=paymentMethod]:checked').val() == "ICICI"){
+                $('#ReviewDetailForm').attr('action', '/payment/icici/registration');
+                
+                $('#PayRecheckFeeForm').attr('action', '/payment/icici/recheck');
+                
+                $('#PayExamFeeForm').attr('action', '/payment/icici/public-exam');
+                
+                $('.info-csc-wallet').addClass('hide');
+            }
+            else {
+                $('#ReviewDetailForm').attr('action', '/payment/payu/registration');
+                $('.info-csc-wallet').addClass('hide');
+                
+                $('#PayRecheckFeeForm').attr('action', '/payment/payu/recheck');
+                
+                $('#PayExamFeeForm').attr('action', '/payment/payu/public-exam');
+                
+                $('.info-csc-wallet-exam').addClass('hide');
+            }
+        });
     };
     function updateOnDemandFormUrl() {
         $('#selectDatePaymentMethod').on('click', ".is__review-section__payment-mode input[name='paymentMethod']", function () {

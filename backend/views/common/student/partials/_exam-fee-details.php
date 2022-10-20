@@ -6,17 +6,18 @@ use common\models\caching\ModelCache;
 use common\models\ExamBlockDate;
 
 $studentExamFee = StudentFee::getStudentExamFee($model->id);
-$activeExamBlock = \common\models\BlockDate::getActiveExamBlock(\common\models\Stream::STREAM_1CODE);
- if ($activeExamBlock) {
+//$activeExamBlock = \common\models\BlockDate::getActiveExamBlock(\common\models\Stream::STREAM_1CODE);
+
+// if ($activeExamBlock) {
     $examSubjects = StudentExamSubject::findByStudentId($model->id, [
         'selectCols' => ['student_exam_subject.*', 'subject.name as subjectName'],
         'resultCount' => ModelCache::RETURN_ALL,
         'joinWithSubject' => 'innerJoin',
         'orderBy' => ['subject.code' => SORT_ASC],
-        'academicYearCode' => $activeExamBlock['academicYearCode'],
-        'blockCode' => $activeExamBlock['blockCode']
+       // 'academicYearCode' => $activeExamBlock['academicYearCode'],
+        //'blockCode' => $activeExamBlock['blockCode']
     ]);
- }
+// }
 
 $examSubjectsArchive = common\models\StudentExamSubjectArchieve::findByStudentId($model->id, [
             'selectCols' => ['student_exam_subject_archieve.*', 'subject.name as subjectName'],

@@ -22,75 +22,80 @@
 
         <div class="adm-c-readOnly__screen__container">
             <ul class="adm-c-readOnly__screen__container__grid col2">
-
-            <li><span class="is__review-section__list--field">Previous Details </span>
-                <span class="is__review-section__list--detail"></span>
-            </li>
-            <li><span class="is__review-section__list--field">Updated Details</span>
-                <span class="is__review-section__list--detail"></span>
-            </li>
-            <li><span class="is__review-section__list--field">House No </span>
-                <span class="is__review-section__list--detail"><?= isset($prev_details->house_no) ? $prev_details->house_no : ''; ?></span>
-            </li>
-            <li><span class="is__review-section__list--field">House No </span>
-                <span class="is__review-section__list--detail"><?= isset($new_details->house_no) ? $new_details->house_no : ''; ?></span>
-            </li>
-            <li>
-                <span class="is__review-section__list--field">Street</span>
-                <span class="is__review-section__list--detail"><?= isset($prev_details->street) ? $prev_details->street : ''; ?></span>
-            </li>
-            <li>
-                <span class="is__review-section__list--field">Street</span>
-                <span class="is__review-section__list--detail"><?= isset($new_details->street) ? $new_details->street : ''; ?></span>
-            </li>
-            <li>
-                <span class="is__review-section__list--field">Village</span>
-                <span class="is__review-section__list--detail"> <?= isset($prev_details->village) ? $prev_details->village : ''; ?></span>
-            </li>
-            <li>
-                <span class="is__review-section__list--field">Village</span>
-                <span class="is__review-section__list--detail"> <?= isset($new_details->village) ? $new_details->village : ''; ?></span>
-            </li>
-            <li>
-                <span class="is__review-section__list--field">State</span>
-                <span class="is__review-section__list--detail"> <?= isset($prev_details->state) ? common\models\location\State::getName($prev_details->state) : '' ?></span>
-            </li>
-            <li>
-                <span class="is__review-section__list--field">State</span>
-                <span class="is__review-section__list--detail"> <?= isset($new_details->state) ? common\models\location\State::getName($new_details->state) : '' ?></span>
-            </li>
-            <li>
-                <span class="is__review-section__list--field">District </span>
-                <span class="is__review-section__list--detail"><?= isset($prev_details->district) ? common\models\location\District::getName($prev_details->district) : ''; ?></span>
-            </li>
-            <li>
-                <span class="is__review-section__list--field">District </span>
-                <span class="is__review-section__list--detail"><?= isset($new_details->district) ? common\models\location\District::getName($new_details->district) : ''; ?></span>
-            </li>
-            <li>
-                <span class="is__review-section__list--field">Pincode</span>
-                <span class="is__review-section__list--detail"> <?= isset($prev_details->pincode) ? $prev_details->pincode : ''; ?></span>
-            </li>
-            <li>
-                <span class="is__review-section__list--field">Pincode</span>
-                <span class="is__review-section__list--detail"> <?= isset($new_details->pincode) ? $new_details->pincode : ''; ?></span>
-            </li>
-            <li>
-                <span class="is__review-section__list--field">Stdcode</span>
-                <span class="is__review-section__list--detail">   <?= isset($prev_details->std_code) ? $prev_details->std_code : ''; ?></span>
-            </li>
-            <li>
-                <span class="is__review-section__list--field">Stdcode</span>
-                <span class="is__review-section__list--detail">   <?= isset($new_details->std_code) ? $new_details->std_code : ''; ?></span>
-            </li>
-            <li> 
-                <span class="is__review-section__list--field">Telephone</span>
-                <span class="is__review-section__list--detail"> <?= isset($prev_details->telephone) ? $prev_details->telephone : ''; ?></span>
-            </li>
-            <li> 
-                <span class="is__review-section__list--field">Telephone</span>
-                <span class="is__review-section__list--detail"> <?= isset($new_details->telephone) ? $new_details->telephone : ''; ?></span>
-            </li>
+             
+                <li class="adm-c-readOnly__screen__container__list">
+                  <div class="field-label">Previous Details</div>
+                  <div class="field-value"></div>
+                </li>
+                <li class="adm-c-readOnly__screen__container__list">
+                  <div class="field-label">Updated Details</div>
+                  <div class="field-value"></div>
+                </li>
+                 <li class="adm-c-readOnly__screen__container__list">
+                  <div class="field-label">House No</div>
+                  <div class="field-value"><?= isset($prev_details->house_no) ? $prev_details->house_no : ''; ?></div>
+                </li>
+                <li class="adm-c-readOnly__screen__container__list">
+                  <div class="field-label">House No</div>
+                  <div class="field-value"><?= isset($new_details->house_no) ? $new_details->house_no : ''; ?></div>
+                </li>
+                <li class="adm-c-readOnly__screen__container__list">
+                  <div class="field-label">Street</div>
+                  <div class="field-value"><?= isset($prev_details->street) ? $prev_details->street : ''; ?></div>
+                </li>
+                <li class="adm-c-readOnly__screen__container__list">
+                  <div class="field-label">Street</div>
+                  <div class="field-value"><?= isset($new_details->street) ? $new_details->street : ''; ?></div>
+                </li>
+                <li class="adm-c-readOnly__screen__container__list">
+                  <div class="field-label">Village</div>
+                  <div class="field-value"><?= isset($prev_details->village) ? $prev_details->village : ''; ?></div>
+                </li>
+                <li class="adm-c-readOnly__screen__container__list">
+                  <div class="field-label">Village</div>
+                  <div class="field-value"><?= isset($new_details->village) ? $new_details->village : ''; ?></div>
+                </li>
+                <li class="adm-c-readOnly__screen__container__list">
+                  <div class="field-label">State</div>
+                  <div class="field-value"><?= isset($prev_details->state) ? common\models\location\State::getName($prev_details->state) : '' ?></div>
+                </li>
+                <li class="adm-c-readOnly__screen__container__list">
+                  <div class="field-label">State</div>
+                  <div class="field-value"><?= isset($new_details->state) ? common\models\location\State::getName($new_details->state) : '' ?></div>
+                </li>
+                <li class="adm-c-readOnly__screen__container__list">
+                  <div class="field-label">District</div>
+                  <div class="field-value"><?= isset($prev_details->district) ? common\models\location\District::getName($prev_details->district) : ''; ?></div>
+                </li>
+                <li class="adm-c-readOnly__screen__container__list">
+                  <div class="field-label">District</div>
+                  <div class="field-value"><?= isset($new_details->district) ? common\models\location\District::getName($new_details->district) : ''; ?></div>
+                </li>
+                <li class="adm-c-readOnly__screen__container__list">
+                  <div class="field-label">Pincode</div>
+                  <div class="field-value"><?= isset($prev_details->pincode) ? $prev_details->pincode : ''; ?></div>
+                </li>
+                <li class="adm-c-readOnly__screen__container__list">
+                  <div class="field-label">Pincode</div>
+                  <div class="field-value"><?= isset($new_details->pincode) ? $new_details->pincode : ''; ?></div>
+                </li>
+                <li class="adm-c-readOnly__screen__container__list">
+                  <div class="field-label">Stdcode</div>
+                  <div class="field-value"><?= isset($prev_details->std_code) ? $prev_details->std_code : ''; ?></div>
+                </li>
+                <li class="adm-c-readOnly__screen__container__list">
+                  <div class="field-label">Stdcode</div>
+                  <div class="field-value"><?= isset($new_details->std_code) ? $new_details->std_code : ''; ?></div>
+                </li>
+                <li class="adm-c-readOnly__screen__container__list">
+                  <div class="field-label">Telephone</div>
+                  <div class="field-value"><?= isset($prev_details->telephone) ? $prev_details->telephone : ''; ?></div>
+                </li>
+                <li class="adm-c-readOnly__screen__container__list">
+                  <div class="field-label">Telephone</div>
+                  <div class="field-value"><?= isset($new_details->telephone) ? $new_details->telephone : ''; ?></div>
+                </li>
+           
     </ul>
     </div>
     <?php else: ?>

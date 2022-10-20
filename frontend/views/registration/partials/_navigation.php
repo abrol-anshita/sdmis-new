@@ -218,7 +218,7 @@ use common\models\Student;
                                                 </li>
                                                  <li class="dropdown">
                                                     <a href="javascript:;"> 
-                                                        Jamaat-e-Ulema Project
+                                                        Jamiat Ulama-i-Hind Project
                                                     </a>
                                                     <ul class="sub-sub-sub-menu">
                                                         <li>
@@ -435,7 +435,7 @@ use common\models\Student;
                                                 </li>
                                                 <li>
                                                     <a href="<?= Url::toRoute(['/search']) ?>" target="_blank">
-                                                    Public Exam Hall Ticket (Sep/Oct 2022)
+                                                    Public Exam Hall Ticket (Oct/Nov 2022)
                                                     </a>
                                                 </li>
                                             <?php endif; ?>
@@ -466,6 +466,12 @@ use common\models\Student;
                                             <li class="">
                                                 <a href="https://results.nios.ac.in/home/on-demand?type=2" target="_blank"> 
                                                     Previous Result
+                                                </a> 
+                                            </li>
+                                            
+                                             <li class="">
+                                                <a href="<?= \Yii::$app->params['examPortalDomain'] ?>/auth/view-student-formative-assessment" target="_blank"> 
+                                                   View Assessment
                                                 </a> 
                                             </li>
                                             <?php if (Yii::$app->student->isGuest): ?>
@@ -681,11 +687,6 @@ use common\models\Student;
                                                 </a> 
                                             </li>
                                         </ul>                                     
-                                    </li>
-                                    <li class="">
-                                        <a href="<?= \Yii::$app->params['examPortalDomain'] ?>/auth/view-student-formative-assessment" target="_blank" > 
-                                            View Student Formative and Summative Assessment Report
-                                        </a> 
                                     </li>
                                 </ul>
                             </li>

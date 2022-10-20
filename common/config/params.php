@@ -38,7 +38,7 @@ return [
     'email.fromEmail' => 'admin@nios.ac.in',
     
     'applicationEnv' => 'PROD',
-    'cacheBustingTimestamp' => '2019122944', 
+    'cacheBustingTimestamp' => '2019122947', 
     'master.password' => 'ispl@nios!@12',
     
     'paginationLimit' => 100,
@@ -170,7 +170,7 @@ return [
     'practical.attendance.url' => "https://examsapi.nios.ac.in/v1/student/get-attendance",
     'update.examai.password' => "https://examsapi.nios.ac.in/v1/user/update-password",
     'exam.centre.details' => "https://examsapi.nios.ac.in/v1/exam-center/get-name",
-    'public.exam.label' => 'Sep / Oct 2022',
+    'public.exam.label' => 'Oct / Nov 2022',
     'public.exam.year' => '2021',
     'public.exam.block' => '12',
     'mime.type' => 'image/jpeg, image/png, image/x-png,image/gif, image/webp, image/tiff, image/svg+xml, application/pdf, application/octet-stream',

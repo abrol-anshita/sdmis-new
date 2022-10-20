@@ -1888,7 +1888,7 @@ class StudentController extends \backend\controllers\AdminController
             throw new \components\exceptions\AppException('You have not selected any students for bulk payment');
         }
         $students = explode(',', $postParams['students']);
-//        pr($students);
+      // print_r($students);exit;
         return $this->render('bulk-payment', ['students' => $students]);
     }
 
