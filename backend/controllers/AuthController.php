@@ -1894,8 +1894,6 @@ class AuthController extends AdminController
        
         return $this->render('aiwise-seats-allocated-and-utilized-report.php', [
                     'records' =>  $records,
-                    'regionalCenterCode' => $regionalCenterCode,
-                    'pages' =>  $pages
                    
         ]);
     }
