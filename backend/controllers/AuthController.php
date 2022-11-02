@@ -1843,19 +1843,27 @@ class AuthController extends AdminController
         ini_set("memory_limit", "-1");
         set_time_limit(0);
         
-        $regionalCenterCode = null;
+       
         $studyCenterCode = null;
-        
+        $start = null;
         
         $queryParams = Yii::$app->request->queryParams;
         $params = [];
 
-        if (isset($queryParams['regionalCode']) && !empty($queryParams['regionalCode'])) {
-            $regionalCenterCode = $queryParams['regionalCode'];
+        $records = [];
+
+        $recordCountParams = $params;
+        $recordCountParams['countOnly'] = true;
+        $params['offset'] = 0;
+        $params['limit'] = \Yii::$app->params['paginationLimit'];
+        if(isset($queryParams['page'])){
+            $params['offset'] = ($queryParams['page'] == 0) ? 0 : (($queryParams['page'] - 1) * \Yii::$app->params['paginationLimit']);
+            $start = $params['offset'];
+            
         }
-        
+
         if (isset($queryParams['studyCenterCode']) && !empty($queryParams['studyCenterCode'])) {
-            $studyCenterCode = $queryParams['studyCenterCode'];
+            $params['studyCenterCode'] = $queryParams['studyCenterCode'];
         }
         
         if (isset($queryParams['academicYearCode']) && !empty($queryParams['academicYearCode'])) {
@@ -1878,23 +1886,30 @@ class AuthController extends AdminController
             $params['regionalDistrictName'] = $queryParams['regionalDistrictName'];
         }
         
-         $records = [];
+       $recordCountAll = 0; $regionalCode = null;
+        if (isset($queryParams['regionalCode']) && !empty($queryParams['regionalCode'])) {
+            $regionalCode  = $params['regionalCode'] =  $queryParams['regionalCode'];
+            
+             $recordCountParams = \yii\helpers\ArrayHelper::merge($recordCountParams, $params);
+              $recordCountAll = \common\models\Student::getAiWiseSeatsAllocatedAndUtilizedReport($recordCountParams);
+              
+            $records = \common\models\Student::getAiWiseSeatsAllocatedAndUtilizedReport($params);
+            
+        }
 
-        $recordCountParams = $params;
-        $recordCountParams['countOnly'] = true;
-        $recordCountAll = \common\models\Student::getAiWiseSeatsAllocatedAndUtilizedReport($regionalCenterCode,$studyCenterCode, $recordCountParams);
         $pages = new \yii\data\Pagination(['totalCount' => $recordCountAll, 'pageSize' => \Yii::$app->params['paginationLimit']]);
-
-        $params['offset'] = $pages->offset; 
-        $params['limit'] = $pages->limit;
-
-       
-        $records = \common\models\Student::getAiWiseSeatsAllocatedAndUtilizedReport($regionalCenterCode,$studyCenterCode,$params);
         
+       
+       // $records = \common\models\Student::getAiWiseSeatsAllocatedAndUtilizedReport($regionalCenterCode,$studyCenterCode,$params);
+//        echo "<pre>";
+//        print_r($pages);exit;
        
         return $this->render('aiwise-seats-allocated-and-utilized-report.php', [
                     'records' =>  $records,
-                   
+                    'pages' =>  $pages,
+                    'regionalCode' => $regionalCode,
+                    'start' => $start
+                    
         ]);
     }
 }
