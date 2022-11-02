@@ -35,7 +35,7 @@ $form = ActiveForm::begin([
                             ])->textInput([
                                 'autofocus' => false,
                                 'data-date-end-date'=> "0d",
-                                'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 selectdatePicker',
+                                'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 js-selectEaccrdatePicker',
                                 'placeholder' => 'Accreditation Date'
                             ]);
                             ?>
