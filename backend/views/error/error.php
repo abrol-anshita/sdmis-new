@@ -20,8 +20,8 @@ $this->params['breadcrumb'][] = ['label' => $name,  'class' => 'active'];
 <div class="adm-c-mainContainer">
     <div class="adm-c-emptyScreen adm-c-emptyScreen__viewport adm-c-emptyScreen-xs design2">
         <div class="adm-c-emptyScreen__content">
-            <div class="adm-c-emptyScreen__content__label">Oh snap! You got an error!</div>
-            <div class="adm-c-emptyScreen__content__description"><?= nl2br($messageToDisplay) ?></div>
+            <div class="adm-c-emptyScreen__content__label"><?= nl2br($messageToDisplay) ?></div>
+<!--            <div class="adm-c-emptyScreen__content__description">Oh snap! You got an error!</div>-->
             <div class="buttons-multiple buttons-multiple-sm cmt-20">
                 <a href="<?=\Yii::$app->request->getBaseUrl()?>/<?=$this->context->module->id?>" class="btn btn-rounded mb-3 btn-danger mb-3 text-light adm-u-pad9_14">Back to Home</a>
             </div>
