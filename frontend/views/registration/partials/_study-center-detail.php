@@ -24,13 +24,7 @@ $genderList = StudyCenter::getGenderForList();
             <p>Accreditation Date - <?= !empty($value['accreditation_date']) ? $value['accreditation_date'] : ''?> </p>
             <p>Renewal Date - <?= !empty($value['renewal_date']) ? $value['renewal_date'] : ''?> 
                 <?php
-                    $params = [
-                        'referenceId' => $value['id'],
-                        'referenceType' => OtherFee::STUDY_CENTER_RENEWAL_FEES,
-                        'module' => OtherFee::MODULE_RENEWAL
-                    ];
-                    
-                    if($value['renewal_required'] == 1 && !OtherFee::checkOtherFeeStatus($params)){
+                    if($value['renewal_required'] == 1){
                         ?>
                         <a href="<?= Yii::$app->params['adminDomain'] ."/auth/non-functional-renewal?code=" . $value['code'] ?>" class="ai-code button  button--small blue">Pay Now</a>
                 <?php } ?>
