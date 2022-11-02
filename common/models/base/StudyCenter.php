@@ -51,6 +51,7 @@ use Yii;
  * @property string|null $latitude
  * @property string|null $longitude
  * @property int|null $renewal_required
+ * @property string|null $renewal_date
  * @property int|null $accreditation_year
  * @property string|null $accreditation_date
  * @property int|null $accreditation_upto
@@ -91,7 +92,9 @@ use Yii;
  * @property StudyCenterMedium[] $studyCenterMedia
  * @property StudyCenterNotification[] $studyCenterNotifications
  * @property StudyCenterSeat[] $studyCenterSeats
+ * @property StudyCentreSubject[] $studyCentreSubjects
  * @property Medium[] $studyMediumCodes
+ * @property Subject[] $subjectCodes
  * @property SubjectExpert[] $subjectExperts
  * @property UserConnection[] $userConnections
  */
@@ -113,7 +116,7 @@ class StudyCenter extends \yii\db\ActiveRecord
         return [
             [['code', 'guid', 'state_code', 'district_code'], 'required'],
             [['category', 'regional_center_code', 'country_code', 'state_code', 'district_code', 'is_nodal', 'is_science', 'jail', 'type', 'gender_for', 'is_disabled', 'is_army', 'command_id', 'is_email_verified', 'is_mobile_verified', 'is_active', 'is_deleted', 'is_spqem', 'is_practical_centre', 'study_center_type', 'renewal_required', 'accreditation_year', 'accreditation_upto', 'student_registration_enabled', 'created_by', 'modified_by', 'created_on', 'modified_on', 'media_id1', 'media_id2', 'old_rc', 'accreditation_media_id'], 'integer'],
-            [['accreditation_date'], 'safe'],
+            [['renewal_date', 'accreditation_date'], 'safe'],
             [['code', 'nodal_center_code', 'pincode'], 'string', 'max' => 6],
             [['ai_code'], 'string', 'max' => 9],
             [['guid'], 'string', 'max' => 36],
@@ -158,9 +161,9 @@ class StudyCenter extends \yii\db\ActiveRecord
             'jail' => 'Jail',
             'type' => 'Type',
             'school' => 'School',
-            'address1' => 'Address1',
-            'address2' => 'Address2',
-            'address3' => 'Address3',
+            'address1' => 'Address 1',
+            'address2' => 'Address 2',
+            'address3' => 'Address 3',
             'pincode' => 'Pincode',
             'phone_no' => 'Phone No',
             'mobile_no' => 'Mobile No',
@@ -186,6 +189,7 @@ class StudyCenter extends \yii\db\ActiveRecord
             'latitude' => 'Latitude',
             'longitude' => 'Longitude',
             'renewal_required' => 'Renewal Required',
+            'renewal_date' => 'Renewal Date',
             'accreditation_year' => 'Accreditation Year',
             'accreditation_date' => 'Accreditation Date',
             'accreditation_upto' => 'Accreditation Upto',
@@ -199,10 +203,10 @@ class StudyCenter extends \yii\db\ActiveRecord
             'bank_name' => 'Bank Name',
             'bank_account_number' => 'Bank Account Number',
             'ifsc_code' => 'Ifsc Code',
-            'media_id1' => 'Media Id1',
-            'media_id2' => 'Media Id2',
+            'media_id1' => 'Media Id 1',
+            'media_id2' => 'Media Id 2',
             'old_rc' => 'Old Rc',
-            'accreditation_media_id' => 'Accreditation Media',
+            'accreditation_media_id' => 'Accreditation Media ID',
         ];
     }
 
@@ -427,6 +431,16 @@ class StudyCenter extends \yii\db\ActiveRecord
     }
 
     /**
+     * Gets query for [[StudyCentreSubjects]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getStudyCentreSubjects()
+    {
+        return $this->hasMany(StudyCentreSubject::class, ['study_center_id' => 'id']);
+    }
+
+    /**
      * Gets query for [[StudyMediumCodes]].
      *
      * @return \yii\db\ActiveQuery
@@ -434,6 +448,16 @@ class StudyCenter extends \yii\db\ActiveRecord
     public function getStudyMediumCodes()
     {
         return $this->hasMany(Medium::className(), ['code' => 'study_medium_code'])->viaTable('study_center_medium', ['study_center_id' => 'id']);
+    }
+
+    /**
+     * Gets query for [[SubjectCodes]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getSubjectCodes()
+    {
+        return $this->hasMany(Subject::class, ['code' => 'subject_code'])->viaTable('study_centre_subject', ['study_center_id' => 'id']);
     }
 
     /**
