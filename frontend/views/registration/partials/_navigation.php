@@ -657,7 +657,7 @@ use common\models\Student;
                                         </a> 
                                     </li>
                                     <li class="">
-                                        <a href="http://admin.nios.com/auth/aiwise-seats-allocated-and-utilized-report" target="_blank" > 
+                                        <a href="https://sdmisadmin.nios.ac.in/auth/aiwise-seats-allocated-and-utilized-report" target="_blank" > 
                                             AI Wise Seats Allocated and Utilized 
                                         </a> 
                                     </li>
