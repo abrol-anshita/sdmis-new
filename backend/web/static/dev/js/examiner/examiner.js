@@ -178,6 +178,11 @@ ExaminerController.Upload = (function ($) {
             }
             $(elem).closest('.custom-upload').find('.showFile').val(name);
         });
+
+        $(".js-selectEaccrdatePicker").datetimepicker({
+            format:'DD-MM-YYYY',
+            maxDate: new Date()
+        });
     };
     return {
         init: function () {

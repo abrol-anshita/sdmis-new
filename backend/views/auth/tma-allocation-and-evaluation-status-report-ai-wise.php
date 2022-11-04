@@ -120,8 +120,8 @@ $this->registerJs('CommonStudentController.listing();');
                                                 $grandTotal['TotUnAllocatedSubjects'] = (isset($grandTotal['TotUnAllocatedSubjects'])) ? $grandTotal['TotUnAllocatedSubjects'] + $record['TotUnAllocatedSubjects'] : $record['TotUnAllocatedSubjects'];
                                                 $grandTotal['TotEvaluatedSubjects'] = (isset($grandTotal['TotEvaluatedSubjects'])) ? $grandTotal['TotEvaluatedSubjects'] + $record['TotEvaluatedSubjects'] : $record['TotEvaluatedSubjects'];
                                                 $grandTotal['TotAllocated_UnEvaluatedSubjects'] = (isset($grandTotal['TotAllocated_UnEvaluatedSubjects'])) ? $grandTotal['TotAllocated_UnEvaluatedSubjects'] + $record['TotAllocated_UnEvaluatedSubjects'] : $record['TotAllocated_UnEvaluatedSubjects'];
-                                                // $grandTotal['PerAllocated'] = (isset($grandTotal['PerAllocated'])) ? $grandTotal['PerAllocated'] + $record['PerAllocated'] : $record['PerAllocated'];
-                                                // $grandTotal['PerEvaluated'] = (isset($grandTotal['PerEvaluated'])) ? $grandTotal['PerEvaluated'] + $record['PerEvaluated'] : $record['PerEvaluated'];
+                                                $grandTotal['PerAllocated'] = (isset($grandTotal['PerAllocated'])) ? $grandTotal['PerAllocated'] + $record['PerAllocated'] : $record['PerAllocated'];
+                                                $grandTotal['PerEvaluated'] = (isset($grandTotal['PerEvaluated'])) ? $grandTotal['PerEvaluated'] + $record['PerEvaluated'] : $record['PerEvaluated'];
                                                 $totalPreAllocated += (int)$record['tmaPreAllocatedCount'];
                                                 $totalTmaSubjectCount += (int)$record['tmaSubjectCount'];
                                                 $totalPreEvaluated += (int)$record['tmaPreEvaluatedCount'];
@@ -153,8 +153,8 @@ $this->registerJs('CommonStudentController.listing();');
                                             <td align="right" class="total-highlight"><?= $grandTotal['TotUnAllocatedSubjects'] ?></td>
                                             <td align="right" class="total-highlight"><?= $grandTotal['TotEvaluatedSubjects'] ?></td>
                                             <td align="right" class="total-highlight"><?= $grandTotal['TotAllocated_UnEvaluatedSubjects'] ?></td>
-                                            <!-- <td align="right" class="total-highlight"></?= (float)$grandTotal['PerAllocated'] ?></td>
-                                            <td align="right" class="total-highlight"></?= (float)$grandTotal['PerEvaluated'] ?></td> -->
+                                            <td align="right" class="total-highlight"><?= (float)$grandTotal['PerAllocated'] ?></td>
+                                            <td align="right" class="total-highlight"><?= (float)$grandTotal['PerEvaluated'] ?></td>
                                         </tr>
 
                                     <?php else: ?>
@@ -167,11 +167,7 @@ $this->registerJs('CommonStudentController.listing();');
                             
                         </div>
                         <div class="summary adm-u-flexed adm-u-align-center adm-u-justify-btw cmb-15 cmt-15">
-                            <div class="grid__results-summary">
-
-                            </div>
                             <div class="summary-actions">
-
                                 <?= LinkPager::widget(['pagination' => $pages, 'linkContainerOptions' => ['class' => 'page-item'], 'linkOptions' => ['class' => 'page-link'], 'prevPageLabel' => 'Previous', 'nextPageLabel' => 'Next']) ?>
                             </div>
                         </div> 

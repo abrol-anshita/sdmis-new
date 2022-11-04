@@ -5,6 +5,7 @@ use yii\helpers\Url;
 use common\models\StudyCenter;
 use common\models\location\State;
 use common\models\location\District;
+use common\models\OtherFee;
 
 $genderList = StudyCenter::getGenderForList();
 ?>
@@ -20,6 +21,14 @@ $genderList = StudyCenter::getGenderForList();
             <p><?= $value['address1']?> <?= !empty($value['address2']) ? ' '.$value['address2'] : ''?>  <?= !empty($value['address3']) ? ' '. $value['address3'] : '' ?></p>
             <p><?= !empty($value['district_code']) ? ' '. District::getName($value['district_code']) : '' ?> <?= !empty($value['state_code']) ? ', '. State::getName($value['state_code']) : '' ?></p>
             <p><?= !empty($value['mobile_no']) ? ' Mobile No: '.$value['mobile_no'] : ''?> <?= !empty($value['phone_no']) ? ' Phone No: '.$value['phone_no'] : ''?> <?= !empty($value['email']) ? ' Email: '.$value['email'] : ''?></p>
+            <p>Accreditation Date - <?= !empty($value['accreditation_date']) ? $value['accreditation_date'] : ''?> </p>
+            <p>Renewal Date - <?= !empty($value['renewal_date']) ? $value['renewal_date'] : ''?> 
+                <?php
+                    if($value['renewal_required'] == 1){
+                        ?>
+                        <a href="<?= Yii::$app->params['adminDomain'] ."/auth/non-functional-renewal?code=" . $value['code'] ?>" class="ai-code button  button--small blue">Pay Now</a>
+                <?php } ?>
+            </p>
         </div>
         <div class="ai-otherinfo">
             <span class="ai-pincode"><strong>Pincode</strong> <?= $value['pincode']?></span>
