@@ -32,6 +32,14 @@ use common\models\StudentFee;
                 </label>
             </div>
         </li>
+        <li class="is__form is__form__check-inc">
+            <div class="radio pull-left">
+                <label>
+                    <input name="paymentMethod" id="exampleRadios4" value="<?= StudentFee::PAYMENT_MODE_BOI ?>" type="radio">
+                    <span for="exampleRadios4">BOI</span>
+                </label>
+            </div>
+        </li>
     </ul>
 </div>
 

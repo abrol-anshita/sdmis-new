@@ -113,7 +113,7 @@ class SabPaisa extends \yii\base\Component
         return $message_cipher;
     }
 
-    private static function fixKey($key)
+    private static function fixKey($key) 
     {
 
         if (strlen($key) < self::CIPHER_KEY_LEN) {
@@ -175,6 +175,7 @@ class SabPaisa extends \yii\base\Component
             }
             $apiResp = $res->getBody()->getContents();
             echo $apiResp;
+            return $apiResp;
         } catch (\GuzzleHttp\Exception\ClientException $e) {
             echo "Client Error: " . $e->getMessage();
         } catch (\GuzzleHttp\Exception\ServerException $e) {
