@@ -56,10 +56,10 @@ class SabPaisa extends \yii\base\Component
         $this->authIV = Yii::$app->params['sabpaisa'][$this->paymentMethod]['authIV'];
 
         $this->defaultParams = [
-            "payerName" => "JasbeerSingh",
-            "firstName" => "TEST",
-            "payerEmail" => "insphere.jasbeer@gmail.com",
-            "payerMobile" => "9671775655",
+            "payerName" => "",
+            "firstName" => "",
+            "payerEmail" => "",
+            "payerMobile" => "",
             "clientTxnId" => "",
             "payerAddress" => "",
             "amount" => "",

@@ -502,8 +502,8 @@ class PaymentController extends HomeController
             $requestedParams = [
                 "payerName" => $this->_userModel->firstname,
                 "firstName" => $this->_userModel->firstname,
-                "payerEmail" => $this->_userModel->email,
-                "payerMobile" => $this->_userModel->mobile,
+                "payerEmail" => "",
+                "payerMobile" => "",
                 "clientTxnId" => $orderId,
                 "amount" => $amount,
                 "amountType" => "INR",

@@ -276,8 +276,10 @@ class BasePaymentController extends \frontend\controllers\AppController
         if($this->integration === self::GATEWAY_SABPAISA) {
             $requestedParams = [
                 "payerName" => $this->_studentModel->name,
-                "payerEmail" => $this->_studentModel->email,
-                "payerMobile" => $this->_studentModel->mobile_no,
+                // "payerEmail" => $this->_studentModel->email,
+                // "payerMobile" => $this->_studentModel->mobile_no,
+                "payerEmail" => "",
+                "payerMobile" => "",
                 "clientTxnId" => $orderId,
                 "amount" => $amount,
                 "amountType" => "INR",
