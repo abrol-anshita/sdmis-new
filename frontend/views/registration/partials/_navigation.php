@@ -627,37 +627,37 @@ use common\models\Student;
                                 <a href="javascript:;">Reports</a>
                                 <ul class="sub-menu"> 
                                     <li class="">
-                                        <a href="https://sdmisadmin.nios.ac.in/auth/rc-wise-report" target="_blank"> 
+                                        <a href="<?= \Yii::$app->params['adminDomain'] ?>/auth/rc-wise-report" target="_blank"> 
                                             Admission Status
                                         </a> 
                                     </li>
                                     <li class="">
-                                        <a href="https://sdmisadmin.nios.ac.in/auth/pcp-batch" target="_blank"> 
+                                        <a href="<?= \Yii::$app->params['adminDomain'] ?>/auth/pcp-batch" target="_blank"> 
                                             PCP Schedule
                                         </a> 
                                     </li>
                                     <li class="">
-                                        <a href="https://sdmisadmin.nios.ac.in/auth/rc-wise-examination-report" target="_blank"> 
+                                        <a href="<?= \Yii::$app->params['adminDomain'] ?>/auth/rc-wise-examination-report" target="_blank"> 
                                             Examination Status
                                         </a> 
                                     </li>
                                     <li class="">
-                                        <a href="https://sdmisadmin.nios.ac.in/auth/eservice-report" target="_blank" > 
+                                        <a href="<?= \Yii::$app->params['adminDomain'] ?>/auth/eservice-report" target="_blank" > 
                                             E-Services Status
                                         </a> 
                                     </li> 
                                     <li class="">
-                                        <a href="https://sdmisadmin.nios.ac.in/auth/study-centre-list" target="_blank" > 
+                                        <a href="<?= \Yii::$app->params['adminDomain'] ?>/auth/study-centre-list" target="_blank" > 
                                             Study Centre Counter List
                                         </a> 
                                     </li>
                                     <li class="">
-                                        <a href="https://sdmisadmin.nios.ac.in/auth/sc-wise-dril-down-report" target="_blank" > 
+                                        <a href="<?= \Yii::$app->params['adminDomain'] ?>/auth/sc-wise-dril-down-report" target="_blank" > 
                                             AI Wise Students
                                         </a> 
                                     </li>
                                     <li class="">
-                                        <a href="https://sdmisadmin.nios.ac.in/auth/aiwise-seats-allocated-and-utilized-report" target="_blank" > 
+                                        <a href="<?= \Yii::$app->params['adminDomain'] ?>/auth/aiwise-seats-allocated-and-utilized-report" target="_blank" > 
                                             AI Wise Seats Allocated and Utilized 
                                         </a> 
                                     </li>
@@ -667,7 +667,7 @@ use common\models\Student;
                                         </a> 
                                     </li>-->
                                     <li class="">
-                                        <a href="http://admin.nios.com/auth/tma-allocation-and-evaluation-status-report" target="_blank" > 
+                                        <a href="<?= \Yii::$app->params['adminDomain'] ?>/auth/tma-allocation-and-evaluation-status-report" target="_blank" > 
                                             TMA Allocation & Evaluation Status Report
                                         </a> 
                                     </li>
