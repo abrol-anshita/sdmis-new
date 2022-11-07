@@ -625,6 +625,21 @@ $this->title = 'Dashboard';
                                             </div>
                                         </div>
                                     <?php endif; ?>
+
+                                    <div class="counters__wrapper__main--tile clr10">  
+                                    <div class="counters__wrapper__main--tile--icon"><span class="fa fa-link"></span></div>
+                                        <div class="counters__wrapper__main--tile--title">
+                                            Social Media Links
+                                        </div>
+                                        <div class="counters__wrapper__main--tile__action">
+                                            <ul>
+                                                <li><a class="counters__wrapper__main--tile__action--item " href="https://twitter.com/niostweet1"><span class="fa fa-twitter"></span>Twitter</a></li> 
+                                                <li><a class="counters__wrapper__main--tile__action--item " href="https://www.facebook.com/NIOSHQ/"><span class="fa fa-facebook"></span>Facebook</a></li>
+                                                <li><a class="counters__wrapper__main--tile__action--item " href="https://www.instagram.com/nioshq/"><span class="fa fa-instagram"></span>Instagram</a></li>
+                                                <li><a class="counters__wrapper__main--tile__action--item " href="https://www.kooapp.com/profile/NIOSHQ"><span class="fa fa-link"></span>KOO</a></li>
+                                            </ul> 
+                                        </div>
+                                    </div>
                                     <!-- The Modal for AKAM Mobile App -->
                                     <div class="modal__wrapper">
                                         <!-- The Modal -->
