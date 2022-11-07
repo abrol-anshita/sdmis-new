@@ -1912,4 +1912,66 @@ class AuthController extends AdminController
                     
         ]);
     }
+
+    public function actionSubjectWiseNumberOfStudentsReport()
+    {
+        
+        $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
+
+        $regionalCenterCode = null;
+        
+        if (Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole()) {
+            if ($userConnectionModel == NULL || empty($userConnectionModel['regional_code'])) {
+                throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+            }
+
+            $regionalCenterCode = $userConnectionModel['regional_code'];
+            
+        }
+
+        $queryParams = Yii::$app->request->queryParams;
+        $params = [];
+
+        if (isset($queryParams['regionalCode']) && !empty($queryParams['regionalCode'])) {
+            $regionalCenterCode = $queryParams['regionalCode'];
+        }
+
+        if (isset($queryParams['isVocational']) && in_array($queryParams['isVocational'], ['0','1'])) {
+            $params['isVocational'] = $queryParams['isVocational'];
+        }
+
+        if (isset($queryParams['isPractical']) && in_array($queryParams['isPractical'], ['0','1'])) {
+            $params['isPractical'] = $queryParams['isPractical'];
+        }
+
+        if (isset($queryParams['blockCode']) && !empty($queryParams['blockCode'])) {
+            $params['blockCode'] = $queryParams['blockCode'];
+        }
+
+        if (isset($queryParams['streamCode']) && !empty($queryParams['streamCode'])) {
+            $params['streamCode'] = $queryParams['streamCode'];
+        }
+
+        if (isset($queryParams['academicYearCode']) && !empty($queryParams['academicYearCode'])) {
+            $params['academicYearCode'] = $queryParams['academicYearCode'];
+        }
+
+        $records = [];
+
+        $recordCountParams = $params;
+        $recordCountParams['countOnly'] = true;
+        $recordCountAll = \common\models\Student::getSubjectWiseNumberOfStudentsReport($regionalCenterCode, $recordCountParams);
+        $pages = new \yii\data\Pagination(['totalCount' => $recordCountAll, 'pageSize' => \Yii::$app->params['paginationLimit']]);
+
+        $params['offset'] = $pages->offset; 
+        $params['limit'] = $pages->limit;
+
+        $records = \common\models\Student::getSubjectWiseNumberOfStudentsReport($regionalCenterCode, $params);
+       
+        return $this->render('subject-wise-number-of-students-report.php', [
+                    'records' =>  $records,
+                    'regionalCenterCode' => $regionalCenterCode,
+                    'pages' =>  $pages
+        ]);
+    }
 }
