@@ -21,6 +21,7 @@ class BeanstalkJob extends BaseBeanstalkJob
     const JOB_IN_PROCESS = 2;
     const SERVICE_TYPE_AMAZONSQS = 'amazonsqs';
     const PAYMENT_SCHEDULER = 'payment-scheduler';
+    const PAYMENT_PUSH = 'payment-push';
     const STUDENT_SCHEDULER = 'student-reference-scheduler';
     const RESULT_SCHEDULER = 'result-scheduler';
     const UPLOADED_RESULT_FILE_SCHEDULER = 'uploaded-result-file-scheduler';

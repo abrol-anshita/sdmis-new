@@ -273,7 +273,7 @@ class BasePaymentController extends \frontend\controllers\AppController
         }
 
         // echo $this->integration;die;
-        if($this->integration === self::GATEWAY_SABPAISA) {      
+        if($this->integration === self::GATEWAY_SABPAISA) {
             $requestedParams = [
                 "payerName" => $this->_studentModel->name,
                 "payerEmail" => $this->_studentModel->email,
@@ -281,9 +281,9 @@ class BasePaymentController extends \frontend\controllers\AppController
                 "clientTxnId" => $orderId,
                 "amount" => $amount,
                 "amountType" => "INR",
-                "udf1" => "kjs slfas",
+                "udf1" => "",
                 "udf2" => "",
-                "udf3" => "",
+                "udf3" => $this->paymentMethod,
                 "udf4" => "",
                 "udf5" => "",
                 "udf6" => "",

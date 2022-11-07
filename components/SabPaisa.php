@@ -24,10 +24,15 @@ class SabPaisa extends \yii\base\Component
     private const OPENSSL_CIPHER_NAME = "aes-128-cbc";
     private const CIPHER_KEY_LEN = 16;
 
-    public $verifyPaymentUrl = "https://stage-doubleverification.sabpaisa.in/SabPaisaDoubleVerification/status/verify";
-    public $acknowledgePaymentUrl = "https://stage-doubleverification.sabpaisa.in/SabPaisaDoubleVerification/status/acknowledge";
-    public $getTxnStatusUrl = "https://stage-securepay.sabpaisa.in/SPTxnEnquiry/getTxnStatusByClientxnId";
-    public $txnRefundUrl = "https://stage-refundapi.sabpaisa.in/SabPaisaRefundApi/refund";
+    // public $verifyPaymentUrl = "https://stage-doubleverification.sabpaisa.in/SabPaisaDoubleVerification/status/verify";
+    // public $acknowledgePaymentUrl = "https://stage-doubleverification.sabpaisa.in/SabPaisaDoubleVerification/status/acknowledge";
+    // public $getTxnStatusUrl = "https://stage-securepay.sabpaisa.in/SPTxnEnquiry/getTxnStatusByClientxnId";
+    // public $txnRefundUrl = "https://stage-refundapi.sabpaisa.in/SabPaisaRefundApi/refund";
+
+    public $verifyPaymentUrl = "https://txnenquiry.sabpaisa.in/SabPaisaDoubleVerification/status/verify";
+    public $acknowledgePaymentUrl = "https://txnenquiry.sabpaisa.in/SabPaisaDoubleVerification/status/acknowledge";
+    public $getTxnStatusUrl = "https://txnenquiry.sabpaisa.in/SPTxtnEnquiry/getTxnStatusByClientxnId";
+    public $txnRefundUrl = "https://refundapi.sabpaisa.in/SabPaisaRefundApi/refund";
 
     public $response;
 
@@ -262,6 +267,7 @@ class SabPaisa extends \yii\base\Component
                 throw new Exception('Not a valid response');
             }
             $this->response = json_decode($res->getBody()->getContents(), true);
+            return $this->response;
             // var_dump($this->response);
         } catch (\GuzzleHttp\Exception\ClientException $e) {
             echo "Client Error: " . $e->getMessage();

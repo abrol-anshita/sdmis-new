@@ -543,7 +543,15 @@ $form = ActiveForm::begin([
                             </div>
                             
                             <ul class="is__review-section__payment-mode">
-                               
+                                <li class="is__form is__form__check-inc">
+                                    <div class="radio pull-left">
+                                        <label>
+                                            <input class="boi" name="paymentMethod" id="exampleRadios4" value="<?= \common\models\StudentFee::PAYMENT_MODE_BOI ?>" type="radio">
+                                            <span for="exampleRadios4">BOI</span>
+                                        </label>
+                                    </div>
+                                    <input class="payu" name="appModule" value="<?= \common\models\StudentFee::MODULE_REGISTRATION; ?>" type="hidden">
+                                </li> 
                                 <li class="is__form is__form__check-inc">
                                     <div class="radio pull-left">
                                         <label>
@@ -584,16 +592,7 @@ $form = ActiveForm::begin([
                                             <span for="exampleRadios4">ICICI</span>
                                         </label>
                                     </div>
-                                </li>-->
-                                <!-- <li class="is__form is__form__check-inc">
-                                    <div class="radio pull-left">
-                                        <label>
-                                            <input class="boi" name="paymentMethod" id="exampleRadios4" value="<?= \common\models\StudentFee::PAYMENT_MODE_BOI ?>" type="radio">
-                                            <span for="exampleRadios4">BOI</span>
-                                        </label>
-                                    </div>
-                                    <input class="payu" name="appModule" value="<?= \common\models\StudentFee::MODULE_REGISTRATION; ?>" type="hidden">
-                                </li>                                 -->
+                                </li>-->                       
                             </ul>
                             <p class="info-csc-wallet hide">NOTE: Rs. 55 would be paid by citizen as facilitation charge to VLE.</p>
                             <?php if(empty($studentModel->reference_no) 

@@ -2663,7 +2663,7 @@ class AdminSidebarWidget extends Widget
                 'name' => 'Accreditation Form',
             ],
         ];
-        if (Yii::$app->user->hasOoscManagerRole()) {
+        // if (Yii::$app->user->hasOoscManagerRole()) {
             $this->menu['bulk_transaction'] = [
                 'icon' => 'fa fa-graduation-cap',
                 'url' => 'javascript:void()',
@@ -2676,7 +2676,7 @@ class AdminSidebarWidget extends Widget
                     ],
                 ],
             ];
-        }
+        // }
         if (!Yii::$app->user->isObeStudyCenter()) {
 
             $this->menu['report'] = [

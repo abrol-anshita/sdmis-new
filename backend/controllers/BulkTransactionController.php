@@ -24,7 +24,7 @@ class BulkTransactionController extends AdminController
 {
     public function beforeAction($action)
     {
-        if(!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasProjectManagerRole() && !Yii::$app->user->hasOoscManagerRole() && !Yii::$app->user->hasProjectManagerJEURole()){
+        if(!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasProjectManagerRole() && !Yii::$app->user->hasOoscManagerRole() && !Yii::$app->user->hasStudyCenterRole() &&!Yii::$app->user->hasProjectManagerJEURole()){
                 throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         return parent::beforeAction($action);

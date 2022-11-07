@@ -50,13 +50,14 @@ class TransactionController extends AdminController
                 $response = $icici->retrieveTransactionDetail($txnId);
                 $this->updateIciciTransaction($response);
             } elseif($method == \common\models\Transaction::PAYMENT_TYPE_BOI) {
-                $sabPaisaObj = new \components\Boi(['paymentMethod' => $method]);
+                $sabPaisaObj = new \components\SabPaisa(['paymentMethod' => $method]);
 
-                // $response = $sabPaisaObj->refundPayment('184901910220471883',$txnId,'1.00'); die;
+                // $response = $sabPaisaObj->refundPayment('009590711220464028',$txnId,'1.00'); die;
                 // $response = $sabPaisaObj->verifyPayment($txnId); 
                 // $response = $sabPaisaObj->acknowledgePayment($txnId);                // die;
 
                 $response = $sabPaisaObj->retrieveTransactionDetail($txnId);
+                // print_r($response);die;
                 $this->updateBoiTransaction($response);
             } else{
                 $payu = new \components\PayuMoney(['paymentMethod' => $method]);
@@ -69,7 +70,7 @@ class TransactionController extends AdminController
             }
             
         }
-
+        
         return $this->render('index', [
                     'transaction' => $response,
                     'method' => $method,
@@ -155,7 +156,7 @@ class TransactionController extends AdminController
         if (isset($gatewayResponse['status']) && in_array($gatewayResponse['status'], [Transaction::BOI_STATUS_SUCCESS])){
             $transaction = \Yii::$app->db->beginTransaction();
             try{
-                $transactionModel = Transaction::findByTransactionId($gatewayResponse['pgreferenceno'], [
+                $transactionModel = Transaction::findByTransactionId($gatewayResponse['clientTxnId'], [
                         'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
                 ]);
                 if(empty($transactionModel)){

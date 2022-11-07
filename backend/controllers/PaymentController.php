@@ -499,8 +499,6 @@ class PaymentController extends HomeController
 
          // echo $this->integration;die;
          if($this->integration === self::GATEWAY_SABPAISA) {      
-            // echo '<pre>'; print_r($this->_userModel);die;
-            $amount = 1;
             $requestedParams = [
                 "payerName" => $this->_userModel->firstname,
                 "firstName" => $this->_userModel->firstname,
@@ -511,8 +509,8 @@ class PaymentController extends HomeController
                 "amountType" => "INR",
                 "udf1" => "",
                 "udf2" => "",
-                // "udf3" => $this->paymentMethod,
-                "udf3" => "",
+                "udf3" => $this->paymentMethod,
+                // "udf3" => "",
                 "udf4" => "",
                 "udf5" => "",
                 "udf6" => "",
@@ -639,48 +637,40 @@ class PaymentController extends HomeController
     public function actionBulkPaymentCallback()
     {
         $postParams = Yii::$app->request->post();
-        // print_r($postParams);die;
 
-        $postParams = Yii::$app->request->post();
-        // print_r($postParams);die;
         if (empty($postParams) || !is_array($postParams)) {
             throw new AppException("Oops! We are unable to process this payment due to invalid response from payment gateway.");
         }
-
-        // echo '<pre>'; print_r($postParams); die;
 
         $subPaisaObj = new \components\SabPaisa(['paymentMethod' => StudentFee::PAYMENT_MODE_BOI]);
         $decrResponse = $subPaisaObj->decrypt($subPaisaObj->authKey, $subPaisaObj->authIV, $postParams['encResponse']);
         // echo '<pre>'; print_r($decrResponse);
         // $respArr = explode("&", $decrResponse);
         parse_str($decrResponse, $respArr);
-        print_r($respArr);
-        die;
+        // print_r($respArr);
+        // die;
 
-        if (isset($respArr['statusCode']) && $respArr['statusCode'] == '0000') {
-            return parent::actionSuccess($respArr);    
+        if (empty($respArr)) {
+            throw new AppException("Oops! We are unable to process this payment due to invalid response from payment gateway.");   
         }
-        
-        $this->__responseTransaction($respArr);
-        
-        if (empty($postParams)) {
-            throw new AppException("Oops! We are unable to process this payment due to invalid response from payment gateway.");
-        }
-        $this->integration = self::GATEWAY_PAYU;
-
-        $responseTransactionId = $postParams['txnid'];        
+    
+        $responseTransactionId = $respArr['clientTxnId'];        
         // $sessionTransaction = $this->getTransaction();
         try {
-            $this->__responseTransaction($postParams);
+            $this->__responseTransaction($respArr);
         }
         catch (\Exception $ex) {
             throw new AppException("Oops! We are unable to process this payment due to invalid response from payment gateway.");
         }
 
-        return $this->render('thank-you', [
-                    'transactionId' => $responseTransactionId,
-                    'userModel' => $this->_userModel
-        ]);
+        if (isset($respArr['statusCode']) && $respArr['statusCode'] == '0000') {
+            return $this->render('thank-you', [
+                'transactionId' => $responseTransactionId,
+                'userModel' => $this->_userModel
+            ]);
+        }
+
+        return $this->redirect(['/home/index']);
     }
 
     private function __responseTransaction($responseParams = [])

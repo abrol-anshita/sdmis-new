@@ -82,6 +82,9 @@ class QueueWorkerController extends \yii\console\Controller
                             case BeanstalkJob::PAYMENT_SCHEDULER:
                                 self::processScheduler($body, $messageId);
                                 break;
+                            // case BeanstalkJob::PAYMENT_PUSH:
+                            //     self::processPaymentPush($body, $messageId);
+                            //     break;
                             case BeanstalkJob::STUDENT_SCHEDULER:
                                 self::processStudentScheduler($body, $messageId);
                                 break;
@@ -136,6 +139,39 @@ class QueueWorkerController extends \yii\console\Controller
     }
     
     private static function processScheduler($data, $jobId)
+    {
+        if (empty($data) || empty($jobId)) {
+            return self::JOB_ERROR;
+        }
+
+        if (!isset($data['transactionData']) || empty($data['transactionData'])) {
+            return self::JOB_ERROR;
+        }
+        
+        if (!isset($data['paymentApi']) || empty($data['paymentApi'])) {
+            return self::JOB_ERROR;
+        }
+
+        $beanstalkJobId = isset($data['beanstalkJobId']) ? $data['beanstalkJobId'] : NULL;
+        try {
+            $transactionModel = new \common\models\Transaction;
+            if (!$transactionModel->processScheduler($data['transactionData'], $data['paymentApi'])) {
+                BeanstalkJob::setJobAsError($jobId, $beanstalkJobId);
+                BeanstalkJob::appendJobLog($jobId, $beanstalkJobId, $transactionModel->schedulerJobError);
+                return self::JOB_ERROR;
+            }
+            BeanstalkJob::setJobAsCompleted($jobId, $beanstalkJobId);
+        }
+        catch (\Exception $ex) {
+            BeanstalkJob::appendJobLog($jobId, $beanstalkJobId, $ex->getMessage());
+            BeanstalkJob::setJobAsError($jobId, $beanstalkJobId);
+            return self::JOB_ERROR;
+        }
+        
+        return self::JOB_SUCCESS;
+    }
+
+    private static function processPaymentPush($data, $jobId)
     {
         if (empty($data) || empty($jobId)) {
             return self::JOB_ERROR;
