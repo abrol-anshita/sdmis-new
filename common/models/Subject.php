@@ -402,4 +402,20 @@ class Subject extends BaseSubject
         }
         return $subject;
     }
+
+    public static function getIsVocationalDropdown()
+    {
+        return [
+            self::IS_VOCATIONAL_YES => 'Is Vocational Yes',
+            self::IS_VOCATIONAL_NO => 'Is Vocational No'
+        ];
+    }
+
+    public static function getIsPracticalDropdown()
+    {
+        return [
+            self::IS_PRACTICAL_YES => 'Is Practical Yes',
+            self::IS_PRACTICAL_NO => 'Is Practical No'
+        ];
+    }
 }

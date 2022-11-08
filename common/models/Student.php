@@ -717,6 +717,14 @@ class Student extends BaseStudent implements IdentityInterface
                 if (isset($params['SubName'])) {
                     $modelAQ->andWhere(['like', 'subject.name', $params['SubName']]);
                 }
+
+                if (isset($params['isVocational'])) {
+                    $modelAQ->andWhere('subject.is_vocational =:isVocational', [':isVocational' => $params['isVocational']]);
+                }
+
+                if (isset($params['isPractical'])) {
+                    $modelAQ->andWhere('subject.is_practical =:isPractical', [':isPractical' => $params['isPractical']]);
+                }
             }
 
             if (isset($params['joinTmaMedium'])) {
@@ -4406,5 +4414,35 @@ class Student extends BaseStudent implements IdentityInterface
              return $query->all();
     }
     
+    public static function getSubjectWiseNumberOfStudentsReport($regionalCenterCode = null, $params = [])
+    {
+        
+        $queryParams = [
+            'selectCols' => [
+                new \yii\db\Expression('DISTINCT academic_year_code academicYearCode'),
+                'student_subject.subject_code SubCode',
+                'subject.name SubName',
+                new \yii\db\Expression("CASE WHEN subject.is_practical = 0 THEN 'No' WHEN subject.is_practical = 1 THEN 'Yes' END IsPractical"),
+                new \yii\db\Expression("CASE WHEN subject.is_vocational = 0 THEN 'No' WHEN subject.is_vocational = 1 THEN 'Yes' END IsVocational"),
+                new \yii\db\Expression("COUNT(student.id) totstu"),
+                
+            ],
+            'joinStudentSubject' => 'innerJoin',
+            'regionalCode' => $regionalCenterCode,
+            'joinSubject' => 'innerjoin',
+            'applicationStatus' => Student::APPLICATION_STATUS_APPROVED,
+            'academicYearCode' => \common\models\AcademicYear::getActiveAcademicYearCode(\common\models\Stream::STREAM_1CODE),
+            'courseCode' => [2,3],
+            'groupBy' => ['academic_year_code', 'student_subject.subject_code', 'subject.name'],
+            'orderBy' => [
+                'student.course_code' => SORT_ASC,
+                'student_subject.subject_code' => SORT_ASC
+            ],
+            'resultCount' => caching\ModelCache::RETURN_ALL
+        ];
 
+        $records = self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
+        
+        return $records;
+    }
 }
