@@ -671,6 +671,11 @@ use common\models\Student;
                                             TMA Allocation & Evaluation Status Report
                                         </a> 
                                     </li>
+                                    <li class="">
+                                        <a href="<?= \Yii::$app->params['adminDomain'] ?>/auth/subject-wise-number-of-students-report" target="_blank" > 
+                                            Subject Wise Number Of Students Report
+                                        </a> 
+                                    </li>
                                     <li class="dropdown">
                                         <a href="javascript:void(0)"> 
                                             Statistical Reports
