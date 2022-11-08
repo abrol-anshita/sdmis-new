@@ -1085,8 +1085,8 @@ class Transaction extends BaseTransaction
                 Transaction::updateAll(['is_processed' => self::IS_PROCESSED_FAILED], 'id =:id', [':id' => $transactionIds]);
                 continue;
             }
-            if (isset($response['status']) && in_array($response['status'], [self::ICICI_SUCCESS_1, self::ICICI_SUCCESS_2, self::ICICI_SUCCESS_3])) {
-                $model = Transaction::findByParams(['transactionId' => $response['sabpaisaTxnId']]);
+            if (isset($response['status']) && $response['status'] = self::BOI_STATUS_SUCCESS) {
+                $model = Transaction::findByParams(['transactionId' => $response['clientTxnId']]);
                 if ($model === null) {
                     continue;
                 }
