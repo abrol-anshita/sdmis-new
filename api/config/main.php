@@ -28,6 +28,10 @@ return [
         'student' => [
             'basePath' => '@app/modules/student',
             'class' => 'api\modules\student\Module'
+        ],
+        'payment' => [
+            'basePath' => '@app/modules/payment',
+            'class' => 'api\modules\payment\Module'
         ]
     ],
     'components' => [

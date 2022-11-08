@@ -43,6 +43,8 @@ class PaymentController extends HomeController
     const GATEWAY_PAYU = 'payu';
     const GATEWAY_CSC = 'csc';
     const GATEWAY_ICICI = 'icici';
+    const GATEWAY_SABPAISA = 'sab-paisa';
+
     const ICICI_SUCCESS_CODE = 'E000';
 
     public function behaviors()
@@ -335,6 +337,18 @@ class PaymentController extends HomeController
         $this->payuObj = new \components\PayuMoney(['paymentMethod' => $paymentMethod]);
     }
 
+    /**
+     * Set Sab Paisa configuration
+     */
+    private function _setSabpaisaConfig($paymentMethod, $params = [])
+    {
+        $dataParams = ['paymentMethod' => $paymentMethod];
+        if(!empty($params) && !empty($params['appModule'])){
+            $dataParams['appModule'] = $params['appModule'];
+        }
+        $this->payuObj = new \components\SabPaisa($dataParams);
+    }
+
     private function _checkExistingRenewalPayment()
     {
         $studentTransactions = OtherTransaction::getExistingTransaction([
@@ -386,6 +400,9 @@ class PaymentController extends HomeController
         $this->integration = self::GATEWAY_PAYU;
         $this->appModule = StudentFee::BULK_PAYMENT;
         $this->paymentMethod = Yii::$app->request->post('paymentMethod');
+        if ($this->paymentMethod == StudentFee::PAYMENT_MODE_BOI) {
+            $this->integration = self::GATEWAY_SABPAISA;
+        }
         $this->postParams = Yii::$app->request->post();
         $this->students = !empty($this->postParams['students']) ? explode(',', $this->postParams['students']) : null;
         $this->studentFeeIds = !empty($this->postParams['studentFeeIds']) ? explode(',', $this->postParams['studentFeeIds']) : null;
@@ -480,6 +497,44 @@ class PaymentController extends HomeController
             ];
         }
 
+         // echo $this->integration;die;
+         if($this->integration === self::GATEWAY_SABPAISA) {      
+            $requestedParams = [
+                "payerName" => $this->_userModel->firstname,
+                "firstName" => $this->_userModel->firstname,
+                "payerEmail" => "",
+                "payerMobile" => "",
+                "clientTxnId" => $orderId,
+                "amount" => $amount,
+                "amountType" => "INR",
+                'udf1' => $this->_userModel->role_id,
+                'udf2' => implode(',', $this->students),
+                "udf3" => $this->paymentMethod,
+                // "udf3" => "",
+                "udf4" => "",
+                "udf5" => "",
+                "udf6" => $this->appModule,
+                "udf7" => "",
+                "udf8" => "",
+                "udf9" => "",
+                "udf10" => "",
+                "udf11" => "",
+                "udf12" => "",
+                "udf13" => "",
+                "udf14" => "",
+                "udf15" => "",
+                "udf16" => "",
+                "udf18" => "",
+                "udf19" => "",
+                "udf20" => "",
+                "channelId" => "W",
+                "programId" => "",
+                "mcc" => "",
+                "transDate" => date('Y-m-d H:i:s'),
+                "callbackUrl" => Yii::$app->params['rootHttpPath'] . '/payment/bulk-payment-callback'
+            ];
+        }
+        // print_r($requestedParams);die;
         $transactionData = [
             'transaction_id' => $orderId,
             'bank_type' => $this->paymentMethod,
@@ -521,6 +576,16 @@ class PaymentController extends HomeController
             return $this->renderPartial('payu-redirect', [
                 'action' => Yii::$app->params['payu']['url'],
                 'paramList' => $requestedParams,
+            ]);
+        }
+
+        if ($this->integration === self::GATEWAY_SABPAISA) {
+            $this->payuObj->set_params($requestedParams);
+            $encData = $this->payuObj->get_parameter_string();
+            return $this->renderPartial('sab-paisa-redirect', [
+                'encData' => $encData,
+                'clientCode' => Yii::$app->params['sabpaisa'][$this->paymentMethod]['clientCode'],
+                'action' => Yii::$app->params['sabpaisa']['url']
             ]);
         }
     }
@@ -569,15 +634,62 @@ class PaymentController extends HomeController
         return $this->redirect(['/home/index']);
     }
 
-    private function __responseTransaction($responseParams = [])
+    public function actionBulkPaymentCallback()
     {
-        $transactionId = $responseParams['txnid'];
+        $postParams = Yii::$app->request->post();
+
+        if (empty($postParams) || !is_array($postParams)) {
+            throw new AppException("Oops! We are unable to process this payment due to invalid response from payment gateway.");
+        }
+
+        $subPaisaObj = new \components\SabPaisa(['paymentMethod' => StudentFee::PAYMENT_MODE_BOI]);
+        $decrResponse = $subPaisaObj->decrypt($subPaisaObj->authKey, $subPaisaObj->authIV, $postParams['encResponse']);
+        // echo '<pre>'; print_r($decrResponse);
+        // $respArr = explode("&", $decrResponse);
+        parse_str($decrResponse, $respArr);
+        // print_r($respArr);
+        // die;
+
+        if (empty($respArr)) {
+            throw new AppException("Oops! We are unable to process this payment due to invalid response from payment gateway.");   
+        }
+    
+        $responseTransactionId = $respArr['clientTxnId'];        
+        // $sessionTransaction = $this->getTransaction();
+        try {
+            $this->__responseTransaction($respArr);
+        }
+        catch (\Exception $ex) {
+            throw new AppException("Oops! We are unable to process this payment due to invalid response from payment gateway.");
+        }
+
+        if (isset($respArr['statusCode']) && $respArr['statusCode'] == '0000') {
+            return $this->render('thank-you', [
+                'transactionId' => $responseTransactionId,
+                'userModel' => $this->_userModel
+            ]);
+        }
+
+        return $this->redirect(['/home/index']);
+    }
+
+    private function __responseTransaction($responseParams = [])
+    {   
         $this->paymentMethod = $responseParams['udf3'] ?? '';
         $this->__initPaymentClient($this->paymentMethod);    
-        if (!$this->payuObj->validateHash($responseParams)) {
-            throw new AppException("Oops! We are unable to process this payment due to invalid hash response from payment gateway.");
+        $transactionId = null;
+        if ($this->paymentMethod == StudentFee::PAYMENT_MODE_BOI) {
+            $this->integration = self::GATEWAY_SABPAISA;
+            $transactionId = $responseParams['clientTxnId'];
+        } else {
+            $this->integration = self::GATEWAY_PAYU;
+            $transactionId = $responseParams['txnid'];
+            if (!$this->payuObj->validateHash($responseParams)) {
+                throw new AppException("Oops! We are unable to process this payment due to invalid hash response from payment gateway.");
+            }
         }
-        $status = $responseParams['status'];
+        
+        $status = strtolower($responseParams['status']);
 
         $transactionModel = BulkTransaction::findByTransactionId($transactionId, [
                     'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
@@ -607,7 +719,11 @@ class PaymentController extends HomeController
                 $transactionModel->gateway_id = !empty($responseParams['mihpayid']) ? $responseParams['mihpayid'] : NULL;
                 $transactionModel->failed_msg = !empty($responseParams['error_Message']) ? $responseParams['error_Message'] : NULL;
             }
-            
+            if ($this->integration == self::GATEWAY_SABPAISA) {
+                $transactionModel->response_amount = !empty($responseParams['amount']) ? $responseParams['amount'] : NULL;
+                $transactionModel->gateway_id = !empty($responseParams['sabpaisaTxnId']) ? $responseParams['sabpaisaTxnId'] : NULL;
+                $transactionModel->failed_msg = !empty($responseParams['sabpaisaMessage']) ? $responseParams['sabpaisaMessage'] : NULL;
+            }
             if ($transactionModel->save()) {
                 // $transaction->commit();
                 if ($transactionModel->status == BulkTransaction::TYPE_STATUS_PAID) {
@@ -660,6 +776,8 @@ class PaymentController extends HomeController
             $this->_setCscConfig($paymentMethod);
         } else if ($this->integration === self::GATEWAY_ICICI) {
             $this->_setIciciConfig($paymentMethod);
+        } else if ($this->integration === self::GATEWAY_SABPAISA) {
+            $this->_setSabpaisaConfig($paymentMethod);
         }
     }
 

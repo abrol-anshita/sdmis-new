@@ -36,6 +36,7 @@ class BasePaymentController extends \backend\controllers\HomeController
     const GATEWAY_PAYU = 'payu';
     const GATEWAY_CSC = 'csc';
     const GATEWAY_ICICI = 'icici';
+    const GATEWAY_BOI = 'sab-paisa';
     const ICICI_SUCCESS_CODE = 'E000';
 
     public function beforeAction($action)

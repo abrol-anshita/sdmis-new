@@ -10,6 +10,7 @@ use common\models\Student;
 use components\exceptions\AppException;
 use common\models\caching\ModelCache;
 use components\Helper;
+use Exception;
 
 /**
  * Description of BasePaymentController
@@ -32,6 +33,7 @@ class BasePaymentController extends \frontend\controllers\AppController
     const GATEWAY_PAYU = 'payu';
     const GATEWAY_CSC = 'csc';
     const GATEWAY_ICICI = 'icici';
+    const GATEWAY_SABPAISA = 'sab-paisa';
     const PAYMENT_SUCCESS = 'success';
     const ICICI_SUCCESS_CODE = 'E000';
 
@@ -101,20 +103,24 @@ class BasePaymentController extends \frontend\controllers\AppController
                     throw new AppException("Oops! We are unable to process this payment due to invalid response from payment gateway.");
                 }
                 $this->__responseTransaction($responseTransactionId, $postParams['status'], $postParams);
-            }
-            elseif ($this->integration === self::GATEWAY_CSC) {
+            } elseif ($this->integration === self::GATEWAY_CSC) {
                 $responseTransactionId = isset($postParams["merchant_txn"]) ? $postParams["merchant_txn"] : null;
                 if (!empty($sessionTransaction) && $responseTransactionId !== $sessionTransaction['transactionId']) {
                     throw new AppException("Oops! We are unable to process this payment due to invalid response from payment gateway.");
                 }
                 $this->__responseTransactionOther($responseTransactionId, strtolower($postParams['txn_status_message']), $postParams);
-            }
-            elseif ($this->integration === self::GATEWAY_ICICI) {
+            } elseif ($this->integration === self::GATEWAY_ICICI) {
                 $responseTransactionId = isset($postParams["ReferenceNo"]) ? $postParams["ReferenceNo"] : null;
                 if (!empty($sessionTransaction) && $responseTransactionId !== $sessionTransaction['transactionId']) {
                     throw new AppException("Oops! We are unable to process this payment due to invalid response from payment gateway.");
                 }
                 $this->__responseTransactionOther($responseTransactionId, $postParams['status'], $postParams);
+            } elseif ($this->integration === self::GATEWAY_SABPAISA) {
+                $responseTransactionId = isset($postParams["clientTxnId"]) ? $postParams["clientTxnId"] : null;
+                if (!empty($sessionTransaction) && $responseTransactionId !== $sessionTransaction['transactionId']) {
+                    throw new AppException("Oops! We are unable to process this payment due to invalid response from payment gateway.");
+                }
+                $this->__responseTransactionOther($responseTransactionId, strtolower($postParams['status']), $postParams);
             }
         }
         catch (\Exception $ex) {
@@ -129,6 +135,7 @@ class BasePaymentController extends \frontend\controllers\AppController
 
     public function actionFailed($postParams = null)
     {
+        // print_r($postParams);die;
         $responseTransactionId = null;
         $sessionTransaction = $this->getTransaction();
         try {
@@ -145,13 +152,18 @@ class BasePaymentController extends \frontend\controllers\AppController
                     throw new AppException("Oops! We are unable to process this payment due to invalid response from payment gateway.");
                 }
                 $this->__responseTransactionOther($responseTransactionId, 'failure', $postParams);
-            }
-            elseif ($this->integration === self::GATEWAY_ICICI) {
+            } elseif ($this->integration === self::GATEWAY_ICICI) {
                 $responseTransactionId = isset($postParams["ReferenceNo"]) ? $postParams["ReferenceNo"] : null;
                 if (!empty($sessionTransaction) && $responseTransactionId !== $sessionTransaction['transactionId']) {
                     throw new AppException("Oops! We are unable to process this payment due to invalid response from payment gateway.");
                 }
                 $this->__responseTransactionOther($responseTransactionId, $postParams['status'], $postParams);
+            } elseif ($this->integration === self::GATEWAY_SABPAISA) {
+                $responseTransactionId = isset($postParams["clientTxnId"]) ? $postParams["clientTxnId"] : null;
+                if (!empty($sessionTransaction) && $responseTransactionId !== $sessionTransaction['transactionId']) {
+                    throw new AppException("Oops! We are unable to process this payment due to invalid response from payment gateway.");
+                }
+                $this->__responseTransactionOther($responseTransactionId, strtolower($postParams['status']), $postParams);
             }
         }
         catch (\Exception $ex) {
@@ -163,11 +175,9 @@ class BasePaymentController extends \frontend\controllers\AppController
 
     protected function __initTransaction($studentFeeId, $amount, $module, $params = [])
     {
-
         if ($amount == 0 || empty($amount)) {
             throw new AppException("Sorry, you can not initiate 0 Rs transaction.");
         }
-
         
         $this->__initPaymentClient($this->paymentMethod, [
             'appModule' => $module
@@ -262,6 +272,43 @@ class BasePaymentController extends \frontend\controllers\AppController
             ];
         }
 
+        // echo $this->integration;die;
+        if($this->integration === self::GATEWAY_SABPAISA) {
+            $requestedParams = [
+                "payerName" => $this->_studentModel->name,
+                // "payerEmail" => $this->_studentModel->email,
+                // "payerMobile" => $this->_studentModel->mobile_no,
+                "payerEmail" => "",
+                "payerMobile" => "",
+                "clientTxnId" => $orderId,
+                "amount" => $amount,
+                "amountType" => "INR",
+                'udf1' => $this->_studentModel->stream_code,
+                'udf2' => $this->_studentModel->course_code,
+                'udf3' => $this->_studentModel->father_name,
+                'udf4' => $this->_studentModel->academic_year_code,
+                'udf5' => $this->_studentModel->block_code,
+                "udf6" => $this->appModule,
+                "udf7" => $this->paymentMethod,
+                "udf8" => "",
+                "udf9" => "",
+                "udf10" => "",
+                "udf11" => "",
+                "udf12" => "",
+                "udf13" => "",
+                "udf14" => "",
+                "udf15" => "",
+                "udf16" => "",
+                "udf18" => "",
+                "udf19" => "",
+                "udf20" => "",
+                "channelId" => "W",
+                "programId" => "",
+                "mcc" => "",
+                "transDate" => date('Y-m-d H:i:s')
+            ];
+        }
+        // echo '<pre>'; print_r($requestedParams);//die;
         if ($this->appModule === StudentFee::MODULE_ONDEMAND_BOOK) {
             $studentFeeModel = StudentFee::findById($studentFeeId, [
                 'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
@@ -301,8 +348,7 @@ class BasePaymentController extends \frontend\controllers\AppController
                         'action' => Yii::$app->params['payu']['url'] . '/_payment',
                         'paramList' => $requestedParams
             ]);
-        }
-        
+        }        
 
         if ($this->integration === self::GATEWAY_ICICI) {
                 $this->obj->referenceNo = $orderId;
@@ -315,7 +361,7 @@ class BasePaymentController extends \frontend\controllers\AppController
 		]);
                     
         }
-        if($this->integration === self::GATEWAY_CSC){
+        if ($this->integration === self::GATEWAY_CSC) {
             if (!empty($requestedParams['onDemandData'])) {
                 unset($requestedParams['onDemandData']);
             }
@@ -326,9 +372,18 @@ class BasePaymentController extends \frontend\controllers\AppController
             $encText = $this->obj->get_parameter_string();
             $frac = $this->obj->get_fraction();
             return $this->renderPartial('csc-redirect', [
-                        'encText' => $encText,
-                        'frac' => $frac
+                'encText' => $encText,
+                'frac' => $frac
+            ]);
+        }
 
+        if ($this->integration === self::GATEWAY_SABPAISA) {     
+            $this->obj->set_params($requestedParams);
+            $encData = $this->obj->get_parameter_string();
+            return $this->renderPartial('sab-paisa-redirect', [
+                'encData' => $encData,
+                'clientCode' => Yii::$app->params['sabpaisa'][$this->paymentMethod]['clientCode'],
+                'action' => Yii::$app->params['sabpaisa']['url']
             ]);
         }
     }
@@ -409,6 +464,8 @@ class BasePaymentController extends \frontend\controllers\AppController
         $transactionModel = Transaction::findByTransactionId($transactionId, [
                     'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
         ]);
+
+        // print_r($responseParams);die;
         
         if (empty($transactionModel)) {
             throw new AppException("Oops! We are unable to process this payment due to invalid response from payment gateway.");
@@ -427,7 +484,6 @@ class BasePaymentController extends \frontend\controllers\AppController
             else {
                 $this->setErrorMessage('Payment declined by gateway due to cancelation or some error. please try again.');
             }
-
             
             $transactionModel->status = $transStatus;
             if ($this->integration == self::GATEWAY_PAYU) {
@@ -443,6 +499,11 @@ class BasePaymentController extends \frontend\controllers\AppController
             if ($this->integration == self::GATEWAY_ICICI) {
                 $transactionModel->response_amount = !empty($responseParams['Total_Amount']) ? $responseParams['Total_Amount'] : NULL;
                 $transactionModel->gateway_id = !empty($responseParams['Unique_Ref_Number']) ? $responseParams['Unique_Ref_Number'] : NULL;
+                $transactionModel->failed_msg = !empty($responseParams['status']) ? $responseParams['status'] : NULL;
+            }
+            if ($this->integration == self::GATEWAY_SABPAISA) {
+                $transactionModel->response_amount = !empty($responseParams['amount']) ? $responseParams['amount'] : NULL;
+                $transactionModel->gateway_id = !empty($responseParams['sabpaisaTxnId']) ? $responseParams['sabpaisaTxnId'] : NULL;
                 $transactionModel->failed_msg = !empty($responseParams['status']) ? $responseParams['status'] : NULL;
             }
             if ($transactionModel->save()) {
@@ -516,6 +577,9 @@ class BasePaymentController extends \frontend\controllers\AppController
         else if ($this->integration === self::GATEWAY_ICICI) {
             $this->_setIciciConfig($paymentMethod);
         }
+        else if ($this->integration === self::GATEWAY_SABPAISA) {
+            $this->_setSabpaisaConfig($paymentMethod);
+        }
     }
 
      /**
@@ -544,6 +608,18 @@ class BasePaymentController extends \frontend\controllers\AppController
             $dataParams['appModule'] = $params['appModule'];
         }
         $this->obj = new \components\cscwallet\CscWallet($dataParams);
+    }
+
+    /**
+     * Set Sab Paisa configuration
+     */
+    private function _setSabpaisaConfig($paymentMethod, $params = [])
+    {
+        $dataParams = ['paymentMethod' => $paymentMethod];
+        if(!empty($params) && !empty($params['appModule'])){
+            $dataParams['appModule'] = $params['appModule'];
+        }
+        $this->obj = new \components\SabPaisa($dataParams);
     }
     
     private function _encryptIciciRequest()

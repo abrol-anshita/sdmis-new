@@ -11,5 +11,6 @@ return [
     'examcentre-api-url' => 'https://examsapi.nios.ac.in/',
     'user.passwordResetTokenExpire' => 180,
     'authTokenITI' => 'oulRlXS4XEAhLcSbrO2aUtwMTsIQeGfj',
-    'authTokenTejasvini' => 'GoqBgjwbCfP3dpjKT0imGo9pmvDxnfjS'
+    'authTokenTejasvini' => 'GoqBgjwbCfP3dpjKT0imGo9pmvDxnfjS',
+    'authTokenBoi' => 'n6Nu2HjWE1f7p7FzDrV5qwyLPvRBS24G'
 ];

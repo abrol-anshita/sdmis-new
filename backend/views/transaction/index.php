@@ -4,6 +4,7 @@ $this->title = 'Check Status For Transaction';
 $this->params['breadcrumb'][] = ['label' => 'Dashboard ', 'url' => Url::toRoute(['home/index'])];
 $this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
 $this->registerJs('ExamCenterController.calendar();');
+// print_r($transaction); print_r($method);die;
 ?>
 
 <?= \backend\widgets\breadcrumb\BreadcrumbWidget::widget() ?>
@@ -23,7 +24,27 @@ $this->registerJs('ExamCenterController.calendar();');
                         <div id="transactionTab" class="tab-pane fade active show">
                             <?= $this->render('_form.php') ?>
 
-                            <?php if (!empty($transaction) && $method != \common\models\Transaction::PAYMENT_TYPE_ICICI): ?>
+                            <?php if (!empty($transaction) && $method == \common\models\Transaction::PAYMENT_TYPE_BOI): ?>
+                                <div class="is__review-container">
+                                    <div class="is__review-section">
+                                        <div class="is__review-section--title"><span class="text">Transaction Details</span></div> 
+                                        <ul class="is__review-section__list">
+                                            <li>
+                                                <span class="is__review-section__list--field">Transaction ID</span>
+                                                <span class="is__review-section__list--detail"><?= $transaction['clientTxnId'] ?></span>
+                                            </li>
+                                            <li>
+                                                <span class="is__review-section__list--field">Amount</span>
+                                                <span class="is__review-section__list--detail"><?php  echo common\models\Student::currencySign($admission_type);  echo  $transaction['amount'] ?></span>
+                                            </li>
+                                            <li>
+                                                <span class="is__review-section__list--field">Status</span>
+                                                <span class="is__review-section__list--detail"><?= $transaction['status'] ?></span>
+                                            </li>
+                                        </ul>
+                                    </div>    
+                                </div>
+                            <?php elseif (!empty($transaction) && $method != \common\models\Transaction::PAYMENT_TYPE_ICICI): ?>
                                 <div class="is__review-container">
                                     <div class="is__review-section">
                                         <div class="is__review-section--title"><span class="text">Transaction Details</span></div> 
@@ -40,9 +61,6 @@ $this->registerJs('ExamCenterController.calendar();');
                                         </ul>
                                     </div>    
                                 </div>
-
-
-                                
                             <?php else: ?>
                                 <div class="form-grider design1">
                                     <div class="cop-form--container">

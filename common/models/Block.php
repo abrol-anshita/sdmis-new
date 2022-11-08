@@ -202,7 +202,6 @@ class Block extends BaseBlock
         $blockData = BlockDate::findByStreamCode($streamCode, [
             'resultCount' => \common\models\caching\ModelCache::RETURN_ALL
         ]);
-       
         if(empty($blockData)){
             return false;
         }
