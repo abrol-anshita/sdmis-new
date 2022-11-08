@@ -724,6 +724,9 @@ class PaymentController extends HomeController
                 $transactionModel->gateway_id = !empty($responseParams['sabpaisaTxnId']) ? $responseParams['sabpaisaTxnId'] : NULL;
                 $transactionModel->failed_msg = !empty($responseParams['sabpaisaMessage']) ? $responseParams['sabpaisaMessage'] : NULL;
             }
+            if ($transactionModel !== null) {
+                $transactionDetails->response = \yii\helpers\Json::encode($responseParams);
+            }
             if ($transactionModel->save()) {
                 // $transaction->commit();
                 if ($transactionModel->status == BulkTransaction::TYPE_STATUS_PAID) {
