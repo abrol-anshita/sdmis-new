@@ -283,13 +283,13 @@ class BasePaymentController extends \frontend\controllers\AppController
                 "clientTxnId" => $orderId,
                 "amount" => $amount,
                 "amountType" => "INR",
-                "udf1" => "",
-                "udf2" => "",
-                "udf3" => $this->paymentMethod,
-                "udf4" => "",
-                "udf5" => "",
-                "udf6" => "",
-                "udf7" => "",
+                'udf1' => $this->_studentModel->stream_code,
+                'udf2' => $this->_studentModel->course_code,
+                'udf3' => $this->_studentModel->father_name,
+                'udf4' => $this->_studentModel->academic_year_code,
+                'udf5' => $this->_studentModel->block_code,
+                "udf6" => $this->appModule,
+                "udf7" => $this->paymentMethod,
                 "udf8" => "",
                 "udf9" => "",
                 "udf10" => "",
@@ -308,7 +308,7 @@ class BasePaymentController extends \frontend\controllers\AppController
                 "transDate" => date('Y-m-d H:i:s')
             ];
         }
-
+        // echo '<pre>'; print_r($requestedParams);//die;
         if ($this->appModule === StudentFee::MODULE_ONDEMAND_BOOK) {
             $studentFeeModel = StudentFee::findById($studentFeeId, [
                 'resultFormat' => ModelCache::RETURN_TYPE_OBJECT

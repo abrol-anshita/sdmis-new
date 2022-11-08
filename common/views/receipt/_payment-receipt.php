@@ -100,7 +100,7 @@ img.sign {
                         <?php $requestedData = yii\helpers\Json::decode($paymentDetails['requested_data']); ?>
                         <tr>
                           <td align="left" style="width:60%;   font-size:10pt;  font-weight:bold;  color:#333; padding:2mm; border-top: solid 0.264583333mm #000000;">Module</td>
-                          <td align="left" style=" width:40%;  font-size:10pt;  color:#333; padding:2mm; border-left: solid 0.264583333mm #000000; border-top: solid 0.264583333mm #000000;"><?= isset($requestedData['productinfo']) ? $requestedData['productinfo']: ''; ?></td>
+                          <td align="left" style=" width:40%;  font-size:10pt;  color:#333; padding:2mm; border-left: solid 0.264583333mm #000000; border-top: solid 0.264583333mm #000000;"><?= isset($requestedData['productinfo']) ? $requestedData['productinfo']: (isset($requestedData['udf6'])?$requestedData['udf6']:''); ?></td>
                         </tr>
                       </tbody>
                     </table></td>

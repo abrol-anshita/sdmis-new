@@ -1080,7 +1080,7 @@ class Transaction extends BaseTransaction
 
         foreach ($pendingTransactionIds as $key => $pendingTransactionId) {
             $response = $Obj->retrieveTransactionDetail($pendingTransactionId);
-            // empty ICICI response
+            // empty BOI response
             if (empty($response)) {
                 Transaction::updateAll(['is_processed' => self::IS_PROCESSED_FAILED], 'id =:id', [':id' => $transactionIds]);
                 continue;

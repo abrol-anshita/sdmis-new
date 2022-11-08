@@ -114,7 +114,7 @@ class SabPaisa extends \yii\base\Component
         // echo $message_text;
         // die;
         $message_cipher = $this->encrypt($this->authKey, $this->authIV, $message_text);
-        // echo $message_cipher;
+        // echo $message_cipher; die;
         return $message_cipher;
     }
 
