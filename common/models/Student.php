@@ -425,6 +425,14 @@ class Student extends BaseStudent implements IdentityInterface
             $modelAQ->andWhere($tableName . '.block_code =:blockCode', [':blockCode' => $params['blockCode']]);
         }
 
+        if (isset($params['joinStream'])) {
+            $modelAQ->{$params['joinStream']}('stream', 'stream.code = student.stream_code');
+        }
+
+        if (isset($params['joinBlock'])) {
+            $modelAQ->{$params['joinBlock']}('block', 'block.code = student.block_code');
+        }
+
         if (isset($params['inBlockCode'])) {
             $modelAQ->andWhere(['IN', 'student.block_code', $params['inBlockCode']]);
         }
@@ -4420,6 +4428,10 @@ class Student extends BaseStudent implements IdentityInterface
         $queryParams = [
             'selectCols' => [
                 new \yii\db\Expression('DISTINCT academic_year_code academicYearCode'),
+                'student.stream_code',
+                'stream.name streamName',
+                'student.block_code',
+                'block.name blockName',
                 'student_subject.subject_code SubCode',
                 'subject.name SubName',
                 new \yii\db\Expression("CASE WHEN subject.is_practical = 0 THEN 'No' WHEN subject.is_practical = 1 THEN 'Yes' END IsPractical"),
@@ -4430,10 +4442,12 @@ class Student extends BaseStudent implements IdentityInterface
             'joinStudentSubject' => 'innerJoin',
             'regionalCode' => $regionalCenterCode,
             'joinSubject' => 'innerjoin',
+            'joinStream' => 'innerjoin',
+            'joinBlock' => 'innerjoin',
             'applicationStatus' => Student::APPLICATION_STATUS_APPROVED,
             'academicYearCode' => \common\models\AcademicYear::getActiveAcademicYearCode(\common\models\Stream::STREAM_1CODE),
             'courseCode' => [2,3],
-            'groupBy' => ['academic_year_code', 'student_subject.subject_code', 'subject.name'],
+            'groupBy' => ['academic_year_code','student.stream_code', 'student.block_code', 'stream.name', 'block.name', 'student_subject.subject_code', 'subject.name'],
             'orderBy' => [
                 'student.course_code' => SORT_ASC,
                 'student_subject.subject_code' => SORT_ASC
