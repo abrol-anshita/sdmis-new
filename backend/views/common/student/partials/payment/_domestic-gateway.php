@@ -8,14 +8,14 @@ use common\models\StudentFee;
     <label> Choose Payment Method </label>
     <div class="is__review-section--title"><span class="text">Payment Gateways</span></div>
     <ul class="is__review-section__payment-mode">
-        <li class="is__form is__form__check-inc">
+        <!-- <li class="is__form is__form__check-inc">
             <div class="radio pull-left">
                 <label>
                     <input name="paymentMethod" id="exampleRadios4" value="<?= StudentFee::PAYMENT_MODE_BOI ?>" type="radio">
                     <span for="exampleRadios4">BOI</span>
                 </label>
             </div>
-        </li>
+        </li> -->
         <li class="is__form is__form__check-inc">
             <div class="radio pull-left">
                 <label>
