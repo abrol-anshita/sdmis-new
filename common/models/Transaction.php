@@ -47,6 +47,8 @@ class Transaction extends BaseTransaction
     const ICICI_SUCCESS_3 = 'SIP';
     const CSC_STATUS_SUCCESS = 'Success';
     const BOI_STATUS_SUCCESS = 'SUCCESS';
+    const BOI_STATUS_SUCCESS_CODE = '0000';
+
 
     const IS_CONSUMED_YES = 1;
     const IS_CONSUMED_NO = 0;
@@ -1085,7 +1087,7 @@ class Transaction extends BaseTransaction
                 Transaction::updateAll(['is_processed' => self::IS_PROCESSED_FAILED], 'id =:id', [':id' => $transactionIds]);
                 continue;
             }
-            if (isset($response['status']) && $response['status'] = self::BOI_STATUS_SUCCESS) {
+            if (isset($response['statusCode']) && $response['statusCode'] == self::BOI_STATUS_SUCCESS_CODE && isset($response['status']) && $response['status'] == self::BOI_STATUS_SUCCESS) {
                 $model = Transaction::findByParams(['transactionId' => $response['clientTxnId']]);
                 if ($model === null) {
                     continue;

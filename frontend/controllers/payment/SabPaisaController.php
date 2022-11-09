@@ -92,7 +92,7 @@ class SabPaisaController extends BasePaymentController
         // print_r($respArr);
         // die;
 
-        if (isset($respArr['statusCode']) && $respArr['statusCode'] == '0000') {
+        if (isset($respArr['statusCode']) && $respArr['status'] == \common\models\Transaction::BOI_STATUS_SUCCESS && isset($respArr['statusCode']) && $respArr['statusCode'] == \common\models\Transaction::BOI_STATUS_SUCCESS_CODE) {
             return parent::actionSuccess($respArr);    
         }
         

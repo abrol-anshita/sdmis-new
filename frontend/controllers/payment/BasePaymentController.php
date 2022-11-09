@@ -145,8 +145,7 @@ class BasePaymentController extends \frontend\controllers\AppController
                     throw new AppException("Oops! We are unable to process this payment due to invalid response from payment gateway.");
                 }
                 $this->__responseTransaction($responseTransactionId, $postParams['status'], $postParams);
-            }
-            elseif ($this->integration === self::GATEWAY_CSC) {
+            } elseif ($this->integration === self::GATEWAY_CSC) {
                 $responseTransactionId = isset($postParams["merchant_txn"]) ? $postParams["merchant_txn"] : null;
                 if (!empty($sessionTransaction) && $responseTransactionId !== $sessionTransaction['transactionId']) {
                     throw new AppException("Oops! We are unable to process this payment due to invalid response from payment gateway.");
