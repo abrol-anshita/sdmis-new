@@ -57,6 +57,9 @@ class TransactionController extends AdminController
                 // $response = $sabPaisaObj->acknowledgePayment($txnId);                // die;
 
                 $response = $sabPaisaObj->retrieveTransactionDetail($txnId);
+                if (is_array($response) && isset($response['statusCode']) && isset($response['status']) && in_array($response['statusCode'], [Transaction::BOI_STATUS_FAILED_CODE, Transaction::BOI_STATUS_SUCCESS_CODE]) && in_array($response['status'], [Transaction::BOI_STATUS_FAILED, Transaction::BOI_STATUS_SUCCESS])) {
+                    $sabPaisaObj->acknowledgePayment($txnId);
+                }
                 // print_r($response);die;
                 $this->updateBoiTransaction($response);
             } else{

@@ -30,7 +30,7 @@ class SabPaisa extends \yii\base\Component
     // public $txnRefundUrl = "https://stage-refundapi.sabpaisa.in/SabPaisaRefundApi/refund";
 
     public $verifyPaymentUrl = "https://txnenquiry.sabpaisa.in/SabPaisaDoubleVerification/status/verify";
-    public $acknowledgePaymentUrl = "https://txnenquiry.sabpaisa.in/SabPaisaDoubleVerification/status/acknowledge";
+    public $acknowledgePaymentUrl = "https://doubleverification.sabpaisa.in/SPTxtnEnquiry/acknowledge";
     public $getTxnStatusUrl = "https://txnenquiry.sabpaisa.in/SPTxtnEnquiry/getTxnStatusByClientxnId";
     public $txnRefundUrl = "https://refundapi.sabpaisa.in/SabPaisaRefundApi/refund";
 
@@ -195,7 +195,12 @@ class SabPaisa extends \yii\base\Component
     public function acknowledgePayment($transactionId)
     {
         try {
-
+            $this->defaultParams = [
+                "clientCode" => $this->clientCode,
+                "clientTxnid" => $transactionId,
+                "acknowledgeFlag" => true
+            ];
+            $paramStr = $this->get_parameter_string();
             $client = new \GuzzleHttp\Client(['verify' => false]);
             $res = $client->request(
                 'POST',
@@ -205,18 +210,22 @@ class SabPaisa extends \yii\base\Component
                         'accept' => 'application/json',
                         'Content-Type' => 'application/json',
                     ],
-                    'query' => [
+                    'json' => [
                         "clientCode" => $this->clientCode,
-                        "clientTxnid" => $transactionId,
-                        "acknowledgeFlag" => true
+                        "acknowledgeEnc" => $paramStr
                     ]
+                    // 'query' => [
+                    //     "clientCode" => $this->clientCode,
+                    //     "clientTxnid" => $transactionId,
+                    //     "acknowledgeFlag" => true
+                    // ]
                 ]
             );
             if ($res->getStatusCode() !== 200) {
                 throw new Exception('Not a valid response');
             }
             $apiResp = $res->getBody()->getContents();
-            echo $apiResp;
+            // echo $apiResp; die;
         } catch (\GuzzleHttp\Exception\ClientException $e) {
             echo "Client Error: " . $e->getMessage();
         } catch (\GuzzleHttp\Exception\ServerException $e) {
