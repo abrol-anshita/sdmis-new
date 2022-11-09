@@ -725,7 +725,7 @@ class PaymentController extends HomeController
                 $transactionModel->failed_msg = !empty($responseParams['sabpaisaMessage']) ? $responseParams['sabpaisaMessage'] : NULL;
             }
             if ($transactionModel !== null) {
-                $transactionDetails->response = \yii\helpers\Json::encode($responseParams);
+                $transactionModel->response = \yii\helpers\Json::encode($responseParams);
             }
             if ($transactionModel->save()) {
                 // $transaction->commit();
@@ -737,7 +737,7 @@ class PaymentController extends HomeController
             $transaction->commit();
             // $this->clearTransaction();
         }
-        catch (Exception $ex) {
+        catch (\Exception $ex) {
             $transaction->rollBack();
             // $this->clearTransaction();
             throw new AppException("Oops! During payment gateway raise error. Please find below error :<br/><br/>" . $ex->getMessage());

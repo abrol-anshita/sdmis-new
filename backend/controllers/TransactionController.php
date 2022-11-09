@@ -153,7 +153,7 @@ class TransactionController extends AdminController
 
     private function updateBoiTransaction($gatewayResponse)
     {
-        if (isset($gatewayResponse['status']) && in_array($gatewayResponse['status'], [Transaction::BOI_STATUS_SUCCESS])){
+        if (isset($gatewayResponse['statusCode']) && $gatewayResponse['statusCode'] == Transaction::BOI_STATUS_SUCCESS_CODE && isset($gatewayResponse['status']) && $gatewayResponse['status'] == Transaction::BOI_STATUS_SUCCESS){
             $transaction = \Yii::$app->db->beginTransaction();
             try{
                 $transactionModel = Transaction::findByTransactionId($gatewayResponse['clientTxnId'], [
