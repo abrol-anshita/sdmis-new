@@ -134,7 +134,7 @@ $this->registerJs('CommonStudentController.listing();');
                                             <select name="courseCode" class="form-control chzn-select regionalCenter">
                                                 <option value="">Course</option>
                                                 <?php foreach ($course as $code => $courseName): ?>
-                                                    <option value="<?= $code ?>" <?= (isset($queryParams['courseCode']) && $queryParams['courseCode'] == $code) ? 'selected' : '' ?>><?= $code.'-'.$courseName ?></option>
+                                                    <option value="<?= $code ?>" <?= (isset($queryParams['courseCode']) && $queryParams['courseCode'] == $code) ? 'selected' : '' ?>><?= $courseName ?></option>
                                                 <?php endforeach; ?>
                                             </select>                
                                         </div>
