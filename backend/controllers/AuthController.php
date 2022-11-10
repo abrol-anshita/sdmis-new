@@ -1836,80 +1836,116 @@ class AuthController extends AdminController
         return $this->render('disability-wise-students', []);   
     }
     
-    
+      
     public function actionAiwiseSeatsAllocatedAndUtilizedReport(){
-        
+        //echo "hi";exit;
         $this->layout = "public-report";
         ini_set("memory_limit", "-1");
         set_time_limit(0);
-        
-       
-        $studyCenterCode = null;
-        $start = null;
-        
-        $queryParams = Yii::$app->request->queryParams;
-        $params = [];
+
+        $regionalCenterCode = null;
 
         $records = [];
+        $pages = new \yii\data\Pagination(['totalCount' => 0, 'pageSize' => \Yii::$app->params['paginationLimit']]);
+        $queryParams = Yii::$app->request->queryParams;
+        //print_r($queryParams);exit;
+        if (!empty($queryParams)) {
+            $params = [];
 
-        $recordCountParams = $params;
-        $recordCountParams['countOnly'] = true;
-        $params['offset'] = 0;
-        $params['limit'] = \Yii::$app->params['paginationLimit'];
-        if(isset($queryParams['page'])){
-            $params['offset'] = ($queryParams['page'] == 0) ? 0 : (($queryParams['page'] - 1) * \Yii::$app->params['paginationLimit']);
-            $start = $params['offset'];
-            
-        }
+             if (isset($queryParams['regionalCenterCode']) && !empty($queryParams['regionalCenterCode'])) {
+                $regionalCenterCode = $queryParams['regionalCenterCode'];
+             }
 
-        if (isset($queryParams['studyCenterCode']) && !empty($queryParams['studyCenterCode'])) {
-            $params['studyCenterCode'] = $queryParams['studyCenterCode'];
-        }
-        
-        if (isset($queryParams['academicYearCode']) && !empty($queryParams['academicYearCode'])) {
-            $params['academicYearCode'] = $queryParams['academicYearCode'];
-        }
-        
-        if (isset($queryParams['blockCode']) && !empty($queryParams['blockCode'])) {
-            $params['blockCode'] = $queryParams['blockCode'];
-        }
-        
-        if (isset($queryParams['course']) && !empty($queryParams['course'])) {
-            $params['course'] = $queryParams['course'];
-        }
-        
-        if (isset($queryParams['regionalStateName']) && !empty($queryParams['regionalStateName'])) {
-            $params['regionalregionalStateName'] = $queryParams['regionalStateName'];
-        }
-        
-        if (isset($queryParams['regionalDistrictName']) && !empty($queryParams['regionalDistrictName'])) {
-            $params['regionalDistrictName'] = $queryParams['regionalDistrictName'];
-        }
-        
-       $recordCountAll = 0; $regionalCode = null;
-        if (isset($queryParams['regionalCode']) && !empty($queryParams['regionalCode'])) {
-            $regionalCode  = $params['regionalCode'] =  $queryParams['regionalCode'];
+             if(!empty($queryParams) && (empty($queryParams['academicYearCode']) || empty($queryParams['blockCode']))){
+                 throw new \components\exceptions\AppException("Academic Year and Block can't be empty.");
+             }
+             
+             if (isset($queryParams['academicYearCode']) && !empty($queryParams['academicYearCode'])) {
+                $params['academicYearCode'] = $queryParams['academicYearCode'];
+             }
+             
+             if (isset($queryParams['blockCode']) && !empty($queryParams['blockCode'])) {
+                $params['blockCode'] = $queryParams['blockCode'];
+             }
+             
+             if (isset($queryParams['studyCenterCode']) && !empty($queryParams['studyCenterCode'])) {
+                $params['studyCenterCode'] = $queryParams['studyCenterCode'];
+             }
+             
+             if (isset($queryParams['courseCode']) && !empty($queryParams['courseCode'])) {
+                $params['courseCode'] = $queryParams['courseCode'];
+             }
+             
+             if (isset($queryParams['studyCenterState']) && !empty($queryParams['studyCenterState'])) {
+                $params['studyCenterState'] = $queryParams['studyCenterState'];
+             }
+             
+             if (isset($queryParams['studyCenterDistrict']) && !empty($queryParams['studyCenterDistrict'])) {
+                $params['studyCenterDistrict'] = $queryParams['studyCenterDistrict'];
+             }
             
-             $recordCountParams = \yii\helpers\ArrayHelper::merge($recordCountParams, $params);
-              $recordCountAll = \common\models\Student::getAiWiseSeatsAllocatedAndUtilizedReport($recordCountParams);
-              
-            $records = \common\models\Student::getAiWiseSeatsAllocatedAndUtilizedReport($params);
-            
-        }
+            $records = \common\models\Student::getAiWiseSeatsAllocatedAndUtilizedReport($regionalCenterCode, $params);
+            $recordCountAll = count($records);
+            $pages = new \yii\data\Pagination(['totalCount' => $recordCountAll, 'pageSize' => \Yii::$app->params['paginationLimit']]);
 
-        $pages = new \yii\data\Pagination(['totalCount' => $recordCountAll, 'pageSize' => \Yii::$app->params['paginationLimit']]);
+            $params['offset'] = $pages->offset; 
+            $params['limit'] = $pages->limit;
+        }
+       return $this->render('aiwise-seats-allocated-and-utilized-report.php', [
+                   'records' =>  $records,
+                   'regionalCenterCode' => $regionalCenterCode,
+                   'pages' =>  $pages,
+                   'queryParam' => $queryParams
+       ]);
+    }
+    
+    public function actionRcwiseSeatsAllocatedAndUtilizedReport()
+    {
+        $this->layout = "public-report";
+        ini_set("memory_limit", "-1");
+        set_time_limit(0);
+
+        $regionalCenterCode = null;
+
+        $records = [];
+        $pages = new \yii\data\Pagination(['totalCount' => 0, 'pageSize' => \Yii::$app->params['paginationLimit']]);
+        $queryParams = Yii::$app->request->queryParams;
         
-       
-       // $records = \common\models\Student::getAiWiseSeatsAllocatedAndUtilizedReport($regionalCenterCode,$studyCenterCode,$params);
-//        echo "<pre>";
-//        print_r($pages);exit;
-       
-        return $this->render('aiwise-seats-allocated-and-utilized-report.php', [
-                    'records' =>  $records,
-                    'pages' =>  $pages,
-                    'regionalCode' => $regionalCode,
-                    'start' => $start
-                    
-        ]);
+        if (!empty($queryParams)) {
+            $params = [];
+
+             if (isset($queryParams['regionalCenterCode']) && !empty($queryParams['regionalCenterCode'])) {
+                $regionalCenterCode = $queryParams['regionalCenterCode'];
+             }
+
+             if(!empty($queryParams) && (empty($queryParams['academicYearCode']) || empty($queryParams['blockCode']))){
+                 throw new \components\exceptions\AppException("Academic Year and Block can't be empty.");
+             }
+             
+             if (isset($queryParams['academicYearCode']) && !empty($queryParams['academicYearCode'])) {
+                $params['academicYearCode'] = $queryParams['academicYearCode'];
+             }
+             
+             if (isset($queryParams['blockCode']) && !empty($queryParams['blockCode'])) {
+                $params['blockCode'] = $queryParams['blockCode'];
+             }
+             
+             if (isset($queryParams['courseCode']) && !empty($queryParams['courseCode'])) {
+                $params['courseCode'] = $queryParams['courseCode'];
+             }
+            $records = \common\models\Student::getRcWiseSeatsAllocatedAndUtilizedReport($regionalCenterCode, $params);
+            $recordCountAll = count($records);
+            $pages = new \yii\data\Pagination(['totalCount' => $recordCountAll, 'pageSize' => \Yii::$app->params['paginationLimit']]);
+
+            $params['offset'] = $pages->offset; 
+            $params['limit'] = $pages->limit;
+        }
+        
+        return $this->render('rcwise-seats-allocated-and-utilized-report.php', [
+                   'records' =>  $records,
+                   'regionalCenterCode' => $regionalCenterCode,
+                   'pages' =>  $pages,
+                   'queryParam' => $queryParams
+       ]);
     }
 }

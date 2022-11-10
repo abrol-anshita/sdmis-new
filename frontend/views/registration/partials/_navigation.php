@@ -657,8 +657,8 @@ use common\models\Student;
                                         </a> 
                                     </li>
                                     <li class="">
-                                        <a href="https://sdmisadmin.nios.ac.in/auth/aiwise-seats-allocated-and-utilized-report" target="_blank" > 
-                                            AI Wise Seats Allocated and Utilized 
+                                        <a href="https://sdmisadmin.nios.ac.in/auth/rcwise-seats-allocated-and-utilized-report" target="_blank" > 
+                                            RC Wise Seats Allocated and Utilized 
                                         </a> 
                                     </li>
 <!--                                    <li class="">
