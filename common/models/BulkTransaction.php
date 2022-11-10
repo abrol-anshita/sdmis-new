@@ -330,6 +330,85 @@ class BulkTransaction extends BaseBulkTransaction
         
         return TRUE;
     }
+
+    public function processBoiScheduler($transactionIds, $paymentApi)
+    {
+        $transactionModel = BulkTransaction::findByParams([
+                    'selectCols' => [
+                        'bulk_transaction.id', 'bulk_transaction.transaction_id'
+                    ],
+                    'id' => $transactionIds,
+                    'resultCount' => caching\ModelCache::RETURN_ALL
+        ]);
+        
+        if ($transactionModel == NULL || empty($transactionModel)) {
+            throw new \components\exceptions\AppException('Sorry, Transaction Model cannot be null');
+        }
+
+        $sabPaisaObj = new \components\SabPaisa(['paymentMethod' => $paymentApi]);
+        $pendingTransactionIds = \yii\helpers\ArrayHelper::getColumn($transactionModel, 'transaction_id');
+
+        foreach ($pendingTransactionIds as $pendingTransactionId) {
+            $response = $sabPaisaObj->retrieveTransactionDetail($pendingTransactionId);
+
+            // empty payu response
+            if (empty($response)) {
+                BulkTransaction::updateAll(['is_processed' => self::IS_PROCESSED_FAILED], 'transaction_id =:transactionId', [':transactionId' => $pendingTransactionId]);
+                throw new \components\exceptions\AppException('No Response Captured from payu');
+            }
+            if (isset($response['statusCode']) && isset($response['status']) && in_array($response['statusCode'], [\common\models\Transaction::BOI_STATUS_FAILED_CODE, \common\models\Transaction::BOI_STATUS_SUCCESS_CODE]) && in_array($response['status'], [\common\models\Transaction::BOI_STATUS_FAILED, \common\models\Transaction::BOI_STATUS_SUCCESS])) {
+                $sabPaisaObj->acknowledgePayment($pendingTransactionId);
+            }
+            if (isset($response['status']) && $response['status'] == self::PAYMENT_SUCCESS) {
+                
+                $model = BulkTransaction::findByParams([
+                    'transactionId' => $pendingTransactionId, 
+                    'resultFormat' => caching\ModelCache::RETURN_TYPE_OBJECT
+                ]);
+
+                if ($model === NULL) {
+                    continue;
+                }
+
+                try {
+
+                    $updateAttr = [
+                        'gateway_id' => $response['sabpaisaTxnId'],
+                        'response_amount' => $response['amount'],
+                        'status' => self::TYPE_STATUS_PAID,
+                        'is_consumed' => self::IS_CONSUMED_YES,
+                        'response' => \yii\helpers\Json::encode($response),
+                        'is_processed' => self::IS_PROCESSED,
+                        'modified_by' => Yii::$app->user->id
+                    ];
+                    
+                    BulkTransaction::updateAll($updateAttr, 'id=:id', [':id' => $model->id]);
+                    
+                    $updatedModel = BulkTransaction::findById($model->id, [
+                        'resultFormat' => caching\ModelCache::RETURN_TYPE_OBJECT
+                    ]);                    
+                    
+                    self::updateAfterPaymentSuccess($updatedModel);
+                }
+                catch (\Exception $ex) {
+                    \Yii::error('SQS Transaction Error - ' . $model->id . ':' . $ex->getMessage());
+                    $this->updateFailedTransaction($model->id, $ex->getMessage());
+                    continue;
+                }
+            }
+            else {
+                BulkTransaction::updateAll([
+                    'status' => self::TYPE_STATUS_FAILED,
+                    'is_processed' => self::IS_PROCESSED,
+                    'response' => !empty($response) ? \yii\helpers\Json::encode($response) : NULL,
+                    'gateway_id' => !empty($response['mihpayid']) ? $response['mihpayid'] : NULL,
+                    'modified_by' => Yii::$app->user->id,
+                ], 'transaction_id =:transactionId', [':transactionId' => $pendingTransactionId]);
+            }
+        }
+        
+        return TRUE;
+    }
     
     public function updateFailedTransaction($id, $message = NULL)
     {
@@ -487,7 +566,11 @@ class BulkTransaction extends BaseBulkTransaction
         }
         
         try {
-            $this->processPayuScheduler($transactionIds, $paymentApi);
+            if ($paymentApi == \common\models\Transaction::PAYMENT_TYPE_BOI) {
+                $this->processPayuScheduler($transactionIds, $paymentApi);
+            } else {
+                $this->processBoiScheduler($transactionIds, $paymentApi);
+            }
         }
         catch (\Exception $ex) {
             $this->schedulerJobError = 'Bulk Transaction Error - ' . $ex->getMessage();

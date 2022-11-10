@@ -48,7 +48,8 @@ class Transaction extends BaseTransaction
     const CSC_STATUS_SUCCESS = 'Success';
     const BOI_STATUS_SUCCESS = 'SUCCESS';
     const BOI_STATUS_SUCCESS_CODE = '0000';
-
+    const BOI_STATUS_FAILED = 'FAILED';
+    const BOI_STATUS_FAILED_CODE = '0300';
 
     const IS_CONSUMED_YES = 1;
     const IS_CONSUMED_NO = 0;
@@ -1084,8 +1085,11 @@ class Transaction extends BaseTransaction
             $response = $Obj->retrieveTransactionDetail($pendingTransactionId);
             // empty BOI response
             if (empty($response)) {
-                Transaction::updateAll(['is_processed' => self::IS_PROCESSED_FAILED], 'id =:id', [':id' => $transactionIds]);
+                Transaction::updateAll(['is_processed' => self::IS_PROCESSED_FAILED], 'transaction_id =:transactionId', [':transactionId' => $pendingTransactionId]);
                 continue;
+            }
+            if (isset($response['statusCode']) && isset($response['status']) && in_array($response['statusCode'], [self::BOI_STATUS_FAILED_CODE, self::BOI_STATUS_SUCCESS_CODE]) && in_array($response['status'], [self::BOI_STATUS_FAILED, self::BOI_STATUS_SUCCESS])) {
+                $Obj->acknowledgePayment($pendingTransactionId);
             }
             if (isset($response['statusCode']) && $response['statusCode'] == self::BOI_STATUS_SUCCESS_CODE && isset($response['status']) && $response['status'] == self::BOI_STATUS_SUCCESS) {
                 $model = Transaction::findByParams(['transactionId' => $response['clientTxnId']]);

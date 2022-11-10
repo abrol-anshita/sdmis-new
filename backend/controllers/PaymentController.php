@@ -723,6 +723,15 @@ class PaymentController extends HomeController
                 $transactionModel->response_amount = !empty($responseParams['amount']) ? $responseParams['amount'] : NULL;
                 $transactionModel->gateway_id = !empty($responseParams['sabpaisaTxnId']) ? $responseParams['sabpaisaTxnId'] : NULL;
                 $transactionModel->failed_msg = !empty($responseParams['sabpaisaMessage']) ? $responseParams['sabpaisaMessage'] : NULL;
+                
+                if (isset($responseParams['statusCode']) && isset($responseParams['status']) && in_array($responseParams['statusCode'], [\common\models\Transaction::BOI_STATUS_FAILED_CODE, \common\models\Transaction::BOI_STATUS_SUCCESS_CODE]) && in_array($responseParams['status'], [\common\models\Transaction::BOI_STATUS_FAILED, \common\models\Transaction::BOI_STATUS_SUCCESS])) {
+                    $this->appModule = $responseParams['udf6'] ?? StudentFee::MODULE_REGISTRATION;
+                    $this->paymentMethod = $responseParams['udf3'] ?? StudentFee::PAYMENT_MODE_BOI;
+                    $this->__initPaymentClient($this->paymentMethod, [
+                        'appModule' => $this->appModule
+                    ]);
+                    $this->payuObj->acknowledgePayment($transactionId);
+                }
             }
             if ($transactionModel !== null) {
                 $transactionModel->response = \yii\helpers\Json::encode($responseParams);

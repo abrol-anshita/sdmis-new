@@ -504,6 +504,14 @@ class BasePaymentController extends \frontend\controllers\AppController
                 $transactionModel->response_amount = !empty($responseParams['amount']) ? $responseParams['amount'] : NULL;
                 $transactionModel->gateway_id = !empty($responseParams['sabpaisaTxnId']) ? $responseParams['sabpaisaTxnId'] : NULL;
                 $transactionModel->failed_msg = !empty($responseParams['status']) ? $responseParams['status'] : NULL;
+                if (isset($responseParams['statusCode']) && isset($responseParams['status']) && in_array($responseParams['statusCode'], [Transaction::BOI_STATUS_FAILED_CODE, Transaction::BOI_STATUS_SUCCESS_CODE]) && in_array($responseParams['status'], [Transaction::BOI_STATUS_FAILED, Transaction::BOI_STATUS_SUCCESS])) {
+                    $this->appModule = $responseParams['udf6'] ?? StudentFee::MODULE_REGISTRATION;
+                    $this->paymentMethod = $responseParams['udf7'] ?? StudentFee::PAYMENT_MODE_BOI;
+                    $this->__initPaymentClient($this->paymentMethod, [
+                        'appModule' => $this->appModule
+                    ]);
+                    $this->obj->acknowledgePayment($transactionId);
+                }
             }
             if ($transactionModel->save()) {
                 $transactionDetails = \common\models\TransactionDetail::findByTransactionId($transactionModel->id, [
