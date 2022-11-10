@@ -131,10 +131,10 @@ $this->registerJs('CommonStudentController.listing();');
                                 <div class="form-grider design1">
                                     <div class="form-group dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">            
                                         <div class="form-group">
-                                            <select name="subjectCode" class="form-control chzn-select regionalCenter">
-                                                <option value="">Subject</option>
-                                                <?php foreach ($subject as $code => $subjectName): ?>
-                                                    <option value="<?= $code ?>" <?= (isset($queryParams['subjectCode']) && $queryParams['subjectCode'] == $code) ? 'selected' : '' ?>><?= $subjectName ?></option>
+                                            <select name="courseCode" class="form-control chzn-select regionalCenter">
+                                                <option value="">Course</option>
+                                                <?php foreach ($course as $code => $courseName): ?>
+                                                    <option value="<?= $code ?>" <?= (isset($queryParams['courseCode']) && $queryParams['courseCode'] == $code) ? 'selected' : '' ?>><?= $code.'-'.$courseName ?></option>
                                                 <?php endforeach; ?>
                                             </select>                
                                         </div>
@@ -144,10 +144,10 @@ $this->registerJs('CommonStudentController.listing();');
                                 <div class="form-grider design1">
                                     <div class="form-group dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">            
                                         <div class="form-group">
-                                            <select name="courseCode" class="form-control chzn-select regionalCenter">
-                                                <option value="">Course</option>
-                                                <?php foreach ($course as $code => $courseName): ?>
-                                                    <option value="<?= $code ?>" <?= (isset($queryParams['courseCode']) && $queryParams['courseCode'] == $code) ? 'selected' : '' ?>><?= $code.'-'.$courseName ?></option>
+                                            <select name="subjectCode" class="form-control chzn-select regionalCenter">
+                                                <option value="">Subject</option>
+                                                <?php foreach ($subject as $code => $subjectName): ?>
+                                                    <option value="<?= $code ?>" <?= (isset($queryParams['subjectCode']) && $queryParams['subjectCode'] == $code) ? 'selected' : '' ?>><?= $subjectName ?></option>
                                                 <?php endforeach; ?>
                                             </select>                
                                         </div>
