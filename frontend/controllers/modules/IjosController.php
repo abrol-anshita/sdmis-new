@@ -39,4 +39,8 @@ public function actionIjos()
     {
      return $this->render('contact');
     }
+    public function actionEditorialBoard()
+    {
+     return $this->render('editorial-board');
+    }
 }
