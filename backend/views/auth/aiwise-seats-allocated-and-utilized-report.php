@@ -155,7 +155,6 @@ $this->title = "AI Wise Seats Allocated and Utilized";
                                     <th>ACADEMIC YEAR </th> 
                                     <th>STREAM </th>
                                     <th>STUDY CENTRE</th>
-                                    <th>AIName</th>
                                     <th>DISTRICT</th>
                                     <th>STATE</th>
                                     <th>PINCODE</th>                             
@@ -183,8 +182,7 @@ $this->title = "AI Wise Seats Allocated and Utilized";
                                             ?>
                                              <td><?php echo "Stream" . $record['stream_code']  .$block;  ?></td>
 
-                                             <td><?= $record['study_center_code'] ."-". $record['AIName']; ?></td>
-                                             <td><?= $record['AIName'] ; ?></td>
+                                             <td><?= $record['study_center_code'] ."-". $record['AIname']; ?></td>
                                              <td><?= $record['DistName'] ; ?></td>
                                              <td><?= $record['StateName']; ?></td>
                                              <td><?= $record['pincode']; ?></td>

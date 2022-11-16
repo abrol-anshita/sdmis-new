@@ -759,8 +759,10 @@ class Student extends BaseStudent implements IdentityInterface
             $modelAQ->andWhere($tableName . '.aadhaar_number =:aadharNo', [':aadharNo' => $params['aadharNo']]);
         }
         
-        if (isset($params['joinWithStudyCenterSeat']) && in_array($params['joinWithStudyCenterSeat'], ['innerJoin', 'leftJoin', 'rightJoin'])) {
-            $modelAQ->{$params['joinWithStudyCenterSeat']}('study_center_seat', 'study_center.id = study_center_seat.study_center_id');
+        if (isset($params['joinWithStudyCenterSeat'])) {
+            $modelAQ->{$params['joinWithStudyCenterSeat']}('study_center_seat', 'study_center.id = study_center_seat.study_center_id AND study_center_seat.academic_year_code = student.academic_year_code 
+                                                            AND study_center_seat.stream_code = student.stream_code 
+                                                            AND study_center_seat.block_code = student.block_code');
         }
         
         
@@ -4395,8 +4397,7 @@ class Student extends BaseStudent implements IdentityInterface
                 'regional.name RCName',
                 'student.stream_code',
                 'student.block_code',
-                'study_center.code study_center_code',
-                'study_center.name AIName',
+                new \yii\db\Expression('CONCAT(study_center.code)study_center_code, study_center.name AIname'),
                 'district.name DistName',
                 'state.name StateName',
                 'study_center.pincode',        
@@ -4405,12 +4406,11 @@ class Student extends BaseStudent implements IdentityInterface
                 'study_center_seat.seats_consumed',
                 new \yii\db\Expression('COUNT(student.id) Totalstudents'),               
             ],
-            'joinStudyCenter' => 'leftJoin',
+            'joinStudyCenter' => 'innerJoin',
            'joinState' => 'innerJoin',
            'joinDistrict' => 'innerJoin',
-           'joinRegional' => 'innerJoin',
-           
-           'joinWithStudyCenterSeat' => 'leftJoin',
+           'joinRegional' => 'innerJoin',       
+           'joinWithStudyCenterSeat' => 'innerJoin',
            'groupBy' => ['study_center.`regional_center_code`, student.academic_year_code, student.stream_code, student.block_code, 
                         study_center.code, study_center.name, district.name, state.name, 
                         (CASE WHEN student.course_code = 2 THEN "Secondary" WHEN student.course_code = 3 THEN "Sr Secondary" END)'],
