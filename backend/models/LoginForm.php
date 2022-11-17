@@ -49,7 +49,7 @@ class LoginForm extends Model
         return [
             // username and password are both required
             [['username'], 'required','message' => 'Username or email cannot be blank.'],
-            // [[ 'password'], 'required'],
+            [[ 'password'], 'required'],
             // [[ 'captcha'], 'required'],
             [['ip_address'], 'string'],
             // [['captcha'], 'captcha', 
