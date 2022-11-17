@@ -21,14 +21,14 @@ class LibraryUsersController extends AppController
             'error' => [
                 'class' => 'yii\web\ErrorAction',
             ],
-            'captcha' => [
-                'class' => 'common\components\captcha\CaptchaAction',
-                'width' => 150,
-                'height' => 70,
-                //'padding' => 20,
-                'fontFile' => Yii::getAlias('@webroot'). '/static/dist/deploy/times-new-roman.ttf',
-                'fixedVerifyCode' => YII_ENV_TEST ? 'testme' : null,
-            ],
+            // 'captcha' => [
+            //     'class' => 'common\components\captcha\CaptchaAction',
+            //     'width' => 150,
+            //     'height' => 70,
+            //     //'padding' => 20,
+            //     'fontFile' => Yii::getAlias('@webroot'). '/static/dist/deploy/times-new-roman.ttf',
+            //     'fixedVerifyCode' => YII_ENV_TEST ? 'testme' : null,
+            // ],
         ];
     }
     

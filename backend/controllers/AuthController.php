@@ -37,22 +37,22 @@ class AuthController extends AdminController
         ];
     }
 
-    /**
-     * {@inheritdoc}
-     */
-    public function actions()
-    {
-        return [
-            'captcha' => [
-                'class' => 'common\components\captcha\CaptchaAction',
-                'width' => 150,
-                'height' => 70,
-                //'padding' => 20,
-                'fontFile' => Yii::getAlias('@webroot') . '/static/dist/deploy/times-new-roman.ttf',
-                'fixedVerifyCode' => YII_ENV_TEST ? 'testme' : null,
-            ],
-        ];
-    }
+    // /**
+    //  * {@inheritdoc}
+    //  */
+    // public function actions()
+    // {
+    //     return [
+    //         'captcha' => [
+    //             'class' => 'common\components\captcha\CaptchaAction',
+    //             'width' => 150,
+    //             'height' => 70,
+    //             //'padding' => 20,
+    //             'fontFile' => Yii::getAlias('@webroot') . '/static/dist/deploy/times-new-roman.ttf',
+    //             'fixedVerifyCode' => YII_ENV_TEST ? 'testme' : null,
+    //         ],
+    //     ];
+    // }
 
     /**
      * Login action.

@@ -152,5 +152,8 @@ return [
         'bleapApi' => [
             'class' => 'components\BleapApi',
         ],
+        'googleReCaptcha' => [
+            'class' => '\common\components\googleReCaptcha\GoogleReCaptcha'
+        ]
     ]
 ];

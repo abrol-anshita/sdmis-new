@@ -26,6 +26,8 @@ class LoginForm extends Model
     public $date_of_birth;
     public $hasStudentLogin = true;
     public $ip_address;
+
+    public $google_recapcha_response;
     
     const SCENARIO_OTHER_LOGIN = 'other-login';
     
@@ -34,6 +36,20 @@ class LoginForm extends Model
         return [
             \components\behaviors\LoginBehavior::class
         ];
+    }
+
+    public function beforeValidate()
+    {
+        
+        //Verify Re-Captcha only for Production Environments
+        if (!\components\Helper::isDevlopmentApplication()) {
+            $googleValidation = $this->validateGoogleReCaptcha($this->google_recapcha_response);
+            if(!$googleValidation){
+                return false;
+            }
+        }
+
+        return parent::beforeValidate();
     }
     
     /**
@@ -45,7 +61,7 @@ class LoginForm extends Model
             // username and password are both required
             [['username'], 'required', 'message' => 'Username or email cannot be blank.'],
             [['date_of_birth', 'captcha'], 'required', 'on' => self::SCENARIO_OTHER_LOGIN, 'message' => 'Date of Birth cannot be blank.'],
-            [['enrollment_no'], 'string'],
+            [['enrollment_no','google_recapcha_response'], 'string'],
             [['reference_no'], 'string'],
             [['ip_address'], 'string'],
             [['password'], 'required'],
@@ -58,6 +74,7 @@ class LoginForm extends Model
             // password is validated by validatePassword()
             ['password', 'validatePassword'],
         ];
+
     }
     
     public function scenarios() {
@@ -247,6 +264,15 @@ class LoginForm extends Model
         }
         
         return $this->login(TRUE);
+    }
+
+    public function validateGoogleReCaptcha($token)
+    {
+        $response =  Yii::$app->googleReCaptcha->verify($token);
+        if(!$response){
+            $this->addError('googleReCaptcha', 'Google Re-Captcha Verfication Failed.');
+        }
+        return $response;
     }
 
 }

@@ -9,6 +9,8 @@ use yii\bootstrap\ActiveForm;
 $this->title = 'Login';
 $this->params['breadcrumbs'][] = $this->title;
 ?>
+
+<?= $this->render('@common/views/google-re-captcha/google-re-captcha.php') ?>
 <?= $this->render('/layouts/partials/flash-message.php') ?>
 <?php $form = ActiveForm::begin(['id' => 'login-form', 'options'=>['class'=> 'login__main', 'autocomplete' => 'off']]); ?>
 <div class="login__content is__form">
@@ -35,7 +37,7 @@ $this->params['breadcrumbs'][] = $this->title;
                 ->textInput(['maxlength' => true, 'class' => 'date_of_birth form-control is__form__field', 'placeholder' => 'dd-mm-yyyy'])
                 ->label('<span class="is__form__label--title">Date of Birth</span>');
         ?>
-        <?=
+        <!-- </?=
         $form->field($model, 'captcha', [
             'labelOptions' => [ 'class' => 'is__form__label fullwidth']
         ])->widget(yii\captcha\Captcha::className(), [
@@ -48,7 +50,9 @@ $this->params['breadcrumbs'][] = $this->title;
                 'id' => 'captcha-image'
             ]
         ])->label(FALSE)
-        ?>
+        ?> -->
+
+        <?php echo Html::activeHiddenInput($model, 'google_recapcha_response',['id' => 'google_recapcha_response']) ?>
        <div class="form-group section__inline">
             <div class="checkbox pull-left field-RememberMe">
                 <label>

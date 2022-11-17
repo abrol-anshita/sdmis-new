@@ -17,9 +17,11 @@ class LoginForm extends Model
     public $username;
     public $password;
     public $rememberMe = true;
-    public $captcha;
+    //public $captcha;
     public $public_token_id;
     public $ip_address;
+
+    public $google_recapcha_response;
 
     private $_user;
     
@@ -38,6 +40,14 @@ class LoginForm extends Model
             return false;
         }
 
+        //Verify Re-Captcha only for Production Environments
+        if (!\components\Helper::isDevlopmentApplication()) {
+            $googleValidation = $this->validateGoogleReCaptcha($this->google_recapcha_response);
+            if(!$googleValidation){
+                return false;
+            }
+        }
+
         return parent::beforeValidate();
     }
     
@@ -51,7 +61,7 @@ class LoginForm extends Model
             [['username'], 'required','message' => 'Username or email cannot be blank.'],
             [[ 'password'], 'required'],
             // [[ 'captcha'], 'required'],
-            [['ip_address'], 'string'],
+            [['ip_address','google_recapcha_response'], 'string'],
             // [['captcha'], 'captcha', 
             //     'captchaAction' => \yii\helpers\Url::toRoute('auth/captcha'),
             //     'message' => 'The captcha code is incorrect.', 'caseSensitive' => true],
@@ -61,6 +71,7 @@ class LoginForm extends Model
             ['password', 'validatePassword'],
             
         ];
+
     }
 
     /**
@@ -93,6 +104,15 @@ class LoginForm extends Model
                    $this->addError($attribute, "Your Account is currently Locked due to maximum failed attempts. Please try again in 5 mins."); 
             }
         }
+    }
+
+    public function validateGoogleReCaptcha($token)
+    {
+        $response =  Yii::$app->googleReCaptcha->verify($token);
+        if(!$response){
+            $this->addError('googleReCaptcha', 'Google Re-Captcha Verfication Failed.');
+        }
+        return $response;
     }
 
     /**
