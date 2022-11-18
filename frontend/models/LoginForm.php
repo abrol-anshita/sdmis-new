@@ -79,7 +79,7 @@ class LoginForm extends Model
     
     public function scenarios() {
         $scenarios = parent::scenarios();
-        $scenarios[self::SCENARIO_OTHER_LOGIN] = ['date_of_birth', 'enrollment_no', 'reference_no'];
+        $scenarios[self::SCENARIO_OTHER_LOGIN] = ['date_of_birth', 'enrollment_no', 'reference_no','google_recapcha_response'];
         return $scenarios;
     }
 
