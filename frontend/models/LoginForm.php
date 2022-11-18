@@ -60,7 +60,7 @@ class LoginForm extends Model
         return [
             // username and password are both required
             [['username'], 'required', 'message' => 'Username or email cannot be blank.'],
-            [['date_of_birth', 'captcha'], 'required', 'on' => self::SCENARIO_OTHER_LOGIN, 'message' => 'Date of Birth cannot be blank.'],
+            [['date_of_birth'], 'required', 'on' => self::SCENARIO_OTHER_LOGIN, 'message' => 'Date of Birth cannot be blank.'],
             [['enrollment_no','google_recapcha_response'], 'string'],
             [['reference_no'], 'string'],
             [['ip_address'], 'string'],
