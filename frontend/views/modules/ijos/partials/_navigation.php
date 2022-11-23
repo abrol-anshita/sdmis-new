@@ -24,10 +24,10 @@ use common\models\Student;
                                                 <a href="<?= Url::toRoute(['/modules/ijos/about-journal']) ?>">About Us</a>
                                             </li>
                                             <li>
-                                                <a href="javascript:;">Frequency of Publication</a>
+                                                <a href="<?= Url::toRoute(['/modules/ijos/frequency-of-publications']) ?>">Frequency of Publication</a>
                                             </li>
                                             <li>
-                                                <a href="javascript:;">Format of Publication</a>
+                                                <a href="<?= Url::toRoute(['/modules/ijos/format-of-publications']) ?>">Format of Publication</a>
                                             </li>
                                             <li>
                                                 <a href="<?= Url::toRoute(['/modules/ijos/policy']) ?>">Policy</a>
@@ -39,8 +39,8 @@ use common\models\Student;
                                 </li>
                                 <li><a href="javascript:;">Editorial Board</a></li>
                                 <li><a href="<?= Url::toRoute(['/modules/ijos/guidelines-authors']) ?>">Authors’ Guidelines</a></li>
-                                <li><a href="javascript:;">Issues</a></li>
-                                <li><a href="javascript:;">Announcement</a></li>
+                                <li><a href="<?= Url::toRoute(['/modules/ijos/issues']) ?>">Issues</a></li>
+                                <li><a href="<?= Url::toRoute(['/modules/ijos/announcement']) ?>">Announcement</a></li>
                                 <li><a href="<?= Url::toRoute(['/modules/ijos/contact']) ?>">Contact</a></li>
                             </ul>
                     </div> 

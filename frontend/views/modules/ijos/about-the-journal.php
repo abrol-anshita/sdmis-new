@@ -8,21 +8,16 @@
             About the Journal
             </div>
             <div class="oosctext">
+                
                 <div class="oosctext__section">
                     
-                    <p class="text">The International Journal of Open Schooling is an international, peer reviewed journal. It aspires to publish high-quality original research papers, articles, review articles, and case studies, in the various fields of Distance Learning, Open Education, E-learning, Integrated education and Hybrid learning, which have not been published or considered for publication elsewhere.</p>
+                    <p class="text">The International Journal of Open Schooling  is an international, peer reviewed journal. It aspires to publish high-quality original research papers, articles, review articles, and case studies, in the various fields of Distance Learning, Open Education, E-learning, Integrated education and Hybrid learning, which have not been published or considered for publication elsewhere.</p>
 
-                    <p class="text">The journal is published by National Institute of Open Schooling (NIOS), one of the national boards in India under the Ministry of Education, Government of India and the largest open schooling in the world with a cumulative enrolment of 3.5 million (approx.) and approximately 0.5 million learners admitted every year.</p>
+                    <p class="text">The journal is published by National Institute of Open Schooling (NIOS), one of the national boards in India under the Ministry of Education,(After  read more, rest of the portion may come) Government of India and the largest open schooling in the world with a cumulative enrolment of 3.5 million (approx.) and approximately 0.5 million learners admitted every year.</p>
 
-                    <h2 class="head">AIMS & SCOPE: </h2>
-                    <p class="text">The aim of the journal is to:</p>
-                    <ul class="dotslist">
-                        <li class="dotslist__item">Encourage research and publication in the field of open learning and distance education in general and NIOS in particular;</li>
-                        <li class="dotslist__item">Provide forum for collaboration and discussion of issues in open and distance learning and e-learning;</li>
-                        <li class="dotslist__item">Promote knowledge sharing culture to replicate proven practices amongst ODL institutions; and</li>
-                        <li class="dotslist__item">Demonstrate creative and innovative research which highlights challenges, lessons and achievements in distance/e-learning all over the world.</li>
-                        <li class="dotslist__item">The Journal shall be available for dissemination to all academic institutions worldwide and all those who are interested in the subject of open and distance learning and e-learning with a special focus on open and distance learning.</li>
-                    </ul>
+                    
+                    <p class="text">The Journal provides the academic fraternity, researchers, professional, and practitioners an opportunity for the submission and publication of original high quality empirical research and theoretical papers, case studies, literature reviews and book reviews pertaining to innovations in open schooling system. The journal will also provide a forum to share views, activities, research and innovations with people across the globe. It shall comprise articles that promote and propagate open schooling/education practices to explore diverse learning cultures and connect us with the benefits and limitations of Open distance schooling</p>
+                    
 
                 </div>
             </div>
