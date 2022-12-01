@@ -101,17 +101,20 @@ $form = ActiveForm::begin([
 <span>Kindly note that there should be minimum two year gap between passing 10th in Oct 2021 or April 2022 and passing 12th class hence, it is the responsibility of the learners (who have passed class 10th in 2021 and are registered to appear in class 12th) to submit the exam fee for not more than 4 subjects for the public exams for Senior Secondary courses to be held in April-May 2023 session. Result of the learners who submit the fee for more then 4 subjects will not be declared if the mandatory gap of two years as mentioned above is not completed. For details, you may refer the Prospectus available on the website.</span> 
                                                 </div> 
                                             </div> 
-                                            <div class="page__head m-0 mb-4"> 
+<!--                                            <div class="page__head m-0 mb-4"> 
                                                 <div class="page__head-detail">
                                                     <span>The schedule for registration and payment of examination fee for Secondary and Senior Secondary examination to be conducted during <?= $title; ?> is as under:</span> 
                                                 </div> 
-                                            </div> 
+                                            </div> -->
                                             <div class="data--table">
-                                                <table class="table table-bordered table-responsive"> 
+                                                <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/exam_fee_notification.jpg" class="img-fluid">
+                                               
+<!--                                                <table class="table table-bordered table-responsive"> 
                                                     <tbody>  
                                                         <tr>
                                                             <td>(1)</td> 
-                                                            <td>For fresh learners and unsuccessful learners of previous examination </td> 
+                                                            <td>For learners enrolled in stream-1, Block-1 
+for April 2023 and unsuccessful eligible learners of previous examinations  </td> 
                                                             <td>Without late fee </td> 
                                                             <td><strong>1st Dec, 2022 to 10th Jan, 2023.</strong></td>  
                                                         </tr>
@@ -119,7 +122,7 @@ $form = ActiveForm::begin([
                                                             <td>(2)</td> 
                                                             <td>For learners registered/appeared in Oct/Nov 2022 examination </td> 
                                                             <td>Without late fee </td> 
-                                                            <td><strong>26th Dec, 2022 to 10th June, 2023.</strong></td>  
+                                                            <td><strong>26th Dec, 2022 to 10th Jan, 2023.</strong></td>  
                                                         </tr>
                                                         <tr>
                                                             <td>(3)</td> 
@@ -134,7 +137,7 @@ $form = ActiveForm::begin([
                                                             <td><strong>18th Jan, 2023 to 25th, Jan 2023.</strong></td>  
                                                         </tr> 
                                                     </tbody>
-                                                </table>
+                                                </table>-->
                                             </div> 
                                             <div class="data--table">
                                                 <table class="table table-bordered table-responsive"> 
