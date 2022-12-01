@@ -13,7 +13,8 @@ if ($type == Student::TMA_REGISRTATION) {
 }elseif($type == Student::EXAM_REGISRTATION){
     $activeExamBlock = BlockDate::getActiveExamBlock(Stream::STREAM_1CODE);
     if(!empty($activeExamBlock)){
-        $title = $activeExamBlock['blockCode'] == \common\models\Block::STREAM_1BLOCK_1_CODE ? "April-May ". $activeExamBlock['academicYearCode'] : "Oct-Nov ". $activeExamBlock['academicYearCode'];
+       $title = $activeExamBlock['blockCode'] == \common\models\Block::STREAM_1BLOCK_1_CODE ? "April-May ". $activeExamBlock['academicYearCode'] : "Oct-Nov ". $activeExamBlock['academicYearCode'];
+    }else{
         $title = Yii::$app->params['public.exam.label'];
     }
     if(isset($examBlock) && !empty($examBlock)){
@@ -95,6 +96,12 @@ if ($type == Student::TMA_REGISRTATION) {
                                                         <td><strong>Mother's Name</strong></td>  
                                                         <td><?= $studentModel['mother_name'] ?></td>  
                                                     </tr>
+                                                     <?php if ($studentModel['course_code'] == \common\models\Course::SENIOR_SECONDARY): ?>
+                                                    <tr>
+                                                        <td><strong>Year of Passing 10th</strong></td>  
+                                                        <td><?= $studentModel['x_passing_month'] . " - " . $studentModel['x_passing_year']?></td>  
+                                                    </tr>
+                                                     <?php endif; ?>
                                                     <tr>
                                                         <td><strong>Selected Subjects</strong></td>
                                                         <td colspan="2">
@@ -146,7 +153,7 @@ if ($type == Student::TMA_REGISRTATION) {
                                                         <td><?= $applicationStatus; ?></td>  
                                                     </tr>
                                                     <tr>
-                                                        <td><strong>Bank Transaction Ref No(Valid for Online Payment)</strong></td>
+                                                        <td><strong>Transaction Details</strong></td>
                                                         <?php if (!empty($transactions)): ?>
                                                             <td>
                                                                 <table class="table table-bordered table-responsive">
@@ -154,7 +161,10 @@ if ($type == Student::TMA_REGISRTATION) {
                                                                     <?php  foreach($transactions as $transaction): ?>
                                                                         <tr>
                                                                             <td>
-                                                                                <?= !empty($transaction['gateway_id']) ? $transaction['gateway_id'] : $transaction['transaction_id'] ?>
+                                                                                <?=  $transaction['transaction_id'] ?>
+                                                                            </td>
+                                                                            <td>
+                                                                                <?=  $transaction['type'] ?>
                                                                             </td>
                                                                             <td align="right">
                                                                                 <?=date("Y-m-d h:i:s A",$transaction['created_on']);?>
@@ -165,13 +175,19 @@ if ($type == Student::TMA_REGISRTATION) {
                                                                 </table>
                                                         <?php endif; ?>
                                                     </tr>
-                                                    <?php if ($type == Student::TMA_REGISRTATION): ?>
+                                                    
+                                                    <?php if ($type == Student::EXAM_REGISRTATION): ?>
                                                         <tr>
                                                             <td colspan="2">
-                                                                <strong>NOTE:</strong> Learner is suggested to submit the Tutor Marked Assignment (TMA) along with the printed Payment Receipt at the Regional Centre.
+                                                                <strong>NOTE:</strong> Kindly note that there should be minimum two year gap between passing 10th and passing 12th class hence, it is the responsibility of the learners (who have passed class 10th in Oct 2021 or April 2022 and are registered to appear in class 12th) to submit the exam fee for not more than 4 subjects for the public exams for Senior Secondary courses to be held in April-May 2023 session. Result of the learners who submit the fee for more then 4 subjects will not be declared if the mandatory gap of two years as mentioned above is not completed. For details, you may refer the Prospectus available on the website.
                                                             </td>
                                                         </tr>
                                                     <?php endif; ?>
+                                                       <tr>
+                                                            <td colspan="2">
+                                                                 For queries related with exam fee, you may contact your Regional Centre. Visit https://sdmis.nios.ac.in/home/regional-center 
+                                                            </td>
+                                                        </tr>   
                                                     
                                                 </tbody>
                                             </table>

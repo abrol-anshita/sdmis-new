@@ -47,7 +47,7 @@ $this->title = 'Exam Fee Receipt';
                                         </figure>
                                         <p>A 24/25,INSTITUTIONAL AREA, SECTOR-62,NOIDA-201309,(U.P)</p>
                                     </div>
-                                    <div class="inner__wrapper__head text-center">Exam Fees Receipt for October-November 2021</div>
+                                    <div class="inner__wrapper__head text-center">Exam Fees Receipt for April - May 2023</div>
                                     <div class="inner__wrapper__main">
                                         <div class="page__head m-0 mb-4"> 
                                             <div class="page__head-applied">
@@ -124,10 +124,20 @@ $this->title = 'Exam Fee Receipt';
                                                         <td>Examination Fee Confirmed</td>  
                                                     </tr>
                                                     <tr>
-                                                        <td><strong>Bank Transaction Ref No(Valid for Online Payment)</strong></td>
+                                                        <td><strong>Transaction ID</strong></td>
                                                         <?php if(!empty($transaction)): ?>
-                                                            <td><?= !empty($transaction['gateway_id']) ? $transaction['gateway_id'] : $transaction['transaction_id'] ?></td>  
+                                                            <td><?= $transaction['transaction_id'] ?></td>  
                                                         <?php endif;?>
+                                                    </tr>
+                                                    <tr>
+                                                        <td colspan = 2 >
+                                                            Kindly note that there should be minimum two year gap between passing 10th in Oct 2021 or April 2022 and passing 12th class hence, it is the responsibility of the learners (who have passed class 10th in 2021 and are registered to appear in class 12th) to submit the exam fee for not more than 4 subjects for the public exams for Senior Secondary courses to be held in April-May 2023 session. Result of the learners who submit the fee for more then 4 subjects will not be declared if the mandatory gap of two years as mentioned above is not completed. For details, you may refer the Prospectus available on the website.
+                                                        </td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td colspan = "2">
+                                                            For queries related with exam fee, you may contact your Regional Centre. Visit https://sdmis.nios.ac.in/home/regional-center 
+                                                        </td>
                                                     </tr>
                                                 </tbody>
                                             </table>
