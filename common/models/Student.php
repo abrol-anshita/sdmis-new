@@ -3653,7 +3653,7 @@ class Student extends BaseStudent implements IdentityInterface
             //     return false;
             // }
             if($studentModel['stream_code'] == Stream::STREAM_1CODE && $studentModel['academic_year_code'] == $activeAcademicYear && $studentModel['block_code'] != $activeExamBlock['blockCode']){
-                return false;
+                return true;
             }
             $examValidFrom = date('Y-m-d', strtotime($blockDateModel['exam_valid_from']));
             $examValidUpto = date('Y-m-d', strtotime($blockDateModel['exam_valid_upto']));
