@@ -290,6 +290,19 @@ class Eservice extends BaseEservice {
             self::DELIVERY_BY_POST => 'By Post',
         ];
     }
+
+    public static function getDeliveryByHand() {
+        return [
+            self::DELIVERY_BY_HAND => 'By Hand',
+            
+        ];
+    }
+
+    public static function getDeliveryByPost() {
+        return [
+            self::DELIVERY_BY_POST => 'By Post',
+        ];
+    }
     
     public static function getList($params = []){
         $results = self::findByParams([

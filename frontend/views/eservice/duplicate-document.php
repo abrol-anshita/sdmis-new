@@ -3,6 +3,7 @@ use yii\helpers\Url;
 use yii\helpers\Html;
 use yii\bootstrap\ActiveForm;
 use common\models\Student;
+use common\models\Eservice;
 
 $this->registerJs('EserviceController.createUpdate();');
 $this->title = 'Duplicate Document';
@@ -43,9 +44,46 @@ $form = ActiveForm::begin([
                                                     <?php if(!empty($eserviceModel['description'])):?>
                                                         (Note: <?= ($eserviceModel['description']); ?>)
                                                     <?php endif;?>
+
+                                                </div>
+                                                
+                                            </div>
+                                        </div>
+                                        <?php if(\Yii::$app->student->identity->regional_code != 107 && in_array($eserviceid,[
+                                            Eservice::REVISED_MARK_SHEET,
+                                            Eservice::REVISED_PASSING_CERTIFICATE,
+                                            Eservice::REVISED_MIGRATION_CERTIFICATE,
+                                            
+                                        ])):?>
+                                        <div class="col-12 ">
+                                            <div class="is__form__sub-head">
+                                                <div class="is__form__sub-head--title">
+                                                    
+                                                    (Note: Revised Documents will be sent to their address only after 45 days from the submission of old NIOS result documents at their Regional Centre.)
+                                                    
                                                 </div>
                                             </div>
                                         </div>
+                                        <?php endif;?>
+                                        <?php if(\Yii::$app->student->identity->regional_code != 107 && in_array($eserviceid,[
+                                            Eservice::PASS_CERTIFICATE,
+                                            Eservice::PROVISIONAL_CERTIFICATE,
+                                            Eservice::MIGRATION_CERTIFICATE,
+                                            Eservice::MARK_SHEET,
+                                            Eservice::IDENTITY_CARD
+                                            
+                                        ])):?>
+                                        <div class="col-12 ">
+                                            <div class="is__form__sub-head">
+                                                <div class="is__form__sub-head--title">
+                                                    
+                                                    (Note: Duplicate documents will be sent to their address only as mentioned during applying e-service.)
+                                                    
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <?php endif;?>
+                                        
                                         <div class="col-12 ">
                                             <!-- </?php 
                                                 if($eserviceid ==  \common\models\Eservice::REVISED_MARK_SHEET){
@@ -66,15 +104,41 @@ $form = ActiveForm::begin([
                                                     ->label('<span class="is__form__label--title">Document Type</span> ');
                                             ?>
                                         </div> 
+                                        <?php 
+                                            if(\Yii::$app->student->identity->regional_code == 107 && in_array($eserviceid,[
+                                                Eservice::REVISED_MARK_SHEET,
+                                                Eservice::REVISED_PASSING_CERTIFICATE,
+                                                Eservice::REVISED_MIGRATION_CERTIFICATE,
+                                                Eservice::PASS_CERTIFICATE,
+                                                Eservice::PROVISIONAL_CERTIFICATE,
+                                                Eservice::MIGRATION_CERTIFICATE,
+                                                Eservice::MARK_SHEET,
+                                                Eservice::IDENTITY_CARD
+                                            ])){
+                                        ?>
+                                        <div class="col-12 ">
+                                        <?=
+
+                                            $form->field($model, 'delivery_type', [
+                                                'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
+                                                'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
+                                            ->dropDownList(\common\models\Eservice::getDeliveryByHand(), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Delivery Type'])
+                                            ->label('<span class="is__form__label--title">Delivery Type</span>');
+                                            
+                                        
+                                        ?>
+                                        </div> 
+                                        <?php } else { ?>
                                         <div class="col-12">
                                             <?=
                                                     $form->field($model, 'delivery_type', [
                                                         'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
                                                         'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                                                    ->dropDownList(\common\models\Eservice::getDeliveryType(), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Delivery Type'])
+                                                    ->dropDownList(\common\models\Eservice::getDeliveryByPost(), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Delivery Type'])
                                                     ->label('<span class="is__form__label--title">Delivery Type</span>');
                                             ?>
                                         </div>
+                                        <?php } ?>
                                         <div class="col-12">                 
                                             <?=
                                                     $form->field($model, 'enrollment_no', [
