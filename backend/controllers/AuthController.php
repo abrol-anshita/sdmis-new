@@ -1883,13 +1883,19 @@ class AuthController extends AdminController
              if (isset($queryParams['studyCenterDistrict']) && !empty($queryParams['studyCenterDistrict'])) {
                 $params['studyCenterDistrict'] = $queryParams['studyCenterDistrict'];
              }
+             $records = [];
+
+            $recordCountParams = $params;
+            $recordCountParams['countOnly'] = true;
             
-            $records = \common\models\Student::getAiWiseSeatsAllocatedAndUtilizedReport($regionalCenterCode, $params);
-            $recordCountAll = count($records);
+            $recordCountAll = \common\models\Student::getAiWiseSeatsAllocatedAndUtilizedReport($regionalCenterCode, $recordCountParams);
+           
             $pages = new \yii\data\Pagination(['totalCount' => $recordCountAll, 'pageSize' => \Yii::$app->params['paginationLimit']]);
 
             $params['offset'] = $pages->offset; 
             $params['limit'] = $pages->limit;
+            $records = \common\models\Student::getAiWiseSeatsAllocatedAndUtilizedReport($regionalCenterCode, $params);
+
         }
        return $this->render('aiwise-seats-allocated-and-utilized-report.php', [
                    'records' =>  $records,
@@ -1933,12 +1939,17 @@ class AuthController extends AdminController
              if (isset($queryParams['courseCode']) && !empty($queryParams['courseCode'])) {
                 $params['courseCode'] = $queryParams['courseCode'];
              }
-            $records = \common\models\Student::getRcWiseSeatsAllocatedAndUtilizedReport($regionalCenterCode, $params);
-            $recordCountAll = count($records);
+            $records = [];
+
+            $recordCountParams = $params;
+            $recordCountParams['countOnly'] = true;
+            $recordCountAll = \common\models\Student::getRcWiseSeatsAllocatedAndUtilizedReport($regionalCenterCode, $recordCountParams);
+            
             $pages = new \yii\data\Pagination(['totalCount' => $recordCountAll, 'pageSize' => \Yii::$app->params['paginationLimit']]);
 
             $params['offset'] = $pages->offset; 
             $params['limit'] = $pages->limit;
+            $records = \common\models\Student::getRcWiseSeatsAllocatedAndUtilizedReport($regionalCenterCode, $params);
         }
         
         return $this->render('rcwise-seats-allocated-and-utilized-report.php', [
