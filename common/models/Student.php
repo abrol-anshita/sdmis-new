@@ -4463,7 +4463,7 @@ class Student extends BaseStudent implements IdentityInterface
                 
 
             //echo $query->createCommand()->rawSql;exit;
-             return $query->all();
+             return $records;
     }
     
     public static function getSubjectWiseNumberOfStudentsReport($regionalCenterCode = null, $params = [])
