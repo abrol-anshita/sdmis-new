@@ -20,6 +20,8 @@ $isPracticalDropdown = \common\models\Subject::getIsPracticalDropdown();
 $blockDropdown = common\models\Block::getBlockStreamDropdown(['streamName' => TRUE]);
 $stream = \common\models\Stream::getStreamDropdown();
 $academicList = common\models\AcademicYear::getAcademicYearsForFilter();
+$subject = \common\models\Subject::getSubjectDropdown();
+$course = \common\models\Course::getCourseDropdown();
 
 if(!empty($regionalCenterCode)){
     $regionalCenterDropdown = [
@@ -74,18 +76,18 @@ $this->registerJs('CommonStudentController.listing();');
                                     </div>
                                 </div>
 
-                                <div class="form-grider design1">
+                                <!-- <div class="form-grider design1">
                                     <div class="form-group dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">            
                                         <div class="form-group">
                                             <select name="streamCode" class="form-control chzn-select regionalCenter">
                                                 <option value="">Stream</option>
-                                                <?php foreach ($stream as $code => $streamName): ?>
-                                                    <option value="<?= $code ?>" <?= (isset($queryParams['streamCode']) && $queryParams['streamCode'] == $code) ? 'selected' : '' ?>><?= $streamName ?></option>
-                                                <?php endforeach; ?>
+                                                </?php foreach ($stream as $code => $streamName): ?>
+                                                    <option value="</?= $code ?>" </?= (isset($queryParams['streamCode']) && $queryParams['streamCode'] == $code) ? 'selected' : '' ?>></?= $streamName ?></option>
+                                                </?php endforeach; ?>
                                             </select>                
                                         </div>
                                     </div>
-                                </div>
+                                </div> -->
 
                                 <div class="form-grider design1">
                                     <div class="form-group dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">            
@@ -106,7 +108,7 @@ $this->registerJs('CommonStudentController.listing();');
                                             <select name="isVocational" class="form-control chzn-select regionalCenter">
                                                 <option value="">Is Vocational</option>
                                                 <?php foreach ($isVocDropdown as $code => $voc): ?>
-                                                    <option value="<?= $code ?>" <?= (isset($queryParams['isVocational']) && $queryParams['isVocational'] == $code) ? 'selected' : '' ?>><?= $voc ?></option>
+                                                    <option value="<?= $code ?>" <?= (isset($queryParams['isVocational']) && $queryParams['isVocational'] === ((string)$code)) ? 'selected' : '' ?>><?= $voc ?></option>
                                                 <?php endforeach; ?>
                                             </select>                
                                         </div>
@@ -119,7 +121,33 @@ $this->registerJs('CommonStudentController.listing();');
                                             <select name="isPractical" class="form-control chzn-select regionalCenter">
                                                 <option value="">Is Practical</option>
                                                 <?php foreach ($isPracticalDropdown as $code => $practical): ?>
-                                                    <option value="<?= $code ?>" <?= (isset($queryParams['isPractical']) && $queryParams['isPractical'] == $code) ? 'selected' : '' ?>><?= $practical ?></option>
+                                                    <option value="<?= $code ?>" <?= (isset($queryParams['isPractical']) && $queryParams['isPractical'] === ((string)$code)) ? 'selected' : '' ?>><?= $practical ?></option>
+                                                <?php endforeach; ?>
+                                            </select>                
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="form-grider design1">
+                                    <div class="form-group dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">            
+                                        <div class="form-group">
+                                            <select name="courseCode" class="form-control chzn-select regionalCenter">
+                                                <option value="">Course</option>
+                                                <?php foreach ($course as $code => $courseName): ?>
+                                                    <option value="<?= $code ?>" <?= (isset($queryParams['courseCode']) && $queryParams['courseCode'] == $code) ? 'selected' : '' ?>><?= $courseName ?></option>
+                                                <?php endforeach; ?>
+                                            </select>                
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="form-grider design1">
+                                    <div class="form-group dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">            
+                                        <div class="form-group">
+                                            <select name="subjectCode" class="form-control chzn-select regionalCenter">
+                                                <option value="">Subject</option>
+                                                <?php foreach ($subject as $code => $subjectName): ?>
+                                                    <option value="<?= $code ?>" <?= (isset($queryParams['subjectCode']) && $queryParams['subjectCode'] == $code) ? 'selected' : '' ?>><?= $subjectName ?></option>
                                                 <?php endforeach; ?>
                                             </select>                
                                         </div>
@@ -142,6 +170,8 @@ $this->registerJs('CommonStudentController.listing();');
                                 <tr>
                                     <th>SR NO.</th>
                                     <th>ACADEMIC YEAR CODE</th>
+                                    <th>STREAM</th>
+                                    <th>BLOCK</th>
                                     <th>SUBJECT CODE/NAME</th>
                                     <th>IS PRACTICAL</th>
                                     <th>IS VOCATIONAL</th>
@@ -160,6 +190,8 @@ $this->registerJs('CommonStudentController.listing();');
                                         <tr>
                                             <td align="right"><?= $count++; ?></td>
                                             <td><?= $record['academicYearCode']; ?></td>
+                                            <td><?= $record['streamName']; ?></td>
+                                            <td><?= $record['blockName']; ?></td>
                                             <td><?= $record['SubCode'].'-'.$record['SubName']; ?></td>
                                             <td><?= $record['IsPractical']; ?></td>
                                             <td><?= $record['IsVocational']; ?></td>
