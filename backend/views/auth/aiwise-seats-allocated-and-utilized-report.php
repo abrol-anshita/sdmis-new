@@ -12,8 +12,9 @@ foreach ($queryParams as $key => $value) {
     $queryString .= $key . "=" . $value . "&";
 }
 $queryString =  substr($queryString, 0, -1);
-
+$this->registerJs("RegionalController.summary();");
 //print_r($queryString);exit;
+
 $academicList = ['2020'=>2020,'2021' => 2021,'2022'=>2022];
 
 $rcList = \common\models\Regional::getRegionalCenterDropdown();
@@ -43,10 +44,10 @@ $this->title = "AI Wise Seats Allocated and Utilized";
                                 <div class="form-grider design1">
                                             <div class="form-group dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">    
                                                 <div class="form-group">
-                                                    <select name="regionalCode" class="chzn-select">
+                                                    <select name="regionalCenterCode" class="chzn-select">
                                                         <option value="" >Select Regional Centre</option>
                                                         <?php foreach ($rcList as $code => $rcName): ?>
-                                                            <option value="<?= $code ?>" <?= (isset($queryParams['regionalCode']) && $queryParams['regionalCode'] == $code) ? 'selected' : '' ?>><?= $code.'-'.$rcName ?></option>
+                                                            <option value="<?= $code ?>" <?= (isset($queryParams['regionalCenterCode']) && $queryParams['regionalCenterCode'] == $code) ? 'selected' : '' ?>><?= $code.'-'.$rcName ?></option>
                                                         <?php endforeach; ?>
                                                     </select>                
                                                 </div>
@@ -96,10 +97,10 @@ $this->title = "AI Wise Seats Allocated and Utilized";
                                 <div class="form-group dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
                                     <div class="form-group ">
 
-                                        <select class="chzn-select" name="course">
+                                        <select class="chzn-select" name="courseCode">
                                             <option value="">Select Course</option>
-                                            <option value="<?= Course::SECONDARY ?>" <?= (isset($queryParams['course']) && $queryParams['course'] == Course::SECONDARY) ? 'selected' : '' ?>>Secondary</option>
-                                            <option value="<?= Course::SENIOR_SECONDARY ?>" <?= (isset($queryParams['course']) && $queryParams['course'] == Course::SENIOR_SECONDARY) ? 'selected' : '' ?>>Senior Secondary</option>
+                                            <option value="<?= Course::SECONDARY ?>" <?= (isset($queryParams['courseCode']) && $queryParams['courseCode'] == Course::SECONDARY) ? 'selected' : '' ?>>Secondary</option>
+                                            <option value="<?= Course::SENIOR_SECONDARY ?>" <?= (isset($queryParams['courseCode']) && $queryParams['courseCode'] == Course::SENIOR_SECONDARY) ? 'selected' : '' ?>>Senior Secondary</option>
                                         </select>
                                         
                                     </div>            
@@ -109,10 +110,10 @@ $this->title = "AI Wise Seats Allocated and Utilized";
                             <div class="form-grider design1">
                                 <div class="form-group dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">        
                                     <div class="form-group">
-                                        <select name="regionalStateName" class="chzn-select ">
+                                        <select name="studyCenterState" class="chzn-select state">
                                             <option value="">Select State</option>
                                             <?php foreach (\common\models\location\State::getStateDropdown() as $code => $name): ?>
-                                                <option value="<?= $code ?>" <?= (isset($queryParams['regionalStateName']) && $queryParams['regionalStateName'] == $code) ? 'selected' : '' ?>><?= $name ?></option>
+                                                <option value="<?= $code ?>" <?= (isset($queryParams['studyCenterState']) && $queryParams['studyCenterState'] == $code) ? 'selected' : '' ?>><?= $name ?></option>
                                             <?php endforeach; ?>
 
                                         </select>                
@@ -122,10 +123,10 @@ $this->title = "AI Wise Seats Allocated and Utilized";
                             <div class="form-grider design1">
                                 <div class="form-group dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">        
                                     <div class="form-group">
-                                        <select name="regionalDistrictName" class="chzn-select " >
+                                        <select name="studyCenterDistrict" class="chzn-select district" >
                                             <option value="">Select District</option>
                                             <?php foreach (\common\models\location\District::getDistrictDropdown() as $code => $name): ?>
-                                                <option value="<?= $code ?>" <?= (isset($queryParams['regionalDistrictName']) && $queryParams['regionalDistrictName'] == $code) ? 'selected' : '' ?>><?= $name ?></option>
+                                                <option value="<?= $code ?>" <?= (isset($queryParams['studyCenterDistrict']) && $queryParams['studyCenterDistrict'] == $code) ? 'selected' : '' ?>><?= $name ?></option>
                                             <?php endforeach; ?>
 
                                         </select>                
@@ -148,48 +149,45 @@ $this->title = "AI Wise Seats Allocated and Utilized";
                 <div class="table-responsive scrolling" style="width: 100%;">
                     <table class="table-customized table-bordered table table-striped">
                         <thead>
-                                <tr>
-                                    
+                                <tr>                                   
                                     <th>SR NO.</th>
-                                     <th>STUDY CENTRE</th>
-                                    <th>REGIONAL CENTRE</th>
-                                    <th>ACADEMIC YEAR </th>
-                                    
+                                    <th>RC NAME</th>
+                                    <th>ACADEMIC YEAR </th> 
                                     <th>STREAM </th>
-                                     <th>COURSE</th>
-                                   
+                                    <th>STUDY CENTRE</th>
                                     <th>DISTRICT</th>
                                     <th>STATE</th>
-                                    <th>PINCODE</th>
+                                    <th>PINCODE</th>                             
+                                    <th>COURSE</th>
                                     <th>SEATS AVAILABLE</th>
                                     <th>TOTAL STUDENTS</th>
-
                                 </tr>
                             </thead>
                             <tbody>
 
                                 <?php
                                 if (!empty($records)):
-                                     $i=$start;
+                                     $i=1;
                                     foreach ($records as $key => $record):
-                                        
+                                        //echo "<pre>";
+                                        //print_r($records);exit;
                                         ?>
                                         <tr>
-                                            <td align="right"><?= ++$i; ?></td>
-                                            <td><?= $record['code'].'-'.$record['AIName'] ; ?></td>
-                                            <td><?= $record['regional_code']; ?></td>
-                                            <td><?= $record['academic_year_code']; ?></td>
-                                            <?php
+                                            <td align="right"><?= $i++; ?></td>
+                                            <td><?= $record['regional_center_code'] ."-".$record['RCName']; ?></td>
+                                             <td><?= $record['academic_year_code']; ?></td>  
+                                              <?php
                                               $block = \common\models\Block::getNameByCode($record['block_code']);
                                               
                                             ?>
                                              <td><?php echo "Stream" . $record['stream_code']  .$block;  ?></td>
-                                           <td><?= $record['course']; ?></td>
-                                            
-                                            <td><?= $record['DistName']; ?></td>
-                                            <td><?= $record['StateName']; ?></td>
-                                            <td><?= $record['pincode']; ?></td>           
-                                            <td><?= $record['seats_available']; ?></td>
+
+                                             <td><?= $record['study_center_code'] ."-". $record['AIname']; ?></td>
+                                             <td><?= $record['DistName'] ; ?></td>
+                                             <td><?= $record['StateName']; ?></td>
+                                             <td><?= $record['pincode']; ?></td>
+                                             <td><?= $record['course']; ?></td>          
+                                             <td><?= $record['seats_available']; ?></td>
                                             <td><?= $record['Totalstudents']; ?></td>
                                         </tr>
                                         <?php

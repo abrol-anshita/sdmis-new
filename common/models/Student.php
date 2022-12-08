@@ -459,7 +459,15 @@ class Student extends BaseStudent implements IdentityInterface
             if (isset($params['studyCenterName'])) {
                 $modelAQ->andWhere('study_center.name =:studyCenterName', [':studyCenterName' => $params['studyCenterName']]);
             }
-
+            
+            if (isset($params['studyCenterState'])) {
+                $modelAQ->andWhere('study_center.state_code =:studyCenterState', [':studyCenterState' => $params['studyCenterState']]);
+            }
+            
+            if (isset($params['studyCenterDistrict'])) {
+                $modelAQ->andWhere('study_center.district_code =:studyCenterDistrict', [':studyCenterDistrict' => $params['studyCenterDistrict']]);
+            }
+            
             if (isset($params['studyCenterNodalCenterCode'])) {
                 $modelAQ->andWhere('study_center.nodal_center_code =:studyCenterNodalCenterCode', [':studyCenterNodalCenterCode' => $params['studyCenterNodalCenterCode']]);
             }
@@ -470,6 +478,10 @@ class Student extends BaseStudent implements IdentityInterface
                 if (isset($params['stateName'])) {
                     $modelAQ->andWhere(['like', 'state.name', $params['stateName']]);
                 }
+            }
+  
+            if (isset($params['regionalCenterCode'])) {
+                $modelAQ->andWhere(['like', 'study_center.regional_center_code', $params['regionalCenterCode']]);
             }
 
             if (isset($params['joinDistrict'])) {
@@ -754,7 +766,14 @@ class Student extends BaseStudent implements IdentityInterface
         if (isset($params['aadharNo'])) {
             $modelAQ->andWhere($tableName . '.aadhaar_number =:aadharNo', [':aadharNo' => $params['aadharNo']]);
         }
-
+        
+        if (isset($params['joinWithStudyCenterSeat'])) {
+            $modelAQ->{$params['joinWithStudyCenterSeat']}('study_center_seat', 'study_center.id = study_center_seat.study_center_id AND study_center_seat.academic_year_code = student.academic_year_code 
+                                                            AND study_center_seat.stream_code = student.stream_code 
+                                                            AND study_center_seat.block_code = student.block_code');
+        }
+        
+        
         if (isset($params['joinStudentExamSubject'])) {
             $modelAQ->{$params['joinStudentExamSubject']}('student_exam_subject', 'student_exam_subject.student_id = student.id');
 
@@ -4331,88 +4350,118 @@ class Student extends BaseStudent implements IdentityInterface
        // echo $query->createCommand()->rawSql;exit;
         return $query->all();
     }
-
-    public static function getAiWiseSeatsAllocatedAndUtilizedReport($params = [])
+    
+    public static function getRcWiseSeatsAllocatedAndUtilizedReport($regionalCenterCode = null, $params = [])
     {
-        //$acad = \common\models\AcademicYear::getActiveAcademicYear();
-        //$activeBlock = Block::getActiveBlock($params['stream_code']);    
-        $activeBlock = \common\models\Block::getActiveBlock(\common\models\Stream::STREAM_1CODE);
-            $academicYear = \common\models\AcademicYear::getActiveAcademicYearCode(\common\models\Stream::STREAM_1CODE);
-        $cols = [
-                 new \yii\db\Expression('DISTINCT student.regional_code'),
-                'student.academic_year_code',
+        $queryParams = [
+            'selectCols' => [
+                new \yii\db\Expression('DISTINCT study_center.regional_center_code'),
+                'regional.name RCName',
+                'student.academic_year_code',                
                 'student.stream_code',
                 'student.block_code',
-                'study_center.code',
-                'study_center.name AIName',
+                new \yii\db\Expression("COUNT(DISTINCT study_center.id) study_centers"),
+                new \yii\db\Expression("(CASE WHEN student.course_code = 2 THEN 'Secondary' WHEN student.course_code = 3 THEN 'Sr Secondary' END) course"),
+                new \yii\db\Expression("SUM(study_center_seat.seats_available) seats_available"),
+                new \yii\db\Expression("COUNT(student.id) Totalstudents"),
+            ],
+            'joinStudyCenter' =>'leftJoin',
+            'joinWithStudyCenterSeat' => 'leftJoin',
+            'joinRegional' => 'innerjoin',
+            'groupBy' => ['study_center.`regional_center_code`, student.academic_year_code, student.stream_code, student.block_code, 
+                        (CASE WHEN student.course_code = 2 THEN "Secondary" WHEN student.course_code = 3 THEN "Sr Secondary" END)'],
+            'orderBy' =>[
+                        'study_center.code' => SORT_ASC,
+                        'student.academic_year_code' => SORT_ASC
+                     ],       
+            'resultCount' => caching\ModelCache::RETURN_ALL
+           ];
+        
+        
+        
+        if(!empty($regionalCenterCode)){
+            $queryParams['regionalCenterCode'] = $regionalCenterCode;
+        }
+        
+        if (!empty($params['academicYearCode'])) {
+            $queryParams['academicYearCode'] = $params['academicYearCode'];
+        }
+        
+        if (!empty($params['blockCode'])) {
+            $queryParams['blockCode'] = $params['blockCode'];
+        }
+        
+        if (!empty($params['courseCode'])) {
+                    $queryParams['courseCode'] = $params['courseCode'];
+                }
+        $records = self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
+       // echo "<pre>";
+       // print_r($records);exit;
+        return $records;
+    }
+    public static function getAiWiseSeatsAllocatedAndUtilizedReport($regionalCenterCode = null, $params = [])
+    {
+       $queryParams = [
+            'selectCols' => [
+                new \yii\db\Expression('DISTINCT study_center.regional_center_code'),
+                'student.academic_year_code', 
+                'regional.name RCName',
+                'student.stream_code',
+                'student.block_code',
+                new \yii\db\Expression('CONCAT(study_center.code)study_center_code, study_center.name AIname'),
                 'district.name DistName',
                 'state.name StateName',
-                'study_center.pincode',
-                new \yii\db\Expression('CASE WHEN student.course_code = 2 THEN "Secondary" WHEN student.course_code = 3 THEN "Sr Secondary" END course'),
+                'study_center.pincode',        
+                new \yii\db\Expression('CASE WHEN student.course_code = 2 THEN "Secondary" WHEN student.course_code = 3 THEN "Sr Secondary" END course'),                
                 'study_center_seat.seats_available',
+                'study_center_seat.seats_consumed',
                 new \yii\db\Expression('COUNT(student.id) Totalstudents'),               
-            ];
-         
-               $query = (new \yii\db\Query())->select($cols);
-                $query->from(['student' => 'student'])
-              ->leftJoin('study_center', 'study_center.id = student.study_center_id')
-              ->innerJoin('state','state.code = study_center.state_code')
-              ->innerJoin('district','district.code = study_center.district_code')
-              ->innerjoin('study_center_seat','study_center_seat.study_center_id = study_center.id')
-              ->where('student.stream_code =1 AND student.block_code = 11 And  
-                study_center_seat.academic_year_code = student.academic_year_code and 
-                study_center_seat.stream_code = student.stream_code AND 
-                study_center_seat.block_code = student.block_code');
-               
-                //print_r($params);exit;
-                if (isset($params['regionalCode'])) {
-                    $query->andWhere('student.regional_code =:regionalCode', [':regionalCode' => $params['regionalCode']]);
+            ],
+            'joinStudyCenter' => 'innerJoin',
+           'joinState' => 'innerJoin',
+           'joinDistrict' => 'innerJoin',
+           'joinRegional' => 'innerJoin',       
+           'joinWithStudyCenterSeat' => 'innerJoin',
+           'groupBy' => ['study_center.`regional_center_code`, student.academic_year_code, student.stream_code, student.block_code, 
+                        study_center.code, study_center.name, district.name, state.name, 
+                        (CASE WHEN student.course_code = 2 THEN "Secondary" WHEN student.course_code = 3 THEN "Sr Secondary" END)'],
+           'orderBy' =>[
+                        'study_center.code' => SORT_ASC,
+                        'student.academic_year_code' => SORT_ASC
+                     ],       
+            'resultCount' => caching\ModelCache::RETURN_ALL
+           ];
+                if(!empty($regionalCenterCode)){
+                    $queryParams['regionalCenterCode'] = $regionalCenterCode;
+                }
+                 
+                if (!empty($params['studyCenterCode'])) {
+                    $queryParams['studyCenterCode'] = $params['studyCenterCode'];
                 }
                 
-                if (isset($params['studyCenterCode'])) {
-                    $query->andWhere('study_center.code =:studyCenterCode', [':studyCenterCode' => $params['studyCenterCode']]);
+                if (!empty($params['academicYearCode'])) {
+                    $queryParams['academicYearCode'] = $params['academicYearCode'];
                 }
                 
-                if (isset($params['academicYearCode'])) {
-                    $query->andWhere('student.academic_year_code =:academicYearCode', [':academicYearCode' => $params['academicYearCode']]);
+                if (!empty($params['blockCode'])) {
+                    $queryParams['blockCode'] = $params['blockCode'];
                 }
                 
-                if (isset($params['blockCode'])) {
-                    $query->andWhere('student.block_code =:blockCode', [':blockCode' => $params['blockCode']]);
+                if (!empty($params['courseCode'])) {
+                    $queryParams['courseCode'] = $params['courseCode'];
                 }
                 
-                if (isset($params['course'])) {
-                    $query->andWhere('student.course_code =:course', [':course' => $params['course']]);
+                if (!empty($params['studyCenterState'])) {
+                    $queryParams['studyCenterState'] = $params['studyCenterState'];
                 }
                 
-                if (isset($params['regionalStateName'])) {
-                    $query->andWhere('state.code =:regionalStateName', [':regionalStateName' => $params['regionalStateName']]);
+                if (!empty($params['studyCenterDistrict'])) {
+                    $queryParams['studyCenterDistrict'] = $params['studyCenterDistrict'];
                 }
                 
-                if (isset($params['regionalDistrictName'])) {
-                    $query->andWhere('district.code =:regionalDistrictName', [':regionalDistrictName' => $params['regionalDistrictName']]);
-                }
-                if (isset($params['offset']) && $params['offset'] >= 0) {
-                    $query->offset($params['offset']);
-                }
+                $records = self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
+                
 
-                if (isset($params['limit']) && $params['limit'] > 0) {
-                    $query->limit($params['limit']);
-                }
-
-                if (isset($params['countOnly']) && $params['countOnly']) {
-                    return $query->count();
-                }
-                
-        
-                $query->groupBy('student.academic_year_code, student.stream_code, student.block_code, 
-                study_center.code, study_center.name, district.name, state.name');
-                        
-              
-                
-              $query->orderBy('study_center.code, student.academic_year_code');
-                
-                
             //echo $query->createCommand()->rawSql;exit;
              return $query->all();
     }
@@ -4449,3 +4498,4 @@ class Student extends BaseStudent implements IdentityInterface
         return $records;
     }
 }
+
