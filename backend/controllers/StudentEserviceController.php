@@ -120,7 +120,7 @@ class StudentEserviceController extends AdminController
             throw new \components\exceptions\AppException("Eservice reject request reason can not be empty.");
         }
 
-        if (!Yii::$app->user->hasMakerRole() && !Yii::$app->user->hasOnDemandMakerRole() && !Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasVerifierRole() && !Yii::$app->user->hasOnDemandCheckerRole() && !Yii::$app->user->hasStudentEserviceMakerRole() && !Yii::$app->user->hasStudentEserviceVerifierRole() && !Yii::$app->user->hasStudentEserviceApproverRole() && !Yii::$app->user->hasAsstSSSRole() && !Yii::$app->user->hasSOSSSRole()) {
+        if (!Yii::$app->user->hasMakerRole() && !Yii::$app->user->hasOnDemandMakerRole() && !Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasVerifierRole() && !Yii::$app->user->hasOnDemandCheckerRole() && !Yii::$app->user->hasStudentEserviceMakerRole() && !Yii::$app->user->hasStudentEserviceVerifierRole() && !Yii::$app->user->hasStudentEserviceApproverRole() && !Yii::$app->user->hasAsstSSSRole() && !Yii::$app->user->hasSOSSSRole() && !Yii::$app->user->hasJDSSSRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
         }
 
@@ -136,7 +136,7 @@ class StudentEserviceController extends AdminController
 
         $transaction = \Yii::$app->db->beginTransaction();
 
-        try {
+        // try {
             $model->status = StudentEservice::STATUS_REJECTED;
             if ($model->save(TRUE, ['status'])) {
                 $data = [
@@ -159,11 +159,11 @@ class StudentEserviceController extends AdminController
                 $this->_postRejectionAction($model);
             }
             $transaction->commit();
-        }
-        catch (\Exception $ex) {
-            $transaction->rollBack();
-            throw new \components\exceptions\AppException($ex->getMessage());
-        }
+        // }
+        // catch (\Exception $ex) {
+        //     $transaction->rollBack();
+        //     throw new \components\exceptions\AppException($ex->getMessage());
+        // }
 
         return \components\Helper::outputJsonResponse(['success' => 1]);
     }
