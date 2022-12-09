@@ -136,7 +136,7 @@ class StudentEserviceController extends AdminController
 
         $transaction = \Yii::$app->db->beginTransaction();
 
-        // try {
+        try {
             $model->status = StudentEservice::STATUS_REJECTED;
             if ($model->save(TRUE, ['status'])) {
                 $data = [
@@ -159,11 +159,11 @@ class StudentEserviceController extends AdminController
                 $this->_postRejectionAction($model);
             }
             $transaction->commit();
-        // }
-        // catch (\Exception $ex) {
-        //     $transaction->rollBack();
-        //     throw new \components\exceptions\AppException($ex->getMessage());
-        // }
+        }
+        catch (\Exception $ex) {
+            $transaction->rollBack();
+            throw new \components\exceptions\AppException($ex->getMessage());
+        }
 
         return \components\Helper::outputJsonResponse(['success' => 1]);
     }
