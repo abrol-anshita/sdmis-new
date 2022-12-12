@@ -1136,7 +1136,7 @@ class StudentEservice extends BaseStudentEservice
     {
         $studentModel = Student::findById($studentId, [
                     'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
-                    'selectCols' => ['id', 'guid', 'medium_code', 'is_special_category']
+                    'selectCols' => ['id', 'guid', 'medium_code', 'is_special_category', 'stream_code']
         ]);
 
         $studyCenterModel = StudyCenter::findById($studyCenterId, [
@@ -1154,13 +1154,15 @@ class StudentEservice extends BaseStudentEservice
         $studyCenterCategory = $studyCenterModel->category;
         $streamCode = $studentModel->stream_code;
         if (!isset($studyMediumId)) {
+            //print_r('testCase1');die;
             if (self::_studyCenterAdditionalValidation($studentCategory, $studyCenterType, $studyCenterCategory,$streamCode )) {
                 return TRUE;
             }
         }
         if (in_array($studyMediumId, $list)) {
+            //print_r('testCase2');die;
             if (self::_studyCenterAdditionalValidation($studentCategory, $studyCenterType, $studyCenterCategory, $streamCode)) {
-                return TRUE;
+                return TRUE ;
             }
         }
 
@@ -1169,6 +1171,7 @@ class StudentEservice extends BaseStudentEservice
 
     private static function _studyCenterAdditionalValidation($studentCategory, $studyCenterType, $studyCenterCategory, $streamCode)
     {
+        
         // Jail to Jail Only
         if ($studentCategory == Student::SPECIAL_CATEGORY_JAIL && $studyCenterType == StudyCenter::TYPE_IS_JAIL) {
             return TRUE;
