@@ -104,7 +104,7 @@ class AuthController extends AppController
             if ($model->load($postParams) && $model->login()) {
                 // print_r(Yii::$app->student->identity);
                 // die('sdfsf');
-                // Yii::$app->session->set('student_logged_in_dashboard_notification', true);
+                Yii::$app->session->set('student_logged_in_dashboard_notification', true);
                 return $this->redirect(['home/dashboard']);
             }
             $this->setErrorMessage(\components\Helper::convertModelErrorsToString($model->getErrors()));
