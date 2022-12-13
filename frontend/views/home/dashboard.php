@@ -101,15 +101,15 @@ $this->registerJs("RegistrationController.studentResponse()");
 // Dasboard popup end
 
 //Dashboard Popup shown to all students start
-// if( Yii::$app->session->has('student_logged_in_dashboard_notification') && (Yii::$app->session['student_logged_in_dashboard_notification'])){
-//     $js =<<<JS
-//         $(document).ready(function(){
-//             $('#dashboardImageModalForAll').modal('show');
-//     });
-//     JS;
-//     $this->registerJs($js, $this::POS_END);
-//     Yii::$app->session->remove('student_logged_in_dashboard_notification');
-// }
+if( Yii::$app->session->has('student_logged_in_dashboard_notification') && (Yii::$app->session['student_logged_in_dashboard_notification'])){
+    $js =<<<JS
+        $(document).ready(function(){
+            $('#dashboardImageModalForAll').modal('show');
+    });
+    JS;
+    $this->registerJs($js, $this::POS_END);
+    Yii::$app->session->remove('student_logged_in_dashboard_notification');
+}
 //Dashboard Popup shown to all students end
 
 $this->title = 'Dashboard';

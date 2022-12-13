@@ -34,7 +34,7 @@
       <div class="modal-body">
       	<button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
             <a href="" target="_blank">
-                <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/HGT_NIOS_Final.jpg" class="imagepreview" style="width: 100%;" > 
+                <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pariksah_pe_charcha.jpg" class="imagepreview" style="width: 100%;" > 
             </a>
       </div>
     </div>
