@@ -8,12 +8,13 @@ use common\models\Permission;
 
 $this->title = 'Tma Upload Summary';
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
-
+$urlTma =  Url::toRoute(['/tma/upload-tma']);
 $this->registerJs('TmaController.createUpdate()');
 
 $this->params['breadcrumb'][] = ['label' => 'Dashboard / TMA Upload', 'url' => Url::toRoute(['tma/index'])];
 $this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
 $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-search', 'url' => "javascript:;", 'class' => 'js-searchBreadcrumb'];
+$this->params['breadcrumbMenu'][] = ['label' => 'New', 'icon' => 'fa fa-plus', 'url' => $urlTma];
 ?>
 <?= \backend\widgets\breadcrumb\BreadcrumbWidget::widget() ?>
 <div class="adm-c-mainContainer">
@@ -123,22 +124,22 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
                                     'visible' => \Yii::$app->user->hasAdminRole(),
                                     'value' => function ($model) {
                                         if ($model->is_active) {
-                                            return Html::a("<span class='badge badge-success'><span class='title'>Active</span></span>", "javascript:;", ['title' => 'Verified']);
+                                            return Html::a("<span class='badge badge-success'><span class='title'>Active</span></span>", "javascript:;", ['title' => 'Active']);
                                         }
                                         else {
-                                            return Html::a("<span class='badge badge-danger'><span class='title'>InActive</span> <i class='fa fa-spin fa-spinner spinner'></i></span>", 'javascript:;');
+                                            return Html::a("<span class='badge badge-danger'><span class='title'>InActive</span> <i class='fa fa-spin fa-spinner spinner'></i></span>", 'javascript:;', ['class' => 'js-activeTma', 'title' => 'InActive', 'data-url' => yii\helpers\Url::toRoute(['/tma/active-tma', 'guid' => $model->guid])]);
                                         }
                                     },
                                 ],
-                                [
-                                    'attribute' => 'created_by',
-                                    'label' => 'Username',
-                                    'filter' => false,
-                                    'sortLinkOptions' => ['class' => 'sort'],
-                                    'value' => function ($model) {
-                                        return isset($model->createdBy->username) ? $model->createdBy->username: '';
-                                    }
-                                ],
+                                // [
+                                //     'attribute' => 'created_by',
+                                //     'label' => 'Username',
+                                //     'filter' => false,
+                                //     'sortLinkOptions' => ['class' => 'sort'],
+                                //     'value' => function ($model) {
+                                //         return isset($model->createdBy->username) ? $model->createdBy->username: '';
+                                //     }
+                                // ],
                                 [
                                     'attribute' => 'created_on',
                                     'filter' => false,
