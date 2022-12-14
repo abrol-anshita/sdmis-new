@@ -17,6 +17,9 @@ class Tma extends BaseTma
     
     const IS_DELETED_NO = 0;
     const IS_DELETED_YES = 1;
+
+    const IS_ACTIVE_YES = 1;
+    const IS_ACTIVE_NO = 0;
     
 
     
@@ -74,6 +77,10 @@ class Tma extends BaseTma
         if (isset($params['subjectCode'])) {
             $modelAQ->andWhere($tableName.'.subject_code =:subjectCode', [':subjectCode' => $params['subjectCode']]);
         }
+
+        if (isset($params['mediumCode'])) {
+            $modelAQ->andWhere($tableName.'.medium_code =:mediumCode', [':mediumCode' => $params['mediumCode']]);
+        }
         
         if (isset($params['academicYearCode'])) {
             $modelAQ->andWhere($tableName.'.academic_year_code =:academicYearCode', [':academicYearCode' => $params['academicYearCode']]);
@@ -81,6 +88,10 @@ class Tma extends BaseTma
         
         if (isset($params['isVerified'])) {
             $modelAQ->andWhere($tableName.'.is_verified =:isVerified', [':isVerified' => $params['isVerified']]);
+        }
+
+        if (isset($params['isActive'])) {
+            $modelAQ->andWhere($tableName.'.is_active =:isActive', [':isActive' => $params['isActive']]);
         }
         
         if (isset($params['isDeleted'])) {
@@ -157,6 +168,16 @@ class Tma extends BaseTma
             
             self::IS_VERIFIED_NO => 'PENDING',
             self::IS_VERIFIED_YES => 'VERIFIED',
+            
+        ];
+    }
+
+    public static function getActiveStatusDropdown()
+    {
+        return [
+            
+            self::IS_ACTIVE_YES => 'Active',
+            self::IS_ACTIVE_NO => 'In Active',
             
         ];
     }

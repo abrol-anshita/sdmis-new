@@ -384,6 +384,7 @@ class TmaController extends AppController
            'studentId' => $this->_studentModel->id, 
            'academicYearCode' => $blockData['academicYearCode'], 
            'isVerified' => \common\models\Tma::IS_VERIFIED_YES,
+           'isActive' => \common\models\Tma::IS_ACTIVE_YES,
            'isDeleted' => \common\models\Tma::IS_DELETED_NO,
            'tmaReuploadCheckCondition' => [
                 'inTmaReceived' => [

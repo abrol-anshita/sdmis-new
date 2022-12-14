@@ -115,6 +115,22 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
                                     },
                                 ],
                                 [
+                                    'attribute' => 'is_active',
+                                    'header' => 'Is Active',
+                                    'format' => 'raw',
+                                    'filter' => false,
+                                    'sortLinkOptions' => ['class' => 'sort'],
+                                    'visible' => \Yii::$app->user->hasAdminRole(),
+                                    'value' => function ($model) {
+                                        if ($model->is_active) {
+                                            return Html::a("<span class='badge badge-success'><span class='title'>Active</span></span>", "javascript:;", ['title' => 'Verified']);
+                                        }
+                                        else {
+                                            return Html::a("<span class='badge badge-danger'><span class='title'>InActive</span> <i class='fa fa-spin fa-spinner spinner'></i></span>", 'javascript:;');
+                                        }
+                                    },
+                                ],
+                                [
                                     'attribute' => 'created_by',
                                     'label' => 'Username',
                                     'filter' => false,

@@ -66,6 +66,19 @@ $showSearchCls = (isset($searchParams['TmaSearch']) && array_filter($searchParam
                   </div>
              </div>
         </div>
+        <div class="form-grider cop-form design1">
+             <div class="cop-form--container">
+                <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+                    <?=
+                    $form->field($model, 'is_active', [
+                        'template' => "{label}\n{input}\n{hint}\n{error}",
+                    ])
+                    ->dropDownList(\common\models\Tma::getActiveStatusDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Active Status']
+                    )->label(False)
+                    ?>
+                  </div>
+             </div>
+        </div>
             <div class="filters-wrapper__action">
             <div class="adm-c-button cml-10">
                <?= \yii\helpers\Html::submitButton('Search', ['class' => 'btn theme-button adm-u-pad15_22 text-light mb-1', 'type' => 'submit']) ?>       
