@@ -97,6 +97,7 @@ class NotificationForm extends \yii\base\Model
             $academicYearCode = $this->academic_year_code;
             $modelAQ->andWhere('pcp_study_centre_allocation.academic_year_code =:academicYearCode', [':academicYearCode' => $this->academic_year_code]);
         }else{
+            $this->academic_year_code = $academicYearCode;
             $modelAQ->andWhere('pcp_study_centre_allocation.academic_year_code =:academicYearCode', [':academicYearCode' => $academicYearCode]);
         }
         
@@ -104,6 +105,7 @@ class NotificationForm extends \yii\base\Model
             $blockCode = $this->block_code;
             $modelAQ->andWhere('pcp_study_centre_allocation.block_code =:blockCode', [':blockCode' => $this->block_code]);
         }else{
+            $this->block_code = $blockCode;
             $modelAQ->andWhere('pcp_study_centre_allocation.block_code =:blockCode', [':blockCode' => $blockCode]);
         }
            
