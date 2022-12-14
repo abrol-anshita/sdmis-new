@@ -89,14 +89,16 @@ class UploadTmaForm extends \yii\base\Model
                                 $modelTma = Tma::findBySubjectCode($this->subject_code,[
                                     'academicYearCode' => $this->academic_year_code,
                                     'mediumCode' => $medium,
-                                    'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
+                                    'isActive' => \common\models\Tma::IS_ACTIVE_YES,
+                                    //'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT,
+                                    'resultCount' => \common\models\caching\ModelCache::RETURN_ALL
                                 ]);
                                 
+                                
                                 if(!empty($modelTma)){
-                                    $modelTma->is_active = 0;
-                                    if (!$modelTma->save()) {
-                                        throw new \components\exceptions\AppException(\components\Helper::convertModelErrorsToString($modelTma->errors));
-                                    }
+                                    $tmaIds = \yii\helpers\ArrayHelper::getColumn($modelTma,'id');
+                                    Tma::updateAll(['is_active' => \common\models\Tma::IS_ACTIVE_NO], 'id IN(' . implode(',', array_values($tmaIds)) . ')');
+                                    
                                 }
 
                                 $model = new Tma;
@@ -144,14 +146,15 @@ class UploadTmaForm extends \yii\base\Model
 
                             $modelTma = Tma::findBySubjectCode($this->subject_code,[
                                 'academicYearCode' => $this->academic_year_code,
-                                'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
+                                'isActive' => \common\models\Tma::IS_ACTIVE_YES,
+                                // 'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT,
+                                'resultCount' => \common\models\caching\ModelCache::RETURN_ALL
                             ]);
-                            
+
                             if(!empty($modelTma)){
-                                $modelTma->is_active = 0;
-                                if (!$modelTma->save()) {
-                                    throw new \components\exceptions\AppException(\components\Helper::convertModelErrorsToString($modelTma->errors));
-                                }
+                                $tmaIds = \yii\helpers\ArrayHelper::getColumn($modelTma,'id');
+                                Tma::updateAll(['is_active' => \common\models\Tma::IS_ACTIVE_NO], 'id IN(' . implode(',', array_values($tmaIds)) . ')');
+                                
                             }
 
                             $model = new Tma;
