@@ -29,6 +29,8 @@ class NotificationForm extends \yii\base\Model
     public $regional_center_code;
     public $pcp_centre_id;
     public $type;
+    public $academic_year_code;
+    public $block_code;
     
     const TYPE_FORMATIVE = 1;
     const TYPE_SUMMATIVE = 2;
@@ -40,7 +42,7 @@ class NotificationForm extends \yii\base\Model
     {
         return [
             [['regional_center_code'], 'required'],
-            [['regional_center_code', 'pcp_centre_id', 'type'], 'integer'],
+            [['regional_center_code', 'pcp_centre_id', 'type','academic_year_code','block_code'], 'integer'],
         ];
     }
 
@@ -82,7 +84,6 @@ class NotificationForm extends \yii\base\Model
             $modelAQ->andWhere('pcp_study_centre_allocation.pcp_centre_id =:pcpCentreId', [':pcpCentreId' => $this->pcp_centre_id]);
         }
 
-       
         $academicYearCode = \common\models\AcademicYear::getActiveAcademicYearCode(Stream::STREAM_1CODE);
         $activeBlock = \common\models\Block::getActiveBlock(Stream::STREAM_1CODE);
         if ($activeBlock == Block::STREAM_1BLOCK_2_CODE) {
@@ -91,26 +92,37 @@ class NotificationForm extends \yii\base\Model
              $blockCode = Block::STREAM_1BLOCK_2_CODE;
              $academicYearCode = $academicYearCode - 1;
         }
-        $modelAQ->andWhere('pcp_study_centre_allocation.academic_year_code =:academicYearCode', [':academicYearCode' => $academicYearCode]);
-        $modelAQ->andWhere('pcp_study_centre_allocation.block_code =:blockCode', [':blockCode' => $blockCode]);
-
-
+        
+        if (!empty($this->academic_year_code)) {
+            $academicYearCode = $this->academic_year_code;
+            $modelAQ->andWhere('pcp_study_centre_allocation.academic_year_code =:academicYearCode', [':academicYearCode' => $this->academic_year_code]);
+        }else{
+            $modelAQ->andWhere('pcp_study_centre_allocation.academic_year_code =:academicYearCode', [':academicYearCode' => $academicYearCode]);
+        }
+        
+        if (!empty($this->block_code)) {
+            $blockCode = $this->block_code;
+            $modelAQ->andWhere('pcp_study_centre_allocation.block_code =:blockCode', [':blockCode' => $this->block_code]);
+        }else{
+            $modelAQ->andWhere('pcp_study_centre_allocation.block_code =:blockCode', [':blockCode' => $blockCode]);
+        }
+           
         // echo $modelAQ->createCommand()->getRawSql(); die();
         $studyCenterRecords = $modelAQ->asArray()->all();
         
-        return $this->_buildPCPReport($studyCenterRecords);
+        return $this->_buildPCPReport($studyCenterRecords,$academicYearCode, $blockCode);
     }
     
-    private function _buildPCPReport($records)
+    private function _buildPCPReport($records, $academicYearCode, $blockCode)
     {
-        $academicYearCode = \common\models\AcademicYear::getActiveAcademicYearCode(Stream::STREAM_1CODE);
-        $activeBlock = \common\models\Block::getActiveBlock(Stream::STREAM_1CODE);
-        if ($activeBlock == Block::STREAM_1BLOCK_2_CODE) {
-                $blockCode = Block::STREAM_1BLOCK_1_CODE;
-        }else{
-             $blockCode = Block::STREAM_1BLOCK_2_CODE;
-             $academicYearCode = $academicYearCode - 1;
-        }
+//        $academicYearCode = \common\models\AcademicYear::getActiveAcademicYearCode(Stream::STREAM_1CODE);
+//        $activeBlock = \common\models\Block::getActiveBlock(Stream::STREAM_1CODE);
+//        if ($activeBlock == Block::STREAM_1BLOCK_2_CODE) {
+//                $blockCode = Block::STREAM_1BLOCK_1_CODE;
+//        }else{
+//             $blockCode = Block::STREAM_1BLOCK_2_CODE;
+//             $academicYearCode = $academicYearCode - 1;
+//        }
         foreach ($records as $key => $record) {
             $queryParams = [
                 'selectCols' => [

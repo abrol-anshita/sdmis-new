@@ -38,10 +38,14 @@ class NotificationController extends \backend\controllers\AdminController
                 $params['code'] = $this->regionalCenterCode;
         }
         $regionalCentres = \common\models\Regional::getRegionalCenterDropdown($params);
+        $academicYears = \common\models\AcademicYear::getAcademicYearsForFilter();
+        $blockCodes = \common\models\Block::getBlockStreamDropdown(['streamCode' => \common\models\Stream::STREAM_1CODE]);
         return $this->render('index', [
                     'action' => \yii\helpers\Url::toRoute(['report/notification/pcp-centre-print']),
                     'searchModel' => $searchModel,
-                    'regionalCentres' => $regionalCentres
+                    'regionalCentres' => $regionalCentres,
+                    'academicYears' => $academicYears,
+                    'blockCodes' => $blockCodes
         ]);
     }
 
