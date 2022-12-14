@@ -12,7 +12,7 @@ $this->registerJs('RegistrationController.createUpdate();');
 //$this->registerJs('CropController.crop();');
 $studentModel = Yii::$app->student->identity;
 $isExistingLearner = !Yii::$app->student->isGuest && $studentModel->existing_learner == Student::IS_EXISTING_LEARNER_YES ? true : false;
-$action = [''];
+$action = $studentModel->admission_type == Student::ADMISSION_TYPE_DOMESTIC ? [''] : '/payment/payu/registration';
 ?>
 <?php
 $form = ActiveForm::begin([
