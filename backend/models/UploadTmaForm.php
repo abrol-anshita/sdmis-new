@@ -85,7 +85,20 @@ class UploadTmaForm extends \yii\base\Model
                                     $media_id = $result['media']['orig'];
                                     // return $media_id;
                                 }
+
+                                $modelTma = Tma::findBySubjectCode($this->subject_code,[
+                                    'academicYearCode' => $this->academic_year_code,
+                                    'mediumCode' => $medium,
+                                    'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
+                                ]);
                                 
+                                if(!empty($modelTma)){
+                                    $modelTma->is_active = 0;
+                                    if (!$modelTma->save()) {
+                                        throw new \components\exceptions\AppException(\components\Helper::convertModelErrorsToString($modelTma->errors));
+                                    }
+                                }
+
                                 $model = new Tma;
                                 $model->isNewRecord = TRUE;
                                 
@@ -127,6 +140,18 @@ class UploadTmaForm extends \yii\base\Model
                             if (!empty($result['media'])) {
                                 $media_id = $result['media']['orig'];
                                 // return $media_id;
+                            }
+
+                            $modelTma = Tma::findBySubjectCode($this->subject_code,[
+                                'academicYearCode' => $this->academic_year_code,
+                                'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
+                            ]);
+                            
+                            if(!empty($modelTma)){
+                                $modelTma->is_active = 0;
+                                if (!$modelTma->save()) {
+                                    throw new \components\exceptions\AppException(\components\Helper::convertModelErrorsToString($modelTma->errors));
+                                }
                             }
 
                             $model = new Tma;
