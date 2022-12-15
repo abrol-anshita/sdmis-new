@@ -79,7 +79,11 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
                                             $total = $total + $report['amount'];
                                             endforeach;?>
                                         
-                                        <tr class="bg__grey"><td colspan="2" ><b>Grand Total</b></td><td  class="scrolling__element"><strong><?= number_format($total, 2)?></strong></td></tr>
+                                        <tr class="bg__grey"><td colspan="2" ><b>Grand Total</b></td>
+                                            <td  class="scrolling__element" colspan="3">
+                                                <strong><?= number_format($total, 2)?></strong>
+                                            </td>
+                                        </tr>
                                         <?php else:?>
                                             <tr><td colspan="2"><p class="no-data text-center">No data found.</p></td></tr>
                                         <?php endif;?>
