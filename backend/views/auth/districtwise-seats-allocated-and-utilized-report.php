@@ -12,7 +12,7 @@ foreach ($queryParams as $key => $value) {
 }
 $queryString =  substr($queryString, 0, -1);
 
-$this->title = 'RC Wise Seats Allocated And Utilized Report';
+$this->title = 'District Wise Seats Allocated And Utilized Report';
 
 $academicList = ['2020'=>2020,'2021' => 2021,'2022'=>2022];
 
@@ -68,20 +68,7 @@ $this->registerJs('CommonStudentController.listing();');
                                             </div>
                                         </div>
                                     </div>
-                                
-                                    <div class="form-grider design1">
-                                <div class="form-group dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
-                                    <div class="form-group ">
-
-                                        <select class="chzn-select" name="courseCode">
-                                            <option value="">Select Course</option>
-                                            <option value="<?= Course::SECONDARY ?>" <?= (isset($queryParams['courseCode']) && $queryParams['courseCode'] == Course::SECONDARY) ? 'selected' : '' ?>>Secondary</option>
-                                            <option value="<?= Course::SENIOR_SECONDARY ?>" <?= (isset($queryParams['courseCode']) && $queryParams['courseCode'] == Course::SENIOR_SECONDARY) ? 'selected' : '' ?>>Senior Secondary</option>
-                                        </select>
-                                        
-                                    </div>            
-                                </div>
-                            </div>
+                                                                   
                                     <?php
                                         $route = ['/auth/rcwise-seats-allocated-and-utilized-report'];
                                     ?> 
@@ -102,9 +89,11 @@ $this->registerJs('CommonStudentController.listing();');
                                         <th>SR NO.</th>
                                         <th>REGIONAL CENTRE</th>
                                         <th>ACADEMIC YEAR</th>
-                                        <th>STREAM CODE</th>         
-                                        <th>STUDY CENTRES</th>
-                                        <th>COURSE</th>
+                                        <th>STREAM CODE</th> 
+                                        <th>BLOCK CODE</th>
+                                        <th>STATE NAME</th>
+                                        <th>DISTRICT NAME</th>
+                                        <th>TOTAL AI</th>
                                         <th>SEATS AVAILABLE</th>
                                         <th>TOTAL STUDENTS</th>
                                         
@@ -115,20 +104,26 @@ $this->registerJs('CommonStudentController.listing();');
                                   <?php
                                 if (!empty($records)):
                                      $i=1;
+                                echo "<pre>";        
+                                //print_r($records);exit;
                                     foreach ($records as $key => $record):
                                         
                                         ?>
                                         <tr>
                                             <td align="right"><?= $i++; ?></td>
-                                             <td><a target="_blank" style="color:#0000FF" href="/auth/aiwise-seats-allocated-and-utilized-report?<?= empty($queryString) ? '' : $queryString.'&' ?>regionalCenterCode=<?= $record['regional_center_code']; ?>"><?= $record['regional_center_code']."-".$record['RCName']; ?></a></td>
+                                             <td><?= $record['region']; ?></td>
                                              <td><?= $record['academic_year_code']; ?></td>
                                              <?php
-                                              $block = \common\models\Block::getNameByCode($record['block_code']);
+                                              //$block = \common\models\Block::getNameByCode($record['block_code']);
                                               
                                             ?>
-                                             <td><?php echo "Stream" . $record['stream_code']  .$block;  ?></td>                                                                                                                         
-                                            <td><?= $record['study_centers']; ?></td>  
-                                            <td><?= $record['course']; ?></td>          
+                                            <?php //echo "Stream" . $record['stream_code']  .$block;  ?>
+                                             <td><?= $record['stream_code']; ?></td>
+                                              
+                                            <td><?= $record['block_code']; ?></td>  
+                                            <td><?= $record['StateName']; ?></td>   
+                                             <td><?= $record['DistName']; ?></td>
+                                             <td><?= $record['TotAI']; ?></td>
                                             <td><?= $record['seats_available']; ?></td>
                                             <td><?= $record['Totalstudents']; ?></td>
                                         </tr>
