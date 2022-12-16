@@ -658,10 +658,7 @@ use common\models\Student;
                                     </li>
                                     <li class="">
 
-                                        <a href="<?= \Yii::$app->params['adminDomain'] ?>/auth/aiwise-seats-allocated-and-utilized-report" target="_blank" > 
-                                            AI Wise Seats Allocated and Utilized 
-
-                                        <a href="https://sdmisadmin.nios.ac.in/auth/rcwise-seats-allocated-and-utilized-report" target="_blank" > 
+                                        <a href="<?= \Yii::$app->params['adminDomain'] ?>/auth/rcwise-seats-allocated-and-utilized-report" target="_blank" > 
                                             RC Wise Seats Allocated and Utilized 
 
                                         </a> 

@@ -69,19 +69,7 @@ $this->registerJs('CommonStudentController.listing();');
                                         </div>
                                     </div>
                                 
-                                    <div class="form-grider design1">
-                                <div class="form-group dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
-                                    <div class="form-group ">
-
-                                        <select class="chzn-select" name="courseCode">
-                                            <option value="">Select Course</option>
-                                            <option value="<?= Course::SECONDARY ?>" <?= (isset($queryParams['courseCode']) && $queryParams['courseCode'] == Course::SECONDARY) ? 'selected' : '' ?>>Secondary</option>
-                                            <option value="<?= Course::SENIOR_SECONDARY ?>" <?= (isset($queryParams['courseCode']) && $queryParams['courseCode'] == Course::SENIOR_SECONDARY) ? 'selected' : '' ?>>Senior Secondary</option>
-                                        </select>
-                                        
-                                    </div>            
-                                </div>
-                            </div>
+                                    
                                     <?php
                                         $route = ['/auth/rcwise-seats-allocated-and-utilized-report'];
                                     ?> 
@@ -100,14 +88,14 @@ $this->registerJs('CommonStudentController.listing();');
                                 <thead>
                                     <tr>
                                         <th>SR NO.</th>
-                                        <th>REGIONAL CENTRE</th>
+                                        <th>REGION</th>
                                         <th>ACADEMIC YEAR</th>
-                                        <th>STREAM CODE</th>         
-                                        <th>STUDY CENTRES</th>
-                                        <th>COURSE</th>
+                                        <th>STREAM CODE</th> 
+                                        <th>BLOCK CODE</th> 
+                                        <th>TOTAL AI</th>
                                         <th>SEATS AVAILABLE</th>
-                                        <th>TOTAL STUDENTS</th>
-                                        
+                                        <th>SECONDARY STUDENTS</th>
+                                        <th>SENIOR SECONDARY STUDENTS</th>          
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -115,22 +103,26 @@ $this->registerJs('CommonStudentController.listing();');
                                   <?php
                                 if (!empty($records)):
                                      $i=1;
+                                echo "<pre>";        
+                                //print_r($records);exit;
                                     foreach ($records as $key => $record):
                                         
                                         ?>
                                         <tr>
                                             <td align="right"><?= $i++; ?></td>
-                                             <td><a target="_blank" style="color:#0000FF" href="/auth/aiwise-seats-allocated-and-utilized-report?<?= empty($queryString) ? '' : $queryString.'&' ?>regionalCenterCode=<?= $record['regional_center_code']; ?>"><?= $record['regional_center_code']."-".$record['RCName']; ?></a></td>
+                                             <td><a target="_blank" style="color:#0000FF" href="/auth/districtwise-seats-allocated-and-utilized-report?<?= empty($queryString) ? '' : $queryString.'&' ?>regionalCenterCode=<?= $record['region']; ?>&streamCode=<?= $record['stream_code'];?>&blockCode=<?= $record['block_code']; ?>&academicYearCode=<?= $record['academic_year_code']; ?> "><?= $record['region']; ?></a></td>
                                              <td><?= $record['academic_year_code']; ?></td>
                                              <?php
-                                              $block = \common\models\Block::getNameByCode($record['block_code']);
+                                              //$block = \common\models\Block::getNameByCode($record['block_code']);
                                               
                                             ?>
-                                             <td><?php echo "Stream" . $record['stream_code']  .$block;  ?></td>                                                                                                                         
-                                            <td><?= $record['study_centers']; ?></td>  
-                                            <td><?= $record['course']; ?></td>          
+                                            <?php //echo "Stream" . $record['stream_code']  .$block;  ?>
+                                             <td><?= $record['stream_code']; ?></td>      
+                                            <td><?= $record['block_code']; ?></td>  
+                                             <td><?= $record['TotAI']; ?></td>
                                             <td><?= $record['seats_available']; ?></td>
-                                            <td><?= $record['Totalstudents']; ?></td>
+                                            <td><?= $record['sec_students']; ?></td>
+                                            <td><?= $record['sr_sec_students']; ?></td>
                                         </tr>
                                         <?php
                                     endforeach;
@@ -145,7 +137,11 @@ $this->registerJs('CommonStudentController.listing();');
                             
                         </div>
                         <div class="summary adm-u-flexed adm-u-align-center adm-u-justify-btw cmb-15 cmt-15">
+                            <div class="grid__results-summary">
+                                
+                            </div>
                             <div class="summary-actions">
+                                
                                 <?= LinkPager::widget(['pagination' => $pages, 'linkContainerOptions' => ['class' => 'page-item'], 'linkOptions' => ['class' => 'page-link'], 'prevPageLabel' => 'Previous', 'nextPageLabel' => 'Next']) ?>
                             </div>
                         </div> 

@@ -91,22 +91,7 @@ $this->title = "AI Wise Seats Allocated and Utilized";
                                         </div>
                                     </div>
                                 </div>
-                                    
-                                    
-                                    <div class="form-grider design1">
-                                <div class="form-group dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
-                                    <div class="form-group ">
-
-                                        <select class="chzn-select" name="courseCode">
-                                            <option value="">Select Course</option>
-                                            <option value="<?= Course::SECONDARY ?>" <?= (isset($queryParams['courseCode']) && $queryParams['courseCode'] == Course::SECONDARY) ? 'selected' : '' ?>>Secondary</option>
-                                            <option value="<?= Course::SENIOR_SECONDARY ?>" <?= (isset($queryParams['courseCode']) && $queryParams['courseCode'] == Course::SENIOR_SECONDARY) ? 'selected' : '' ?>>Senior Secondary</option>
-                                        </select>
-                                        
-                                    </div>            
-                                </div>
-                            </div>
-                        
+                                
                             <div class="form-grider design1">
                                 <div class="form-group dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">        
                                     <div class="form-group">
@@ -154,13 +139,12 @@ $this->title = "AI Wise Seats Allocated and Utilized";
                                     <th>RC NAME</th>
                                     <th>ACADEMIC YEAR </th> 
                                     <th>STREAM </th>
-                                    <th>STUDY CENTRE</th>
-                                    <th>DISTRICT</th>
                                     <th>STATE</th>
-                                    <th>PINCODE</th>                             
-                                    <th>COURSE</th>
+                                    <th>DISTRICT</th>
+                                    <th>AI NAME</th>
                                     <th>SEATS AVAILABLE</th>
-                                    <th>TOTAL STUDENTS</th>
+                                    <th>SECONDARY STUDENTS</th>                             
+                                    <th>SENIOR SECONDARY STUDENTS</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -174,7 +158,7 @@ $this->title = "AI Wise Seats Allocated and Utilized";
                                         ?>
                                         <tr>
                                             <td align="right"><?= $i++; ?></td>
-                                            <td><?= $record['regional_center_code'] ."-".$record['RCName']; ?></td>
+                                            <td><?= $record['regional_center_code']; ?></td>
                                              <td><?= $record['academic_year_code']; ?></td>  
                                               <?php
                                               $block = \common\models\Block::getNameByCode($record['block_code']);
@@ -182,13 +166,12 @@ $this->title = "AI Wise Seats Allocated and Utilized";
                                             ?>
                                              <td><?php echo "Stream" . $record['stream_code']  .$block;  ?></td>
 
-                                             <td><?= $record['study_center_code'] ."-". $record['AIname']; ?></td>
-                                             <td><?= $record['DistName'] ; ?></td>
                                              <td><?= $record['StateName']; ?></td>
-                                             <td><?= $record['pincode']; ?></td>
-                                             <td><?= $record['course']; ?></td>          
-                                             <td><?= $record['seats_available']; ?></td>
-                                            <td><?= $record['Totalstudents']; ?></td>
+                                             <td><?= $record['DistName'] ; ?></td>
+                                             <td><?= $record['code'].'-'.$record['AIname']; ?></td>
+                                             <td><?= $record['seats_available']; ?></td>    
+                                             <td><?= $record['Secondary_students']; ?></td>
+                                            <td><?= $record['Sr_Secondary_students']; ?></td>
                                         </tr>
                                         <?php
                                     endforeach;
@@ -204,17 +187,16 @@ $this->title = "AI Wise Seats Allocated and Utilized";
                                 </tbody>
                                 
                             </table>
-                             <div class="summary adm-u-flexed adm-u-align-center adm-u-justify-btw cmb-15 cmt-15">
+                        </div>
+                        <div class="summary adm-u-flexed adm-u-align-center adm-u-justify-btw cmb-15 cmt-15">
                             <div class="grid__results-summary">
                                 
                             </div>
                             <div class="summary-actions">
-                                 <?php 
-//                                echo "<pre>";
-//                                print_r($pages);exit;
-                                ?>
+                                
                                 <?= LinkPager::widget(['pagination' => $pages, 'linkContainerOptions' => ['class' => 'page-item'], 'linkOptions' => ['class' => 'page-link'], 'prevPageLabel' => 'Previous', 'nextPageLabel' => 'Next']) ?>
                             </div>
+                        </div> 
                         </div>
                             
                         </div>
@@ -222,8 +204,6 @@ $this->title = "AI Wise Seats Allocated and Utilized";
                 </div> 
             </div>
         </div>
-    </div>
-</div>
 
     <script type="text/javascript">
     var baseHttpPath = '<?= \yii\helpers\Url::base(TRUE) ?>';
