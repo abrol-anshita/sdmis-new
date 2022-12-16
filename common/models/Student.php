@@ -3191,19 +3191,35 @@ class Student extends BaseStudent implements IdentityInterface
     public function checkAgeValidation($student)
     {
         $studentDob = $student['date_of_birth'];
+        $nextCourse = self::getNextObeCourse($student['course_code']);
         $dob = new DateTime($studentDob);
-        $limit = "31-03-". date("Y");
+
+        if($nextCourse == Course::SECONDARY){
+            $activeBlock = Block::getActiveBlockDate(Stream::STREAM_1CODE);
+            if($activeBlock['block_code'] == Block::STREAM_1BLOCK_1_CODE){
+                $limit = '31-07-'. date("Y"); 
+            }
+            if($activeBlock['block_code'] == Block::STREAM_1BLOCK_2_CODE){
+                $limit = '31-01-'. date("Y");
+            }
+        }else{
+            $limit = "31-03-". date("Y");
+        }
+
         $now = new DateTime($limit);
         $difference = $now->diff($dob);
         $age = $difference->y;
-        $nextCourse = self::getNextObeCourse($student['course_code']);
+
         if($nextCourse == Course::OBE_LEVEL_B AND $age >= 9){
             return true;
         }
         if($nextCourse == Course::OBE_LEVEL_C AND $age >= 12){
             return true;
         }
-        if($nextCourse == Course::SECONDARY AND $age >= 14){
+        if($nextCourse == Course::SECONDARY &&  $activeBlock['block_code'] == Block::STREAM_1BLOCK_1_CODE && $age >= 14){
+            return true;
+        }
+        if($nextCourse == Course::SECONDARY &&  $activeBlock['block_code'] == Block::STREAM_1BLOCK_2_CODE && $age >= 13){
             return true;
         }    
         return false;
