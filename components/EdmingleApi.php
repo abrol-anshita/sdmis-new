@@ -36,8 +36,8 @@ class EdmingleApi
                     'name' => 'JSONString',
                     // 'contents' => '{"username":"mr.nbhatia@gmail.com","password":"Admin@2201","persistent_login":true}'
                     'contents' => json_encode([
-                        'username' => 'mr.nbhatia@gmail.com',
-                        'password' => 'Admin@2201',
+                        'username' => Yii::$app->params['edmingle']['adminUsername'],
+                        'password' => Yii::$app->params['edmingle']['adminPswd'],
                         'persistent_login' => true
                     ])
                 ]
