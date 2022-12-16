@@ -2,7 +2,6 @@
 use yii\helpers\Html;
 use yii\widgets\LinkPager;
 use yii\helpers\Url;
-use common\models\Course;
 
 $queryParams = Yii::$app->request->queryParams;
 $queryString = "";
@@ -20,7 +19,7 @@ $rcList = \common\models\Regional::getRegionalCenterDropdown();
 
 $blockCodeList = common\models\Block::getBlockStreamDropdown(['streamCode' => common\models\Stream::STREAM_1CODE]);
 
-$this->registerJs('CommonStudentController.listing();');
+$this->registerJs("RegionalController.summary();");
 ?>
 <div class="adm-c-mainContainer">
     <div class="row">
@@ -28,7 +27,7 @@ $this->registerJs('CommonStudentController.listing();');
             <div class="body-content__wrapper">
                     <h1 class="main-title"><?= $this->title ?> (<?= date('d-M-Y H:i:s') ?>)</h1>
                     <div class="filters-wrapper  adm-u-pad7_10">
-                        <form action="<?= \yii\helpers\Url::toRoute(['/auth/rcwise-seats-allocated-and-utilized-report']) ?>" method="get" id="">
+                        <form action="<?= \yii\helpers\Url::toRoute(['/auth/districtwise-seats-allocated-and-utilized-report']) ?>" method="get" id="">
                             <div class="adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col4 col4--withButton">                               
                                     <?php if (!Yii::$app->user->id || Yii::$app->user->hasAdminRole()) { ?>
                                         <div class="form-grider design1">
@@ -68,9 +67,35 @@ $this->registerJs('CommonStudentController.listing();');
                                             </div>
                                         </div>
                                     </div>
-                                                                   
+                                    
+                                    <div class="form-grider design1">
+                                <div class="form-group dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">        
+                                    <div class="form-group">
+                                        <select name="studyCenterState" class="chzn-select state">
+                                            <option value="">Select State</option>
+                                            <?php foreach (\common\models\location\State::getStateDropdown() as $code => $name): ?>
+                                                <option value="<?= $code ?>" <?= (isset($queryParams['studyCenterState']) && $queryParams['studyCenterState'] == $code) ? 'selected' : '' ?>><?= $name ?></option>
+                                            <?php endforeach; ?>
+
+                                        </select>                
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-grider design1">
+                                <div class="form-group dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">        
+                                    <div class="form-group">
+                                        <select name="studyCenterDistrict" class="chzn-select district" >
+                                            <option value="">Select District</option>
+                                            <?php foreach (\common\models\location\District::getDistrictDropdown() as $code => $name): ?>
+                                                <option value="<?= $code ?>" <?= (isset($queryParams['studyCenterDistrict']) && $queryParams['studyCenterDistrict'] == $code) ? 'selected' : '' ?>><?= $name ?></option>
+                                            <?php endforeach; ?>
+
+                                        </select>                
+                                    </div>
+                                </div>
+                            </div>
                                     <?php
-                                        $route = ['/auth/rcwise-seats-allocated-and-utilized-report'];
+                                        $route = ['/auth/districtwise-seats-allocated-and-utilized-report'];
                                     ?> 
                                     <div class="filters-wrapper__action">
                                         <div class="adm-c-button cml-10">    
@@ -95,7 +120,8 @@ $this->registerJs('CommonStudentController.listing();');
                                         <th>DISTRICT NAME</th>
                                         <th>TOTAL AI</th>
                                         <th>SEATS AVAILABLE</th>
-                                        <th>TOTAL STUDENTS</th>
+                                        <th>SECONDARY STUDENTS</th>
+                                        <th>SENIOR SECONDARY STUDENTS</th>
                                         
                                     </tr>
                                 </thead>
@@ -111,7 +137,7 @@ $this->registerJs('CommonStudentController.listing();');
                                         ?>
                                         <tr>
                                             <td align="right"><?= $i++; ?></td>
-                                             <td><?= $record['region']; ?></td>
+                                             <td><a target="_blank" style="color:#0000FF" href="/auth/aiwise-seats-allocated-and-utilized-report?<?= empty($queryString) ? '' : $queryString ?>"><?= $record['region']; ?></a></td>
                                              <td><?= $record['academic_year_code']; ?></td>
                                              <?php
                                               //$block = \common\models\Block::getNameByCode($record['block_code']);
@@ -125,7 +151,8 @@ $this->registerJs('CommonStudentController.listing();');
                                              <td><?= $record['DistName']; ?></td>
                                              <td><?= $record['TotAI']; ?></td>
                                             <td><?= $record['seats_available']; ?></td>
-                                            <td><?= $record['Totalstudents']; ?></td>
+                                            <td><?= $record['sec_students']; ?></td>
+                                            <td><?= $record['sr_sec_students']; ?></td>
                                         </tr>
                                         <?php
                                     endforeach;

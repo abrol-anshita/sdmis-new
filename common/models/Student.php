@@ -4366,7 +4366,7 @@ class Student extends BaseStudent implements IdentityInterface
             "study_center_seat.academic_year_code", 
             "study_center_seat.stream_code", 
             "study_center_seat.block_code",
-            "COUNT( DISTINCT student.study_center_id ) TotAI",
+            "COUNT( DISTINCT study_center_seat.study_center_id ) TotAI",
             "SUM(study_center_seat.seats_available) seats_available",
             "SUM(student.Secondary_students) sec_students",
             "SUM(student.Sr_Secondary_students) sr_sec_students"
@@ -4389,9 +4389,9 @@ class Student extends BaseStudent implements IdentityInterface
                 . 'AND study_center_seat.academic_year_code = student.academic_year_code '
                 . 'AND study_center_seat.stream_code = student.stream_code '
                 . 'AND study_center_seat.block_code = student.block_code ')
-//        ->where('student.stream_code IN (1)
-//                    AND student.block_code= 11
-//                    AND student.academic_year_code = 2022')
+        ->where('study_center_seat.stream_code IN (1)
+                    AND study_center_seat.block_code= 11
+                    AND study_center_seat.academic_year_code = 2022')
         ->groupBy('regional.code, 
                     study_center_seat.academic_year_code, 
                     study_center_seat.stream_code, 
@@ -4426,7 +4426,7 @@ class Student extends BaseStudent implements IdentityInterface
             return $query->count();
         }
           $query->orderBy('student.academic_year_code');
-         // echo $query->createCommand()->rawSql;exit;
+          //echo $query->createCommand()->rawSql;exit;
           return $query->all();
     }
     
@@ -4439,9 +4439,10 @@ class Student extends BaseStudent implements IdentityInterface
             "study_center_seat.block_code",
             "state.name StateName",
             "district.name DistName",
-            "COUNT( DISTINCT student.study_center_id ) TotAI",
+            "COUNT( DISTINCT study_center_seat.study_center_id ) TotAI",
             "SUM(study_center_seat.seats_available) seats_available",
-            "Totalstudents"
+            "student.Secondary_students sec_students",
+            "student.Sr_Secondary_students sr_sec_students"
                     ];
         $query = (new \yii\db\Query())->select($cols)->distinct()
         ->from('study_center_seat')
@@ -4452,7 +4453,9 @@ class Student extends BaseStudent implements IdentityInterface
         ->leftJoin('(SELECT student.academic_year_code, 
                         student.stream_code, 
                         student.block_code, study_center_id,
-                        COUNT(*)Totalstudents FROM student
+                        COUNT(CASE WHEN student.`course_code` = 2 THEN student.id END) AS `Secondary_students`, 
+                        COUNT(CASE WHEN student.`course_code` = 3 THEN student.id END) AS `Sr_Secondary_students`   
+                        FROM student
                         WHERE student.application_status = 1
                         GROUP BY student.academic_year_code, 
                         student.stream_code, 
@@ -4461,9 +4464,6 @@ class Student extends BaseStudent implements IdentityInterface
                 . 'AND study_center_seat.academic_year_code = student.academic_year_code '
                 . 'AND study_center_seat.stream_code = student.stream_code '
                 . 'AND study_center_seat.block_code = student.block_code ')
-//        ->where('student.stream_code IN (1)
-//                    AND student.`block_code`= 11
-//                    AND student.academic_year_code = 2022')
         ->groupBy('regional.code, 
                     study_center_seat.academic_year_code, 
                     study_center_seat.stream_code, 
@@ -4479,12 +4479,20 @@ class Student extends BaseStudent implements IdentityInterface
             $query->andWhere('study_center_seat.academic_year_code =:academicYearCode', [':academicYearCode' => $params['academicYearCode']]);
         }
         
-        if (!empty($params['StreamCode'])) {
-            $query->andWhere('study_center_seat.stream_code =:StreamCode', [':StreamCode' => $params['StreamCode']]);
+        if (!empty($params['streamCode'])) {
+            $query->andWhere('study_center_seat.stream_code =:streamCode', [':streamCode' => $params['streamCode']]);
         }
         
         if (!empty($params['blockCode'])) {
             $query->andWhere('study_center_seat.block_code =:blockCode', [':blockCode' => $params['blockCode']]);
+        }
+        
+        if (!empty($params['studyCenterState'])) {
+            $query->andWhere('state.code =:studyCenterState', [':studyCenterState' => $params['studyCenterState']]);
+        }
+        
+        if (!empty($params['studyCenterDistrict'])) {
+            $query->andWhere('district.code =:studyCenterDistrict', [':studyCenterDistrict' => $params['studyCenterDistrict']]);
         }
         
         if (isset($params['offset']) && $params['offset'] >= 0) {
@@ -4500,7 +4508,7 @@ class Student extends BaseStudent implements IdentityInterface
         }
 
           $query->orderBy('student.academic_year_code');
-         // echo $query->createCommand()->rawSql;exit;
+          //echo $query->createCommand()->rawSql;exit;
           return $query->all();
     }
     
@@ -4539,9 +4547,9 @@ class Student extends BaseStudent implements IdentityInterface
                 . 'AND study_center_seat.academic_year_code = student.academic_year_code '
                 . 'AND study_center_seat.stream_code = student.stream_code '
                 . 'AND study_center_seat.block_code = student.block_code ')
-        ->where('student.stream_code IN (1)
-                    AND student.`block_code`= 11
-                    AND student.academic_year_code = 2022')
+//        ->where('study_center_seat.stream_code IN (1)
+//                    AND study_center_seat.`block_code`= 11
+//                    AND study_center_seat.academic_year_code = 2022')
         ->groupBy(`regional`.`code`, 
                     'study_center_seat.academic_year_code', 
                     'study_center_seat.stream_code', 
@@ -4566,11 +4574,11 @@ class Student extends BaseStudent implements IdentityInterface
         }
         
         if (!empty($params['studyCenterState'])) {
-            $query->andWhere('state.name =:studyCenterState', [':studyCenterState' => $params['studyCenterState']]);
+            $query->andWhere('state.code =:studyCenterState', [':studyCenterState' => $params['studyCenterState']]);
         }
         
         if (!empty($params['studyCenterDistrict'])) {
-            $query->andWhere('district.name =:studyCenterDistrict', [':studyCenterDistrict' => $params['studyCenterDistrict']]);
+            $query->andWhere('district.code =:studyCenterDistrict', [':studyCenterDistrict' => $params['studyCenterDistrict']]);
         }
         
         if (!empty($params['studyCenterCode'])) {
@@ -4589,6 +4597,7 @@ class Student extends BaseStudent implements IdentityInterface
             return $query->count();
         }
         $query->orderBy('student.academic_year_code');
+        //echo $query->createCommand()->rawSql;exit;
           return $query->all(); 
 //       $queryParams = [
 //            'selectCols' => [

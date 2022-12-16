@@ -1909,13 +1909,15 @@ class AuthController extends AdminController
 
         $regionalCenterCode = null;
 
-     //   $records = [];
-     //   $pages = new \yii\data\Pagination(['totalCount' => 0, 'pageSize' => \Yii::$app->params['paginationLimit']]);
-        $queryParams = Yii::$app->request->queryParams;
+       $queryParams = Yii::$app->request->queryParams;
         
       //  if (!empty($queryParams)) {
             $params = [];
-
+            
+             if(!empty($queryParams) && (empty($queryParams['academicYearCode']) || empty($queryParams['blockCode']))){
+                 throw new \components\exceptions\AppException("Academic Year and Block can't be empty.");
+             }
+             
              if (isset($queryParams['academicYearCode']) && !empty($queryParams['academicYearCode'])) {
                 $params['academicYearCode'] = $queryParams['academicYearCode'];
              }
@@ -1924,9 +1926,9 @@ class AuthController extends AdminController
                 $regionalCenterCode = $queryParams['regionalCenterCode'];
              }
              
-             if (isset($queryParams['streamCode']) && !empty($queryParams['streamCode'])) {
-                $params['streamCode'] = $queryParams['streamCode'];
-             }
+//             if (isset($queryParams['streamCode']) && !empty($queryParams['streamCode'])) {
+//                $params['streamCode'] = $queryParams['streamCode'];
+//             }
              
              if (isset($queryParams['blockCode']) && !empty($queryParams['blockCode'])) {
                 $params['blockCode'] = $queryParams['blockCode'];
@@ -1980,7 +1982,14 @@ class AuthController extends AdminController
              if (isset($queryParams['blockCode']) && !empty($queryParams['blockCode'])) {
                 $params['blockCode'] = $queryParams['blockCode'];
              }
-          
+             
+             if (isset($queryParams['studyCenterState']) && !empty($queryParams['studyCenterState'])) {
+                $params['studyCenterState'] = $queryParams['studyCenterState'];
+             }
+             
+             if (isset($queryParams['studyCenterDistrict']) && !empty($queryParams['studyCenterDistrict'])) {
+                $params['studyCenterDistrict'] = $queryParams['studyCenterDistrict'];
+             }
             $records = [];
 
             $recordCountParams = $params;
