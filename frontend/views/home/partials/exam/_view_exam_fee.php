@@ -17,10 +17,11 @@ if (!empty($activeExamBlock)) {
     //$title = 'Exam Fee (RW /RL cases)';
 }
 $this->registerJs('RegistrationController.createUpdate();');
+$action = ['/payment/payu/public-exam'];
 ?>
 <?php
 $form = ActiveForm::begin([
-            'action' => ['/payment/payu/public-exam'],
+            'action' => $action,
             'id' => 'PayExamFeeForm',
             'options' => [
                 'class' => 'widget__wrapper-searchFilter',
@@ -125,6 +126,8 @@ $form = ActiveForm::begin([
                                                 </tbody>
                                             </table>
                                         </div>
+                                        <input type="hidden" id="guid" name="guid" value="<?= $studentModel->guid; ?>">
+                                        <input type="hidden" id="guid" name="feeId" value="<?= $studentFeeModel['id']; ?>">
                                         <?php if ($studentModel->admission_type == Student::ADMISSION_TYPE_FOREIGN): ?>
                                             <div class="is__review-section">
                                                 <div class="is__review-section--title"><span class="text">Payment Gateways</span></div>
@@ -155,6 +158,16 @@ $form = ActiveForm::begin([
                                                         </div>
                                                     </li>
                                                 </ul>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-12"> 
+                                                    <div class="is__button__container is__button__container--right"> 
+                                                        <button type="submit" class="button button--right-res-full button--small button--radius blue" name="button">Pay in USD</button>
+                                                        <a href="javascript:;" class="button button--right-res-full button--small button--radius blue" data-toggle="modal" data-target="#inrPaymentExamModal">
+                                                            Pay in INR
+                                                        </a>                                          
+                                                    </div>
+                                                </div>
                                             </div>
                                         <?php else: ?>
                                             <div class="is__review-section">
@@ -204,23 +217,27 @@ $form = ActiveForm::begin([
                                                 </ul>
                                                 <p class="info-csc-wallet-exam hide">NOTE: Rs. 30 would be paid by citizen as facilitation charge to VLE.</p>
                                             </div>
-                                                                                <div class="page__head m-0 mb-4"> 
+                                            <div class="page__head m-0 mb-4"> 
                                                 <div class="page__head-detail">
                                                     <span>Dear Learners of Senior Secondary Course (Class 12th),</span></br></br>
-
-<span>Kindly note that there should be minimum two year gap between passing 10th and passing 12th class hence, it is the responsibility of the learners (who have passed class 10th in Oct 2021 or April 2022 and are registered to appear in class 12th) to submit the exam fee for not more than 4 subjects for the public exams for Senior Secondary courses to be held in April-May 2023 session. Result of the learners who submit the fee for more then 4 subjects will not be declared if the mandatory gap of two years as mentioned above is not completed. For details, you may refer the Prospectus available on the website.</span> 
+                                                    <span>Kindly note that there should be minimum two year gap between passing 10th and passing 12th class hence, it is the responsibility of the learners (who have passed class 10th in Oct 2021 or April 2022 and are registered to appear in class 12th) to submit the exam fee for not more than 4 subjects for the public exams for Senior Secondary courses to be held in April-May 2023 session. Result of the learners who submit the fee for more then 4 subjects will not be declared if the mandatory gap of two years as mentioned above is not completed. For details, you may refer the Prospectus available on the website.</span> 
                                                 </div> 
-                                            </div> 
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-12"> 
+                                                    <div class="is__button__container is__button__container--right"> 
+                                                        <button type="submit" class="button button--right-res-full button--small button--radius blue" name="button">Make Payment</button>                                            
+                                                    </div>
+                                                </div>
+                                            </div>
                                         <?php endif; ?>
-                                        <input type="hidden" id="guid" name="guid" value="<?= $studentModel->guid; ?>">
-                                        <input type="hidden" id="guid" name="feeId" value="<?= $studentFeeModel['id']; ?>">
-                                        <div class="row">
+                                        <!-- <div class="row">
                                             <div class="col-12"> 
                                                 <div class="is__button__container is__button__container--right"> 
                                                     <button type="submit" class="button button--right-res-full button--small button--radius blue" name="button">Make Payment</button>                                            
                                                 </div>
                                             </div>
-                                        </div> 
+                                        </div>  -->
                                     </div> 
                                 </div>
                             </div>
@@ -232,3 +249,11 @@ $form = ActiveForm::begin([
     </div>
 </div>
 <?php ActiveForm::end(); ?>
+
+<?= $this->render('_inr_payment_exam_modal.php', [
+    'action' => $action,
+    'feeDetails' => $fee,
+    'studentFeeModel' => $studentFeeModel,
+    'studentModel' => $studentModel
+]);
+?>
