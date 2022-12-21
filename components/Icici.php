@@ -18,7 +18,7 @@ class Icici extends \yii\base\Component
 
     public $merchantKey = '242198';
     public $aesKey = '2415800721901001';
-    public $submerchantKey = '1234';
+    public $submerchantKey = '45';
     public $returnUrl;
     public $environment = 'PROD'; //PROD
     public $payMode;
@@ -54,10 +54,13 @@ class Icici extends \yii\base\Component
     
     public function aes128Encrypt($str, $key)
     {
-        $block = mcrypt_get_block_size('rijndael_128', 'ecb');
-        $pad = $block - (strlen($str) % $block);
-        $str .=str_repeat(chr($pad), $pad);
-        return base64_encode(mcrypt_encrypt(MCRYPT_RIJNDAEL_128, $key, $str, MCRYPT_MODE_ECB));
+        // $block = mcrypt_get_block_size('rijndael_128', 'ecb');
+        // $pad = $block - (strlen($str) % $block);
+        // $str .=str_repeat(chr($pad), $pad);
+        // return base64_encode(mcrypt_encrypt(MCRYPT_RIJNDAEL_128, $key, $str, MCRYPT_MODE_ECB));
+        $encrypted = openssl_encrypt($str, 'aes-128-ecb', $key, OPENSSL_RAW_DATA);
+        // The $iv is just as important as the key for decrypting, so save it with our encrypted data using a unique separator (::)
+        return base64_encode($encrypted);
     }
     
     public function retrieveTransactionDetail($transactionId, $params = [])

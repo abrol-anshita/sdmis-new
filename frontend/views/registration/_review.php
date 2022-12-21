@@ -585,14 +585,14 @@ $form = ActiveForm::begin([
                                     </div>
                                     <input class="payu" name="appModule" value="<?= \common\models\StudentFee::MODULE_REGISTRATION; ?>" type="hidden">
                                 </li>
-                                <!--  <li class="is__form is__form__check-inc">
+                                <li class="is__form is__form__check-inc">
                                     <div class="radio pull-left">
                                         <label>
                                             <input class="payu" name="paymentMethod" id="exampleRadios5" value="<?= \common\models\StudentFee::PAYMENT_MODE_ICICI ?>" type="radio" >
                                             <span for="exampleRadios4">ICICI</span>
                                         </label>
                                     </div>
-                                </li>-->                       
+                                </li>                       
                             </ul>
                             <p class="info-csc-wallet hide">NOTE: Rs. 55 would be paid by citizen as facilitation charge to VLE.</p>
                             <?php if(empty($studentModel->reference_no) 
