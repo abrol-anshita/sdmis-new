@@ -1553,6 +1553,11 @@ class AdminSidebarWidget extends Widget
                         'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/lab-practical/index']),
                         'name' => 'Lab Practical',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/result-correction/index']),
+                        'name' => 'Result Correction',
                     ]
                 ],
             ],
