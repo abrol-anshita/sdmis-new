@@ -230,7 +230,7 @@ table.dataview th.dataview-head span.edit-bt {
                       <td valign="top" colspan="3"><div style="height:3mm"></div></td>
                     </tr>
                     <tr>
-                      <td valign="top" style="width:25%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt;">Study Address</td>
+                      <td valign="top" style="width:25%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt;">Study Centre Address</td>
                       <td valign="top"  align="left" style="width:4%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt;"> :</td>
                       <td valign="top"  style="width:71%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt; text-transform:uppercase;"><?= ($modal->studyCenter->address1).''.($modal->studyCenter->address2 ? $modal->studyCenter->address2 : '').''.($modal->studyCenter->address3 ? $modal->studyCenter->address3 : '').''.($modal->studyCenter->districtCode->name).''.($modal->studyCenter->stateCode->name); ?></td>
                     </tr>

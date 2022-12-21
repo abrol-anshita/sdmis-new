@@ -1682,6 +1682,9 @@ class AuthController extends AdminController
                  throw new \components\exceptions\AppException("Academic Year and Block can't be empty.");
              }
             $blockData = \common\models\BlockDate::getBlockAndAcademicYear($queryParams);
+            if(empty($blockData)){
+                throw new \components\exceptions\AppException("No Data Found For This Academic Year and Block");
+            }
             $records = \common\models\Student::getTmaAllocationAndEvaluationStatusReport($regionalCenterCode, $params, $blockData);
             $recordCountAll = count($records);
             $pages = new \yii\data\Pagination(['totalCount' => $recordCountAll, 'pageSize' => \Yii::$app->params['paginationLimit']]);

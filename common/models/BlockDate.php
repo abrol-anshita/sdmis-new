@@ -684,6 +684,9 @@ class BlockDate extends BaseBlockDate
 //            return false;
 //        }
         $tmaEndDate = !empty($activeBlock['tma_end_date_rc']) ? $activeBlock['tma_end_date_rc'] : $activeBlock['tma_receiving_end_date'];
+        if(empty($tmaEndDate)){
+            return false;  
+        }
         return [
             'academicYearCode' => $activeBlock['academic_year_code'],
             'blockCode' => $activeBlock['block_code'],
