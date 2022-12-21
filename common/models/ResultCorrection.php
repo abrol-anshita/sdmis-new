@@ -3,22 +3,14 @@
 namespace common\models;
 
 use Yii;
-use common\models\base\Regional as BaseRegional;
-
+use common\models\base\ResultCorrection as BaseResultCorrection;
 /**
- * Description of Regional
+ * Description of ResultCorrection
  *
- * @author Pawan Kumar
+ * @author Gaurvi Jain
  */
-class Regional extends BaseRegional
+class ResultCorrection  extends BaseResultCorrection
 {
-    
-    const REGION_CODE_107 = 107;
-    const REGION_CODE_HYDERABAD = 101;
-    const REGION_CODE_RANCHI = 120;
-    const REGION_CODE_GANDHINAGAR = 118;
-    const REGION_CODE_FOREIGN = 108;
-    
     /**
      * @inheritdoc
      */
@@ -34,43 +26,22 @@ class Regional extends BaseRegional
             ],
             [
                 'class' => \components\behaviors\PurifyStringBehavior::className(),
-                'attributes' => ['name', 'address1', 'states_covered', 'designation', 'address', 'mobile_no', 'fax_no', 'phone_no', 'email', 'alternet_email', 'area', 'head_name']
+                'attributes' => ['title']
             ],
             [
                 'class' => \components\behaviors\PurifyValidateBehavior::className(),
                 'attributes' => [
                     \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => [
-                        'name' => 'cleanEncodeUTF8',
-                        'address1' => 'cleanEncodeUTF8',
-                        'states_covered' => 'cleanEncodeUTF8',
-                        'designation' => 'cleanEncodeUTF8',
-                        'address' => 'cleanEncodeUTF8',
-                        'mobile_no' => 'cleanEncodeUTF8',
-                        'fax_no' => 'cleanEncodeUTF8',
-                        'phone_no' => 'cleanEncodeUTF8',
-                        'email' => 'cleanEncodeUTF8',
-                        'alternet_email' => 'cleanEncodeUTF8',
-                        'area' => 'cleanEncodeUTF8',
-                        'head_name' => 'cleanEncodeUTF8',
+                        'title' => 'cleanEncodeUTF8'
+                        
                     ],
                     \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => [
-                        'name' => 'cleanEncodeUTF8',
-                        'address1' => 'cleanEncodeUTF8',
-                        'states_covered' => 'cleanEncodeUTF8',
-                        'designation' => 'cleanEncodeUTF8',
-                        'address' => 'cleanEncodeUTF8',
-                        'mobile_no' => 'cleanEncodeUTF8',
-                        'fax_no' => 'cleanEncodeUTF8',
-                        'phone_no' => 'cleanEncodeUTF8',
-                        'email' => 'cleanEncodeUTF8',
-                        'alternet_email' => 'cleanEncodeUTF8',
-                        'area' => 'cleanEncodeUTF8',
-                        'head_name' => 'cleanEncodeUTF8',
+                        'title' => 'cleanEncodeUTF8'
+                        
                     ]
                 ]
             ],
-            \components\behaviors\GuidBehavior::className(),
-            \components\behaviors\ModelCacheBehavior::className()
+            \components\behaviors\GuidBehavior::className()
         ];
     }
     
@@ -83,86 +54,33 @@ class Regional extends BaseRegional
     private static function findByParams($params = [])
     {
         $modelAQ = self::find();
+        $tableName = self::tableName();
 
         if (isset($params['selectCols']) && !empty($params['selectCols'])) {
             $modelAQ->select($params['selectCols']);
         }
         else {
-            $modelAQ->select(self::tableName() . '.*');
+            $modelAQ->select($tableName.'.*');
+        }
+        
+        if (isset($params['id'])) {
+            $modelAQ->andWhere($tableName . '.id =:id', [':id' => $params['id']]);
         }
 
         if (isset($params['guid'])) {
-            $modelAQ->andWhere(self::tableName() . '.guid =:guid', [':guid' => $params['guid']]);
+            $modelAQ->andWhere($tableName . '.guid =:guid', [':guid' => $params['guid']]);
         }
-
-        if (isset($params['code'])) {
-            $modelAQ->andWhere(self::tableName() . '.code =:code', [':code' => $params['code']]);
-        }
-
-        if (isset($params['stateCode'])) {
-            $modelAQ->andWhere(self::tableName() . '.state_code =:stateCode', [':stateCode' => $params['stateCode']]);
-        }
-
+        
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
-
+    
     public static function findById($id, $params = [])
     {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['id' => $id], $params));
     }
-
+    
     public static function findByGuid($guid, $params = [])
     {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['guid' => $guid], $params));
     }
-
-    public static function findByCode($code, $params = [])
-    {
-        return self::findByParams(\yii\helpers\ArrayHelper::merge(['code' => $code], $params));
-    }
-
-    public static function getRegionalCenterList($params = [])
-    {
-        return self::findByParams($params);
-    }
-
-    /**
-     * Get regional center dropdown
-     * @param type $params
-     * @return type
-     */
-    public static function getRegionalCenterDropdown($params = [])
-    {
-        $queryParams = [
-            'selectCols' => [
-                'regional.code', 'regional.name'
-            ],
-            'status' => \common\models\caching\ModelCache::IS_ACTIVE_YES,
-            'orderBy' => [
-                'regional.code' => SORT_ASC
-            ],
-            'resultCount' => caching\ModelCache::RETURN_ALL,
-            'forceCache' => true
-        ];
-        $regionalCenterModel = self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
-        $list = [];
-        if ($regionalCenterModel !== NULL) {
-            foreach ($regionalCenterModel as $regionalCenter) {
-                $list[$regionalCenter['code']] = $regionalCenter['name'].'('.$regionalCenter['code'].')';
-            }
-        }
-        return $list;
-    }
-    
-    public static function getName($regionalCode)
-    {
-        $data = self::findByCode($regionalCode);
-        
-        if(empty($data)){
-            return '';
-        }
-        
-        return $data['name'];
-    }
-
 }

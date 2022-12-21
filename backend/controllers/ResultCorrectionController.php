@@ -3,73 +3,90 @@
 namespace backend\controllers;
 
 use Yii;
-use common\models\Regional;
+use common\models\ResultCorrection;
 use common\models\caching\ModelCache;
-
+use common\models\search\ResultCorrectionSearch;
+use common\models\Permission;
 /**
- * Description of RegionalController
+ * Description of StreamController
  *
- * @author Pawan Kumar
+ * @author Gaurvi Jain
  */
-class RegionalController extends AdminController
+
+class ResultCorrectionController extends AdminController
 {
+     public function beforeAction($action)
+    {
+        if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole()&& !Yii::$app->user->hasOnDemandMakerRole()) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        return parent::beforeAction($action);
+    }
     
     public function actionIndex()
     {
-        $searchModel = new \common\models\search\RegionalSearch;
+       $searchModel = new ResultCorrectionSearch;
         $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
         return $this->render('index', [
-                    'searchModel' => $searchModel,
-                    'dataProvider' => $dataProvider
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider
         ]);
     }
-
-    public function actionCreate()
+    
+    public function actionSave($guid = NULL)
     {
-        $model = new \backend\models\RegionalForm;
+        if ($guid !== NULL) {
+            $model = $this->findByModel($guid);
+            $model->modified_by = Yii::$app->user->id;
+        }
+        else {
+            $model = new ResultCorrection;
+            $model->created_by = Yii::$app->user->id;
+            $model->modified_by = Yii::$app->user->id;
+        }
+
         if (Yii::$app->request->isPost) {
             if ($model->load(Yii::$app->request->post()) && $model->validate() && $model->save()) {
-                $this->setSuccessMessage('Regional center has been added successfully.');
-                return $this->redirect(\yii\helpers\Url::toRoute(['regional/index']));
+                $this->setSuccessMessage('Result saved successfully.');
+                return $this->redirect(\yii\helpers\Url::toRoute(['result-correction/index']));
             }
             $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
         }
-        return $this->render('create', ['model' => $model]);
+        
+        return $this->render('save', ['model' => $model]);
     }
-
-    public function actionEdit($guid)
-    {
-        $regionalModel = $this->findByModel($guid);
-        $model = new \backend\models\RegionalForm;
-        $model->attributes = $regionalModel->attributes;
-        if (Yii::$app->request->isPost) {
-            if ($model->load(Yii::$app->request->post()) && $model->validate() && $model->save()) {
-                $this->setSuccessMessage('Regional has been updated successfully.');
-                return $this->redirect(\yii\helpers\Url::toRoute(['regional/index']));
-            }
-        }
-        return $this->render('create', ['model' => $model]);
-    }
-
+    
     public function actionDelete($guid)
     {
-        try {
-            
-            $model = $this->findByModel($guid);
-            $model->delete();
+        $model = ResultCorrection::findByGuid($guid, [
+            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+        ]);
 
-            $this->setSuccessMessage('Regional center has been deleted successfully.');
-            return $this->redirect(\yii\helpers\Url::toRoute(['regional/index']));
+        if ($model === NULL) {
+            throw new \components\exceptions\AppException("Invalid !");
+        }
+            
+        try {
+            $model->delete();
+            $this->setSuccessMessage('Result Infomation deleted successfully.');
+            return $this->redirect(\yii\helpers\Url::toRoute(['result-correction/index']));
         }
         catch (\Exception $ex) {
-            throw new \yii\web\HttpException($ex->getMessage());
+            throw new \components\exceptions\AppException($ex->getMessage());
         }
     }
-
+    
     public function actionStatus($guid)
     {
         try {
-            $model = $this->findByModel($guid);
+            $model = ResultCorrection::findByGuid($guid, [
+                'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+            ]);
+            
+            if ($model === NULL) {
+                throw new \components\exceptions\AppException("Invalid details!");
+            }
+            
             $status = ($model->is_active == ModelCache::IS_ACTIVE_YES) ? ModelCache::IS_ACTIVE_NO : ModelCache::IS_ACTIVE_YES;
             $model->is_active = $status;
             $model->save(TRUE, ['is_active']);
@@ -80,14 +97,16 @@ class RegionalController extends AdminController
             throw new \components\exceptions\AppException($ex->getMessage());
         }
     }
-
-    public function findByModel($guid)
+    
+    private function findByModel($guid)
     {
-        $model = Regional::findByGuid($guid, ['resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
+        $model = ResultCorrection::findByGuid($guid, [
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+        ]);
+
         if ($model === NULL) {
-            throw new \components\exceptions\AppException("Sorry, You are trying to access Regional center doesn't exists or deleted.");
+            throw new \components\exceptions\AppException("Invalid Stream!");
         }
         return $model;
     }
-
 }

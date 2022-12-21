@@ -1,30 +1,36 @@
 <?php
-
-
 namespace common\models\search;
 
 use Yii;
-use common\models\Result;
+use yii\base\Model;
 use yii\data\ActiveDataProvider;
-
+use common\models\ResultCorrection;
 /**
- * Description of ResultSearch
+ * Description of ResultCorrectionSearch
  *
- * @author Pawan Kumar
+ * @author Gaurvi Jain
  */
-class ResultSearch extends \yii\base\Model
+class ResultCorrectionSearch extends ResultCorrection
 {
-    public $enrollment;
-    public $search;
-
-    /**
-     * @inheritdoc
+    public $title;
+    public $status;
+    /** @inheritdoc
      */
     public function rules()
     {
         return [
-            [['search', 'enrollment'], 'string']
+            [['status'], 'integer'],
+            ['title', 'string'],
+            [['title', 'description'], 'safe'],
         ];
+    }
+    /**
+     * @inheritdoc
+     */
+    public function scenarios()
+    {
+        // bypass scenarios() implementation in the parent class
+        return Model::scenarios();
     }
 
     /**
@@ -36,7 +42,8 @@ class ResultSearch extends \yii\base\Model
      */
     public function search($params)
     {
-        $query = Result::find();
+        $query = ResultCorrection::find()
+                ->where('result_correction.is_deleted = :isDeleted', [':isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO]);
 
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
@@ -46,19 +53,12 @@ class ResultSearch extends \yii\base\Model
         ]);
 
         $this->load($params);
-        
         $query->andFilterWhere([
-            'enrollment_no' => $this->enrollment
+            'is_active' => $this->status,
+            
         ]);
-
-        $query->andFilterWhere(['or',
-            ['like', 'result.student_name', $this->search],
-            ['like', 'result.father_name', $this->search],
-            ['like', 'result.mother_name', $this->search],
-            ['like', 'result.guardian_name', $this->search]
-        ]);
-
-        return $dataProvider;
+        
+        $query->andFilterWhere(['like', 'result_correction.title', $this->title]);
+           return $dataProvider;
     }
-
 }
