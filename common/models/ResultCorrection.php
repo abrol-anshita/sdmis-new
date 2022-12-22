@@ -83,4 +83,19 @@ class ResultCorrection  extends BaseResultCorrection
     {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['guid' => $guid], $params));
     }
+    
+    
+    public static function getList($params = []){
+        $results = self::findByParams([
+            'isDeleted' => caching\ModelCache::IS_DELETED_NO,
+            'resultCount' => caching\ModelCache::RETURN_ALL
+        ]);
+        
+        $list = [];
+        foreach($results as $result) {
+            $list[$result['id']] = $result['title'];
+        }
+        
+        return $list;
+    }
 }

@@ -1411,6 +1411,11 @@ class AdminSidebarWidget extends Widget
                 'url' => Url::toRoute(['/student-eservice/index']),
                 'name' => 'Student E-Services',
             ],
+            'student-result-correction' => [
+                'icon' => 'fa fa-universal-access',
+                'url' => Url::toRoute(['/student-result-correction/index']),
+                'name' => 'Student Result Correction',
+            ],
             'award-entry' => [
                 'icon' => 'fa fa-trophy',
                 'url' => 'javascript:void()',

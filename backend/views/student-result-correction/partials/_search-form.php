@@ -1,7 +1,7 @@
 <?php
 $searchParams = Yii::$app->request->queryParams;
 $form = \yii\bootstrap\ActiveForm::begin([
-    'id' => 'StudentEserviceSearchForm',
+    'id' => 'StudentResultCorrectionSearchForm',
     'action' => (isset($url) && !empty($url)) ? yii\helpers\Url::toRoute([$url]) : '',
     'method' => 'GET',
 ]);
@@ -9,21 +9,12 @@ $this->registerJs('StudentEserviceController.fromDatePicker();');
 $this->registerJs('StudentEserviceController.toDatePicker();');
 $this->registerJs('StudentEserviceController.approvedFromDatePicker();');
 $this->registerJs('StudentEserviceController.approvedToDatePicker();');
-$this->registerJs('StudentEserviceController.exportReport();');
-$this->registerJs('StudentEserviceController.exportAddressReport();');
-$eserviceList = common\models\Eservice::getList([
+$ResultCorrectionList = common\models\ResultCorrection::getList([
                     'forceCache' => TRUE,
                     'cacheTime' => common\components\caching\base\Cache::CACHE_FOR_1DAY
                 ]);
-if(Yii::$app->user->hasEvalVerifierRole()
-                || Yii::$app->user->hasEvalApproverRole()){
-    $eserviceList = common\models\Eservice::getChangeList();
-}
 
-if(Yii::$app->user->hasStudentEserviceViewerRole()){
-    $eserviceList = common\models\Eservice::getMMList();
-}
-$showSearchCls = (isset($searchParams['StudentEserviceSearch']) && array_filter($searchParams['StudentEserviceSearch'])) ? "" : "hide";
+$showSearchCls = (isset($searchParams['StudentResultCorrectionSearch']) && array_filter($searchParams['StudentResultCorrectionSearch'])) ? "" : "hide";
 ?>
 
 <div class="filters-wrapper adm-u-pad7_10 <?= $showSearchCls ?>">
@@ -32,10 +23,10 @@ $showSearchCls = (isset($searchParams['StudentEserviceSearch']) && array_filter(
             <div class="cop-form--container">
                 <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
                     <?=
-                        $form->field($model, 'eservice_id', [
+                        $form->field($model, 'result_correction_id', [
                             'template' => "{label}\n{input}\n{hint}\n{error}",
                         ])
-                        ->dropDownList($eserviceList, ['class' => 'chzn-select', 'prompt' => 'Select EService'])->label(FALSE)
+                        ->dropDownList($ResultCorrectionList, ['class' => 'chzn-select', 'prompt' => 'Select Result Correction'])->label(FALSE)
                     ?>
                 </div>
             </div>
@@ -57,10 +48,7 @@ $showSearchCls = (isset($searchParams['StudentEserviceSearch']) && array_filter(
             <div class="cop-form--container">
                 <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
                     <?php
-                        $statusArr = common\models\StudentEservice::getStatus();
-                        if (Yii::$app->user->hasAsstSSSRole() || Yii::$app->user->hasSOSSSRole()) {
-                            unset($statusArr[1]);
-                            }
+                        $statusArr = common\models\StudentResultCorrection::getStatus();
                     ?>
                     <?=
                         $form->field($model, 'status', [
@@ -73,23 +61,6 @@ $showSearchCls = (isset($searchParams['StudentEserviceSearch']) && array_filter(
                 </div>
             </div>
         </div>
-        <?php if(Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasAdminRole()): ?>
-                <div class="form-grider design1">
-                    <div class="cop-form--container">
-                        <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
-                    <?=
-                        $form->field($model, 'result_status', [
-                            'template' => "{label}\n{input}\n{hint}\n{error}",
-                        ])
-                        ->dropDownList(common\models\Student::getExamAppearedDropdown([
-                            'forceCache' => TRUE,
-                            'cacheTime' => common\components\caching\base\Cache::CACHE_FOR_1DAY]), ['class' => 'chzn-select', 'prompt' => 'Select Exam Status']
-                        )->label(FALSE);
-                    ?>
-                    </div>
-            </div>
-        </div>
-        <?php endif; ?>
                 
         <?php if(Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasAdminRole()): ?>
         <div class="form-grider design1">
@@ -187,32 +158,13 @@ $showSearchCls = (isset($searchParams['StudentEserviceSearch']) && array_filter(
                 </div>
             </div>
         </div>
-        <div class="form-grider design1">
-            <div class="cop-form--container">
-                <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
-               
-                    <?=
-                        $form->field($model, 'result_declared', [
-                            'template' => "{label}\n{input}\n{hint}\n{error}",
-                        ])
-                        ->dropDownList(common\models\Student::getResultDropdown([
-                            'forceCache' => TRUE,
-                            'cacheTime' => common\components\caching\base\Cache::CACHE_FOR_1DAY]), ['class' => 'chzn-select', 'prompt' => 'Select Result Declared']
-                        )->label(FALSE);
-                    ?>
-                   
-                </div>
-            </div>
-        </div>
                 
         <div class="form-grider design1">
             <div class="cop-form--container">
                 <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
                     <?php
                         $statusArr = common\models\Student::getStatusDropdown();
-                        if (\Yii::$app->user->hasOnDemandMakerRole() || \Yii::$app->user->hasOnDemandCheckerRole() || \Yii::$app->user->hasVerifierRole() || \Yii::$app->user->hasMakerRole()) {
-                            $statusArr = common\models\Student::getOnDemandStatusDropdown();
-                        }
+                        
                     ?>
                     <?=
                         $form->field($model, 'application_status', [
@@ -301,33 +253,9 @@ $showSearchCls = (isset($searchParams['StudentEserviceSearch']) && array_filter(
             </div>
         </div>
                 
-        <div class="form-grider design1">
-            <div class="cop-form--container">
-                <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
-                    <?php
-                        $statusArr = common\models\Eservice::getDeliveryType()
-                    ?>
-                    <?=
-                        $form->field($model, 'delivery_mode', [
-                            'template' => "{label}\n{input}\n{hint}\n{error}",
-                        ])
-                        ->dropDownList(
-                            $statusArr, ['class' => 'chzn-select', 'prompt' => 'Select Delivery Mode']
-                     )->label(FALSE);
-                    ?>
-                   
-                </div>
-            </div>
-        </div>
 
         <div class="action-button">
             <?= \yii\helpers\Html::submitButton('Search', ['class' => 'btn btn-primary adm-u-pad10_30 theme-button ml-3 mb-3', 'type' => 'submit']) ?>
-      
-            <?= \yii\helpers\Html::submitButton('Export', ['class' => 'btn  adm-u-pad10_30 ml-3 mb-3 btn-secondary   eservice_export']) ?>
-
-
-            <?= \yii\helpers\Html::submitButton('Address', ['class' => 'btn btn-primary adm-u-pad10_30 theme-button ml-3 mb-3 eservice_address_export']) ?>
-
 
             <a href="<?= yii\helpers\Url::toRoute(['/'.Yii::$app->request->getPathInfo()]) ?>" class="btn  adm-u-pad10_30 ml-3 mb-3 btn-secondary ">Reset</a>
         </div>
