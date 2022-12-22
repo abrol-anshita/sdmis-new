@@ -139,22 +139,26 @@ $form = ActiveForm::begin([
             'errorOptions' => ['class' => ' cop-form--help-block'],
             'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48'>{input}</div></div>{hint}\n{error}"
         ])    ->dropDownList(
-            $stateList, ['class' => 'chzn-select state', 'prompt' => 'Select State']
-    )->label('District ');
+            $districtList, ['class' => 'chzn-select district', 'prompt' => 'Select State']
+        )->label('District ');
     ?>
-   <?=
+    
+    <?=
         $form->field($model, 'pincode', [
             'options' => ['class' => 'form-grider cop-form design1'],
             'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
             'errorOptions' => ['class' => ' cop-form--help-block'],
-            'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48'>{input}</div></div>{hint}\n{error}"
-        ])    ->dropDownList(
-            $stateList, ['class' => 'chzn-select state', 'prompt' => 'Select State']
-    )->label('Pincode ');
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'>{input}</div>{hint}\n{error}"
+        ])->textInput([
+            'autofocus' => true,
+            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+            'autocomplete' => 'off',
+            'placeholder' => 'Pin code'
+        ])->label('Pincode');
     ?>
 
     
-<?=
+    <?=
         $form->field($model, 'seats_available', [
             'options' => ['class' => 'form-grider cop-form design1'],
             'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
@@ -169,7 +173,7 @@ $form = ActiveForm::begin([
         ])->label('Seats');
     ?>
 
-<?=
+    <?=
         $form->field($model, 'is_active', [
             'options' => ['class' => 'form-grider cop-form design1'],
             'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
