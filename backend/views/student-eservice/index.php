@@ -266,7 +266,7 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
                                             return '<li><a  class="dropdown-item" href="'.(isset($actionUrl) ? yii\helpers\Url::toRoute([$actionUrl, 'guid' => $model->guid]) : 'javascript:void(0);' ).'"><i class="icon fa fa-eye"></i> View Details</a></li>';
                                         },
 
-                                        'print' => function ($url, $model, $key) use($actionUrl) {
+                                        'print' => function ($url, $model, $key) use($printUrl) {
                                             return '<li><a  class="dropdown-item" href="'.(isset($printUrl)? yii\helpers\Url::toRoute(['print-form', 'guid' => $model->guid]): 'javascript:void(0);') . '" target ="_blank"><i class="icon fa fa-print"></i> Print</a></li>';
                                         },
  
