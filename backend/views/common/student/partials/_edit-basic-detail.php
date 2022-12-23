@@ -13,7 +13,7 @@ $this->registerJs('CommonStudentController.createUpdate();');
 if($studentModel->course_code == Course::SECONDARY){
     $initialDate = '31-07-'. ($studentModel->academic_year_code - 14); 
     if($studentModel->stream_code == Stream::STREAM_1CODE && $studentModel->block_code == Block::STREAM_1BLOCK_2_CODE){
-        $initialDate = '31-01-'. ($model->academic_year_code - 13);
+        $initialDate = '31-01-'. ($studentModel->academic_year_code - 13);
     }
 }else{
     $initialDate = '31-07-'. ($studentModel->academic_year_code - 15);
