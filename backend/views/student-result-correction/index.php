@@ -20,7 +20,7 @@ $actionDropdown = "<div class='adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u
 . "</div></div></div>"
 . "<div class='filters-wrapper__action mb-0'><div class='adm-c-button ml-5'><a href='javascript:;' class='btn theme-button adm-u-pad15_22 text-light mb-1 triggerAction'>Apply</a></div></div></div>";
 
-$this->registerJs('StudentResultCorrectionController.callStudent();');
+$this->registerJs('StudentEserviceController.callStudent();');
 $this->title = 'Student Result Correction Manager';
 
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';

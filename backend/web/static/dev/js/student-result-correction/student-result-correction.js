@@ -36,7 +36,7 @@ var StudentResultCorrectionController = (function($) {
 
                         $.ajax({
                             type: 'POST',
-                            url: baseHttpPath + '/student-eservice/send-message',
+                            url: baseHttpPath + '/student-result-correction/send-message',
                             dataType: 'json',
                             data: {students: students, message: message, _csrf: yii.getCsrfToken()},
                             success: function(data, textStatus, jqXHR) {
@@ -120,7 +120,7 @@ var StudentResultCorrectionController = (function($) {
                             data: {students: students, message: message, subject: subject, _csrf: yii.getCsrfToken()},
                             success: function(data, textStatus, jqXHR) {
                                 if (data.success == "1") {
-                                    StudentEserviceController.uncheckAllStudent();
+                                    StudentResultCorrectionController.uncheckAllStudent();
                                     $(".selectAction").val('').trigger("liszt:updated");
 
                                     $.fn.ShowFlashMessages({

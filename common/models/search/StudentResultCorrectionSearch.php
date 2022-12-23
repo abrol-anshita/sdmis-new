@@ -21,6 +21,7 @@ class StudentResultCorrectionSearch extends StudentResultCorrection {
     public $from_date;
     public $to_date;
     public $regional_code;
+    public $subject_code;
     public $reference_no;
     public $enrollment_no;
     public $student_name;
@@ -43,7 +44,7 @@ class StudentResultCorrectionSearch extends StudentResultCorrection {
      */
     public function rules() {
         return [
-            [['eservice_id', 'status', 'academic_year_code', 'stream_code', 'block_code', 'course_code', 'request_year', 'regional_code', 'result_status', 'application_status', ], 'integer'],
+            [['eservice_id', 'status', 'academic_year_code','subject_code', 'stream_code', 'block_code', 'course_code', 'request_year', 'regional_code', 'result_status', 'application_status', ], 'integer'],
             [['created_on', 'request_id','from_date', 'to_date','approved_from_date', 'approved_to_date'], 'safe'],
             [['reference_no', 'enrollment_no', 'student_name'], 'string'],
         ];
@@ -65,25 +66,15 @@ class StudentResultCorrectionSearch extends StudentResultCorrection {
      * @return ActiveDataProvider
      */
     public function search($params, $options = [], $dataArr = false, $addressArr = FALSE) {
-        //$mmlist = array_keys(Eservice::getMMList());
-        //print_r($mmlist);exit;
+      
         $query = StudentResultCorrection::find();
 
         if($dataArr){
             $query->select('result_correction.title, student.academic_year_code, student.name, course.name as course_name, student.enrollment_no, '
                     . 'student.reference_no, FROM_UNIXTIME(student_result_correction.created_on), student_result_correction.request_id, '
                     . 'student_result_correction.previous_details, student_result_correction.updated_details, '
-                    . 'CASE WHEN(student_result_correction.status = 1) THEN "Approved" '
-                    . 'WHEN(student_result_correction.status = 2) THEN "Rejected" '
-                    .'WHEN(student_result_correction.status = 3) THEN "Verified" '
-                    .'WHEN(student_result_correction.status = 4) THEN "ReVerified" '
-                    .'WHEN(student_result_correction.status = 5) THEN "Final Verified" '
-                    .'WHEN(student_result_correction.status = 6) THEN "Forwarded to SSS" '
-                    .'WHEN(student_result_correction.status = 7) THEN "Forwarded to Eval Verifier" '
-                    .'WHEN(student_result_correction.status = 8) THEN "Forwarded to Eval Approver" '
-                    .'WHEN(student_result_correction.status = 10) THEN "Marked Master Name exists" '
-                    . 'ELSE "Pending"  END  as status '
-                   
+                    . 'CASE WHEN(student_result_correction.status = 1) THEN "Verified" '   
+                    . 'ELSE "Pending"  END  as status '   
                     );
         }
         
@@ -110,6 +101,7 @@ class StudentResultCorrectionSearch extends StudentResultCorrection {
         $this->load($params);
        
         $query->innerJoin('student', 'student_result_correction.student_id = student.id');
+        $query->innerJoin('subject', 'student_result_correction.subject_code = subject.code');
         
         if($dataArr || $addressArr){
             $query->innerJoin('course', 'course.code = student.course_code');
@@ -168,6 +160,7 @@ class StudentResultCorrectionSearch extends StudentResultCorrection {
             'student.academic_year_code' => $this->academic_year_code,
             'student.course_code' => $this->course_code,
             'student.block_code' => $this->block_code,
+            'subject.code' => $this->subject_code,
             'status' => $this->status,
             'student.enrollment_no' => $this->enrollment_no,
             'student.reference_no' => $this->reference_no,
@@ -179,7 +172,6 @@ class StudentResultCorrectionSearch extends StudentResultCorrection {
         
         if($addressArr){
             $query->andWhere('student_result_correction.status =:status', [':status' => StudentResultCorrection::STATUS_APPROVED]);
-           // $query->andWhere('student_result_correction.delivery_mode =:deliveryMode', [':deliveryMode' => Eservice::DELIVERY_BY_POST]);
         }
         
         if (!empty($this->stream_code)) {

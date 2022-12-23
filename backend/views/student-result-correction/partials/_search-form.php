@@ -62,7 +62,7 @@ $showSearchCls = (isset($searchParams['StudentResultCorrectionSearch']) && array
             </div>
         </div>
                 
-        <?php if(Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasAdminRole()): ?>
+       
         <div class="form-grider design1">
             <div class="cop-form--container">
                 <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
@@ -78,8 +78,22 @@ $showSearchCls = (isset($searchParams['StudentResultCorrectionSearch']) && array
                     </div>
                 </div>
             </div>
-            <?php endif; ?>
-                
+           
+            <div class="form-grider design1">
+            <div class="cop-form--container">
+                <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+                    <?=
+                        $form->field($model, 'subject_code', [
+                            'template' => "{label}\n{input}\n{hint}\n{error}",
+                        ])
+                        ->dropDownList(common\models\Subject::getAllSubjectDropdown([
+                            'forceCache' => TRUE,
+                            'cacheTime' => common\components\caching\base\Cache::CACHE_FOR_1DAY]), ['class' => 'chzn-select', 'prompt' => 'Select Subject']
+                        )->label(FALSE);
+                    ?>
+                    </div>
+                </div>
+            </div>    
         <div class="form-grider design1">
             <div class="cop-form--container">
                 <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
