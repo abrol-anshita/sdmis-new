@@ -6,9 +6,9 @@ use Yii;
 use common\models\ResultCorrection;
 use common\models\caching\ModelCache;
 use common\models\search\ResultCorrectionSearch;
-use common\models\Permission;
+
 /**
- * Description of StreamController
+ * Description of ResultCorrectionmController
  *
  * @author Gaurvi Jain
  */
@@ -17,7 +17,7 @@ class ResultCorrectionController extends AdminController
 {
      public function beforeAction($action)
     {
-        if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole()&& !Yii::$app->user->hasOnDemandMakerRole()) {
+        if (!Yii::$app->user->hasAdminRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         return parent::beforeAction($action);
@@ -47,7 +47,7 @@ class ResultCorrectionController extends AdminController
 
         if (Yii::$app->request->isPost) {
             if ($model->load(Yii::$app->request->post()) && $model->validate() && $model->save()) {
-                $this->setSuccessMessage('Result saved successfully.');
+                $this->setSuccessMessage('Record saved successfully.');
                 return $this->redirect(\yii\helpers\Url::toRoute(['result-correction/index']));
             }
             $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
@@ -58,17 +58,11 @@ class ResultCorrectionController extends AdminController
     
     public function actionDelete($guid)
     {
-        $model = ResultCorrection::findByGuid($guid, [
-            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
-        ]);
-
-        if ($model === NULL) {
-            throw new \components\exceptions\AppException("Invalid !");
-        }
+        $model = $this->findByModel($guid);
             
         try {
             $model->delete();
-            $this->setSuccessMessage('Result Infomation deleted successfully.');
+            $this->setSuccessMessage('Record deleted successfully.');
             return $this->redirect(\yii\helpers\Url::toRoute(['result-correction/index']));
         }
         catch (\Exception $ex) {
@@ -79,14 +73,7 @@ class ResultCorrectionController extends AdminController
     public function actionStatus($guid)
     {
         try {
-            $model = ResultCorrection::findByGuid($guid, [
-                'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
-            ]);
-            
-            if ($model === NULL) {
-                throw new \components\exceptions\AppException("Invalid details!");
-            }
-            
+            $model = $this->findByModel($guid);
             $status = ($model->is_active == ModelCache::IS_ACTIVE_YES) ? ModelCache::IS_ACTIVE_NO : ModelCache::IS_ACTIVE_YES;
             $model->is_active = $status;
             $model->save(TRUE, ['is_active']);
@@ -105,7 +92,7 @@ class ResultCorrectionController extends AdminController
         ]);
 
         if ($model === NULL) {
-            throw new \components\exceptions\AppException("Invalid Stream!");
+            throw new \components\exceptions\AppException("Invalid Record!");
         }
         return $model;
     }

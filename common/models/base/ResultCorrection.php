@@ -20,6 +20,7 @@ use Yii;
  *
  * @property User $createdBy
  * @property User $modifiedBy
+ * @property StudentResultCorrection[] $studentResultCorrections
  */
 class ResultCorrection extends \yii\db\ActiveRecord
 {
@@ -40,8 +41,8 @@ class ResultCorrection extends \yii\db\ActiveRecord
             [['guid', 'title', 'created_by', 'modified_by'], 'required'],
             [['description'], 'string'],
             [['is_active', 'is_deleted', 'created_on', 'created_by', 'modified_on', 'modified_by'], 'integer'],
-            [['guid'], 'string', 'max' => 40],
-            [['title'], 'string', 'max' => 2000],
+            [['guid'], 'string', 'max' => 36],
+            [['title'], 'string', 'max' => 500],
             [['guid'], 'unique'],
             [['created_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['created_by' => 'id']],
             [['modified_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['modified_by' => 'id']],
@@ -85,5 +86,15 @@ class ResultCorrection extends \yii\db\ActiveRecord
     public function getModifiedBy()
     {
         return $this->hasOne(User::className(), ['id' => 'modified_by']);
+    }
+
+    /**
+     * Gets query for [[StudentResultCorrections]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getStudentResultCorrections()
+    {
+        return $this->hasMany(StudentResultCorrection::className(), ['result_correction_id' => 'id']);
     }
 }
