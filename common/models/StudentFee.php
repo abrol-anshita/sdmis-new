@@ -24,6 +24,7 @@ class StudentFee extends BaseStudentFee
     const BULK_PAYMENT = 'BULK_PAYMENT';
     const BULK_PAYMENT_EXAM_FEE = 'BULK_PAYMENT_EXAM_FEE';
     const MODULE_VIRTUAL_REGISTRATION = 'VIRTUAL_REGISTRATION';
+    const MODULE_RESULT_CORRECTION = 'RESULT_CORRECTION';
 
     const STATUS_PAID = 1;
     const STATUS_UNPAID = 0;
@@ -1016,6 +1017,61 @@ class StudentFee extends BaseStudentFee
         }
     }
 
+    public static function addResultCorrectionFees($feesData = [])
+    {
+        if (empty($feesData)) {
+            throw new \components\exceptions\AppException('No fee data found !!');
+        }
+        $model = new StudentFee();
+        $model->student_id = Yii::$app->student->identity->id;
+        $model->stream_code = Yii::$app->student->identity->stream_code;
+        $model->module = self::MODULE_RESULT_CORRECTION;
+        $model->total_fee = $feesData['totalFees'];
+        $model->other_details = $feesData['otherDetails'];
+
+        
+        $accountHeadArr = AccountHead::getEserviceAccountHeadData(Yii::$app->student->identity, [
+            'eserviceId' => $feesData['eserviceId'],
+        ]);
+        if (empty($accountHeadArr)) {
+            throw new \components\exceptions\AppException('Oops !! account head data is missing');
+        }
+        $model->account_head = $accountHeadArr['accountHead'];
+        $model->account_sub_head = $accountHeadArr['accountSubHead'];
+        if (in_array(Yii::$app->student->identity->stream_code, [Stream::STREAM_1CODE, Stream::STREAM_2CODE, Stream::STREAM_5CODE])) {
+            $academicYearCode = AcademicYear::getActiveAcademicYearCode(Stream::STREAM_1CODE);
+        } else {
+            $academicYearCode = AcademicYear::getActiveAcademicYearCode(Stream::STREAM_3CODE);
+        }
+
+        $model->academic_year_code = $academicYearCode;
+        $model->admission_type = Yii::$app->student->identity->admission_type;
+
+        if ($model->save()) {
+            $feeDetails = StudentFeeDetail::findByStudentFeesId($model->id, [
+                'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT,
+                'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
+            ]);
+            if (!empty($feeDetails)) {
+                foreach ($feeDetails as $key => $value) {
+                    $value->delete();
+                }
+            }
+            foreach ($feesData as $key => $value) {
+                if (array_key_exists($key, \common\models\FeeDetail::getEServiceFeeType())) {
+                    $feeDetailsModel = new StudentFeeDetail();
+                    $feeDetailsModel->student_fees_id = $model->id;
+                    $feeDetailsModel->component_type = $key;
+                    $feeDetailsModel->component_amount = $value['totalFee'];
+                    $feeDetailsModel->unit_rate = $value['unitRate'];
+                    $feeDetailsModel->no_of_unit = $value['noOfUnits'];
+                    $feeDetailsModel->save(false);
+                }
+            }
+            return $model->id;
+        }
+    }
+    
     public static function processAfterPayment($studentFeeId)
     {
         $studentFeesModel = StudentFee::findById($studentFeeId, [

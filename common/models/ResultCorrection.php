@@ -11,6 +11,10 @@ use common\models\base\ResultCorrection as BaseResultCorrection;
  */
 class ResultCorrection  extends BaseResultCorrection
 {
+    
+    const APPLICATION_FEE = 50;
+    const INTERNATIONAL_APPLICATION_FEE = 20;
+    
     /**
      * @inheritdoc
      */
@@ -26,17 +30,19 @@ class ResultCorrection  extends BaseResultCorrection
             ],
             [
                 'class' => \components\behaviors\PurifyStringBehavior::className(),
-                'attributes' => ['title']
+                'attributes' => ['title', 'description']
             ],
             [
                 'class' => \components\behaviors\PurifyValidateBehavior::className(),
                 'attributes' => [
                     \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => [
-                        'title' => 'cleanEncodeUTF8'
+                        'title' => 'cleanEncodeUTF8',
+                        'description' => 'cleanEncodeUTF8'
                         
                     ],
                     \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => [
-                        'title' => 'cleanEncodeUTF8'
+                        'title' => 'cleanEncodeUTF8',
+                        'description' => 'cleanEncodeUTF8'
                         
                     ]
                 ]
@@ -98,4 +104,27 @@ class ResultCorrection  extends BaseResultCorrection
         
         return $list;
     }
+    
+     public static function calculateResultCorrectionFees( $params = []) 
+    {
+        $admissionType = Student::ADMISSION_TYPE_DOMESTIC;
+        if(!empty($params) && !empty($params['studentModel'])){
+            $admissionType = $params['studentModel']->admission_type;
+        }
+        
+        $applicationFee = self::APPLICATION_FEE;
+        
+        if($admissionType == Student::ADMISSION_TYPE_FOREIGN){
+            $applicationFee = self::INTERNATIONAL_APPLICATION_FEE;
+        }
+      
+        $feeDetails[FeeDetail::APPLICATION_FORM_FEE]['totalFee'] = $applicationFee;
+        $feeDetails[FeeDetail::APPLICATION_FORM_FEE]['unitRate'] = $applicationFee;
+        $feeDetails[FeeDetail::APPLICATION_FORM_FEE]['noOfUnits'] = 1;
+        $totalFees = $totalFees + $applicationFee;
+        
+        $feeDetails['totalFees'] = $totalFees;
+        return $feeDetails;
+    }
+
 }

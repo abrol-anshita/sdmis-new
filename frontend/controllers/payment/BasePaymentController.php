@@ -78,6 +78,10 @@ class BasePaymentController extends \frontend\controllers\AppController
             $eserviceData = $this->getEserviceFeeData();
             return $this->__initTransaction($eserviceData['student_fee_id'], $eserviceData['fees'], $this->appModule, ['csc' => $csc]);
         }
+        elseif ($this->appModule === StudentFee::MODULE_RESULT_CORRECTION) {
+            $correctionData = $this->getCorrectionFeeData();
+            return $this->__initTransaction($correctionData['student_fee_id'], $correctionData['fees'], $this->appModule, ['csc' => $csc]);
+        }
         elseif ($this->appModule === StudentFee::MODULE_EXAM_FEE) {
             $publicExamData = $this->getPublicExmaFeeData();
             $totalFees = $publicExamData['totalFees'];
@@ -746,6 +750,25 @@ class BasePaymentController extends \frontend\controllers\AppController
     {
         if (!empty(Yii::$app->session['eserviceParams']) && empty($this->postParams)) {
             $params = Yii::$app->session['eserviceParams'];
+            $this->paymentMethod = $params['payment_method'];
+            return $params;
+        }
+        else {
+            $studentFeeModel = StudentFee::findById($this->postParams['feeId']);
+            if (empty($studentFeeModel)) {
+                throw new AppException('Oops someting went wrong while processing change detail fee.');
+            }
+            return [
+                'student_fee_id' => $studentFeeModel['id'],
+                'fees' => $studentFeeModel['total_fee']
+            ];
+        }
+    }
+    
+    protected function getCorrectionFeeData()
+    {
+        if (!empty(Yii::$app->session['resultCorrectionParams']) && empty($this->postParams)) {
+            $params = Yii::$app->session['resultCorrectionParams'];
             $this->paymentMethod = $params['payment_method'];
             return $params;
         }
