@@ -192,6 +192,99 @@ var StudentResultCorrectionController = (function($) {
                 $('.approved_from__date').datetimepicker('setEndDate', null);
             });
         },
+        bulkApprove: function(students, isMakerRole) {
+            $('.triggerAction').on('click', function(e) {
+                e.preventDefault();
+                var elem = $(this);
+                var students = [];
+                $('.checkboxMessages:checked').each(function() {
+                    students.push(this.value);
+                });
+                 if (students.length <= 0) {
+                    $().General_ShowErrorMessage({message: "Oops! no students selected for perform this action."});
+                    return;
+                }
+
+                var role = $('.selectAction').data('role');
+                var isMaker = (role === 'maker') ? 1 : 0;
+
+                var selected = $('.selectAction :selected').val();
+                if (selected === 'approve') {
+                    bootbox.confirm({
+                        title: "Confirm",
+                        message: 'Do you really want to approve the eservice of selected students?',
+                        className: "modal__wrapper",
+                        buttons: {
+                            confirm: {
+                                label: 'Yes',
+                                className: 'button blue small'
+                            },
+                            cancel: {
+                                label: 'Cancel',
+                                className: 'button grey small'
+                            }
+                        },
+                        callback: function(result) {
+                            if (result == true) {
+                                var url = baseHttpPath + '/student-result-correction/bulk-approve';
+                            $.ajax({
+                                    type: 'POST',
+                                    url: url,
+                                    dataType: 'json',
+                                    data: {students: students, _csrf: yii.getCsrfToken()},
+                                    success: function(data, textStatus, jqXHR) {
+                                        if (data.success == "1") {
+                                            if (data.failedMessages.length <= 0) {
+                                                $.fn.General_ShowErrorMessage({
+                                                    title: 'Message',
+                                                    message: 'Student(s) Approved successfully.',
+                                                    eventCallback: function() {
+                                                        window.location = window.location;
+                                                    }
+                                                });
+                                            } else {
+                                                var messages = 'Some Student(s) cant be approved .</br>Their approval raise error below. </br>';
+                                                for (var i in data.failedMessages) {
+                                                    messages += data.failedMessages[i] + '</br>';
+                                                }
+                                                $.fn.General_ShowErrorMessage({
+                                                    title: 'Alert',
+                                                    message: messages,
+                                                    eventCallback: function() {
+                                                        window.location = window.location;
+                                                    }
+                                                });
+                                            }
+                                        }
+                                    },
+                                    error: function(jqXHR, textStatus, errorThrown) {
+                                        $().General_ShowErrorMessage({message: jqXHR.responseText});
+                                    },
+                                    beforeSend: function(jqXHR, settings) {
+                                        $().showScreenLoader();
+                                    },
+                                    complete: function(jqXHR, textStatus) {
+                                        $().hideScreenLoader();
+                                    }
+                                });
+                            }
+                        }
+                    });
+                    return;
+                }
+                
+                else if (selected === 'sendMessage') {
+                    StudentResultCorrectionController.sendMessage(students);
+                }
+                else if (selected === 'sendEmail') {
+                    StudentResultCorrectionController.sendEmail(students);
+                }
+                
+
+            });
+
+
+        },
         callStudent: function() {
                
             $('.callStudent').on('click', function(e) {

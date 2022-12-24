@@ -34,7 +34,7 @@ class Notification extends BaseNotification
     const TYPE_TOC_UPDATE = 'TOC_UPDATE';
     const TYPE_VIDEO_REJECTED = 'VIDEO_REJECTED';
     const TYPE_VIDEO_APPROVED = 'VIDEO_APPROVED';
-    
+    const TYPE_CONFIRM_RESULT_CORRECTION = 'RESULT_CORRECTION_CONFIRMED';
       /**
      * @inheritdoc
      */
