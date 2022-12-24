@@ -195,4 +195,69 @@ class StudentResultCorrectionController extends AdminController
                     'actionUrl' => $actionUrl
         ]);
     }
+    public function actionVerifyResultCorrection()
+    {
+        $postParams = Yii::$app->request->post();        
+
+        if (!isset($postParams['requestGuid']) || empty($postParams['requestGuid'])) {
+            throw new \components\exceptions\AppException("Oops! You trying to update result correction request doesn't exist.");
+        }
+        $requestGuid = $postParams['requestGuid'];
+
+        $status = StudentResultCorrection::STATUS_VERIFIED;
+        if (!Yii::$app->user->hasMakerRole() && !Yii::$app->user->hasOnDemandMakerRole() && !Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasVerifierRole() && !Yii::$app->user->hasOnDemandCheckerRole() && !Yii::$app->user->hasStudentEserviceMakerRole() && !Yii::$app->user->hasStudentEserviceVerifierRole() && !Yii::$app->user->hasStudentEserviceApproverRole()) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
+        }
+
+        $model = $this->findByModel($postParams['requestGuid']);
+        $studentModal= \common\models\Student::findById($model->student_id);
+        if($studentModal['is_deleted'] == 1){
+            throw new \components\exceptions\AppException('Oops! This student doesn\'t exist.');
+        }
+        if ($model->status == StudentResultCorrection::STATUS_VERIFIED) {
+            throw new \components\exceptions\AppException('Oops! This Request has been already verified. so you can not verify this request.');
+        }
+
+        $comments = $postParams['comments'];
+        $this->_changeStatus($model, $status, $comments);
+
+        return \components\Helper::outputJsonResponse(['success' => 1]);
+    }
+    private function _changeStatus($model, $status, $comments)
+    {
+        $transaction = \Yii::$app->db->beginTransaction();
+        try {
+
+            $studentId = $model->student_id;
+            $studentModel = \common\models\Student::findById($studentId, [
+                        'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+            ]);
+            $resultcorrectionModel = \common\models\ResultCorrection::findById($model->result_correction_id);
+            $model->status = $status;
+            if ($model->save(TRUE, ['status'])) {
+                $data = [
+                    'student_id' => $model->student_id,
+                    'student_result_correction_id' => $model->id,
+                    'comments' => $comments,
+                    'type' => $type,
+                    'user_created_by' => Yii::$app->user->id
+                ];
+                (new \common\models\Notification)->saveNotification($data);
+
+                (new StudentActivity)->saveLog([
+                    'student_id' => $model->student_id,
+                    'application_status' => $model->status,
+                    'student_eservice_id' => $model->id,
+                    'application_type' => StudentActivity::APPLICATION_TYPE_ESERVICE,
+                    'user_by' => Yii::$app->user->id
+                ]);
+            }
+
+            $transaction->commit();
+        }
+        catch (\Exception $ex) {
+            $transaction->rollBack();
+            throw new \components\exceptions\AppException($ex->getMessage());
+        }
+    }
 }
