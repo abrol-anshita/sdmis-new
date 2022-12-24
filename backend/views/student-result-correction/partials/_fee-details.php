@@ -1,4 +1,4 @@
-<?php $studentFee = common\models\StudentFee::findById($model->student_fees_id); 
+<?php $studentFee = common\models\StudentFee::findById($model->student_fee_id); 
  ?>
 <div class="clearfix"></div>
 

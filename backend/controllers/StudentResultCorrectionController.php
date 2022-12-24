@@ -184,79 +184,54 @@ class StudentResultCorrectionController extends AdminController
 
         return \components\Helper::outputJsonResponse(['success' => 1]);
     }
-    
-    public function actionBulkApprove()
+    public function actionView($guid)
     {
-        $postParams = Yii::$app->request->post();
+        $model = $this->findByModel($guid);
+        $data = \common\models\StudentDocument::getDocuments($model->student_id);
+        $studentDocuments = \yii\helpers\ArrayHelper::map($data, 'type', 'cdn_path');
+        $actionUrl = "/student/view-details";
+        $historyUrl = 'history';
+        $existMastername = $this->_checkMasternameExists($model);
+        $existStudentModel = null;
+        if ($existMastername) {
+            $existStudentModel = \common\models\Student::findByMasterName($existMastername);
+        }
+        // var_dump($existMastername);die;
+        return $this->render('view', [
+                    'model' => $model,
+                    'studentDocuments' => $studentDocuments,
+                    'actionUrl' => $actionUrl,
+                    'historyUrl' => $historyUrl,
+                    'existMastername' => $existMastername,
+                    'existStudentModel' => $existStudentModel
+        ]);
+    }
+    private function _checkMasternameExists($model){
+        $studentId = $model->student_id;
+        $studentModel = \common\models\Student::findById($studentId, [
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+        ]);
         
-        if (!Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasStudentEserviceApproverRole()
-        ) {
-            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
+            $params = [
+                'name' => strtolower($model->updated_details),
+                'motherName' => strtolower($studentModel->mother_name),
+                'fatherName' => strtolower($studentModel->father_name),
+                'dob' => date('Y-m-d', strtotime($studentModel->date_of_birth)),
+                'gender' => strtolower($studentModel->gender),
+            ];
+        
+        if(empty($params)){
+             return false;
         }
-        if (!isset($postParams['students']) || empty($postParams['students'])) {
-            throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
+        $existMasterName = \common\models\Student::checkUniqueStudent($studentModel->course_code, $params, $studentModel->id);
+
+        $newStudentDataString = \components\Helper::convertParamsToString($params);
+        if ($existMasterName) {
+            return $newStudentDataString;
+            //throw new \components\exceptions\AppException('Oops! Not Elegible for change. Unique Name, Mother\'s Name, Father\'s Name, Date of Birth, Gender validation failed - Mastername exists -  ' . $newStudentDataString);
         }
-        $messages = [];
-        foreach ($postParams['students'] as $student) {
-            $temp = json_decode($student);
-            $model = StudentResultCorrection::findById($temp, [
-                        'resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
-            
-
-            if ($model->status == StudentResultCorrection::STATUS_VERIFIED) {
-                //throw new \components\exceptions\AppException('Oops! This Request has been already approved. so you can not reject this request.');
-                $messages[] = "Student Eservice -$model->id , Request Code :- $model->request_id can't be approved , It has  already been approved";
-                continue;
-            }
-            $transaction = \Yii::$app->db->beginTransaction();
-            try {
-
-                $model->status = StudentResultCorrection::STATUS_VERIFIED;
-                if ($model->save(TRUE, ['status'])) {
-                    $data = [
-                        //'student_id' => $model->student_id,
-                        // 'message' => isset($postParams['comments']) ? $postParams['comments'] : 'Request Confirmed',
-                        'message' => 'Request Confirmed',
-                        'student_result_correction_id' => $model->id,
-                        'type' => \common\models\Notification::TYPE_CONFIRM_RESULT_CORRECTION,
-                        'user_created_by' => Yii::$app->user->id
-                    ];
-
-                    (new \common\models\Notification)->saveNotification($data);
-
-                    (new \common\models\LogStudentResultCorrection)->saveLog([
-                        //'student_id' => $model->student_id,
-                        'application_status' => $model->status,
-                        'student_result_correction_id' => $model->id,
-                        'application_type' => \common\models\Notification::TYPE_CONFIRM_RESULT_CORRECTION,
-                        'user_by' => Yii::$app->user->id
-                    ]);
-                    $this->_postApprovalAction($model);
-                    $transaction->commit();
-                }
-                else {
-                    $messages[] = "Request Id :- $model->request_id raised error:-" . $model->errors();
-                    continue;
-                }
-            }
-            catch (\Exception $ex) {
-                $transaction->rollBack();
-                $model->status = StudentResultCorrection::IS_NOT_PROCESS;
-                $model->save(TRUE, ['status']);
-
-                (new StudentActivity)->saveLog([
-                    //'student_id' => $model->student_id,
-                    'application_status' => $model->status,
-                    'student_result_correction_id' => $model->id,
-                    'application_type' => \common\models\Notification::TYPE_CONFIRM_RESULT_CORRECTION,
-                    'comments' => "Request Id :- $model->request_id raised error:-" . $ex->getMessage(),
-                    'user_by' => Yii::$app->user->id
-                ]);
-                $messages[] = "Request Id :- $model->request_id raised error:-" . $ex->getMessage();
-                //throw new \components\exceptions\AppException($ex->getMessage());
-            }
-        }
-        return \components\Helper::outputJsonResponse(['success' => 1, 'failedMessages' => $messages]);
-    }   
+       
+         return false;
+    }
 
 }
