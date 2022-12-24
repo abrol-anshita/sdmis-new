@@ -11,6 +11,7 @@ class StudentResultCorrection extends BaseStudentResultCorrection
 {
     const IS_NOT_PROCESS = 0;
     const STATUS_VERIFIED = 1;
+    
     /**
      * @inheritdoc
      */
