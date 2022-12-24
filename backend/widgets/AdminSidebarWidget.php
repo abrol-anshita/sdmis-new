@@ -1759,6 +1759,12 @@ class AdminSidebarWidget extends Widget
                         'name' => 'Subject Wise Number Of Students Report',
                         'target' => '_blank',
                     ],
+                    [
+			            'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/auth/subject-expert-wise-and-subject-wise-number-of-tma-allocated-and-evaluated']),
+                        'name' => 'Subject Expert And Subject Wise TMA Allocation And Evaluation Report',
+                        'target' => '_blank',
+                    ],
 //                    [
 //                        'icon' => 'fa fa-angle-double-right',
 //                        'url' => Url::toRoute(['/report/notification/pcp-centre']),
