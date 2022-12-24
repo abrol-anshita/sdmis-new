@@ -24,8 +24,7 @@ class StudentResultCorrectionController extends AdminController
         return $this->render('index', [
                     'searchModel' => $searchModel,
                     'dataProvider' => $dataProvider,
-                    'actionUrl' => 'student-result-correction/view',
-                    'printUrl' => 'student-result-correction/print-form'
+                    'actionUrl' => 'student-result-correction/view'
         ]);
     }
 
@@ -190,48 +189,10 @@ class StudentResultCorrectionController extends AdminController
         $data = \common\models\StudentDocument::getDocuments($model->student_id);
         $studentDocuments = \yii\helpers\ArrayHelper::map($data, 'type', 'cdn_path');
         $actionUrl = "/student/view-details";
-        $historyUrl = 'history';
-        $existMastername = $this->_checkMasternameExists($model);
-        $existStudentModel = null;
-        if ($existMastername) {
-            $existStudentModel = \common\models\Student::findByMasterName($existMastername);
-        }
-        // var_dump($existMastername);die;
         return $this->render('view', [
                     'model' => $model,
                     'studentDocuments' => $studentDocuments,
-                    'actionUrl' => $actionUrl,
-                    'historyUrl' => $historyUrl,
-                    'existMastername' => $existMastername,
-                    'existStudentModel' => $existStudentModel
+                    'actionUrl' => $actionUrl
         ]);
     }
-    private function _checkMasternameExists($model){
-        $studentId = $model->student_id;
-        $studentModel = \common\models\Student::findById($studentId, [
-                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
-        ]);
-        
-            $params = [
-                'name' => strtolower($model->updated_details),
-                'motherName' => strtolower($studentModel->mother_name),
-                'fatherName' => strtolower($studentModel->father_name),
-                'dob' => date('Y-m-d', strtotime($studentModel->date_of_birth)),
-                'gender' => strtolower($studentModel->gender),
-            ];
-        
-        if(empty($params)){
-             return false;
-        }
-        $existMasterName = \common\models\Student::checkUniqueStudent($studentModel->course_code, $params, $studentModel->id);
-
-        $newStudentDataString = \components\Helper::convertParamsToString($params);
-        if ($existMasterName) {
-            return $newStudentDataString;
-            //throw new \components\exceptions\AppException('Oops! Not Elegible for change. Unique Name, Mother\'s Name, Father\'s Name, Date of Birth, Gender validation failed - Mastername exists -  ' . $newStudentDataString);
-        }
-       
-         return false;
-    }
-
 }
