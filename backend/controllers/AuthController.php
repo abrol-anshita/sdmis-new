@@ -2100,6 +2100,8 @@ class AuthController extends AdminController
             $params['subjectCode'] = $queryParams['subjectCode'];
         }
         
+        $params['forceCache'] = true;
+        $params['cacheTime'] = \common\components\caching\base\Cache::CACHE_FOR_1HR;
 
         $records = [];
 
