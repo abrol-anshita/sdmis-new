@@ -4690,5 +4690,46 @@ class Student extends BaseStudent implements IdentityInterface
         
         return $records;
     }
+
+    public static function getSubjectExpertWiseAndSubjectWiseNumberOfTmaAllocatedAndEvaluated($params = [])
+    {
+        $queryParams = [
+            'selectCols' => [
+                new \yii\db\Expression('DISTINCT CONCAT(regional.code, "-", regional.name) AS regional_center_code'),
+                'student.academic_year_code academicCode',
+                'student.stream_code streamCode',
+                'student.block_code blockCode',
+                'study_center.code AICode',
+                'study_center.name AS AIname',
+                new \yii\db\Expression("CONCAT(subject.code, '-', subject.name) AS subject_code"),
+                'subject_expert.name AS subject_expert_name',
+                new \yii\db\Expression("COUNT(CASE WHEN student_subject.tma_allocation_status = 1 THEN student_subject.student_id END) Total_TMA_Allocated"),
+                new \yii\db\Expression("COUNT(CASE WHEN student_subject.tma_evaluation_status = 1 THEN student_subject.student_id END) Total_TMA_Evaluated"),
+                
+            ],
+            
+            'joinStudentSubject' => 'innerJoin',
+            'joinSubject' => 'innerjoin',
+            'joinRegional' => 'innerjoin',
+            'joinStudyCenter' => 'innerJoin',
+            'joinSubjectExpert' => 'innerJoin',
+            'academicYearCode' => \common\models\AcademicYear::getActiveAcademicYearCode(\common\models\Stream::STREAM_1CODE),
+            'blockCode' => Block::STREAM_1BLOCK_1_CODE,
+            'groupBy' => [
+                new \yii\db\Expression('CONCAT(regional.code, "-", regional.name)'),
+                'student.academic_year_code', 
+                'student.stream_code', 
+                'student.block_code', 
+                'study_center.code', 
+                'subject.code', 
+                'subject_expert.id'
+            ],
+            'resultCount' => caching\ModelCache::RETURN_ALL
+        ];
+
+        $records = self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
+        
+        return $records;
+    }
 }
 

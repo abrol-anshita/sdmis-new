@@ -2064,4 +2064,42 @@ class AuthController extends AdminController
             'pages' =>  $pages
         ]);
     }
+
+    public function actionSubjectExpertWiseAndSubjectWiseNumberOfTmaAllocatedAndEvaluated()
+    {
+        $queryParams = Yii::$app->request->queryParams;
+        $params = [];
+
+        if (isset($queryParams['regionalCode']) && !empty($queryParams['regionalCode'])) {
+            $params['regionalCode'] = $queryParams['regionalCode'];
+        }
+
+        if (isset($queryParams['studyCenterCode']) && !empty($queryParams['studyCenterCode'])) {
+            $params['studyCenterCode'] = $queryParams['studyCenterCode'];
+        }
+
+        if (isset($queryParams['subjectCode']) && !empty($queryParams['subjectCode'])) {
+            $params['subjectCode'] = $queryParams['subjectCode'];
+        }
+        
+        $params['forceCache'] = true;
+        $params['cacheTime'] = \common\components\caching\base\Cache::CACHE_FOR_1HR;
+
+        $records = [];
+
+        $recordCountParams = $params;
+        $recordCountParams['countOnly'] = true;
+        $recordCountAll = \common\models\Student::getSubjectExpertWiseAndSubjectWiseNumberOfTmaAllocatedAndEvaluated($recordCountParams);
+        $pages = new \yii\data\Pagination(['totalCount' => $recordCountAll, 'pageSize' => \Yii::$app->params['paginationLimit']]);
+
+        $params['offset'] = $pages->offset; 
+        $params['limit'] = $pages->limit;
+
+        $records = \common\models\Student::getSubjectExpertWiseAndSubjectWiseNumberOfTmaAllocatedAndEvaluated( $params);
+       
+        return $this->render('subject-expert-wise-and-subject-wise-number-of-tma-allocated-and-evaluated.php', [
+                    'records' =>  $records,
+                    'pages' =>  $pages
+        ]);
+    }
 }
