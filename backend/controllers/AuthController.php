@@ -2081,6 +2081,14 @@ class AuthController extends AdminController
         if (isset($queryParams['subjectCode']) && !empty($queryParams['subjectCode'])) {
             $params['subjectCode'] = $queryParams['subjectCode'];
         }
+
+        if (isset($queryParams['blockCode']) && !empty($queryParams['blockCode'])) {
+            $params['blockCode'] = $queryParams['blockCode'];
+        }
+
+        if (isset($queryParams['academicYearCode']) && !empty($queryParams['academicYearCode'])) {
+            $params['academicYearCode'] = $queryParams['academicYearCode'];
+        }
         
         $params['forceCache'] = true;
         $params['cacheTime'] = \common\components\caching\base\Cache::CACHE_FOR_1HR;

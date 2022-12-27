@@ -4727,6 +4727,18 @@ class Student extends BaseStudent implements IdentityInterface
             'resultCount' => caching\ModelCache::RETURN_ALL
         ];
 
+        if(!empty($params['academicYearCode'])){
+            $queryParams['academicYearCode'] = $params['academicYearCode'];
+        }else{
+            $queryParams['academicYearCode'] = \common\models\AcademicYear::getActiveAcademicYearCode(\common\models\Stream::STREAM_1CODE);
+        }
+
+        if(!empty($params['blockCode'])){
+            $queryParams['blockCode'] = $params['blockCode'];
+        }else{
+            $queryParams['blockCode'] = Block::STREAM_1BLOCK_1_CODE;
+        }
+
         $records = self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
         
         return $records;
