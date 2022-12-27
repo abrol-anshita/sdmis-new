@@ -28,20 +28,18 @@ class StudentResultCorrection extends BaseStudentResultCorrection
             ],
             [
                 'class' => \components\behaviors\PurifyStringBehavior::className(),
-                'attributes' => ['document', 'previous_details', 'updated_details', 'comments', 'request_id']
+                'attributes' => ['previous_details', 'updated_details', 'comments', 'request_id']
             ],
             [
                 'class' => \components\behaviors\PurifyValidateBehavior::className(),
                 'attributes' => [
                     \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => [
-                        'document' => 'cleanEncodeUTF8',
                         'previous_details' => 'cleanEncodeUTF8',
                         'updated_details' => 'cleanEncodeUTF8',
                         'comments' => 'cleanEncodeUTF8',
                         'request_id' => 'cleanEncodeUTF8',
                     ],
                     \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => [
-                        'document' => 'cleanEncodeUTF8',
                         'previous_details' => 'cleanEncodeUTF8',
                         'updated_details' => 'cleanEncodeUTF8',
                         'comments' => 'cleanEncodeUTF8',

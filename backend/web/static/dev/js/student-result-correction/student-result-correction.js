@@ -1,5 +1,9 @@
 var StudentResultCorrectionController = (function($) {
-    return {              
+    return {
+        createUpdate: function () {
+            StudentResultCorrectionController.CreateUpdate.init();
+            
+        },          
         sendMessage: function(students) {
 
             var message = '<div class="form-group has-margin-top-20">' +
@@ -68,8 +72,9 @@ var StudentResultCorrectionController = (function($) {
                 }
             });
         },
-        verifyStudentCorrection: function() {
-            $('.verifyStudentCorrection').on('click', function(e) {
+        
+        verifyResultCorrection: function() {
+            $('.verifyResultCorrection').on('click', function(e) {
                 e.preventDefault();
                 var elem = $(this);
                 var url = 'student-result-correction';
@@ -77,9 +82,9 @@ var StudentResultCorrectionController = (function($) {
                 if (typeof guid === 'undefined' || guid === '') {
                     return;
                 }
-
-                $('#result-correction-Modal').modal('show');
-                $('.notyMessage').html('Do you really want to verify this Eservice Request?');
+                
+                $('#resultcorrectionModal').modal('show');
+                $('.notyMessage').html('Do you really want to verify this Result Correction Request?');
                 $(".chzn-select").chosen({width: '100%'});
 
                 var init = 0;
@@ -334,6 +339,15 @@ var StudentResultCorrectionController = (function($) {
 
 
         },
+        previewImage: function(input, targetImage){
+            if (input.files && input.files[0]) {
+                var reader = new FileReader();
+                reader.onload = function(e) {
+                    $('#'+targetImage).attr('src', e.target.result);
+                }
+                reader.readAsDataURL(input.files[0]);
+            }
+        },
         callStudent: function() {
                
             $('.callStudent').on('click', function(e) {
@@ -402,6 +416,39 @@ var StudentResultCorrectionController = (function($) {
 StudentResultCorrectionController.CreateUpdate = (function($) {
     var attachEvents = function() {
         StudentResultCorrectionController.callStudent();
+        $('.upload').on('change', function () {
+            var filename = $(".upload").val();
+            if (/^\s*$/.test(filename)) {
+                $("#supportDocument1").val('No files selected !!');
+            } else {
+                $("#supportDocument1").val(filename.replace("C:\\fakepath\\", ""));
+            }
+            StudentResultCorrectionController.previewImage(this, 'identity-document-image');
+        });
+        $('.upload2').on('change', function () {
+            var filename = $(".upload2").val();
+            if (/^\s*$/.test(filename)) {
+                $("#supportDocument2").val('No files selected !!');
+            } else {
+                $("#supportDocument2").val(filename.replace("C:\\fakepath\\", ""));
+            }
+        });
+        $('.upload3').on('change', function () {
+            var filename = $(".upload3").val();
+            if (/^\s*$/.test(filename)) {
+                $("#supportDocument3").val('No files selected !!');
+            } else {
+                $("#supportDocument3").val(filename.replace("C:\\fakepath\\", ""));
+            }
+        });
+        $('.upload4').on('change', function () {
+            var filename = $(".upload4").val();
+            if (/^\s*$/.test(filename)) {
+                $("#supportDocument4").val('No files selected !!');
+            } else {
+                $("#supportDocument4").val(filename.replace("C:\\fakepath\\", ""));
+            }
+        });
     };
     return {
         init: function() {

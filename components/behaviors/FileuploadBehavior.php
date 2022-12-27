@@ -133,7 +133,9 @@ class FileuploadBehavior extends Behavior
         }
   
         $renamePrefix = '';
+        
         if (!isset($options['ProcessLocalFile']) && !isset($options['ProcessRemoteFile'])) {
+           
             $uniqueFileName = $this->generateRandomFileName($this->dirPath, $attribute->extension);
             $origLocalAbsFilePath = $this->dirPath . DIRECTORY_SEPARATOR . $uniqueFileName;
             $origFileName = $attribute->name;
@@ -144,6 +146,7 @@ class FileuploadBehavior extends Behavior
             }
         }
         else if (isset($options['ProcessLocalFile']) && is_file($options['LocalFilePath'])) {
+            
             $filePathInfo = pathinfo($options['LocalFilePath']);
 
             $renamePrefix = (isset($options['RenamePrefix'])) ? $options['RenamePrefix'] . '_' : '';
@@ -159,7 +162,7 @@ class FileuploadBehavior extends Behavior
             }
         }
         else if (isset($options['ProcessRemoteFile']) && $options['ProcessRemoteFile']) {
-
+           
             $filePathInfo = pathinfo($options['LocalFilePath']);
             $uniqueFileName = (isset($options['uniqueName'])) ? $options['uniqueName'] : $filePathInfo['basename'];
             $origLocalAbsFilePath = $this->dirPath . DIRECTORY_SEPARATOR . $uniqueFileName;
@@ -172,11 +175,12 @@ class FileuploadBehavior extends Behavior
                 $origFileName = $filePathInfo['basename'];
             }
             else {
+                
                 \components\Helper::DownloadRemoteFile($options['LocalFilePath'], $origLocalAbsFilePath);
                 $origFileName = $filePathInfo['basename'];
             }
         }
-
+        
         //lets check for EXIF rotation
         $this->fixImageExifOrientation($origLocalAbsFilePath);
         

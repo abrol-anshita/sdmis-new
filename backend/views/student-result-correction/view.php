@@ -14,7 +14,7 @@ Yii::$app->session->set('backUrl', Url::current([], TRUE));
             <?php if (!empty(\Yii::$app->session->has('summaryUrl'))): ?> 
                 <a class="btn btn-info pull-right small text-white" href="<?= \Yii::$app->session->get('summaryUrl') ?>"> <i class="fa fa-arrow-left" aria-hidden="true"></i> Back </a>
             <?php endif; ?>            
-            <?php $this->render('partials/_action-btn.php', ['model' => $model]) ?>
+            <?= $this->render('partials/_action-btn.php', ['model' => $model]) ?>
         </div>  
         <?php $metaData = json_decode($model->comments); 
         if(isset($metaData->photo)){
@@ -40,8 +40,8 @@ Yii::$app->session->set('backUrl', Url::current([], TRUE));
         <div class="is__review-section has-margin-top-20">
             
            <?php 
-           echo "<pre>";
-           print_r($model->media->cdn_path);exit;
+           //echo "<pre>";
+           //print_r($model->media->cdn_path);exit;
            if(isset($model->media->cdn_path) && !empty($model->media->cdn_path)): ?>
                     <div class="is__review-section--title">
                         <span class="text">DOCUMENTS

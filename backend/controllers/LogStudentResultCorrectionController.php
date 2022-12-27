@@ -4,15 +4,15 @@ namespace backend\controllers;
 
 use Yii;
 use common\models\Student;
-use common\models\search\StudentActivitySearch;
+//use common\models\search\StudentActivitySearch;
 use common\models\caching\ModelCache;
 
 /**
- * Description of StudentActivityController
+ * Description of LogStudentResultCorrectionController
  *
- * @author Nitish Mallick
+ * @author Gaurvi Jain
  */
-class StudentActivityController extends AdminController
+class LogStudentResultCorrectionController extends AdminController
 {
 
     public function beforeAction($action)
@@ -22,19 +22,9 @@ class StudentActivityController extends AdminController
         }
         return parent::beforeAction($action);
     }
-
-    public function actionIndex($guid)
+     public function actionIndex($guid)
     {
-        $model = $this->findByModel($guid);
         
-        $searchModel = new StudentActivitySearch;
-        $searchModel->student_id = $model->id;
-        $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
-
-        return $this->render('index', [
-                    'searchModel' => $searchModel,
-                    'dataProvider' => $dataProvider
-        ]);
     }
 
     public function findByModel($guid)
