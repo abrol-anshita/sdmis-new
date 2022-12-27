@@ -27,19 +27,28 @@ use common\models\StudentFee;
         <li class="is__form is__form__check-inc">
             <div class="radio pull-left">
                 <label>
-                    <input name="paymentMethod" id="exampleRadios2" value="<?= StudentFee::PAYMENT_MODE_IDBI ?>" type="radio">
-                    <span for="exampleRadios2">IDBI</span>
+                    <input name="paymentMethod" id="exampleRadios3" value="<?= StudentFee::PAYMENT_MODE_HDFC ?>" type="radio">
+                    <span for="exampleRadios2">HDFC</span>
                 </label>
             </div>
         </li>
         <li class="is__form is__form__check-inc">
             <div class="radio pull-left">
                 <label>
-                    <input name="paymentMethod" id="exampleRadios3" value="<?= StudentFee::PAYMENT_MODE_HDFC ?>" type="radio">
-                    <span for="exampleRadios2">HDFC</span>
+                    <input class="payu" name="paymentMethod" id="exampleRadios4" value="<?= \common\models\StudentFee::PAYMENT_MODE_ICICI ?>" type="radio" >
+                    <span for="exampleRadios4">ICICI</span>
                 </label>
             </div>
         </li>
+        <li class="is__form is__form__check-inc">
+            <div class="radio pull-left">
+                <label>
+                    <input name="paymentMethod" id="exampleRadios2" value="<?= StudentFee::PAYMENT_MODE_IDBI ?>" type="radio">
+                    <span for="exampleRadios2">IDBI</span>
+                </label>
+            </div>
+        </li>
+        
     </ul>
 </div>
 
