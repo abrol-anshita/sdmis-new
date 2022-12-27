@@ -235,6 +235,7 @@ class TmaController extends AppController
             'resultCount' => ModelCache::RETURN_ALL,
             'isVerified' => \common\models\Tma::IS_VERIFIED_YES,
             'isDeleted' => \common\models\Tma::IS_DELETED_NO,
+            'isActive' => \common\models\Tma::IS_ACTIVE_YES,
             'academicYearCode' => $blockData['academicYearCode']
         ]);
         return $tmaPapers;
