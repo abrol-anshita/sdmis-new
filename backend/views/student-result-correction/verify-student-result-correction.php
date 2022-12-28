@@ -3,9 +3,14 @@ use yii\helpers\Url;
 use yii\helpers\Html;
 use yii\bootstrap\ActiveForm;
 use common\models\Student;
+use common\models\StudentResultCorrectionDocument;
 
 $this->registerJs('StudentResultCorrectionController.createUpdate();');
 $this->title = $title;
+$studentDocStatus = [
+    StudentResultCorrectionDocument::IS_APPROVED_NO,
+    StudentResultCorrectionDocument::IS_REJECTED_YES
+];
 ?>
 <?php
 $form = ActiveForm::begin([
@@ -24,21 +29,15 @@ $form = ActiveForm::begin([
             <div class="is__accordion">
                 <div id="accordion">
                     <div class="card">
-                       
-                        <div class="card-header is__accordion__header" id="headingOne">
-                            <h5 class="mb-0">
-                                <button class="btn btn-link" data-toggle="collapse" data-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
-                                    <span class="is__accordion__header--icon"><i class="fa fa-files-o"></i></span>
-                                    <span class="is__accordion__header--title"> Details</span>
-                                </button>
-                            </h5>
-                        </div>
-
                         <div id="collapseOne" class="collapse show" aria-labelledby="headingOne" data-parent="#accordion">
                             <div class="card-body">
                                 <div class="is__form white--bg">
                                     <div class="row">     
-                                        <div class="col-12">
+                                        <div class="col-6 document__withdata"">
+                                            <?php
+                                            if (in_array($studentDocStatus[\common\models\StudentResultCorrectionDocument::SUPPORTING_DOCUMENT], $studentDocStatus)) {
+                                             
+                                                ?>
                                             <?=
                                                     $form->field($model, 'supporting_document', [
                                                     'template' => "{label}\n <div class='custom-upload'><input id='supportDocument1' type='text' class='form-control is__form__field inputUpload' placeholder='Upload your file' /><label><span class='custom-upload--button'><i class='fa fa-upload'></i> Browse…{input}</span></label></div> <span class='upload-info'>(Type: JPG/JPEG/PNG/GIF, Max Size : 1MB)</span> \n{hint}\n{error}",
@@ -47,7 +46,37 @@ $form = ActiveForm::begin([
                                                     ->fileInput(['class' => 'd-none upload',])
                                                     ->label("<span class='is__form__label--title'>$documentLabel1</span>")
                                             ?>
-                                        </div>
+                                            <?php
+                                            }
+                                            else {
+                                                echo '<span class="is__form__label--title">Supporting Document</span>';
+                                            }
+                                            ?> 
+                                            <?php if (!empty($studentDocuments[\common\models\StudentResultCorrectionDocument::SUPPORTING_DOCUMENT])) { ?>
+                                                <div class="document__data">
+                                                    <div class="document__data--image">
+                                                        <h4>Document</h4>
+                                                        <figure data-fancybox="gallery" href="<?= Yii::$app->amazons3->getPrivateMediaUrl($studentDocuments[\common\models\StudentResultCorrectonDocument::SUPPORTING_DOCUMENT]) ?>">
+                                                            <img  src="<?= Yii::$app->amazons3->getPrivateMediaUrl($studentDocuments[\common\models\StudentResultCorrectonDocument::SUPPORTING_DOCUMENT]) ?>">
+                                                        </figure>
+                                                    </div>
+                                       
+                                                </div>
+                                                <?php
+                                            }
+                                            else {
+                                                ?>
+                                             </div>
+                                                <div class="col-6 document__withdata"">
+                                                    <div class="document__data--image">
+                                                        <h4>Preview</h4>
+                                                        <figure>
+                                                            <img height="100px" width="100px" id="identity-document-image" src="<?= Yii::$app->params['staticHttpPath'] . '/dist/images/avatar.png' ?>">
+                                                        </figure>
+                                                    </div>
+                                                </div>
+                                            <?php } ?>
+                                       
                                         
                                         <div class="col-12">
                                                     <?=
