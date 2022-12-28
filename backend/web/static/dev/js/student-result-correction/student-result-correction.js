@@ -423,7 +423,7 @@ StudentResultCorrectionController.CreateUpdate = (function($) {
             } else {
                 $("#supportDocument1").val(filename.replace("C:\\fakepath\\", ""));
             }
-            StudentResultCorrectionController.previewImage(this, 'identity-document-image');
+            StudentResultCorrectionController.previewImage(this, 'support-document-image1');
         });
         $('.upload2').on('change', function () {
             var filename = $(".upload2").val();
@@ -432,6 +432,7 @@ StudentResultCorrectionController.CreateUpdate = (function($) {
             } else {
                 $("#supportDocument2").val(filename.replace("C:\\fakepath\\", ""));
             }
+            StudentResultCorrectionController.previewImage(this, 'support-document-image2');
         });
         $('.upload3').on('change', function () {
             var filename = $(".upload3").val();
@@ -440,6 +441,7 @@ StudentResultCorrectionController.CreateUpdate = (function($) {
             } else {
                 $("#supportDocument3").val(filename.replace("C:\\fakepath\\", ""));
             }
+            StudentResultCorrectionController.previewImage(this, 'support-document-image3');
         });
         $('.upload4').on('change', function () {
             var filename = $(".upload4").val();
@@ -448,6 +450,7 @@ StudentResultCorrectionController.CreateUpdate = (function($) {
             } else {
                 $("#supportDocument4").val(filename.replace("C:\\fakepath\\", ""));
             }
+            StudentResultCorrectionController.previewImage(this, 'support-document-image4');
         });
     };
     return {

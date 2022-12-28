@@ -13,7 +13,7 @@ $studentModel = \common\models\Student::findById($model->student_id, $params);
           
             ?>       
         <li>
-        <a class="dropdown-item" href="<?= \yii\helpers\Url::toRoute(['student-result-correction/verify-student-result-correction']) ?>">
+        <a class="dropdown-item" href="<?= \yii\helpers\Url::toRoute(['student-result-correction/verify-student-result-correction']) ?>?guid=<?= $model->guid ?>">
             <i class="fa fa-thumbs-up"></i>&nbsp;&nbsp;Verify Request
         </a>
         </li>
