@@ -1,0 +1,142 @@
+<?php
+
+namespace common\models;
+
+use Yii;
+use common\models\base\StudentResultCorrectionDocument as BaseStudentResultCorrectionDocument;
+
+/**
+ * Description of StudentResultCorrectionDocument
+ *
+ * @author Gaurvi Jain
+ */
+class StudentResultCorrectionDocument extends BaseStudentResultCorrectionDocument
+{
+    const IS_APPROVED_NO = 0;
+    const IS_APPROVED_YES = 1;
+    const IS_REJECTED_YES = 2;
+    const SUPPORTING_DOCUMENT =1;
+    const SUPPORTING_DOCUMENT2 =2;
+    const SUPPORTING_DOCUMENT3 =3;
+    const SUPPORTING_DOCUMENT4 =4;
+    
+    
+    private static function findByParams($params = [])
+    {
+        $modelAQ = self::find();
+        $tableName = self::tableName();
+
+        if (isset($params['selectCols']) && !empty($params['selectCols'])) {
+            $modelAQ->select($params['selectCols']);
+        }
+        else {
+            $modelAQ->select($tableName . '.*');
+        }
+        
+        if (isset($params['id'])) {
+            $modelAQ->andWhere($tableName . '.id =:id', [':id' => $params['id']]);
+        }
+
+        if (isset($params['studentresultcorrectionId'])) {
+            $modelAQ->andWhere($tableName . '.student_result_correctionid =:studentresultcorrectionId', [':studentresultcorrectionId' => $params['studentresultcorrectionId']]);
+        }
+        
+        if (isset($params['mediaId'])) {
+            $modelAQ->andWhere($tableName . '.media_id =:mediaId', [':mediaId' => $params['mediaId']]);
+        }
+        
+        if (isset($params['isPendingOrRejected'])) {
+            $modelAQ->andWhere(['IN', $tableName.'.is_approved', [self::IS_APPROVED_NO, self::IS_REJECTED_YES]]);
+        }
+        
+        if (isset($params['rejectedOnly'])) {
+            $modelAQ->andWhere($tableName . '.is_approved =:rejectedOnly', [':rejectedOnly' => self::IS_REJECTED_YES]);
+        }
+        
+        if (isset($params['pendingOnly'])) {
+            $modelAQ->andWhere($tableName.'.is_approved = :pendingOnly', [':pendingOnly' => self::IS_APPROVED_NO]);
+        }
+        
+        if (isset($params['pending'])) {
+            $modelAQ->andWhere(['IN', $tableName.'.is_approved', [self::IS_APPROVED_NO, ]]);
+            $modelAQ->andWhere($tableName.'.is_approved != :noRejected ', ['noRejected' => self::IS_REJECTED_YES]);
+        }
+        
+        if (isset($params['joinMedia'])) {
+            $modelAQ->innerJoin('media', 'media.id = student_result_correction_document.media_id');
+        }
+        else if(isset($params['leftJoinMedia'])) {
+            $modelAQ->leftJoin('media', 'media.id = student_result_correction_document.media_id');
+        }
+
+        if (isset($params['modifiedBy'])) {
+            $modelAQ->andWhere($tableName . '.modified_by =:modifiedBy', [':modifiedBy' => $params['modifiedBy']]);
+        }
+        
+        if (isset($params['modifiedDate'])) {
+            $modelAQ->andWhere($tableName . '.modified_date =:modifiedDate', [':modifiedDate' => $params['modifiedDate']]);
+        }
+        
+        $rawSql = $modelAQ->createCommand()->getRawSql();
+        if($rawSql == 'SELECT `student_result_correction_document`.* FROM `student_result_correction_document`'){
+            throw new \components\exceptions\AppException('Student Document Model parameter empty case.');
+        }
+
+        return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
+    }
+
+    public static function findByStudentResultCorrectionId($studentresultcorrectionId, $params = [])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['studentresultcorrectionId' => $studentresultcorrectionId], $params));
+    }
+    
+    public static function SaveDocument($studentresultcorrectionId, $mediaId)
+    {
+        $model = self::findByStudentresultcorrectionId($studentresultcorrectionId, [
+            'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT,
+        ]);
+        if(empty($model)){
+            $model = new \common\models\StudentResultCorrectionDocument();
+            $model->student_result_correction_id = $studentresultcorrectionId;
+            $model->is_approved = self::IS_APPROVED_YES;
+            $model->media_id = $mediaId;
+        if($model->save()){
+            return true;
+        }
+        return false;
+    }
+    }
+    
+    public static function getDocuments($studentresultcorrectionId, $params = [])
+    {
+        $queryParams = [
+            'selectCols' => 'student_result_correction_document.*, media.cdn_path, media.id AS mediaId, media.created_on',
+            'leftJoinMedia' => TRUE,
+            'studentresultcorrectionId' => $studentresultcorrectionId,
+            'resultCount' => caching\ModelCache::RETURN_ALL
+        ];
+
+        return self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
+    }
+ 
+    public static function getDocumentCount($studentresultcorrectionId)
+    {
+        $count = self::findByStudentResultCorrectionId($studentresultcorrectionId, [
+            'countOnly' => 1
+        ]);
+        if(!empty($count) && $count > 0){
+            return $count;
+        }
+        return 0;
+    }
+    
+    public static function getDocumentStatus($studentresultcorrectionId)
+    {
+        //Yii::$app->cache->executeCommand('FLUSHALL');
+        $data = \common\models\StudentResultCorrectionDocument::getDocuments($studentresultcorrectionId);
+        $dataStatus = \yii\helpers\ArrayHelper::map($data, 'type', 'is_approved');
+        
+        return $dataStatus;   
+    }
+    
+}
