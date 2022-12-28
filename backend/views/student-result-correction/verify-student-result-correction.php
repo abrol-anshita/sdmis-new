@@ -2,8 +2,6 @@
 use yii\helpers\Url;
 use yii\helpers\Html;
 use yii\bootstrap\ActiveForm;
-use common\models\Student;
-use common\models\StudentResultCorrectionDocument;
 
 $this->registerJs('StudentResultCorrectionController.createUpdate();');
 $label = "Student Result Correction";
@@ -37,7 +35,7 @@ $this->params['breadcrumb'][] = ['label' => $title, 'class' => 'active'];
                     'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']]
                     )
                     ->fileInput(['class' => 'd-none upload',])
-                    ->label("<span class='is__form__label--title'>$documentLabel1</span>")
+                    ->label("<span class='is__form__label--title'>Supporting Document 1</span>")
             ?>
         </div>
         <div class="col-6 document__withdata"">
@@ -55,7 +53,7 @@ $this->params['breadcrumb'][] = ['label' => $title, 'class' => 'active'];
                     'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']]
                     )
                     ->fileInput(['class' => 'd-none upload2',])
-                    ->label("<span class='is__form__label--title'>$documentLabel2</span>")
+                    ->label("<span class='is__form__label--title'>Supporting Document 2</span>")
             ?>
         </div>
         <div class="col-6 document__withdata"">
@@ -73,7 +71,7 @@ $this->params['breadcrumb'][] = ['label' => $title, 'class' => 'active'];
                     'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']]
                     )
                     ->fileInput(['class' => 'd-none upload3',])
-                    ->label("<span class='is__form__label--title'>$documentLabel3</span>")
+                    ->label("<span class='is__form__label--title'>Supporting Document 3</span>")
             ?>
         </div>
         <div class="col-6 document__withdata"">
@@ -91,7 +89,7 @@ $this->params['breadcrumb'][] = ['label' => $title, 'class' => 'active'];
                     'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']]
                     )
                     ->fileInput(['class' => 'd-none upload4',])
-                    ->label("<span class='is__form__label--title'>$documentLabel4</span>")
+                    ->label("<span class='is__form__label--title'>Supporting Document 4</span>")
             ?>
         </div>
            <div class="col-6 document__withdata"">
@@ -109,8 +107,8 @@ $this->params['breadcrumb'][] = ['label' => $title, 'class' => 'active'];
                     'class' => 'form-control',
                     'rows' => 10,
                     'style' => 'height:auto !important;',
-                    'placeholder' => 'Student Result Verified !',
-                    'value' => 'Student Result Verified Submitted !'
+                    'placeholder' => 'Student Result Correction Verified !',
+                    'value' => 'Student Result Correction Verified !'
                 ])->label('<span class="is__form__label--title">Comments (If any)</span>');
                 ?>
             </div>

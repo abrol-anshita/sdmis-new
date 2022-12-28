@@ -138,6 +138,7 @@ class StudentResultCorrectionController extends AdminController
         
         return \components\Helper::outputJsonResponse(['success' => 1]);
      }
+     
      public function actionSendEmail()
     {
         $postParams = Yii::$app->request->post();
@@ -185,6 +186,7 @@ class StudentResultCorrectionController extends AdminController
 
         return \components\Helper::outputJsonResponse(['success' => 1]);
     }
+    
     public function actionView($guid)
     {
         $model = $this->findByModel($guid);
@@ -197,16 +199,23 @@ class StudentResultCorrectionController extends AdminController
                     'actionUrl' => $actionUrl
         ]);
     }
-    public function actionVerifyStudentResultCorrection()
+    
+    public function actionVerifyStudentResultCorrection($guid)
     {
-        
         $title = "Student Result Correction";
-        $label1 = 'Supporting Document 1';
-        $label2 = 'Supporting Document 2';
-        $label3 = 'Supporting Document 3';
-        $label4 = 'Supporting Document 4';
-        $model = new \backend\models\VerifyStudentResultCorrectionForm;
         
+        $model = new \backend\models\VerifyStudentResultCorrectionForm;
+        $studentResultCorrection = StudentResultCorrection::findByGuid($guid, [
+                            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
+       
+       
+        if(empty($studentResultCorrection)){
+            throw new \components\exceptions\AppException("Invalid Request.");
+        }
+        
+        if($studentResultCorrection->status == StudentResultCorrection::STATUS_VERIFIED){
+             //throw new \components\exceptions\AppException("This request is already verified");
+        }
         if (Yii::$app->request->isPost && $model->load(Yii::$app->request->post()) && $model->validate()) {
          
             $postParams = Yii::$app->request->post();
@@ -219,45 +228,53 @@ class StudentResultCorrectionController extends AdminController
             $model->supporting_document_4 = UploadedFile::getInstance($model, 'supporting_document_4');
             
             if ($model->validate()) {
-                $media_id = $model->uploadFile();
-                
-                $model->supporting_document_2 = UploadedFile::getInstance($model, 'supporting_document_2');
-                $document2 = $model->uploadSecondDocument();
-               
-                $model->supporting_document_3 = UploadedFile::getInstance($model, 'supporting_document_3');
-                $document3 = $model->uploadThirdDocument();
-                
-                $model->supporting_document_4 = UploadedFile::getInstance($model, 'supporting_document_4');
-                $document4 = $model->uploadFourthDocument();
-                 
+                $media_id = $model->uploadFile($model->supporting_document);
                 if($media_id > 0){
                   $docs[] = $media_id;    
                 }
+                $document2 = $model->uploadFile($model->supporting_document_2);
                 if ($document2){
                    $docs[] = $document2; 
                 }
+                $document3 = $model->uploadFile($model->supporting_document_3);
                 if ($document3){
                    $docs[] = $document3; 
                 }
+                $document4 = $model->uploadFile($model->supporting_document_4);
                 if ($document4){
                    $docs[] = $document4; 
                 }
-                print_r($docs);exit;
-//                else{
-//                    $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
-//                }
+               
+                $transaction = \Yii::$app->db->beginTransaction();
+
+                try {
+                    $resultCorrectionId = $studentResultCorrection->id;
+                    $studentResultCorrection->status = StudentResultCorrection::STATUS_VERIFIED;
+                    $model->saveDocuments($resultCorrectionId, $docs);
+                    if ($studentResultCorrection->save(TRUE, ['status'])) {
+                        (new \common\models\LogStudentResultCorrection)->saveLog([
+                            'student_result_correction_id' => $resultCorrectionId,
+                            'application_status' => StudentResultCorrection::STATUS_VERIFIED,
+                            'comments' => $postParams['VerifyStudentResultCorrectionForm']['comments'],
+                            'user_by' => Yii::$app->user->id
+                        ]);
+                    }
+                    $transaction->commit();
+                     $this->setSuccessMessage('Record Verified successfully');
+                     return $this->redirect(\yii\helpers\Url::toRoute(['student-result-correction/view', 'guid' => $guid]));
+                }
+                catch (\Exception $ex) {
+                    $transaction->rollBack();
+                    throw new \components\exceptions\AppException($ex->getMessage());
+                }
+
             }
         }
             $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
             return $this->render('verify-student-result-correction', [
                     'model' => $model,
                     'title' => $title,
-                    'documentLabel1' => $label1,
-                    'documentLabel2' => $label2,
-                    'documentLabel3' => $label3,
-                    'documentLabel4' => $label4,
+                  
         ]);   
-            
-            
     }  
 }
