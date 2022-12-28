@@ -213,7 +213,7 @@ class StudentResultCorrectionController extends AdminController
               //echo "<pre>";
               //print_r( $postParams);exit;
             $model->load(Yii::$app->request->post());
-            $model->supporting_document = UploadedFile::getInstance($model, 'supporting_document');
+            $model->supporting_document =   UploadedFile::getInstance($model, 'supporting_document');
             $model->supporting_document_2 = UploadedFile::getInstance($model, 'supporting_document_2');
             $model->supporting_document_3 = UploadedFile::getInstance($model, 'supporting_document_3');
             $model->supporting_document_4 = UploadedFile::getInstance($model, 'supporting_document_4');
