@@ -1770,6 +1770,12 @@ class AdminSidebarWidget extends Widget
                         'name' => 'Subject Expert And Subject Wise TMA Allocation And Evaluation Report',
                         'target' => '_blank',
                     ],
+                    [
+			            'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/auth/subject-expert-evaluated-tma-of-other-ai']),
+                        'name' => 'Subject Expert Evaluation TMA For Other AI Report',
+                        'target' => '_blank',
+                    ],
 //                    [
 //                        'icon' => 'fa fa-angle-double-right',
 //                        'url' => Url::toRoute(['/report/notification/pcp-centre']),

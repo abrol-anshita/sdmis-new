@@ -17,8 +17,8 @@ $this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
 $rcList = \common\models\Regional::getRegionalCenterDropdown();
 $studyCenterList = \common\models\StudyCenter::getStudyCenterDropdown([],true);
 $subject = \common\models\Subject::getSubjectDropdown(null,['isSecSrSecOnly'=>true]);
-
-
+$academicList = ['2021' => 2021, '2022' => 2022];
+$blockCodeList = common\models\Block::getBlockStreamDropdown(['streamCode' => common\models\Stream::STREAM_1CODE]);
 
 $this->registerJs('CommonStudentController.listing();');
 ?>
@@ -54,6 +54,30 @@ $this->registerJs('CommonStudentController.listing();');
                                                 <option value="">Study Centre</option>
                                                 <?php foreach ($studyCenterList as $code => $studyCenterName): ?>
                                                     <option value="<?= $code ?>" <?= (isset($queryParams['studyCenterCode']) && $queryParams['studyCenterCode'] == $code) ? 'selected' : '' ?>><?= $studyCenterName ?></option>
+                                                <?php endforeach; ?>
+                                            </select>                
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-grider design1">
+                                    <div class="form-group dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">    
+                                        <div class="form-group">
+                                            <select name="academicYearCode" class="chzn-select">
+                                                <option value="">Academic Year</option>
+                                                <?php foreach ($academicList as $year => $text): ?>
+                                                    <option value="<?= $year ?>" <?= (isset($queryParams['academicYearCode']) && $queryParams['academicYearCode'] == $year) ? 'selected' : '' ?>><?= $text ?></option>
+                                                <?php endforeach; ?>
+                                            </select>                
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-grider design1">
+                                    <div class="form-group dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">    
+                                        <div class="form-group">
+                                            <select name="blockCode" class="form-control chzn-select">
+                                                <option value="">Block</option>
+                                                <?php foreach ($blockCodeList as $key => $val): ?>
+                                                    <option value="<?= $key ?>" <?= (isset($queryParams['blockCode']) && $queryParams['blockCode'] == $key) ? 'selected' : '' ?>><?= $val ?></option>
                                                 <?php endforeach; ?>
                                             </select>                
                                         </div>
