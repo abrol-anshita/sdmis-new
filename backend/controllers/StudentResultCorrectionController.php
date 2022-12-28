@@ -8,6 +8,8 @@ use common\models\caching\ModelCache;
 use common\models\MessageTemplate;
 use common\models\Permission;
 use common\models\StudentResultCorrection;
+use yii\web\UploadedFile;
+use yii\helpers\ArrayHelper;
 
 /**
  * Description of StudentResultCorrectionController
@@ -195,4 +197,60 @@ class StudentResultCorrectionController extends AdminController
                     'actionUrl' => $actionUrl
         ]);
     }
+    public function actionVerifyStudentResultCorrection()
+    {
+        
+        $title = "Student Result Correction";
+        $label1 = 'Supporting Document 1';
+        $label2 = 'Supporting Document 2';
+        $label3 = 'Supporting Document 3';
+        $label4 = 'Supporting Document 4';
+        $model = new \backend\models\VerifyStudentResultCorrectionForm;
+        
+        if (Yii::$app->request->isPost && $model->load(Yii::$app->request->post()) && $model->validate()) {
+         
+            $postParams = Yii::$app->request->post();
+              //echo "<pre>";
+              //print_r( $postParams);exit;
+            $model->load(Yii::$app->request->post());
+            $model->supporting_document = UploadedFile::getInstance($model, 'supporting_document');
+            $model->supporting_document_2 = UploadedFile::getInstance($model, 'supporting_document_2');
+            $model->supporting_document_3 = UploadedFile::getInstance($model, 'supporting_document_3');
+            $model->supporting_document_4 = UploadedFile::getInstance($model, 'supporting_document_4');
+            
+            if ($model->validate()) {
+                $media_id = $model->uploadFile();
+                
+                $model->supporting_document_2 = UploadedFile::getInstance($model, 'supporting_document_2');
+                $document2 = $model->uploadSecondDocument();
+               
+                $model->supporting_document_3 = UploadedFile::getInstance($model, 'supporting_document_3');
+                $document3 = $model->uploadThirdDocument();
+                
+                $model->supporting_document_4 = UploadedFile::getInstance($model, 'supporting_document_4');
+                $document4 = $model->uploadFourthDocument();
+                 
+                if($media_id > 0){
+                    $postParams['StudentResultCorrectionForm']['supporting_document_2'] = $document2;
+                }else if($document2 > 0){
+                    $postParams['StudentResultCorrectionForm']['supporting_document_3'] = $document3;
+                }else if($document3 > 0){
+                    $postParams['StudentResultCorrectionForm']['supporting_document_4'] = $document4;
+                }else{
+                    $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
+                }
+            }
+        }
+            $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
+            return $this->render('verify-student-result-correction', [
+                    'model' => $model,
+                    'title' => $title,
+                    'documentLabel1' => $label1,
+                    'documentLabel2' => $label2,
+                    'documentLabel3' => $label3,
+                    'documentLabel4' => $label4,
+        ]);   
+            
+            
+    }  
 }
