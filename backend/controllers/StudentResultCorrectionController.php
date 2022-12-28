@@ -231,14 +231,21 @@ class StudentResultCorrectionController extends AdminController
                 $document4 = $model->uploadFourthDocument();
                  
                 if($media_id > 0){
-                    $postParams['StudentResultCorrectionForm']['supporting_document_2'] = $document2;
-                }else if($document2 > 0){
-                    $postParams['StudentResultCorrectionForm']['supporting_document_3'] = $document3;
-                }else if($document3 > 0){
-                    $postParams['StudentResultCorrectionForm']['supporting_document_4'] = $document4;
-                }else{
-                    $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
+                  $docs[] = $media_id;    
                 }
+                if ($document2){
+                   $docs[] = $document2; 
+                }
+                if ($document3){
+                   $docs[] = $document3; 
+                }
+                if ($document4){
+                   $docs[] = $document4; 
+                }
+                print_r($docs);exit;
+//                else{
+//                    $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
+//                }
             }
         }
             $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
