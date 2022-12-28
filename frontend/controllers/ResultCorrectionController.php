@@ -38,6 +38,10 @@ class ResultCorrectionController extends AppController
     }
     
     public function actionIndex(){
+//         \common\models\StudentResultCorrection::processAfterResultCorrectionPayment([
+//                    'studentId' => 3228302,
+//                    'studentFeeId' => 9578844,
+//                ]);exit;
         $mobileNo = Yii::$app->student->identity->mobile_no;
         $email = Yii::$app->student->identity->email;
         
@@ -64,6 +68,7 @@ class ResultCorrectionController extends AppController
             // Save Student Fee & Student Fee Detail
             $feesData = array();
             $feesData['totalFees'] = $fees['totalFees'];
+            $feesData['resultCorrectionId'] = $correction;
             //$feesData[\common\models\FeeDetail::RESULT_CORRECTION_FEE] = $eserviceFees['eservice_fee'];
             // Saving in EserviceDetails in Session
             
@@ -99,7 +104,7 @@ class ResultCorrectionController extends AppController
         ]);
     }
     
-       public function actionSendOtp()
+    public function actionSendOtp()
     {
         try {
             $params['name'] = Yii::$app->student->identity->name;

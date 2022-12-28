@@ -1219,6 +1219,15 @@ class Transaction extends BaseTransaction
                 ]);
             }
         }
+        elseif ($studentFeeModel->module == StudentFee::MODULE_RESULT_CORRECTION) {
+            $transactionModel = Transaction::findById($transactionId);
+            if ($transactionModel !== null) {
+                \common\models\StudentResultCorrection::processAfterResultCorrectionPayment([
+                    'studentId' => $transactionModel['student_id'],
+                    'studentFeeId' => $transactionModel['student_fees_id'],
+                ]);
+            }
+        }
 
         return true;
     }
@@ -1358,7 +1367,18 @@ class Transaction extends BaseTransaction
                 if (Yii::$app->id == "app-frontend") {
                     Yii::$app->email->sendTransactionSuccessEmail($model->id);
                 }
-            } elseif ($studentFeesModel->module == StudentFee::MODULE_RECHECK_FEE) {
+            }
+            elseif ($studentFeesModel->module == StudentFee::MODULE_RESULT_CORRECTION) {
+                \common\models\StudentResultCorrection::processAfterResultCorrectionPayment([
+                    'studentId' => $studentId,
+                    'studentFeeId' => $model->student_fees_id,
+                ]);
+                Yii::$app->session->remove('resultCorrectionParams');
+                if (Yii::$app->id == "app-frontend") {
+                    Yii::$app->email->sendTransactionSuccessEmail($model->id);
+                }
+            } 
+            elseif ($studentFeesModel->module == StudentFee::MODULE_RECHECK_FEE) {
                 $data = \yii\helpers\Json::decode($studentFeesModel->other_details);
                 if (!empty($data['submittedSubjects'])) {
                     if (!empty($data['publicExam']) && $data['publicExam'] == true) {

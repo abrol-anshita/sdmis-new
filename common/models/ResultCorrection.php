@@ -107,6 +107,7 @@ class ResultCorrection  extends BaseResultCorrection
     
      public static function calculateResultCorrectionFees( $params = []) 
     {
+        $totalFees = 0; 
         $admissionType = Student::ADMISSION_TYPE_DOMESTIC;
         if(!empty($params) && !empty($params['studentModel'])){
             $admissionType = $params['studentModel']->admission_type;

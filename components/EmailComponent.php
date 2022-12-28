@@ -735,6 +735,63 @@ class EmailComponent extends \yii\base\Component
         ];
         return $this->__sendEmail($emailParams);
     }
+    
+     public function sendResultCorrectionChangeSuccessEmail($studentResultCorrectionId)
+    {
+        $params['joinResultCorrection'] = true;
+        $params['selectCols'] = array('student_id', 'result_correction_id', 'result_correction.title', 'previous_details', 'updated_details', 'request_id', 'student_fee_id');
+        $details = \common\models\StudentResultCorrection::findById($studentResultCorrectionId, $params);
+        $studentModel = $this->findStudentModel($details['student_id']);
+        if ($studentModel === false) {
+            return false;
+        }
+
+        $templateModel = MessageTemplate::findByType(MessageTemplate::TEMPLATE_EMAIL, [
+            'service' => MessageTemplate::CORRECTION_CHANGE_PAYMENT,
+        ]);
+
+        if (empty($templateModel)) {
+            return false;
+        }
+
+        $transParams = [
+            'joinStudentFee' => 'innerJoin',
+            'module' => \common\models\StudentFee::MODULE_RESULT_CORRECTION,
+            'orderBy' => [
+                'transaction.is_consumed' => SORT_DESC,
+            ],
+            'limit' => 1,
+        ];
+        $transactionModel = \common\models\Transaction::findByStudentFeeId($details['student_fee_id'], $transParams);
+        if (empty($transactionModel)) {
+            return false;
+        }
+
+        $templateParams = [
+            'name' => $studentModel->name,
+            'referenceNo' => $studentModel->reference_no,
+            'stream' => \common\models\Stream::getStreamName($studentModel->stream_code),
+            'transactionId' => $transactionModel['transaction_id'],
+            'amount' => $transactionModel['amount'],
+            'date' => date('d-m-Y H:i:s', $transactionModel['created_on']),
+            'eservice_type' => $details['title'],
+            'request_id' => $details['request_id'],
+            'previous_details' => isset($details['previous_details']) ? $details['previous_details'] : '',
+            'new_details' => isset($details['updated_details']) ? $details['updated_details'] : '',
+            'staticPath' => $this->staticPath,
+            'content' => $templateModel['template'],
+        ];
+
+
+        $emailParams = [
+            'toName' => $studentModel->name,
+            'toEmail' => $studentModel->email,
+            'template' => $this->_buildTemplate($templateParams),
+            'subject' => $templateModel['title'],
+            'bccEmail' => $templateModel['bcc_email'],
+        ];
+        return $this->__sendEmail($emailParams);
+    }
 
     public function sendStudentEmail($studentId, $messageLogId)
     {

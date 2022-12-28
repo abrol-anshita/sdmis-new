@@ -9,6 +9,9 @@ Yii::$app->session->set('backUrl', Url::current([], TRUE));
 ?>
 
 <section class="widget__wrapper">
+     <div class="adm-c-alert__customized" >
+        <?= $this->render('/layouts/partials/flash-message.php') ?>
+    </div>
     <div class="is__review-container">
         <div class="fullwidth">
             <?php if (!empty(\Yii::$app->session->has('summaryUrl'))): ?> 

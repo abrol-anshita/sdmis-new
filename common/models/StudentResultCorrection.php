@@ -72,9 +72,13 @@ class StudentResultCorrection extends BaseStudentResultCorrection
         if (isset($params['studentId'])) {
             $modelAQ->andWhere($tableName . '.student_id =:studentId', [':studentId' => $params['studentId']]);
         }
-
+        
         if (isset($params['resultCorrectionId'])) {
             $modelAQ->andWhere($tableName . '.result_correction_id =:resultCorrectionId', [':resultCorrectionId' => $params['resultCorrectionId']]);
+        }
+
+        if (isset($params['subjectCode'])) {
+            $modelAQ->andWhere($tableName . '.subject_code =:subjectCode', [':subjectCode' => $params['subjectCode']]);
         }
 
         if (isset($params['studentFeeId'])) {
@@ -128,11 +132,11 @@ class StudentResultCorrection extends BaseStudentResultCorrection
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['guid' => $guid], $params));
     }
 
-
     public static function findByStudentId($studentId, $params = [])
     {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['studentId' => $studentId], $params));
     }
+    
     public static function getStatus()
     {
         return [
@@ -140,4 +144,90 @@ class StudentResultCorrection extends BaseStudentResultCorrection
             self::STATUS_VERIFIED => 'Verified'
         ];
     }
+    
+    /**
+     * called after successful payment of result correction
+     * to perform post payment steps
+     * @param type $params
+     * @throws \components\exceptions\AppException
+     */
+    public static function processAfterResultCorrectionPayment($params)
+    {
+        $studentFeeId = $params['studentFeeId'];
+        $studentId = $params['studentId'];
+        $status = 0;
+        $result = StudentFee::processAfterPayment($studentFeeId);
+        if ($result) {
+            $studentFeeModel = StudentFee::findById($studentFeeId);
+            $otherDetails = $studentFeeModel['other_details'];
+            $otherDetails = json_decode($otherDetails);
+            foreach ($otherDetails as $key => $val) {
+                try {
+                    $resultCorrectionId = $val->result_correction_id;
+                    $model = new StudentResultCorrection();
+                    $model->result_correction_id = $val->result_correction_id;
+                    $model->student_id = $val->student_id;
+                    $model->subject_code = $val->subject_code;
+                    $model->updated_details = isset($val->updated_details) ? $val->updated_details : '';
+                    $model->previous_details = isset($val->previous_details) ? $val->previous_details : '';
+                    $model->comments = isset($val->comments) ? $val->comments : '';
+                    $model->student_fee_id = $studentFeeId;
+                    $model->created_by = $studentId;
+                    $model->status = $status;
+                    
+                    $existSameEntry = self::findByStudentId($studentId, [
+                                'resultCorrectionId' => $val->result_correction_id,
+                                'studentFeeId' => $studentFeeId,
+                                'subjectCode' => $val->subject_code,
+                                'existOnly' => true
+                    ]);
+                    if ($existSameEntry) {
+                        return false;
+                    }
+                    if ($model->save()) {
+                        $studentResultCorrectionId = $model->id;
+                        self::generateRequestId($val->result_correction_id, $studentResultCorrectionId);
+                        self::sendReceiptEmail($studentResultCorrectionId, $val->result_correction_id);
+                    }
+                }
+                catch (Exception $ex) {
+                    return false;
+                }
+            }
+        }
+    }
+    
+     public static function generateRequestId($resultCorrectionId, $id)
+    {
+        $transaction = \Yii::$app->db->beginTransaction();
+        $year = date("y");
+        $month = date("m");
+        $day = date("d");
+        $resultCorrectionId = str_pad($resultCorrectionId, 2, '0', STR_PAD_LEFT);
+        $buildStr = $year . $month . $day . $resultCorrectionId;
+        try {
+            $query = "UPDATE student_result_correction AS s, (SELECT CONCAT('$buildStr', LPAD(IFNULL(SUBSTR(MAX(request_id), 9 , 4), 0)+1, 4, 0)) AS newRequestId FROM student_result_correction WHERE LEFT(request_id, 8) = '{$buildStr}') as mu
+                  SET s.request_id = mu.newRequestId WHERE s.id = $id";
+            Yii::$app->db->createCommand($query)->execute();
+            $transaction->commit();
+        }
+        catch (\Exception $ex) {
+            $transaction->rollBack();
+            throw $ex;
+        }
+
+        return true;
+    }
+    
+    
+    private static function sendReceiptEmail($studentResultCorrectionId, $resultCorrectionId)
+    {
+        if (\Yii::$app->id == "app-frontend") {
+            Yii::$app->email->sendResultCorrectionChangeSuccessEmail($studentResultCorrectionId);
+        }
+        else {
+            (new \components\EmailComponent)->sendResultCorrectionChangeSuccessEmail($studentResultCorrectionId);
+        }
+    }
+
 }

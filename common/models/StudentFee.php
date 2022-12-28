@@ -1030,8 +1030,8 @@ class StudentFee extends BaseStudentFee
         $model->other_details = $feesData['otherDetails'];
 
         
-        $accountHeadArr = AccountHead::getEserviceAccountHeadData(Yii::$app->student->identity, [
-            'eserviceId' => $feesData['eserviceId'],
+        $accountHeadArr = AccountHead::getResultCorrectionAccountHeadData(Yii::$app->student->identity, [
+            'resultCorrectionId' => $feesData['resultCorrectionId'],
         ]);
         if (empty($accountHeadArr)) {
             throw new \components\exceptions\AppException('Oops !! account head data is missing');

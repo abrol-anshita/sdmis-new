@@ -214,7 +214,7 @@ class StudentResultCorrectionController extends AdminController
         }
         
         if($studentResultCorrection->status == StudentResultCorrection::STATUS_VERIFIED){
-             //throw new \components\exceptions\AppException("This request is already verified");
+             throw new \components\exceptions\AppException("This request is already verified");
         }
         if (Yii::$app->request->isPost && $model->load(Yii::$app->request->post()) && $model->validate()) {
          

@@ -301,6 +301,26 @@ class AccountHead extends BaseAccountHead
     }
 
 
+     public static function getResultCorrectionAccountHeadData($studentModel, $params = [])
+    {
+        $list = [];
+        $list['accountHead'] = self::TYPE_RESULT;
+        
+        if(strlen($params['resultCorrectionId']) < 2){
+            $params['resultCorrectionId'] = '0'.$params['resultCorrectionId'];
+        }
+        $accountSubHeadCode = $list['accountHead'] . 0. . $params['resultCorrectionId']. self::SUB_REGISTRATION;
+        $isSubHeadExist = AccountHead::findByCode($accountSubHeadCode, [
+                    'existOnly' => TRUE
+        ]);
+        //die($accountSubHeadCode);
+        if (!$isSubHeadExist) {
+            throw new \components\exceptions\AppException('Oops !! No Sub heads found.');
+        }
+        $list['accountSubHead'] = $accountSubHeadCode;
+        return $list;
+    }
+    
     public static function getAccountHeadTitleDropdown($params = [])
     {  
        $queryParams = [
