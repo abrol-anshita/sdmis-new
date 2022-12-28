@@ -43,7 +43,7 @@ class VerifyStudentResultCorrectionForm extends Model
        //$studentId = Yii::$app->student->identity->id;
        // $response = [];
         if (\Yii::$app->request->isPost) {
-            $uploadDir = \Yii::$app->params['upload.dir'] . "/" . \Yii::$app->params['upload.dir.tempFolderName'];
+            $uploadDir = \Yii::$app->params['upload.dir.back'] . "/" . \Yii::$app->params['upload.dir.tempFolderName'];
             if (!empty($this->supporting_document)) {
                 $extension = $this->supporting_document->extension;
                 $fileName = time() . '_' . $this->supporting_document->baseName;
