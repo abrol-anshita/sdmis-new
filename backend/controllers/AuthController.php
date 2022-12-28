@@ -2067,6 +2067,9 @@ class AuthController extends AdminController
 
     public function actionSubjectExpertWiseAndSubjectWiseNumberOfTmaAllocatedAndEvaluated()
     {
+        ini_set("memory_limit", "-1");
+        set_time_limit(0);
+        
         $queryParams = Yii::$app->request->queryParams;
         $params = [];
 
@@ -2106,6 +2109,55 @@ class AuthController extends AdminController
         $records = \common\models\Student::getSubjectExpertWiseAndSubjectWiseNumberOfTmaAllocatedAndEvaluated( $params);
        
         return $this->render('subject-expert-wise-and-subject-wise-number-of-tma-allocated-and-evaluated.php', [
+                    'records' =>  $records,
+                    'pages' =>  $pages
+        ]);
+    }
+
+    public function actionSubjectExpertEvaluatedTmaOfOtherAi()
+    {
+        ini_set("memory_limit", "-1");
+        set_time_limit(0);
+
+        $queryParams = Yii::$app->request->queryParams;
+        $params = [];
+
+        if (isset($queryParams['regionalCode']) && !empty($queryParams['regionalCode'])) {
+            $params['regionalCode'] = $queryParams['regionalCode'];
+        }
+
+        if (isset($queryParams['studyCenterCode']) && !empty($queryParams['studyCenterCode'])) {
+            $params['studyCenterCode'] = $queryParams['studyCenterCode'];
+        }
+
+        if (isset($queryParams['subjectCode']) && !empty($queryParams['subjectCode'])) {
+            $params['subjectCode'] = $queryParams['subjectCode'];
+        }
+
+        if (isset($queryParams['blockCode']) && !empty($queryParams['blockCode'])) {
+            $params['blockCode'] = $queryParams['blockCode'];
+        }
+
+        if (isset($queryParams['academicYearCode']) && !empty($queryParams['academicYearCode'])) {
+            $params['academicYearCode'] = $queryParams['academicYearCode'];
+        }
+
+        $params['forceCache'] = true;
+        $params['cacheTime'] = \common\components\caching\base\Cache::CACHE_FOR_1HR;
+
+        $records = [];
+
+        $recordCountParams = $params;
+        $recordCountParams['countOnly'] = true;
+        $recordCountAll = \common\models\Student::getSubjectExpertEvaluatedTmaOfOtherAI($recordCountParams);
+        $pages = new \yii\data\Pagination(['totalCount' => $recordCountAll, 'pageSize' => \Yii::$app->params['paginationLimit']]);
+
+        $params['offset'] = $pages->offset; 
+        $params['limit'] = $pages->limit;
+
+        $records = \common\models\Student::getSubjectExpertEvaluatedTmaOfOtherAI($params);
+       
+        return $this->render('subject-expert-evaluated-tma-of-other-ai.php', [
                     'records' =>  $records,
                     'pages' =>  $pages
         ]);

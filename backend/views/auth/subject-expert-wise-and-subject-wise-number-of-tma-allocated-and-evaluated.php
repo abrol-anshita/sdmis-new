@@ -65,7 +65,7 @@ $this->registerJs('CommonStudentController.listing();');
                                             <select name="academicYearCode" class="chzn-select">
                                                 <option value="">Academic Year</option>
                                                 <?php foreach ($academicList as $year => $text): ?>
-                                                    <option value="<?= $year ?>" <?= (isset($queryParam['academicYearCode']) && $queryParam['academicYearCode'] == $year) ? 'selected' : '' ?>><?= $text ?></option>
+                                                    <option value="<?= $year ?>" <?= (isset($queryParams['academicYearCode']) && $queryParams['academicYearCode'] == $year) ? 'selected' : '' ?>><?= $text ?></option>
                                                 <?php endforeach; ?>
                                             </select>                
                                         </div>
@@ -77,7 +77,7 @@ $this->registerJs('CommonStudentController.listing();');
                                             <select name="blockCode" class="form-control chzn-select">
                                                 <option value="">Block</option>
                                                 <?php foreach ($blockCodeList as $key => $val): ?>
-                                                    <option value="<?= $key ?>" <?= (isset($queryParam['blockCode']) && $queryParam['blockCode'] == $key) ? 'selected' : '' ?>><?= $val ?></option>
+                                                    <option value="<?= $key ?>" <?= (isset($queryParams['blockCode']) && $queryParams['blockCode'] == $key) ? 'selected' : '' ?>><?= $val ?></option>
                                                 <?php endforeach; ?>
                                             </select>                
                                         </div>

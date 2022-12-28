@@ -4713,8 +4713,6 @@ class Student extends BaseStudent implements IdentityInterface
             'joinRegional' => 'innerjoin',
             'joinStudyCenter' => 'innerJoin',
             'joinSubjectExpert' => 'innerJoin',
-            'academicYearCode' => \common\models\AcademicYear::getActiveAcademicYearCode(\common\models\Stream::STREAM_1CODE),
-            'blockCode' => Block::STREAM_1BLOCK_1_CODE,
             'groupBy' => [
                 new \yii\db\Expression('CONCAT(regional.code, "-", regional.name)'),
                 'student.academic_year_code', 
@@ -4727,14 +4725,14 @@ class Student extends BaseStudent implements IdentityInterface
             'resultCount' => caching\ModelCache::RETURN_ALL
         ];
 
-        if(!empty($params['academicYearCode'])){
-            $queryParams['academicYearCode'] = $params['academicYearCode'];
+        if(isset($params['academicYearCode']) && !empty($params['academicYearCode'])){
+            $params['academicYearCode'] = $params['academicYearCode'];
         }else{
             $queryParams['academicYearCode'] = \common\models\AcademicYear::getActiveAcademicYearCode(\common\models\Stream::STREAM_1CODE);
         }
 
-        if(!empty($params['blockCode'])){
-            $queryParams['blockCode'] = $params['blockCode'];
+        if(isset($params['blockCode']) && !empty($params['blockCode'])){
+            $params['blockCode'] = $params['blockCode'];
         }else{
             $queryParams['blockCode'] = Block::STREAM_1BLOCK_1_CODE;
         }
@@ -4742,6 +4740,90 @@ class Student extends BaseStudent implements IdentityInterface
         $records = self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
         
         return $records;
+    }
+
+    public static function getSubjectExpertEvaluatedTmaOfOtherAI($params = [])
+    {
+
+        $subCols = [
+            "se.id subject_expert_id", 
+            "se.name subject_expert_name",
+            "CONCAT(`r`.`code`, '-', `r`.`name`) se_rc_code",
+            "se.study_center_id",
+            "sc.code se_ai_code",
+            "sc.name se_ai_name",
+            "sed.id sed_id"
+        ];
+        $subQuerySubjectExpert = (new \yii\db\Query())->select($subCols)
+        ->from('subject_expert se')
+        ->innerJoin('subject_expert_detail sed', 'sed.subject_expert_id = se.id')
+        ->innerJoin('`study_center` sc', 'sc.id = se.study_center_id')
+        ->innerJoin('`regional` r', 'sc.`regional_center_code` = r.`code`');
+
+        $cols = [
+            "CONCAT(`regional`.`code`, ' - ', `regional`.`name` ) StudentRCName", 
+            "`student`.`academic_year_code` academicYear",
+            "`student`.`stream_code`", 
+            "`student`.`block_code` blockCode", 
+            "CONCAT(`subject`.`code`, '-', `subject`.`name`) AS subjectName",
+            "CONCAT( `study_center`.`code`, ' - ', `study_center`.`name` ) StudentAIName", 
+            "`sed`.`se_rc_code` AS `subject_expert_regional_code`",
+            "sed.se_ai_code AS subject_expert_ai_code",
+            "sed.se_ai_name AS subject_expert_ai_name", 
+            "sed.subject_expert_name AS subject_expert_name",
+            "`student`.`enrollment_no` Enrolment", 
+            "`student`.`name` student_name",
+        ];
+        
+        $query = (new \yii\db\Query())->select($cols)->distinct()
+        ->from('student')
+        ->innerJoin('study_center', 'study_center.id = student.study_center_id')
+        ->innerJoin('regional', 'study_center.`regional_center_code` = regional.`code`')
+        ->innerJoin('student_subject', 'student.id = student_subject.student_id')
+        ->innerJoin('subject', 'student_subject.subject_code = subject.code')
+        ->innerJoin(['sed' => $subQuerySubjectExpert], 'student_subject.`subject_expert_detail_id` = sed.sed_id')
+        ->where(
+            'student.`study_center_id` <> sed.`study_center_id` AND 
+            student_subject.`tma_evaluation_status` = 1',
+        );
+
+        if (isset($params['regionalCode']) && !empty($params['regionalCode'])) {
+            $query->andWhere('regional.code =:regionalCode', [':regionalCode' => $params['regionalCode']]);
+        }
+
+        if (isset($params['studyCenterCode']) && !empty($params['studyCenterCode'])) {
+            $query->andWhere('study_center.code =:studyCenterCode', [':studyCenterCode' => $params['studyCenterCode']]);
+        }
+
+        if (isset($params['subjectCode']) && !empty($params['subjectCode'])) {
+            $query->andWhere('student_subject.subject_code =:subjectCode', [':subjectCode' => $params['subjectCode']]);
+        }
+
+        if(isset($params['academicYearCode']) && !empty($params['academicYearCode'])){
+            $query->andWhere('student.academic_year_code =:academicYearCode', [':academicYearCode' => $params['academicYearCode']]);
+        }else{
+            $query->andWhere('student.academic_year_code = 2022');
+        }
+
+        if(isset($params['blockCode']) && !empty($params['blockCode'])){
+            $query->andWhere('student.block_code =:blockCode', [':blockCode' => $params['blockCode']]);
+        }else{
+            $query->andWhere('student.block_code = 11');
+        }
+
+        if (isset($params['offset']) && $params['offset'] >= 0) {
+            $query->offset($params['offset']);
+        }
+
+        if (isset($params['limit']) && $params['limit'] > 0) {
+            $query->limit($params['limit']);
+        }
+
+        if (isset($params['countOnly']) && $params['countOnly']) {
+            return $query->count();
+        }
+
+        return $query->all();
     }
 }
 
