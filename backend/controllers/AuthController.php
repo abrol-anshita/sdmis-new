@@ -1662,12 +1662,17 @@ class AuthController extends AdminController
             if (empty($blockData)) {
                 throw new \components\exceptions\AppException("No Data Found For This Academic Year and Block");
             }
+            $params['offset'] = $pages->offset;
+            $params['limit'] = $pages->limit;
+
+            $params['forceCache'] = true;
+            $params['cacheTime'] = \common\components\caching\base\Cache::CACHE_FOR_1HR;
+
             $records = \common\models\Student::getTmaAllocationAndEvaluationStatusReport($regionalCenterCode, $params, $blockData);
             $recordCountAll = count($records);
             $pages = new \yii\data\Pagination(['totalCount' => $recordCountAll, 'pageSize' => \Yii::$app->params['paginationLimit']]);
 
-            $params['offset'] = $pages->offset;
-            $params['limit'] = $pages->limit;
+            
         }
         return $this->render('tma-allocation-and-evaluation-status-report.php', [
             'records' =>  $records,
@@ -1720,12 +1725,17 @@ class AuthController extends AdminController
 
             $blockData = \common\models\BlockDate::getBlockAndAcademicYear($queryParams);
 
+            $params['offset'] = $pages->offset;
+            $params['limit'] = $pages->limit;
+
+            $params['forceCache'] = true;
+            $params['cacheTime'] = \common\components\caching\base\Cache::CACHE_FOR_1HR;
+
             $records = \common\models\Student::getTmaAllocationAndEvaluationStatusReportAiWise($regionalCenterCode, $studyCenterCode, $params, $blockData);
             $recordCountAll = count($records);
             $pages = new \yii\data\Pagination(['totalCount' => $recordCountAll, 'pageSize' => \Yii::$app->params['paginationLimit']]);
 
-            $params['offset'] = $pages->offset;
-            $params['limit'] = $pages->limit;
+            
         }
         // die('sdfsdssssd');
         return $this->render('tma-allocation-and-evaluation-status-report-ai-wise.php', [
@@ -1925,6 +1935,10 @@ class AuthController extends AdminController
 
         $params['offset'] = $pages->offset;
         $params['limit'] = $pages->limit;
+
+        $params['forceCache'] = true;
+        $params['cacheTime'] = \common\components\caching\base\Cache::CACHE_FOR_1HR;
+        
         $records = \common\models\Student::getRcWiseSeatsAllocatedAndUtilizedReport($regionalCenterCode, $params);
         //    }
 
@@ -2055,6 +2069,9 @@ class AuthController extends AdminController
 
         $params['offset'] = $pages->offset;
         $params['limit'] = $pages->limit;
+
+        $params['forceCache'] = true;
+        $params['cacheTime'] = \common\components\caching\base\Cache::CACHE_FOR_1HR;
 
         $records = \common\models\Student::getSubjectWiseNumberOfStudentsReport($regionalCenterCode, $params);
 
