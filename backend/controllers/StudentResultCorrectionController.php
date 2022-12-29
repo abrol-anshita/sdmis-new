@@ -190,13 +190,12 @@ class StudentResultCorrectionController extends AdminController
     public function actionView($guid)
     {
         $model = $this->findByModel($guid);
-        $data = \common\models\StudentDocument::getDocuments($model->student_id);
-        $studentDocuments = \yii\helpers\ArrayHelper::map($data, 'type', 'cdn_path');
-        $actionUrl = "/student/view-details";
+        $data = \common\models\StudentResultCorrectionDocument::getDocuments($model->id);
+        $studentDocuments = $data[0]['cdn_path'];
+        
         return $this->render('view', [
                     'model' => $model,
-                    'studentDocuments' => $studentDocuments,
-                    'actionUrl' => $actionUrl
+                    'studentDocuments' => $studentDocuments, 
         ]);
     }
     

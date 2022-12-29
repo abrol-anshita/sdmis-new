@@ -38,7 +38,7 @@ class StudentResultCorrectionDocument extends BaseStudentResultCorrectionDocumen
         }
 
         if (isset($params['studentresultcorrectionId'])) {
-            $modelAQ->andWhere($tableName . '.student_result_correctionid =:studentresultcorrectionId', [':studentresultcorrectionId' => $params['studentresultcorrectionId']]);
+            $modelAQ->andWhere($tableName . '.student_result_correction_id =:studentresultcorrectionId', [':studentresultcorrectionId' => $params['studentresultcorrectionId']]);
         }
         
         if (isset($params['mediaId'])) {
