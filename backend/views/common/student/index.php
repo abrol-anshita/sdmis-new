@@ -428,7 +428,7 @@
                                     'template' => '<div class="action-bars dropdown show">'
                                     . '<a data-toggle="dropdown" class="dropdown-toggle" href="javascript:;" aria-expanded="false"><div class="action-bars__label"> <span class="icon fa fa-cog"></span> Action</div></a>'
                                     . '<ul class="dropdown-menu dropdown-withArrow dropdown-menu-right">'
-                                    . '{view}{bookStatus}{pcp-hall-ticket}{hall-ticket}{id-card}{transaction}{print}{login}{call}{processPayment}{processReference}{delete}{result_entry}{re-register}'
+                                    . '{view}{bookStatus}{pcp-hall-ticket}{hall-ticket}{id-card}{transaction}{print}{login}{call}{processPayment}{processReference}{delete}{result_entry}{re-register}{user-activity}'
                                     . '</ul>'
                                     . '</div>',
                                     'buttons' => [
@@ -491,6 +491,9 @@
                                                 return '';
                                             }
 
+                                        },
+                                        'user-activity' => function ($url, $model, $key) {
+                                            return '<li><a  class="dropdown-item" href="' . yii\helpers\Url::toRoute(['comment', 'guid' => $model->guid]) . '" target ="_blank"><i class="icon fa fa-key"></i> User Activity</a></li>';
                                         },
                                         're-register' => function ($url, $model, $key) {
 
