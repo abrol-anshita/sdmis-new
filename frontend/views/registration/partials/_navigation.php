@@ -685,7 +685,7 @@ use common\models\Student;
                                     </li>
                                     <li class="">
                                         <a href="<?= \Yii::$app->params['adminDomain'] ?>/auth/subject-expert-evaluated-tma-of-other-ai" target="_blank" > 
-                                            Subject Expert Evaluation TMA For Other AI Report
+                                            Subject Expert Evaluated TMA For Other AI Report
                                         </a> 
                                     </li>
                                     <li class="dropdown">
