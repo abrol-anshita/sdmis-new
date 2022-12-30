@@ -11,7 +11,7 @@ class StudentResultCorrection extends BaseStudentResultCorrection
 {
     const IS_NOT_PROCESS = 0;
     const STATUS_VERIFIED = 1;
-    
+    const STATUS_ASSIGNED = 2;
     /**
      * @inheritdoc
      */
@@ -141,7 +141,8 @@ class StudentResultCorrection extends BaseStudentResultCorrection
     {
         return [
             self::IS_NOT_PROCESS => 'Pending',
-            self::STATUS_VERIFIED => 'Verified'
+            self::STATUS_VERIFIED => 'Verified',
+            self::STATUS_ASSIGNED => 'Assigned'
         ];
     }
     
