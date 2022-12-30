@@ -88,11 +88,11 @@ var StudentResultCorrectionController = (function($) {
                 }
                 
                 $('#resultcorrectionModal').modal('show');
-                $('.notyMessage').html('Do you really want to Assign User Request?');
+                $('.notyMessage').html('Comments');
                 $(".chzn-select").chosen({width: '100%'});
 
                 var init = 0;
-                $('.comments').val('Assign To User Successfully');
+                $('.comments').val('Assign To User Successfully !');
                 $('.confirmMessage').off().on('click', function() {
                     var message = $('.comments').val();
                     //var user_id = $('.userid').val();

@@ -141,7 +141,8 @@ class StudentResultCorrection extends BaseStudentResultCorrection
     {
         return [
             self::IS_NOT_PROCESS => 'Pending',
-            self::STATUS_VERIFIED => 'Verified'
+            self::STATUS_VERIFIED => 'Verified',
+            self::STATUS_ASSIGNED => 'Assigned'
         ];
     }
     

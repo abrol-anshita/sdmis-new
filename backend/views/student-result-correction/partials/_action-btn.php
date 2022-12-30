@@ -6,11 +6,7 @@ use common\models\StudentResultCorrection;
 <div class="dropdown pull-right">
         <a class="btn btn-flat mb-3 btn-warning mb-3 text-light adm-u-pad19_14 small pull-right has-margin-right-10 small dropdown-toggle" href="javascript:;" data-toggle="dropdown">Action </a>
         <ul class="dropdown-menu" data-guid='<?= $model->guid; ?>'>
-        <li>
-            <a class="dropdown-item assignToUser" href="javascript:;">
-                <i class="fa fa-thumbs-up"></i>&nbsp;&nbsp;Assign To User
-            </a>
-            </li>
+            
         <?php if ($model->status == StudentResultCorrection::IS_NOT_PROCESS) :?>  
             
             <li>
@@ -19,6 +15,12 @@ use common\models\StudentResultCorrection;
             </a>
             </li>
         <?php endif; ?>
-            
+        <?php if ($model->status == StudentResultCorrection::STATUS_VERIFIED) : ?>
+            <li>
+            <a class="dropdown-item assignToUser" href="javascript:;">
+                <i class="fa fa-share-square"></i>&nbsp;&nbsp;Assign To User
+            </a>
+            </li>
+           <?php endif; ?>      
     </ul>
     </div>

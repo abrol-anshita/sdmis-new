@@ -5,7 +5,7 @@
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                     <span aria-hidden="true">&times;</span>
                 </button>
-                <h4 class="modal-title"><i class="fa fa-bell"></i>Message</h4>
+                <h4 class="modal-title"><i class="fa fa-bell"></i> Assign Result Correction To User</h4>
             </div>
             <div class="modal-body">
                 <?php

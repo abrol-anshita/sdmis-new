@@ -293,7 +293,7 @@ class StudentResultCorrectionController extends AdminController
             throw new \components\exceptions\AppException("Invalid Request.");
         }
         if($model->status == StudentResultCorrection::STATUS_ASSIGNED){
-             throw new \components\exceptions\AppException("This request is already verified");
+             throw new \components\exceptions\AppException("This request is already assigned to user ");
         }
         $status = StudentResultCorrection::STATUS_ASSIGNED;
         $comments = $postParams['comments'];
