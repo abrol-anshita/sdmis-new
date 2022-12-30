@@ -1773,7 +1773,7 @@ class AdminSidebarWidget extends Widget
                     [
 			            'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/auth/subject-expert-evaluated-tma-of-other-ai']),
-                        'name' => 'Subject Expert Evaluation TMA For Other AI Report',
+                        'name' => 'Subject Expert Evaluated TMA For Other AI Report',
                         'target' => '_blank',
                     ],
 //                    [
