@@ -190,8 +190,15 @@ class StudentResultCorrectionController extends AdminController
     public function actionView($guid)
     {
         $model = $this->findByModel($guid);
-        $data = \common\models\StudentResultCorrectionDocument::getDocuments($model->id);
-        $studentDocuments = $data[0]['cdn_path'];
+       
+        if(!empty($data) && (StudentResultCorrection::STATUS_VERIFIED) ){
+            $data = \common\models\StudentResultCorrectionDocument::getDocuments($model->id);        
+            $studentDocuments = $data[0]['cdn_path'];
+        }else 
+        {
+            $studentDocuments = '';
+        }
+            
         
         return $this->render('view', [
                     'model' => $model,
@@ -276,4 +283,29 @@ class StudentResultCorrectionController extends AdminController
                   
         ]);   
     }  
+    public function actionAssignToUser()
+    {
+        $postParams = Yii::$app->request->post();
+         //print_r($postParams);exit;
+        $requestGuid = $postParams['requestGuid'];
+         $model = $this->findByModel($postParams['requestGuid']);
+        if(empty($model)){
+            throw new \components\exceptions\AppException("Invalid Request.");
+        }
+        if($model->status == StudentResultCorrection::STATUS_ASSIGNED){
+             throw new \components\exceptions\AppException("This request is already verified");
+        }
+        $status = StudentResultCorrection::STATUS_ASSIGNED;
+        $comments = $postParams['comments'];
+       
+       
+        $model->status = $status;
+        $model->comments = $comments;
+         
+       
+         if ($model->save()) {
+                return \components\Helper::outputJsonResponse(['success' => 1]);
+            }
+        
+    }
 }
