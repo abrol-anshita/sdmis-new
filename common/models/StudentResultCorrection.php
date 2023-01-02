@@ -81,6 +81,11 @@ class StudentResultCorrection extends BaseStudentResultCorrection
             $modelAQ->andWhere($tableName . '.subject_code =:subjectCode', [':subjectCode' => $params['subjectCode']]);
         }
 
+        if (isset($params['joinSubject'])) {
+                $modelAQ->innerJoin('subject', 'subject.code = student_result_correction.subject_code');
+
+            }
+            
         if (isset($params['studentFeeId'])) {
             $modelAQ->andWhere($tableName . '.student_fee_id =:studentFeeId', [':studentFeeId' => $params['studentFeeId']]);
         }
@@ -94,7 +99,7 @@ class StudentResultCorrection extends BaseStudentResultCorrection
         }
 
         if (isset($params['joinStudent'])) {
-            $modelAQ->innerJoin('student', 'student.id = result_correction_id.student_id');
+            $modelAQ->innerJoin('student', 'student.id = student_result_correction.student_id');
         }
 
         if (isset($params['joinResultCorrection'])) {
@@ -111,6 +116,13 @@ class StudentResultCorrection extends BaseStudentResultCorrection
 
         if (isset($params['studentFeeIdIsNull'])) {
             $modelAQ->andWhere($tableName . '.student_fee_id IS NULL');
+        }
+        if (isset($params['joinStudentFee'])) {
+            $modelAQ->innerJoin('student_fee', 'student_fee.id = student_result_correction.student_fee_id');
+            //$modelAQ->andWhere('student_fee.module = :module', [':module' => StudentFee::MODULE_RESULT_CORRECTION]);
+            if (isset($params['joinTransaction'])) {
+                $modelAQ->innerJoin('transaction', 'transaction.student_fees_id = student_result_correction.student_fee_id');
+            }
         }
 
         $rawSql = $modelAQ->createCommand()->getRawSql();
@@ -230,5 +242,40 @@ class StudentResultCorrection extends BaseStudentResultCorrection
             (new \components\EmailComponent)->sendResultCorrectionChangeSuccessEmail($studentResultCorrectionId);
         }
     }
+    public static function getStudentResultCorrection($studentId)
+    {
+        $params = [
+            'selectCols' => array('student_result_correction.id', 'student_result_correction.guid','student_result_correction.subject_code','subject.name', 'student_result_correction.request_id','student_result_correction.created_on', 'result_correction.title', 'student_result_correction.student_fee_id', 'transaction.transaction_id', 'transaction.amount',
+                'previous_details', 'updated_details', 'student_result_correction.status'),
+            'studentId' => $studentId,
+            'joinStudentFee' => TRUE,            
+            'joinTransaction' => TRUE,
+            'joinResultCorrection' => TRUE,
+            'joinSubject' => TRUE,
+            'limit' => 1000,
+            'resultCount' => caching\ModelCache::RETURN_ALL
+        ];
 
+        $studentResultCorrectionModel = self::findByParams($params);
+        
+        return $studentResultCorrectionModel;
+    }
+    public static function getTransactionDetails($guid)
+    {
+        $params = [
+            'selectCols' => array('student.name', 'student.enrollment_no', 'student.reference_no','student_result_correction.subject_code','subject.name', 'student_result_correction.updated_details', 'student_result_correction.previous_details', 'student_result_correction.id', 'student_result_correction.request_id', 'transaction.amount', 'transaction.created_on', 'transaction.gateway_id'
+                , 'transaction.transaction_id', 'transaction.response', 'student_result_correction.result_correction_id', 'transaction.status', 'transaction.type', 'student_fee.module'),
+            'guid' => $guid,
+            'joinStudent' => TRUE,
+            'joinStudentFee' => TRUE,
+            'joinTransaction' => TRUE,
+            'joinResultCorrection' => TRUE,
+            'joinSubject' => TRUE,
+            'limit' => 1,
+            'resultCount' => caching\ModelCache::RETURN_ONE
+        ];
+
+        $result = self::findByParams($params);
+        return $result;
+    }
 }

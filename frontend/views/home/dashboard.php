@@ -413,6 +413,18 @@ $this->title = 'Dashboard';
                                         </div>
                                     </div>
                                     <?php endif; ?>
+                                    <div class="counters__wrapper__main--tile clr8">  
+                                        <div class="counters__wrapper__main--tile--icon"><span class="fa fa-edit"></span></div>
+                                        <div class="counters__wrapper__main--tile--title">
+                                            Result Correction
+                                        </div>
+                                        <div class="counters__wrapper__main--tile__action">
+                                            <ul>
+                                                <li><a class="counters__wrapper__main--tile__action--item" href="<?= yii\helpers\Url::toRoute(['/result-correction'])?>">Apply <span class="new--highlighterV2">New</span></a></li> 
+                                                <li><a class="counters__wrapper__main--tile__action--item" href="<?= yii\helpers\Url::toRoute(['/home/student-result-correction'])?>">My Request <span class="new--highlighterV2">New</span></a></li> 
+                                            </ul> 
+                                        </div>
+                                    </div>
                                      <div class="counters__wrapper__main--tile clr11">  
                                         <div class="counters__wrapper__main--tile--icon"><span class="fa fa-edit"></span></div>
                                         <div class="counters__wrapper__main--tile--title">

@@ -422,7 +422,19 @@ class HomeController extends AppController
             'eservices' => $eservices,
         ]);
     }
-
+    
+    public function actionStudentResultCorrection()
+    {
+        
+        $studentId = $this->studentId;
+       
+        $corrections = \common\models\StudentResultCorrection::getStudentResultCorrection($studentId);
+        //echo "<pre>";
+       // print_r($corrections);exit;
+        return $this->render('student-result-correction', [
+            'corrections' => $corrections,
+        ]);
+    }
     public function actionViewExamFee($guid, $feeId)
     {
         $feeId = Yii::$app->security->validateData($feeId, Yii::$app->params['hashKey']);

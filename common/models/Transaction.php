@@ -540,6 +540,7 @@ class Transaction extends BaseTransaction
                     StudentFee::MODULE_RECHECK_FEE,
                     StudentFee::MODULE_TMA_FEE,
                     StudentFee::MODULE_E_SERVICES,
+                    StudentFee::MODULE_RESULT_CORRECTION
                 ],
                 'limit' => self::LIMIT,
                 'orderBy' => [
@@ -592,6 +593,7 @@ class Transaction extends BaseTransaction
                     StudentFee::MODULE_RECHECK_FEE,
                     StudentFee::MODULE_TMA_FEE,
                     StudentFee::MODULE_E_SERVICES,
+                    StudentFee::MODULE_RESULT_CORRECTION
                 ],
                 'limit' => self::LIMIT,
                 'orderBy' => [
@@ -644,6 +646,7 @@ class Transaction extends BaseTransaction
                     StudentFee::MODULE_RECHECK_FEE,
                     StudentFee::MODULE_TMA_FEE,
                     StudentFee::MODULE_E_SERVICES,
+                    StudentFee::MODULE_RESULT_CORRECTION
                 ],
                 'limit' => self::LIMIT,
                 'orderBy' => [
@@ -696,6 +699,7 @@ class Transaction extends BaseTransaction
                     StudentFee::MODULE_RECHECK_FEE,
                     StudentFee::MODULE_TMA_FEE,
                     StudentFee::MODULE_E_SERVICES,
+                    StudentFee::MODULE_RESULT_CORRECTION
                 ],
                 'limit' => self::LIMIT,
                 'orderBy' => [
@@ -747,6 +751,7 @@ class Transaction extends BaseTransaction
                     StudentFee::MODULE_RECHECK_FEE,
                     StudentFee::MODULE_TMA_FEE,
                     StudentFee::MODULE_E_SERVICES,
+                    StudentFee::MODULE_RESULT_CORRECTION
                 ],
                 'limit' => self::LIMIT,
                 'orderBy' => [

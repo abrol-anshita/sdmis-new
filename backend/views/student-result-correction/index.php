@@ -153,6 +153,8 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
                                         'value' => function ($model) {
                                            if ($model->status === common\models\StudentResultCorrection::STATUS_VERIFIED) {
                                                 return '<div class="check-status green__color">Verified</div>';
+                                            }else if($model->status === common\models\StudentResultCorrection::STATUS_ASSIGNED){
+                                                return '<div class="check-status green__color">Assigned</div>';
                                             }
                                             else {
                                                 return '<div class="check-status red__color">Pending</div>';
