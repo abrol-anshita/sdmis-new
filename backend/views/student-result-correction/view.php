@@ -6,7 +6,7 @@ $this->registerJs('StudentResultCorrectionController.assignToUser();');
 Yii::$app->session->set('backUrl', Url::current([], TRUE));
 
 $docParams = [
-    'selectCols' => ['student_result_correction_document.*', 'media.cdn_path', 'media.id AS mediaId', 'media.created_on'],
+    'selectCols' => ['student_result_correction_document.*', 'media.cdn_path', 'media.id AS mediaId', 'media.created_on','media.modified_on'],
     'joinMedia' => TRUE,
     'resultCount' => \common\models\caching\ModelCache::RETURN_ALL
 ];
@@ -46,7 +46,7 @@ $studentDocuments = StudentResultCorrectionDocument::findByStudentResultCorrecti
                                 </small>
                             <br/>
                             <small>
-                              Modified On:<?= date('d-F h:i A', $doc['modified_date']); ?> 
+                              Modified On:<?= date('d-F h:i A', $doc['modified_on']); ?> 
                            
                             </small> 
                         </div>
