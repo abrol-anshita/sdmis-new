@@ -953,6 +953,7 @@ class StudentFee extends BaseStudentFee
             self::MODULE_SHORT_FEE => 'Short Fee',
             self::MODULE_E_SERVICES => 'E Service',
             self::MODULE_RE_APPEAR => 'Re Appear',
+            self::MODULE_RESULT_CORRECTION => 'Result Correction',
         ];
         return (isset($modulesList[$module])) ? $modulesList[$module] : '';
     }
@@ -1598,6 +1599,7 @@ class StudentFee extends BaseStudentFee
             self::MODULE_E_SERVICES => 'E Services',
             self::MODULE_RE_APPEAR => 'Re Appear',
             self::MODULE_ONDEMAND_BOOK => 'On Demand Book',
+            self::MODULE_RESULT_CORRECTION => 'Result Correction'
         ];
     }
 
