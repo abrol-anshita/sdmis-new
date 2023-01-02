@@ -1,9 +1,8 @@
 <?php
-
 use yii\helpers\Html;
 use yii\grid\GridView;
 use \yii\helpers\Url;
-$eserviceStatus = common\models\StudentEservice::getStatus(); 
+$correctionStatus = common\models\StudentResultCorrection::getStatus(); 
 ?>
 <div class="student-dashboard">
     <div class="container">
@@ -14,7 +13,7 @@ $eserviceStatus = common\models\StudentEservice::getStatus();
                    <div class="inner__wrapper">
                         <div class="row">
                             <div class="col-12">
-                                <div class="inner__wrapper__head">My E-Services</div>
+                                <div class="inner__wrapper__head">My Result Correction</div>
                                 <div class="inner__wrapper__main">
                                     <div class="document__wrapper fees__wrapper">
                                         <div class="fees__wrapper__block">
@@ -24,24 +23,26 @@ $eserviceStatus = common\models\StudentEservice::getStatus();
                                                     <thead>
                                                         <tr>
                                                             <th>S.No</th>
-                                                            <th>Title</th>
                                                             <th>Request Id</th>
-                                                            <th>Previous Details </th>
-                                                            <th>Updated Details</th>
+                                                            <th>Title</th>
+                                                            <th>Subject </th>
+                                                            <th>Request Date </th>
                                                             <th> Status </th>
                                                             <th>Action</th> 
                                                         </tr>
                                                     </thead>
                                                     <tbody>
-                                                      <?php $i = 0; foreach($eservices as $eservice): $i++; ?>
+                                                      <?php $i = 0; foreach($corrections as $correction): $i++; ?>
+                                                       <?php //echo "<pre>";print_r($correction);exit; ?>
                                                         <tr>
                                                             <td><?= $i ; ?></td>
-                                                            <td><?= $eservice['title'] ?></td>
-                                                            <td><?= $eservice['request_id'] ?></td>
-                                                            <td><?= $eservice['previous_details'] ?></td>
-                                                            <td><?= $eservice['updated_details'] ?></td>
-                                                            <td><?= $eserviceStatus[$eservice['status']]; ?></td>
-                                                            <td><?php echo Html::a('<i class="fa fa-file"></i>', yii\helpers\Url::toRoute(['/eservice/eservice-payment-receipt',  'receipt' => $eservice['guid']]), [
+                                                            
+                                                            <td><?= $correction['request_id'] ?></td>
+                                                            <td><?= $correction['title'] ?></td>
+                                                            <td><?= $correction['subject_code'].'-'.$correction['name'] ?></td>
+                                                           <td><?= date('d M Y H:i A',$correction['created_on']); ?></td>                             
+                                                            <td><?= $correctionStatus[$correction['status']]; ?></td>       
+                                                            <td><?php echo Html::a('<i class="fa fa-file"></i>', yii\helpers\Url::toRoute(['/result-correction/result-correction-payment-receipt',  'receipt' => $correction['guid']]), [
                                                         'title' => Yii::t('yii', 'Print'),
                                                         'target' => '_blank',
                                                         'class' => 'icons__edit'
@@ -65,5 +66,3 @@ $eserviceStatus = common\models\StudentEservice::getStatus();
         </div>
     </div>
 </div> 
-
-

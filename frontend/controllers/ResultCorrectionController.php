@@ -212,4 +212,23 @@ class ResultCorrectionController extends AppController
         }
     }
     
+    public function actionResultCorrectionPaymentReceipt($receipt){
+       $paymentDetails = \common\models\StudentResultCorrection::getTransactionDetails($receipt);
+       
+       if(empty($paymentDetails)){
+            throw new \components\exceptions\AppException('No paid data found !!');
+        }
+        $responseMode = json_decode($paymentDetails['response'], true);
+        if(!empty($responseMode['mode'])){
+            $paymentDetails['payment_mode'] = \common\models\Transaction::getPaymentModeName($responseMode['mode']);
+        }else{
+            $paymentDetails['payment_mode'] = $paymentDetails['type'];
+        }
+        
+       return $this->renderPartial('@common/views/receipt/payment-receipt', [
+           'paymentDetails' => $paymentDetails,
+           'studentModel' => $this->_studentModel
+        ]);
+    }
+    
 }
