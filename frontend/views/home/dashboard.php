@@ -300,7 +300,7 @@ $this->title = 'Dashboard';
                                                         <!-- <li><a href="< Url::toRoute(['home/ode-consent-instructions']) ?>" ><strong>ODE Consent < $isConsent ? ' (Submitted)' : '';?><span class="new--highlighterV2">New</span></strong></a></li> -->
                                                     <?php //endif;?>
                                                     <li>
-                                                     <?php 
+                                                    <?php 
                                                     $examFeePaid = StudentFee::checkStudentFeeStatus([
                                                                 'studentId' => $studentModel->id,
                                                                 'module' => StudentFee::MODULE_EXAM_FEE
@@ -317,7 +317,7 @@ $this->title = 'Dashboard';
                                                   $endDateTime = $blockDateModel['exam_fee_extended_date'];
                                                     ?>
                                                     <?php if($examFeePaid && $studentAccount)  { 
-                                                        if($currentDateTime > $startDateTime && $currentDateTime > $endDateTime){ ?>
+                                                        if(($currentDateTime > $startDateTime && $currentDateTime > $endDateTime) && ($studentModel->academic_year_code != AcademicYear::ACADEMIC_YEAR_2022 && $studentModel->block_code != Block::BLOCK_2CODE)){ ?>
                                                         <a href="<?= Url::toRoute(['/search/hall-ticket']) ?>" target="_blank"><strong>Hall Ticket(Theory)
                                                                 <span class="new--highlighterV2">New</span></strong></a>  
                                                       <?php }
@@ -480,7 +480,7 @@ $this->title = 'Dashboard';
                                         </div>
                                         <div class="counters__wrapper__main--tile__action">
                                             <ul>
-                                                <?php if($studentModel->stream_code == Stream::STREAM_1CODE && $studentModel->block_code == Block::BLOCK_1CODE && $studentModel->academic_year_code == AcademicYear::ACADEMIC_YEAR_2021): ?>
+                                                <?php if($studentModel->stream_code == Stream::STREAM_1CODE && $studentModel->block_code == Block::BLOCK_1CODE && $studentModel->academic_year_code == AcademicYear::ACADEMIC_YEAR_2022): ?>
                                                     <li><a class="counters__wrapper__main--tile__action--item" href="<?= Url::toRoute(['/search/pcp-hall-ticket']) ?>" target="_blank"><span class="fa fa-eye"></span>Hall Ticket(PCP Batch)<span class="new--highlighterV2">New</span></a></li>
                                                 <?php endif; ?>
                                                     <li><a class="counters__wrapper__main--tile__action--item" target="_blank" href="<?= yii\helpers\Url::toRoute(['/home/view-pcp-detail'])?>"><span class="fa fa-eye"></span>View</a></li> 
