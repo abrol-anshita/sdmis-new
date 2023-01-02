@@ -5,6 +5,7 @@
 use common\models\OtherFee;
 use common\models\Regional;
 $queryParams = Yii::$app->request->queryParams;
+array_unshift($queryParams,'/auth/export-csv-paid-ai');
 
 $rcList = \common\models\Regional::getRegionalCenterDropdown();
 $studyCenterList = \common\models\StudyCenter::getStudyCenterDropdown([],true);
@@ -78,7 +79,7 @@ $this->title ="List of AIs with Renewal Fees Paid";
                             <div class="filters-wrapper__action">
                                 <div class="adm-c-button cml-10">    
                                     <?= \yii\helpers\Html::submitButton('Search', ['class' => 'btn theme-button adm-u-pad15_22 text-light mb-1', 'style'=>"background: #193170;", 'type' => 'submit']) ?>
-                                    
+                                    <a href="<?= \yii\helpers\Url::to($queryParams) ?>" class="btn btn-dark  adm-u-pad15_22 mb-1" style="color: #fff;">Export CSV</a></li>
                                 </div>
                             </div>
                         </div>
