@@ -625,16 +625,43 @@ class AuthController extends AdminController
      * student count for pcp screen
      * @return type
      */
-    public function actionNonFunctional()
+    public function actionNonFunctional($type)
     {
         $this->layout = 'public-report';
         $queryParams = Yii::$app->request->queryParams;
 
-        $nonFunctionalList = \common\models\StudyCenter::getNonFunctionalAI();
-        // print_r($nonFunctionalList);exit;
-        return $this->render('non-functional-ai', [
-            'nonFunctionalList' => $nonFunctionalList
-        ]);
+        if($type == '1'){
+
+            $nonFunctionalList = \common\models\StudyCenter::getNonFunctionalAI();
+            return $this->render('non-functional-ai', [
+                'nonFunctionalList' => $nonFunctionalList
+            ]);
+
+        }else{
+
+            $params = [];
+            if (isset($queryParams['regionalCenterCode']) && !empty($queryParams['regionalCenterCode'])) {
+                $params['regionalCenterCode'] = $queryParams['regionalCenterCode'];
+            }
+
+            if (isset($queryParams['code']) && !empty($queryParams['code'])) {
+                $params['code'] = $queryParams['code'];
+            }
+
+            if (isset($queryParams['stateCode']) && !empty($queryParams['stateCode'])) {
+                $params['stateCode'] = $queryParams['stateCode'];
+            }
+    
+            if (isset($queryParams['districtCode']) && !empty($queryParams['districtCode'])) {
+                $params['districtCode'] = $queryParams['districtCode'];
+            }
+
+            $nonFunctionalList = \common\models\StudyCenter::getPaidRenewalFeeAI($params);
+            return $this->render('paid-ai', [
+                'nonFunctionalList' => $nonFunctionalList
+            ]);
+
+        }
     }
 
     public function actionNonFunctionalRenewal($code)

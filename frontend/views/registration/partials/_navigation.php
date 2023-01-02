@@ -526,9 +526,11 @@ use common\models\Student;
                                         </a> 
                                     </li>
                                     <li class="">
-                                        <a href="https://sdmisadmin.nios.ac.in/auth/non-functional">Pay Renewal Fee</a> 
+                                        <a href="https://sdmisadmin.nios.ac.in/auth/non-functional?type=1">Pay Renewal Fee</a> 
                                     </li> 
-                                    
+                                    <li class="">
+                                        <a href="https://sdmisadmin.nios.ac.in/auth/non-functional?type=2">Paid Renewal Fee</a> 
+                                    </li>
                                 </ul>
                             </li>
                             <li>

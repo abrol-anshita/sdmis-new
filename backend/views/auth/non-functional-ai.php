@@ -39,20 +39,8 @@ $this->title ="List of AIs with Renewal Fees due";
                                         <td><?= $record['code'] ?></td>
                                         <td><?= $record['name']; ?></td>
                                         <td>
-                                            <?php
-                                            $params = [
-                                                'referenceId' => $record['id'],
-                                                'referenceType' => OtherFee::STUDY_CENTER_RENEWAL_FEES,
-                                                'module' => OtherFee::MODULE_RENEWAL
-                                            ];
-                                            if (OtherFee::checkOtherFeeStatus($params)) {
-                                                echo "<a href='javascipt:;' class='button  button--small green text'>Paid</a>".
-                                                "&nbsp;<a target='_blank' href='" . yii\helpers\Url::toRoute('/auth/non-functional-renewal-receipt') . "?code=" . $record['code'] . "' class='button  button--small peach text'><i class='fa fa-download'></i>Receipt</a>";
-                                            }
-                                            else {
-                                                ?>
-                                                <a data-code = <?= $record['code'] ?> href="<?= yii\helpers\Url::toRoute('/auth/non-functional-renewal') . "?code=" . $record['code'] ?>" class="button  button--small blue">Pay Now</a>
-                                            <?php } ?>
+                                            <a data-code = <?= $record['code'] ?> href="<?= yii\helpers\Url::toRoute('/auth/non-functional-renewal') . "?code=" . $record['code'] ?>" class="button  button--small blue">Pay Now</a>
+                                            
                                         </td>
                                     </tr>
                                     <?php  endforeach; endif;?>
