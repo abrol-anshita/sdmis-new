@@ -1892,7 +1892,7 @@ class StudentController extends \backend\controllers\AdminController
         return $this->render('bulk-payment', ['students' => $students]);
     }
 
-    public function actionBulkPaymentExamFee()
+    public function actionBulkPaymentSelectStudentSubjects()
     {
         $postParams = Yii::$app->request->post();
         
@@ -1900,11 +1900,38 @@ class StudentController extends \backend\controllers\AdminController
             throw new \components\exceptions\AppException('You have not selected any students for bulk payment');
         }
         $students = explode(',', $postParams['students']);
-        $studentFeeIds = [];
+        $studentAllEligibleSubjectsArr = [];
         $validStudents = [];
         if (is_array($students)) {
             foreach ($students as $key => $studentId) {
-                $studentFeeId = StudentFee::getStudentExamFeeForAllEligibleSubjects($studentId);
+                $studentAllEligibleSubjects = StudentFee::getStudentAllEligibleSubjects($studentId);
+                if (!$studentAllEligibleSubjects) {
+                    continue;
+                }
+                $studentAllEligibleSubjectsArr[$studentId] = $studentAllEligibleSubjects;
+                $validStudents[] = $studentId;
+            }
+        }
+        if (!count($validStudents)) {
+            throw new \components\exceptions\AppException('No exam fee pending for these students');
+        }
+        return $this->render('bulk-payment-select-student-subjects', ['students' => $validStudents, 'studentAllEligibleSubjectsArr' => $studentAllEligibleSubjectsArr]);
+    }
+
+    public function actionBulkPaymentExamFee()
+    {
+        $postParams = Yii::$app->request->post();
+        
+        if(empty($postParams['students'])){
+            throw new \components\exceptions\AppException('You have not selected any students for bulk payment');
+        }
+        $students = $postParams['students'];
+        $studentFeeIds = [];
+        $validStudents = [];
+        if (is_array($students)) {
+            foreach ($students as $studentId => $selectedSubjects) {
+                // print_r($selectedSubjects);die;
+                $studentFeeId = StudentFee::getStudentExamFeeForSelectedEligibleSubjects($studentId, ['selectedSubjects' => $selectedSubjects]);
                 if (!$studentFeeId) {
                     continue;
                 }

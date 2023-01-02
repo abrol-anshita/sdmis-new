@@ -58,7 +58,7 @@
     if (Yii::$app->user->hasNodalCenterRole()) {
        
 
-    $actionDropdown = "<div class='adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col2 col2--withButton p-2'><div class='form-grider cop-form design1 mb-0'><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48 '>"
+        $actionDropdown = "<div class='adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col2 col2--withButton p-2'><div class='form-grider cop-form design1 mb-0'><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48 '>"
         . "<select class='chzn-select selectAction' data-role='$role'>"
         . "<option value=''>Select Action</option>"
         . "<option value='buldIdCard'>Bulk Id-Card</option>"
@@ -70,7 +70,7 @@
     
     }
    
-   if (Yii::$app->user->hasStudyCenterRole()) {
+    if (Yii::$app->user->hasStudyCenterRole()) {
        
         $actionDropdown = "<div class='adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col2 col2--withButton p-2'><div class='form-grider cop-form design1 mb-0'><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48 '>"
         . "<select class='chzn-select selectAction' data-role='$role'>"

@@ -420,6 +420,9 @@ class PaymentController extends HomeController
         $this->integration = self::GATEWAY_PAYU;
         $this->appModule = StudentFee::BULK_PAYMENT_EXAM_FEE;
         $this->paymentMethod = Yii::$app->request->post('paymentMethod');
+        if ($this->paymentMethod == StudentFee::PAYMENT_MODE_BOI) {
+            $this->integration = self::GATEWAY_SABPAISA;
+        }
         $this->postParams = Yii::$app->request->post();
         $this->students = !empty($this->postParams['students']) ? explode(',', $this->postParams['students']) : null;
         $this->studentFeeIds = !empty($this->postParams['studentFeeIds']) ? explode(',', $this->postParams['studentFeeIds']) : null;

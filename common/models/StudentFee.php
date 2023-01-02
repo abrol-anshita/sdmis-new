@@ -1271,7 +1271,7 @@ class StudentFee extends BaseStudentFee
         }
     }
 
-    public static function getStudentExamFeeForAllEligibleSubjects($studentId, $params = []) {
+    public static function getStudentAllEligibleSubjects($studentId, $params = []) {
         $activeExamBlock = BlockDate::getActiveExamBlock(Stream::STREAM_1CODE);
         $studentModel = Student::findById($studentId, [
             'applicationStatus' => Student::APPLICATION_STATUS_APPROVED,
@@ -1320,10 +1320,12 @@ class StudentFee extends BaseStudentFee
         foreach ($studentSubjects as $key => $studentSubject) {
             if(!empty($existingLearnerSubjects)) {
                 if((empty($existingLearnerSubjects[$key]) || $existingLearnerSubjects[$key] != 'S') && $existingLearnerSubjects[$key] != 'BA') {
-                    $selectedSubjects[] = $key;
+                    // $selectedSubjects[] = $key;
+                    $selectedSubjects[$key] = $studentSubject;
                 }
             } else {
-                $selectedSubjects[] = $key;
+                // $selectedSubjects[] = $key;
+                $selectedSubjects[$key] = $studentSubject;
             }
         }
 
@@ -1347,10 +1349,10 @@ class StudentFee extends BaseStudentFee
         }
         $selectedCourseGroups = [];
         $examSubjectGroups = StudentExamSubject::getExamSubjectGroups();
-        foreach ($selectedSubjects as $selectedSubject) {
+        foreach ($selectedSubjects as $selectedSubjectCode => $selectedSubject) {
             foreach ($examSubjectGroups as $key => $examSubjectGroup) {
-                if (in_array($selectedSubject, $examSubjectGroup)) {
-                    $selectedCourseGroups[$selectedSubject] = $key;
+                if (in_array($selectedSubjectCode, $examSubjectGroup)) {
+                    $selectedCourseGroups[$selectedSubjectCode] = $key;
                 }
             }
         }
@@ -1372,6 +1374,48 @@ class StudentFee extends BaseStudentFee
                 }
             }
         }
+
+        return $selectedSubjects;
+    }
+
+    public static function getStudentExamFeeForAllEligibleSubjects($studentId, $params = []) {
+        $activeExamBlock = BlockDate::getActiveExamBlock(Stream::STREAM_1CODE);
+        $selectedSubjects = self::getStudentAllEligibleSubjects($studentId, $params);
+        if (empty($selectedSubjects)) {
+            return false;
+        }
+
+        $studentFeeId = self::calculateExamFee($studentId, [
+            'selectedSubjects' => array_keys($selectedSubjects),
+            'activeExamBlock' => $activeExamBlock,
+            'excludeLateFee' => true
+        ]);
+
+        return $studentFeeId;        
+    }
+
+    public static function getStudentExamFeeForSelectedEligibleSubjects($studentId, $params = []) {
+        if (!isset($params['selectedSubjects'])) {
+            return false;
+        }
+        $activeExamBlock = BlockDate::getActiveExamBlock(Stream::STREAM_1CODE);
+        $allEligibleSubjects = self::getStudentAllEligibleSubjects($studentId, $params);
+        if (empty($allEligibleSubjects)) {
+            return false;
+        }
+        $selectedSubjects = [];
+        foreach($params['selectedSubjects'] as $selectedSubject) {
+            foreach($allEligibleSubjects as $eligibleSubjectCode => $eligibleSubject) {
+                if ($selectedSubject == $eligibleSubjectCode) {
+                    $selectedSubjects[] = $selectedSubject;
+                    break;
+                }
+            }            
+        }
+        if (empty($selectedSubjects)) {
+            return false;
+        }
+
         $studentFeeId = self::calculateExamFee($studentId, [
             'selectedSubjects' => $selectedSubjects,
             'activeExamBlock' => $activeExamBlock,

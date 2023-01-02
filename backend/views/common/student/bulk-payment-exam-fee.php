@@ -109,7 +109,3 @@ $form = ActiveForm::begin([
     </section>
 <?php else: throw new \components\exceptions\AppException('No Exam fee pending found for these students');  endif; ?>
 <?php ActiveForm::end(); ?>
-
-
-
-
