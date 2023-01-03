@@ -202,7 +202,7 @@ $form = ActiveForm::begin([
             'placeholder' => 'Exam Fee Extended Date'
         ])->label('Exam Fee Extended Date');
     ?>
-   <?=
+    <?=
         $form->field($model, 'exam_data_download_date', [
             'options' => ['class' => 'form-grider cop-form design1'],
             'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
@@ -215,6 +215,21 @@ $form = ActiveForm::begin([
             'readonly' => !$model->isNewRecord,
             'placeholder' => 'Exam Data Download Date'
         ])->label('Exam Data Download Date');
+    ?>
+
+<?=
+        $form->field($model, 'last_document_upload_date', [
+            'options' => ['class' => 'form-grider cop-form design1'],
+            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+            'errorOptions' => ['class' => ' cop-form--help-block'],
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'>{input}</div>{hint}\n{error}"
+        ])->textInput([
+            'autofocus' => true,
+            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 exam_extension__date',
+            'autocomplete' => 'off',
+            'readonly' => !$model->isNewRecord,
+            'placeholder' => 'Last Document Upload Date'
+        ])->label('Last Document Upload Date');
     ?>
 
    <?=
@@ -277,8 +292,8 @@ $form = ActiveForm::begin([
             'readonly' => !$model->isNewRecord,
             'placeholder' => 'TMA Start Date'
         ])->label('TMA Start Date');
-      ?>
-     <?=
+    ?>
+    <?=
         $form->field($model, 'tma_fee_end_date', [
             'options' => ['class' => 'form-grider cop-form design1'],
             'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
@@ -291,8 +306,8 @@ $form = ActiveForm::begin([
             'readonly' => !$model->isNewRecord,
             'placeholder' => 'TMA End Date'
         ])->label('TMA End Date');
-      ?>
-         <?=
+    ?>
+    <?=
         $form->field($model, 'tma_fee_extended_date', [
             'options' => ['class' => 'form-grider cop-form design1'],
             'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
@@ -305,8 +320,64 @@ $form = ActiveForm::begin([
             'readonly' => !$model->isNewRecord,
             'placeholder' => 'TMA Extension Date'
         ])->label('TMA Extension Date');
-      ?>
-         <?=
+    ?>
+    <?=
+        $form->field($model, 'tma_start_date_ai', [
+            'options' => ['class' => 'form-grider cop-form design1'],
+            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+            'errorOptions' => ['class' => ' cop-form--help-block'],
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'>{input}</div>{hint}\n{error}"
+        ])->textInput([
+            'autofocus' => true,
+            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 from__date',
+            'autocomplete' => 'off',
+            'readonly' => !$model->isNewRecord,
+            'placeholder' => 'TMA Start Date AI'
+        ])->label('TMA Start Date AI');
+    ?>
+    <?=
+        $form->field($model, 'tma_end_date_ai', [
+            'options' => ['class' => 'form-grider cop-form design1'],
+            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+            'errorOptions' => ['class' => ' cop-form--help-block'],
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'>{input}</div>{hint}\n{error}"
+        ])->textInput([
+            'autofocus' => true,
+            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 to__date',
+            'autocomplete' => 'off',
+            'readonly' => !$model->isNewRecord,
+            'placeholder' => 'TMA End Date AI'
+        ])->label('TMA End Date AI');
+    ?>
+    <?=
+        $form->field($model, 'tma_start_date_rc', [
+            'options' => ['class' => 'form-grider cop-form design1'],
+            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+            'errorOptions' => ['class' => ' cop-form--help-block'],
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'>{input}</div>{hint}\n{error}"
+        ])->textInput([
+            'autofocus' => true,
+            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 from__date',
+            'autocomplete' => 'off',
+            'readonly' => !$model->isNewRecord,
+            'placeholder' => 'TMA Start Date RC'
+        ])->label('TMA Start Date RC');
+    ?>
+    <?=
+        $form->field($model, 'tma_end_date_rc', [
+            'options' => ['class' => 'form-grider cop-form design1'],
+            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+            'errorOptions' => ['class' => ' cop-form--help-block'],
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'>{input}</div>{hint}\n{error}"
+        ])->textInput([
+            'autofocus' => true,
+            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 to__date',
+            'autocomplete' => 'off',
+            'readonly' => !$model->isNewRecord,
+            'placeholder' => 'TMA End Date RC'
+        ])->label('TMA End Date RC');
+    ?>
+    <?=
         $form->field($model, 'tma_receiving_start_date', [
             'options' => ['class' => 'form-grider cop-form design1'],
             'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
@@ -319,7 +390,7 @@ $form = ActiveForm::begin([
             'readonly' => !$model->isNewRecord,
             'placeholder' => 'TMA Receiving Start Date'
         ])->label('TMA Receiving Start Date');
-      ?>
+    ?>
     <?=
         $form->field($model, 'tma_receiving_end_date', [
             'options' => ['class' => 'form-grider cop-form design1'],
@@ -333,7 +404,35 @@ $form = ActiveForm::begin([
             'readonly' => !$model->isNewRecord,
             'placeholder' => 'TMA Receiving End Date'
         ])->label('TMA Receiving End Date');
-      ?>
+    ?>
+    <?=
+        $form->field($model, 'tma_receiving_start_date_rc', [
+            'options' => ['class' => 'form-grider cop-form design1'],
+            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+            'errorOptions' => ['class' => ' cop-form--help-block'],
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'>{input}</div>{hint}\n{error}"
+        ])->textInput([
+            'autofocus' => true,
+            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 from__date',
+            'autocomplete' => 'off',
+            'readonly' => !$model->isNewRecord,
+            'placeholder' => 'TMA Receiving Start Date RC'
+        ])->label('TMA Receiving Start Date RC');
+    ?>
+    <?=
+        $form->field($model, 'tma_receiving_end_date_rc', [
+            'options' => ['class' => 'form-grider cop-form design1'],
+            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+            'errorOptions' => ['class' => ' cop-form--help-block'],
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'>{input}</div>{hint}\n{error}"
+        ])->textInput([
+            'autofocus' => true,
+            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 to__date',
+            'autocomplete' => 'off',
+            'readonly' => !$model->isNewRecord,
+            'placeholder' => 'TMA Receiving End Date RC'
+        ])->label('TMA Receiving End Date RC');
+    ?>
     <?=
         $form->field($model, 'ondemand_start_date', [
             'options' => ['class' => 'form-grider cop-form design1'],
