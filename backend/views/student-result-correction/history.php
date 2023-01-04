@@ -3,9 +3,9 @@
    use yii\grid\GridView;
    use \yii\helpers\Url;
    
-   $this->title = 'Student Result Correction Manager';
+   $this->title = 'Student Result Correction History';
    $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
-   $this->params['breadcrumb'][] = ['label' => 'Student Result Correction Manager ', 'url' => Url::toRoute(['home/index'])];
+   $this->params['breadcrumb'][] = ['label' => 'Student Result Correction History ', 'url' => Url::toRoute(['home/index'])];
   $ResultCorrectionList = common\models\ResultCorrection::getList([
                     'forceCache' => TRUE,
                     'cacheTime' => common\components\caching\base\Cache::CACHE_FOR_1DAY
@@ -54,11 +54,11 @@
                            <div class="field-value"><?php echo $studentModel['reference_no'] ; ?></div>
                         </li>
                         <li class="adm-c-readOnly__screen__container__list">
-                           <div class="field-label">Course Code</div>
+                           <div class="field-label">Course</div>
                            <div class="field-value"><?php $course = \common\models\Course::findByCode( $studentModel['course_code']); echo $course['name'] ; ?></div>
                         </li>
                         <li class="adm-c-readOnly__screen__container__list">
-                           <div class="field-label">Block Code</div>
+                           <div class="field-label">Block</div>
                            <div class="field-value"><?php $block =  \common\models\Block::findByCode($studentModel['block_code'])  ;echo $block['name']; ?></div>
                         </li>
                      </ul>
@@ -159,7 +159,7 @@
                                     'visible' => (Yii::$app->user->hasAdminRole()),
                                     'sortLinkOptions' => ['class' => 'sort'],
                                     'value' => function ($model) {
-                                        return Html::a("<span class='badge badge-success'><span class='title'>logs</span></span>", [yii\helpers\Url::toRoute(['activity', 'guid' => $model->guid])], ['class' => 'FeeDetail', 'title' => 'View Detail', 'target' => '_blank']);
+                                        return Html::a("<span class='badge badge-success'><span class='title'>logs</span></span>", [yii\helpers\Url::toRoute(['log-student-result-correction', 'guid' => $model->guid])], ['class' => 'FeeDetail', 'title' => 'View Detail', 'target' => '_blank']);
                                     }
                                 ],
                                 [

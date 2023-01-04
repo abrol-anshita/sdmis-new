@@ -2,7 +2,7 @@
 
 use yii\grid\GridView;
 
-$this->title = 'Student Activity';
+$this->title = 'Log Student Result Correction';
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
 ?>
 <?= $this->render('/layouts/partials/_breadcrumb.php') ?>
@@ -38,60 +38,36 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                 ],
                                 'columns' => [
                                     [
-                                        'attribute' => 'student_id',
+                                        'attribute' => 'student_result_correction_id',
                                         'filter' => false,
-                                        'label' => 'Name',
+                                        'label' => 'Student Result Correction Id',
                                         'sortLinkOptions' => ['class' => 'sort'],
                                         'value' => function($model){
-                                            return $model->student->name; 
+                                            return $model->student_result_correction_id; 
                                         }
                                     ],
-                                    [
-                                        'attribute' => 'student_id',
-                                        'filter' => false,
-                                        'label' => 'Reference No',
-                                        'sortLinkOptions' => ['class' => 'sort'],
-                                        'value' => function($model){
-                                            return $model->student->reference_no; 
-                                        }
-                                    ],
-                                    [
-                                        'attribute' => 'student_id',
-                                        'filter' => false,
-                                        'label' => 'Enrollment No',
-                                        'sortLinkOptions' => ['class' => 'sort'],
-                                        'value' => function($model){
-                                            return $model->student->enrollment_no; 
-                                        }
-                                    ],
+                                    
                                     [
                                         'attribute' => 'application_status',
                                         'filter' => false,
                                         'format' => 'raw',
                                         'sortLinkOptions' => ['class' => 'sort'],
                                         'value' => function ($model) {
-                                            if ($model->application_status === common\models\StudentEservice::STATUS_APPROVED) {
-                                                 return '<div class="check-status green__color">Approved</div>';
+                                            if ($model->application_status === common\models\StudentResultCorrection::STATUS_ASSIGNED) {
+                                                 return '<div class="check-status green__color">Assigned</div>';
                                              }
-                                             elseif ($model->application_status === common\models\StudentEservice::STATUS_VERIFIED) {
+                                             elseif ($model->application_status === common\models\StudentResultCorrection::STATUS_VERIFIED) {
                                                  return '<div class="check-status orange__color">Verified</div>';
                                              }
-                                            elseif ($model->application_status === common\models\StudentEservice::STATUS_REVERIFIED) {
-                                                 return '<div class="check-status orange__color">Re-Verified</div>';
-                                            }
-                                            elseif ($model->application_status === common\models\StudentEservice::STATUS_FINALVERIFIED) {
-                                               return '<div class="check-status orange__color">Final Verified</div>';
-                                            }
-                                             elseif ($model->application_status === common\models\StudentEservice::STATUS_REJECTED) {
-                                                 return '<div class="check-status red__color">Rejected</div>';
-                                             }
-                                             elseif ($model->application_status === common\models\StudentEservice::IS_NOT_PROCESS) {
+                                
+                                             elseif ($model->application_status === common\models\StudentResultCorrection::IS_NOT_PROCESS) {
                                                  return '<div class="check-status red__color">Pending</div>';
                                              }
 
                                              return '-';
                                          },
                                     ],
+                                            
                                     [
                                         'attribute' => 'comments',
                                         'filter' => false,
@@ -102,11 +78,7 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                         'filter' => false,
                                         'sortLinkOptions' => ['class' => 'sort'],
                                         'value' => function($model){
-//                                            if ($model->application_status === common\models\StudentEservice::STATUS_APPROVED) {
-//                                                 return 'esapprover_director_sss';
-//                                             }else{
                                             return $model->userBy->username; 
-//                                        }
                                         }
                                     ],
                                     [
@@ -115,12 +87,7 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                         'label' => 'Role',
                                         'sortLinkOptions' => ['class' => 'sort'],
                                         'value' => function($model){
-//                                            if ($model->application_status === common\models\StudentEservice::STATUS_APPROVED) {
-//                                                 return 'Director SSS';
-//                                             }else{
-                                                 return $model->userBy->role->name; 
-//                                             }
-                                            
+                                                 return $model->userBy->role->name;                                             
                                         }
                                     ],
                                     [

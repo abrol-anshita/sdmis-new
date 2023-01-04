@@ -331,5 +331,16 @@ class StudentResultCorrectionController extends AdminController
                     'studentModel' => $studentModel
         ]);
     }
-   
+    public function actionLogStudentResultCorrection($guid)
+    {
+        $model = $this->findByModel($guid);
+        $searchModel = new \common\models\search\LogStudentResultCorrectionSearch;
+        $searchModel->student_result_correction_id = $model->id;
+        $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
+
+        return $this->render('log-student-result-correction', [
+                    'searchModel' => $searchModel,
+                    'dataProvider' => $dataProvider
+        ]);
+    }
 }

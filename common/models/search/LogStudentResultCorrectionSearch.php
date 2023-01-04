@@ -6,11 +6,11 @@ use yii\base\Model;
 use yii\data\ActiveDataProvider;
 
 /**
- * Description of StudentActivitySearch
+ * Description of LogStudentResultCorrectionSearch
  *
- * @author Nitish Mallick
+ * @author Gaurvi Jain
  */
-class StudentActivitySearch extends \common\models\StudentActivity
+class LogStudentResultCorrectionSearch extends \common\models\LogStudentResultCorrection
 {
     public $device_type;
     public $ip_address;
@@ -18,14 +18,13 @@ class StudentActivitySearch extends \common\models\StudentActivity
     public $created_on;
     public $from_date;
     public $to_date;
-    public $student_id;
+    public $student_result_correction_id;
     public $application_status;
     public $user_by;
     public $role_id;
     public $reference_no;
     public $enrollment_no;
     public $application_type;
-    public $student_eservice_id;
     public $academic_year_code;
     public $stream_code;
     public $block_code;
@@ -38,7 +37,7 @@ class StudentActivitySearch extends \common\models\StudentActivity
     {
         return [
             [['device_type', 'ip_address', 'useragent', 'created_on', 'reference_no', 'enrollment_no', 'from_date', 'to_date', 'application_type'], 'string'],
-            [['student_id', 'application_status', 'user_by', 'academic_year_code', 'stream_code', 'block_code', 'regional_center_code', 'role_id'], 'integer'],
+            [['student_result_correction_id', 'application_status', 'user_by', 'academic_year_code', 'stream_code', 'block_code', 'regional_center_code', 'role_id'], 'integer'],
         ];
     }    
     /**
@@ -59,8 +58,8 @@ class StudentActivitySearch extends \common\models\StudentActivity
      */
     public function search($params)
     {
-        $query = \common\models\StudentActivity::find();
-        $query->innerJoin('student', 'student_activity.student_id = student.id');
+        $query = \common\models\LogStudentResultCorrection::find();
+        $query->innerJoin('student_result_correction', 'log_student_result_correction.student_result_correction_id = student_result_correction.id');
         
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
@@ -72,7 +71,7 @@ class StudentActivitySearch extends \common\models\StudentActivity
         $this->load($params);
         
         $query->andFilterWhere([
-            'student_id' => $this->student_id,
+            'student_result_correction_id' => $this->student_result_correction_id,
             'application_status' => $this->application_status,
             'application_type' => $this->application_type,
             'user_by' => $this->user_by,
@@ -105,8 +104,8 @@ class StudentActivitySearch extends \common\models\StudentActivity
             $query->andWhere('student.regional_code = :regionalCenterCode', [':regionalCenterCode' => $this->regional_center_code]);
         }
         
-        if(!empty($this->student_eservice_id)){
-            $query->andWhere('student_activity.student_eservice_id = :studentEserviceId', [':studentEserviceId' => $this->student_eservice_id]);
+        if(!empty($this->student_result_correction_id)){
+            $query->andWhere('log_student_result_correction.student_result_correction_id = :studentResultCorrectionId', [':studentResultCorrectionId' => $this->student_result_correction_id]);
         }
         
         if(!empty($this->enrollment_no)){
@@ -115,12 +114,12 @@ class StudentActivitySearch extends \common\models\StudentActivity
         
         if(!empty($this->from_date)){
             $fromDate = strtotime($this->from_date);
-            $query->andWhere('student_activity.created_on >= :fromDate', [':fromDate' => $fromDate]);
+            $query->andWhere('log_student_result_correction.created_on >= :fromDate', [':fromDate' => $fromDate]);
         }
         
         if(!empty($this->to_date)){
             $toDate = strtotime($this->to_date);
-            $query->andWhere('student_activity.created_on <= :toDate', [':toDate' => $toDate]);
+            $query->andWhere('log_student_result_correction.created_on <= :toDate', [':toDate' => $toDate]);
         }
         return $dataProvider;
     }
@@ -180,7 +179,7 @@ class StudentActivitySearch extends \common\models\StudentActivity
             }
         }
 
-        $records = \common\models\StudentActivity::getUserActivityData($queryParams);
+        $records = \common\models\LogStudentResultCorrection::getUserActivityData($queryParams);
 
         return $records;
     }

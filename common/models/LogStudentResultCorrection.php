@@ -14,6 +14,7 @@ class LogStudentResultCorrection extends BaseLogStudentResultCorrection
     const DESKTOP_DEVICE = 'Desktop';
     const TAB_DEVICE = 'Tablet';
     
+    
     public static function primaryKey()
     {
         return [
@@ -224,10 +225,9 @@ class LogStudentResultCorrection extends BaseLogStudentResultCorrection
                 'student.`block_code`', 
                 'user.username user_name',
                 'role.`name` role_name',
-                new \yii\db\Expression('COUNT(CASE WHEN log_student_result_correction.`application_status` = 4 THEN log_student_result_correction.`student_result_correction_id` END) verified'),
-                new \yii\db\Expression('COUNT(CASE WHEN log_student_result_correction.`application_status` = 3 THEN log_student_result_correction.`student_result_correction_id` END) doc_required'),
-                new \yii\db\Expression('COUNT(CASE WHEN log_student_result_correction.`application_status` = 2 THEN log_student_result_correction.`student_result_correction_id` END) rejecteded'),
-                new \yii\db\Expression('COUNT(CASE WHEN log_student_result_correction.`application_status` = 1 THEN log_student_result_correction.`student_result_correction_id` END) approved'),
+                new \yii\db\Expression('COUNT(CASE WHEN log_student_result_correction.`application_status` = 2 THEN log_student_result_correction.`student_result_correction_id` END) assigned'),
+                new \yii\db\Expression('COUNT(CASE WHEN log_student_result_correction.`application_status` = 1 THEN log_student_result_correction.`student_result_correction_id` END) verified'),
+                new \yii\db\Expression('COUNT(CASE WHEN log_student_result_correction.`application_status` = 0 THEN log_student_result_correction.`student_result_correction_id` END) pending'),
             ],
             'joinStudent' => true,
             'joinUser' => true,
