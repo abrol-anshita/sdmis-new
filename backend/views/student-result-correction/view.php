@@ -12,13 +12,16 @@ $docParams = [
 ];
 $studentDocuments = StudentResultCorrectionDocument::findByStudentResultCorrectionId($model->id, $docParams);
 ?>
-<div class="adm-c-mainContainer">
-    <?php if (!empty(\Yii::$app->session->has('backUrl'))): ?>
-        <div class="fullwidth"> 
-            <a class="btn btn-info pull-right small text-white" href="<?= \Yii::$app->session->get('backUrl') ?>"> <i class="fa fa-arrow-left" aria-hidden="true"></i> Back </a> 
-        </div>
+
+<section class="widget__wrapper">
+    <div class="is__review-container">
+         <div class="fullwidth">
+    <?php if (!empty(\Yii::$app->session->has('backUrl'))): ?>        
+            <a class="btn btn-info pull-right small text-white" href="<?= \Yii::$app->session->get('backUrl') ?>"> <i class="fa fa-arrow-left" aria-hidden="true"></i> Back </a>        
     <?php endif; ?>
-    <?= $this->render('partials/_action-btn.php',['model' => $model]) ?>
+            <?= $this->render('partials/_action-btn.php',['model' => $model,'historyUrl' => $historyUrl]) ?>
+             </div>
+    
 <div class="clearfix"></div>
     <div class="has-margin-top-20">
         <div class="u-generic__box design2 cmt-15">
@@ -36,7 +39,6 @@ $studentDocuments = StudentResultCorrectionDocument::findByStudentResultCorrecti
              <?php foreach ($studentDocuments as $doc): ?>
                 <li class="danger">
                     <figure data-fancybox="gallery" href="<?= Yii::$app->amazons3->getPrivateMediaUrl($doc['cdn_path']) ?>"> <img src="<?= Yii::$app->amazons3->getPrivateMediaUrl($doc['cdn_path']) ?>" alt="image">
-                        <span class="croppingImages" data-id="<?= $doc['mediaId'] ?>" data-studentguid="<?= $model->guid ?>" title="Resize or Crop Media" data-path="<?= Yii::$app->amazons3->getPrivateMediaUrl($doc['cdn_path']) ?>" style="height: 25px; width: 25px;background-color: #e73c51;border-radius: 50%;display: inline-block;cursor: pointer;position: absolute; right: 10px; top: 5px;"><i class="fa fa-crop" style="color: #fff;left: 5px;top: 3px;position: relative;"></i></span>
                     </figure>
                     <div class="content-section">
                         <div class="content-section--title">
@@ -55,13 +57,12 @@ $studentDocuments = StudentResultCorrectionDocument::findByStudentResultCorrecti
                 <?php endforeach; ?>
             </ul>                
     </div>                        
-<div class="is__review-section has-margin-top-20">
-    <div class="is__review-section--title">
         <?= $this->render('partials/_result-correction-details', ['model' => $model]) ?>
         <?= $this->render('partials/_student-details', ['model' => $model]) ?>
         <?php if(!empty($model->student_fee_id)): ?>
             <?= $this->render('partials/_fee-details', ['model' => $model]) ?>
         <?php endif; ?>
-    </div>
 </div>
+</section>
+
 <?= $this->render('partials/_result-correction-modal', ['model' => $model]) ?>

@@ -192,35 +192,6 @@ $showSearchCls = (isset($searchParams['StudentResultCorrectionSearch']) && array
                 </div>
             </div>
         </div>
-                
-        <div class="form-grider design1">
-            <div class="cop-form--container">
-                <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
-                    <?=
-                        $form->field($model, 'approved_from_date')->textInput([
-                            'class'  => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 approved_from__date',
-                            'placeholder' => 'Approved From Date'
-                        ])->label(FALSE)
-                    ?>
-                   
-                </div>
-            </div>
-        </div>
-                
-        <div class="form-grider design1">
-            <div class="cop-form--container">
-                <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
-                    <?=
-                        $form->field($model, 'approved_to_date')->textInput([
-                            'class'  => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 approved_to__date',
-                            'placeholder' => 'Approved To Date',
-                            'autocomplete' => 'off'
-                        ])->label(FALSE)
-                    ?>
-                   
-                </div>
-            </div>
-        </div>
         <div class="form-grider design1">
             <div class="cop-form--container">
                 <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">

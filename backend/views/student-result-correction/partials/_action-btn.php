@@ -1,6 +1,7 @@
 <?php
 use common\models\StudentResultCorrection;
-//print_r($model->guid);exit;
+$params['selectCols'] = array('id', 'guid');
+$studentModel = \common\models\Student::findById($model->student_id, $params);
  
 ?>
 <div class="dropdown pull-right">
@@ -24,3 +25,5 @@ use common\models\StudentResultCorrection;
            <?php endif; ?>      
     </ul>
     </div>
+
+<a href="<?php echo isset($historyUrl) ? yii\helpers\Url::toRoute([$historyUrl, 'guid' => $studentModel['guid']]) : 'javascript:void(0);'; ?>" class="btn btn-flat mb-3 btn-warning mb-3 text-light adm-u-pad19_14 small pull-right has-margin-right-10" data-guid='<?= $studentModel['guid'] ?>'> View Student Result Correction</a>

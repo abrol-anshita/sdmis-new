@@ -3,12 +3,14 @@
    use yii\grid\GridView;
    use \yii\helpers\Url;
    
-   $this->title = 'Student E-Service Manager';
+   $this->title = 'Student Result Correction Manager';
    $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
-   $typeArr = \common\models\Eservice::getList();
-   $deliveryTypeArr = \common\models\Eservice::getDeliveryType();
-   $this->params['breadcrumb'][] = ['label' => 'Student E-Service Manager ', 'url' => Url::toRoute(['home/index'])];
-   ?>
+   $this->params['breadcrumb'][] = ['label' => 'Student Result Correction Manager ', 'url' => Url::toRoute(['home/index'])];
+  $ResultCorrectionList = common\models\ResultCorrection::getList([
+                    'forceCache' => TRUE,
+                    'cacheTime' => common\components\caching\base\Cache::CACHE_FOR_1DAY
+                ]);
+  ?>
 <?= \backend\widgets\breadcrumb\BreadcrumbWidget::widget() ?>
 <div class="adm-c-mainContainer">
    <div class="adm-c-alert__customized" >
@@ -90,15 +92,24 @@
                                     'class' => 'yii\grid\SerialColumn',
                                 ],
                                 [
-                                    'attribute' => 'eservice_id',
-                                    'label' => 'E-Service', 
+                                    'attribute' => 'result_correction_id',
+                                    'label' => 'Title', 
                                     'format' => 'html',
                                     'filter' => false,
                                     'sortLinkOptions' => ['class' => 'sort'],
-                                    'value' => function ($data) use($typeArr) {
-                                        return isset($typeArr[$data->eservice_id]) ? $typeArr[$data->eservice_id] : $data->eservice_id;
+                                    'value' => function ($data) use($ResultCorrectionList) {
+                                        return isset($ResultCorrectionList[$data->result_correction_id]) ? $ResultCorrectionList[$data->result_correction_id] : $data->result_correction_id;
                                     },
                                 ],
+                                [
+                                    'attribute' => 'subject_code',
+                                    'label' => 'Subject', 
+                                    'filter' => false,
+                                    'sortLinkOptions' => ['class' => 'sort'],
+                                    'value' => function ($model) {
+                                        return $model->subject_code.'-'.$model->subjectCode->name;
+                                    }
+                                ],  
                                 ['attribute' => 'request_id','sortLinkOptions' => ['class' => 'sort'],],
                                     [
                                     'attribute' => 'status',
@@ -107,32 +118,12 @@
                                     'filter' => false,
                                     'sortLinkOptions' => ['class' => 'sort'],
                                     'value' => function ($model) {
-                                        if ($model->status === common\models\StudentEservice::STATUS_APPROVED) {
-                                            return '<div class="check-status green__color">Approved</div>';
+                                        if ($model->status === common\models\StudentResultCorrection::STATUS_ASSIGNED) {
+                                            return '<div class="check-status green__color">Assigned</div>';
                                         }
-                                        elseif ($model->status === common\models\StudentEService::STATUS_REJECTED) {
-                                            return '<div class="check-status red__color">Rejected</div>';
-                                        }
-                                        elseif ($model->status === common\models\StudentEService::STATUS_VERIFIED) {
+                                        
+                                        elseif ($model->status === common\models\StudentResultCorrection::STATUS_VERIFIED) {
                                             return '<div class="check-status green__color">Verified</div>';
-                                        }
-                                        elseif ($model->status === common\models\StudentEService::STATUS_REVERIFIED) {
-                                            return '<div class="check-status green__color">Re-Verified</div>';
-                                        }
-                                        elseif ($model->status === common\models\StudentEService::STATUS_FINALVERIFIED) {
-                                            return '<div class="check-status green__color">Final Verified</div>';
-                                        }
-                                        elseif ($model->status === common\models\StudentEService::STATUS_FORWARDED) {
-                                            return '<div class="check-status green__color">Forwarded to DIR</div>';
-                                        }
-                                        elseif ($model->status === common\models\StudentEService::STATUS_FORWARDED_EVAL_VERIFIER) {
-                                            return '<div class="check-status green__color">Forwarded to Eval Verifier</div>';
-                                        }
-                                        elseif ($model->status === common\models\StudentEService::STATUS_FORWARDED_EVAL_APPROVER) {
-                                            return '<div class="check-status green__color">Forwarded to Eval Approver</div>';
-                                        }
-                                        elseif ($model->status === common\models\StudentEService::STATUS_SUSPENDED) {
-                                            return '<div class="check-status green__color">Suspended</div>';
                                         }
                                         else {
                                             return '<div class="check-status red__color">Pending</div>';
