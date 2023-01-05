@@ -58,9 +58,6 @@ class Role extends BaseRole
     const ROLE_DD_EVALUATION = 44;
     const ROLE_RCELL_STAFF = 45;
     
-    const ROLE_RESULT_CORRECTION_VERIFIER = 43;
-    const ROLE_DD_EVALUATION = 44;
-    const ROLE_RCell_STAFF = 45;
     
     const RESERVED_ROLE = [
         'SuperAdmin', 'Admin', 'RegionalCenter', 'OnDemand', 'ExamCenter', 'Examiner', 'Accountant', 'MPDD'
