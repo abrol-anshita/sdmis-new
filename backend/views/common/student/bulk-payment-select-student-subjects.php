@@ -53,7 +53,7 @@ $form = ActiveForm::begin([
                                                 <?php $i=0; foreach ($examSubjects as $subjectCode => $subjectName): ?>
                                                     <div class="checkbox pull-left">
                                                         <label>
-                                                            <input class="checkbox__subject" name="students[<?=$studentModel->id?>][<?=$i++?>]" id="<?= 'checkBoxSubject-' . $subjectCode; ?>" value="<?= $subjectCode; ?>" type="checkbox" <?= in_array($key, $examSubjects) ? 'checked' : '' ?>>
+                                                            <input class="checkbox__subject" name="students[<?=$studentModel->id?>][<?=$i++?>]" id="<?= 'checkBoxSubject-' . $subjectCode; ?>" value="<?= $subjectCode; ?>" type="checkbox" checked>
                                                             <span for="subject"><?= $subjectName ?></span>
                                                         </label>&emsp;
                                                     </div>
