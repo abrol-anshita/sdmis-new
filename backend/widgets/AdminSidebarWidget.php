@@ -92,6 +92,12 @@ class AdminSidebarWidget extends Widget
             $this->subjectExpertMenu();
         } else if (Yii::$app->user->hasMediaUserRole()) {
             $this->mediaUserMenu();
+        }else if (Yii::$app->user->hasRCellStaffRole()) {
+            $this->RCellStaffMenu();
+        }else if (Yii::$app->user->hasResultCorrectionVeRole()) {
+            $this->ResultCorrectionVeMenu();
+        }else if (Yii::$app->user->hasDdEvaluationRole()) {
+            $this->DdEvaluationMenu();
         }
 
     }
@@ -3148,5 +3154,34 @@ class AdminSidebarWidget extends Widget
             'menu' => $this->menu,
         ]);
     }
-
+    
+    public function RCellStaffMenu(){
+        $this->menu = [
+          'student-result-correction' => [
+                'icon' => 'fa fa-universal-access',
+                'url' => Url::toRoute(['/student-result-correction/index']),
+                'name' => 'Student Result Correction',
+            ],  
+        ]; 
+    }
+    
+    public function ResultCorrectionVeMenu(){
+        $this->menu = [
+          'student-result-correction' => [
+                'icon' => 'fa fa-universal-access',
+                'url' => Url::toRoute(['/student-result-correction/index']),
+                'name' => 'Student Result Correction',
+            ],  
+        ]; 
+    }
+    
+    public function DdEvaluationMenu(){
+        $this->menu = [
+          'student-result-correction' => [
+                'icon' => 'fa fa-universal-access',
+                'url' => Url::toRoute(['/student-result-correction/index']),
+                'name' => 'Student Result Correction',
+            ],  
+        ]; 
+    }
 }

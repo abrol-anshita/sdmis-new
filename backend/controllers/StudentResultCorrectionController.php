@@ -288,6 +288,7 @@ class StudentResultCorrectionController extends AdminController
     {
         $postParams = Yii::$app->request->post();
          //print_r($postParams);exit;
+         $assigned_user_id  = $postParams['userid'];
         $requestGuid = $postParams['requestGuid'];
          $model = $this->findByModel($postParams['requestGuid']);
         if(empty($model)){
@@ -302,7 +303,7 @@ class StudentResultCorrectionController extends AdminController
        
         $model->status = $status;
         $model->comments = $comments;
-         
+        $model->assigned_user_id = $assigned_user_id; 
        
          if ($model->save()) {
              $resultCorrectionId = $model->id;

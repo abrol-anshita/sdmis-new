@@ -95,8 +95,8 @@ var StudentResultCorrectionController = (function($) {
                 $('.comments').val('Assign To User Successfully !');
                 $('.confirmMessage').off().on('click', function() {
                     var message = $('.comments').val();
-                    //var user_id = $('.userid').val();
-                    
+                    var user_id = $('.userid').val();
+                   
                     if (message === "undefined" || message === "") {
                         $('.modal-body').append('<div class="alert alert-danger alert-dismissible fade in" role="alert">' +
                                 '<button class="close" aria-label="Close" data-dismiss="alert" type="button"><span aria-hidden="true">×</span></button>' +
@@ -109,7 +109,7 @@ var StudentResultCorrectionController = (function($) {
                         type: 'POST',
                         url: baseHttpPath + '/' + url + '/assign-to-user',
                         dataType: 'json',
-                        data: {requestGuid: guid, comments: message,  _csrf: yii.getCsrfToken()},
+                        data: {requestGuid: guid, comments: message, userid:user_id,  _csrf: yii.getCsrfToken()},
                         success: function(data, textStatus, jqXHR) {
                             if (data.success == "1") {
                                 window.location = window.location;
