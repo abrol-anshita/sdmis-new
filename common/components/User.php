@@ -375,5 +375,19 @@ class User extends \yii\web\User
 
         return false;
     }
-
+    
+    public function hasRCellStaffRole()
+    {
+        return ($this->getIdentity()->role_id == Role::ROLE_RCELL_STAFF) ? TRUE : FALSE;
+    }
+    
+    public function hasDdEvaluationRole()
+    {
+        return ($this->getIdentity()->role_id == Role::ROLE_DD_EVALUATION) ? TRUE : FALSE;
+    }
+    
+    public function hasResultCorrectionVeRole()
+    {
+        return ($this->getIdentity()->role_id == Role::ROLE_RESULT_CORRECTION_VE) ? TRUE : FALSE;
+    }
 }

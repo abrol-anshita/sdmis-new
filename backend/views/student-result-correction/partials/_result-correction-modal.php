@@ -8,14 +8,17 @@
                 <h4 class="modal-title"><i class="fa fa-bell"></i> Assign Result Correction To User</h4>
             </div>
             <div class="modal-body">
-                <?php
-                $arr = array("User1" => 1, "User2" => 2, "User3" => 3);   
+                <?php  
+                    $params = [
+                            'roleId' => array('43','44','45')
+                        ];
+                    $UserModel = common\models\User::getUserDropdown($params); 
                 ?>
                 Select User : <select id="assignuser" name='userselect' class = "userid">
                     <?php echo "<option value=''>Select User</option>"; 
-                    foreach ($arr as $key => $value) {
+                    foreach ($UserModel as $key => $value) {
                     echo "<option value='" . $key . "'>" . $value . "</option>";
-                }
+                    }
                    ?>
                 </select>
                 <p class="notyMessage">Choose a reason for disapprove this document.</p>
