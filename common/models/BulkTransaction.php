@@ -567,9 +567,9 @@ class BulkTransaction extends BaseBulkTransaction
         
         try {
             if ($paymentApi == \common\models\Transaction::PAYMENT_TYPE_BOI) {
-                $this->processPayuScheduler($transactionIds, $paymentApi);
-            } else {
                 $this->processBoiScheduler($transactionIds, $paymentApi);
+            } else {
+                $this->processPayuScheduler($transactionIds, $paymentApi);
             }
         }
         catch (\Exception $ex) {
