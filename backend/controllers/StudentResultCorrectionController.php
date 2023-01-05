@@ -308,7 +308,7 @@ class StudentResultCorrectionController extends AdminController
              $resultCorrectionId = $model->id;
              (new \common\models\LogStudentResultCorrection)->saveLog([
                             'student_result_correction_id' => $resultCorrectionId,
-                            'application_status' => StudentResultCorrection::STATUS_ASSIGNED,
+                            'application_status' => $model->status,
                             'comments' => $model->comments,
                             'user_by' => Yii::$app->user->id
                         ]);
