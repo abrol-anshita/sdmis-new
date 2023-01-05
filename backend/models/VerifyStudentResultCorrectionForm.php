@@ -1,0 +1,75 @@
+<?php
+namespace backend\models;
+
+use Yii;
+use yii\base\Model;
+use common\models\Student;
+
+/**
+ * VerifyResultCorrection Form
+ */
+class VerifyStudentResultCorrectionForm extends Model
+{
+    public $supporting_document;
+    public $supporting_document_2;
+    public $supporting_document_3;
+    public $supporting_document_4;
+    public $student_result_correction_id;
+    public $comments;
+    /**
+     * @var \common\models\User
+     */
+    private $_student;
+        
+    public function rules()
+    {
+        return [
+            [['student_result_correction_id','comments'], 'safe'],
+            [['supporting_document','supporting_document_2','supporting_document_3','supporting_document_4'],
+                'file', 'extensions' => ['png', 'jpg', 'jpeg', 'gif'], 'maxSize' => 1024 * 1024],
+        ];
+    }
+
+    protected function getStudent()
+    {
+        if ($this->_student === null) {
+            $this->_student = Student::findIdentity(Yii::$app->student->identity->id);
+        }
+        return $this->_student;
+    }
+    
+    public function uploadFile($var) 
+    {
+        if (\Yii::$app->request->isPost) {
+            $uploadDir = \Yii::$app->params['upload.dir.back'] . "/" . \Yii::$app->params['upload.dir.tempFolderName'];
+            if (!empty($var)) {
+                $extension = $var->extension;
+                $fileName = time() . '_' . $var->baseName;
+                $filePath = $uploadDir . '/' . $fileName . '.' . $extension;
+                //saving the file to temporary folder
+                if ($var->saveAs($filePath)) {
+                    $result = \common\models\Media::saveOnS3($fileName . '.' . $extension, $extension);
+                     //print_r($result);exit;
+                    if (!empty($result['media'])) {
+                        $mediaId = $result['media']['orig'];
+                        return $mediaId;
+                    }
+                } 
+            }
+        }
+        return 0;
+    }
+    
+    
+    public function saveDocuments($resultCorrectionId, $docs){
+        foreach($docs as $doc)
+        {
+            $studentResultDocument = new \common\models\StudentResultCorrectionDocument;
+            $studentResultDocument->student_result_correction_id = $resultCorrectionId;
+            $studentResultDocument->media_id = $doc;
+            $studentResultDocument->save();
+        }
+    }
+    
+   
+}

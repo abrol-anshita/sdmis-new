@@ -34,6 +34,36 @@ $showSearchCls = (isset($searchParams['notificationSearchForm']) && array_filter
                 </div>
             </div>
         </div>
+        
+        <div class="form-grider design1">
+            <div class="cop-form--container">
+                <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+                <?=
+                    $form->field($searchModel, 'academic_year_code', [
+                        'template' => "{label}\n{input}\n{hint}\n{error}",
+                    ])
+                    ->dropDownList(
+                            $academicYears, ['class' => 'chzn-select', 'prompt' => 'Select Academic Year']
+                    )->label(FALSE);
+            ?>
+                </div>
+            </div>
+        </div>
+        
+        <div class="form-grider design1">
+            <div class="cop-form--container">
+                <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+                <?=
+                    $form->field($searchModel, 'block_code', [
+                        'template' => "{label}\n{input}\n{hint}\n{error}",
+                    ])
+                    ->dropDownList(
+                            $blockCodes, ['class' => 'chzn-select', 'prompt' => 'Select Block Code']
+                    )->label(FALSE);
+            ?>
+                </div>
+            </div>
+        </div>
 
         
         <div class="filters-wrapper__action">

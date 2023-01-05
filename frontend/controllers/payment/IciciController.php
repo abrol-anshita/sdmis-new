@@ -37,6 +37,12 @@ class IciciController extends BasePaymentController
         return parent::actionRequest();
     }
     
+    public function actionResultCorrection()
+    {
+        $this->appModule = StudentFee::MODULE_RESULT_CORRECTION;
+        return parent::actionRequest();
+    }
+    
     public function actionPublicExam()
     {
         $this->appModule = StudentFee::MODULE_EXAM_FEE;

@@ -21,6 +21,7 @@ class TmaSearch extends Tma
     public $academic_year_code;
     public $is_verified;
     public $course_code;
+    public $is_active;
 
     /**
      * @inheritdoc
@@ -36,7 +37,7 @@ class TmaSearch extends Tma
         $myRules = [
             [['search'], 'string'],
             [['pagesize'], 'safe'],
-            [['subject_code','medium_code','academic_year_code','is_verified','course_code'], 'integer']
+            [['subject_code','medium_code','academic_year_code','is_verified','course_code','is_active'], 'integer']
         ];
 
         return $myRules;
@@ -72,7 +73,8 @@ class TmaSearch extends Tma
             'tma.medium_code' => $this->medium_code,
             'tma.subject_code' => $this->subject_code,
             'tma.academic_year_code' => $this->academic_year_code,
-            'is_verified' => $this->is_verified
+            'is_verified' => $this->is_verified,
+            'tma.is_active' => $this->is_active
 
         ]);
         $query->orderBy(['tma.created_on' => SORT_DESC]);

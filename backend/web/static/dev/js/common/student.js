@@ -1825,7 +1825,8 @@ var CommonStudentController = (function ($) {
             }
             if (type == 'pmBulkPaymentExamFee') {
                 userType = 'project-manager';
-                action = 'bulk-payment-exam-fee';
+                // action = 'bulk-payment-exam-fee';
+                action = 'bulk-payment-select-student-subjects';
             }
             bootbox.confirm({
                 title: "Confirm",

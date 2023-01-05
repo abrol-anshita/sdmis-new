@@ -1411,6 +1411,11 @@ class AdminSidebarWidget extends Widget
                 'url' => Url::toRoute(['/student-eservice/index']),
                 'name' => 'Student E-Services',
             ],
+            'student-result-correction' => [
+                'icon' => 'fa fa-universal-access',
+                'url' => Url::toRoute(['/student-result-correction/index']),
+                'name' => 'Student Result Correction',
+            ],
             'award-entry' => [
                 'icon' => 'fa fa-trophy',
                 'url' => 'javascript:void()',
@@ -1553,6 +1558,11 @@ class AdminSidebarWidget extends Widget
                         'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/lab-practical/index']),
                         'name' => 'Lab Practical',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/result-correction/index']),
+                        'name' => 'Result Correction',
                     ]
                 ],
             ],
@@ -1752,6 +1762,18 @@ class AdminSidebarWidget extends Widget
 			            'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/auth/subject-wise-number-of-students-report']),
                         'name' => 'Subject Wise Number Of Students Report',
+                        'target' => '_blank',
+                    ],
+                    [
+			            'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/auth/subject-expert-wise-and-subject-wise-number-of-tma-allocated-and-evaluated']),
+                        'name' => 'Subject Expert And Subject Wise TMA Allocation And Evaluation Report',
+                        'target' => '_blank',
+                    ],
+                    [
+			            'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/auth/subject-expert-evaluated-tma-of-other-ai']),
+                        'name' => 'Subject Expert Evaluated TMA For Other AI Report',
                         'target' => '_blank',
                     ],
 //                    [

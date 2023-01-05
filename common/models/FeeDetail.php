@@ -106,6 +106,7 @@ class FeeDetail extends BaseFeeDetail
     const REMOVE_TOC = 48;
     const CHANGE_COURSE = 49;
     const CHANGE_PART_ADMISSION = 51;
+    const RESULT_CORRECTION_FEE = 52;
    
     //recheck : 300 : reval - 800
     

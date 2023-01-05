@@ -104,7 +104,7 @@ class AuthController extends AppController
             if ($model->load($postParams) && $model->login()) {
                 // print_r(Yii::$app->student->identity);
                 // die('sdfsf');
-                // Yii::$app->session->set('student_logged_in_dashboard_notification', true);
+                Yii::$app->session->set('student_logged_in_dashboard_notification', true);
                 return $this->redirect(['home/dashboard']);
             }
             $this->setErrorMessage(\components\Helper::convertModelErrorsToString($model->getErrors()));
@@ -316,13 +316,27 @@ class AuthController extends AppController
             throw new \components\exceptions\AppException("Not a valid student");
         }
         try {
+            $email = $studentModel->enrollment_no . "@nios.ac.in";
             // echo '<pre>'; print_r($studentModel);die;
+            $enrolled =  \common\models\StudentEdmingle::find()->where(['student_id' => $studentModel->id, 'package_id' => \common\models\StudentEdmingle::getPackageIdByCourse($studentModel->course_code)])->exists();
+            if (!$enrolled) {
+                $edmingleApi = new \components\EdmingleApi;
+                $edmingleApi->init();
+                $existingStudent = $edmingleApi->searchStudent($email);
+                // print_r($existingStudent);
+                if ($existingStudent && is_array($existingStudent) && isset($existingStudent['student_id'])) {
+                    $edmingleApi->setEdmingleId($existingStudent['student_id']);
+                }
+                // print_r($existingStudentId);die;
+                $edmingleApi->registerStudent($studentModel->id);
+            }
+            
             $name = trim($studentModel->name);
             $parts = explode(" ", $name);
             // print_r($parts);
             $firstname = array_pop($parts);
             $lastname = implode(" ", $parts);
-            $email = $studentModel->enrollment_no . "@nios.ac.in";
+            
             $redirectUrl = Yii::$app->request->get('redirect_url');
             // print_r($_REQUEST);die;
             // echo $redirectUrl;die;

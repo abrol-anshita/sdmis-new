@@ -107,7 +107,7 @@ use common\models\Student;
     <?php $odeblockCode = Block::getActiveBlock(Stream::STREAM_3CODE); ?>
                                                 <li>
                                                     <a href="<?= Url::toRoute(['registration/index', 'stream_code' => Stream::STREAM_3CODE, 'block_code' => $odeblockCode]) ?>"> 
-                                                        June 2022 to Sept 2022
+                                                        Jan 2023 to Mar 2023
                                                     </a>
                                                 </li> 
                                                 <li>
@@ -657,8 +657,10 @@ use common\models\Student;
                                         </a> 
                                     </li>
                                     <li class="">
-                                        <a href="<?= \Yii::$app->params['adminDomain'] ?>/auth/aiwise-seats-allocated-and-utilized-report" target="_blank" > 
-                                            AI Wise Seats Allocated and Utilized 
+
+                                        <a href="<?= \Yii::$app->params['adminDomain'] ?>/auth/rcwise-seats-allocated-and-utilized-report" target="_blank" > 
+                                            RC Wise Seats Allocated and Utilized 
+
                                         </a> 
                                     </li>
 <!--                                    <li class="">
@@ -674,6 +676,16 @@ use common\models\Student;
                                     <li class="">
                                         <a href="<?= \Yii::$app->params['adminDomain'] ?>/auth/subject-wise-number-of-students-report" target="_blank" > 
                                             Subject Wise Number Of Students Report
+                                        </a> 
+                                    </li>
+                                    <li class="">
+                                        <a href="<?= \Yii::$app->params['adminDomain'] ?>/auth/subject-expert-wise-and-subject-wise-number-of-tma-allocated-and-evaluated" target="_blank" > 
+                                            Subject Expert And Subject Wise TMA Allocation And Evaluation Report
+                                        </a> 
+                                    </li>
+                                    <li class="">
+                                        <a href="<?= \Yii::$app->params['adminDomain'] ?>/auth/subject-expert-evaluated-tma-of-other-ai" target="_blank" > 
+                                            Subject Expert Evaluated TMA For Other AI Report
                                         </a> 
                                     </li>
                                     <li class="dropdown">

@@ -20,6 +20,7 @@
     <script type="text/javascript" src="<?= Yii::$app->params['staticHttpPath'] ?>/dist/js/app.js"></script>
     <script type="text/javascript" src="<?= Yii::$app->params['staticHttpPath'] ?>/dist/dev/js/common/uploadfile.js"></script>
     <script type="text/javascript" src="<?= Yii::$app->params['staticHttpPath'] ?>/dist/dev/js/registration/registration.js"></script>
+    <script type="text/javascript" src="<?= Yii::$app->params['staticHttpPath'] ?>/dist/dev/js/result-correction/result-correction.js"></script>
     <script type="text/javascript" src="<?= Yii::$app->params['staticHttpPath'] ?>/dist/dev/js/eservice/eservice.js"></script>
     <script type="text/javascript" src="<?= Yii::$app->params['staticHttpPath'] ?>/dist/dev/js/exam/exam.js"></script>
     <script type="text/javascript" src="<?= Yii::$app->params['staticHttpPath'] ?>/dist/dev/js/common/crop.js"></script>

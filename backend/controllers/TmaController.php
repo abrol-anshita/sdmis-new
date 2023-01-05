@@ -56,6 +56,23 @@ class TmaController extends AdminController
         }
     }
 
+    public function actionActiveTma($guid)
+    {
+        try {
+            
+            $model = $this->__TmaModel($guid);
+            $status = ($model->is_active == Tma::IS_ACTIVE_YES) ? Tma::IS_ACTIVE_NO : Tma::IS_ACTIVE_YES;
+            $model->is_active = $status;
+            $model->save(TRUE, ['is_active']);
+
+            $this->setSuccessMessage('Tma Active Successfully.');
+            return \components\Helper::outputJsonResponse(['success' => 1, 'status' => $status]);
+        }
+        catch (\Exception $ex) {
+            throw new \components\exceptions\AppException($ex->getMessage());
+        }
+    }
+
     private function __TmaModel($guid = NULL, $id = NULL)
     {
         try {

@@ -24,6 +24,7 @@ class StudentFee extends BaseStudentFee
     const BULK_PAYMENT = 'BULK_PAYMENT';
     const BULK_PAYMENT_EXAM_FEE = 'BULK_PAYMENT_EXAM_FEE';
     const MODULE_VIRTUAL_REGISTRATION = 'VIRTUAL_REGISTRATION';
+    const MODULE_RESULT_CORRECTION = 'RESULT_CORRECTION';
 
     const STATUS_PAID = 1;
     const STATUS_UNPAID = 0;
@@ -952,6 +953,7 @@ class StudentFee extends BaseStudentFee
             self::MODULE_SHORT_FEE => 'Short Fee',
             self::MODULE_E_SERVICES => 'E Service',
             self::MODULE_RE_APPEAR => 'Re Appear',
+            self::MODULE_RESULT_CORRECTION => 'Result Correction',
         ];
         return (isset($modulesList[$module])) ? $modulesList[$module] : '';
     }
@@ -1016,6 +1018,61 @@ class StudentFee extends BaseStudentFee
         }
     }
 
+    public static function addResultCorrectionFees($feesData = [])
+    {
+        if (empty($feesData)) {
+            throw new \components\exceptions\AppException('No fee data found !!');
+        }
+        $model = new StudentFee();
+        $model->student_id = Yii::$app->student->identity->id;
+        $model->stream_code = Yii::$app->student->identity->stream_code;
+        $model->module = self::MODULE_RESULT_CORRECTION;
+        $model->total_fee = $feesData['totalFees'];
+        $model->other_details = $feesData['otherDetails'];
+
+        
+        $accountHeadArr = AccountHead::getResultCorrectionAccountHeadData(Yii::$app->student->identity, [
+            'resultCorrectionId' => $feesData['resultCorrectionId'],
+        ]);
+        if (empty($accountHeadArr)) {
+            throw new \components\exceptions\AppException('Oops !! account head data is missing');
+        }
+        $model->account_head = $accountHeadArr['accountHead'];
+        $model->account_sub_head = $accountHeadArr['accountSubHead'];
+        if (in_array(Yii::$app->student->identity->stream_code, [Stream::STREAM_1CODE, Stream::STREAM_2CODE, Stream::STREAM_5CODE])) {
+            $academicYearCode = AcademicYear::getActiveAcademicYearCode(Stream::STREAM_1CODE);
+        } else {
+            $academicYearCode = AcademicYear::getActiveAcademicYearCode(Stream::STREAM_3CODE);
+        }
+
+        $model->academic_year_code = $academicYearCode;
+        $model->admission_type = Yii::$app->student->identity->admission_type;
+
+        if ($model->save()) {
+            $feeDetails = StudentFeeDetail::findByStudentFeesId($model->id, [
+                'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT,
+                'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
+            ]);
+            if (!empty($feeDetails)) {
+                foreach ($feeDetails as $key => $value) {
+                    $value->delete();
+                }
+            }
+            foreach ($feesData as $key => $value) {
+                if (array_key_exists($key, \common\models\FeeDetail::getEServiceFeeType())) {
+                    $feeDetailsModel = new StudentFeeDetail();
+                    $feeDetailsModel->student_fees_id = $model->id;
+                    $feeDetailsModel->component_type = $key;
+                    $feeDetailsModel->component_amount = $value['totalFee'];
+                    $feeDetailsModel->unit_rate = $value['unitRate'];
+                    $feeDetailsModel->no_of_unit = $value['noOfUnits'];
+                    $feeDetailsModel->save(false);
+                }
+            }
+            return $model->id;
+        }
+    }
+    
     public static function processAfterPayment($studentFeeId)
     {
         $studentFeesModel = StudentFee::findById($studentFeeId, [
@@ -1215,7 +1272,7 @@ class StudentFee extends BaseStudentFee
         }
     }
 
-    public static function getStudentExamFeeForAllEligibleSubjects($studentId, $params = []) {
+    public static function getStudentAllEligibleSubjects($studentId, $params = []) {
         $activeExamBlock = BlockDate::getActiveExamBlock(Stream::STREAM_1CODE);
         $studentModel = Student::findById($studentId, [
             'applicationStatus' => Student::APPLICATION_STATUS_APPROVED,
@@ -1264,10 +1321,12 @@ class StudentFee extends BaseStudentFee
         foreach ($studentSubjects as $key => $studentSubject) {
             if(!empty($existingLearnerSubjects)) {
                 if((empty($existingLearnerSubjects[$key]) || $existingLearnerSubjects[$key] != 'S') && $existingLearnerSubjects[$key] != 'BA') {
-                    $selectedSubjects[] = $key;
+                    // $selectedSubjects[] = $key;
+                    $selectedSubjects[$key] = $studentSubject;
                 }
             } else {
-                $selectedSubjects[] = $key;
+                // $selectedSubjects[] = $key;
+                $selectedSubjects[$key] = $studentSubject;
             }
         }
 
@@ -1291,10 +1350,10 @@ class StudentFee extends BaseStudentFee
         }
         $selectedCourseGroups = [];
         $examSubjectGroups = StudentExamSubject::getExamSubjectGroups();
-        foreach ($selectedSubjects as $selectedSubject) {
+        foreach ($selectedSubjects as $selectedSubjectCode => $selectedSubject) {
             foreach ($examSubjectGroups as $key => $examSubjectGroup) {
-                if (in_array($selectedSubject, $examSubjectGroup)) {
-                    $selectedCourseGroups[$selectedSubject] = $key;
+                if (in_array($selectedSubjectCode, $examSubjectGroup)) {
+                    $selectedCourseGroups[$selectedSubjectCode] = $key;
                 }
             }
         }
@@ -1316,6 +1375,48 @@ class StudentFee extends BaseStudentFee
                 }
             }
         }
+
+        return $selectedSubjects;
+    }
+
+    public static function getStudentExamFeeForAllEligibleSubjects($studentId, $params = []) {
+        $activeExamBlock = BlockDate::getActiveExamBlock(Stream::STREAM_1CODE);
+        $selectedSubjects = self::getStudentAllEligibleSubjects($studentId, $params);
+        if (empty($selectedSubjects)) {
+            return false;
+        }
+
+        $studentFeeId = self::calculateExamFee($studentId, [
+            'selectedSubjects' => array_keys($selectedSubjects),
+            'activeExamBlock' => $activeExamBlock,
+            'excludeLateFee' => true
+        ]);
+
+        return $studentFeeId;        
+    }
+
+    public static function getStudentExamFeeForSelectedEligibleSubjects($studentId, $params = []) {
+        if (!isset($params['selectedSubjects'])) {
+            return false;
+        }
+        $activeExamBlock = BlockDate::getActiveExamBlock(Stream::STREAM_1CODE);
+        $allEligibleSubjects = self::getStudentAllEligibleSubjects($studentId, $params);
+        if (empty($allEligibleSubjects)) {
+            return false;
+        }
+        $selectedSubjects = [];
+        foreach($params['selectedSubjects'] as $selectedSubject) {
+            foreach($allEligibleSubjects as $eligibleSubjectCode => $eligibleSubject) {
+                if ($selectedSubject == $eligibleSubjectCode) {
+                    $selectedSubjects[] = $selectedSubject;
+                    break;
+                }
+            }            
+        }
+        if (empty($selectedSubjects)) {
+            return false;
+        }
+
         $studentFeeId = self::calculateExamFee($studentId, [
             'selectedSubjects' => $selectedSubjects,
             'activeExamBlock' => $activeExamBlock,
@@ -1542,6 +1643,7 @@ class StudentFee extends BaseStudentFee
             self::MODULE_E_SERVICES => 'E Services',
             self::MODULE_RE_APPEAR => 'Re Appear',
             self::MODULE_ONDEMAND_BOOK => 'On Demand Book',
+            self::MODULE_RESULT_CORRECTION => 'Result Correction'
         ];
     }
 

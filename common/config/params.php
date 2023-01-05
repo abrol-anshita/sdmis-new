@@ -38,7 +38,7 @@ return [
     'email.fromEmail' => 'admin@nios.ac.in',
     
     'applicationEnv' => 'PROD',
-    'cacheBustingTimestamp' => '2019122950', 
+    'cacheBustingTimestamp' => '2019122952', 
     'master.password' => 'ispl@nios!@12',
     
     'paginationLimit' => 100,
@@ -189,6 +189,17 @@ return [
     //     'unique_id' => '1602669780.149'
     // ],
     'edmingle.redirectUrl' => 'niosopen.edmingle.com',
+    'edmingle' => [
+        'redirectUrl' => 'niosopen.edmingle.com',
+        'apiUrl' => 'https://niosopen-api.edmingle.com/nuSource/api/v1/',
+        'institutionId' => 3524,
+        'organizationId' => 4355,
+        'srSecodaryPackageId' => 22684,
+        'secodaryPackageId' => 22687,
+        'vocationalPackageId' => 22688,
+        'adminUsername' => 'mr.nbhatia@gmail.com',
+        'adminPswd' => 'Admin@2201',
+    ],
     'c2c_call_api' => [
         'url' => 'http://125.16.147.178/C2CAPI/webresources/Click2CallPost',
         'sourcetype' => '0',

@@ -11,7 +11,7 @@ use common\models\StudentFee;
         <li class="is__form is__form__check-inc">
             <div class="radio pull-left">
                 <label>
-                    <input name="paymentMethod" id="exampleRadios4" value="<?= StudentFee::PAYMENT_MODE_BOI ?>" type="radio">
+                    <input name="paymentMethod" id="exampleRadios4" value="<?= StudentFee::PAYMENT_MODE_BOI ?>" type="radio" checked>
                     <span for="exampleRadios4">BOI</span>
                 </label>
             </div>
@@ -19,16 +19,8 @@ use common\models\StudentFee;
         <li class="is__form is__form__check-inc">
             <div class="radio pull-left">
                 <label>
-                    <input name="paymentMethod" id="exampleRadios1" value="<?= StudentFee::PAYMENT_MODE_UBI ?>" type="radio" checked>
+                    <input name="paymentMethod" id="exampleRadios1" value="<?= StudentFee::PAYMENT_MODE_UBI ?>" type="radio">
                     <span for="exampleRadios1">UBI</span>
-                </label>
-            </div>
-        </li>
-        <li class="is__form is__form__check-inc">
-            <div class="radio pull-left">
-                <label>
-                    <input name="paymentMethod" id="exampleRadios2" value="<?= StudentFee::PAYMENT_MODE_IDBI ?>" type="radio">
-                    <span for="exampleRadios2">IDBI</span>
                 </label>
             </div>
         </li>
@@ -40,6 +32,23 @@ use common\models\StudentFee;
                 </label>
             </div>
         </li>
+        <li class="is__form is__form__check-inc">
+            <div class="radio pull-left">
+                <label>
+                    <input class="payu" name="paymentMethod" id="exampleRadios4" value="<?= \common\models\StudentFee::PAYMENT_MODE_ICICI ?>" type="radio" >
+                    <span for="exampleRadios4">ICICI</span>
+                </label>
+            </div>
+        </li>
+        <li class="is__form is__form__check-inc">
+            <div class="radio pull-left">
+                <label>
+                    <input name="paymentMethod" id="exampleRadios2" value="<?= StudentFee::PAYMENT_MODE_IDBI ?>" type="radio">
+                    <span for="exampleRadios2">IDBI</span>
+                </label>
+            </div>
+        </li>
+        
     </ul>
 </div>
 

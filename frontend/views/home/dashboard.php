@@ -101,15 +101,15 @@ $this->registerJs("RegistrationController.studentResponse()");
 // Dasboard popup end
 
 //Dashboard Popup shown to all students start
-// if( Yii::$app->session->has('student_logged_in_dashboard_notification') && (Yii::$app->session['student_logged_in_dashboard_notification'])){
-//     $js =<<<JS
-//         $(document).ready(function(){
-//             $('#dashboardImageModalForAll').modal('show');
-//     });
-//     JS;
-//     $this->registerJs($js, $this::POS_END);
-//     Yii::$app->session->remove('student_logged_in_dashboard_notification');
-// }
+if( Yii::$app->session->has('student_logged_in_dashboard_notification') && (Yii::$app->session['student_logged_in_dashboard_notification'])){
+    $js =<<<JS
+        $(document).ready(function(){
+            $('#dashboardImageModalForAll').modal('show');
+    });
+    JS;
+    $this->registerJs($js, $this::POS_END);
+    Yii::$app->session->remove('student_logged_in_dashboard_notification');
+}
 //Dashboard Popup shown to all students end
 
 $this->title = 'Dashboard';
@@ -300,7 +300,7 @@ $this->title = 'Dashboard';
                                                         <!-- <li><a href="< Url::toRoute(['home/ode-consent-instructions']) ?>" ><strong>ODE Consent < $isConsent ? ' (Submitted)' : '';?><span class="new--highlighterV2">New</span></strong></a></li> -->
                                                     <?php //endif;?>
                                                     <li>
-                                                     <?php 
+                                                    <?php 
                                                     $examFeePaid = StudentFee::checkStudentFeeStatus([
                                                                 'studentId' => $studentModel->id,
                                                                 'module' => StudentFee::MODULE_EXAM_FEE
@@ -317,7 +317,7 @@ $this->title = 'Dashboard';
                                                   $endDateTime = $blockDateModel['exam_fee_extended_date'];
                                                     ?>
                                                     <?php if($examFeePaid && $studentAccount)  { 
-                                                        if($currentDateTime > $startDateTime && $currentDateTime > $endDateTime){ ?>
+                                                        if(($currentDateTime > $startDateTime && $currentDateTime > $endDateTime) && ($studentModel->academic_year_code != AcademicYear::ACADEMIC_YEAR_2022 && $studentModel->block_code != Block::BLOCK_2CODE)){ ?>
                                                         <a href="<?= Url::toRoute(['/search/hall-ticket']) ?>" target="_blank"><strong>Hall Ticket(Theory)
                                                                 <span class="new--highlighterV2">New</span></strong></a>  
                                                       <?php }
@@ -413,6 +413,18 @@ $this->title = 'Dashboard';
                                         </div>
                                     </div>
                                     <?php endif; ?>
+                                    <div class="counters__wrapper__main--tile clr8">  
+                                        <div class="counters__wrapper__main--tile--icon"><span class="fa fa-edit"></span></div>
+                                        <div class="counters__wrapper__main--tile--title">
+                                            Result Correction
+                                        </div>
+                                        <div class="counters__wrapper__main--tile__action">
+                                            <ul>
+                                                <li><a class="counters__wrapper__main--tile__action--item" href="<?= yii\helpers\Url::toRoute(['/result-correction'])?>">Apply <span class="new--highlighterV2">New</span></a></li> 
+                                                <li><a class="counters__wrapper__main--tile__action--item" href="<?= yii\helpers\Url::toRoute(['/home/student-result-correction'])?>">My Request <span class="new--highlighterV2">New</span></a></li> 
+                                            </ul> 
+                                        </div>
+                                    </div>
                                      <div class="counters__wrapper__main--tile clr11">  
                                         <div class="counters__wrapper__main--tile--icon"><span class="fa fa-edit"></span></div>
                                         <div class="counters__wrapper__main--tile--title">
@@ -480,7 +492,7 @@ $this->title = 'Dashboard';
                                         </div>
                                         <div class="counters__wrapper__main--tile__action">
                                             <ul>
-                                                <?php if($studentModel->stream_code == Stream::STREAM_1CODE && $studentModel->block_code == Block::BLOCK_1CODE && $studentModel->academic_year_code == AcademicYear::ACADEMIC_YEAR_2021): ?>
+                                                <?php if($studentModel->stream_code == Stream::STREAM_1CODE && $studentModel->block_code == Block::BLOCK_1CODE && $studentModel->academic_year_code == AcademicYear::ACADEMIC_YEAR_2022): ?>
                                                     <li><a class="counters__wrapper__main--tile__action--item" href="<?= Url::toRoute(['/search/pcp-hall-ticket']) ?>" target="_blank"><span class="fa fa-eye"></span>Hall Ticket(PCP Batch)<span class="new--highlighterV2">New</span></a></li>
                                                 <?php endif; ?>
                                                     <li><a class="counters__wrapper__main--tile__action--item" target="_blank" href="<?= yii\helpers\Url::toRoute(['/home/view-pcp-detail'])?>"><span class="fa fa-eye"></span>View</a></li> 

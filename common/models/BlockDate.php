@@ -28,10 +28,10 @@ use common\models\base\BlockDate as BaseBlockDate;
 class BlockDate extends BaseBlockDate
 {
 
-    const ON_DEMAND_END_MONTH = '09';
+    const ON_DEMAND_END_MONTH = '03';
     const MAX_MONTH = 12;
-    const ON_DEMAND_CALENDAR_START_MONTH = '06';
-    const ON_DEMAND_CALENDAR_START_YEAR = 2022;
+    const ON_DEMAND_CALENDAR_START_MONTH = '01';
+    const ON_DEMAND_CALENDAR_START_YEAR = 2023;
 
     public static function primaryKey()
     {
@@ -684,6 +684,9 @@ class BlockDate extends BaseBlockDate
 //            return false;
 //        }
         $tmaEndDate = !empty($activeBlock['tma_end_date_rc']) ? $activeBlock['tma_end_date_rc'] : $activeBlock['tma_receiving_end_date'];
+        if(empty($tmaEndDate)){
+            return false;  
+        }
         return [
             'academicYearCode' => $activeBlock['academic_year_code'],
             'blockCode' => $activeBlock['block_code'],

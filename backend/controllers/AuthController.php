@@ -70,8 +70,8 @@ class AuthController extends AdminController
             $postParams = Yii::$app->request->post();
             $postParams['LoginForm']['username'] = Security::cryptoAesDecrypt($postParams['LoginForm']['username'], Yii::$app->params['hashKey']);
             $postParams['LoginForm']['password'] = Security::cryptoAesDecrypt($postParams['LoginForm']['password'], Yii::$app->params['hashKey']);
-            
-            if($model->load($postParams) && $model->login()){
+
+            if ($model->load($postParams) && $model->login()) {
                 if (Yii::$app->user->hasExaminerRole()) {
                     return $this->redirect(\yii\helpers\Url::toRoute(['modules/examiner/index']));
                 }
@@ -92,7 +92,7 @@ class AuthController extends AdminController
         \Yii::$app->view->params['bodyClass'] = 'login__Class';
 
         return $this->render('login', [
-                    'model' => $model,
+            'model' => $model,
         ]);
     }
 
@@ -107,31 +107,31 @@ class AuthController extends AdminController
             \Yii::$app->user->logout();
         }
         $getParams = Yii::$app->request->get();
-        if(empty($getParams['code'])){
+        if (empty($getParams['code'])) {
             throw new \components\exceptions\AppException("Code can not be empty.");
         }
-        if(empty($getParams['otp'])){
+        if (empty($getParams['otp'])) {
             throw new \components\exceptions\AppException("OTP can not be empty.");
         }
-        
+
         $studyCentreModel = \common\models\StudyCenter::findByCode($getParams['code']);
-        if(empty($studyCentreModel)){
+        if (empty($studyCentreModel)) {
             throw new \components\exceptions\AppException("No study centre found with the code {$getParams['code']}.");
         }
-        
+
         $userConnectionModel = \common\models\UserConnection::findByStudyCenterId($studyCentreModel['id']);
-        if(empty($userConnectionModel)){
+        if (empty($userConnectionModel)) {
             throw new \components\exceptions\AppException("No user connection found with the code {$getParams['code']}.");
         }
-        
+
         $user = User::findById($userConnectionModel['user_id'], [
             'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
         ]);
-        
-        if(Yii::$app->user->login($user, 1800)){
+
+        if (Yii::$app->user->login($user, 1800)) {
             \common\models\User::updateAll(['sso_token' => $getParams['otp']], 'id=:id', [':id' => $user->id]);
             return $this->redirect(['home/index']);
-        }        
+        }
     }
 
     /**
@@ -151,9 +151,9 @@ class AuthController extends AdminController
     {
         $user = User::findById(2, ['resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
         \Yii::$app->session->set('__niosVoc', true);
-            return Yii::$app->user->login($user, true ? 1800 : 1800);
+        return Yii::$app->user->login($user, true ? 1800 : 1800);
     }
-    
+
     /**
      * Requests password reset.
      *
@@ -165,16 +165,15 @@ class AuthController extends AdminController
         if ($model->load(Yii::$app->request->post()) && $model->validate()) {
             if ($model->sendEmail()) {
                 Yii::$app->session->setFlash('success', 'If you are registered with us, please check your registered email for further instructions.');
-            }
-            else {
+            } else {
                 Yii::$app->session->setFlash('error', 'Sorry, we are unable to reset password for the provided email address.');
             }
             return $this->redirect('/auth/request-password-reset');
         }
         \Yii::$app->view->params['bodyClass'] = 'login__Class';
-        
+
         return $this->render('requestPasswordResetToken', [
-                    'model' => $model,
+            'model' => $model,
         ]);
     }
 
@@ -189,8 +188,7 @@ class AuthController extends AdminController
     {
         try {
             $model = new \backend\models\ResetPasswordForm($token);
-        }
-        catch (InvalidParamException $e) {
+        } catch (InvalidParamException $e) {
             throw new BadRequestHttpException($e->getMessage());
         }
 
@@ -198,17 +196,17 @@ class AuthController extends AdminController
             Yii::$app->session->setFlash('success', 'Your Password has been updated successfully.');
             return $this->redirect(['login']);
         }
-        
+
         \Yii::$app->view->params['bodyClass'] = 'login__Class';
-        
+
         return $this->render('resetPassword', [
-                    'model' => $model,
+            'model' => $model,
         ]);
     }
 
     public function actionRcWiseReport()
     {
-//        throw new \components\exceptions\AppException('this report is closed for now');
+        //        throw new \components\exceptions\AppException('this report is closed for now');
         $this->layout = "public-report";
 
         $queryParams = Yii::$app->request->queryParams;
@@ -220,8 +218,7 @@ class AuthController extends AdminController
                     \common\models\Stream::STREAM_3CODE,
                     \common\models\Stream::STREAM_4CODE
                 ];
-            }
-            else {
+            } else {
                 $params['streamCode'] = $queryParams['stream'];
                 if ($params['streamCode'] == 11) {
                     $params['streamCode'] = \common\models\Stream::STREAM_1CODE;
@@ -250,8 +247,7 @@ class AuthController extends AdminController
         if (isset($queryParams['column']) && !empty($queryParams['column'])) {
             $params['orderBy'] = $queryParams['column'];
             $params['orderDirection'] = ($queryParams['order'] == 'SORT_ASC') ? SORT_ASC : SORT_DESC;
-        }
-        else {
+        } else {
             $params['orderBy'] = ['approved_percentage' => SORT_ASC];
         }
         $params['forceCache'] = true;
@@ -264,14 +260,14 @@ class AuthController extends AdminController
         $nonAllocated = \common\models\Student::getTotalStudents($params);
 
         return $this->render('rc-wise-report.php', [
-                    'records' => $records,
-                    'nonAllocated' => $nonAllocated
+            'records' => $records,
+            'nonAllocated' => $nonAllocated
         ]);
     }
-    
+
     public function actionScWiseDrilDownReport()
     {
-//        throw new \components\exceptions\AppException('this report is closed for now');
+        //        throw new \components\exceptions\AppException('this report is closed for now');
         $this->layout = "public-report";
 
         $queryParams = Yii::$app->request->queryParams;
@@ -283,8 +279,7 @@ class AuthController extends AdminController
                     \common\models\Stream::STREAM_3CODE,
                     \common\models\Stream::STREAM_4CODE
                 ];
-            }
-            else {
+            } else {
                 $params['streamCode'] = $queryParams['stream'];
                 if ($params['streamCode'] == 11) {
                     $params['streamCode'] = \common\models\Stream::STREAM_1CODE;
@@ -305,26 +300,24 @@ class AuthController extends AdminController
         if (isset($queryParams['column']) && !empty($queryParams['column'])) {
             $params['orderBy'] = $queryParams['column'];
             $params['orderDirection'] = ($queryParams['order'] == 'SORT_ASC') ? SORT_ASC : SORT_DESC;
-        }
-        else {
+        } else {
             $params['orderBy'] = ['study_center.name' => SORT_ASC];
         }
-        
+
         $params['applicationStatus'] = Student::APPLICATION_STATUS_APPROVED;
         $params['payStatus'] = Student::PAY_STATUS_PAID;
-        
+
         $params['forceCache'] = true;
         $params['cacheTime'] = \common\components\caching\base\Cache::CACHE_FOR_1HR;
         if (isset($queryParams['regionalCode']) && !empty($queryParams['regionalCode'])) {
             $params['regionalCode'] = $queryParams['regionalCode'];
             $records = \common\models\Student::getApprovedStudentGroupByStudyCenter($params);
-        }
-        else {
+        } else {
             $records = [];
         }
-        
+
         return $this->render('sc-wise-dril-down-report.php', [
-                    'records' => $records
+            'records' => $records
         ]);
     }
 
@@ -334,7 +327,7 @@ class AuthController extends AdminController
      */
     public function actionStudyCenterWiseReport()
     {
-//        throw new \components\exceptions\AppException('this report is closed for now');
+        //        throw new \components\exceptions\AppException('this report is closed for now');
         $this->layout = 'public-report';
 
         $queryParams = Yii::$app->request->queryParams;
@@ -342,8 +335,7 @@ class AuthController extends AdminController
 
         if (isset($queryParams['stream']) && !empty($queryParams['stream'])) {
             $params['streamCode'] = $queryParams['stream'];
-        }
-        else {
+        } else {
             $params['inStreamCode'] = [
                 \common\models\Stream::STREAM_1CODE,
                 \common\models\Stream::STREAM_2CODE
@@ -364,61 +356,59 @@ class AuthController extends AdminController
         $params['cacheTime'] = \common\components\caching\base\Cache::CACHE_FOR_1HR;
         $nonAllocated = \common\models\Student::getTotalStudents($params);
         return $this->render('sc-wise-report.php', [
-                    'records' => $records,
-                    'queryParams' => $queryParams,
-                    'nonAllocated' => $nonAllocated
+            'records' => $records,
+            'queryParams' => $queryParams,
+            'nonAllocated' => $nonAllocated
         ]);
     }
 
     public function actionRcWiseExaminationFeeReport()
     {
-//        throw new \components\exceptions\AppException('this report is closed for now');
+        //        throw new \components\exceptions\AppException('this report is closed for now');
         $this->layout = false;
         $queryParams = Yii::$app->request->queryParams;
-        
+
         $records = $activeExamBlock = [];
-        if(empty($queryParams)) {
+        if (empty($queryParams)) {
             $activeExamBlock = \common\models\BlockDate::getActiveExamBlock(\common\models\Stream::STREAM_1CODE);
             $records = $this->__commonRcWiseFeeActiveReport($activeExamBlock);
-        }
-        else {
+        } else {
             $records = $this->__commonRcWiseFeeReport($queryParams);
         }
 
         return $this->render('rc-wise-examination-fee-report.php', [
-                    'records' => $records,
-                    'activeExamBlock' => $activeExamBlock
+            'records' => $records,
+            'activeExamBlock' => $activeExamBlock
         ]);
     }
 
     public function actionRcWiseExaminationReport()
     {
-//        if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole()) {
-//            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
-//        }
-        
+        //        if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole()) {
+        //            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        //        }
+
         $this->layout = false;
         $queryParams = Yii::$app->request->queryParams;
-        
+
         $records = $activeExamBlock = [];
-        if(empty($queryParams)) {
+        if (empty($queryParams)) {
             $activeExamBlock = \common\models\BlockDate::getActiveExamBlock(\common\models\Stream::STREAM_1CODE);
             $records = $this->__commonRcWiseActiveReport($activeExamBlock);
-        }
-        else {
+        } else {
             $records = $this->__commonRcWiseReport($queryParams);
         }
 
         return $this->render('rc-wise-examination-fee-report.php', [
-                    'records' => $records,
-                    'activeExamBlock' => $activeExamBlock
+            'records' => $records,
+            'activeExamBlock' => $activeExamBlock
         ]);
     }
-    
+
     private function __commonRcWiseFeeActiveReport($activeExamBlock)
     {
         $currentAccountHead = \common\models\AccountHead::getPublicExamAccountHeadData([]);
-        
+
         $params = [];
         $params['type'] = 'current';
         $params['studentExamSubjectYear'] = $activeExamBlock['academicYearCode'];
@@ -432,7 +422,7 @@ class AuthController extends AdminController
     }
 
     private function __commonRcWiseFeeReport($queryParams = [])
-    {        
+    {
         $params = [];
 
         $params['type'] = isset($queryParams['type']) ? $queryParams['type'] : 'current';
@@ -451,38 +441,37 @@ class AuthController extends AdminController
         if (isset($queryParams['blockCode']) && !empty($queryParams['blockCode'])) {
             $params['studentExamSubjectBlock'] = $queryParams['blockCode'];
         }
-        
-        if($queryParams['blockCode'] == \common\models\Block::BLOCK_1CODE)
-            $params['studentFeeAcademicYear'] = ($queryParams['academicYearCode']-1);
+
+        if ($queryParams['blockCode'] == \common\models\Block::BLOCK_1CODE)
+            $params['studentFeeAcademicYear'] = ($queryParams['academicYearCode'] - 1);
         else {
             $params['studentFeeAcademicYear'] = $queryParams['academicYearCode'];
         }
-        
+
         if (isset($queryParams['column']) && !empty($queryParams['column'])) {
             $params['orderBy'] = $queryParams['column'];
             $params['orderDirection'] = ($queryParams['order'] == 'SORT_ASC') ? SORT_ASC : SORT_DESC;
-        }
-        else {
+        } else {
             $params['orderBy'] = ['regional_code' => SORT_ASC];
         }
-        
+
         $getAccountHead = [];
-        if($queryParams['blockCode'] == \common\models\Block::BLOCK_1CODE)
+        if ($queryParams['blockCode'] == \common\models\Block::BLOCK_1CODE)
             $getAccountHead = \common\models\AccountHead::getPublicExamAccountHeadData([], ['publicBlock' => \common\models\Block::BLOCK_2CODE]);
         else {
             $getAccountHead = \common\models\AccountHead::getPublicExamAccountHeadData([], ['publicBlock' => \common\models\Block::BLOCK_1CODE]);
         }
-        
+
         $params['studentFeeAccountSubHead'] = $getAccountHead['accountSubHead'];
         $params['StudentFeeModule'] = \common\models\StudentFee::MODULE_EXAM_FEE;
         $params['StudentFeeStatus'] = \common\models\StudentFee::STATUS_PAID;
         return \common\models\Student::getStudentFeeGroupByRegion($params);
     }
-    
+
     private function __commonRcWiseActiveReport($activeExamBlock)
     {
         $currentAccountHead = \common\models\AccountHead::getPublicExamAccountHeadData([]);
-        
+
         $params = [];
         $params['type'] = 'current';
         $params['studentExamSubjectYear'] = $activeExamBlock['academicYearCode'];
@@ -491,7 +480,7 @@ class AuthController extends AdminController
     }
 
     private function __commonRcWiseReport($queryParams = [])
-    {        
+    {
         $params = [];
 
         $params['type'] = isset($queryParams['type']) ? $queryParams['type'] : 'current';
@@ -524,15 +513,14 @@ class AuthController extends AdminController
         if (isset($queryParams['regionalDistrictName']) && !empty($queryParams['regionalDistrictName'])) {
             $params['regionalDistrictName'] = $queryParams['regionalDistrictName'];
         }
-        
+
         if (isset($queryParams['column']) && !empty($queryParams['column'])) {
             $params['orderBy'] = $queryParams['column'];
             $params['orderDirection'] = ($queryParams['order'] == 'SORT_ASC') ? SORT_ASC : SORT_DESC;
-        }
-        else {
+        } else {
             $params['orderBy'] = ['regional_code' => SORT_ASC];
         }
-        
+
         return \common\models\Student::getStudentExamSubjectGroupByRegion($params);
     }
 
@@ -548,24 +536,24 @@ class AuthController extends AdminController
 
         foreach ($studyCenters as $key => $studyCenter) {
             $userConnectionExist = \common\models\UserConnection::find()
-                    ->where(['study_center_id' => $studyCenter['id']])
-                    ->asArray()
-                    ->one();
+                ->where(['study_center_id' => $studyCenter['id']])
+                ->asArray()
+                ->one();
 
             if (!empty($userConnectionExist)) {
                 continue;
             }
-            
+
             $email = $studyCenter['email'];
             if (!$this->validEmail($email)) {
                 $email = 'ai' . strtolower($studyCenter['code']) . '@nios.ac.in';
             }
-            
+
             $emailExist = \common\models\User::findByEmail($email, [
                 'countOnly' => true
             ]);
-            
-            if($emailExist > 0) {
+
+            if ($emailExist > 0) {
                 $email = 'ai' . strtolower($studyCenter['code']) . '@nios.ac.in';
             }
 
@@ -582,18 +570,17 @@ class AuthController extends AdminController
 
             if ($model->validate() && $model->save()) {
                 $successCount++;
-            }
-            else {
+            } else {
                 $messages[] = \components\Helper::convertModelErrorsToString($model->errors);
             }
         }
         echo "{$successCount} public study center users added <br/>";
         foreach ($messages as $message) {
-            echo $message.'<br/>';
+            echo $message . '<br/>';
         }
         exit();
     }
-    
+
     private function validEmail($email)
     {
         return (!preg_match("/^([a-z0-9\+_\-]+)(\.[a-z0-9\+_\-]+)*@([a-z0-9\-]+\.)+[a-z]{2,6}$/ix", $email)) ? FALSE : TRUE;
@@ -605,7 +592,7 @@ class AuthController extends AdminController
      */
     public function actionPcpBatch()
     {
-//        throw new \components\exceptions\AppException('this report is closed for now');
+        //        throw new \components\exceptions\AppException('this report is closed for now');
         $this->layout = 'public-report';
 
         $queryParams = Yii::$app->request->queryParams;
@@ -630,7 +617,7 @@ class AuthController extends AdminController
         }
 
         return $this->render('pcp-batch', [
-                    'pcpBatchModel' => $pcpBatchModel
+            'pcpBatchModel' => $pcpBatchModel
         ]);
     }
 
@@ -646,7 +633,7 @@ class AuthController extends AdminController
         $nonFunctionalList = \common\models\StudyCenter::getNonFunctionalAI();
         // print_r($nonFunctionalList);exit;
         return $this->render('non-functional-ai', [
-                    'nonFunctionalList' => $nonFunctionalList
+            'nonFunctionalList' => $nonFunctionalList
         ]);
     }
 
@@ -657,8 +644,10 @@ class AuthController extends AdminController
         $studyCenterModel = \common\models\StudyCenter::findByCode($code, $scParams);
         $isRequired = $studyCenterModel->renewal_required;
         $isForeignAI = false;
-        if($studyCenterModel->regional_center_code == \common\models\Regional::REGION_CODE_FOREIGN && 
-                $studyCenterModel->country_code != \common\models\location\Country::INDIA_COUNTRY){
+        if (
+            $studyCenterModel->regional_center_code == \common\models\Regional::REGION_CODE_FOREIGN &&
+            $studyCenterModel->country_code != \common\models\location\Country::INDIA_COUNTRY
+        ) {
             $isForeignAI = true;
         }
         if (!$isRequired) {
@@ -684,8 +673,7 @@ class AuthController extends AdminController
                 //$params['fees'] = 1;
                 $this->setSession($params);
                 return $this->redirect(['/payment/payu-payment']);
-            }
-            else {
+            } else {
                 $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
             }
 
@@ -693,13 +681,13 @@ class AuthController extends AdminController
         }
         \Yii::$app->view->params['bodyClass'] = 'login__Class';
         return $this->render('non-functional-renewal-form', [
-                    'model' => $model,
-                    'code' => $code,
-                    'aiName' => $studyCenterModel->name,
-                    'isForeignAI' => $isForeignAI
+            'model' => $model,
+            'code' => $code,
+            'aiName' => $studyCenterModel->name,
+            'isForeignAI' => $isForeignAI
         ]);
     }
-    
+
     public function actionNonFunctionalRenewalReceipt($code)
     {
         $this->layout = false;
@@ -709,7 +697,7 @@ class AuthController extends AdminController
         if (!$isRequired) {
             throw new \components\exceptions\AppException("Oops! You are not eligible for this action");
         }
-        
+
         $otherTmaFee = \common\models\OtherFee::getRenewalFeesByReferenceId($studyCenterModel->id);
         if (empty($otherTmaFee)) {
             $this->setErrorMessage('No Renewal fee found.');
@@ -717,14 +705,14 @@ class AuthController extends AdminController
         }
 
         $transaction = \common\models\OtherTransaction::findByReferenceId($studyCenterModel->id, [
-                    'otherFeeId' => $otherTmaFee['id'],
-                    'payStatus' => \common\models\OtherTransaction::TYPE_STATUS_PAID,
+            'otherFeeId' => $otherTmaFee['id'],
+            'payStatus' => \common\models\OtherTransaction::TYPE_STATUS_PAID,
         ]);
-        
+
         return $this->render('@common/views/receipt/renewal-payment-receipt.php', [
-                    'receipt' => true,
-                    'paymentDetails' => $transaction,
-                    'studyCenterModel' => $studyCenterModel
+            'receipt' => true,
+            'paymentDetails' => $transaction,
+            'studyCenterModel' => $studyCenterModel
         ]);
     }
 
@@ -739,7 +727,7 @@ class AuthController extends AdminController
 
     public function actionEserviceReport()
     {
-//        throw new \components\exceptions\AppException('this report is closed for now');
+        //        throw new \components\exceptions\AppException('this report is closed for now');
         $this->layout = 'public-report';
         $model = new \common\models\report\StudentReports;
         $records = $model->searchEservice(Yii::$app->request->queryParams);
@@ -749,7 +737,7 @@ class AuthController extends AdminController
             'records' => $records
         ]);
     }
-    
+
     /**
      * student count for pcp screen
      * @return type
@@ -764,21 +752,21 @@ class AuthController extends AdminController
             'model' => $studyCenterList
         ]);
     }
-    
+
     public function actionGenerateReferenceNo()
     {
         $students = Student::find()
-                        ->select('id')
-                        ->where(['pay_status' => 1, 'existing_learner' => 0])
-                        ->andWhere('reference_no IS NULL')
-                        ->andWhere('regional_code is NOT NULL')
-                        ->andWhere(['academic_year_code' => 2021])
-//                        ->andWhere('regional_code = 105')
-//                ->andWhere(['>', 'id', 436482])
-//                ->orderBy(['stream_code' => SORT_ASC])
-                        ->asArray()->all();
-//        var_dump($students->createCommand()->getRawSql());die;
-//        var_dump(count($students));die;
+            ->select('id')
+            ->where(['pay_status' => 1, 'existing_learner' => 0])
+            ->andWhere('reference_no IS NULL')
+            ->andWhere('regional_code is NOT NULL')
+            ->andWhere(['academic_year_code' => 2021])
+            //                        ->andWhere('regional_code = 105')
+            //                ->andWhere(['>', 'id', 436482])
+            //                ->orderBy(['stream_code' => SORT_ASC])
+            ->asArray()->all();
+        //        var_dump($students->createCommand()->getRawSql());die;
+        //        var_dump(count($students));die;
         foreach ($students as $value) {
             Student::generateReferenceNumberCopy($value['id']);
         }
@@ -795,15 +783,14 @@ class AuthController extends AdminController
 
         if (isset($queryParams['academicYearCode']) && !empty($queryParams['academicYearCode'])) {
             $params['uploadYear'] = $queryParams['academicYearCode'];
-        }
-        else{
+        } else {
             $params['uploadYear'] = $blockData['academicYearCode'];
         }
-        
+
         if (isset($queryParams['blockCode']) && !empty($queryParams['blockCode'])) {
             $params['uploadBlock'] = $queryParams['blockCode'];
-        }else{
-             $params['uploadBlock'] = $blockData['blockCode'];
+        } else {
+            $params['uploadBlock'] = $blockData['blockCode'];
         }
 
         if (isset($queryParams['regionalStateName']) && !empty($queryParams['regionalStateName'])) {
@@ -820,7 +807,7 @@ class AuthController extends AdminController
         $records = \common\models\Student::getStudentTmaRcWise($params);
 
         return $this->render('rc-wise-tma-report.php', [
-                    'records' =>  $records
+            'records' =>  $records
         ]);
     }
 
@@ -828,7 +815,7 @@ class AuthController extends AdminController
     {
         // throw new \components\exceptions\AppException('this report is closed for now');
         $this->layout = "tma-report";
-         $blockData = \common\models\BlockDate::getActiveTmaBlock();
+        $blockData = \common\models\BlockDate::getActiveTmaBlock();
         $queryParams = Yii::$app->request->queryParams;
         $params = [];
 
@@ -854,15 +841,14 @@ class AuthController extends AdminController
 
         if (isset($queryParams['academicYearCode']) && !empty($queryParams['academicYearCode'])) {
             $params['uploadYear'] = $queryParams['academicYearCode'];
-        }
-        else{
+        } else {
             $params['uploadYear'] = $blockData['academicYearCode'];
         }
-        
+
         if (isset($queryParams['blockCode']) && !empty($queryParams['blockCode'])) {
             $params['uploadBlock'] = $queryParams['blockCode'];
-        }else{
-             $params['uploadBlock'] = $blockData['blockCode'];
+        } else {
+            $params['uploadBlock'] = $blockData['blockCode'];
         }
 
         $params['forceCache'] = true;
@@ -870,7 +856,7 @@ class AuthController extends AdminController
         $records = \common\models\Student::getStudentTmaScWise($regionalCode, $params);
 
         return $this->render('sc-wise-tma-report.php', [
-                    'records' =>  $records
+            'records' =>  $records
         ]);
     }
 
@@ -885,7 +871,7 @@ class AuthController extends AdminController
         if (isset($queryParams['studyCenterCode']) && !empty($queryParams['studyCenterCode'])) {
             $studyCenterCode = $queryParams['studyCenterCode'];
         }
-        
+
         if (isset($queryParams['studentName']) && !empty($queryParams['studentName'])) {
             $params['studentName'] = $queryParams['studentName'];
         }
@@ -896,15 +882,14 @@ class AuthController extends AdminController
 
         if (isset($queryParams['academicYearCode']) && !empty($queryParams['academicYearCode'])) {
             $params['uploadYear'] = $queryParams['academicYearCode'];
-        }
-        else{
+        } else {
             $params['uploadYear'] = $blockData['academicYearCode'];
         }
-        
+
         if (isset($queryParams['blockCode']) && !empty($queryParams['blockCode'])) {
             $params['uploadBlock'] = $queryParams['blockCode'];
-        }else{
-             $params['uploadBlock'] = $blockData['blockCode'];
+        } else {
+            $params['uploadBlock'] = $blockData['blockCode'];
         }
 
         $params['forceCache'] = true;
@@ -912,13 +897,13 @@ class AuthController extends AdminController
         $records = \common\models\Student::getTmaStudentWise($studyCenterCode, $params);
 
         return $this->render('student-wise-tma-report.php', [
-                    'records' =>  $records
+            'records' =>  $records
         ]);
     }
 
     public function actionTmaReportSubjectWise()
     {
-        
+
         $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
 
         $studyCenterCode = null;
@@ -927,7 +912,7 @@ class AuthController extends AdminController
             if ($userConnectionModel == NULL || empty($userConnectionModel['study_center_id'])) {
                 throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
             }
-    
+
             $studyCenterId = $userConnectionModel['study_center_id'];
             $studyCenterModel = \common\models\StudyCenter::findById($studyCenterId);
             //print_r($studyCenterModel);die;
@@ -940,7 +925,6 @@ class AuthController extends AdminController
             }
 
             $regionalCenterCode = $userConnectionModel['regional_code'];
-            
         }
 
         $queryParams = Yii::$app->request->queryParams;
@@ -953,7 +937,7 @@ class AuthController extends AdminController
         if (isset($queryParams['studyCenterCode']) && !empty($queryParams['studyCenterCode'])) {
             $studyCenterCode = $queryParams['studyCenterCode'];
         }
-        
+
         if (isset($queryParams['subjectCode']) && !empty($queryParams['subjectCode'])) {
             $params['subjectCode'] = $queryParams['subjectCode'];
         }
@@ -982,21 +966,21 @@ class AuthController extends AdminController
         $recordCountAll = \common\models\Student::getTmaReportSubjectWise($studyCenterCode, $regionalCenterCode, $recordCountParams);
         $pages = new \yii\data\Pagination(['totalCount' => $recordCountAll, 'pageSize' => \Yii::$app->params['paginationLimit']]);
 
-        $params['offset'] = $pages->offset; 
+        $params['offset'] = $pages->offset;
         $params['limit'] = $pages->limit;
-        
+
         $records = \common\models\Student::getTmaReportSubjectWise($studyCenterCode, $regionalCenterCode, $params);
         // echo "<pre>";
         // print_r($records);die;
         return $this->render('subject-wise-tma-report.php', [
-                    'records' =>  $records,
-                    'pages' =>  $pages
+            'records' =>  $records,
+            'pages' =>  $pages
         ]);
     }
 
     public function actionStudentTmaSubjectWise($subjectCode, $regionalCode = null, $studyCenterCode = null)
     {
-        
+
         $queryParams = Yii::$app->request->queryParams;
         $params = [];
 
@@ -1007,7 +991,7 @@ class AuthController extends AdminController
         if (isset($queryParams['studyCenterCode']) && !empty($queryParams['studyCenterCode'])) {
             $studyCenterCode = $queryParams['studyCenterCode'];
         }
-        
+
         if (isset($queryParams['subjectCode']) && !empty($queryParams['subjectCode'])) {
             $params['subjectCode'] = $queryParams['subjectCode'];
         }
@@ -1033,22 +1017,22 @@ class AuthController extends AdminController
         }
 
 
-        
+
         $params['forceCache'] = true;
         $params['cacheTime'] = \common\components\caching\base\Cache::CACHE_FOR_1HR;
 
-        
+
         $records = \common\models\Student::getStudentTmaSubjectWise($subjectCode, $regionalCode, $studyCenterCode, $params);
         // echo "<pre>";
         // print_r($records);die;
         return $this->render('student-tma-subject-wise.php', [
-                    'records' =>  $records
+            'records' =>  $records
         ]);
     }
 
     public function actionSubjectExpertSubjectAndMediumWise()
     {
-        
+
         $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
 
         $studyCenterCode = null;
@@ -1057,7 +1041,7 @@ class AuthController extends AdminController
             if ($userConnectionModel == NULL || empty($userConnectionModel['study_center_id'])) {
                 throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
             }
-    
+
             $studyCenterId = $userConnectionModel['study_center_id'];
             $studyCenterModel = \common\models\StudyCenter::findById($studyCenterId);
             //print_r($studyCenterModel);die;
@@ -1070,9 +1054,8 @@ class AuthController extends AdminController
             }
 
             $regionalCenterCode = $userConnectionModel['regional_code'];
-            
         }
-        
+
         $queryParams = Yii::$app->request->queryParams;
         $params = [];
 
@@ -1092,7 +1075,7 @@ class AuthController extends AdminController
             $params['mediumCode'] = $queryParams['mediumCode'];
         }
 
-        if (isset($queryParams['isActive']) && ( $queryParams['isActive'] == '0' || $queryParams['isActive'] == '1' )) {
+        if (isset($queryParams['isActive']) && ($queryParams['isActive'] == '0' || $queryParams['isActive'] == '1')) {
             $params['isActive'] = $queryParams['isActive'];
         }
 
@@ -1104,15 +1087,15 @@ class AuthController extends AdminController
         $recordCountAll = \common\models\SubjectExpert::getSubjectExpertSubjecAndMediumtWise($studyCenterCode, $regionalCenterCode, $recordCountParams);
         $pages = new \yii\data\Pagination(['totalCount' => $recordCountAll, 'pageSize' => \Yii::$app->params['paginationLimit']]);
 
-        $params['offset'] = $pages->offset; 
+        $params['offset'] = $pages->offset;
         $params['limit'] = $pages->limit;
 
         $records = \common\models\SubjectExpert::getSubjectExpertSubjecAndMediumtWise($studyCenterCode, $regionalCenterCode, $params);
         // echo "<pre>";
         // print_r($records);die;
         return $this->render('subject-expert-subject-and-medium-wise.php', [
-                    'records' =>  $records,
-                    'pages' =>  $pages
+            'records' =>  $records,
+            'pages' =>  $pages
         ]);
     }
 
@@ -1121,12 +1104,12 @@ class AuthController extends AdminController
         $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
 
         $studyCenterCode = null;
-        
+
         if (Yii::$app->user->hasStudyCenterRole()) {
             if ($userConnectionModel == NULL || empty($userConnectionModel['study_center_id'])) {
                 throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
             }
-    
+
             $studyCenterId = $userConnectionModel['study_center_id'];
             $studyCenterModel = \common\models\StudyCenter::findById($studyCenterId);
             //print_r($studyCenterModel);die;
@@ -1139,7 +1122,7 @@ class AuthController extends AdminController
         if (isset($queryParams['studyCenterCode']) && !empty($queryParams['studyCenterCode'])) {
             $studyCenterCode = $queryParams['studyCenterCode'];
         }
-        
+
         if (isset($queryParams['subjectCode']) && !empty($queryParams['subjectCode'])) {
             $params['subjectCode'] = $queryParams['subjectCode'];
         }
@@ -1148,7 +1131,7 @@ class AuthController extends AdminController
             $params['mediumCode'] = $queryParams['mediumCode'];
         }
 
-        if (isset($queryParams['isActive']) && ( $queryParams['isActive'] == '0' || $queryParams['isActive'] == '1' )) {
+        if (isset($queryParams['isActive']) && ($queryParams['isActive'] == '0' || $queryParams['isActive'] == '1')) {
             $params['isActive'] = $queryParams['isActive'];
         }
 
@@ -1160,15 +1143,15 @@ class AuthController extends AdminController
         $recordCountAll = \common\models\SubjectExpert::getSubjectExpertNameSubjectWise($studyCenterCode, $recordCountParams);
         $pages = new \yii\data\Pagination(['totalCount' => $recordCountAll, 'pageSize' => \Yii::$app->params['paginationLimit']]);
 
-        $params['offset'] = $pages->offset; 
+        $params['offset'] = $pages->offset;
         $params['limit'] = $pages->limit;
 
         $records = \common\models\SubjectExpert::getSubjectExpertNameSubjectWise($studyCenterCode, $params);
         // echo "<pre>";
         // print_r($records);die;
         return $this->render('subject-expert-name.php', [
-                    'records' =>  $records,
-                    'pages' =>  $pages
+            'records' =>  $records,
+            'pages' =>  $pages
         ]);
     }
 
@@ -1177,23 +1160,23 @@ class AuthController extends AdminController
         $this->layout = 'public-report';
         $queryParams = Yii::$app->request->queryParams;
         $params = [];
-        
+
         if (isset($queryParams['regionalCode']) && !empty($queryParams['regionalCode'])) {
             $params['regionalCode'] = $queryParams['regionalCode'];
         }
 
-        if (isset($queryParams['inTmaReceived']) && in_array($queryParams['inTmaReceived'],['0','1','2','3','4','5'])) {
-            if($queryParams['inTmaReceived'] == '0'){
+        if (isset($queryParams['inTmaReceived']) && in_array($queryParams['inTmaReceived'], ['0', '1', '2', '3', '4', '5'])) {
+            if ($queryParams['inTmaReceived'] == '0') {
                 $params['isNullTMAReceived'] = true;
             } else {
                 $params['inTmaReceived'] = $queryParams['inTmaReceived'];
             }
         }
 
-        if (isset($queryParams['isTmaEvaluated']) && ( $queryParams['isTmaEvaluated'] == '0' || $queryParams['isTmaEvaluated'] == '1' )) {
+        if (isset($queryParams['isTmaEvaluated']) && ($queryParams['isTmaEvaluated'] == '0' || $queryParams['isTmaEvaluated'] == '1')) {
             $params['isTmaEvaluated'] = $queryParams['isTmaEvaluated'];
         }
-        if (isset($queryParams['isTmaAllocated']) && ( $queryParams['isTmaAllocated'] == '0' || $queryParams['isTmaAllocated'] == '1' || $queryParams['isTmaAllocated'] == '2')) {
+        if (isset($queryParams['isTmaAllocated']) && ($queryParams['isTmaAllocated'] == '0' || $queryParams['isTmaAllocated'] == '1' || $queryParams['isTmaAllocated'] == '2')) {
             $params['isTmaAllocated'] = $queryParams['isTmaAllocated'];
         }
 
@@ -1208,28 +1191,27 @@ class AuthController extends AdminController
         // echo "<pre>";
         // print_r($records);die;
         return $this->render('tma-status-report.php', [
-                    'records' =>  $records
-                    
+            'records' =>  $records
+
         ]);
     }
 
     public function actionMergedPcpCentreReport()
     {
-        
+
         $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
 
-        
+
         $regionalCenterCode = null;
-        
+
         if (Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole()) {
             if ($userConnectionModel == NULL || empty($userConnectionModel['regional_code'])) {
                 throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
             }
 
             $regionalCenterCode = $userConnectionModel['regional_code'];
-            
         }
-        
+
         $queryParams = Yii::$app->request->queryParams;
         $params = [];
 
@@ -1253,19 +1235,20 @@ class AuthController extends AdminController
         $recordCountAll = \common\models\PcpStudyCentreAllocation::getMergedPcpCentre($regionalCenterCode, $recordCountParams);
         $pages = new \yii\data\Pagination(['totalCount' => $recordCountAll, 'pageSize' => \Yii::$app->params['paginationLimit']]);
 
-        $params['offset'] = $pages->offset; 
+        $params['offset'] = $pages->offset;
         $params['limit'] = $pages->limit;
 
         $records = \common\models\PcpStudyCentreAllocation::getMergedPcpCentre($regionalCenterCode, $params);
         // echo "<pre>";
         // print_r($records);die;
         return $this->render('merged-pcp-centre-report.php', [
-                    'records' =>  $records,
-                    'pages' =>  $pages
+            'records' =>  $records,
+            'pages' =>  $pages
         ]);
     }
 
-    public function actionMergedPcpCentreNameReport($studyCenterCode, $courseCode, $aiName){
+    public function actionMergedPcpCentreNameReport($studyCenterCode, $courseCode, $aiName)
+    {
 
         $queryParams = Yii::$app->request->queryParams;
         $params = [];
@@ -1278,22 +1261,22 @@ class AuthController extends AdminController
         $recordCountAll = \common\models\PcpStudyCentreAllocation::getMergedPcpCentreName($studyCenterCode, $courseCode, $recordCountParams);
         $pages = new \yii\data\Pagination(['totalCount' => $recordCountAll, 'pageSize' => \Yii::$app->params['paginationLimit']]);
 
-        $params['offset'] = $pages->offset; 
+        $params['offset'] = $pages->offset;
         $params['limit'] = $pages->limit;
 
-        $records = \common\models\PcpStudyCentreAllocation::getMergedPcpCentreName($studyCenterCode, $courseCode,$params);
+        $records = \common\models\PcpStudyCentreAllocation::getMergedPcpCentreName($studyCenterCode, $courseCode, $params);
         // echo "<pre>";
         // print_r($records);die;
         return $this->render('merged-pcp-centre-name-report.php', [
-                    'records' =>  $records,
-                    'pages' =>  $pages,
-                    'aiName' => $aiName
+            'records' =>  $records,
+            'pages' =>  $pages,
+            'aiName' => $aiName
         ]);
     }
 
     public function actionStudentAndSubjectExpertReportRegionalWise($regionalCenterCode = null)
     {
-        
+
         if (!Yii::$app->user->hasAdminRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
@@ -1308,7 +1291,7 @@ class AuthController extends AdminController
         if (isset($queryParams['subjectCode']) && !empty($queryParams['subjectCode'])) {
             $params['subjectCode'] = $queryParams['subjectCode'];
         }
-        
+
         if (isset($queryParams['tmaMediumCode']) && !empty($queryParams['tmaMediumCode'])) {
             $params['tmaMediumCode'] = $queryParams['tmaMediumCode'];
         }
@@ -1317,14 +1300,12 @@ class AuthController extends AdminController
         }
         $records = [];
 
-        if(!empty($queryParams) ){
-            if(empty($params['regionalCode'])){
+        if (!empty($queryParams)) {
+            if (empty($params['regionalCode'])) {
                 throw new \components\exceptions\AppException("Select a Regional Center.");
-            } 
-           
-            
+            }
         }
-        if( !empty($params['regionalCode'])){
+        if (!empty($params['regionalCode'])) {
             $recordCountParams = $params;
             $recordCountParams['countOnly'] = true;
             $recordCountAll = \common\models\StudentSubject::getStudentAndSubjectExpertDataRegionWise($recordCountParams);
@@ -1336,13 +1317,13 @@ class AuthController extends AdminController
             $records = \common\models\StudentSubject::getStudentAndSubjectExpertDataRegionWise($params);
         }
 
-        
+
         // echo "<pre>";
         // print_r($records);die;
         return $this->render('student-and-subject-expert-report-regional-wise.php', [
-                    'records' =>  $records,
-                    // 'regionalCenterCode' => $regionalCenterCode
-                    // 'pages' =>  $pages
+            'records' =>  $records,
+            // 'regionalCenterCode' => $regionalCenterCode
+            // 'pages' =>  $pages
         ]);
     }
 
@@ -1350,24 +1331,23 @@ class AuthController extends AdminController
     {
         $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
 
-        
+
         //$regionalCenterCode = null;
         $studyCenterCode = null;
-        
+
         if (Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole()) {
             if ($userConnectionModel == NULL || empty($userConnectionModel['regional_code'])) {
                 throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
             }
 
             $regionalCenterCode = $userConnectionModel['regional_code'];
-            
         }
 
         if (Yii::$app->user->hasStudyCenterRole()) {
             if ($userConnectionModel == NULL || empty($userConnectionModel['study_center_id'])) {
                 throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
             }
-    
+
             $studyCenterId = $userConnectionModel['study_center_id'];
             $studyCenterModel = \common\models\StudyCenter::findById($studyCenterId);
             //print_r($studyCenterModel);die;
@@ -1378,7 +1358,7 @@ class AuthController extends AdminController
         // if (Yii::$app->user->hasStudyCenterRole()) {
         //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         // }
-        
+
         $queryParams = Yii::$app->request->queryParams;
         $params = [];
 
@@ -1393,7 +1373,7 @@ class AuthController extends AdminController
         if (isset($queryParams['subjectCode']) && !empty($queryParams['subjectCode'])) {
             $params['subjectCode'] = $queryParams['subjectCode'];
         }
-        
+
         if (isset($queryParams['tmaMediumCode']) && !empty($queryParams['tmaMediumCode'])) {
             $params['tmaMediumCode'] = $queryParams['tmaMediumCode'];
         }
@@ -1402,16 +1382,16 @@ class AuthController extends AdminController
         }
         $records = [];
 
-        if(!empty($queryParams) ){
-            if(empty($regionalCenterCode)){
+        if (!empty($queryParams)) {
+            if (empty($regionalCenterCode)) {
                 throw new \components\exceptions\AppException("Select a Regional Center.");
-            } 
+            }
             // if(!empty($regionalCenterCode) && empty($studyCenterCode)){
             //     throw new \components\exceptions\AppException("Select a Study Center.");
             // }
-            
+
         }
-        if(( !empty($regionalCenterCode) && !empty($studyCenterCode))){
+        if ((!empty($regionalCenterCode) && !empty($studyCenterCode))) {
             $recordCountParams = $params;
             $recordCountParams['countOnly'] = true;
             $recordCountAll = \common\models\StudentSubject::getStudentAndSubjectExpertData($regionalCenterCode, $studyCenterCode, $recordCountParams);
@@ -1423,19 +1403,19 @@ class AuthController extends AdminController
             $records = \common\models\StudentSubject::getStudentAndSubjectExpertData($regionalCenterCode, $studyCenterCode, $params);
         }
 
-        
+
         // echo "<pre>";
         // print_r($records);die;
         return $this->render('student-and-subject-expert-report.php', [
-                    'records' =>  $records,
-                    'regionalCenterCode' => $regionalCenterCode
-                    // 'pages' =>  $pages
+            'records' =>  $records,
+            'regionalCenterCode' => $regionalCenterCode
+            // 'pages' =>  $pages
         ]);
     }
 
     public function actionAggregateTmaUploadReport()
     {
-       
+
         if (!Yii::$app->user->hasAdminRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
@@ -1454,12 +1434,12 @@ class AuthController extends AdminController
         $records = [];
 
         $records = \common\models\StudentSubject::getAllocatedAndUnallocatedDataRegionWise($params);
-        
+
         // echo "<pre>";
         // print_r($records);die;
         return $this->render('allocated-and-unallocated-report-regional-wise.php', [
-                    'records' =>  $records,
-                    
+            'records' =>  $records,
+
         ]);
     }
 
@@ -1472,7 +1452,6 @@ class AuthController extends AdminController
             }
 
             $regionalCenterCode = $userConnectionModel['regional_code'];
-            
         }
 
         $queryParams = Yii::$app->request->queryParams;
@@ -1493,12 +1472,12 @@ class AuthController extends AdminController
         $records = [];
 
         $records = \common\models\StudentSubject::getAggregateTmaUploadReportAiWise($regionalCenterCode, $params);
-        
+
         // echo "<pre>";
         // print_r($records);die;
         return $this->render('aggregate-tma-upload-report-ai-wise.php', [
-                    'records' =>  $records,
-                    'regionalCenterCode' => $regionalCenterCode
+            'records' =>  $records,
+            'regionalCenterCode' => $regionalCenterCode
         ]);
     }
 
@@ -1508,21 +1487,20 @@ class AuthController extends AdminController
 
         $regionalCenterCode = null;
         $studyCenterCode = null;
-        
+
         if (Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole()) {
             if ($userConnectionModel == NULL || empty($userConnectionModel['regional_code'])) {
                 throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
             }
 
             $regionalCenterCode = $userConnectionModel['regional_code'];
-            
         }
 
         if (Yii::$app->user->hasStudyCenterRole()) {
             if ($userConnectionModel == NULL || empty($userConnectionModel['study_center_id'])) {
                 throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
             }
-    
+
             $studyCenterId = $userConnectionModel['study_center_id'];
             $studyCenterModel = \common\models\StudyCenter::findById($studyCenterId);
             //print_r($studyCenterModel);die;
@@ -1544,12 +1522,12 @@ class AuthController extends AdminController
         if (isset($queryParams['subjectCode']) && !empty($queryParams['subjectCode'])) {
             $params['subjectCode'] = $queryParams['subjectCode'];
         }
-        
+
         if (isset($queryParams['tmaMediumCode']) && !empty($queryParams['tmaMediumCode'])) {
             $params['tmaMediumCode'] = $queryParams['tmaMediumCode'];
         }
-        
-        if (isset($queryParams['tmaEvaluationStatus']) && in_array($queryParams['tmaEvaluationStatus'], ['0','1'])) {
+
+        if (isset($queryParams['tmaEvaluationStatus']) && in_array($queryParams['tmaEvaluationStatus'], ['0', '1'])) {
             $params['isTmaEvaluated'] = $queryParams['tmaEvaluationStatus'];
         }
 
@@ -1560,18 +1538,18 @@ class AuthController extends AdminController
         $recordCountAll = \common\models\StudentSubject::getSubjectExpertAndStudentName($regionalCenterCode, $studyCenterCode, $recordCountParams);
         $pages = new \yii\data\Pagination(['totalCount' => $recordCountAll, 'pageSize' => \Yii::$app->params['paginationLimit']]);
 
-        $params['offset'] = $pages->offset; 
+        $params['offset'] = $pages->offset;
         $params['limit'] = $pages->limit;
 
         $records = \common\models\StudentSubject::getSubjectExpertAndStudentName($regionalCenterCode, $studyCenterCode, $params);
-        
+
         // echo "<pre>";
         // print_r($records);die;
         return $this->render('subject-expert-and-student-name-tma-report.php', [
-                    'records' =>  $records,
-                    'regionalCenterCode' => $regionalCenterCode,
-                    'studyCenterCode' => $studyCenterCode,
-                    'pages' =>  $pages
+            'records' =>  $records,
+            'regionalCenterCode' => $regionalCenterCode,
+            'studyCenterCode' => $studyCenterCode,
+            'pages' =>  $pages
         ]);
     }
 
@@ -1581,21 +1559,20 @@ class AuthController extends AdminController
 
         $regionalCenterCode = null;
         $studyCenterCode = null;
-        
+
         if (Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole()) {
             if ($userConnectionModel == NULL || empty($userConnectionModel['regional_code'])) {
                 throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
             }
 
             $regionalCenterCode = $userConnectionModel['regional_code'];
-            
         }
 
         if (Yii::$app->user->hasStudyCenterRole()) {
             if ($userConnectionModel == NULL || empty($userConnectionModel['study_center_id'])) {
                 throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
             }
-    
+
             $studyCenterId = $userConnectionModel['study_center_id'];
             $studyCenterModel = \common\models\StudyCenter::findById($studyCenterId);
             //print_r($studyCenterModel);die;
@@ -1605,7 +1582,7 @@ class AuthController extends AdminController
 
         $queryParams = Yii::$app->request->queryParams;
         $params = [];
-        
+
 
         if (isset($queryParams['regionalCode']) && !empty($queryParams['regionalCode'])) {
             $regionalCenterCode = $queryParams['regionalCode'];
@@ -1634,18 +1611,18 @@ class AuthController extends AdminController
         $recordCountAll = \common\models\Student::getSubjectAndSubjectExpertNameStudentWise($regionalCenterCode, $studyCenterCode, $recordCountParams);
         $pages = new \yii\data\Pagination(['totalCount' => $recordCountAll, 'pageSize' => \Yii::$app->params['paginationLimit']]);
 
-        $params['offset'] = $pages->offset; 
+        $params['offset'] = $pages->offset;
         $params['limit'] = $pages->limit;
 
         $records = \common\models\Student::getSubjectAndSubjectExpertNameStudentWise($regionalCenterCode, $studyCenterCode, $params);
-        
+
         // echo "<pre>";
         // print_r($records);die;
         return $this->render('subject-and-subject-expert-name-student-wise.php', [
-                    'records' =>  $records,
-                    'regionalCenterCode' => $regionalCenterCode,
-                    'studyCenterCode' => $studyCenterCode,
-                    'pages' =>  $pages
+            'records' =>  $records,
+            'regionalCenterCode' => $regionalCenterCode,
+            'studyCenterCode' => $studyCenterCode,
+            'pages' =>  $pages
         ]);
     }
 
@@ -1657,16 +1634,16 @@ class AuthController extends AdminController
 
         $regionalCenterCode = null;
         if (!empty(Yii::$app->user->id)) {
-            $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);                
+            $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
 
             if (Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole()) {
                 if ($userConnectionModel == NULL || empty($userConnectionModel['regional_code'])) {
                     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
                 }
-                $regionalCenterCode = $userConnectionModel['regional_code'];            
+                $regionalCenterCode = $userConnectionModel['regional_code'];
             }
         }
-        
+
 
         $records = [];
         $pages = new \yii\data\Pagination(['totalCount' => 0, 'pageSize' => \Yii::$app->params['paginationLimit']]);
@@ -1674,27 +1651,35 @@ class AuthController extends AdminController
         if (!empty($queryParams)) {
             $params = [];
 
-             if (isset($queryParams['regionalCode']) && !empty($queryParams['regionalCode'])) {
+            if (isset($queryParams['regionalCode']) && !empty($queryParams['regionalCode'])) {
                 $regionalCenterCode = $queryParams['regionalCode'];
-             }
+            }
 
-             if(!empty($queryParams) && (empty($queryParams['academicYearCode']) || empty($queryParams['blockCode']))){
-                 throw new \components\exceptions\AppException("Academic Year and Block can't be empty.");
-             }
+            if (!empty($queryParams) && (empty($queryParams['academicYearCode']) || empty($queryParams['blockCode']))) {
+                throw new \components\exceptions\AppException("Academic Year and Block can't be empty.");
+            }
             $blockData = \common\models\BlockDate::getBlockAndAcademicYear($queryParams);
+            if (empty($blockData)) {
+                throw new \components\exceptions\AppException("No Data Found For This Academic Year and Block");
+            }
+            $params['offset'] = $pages->offset;
+            $params['limit'] = $pages->limit;
+
+            $params['forceCache'] = true;
+            $params['cacheTime'] = \common\components\caching\base\Cache::CACHE_FOR_1HR;
+
             $records = \common\models\Student::getTmaAllocationAndEvaluationStatusReport($regionalCenterCode, $params, $blockData);
             $recordCountAll = count($records);
             $pages = new \yii\data\Pagination(['totalCount' => $recordCountAll, 'pageSize' => \Yii::$app->params['paginationLimit']]);
 
-            $params['offset'] = $pages->offset; 
-            $params['limit'] = $pages->limit;
+            
         }
-       return $this->render('tma-allocation-and-evaluation-status-report.php', [
-                   'records' =>  $records,
-                   'regionalCenterCode' => $regionalCenterCode,
-                   'pages' =>  $pages,
-                   'queryParam' => $queryParams
-       ]);
+        return $this->render('tma-allocation-and-evaluation-status-report.php', [
+            'records' =>  $records,
+            'regionalCenterCode' => $regionalCenterCode,
+            'pages' =>  $pages,
+            'queryParam' => $queryParams
+        ]);
     }
 
     public function actionTmaAllocationAndEvaluationStatusReportAiWise($regionalCenterCode = null)
@@ -1703,22 +1688,22 @@ class AuthController extends AdminController
         ini_set("memory_limit", "-1");
         set_time_limit(0);
 
-        $studyCenterCode = null;        
+        $studyCenterCode = null;
 
         if (!empty(Yii::$app->user->id)) {
-            $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);      
-       
+            $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
+
             if (Yii::$app->user->hasStudyCenterRole()) {
                 if ($userConnectionModel == NULL || empty($userConnectionModel['study_center_id'])) {
                     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
                 }
-        
+
                 $studyCenterId = $userConnectionModel['study_center_id'];
                 $studyCenterModel = \common\models\StudyCenter::findById($studyCenterId);
                 $studyCenterCode = $studyCenterModel['code'];
                 $regionalCenterCode = $studyCenterModel['regional_center_code'];
             }
-        }        
+        }
 
         $records = [];
         $pages = new \yii\data\Pagination(['totalCount' => 0, 'pageSize' => \Yii::$app->params['paginationLimit']]);
@@ -1733,53 +1718,56 @@ class AuthController extends AdminController
             if (isset($queryParams['studyCenterCode']) && !empty($queryParams['studyCenterCode'])) {
                 $studyCenterCode = $queryParams['studyCenterCode'];
             }
-            
-            if(!empty($queryParams) && (empty($queryParams['academicYearCode']) || empty($queryParams['blockCode']))){
-                      throw new \components\exceptions\AppException("Academic Year and Block can't be empty.");
-                  }
+
+            if (!empty($queryParams) && (empty($queryParams['academicYearCode']) || empty($queryParams['blockCode']))) {
+                throw new \components\exceptions\AppException("Academic Year and Block can't be empty.");
+            }
 
             $blockData = \common\models\BlockDate::getBlockAndAcademicYear($queryParams);
+
+            $params['offset'] = $pages->offset;
+            $params['limit'] = $pages->limit;
+
+            $params['forceCache'] = true;
+            $params['cacheTime'] = \common\components\caching\base\Cache::CACHE_FOR_1HR;
 
             $records = \common\models\Student::getTmaAllocationAndEvaluationStatusReportAiWise($regionalCenterCode, $studyCenterCode, $params, $blockData);
             $recordCountAll = count($records);
             $pages = new \yii\data\Pagination(['totalCount' => $recordCountAll, 'pageSize' => \Yii::$app->params['paginationLimit']]);
 
-            $params['offset'] = $pages->offset; 
-            $params['limit'] = $pages->limit;
-
+            
         }
         // die('sdfsdssssd');
         return $this->render('tma-allocation-and-evaluation-status-report-ai-wise.php', [
-                   'records' =>  $records,
-                   'regionalCenterCode' => $regionalCenterCode,
-                   'studyCenterCode' => $studyCenterCode,
-                   'pages' =>  $pages,
-                   'queryParam' => $queryParams
-       ]);
+            'records' =>  $records,
+            'regionalCenterCode' => $regionalCenterCode,
+            'studyCenterCode' => $studyCenterCode,
+            'pages' =>  $pages,
+            'queryParam' => $queryParams
+        ]);
     }
 
     public function actionSubjectExpertWiseTmaAllocationReport()
     {
-        
+
         $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
 
         $regionalCenterCode = null;
         $studyCenterCode = null;
-        
+
         if (Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole()) {
             if ($userConnectionModel == NULL || empty($userConnectionModel['regional_code'])) {
                 throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
             }
 
             $regionalCenterCode = $userConnectionModel['regional_code'];
-            
         }
 
         if (Yii::$app->user->hasStudyCenterRole()) {
             if ($userConnectionModel == NULL || empty($userConnectionModel['study_center_id'])) {
                 throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
             }
-    
+
             $studyCenterId = $userConnectionModel['study_center_id'];
             $studyCenterModel = \common\models\StudyCenter::findById($studyCenterId);
             //print_r($studyCenterModel);die;
@@ -1805,128 +1793,236 @@ class AuthController extends AdminController
         $recordCountAll = \common\models\Student::getSubjectExpertWiseTmaAllocationReport($regionalCenterCode, $studyCenterCode, $recordCountParams);
         $pages = new \yii\data\Pagination(['totalCount' => $recordCountAll, 'pageSize' => \Yii::$app->params['paginationLimit']]);
 
-        $params['offset'] = $pages->offset; 
+        $params['offset'] = $pages->offset;
         $params['limit'] = $pages->limit;
 
         $records = \common\models\Student::getSubjectExpertWiseTmaAllocationReport($regionalCenterCode, $studyCenterCode, $params);
-       
+
         return $this->render('subject-expert-wise-tma-allocation-report.php', [
-                    'records' =>  $records,
-                    'regionalCenterCode' => $regionalCenterCode,
-                    'studyCenterCode' => $studyCenterCode,
-                    'pages' =>  $pages
+            'records' =>  $records,
+            'regionalCenterCode' => $regionalCenterCode,
+            'studyCenterCode' => $studyCenterCode,
+            'pages' =>  $pages
         ]);
     }
 
-    public function actionAgeWiseStudents() {
+    public function actionAgeWiseStudents()
+    {
         $this->layout = "public-report";
         return $this->render('age-wise-students', [
             // 'model' => $model,
             // 'reports' => $dataProvider,
             // 'pagination' => $model->pagination
-        ]);   
+        ]);
     }
-    public function actionSocialCategoryWiseStudents() {
+    public function actionSocialCategoryWiseStudents()
+    {
         $this->layout = "public-report";
-        return $this->render('social-cat-wise-students', []);   
+        return $this->render('social-cat-wise-students', []);
     }
 
-    public function actionDisabilityWiseStudents() {
+    public function actionDisabilityWiseStudents()
+    {
         $this->layout = "public-report";
-        return $this->render('disability-wise-students', []);   
+        return $this->render('disability-wise-students', []);
     }
-    
-    
-    public function actionAiwiseSeatsAllocatedAndUtilizedReport(){
-        
+
+
+    public function actionAiwiseSeatsAllocatedAndUtilizedReport()
+    {
+        //echo "hi";exit;
         $this->layout = "public-report";
         ini_set("memory_limit", "-1");
         set_time_limit(0);
-        
-       
-        $studyCenterCode = null;
-        $start = null;
-        
+
+        $regionalCenterCode = null;
+
+        $records = [];
+        $pages = new \yii\data\Pagination(['totalCount' => 0, 'pageSize' => \Yii::$app->params['paginationLimit']]);
         $queryParams = Yii::$app->request->queryParams;
+        //print_r($queryParams);exit;
+        if (!empty($queryParams)) {
+            $params = [];
+
+            if (isset($queryParams['regionalCenterCode']) && !empty($queryParams['regionalCenterCode'])) {
+                $regionalCenterCode = $queryParams['regionalCenterCode'];
+            }
+
+            //             if(!empty($queryParams) && (empty($queryParams['academicYearCode']) || empty($queryParams['blockCode']))){
+            //                 throw new \components\exceptions\AppException("Academic Year and Block can't be empty.");
+            //             }
+
+            if (isset($queryParams['academicYearCode']) && !empty($queryParams['academicYearCode'])) {
+                $params['academicYearCode'] = $queryParams['academicYearCode'];
+            }
+
+            if (isset($queryParams['blockCode']) && !empty($queryParams['blockCode'])) {
+                $params['blockCode'] = $queryParams['blockCode'];
+            }
+
+            if (isset($queryParams['studyCenterCode']) && !empty($queryParams['studyCenterCode'])) {
+                $params['studyCenterCode'] = $queryParams['studyCenterCode'];
+            }
+
+            if (isset($queryParams['studyCenterState']) && !empty($queryParams['studyCenterState'])) {
+                $params['studyCenterState'] = $queryParams['studyCenterState'];
+            }
+
+            if (isset($queryParams['studyCenterDistrict']) && !empty($queryParams['studyCenterDistrict'])) {
+                $params['studyCenterDistrict'] = $queryParams['studyCenterDistrict'];
+            }
+            $records = [];
+
+            $recordCountParams = $params;
+            $recordCountParams['countOnly'] = true;
+
+            $recordCountAll = \common\models\Student::getAiWiseSeatsAllocatedAndUtilizedReport($regionalCenterCode, $recordCountParams);
+
+            $pages = new \yii\data\Pagination(['totalCount' => $recordCountAll, 'pageSize' => \Yii::$app->params['paginationLimit']]);
+
+            $params['offset'] = $pages->offset;
+            $params['limit'] = $pages->limit;
+            $records = \common\models\Student::getAiWiseSeatsAllocatedAndUtilizedReport($regionalCenterCode, $params);
+        }
+        return $this->render('aiwise-seats-allocated-and-utilized-report.php', [
+            'records' =>  $records,
+            'regionalCenterCode' => $regionalCenterCode,
+            'pages' =>  $pages,
+            'queryParam' => $queryParams
+        ]);
+    }
+
+    public function actionRcwiseSeatsAllocatedAndUtilizedReport()
+    {
+        $this->layout = "public-report";
+        ini_set("memory_limit", "-1");
+        set_time_limit(0);
+
+        $regionalCenterCode = null;
+
+        $queryParams = Yii::$app->request->queryParams;
+
+        //  if (!empty($queryParams)) {
         $params = [];
+
+        if (!empty($queryParams) && (empty($queryParams['academicYearCode']) || empty($queryParams['blockCode']))) {
+            throw new \components\exceptions\AppException("Academic Year and Block can't be empty.");
+        }
+
+        if (isset($queryParams['academicYearCode']) && !empty($queryParams['academicYearCode'])) {
+            $params['academicYearCode'] = $queryParams['academicYearCode'];
+        }
+
+        if (isset($queryParams['regionalCenterCode']) && !empty($queryParams['regionalCenterCode'])) {
+            $regionalCenterCode = $queryParams['regionalCenterCode'];
+        }
+
+        //             if (isset($queryParams['streamCode']) && !empty($queryParams['streamCode'])) {
+        //                $params['streamCode'] = $queryParams['streamCode'];
+        //             }
+
+        if (isset($queryParams['blockCode']) && !empty($queryParams['blockCode'])) {
+            $params['blockCode'] = $queryParams['blockCode'];
+        }
 
         $records = [];
 
         $recordCountParams = $params;
         $recordCountParams['countOnly'] = true;
-        $params['offset'] = 0;
-        $params['limit'] = \Yii::$app->params['paginationLimit'];
-        if(isset($queryParams['page'])){
-            $params['offset'] = ($queryParams['page'] == 0) ? 0 : (($queryParams['page'] - 1) * \Yii::$app->params['paginationLimit']);
-            $start = $params['offset'];
-            
-        }
-
-        if (isset($queryParams['studyCenterCode']) && !empty($queryParams['studyCenterCode'])) {
-            $params['studyCenterCode'] = $queryParams['studyCenterCode'];
-        }
-        
-        if (isset($queryParams['academicYearCode']) && !empty($queryParams['academicYearCode'])) {
-            $params['academicYearCode'] = $queryParams['academicYearCode'];
-        }
-        
-        if (isset($queryParams['blockCode']) && !empty($queryParams['blockCode'])) {
-            $params['blockCode'] = $queryParams['blockCode'];
-        }
-        
-        if (isset($queryParams['course']) && !empty($queryParams['course'])) {
-            $params['course'] = $queryParams['course'];
-        }
-        
-        if (isset($queryParams['regionalStateName']) && !empty($queryParams['regionalStateName'])) {
-            $params['regionalregionalStateName'] = $queryParams['regionalStateName'];
-        }
-        
-        if (isset($queryParams['regionalDistrictName']) && !empty($queryParams['regionalDistrictName'])) {
-            $params['regionalDistrictName'] = $queryParams['regionalDistrictName'];
-        }
-        
-       $recordCountAll = 0; $regionalCode = null;
-        if (isset($queryParams['regionalCode']) && !empty($queryParams['regionalCode'])) {
-            $regionalCode  = $params['regionalCode'] =  $queryParams['regionalCode'];
-            
-             $recordCountParams = \yii\helpers\ArrayHelper::merge($recordCountParams, $params);
-              $recordCountAll = \common\models\Student::getAiWiseSeatsAllocatedAndUtilizedReport($recordCountParams);
-              
-            $records = \common\models\Student::getAiWiseSeatsAllocatedAndUtilizedReport($params);
-            
-        }
+        $recordCountAll = \common\models\Student::getRcWiseSeatsAllocatedAndUtilizedReport($regionalCenterCode, $recordCountParams);
 
         $pages = new \yii\data\Pagination(['totalCount' => $recordCountAll, 'pageSize' => \Yii::$app->params['paginationLimit']]);
+
+        $params['offset'] = $pages->offset;
+        $params['limit'] = $pages->limit;
+
+        $params['forceCache'] = true;
+        $params['cacheTime'] = \common\components\caching\base\Cache::CACHE_FOR_1HR;
         
-       
-       // $records = \common\models\Student::getAiWiseSeatsAllocatedAndUtilizedReport($regionalCenterCode,$studyCenterCode,$params);
-//        echo "<pre>";
-//        print_r($pages);exit;
-       
-        return $this->render('aiwise-seats-allocated-and-utilized-report.php', [
-                    'records' =>  $records,
-                    'pages' =>  $pages,
-                    'regionalCode' => $regionalCode,
-                    'start' => $start
-                    
+        $records = \common\models\Student::getRcWiseSeatsAllocatedAndUtilizedReport($regionalCenterCode, $params);
+        //    }
+
+        return $this->render('rcwise-seats-allocated-and-utilized-report.php', [
+            'records' =>  $records,
+            'regionalCenterCode' => $regionalCenterCode,
+            'pages' =>  $pages,
+            'queryParam' => $queryParams
+        ]);
+    }
+
+    public function actionDistrictwiseSeatsAllocatedAndUtilizedReport()
+    {
+        $this->layout = "public-report";
+        ini_set("memory_limit", "-1");
+        set_time_limit(0);
+
+        $regionalCenterCode = null;
+
+        $queryParams = Yii::$app->request->queryParams;
+
+        $params = [];
+        if (!isset($queryParams['academicYearCode'])) {
+            $params['academicYearCode'] = \common\models\AcademicYear::getActiveAcademicYearCode(\common\models\Stream::STREAM_1CODE);
+        } elseif (isset($queryParams['academicYearCode']) && !empty($queryParams['academicYearCode'])) {
+            $params['academicYearCode'] = $queryParams['academicYearCode'];
+        }
+
+        if (isset($queryParams['regionalCenterCode']) && !empty($queryParams['regionalCenterCode'])) {
+            $regionalCenterCode = $queryParams['regionalCenterCode'];
+        }
+
+        if (!isset($queryParams['streamCode'])) {
+            $params['streamCode'] = \common\models\Stream::STREAM_1CODE;
+        } elseif (isset($queryParams['streamCode']) && !empty($queryParams['streamCode'])) {
+            $params['streamCode'] = $queryParams['streamCode'];
+        }
+
+        if (!isset($queryParams['blockCode'])) {
+            $params['blockCode'] = \common\models\Block::getActiveBlock(\common\models\Stream::STREAM_1CODE);
+        } elseif (isset($queryParams['blockCode']) && !empty($queryParams['blockCode'])) {
+            $params['blockCode'] = $queryParams['blockCode'];
+        }
+
+        if (isset($queryParams['studyCenterState']) && !empty($queryParams['studyCenterState'])) {
+            $params['studyCenterState'] = $queryParams['studyCenterState'];
+        }
+
+        if (isset($queryParams['studyCenterDistrict']) && !empty($queryParams['studyCenterDistrict'])) {
+            $params['studyCenterDistrict'] = $queryParams['studyCenterDistrict'];
+        }
+        $records = [];
+
+        $recordCountParams = $params;
+        $recordCountParams['countOnly'] = true;
+        $recordCountAll = \common\models\Student::getDistrictWiseSeatsAllocatedAndUtilizedReport($regionalCenterCode, $recordCountParams);
+
+        $pages = new \yii\data\Pagination(['totalCount' => $recordCountAll, 'pageSize' => \Yii::$app->params['paginationLimit']]);
+
+        $params['offset'] = $pages->offset;
+        $params['limit'] = $pages->limit;
+        $records = \common\models\Student::getDistrictWiseSeatsAllocatedAndUtilizedReport($regionalCenterCode, $params);
+
+        return $this->render('districtwise-seats-allocated-and-utilized-report.php', [
+            'records' =>  $records,
+            'regionalCenterCode' => $regionalCenterCode,
+            'pages' =>  $pages,
+            'queryParam' => $queryParams
         ]);
     }
 
     public function actionSubjectWiseNumberOfStudentsReport()
     {
-        
+
         $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
 
         $regionalCenterCode = null;
-        
+
         if (Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole()) {
             if ($userConnectionModel == NULL || empty($userConnectionModel['regional_code'])) {
                 throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
             }
 
             $regionalCenterCode = $userConnectionModel['regional_code'];
-            
         }
 
         $queryParams = Yii::$app->request->queryParams;
@@ -1936,11 +2032,11 @@ class AuthController extends AdminController
             $regionalCenterCode = $queryParams['regionalCode'];
         }
 
-        if (isset($queryParams['isVocational']) && in_array($queryParams['isVocational'], ['0','1'])) {
+        if (isset($queryParams['isVocational']) && in_array($queryParams['isVocational'], ['0', '1'])) {
             $params['isVocational'] = $queryParams['isVocational'];
         }
 
-        if (isset($queryParams['isPractical']) && in_array($queryParams['isPractical'], ['0','1'])) {
+        if (isset($queryParams['isPractical']) && in_array($queryParams['isPractical'], ['0', '1'])) {
             $params['isPractical'] = $queryParams['isPractical'];
         }
 
@@ -1956,6 +2052,14 @@ class AuthController extends AdminController
             $params['academicYearCode'] = $queryParams['academicYearCode'];
         }
 
+        if (isset($queryParams['courseCode']) && !empty($queryParams['courseCode'])) {
+            $params['courseCode'] = $queryParams['courseCode'];
+        }
+
+        if (isset($queryParams['subjectCode']) && !empty($queryParams['subjectCode'])) {
+            $params['subjectCode'] = $queryParams['subjectCode'];
+        }
+
         $records = [];
 
         $recordCountParams = $params;
@@ -1963,14 +2067,115 @@ class AuthController extends AdminController
         $recordCountAll = \common\models\Student::getSubjectWiseNumberOfStudentsReport($regionalCenterCode, $recordCountParams);
         $pages = new \yii\data\Pagination(['totalCount' => $recordCountAll, 'pageSize' => \Yii::$app->params['paginationLimit']]);
 
+        $params['offset'] = $pages->offset;
+        $params['limit'] = $pages->limit;
+
+        $params['forceCache'] = true;
+        $params['cacheTime'] = \common\components\caching\base\Cache::CACHE_FOR_1HR;
+
+        $records = \common\models\Student::getSubjectWiseNumberOfStudentsReport($regionalCenterCode, $params);
+
+        return $this->render('subject-wise-number-of-students-report.php', [
+            'records' =>  $records,
+            'regionalCenterCode' => $regionalCenterCode,
+            'pages' =>  $pages
+        ]);
+    }
+
+    public function actionSubjectExpertWiseAndSubjectWiseNumberOfTmaAllocatedAndEvaluated()
+    {
+        ini_set("memory_limit", "-1");
+        set_time_limit(0);
+        
+        $queryParams = Yii::$app->request->queryParams;
+        $params = [];
+
+        if (isset($queryParams['regionalCode']) && !empty($queryParams['regionalCode'])) {
+            $params['regionalCode'] = $queryParams['regionalCode'];
+        }
+
+        if (isset($queryParams['studyCenterCode']) && !empty($queryParams['studyCenterCode'])) {
+            $params['studyCenterCode'] = $queryParams['studyCenterCode'];
+        }
+
+        if (isset($queryParams['subjectCode']) && !empty($queryParams['subjectCode'])) {
+            $params['subjectCode'] = $queryParams['subjectCode'];
+        }
+
+        if (isset($queryParams['blockCode']) && !empty($queryParams['blockCode'])) {
+            $params['blockCode'] = $queryParams['blockCode'];
+        }
+
+        if (isset($queryParams['academicYearCode']) && !empty($queryParams['academicYearCode'])) {
+            $params['academicYearCode'] = $queryParams['academicYearCode'];
+        }
+        
+        $params['forceCache'] = true;
+        $params['cacheTime'] = \common\components\caching\base\Cache::CACHE_FOR_1HR;
+
+        $records = [];
+
+        $recordCountParams = $params;
+        $recordCountParams['countOnly'] = true;
+        $recordCountAll = \common\models\Student::getSubjectExpertWiseAndSubjectWiseNumberOfTmaAllocatedAndEvaluated($recordCountParams);
+        $pages = new \yii\data\Pagination(['totalCount' => $recordCountAll, 'pageSize' => \Yii::$app->params['paginationLimit']]);
+
         $params['offset'] = $pages->offset; 
         $params['limit'] = $pages->limit;
 
-        $records = \common\models\Student::getSubjectWiseNumberOfStudentsReport($regionalCenterCode, $params);
+        $records = \common\models\Student::getSubjectExpertWiseAndSubjectWiseNumberOfTmaAllocatedAndEvaluated( $params);
        
-        return $this->render('subject-wise-number-of-students-report.php', [
+        return $this->render('subject-expert-wise-and-subject-wise-number-of-tma-allocated-and-evaluated.php', [
                     'records' =>  $records,
-                    'regionalCenterCode' => $regionalCenterCode,
+                    'pages' =>  $pages
+        ]);
+    }
+
+    public function actionSubjectExpertEvaluatedTmaOfOtherAi()
+    {
+        ini_set("memory_limit", "-1");
+        set_time_limit(0);
+
+        $queryParams = Yii::$app->request->queryParams;
+        $params = [];
+
+        if (isset($queryParams['regionalCode']) && !empty($queryParams['regionalCode'])) {
+            $params['regionalCode'] = $queryParams['regionalCode'];
+        }
+
+        if (isset($queryParams['studyCenterCode']) && !empty($queryParams['studyCenterCode'])) {
+            $params['studyCenterCode'] = $queryParams['studyCenterCode'];
+        }
+
+        if (isset($queryParams['subjectCode']) && !empty($queryParams['subjectCode'])) {
+            $params['subjectCode'] = $queryParams['subjectCode'];
+        }
+
+        if (isset($queryParams['blockCode']) && !empty($queryParams['blockCode'])) {
+            $params['blockCode'] = $queryParams['blockCode'];
+        }
+
+        if (isset($queryParams['academicYearCode']) && !empty($queryParams['academicYearCode'])) {
+            $params['academicYearCode'] = $queryParams['academicYearCode'];
+        }
+
+        $params['forceCache'] = true;
+        $params['cacheTime'] = \common\components\caching\base\Cache::CACHE_FOR_1HR;
+
+        $records = [];
+
+        $recordCountParams = $params;
+        $recordCountParams['countOnly'] = true;
+        $recordCountAll = \common\models\Student::getSubjectExpertEvaluatedTmaOfOtherAI($recordCountParams);
+        $pages = new \yii\data\Pagination(['totalCount' => $recordCountAll, 'pageSize' => \Yii::$app->params['paginationLimit']]);
+
+        $params['offset'] = $pages->offset; 
+        $params['limit'] = $pages->limit;
+
+        $records = \common\models\Student::getSubjectExpertEvaluatedTmaOfOtherAI($params);
+       
+        return $this->render('subject-expert-evaluated-tma-of-other-ai.php', [
+                    'records' =>  $records,
                     'pages' =>  $pages
         ]);
     }

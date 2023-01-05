@@ -23,6 +23,22 @@ public function actionIjos()
     {
      return $this->render('about-the-journal');
     }
+    public function actionFrequencyOfPublications()
+    {
+     return $this->render('frequency-of-publications');
+    }
+    public function actionFormatOfPublications()
+    {
+     return $this->render('format-of-publications');
+    }
+    public function actionAnnouncement()
+    {
+     return $this->render('announcement');
+    }
+    public function actionIssues()
+    {
+     return $this->render('issues');
+    }
     public function actionPolicy()
     {
      return $this->render('policy');

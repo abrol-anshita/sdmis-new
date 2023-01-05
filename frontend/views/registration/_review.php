@@ -12,7 +12,7 @@ $this->registerJs('RegistrationController.createUpdate();');
 //$this->registerJs('CropController.crop();');
 $studentModel = Yii::$app->student->identity;
 $isExistingLearner = !Yii::$app->student->isGuest && $studentModel->existing_learner == Student::IS_EXISTING_LEARNER_YES ? true : false;
-$action = [''];
+$action = $studentModel->admission_type == Student::ADMISSION_TYPE_DOMESTIC ? [''] : '/payment/payu/registration';
 ?>
 <?php
 $form = ActiveForm::begin([
@@ -563,19 +563,28 @@ $form = ActiveForm::begin([
                                 <li class="is__form is__form__check-inc">
                                     <div class="radio pull-left">
                                         <label>
-                                            <input class="payu" name="paymentMethod" id="exampleRadios2" value="<?= \common\models\StudentFee::PAYMENT_MODE_IDBI ?>" type="radio">
-                                            <span for="exampleRadios2">IDBI</span>
+                                            <input name="paymentMethod" id="exampleRadios3" value="<?= \common\models\StudentFee::PAYMENT_MODE_HDFC ?>" type="radio" >
+                                            <span for="exampleRadios2">HDFC</span>
                                         </label>
                                     </div>
                                 </li>
                                 <li class="is__form is__form__check-inc">
                                     <div class="radio pull-left">
                                         <label>
-                                            <input name="paymentMethod" id="exampleRadios3" value="<?= \common\models\StudentFee::PAYMENT_MODE_HDFC ?>" type="radio" >
-                                            <span for="exampleRadios2">HDFC</span>
+                                            <input class="payu" name="paymentMethod" id="exampleRadios5" value="<?= \common\models\StudentFee::PAYMENT_MODE_ICICI ?>" type="radio" >
+                                            <span for="exampleRadios4">ICICI</span>
                                         </label>
                                     </div>
                                 </li>
+                                <li class="is__form is__form__check-inc">
+                                    <div class="radio pull-left">
+                                        <label>
+                                            <input class="payu" name="paymentMethod" id="exampleRadios2" value="<?= \common\models\StudentFee::PAYMENT_MODE_IDBI ?>" type="radio">
+                                            <span for="exampleRadios2">IDBI</span>
+                                        </label>
+                                    </div>
+                                </li>
+                                
                                 <li class="is__form is__form__check-inc">
                                     <div class="radio pull-left">
                                         <label>
@@ -585,14 +594,7 @@ $form = ActiveForm::begin([
                                     </div>
                                     <input class="payu" name="appModule" value="<?= \common\models\StudentFee::MODULE_REGISTRATION; ?>" type="hidden">
                                 </li>
-                                <!--  <li class="is__form is__form__check-inc">
-                                    <div class="radio pull-left">
-                                        <label>
-                                            <input class="payu" name="paymentMethod" id="exampleRadios5" value="<?= \common\models\StudentFee::PAYMENT_MODE_ICICI ?>" type="radio" >
-                                            <span for="exampleRadios4">ICICI</span>
-                                        </label>
-                                    </div>
-                                </li>-->                       
+                                                       
                             </ul>
                             <p class="info-csc-wallet hide">NOTE: Rs. 55 would be paid by citizen as facilitation charge to VLE.</p>
                             <?php if(empty($studentModel->reference_no) 

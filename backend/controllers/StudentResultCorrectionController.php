@@ -1,0 +1,353 @@
+<?php
+
+namespace backend\controllers;
+
+use common\models\Student;
+use Yii;
+use common\models\caching\ModelCache;
+use common\models\MessageTemplate;
+use common\models\Permission;
+use common\models\StudentResultCorrection;
+use yii\web\UploadedFile;
+use yii\helpers\ArrayHelper;
+
+/**
+ * Description of StudentResultCorrectionController
+ *
+ * @author Gaurvi Jain
+ */
+class StudentResultCorrectionController extends AdminController
+{
+     
+    public function actionIndex()
+    {
+        $searchModel = new \common\models\search\StudentResultCorrectionSearch();
+        $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
+        return $this->render('index', [
+                    'searchModel' => $searchModel,
+                    'dataProvider' => $dataProvider,
+                    'actionUrl' => 'student-result-correction/view',
+                    'printUrl' => 'student-result-correction/print-form'
+        ]);
+    }
+
+     public function actionStatus($guid)
+    {
+        try {
+            $model = StudentResultCorrection::findByGuid($guid, [
+                'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+            ]);
+            
+            if ($model === NULL) {
+                throw new \components\exceptions\AppException("Invalid details!");
+            }
+            
+            $status = ($model->is_active == ModelCache::IS_ACTIVE_YES) ? ModelCache::IS_ACTIVE_NO : ModelCache::IS_ACTIVE_YES;
+            $model->is_active = $status;
+            $model->save(TRUE, ['is_active']);
+
+            return \components\Helper::outputJsonResponse(['success' => 1, 'status' => $status]);
+        }
+        catch (\Exception $ex) {
+            throw new \components\exceptions\AppException($ex->getMessage());
+        }
+    }
+
+    private function findByModel($guid)
+    {
+        $model = StudentResultCorrection::findByGuid($guid, [
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+        ]);
+
+        if ($model === NULL) {
+            throw new \components\exceptions\AppException("Invalid Stream!");
+        }
+        return $model;
+    }
+
+    public function actionSendMessage()
+    {
+        $postParams = Yii::$app->request->post();
+        if (empty($postParams['students']) || empty($postParams['message'])) {
+            throw new \components\exceptions\AppException("Sorry student(s) or message can not be empty.");
+        }
+
+        //Logging message on database
+        $messageId = (new \common\models\MessageLog)->saveMessage([
+            'type' => \common\models\MessageLog::TYPE_MESSAGE,
+            'message' => $postParams['message'],
+            'created_by' => Yii::$app->user->id
+        ]);
+
+        $mobiles = [];
+        foreach ($postParams['students'] as $student) {
+            $temp = json_decode($student);
+             
+            $model = StudentResultCorrection::findById($temp, [
+                        'resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
+            if ($model === null) {
+                continue;
+            }
+
+            $mobiles[] = $model->student->mobile_no;
+            
+            (new \common\models\StudentConnection)->saveConnection([
+                'message_log_id' => $messageId,
+                'student_id' => $model->student_id
+            ]);
+        }
+
+        $messageTemplate = MessageTemplate::findByType(MessageTemplate::TEMPLATE_SMS, ['service' => MessageTemplate::STUDENT_SUMMARY_BULK]);
+        if($messageTemplate == NULL) {
+            throw new \components\exceptions\AppException("Sorry Message template not found.");
+        }
+
+        $template = $messageTemplate['template'];
+        $templateId = $messageTemplate['template_id'];
+        
+        $message = str_replace('{{var}}', $postParams['message'], $template);
+        try {
+            \Yii::$app->sms->sendMessage($mobiles, $templateId ,['message' => $message]);
+        }
+        catch (\Exception $ex) {
+            throw new \components\exceptions\AppException("Server Raise Error:" . $ex->getMessage());
+        }
+
+        return \components\Helper::outputJsonResponse(['success' => 1]);
+    }
+    
+     public function actionCallStudent()
+    {
+        $guid = Yii::$app->request->post('guid');
+        if (empty($guid)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
+        }
+
+        $model = $this->findByModel($guid);
+        
+        $studentModel= \common\models\Student::findById($model->student_id);
+//        echo "<pre>";
+//        print_r($studentModel);exit;
+        $params['call_to'] = $studentModel['mobile_no'];
+        if(empty(\Yii::$app->user->identity->mobile) || \Yii::$app->user->identity->mobile == ''){
+            throw new \components\exceptions\AppException('Update Calling No');
+        }
+      
+        $params['calling_no'] = \Yii::$app->user->identity->mobile;     
+        $c2ccall = \components\C2CCall::getInstance();
+        $c2ccall->callUser($params);
+        
+        return \components\Helper::outputJsonResponse(['success' => 1]);
+     }
+     
+     public function actionSendEmail()
+    {
+        $postParams = Yii::$app->request->post();
+        
+        if (empty($postParams['students'])) {
+            throw new \components\exceptions\AppException("Sorry student(s) can not be empty.");
+        }
+
+        if (empty($postParams['subject']) || empty($postParams['message'])) {
+            throw new \components\exceptions\AppException("Sorry Email subject or message can not be empty.");
+        }
+
+        //Logging message on database
+        $messageId = (new \common\models\MessageLog)->saveMessage([
+            'type' => \common\models\MessageLog::TYPE_EMAIL,
+            'subject' => $postParams['subject'],
+            'message' => $postParams['message'],
+            'created_by' => Yii::$app->user->id
+        ]);
+
+        try {
+
+            foreach ($postParams['students'] as $student) {
+                $temp = json_decode($student);
+                
+                $model = StudentResultCorrection::findById($temp, [
+                            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
+                
+                if ($model === null) {
+                    continue;
+                }
+
+                (new \common\models\StudentConnection)->saveConnection([
+                    'message_log_id' => $messageId,
+                    'student_id' => $model->student_id
+                ]);
+              
+                //Send Email To Students
+                Yii::$app->email->sendStudentEmail($model->student_id, $messageId);
+            }
+        }
+        catch (\Exception $ex) {
+            throw new \components\exceptions\AppException("Server Raise Error:" . $ex->getMessage());
+        }
+
+        return \components\Helper::outputJsonResponse(['success' => 1]);
+    }
+    
+    public function actionView($guid)
+    {
+        $model = $this->findByModel($guid);     
+        if(!empty($data) && (StudentResultCorrection::STATUS_VERIFIED) ){
+            $data = \common\models\StudentResultCorrectionDocument::getDocuments($model->id);        
+            $studentDocuments = $data[0]['cdn_path'];
+        }else 
+        {
+            $studentDocuments = '';
+        }
+        $historyUrl = 'history'; 
+        return $this->render('view', [
+                    'model' => $model,
+                    'studentDocuments' => $studentDocuments,
+                    'historyUrl' => $historyUrl,
+                    
+        ]);
+    }
+    
+    public function actionVerifyStudentResultCorrection($guid)
+    {
+        $title = "Student Result Correction";
+        
+        $model = new \backend\models\VerifyStudentResultCorrectionForm;
+        $studentResultCorrection = StudentResultCorrection::findByGuid($guid, [
+                            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
+       
+       
+        if(empty($studentResultCorrection)){
+            throw new \components\exceptions\AppException("Invalid Request.");
+        }
+        
+        if($studentResultCorrection->status == StudentResultCorrection::STATUS_VERIFIED){
+             throw new \components\exceptions\AppException("This request is already verified");
+        }
+        if (Yii::$app->request->isPost && $model->load(Yii::$app->request->post()) && $model->validate()) {
+         
+            $postParams = Yii::$app->request->post();
+              //echo "<pre>";
+              //print_r( $postParams);exit;
+            $model->load(Yii::$app->request->post());
+            $model->supporting_document =   UploadedFile::getInstance($model, 'supporting_document');
+            $model->supporting_document_2 = UploadedFile::getInstance($model, 'supporting_document_2');
+            $model->supporting_document_3 = UploadedFile::getInstance($model, 'supporting_document_3');
+            $model->supporting_document_4 = UploadedFile::getInstance($model, 'supporting_document_4');
+            
+            if ($model->validate()) {
+                $media_id = $model->uploadFile($model->supporting_document);
+                if($media_id > 0){
+                  $docs[] = $media_id;    
+                }
+                $document2 = $model->uploadFile($model->supporting_document_2);
+                if ($document2){
+                   $docs[] = $document2; 
+                }
+                $document3 = $model->uploadFile($model->supporting_document_3);
+                if ($document3){
+                   $docs[] = $document3; 
+                }
+                $document4 = $model->uploadFile($model->supporting_document_4);
+                if ($document4){
+                   $docs[] = $document4; 
+                }
+               
+                $transaction = \Yii::$app->db->beginTransaction();
+
+                try {
+                    $resultCorrectionId = $studentResultCorrection->id;
+                    $studentResultCorrection->status = StudentResultCorrection::STATUS_VERIFIED;
+                    $model->saveDocuments($resultCorrectionId, $docs);
+                    if ($studentResultCorrection->save(TRUE, ['status'])) {
+                        (new \common\models\LogStudentResultCorrection)->saveLog([
+                            'student_result_correction_id' => $resultCorrectionId,
+                            'application_status' => StudentResultCorrection::STATUS_VERIFIED,
+                            'comments' => $postParams['VerifyStudentResultCorrectionForm']['comments'],
+                            'user_by' => Yii::$app->user->id
+                        ]);
+                    }
+                    $transaction->commit();
+                     $this->setSuccessMessage('Record Verified successfully');
+                     return $this->redirect(\yii\helpers\Url::toRoute(['student-result-correction/view', 'guid' => $guid]));
+                }
+                catch (\Exception $ex) {
+                    $transaction->rollBack();
+                    throw new \components\exceptions\AppException($ex->getMessage());
+                }
+
+            }
+        }
+            $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
+            return $this->render('verify-student-result-correction', [
+                    'model' => $model,
+                    'title' => $title,
+                  
+        ]);   
+    }  
+    public function actionAssignToUser()
+    {
+        $postParams = Yii::$app->request->post();
+         //print_r($postParams);exit;
+        $requestGuid = $postParams['requestGuid'];
+         $model = $this->findByModel($postParams['requestGuid']);
+        if(empty($model)){
+            throw new \components\exceptions\AppException("Invalid Request.");
+        }
+        if($model->status == StudentResultCorrection::STATUS_ASSIGNED){
+             throw new \components\exceptions\AppException("This request is already assigned to user ");
+        }
+        $status = StudentResultCorrection::STATUS_ASSIGNED;
+        $comments = $postParams['comments'];
+       
+       
+        $model->status = $status;
+        $model->comments = $comments;
+         
+       
+         if ($model->save()) {
+             $resultCorrectionId = $model->id;
+             (new \common\models\LogStudentResultCorrection)->saveLog([
+                            'student_result_correction_id' => $resultCorrectionId,
+                            'application_status' => $model->status,
+                            'comments' => $model->comments,
+                            'user_by' => Yii::$app->user->id
+                        ]);
+                return \components\Helper::outputJsonResponse(['success' => 1]);
+            }
+        
+    }
+    public function actionPrintForm($guid)
+    {
+        $paymentDetails = \common\models\StudentResultCorrection::getTransactionDetails($guid);
+        $studentresultcorrectionmodel = StudentResultCorrection::findByGuid($guid);
+        
+        $studentmodel = \common\models\Student::findById($studentresultcorrectionmodel['student_id']);
+        return $this->renderPartial('print-receipt', ['paymentDetails' => $paymentDetails, 'studentModel' => $studentmodel]);
+    }
+    public function actionHistory($guid)
+    {
+        $params['selectCols'] = array('id', 'enrollment_no', 'reference_no', 'name', 'course_code', 'block_code', 'academic_year_code', 'stream_code', 'regional_code', 'pay_status');
+        $studentModel = \common\models\Student::findByGuid($guid, $params);
+        $searchModel = new \common\models\search\StudentResultCorrectionSearch();
+        $searchModel->student_id = $studentModel['id'];
+        $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
+        return $this->render('history', [
+                    'searchModel' => $searchModel,
+                    'dataProvider' => $dataProvider,
+                    'actionUrl' => 'student-result-correction/view',
+                    'studentModel' => $studentModel
+        ]);
+    }
+    public function actionLogStudentResultCorrection($guid)
+    {
+        $model = $this->findByModel($guid);
+        $searchModel = new \common\models\search\LogStudentResultCorrectionSearch;
+        $searchModel->student_result_correction_id = $model->id;
+        $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
+
+        return $this->render('log-student-result-correction', [
+                    'searchModel' => $searchModel,
+                    'dataProvider' => $dataProvider
+        ]);
+    }
+}

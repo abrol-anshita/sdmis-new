@@ -50,6 +50,34 @@ $showSearchCls = (isset($searchParams['PcpAllocationSearch']) && array_filter($s
             </div>
         </div>
         <?php endif; ?>
+         <div class="form-grider design1">
+            <div class="cop-form--container">
+                <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+                <?=
+                $form->field($model, 'academic_year_code', [
+                    'template' => "{label}\n{input}\n{hint}\n{error}",
+                ])
+                ->dropDownList(
+                        common\models\AcademicYear::getAcademicYearsForFilter(), ['class' => 'chzn-select ', 'prompt' => 'Select Academic Year']
+                )->label(FALSE);
+            ?>
+                </div>
+            </div>
+        </div>
+         <div class="form-grider design1">
+            <div class="cop-form--container">
+                <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+                <?=
+                $form->field($model, 'block_code', [
+                    'template' => "{label}\n{input}\n{hint}\n{error}",
+                ])
+                ->dropDownList(
+                        common\models\Block::getBlockStreamDropdown(['streamCode' => \common\models\Stream::STREAM_1CODE]), ['class' => 'chzn-select ', 'prompt' => 'Select Block']
+                )->label(FALSE);
+            ?>
+                </div>
+            </div>
+        </div>
         <div class="form-grider design1">
             <div class="cop-form--container">
                 <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">

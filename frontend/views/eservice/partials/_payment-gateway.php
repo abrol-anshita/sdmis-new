@@ -32,6 +32,16 @@ use yii\helpers\Html;
                                                 </div>
                                             </li>
                                         <?php else: ?>
+
+                                            <li class="is__form is__form__check-inc">
+                                                <div class="radio pull-left">
+                                                    <label>
+                                                        <input class="boi" name="paymentMethod" id="exampleRadios0" value="<?= \common\models\StudentFee::PAYMENT_MODE_BOI ?>" type="radio" checked>
+                                                        <span for="exampleRadios0">BOI</span>
+                                                    </label>
+                                                </div>
+                                                <input class="payu" name="appModule" value="<?= \common\models\StudentFee::MODULE_E_SERVICES; ?>" type="hidden">
+                                            </li> 
                                             <li class="is__form is__form__check-inc">
                                                 <div class="radio pull-left">
                                                     <label>
@@ -51,14 +61,6 @@ use yii\helpers\Html;
                                             <li class="is__form is__form__check-inc">
                                                 <div class="radio pull-left">
                                                     <label>
-                                                        <input name="paymentMethod" id="exampleRadios2" value="<?= \common\models\StudentFee::PAYMENT_MODE_IDBI ?>" type="radio">
-                                                        <span for="exampleRadios2">IDBI</span>
-                                                    </label>
-                                                </div>
-                                            </li>
-                                            <li class="is__form is__form__check-inc">
-                                                <div class="radio pull-left">
-                                                    <label>
                                                         <input name="paymentMethod" id="exampleRadios3" value="<?= \common\models\StudentFee::PAYMENT_MODE_HDFC ?>" type="radio">
                                                         <span for="exampleRadios2">HDFC</span>
                                                     </label>
@@ -72,6 +74,16 @@ use yii\helpers\Html;
                                                     </label>
                                                 </div>
                                             </li>
+                                            <li class="is__form is__form__check-inc">
+                                                <div class="radio pull-left">
+                                                    <label>
+                                                        <input name="paymentMethod" id="exampleRadios2" value="<?= \common\models\StudentFee::PAYMENT_MODE_IDBI ?>" type="radio">
+                                                        <span for="exampleRadios2">IDBI</span>
+                                                    </label>
+                                                </div>
+                                            </li>
+                                            
+                                            
                                         <?php endif;?>
                                     </ul>
                                 </div>

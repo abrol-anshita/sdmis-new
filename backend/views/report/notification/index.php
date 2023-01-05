@@ -27,7 +27,8 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
                 
                                 <?=
                                 $this->render('partials/_search-form.php', [
-                                   'searchModel' => $searchModel, 'action' => $action, 'regionalCentres' => $regionalCentres])
+                                   'searchModel' => $searchModel, 'action' => $action,
+                                    'regionalCentres' => $regionalCentres, 'academicYears' => $academicYears, 'blockCodes' => $blockCodes])
                                 ?>
                             </div>
                            
