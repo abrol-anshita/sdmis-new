@@ -26,7 +26,8 @@ class StudentResultCorrectionController extends AdminController
         return $this->render('index', [
                     'searchModel' => $searchModel,
                     'dataProvider' => $dataProvider,
-                    'actionUrl' => 'student-result-correction/view'
+                    'actionUrl' => 'student-result-correction/view',
+                    'printUrl' => 'student-result-correction/print-form'
         ]);
     }
 
@@ -189,8 +190,7 @@ class StudentResultCorrectionController extends AdminController
     
     public function actionView($guid)
     {
-        $model = $this->findByModel($guid);
-       
+        $model = $this->findByModel($guid);     
         if(!empty($data) && (StudentResultCorrection::STATUS_VERIFIED) ){
             $data = \common\models\StudentResultCorrectionDocument::getDocuments($model->id);        
             $studentDocuments = $data[0]['cdn_path'];
@@ -198,11 +198,12 @@ class StudentResultCorrectionController extends AdminController
         {
             $studentDocuments = '';
         }
-            
-        
+        $historyUrl = 'history'; 
         return $this->render('view', [
                     'model' => $model,
-                    'studentDocuments' => $studentDocuments, 
+                    'studentDocuments' => $studentDocuments,
+                    'historyUrl' => $historyUrl,
+                    
         ]);
     }
     
@@ -304,8 +305,49 @@ class StudentResultCorrectionController extends AdminController
          
        
          if ($model->save()) {
+             $resultCorrectionId = $model->id;
+             (new \common\models\LogStudentResultCorrection)->saveLog([
+                            'student_result_correction_id' => $resultCorrectionId,
+                            'application_status' => $model->status,
+                            'comments' => $model->comments,
+                            'user_by' => Yii::$app->user->id
+                        ]);
                 return \components\Helper::outputJsonResponse(['success' => 1]);
             }
         
+    }
+    public function actionPrintForm($guid)
+    {
+        $paymentDetails = \common\models\StudentResultCorrection::getTransactionDetails($guid);
+        $studentresultcorrectionmodel = StudentResultCorrection::findByGuid($guid);
+        
+        $studentmodel = \common\models\Student::findById($studentresultcorrectionmodel['student_id']);
+        return $this->renderPartial('print-receipt', ['paymentDetails' => $paymentDetails, 'studentModel' => $studentmodel]);
+    }
+    public function actionHistory($guid)
+    {
+        $params['selectCols'] = array('id', 'enrollment_no', 'reference_no', 'name', 'course_code', 'block_code', 'academic_year_code', 'stream_code', 'regional_code', 'pay_status');
+        $studentModel = \common\models\Student::findByGuid($guid, $params);
+        $searchModel = new \common\models\search\StudentResultCorrectionSearch();
+        $searchModel->student_id = $studentModel['id'];
+        $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
+        return $this->render('history', [
+                    'searchModel' => $searchModel,
+                    'dataProvider' => $dataProvider,
+                    'actionUrl' => 'student-result-correction/view',
+                    'studentModel' => $studentModel
+        ]);
+    }
+    public function actionLogStudentResultCorrection($guid)
+    {
+        $model = $this->findByModel($guid);
+        $searchModel = new \common\models\search\LogStudentResultCorrectionSearch;
+        $searchModel->student_result_correction_id = $model->id;
+        $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
+
+        return $this->render('log-student-result-correction', [
+                    'searchModel' => $searchModel,
+                    'dataProvider' => $dataProvider
+        ]);
     }
 }

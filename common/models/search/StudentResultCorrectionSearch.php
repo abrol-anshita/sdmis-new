@@ -17,6 +17,8 @@ use common\models\ResultCorrection;
  */
 class StudentResultCorrectionSearch extends StudentResultCorrection {
 
+    
+    public $result_correction_id; 
     public $status;
     public $from_date;
     public $to_date;
@@ -44,7 +46,7 @@ class StudentResultCorrectionSearch extends StudentResultCorrection {
      */
     public function rules() {
         return [
-            [['eservice_id', 'status', 'academic_year_code','subject_code', 'stream_code', 'block_code', 'course_code', 'request_year', 'regional_code', 'result_status', 'application_status', ], 'integer'],
+            [['result_correction_id', 'status', 'academic_year_code','subject_code', 'stream_code', 'block_code', 'course_code', 'request_year', 'regional_code', 'result_status', 'application_status', ], 'integer'],
             [['created_on', 'request_id','from_date', 'to_date','approved_from_date', 'approved_to_date'], 'safe'],
             [['reference_no', 'enrollment_no', 'student_name'], 'string'],
         ];

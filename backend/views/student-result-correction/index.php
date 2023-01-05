@@ -173,16 +173,6 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
                                         }
                                     ],
                                     [
-                                        'attribute' => 'verified_on',
-                                        'label' => 'Approval Date',
-                                        'filter' => false,
-                                        'sortLinkOptions' => ['class' => 'sort'],
-                                        'value' => function ($model) {
-                                            return \components\Helper::convertNetworkTimeZone($model->verified_on, 'd-m-Y', Yii::$app->timeZone, 'UTC');
-                                        }
-                                    ],    
-                                    
-                                    [
                                     'header' => 'Action',
                                     'class' => 'yii\grid\ActionColumn',
                                     'visibleButtons'=>[
@@ -192,10 +182,17 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
                                     'template' => '<div class="action-bars dropdown show">'
                                . '<a data-toggle="dropdown" class="dropdown-toggle" href="javascript:;" aria-expanded="false"><div class="action-bars__label"> <span class="icon fa fa-cog"></span> Action</div></a>'
                                . '<ul class="dropdown-menu dropdown-withArrow dropdown-menu-right">'
-                               . '{call}'
+                               . '{view}{print}{call}'
                                . '</ul>'
                                . '</div>',
                                     'buttons' => [
+                                        'view' => function ($url, $model, $key) use($actionUrl) {
+                                            return '<li><a  class="dropdown-item" href="'.(isset($actionUrl) ? yii\helpers\Url::toRoute([$actionUrl, 'guid' => $model->guid]) : 'javascript:void(0);' ).'"><i class="icon fa fa-eye"></i> View Details</a></li>';
+                                        },
+
+                                        'print' => function ($url, $model, $key) use($printUrl) {
+                                            return '<li><a  class="dropdown-item" href="'.(isset($printUrl)? yii\helpers\Url::toRoute(['print-form', 'guid' => $model->guid]): 'javascript:void(0);') . '" target ="_blank"><i class="icon fa fa-print"></i> Print</a></li>';
+                                        },
                                         'call' => function ($url, $model, $key) {
                                             return '<li><a class="dropdown-item callStudent"  href="javascript:;"  data-guid="'.$model->guid.'"><i class="icon fa fa-phone"></i>Call Student</a></li>';
                                         }
