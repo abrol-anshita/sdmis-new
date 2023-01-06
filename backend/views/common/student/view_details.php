@@ -69,7 +69,7 @@ $this->registerJs('CropController.crop();');
                         <div class="adm-c-sectionHeader__label">
                             <div class="adm-c-sectionHeader__label__title fs16__medium">Documents</div>
                         </div>
-                        <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole() || \Yii::$app->user->hasOnDemandMakerRole() || Yii::$app->user->hasMakerRole()): ?>
+                        <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole() || \Yii::$app->user->hasRegionalCenterRole() || \Yii::$app->user->hasOnDemandMakerRole() || \Yii::$app->user->hasOnDemandCheckerRole() || Yii::$app->user->hasNepiaMakerRole() || Yii::$app->user->hasNepiaCheckerRole() || Yii::$app->user->hasMakerRole()): ?>
                         <a class="icon text-success" href="<?= \yii\helpers\Url::toRoute(['document-archive', 'guid' => $model->guid]) ?>"> <span class="fa fa-archive"></span> Document Archive </a>
                         <?php endif; ?>
                     </div>
