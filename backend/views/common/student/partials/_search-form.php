@@ -144,7 +144,7 @@ $form = yii\bootstrap\ActiveForm::begin([
         </div>
         <?php endif; ?>
 
-        <?php if (Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasAdminRole()): ?>
+        <?php if (Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasAdminRole() || Yii::$app->user->hasMPDDRole()): ?>
         <div class="form-grider design1" data-index='7'>
             <div class="cop-form--container">
                 <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
@@ -164,7 +164,6 @@ $form = yii\bootstrap\ActiveForm::begin([
         </div>
         <?php endif; ?>
 
-        <?php if (Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasRegionalCenterRole() || \Yii::$app->user->hasOnDemandMakerRole() || \Yii::$app->user->hasOnDemandCheckerRole() || Yii::$app->user->hasNepiaMakerRole() || Yii::$app->user->hasNepiaCheckerRole() ||  Yii::$app->user->hasMakerRole() || Yii::$app->user->hasVerifierRole()): ?>
         <div class="form-grider design1" data-index='8'>
             <div class="cop-form--container">
                 <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
@@ -178,9 +177,6 @@ $form = yii\bootstrap\ActiveForm::begin([
                 </div>
             </div>
         </div>
-        <?php endif; ?>
-
-
         <div class="form-grider design1" data-index='9'>
             <div class="cop-form--container">
                 <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
