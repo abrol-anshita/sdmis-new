@@ -10,18 +10,18 @@
             <div class="modal-body">
                 <?php  
                     $params = [
-                            'roleId' => array('43','44','45')
+                            'roleId' => \common\models\Role::ROLE_RCELL_STAFF
                         ];
-                    $UserModel = common\models\User::getUserDropdown($params); 
+                    $userList = common\models\User::getUserDropdown($params); 
                 ?>
                 Select User : <select id="assignuser" name='userselect' class = "userid">
                     <?php echo "<option value=''>Select User</option>"; 
-                    foreach ($UserModel as $key => $value) {
+                    foreach ($userList as $key => $value) {
                     echo "<option value='" . $key . "'>" . $value . "</option>";
                     }
                    ?>
                 </select>
-                <p class="notyMessage">Choose a reason for disapprove this document.</p>
+                <p class="notyMessage">Comments</p>
                 <div class="form-group">
                     <textarea class="form-control comments" placeholder="Comments..."></textarea>
                 </div>
