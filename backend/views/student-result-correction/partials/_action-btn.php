@@ -31,7 +31,12 @@ $studentModel = \common\models\Student::findById($model->student_id, $params);
                 <i class="fa fa-share-square"></i>&nbsp;&nbsp;Assign To User
             </a>
             </li>
-           <?php endif; ?>      
+           <?php endif; ?> 
+            <li>
+                <a  class="dropdown-item" href="<?= yii\helpers\Url::toRoute(['print-form']) ?>?guid=<?= $model->guid ?>" target ="_blank" >
+                    <i class="icon fa fa-print"></i> 
+                    Print</a>
+            </li>
     </ul>
     </div>
 
