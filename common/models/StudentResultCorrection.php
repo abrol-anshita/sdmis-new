@@ -264,7 +264,7 @@ class StudentResultCorrection extends BaseStudentResultCorrection
     {
         $params = [
             'selectCols' => array('student.name', 'student.enrollment_no', 'student.reference_no','student_result_correction.subject_code','subject.name', 'student_result_correction.updated_details', 'student_result_correction.previous_details', 'student_result_correction.id', 'student_result_correction.request_id', 'transaction.amount', 'transaction.created_on', 'transaction.gateway_id'
-                , 'transaction.transaction_id', 'transaction.response', 'student_result_correction.result_correction_id', 'transaction.status', 'transaction.type', 'student_fee.module'),
+                , 'transaction.transaction_id', 'transaction.response', 'student_result_correction.result_correction_id', 'transaction.status', 'transaction.type', 'student_fee.module','result_correction.title'),
             'guid' => $guid,
             'joinStudent' => TRUE,
             'joinStudentFee' => TRUE,
