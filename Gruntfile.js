@@ -101,6 +101,7 @@ module.exports = function (grunt) {
                         "backend/web/static/dev/js/exam/exam-center.js",
                         "backend/web/static/dev/js/exam/attendance.js",
                         "backend/web/static/dev/js/student-eservice/student-eservice.js",
+                        "backend/web/static/dev/js/student-result-correction/student-result-correction.js",
                         "backend/web/static/dev/js/report/account.js",
                         "backend/web/static/dev/js/study-center/study-center.js",
                         "backend/web/static/dev/js/study-center/pcp.js",
@@ -117,6 +118,7 @@ module.exports = function (grunt) {
                         "backend/web/static/dev/js/summative-assessment/summative.js",
                         "backend/web/static/dev/js/pcp-allocation/pcp-allocation.js",
                         "backend/web/static/dev/js/subject-expert/subject-expert.js",
+                        "backend/web/static/dev/js/result-correction/result-correction.js",
                         "backend/web/static/dev/js/dashboard-notification/index.js",                    
                     ],
                     'frontend/web/static/dist/deploy/app.min.js': [
