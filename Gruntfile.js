@@ -118,7 +118,7 @@ module.exports = function (grunt) {
                         "backend/web/static/dev/js/summative-assessment/summative.js",
                         "backend/web/static/dev/js/pcp-allocation/pcp-allocation.js",
                         "backend/web/static/dev/js/subject-expert/subject-expert.js",
-                        "backend/web/static/dev/js/dashboard-notification/index.js",                    
+                        "backend/web/static/dev/js/dashboard-notification/index.js"                   
                     ],
                     'frontend/web/static/dist/deploy/app.min.js': [
                         "frontend/web/static/dist/plugins/jquery/js/jquery.min.js",
@@ -148,7 +148,7 @@ module.exports = function (grunt) {
                         "frontend/web/static/dist/dev/js/common/yii.activeForm.js",
                         "frontend/web/static/dist/dev/js/tma/tma.js",
                         "frontend/web/static/dist/dev/js/subject-expert/subject-expert.js",
-                         "frontend/web/static/dev/js/result-correction/result-correction.js",
+                         "frontend/web/static/dist/dev/js/result-correction/result-correction.js",
                         "frontend/web/static/dist/dev/js/digital-library/digital-library.js"
                     ],
                     'result/web/static/default/dist/deploy/app.min.js': [
