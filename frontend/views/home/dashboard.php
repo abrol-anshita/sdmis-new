@@ -413,7 +413,9 @@ $this->title = 'Dashboard';
                                         </div>
                                     </div>
                                     <?php endif; ?>
-<!--                                    <div class="counters__wrapper__main--tile clr8">  
+                                    
+                                    <?php  if($studentModel->is_appear == common\models\Student::IS_APPEAR_YES): ?>
+                                   <div class="counters__wrapper__main--tile clr8">  
                                         <div class="counters__wrapper__main--tile--icon"><span class="fa fa-edit"></span></div>
                                         <div class="counters__wrapper__main--tile--title">
                                             Result Correction
@@ -424,7 +426,8 @@ $this->title = 'Dashboard';
                                                 <li><a class="counters__wrapper__main--tile__action--item" href="<?= yii\helpers\Url::toRoute(['/home/student-result-correction'])?>">My Request <span class="new--highlighterV2">New</span></a></li> 
                                             </ul> 
                                         </div>
-                                    </div>-->
+                                    </div>
+                                    <?php endif; ?>
                                      <div class="counters__wrapper__main--tile clr11">  
                                         <div class="counters__wrapper__main--tile--icon"><span class="fa fa-edit"></span></div>
                                         <div class="counters__wrapper__main--tile--title">

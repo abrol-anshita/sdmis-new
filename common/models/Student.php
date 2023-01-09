@@ -120,6 +120,9 @@ class Student extends BaseStudent implements IdentityInterface
     const VOS_PAY_STATUS_UNPAID = 0;
     const VOS_PAY_STATUS_PAID = 1;
     
+    const IS_APPEAR_YES = 1;
+    const IS_APPEAR_NO = 0;
+    
     const IDENTITY_TYPE_TEJASVANI = 'tejasvani_no';
     
     public $jobError;
