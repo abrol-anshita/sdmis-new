@@ -31,7 +31,7 @@ class StudentResultCorrectionController extends AdminController
         ]);
     }
 
-     public function actionStatus($guid)
+    public function actionStatus($guid)
     {
         try {
             $model = StudentResultCorrection::findByGuid($guid, [
@@ -116,7 +116,7 @@ class StudentResultCorrectionController extends AdminController
         return \components\Helper::outputJsonResponse(['success' => 1]);
     }
     
-     public function actionCallStudent()
+    public function actionCallStudent()
     {
         $guid = Yii::$app->request->post('guid');
         if (empty($guid)) {
@@ -126,8 +126,6 @@ class StudentResultCorrectionController extends AdminController
         $model = $this->findByModel($guid);
         
         $studentModel= \common\models\Student::findById($model->student_id);
-//        echo "<pre>";
-//        print_r($studentModel);exit;
         $params['call_to'] = $studentModel['mobile_no'];
         if(empty(\Yii::$app->user->identity->mobile) || \Yii::$app->user->identity->mobile == ''){
             throw new \components\exceptions\AppException('Update Calling No');
@@ -140,7 +138,7 @@ class StudentResultCorrectionController extends AdminController
         return \components\Helper::outputJsonResponse(['success' => 1]);
      }
      
-     public function actionSendEmail()
+    public function actionSendEmail()
     {
         $postParams = Yii::$app->request->post();
         
@@ -190,20 +188,17 @@ class StudentResultCorrectionController extends AdminController
     
     public function actionView($guid)
     {
-        $model = $this->findByModel($guid);     
+        $model = $this->findByModel($guid); 
+        $studentDocuments = '';
         if(!empty($data) && (StudentResultCorrection::STATUS_VERIFIED) ){
             $data = \common\models\StudentResultCorrectionDocument::getDocuments($model->id);        
             $studentDocuments = $data[0]['cdn_path'];
-        }else 
-        {
-            $studentDocuments = '';
         }
         $historyUrl = 'history'; 
         return $this->render('view', [
                     'model' => $model,
                     'studentDocuments' => $studentDocuments,
                     'historyUrl' => $historyUrl,
-                    
         ]);
     }
     
@@ -215,7 +210,6 @@ class StudentResultCorrectionController extends AdminController
         $studentResultCorrection = StudentResultCorrection::findByGuid($guid, [
                             'resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
        
-       
         if(empty($studentResultCorrection)){
             throw new \components\exceptions\AppException("Invalid Request.");
         }
@@ -226,8 +220,6 @@ class StudentResultCorrectionController extends AdminController
         if (Yii::$app->request->isPost && $model->load(Yii::$app->request->post()) && $model->validate()) {
          
             $postParams = Yii::$app->request->post();
-              //echo "<pre>";
-              //print_r( $postParams);exit;
             $model->load(Yii::$app->request->post());
             $model->supporting_document =   UploadedFile::getInstance($model, 'supporting_document');
             $model->supporting_document_2 = UploadedFile::getInstance($model, 'supporting_document_2');
@@ -284,13 +276,13 @@ class StudentResultCorrectionController extends AdminController
                   
         ]);   
     }  
+    
     public function actionAssignToUser()
     {
         $postParams = Yii::$app->request->post();
-         //print_r($postParams);exit;
-         $assigned_user_id  = $postParams['userid'];
+        $assigned_user_id  = $postParams['userid'];
         $requestGuid = $postParams['requestGuid'];
-         $model = $this->findByModel($postParams['requestGuid']);
+        $model = $this->findByModel($postParams['requestGuid']);
         if(empty($model)){
             throw new \components\exceptions\AppException("Invalid Request.");
         }
@@ -315,8 +307,8 @@ class StudentResultCorrectionController extends AdminController
                         ]);
                 return \components\Helper::outputJsonResponse(['success' => 1]);
             }
-        
     }
+    
     public function actionPrintForm($guid)
     {
         $paymentDetails = \common\models\StudentResultCorrection::getTransactionDetails($guid);
@@ -325,6 +317,7 @@ class StudentResultCorrectionController extends AdminController
         $studentmodel = \common\models\Student::findById($studentresultcorrectionmodel['student_id']);
         return $this->renderPartial('print-receipt', ['paymentDetails' => $paymentDetails, 'studentModel' => $studentmodel]);
     }
+    
     public function actionHistory($guid)
     {
         $params['selectCols'] = array('id', 'enrollment_no', 'reference_no', 'name', 'course_code', 'block_code', 'academic_year_code', 'stream_code', 'regional_code', 'pay_status');
@@ -339,6 +332,7 @@ class StudentResultCorrectionController extends AdminController
                     'studentModel' => $studentModel
         ]);
     }
+    
     public function actionLogStudentResultCorrection($guid)
     {
         $model = $this->findByModel($guid);
