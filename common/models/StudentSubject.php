@@ -32,6 +32,8 @@ class StudentSubject extends BaseStudentSubject
     const IS_BLOCKED = 5;
     const IS_TOC_YES = 1;
     const IS_TOC_NO = 0;
+    const IS_APPEAR_YES = 1;
+    const IS_APPEAR_NO = 0;
     
     const TOC_STATUS_APPLIED = 0; 
     const TOC_STATUS_APPROVED = 1; 
@@ -342,11 +344,17 @@ class StudentSubject extends BaseStudentSubject
         }
         if(!empty($params) && !empty($params['isToc'])){
             $query->andWhere('student_subject.is_transfer_of_credit=:isToc', [':isToc' => self::IS_TOC_YES]);
-        }         
+        }   
+        if(!empty($params) && !empty($params['isAppear'])){
+            $query->andWhere('student_subject.is_appear=:isAppear', [':isAppear' => self::IS_APPEAR_YES]);
+        }
+        if(!empty($params) && !empty($params['notAppear'])){
+            $query->andWhere('student_subject.is_appear=:notAppear', [':notAppear' => self::IS_APPEAR_NO]);
+        }
         if(!empty($params) && !empty($params['notResultBlocked'])){
             $query->andWhere('student_subject.result!=:notResultBlocked', [':notResultBlocked' => self::IS_BLOCKED]);
         }      
-       // print_r($query->createCommand()->getRawSql());exit;
+        //print_r($query->createCommand()->getRawSql());exit;
         $studentSubject =  $query->asArray()
                 ->all();
         $list = [];

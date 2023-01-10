@@ -100,7 +100,8 @@ $form = ActiveForm::begin([
                                                     $form->field($model, 'subject', [
                                                         'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
                                                         'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                                                    ->dropDownList(\common\models\StudentSubject::getStudentSubject(Yii::$app->student->identity->id), ['class' => 'chzn-search chznSearchSingle', 'prompt' => "Choose Subject"])
+                                                            
+                                                    ->dropDownList(\common\models\StudentSubject::getStudentSubject(Yii::$app->student->identity->id,['isAppear'=>TRUE]), ['class' => 'chzn-search chznSearchSingle', 'prompt' => "Choose Subject"])
                                                     ->label('<span class="is__form__label--title">Select Subject</span>');
                                             ?>
                                         </div>
