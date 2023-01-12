@@ -26,7 +26,7 @@ class VerifyStudentResultCorrectionForm extends Model
         return [
             [['student_result_correction_id','comments'], 'safe'],
             [['supporting_document','supporting_document_2','supporting_document_3','supporting_document_4'],
-                'file', 'extensions' => ['png', 'jpg', 'jpeg', 'gif'], 'maxSize' => 1024 * 1024],
+                'file', 'extensions' => ['pdf', 'png', 'jpg', 'jpeg', 'gif'], 'maxSize' => 10 * 1024 * 1024, 'tooBig'=>'The file size is too big. its size cannot exceed 5 mb.'],
         ];
     }
 
