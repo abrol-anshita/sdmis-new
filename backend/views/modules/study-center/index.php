@@ -13,10 +13,14 @@ $searchUrl = Yii::$app->controller->id . '/' . Yii::$app->controller->action->id
 
 ?>
 <?= \backend\widgets\breadcrumb\BreadcrumbWidget::widget() ?>
-<div class="page-main-content">
-    <section class="container">
-        <div class="content-wrap">
-            <?=
+
+<div class="adm-c-mainContainer">
+    <div class="adm-c-alert__customized">
+        <?= $this->render('/layouts/partials/flash-message.php') ?>
+    </div>
+    <div class="adm-c-tableGrid  adm-c-tableGrid-xs design2">
+        <div class="adm-c-tableGrid__wrapper">
+        <?=
             $this->render('/common/student/index.php', [
                 'searchModel' => $searchModel,
                 'dataProvider' => $dataProvider,
@@ -27,8 +31,8 @@ $searchUrl = Yii::$app->controller->id . '/' . Yii::$app->controller->action->id
                 'searchUrl' => $searchUrl,
                 'isNodal' => TRUE
             ]);
-            ?>
+        ?>
         </div>
-    </section>
+    </div>
 </div>
 <div id="ShowModal" class="modal modal__wrapper fade" tabindex="-1" role="dialog" aria-labelledby="ShowModal"></div>
