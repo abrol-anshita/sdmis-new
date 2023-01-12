@@ -108,6 +108,12 @@ $showSearchCls = (isset($searchParams[$formName]) && array_filter($searchParams[
               </div>
             </div>
         </div>
+        <div class="filters-wrapper__action">
+            <div class="adm-c-button cml-10">
+            <?= \yii\helpers\Html::submitButton('Search', ['class' => 'btn theme-button adm-u-pad15_22 text-light mb-1', 'type' => 'submit']) ?>
+            </div>
+        </div>
+        
     </div>
 </div>
 
