@@ -16,24 +16,15 @@ $studentDocuments = StudentResultCorrectionDocument::findByStudentResultCorrecti
 <section class="widget__wrapper">
     <div class="is__review-container">
          <div class="fullwidth">
-    <?php if (!empty(\Yii::$app->session->has('backUrl'))): ?>        
-            <a class="btn btn-info pull-right small text-white" href="<?= \Yii::$app->session->get('backUrl') ?>"> <i class="fa fa-arrow-left" aria-hidden="true"></i> Back </a>        
+    <?php if (!empty(\Yii::$app->session->has('summaryUrl'))): ?>        
+            <a class="btn btn-info pull-right small text-white" href="<?= \Yii::$app->session->get('summaryUrl') ?>"> <i class="fa fa-arrow-left" aria-hidden="true"></i> Back </a>        
     <?php endif; ?>
             <?= $this->render('partials/_action-btn.php',['model' => $model,'historyUrl' => $historyUrl]) ?>
              </div>
     
-<div class="clearfix"></div>
-    <div class="has-margin-top-20">
-        <div class="u-generic__box design2 cmt-15">
-            <div class="adm-c-readOnly__screen design1">
-                <div class="adm-c-sectionHeader design4">
-                    <div class="adm-c-sectionHeader__container">
-                        <div class="adm-c-sectionHeader__label">
-                            <div class="adm-c-sectionHeader__label__title fs16__medium">Documents</div>
-                        </div> 
-                        </div>
-                </div>
-            </div>
+<div class="is__review-section has-margin-top-20">
+    <div class="is__review-section--title">
+        <span class="text">DOCUMENTS</span>
         </div>
         <ul class="is__review-section__img-wrap">
              <?php foreach ($studentDocuments as $doc): ?>
@@ -56,12 +47,13 @@ $studentDocuments = StudentResultCorrectionDocument::findByStudentResultCorrecti
                 </li>
                 <?php endforeach; ?>
             </ul>                
-    </div>                        
+                            
         <?= $this->render('partials/_result-correction-details', ['model' => $model]) ?>
         <?= $this->render('partials/_student-details', ['model' => $model]) ?>
         <?php if(!empty($model->student_fee_id)): ?>
             <?= $this->render('partials/_fee-details', ['model' => $model]) ?>
         <?php endif; ?>
+    </div>
 </div>
 </section>
 

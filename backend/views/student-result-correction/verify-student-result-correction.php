@@ -31,7 +31,7 @@ $this->params['breadcrumb'][] = ['label' => $title, 'class' => 'active'];
         <div class="col-6 document__withdata">
             <?=
                     $form->field($model, 'supporting_document', [
-                    'template' => "{label}\n <div class='custom-upload'><input id='supportDocument1' type='text' class='form-control is__form__field inputUpload' placeholder='Upload your file' /><label><span class='custom-upload--button'><i class='fa fa-upload'></i> Browse…{input}</span></label></div> <span class='upload-info'>(Type: JPG/JPEG/PNG/GIF, Max Size : 1MB)</span> \n{hint}\n{error}",
+                    'template' => "{label}\n <div class='custom-upload'><input id='supportDocument1' type='text' class='form-control is__form__field inputUpload' placeholder='Upload your file' /><label><span class='custom-upload--button'><i class='fa fa-upload'></i> Browse…{input}</span></label></div> <span class='upload-info'>(Type: JPG/JPEG/PNG/GIF/PDF, Max Size : 5MB)</span> \n{hint}\n{error}",
                     'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']]
                     )
                     ->fileInput(['class' => 'd-none upload',])
@@ -49,7 +49,7 @@ $this->params['breadcrumb'][] = ['label' => $title, 'class' => 'active'];
         <div class="col-6 document__withdata">  
             <?=
                     $form->field($model, 'supporting_document_2', [
-                    'template' => "{label}\n <div class='custom-upload'><input id='supportDocument2' type='text' class='form-control is__form__field inputUpload' placeholder='Upload your file' /><label><span class='custom-upload--button'><i class='fa fa-upload'></i> Browse…{input}</span></label></div> <span class='upload-info'>(Type: JPG/JPEG/PNG/GIF, Max Size : 1MB)</span> \n{hint}\n{error}",
+                    'template' => "{label}\n <div class='custom-upload'><input id='supportDocument2' type='text' class='form-control is__form__field inputUpload' placeholder='Upload your file' /><label><span class='custom-upload--button'><i class='fa fa-upload'></i> Browse…{input}</span></label></div> <span class='upload-info'>(Type: JPG/JPEG/PNG/GIF/PDF, Max Size : 5MB)</span> \n{hint}\n{error}",
                     'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']]
                     )
                     ->fileInput(['class' => 'd-none upload2',])
@@ -67,7 +67,7 @@ $this->params['breadcrumb'][] = ['label' => $title, 'class' => 'active'];
         <div class="col-6 document__withdata">     
             <?=
                     $form->field($model, 'supporting_document_3', [
-                    'template' => "{label}\n <div class='custom-upload'><input id='supportDocument3' type='text' class='form-control is__form__field inputUpload' placeholder='Upload your file' /><label><span class='custom-upload--button'><i class='fa fa-upload'></i> Browse…{input}</span></label></div> <span class='upload-info'>(Type: JPG/JPEG/PNG/GIF, Max Size : 1MB)</span> \n{hint}\n{error}",
+                    'template' => "{label}\n <div class='custom-upload'><input id='supportDocument3' type='text' class='form-control is__form__field inputUpload' placeholder='Upload your file' /><label><span class='custom-upload--button'><i class='fa fa-upload'></i> Browse…{input}</span></label></div> <span class='upload-info'>(Type: JPG/JPEG/PNG/GIF/PDF, Max Size : 5MB)</span> \n{hint}\n{error}",
                     'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']]
                     )
                     ->fileInput(['class' => 'd-none upload3',])
@@ -85,7 +85,7 @@ $this->params['breadcrumb'][] = ['label' => $title, 'class' => 'active'];
         <div class="col-6 document__withdata">   
             <?=
                     $form->field($model, 'supporting_document_4', [
-                    'template' => "{label}\n <div class='custom-upload'><input id='supportDocument4' type='text' class='form-control is__form__field inputUpload' placeholder='Upload your file' /><label><span class='custom-upload--button'><i class='fa fa-upload'></i> Browse…{input}</span></label></div> <span class='upload-info'>(Type: JPG/JPEG/PNG/GIF, Max Size : 1MB)</span> \n{hint}\n{error}",
+                    'template' => "{label}\n <div class='custom-upload'><input id='supportDocument4' type='text' class='form-control is__form__field inputUpload' placeholder='Upload your file' /><label><span class='custom-upload--button'><i class='fa fa-upload'></i> Browse…{input}</span></label></div> <span class='upload-info'>(Type: JPG/JPEG/PNG/GIF/PDF, Max Size : 5MB)</span> \n{hint}\n{error}",
                     'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']]
                     )
                     ->fileInput(['class' => 'd-none upload4',])

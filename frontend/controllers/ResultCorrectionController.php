@@ -225,7 +225,7 @@ class ResultCorrectionController extends AppController
             $paymentDetails['payment_mode'] = $paymentDetails['type'];
         }
         
-       return $this->renderPartial('@common/views/receipt/payment-receipt', [
+       return $this->renderPartial('@common/views/receipt/result-correction-payment-receipt', [
            'paymentDetails' => $paymentDetails,
            'studentModel' => $this->_studentModel
         ]);
