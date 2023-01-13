@@ -13,6 +13,7 @@ class StudentResultCorrection extends BaseStudentResultCorrection
     const STATUS_VERIFIED = 1;
     const STATUS_ASSIGNED = 2;
     const STATUS_APPROVED = 3;
+    const STATUS_REJECTED = 4;
     /**
      * @inheritdoc
      */
@@ -288,5 +289,19 @@ class StudentResultCorrection extends BaseStudentResultCorrection
 
         $result = self::findByParams($params);
         return $result;
+    }
+    public function saveNotification($data)
+    {
+        try {
+            $model = new StudentResultCorrection;
+            $model->setAttributes($data);
+            if ($model->save()) {
+                return $model->id;
+            }
+        }
+        catch (Exception $ex) {
+            throw $ex;
+        }
+        return FALSE;
     }
 }

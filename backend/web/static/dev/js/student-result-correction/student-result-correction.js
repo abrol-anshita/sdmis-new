@@ -3,7 +3,59 @@ var StudentResultCorrectionController = (function($) {
         createUpdate: function () {
             StudentResultCorrectionController.CreateUpdate.init();
             
-        },          
+        }, 
+        rejectRequest: function() {
+            $('.rejectRequest').on('click', function(e) {
+                e.preventDefault();
+                
+                var elem = $(this);
+                var url = 'student-result-correction';
+                var guid = $(this).data("guid");
+                if (typeof guid === 'undefined' || guid === '') {
+                    var guid = $(elem).closest('ul').data('guid');
+                }
+                if (typeof guid === 'undefined' || guid === '') {
+                    return;
+                }
+                
+                $('#rejectModal').modal('show');
+                $('.notyMessage').html('Do you really want to reject this Request?');
+                $(".chzn-select").chosen({width: '100%'});
+                var init = 0;
+                $('.comments').val('Student Request rejected');
+                $('.confirmMessage').off().on('click', function() {
+                    var message = $('.comments').val();
+                    if (message === "undefined" || message === "") {
+                        $('.modal-body').append('<div class="alert alert-danger alert-dismissible fade in" role="alert">' +
+                                '<button class="close" aria-label="Close" data-dismiss="alert" type="button"><span aria-hidden="true">×</span></button>' +
+                                '<p>Oops! Comments can not be empty.</p>' +
+                                '</div>');
+                        return;
+                    }
+
+                    $.ajax({
+                        type: 'POST',
+                        url: baseHttpPath + '/' + url + '/reject-request',
+                        dataType: 'json',
+                        data: {requestGuid: guid, reason: message, _csrf: yii.getCsrfToken()},
+                        success: function(data, textStatus, jqXHR) {
+                            if (data.success == "1") {
+                                window.location = window.location;
+                            }
+                        },
+                        error: function(jqXHR, textStatus, errorThrown) {
+                            $().General_ShowErrorMessage({message: jqXHR.responseText});
+                        },
+                        beforeSend: function(jqXHR, settings) {
+                            $().showScreenLoader();
+                        },
+                        complete: function(jqXHR, textStatus) {
+                            $().hideScreenLoader();
+                        }
+                    });
+                });
+            });
+        },
         sendMessage: function(students) {
 
             var message = '<div class="form-group has-margin-top-20">' +
