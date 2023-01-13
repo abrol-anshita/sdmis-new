@@ -12,6 +12,7 @@ class StudentResultCorrection extends BaseStudentResultCorrection
     const IS_NOT_PROCESS = 0;
     const STATUS_VERIFIED = 1;
     const STATUS_ASSIGNED = 2;
+    const STATUS_APPROVED = 3;
     /**
      * @inheritdoc
      */
@@ -68,7 +69,11 @@ class StudentResultCorrection extends BaseStudentResultCorrection
         if (isset($params['guid'])) {
             $modelAQ->andWhere($tableName . '.guid =:guid', [':guid' => $params['guid']]);
         }
-
+        
+        if (isset($params['userId'])) {
+            $modelAQ->andWhere($tableName . '.assigned_user_id =:userId', [':userId' => $params['userId']]);
+        }
+        
         if (isset($params['studentId'])) {
             $modelAQ->andWhere($tableName . '.student_id =:studentId', [':studentId' => $params['studentId']]);
         }
@@ -143,7 +148,12 @@ class StudentResultCorrection extends BaseStudentResultCorrection
     {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['guid' => $guid], $params));
     }
-
+    
+    public static function findByUserId($userId, $params = [])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['userId' => $userId], $params));
+    }
+    
     public static function findByStudentId($studentId, $params = [])
     {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['studentId' => $studentId], $params));
@@ -154,7 +164,8 @@ class StudentResultCorrection extends BaseStudentResultCorrection
         return [
             self::IS_NOT_PROCESS => 'Pending',
             self::STATUS_VERIFIED => 'Verified',
-            self::STATUS_ASSIGNED => 'Assigned'
+            self::STATUS_ASSIGNED => 'Assigned',
+            self::STATUS_APPROVED => 'Approved'
         ];
     }
     

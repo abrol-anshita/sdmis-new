@@ -348,8 +348,12 @@ var StudentResultCorrectionController = (function($) {
         previewImage: function(input, targetImage){
             if (input.files && input.files[0]) {
                 var reader = new FileReader();
-                reader.onload = function(e) {
-                    $('#'+targetImage).attr('src', e.target.result);
+                reader.onload = function(e) {                              
+                    var extension = input.files[0].name.split('.').pop().toLowerCase();
+                    if(extension == 'pdf'){
+                        $('#'+targetImage).attr('src', '/static/dist/images/icons/pdf.svg');
+                    }else
+                        $('#'+targetImage).attr('src', e.target.result);                       
                 }
                 reader.readAsDataURL(input.files[0]);
             }
@@ -424,6 +428,7 @@ StudentResultCorrectionController.CreateUpdate = (function($) {
         StudentResultCorrectionController.callStudent();
         $('.upload').on('change', function () {
             var filename = $(".upload").val();
+            
             if (/^\s*$/.test(filename)) {
                 $("#supportDocument1").val('No files selected !!');
             } else {

@@ -37,6 +37,7 @@ class StudentResultCorrectionSearch extends StudentResultCorrection {
     public $application_status;
     public $approved_from_date;
     public $approved_to_date;
+    public $assigned_user_id;
     
     
     public $approved = FALSE;
@@ -173,9 +174,15 @@ class StudentResultCorrectionSearch extends StudentResultCorrection {
         ]);
         
         if($addressArr){
-            $query->andWhere('student_result_correction.status =:status', [':status' => StudentResultCorrection::STATUS_APPROVED]);
+            $query->andWhere('student_result_correction.status =:status', [':status' => \common\models\StudentResultCorrection::STATUS_APPROVED]);
         }
-        
+        $userid = Yii::$app->user->id;
+           
+       if (Yii::$app->user->hasRCellStaffRole()) {   
+            $query->andWhere('student_result_correction.status =:status', [':status' => \common\models\StudentResultCorrection::STATUS_ASSIGNED]);
+            $query->andWhere('student_result_correction.assigned_user_id =:assignedUserId', [':assignedUserId' => $userid]);
+           }
+         
         if (!empty($this->stream_code)) {
             if (strlen($this->stream_code) > 1) {
                 $arr = str_split($this->stream_code);
