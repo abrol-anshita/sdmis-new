@@ -40,6 +40,7 @@ $studentModel = \common\models\Student::findById($model->student_id, $params);
             <?php if(Yii::$app->user->hasResultCorrectionVeRole()
                 || Yii::$app->user->hasDdEvaluationRole()
                 || Yii::$app->user->hasRCellStaffRole()
+                ||  Yii::$app->user->hasAdminRole()        
                 ):?>
                     <li class="red">
                         <a class="dropdown-item rejectRequest" href="javascript:;">
@@ -49,5 +50,4 @@ $studentModel = \common\models\Student::findById($model->student_id, $params);
             <?php endif; ?>
         </ul>
     </div>
-
 <a href="<?php echo isset($historyUrl) ? yii\helpers\Url::toRoute([$historyUrl, 'guid' => $studentModel['guid']]) : 'javascript:void(0);'; ?>" class="btn btn-flat mb-3 btn-warning mb-3 text-light adm-u-pad19_14 small pull-right has-margin-right-10" data-guid='<?= $studentModel['guid'] ?>'> View Student Result Correction</a>
