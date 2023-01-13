@@ -3,6 +3,7 @@ use common\models\StudentResultCorrectionDocument;
 use \yii\helpers\Url;
 
 $this->registerJs('StudentResultCorrectionController.assignToUser();');
+$this->registerJs('StudentResultCorrectionController.rejectRequest();');
 Yii::$app->session->set('backUrl', Url::current([], TRUE));
 
 $docParams = [
@@ -58,3 +59,4 @@ $studentDocuments = StudentResultCorrectionDocument::findByStudentResultCorrecti
 </section>
 
 <?= $this->render('partials/_result-correction-modal', ['model' => $model]) ?>
+<?= $this->render('partials/_reject-model', ['model' => $model]) ?>

@@ -345,4 +345,50 @@ class StudentResultCorrectionController extends AdminController
                     'dataProvider' => $dataProvider
         ]);
     }
+    
+    public function actionRejectRequest()
+    {
+        $postParams = Yii::$app->request->post();
+        if (empty($postParams['requestGuid'])) {
+            throw new \components\exceptions\AppException("Oops! You trying to update request doesn't exist.");
+        }
+        
+        if (empty($postParams['reason'])) {
+            throw new \components\exceptions\AppException("Result Correction reject request reason can not be empty.");
+        }
+        
+        $model = $this->findByModel($postParams['requestGuid']);
+        if ($model->status == StudentResultCorrection::STATUS_REJECTED) {
+            throw new \components\exceptions\AppException('Oops! This Request has been already rejected.');
+        }
+        
+        if ($model->status == StudentResultCorrection::STATUS_APPROVED) {
+            throw new \components\exceptions\AppException('Oops! This Request has been already approved. so you can not reject this request.');
+        }
+        
+        $transaction = \Yii::$app->db->beginTransaction();
+        try {
+        $model->status = StudentResultCorrection::STATUS_REJECTED;           
+        $model->comments = $postParams['reason'];
+        $model->assigned_user_id = Yii::$app->user->id; 
+       
+         if ($model->save()) {
+                (new \common\models\LogStudentResultCorrection)->saveLog([
+                    'student_result_correction_id' => $model->id,
+                    'application_status' => StudentResultCorrection::STATUS_REJECTED,
+                    'comments' => $postParams['reason'],
+                    'user_by' => Yii::$app->user->id
+                ]);
+                
+            }
+            $transaction->commit();
+        }
+        catch (\Exception $ex) {
+            $transaction->rollBack();
+            throw new \components\exceptions\AppException($ex->getMessage());
+        }
+
+        return \components\Helper::outputJsonResponse(['success' => 1]);
+        
+    }
 }
