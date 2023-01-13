@@ -955,6 +955,12 @@ class AdminSidebarWidget extends Widget
 //                    ],
                 ],
             ],
+            'ode-attendance' => [
+                'icon' => 'fa fa-file',
+                'url' => Url::toRoute(['/report/ode/attendance']),
+                'name' => 'ODE Attendance Report',
+                'target' => '_blank',
+            ],
         ];
     }
 
@@ -2179,6 +2185,12 @@ class AdminSidebarWidget extends Widget
                     ],
                 ],
             ],
+            'ode-attendance' => [
+                'icon' => 'fa fa-file',
+                'url' => Url::toRoute(['/report/ode/attendance']),
+                'name' => 'ODE Attendance Report',
+                'target' => '_blank',
+            ],
             'pcp-allocation' => [
                 'icon' => 'fa fa-list',
                 'url' => 'javascript:void()',
@@ -2455,6 +2467,13 @@ class AdminSidebarWidget extends Widget
                 'icon' => 'fa fa-list',
                 'url' => Url::toRoute(['/student/rc-and-ai-wise-re-allocate-tma']),
                 'name' => 'TMA Re-Allocation Process',
+            ],
+
+            'ode-attendance' => [
+                'icon' => 'fa fa-file',
+                'url' => Url::toRoute(['/report/ode/attendance']),
+                'name' => 'ODE Attendance Report',
+                'target' => '_blank',
             ],
 
             
