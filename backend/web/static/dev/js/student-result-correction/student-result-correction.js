@@ -54,20 +54,18 @@ var StudentResultCorrectionController = (function($) {
                         url: baseHttpPath + '/' + url + '/notification',
                         dataType: 'json',
                         data: {requestGuid: guid, reason: message, _csrf: yii.getCsrfToken()},
-                        success: function (data, textStatus, jqXHR) {
+                        success: function(data, textStatus, jqXHR) {
                             if (data.success == "1") {
-                                $('#notificationModal').modal('hide');
-                                $().ShowFlashMessages({type: 'success', message: "Student document required notification sent successfully."})
-                                window.scrollTo(0, 0);
+                                window.location = window.location;
                             }
                         },
-                        error: function (jqXHR, textStatus, errorThrown) {
+                        error: function(jqXHR, textStatus, errorThrown) {
                             $().General_ShowErrorMessage({message: jqXHR.responseText});
                         },
-                        beforeSend: function (jqXHR, settings) {
+                        beforeSend: function(jqXHR, settings) {
                             $().showScreenLoader();
                         },
-                        complete: function (jqXHR, textStatus) {
+                        complete: function(jqXHR, textStatus) {
                             $().hideScreenLoader();
                         }
                     });
