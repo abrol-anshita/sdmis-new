@@ -429,7 +429,7 @@ class StudentResultCorrectionController extends AdminController
         return \components\Helper::outputJsonResponse(['success' => 1]);
     }
     
-    public function actionApproveRequest()
+    public function actionFinalComments()
     {
         $postParams = Yii::$app->request->post();
         
@@ -438,7 +438,7 @@ class StudentResultCorrectionController extends AdminController
         }
         
         if (empty($postParams['comment'])) {
-            throw new \components\exceptions\AppException("Result Correction approve request reason can not be empty.");
+            throw new \components\exceptions\AppException("Comments can not be empty.");
         }
         
         $model = $this->findByModel($postParams['requestGuid']);

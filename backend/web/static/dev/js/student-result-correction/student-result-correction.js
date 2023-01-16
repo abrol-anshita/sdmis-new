@@ -124,8 +124,8 @@ var StudentResultCorrectionController = (function($) {
                 });
             });
         },
-        approveRequest: function() {
-            $('.approveRequest').on('click', function(e) {
+        giveFinalComments: function() {
+            $('.finalComment').on('click', function(e) {
                 e.preventDefault();
                 
                 var elem = $(this);
@@ -139,10 +139,10 @@ var StudentResultCorrectionController = (function($) {
                 }
                 
                 $('#rejectModal').modal('show');
-                $('.notyMessage').html('Do you really want to Approve this Request?');
+                $('.notyMessage').html('Give Final Comments?');
                 $(".chzn-select").chosen({width: '100%'});
                 var init = 0;
-                $('.comments').val('Request Approve');
+                $('.comments').val('Final Comments are : ');
                 $('.confirmMessage').off().on('click', function() {
                     var message = $('.comments').val();
                     if (message === "undefined" || message === "") {
@@ -155,7 +155,7 @@ var StudentResultCorrectionController = (function($) {
 
                     $.ajax({
                         type: 'POST',
-                        url: baseHttpPath + '/' + url + '/approve-request',
+                        url: baseHttpPath + '/' + url + '/final-comments',
                         dataType: 'json',
                         data: {requestGuid: guid, comment: message, _csrf: yii.getCsrfToken()},
                         success: function(data, textStatus, jqXHR) {
