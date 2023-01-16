@@ -2,7 +2,7 @@
 $params = [
     'resultCount' => \common\models\caching\ModelCache::RETURN_ALL
 ];
-$docReasonList = \common\models\MessageTemplate::findByType(\common\models\MessageTemplate::TEMPLATE_DOC_REASON, $params);
+$docReasonList = \common\models\MessageTemplate::findByType(\common\models\MessageTemplate::TEMPLATE_DOC_REASON_FOR_ASSIGNER, $params);
 ?>
 <div id="notificationModal"  class="modal modal__wrapper fade" tabindex="-1" role="dialog"  aria-labelledby="gridSystemModalLabel" style="z-index: 1060;">
     <div class="modal-dialog" role="document">
@@ -26,7 +26,7 @@ $docReasonList = \common\models\MessageTemplate::findByType(\common\models\Messa
                     </select>
                 </div>
                 <div class="form-group">
-                    <textarea class="form-conrol reason" placeholder="Write a reason..."></textarea>
+                    <textarea class="form-control reason" placeholder="Write a reason..."></textarea>
                 </div>
             </div>
             <div class="modal-footer">

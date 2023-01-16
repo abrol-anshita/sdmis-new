@@ -4,6 +4,76 @@ var StudentResultCorrectionController = (function($) {
             StudentResultCorrectionController.CreateUpdate.init();
             
         }, 
+        docRequired: function () {
+            $('.docRequired').on('click', function (e) {
+                e.preventDefault();
+                var elem = $(this);
+                var url = 'student-result-correction';
+                var guid = $(elem).data('guid');
+                if (typeof guid === 'undefined' || guid === '') {
+                    return;
+                }
+                $('#notificationModal').modal('show');
+                $('.notyMessage').html('Do you really want to send Notification to RC Users?');
+                $(".chzn-select").chosen({width: '100%'});
+
+                var init = 0;
+                $('.reason, #notificationModal').val('');
+                $('.document--reason').on('change', function () {
+                    var elem = $(this);
+                    if (elem.val()) {
+                        var message = '';
+                        if (init > 0) {
+                            message += '\n';
+                        }
+                        message += $(".document--reason option:selected").text();
+                      
+                        // $('.reason, #notificationModal').append(a);
+                        $('.reason').val(function (i, text) {
+                            return text + message;
+                        });
+                        if (init <= 0) {
+                            init = 1;
+                        }
+                    }
+                    elem.val('').trigger('chosen:updated');
+                });
+
+                $('.confirmMessage').off().on('click', function () {
+                    var message = $('.reason').val();
+                    if (message === "undefined" || message === "") {
+                        $('.modal-body').append('<div class="alert alert-danger alert-dismissible fade in" role="alert">' +
+                                '<button class="close" aria-label="Close" data-dismiss="alert" type="button"><span aria-hidden="true">×</span></button>' +
+                                '<p>Oops! Reason can not be empty.</p>' +
+                                '</div>');
+                        return;
+                    }
+
+                    $.ajax({
+                        type: 'POST',
+                        url: baseHttpPath + '/' + url + '/notification',
+                        dataType: 'json',
+                        data: {requestGuid: guid, reason: message, _csrf: yii.getCsrfToken()},
+                        success: function (data, textStatus, jqXHR) {
+                            if (data.success == "1") {
+                                $('#notificationModal').modal('hide');
+                                $().ShowFlashMessages({type: 'success', message: "Student document required notification sent successfully."})
+                                window.scrollTo(0, 0);
+                            }
+                        },
+                        error: function (jqXHR, textStatus, errorThrown) {
+                            $().General_ShowErrorMessage({message: jqXHR.responseText});
+                        },
+                        beforeSend: function (jqXHR, settings) {
+                            $().showScreenLoader();
+                        },
+                        complete: function (jqXHR, textStatus) {
+                            $().hideScreenLoader();
+                        }
+                    });
+                });
+            });
+        },
         rejectRequest: function() {
             $('.rejectRequest').on('click', function(e) {
                 e.preventDefault();

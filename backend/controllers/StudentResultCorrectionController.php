@@ -391,4 +391,41 @@ class StudentResultCorrectionController extends AdminController
         return \components\Helper::outputJsonResponse(['success' => 1]);
         
     }
+    
+    public function actionNotification()
+    {
+        $postParams = Yii::$app->request->post();
+        
+        if ((!isset($postParams['requestGuid']) || empty($postParams['requestGuid']))) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
+        }
+        
+        if (!isset($postParams['reason']) || empty($postParams['reason'])) {
+            throw new \components\exceptions\AppException('Oops! Document rejection reason can not be empty.');
+        }
+        
+        $model = $this->findByModel($postParams['requestGuid']);
+        
+        $transaction = \Yii::$app->db->beginTransaction();
+        try {   
+            $model->status = StudentResultCorrection::DOC_REQUIRED;
+            $model->comments = $postParams['reason'];
+            $model->assigned_user_id = Yii::$app->user->id; 
+            if ($model->save()) {
+                (new \common\models\LogStudentResultCorrection)->saveLog([
+                    'student_result_correction_id' => $model->id,
+                    'application_status' => StudentResultCorrection::DOC_REQUIRED,
+                    'comments' => $postParams['reason'],
+                    'user_by' => Yii::$app->user->id
+                ]);
+                
+            }
+            $transaction->commit();
+        }
+        catch (\Exception $ex) {
+            $transaction->rollBack();
+            throw new \components\exceptions\AppException($ex->getMessage());
+        }
+        return \components\Helper::outputJsonResponse(['success' => 1]);
+    }
 }
