@@ -250,7 +250,7 @@ $this->registerJs('CropController.crop();');
                     <li class="adm-c-readOnly__screen__container__list">
                         <div class="field-label">Regional Centre</div>
                     
-                        <div class="field-value"><?= $model->regional_code. ' - '. $model->regionalCode->name ?></div>
+                        <div class="field-value"><?= !empty($model->regional_code) ? $model->regional_code. ' - '. $model->regionalCode->name : '' ?></div>
                     </li>
                     <li class="adm-c-readOnly__screen__container__list">
                         <div class="field-label">Reference No</div>

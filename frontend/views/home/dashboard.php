@@ -322,9 +322,9 @@ $this->title = 'Dashboard';
                                                     //Check for exam fee paid and student is not of active block
                                                     if(!empty($examFeePaid) && ($studentModel->academic_year_code != $activeBlock['academic_year_code'] && $studentModel->block_code != $activeBlock['block_code'])){
                                                     ?>
-                                                    <li>
-                                                        <a href="<?= Url::toRoute(['/search/hall-ticket']) ?>" target="_blank"><strong>Hall Ticket(Theory)<span class="new--highlighterV2">New</span></strong></a>  
-                                                    </li>
+                                                    <!-- <li>
+                                                        <a href="</?= Url::toRoute(['/search/hall-ticket']) ?>" target="_blank"><strong>Hall Ticket(Theory)<span class="new--highlighterV2">New</span></strong></a>  
+                                                    </li> -->
                                                     <?php } ?>
 
                                                     <?php 
