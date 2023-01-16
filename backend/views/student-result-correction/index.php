@@ -162,6 +162,9 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
                                             else if($model->status === common\models\StudentResultCorrection::DOC_REQUIRED){
                                                 return '<div class="check-status red__color">Doc Required</div>';
                                             }
+                                            else if($model->status === common\models\StudentResultCorrection::STATUS_APPROVED){
+                                                return '<div class="check-status green__color">Approved</div>';
+                                            }
                                             else {
                                                 return '<div class="check-status red__color">Pending</div>';
                                             }

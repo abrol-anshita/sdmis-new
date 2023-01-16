@@ -52,5 +52,6 @@ $studentModel = \common\models\Student::findById($model->student_id, $params);
     </div>
  <?php if(Yii::$app->user->hasRCellStaffRole() ||  Yii::$app->user->hasAdminRole()):?>
     <button href="javascript:void(0);" class="btn btn-secondary small pull-right docRequired has-margin-right-10" data-guid='<?= $model->guid ?>'>Document Required</button>
+    <button href="javascript:void(0);" class="btn btn-info small pull-right approveRequest has-margin-right-10" data-status='<?= StudentResultCorrection::STATUS_APPROVED ?>' data-guid='<?= $model->guid ?>'> Approve Request</button>
 <?php endif; ?>
 <a href="<?php echo isset($historyUrl) ? yii\helpers\Url::toRoute([$historyUrl, 'guid' => $studentModel['guid']]) : 'javascript:void(0);'; ?>" class="btn btn-flat mb-3 btn-warning mb-3 text-light adm-u-pad19_14 small pull-right has-margin-right-10" data-guid='<?= $studentModel['guid'] ?>'> View Student Result Correction</a>

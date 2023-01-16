@@ -5,6 +5,7 @@ use \yii\helpers\Url;
 $this->registerJs('StudentResultCorrectionController.assignToUser();');
 $this->registerJs('StudentResultCorrectionController.rejectRequest();');
 $this->registerJs('StudentResultCorrectionController.docRequired();');
+$this->registerJs('StudentResultCorrectionController.approveRequest();');
 Yii::$app->session->set('backUrl', Url::current([], TRUE));
 
 $docParams = [
