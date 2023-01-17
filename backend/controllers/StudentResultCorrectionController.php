@@ -249,7 +249,8 @@ class StudentResultCorrectionController extends AdminController
                 try {
                     $resultCorrectionId = $studentResultCorrection->id;
                     $studentResultCorrection->status = StudentResultCorrection::STATUS_VERIFIED;
-                    $model->saveDocuments($resultCorrectionId, $docs);
+                    $status = $studentResultCorrection->status;
+                    $model->saveDocuments($resultCorrectionId, $docs,$status);
                     if ($studentResultCorrection->save(TRUE, ['status'])) {
                         (new \common\models\LogStudentResultCorrection)->saveLog([
                             'student_result_correction_id' => $resultCorrectionId,

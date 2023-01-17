@@ -11,6 +11,13 @@ $this->title = $title;
 $this->params['breadcrumb'][] = ['label' => 'Dashboard', 'url' => Url::toRoute(['/home/index'])];
 $this->params['breadcrumb'][] = ['label' => $label, 'url' =>$url];
 $this->params['breadcrumb'][] = ['label' => $title, 'class' => 'active'];
+
+$docStatus = common\models\StudentResultCorrection::DOC_REQUIRED;
+$appStatus = [
+    common\models\StudentResultCorrection::STATUS_APPROVED,
+    common\models\StudentResultCorrection::STATUS_VERIFIED,
+    common\models\StudentResultCorrection::STATUS_REJECTED
+];
 ?>
 <?= \backend\widgets\breadcrumb\BreadcrumbWidget::widget() ?>
 <div class="adm-c-mainContainer">   

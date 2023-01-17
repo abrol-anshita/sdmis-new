@@ -61,12 +61,13 @@ class VerifyStudentResultCorrectionForm extends Model
     }
     
     
-    public function saveDocuments($resultCorrectionId, $docs){
+    public function saveDocuments($resultCorrectionId, $docs,$status){
         foreach($docs as $doc)
         {
             $studentResultDocument = new \common\models\StudentResultCorrectionDocument;
             $studentResultDocument->student_result_correction_id = $resultCorrectionId;
             $studentResultDocument->media_id = $doc;
+            $studentResultDocument->is_approved = $status;
             $studentResultDocument->save();
         }
     }
