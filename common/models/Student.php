@@ -504,13 +504,13 @@ class Student extends BaseStudent implements IdentityInterface
                 }
             }
         }
-        if (!empty($params['regionalCode'])) {
-            if(is_array($params['regionalCode'])){
-                $modelAQ->andWhere(['IN', $tableName . '.regional_code', $params['regionalCode']]);
-            }else{
-                $modelAQ->andWhere($tableName . '.regional_code =:regionalCode', [':regionalCode' => $params['regionalCode']]);            }
-
-        }
+//        if (!empty($params['regionalCode'])) {
+//            if(is_array($params['regionalCode'])){
+//                $modelAQ->andWhere(['IN', $tableName . '.regional_code', $params['regionalCode']]);
+//            }else{
+//                $modelAQ->andWhere($tableName . '.regional_code =:regionalCode', [':regionalCode' => $params['regionalCode']]);            }
+//
+//        }
         
         if (isset($params['regionalCode'])) {
             $modelAQ->andWhere($tableName . '.regional_code =:regionalCode', [':regionalCode' => $params['regionalCode']]);
