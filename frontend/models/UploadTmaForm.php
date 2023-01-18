@@ -141,7 +141,8 @@ class UploadTmaForm extends \yii\base\Model
                 \common\models\StudentSubjectTmaLog::saveLog($loggingParams);
             }else
             {
-                print_r($studentSubjectModal->errors);exit;
+                throw new \Exception('Opps! An error has occured. Tma not uploaded.');
+                //print_r($studentSubjectModal->errors);exit;
             }
            
             $transaction->commit();
