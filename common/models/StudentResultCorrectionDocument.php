@@ -91,7 +91,7 @@ class StudentResultCorrectionDocument extends BaseStudentResultCorrectionDocumen
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['studentresultcorrectionId' => $studentresultcorrectionId], $params));
     }
     
-    public static function SaveDocument($studentresultcorrectionId, $mediaId)
+    public static function SaveDocument($studentresultcorrectionId, $mediaId, $type)
     {
         $model = self::findByStudentresultcorrectionId($studentresultcorrectionId, [
             'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT,
@@ -101,6 +101,7 @@ class StudentResultCorrectionDocument extends BaseStudentResultCorrectionDocumen
             $model->student_result_correction_id = $studentresultcorrectionId;
             $model->is_approved = self::IS_APPROVED_YES;
             $model->media_id = $mediaId;
+            $model->type = $type;
         if($model->save()){
             return true;
         }

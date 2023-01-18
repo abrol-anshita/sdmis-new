@@ -13,7 +13,8 @@ $studentModel = \common\models\Student::findById($model->student_id, $params);
                 && !Yii::$app->user->hasDdEvaluationRole()
                 && !Yii::$app->user->hasRCellStaffRole()
                 )
-                && $model->status == StudentResultCorrection::IS_NOT_PROCESS) :?>  
+                && $model->status == StudentResultCorrection::IS_NOT_PROCESS
+                || $model->status == StudentResultCorrection::DOC_REQUIRED) :?>  
             
             <li>
             <a class="dropdown-item" href="<?= \yii\helpers\Url::toRoute(['student-result-correction/verify-student-result-correction']) ?>?guid=<?= $model->guid ?>">
@@ -62,9 +63,5 @@ $studentModel = \common\models\Student::findById($model->student_id, $params);
             <?php endif; ?>
         </ul>
     </div>
-    <?php if(Yii::$app->user->hasRCellStaffRole()
-        ||  Yii::$app->user->hasAdminRole()        
-                ):?>
-<button href="javascript:void(0);" class="btn btn-secondary small pull-right docRequired has-margin-right-10" data-guid='<?= $model->guid ?>'>Document Required</button>
-<?php endif; ?>
+    
 <a href="<?php echo isset($historyUrl) ? yii\helpers\Url::toRoute([$historyUrl, 'guid' => $studentModel['guid']]) : 'javascript:void(0);'; ?>" class="btn btn-flat mb-3 btn-warning mb-3 text-light adm-u-pad19_14 small pull-right has-margin-right-10" data-guid='<?= $studentModel['guid'] ?>'> View Student Result Correction</a>
