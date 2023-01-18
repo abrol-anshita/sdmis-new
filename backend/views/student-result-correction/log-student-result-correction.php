@@ -53,19 +53,26 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                         'format' => 'raw',
                                         'sortLinkOptions' => ['class' => 'sort'],
                                         'value' => function ($model) {
-                                            if ($model->application_status === common\models\StudentResultCorrection::STATUS_ASSIGNED) {
-                                                 return '<div class="check-status green__color">Assigned</div>';
-                                             }
-                                             elseif ($model->application_status === common\models\StudentResultCorrection::STATUS_VERIFIED) {
-                                                 return '<div class="check-status orange__color">Verified</div>';
-                                             }
-                                
-                                             elseif ($model->application_status === common\models\StudentResultCorrection::IS_NOT_PROCESS) {
-                                                 return '<div class="check-status red__color">Pending</div>';
-                                             }
+                                            if ($model->application_status === common\models\StudentResultCorrection::STATUS_VERIFIED) {
+                                                return '<div class="check-status green__color">Verified</div>';
+                                            }else if($model->application_status === common\models\StudentResultCorrection::STATUS_ASSIGNED){
+                                                return '<div class="check-status green__color">Assigned</div>';
+                                            }
+                                            else if($model->application_status === common\models\StudentResultCorrection::STATUS_REJECTED){
+                                                return '<div class="check-status red__color">Rejected</div>';
+                                            }
+                                            else if($model->application_status === common\models\StudentResultCorrection::DOC_REQUIRED){
+                                                return '<div class="check-status red__color">Doc Required</div>';
+                                            }
+                                            else if($model->application_status === common\models\StudentResultCorrection::STATUS_APPROVED){
+                                                return '<div class="check-status green__color">Approved</div>';
+                                            }
+                                            else {
+                                                return '<div class="check-status red__color">Pending</div>';
+                                            }
 
-                                             return '-';
-                                         },
+                                            return '-';
+                                        },
                                     ],
                                             
                                     [

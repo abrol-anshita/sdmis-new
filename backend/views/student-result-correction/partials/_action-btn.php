@@ -37,6 +37,18 @@ $studentModel = \common\models\Student::findById($model->student_id, $params);
                     <i class="icon fa fa-print"></i> 
                     Print</a>
             </li>
+            <?php if(Yii::$app->user->hasRCellStaffRole() ||  Yii::$app->user->hasAdminRole()):?>
+                  <li class="red">
+                        <a class="dropdown-item finalComment" href="javascript:;" data-guid='<?= $model->guid ?>'>
+                            <i class="fa fa-comment"></i>&nbsp;&nbsp;Give Final Comments
+                        </a>
+                    </li>
+                    <li class="red">
+                        <a class="dropdown-item docRequired" href="javascript:;" data-guid='<?= $model->guid ?>'>
+                            <i class="fa fa-share"></i>&nbsp;&nbsp;Document Required
+                        </a>
+                    </li>
+             <?php endif; ?>
             <?php if(Yii::$app->user->hasResultCorrectionVeRole()
                 || Yii::$app->user->hasDdEvaluationRole()
                 || Yii::$app->user->hasRCellStaffRole()

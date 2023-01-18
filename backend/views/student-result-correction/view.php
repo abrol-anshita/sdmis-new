@@ -4,6 +4,8 @@ use \yii\helpers\Url;
 
 $this->registerJs('StudentResultCorrectionController.assignToUser();');
 $this->registerJs('StudentResultCorrectionController.rejectRequest();');
+$this->registerJs('StudentResultCorrectionController.docRequired();');
+$this->registerJs('StudentResultCorrectionController.giveFinalComments();');
 Yii::$app->session->set('backUrl', Url::current([], TRUE));
 
 $docParams = [
@@ -57,6 +59,6 @@ $studentDocuments = StudentResultCorrectionDocument::findByStudentResultCorrecti
     </div>
 </div>
 </section>
-
+<?= $this->render('partials/_notification-modal', ['model' => $model]) ?>
 <?= $this->render('partials/_result-correction-modal', ['model' => $model]) ?>
 <?= $this->render('partials/_reject-model', ['model' => $model]) ?>

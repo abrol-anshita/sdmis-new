@@ -249,7 +249,8 @@ class StudentResultCorrectionController extends AdminController
                 try {
                     $resultCorrectionId = $studentResultCorrection->id;
                     $studentResultCorrection->status = StudentResultCorrection::STATUS_VERIFIED;
-                    $model->saveDocuments($resultCorrectionId, $docs);
+                    $status = $studentResultCorrection->status;
+                    $model->saveDocuments($resultCorrectionId, $docs,$status);
                     if ($studentResultCorrection->save(TRUE, ['status'])) {
                         (new \common\models\LogStudentResultCorrection)->saveLog([
                             'student_result_correction_id' => $resultCorrectionId,
@@ -377,6 +378,87 @@ class StudentResultCorrectionController extends AdminController
                     'student_result_correction_id' => $model->id,
                     'application_status' => StudentResultCorrection::STATUS_REJECTED,
                     'comments' => $postParams['reason'],
+                    'user_by' => Yii::$app->user->id
+                ]);
+                
+            }
+            $transaction->commit();
+        }
+        catch (\Exception $ex) {
+            $transaction->rollBack();
+            throw new \components\exceptions\AppException($ex->getMessage());
+        }
+
+        return \components\Helper::outputJsonResponse(['success' => 1]);
+        
+    }
+    
+    public function actionNotification()
+    {
+        $postParams = Yii::$app->request->post();
+        
+        if ((!isset($postParams['requestGuid']) || empty($postParams['requestGuid']))) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
+        }
+        
+        if (!isset($postParams['reason']) || empty($postParams['reason'])) {
+            throw new \components\exceptions\AppException('Oops! Document rejection reason can not be empty.');
+        }
+        
+        $model = $this->findByModel($postParams['requestGuid']);
+        
+        $transaction = \Yii::$app->db->beginTransaction();
+        try {   
+            $model->status = StudentResultCorrection::DOC_REQUIRED;
+            $model->comments = $postParams['reason'];
+            
+            if ($model->save()) {
+                (new \common\models\LogStudentResultCorrection)->saveLog([
+                    'student_result_correction_id' => $model->id,
+                    'application_status' => StudentResultCorrection::DOC_REQUIRED,
+                    'comments' => $postParams['reason'],
+                    'user_by' => Yii::$app->user->id
+                ]);
+                
+            }
+            $transaction->commit();
+        }
+        catch (\Exception $ex) {
+            $transaction->rollBack();
+            throw new \components\exceptions\AppException($ex->getMessage());
+        }
+        return \components\Helper::outputJsonResponse(['success' => 1]);
+    }
+    
+    public function actionFinalComments()
+    {
+        $postParams = Yii::$app->request->post();
+        
+        if (empty($postParams['requestGuid'])) {
+            throw new \components\exceptions\AppException("Oops! You trying to update request doesn't exist.");
+        }
+        
+        if (empty($postParams['comment'])) {
+            throw new \components\exceptions\AppException("Comments can not be empty.");
+        }
+        
+        $model = $this->findByModel($postParams['requestGuid']);
+        
+        if ($model->status == StudentResultCorrection::STATUS_APPROVED) {
+            throw new \components\exceptions\AppException('Oops! This Request has been already approved. so you can not reject this request.');
+        }
+        
+        $transaction = \Yii::$app->db->beginTransaction();
+        try {
+        $model->status = StudentResultCorrection::STATUS_APPROVED;           
+        $model->comments = $postParams['comment'];
+         
+       
+         if ($model->save()) {
+                (new \common\models\LogStudentResultCorrection)->saveLog([
+                    'student_result_correction_id' => $model->id,
+                    'application_status' => StudentResultCorrection::STATUS_APPROVED,
+                    'comments' => $postParams['comment'],
                     'user_by' => Yii::$app->user->id
                 ]);
                 
