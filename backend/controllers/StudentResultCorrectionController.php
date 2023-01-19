@@ -209,7 +209,13 @@ class StudentResultCorrectionController extends AdminController
         $model = new \backend\models\VerifyStudentResultCorrectionForm;
         $studentResultCorrection = StudentResultCorrection::findByGuid($guid, [
                             'resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
-       
+        if(!empty($studentResultCorrection->id)){
+         $model->loadUploads($guid);
+         $data = \common\models\StudentResultCorrectionDocument::getDocuments($studentResultCorrection->id);
+         $documents = \yii\helpers\ArrayHelper::map($data, 'type', 'cdn_path');
+         $documentComments = \common\models\StudentResultCorrectionDocument::getDocumentComment($studentResultCorrection->id);
+        }
+         //echo "<pre>";print_r($studentResultCorrection->id);exit;
         if(empty($studentResultCorrection)){
             throw new \components\exceptions\AppException("Invalid Request.");
         }
@@ -274,7 +280,7 @@ class StudentResultCorrectionController extends AdminController
             return $this->render('verify-student-result-correction', [
                     'model' => $model,
                     'title' => $title,
-                  
+                    'documents' => $documents
         ]);   
     }  
     
@@ -471,6 +477,49 @@ class StudentResultCorrectionController extends AdminController
         }
 
         return \components\Helper::outputJsonResponse(['success' => 1]);
+    }
+    
+    public function actionDocument()
+    {
+        $postParams = Yii::$app->request->post();
+        //echo "<pre>";print_r($postParams);exit;
+        if ((!isset($postParams['Guid']) || empty($postParams['Guid'])) || (!isset($postParams['mediaId']) || empty($postParams['mediaId']))) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
+        }
+        if (isset($postParams['approved']) && !$postParams['approved'] && empty($postParams['reason'])) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
+        }
+        $model = $this->findByModel($postParams['Guid']);
+         $mediaModel = \common\models\Media::findById($postParams['mediaId']);
+         if ($mediaModel === NULL) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        $queryParams = [
+            'mediaId' => $mediaModel['id'],
+            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+        ];
+        $documentModel = \common\models\StudentResultCorrectionDocument::findByStudentResultCorrectionId($model->id, $queryParams);        
+        if ($documentModel === NULL) {
+            throw new \components\exceptions\AppException("Oops! You are trying to access student document doesn't exist or deleted.");
+        }
+        
+        $documentModel->is_approved = (isset($postParams['approved']) && $postParams['approved']) ? \common\models\StudentResultCorrectionDocument::IS_APPROVED_YES : \common\models\StudentResultCorrectionDocument::IS_REJECTED_YES;
+        $documentModel->modified_by = Yii::$app->user->id;
+        $documentModel->modified_date = time();
+       if ($documentModel->save(TRUE, ['is_approved', 'modified_by', 'modified_date'])) {
+            if (isset($postParams['approved']) && !$postParams['approved']) {
+                
+                (new \common\models\LogStudentResultCorrection)->saveLog([
+                    'student_result_correction_id' => $model->id,
+                    'student_result_correction_document_id' => $documentModel['id'],
+                    'comments' => $postParams['reason'],
+                    'application_status' => StudentResultCorrection::STATUS_REJECTED,                  
+                    'user_by' => Yii::$app->user->id
+                ]);                
+            }            
+        }
+        return \components\Helper::outputJsonResponse(['success' => 1]);
         
     }
+    
 }

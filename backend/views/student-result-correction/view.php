@@ -1,4 +1,5 @@
 <?php
+use \common\models\StudentResultCorrection;
 use common\models\StudentResultCorrectionDocument;
 use \yii\helpers\Url;
 
@@ -6,6 +7,9 @@ $this->registerJs('StudentResultCorrectionController.assignToUser();');
 $this->registerJs('StudentResultCorrectionController.rejectRequest();');
 $this->registerJs('StudentResultCorrectionController.docRequired();');
 $this->registerJs('StudentResultCorrectionController.giveFinalComments();');
+$this->registerJs('StudentResultCorrectionController.approveDocument();');
+$this->registerJs('StudentResultCorrectionController.disApproveDocument();');
+$this->registerJs('StudentResultCorrectionController.reApproveDocument();');
 Yii::$app->session->set('backUrl', Url::current([], TRUE));
 
 $docParams = [
@@ -14,6 +18,15 @@ $docParams = [
     'resultCount' => \common\models\caching\ModelCache::RETURN_ALL
 ];
 $studentDocuments = StudentResultCorrectionDocument::findByStudentResultCorrectionId($model->id, $docParams);
+
+$allowApproveDocument = TRUE;
+//if ($model->status == StudentResultCorrection::STATUS_APPROVED || $model->status == StudentResultCorrection::STATUS_REJECTED  || $model->status == StudentResultCorrection::STATUS_VERIFIED) {
+//    $allowApproveDocument = FALSE;
+//}
+$url = '';
+if (Yii::$app->user->hasAdminRole() ) {
+    $url = 'student-result-correction';
+}
 ?>
 
 <section class="widget__wrapper">
@@ -30,7 +43,10 @@ $studentDocuments = StudentResultCorrectionDocument::findByStudentResultCorrecti
         <span class="text">DOCUMENTS</span>
         </div>
         <ul class="is__review-section__img-wrap">
-             <?php foreach ($studentDocuments as $doc): ?>
+             <?php foreach ($studentDocuments as $doc): 
+                 //echo "<pre>";print_r($doc);exit;
+                 ?>
+                
                 <li class="danger">
                     <figure data-fancybox="gallery" href="<?= Yii::$app->amazons3->getPrivateMediaUrl($doc['cdn_path']) ?>"> <img src="<?= Yii::$app->amazons3->getPrivateMediaUrl($doc['cdn_path']) ?>" alt="image">
                     </figure>
@@ -46,8 +62,24 @@ $studentDocuments = StudentResultCorrectionDocument::findByStudentResultCorrecti
                            
                             </small> 
                         </div>
-                    </div>
+                        <?php if ($allowApproveDocument): ?>
+                         <div class="content-section--action action--block" data-url="<?= $url ?>"  data-guid="<?= $model->guid ?>" data-mid="<?= $doc['media_id'] ?>">
+                           <?php if ($doc['is_approved'] && $doc['is_approved'] == StudentResultCorrectionDocument::IS_APPROVED_YES): ?>
+                             <a class="approve " href="javascript:;"><i class="fa fa-check"></i>Approved</a>
+                              <?php elseif ($doc['is_approved'] == StudentResultCorrectionDocument::IS_REJECTED_YES): ?>
+                             <?php if (Yii::$app->user->hasAdminRole()) : ?>
+                             <a class="approve reApproveDoc" href="javascript:;"><i class="fa fa-check"></i>Re Approve</a>
+                            <?php endif; ?>
+                             <a class="reject" href="javascript:;"><i class="fa fa-close"></i>Rejected</a>
+                               <?php else: ?> 
+                           
+                                <a class="approve approveDoc" href="javascript:;"><i class="fa fa-check"></i>Approve</a>
+                                <a class="reject rejectDoc" href="javascript:;"><i class="fa fa-close"></i>Reject</a>
+                                <?php endif; ?>
+                                 </div>  
+                            </div>
                 </li>
+                <?php endif; ?>
                 <?php endforeach; ?>
             </ul>                
                             
