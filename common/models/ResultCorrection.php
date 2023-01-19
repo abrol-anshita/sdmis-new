@@ -14,6 +14,8 @@ class ResultCorrection  extends BaseResultCorrection
     
     const APPLICATION_FEE = 50;
     const INTERNATIONAL_APPLICATION_FEE = 20;
+    const IS_FORWARD_YES = 1;
+    const IS_FORWARD_NO = 0;
     
     /**
      * @inheritdoc
@@ -75,6 +77,10 @@ class ResultCorrection  extends BaseResultCorrection
 
         if (isset($params['guid'])) {
             $modelAQ->andWhere($tableName . '.guid =:guid', [':guid' => $params['guid']]);
+        }
+        
+        if (isset($params['isForward'])) {
+            $modelAQ->andWhere($tableName . '.is_forward =:isForward', [':isForward' => $params['isForward']]);
         }
         
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);

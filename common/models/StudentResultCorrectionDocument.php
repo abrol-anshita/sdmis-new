@@ -140,5 +140,33 @@ class StudentResultCorrectionDocument extends BaseStudentResultCorrectionDocumen
         
         return $dataStatus;   
     }
-    
+    public static function getDocumentComment($studentresultcorrectionId = NULL)
+    {
+        $data = [];
+        if(empty($studentresultcorrectionId)){
+           return $data;
+        }
+
+        $studentResultCorrectionModel = self::findByStudentResultCorrectionId($studentresultcorrectionId, [
+            'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
+            'rejectedOnly' => true
+        ]);
+        
+        if(empty($studentResultCorrectionModel)){
+           return $data;
+        }
+
+        foreach($studentResultCorrectionModel as $value){
+            $comments = \common\models\LogStudentResultCorrection::getDocumentComments($studentresultcorrectionId, [
+                'studentResultCorrectionDocumentId' => $value['id']
+            ]);
+            if(array_key_exists($value['id'], $comments)){
+                $data[$value['type']] = $comments[$value['id']];
+            }else{
+                $data[$value['type']] = '';
+            }
+        }
+        
+        return $data;
+    }
 }

@@ -67,6 +67,10 @@ $appStatus = [
                     <img height="100px" width="100px" id="support-document-image1" src="<?= Yii::$app->params['staticHttpPath'] . '/dist/images/avatar.png' ?>">
                 </figure>
             </div>
+            <div class="document__data--content">
+                    <h4>Comment</h4>
+                    <?= !empty($documentComments[\common\models\StudentResultCorrectionDocument::SUPPORTING_DOCUMENT]) && $docStatus[\common\models\StudentResultCorrectionDocument::SUPPORTING_DOCUMENT] == 1 ? $documentComments[\common\models\StudentResultCorrectionDocument::SUPPORTING_DOCUMENT] : '' ?>
+                    </div>
         </div> 
         <?php } ?>
         <?= $form->field($model, 'supporting_document')->hiddenInput()->label(false); ?>
@@ -101,6 +105,10 @@ $appStatus = [
                 <figure>
                     <img height="100px" width="100px" id="support-document-image2" src="<?= Yii::$app->params['staticHttpPath'] . '/dist/images/avatar.png' ?>">
                 </figure>
+            </div>
+            <div class="document__data--content">
+            <h4>Comment</h4>
+            <?= !empty($documentComments[\common\models\StudentResultCorrectionDocument::SUPPORTING_DOCUMENT2]) && $docStatus[\common\models\StudentResultCorrectionDocument::SUPPORTING_DOCUMENT2] == 2 ? $documentComments[\common\models\StudentResultCorrectionDocument::SUPPORTING_DOCUMENT2] : '' ?>
             </div>
         </div> 
         <?php } ?>
@@ -137,6 +145,10 @@ $appStatus = [
                     <img height="100px" width="100px" id="support-document-image3" src="<?= Yii::$app->params['staticHttpPath'] . '/dist/images/avatar.png' ?>">
                 </figure>
             </div>
+            <div class="document__data--content">
+                    <h4>Comment</h4>
+                    <?= !empty($documentComments[\common\models\StudentResultCorrectionDocument::SUPPORTING_DOCUMENT3]) && $docStatus[\common\models\StudentResultCorrectionDocument::SUPPORTING_DOCUMENT3] == 3 ? $documentComments[\common\models\StudentResultCorrectionDocument::SUPPORTING_DOCUMENT3] : '' ?>
+                    </div>
         </div>
          <?php } ?>
         <?= $form->field($model, 'supporting_document_3')->hiddenInput()->label(false); ?>
@@ -172,6 +184,10 @@ $appStatus = [
                        <img height="100px" width="100px" id="support-document-image4" src="<?= Yii::$app->params['staticHttpPath'] . '/dist/images/avatar.png' ?>">
                    </figure>
                </div>
+               <div class="document__data--content">
+                    <h4>Comment</h4>
+                    <?= !empty($documentComments[\common\models\StudentResultCorrectionDocument::SUPPORTING_DOCUMENT4]) && $docStatus[\common\models\StudentResultCorrectionDocument::SUPPORTING_DOCUMENT4] == 4 ? $documentComments[\common\models\StudentResultCorrectionDocument::SUPPORTING_DOCUMENT4] : '' ?>
+                    </div>
            </div>
         <?php } ?>
         <?= $form->field($model, 'supporting_document_4')->hiddenInput()->label(false); ?>

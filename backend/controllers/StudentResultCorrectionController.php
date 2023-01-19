@@ -213,6 +213,7 @@ class StudentResultCorrectionController extends AdminController
          $model->loadUploads($guid);
          $data = \common\models\StudentResultCorrectionDocument::getDocuments($studentResultCorrection->id);
          $documents = \yii\helpers\ArrayHelper::map($data, 'type', 'cdn_path');
+         $documentComments = \common\models\StudentResultCorrectionDocument::getDocumentComment($studentResultCorrection->id);
         }
          //echo "<pre>";print_r($studentResultCorrection->id);exit;
         if(empty($studentResultCorrection)){
@@ -507,18 +508,18 @@ class StudentResultCorrectionController extends AdminController
         $documentModel->modified_date = time();
        if ($documentModel->save(TRUE, ['is_approved', 'modified_by', 'modified_date'])) {
             if (isset($postParams['approved']) && !$postParams['approved']) {
+                
                 (new \common\models\LogStudentResultCorrection)->saveLog([
                     'student_result_correction_id' => $model->id,
-                    'application_status' => StudentResultCorrection::STATUS_APPROVED,
+                    'student_result_correction_document_id' => $documentModel['id'],
                     'comments' => $postParams['reason'],
+                    'application_status' => StudentResultCorrection::STATUS_REJECTED,                  
                     'user_by' => Yii::$app->user->id
-                ]);
-                
-            }
-            
+                ]);                
+            }            
         }
         return \components\Helper::outputJsonResponse(['success' => 1]);
-        //echo "<pre>";print_r($documentModel);exit;
+        
     }
     
 }

@@ -39,8 +39,8 @@ class ResultCorrectionController extends AppController
     
     public function actionIndex(){
 //         \common\models\StudentResultCorrection::processAfterResultCorrectionPayment([
-//                    'studentId' => 1249,
-//                    'studentFeeId' => 9772257,
+//                    'studentId' => 868755,
+//                    'studentFeeId' => 8849427,
 //                ]);exit;
         $mobileNo = Yii::$app->student->identity->mobile_no;
         $email = Yii::$app->student->identity->email;
