@@ -15,6 +15,7 @@ class StudentResultCorrection extends BaseStudentResultCorrection
     const STATUS_APPROVED = 3;
     const STATUS_REJECTED = 4;
     const DOC_REQUIRED = 5;
+    const IS_FORWARD = 6;
     /**
      * @inheritdoc
      */

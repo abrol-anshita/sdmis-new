@@ -399,7 +399,7 @@ class StudentResultCorrectionController extends AdminController
         
     }
     
-    public function actionNotification()
+    public function actionSpotEvaluation()
     {
         $postParams = Yii::$app->request->post();
         
@@ -408,20 +408,20 @@ class StudentResultCorrectionController extends AdminController
         }
         
         if (!isset($postParams['reason']) || empty($postParams['reason'])) {
-            throw new \components\exceptions\AppException('Oops! Document rejection reason can not be empty.');
+            throw new \components\exceptions\AppException('Oops! Reason can not be empty.');
         }
         
         $model = $this->findByModel($postParams['requestGuid']);
         
         $transaction = \Yii::$app->db->beginTransaction();
         try {   
-            $model->status = StudentResultCorrection::DOC_REQUIRED;
+            $model->status = StudentResultCorrection::IS_FORWARD;
             $model->comments = $postParams['reason'];
             
             if ($model->save()) {
                 (new \common\models\LogStudentResultCorrection)->saveLog([
                     'student_result_correction_id' => $model->id,
-                    'application_status' => StudentResultCorrection::DOC_REQUIRED,
+                    'application_status' => StudentResultCorrection::IS_FORWARD,
                     'comments' => $postParams['reason'],
                     'user_by' => Yii::$app->user->id
                 ]);

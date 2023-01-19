@@ -112,12 +112,12 @@ $this->registerJs('CropController.crop();');
                                             <a class="approve " href="javascript:;"><i class="fa fa-check"></i>Approved</a>
                                         <?php elseif ($doc['is_approved'] == \common\models\StudentDocument::IS_REJECTED_YES): ?>
                                             <?php
-                                                if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasOnDemandMakerRole() || Yii::$app->user->hasNepiaMakerRole()) :
+                                                if (Yii::$app->user->hasAdminRole()) :
                                             ?>
                                                 <a class="approve reApproveDoc" href="javascript:;"><i class="fa fa-check"></i>Re Approve</a>
                                             <?php endif; ?>
                                             <a class="reject" href="javascript:;"><i class="fa fa-close"></i>Rejected</a>
-                                        <?php else: ?>
+                                        <?php elseif(Yii::$app->user->hasRCellStaffRole() || Yii::$app->user->hasAdminRole()): ?>
                                             <a class="approve approveDoc" href="javascript:;"><i class="fa fa-check"></i>Approve</a>
                                             <a class="reject rejectDoc" href="javascript:;"><i class="fa fa-close"></i>Reject</a>
                                         <?php endif; ?>
