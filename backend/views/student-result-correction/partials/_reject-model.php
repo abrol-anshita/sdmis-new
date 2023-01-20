@@ -10,7 +10,8 @@
             <div class="modal-body">
                 <p class="notyMessage">Choose a reason for disapprove this document.</p>
                 <div class="form-group">
-                    <textarea class="form-conrol comments" placeholder="Comments..."></textarea>
+                    <textarea id="comments" class="form-control"></textarea>
+              
                 </div>
             </div>
             <div class="modal-footer">
