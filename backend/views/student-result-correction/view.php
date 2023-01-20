@@ -64,18 +64,19 @@ if (Yii::$app->user->hasAdminRole() ) {
                         </div>
                         <?php if ($allowApproveDocument): ?>
                          <div class="content-section--action action--block" data-url="<?= $url ?>"  data-guid="<?= $model->guid ?>" data-mid="<?= $doc['media_id'] ?>">
-                           <?php if ($doc['is_approved'] && $doc['is_approved'] == StudentResultCorrectionDocument::IS_APPROVED_YES): ?>
+                           <?php if ($doc['is_approved'] && $doc['is_approved'] == StudentResultCorrection::STATUS_APPROVED): ?>
                              <a class="approve " href="javascript:;"><i class="fa fa-check"></i>Approved</a>
                               <?php elseif ($doc['is_approved'] == StudentResultCorrectionDocument::IS_REJECTED_YES): ?>
-                             <?php if (Yii::$app->user->hasAdminRole()) : ?>
-                             <a class="approve reApproveDoc" href="javascript:;"><i class="fa fa-check"></i>Re Approve</a>
+                             <?php
+                                if (Yii::$app->user->hasAdminRole()) :
+                            ?>
+                                <a class="approve reApproveDoc" href="javascript:;"><i class="fa fa-check"></i>Re Approve</a>
                             <?php endif; ?>
-                             <a class="reject" href="javascript:;"><i class="fa fa-close"></i>Rejected</a>
-                               <?php else: ?> 
-                           
-                                <a class="approve approveDoc" href="javascript:;"><i class="fa fa-check"></i>Approve</a>
-                                <a class="reject rejectDoc" href="javascript:;"><i class="fa fa-close"></i>Reject</a>
-                                <?php endif; ?>
+                            <a class="reject" href="javascript:;"><i class="fa fa-close"></i>Rejected</a>
+                        <?php elseif(Yii::$app->user->hasRCellStaffRole() || Yii::$app->user->hasAdminRole() || StudentResultCorrection::STATUS_VERIFIED ): ?>
+                            <a class="approve approveDoc" href="javascript:;"><i class="fa fa-check"></i>Approve</a>
+                            <a class="reject rejectDoc" href="javascript:;"><i class="fa fa-close"></i>Reject</a>
+                        <?php endif; ?>
                                  </div>  
                             </div>
                 </li>

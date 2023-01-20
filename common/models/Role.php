@@ -57,6 +57,7 @@ class Role extends BaseRole
     const ROLE_RESULT_CORRECTION_VE = 43;
     const ROLE_DD_EVALUATION = 44;
     const ROLE_RCELL_STAFF = 45;
+    const ROLE_SPOT_EVALUATION_CENTRE = 46;
     
     
     const RESERVED_ROLE = [
@@ -220,7 +221,8 @@ class Role extends BaseRole
             self::ROLE_PROJECT_MANAGER_JEU => "Project Manager JEU",
             self::ROLE_RESULT_CORRECTION_VE => "Result Correction Ve",
             self::ROLE_DD_EVALUATION => "DD Evaluation",
-            self::ROLE_RCELL_STAFF => "RCell Staff"
+            self::ROLE_RCELL_STAFF => "RCell Staff",
+            self::ROLE_SPOT_EVALUATION_CENTRE => "Spot Evaluation Centre",
         ];
     }
     
