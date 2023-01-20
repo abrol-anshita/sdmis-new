@@ -5,7 +5,7 @@ use \yii\helpers\Url;
 
 $this->registerJs('StudentResultCorrectionController.assignToUser();');
 $this->registerJs('StudentResultCorrectionController.rejectRequest();');
-$this->registerJs('StudentResultCorrectionController.docRequired();');
+$this->registerJs('StudentResultCorrectionController.spotEvaluation();');
 $this->registerJs('StudentResultCorrectionController.giveFinalComments();');
 $this->registerJs('StudentResultCorrectionController.approveDocument();');
 $this->registerJs('StudentResultCorrectionController.disApproveDocument();');

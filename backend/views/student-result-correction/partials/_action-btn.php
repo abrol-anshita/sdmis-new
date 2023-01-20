@@ -2,7 +2,7 @@
 use common\models\StudentResultCorrection;
 $params['selectCols'] = array('id', 'guid');
 $studentModel = \common\models\Student::findById($model->student_id, $params);
- 
+$resultCorrectionModel = \common\models\ResultCorrection::findById($model->result_correction_id);
 ?>
 <div class="dropdown pull-right">
         <a class="btn btn-flat mb-3 btn-warning mb-3 text-light adm-u-pad19_14 small pull-right has-margin-right-10 small dropdown-toggle" href="javascript:;" data-toggle="dropdown">Action </a>
@@ -44,12 +44,15 @@ $studentModel = \common\models\Student::findById($model->student_id, $params);
                             <i class="fa fa-comment"></i>&nbsp;&nbsp;Give Final Comments
                         </a>
                     </li>
-                    <li class="red">
-                        <a class="dropdown-item docRequired" href="javascript:;" data-guid='<?= $model->guid ?>'>
-                            <i class="fa fa-share"></i>&nbsp;&nbsp;Document Required
-                        </a>
-                    </li>
+                    
              <?php endif; ?>
+            <?php if($resultCorrectionModel['is_forward'] ==\common\models\ResultCorrection::IS_FORWARD_YES): ?>
+             <li class="red">
+                <a class="dropdown-item spotEvaluation" href="javascript:;" data-guid='<?= $model->guid ?>'>
+                    <i class="fa fa-share"></i>&nbsp;&nbsp;Forward To Spot Evaluation
+                </a>
+            </li>
+            <?php endif; ?>
             <?php if(Yii::$app->user->hasResultCorrectionVeRole()
                 || Yii::$app->user->hasDdEvaluationRole()
                 || Yii::$app->user->hasRCellStaffRole()
@@ -63,5 +66,20 @@ $studentModel = \common\models\Student::findById($model->student_id, $params);
             <?php endif; ?>
         </ul>
     </div>
-    
+ 
 <a href="<?php echo isset($historyUrl) ? yii\helpers\Url::toRoute([$historyUrl, 'guid' => $studentModel['guid']]) : 'javascript:void(0);'; ?>" class="btn btn-flat mb-3 btn-warning mb-3 text-light adm-u-pad19_14 small pull-right has-margin-right-10" data-guid='<?= $studentModel['guid'] ?>'> View Student Result Correction</a>
+<div class="action-btn adm-u-pad19_14  pull-right has-margin-right-10"">
+        <?php if ($model->status == StudentResultCorrection::IS_NOT_PROCESS): ?>
+            <button href="javascript:void(0);" class="btn btn-info small pull-right">Pending</button>
+        <?php elseif ($model->status == StudentResultCorrection::STATUS_VERIFIED): ?>
+            <button href="javascript:void(0);" class="btn btn-info small pull-right">Verified</button>
+        <?php elseif ($model->status == StudentResultCorrection::STATUS_ASSIGNED): ?>
+            <button href="javascript:void(0);" class="btn btn-info small pull-right">Assigned</button>
+        <?php elseif ($model->status == StudentResultCorrection::STATUS_APPROVED): ?>
+            <button href="javascript:void(0);" class="btn btn-info small pull-right">Approved</button>
+        <?php elseif ($model->status == StudentResultCorrection::DOC_REQUIRED): ?>
+            <button href="javascript:void(0);" class="btn btn-info small pull-right">Document Required</button>
+        <?php elseif ($model->status == StudentResultCorrection::STATUS_REJECTED): ?>
+            <button href="javascript:void(0);" class="btn btn-danger small pull-right has-margin-right-10">Rejected</button>
+        <?php endif; ?>
+</div>   
