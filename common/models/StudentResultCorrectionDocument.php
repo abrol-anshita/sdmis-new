@@ -16,10 +16,10 @@ class StudentResultCorrectionDocument extends BaseStudentResultCorrectionDocumen
     const IS_APPROVED_YES = 1;
     const IS_REJECTED_YES = 2;
     const IS_RE_UPLOADED = 3;
-    const SUPPORTING_DOCUMENT =1;
-    const SUPPORTING_DOCUMENT2 =2;
-    const SUPPORTING_DOCUMENT3 =3;
-    const SUPPORTING_DOCUMENT4 =4;
+    const SUPPORTING_DOCUMENT = 1;
+    const SUPPORTING_DOCUMENT2 = 2;
+    const SUPPORTING_DOCUMENT3 = 3;
+    const SUPPORTING_DOCUMENT4 = 4;
     
     
     private static function findByParams($params = [])

@@ -145,11 +145,11 @@ class StudentResultCorrectionController extends AdminController
         $postParams = Yii::$app->request->post();
         
         if (empty($postParams['students'])) {
-            throw new \components\exceptions\AppException("Sorry student(s) can not be empty.");
+            throw new \components\exceptions\AppException("Sorry student(s) cannot be empty.");
         }
 
         if (empty($postParams['subject']) || empty($postParams['message'])) {
-            throw new \components\exceptions\AppException("Sorry Email subject or message can not be empty.");
+            throw new \components\exceptions\AppException("Sorry Email subject or message cannot be empty.");
         }
 
         //Logging message on database
@@ -410,7 +410,7 @@ class StudentResultCorrectionController extends AdminController
         }
         
         if (!isset($postParams['reason']) || empty($postParams['reason'])) {
-            throw new \components\exceptions\AppException('Oops! Reason can not be empty.');
+            throw new \components\exceptions\AppException('Oops! Reason cannot be empty.');
         }
         
         $model = $this->findByModel($postParams['requestGuid']);
