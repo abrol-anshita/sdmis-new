@@ -73,11 +73,11 @@ if (Yii::$app->user->hasAdminRole() ) {
                                 <a class="approve reApproveDoc" href="javascript:;"><i class="fa fa-check"></i>Re Approve</a>
                             <?php endif; ?>
                             <a class="reject" href="javascript:;"><i class="fa fa-close"></i>Rejected</a>
-                        <?php elseif(Yii::$app->user->hasRCellStaffRole() || Yii::$app->user->hasAdminRole() || StudentResultCorrection::STATUS_VERIFIED ): ?>
-                            <a class="approve approveDoc" href="javascript:;"><i class="fa fa-check"></i>Approve</a>
-                            <a class="reject rejectDoc" href="javascript:;"><i class="fa fa-close"></i>Reject</a>
-                        <?php endif; ?>
-                                 </div>  
+                            <?php elseif(Yii::$app->user->hasRCellStaffRole() || Yii::$app->user->hasAdminRole() || StudentResultCorrection::STATUS_VERIFIED ): ?>
+                                <a class="approve approveDoc" href="javascript:;"><i class="fa fa-check"></i>Approve</a>
+                                <a class="reject rejectDoc" href="javascript:;"><i class="fa fa-close"></i>Reject</a>
+                            <?php endif; ?>
+                        </div>  
                             </div>
                 </li>
                 <?php endif; ?>

@@ -59,8 +59,7 @@ class VerifyStudentResultCorrectionForm extends Model
         }
         return 0;
     }
-    
-    
+        
     public function saveDocuments($resultCorrectionId, $docs,$status){
         $i = 1;
         foreach($docs as $doc)
@@ -74,29 +73,30 @@ class VerifyStudentResultCorrectionForm extends Model
             $i++;
         }
     }
+    
     public function loadUploads($guid)
     {   
         $studentResultCorrection = \common\models\StudentResultCorrection::findByGuid($guid, [
                             'resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
         $studentDocument = \common\models\StudentResultCorrectionDocument::findByStudentResultCorrectionId($studentResultCorrection->id);
         if(!empty($studentDocument)){
-        $docs = \yii\helpers\ArrayHelper::getColumn($studentDocument, 'type');
-        if (in_array(\common\models\StudentResultCorrectionDocument::SUPPORTING_DOCUMENT, $docs))
-         {
-            $this->supporting_document = 1;
-        }
-        if (in_array(\common\models\StudentResultCorrectionDocument::SUPPORTING_DOCUMENT2, $docs))
-         {
-            $this->supporting_document_2 = 2;
-        }
-        if (in_array(\common\models\StudentResultCorrectionDocument::SUPPORTING_DOCUMENT3, $docs))
-         {
-            $this->supporting_document_3 = 3;
-        }
-        if (in_array(\common\models\StudentResultCorrectionDocument::SUPPORTING_DOCUMENT4, $docs))
-         {
-            $this->supporting_document_4 = 4;
-        }
+            $docs = \yii\helpers\ArrayHelper::getColumn($studentDocument, 'type');
+            if (in_array(\common\models\StudentResultCorrectionDocument::SUPPORTING_DOCUMENT, $docs))
+            {
+                $this->supporting_document = 1;
+            }
+            if (in_array(\common\models\StudentResultCorrectionDocument::SUPPORTING_DOCUMENT2, $docs))
+            {
+                $this->supporting_document_2 = 2;
+            }
+            if (in_array(\common\models\StudentResultCorrectionDocument::SUPPORTING_DOCUMENT3, $docs))
+            {
+                $this->supporting_document_3 = 3;
+            }
+            if (in_array(\common\models\StudentResultCorrectionDocument::SUPPORTING_DOCUMENT4, $docs))
+            {
+                $this->supporting_document_4 = 4;
+            }
         }
         //echo "<pre>";print_r($docs);exit;
     }
