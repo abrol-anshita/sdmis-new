@@ -81,10 +81,13 @@ var StudentResultCorrectionController = (function($) {
                     return;
                 }
                 $('#notificationModal').modal('show');
+                $('.notyMessage').html('Do you want to reject the request ?');
                 var init = 0;
-                $('.reason').val('Request rejected');
+                //$('.reason').val('Request rejected');
+                
                 $('.confirmMessage').off().on('click', function () {
-                    var message = $('.reason').val();
+                     var message = $.trim($("#reason").val()); 
+                    //var message = $('.reason').val();
                     if (message === "undefined" || message === "") {
                         $('.modal-body').append('<div class="alert alert-danger alert-dismissible fade in" role="alert">' +
                                 '<button class="close" aria-label="Close" data-dismiss="alert" type="button"><span aria-hidden="true">×</span></button>' +
@@ -190,7 +193,8 @@ var StudentResultCorrectionController = (function($) {
                 if (typeof guid === 'undefined' || guid === '') {
                     return;
                 }
-                $('#notificationModal').modal('show');    
+                $('#notificationModal').modal('show'); 
+                $('.notyMessage').html('Forward To Spot Evaluation ?');
                 $('.confirmMessage').off().on('click', function() {
                     var message = $.trim($("#reason").val());  
                     if (message === "undefined" || message === "") {
@@ -240,11 +244,12 @@ var StudentResultCorrectionController = (function($) {
                 
                 $('#rejectModal').modal('show');
                 $('.notyMessage').html('Do you really want to reject this Request?');
-                $(".chzn-select").chosen({width: '100%'});
+               
                 var init = 0;
-                $('.comments').val('Student Request rejected');
+               // $('.comments').val('Student Request rejected');
                 $('.confirmMessage').off().on('click', function() {
-                    var message = $('.comments').val();
+                   var message = $.trim($("#comments").val()); 
+                    //var message = $('.comments').val();
                     if (message === "undefined" || message === "") {
                         $('.modal-body').append('<div class="alert alert-danger alert-dismissible fade in" role="alert">' +
                                 '<button class="close" aria-label="Close" data-dismiss="alert" type="button"><span aria-hidden="true">×</span></button>' +
@@ -296,7 +301,8 @@ var StudentResultCorrectionController = (function($) {
                 var init = 0;
                 $('.comments').val('Final Comments are : ');
                 $('.confirmMessage').off().on('click', function() {
-                    var message = $('.comments').val();
+                    var message = $.trim($("#comments").val());
+                   // var message = $('.comments').val();
                     if (message === "undefined" || message === "") {
                         $('.modal-body').append('<div class="alert alert-danger alert-dismissible fade in" role="alert">' +
                                 '<button class="close" aria-label="Close" data-dismiss="alert" type="button"><span aria-hidden="true">×</span></button>' +

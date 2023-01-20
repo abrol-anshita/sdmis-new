@@ -8,7 +8,7 @@
                 <h4 class="modal-title"><i class="fa fa-bell"></i>Message</h4>
             </div>
             <div class="modal-body">
-                <p class="notyMessage">Forward To Spot Evaluation</p>
+                <p class="notyMessage">Comments</p>
                 <div class="form-group">
                      <textarea id="reason" class="form-control"></textarea>
                 </div>
