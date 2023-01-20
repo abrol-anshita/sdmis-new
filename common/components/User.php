@@ -390,4 +390,9 @@ class User extends \yii\web\User
     {
         return ($this->getIdentity()->role_id == Role::ROLE_RESULT_CORRECTION_VE) ? TRUE : FALSE;
     }
+    
+    public function hasSpotEvaluationCentreRole()
+    {
+        return ($this->getIdentity()->role_id == Role::ROLE_SPOT_EVALUATION_CENTRE) ? TRUE : FALSE;
+    }
 }

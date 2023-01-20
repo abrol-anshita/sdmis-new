@@ -156,7 +156,7 @@ class LogStudentResultCorrection extends BaseLogStudentResultCorrection
     }
 
     
-    public function findByStudentResultCorrection($studentResultCorrectionId, $params = [])
+    public function findByStudentResultCorrectionId($studentResultCorrectionId, $params = [])
     {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['studentResultCorrectionId' => $studentResultCorrectionId],$params));
     }

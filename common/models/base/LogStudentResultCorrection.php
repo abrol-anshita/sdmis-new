@@ -39,7 +39,7 @@ class LogStudentResultCorrection extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [['student_result_correction_id','student_result_correction_document_id', 'application_status'], 'required'],
+            [['student_result_correction_id', 'application_status'], 'required'],
             [['student_result_correction_id','student_result_correction_document_id', 'application_status', 'user_by', 'created_on'], 'integer'],
             [['application_type', 'device_type'], 'string', 'max' => 20],
             [['comments', 'old_value', 'new_value'], 'string', 'max' => 500],
