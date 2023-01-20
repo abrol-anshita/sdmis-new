@@ -190,12 +190,9 @@ var StudentResultCorrectionController = (function($) {
                 if (typeof guid === 'undefined' || guid === '') {
                     return;
                 }
-                $('#notificationModal').modal('show');
-                $(".chzn-select").chosen({width: '100%'});
-                var init = 0;
-                $('.reason').val('Forward To');
+                $('#notificationModal').modal('show');    
                 $('.confirmMessage').off().on('click', function() {
-                    var message = $('.reason').val();
+                    var message = $.trim($("#reason").val());  
                     if (message === "undefined" || message === "") {
                         $('.modal-body').append('<div class="alert alert-danger alert-dismissible fade in" role="alert">' +
                                 '<button class="close" aria-label="Close" data-dismiss="alert" type="button"><span aria-hidden="true">×</span></button>' +
