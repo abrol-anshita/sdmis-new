@@ -18,10 +18,12 @@ use yii\helpers\ArrayHelper;
  */
 class StudentResultCorrectionController extends AdminController
 {
-     
+   
+    protected $regionalCode = NULL;
     public function actionIndex()
     {
         $searchModel = new \common\models\search\StudentResultCorrectionSearch();
+        $searchModel->regional_code = $this->regionalCode;
         $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
         return $this->render('index', [
                     'searchModel' => $searchModel,

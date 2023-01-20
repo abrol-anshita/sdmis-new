@@ -3178,7 +3178,7 @@ class AdminSidebarWidget extends Widget
         $this->menu = [
           'student-result-correction' => [
                 'icon' => 'fa fa-universal-access',
-                'url' => Url::toRoute(['/student-result-correction/index']),
+                'url' => Url::toRoute(['/modules/result-correction/index']),
                 'name' => 'Student Result Correction',
             ],  
         ]; 
@@ -3188,7 +3188,7 @@ class AdminSidebarWidget extends Widget
         $this->menu = [
           'student-result-correction' => [
                 'icon' => 'fa fa-universal-access',
-                'url' => Url::toRoute(['/student-result-correction/index']),
+                'url' => Url::toRoute(['/modules/result-correction/index']),
                 'name' => 'Student Result Correction',
             ],  
         ]; 
@@ -3198,7 +3198,7 @@ class AdminSidebarWidget extends Widget
         $this->menu = [
           'student-result-correction' => [
                 'icon' => 'fa fa-universal-access',
-                'url' => Url::toRoute(['/student-result-correction/index']),
+                'url' => Url::toRoute(['/modules/result-correction/index']),
                 'name' => 'Student Result Correction',
             ],  
         ]; 

@@ -181,7 +181,12 @@ class StudentResultCorrectionSearch extends StudentResultCorrection {
        if (Yii::$app->user->hasRCellStaffRole()) {   
             $query->andWhere('student_result_correction.status =:status', [':status' => \common\models\StudentResultCorrection::STATUS_ASSIGNED]);
             $query->andWhere('student_result_correction.assigned_user_id =:assignedUserId', [':assignedUserId' => $userid]);
-           }
+        }
+        
+          // Verifier Data Restrictions
+        if (Yii::$app->user->hasResultCorrectionVeRole()) {
+            $query->andWhere('student.regional_code =:regionalCode AND student.regional_code IS NOT NULL', [':regionalCode' => $this->regional_code]);
+        }
          
         if (!empty($this->stream_code)) {
             if (strlen($this->stream_code) > 1) {
