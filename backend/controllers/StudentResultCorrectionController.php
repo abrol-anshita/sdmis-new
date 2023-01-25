@@ -33,6 +33,12 @@ class StudentResultCorrectionController extends AdminController
         ]);
     }
 
+    /**
+     * 
+     * @param type $guid
+     * @return type
+     * @throws \components\exceptions\AppException
+     */
     public function actionStatus($guid)
     {
         try {
@@ -55,6 +61,12 @@ class StudentResultCorrectionController extends AdminController
         }
     }
 
+    /**
+     * 
+     * @param type $guid
+     * @return type
+     * @throws \components\exceptions\AppException
+     */
     private function findByModel($guid)
     {
         $model = StudentResultCorrection::findByGuid($guid, [
@@ -67,6 +79,12 @@ class StudentResultCorrectionController extends AdminController
         return $model;
     }
 
+    /**
+     * 
+     * @return type
+     * @throws \components\exceptions\AppException
+     * 
+     */
     public function actionSendMessage()
     {
         $postParams = Yii::$app->request->post();
@@ -117,7 +135,12 @@ class StudentResultCorrectionController extends AdminController
 
         return \components\Helper::outputJsonResponse(['success' => 1]);
     }
-    
+   
+    /**
+     * 
+     * @return type
+     * @throws \components\exceptions\AppException
+     */
     public function actionCallStudent()
     {
         $guid = Yii::$app->request->post('guid');
@@ -139,7 +162,12 @@ class StudentResultCorrectionController extends AdminController
         
         return \components\Helper::outputJsonResponse(['success' => 1]);
      }
-     
+   
+     /**
+      * 
+      * @return type
+      * @throws \components\exceptions\AppException
+      */
     public function actionSendEmail()
     {
         $postParams = Yii::$app->request->post();
@@ -187,7 +215,12 @@ class StudentResultCorrectionController extends AdminController
 
         return \components\Helper::outputJsonResponse(['success' => 1]);
     }
-    
+   
+    /**
+     * 
+     * @param type $guid
+     * @return type
+     */
     public function actionView($guid)
     {
         $model = $this->findByModel($guid); 
@@ -204,6 +237,12 @@ class StudentResultCorrectionController extends AdminController
         ]);
     }
     
+    /**
+     * 
+     * @param type $guid
+     * @return type
+     * @throws \components\exceptions\AppException
+     */
     public function actionVerifyStudentResultCorrection($guid)
     {
         $title = "Student Result Correction";
@@ -286,6 +325,11 @@ class StudentResultCorrectionController extends AdminController
         ]);   
     }  
     
+    /**
+     * 
+     * @return type
+     * @throws \components\exceptions\AppException
+     */
     public function actionAssignToUser()
     {
         $postParams = Yii::$app->request->post();
@@ -318,6 +362,11 @@ class StudentResultCorrectionController extends AdminController
             }
     }
     
+    /**
+     * 
+     * @param type $guid
+     * @return type
+     */
     public function actionPrintForm($guid)
     {
         $paymentDetails = \common\models\StudentResultCorrection::getTransactionDetails($guid);
@@ -342,6 +391,11 @@ class StudentResultCorrectionController extends AdminController
         ]);
     }
     
+    /**
+     * 
+     * @param type $guid
+     * @return type
+     */
     public function actionLogStudentResultCorrection($guid)
     {
         $model = $this->findByModel($guid);
@@ -355,6 +409,11 @@ class StudentResultCorrectionController extends AdminController
         ]);
     }
     
+    /**
+     * 
+     * @return type
+     * @throws \components\exceptions\AppException
+     */
     public function actionRejectRequest()
     {
         $postParams = Yii::$app->request->post();
@@ -401,6 +460,11 @@ class StudentResultCorrectionController extends AdminController
         
     }
     
+    /**
+     * 
+     * @return type
+     * @throws \components\exceptions\AppException
+     */
     public function actionSpotEvaluation()
     {
         $postParams = Yii::$app->request->post();
@@ -438,6 +502,11 @@ class StudentResultCorrectionController extends AdminController
         return \components\Helper::outputJsonResponse(['success' => 1]);
     }
     
+    /**
+     * 
+     * @return type
+     * @throws \components\exceptions\AppException
+     */
     public function actionFinalComments()
     {
         $postParams = Yii::$app->request->post();
@@ -481,6 +550,11 @@ class StudentResultCorrectionController extends AdminController
         return \components\Helper::outputJsonResponse(['success' => 1]);
     }
     
+    /**
+     * 
+     * @return type
+     * @throws \components\exceptions\AppException
+     */
     public function actionDocument()
     {
         $postParams = Yii::$app->request->post();
