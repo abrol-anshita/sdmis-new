@@ -91,14 +91,14 @@ class StudentResultCorrectionDocument extends BaseStudentResultCorrectionDocumen
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['studentresultcorrectionId' => $studentresultcorrectionId], $params));
     }
     
-    public static function SaveDocument($studentresultcorrectionId, $mediaId, $type)
+    public static function saveDocument($studentResultCorrectionId, $mediaId, $type)
     {
-        $model = self::findByStudentresultcorrectionId($studentresultcorrectionId, [
+        $model = self::findByStudentresultcorrectionId($studentResultCorrectionId, [
             'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT,
         ]);
         if(empty($model)){
             $model = new \common\models\StudentResultCorrectionDocument();
-            $model->student_result_correction_id = $studentresultcorrectionId;
+            $model->student_result_correction_id = $studentResultCorrectionId;
             $model->is_approved = self::IS_APPROVED_YES;
             $model->media_id = $mediaId;
             $model->type = $type;
@@ -140,6 +140,7 @@ class StudentResultCorrectionDocument extends BaseStudentResultCorrectionDocumen
         
         return $dataStatus;   
     }
+    
     public static function getDocumentComment($studentresultcorrectionId = NULL)
     {
         $data = [];
