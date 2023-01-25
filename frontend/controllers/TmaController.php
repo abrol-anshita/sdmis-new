@@ -322,7 +322,7 @@ class TmaController extends AppController
         
         $current_tma_academic_year = $blockData['academicYearCode'];
         
-        $eligible_year = $current_tma_academic_year - 4;
+        $eligible_year = $current_tma_academic_year - 5;
         $current_tma_block = $blockData['blockCode'];
         $currentDateTime = date('Y-m-d H:i:s');
         $tmaEndDate = date('Y-m-d 00:00:00', strtotime($blockData['tmaEndDate']));
