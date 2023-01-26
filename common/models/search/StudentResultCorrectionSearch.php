@@ -143,21 +143,6 @@ class StudentResultCorrectionSearch extends StudentResultCorrection {
             $query->andWhere(new \yii\db\Expression('FROM_UNIXTIME(student_result_correction.created_on,"%Y")').'= :createdAt', [':createdAt' =>$this->request_year]);
         }
         
-        if(!empty($this->result_status)){
-            if($this->result_status == Student::IS_RESULT_ATTEMPTED){
-                 $query->andWhere(['IN', 'student.is_result', [Student::IS_RESULT_ATTEMPTED, Student::IS_RESULT_FAIL_ATTEMPTED, Student::IS_RESULT_PASS_ATTEMPTED]]);
-            }else{
-                 $query->andWhere(['NOT IN', 'student.is_result', [Student::IS_RESULT_ATTEMPTED, Student::IS_RESULT_FAIL_ATTEMPTED, Student::IS_RESULT_PASS_ATTEMPTED]]);
-            }
-        }
-        
-        if(!empty($this->result_declared)){
-            if($this->result_declared == Student::RESULT_NOT_DECLARED){
-                 $query->andWhere(['IN', 'student.is_result', [Student::IS_RESULT_BLOCKED_NO]]);
-            }else{
-                 $query->andWhere(['NOT IN', 'student.is_result', [Student::IS_RESULT_BLOCKED_NO]]);
-            }
-        }
         
         $query->andFilterWhere([
             'student.academic_year_code' => $this->academic_year_code,
@@ -178,14 +163,18 @@ class StudentResultCorrectionSearch extends StudentResultCorrection {
         }
         $userid = Yii::$app->user->id;
            
-       if (Yii::$app->user->hasRCellStaffRole()) {   
-            $query->andWhere('student_result_correction.status =:status', [':status' => \common\models\StudentResultCorrection::STATUS_ASSIGNED]);
+        if (Yii::$app->user->hasRCellStaffRole()) {   
+            //$query->andWhere('student_result_correction.status =:status', [':status' => \common\models\StudentResultCorrection::STATUS_ASSIGNED]);
             $query->andWhere('student_result_correction.assigned_user_id =:assignedUserId', [':assignedUserId' => $userid]);
         }
         
           // Verifier Data Restrictions
         if (Yii::$app->user->hasResultCorrectionVeRole()) {
             $query->andWhere('student.regional_code =:regionalCode AND student.regional_code IS NOT NULL', [':regionalCode' => $this->regional_code]);
+        }
+        
+        if (Yii::$app->user->hasSpotEvaluationCentreRole()) {   
+            $query->andWhere('student_result_correction.mapped_centre_code =:mappedCode' , [':mappedCode' => $this->regional_code]);
         }
          
         if (!empty($this->stream_code)) {

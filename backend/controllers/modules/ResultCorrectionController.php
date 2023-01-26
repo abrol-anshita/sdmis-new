@@ -13,11 +13,12 @@ class ResultCorrectionController extends StudentResultCorrectionController
 {
     public function beforeAction($action)
     {
-        if (!Yii::$app->user->hasResultCorrectionVeRole() && !Yii::$app->user->hasRCellStaffRole() && !Yii::$app->user->hasDdEvaluationRole()) {
+        if (!Yii::$app->user->hasResultCorrectionVeRole() && !Yii::$app->user->hasRCellStaffRole()
+                && !Yii::$app->user->hasDdEvaluationRole() && !Yii::$app->user->hasSpotEvaluationCentreRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
 
-        if(Yii::$app->user->hasResultCorrectionVeRole()){
+        if(Yii::$app->user->hasResultCorrectionVeRole() || Yii::$app->user->hasSpotEvaluationCentreRole()){
            $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id); 
             if (isset($userConnectionModel)  && !empty($userConnectionModel)) {
                 if(empty($userConnectionModel['regional_code'])){
