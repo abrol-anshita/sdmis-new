@@ -78,6 +78,7 @@ class VerifyStudentResultCorrectionForm extends Model
     {   
         $studentResultCorrection = \common\models\StudentResultCorrection::findByGuid($guid, [
                             'resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
+        
         $studentDocument = \common\models\StudentResultCorrectionDocument::findByStudentResultCorrectionId($studentResultCorrection->id);
         if(!empty($studentDocument)){
             $docs = \yii\helpers\ArrayHelper::getColumn($studentDocument, 'type');

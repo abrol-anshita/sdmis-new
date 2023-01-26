@@ -17,7 +17,7 @@ $docParams = [
     'joinMedia' => TRUE,
     'resultCount' => \common\models\caching\ModelCache::RETURN_ALL
 ];
-$studentDocuments = StudentResultCorrectionDocument::findByStudentResultCorrectionId($model->id, $docParams);
+$studentDocuments = StudentResultCorrectionDocument::getDocuments($model->id);
 
 $allowApproveDocument = TRUE;
 //if ($model->status == StudentResultCorrection::STATUS_APPROVED || $model->status == StudentResultCorrection::STATUS_REJECTED  || $model->status == StudentResultCorrection::STATUS_VERIFIED) {
@@ -95,4 +95,3 @@ $logs = common\models\LogStudentResultCorrection::findByStudentResultCorrectionI
 </section>
 <?= $this->render('partials/_notification-modal', ['model' => $model]) ?>
 <?= $this->render('partials/_result-correction-modal', ['model' => $model]) ?>
-<?= $this->render('partials/_reject-model', ['model' => $model]) ?>

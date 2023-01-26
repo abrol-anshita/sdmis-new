@@ -68,10 +68,10 @@ var StudentResultCorrectionController = (function($) {
             $('.rejectDoc').on('click', function (e) {
                 e.preventDefault();
                 var elem = $(this);
-                var Guid = $(elem).closest('.action--block').data('guid');
+                var guid = $(elem).closest('.action--block').data('guid');
                 var url = 'student-result-correction';
                 var mid = $(elem).closest('.action--block').data('mid');
-                if (typeof Guid === 'undefined' || Guid === '') {
+                if (typeof guid === 'undefined' || guid === '') {
                     return;
                 }
                 if (typeof mid === 'undefined' || mid === '') {
@@ -100,23 +100,25 @@ var StudentResultCorrectionController = (function($) {
                         type: 'POST',
                         url: baseHttpPath + '/' + url + '/document',
                         dataType: 'json',
-                        data: {Guid: Guid, mediaId: mid, approved: 0, reason : message,  _csrf: yii.getCsrfToken()},
+                        data: {guid: guid, mediaId: mid, approved: 0, reason : message,  _csrf: yii.getCsrfToken()},
                         success: function (data, textStatus, jqXHR) {
                             if (data.success == "1") {
                                 elem.prev('.approve').remove();
                                 elem.removeClass('rejectDoc').off();
                                 elem.text('Rejected');
+                                $('#notificationModal').modal('toggle');
+                                //window.location = window.location;
                             }
                         },
                         error: function (jqXHR, textStatus, errorThrown) {
                             $().General_ShowErrorMessage({message: jqXHR.responseText});
                         },
                         beforeSend: function (jqXHR, settings) {
-                            $('#notificationModal').modal('hide');
-                            $().showScreenLoader();
+                             //$('#notificationModal').modal('hide');
+                          //  $().showScreenLoader();
                         },
                         complete: function (jqXHR, textStatus) {
-                            $().hideScreenLoader();
+                          //  $().hideScreenLoader();
                         }
                     });
                 });
@@ -127,11 +129,11 @@ var StudentResultCorrectionController = (function($) {
                 
                 e.preventDefault();
                 var elem = $(this); 
-                var Guid = $(elem).closest('.action--block').data('guid');              
+                var guid = $(elem).closest('.action--block').data('guid');              
                 var mid = $(elem).closest('.action--block').data('mid');
                  
                 var url = 'student-result-correction';
-                if (typeof Guid === 'undefined' || Guid === '') {
+                if (typeof guid === 'undefined' || Guid === '') {
                     return;
                 }
                 if (typeof mid === 'undefined' || mid === '') {
@@ -161,7 +163,7 @@ var StudentResultCorrectionController = (function($) {
                                 type: 'POST',
                                 url: baseHttpPath + '/' + url + '/document',
                                 dataType: 'json',
-                                data: {Guid: Guid, mediaId: mid, approved: 1,  _csrf: yii.getCsrfToken()},
+                                data: {guid: guid, mediaId: mid, approved: 1,  _csrf: yii.getCsrfToken()},
                                 success: function (data, textStatus, jqXHR) {
                                     if (data.success == "1") {
                                             elem.next('.reject').remove();

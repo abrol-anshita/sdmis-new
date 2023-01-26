@@ -38,8 +38,8 @@ class StudentResultCorrectionDocument extends BaseStudentResultCorrectionDocumen
             $modelAQ->andWhere($tableName . '.id =:id', [':id' => $params['id']]);
         }
 
-        if (isset($params['studentresultcorrectionId'])) {
-            $modelAQ->andWhere($tableName . '.student_result_correction_id =:studentresultcorrectionId', [':studentresultcorrectionId' => $params['studentresultcorrectionId']]);
+        if (isset($params['studentResultCorrectionId'])) {
+            $modelAQ->andWhere($tableName . '.student_result_correction_id =:studentResultCorrectionId', [':studentResultCorrectionId' => $params['studentResultCorrectionId']]);
         }
         
         if (isset($params['mediaId'])) {
@@ -88,7 +88,7 @@ class StudentResultCorrectionDocument extends BaseStudentResultCorrectionDocumen
 
     public static function findByStudentResultCorrectionId($studentresultcorrectionId, $params = [])
     {
-        return self::findByParams(\yii\helpers\ArrayHelper::merge(['studentresultcorrectionId' => $studentresultcorrectionId], $params));
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['studentResultCorrectionId' => $studentresultcorrectionId], $params));
     }
     
     public static function saveDocument($studentResultCorrectionId, $mediaId, $type)
@@ -109,14 +109,14 @@ class StudentResultCorrectionDocument extends BaseStudentResultCorrectionDocumen
     }
     }
     
-    public static function getDocuments($studentresultcorrectionId, $params = [])
+    public static function getDocuments($studentResultCorrectionId, $params = [])
     {
         $queryParams = [
-            'selectCols' => 'student_result_correction_document.*, media.cdn_path, media.id AS mediaId, media.created_on',
+            'selectCols' => 'student_result_correction_document.*, media.cdn_path, media.id AS mediaId, media.created_on,  media.modified_on',
             'leftJoinMedia' => TRUE,
-            'studentresultcorrectionId' => $studentresultcorrectionId,
+            'studentResultCorrectionId' => $studentResultCorrectionId,
             'resultCount' => caching\ModelCache::RETURN_ALL
-        ];
+        ];  
 
         return self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
     }
@@ -132,23 +132,23 @@ class StudentResultCorrectionDocument extends BaseStudentResultCorrectionDocumen
         return 0;
     }
     
-    public static function getDocumentStatus($studentresultcorrectionId)
+    public static function getDocumentStatus($studentResultCorrectionId)
     {
         //Yii::$app->cache->executeCommand('FLUSHALL');
-        $data = \common\models\StudentResultCorrectionDocument::getDocuments($studentresultcorrectionId);
+        $data = \common\models\StudentResultCorrectionDocument::getDocuments($studentResultCorrectionId);
         $dataStatus = \yii\helpers\ArrayHelper::map($data, 'type', 'is_approved');
         
         return $dataStatus;   
     }
     
-    public static function getDocumentComment($studentresultcorrectionId = NULL)
+    public static function getDocumentComment($studentResultCorrectionId = NULL)
     {
         $data = [];
-        if(empty($studentresultcorrectionId)){
+        if(empty($studentResultCorrectionId)){
            return $data;
         }
 
-        $studentResultCorrectionModel = self::findByStudentResultCorrectionId($studentresultcorrectionId, [
+        $studentResultCorrectionModel = self::findByStudentResultCorrectionId($studentResultCorrectionId, [
             'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
             'rejectedOnly' => true
         ]);
@@ -158,7 +158,7 @@ class StudentResultCorrectionDocument extends BaseStudentResultCorrectionDocumen
         }
 
         foreach($studentResultCorrectionModel as $value){
-            $comments = \common\models\LogStudentResultCorrection::getDocumentComments($studentresultcorrectionId, [
+            $comments = \common\models\LogStudentResultCorrection::getDocumentComments($studentResultCorrectionId, [
                 'studentResultCorrectionDocumentId' => $value['id']
             ]);
             if(array_key_exists($value['id'], $comments)){

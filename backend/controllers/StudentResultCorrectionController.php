@@ -250,16 +250,18 @@ class StudentResultCorrectionController extends AdminController
         $model = new \backend\models\VerifyStudentResultCorrectionForm;
         $studentResultCorrection = StudentResultCorrection::findByGuid($guid, [
                             'resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
+        
+        if(empty($studentResultCorrection)){
+            throw new \components\exceptions\AppException("Invalid Request.");
+        }
+        
         if(!empty($studentResultCorrection->id)){
          $model->loadUploads($guid);
          $data = \common\models\StudentResultCorrectionDocument::getDocuments($studentResultCorrection->id);
          $documents = \yii\helpers\ArrayHelper::map($data, 'type', 'cdn_path');
          $documentComments = \common\models\StudentResultCorrectionDocument::getDocumentComment($studentResultCorrection->id);
         }
-         //echo "<pre>";print_r($studentResultCorrection->id);exit;
-        if(empty($studentResultCorrection)){
-            throw new \components\exceptions\AppException("Invalid Request.");
-        }
+         
         
         if($studentResultCorrection->status == StudentResultCorrection::STATUS_VERIFIED){
              throw new \components\exceptions\AppException("This request is already verified");
@@ -559,13 +561,13 @@ class StudentResultCorrectionController extends AdminController
     {
         $postParams = Yii::$app->request->post();
         //echo "<pre>";print_r($postParams);exit;
-        if ((!isset($postParams['Guid']) || empty($postParams['Guid'])) || (!isset($postParams['mediaId']) || empty($postParams['mediaId']))) {
+        if ((!isset($postParams['guid']) || empty($postParams['guid'])) || (!isset($postParams['mediaId']) || empty($postParams['mediaId']))) {
             throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
         }
         if (isset($postParams['approved']) && !$postParams['approved'] && empty($postParams['reason'])) {
             throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
         }
-        $model = $this->findByModel($postParams['Guid']);
+        $model = $this->findByModel($postParams['guid']);
          $mediaModel = \common\models\Media::findById($postParams['mediaId']);
          if ($mediaModel === NULL) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
@@ -588,8 +590,7 @@ class StudentResultCorrectionController extends AdminController
                 (new \common\models\LogStudentResultCorrection)->saveLog([
                     'student_result_correction_id' => $model->id,
                     'student_result_correction_document_id' => $documentModel['id'],
-                    'comments' => $postParams['reason'],
-                    'application_status' => StudentResultCorrection::STATUS_REJECTED,                  
+                    'application_status' => $postParams['approved'],                  
                     'user_by' => Yii::$app->user->id
                 ]);                
             }            
