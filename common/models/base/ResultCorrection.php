@@ -11,7 +11,8 @@ use Yii;
  * @property string $guid
  * @property string $title
  * @property string|null $description
- *  @property int $is_forward
+ * @property int $is_forward
+ * @property int|null $assessment_type
  * @property int $is_active
  * @property int $is_deleted
  * @property int|null $created_on
@@ -41,7 +42,7 @@ class ResultCorrection extends \yii\db\ActiveRecord
         return [
             [['guid', 'title', 'created_by', 'modified_by'], 'required'],
             [['description'], 'string'],
-            [['is_forward','is_active', 'is_deleted', 'created_on', 'created_by', 'modified_on', 'modified_by'], 'integer'],
+            [['is_forward', 'assessment_type', 'is_active', 'is_deleted', 'created_on', 'created_by', 'modified_on', 'modified_by'], 'integer'],
             [['guid'], 'string', 'max' => 36],
             [['title'], 'string', 'max' => 500],
             [['guid'], 'unique'],
@@ -61,6 +62,7 @@ class ResultCorrection extends \yii\db\ActiveRecord
             'title' => 'Title',
             'description' => 'Description',
             'is_forward' => 'Is Forward',
+            'assessment_type' => 'Assessment Type',
             'is_active' => 'Is Active',
             'is_deleted' => 'Is Deleted',
             'created_on' => 'Created On',

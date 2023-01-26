@@ -17,6 +17,11 @@ class ResultCorrection  extends BaseResultCorrection
     const IS_FORWARD_YES = 1;
     const IS_FORWARD_NO = 0;
     
+    const ASSESSMENT_TYPE_THEORY = 1;
+    const ASSESSMENT_TYPE_PRACTICAL = 2;
+    const ASSESSMENT_TYPE_TMA = 3;
+    const ASSESSMENT_TYPE_TOC = 4; 
+    
     /**
      * @inheritdoc
      */
