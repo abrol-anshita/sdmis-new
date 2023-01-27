@@ -47,19 +47,7 @@ $appStatus = [
             ?>           
         </div>
         <?php endif; ?>
-        <?php if (!empty($documents[\common\models\StudentResultCorrectionDocument::SUPPORTING_DOCUMENT])) { ?>
-                <div class="document__data">
-                    <div class="document__data--image">
-                        <h4>Document</h4>
-                        <figure data-fancybox="gallery" href="<?= Yii::$app->amazons3->getPrivateMediaUrl($documents[\common\models\StudentResultCorrectionDocument::SUPPORTING_DOCUMENT]) ?>">
-                            <img src="<?= Yii::$app->amazons3->getPrivateMediaUrl($documents[\common\models\StudentResultCorrectionDocument::SUPPORTING_DOCUMENT]) ?>">
-                        </figure>
-                    </div>
-                </div>
-                <?php
-            }
-            else {
-                ?>
+       
         <div class="col-6 document__withdata"">
             <div class="document__data--image">
                 <h4>Preview</h4>
@@ -67,12 +55,9 @@ $appStatus = [
                     <img height="100px" width="100px" id="support-document-image1" src="<?= Yii::$app->params['staticHttpPath'] . '/dist/images/avatar.png' ?>">
                 </figure>
             </div>
-            <div class="document__data--content">
-                    <h4>Comment</h4>
-                    <?= !empty($documentComments[\common\models\StudentResultCorrectionDocument::SUPPORTING_DOCUMENT]) && $docStatus[\common\models\StudentResultCorrectionDocument::SUPPORTING_DOCUMENT] == 1 ? $documentComments[\common\models\StudentResultCorrectionDocument::SUPPORTING_DOCUMENT] : '' ?>
-                    </div>
+           
         </div> 
-        <?php } ?>
+      
         <?= $form->field($model, 'supporting_document')->hiddenInput()->label(false); ?>
         <?php if(common\models\StudentResultCorrection::DOC_REQUIRED || common\models\StudentResultCorrection::IS_NOT_PROCESS): ?>
         <div class="col-6 document__withdata">             
@@ -86,19 +71,7 @@ $appStatus = [
             ?>            
         </div>
         <?php endif; ?>
-        <?php if (!empty($documents[\common\models\StudentResultCorrectionDocument::SUPPORTING_DOCUMENT2])) { ?>
-                <div class="document__data">
-                    <div class="document__data--image">
-                        <h4>Document</h4>
-                        <figure data-fancybox="gallery" href="<?= Yii::$app->amazons3->getPrivateMediaUrl($documents[\common\models\StudentResultCorrectionDocument::SUPPORTING_DOCUMENT2]) ?>">
-                            <img src="<?= Yii::$app->amazons3->getPrivateMediaUrl($documents[\common\models\StudentResultCorrectionDocument::SUPPORTING_DOCUMENT2]) ?>">
-                        </figure>
-                    </div>
-                </div>
-                <?php
-            }
-            else {
-                ?>
+       
         <div class="col-6 document__withdata"">
             <div class="document__data--image">
                 <h4>Preview</h4>
@@ -106,12 +79,9 @@ $appStatus = [
                     <img height="100px" width="100px" id="support-document-image2" src="<?= Yii::$app->params['staticHttpPath'] . '/dist/images/avatar.png' ?>">
                 </figure>
             </div>
-            <div class="document__data--content">
-            <h4>Comment</h4>
-            <?= !empty($documentComments[\common\models\StudentResultCorrectionDocument::SUPPORTING_DOCUMENT2]) && $docStatus[\common\models\StudentResultCorrectionDocument::SUPPORTING_DOCUMENT2] == 2 ? $documentComments[\common\models\StudentResultCorrectionDocument::SUPPORTING_DOCUMENT2] : '' ?>
-            </div>
+           
         </div> 
-        <?php } ?>
+       
         <?= $form->field($model, 'supporting_document_2')->hiddenInput()->label(false); ?>
         <?php if(common\models\StudentResultCorrection::DOC_REQUIRED || common\models\StudentResultCorrection::IS_NOT_PROCESS): ?>
         <div class="col-6 document__withdata">           
@@ -125,19 +95,7 @@ $appStatus = [
             ?>            
         </div>
         <?php endif; ?>
-         <?php if (!empty($documents[\common\models\StudentResultCorrectionDocument::SUPPORTING_DOCUMENT3])) { ?>
-                <div class="document__data">
-                    <div class="document__data--image">
-                        <h4>Document</h4>
-                        <figure data-fancybox="gallery" href="<?= Yii::$app->amazons3->getPrivateMediaUrl($documents[\common\models\StudentResultCorrectionDocument::SUPPORTING_DOCUMENT3]) ?>">
-                            <img src="<?= Yii::$app->amazons3->getPrivateMediaUrl($documents[\common\models\StudentResultCorrectionDocument::SUPPORTING_DOCUMENT3]) ?>">
-                        </figure>
-                    </div>
-                </div>
-                <?php
-            }
-            else {
-                ?>
+        
         <div class="col-6 document__withdata"">
             <div class="document__data--image">
                 <h4>Preview</h4>
@@ -145,12 +103,9 @@ $appStatus = [
                     <img height="100px" width="100px" id="support-document-image3" src="<?= Yii::$app->params['staticHttpPath'] . '/dist/images/avatar.png' ?>">
                 </figure>
             </div>
-            <div class="document__data--content">
-                    <h4>Comment</h4>
-                    <?= !empty($documentComments[\common\models\StudentResultCorrectionDocument::SUPPORTING_DOCUMENT3]) && $docStatus[\common\models\StudentResultCorrectionDocument::SUPPORTING_DOCUMENT3] == 3 ? $documentComments[\common\models\StudentResultCorrectionDocument::SUPPORTING_DOCUMENT3] : '' ?>
-                    </div>
+            
         </div>
-         <?php } ?>
+        
         <?= $form->field($model, 'supporting_document_3')->hiddenInput()->label(false); ?>
         <?php if(common\models\StudentResultCorrection::DOC_REQUIRED || common\models\StudentResultCorrection::IS_NOT_PROCESS): ?>
         <div class="col-6 document__withdata">             
@@ -164,32 +119,16 @@ $appStatus = [
             ?>           
         </div>
          <?php endif; ?>
-        <?php if (!empty($documents[\common\models\StudentResultCorrectionDocument::SUPPORTING_DOCUMENT4])) { ?>
-                <div class="document__data">
-                    <div class="document__data--image">
-                        <h4>Document</h4>
-                        <figure data-fancybox="gallery" href="<?= Yii::$app->amazons3->getPrivateMediaUrl($documents[\common\models\StudentResultCorrectionDocument::SUPPORTING_DOCUMENT4]) ?>">
-                            <img src="<?= Yii::$app->amazons3->getPrivateMediaUrl($documents[\common\models\StudentResultCorrectionDocument::SUPPORTING_DOCUMENT4]) ?>">
-                        </figure>
-                    </div>
-                </div>
-                <?php
-            }
-            else {
-                ?>
+        
            <div class="col-6 document__withdata"">
                <div class="document__data--image">
                    <h4>Preview</h4>
                    <figure>
                        <img height="100px" width="100px" id="support-document-image4" src="<?= Yii::$app->params['staticHttpPath'] . '/dist/images/avatar.png' ?>">
                    </figure>
-               </div>
-               <div class="document__data--content">
-                    <h4>Comment</h4>
-                    <?= !empty($documentComments[\common\models\StudentResultCorrectionDocument::SUPPORTING_DOCUMENT4]) && $docStatus[\common\models\StudentResultCorrectionDocument::SUPPORTING_DOCUMENT4] == 4 ? $documentComments[\common\models\StudentResultCorrectionDocument::SUPPORTING_DOCUMENT4] : '' ?>
-                    </div>
+               </div>              
            </div>
-        <?php } ?>
+       
         <?= $form->field($model, 'supporting_document_4')->hiddenInput()->label(false); ?>
         <?php if(common\models\StudentResultCorrection::DOC_REQUIRED || common\models\StudentResultCorrection::IS_NOT_PROCESS): ?>
             <div class="col-12">               

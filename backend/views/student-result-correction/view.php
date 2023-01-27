@@ -7,9 +7,9 @@ $this->registerJs('StudentResultCorrectionController.assignToUser();');
 $this->registerJs('StudentResultCorrectionController.rejectRequest();');
 $this->registerJs('StudentResultCorrectionController.spotEvaluation();');
 $this->registerJs('StudentResultCorrectionController.giveFinalComments();');
-$this->registerJs('StudentResultCorrectionController.approveDocument();');
-$this->registerJs('StudentResultCorrectionController.disApproveDocument();');
-$this->registerJs('StudentResultCorrectionController.reApproveDocument();');
+//$this->registerJs('StudentResultCorrectionController.approveDocument();');
+//$this->registerJs('StudentResultCorrectionController.disApproveDocument();');
+//$this->registerJs('StudentResultCorrectionController.reApproveDocument();');
 Yii::$app->session->set('backUrl', Url::current([], TRUE));
 
 $docParams = [
@@ -63,25 +63,7 @@ $logs = common\models\LogStudentResultCorrection::findByStudentResultCorrectionI
                            
                             </small> 
                         </div>
-                        <?php if ($allowApproveDocument): ?>
-                         <div class="content-section--action action--block" data-url="<?= $url ?>"  data-guid="<?= $model->guid ?>" data-mid="<?= $doc['media_id'] ?>">
-                           <?php if(!empty($logs) && $logs['application_status'] == StudentResultCorrection::STATUS_APPROVED):
-                                //if ($doc['is_approved'] && $doc['is_approved'] == StudentResultCorrection::STATUS_APPROVED): ?>
-                            <a class="approve " href="javascript:;"><i class="fa fa-check"></i>Approved</a>
-                             <?php elseif (!empty($logs) && $logs['application_status'] == StudentResultCorrection::STATUS_REJECTED):
-                               //elseif ($doc['is_approved'] == StudentResultCorrectionDocument::IS_REJECTED_YES): ?>
-                            <?php if (Yii::$app->user->hasAdminRole()) :?>
-                               <a class="approve reApproveDoc" href="javascript:;"><i class="fa fa-check"></i>Re Approve</a>
-                           <?php endif; ?>
-                           <a class="reject" href="javascript:;"><i class="fa fa-close"></i>Rejected</a>
-                           <?php elseif(Yii::$app->user->hasRCellStaffRole() || Yii::$app->user->hasAdminRole() || StudentResultCorrection::STATUS_VERIFIED ): ?>
-                           <a class="approve approveDoc" href="javascript:;"><i class="fa fa-check"></i>Approve</a>
-                           <a class="reject rejectDoc" href="javascript:;"><i class="fa fa-close"></i>Reject</a>
-                            <?php endif; ?>
-                                 </div>  
-                            </div>
-                </li>
-                <?php endif; ?>
+                        
                 <?php endforeach; ?>
             </ul>                
                             
