@@ -35,7 +35,7 @@ $appStatus = [
         ?>   
 <div class="adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col2">
     <div class="row">
-        <?php if(common\models\StudentResultCorrection::IS_NOT_PROCESS): ?>
+        <?php if(common\models\StudentResultCorrection::DOC_REQUIRED || common\models\StudentResultCorrection::IS_NOT_PROCESS): ?>
         <div class="col-6 document__withdata">           
             <?=
                     $form->field($model, 'supporting_document', [
@@ -48,17 +48,18 @@ $appStatus = [
         </div>
         <?php endif; ?>
        
-                <div class="document__data">
-                    <div class="document__data--image">
-                        <h4>Document</h4>
-                        <figure data-fancybox="gallery" href="<?= Yii::$app->amazons3->getPrivateMediaUrl($documents[\common\models\StudentResultCorrectionDocument::SUPPORTING_DOCUMENT]) ?>">
-                            <img src="<?= Yii::$app->amazons3->getPrivateMediaUrl($documents[\common\models\StudentResultCorrectionDocument::SUPPORTING_DOCUMENT]) ?>">
-                        </figure>
-                    </div>
-                </div>
+        <div class="col-6 document__withdata"">
+            <div class="document__data--image">
+                <h4>Preview</h4>
+                <figure>
+                    <img height="100px" width="100px" id="support-document-image1" src="<?= Yii::$app->params['staticHttpPath'] . '/dist/images/avatar.png' ?>">
+                </figure>
+            </div>
            
+        </div> 
+      
         <?= $form->field($model, 'supporting_document')->hiddenInput()->label(false); ?>
-        <?php if(common\models\StudentResultCorrection::IS_NOT_PROCESS): ?>
+        <?php if(common\models\StudentResultCorrection::DOC_REQUIRED || common\models\StudentResultCorrection::IS_NOT_PROCESS): ?>
         <div class="col-6 document__withdata">             
             <?=
                     $form->field($model, 'supporting_document_2', [
@@ -70,19 +71,19 @@ $appStatus = [
             ?>            
         </div>
         <?php endif; ?>
-        
-                <div class="document__data">
-                    <div class="document__data--image">
-                        <h4>Document</h4>
-                        <figure data-fancybox="gallery" href="<?= Yii::$app->amazons3->getPrivateMediaUrl($documents[\common\models\StudentResultCorrectionDocument::SUPPORTING_DOCUMENT2]) ?>">
-                            <img src="<?= Yii::$app->amazons3->getPrivateMediaUrl($documents[\common\models\StudentResultCorrectionDocument::SUPPORTING_DOCUMENT2]) ?>">
-                        </figure>
-                    </div>
-                </div>
-                
-            
+       
+        <div class="col-6 document__withdata"">
+            <div class="document__data--image">
+                <h4>Preview</h4>
+                <figure>
+                    <img height="100px" width="100px" id="support-document-image2" src="<?= Yii::$app->params['staticHttpPath'] . '/dist/images/avatar.png' ?>">
+                </figure>
+            </div>
+           
+        </div> 
+       
         <?= $form->field($model, 'supporting_document_2')->hiddenInput()->label(false); ?>
-        <?php if( common\models\StudentResultCorrection::IS_NOT_PROCESS): ?>
+        <?php if(common\models\StudentResultCorrection::DOC_REQUIRED || common\models\StudentResultCorrection::IS_NOT_PROCESS): ?>
         <div class="col-6 document__withdata">           
             <?=
                     $form->field($model, 'supporting_document_3', [
@@ -95,18 +96,18 @@ $appStatus = [
         </div>
         <?php endif; ?>
         
-                <div class="document__data">
-                    <div class="document__data--image">
-                        <h4>Document</h4>
-                        <figure data-fancybox="gallery" href="<?= Yii::$app->amazons3->getPrivateMediaUrl($documents[\common\models\StudentResultCorrectionDocument::SUPPORTING_DOCUMENT3]) ?>">
-                            <img src="<?= Yii::$app->amazons3->getPrivateMediaUrl($documents[\common\models\StudentResultCorrectionDocument::SUPPORTING_DOCUMENT3]) ?>">
-                        </figure>
-                    </div>
-                </div>
-                
+        <div class="col-6 document__withdata"">
+            <div class="document__data--image">
+                <h4>Preview</h4>
+                <figure>
+                    <img height="100px" width="100px" id="support-document-image3" src="<?= Yii::$app->params['staticHttpPath'] . '/dist/images/avatar.png' ?>">
+                </figure>
+            </div>
+            
+        </div>
         
         <?= $form->field($model, 'supporting_document_3')->hiddenInput()->label(false); ?>
-        <?php if(common\models\StudentResultCorrection::IS_NOT_PROCESS): ?>
+        <?php if(common\models\StudentResultCorrection::DOC_REQUIRED || common\models\StudentResultCorrection::IS_NOT_PROCESS): ?>
         <div class="col-6 document__withdata">             
             <?=
                     $form->field($model, 'supporting_document_4', [
@@ -119,17 +120,17 @@ $appStatus = [
         </div>
          <?php endif; ?>
         
-                <div class="document__data">
-                    <div class="document__data--image">
-                        <h4>Document</h4>
-                        <figure data-fancybox="gallery" href="<?= Yii::$app->amazons3->getPrivateMediaUrl($documents[\common\models\StudentResultCorrectionDocument::SUPPORTING_DOCUMENT4]) ?>">
-                            <img src="<?= Yii::$app->amazons3->getPrivateMediaUrl($documents[\common\models\StudentResultCorrectionDocument::SUPPORTING_DOCUMENT4]) ?>">
-                        </figure>
-                    </div>
-                </div>
-           
+           <div class="col-6 document__withdata"">
+               <div class="document__data--image">
+                   <h4>Preview</h4>
+                   <figure>
+                       <img height="100px" width="100px" id="support-document-image4" src="<?= Yii::$app->params['staticHttpPath'] . '/dist/images/avatar.png' ?>">
+                   </figure>
+               </div>              
+           </div>
+       
         <?= $form->field($model, 'supporting_document_4')->hiddenInput()->label(false); ?>
-        <?php if(common\models\StudentResultCorrection::IS_NOT_PROCESS): ?>
+        <?php if(common\models\StudentResultCorrection::DOC_REQUIRED || common\models\StudentResultCorrection::IS_NOT_PROCESS): ?>
             <div class="col-12">               
                 <?=
                 $form->field($model, 'comments')->textArea([
