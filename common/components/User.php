@@ -263,6 +263,26 @@ class User extends \yii\web\User
     {
         return !empty($this->getIdentity()) &&($this->getIdentity()->role_id == Role::ROLE_MEDIA_USER) ? TRUE : FALSE;
     }
+    
+     public function hasRCellStaffRole()
+    {
+        return ($this->getIdentity()->role_id == Role::ROLE_RCELL_STAFF) ? TRUE : FALSE;
+    }
+    
+    public function hasDdEvaluationRole()
+    {
+        return ($this->getIdentity()->role_id == Role::ROLE_DD_EVALUATION) ? TRUE : FALSE;
+    }
+    
+    public function hasResultCorrectionVeRole()
+    {
+        return ($this->getIdentity()->role_id == Role::ROLE_RESULT_CORRECTION_VE) ? TRUE : FALSE;
+    }
+    
+    public function hasSpotEvaluationCentreRole()
+    {
+        return ($this->getIdentity()->role_id == Role::ROLE_SPOT_EVALUATION_CENTRE) ? TRUE : FALSE;
+    }
 
     public function hasOoscManagerRole()
     {
@@ -375,5 +395,6 @@ class User extends \yii\web\User
 
         return false;
     }
-
+    
+   
 }

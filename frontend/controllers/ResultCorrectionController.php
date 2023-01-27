@@ -37,10 +37,14 @@ class ResultCorrectionController extends AppController
         return $parentAction;
     }
     
+    /**
+     * 
+     * @return type
+     */
     public function actionIndex(){
 //         \common\models\StudentResultCorrection::processAfterResultCorrectionPayment([
-//                    'studentId' => 3228302,
-//                    'studentFeeId' => 9578844,
+//                    'studentId' => 868755,
+//                    'studentFeeId' => 8849427,
 //                ]);exit;
         $mobileNo = Yii::$app->student->identity->mobile_no;
         $email = Yii::$app->student->identity->email;
@@ -104,6 +108,11 @@ class ResultCorrectionController extends AppController
         ]);
     }
     
+    /**
+     * 
+     * @return type
+     * @throws \components\exceptions\AppException
+     */
     public function actionSendOtp()
     {
         try {
@@ -142,6 +151,11 @@ class ResultCorrectionController extends AppController
         ]);
     }
 
+    /**
+     * 
+     * @param type $params
+     * @return type
+     */
     private function generateAndSendOtp($params = [])
     {
         //Send OTP in email
@@ -163,7 +177,11 @@ class ResultCorrectionController extends AppController
         ];
     }
 
-    
+    /**
+     * 
+     * @return int
+     * @throws \components\exceptions\AppException
+     */
     public function actionValidateOtp()
     {
         if (Yii::$app->request->isAjax) {
@@ -212,6 +230,12 @@ class ResultCorrectionController extends AppController
         }
     }
     
+    /**
+     * 
+     * @param type $receipt
+     * @return type
+     * @throws \components\exceptions\AppException
+     */
     public function actionResultCorrectionPaymentReceipt($receipt){
        $paymentDetails = \common\models\StudentResultCorrection::getTransactionDetails($receipt);
        
@@ -225,7 +249,7 @@ class ResultCorrectionController extends AppController
             $paymentDetails['payment_mode'] = $paymentDetails['type'];
         }
         
-       return $this->renderPartial('@common/views/receipt/payment-receipt', [
+       return $this->renderPartial('@common/views/receipt/result-correction-payment-receipt', [
            'paymentDetails' => $paymentDetails,
            'studentModel' => $this->_studentModel
         ]);

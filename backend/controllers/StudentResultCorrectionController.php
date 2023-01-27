@@ -18,10 +18,15 @@ use yii\helpers\ArrayHelper;
  */
 class StudentResultCorrectionController extends AdminController
 {
-     
+   
+    protected $regionalCode = NULL;
+    protected $mappedCode = NULL;
+    
     public function actionIndex()
     {
         $searchModel = new \common\models\search\StudentResultCorrectionSearch();
+        $searchModel->regional_code = $this->regionalCode;
+        $searchModel->mapped_code = $this->mappedCode;
         $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
         return $this->render('index', [
                     'searchModel' => $searchModel,
@@ -31,7 +36,13 @@ class StudentResultCorrectionController extends AdminController
         ]);
     }
 
-     public function actionStatus($guid)
+    /**
+     * 
+     * @param type $guid
+     * @return type
+     * @throws \components\exceptions\AppException
+     */
+    public function actionStatus($guid)
     {
         try {
             $model = StudentResultCorrection::findByGuid($guid, [
@@ -53,6 +64,12 @@ class StudentResultCorrectionController extends AdminController
         }
     }
 
+    /**
+     * 
+     * @param type $guid
+     * @return type
+     * @throws \components\exceptions\AppException
+     */
     private function findByModel($guid)
     {
         $model = StudentResultCorrection::findByGuid($guid, [
@@ -65,6 +82,12 @@ class StudentResultCorrectionController extends AdminController
         return $model;
     }
 
+    /**
+     * 
+     * @return type
+     * @throws \components\exceptions\AppException
+     * 
+     */
     public function actionSendMessage()
     {
         $postParams = Yii::$app->request->post();
@@ -115,8 +138,13 @@ class StudentResultCorrectionController extends AdminController
 
         return \components\Helper::outputJsonResponse(['success' => 1]);
     }
-    
-     public function actionCallStudent()
+   
+    /**
+     * 
+     * @return type
+     * @throws \components\exceptions\AppException
+     */
+    public function actionCallStudent()
     {
         $guid = Yii::$app->request->post('guid');
         if (empty($guid)) {
@@ -126,8 +154,6 @@ class StudentResultCorrectionController extends AdminController
         $model = $this->findByModel($guid);
         
         $studentModel= \common\models\Student::findById($model->student_id);
-//        echo "<pre>";
-//        print_r($studentModel);exit;
         $params['call_to'] = $studentModel['mobile_no'];
         if(empty(\Yii::$app->user->identity->mobile) || \Yii::$app->user->identity->mobile == ''){
             throw new \components\exceptions\AppException('Update Calling No');
@@ -139,17 +165,22 @@ class StudentResultCorrectionController extends AdminController
         
         return \components\Helper::outputJsonResponse(['success' => 1]);
      }
-     
-     public function actionSendEmail()
+   
+     /**
+      * 
+      * @return type
+      * @throws \components\exceptions\AppException
+      */
+    public function actionSendEmail()
     {
         $postParams = Yii::$app->request->post();
         
         if (empty($postParams['students'])) {
-            throw new \components\exceptions\AppException("Sorry student(s) can not be empty.");
+            throw new \components\exceptions\AppException("Sorry student(s) cannot be empty.");
         }
 
         if (empty($postParams['subject']) || empty($postParams['message'])) {
-            throw new \components\exceptions\AppException("Sorry Email subject or message can not be empty.");
+            throw new \components\exceptions\AppException("Sorry Email subject or message cannot be empty.");
         }
 
         //Logging message on database
@@ -187,26 +218,34 @@ class StudentResultCorrectionController extends AdminController
 
         return \components\Helper::outputJsonResponse(['success' => 1]);
     }
-    
+   
+    /**
+     * 
+     * @param type $guid
+     * @return type
+     */
     public function actionView($guid)
     {
-        $model = $this->findByModel($guid);     
+        $model = $this->findByModel($guid); 
+        $studentDocuments = '';
         if(!empty($data) && (StudentResultCorrection::STATUS_VERIFIED) ){
             $data = \common\models\StudentResultCorrectionDocument::getDocuments($model->id);        
             $studentDocuments = $data[0]['cdn_path'];
-        }else 
-        {
-            $studentDocuments = '';
         }
         $historyUrl = 'history'; 
         return $this->render('view', [
                     'model' => $model,
                     'studentDocuments' => $studentDocuments,
                     'historyUrl' => $historyUrl,
-                    
         ]);
     }
     
+    /**
+     * 
+     * @param type $guid
+     * @return type
+     * @throws \components\exceptions\AppException
+     */
     public function actionVerifyStudentResultCorrection($guid)
     {
         $title = "Student Result Correction";
@@ -214,11 +253,18 @@ class StudentResultCorrectionController extends AdminController
         $model = new \backend\models\VerifyStudentResultCorrectionForm;
         $studentResultCorrection = StudentResultCorrection::findByGuid($guid, [
                             'resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
-       
-       
+        
         if(empty($studentResultCorrection)){
             throw new \components\exceptions\AppException("Invalid Request.");
         }
+        
+        if(!empty($studentResultCorrection->id)){
+         $model->loadUploads($guid);
+         $data = \common\models\StudentResultCorrectionDocument::getDocuments($studentResultCorrection->id);
+         $documents = \yii\helpers\ArrayHelper::map($data, 'type', 'cdn_path');
+         $documentComments = \common\models\StudentResultCorrectionDocument::getDocumentComment($studentResultCorrection->id);
+        }
+         
         
         if($studentResultCorrection->status == StudentResultCorrection::STATUS_VERIFIED){
              throw new \components\exceptions\AppException("This request is already verified");
@@ -226,8 +272,6 @@ class StudentResultCorrectionController extends AdminController
         if (Yii::$app->request->isPost && $model->load(Yii::$app->request->post()) && $model->validate()) {
          
             $postParams = Yii::$app->request->post();
-              //echo "<pre>";
-              //print_r( $postParams);exit;
             $model->load(Yii::$app->request->post());
             $model->supporting_document =   UploadedFile::getInstance($model, 'supporting_document');
             $model->supporting_document_2 = UploadedFile::getInstance($model, 'supporting_document_2');
@@ -257,7 +301,8 @@ class StudentResultCorrectionController extends AdminController
                 try {
                     $resultCorrectionId = $studentResultCorrection->id;
                     $studentResultCorrection->status = StudentResultCorrection::STATUS_VERIFIED;
-                    $model->saveDocuments($resultCorrectionId, $docs);
+                    $status = $studentResultCorrection->status;
+                    $model->saveDocuments($resultCorrectionId, $docs,$status);
                     if ($studentResultCorrection->save(TRUE, ['status'])) {
                         (new \common\models\LogStudentResultCorrection)->saveLog([
                             'student_result_correction_id' => $resultCorrectionId,
@@ -281,15 +326,21 @@ class StudentResultCorrectionController extends AdminController
             return $this->render('verify-student-result-correction', [
                     'model' => $model,
                     'title' => $title,
-                  
+                    'documents' => $documents
         ]);   
     }  
+    
+    /**
+     * 
+     * @return type
+     * @throws \components\exceptions\AppException
+     */
     public function actionAssignToUser()
     {
         $postParams = Yii::$app->request->post();
-         //print_r($postParams);exit;
+        $assigned_user_id  = $postParams['userid'];
         $requestGuid = $postParams['requestGuid'];
-         $model = $this->findByModel($postParams['requestGuid']);
+        $model = $this->findByModel($postParams['requestGuid']);
         if(empty($model)){
             throw new \components\exceptions\AppException("Invalid Request.");
         }
@@ -302,7 +353,7 @@ class StudentResultCorrectionController extends AdminController
        
         $model->status = $status;
         $model->comments = $comments;
-         
+        $model->assigned_user_id = $assigned_user_id; 
        
          if ($model->save()) {
              $resultCorrectionId = $model->id;
@@ -314,8 +365,13 @@ class StudentResultCorrectionController extends AdminController
                         ]);
                 return \components\Helper::outputJsonResponse(['success' => 1]);
             }
-        
     }
+    
+    /**
+     * 
+     * @param type $guid
+     * @return type
+     */
     public function actionPrintForm($guid)
     {
         $paymentDetails = \common\models\StudentResultCorrection::getTransactionDetails($guid);
@@ -324,6 +380,7 @@ class StudentResultCorrectionController extends AdminController
         $studentmodel = \common\models\Student::findById($studentresultcorrectionmodel['student_id']);
         return $this->renderPartial('print-receipt', ['paymentDetails' => $paymentDetails, 'studentModel' => $studentmodel]);
     }
+    
     public function actionHistory($guid)
     {
         $params['selectCols'] = array('id', 'enrollment_no', 'reference_no', 'name', 'course_code', 'block_code', 'academic_year_code', 'stream_code', 'regional_code', 'pay_status');
@@ -338,6 +395,12 @@ class StudentResultCorrectionController extends AdminController
                     'studentModel' => $studentModel
         ]);
     }
+    
+    /**
+     * 
+     * @param type $guid
+     * @return type
+     */
     public function actionLogStudentResultCorrection($guid)
     {
         $model = $this->findByModel($guid);
@@ -350,4 +413,145 @@ class StudentResultCorrectionController extends AdminController
                     'dataProvider' => $dataProvider
         ]);
     }
+    
+    /**
+     * 
+     * @return type
+     * @throws \components\exceptions\AppException
+     */
+    public function actionRejectRequest()
+    {
+        $postParams = Yii::$app->request->post();
+        if (empty($postParams['requestGuid'])) {
+            throw new \components\exceptions\AppException("Oops! You trying to update request doesn't exist.");
+        }
+        
+        if (empty($postParams['reason'])) {
+            throw new \components\exceptions\AppException("Result Correction reject request reason can not be empty.");
+        }
+        
+        $model = $this->findByModel($postParams['requestGuid']);
+        if ($model->status == StudentResultCorrection::STATUS_REJECTED) {
+            throw new \components\exceptions\AppException('Oops! This Request has been already rejected.');
+        }
+        
+        if ($model->status == StudentResultCorrection::STATUS_APPROVED) {
+            throw new \components\exceptions\AppException('Oops! This Request has been already approved. so you can not reject this request.');
+        }
+        
+        $transaction = \Yii::$app->db->beginTransaction();
+        try {
+        $model->status = StudentResultCorrection::STATUS_REJECTED;           
+        $model->comments = $postParams['reason'];
+        $model->assigned_user_id = Yii::$app->user->id; 
+       
+         if ($model->save()) {
+                (new \common\models\LogStudentResultCorrection)->saveLog([
+                    'student_result_correction_id' => $model->id,
+                    'application_status' => StudentResultCorrection::STATUS_REJECTED,
+                    'comments' => $postParams['reason'],
+                    'user_by' => Yii::$app->user->id
+                ]);
+                
+            }
+            $transaction->commit();
+        }
+        catch (\Exception $ex) {
+            $transaction->rollBack();
+            throw new \components\exceptions\AppException($ex->getMessage());
+        }
+
+        return \components\Helper::outputJsonResponse(['success' => 1]);
+        
+    }
+    
+    /**
+     * 
+     * @return type
+     * @throws \components\exceptions\AppException
+     */
+    public function actionSpotEvaluation()
+    {
+        $postParams = Yii::$app->request->post();
+        
+        if ((!isset($postParams['requestGuid']) || empty($postParams['requestGuid']))) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
+        }
+        
+        if (!isset($postParams['reason']) || empty($postParams['reason'])) {
+            throw new \components\exceptions\AppException('Oops! Reason cannot be empty.');
+        }
+        
+        $model = $this->findByModel($postParams['requestGuid']);
+        
+        $transaction = \Yii::$app->db->beginTransaction();
+        try {   
+            $model->status = StudentResultCorrection::IS_FORWARD;
+            $model->comments = $postParams['reason'];
+            
+            if ($model->save()) {
+                (new \common\models\LogStudentResultCorrection)->saveLog([
+                    'student_result_correction_id' => $model->id,
+                    'application_status' => StudentResultCorrection::IS_FORWARD,
+                    'comments' => $postParams['reason'],
+                    'user_by' => Yii::$app->user->id
+                ]);
+                
+            }
+            $transaction->commit();
+        }
+        catch (\Exception $ex) {
+            $transaction->rollBack();
+            throw new \components\exceptions\AppException($ex->getMessage());
+        }
+        return \components\Helper::outputJsonResponse(['success' => 1]);
+    }
+    
+    /**
+     * 
+     * @return type
+     * @throws \components\exceptions\AppException
+     */
+    public function actionFinalComments()
+    {
+        $postParams = Yii::$app->request->post();
+        
+        if (empty($postParams['requestGuid'])) {
+            throw new \components\exceptions\AppException("Oops! You trying to update request doesn't exist.");
+        }
+        
+        if (empty($postParams['comment'])) {
+            throw new \components\exceptions\AppException("Comments can not be empty.");
+        }
+        
+        $model = $this->findByModel($postParams['requestGuid']);
+        
+        if ($model->status == StudentResultCorrection::STATUS_APPROVED) {
+            throw new \components\exceptions\AppException('Oops! This Request has been already approved. so you can not reject this request.');
+        }
+        
+        $transaction = \Yii::$app->db->beginTransaction();
+        try {
+        $model->status = StudentResultCorrection::STATUS_APPROVED;           
+        $model->comments = $postParams['comment'];
+         
+       
+         if ($model->save()) {
+                (new \common\models\LogStudentResultCorrection)->saveLog([
+                    'student_result_correction_id' => $model->id,
+                    'application_status' => StudentResultCorrection::STATUS_APPROVED,
+                    'comments' => $postParams['comment'],
+                    'user_by' => Yii::$app->user->id
+                ]);
+                
+            }
+            $transaction->commit();
+        }
+        catch (\Exception $ex) {
+            $transaction->rollBack();
+            throw new \components\exceptions\AppException($ex->getMessage());
+        }
+
+        return \components\Helper::outputJsonResponse(['success' => 1]);
+    }   
 }

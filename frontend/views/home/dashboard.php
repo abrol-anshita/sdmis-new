@@ -299,32 +299,34 @@ $this->title = 'Dashboard';
                                                         ?>
                                                         <!-- <li><a href="< Url::toRoute(['home/ode-consent-instructions']) ?>" ><strong>ODE Consent < $isConsent ? ' (Submitted)' : '';?><span class="new--highlighterV2">New</span></strong></a></li> -->
                                                     <?php //endif;?>
-                                                    <li>
-                                                    <?php 
-                                                    $examFeePaid = StudentFee::checkStudentFeeStatus([
-                                                                'studentId' => $studentModel->id,
-                                                                'module' => StudentFee::MODULE_EXAM_FEE
-                                                    ]); 
-                                                    $studentAccount = StudentFee::findByStudentId($studentModel->id,[
-                                                        'accountHead' =>\common\models\AccountHead::TYPE_PUBLIC_EXAMINATION,
-                                                        'accountSubHead'=>\common\models\AccountHead::PUBLIC_EXAM_ACCOUNT_HEAD
-                                                    ]);
-                                                   $accountHeadArr = \common\models\AccountHead::getPublicExamAccountHeadData($studentModel);
-                                                   $studentFeeModel = \common\models\StudentFee::findByStudentId($studentModel->id);
-                                                   $date = date('Y-m-d', $studentFeeModel['created_on']);
-                                                   $currentDateTime = date('Y-m-d');     
-                                                  $startDateTime = $blockDateModel['exam_fee_start_date'] ;
-                                                  $endDateTime = $blockDateModel['exam_fee_extended_date'];
-                                                    ?>
-                                                    <?php if($examFeePaid && $studentAccount)  { 
-                                                        if(($currentDateTime > $startDateTime && $currentDateTime > $endDateTime) && ($studentModel->academic_year_code != AcademicYear::ACADEMIC_YEAR_2022 && $studentModel->block_code != Block::BLOCK_2CODE)){ ?>
-                                                        <a href="<?= Url::toRoute(['/search/hall-ticket']) ?>" target="_blank"><strong>Hall Ticket(Theory)
-                                                                <span class="new--highlighterV2">New</span></strong></a>  
-                                                      <?php }
-                                                     }
-                                                     ?>           
-                                                    </li>
                                                     
+                                                    
+                                                    <?php 
+                                                    //------- Process for showing hall ticket to exam fee paid students only and not to active block students------------//
+
+                                                    //get active exam block
+                                                    $activeExamBlockModal = \common\models\BlockDate::getActiveExamBlock(Stream::STREAM_1CODE);
+                                                    
+                                                    //get active block
+                                                    $activeBlock = \common\models\Block::getActiveBlockDate(Stream::STREAM_1CODE);
+                                                    
+                                                    //check for exam fee paid for active exam block
+                                                    $examFeePaid = StudentFee::checkStudentFeeStatus([
+                                                        'studentId' => $studentModel->id,
+                                                        'module' => StudentFee::MODULE_EXAM_FEE,
+                                                        'accountHead' =>\common\models\AccountHead::TYPE_PUBLIC_EXAMINATION,
+                                                        'accountSubHead'=>\common\models\AccountHead::PUBLIC_EXAM_ACCOUNT_HEAD_APRIL,
+                                                        'academicYearCode' => $activeExamBlockModal['academicYearCode'],
+                                                    ]); 
+                                                    
+                                                    //Check for exam fee paid and student is not of active block
+                                                    if(!empty($examFeePaid) && ($studentModel->academic_year_code != $activeBlock['academic_year_code'] && $studentModel->block_code != $activeBlock['block_code'])){
+                                                    ?>
+                                                    <!-- <li>
+                                                        <a href="</?= Url::toRoute(['/search/hall-ticket']) ?>" target="_blank"><strong>Hall Ticket(Theory)<span class="new--highlighterV2">New</span></strong></a>  
+                                                    </li> -->
+                                                    <?php } ?>
+
                                                     <?php 
                                                     $examFeeStatusPaid = StudentFee::checkStudentFeeStatus([
                                                                 'studentId' => $studentModel->id,
@@ -413,7 +415,9 @@ $this->title = 'Dashboard';
                                         </div>
                                     </div>
                                     <?php endif; ?>
-                                    <div class="counters__wrapper__main--tile clr8">  
+                                    
+                                    <?php  if($studentModel->is_appear == common\models\Student::IS_APPEAR_YES): ?>
+                                   <div class="counters__wrapper__main--tile clr8">  
                                         <div class="counters__wrapper__main--tile--icon"><span class="fa fa-edit"></span></div>
                                         <div class="counters__wrapper__main--tile--title">
                                             Result Correction
@@ -425,6 +429,7 @@ $this->title = 'Dashboard';
                                             </ul> 
                                         </div>
                                     </div>
+                                    <?php endif; ?>
                                      <div class="counters__wrapper__main--tile clr11">  
                                         <div class="counters__wrapper__main--tile--icon"><span class="fa fa-edit"></span></div>
                                         <div class="counters__wrapper__main--tile--title">

@@ -3,7 +3,339 @@ var StudentResultCorrectionController = (function($) {
         createUpdate: function () {
             StudentResultCorrectionController.CreateUpdate.init();
             
-        },          
+        },
+//        reApproveDocument: function () {
+//            $('.reApproveDoc').on('click', function (e) {
+//                e.preventDefault();
+//                var elem = $(this); 
+//                var Guid = $(elem).closest('.action--block').data('guid');
+//                var mid = $(elem).closest('.action--block').data('mid');
+//                var url = 'student-result-correction';
+//                if (typeof Guid === 'undefined' || Guid === '') {
+//                    return;
+//                }
+//                if (typeof mid === 'undefined' || mid === '') {
+//                    return;
+//                }
+//                if (typeof url === 'undefined' || url === '') {
+//                    return;
+//                }
+//              
+//                bootbox.confirm({
+//                    title: "Confirm",
+//                    message: "Do you really want to re approve this document?",
+//                    className: "modal__wrapper",
+//                    buttons: {
+//                        confirm: {
+//                            label: 'Yes',
+//                            className: 'button blue small'
+//                        },
+//                        cancel: {
+//                            label: 'Cancel',
+//                            className: 'button grey small'
+//                        }
+//                    },
+//                    callback: function (result) {
+//                        if (result == true) {
+//                            $.ajax({
+//                                type: 'POST',
+//                                url: baseHttpPath + '/' + url + '/document',
+//                                dataType: 'json',
+//                                data: {Guid: Guid, mediaId: mid, approved: 1,   _csrf: yii.getCsrfToken()},
+//                                success: function (data, textStatus, jqXHR) {
+//                                    if (data.success == "1") {
+//                                            elem.next('.reject').remove();
+//                                            elem.removeClass('reApproveDoc').off();
+//                                            elem.text('Approved');
+//                                    }
+//                                },
+//                                error: function (jqXHR, textStatus, errorThrown) {
+//                                    $().General_ShowErrorMessage({message: jqXHR.responseText});
+//                                },
+//                                beforeSend: function (jqXHR, settings) {
+//                                    $().showScreenLoader();
+//                                },
+//                                complete: function (jqXHR, textStatus) {
+//                                    $().hideScreenLoader();
+//                                }
+//                            });
+//                        }
+//                    }
+//                });
+//            });
+//        },
+//        disApproveDocument: function () {
+//            $('.rejectDoc').on('click', function (e) {
+//                e.preventDefault();
+//                var elem = $(this);
+//                var guid = $(elem).closest('.action--block').data('guid');
+//                var url = 'student-result-correction';
+//                var mid = $(elem).closest('.action--block').data('mid');
+//                if (typeof guid === 'undefined' || guid === '') {
+//                    return;
+//                }
+//                if (typeof mid === 'undefined' || mid === '') {
+//                    return;
+//                }
+//                if (typeof url === 'undefined' || url === '') {
+//                    return;
+//                }
+//                $('#notificationModal').modal('show');
+//                $('.notyMessage').html('Do you want to reject the request ?');
+//                var init = 0;
+//                //$('.reason').val('Request rejected');
+//                
+//                $('.confirmMessage').off().on('click', function () {
+//                     var message = $.trim($("#reason").val()); 
+//                    //var message = $('.reason').val();
+//                    if (message === "undefined" || message === "") {
+//                        $('.modal-body').append('<div class="alert alert-danger alert-dismissible fade in" role="alert">' +
+//                                '<button class="close" aria-label="Close" data-dismiss="alert" type="button"><span aria-hidden="true">×</span></button>' +
+//                                '<p>Oops! Reason can not be empty.</p>' +
+//                                '</div>');
+//                        return;
+//                    }
+//
+//                    $.ajax({
+//                        type: 'POST',
+//                        url: baseHttpPath + '/' + url + '/document',
+//                        dataType: 'json',
+//                        data: {guid: guid, mediaId: mid, approved: 0, reason : message,  _csrf: yii.getCsrfToken()},
+//                        success: function (data, textStatus, jqXHR) {
+//                            if (data.success == "1") {
+//                                elem.prev('.approve').remove();
+//                                elem.removeClass('rejectDoc').off();
+//                                elem.text('Rejected');
+//                                $('#notificationModal').modal('toggle');
+//                                //window.location = window.location;
+//                            }
+//                        },
+//                        error: function (jqXHR, textStatus, errorThrown) {
+//                            $().General_ShowErrorMessage({message: jqXHR.responseText});
+//                        },
+//                        beforeSend: function (jqXHR, settings) {
+//                             //$('#notificationModal').modal('hide');
+//                          //  $().showScreenLoader();
+//                        },
+//                        complete: function (jqXHR, textStatus) {
+//                          //  $().hideScreenLoader();
+//                        }
+//                    });
+//                });
+//            });
+//        },
+//        approveDocument: function () {
+//            $('.approveDoc').on('click', function (e) {
+//                
+//                e.preventDefault();
+//                var elem = $(this); 
+//                var guid = $(elem).closest('.action--block').data('guid');              
+//                var mid = $(elem).closest('.action--block').data('mid');
+//                 
+//                var url = 'student-result-correction';
+//                if (typeof guid === 'undefined' || Guid === '') {
+//                    return;
+//                }
+//                if (typeof mid === 'undefined' || mid === '') {
+//                    return;
+//                }
+//                if (typeof url === 'undefined' || url === '') {
+//                    return;
+//                }
+//              
+//                bootbox.confirm({
+//                    title: "Confirm",
+//                    message: "Do you really want to approve this document?",
+//                    className: "modal__wrapper",
+//                    buttons: {
+//                        confirm: {
+//                            label: 'Yes',
+//                            className: 'btn btn-info text-white'
+//                        },
+//                        cancel: {
+//                            label: 'Cancel',
+//                            className: 'btn btn-secondary text-white'
+//                        }
+//                    },
+//                    callback: function (result) {
+//                        if (result == true) {
+//                            $.ajax({
+//                                type: 'POST',
+//                                url: baseHttpPath + '/' + url + '/document',
+//                                dataType: 'json',
+//                                data: {guid: guid, mediaId: mid, approved: 1,  _csrf: yii.getCsrfToken()},
+//                                success: function (data, textStatus, jqXHR) {
+//                                    if (data.success == "1") {
+//                                            elem.next('.reject').remove();
+//                                            elem.removeClass('approveDoc').off();
+//                                            elem.text('Approved');
+//                                    }
+//                                },
+//                                error: function (jqXHR, textStatus, errorThrown) {
+//                                    $().General_ShowErrorMessage({message: jqXHR.responseText});
+//                                },
+//                                beforeSend: function (jqXHR, settings) {
+//                                    $().showScreenLoader();
+//                                },
+//                                complete: function (jqXHR, textStatus) {
+//                                    $().hideScreenLoader();
+//                                }
+//                            });
+//                        }
+//                    }
+//                });
+//            });
+//        },
+        spotEvaluation: function () {
+            $('.spotEvaluation').on('click', function (e) {
+                e.preventDefault();
+                var elem = $(this);
+                var url = 'student-result-correction';
+                var guid = $(elem).data('guid');
+                if (typeof guid === 'undefined' || guid === '') {
+                    return;
+                }
+                $('#notificationModal').modal('show'); 
+                $('.notyMessage').html('Forward To Spot Evaluation ?');
+                $('.confirmMessage').off().on('click', function() {
+                    var message = $.trim($("#reason").val());  
+                    if (message === "undefined" || message === "") {
+                        $('.modal-body').append('<div class="alert alert-danger alert-dismissible fade in" role="alert">' +
+                                '<button class="close" aria-label="Close" data-dismiss="alert" type="button"><span aria-hidden="true">×</span></button>' +
+                                '<p>Oops! Comments can not be empty.</p>' +
+                                '</div>');
+                        return;
+                    }
+
+                    $.ajax({
+                        type: 'POST',
+                        url: baseHttpPath + '/' + url + '/spot-evaluation',
+                        dataType: 'json',
+                        data: {requestGuid: guid, reason: message, _csrf: yii.getCsrfToken()},
+                        success: function(data, textStatus, jqXHR) {
+                            if (data.success == "1") {
+                                window.location = window.location;
+                            }
+                        },
+                        error: function(jqXHR, textStatus, errorThrown) {
+                            $().General_ShowErrorMessage({message: jqXHR.responseText});
+                        },
+                        beforeSend: function(jqXHR, settings) {
+                            $().showScreenLoader();
+                        },
+                        complete: function(jqXHR, textStatus) {
+                            $().hideScreenLoader();
+                        }
+                    });
+                });
+            });
+        },
+        rejectRequest: function() {
+            $('.rejectRequest').on('click', function(e) {
+                e.preventDefault();
+                
+                var elem = $(this);
+                var url = 'student-result-correction';
+                var guid = $(this).data("guid");
+                if (typeof guid === 'undefined' || guid === '') {
+                    var guid = $(elem).closest('ul').data('guid');
+                }
+                if (typeof guid === 'undefined' || guid === '') {
+                    return;
+                }
+                
+                $('#rejectModal').modal('show');
+                $('.notyMessage').html('Do you really want to reject this Request?');
+               
+                var init = 0;
+               // $('.comments').val('Student Request rejected');
+                $('.confirmMessage').off().on('click', function() {
+                   var message = $.trim($("#comments").val()); 
+                    //var message = $('.comments').val();
+                    if (message === "undefined" || message === "") {
+                        $('.modal-body').append('<div class="alert alert-danger alert-dismissible fade in" role="alert">' +
+                                '<button class="close" aria-label="Close" data-dismiss="alert" type="button"><span aria-hidden="true">×</span></button>' +
+                                '<p>Oops! Comments can not be empty.</p>' +
+                                '</div>');
+                        return;
+                    }
+
+                    $.ajax({
+                        type: 'POST',
+                        url: baseHttpPath + '/' + url + '/reject-request',
+                        dataType: 'json',
+                        data: {requestGuid: guid, reason: message, _csrf: yii.getCsrfToken()},
+                        success: function(data, textStatus, jqXHR) {
+                            if (data.success == "1") {
+                                window.location = window.location;
+                            }
+                        },
+                        error: function(jqXHR, textStatus, errorThrown) {
+                            $().General_ShowErrorMessage({message: jqXHR.responseText});
+                        },
+                        beforeSend: function(jqXHR, settings) {
+                            $().showScreenLoader();
+                        },
+                        complete: function(jqXHR, textStatus) {
+                            $().hideScreenLoader();
+                        }
+                    });
+                });
+            });
+        },
+        giveFinalComments: function() {
+            $('.finalComment').on('click', function(e) {
+                e.preventDefault();
+                
+                var elem = $(this);
+                var url = 'student-result-correction';
+                var guid = $(this).data("guid");
+                if (typeof guid === 'undefined' || guid === '') {
+                    var guid = $(elem).closest('ul').data('guid');
+                }
+                if (typeof guid === 'undefined' || guid === '') {
+                    return;
+                }
+                
+                $('#rejectModal').modal('show');
+                $('.notyMessage').html('Give Final Comments?');
+                $(".chzn-select").chosen({width: '100%'});
+                var init = 0;
+                $('.comments').val('Final Comments are : ');
+                $('.confirmMessage').off().on('click', function() {
+                    var message = $.trim($("#comments").val());
+                   // var message = $('.comments').val();
+                    if (message === "undefined" || message === "") {
+                        $('.modal-body').append('<div class="alert alert-danger alert-dismissible fade in" role="alert">' +
+                                '<button class="close" aria-label="Close" data-dismiss="alert" type="button"><span aria-hidden="true">×</span></button>' +
+                                '<p>Oops! Comments can not be empty.</p>' +
+                                '</div>');
+                        return;
+                    }
+
+                    $.ajax({
+                        type: 'POST',
+                        url: baseHttpPath + '/' + url + '/final-comments',
+                        dataType: 'json',
+                        data: {requestGuid: guid, comment: message, _csrf: yii.getCsrfToken()},
+                        success: function(data, textStatus, jqXHR) {
+                            if (data.success == "1") {
+                                window.location = window.location;
+                            }
+                        },
+                        error: function(jqXHR, textStatus, errorThrown) {
+                            $().General_ShowErrorMessage({message: jqXHR.responseText});
+                        },
+                        beforeSend: function(jqXHR, settings) {
+                            $().showScreenLoader();
+                        },
+                        complete: function(jqXHR, textStatus) {
+                            $().hideScreenLoader();
+                        }
+                    });
+                });
+            });
+        },
         sendMessage: function(students) {
 
             var message = '<div class="form-group has-margin-top-20">' +
@@ -95,8 +427,8 @@ var StudentResultCorrectionController = (function($) {
                 $('.comments').val('Assign To User Successfully !');
                 $('.confirmMessage').off().on('click', function() {
                     var message = $('.comments').val();
-                    //var user_id = $('.userid').val();
-                    
+                    var user_id = $('.userid').val();
+                   
                     if (message === "undefined" || message === "") {
                         $('.modal-body').append('<div class="alert alert-danger alert-dismissible fade in" role="alert">' +
                                 '<button class="close" aria-label="Close" data-dismiss="alert" type="button"><span aria-hidden="true">×</span></button>' +
@@ -109,7 +441,7 @@ var StudentResultCorrectionController = (function($) {
                         type: 'POST',
                         url: baseHttpPath + '/' + url + '/assign-to-user',
                         dataType: 'json',
-                        data: {requestGuid: guid, comments: message,  _csrf: yii.getCsrfToken()},
+                        data: {requestGuid: guid, comments: message, userid:user_id,  _csrf: yii.getCsrfToken()},
                         success: function(data, textStatus, jqXHR) {
                             if (data.success == "1") {
                                 window.location = window.location;
@@ -348,8 +680,12 @@ var StudentResultCorrectionController = (function($) {
         previewImage: function(input, targetImage){
             if (input.files && input.files[0]) {
                 var reader = new FileReader();
-                reader.onload = function(e) {
-                    $('#'+targetImage).attr('src', e.target.result);
+                reader.onload = function(e) {                              
+                    var extension = input.files[0].name.split('.').pop().toLowerCase();
+                    if(extension == 'pdf'){
+                        $('#'+targetImage).attr('src', '/static/dist/images/icons/pdf.svg');
+                    }else
+                        $('#'+targetImage).attr('src', e.target.result);                       
                 }
                 reader.readAsDataURL(input.files[0]);
             }
@@ -424,6 +760,7 @@ StudentResultCorrectionController.CreateUpdate = (function($) {
         StudentResultCorrectionController.callStudent();
         $('.upload').on('change', function () {
             var filename = $(".upload").val();
+            
             if (/^\s*$/.test(filename)) {
                 $("#supportDocument1").val('No files selected !!');
             } else {

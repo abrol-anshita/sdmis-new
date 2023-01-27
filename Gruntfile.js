@@ -101,6 +101,7 @@ module.exports = function (grunt) {
                         "backend/web/static/dev/js/exam/exam-center.js",
                         "backend/web/static/dev/js/exam/attendance.js",
                         "backend/web/static/dev/js/student-eservice/student-eservice.js",
+                        "backend/web/static/dev/js/student-result-correction/student-result-correction.js",
                         "backend/web/static/dev/js/report/account.js",
                         "backend/web/static/dev/js/study-center/study-center.js",
                         "backend/web/static/dev/js/study-center/pcp.js",
@@ -117,7 +118,7 @@ module.exports = function (grunt) {
                         "backend/web/static/dev/js/summative-assessment/summative.js",
                         "backend/web/static/dev/js/pcp-allocation/pcp-allocation.js",
                         "backend/web/static/dev/js/subject-expert/subject-expert.js",
-                        "backend/web/static/dev/js/dashboard-notification/index.js",                    
+                        "backend/web/static/dev/js/dashboard-notification/index.js"                   
                     ],
                     'frontend/web/static/dist/deploy/app.min.js': [
                         "frontend/web/static/dist/plugins/jquery/js/jquery.min.js",
@@ -147,7 +148,8 @@ module.exports = function (grunt) {
                         "frontend/web/static/dist/dev/js/common/yii.activeForm.js",
                         "frontend/web/static/dist/dev/js/tma/tma.js",
                         "frontend/web/static/dist/dev/js/subject-expert/subject-expert.js",
-                        "frontend/web/static/dist/dev/js/digital-library/digital-library.js",
+                         "frontend/web/static/dist/dev/js/result-correction/result-correction.js",
+                        "frontend/web/static/dist/dev/js/digital-library/digital-library.js"
                     ],
                     'result/web/static/default/dist/deploy/app.min.js': [
                         "result/web/static/default/dist/js/jquery.min.js",
@@ -188,7 +190,7 @@ module.exports = function (grunt) {
                         "result/web/static/dev/js/yii.activeForm.js",
                         "result/web/static/dev/js/yii.gridView.js",
                         "result/web/static/dev/js/yii.js",
-                        "result/web/static/dev/js/yii.validation.js",
+                        "result/web/static/dev/js/yii.validation.js"
                     ],
                     'ai/web/static/dist/deploy/app.min.js': [
                         "ai/web/static/dist/plugins/jquery/js/jquery.min.js",
@@ -210,7 +212,7 @@ module.exports = function (grunt) {
                         "ai/web/static/dist/dev/js/common/yii.validation.js",
                         "ai/web/static/dist/dev/js/common/yii.activeForm.js",
                         "ai/web/static/dist/dev/js/common/yii.gridView.js",
-                        "ai/web/static/dist/dev/js/common/jquery.pjax.js",
+                        "ai/web/static/dist/dev/js/common/jquery.pjax.js"
                     ]
                 }
             }

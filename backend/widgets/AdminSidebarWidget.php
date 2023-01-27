@@ -92,6 +92,12 @@ class AdminSidebarWidget extends Widget
             $this->subjectExpertMenu();
         } else if (Yii::$app->user->hasMediaUserRole()) {
             $this->mediaUserMenu();
+        }else if (Yii::$app->user->hasRCellStaffRole()) {
+            $this->RCellStaffMenu();
+        }else if (Yii::$app->user->hasResultCorrectionVeRole()) {
+            $this->ResultCorrectionVeMenu();
+        }else if (Yii::$app->user->hasDdEvaluationRole()) {
+            $this->DdEvaluationMenu();
         }
 
     }
@@ -948,6 +954,12 @@ class AdminSidebarWidget extends Widget
 //                        'target' => '_blank',
 //                    ],
                 ],
+            ],
+            'ode-attendance' => [
+                'icon' => 'fa fa-file',
+                'url' => Url::toRoute(['/report/ode/attendance']),
+                'name' => 'ODE Attendance Report',
+                'target' => '_blank',
             ],
         ];
     }
@@ -2173,6 +2185,12 @@ class AdminSidebarWidget extends Widget
                     ],
                 ],
             ],
+            'ode-attendance' => [
+                'icon' => 'fa fa-file',
+                'url' => Url::toRoute(['/report/ode/attendance']),
+                'name' => 'ODE Attendance Report',
+                'target' => '_blank',
+            ],
             'pcp-allocation' => [
                 'icon' => 'fa fa-list',
                 'url' => 'javascript:void()',
@@ -2449,6 +2467,13 @@ class AdminSidebarWidget extends Widget
                 'icon' => 'fa fa-list',
                 'url' => Url::toRoute(['/student/rc-and-ai-wise-re-allocate-tma']),
                 'name' => 'TMA Re-Allocation Process',
+            ],
+
+            'ode-attendance' => [
+                'icon' => 'fa fa-file',
+                'url' => Url::toRoute(['/report/ode/attendance']),
+                'name' => 'ODE Attendance Report',
+                'target' => '_blank',
             ],
 
             
@@ -3148,5 +3173,34 @@ class AdminSidebarWidget extends Widget
             'menu' => $this->menu,
         ]);
     }
-
+    
+    public function RCellStaffMenu(){
+        $this->menu = [
+          'student-result-correction' => [
+                'icon' => 'fa fa-universal-access',
+                'url' => Url::toRoute(['/modules/result-correction/index']),
+                'name' => 'Student Result Correction',
+            ],  
+        ]; 
+    }
+    
+    public function ResultCorrectionVeMenu(){
+        $this->menu = [
+          'student-result-correction' => [
+                'icon' => 'fa fa-universal-access',
+                'url' => Url::toRoute(['/modules/result-correction/index']),
+                'name' => 'Student Result Correction',
+            ],  
+        ]; 
+    }
+    
+    public function DdEvaluationMenu(){
+        $this->menu = [
+          'student-result-correction' => [
+                'icon' => 'fa fa-universal-access',
+                'url' => Url::toRoute(['/modules/result-correction/index']),
+                'name' => 'Student Result Correction',
+            ],  
+        ]; 
+    }
 }

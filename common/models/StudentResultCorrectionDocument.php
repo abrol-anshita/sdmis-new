@@ -15,10 +15,11 @@ class StudentResultCorrectionDocument extends BaseStudentResultCorrectionDocumen
     const IS_APPROVED_NO = 0;
     const IS_APPROVED_YES = 1;
     const IS_REJECTED_YES = 2;
-    const SUPPORTING_DOCUMENT =1;
-    const SUPPORTING_DOCUMENT2 =2;
-    const SUPPORTING_DOCUMENT3 =3;
-    const SUPPORTING_DOCUMENT4 =4;
+    const IS_RE_UPLOADED = 3;
+    const SUPPORTING_DOCUMENT = 1;
+    const SUPPORTING_DOCUMENT2 = 2;
+    const SUPPORTING_DOCUMENT3 = 3;
+    const SUPPORTING_DOCUMENT4 = 4;
     
     
     private static function findByParams($params = [])
@@ -37,8 +38,8 @@ class StudentResultCorrectionDocument extends BaseStudentResultCorrectionDocumen
             $modelAQ->andWhere($tableName . '.id =:id', [':id' => $params['id']]);
         }
 
-        if (isset($params['studentresultcorrectionId'])) {
-            $modelAQ->andWhere($tableName . '.student_result_correction_id =:studentresultcorrectionId', [':studentresultcorrectionId' => $params['studentresultcorrectionId']]);
+        if (isset($params['studentResultCorrectionId'])) {
+            $modelAQ->andWhere($tableName . '.student_result_correction_id =:studentResultCorrectionId', [':studentResultCorrectionId' => $params['studentResultCorrectionId']]);
         }
         
         if (isset($params['mediaId'])) {
@@ -87,19 +88,20 @@ class StudentResultCorrectionDocument extends BaseStudentResultCorrectionDocumen
 
     public static function findByStudentResultCorrectionId($studentresultcorrectionId, $params = [])
     {
-        return self::findByParams(\yii\helpers\ArrayHelper::merge(['studentresultcorrectionId' => $studentresultcorrectionId], $params));
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['studentResultCorrectionId' => $studentresultcorrectionId], $params));
     }
     
-    public static function SaveDocument($studentresultcorrectionId, $mediaId)
+    public static function saveDocument($studentResultCorrectionId, $mediaId, $type)
     {
-        $model = self::findByStudentresultcorrectionId($studentresultcorrectionId, [
+        $model = self::findByStudentresultcorrectionId($studentResultCorrectionId, [
             'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT,
         ]);
         if(empty($model)){
             $model = new \common\models\StudentResultCorrectionDocument();
-            $model->student_result_correction_id = $studentresultcorrectionId;
+            $model->student_result_correction_id = $studentResultCorrectionId;
             $model->is_approved = self::IS_APPROVED_YES;
             $model->media_id = $mediaId;
+            $model->type = $type;
         if($model->save()){
             return true;
         }
@@ -107,14 +109,14 @@ class StudentResultCorrectionDocument extends BaseStudentResultCorrectionDocumen
     }
     }
     
-    public static function getDocuments($studentresultcorrectionId, $params = [])
+    public static function getDocuments($studentResultCorrectionId, $params = [])
     {
         $queryParams = [
-            'selectCols' => 'student_result_correction_document.*, media.cdn_path, media.id AS mediaId, media.created_on',
+            'selectCols' => 'student_result_correction_document.*, media.cdn_path, media.id AS mediaId, media.created_on,  media.modified_on',
             'leftJoinMedia' => TRUE,
-            'studentresultcorrectionId' => $studentresultcorrectionId,
+            'studentResultCorrectionId' => $studentResultCorrectionId,
             'resultCount' => caching\ModelCache::RETURN_ALL
-        ];
+        ];  
 
         return self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
     }
@@ -130,13 +132,42 @@ class StudentResultCorrectionDocument extends BaseStudentResultCorrectionDocumen
         return 0;
     }
     
-    public static function getDocumentStatus($studentresultcorrectionId)
+    public static function getDocumentStatus($studentResultCorrectionId)
     {
         //Yii::$app->cache->executeCommand('FLUSHALL');
-        $data = \common\models\StudentResultCorrectionDocument::getDocuments($studentresultcorrectionId);
+        $data = \common\models\StudentResultCorrectionDocument::getDocuments($studentResultCorrectionId);
         $dataStatus = \yii\helpers\ArrayHelper::map($data, 'type', 'is_approved');
         
         return $dataStatus;   
     }
     
+    public static function getDocumentComment($studentResultCorrectionId = NULL)
+    {
+        $data = [];
+        if(empty($studentResultCorrectionId)){
+           return $data;
+        }
+
+        $studentResultCorrectionModel = self::findByStudentResultCorrectionId($studentResultCorrectionId, [
+            'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
+            'rejectedOnly' => true
+        ]);
+        
+        if(empty($studentResultCorrectionModel)){
+           return $data;
+        }
+
+        foreach($studentResultCorrectionModel as $value){
+            $comments = \common\models\LogStudentResultCorrection::getDocumentComments($studentResultCorrectionId, [
+                'studentResultCorrectionDocumentId' => $value['id']
+            ]);
+            if(array_key_exists($value['id'], $comments)){
+                $data[$value['type']] = $comments[$value['id']];
+            }else{
+                $data[$value['type']] = '';
+            }
+        }
+        
+        return $data;
+    }
 }

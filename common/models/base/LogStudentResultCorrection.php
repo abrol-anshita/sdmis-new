@@ -8,6 +8,7 @@ use Yii;
  * This is the model class for table "log_student_result_correction".
  *
  * @property int $student_result_correction_id
+ * @property int|null $student_result_correctiion_document_id
  * @property string|null $application_type
  * @property int $application_status
  * @property string|null $comments
@@ -19,6 +20,7 @@ use Yii;
  * @property string|null $useragent
  * @property int|null $created_on
  *
+ * @property StudentResultCorrectionDocument $studentResultCorrectiionDocument
  * @property StudentResultCorrection $studentResultCorrection
  * @property User $userBy
  */
@@ -39,11 +41,12 @@ class LogStudentResultCorrection extends \yii\db\ActiveRecord
     {
         return [
             [['student_result_correction_id', 'application_status'], 'required'],
-            [['student_result_correction_id', 'application_status', 'user_by', 'created_on'], 'integer'],
+            [['student_result_correction_id', 'student_result_correctiion_document_id', 'application_status', 'user_by', 'created_on'], 'integer'],
             [['application_type', 'device_type'], 'string', 'max' => 20],
             [['comments', 'old_value', 'new_value'], 'string', 'max' => 500],
             [['ip_address'], 'string', 'max' => 15],
             [['useragent'], 'string', 'max' => 255],
+            [['student_result_correctiion_document_id'], 'exist', 'skipOnError' => true, 'targetClass' => StudentResultCorrectionDocument::className(), 'targetAttribute' => ['student_result_correctiion_document_id' => 'id']],
             [['student_result_correction_id'], 'exist', 'skipOnError' => true, 'targetClass' => StudentResultCorrection::className(), 'targetAttribute' => ['student_result_correction_id' => 'id']],
             [['user_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['user_by' => 'id']],
         ];
@@ -56,6 +59,7 @@ class LogStudentResultCorrection extends \yii\db\ActiveRecord
     {
         return [
             'student_result_correction_id' => 'Student Result Correction ID',
+            'student_result_correctiion_document_id' => 'Student Result Correctiion Document ID',
             'application_type' => 'Application Type',
             'application_status' => 'Application Status',
             'comments' => 'Comments',
@@ -67,6 +71,16 @@ class LogStudentResultCorrection extends \yii\db\ActiveRecord
             'useragent' => 'Useragent',
             'created_on' => 'Created On',
         ];
+    }
+
+    /**
+     * Gets query for [[StudentResultCorrectiionDocument]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getStudentResultCorrectiionDocument()
+    {
+        return $this->hasOne(StudentResultCorrectionDocument::className(), ['id' => 'student_result_correctiion_document_id']);
     }
 
     /**

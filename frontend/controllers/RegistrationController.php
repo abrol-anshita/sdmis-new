@@ -164,10 +164,13 @@ class RegistrationController extends AppController
         $skipOtpCategories = $model->checkSkipOtp();
         $model->validate_otp = 1;
         
+        $courseCode = null;
         if (!empty($this->_studentModel->guid)) {
+            $courseCode = $this->_studentModel->course_code;
             $model->loadBasicDetails();
             $model->loadAddressDetails($this->studentId);
         } else {
+            $courseCode = $indexList['course_code'];
             $model->setBasicDetailAttributes($indexList);
         }
         
@@ -189,7 +192,7 @@ class RegistrationController extends AppController
         }else {
             $model->scenario = RegistrationForm::SCENARIO_SECOND_STEP;
         }
-        if(in_array($indexList['is_special_category'], $skipOtpCategories)){
+        if(is_array($indexList) && in_array($indexList['is_special_category'], $skipOtpCategories)){
             $params['is_special_category'] = $indexList['is_special_category'];
             $model->validate_otp = 0;
         }
@@ -217,7 +220,7 @@ class RegistrationController extends AppController
             $this->setErrorMessage(\components\Helper::convertModelErrorsToString($model->getErrors()));
         }
         // var_dump($token);die;
-        return $this->render('_basic-detail', ['model' => $model, 'courseCode' => $indexList['course_code'], 'validateOtp' => $model->validate_otp, 'token' => $token]);
+        return $this->render('_basic-detail', ['model' => $model, 'courseCode' => $courseCode, 'validateOtp' => $model->validate_otp, 'token' => $token]);
     }
 
     public function actionOptionalDetail()
@@ -2093,7 +2096,7 @@ class RegistrationController extends AppController
 
     public function actionPublicExamRecheckReval()
     {
-        throw new \components\exceptions\AppException('Recheck/Re-evaluation of public exam is now closed!!');
+       // throw new \components\exceptions\AppException('Recheck/Re-evaluation of public exam is now closed!!');
         
         if(!Yii::$app->student->isGuest){
             return $this->redirect(['/home/pay-public-exam-recheck', 'guid' => $this->_studentModel->guid]);

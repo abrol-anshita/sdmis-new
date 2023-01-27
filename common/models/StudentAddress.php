@@ -132,7 +132,7 @@ class StudentAddress extends BaseStudentAddress
                 $correspondenceAddress = self::findByStudentId($studentId, [
                     'addressType' => self::TYPE_CORRESPONDENCE
                 ]);
-                
+                if(!empty($correspondenceAddress)){
                 $list['correspondenceAddress'] = [
                     'house_number' => $correspondenceAddress['house_number'],
                     'street' => $correspondenceAddress['street'],
@@ -143,6 +143,7 @@ class StudentAddress extends BaseStudentAddress
                     'std_code' => $correspondenceAddress['std_code'],
                     'telephone' => $correspondenceAddress['telephone'],
                 ];
+                }
             }
         }
         return $list;

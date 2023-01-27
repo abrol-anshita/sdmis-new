@@ -16,6 +16,7 @@ use Yii;
  * @property string|null $previous_details
  * @property string|null $updated_details
  * @property string|null $request_id
+ * @property int|null $mapped_centre_code
  * @property int|null $assigned_user_id
  * @property string|null $comments
  * @property int $status
@@ -29,6 +30,7 @@ use Yii;
  * @property User $assignedUser
  * @property Student $createdBy
  * @property LogStudentResultCorrection[] $logStudentResultCorrections
+ * @property Regional $mappedCentreCode
  * @property ResultCorrection $resultCorrection
  * @property Student $student
  * @property StudentFee $studentFee
@@ -52,12 +54,13 @@ class StudentResultCorrection extends \yii\db\ActiveRecord
     {
         return [
             [['guid', 'result_correction_id', 'student_id', 'subject_code', 'student_fee_id'], 'required'],
-            [['result_correction_id', 'student_id', 'subject_code', 'student_fee_id', 'assigned_user_id', 'status', 'status_on', 'status_by', 'verified_on', 'verified_by', 'created_by', 'created_on'], 'integer'],
+            [['result_correction_id', 'student_id', 'subject_code', 'student_fee_id', 'mapped_centre_code', 'assigned_user_id', 'status', 'status_on', 'status_by', 'verified_on', 'verified_by', 'created_by', 'created_on'], 'integer'],
             [['guid'], 'string', 'max' => 36],
             [['previous_details', 'updated_details', 'comments'], 'string', 'max' => 500],
             [['request_id'], 'string', 'max' => 13],
             [['guid'], 'unique'],
             [['request_id'], 'unique'],
+            [['mapped_centre_code'], 'exist', 'skipOnError' => true, 'targetClass' => Regional::className(), 'targetAttribute' => ['mapped_centre_code' => 'code']],
             [['assigned_user_id'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['assigned_user_id' => 'id']],
             [['result_correction_id'], 'exist', 'skipOnError' => true, 'targetClass' => ResultCorrection::className(), 'targetAttribute' => ['result_correction_id' => 'id']],
             [['created_by'], 'exist', 'skipOnError' => true, 'targetClass' => Student::className(), 'targetAttribute' => ['created_by' => 'id']],
@@ -82,6 +85,7 @@ class StudentResultCorrection extends \yii\db\ActiveRecord
             'previous_details' => 'Previous Details',
             'updated_details' => 'Updated Details',
             'request_id' => 'Request ID',
+            'mapped_centre_code' => 'Mapped Centre Code',
             'assigned_user_id' => 'Assigned User ID',
             'comments' => 'Comments',
             'status' => 'Status',
@@ -122,6 +126,16 @@ class StudentResultCorrection extends \yii\db\ActiveRecord
     public function getLogStudentResultCorrections()
     {
         return $this->hasMany(LogStudentResultCorrection::className(), ['student_result_correction_id' => 'id']);
+    }
+
+    /**
+     * Gets query for [[MappedCentreCode]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getMappedCentreCode()
+    {
+        return $this->hasOne(Regional::className(), ['code' => 'mapped_centre_code']);
     }
 
     /**

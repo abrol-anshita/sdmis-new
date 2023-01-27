@@ -1,0 +1,22 @@
+<div id="notificationModal"  class="modal modal__wrapper fade" tabindex="-1" role="dialog"  aria-labelledby="gridSystemModalLabel" style="z-index: 1060;">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+                <h4 class="modal-title"><i class="fa fa-bell"></i>Message</h4>
+            </div>
+            <div class="modal-body">
+                <p class="notyMessage">Comments</p>
+                <div class="form-group">
+                     <textarea id="reason" class="form-control"></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="button grey small" data-dismiss="modal">Cancel</button>
+                <button type="button" class="button blue small confirmMessage">Confirm</button>
+            </div>
+        </div>
+    </div>
+</div>

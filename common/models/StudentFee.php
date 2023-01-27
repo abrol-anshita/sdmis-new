@@ -128,6 +128,9 @@ class StudentFee extends BaseStudentFee
         if (isset($params['accountHead'])) {
             $modelAQ->andWhere($tableName . '.account_head =:accountHead', [':accountHead' => $params['accountHead']]);
         }
+        if (isset($params['academicYearCode'])) {
+            $modelAQ->andWhere($tableName . '.academic_year_code =:academicYearCode', [':academicYearCode' => $params['academicYearCode']]);
+        }
         if (isset($params['accountSubHead'])) {
             $modelAQ->andWhere($tableName . '.account_sub_head =:accountSubHead', [':accountSubHead' => $params['accountSubHead']]);
         }

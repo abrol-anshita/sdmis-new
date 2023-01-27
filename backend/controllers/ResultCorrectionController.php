@@ -15,7 +15,13 @@ use common\models\search\ResultCorrectionSearch;
 
 class ResultCorrectionController extends AdminController
 {
-     public function beforeAction($action)
+    /**
+     * 
+     * @param type $action
+     * @return type
+     * @throws \components\exceptions\AppException
+     */
+    public function beforeAction($action)
     {
         if (!Yii::$app->user->hasAdminRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
@@ -23,6 +29,10 @@ class ResultCorrectionController extends AdminController
         return parent::beforeAction($action);
     }
     
+    /**
+     * 
+     * @return type
+     */
     public function actionIndex()
     {
        $searchModel = new ResultCorrectionSearch;
@@ -33,6 +43,11 @@ class ResultCorrectionController extends AdminController
         ]);
     }
     
+    /**
+     * 
+     * @param type $guid
+     * @return type
+     */
     public function actionSave($guid = NULL)
     {
         if ($guid !== NULL) {
@@ -56,6 +71,12 @@ class ResultCorrectionController extends AdminController
         return $this->render('save', ['model' => $model]);
     }
     
+    /**
+     * 
+     * @param type $guid
+     * @return type
+     * @throws \components\exceptions\AppException
+     */
     public function actionDelete($guid)
     {
         $model = $this->findByModel($guid);
@@ -70,6 +91,12 @@ class ResultCorrectionController extends AdminController
         }
     }
     
+    /**
+     * 
+     * @param type $guid
+     * @return type
+     * @throws \components\exceptions\AppException
+     */
     public function actionStatus($guid)
     {
         try {
@@ -85,6 +112,12 @@ class ResultCorrectionController extends AdminController
         }
     }
     
+    /**
+     * 
+     * @param type $guid
+     * @return type
+     * @throws \components\exceptions\AppException
+     */
     private function findByModel($guid)
     {
         $model = ResultCorrection::findByGuid($guid, [

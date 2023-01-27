@@ -120,6 +120,9 @@ class Student extends BaseStudent implements IdentityInterface
     const VOS_PAY_STATUS_UNPAID = 0;
     const VOS_PAY_STATUS_PAID = 1;
     
+    const IS_APPEAR_YES = 1;
+    const IS_APPEAR_NO = 0;
+    
     const IDENTITY_TYPE_TEJASVANI = 'tejasvani_no';
     
     public $jobError;
@@ -501,7 +504,14 @@ class Student extends BaseStudent implements IdentityInterface
                 }
             }
         }
-
+//        if (!empty($params['regionalCode'])) {
+//            if(is_array($params['regionalCode'])){
+//                $modelAQ->andWhere(['IN', $tableName . '.regional_code', $params['regionalCode']]);
+//            }else{
+//                $modelAQ->andWhere($tableName . '.regional_code =:regionalCode', [':regionalCode' => $params['regionalCode']]);            }
+//
+//        }
+        
         if (isset($params['regionalCode'])) {
             $modelAQ->andWhere($tableName . '.regional_code =:regionalCode', [':regionalCode' => $params['regionalCode']]);
         }

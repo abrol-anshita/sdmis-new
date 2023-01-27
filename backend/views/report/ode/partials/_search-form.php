@@ -31,6 +31,15 @@ if(Yii::$app->user->hasExamCenterRole()){
     }
 }
 
+if (Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole()) {
+    $userConnection = UserConnection::findByUserId(Yii::$app->user->id);
+    if(!empty($userConnection)){
+        $regionalCenterCode = $userConnection['regional_code'];
+        $examCenterList = ExamCenter::getExamCenterDropdown(['regionalCode' => $regionalCenterCode]);
+        $regionalList = Regional::getRegionalCenterDropdown(['code' => $regionalCenterCode]);
+        $model->regional_code = $regionalCenterCode;
+    }
+}
 
 
 $form = \yii\bootstrap\ActiveForm::begin([

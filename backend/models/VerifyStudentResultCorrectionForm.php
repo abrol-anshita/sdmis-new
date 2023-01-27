@@ -4,7 +4,7 @@ namespace backend\models;
 use Yii;
 use yii\base\Model;
 use common\models\Student;
-
+use common\models\caching\ModelCache;
 /**
  * VerifyResultCorrection Form
  */
@@ -26,7 +26,7 @@ class VerifyStudentResultCorrectionForm extends Model
         return [
             [['student_result_correction_id','comments'], 'safe'],
             [['supporting_document','supporting_document_2','supporting_document_3','supporting_document_4'],
-                'file', 'extensions' => ['png', 'jpg', 'jpeg', 'gif'], 'maxSize' => 1024 * 1024],
+                'file', 'extensions' => ['pdf', 'png', 'jpg', 'jpeg', 'gif'], 'maxSize' => 10 * 1024 * 1024, 'tooBig'=>'The file size is too big. its size cannot exceed 5 mb.'],
         ];
     }
 
@@ -59,17 +59,47 @@ class VerifyStudentResultCorrectionForm extends Model
         }
         return 0;
     }
-    
-    
-    public function saveDocuments($resultCorrectionId, $docs){
+        
+    public function saveDocuments($resultCorrectionId, $docs,$status){
+        $i = 1;
         foreach($docs as $doc)
         {
             $studentResultDocument = new \common\models\StudentResultCorrectionDocument;
             $studentResultDocument->student_result_correction_id = $resultCorrectionId;
             $studentResultDocument->media_id = $doc;
+            $studentResultDocument->type = $i;
+            $studentResultDocument->is_approved = $status;
             $studentResultDocument->save();
+            $i++;
         }
     }
     
+    public function loadUploads($guid)
+    {   
+        $studentResultCorrection = \common\models\StudentResultCorrection::findByGuid($guid, [
+                            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
+        
+        $studentDocument = \common\models\StudentResultCorrectionDocument::findByStudentResultCorrectionId($studentResultCorrection->id);
+        if(!empty($studentDocument)){
+            $docs = \yii\helpers\ArrayHelper::getColumn($studentDocument, 'type');
+            if (in_array(\common\models\StudentResultCorrectionDocument::SUPPORTING_DOCUMENT, $docs))
+            {
+                $this->supporting_document = 1;
+            }
+            if (in_array(\common\models\StudentResultCorrectionDocument::SUPPORTING_DOCUMENT2, $docs))
+            {
+                $this->supporting_document_2 = 2;
+            }
+            if (in_array(\common\models\StudentResultCorrectionDocument::SUPPORTING_DOCUMENT3, $docs))
+            {
+                $this->supporting_document_3 = 3;
+            }
+            if (in_array(\common\models\StudentResultCorrectionDocument::SUPPORTING_DOCUMENT4, $docs))
+            {
+                $this->supporting_document_4 = 4;
+            }
+        }
+        //echo "<pre>";print_r($docs);exit;
+    }
    
 }

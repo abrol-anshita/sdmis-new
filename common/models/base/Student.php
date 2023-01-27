@@ -106,6 +106,7 @@ use Yii;
  * @property int|null $is_processed
  * @property int|null $beanstalk_job_id
  * @property string|null $otp_token
+ * @property int|null $is_appear
  * @property int|null $is_result
  * @property int|null $modified_by
  * @property int|null $created_by
@@ -152,6 +153,8 @@ use Yii;
  * @property ListType $extraCurricular
  * @property ListType $fatherEducationalQualification
  * @property ListType $geographicalArea
+ * @property LogStudentApi[] $logStudentApis
+ * @property LogStudentProfile[] $logStudentProfiles
  * @property LogSubjectExpertAssignment[] $logSubjectExpertAssignments
  * @property LogUserActivity[] $logUserActivities
  * @property Medium $mediumCode
@@ -179,6 +182,7 @@ use Yii;
  * @property StudentConsent[] $studentConsents
  * @property StudentDocumentArchive[] $studentDocumentArchives
  * @property StudentDocument[] $studentDocuments
+ * @property StudentEdmingle[] $studentEdmingles
  * @property StudentEservice[] $studentEservices
  * @property StudentEservice[] $studentEservices0
  * @property StudentEservice[] $studentEservices1
@@ -190,6 +194,8 @@ use Yii;
  * @property StudentFreeExamSubject[] $studentFreeExamSubjects
  * @property StudentPreviousSubject[] $studentPreviousSubjects
  * @property StudentRecheckSubject[] $studentRecheckSubjects
+ * @property StudentResultCorrection[] $studentResultCorrections
+ * @property StudentResultCorrection[] $studentResultCorrections0
  * @property StudentResult[] $studentResults
  * @property StudentStudyCenter[] $studentStudyCenters
  * @property StudentSubjectTmaLog[] $studentSubjectTmaLogs
@@ -204,7 +210,6 @@ use Yii;
  * @property Subject[] $subjectCodes
  * @property Subject[] $subjectCodes0
  * @property Trade $trade
- * @property Transaction[] $transactions
  * @property User $verifiedBy
  * @property Board $xBoard
  */
@@ -224,7 +229,7 @@ class Student extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [['admission_type', 'academic_year_code', 'stream_code', 'block_code', 'course_code', 'trade_id', 'regional_code', 'study_center_id', 'existing_learner', 'medium_code', 'same_as_permanent_address', 'social_class_id', 'is_exserviceman', 'disability_id', 'disadvantage_group_id', 'orphan_id', 'mother_tongue_id', 'nationality_id', 'religion_id', 'previous_qualification_id', 'part_admission', 'father_educational_qualification_id', 'mother_educational_qualification_id', 'residence_place_id', 'geographical_area_id', 'employment_id', 'extra_curricular_id', 'annual_family_income_id', 'economically_backward_class_id', 'persuing_pilot_licence', 'is_toc', 'marksheet_received', 'previous_qualification_status', 'previous_board', 'x_passing_year', 'x_passing_month', 'x_board', 'is_enrolled_in_science', 'is_email_verified', 'is_mobile_verified', 'exam_center', 'exam_center_country', 'exam_center_state', 'exam_center_district', 'study_center_country', 'study_center_state', 'study_center_district', 'is_books_sent', 'is_books_received', 'form_step', 'application_status', 'pay_status', 'vos_pay_status', 'is_ai_register', 'is_nepia', 'command_id', 'is_army_ward', 'is_active', 'is_deleted', 'is_ftl', 'is_api', 'is_processed', 'beanstalk_job_id', 'is_result', 'modified_by', 'created_by', 'modified_on', 'created_on', 'is_nta', 'is_self_certificate', 'is_jail', 'is_exam_fee', 'is_toc_fee_due', 'is_special_category', 'parent_child_id', 'alternate_mobile', 'failed_attempt', 'failed_timestamp', 'pcp_centre_id', 'approved_by', 'verified_by'], 'integer'],
+            [['admission_type', 'academic_year_code', 'stream_code', 'block_code', 'course_code', 'trade_id', 'regional_code', 'study_center_id', 'existing_learner', 'medium_code', 'same_as_permanent_address', 'social_class_id', 'is_exserviceman', 'disability_id', 'disadvantage_group_id', 'orphan_id', 'mother_tongue_id', 'nationality_id', 'religion_id', 'previous_qualification_id', 'part_admission', 'father_educational_qualification_id', 'mother_educational_qualification_id', 'residence_place_id', 'geographical_area_id', 'employment_id', 'extra_curricular_id', 'annual_family_income_id', 'economically_backward_class_id', 'persuing_pilot_licence', 'is_toc', 'marksheet_received', 'previous_qualification_status', 'previous_board', 'x_passing_year', 'x_passing_month', 'x_board', 'is_enrolled_in_science', 'is_email_verified', 'is_mobile_verified', 'exam_center', 'exam_center_country', 'exam_center_state', 'exam_center_district', 'study_center_country', 'study_center_state', 'study_center_district', 'is_books_sent', 'is_books_received', 'form_step', 'application_status', 'pay_status', 'vos_pay_status', 'is_ai_register', 'is_nepia', 'command_id', 'is_army_ward', 'is_active', 'is_deleted', 'is_ftl', 'is_api', 'is_processed', 'beanstalk_job_id', 'is_appear', 'is_result', 'modified_by', 'created_by', 'modified_on', 'created_on', 'is_nta', 'is_self_certificate', 'is_jail', 'is_exam_fee', 'is_toc_fee_due', 'is_special_category', 'parent_child_id', 'alternate_mobile', 'failed_attempt', 'failed_timestamp', 'pcp_centre_id', 'approved_by', 'verified_by'], 'integer'],
             [['stream_code', 'course_code', 'name', 'father_name', 'mother_name', 'date_of_birth', 'gender', 'mobile_no', 'master_name'], 'required'],
             [['date_of_birth', 'books_received_response_date', 'publisher_download_date', 'registration_date'], 'safe'],
             [['gender', 'publishers_comments'], 'string'],
@@ -390,6 +395,7 @@ class Student extends \yii\db\ActiveRecord
             'is_processed' => 'Is Processed',
             'beanstalk_job_id' => 'Beanstalk Job ID',
             'otp_token' => 'Otp Token',
+            'is_appear' => 'Is Appear',
             'is_result' => 'Is Result',
             'modified_by' => 'Modified By',
             'created_by' => 'Created By',
@@ -616,6 +622,26 @@ class Student extends \yii\db\ActiveRecord
     public function getGeographicalArea()
     {
         return $this->hasOne(ListType::className(), ['id' => 'geographical_area_id']);
+    }
+
+    /**
+     * Gets query for [[LogStudentApis]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getLogStudentApis()
+    {
+        return $this->hasMany(LogStudentApi::className(), ['student_id' => 'id']);
+    }
+
+    /**
+     * Gets query for [[LogStudentProfiles]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getLogStudentProfiles()
+    {
+        return $this->hasMany(LogStudentProfile::className(), ['student_id' => 'id']);
     }
 
     /**
@@ -889,6 +915,16 @@ class Student extends \yii\db\ActiveRecord
     }
 
     /**
+     * Gets query for [[StudentEdmingles]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getStudentEdmingles()
+    {
+        return $this->hasMany(StudentEdmingle::className(), ['student_id' => 'id']);
+    }
+
+    /**
      * Gets query for [[StudentEservices]].
      *
      * @return \yii\db\ActiveQuery
@@ -996,6 +1032,26 @@ class Student extends \yii\db\ActiveRecord
     public function getStudentRecheckSubjects()
     {
         return $this->hasMany(StudentRecheckSubject::className(), ['student_id' => 'id']);
+    }
+
+    /**
+     * Gets query for [[StudentResultCorrections]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getStudentResultCorrections()
+    {
+        return $this->hasMany(StudentResultCorrection::className(), ['created_by' => 'id']);
+    }
+
+    /**
+     * Gets query for [[StudentResultCorrections0]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getStudentResultCorrections0()
+    {
+        return $this->hasMany(StudentResultCorrection::className(), ['student_id' => 'id']);
     }
 
     /**
@@ -1136,16 +1192,6 @@ class Student extends \yii\db\ActiveRecord
     public function getTrade()
     {
         return $this->hasOne(Trade::className(), ['id' => 'trade_id']);
-    }
-
-    /**
-     * Gets query for [[Transactions]].
-     *
-     * @return \yii\db\ActiveQuery
-     */
-    public function getTransactions()
-    {
-        return $this->hasMany(Transaction::className(), ['student_id' => 'id']);
     }
 
     /**

@@ -69,7 +69,7 @@ $this->registerJs('CropController.crop();');
                         <div class="adm-c-sectionHeader__label">
                             <div class="adm-c-sectionHeader__label__title fs16__medium">Documents</div>
                         </div>
-                        <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole() || \Yii::$app->user->hasOnDemandMakerRole() || Yii::$app->user->hasMakerRole()): ?>
+                        <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole() || \Yii::$app->user->hasRegionalCenterRole() || \Yii::$app->user->hasOnDemandMakerRole() || \Yii::$app->user->hasOnDemandCheckerRole() || Yii::$app->user->hasNepiaMakerRole() || Yii::$app->user->hasNepiaCheckerRole() || Yii::$app->user->hasMakerRole()): ?>
                         <a class="icon text-success" href="<?= \yii\helpers\Url::toRoute(['document-archive', 'guid' => $model->guid]) ?>"> <span class="fa fa-archive"></span> Document Archive </a>
                         <?php endif; ?>
                     </div>
@@ -111,7 +111,7 @@ $this->registerJs('CropController.crop();');
                                         <?php if ($doc['is_approved'] && $doc['is_approved'] == \common\models\StudentDocument::IS_APPROVED_YES): ?>
                                             <a class="approve " href="javascript:;"><i class="fa fa-check"></i>Approved</a>
                                         <?php elseif ($doc['is_approved'] == \common\models\StudentDocument::IS_REJECTED_YES): ?>
-                                            <?php
+                                             <?php
                                                 if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasOnDemandMakerRole() || Yii::$app->user->hasNepiaMakerRole()) :
                                             ?>
                                                 <a class="approve reApproveDoc" href="javascript:;"><i class="fa fa-check"></i>Re Approve</a>
@@ -250,7 +250,7 @@ $this->registerJs('CropController.crop();');
                     <li class="adm-c-readOnly__screen__container__list">
                         <div class="field-label">Regional Centre</div>
                     
-                        <div class="field-value"><?= $model->regional_code. ' - '. $model->regionalCode->name ?></div>
+                        <div class="field-value"><?= !empty($model->regional_code) ? $model->regional_code. ' - '. $model->regionalCode->name : '' ?></div>
                     </li>
                     <li class="adm-c-readOnly__screen__container__list">
                         <div class="field-label">Reference No</div>

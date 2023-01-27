@@ -12,6 +12,10 @@ class StudentResultCorrection extends BaseStudentResultCorrection
     const IS_NOT_PROCESS = 0;
     const STATUS_VERIFIED = 1;
     const STATUS_ASSIGNED = 2;
+    const STATUS_APPROVED = 3;
+    const STATUS_REJECTED = 4;
+    const DOC_REQUIRED = 5;
+    const IS_FORWARD = 6;
     /**
      * @inheritdoc
      */
@@ -68,7 +72,11 @@ class StudentResultCorrection extends BaseStudentResultCorrection
         if (isset($params['guid'])) {
             $modelAQ->andWhere($tableName . '.guid =:guid', [':guid' => $params['guid']]);
         }
-
+        
+        if (isset($params['userId'])) {
+            $modelAQ->andWhere($tableName . '.assigned_user_id =:userId', [':userId' => $params['userId']]);
+        }
+        
         if (isset($params['studentId'])) {
             $modelAQ->andWhere($tableName . '.student_id =:studentId', [':studentId' => $params['studentId']]);
         }
@@ -143,7 +151,12 @@ class StudentResultCorrection extends BaseStudentResultCorrection
     {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['guid' => $guid], $params));
     }
-
+    
+    public static function findByUserId($userId, $params = [])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['userId' => $userId], $params));
+    }
+    
     public static function findByStudentId($studentId, $params = [])
     {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['studentId' => $studentId], $params));
@@ -154,7 +167,8 @@ class StudentResultCorrection extends BaseStudentResultCorrection
         return [
             self::IS_NOT_PROCESS => 'Pending',
             self::STATUS_VERIFIED => 'Verified',
-            self::STATUS_ASSIGNED => 'Assigned'
+            self::STATUS_ASSIGNED => 'Assigned',
+            self::STATUS_APPROVED => 'Approved'
         ];
     }
     
@@ -264,7 +278,7 @@ class StudentResultCorrection extends BaseStudentResultCorrection
     {
         $params = [
             'selectCols' => array('student.name', 'student.enrollment_no', 'student.reference_no','student_result_correction.subject_code','subject.name', 'student_result_correction.updated_details', 'student_result_correction.previous_details', 'student_result_correction.id', 'student_result_correction.request_id', 'transaction.amount', 'transaction.created_on', 'transaction.gateway_id'
-                , 'transaction.transaction_id', 'transaction.response', 'student_result_correction.result_correction_id', 'transaction.status', 'transaction.type', 'student_fee.module'),
+                , 'transaction.transaction_id', 'transaction.response', 'student_result_correction.result_correction_id', 'transaction.status', 'transaction.type', 'student_fee.module','result_correction.title'),
             'guid' => $guid,
             'joinStudent' => TRUE,
             'joinStudentFee' => TRUE,
@@ -277,5 +291,19 @@ class StudentResultCorrection extends BaseStudentResultCorrection
 
         $result = self::findByParams($params);
         return $result;
+    }
+    public function saveNotification($data)
+    {
+        try {
+            $model = new StudentResultCorrection;
+            $model->setAttributes($data);
+            if ($model->save()) {
+                return $model->id;
+            }
+        }
+        catch (Exception $ex) {
+            throw $ex;
+        }
+        return FALSE;
     }
 }

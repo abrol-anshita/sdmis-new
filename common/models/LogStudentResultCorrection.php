@@ -76,6 +76,14 @@ class LogStudentResultCorrection extends BaseLogStudentResultCorrection
         if (isset($params['studentResultCorrectionId'])) {
             $modelAQ->andWhere($tableName . '.student_result_correction_id =:studentResultCorrectionId', [':studentResultCorrectionId' => $params['studentResultCorrectionId']]);
         }
+        
+        if (isset($params['studentResultCorrectionDocumentId'])) {
+            $modelAQ->andWhere($tableName . '.student_result_correction_document_id =:studentResultCorrectionDocumentId', [':studentResultCorrectionDocumentId' => $params['studentResultCorrectionDocumentId']]);
+        }
+        
+        if (isset($params['joinStudentResultCorrectionDocument'])) {
+            $modelAQ->innerJoin('student_result_correction_document', 'student_result_correction_document.id = student_result_correction_document.student_result_correction_document_id');
+        }
 
         if (isset($params['applicationStatus'])) {
             $modelAQ->andWhere($tableName . '.application_status =:applicationStatus', [':applicationStatus' => $params['applicationStatus']]);
@@ -148,7 +156,7 @@ class LogStudentResultCorrection extends BaseLogStudentResultCorrection
     }
 
     
-    public function findByStudentResultCorrection($studentResultCorrectionId, $params = [])
+    public function findByStudentResultCorrectionId($studentResultCorrectionId, $params = [])
     {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['studentResultCorrectionId' => $studentResultCorrectionId],$params));
     }
@@ -251,6 +259,29 @@ class LogStudentResultCorrection extends BaseLogStudentResultCorrection
         
         return self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
     }
-
+    
+    public static function getDocumentComments($studentresultcorrectionId = NULL, $params = [])
+    {
+        $data = [];
+        if(empty($studentresultcorrectionId)){
+            return $data;
+        }
+        
+        $postParams = [
+            'studentresultcorrectionId' => $studentresultcorrectionId,
+            'orderBy' => ['student_result_correction_id' => SORT_DESC]
+        ];
+        
+        if(!empty($params['studentResultCorrectionDocumentId'])){
+            $postParams['studentResultCorrectionDocumentId'] = $params['studentResultCorrectionDocumentId'];
+        }
+        $modelData = self::findByParams($postParams);
+        if(empty($modelData)){
+            return $data;
+        }
+        $data[$modelData['student_result_correction_document_id']] = $modelData['comments'];
+        
+        return $data;
+    }
 }
 

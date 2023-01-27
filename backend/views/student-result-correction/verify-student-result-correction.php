@@ -11,6 +11,13 @@ $this->title = $title;
 $this->params['breadcrumb'][] = ['label' => 'Dashboard', 'url' => Url::toRoute(['/home/index'])];
 $this->params['breadcrumb'][] = ['label' => $label, 'url' =>$url];
 $this->params['breadcrumb'][] = ['label' => $title, 'class' => 'active'];
+
+$docStatus = common\models\StudentResultCorrection::DOC_REQUIRED;
+$appStatus = [
+    common\models\StudentResultCorrection::STATUS_APPROVED,
+    common\models\StudentResultCorrection::STATUS_VERIFIED,
+    common\models\StudentResultCorrection::STATUS_REJECTED
+];
 ?>
 <?= \backend\widgets\breadcrumb\BreadcrumbWidget::widget() ?>
 <div class="adm-c-mainContainer">   
@@ -27,17 +34,20 @@ $this->params['breadcrumb'][] = ['label' => $title, 'class' => 'active'];
             ]);
         ?>   
 <div class="adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col2">
-    <div class="row">     
-        <div class="col-6 document__withdata">
+    <div class="row">
+        <?php if(common\models\StudentResultCorrection::DOC_REQUIRED || common\models\StudentResultCorrection::IS_NOT_PROCESS): ?>
+        <div class="col-6 document__withdata">           
             <?=
                     $form->field($model, 'supporting_document', [
-                    'template' => "{label}\n <div class='custom-upload'><input id='supportDocument1' type='text' class='form-control is__form__field inputUpload' placeholder='Upload your file' /><label><span class='custom-upload--button'><i class='fa fa-upload'></i> Browse…{input}</span></label></div> <span class='upload-info'>(Type: JPG/JPEG/PNG/GIF, Max Size : 1MB)</span> \n{hint}\n{error}",
+                    'template' => "{label}\n <div class='custom-upload'><input id='supportDocument1' type='text' class='form-control is__form__field inputUpload' placeholder='Upload your file' /><label><span class='custom-upload--button'><i class='fa fa-upload'></i> Browse…{input}</span></label></div> <span class='upload-info'>(Type: JPG/JPEG/PNG/GIF/PDF, Max Size : 5MB)</span> \n{hint}\n{error}",
                     'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']]
                     )
                     ->fileInput(['class' => 'd-none upload',])
                     ->label("<span class='is__form__label--title'>Supporting Document 1</span>")
-            ?>
+            ?>           
         </div>
+        <?php endif; ?>
+       
         <div class="col-6 document__withdata"">
             <div class="document__data--image">
                 <h4>Preview</h4>
@@ -45,17 +55,23 @@ $this->params['breadcrumb'][] = ['label' => $title, 'class' => 'active'];
                     <img height="100px" width="100px" id="support-document-image1" src="<?= Yii::$app->params['staticHttpPath'] . '/dist/images/avatar.png' ?>">
                 </figure>
             </div>
-        </div>           
-        <div class="col-6 document__withdata">  
+           
+        </div> 
+      
+        <?= $form->field($model, 'supporting_document')->hiddenInput()->label(false); ?>
+        <?php if(common\models\StudentResultCorrection::DOC_REQUIRED || common\models\StudentResultCorrection::IS_NOT_PROCESS): ?>
+        <div class="col-6 document__withdata">             
             <?=
                     $form->field($model, 'supporting_document_2', [
-                    'template' => "{label}\n <div class='custom-upload'><input id='supportDocument2' type='text' class='form-control is__form__field inputUpload' placeholder='Upload your file' /><label><span class='custom-upload--button'><i class='fa fa-upload'></i> Browse…{input}</span></label></div> <span class='upload-info'>(Type: JPG/JPEG/PNG/GIF, Max Size : 1MB)</span> \n{hint}\n{error}",
+                    'template' => "{label}\n <div class='custom-upload'><input id='supportDocument2' type='text' class='form-control is__form__field inputUpload' placeholder='Upload your file' /><label><span class='custom-upload--button'><i class='fa fa-upload'></i> Browse…{input}</span></label></div> <span class='upload-info'>(Type: JPG/JPEG/PNG/GIF/PDF, Max Size : 5MB)</span> \n{hint}\n{error}",
                     'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']]
                     )
                     ->fileInput(['class' => 'd-none upload2',])
                     ->label("<span class='is__form__label--title'>Supporting Document 2</span>")
-            ?>
+            ?>            
         </div>
+        <?php endif; ?>
+       
         <div class="col-6 document__withdata"">
             <div class="document__data--image">
                 <h4>Preview</h4>
@@ -63,17 +79,23 @@ $this->params['breadcrumb'][] = ['label' => $title, 'class' => 'active'];
                     <img height="100px" width="100px" id="support-document-image2" src="<?= Yii::$app->params['staticHttpPath'] . '/dist/images/avatar.png' ?>">
                 </figure>
             </div>
-        </div>           
-        <div class="col-6 document__withdata">     
+           
+        </div> 
+       
+        <?= $form->field($model, 'supporting_document_2')->hiddenInput()->label(false); ?>
+        <?php if(common\models\StudentResultCorrection::DOC_REQUIRED || common\models\StudentResultCorrection::IS_NOT_PROCESS): ?>
+        <div class="col-6 document__withdata">           
             <?=
                     $form->field($model, 'supporting_document_3', [
-                    'template' => "{label}\n <div class='custom-upload'><input id='supportDocument3' type='text' class='form-control is__form__field inputUpload' placeholder='Upload your file' /><label><span class='custom-upload--button'><i class='fa fa-upload'></i> Browse…{input}</span></label></div> <span class='upload-info'>(Type: JPG/JPEG/PNG/GIF, Max Size : 1MB)</span> \n{hint}\n{error}",
+                    'template' => "{label}\n <div class='custom-upload'><input id='supportDocument3' type='text' class='form-control is__form__field inputUpload' placeholder='Upload your file' /><label><span class='custom-upload--button'><i class='fa fa-upload'></i> Browse…{input}</span></label></div> <span class='upload-info'>(Type: JPG/JPEG/PNG/GIF/PDF, Max Size : 5MB)</span> \n{hint}\n{error}",
                     'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']]
                     )
                     ->fileInput(['class' => 'd-none upload3',])
                     ->label("<span class='is__form__label--title'>Supporting Document 3</span>")
-            ?>
+            ?>            
         </div>
+        <?php endif; ?>
+        
         <div class="col-6 document__withdata"">
             <div class="document__data--image">
                 <h4>Preview</h4>
@@ -81,26 +103,35 @@ $this->params['breadcrumb'][] = ['label' => $title, 'class' => 'active'];
                     <img height="100px" width="100px" id="support-document-image3" src="<?= Yii::$app->params['staticHttpPath'] . '/dist/images/avatar.png' ?>">
                 </figure>
             </div>
+            
         </div>
-        <div class="col-6 document__withdata">   
+        
+        <?= $form->field($model, 'supporting_document_3')->hiddenInput()->label(false); ?>
+        <?php if(common\models\StudentResultCorrection::DOC_REQUIRED || common\models\StudentResultCorrection::IS_NOT_PROCESS): ?>
+        <div class="col-6 document__withdata">             
             <?=
                     $form->field($model, 'supporting_document_4', [
-                    'template' => "{label}\n <div class='custom-upload'><input id='supportDocument4' type='text' class='form-control is__form__field inputUpload' placeholder='Upload your file' /><label><span class='custom-upload--button'><i class='fa fa-upload'></i> Browse…{input}</span></label></div> <span class='upload-info'>(Type: JPG/JPEG/PNG/GIF, Max Size : 1MB)</span> \n{hint}\n{error}",
+                    'template' => "{label}\n <div class='custom-upload'><input id='supportDocument4' type='text' class='form-control is__form__field inputUpload' placeholder='Upload your file' /><label><span class='custom-upload--button'><i class='fa fa-upload'></i> Browse…{input}</span></label></div> <span class='upload-info'>(Type: JPG/JPEG/PNG/GIF/PDF, Max Size : 5MB)</span> \n{hint}\n{error}",
                     'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']]
                     )
                     ->fileInput(['class' => 'd-none upload4',])
                     ->label("<span class='is__form__label--title'>Supporting Document 4</span>")
-            ?>
+            ?>           
         </div>
+         <?php endif; ?>
+        
            <div class="col-6 document__withdata"">
                <div class="document__data--image">
                    <h4>Preview</h4>
                    <figure>
                        <img height="100px" width="100px" id="support-document-image4" src="<?= Yii::$app->params['staticHttpPath'] . '/dist/images/avatar.png' ?>">
                    </figure>
-               </div>
+               </div>              
            </div>
-            <div class="col-12">
+       
+        <?= $form->field($model, 'supporting_document_4')->hiddenInput()->label(false); ?>
+        <?php if(common\models\StudentResultCorrection::DOC_REQUIRED || common\models\StudentResultCorrection::IS_NOT_PROCESS): ?>
+            <div class="col-12">               
                 <?=
                 $form->field($model, 'comments')->textArea([
                     'id' => 'comments',
@@ -110,9 +141,9 @@ $this->params['breadcrumb'][] = ['label' => $title, 'class' => 'active'];
                     'placeholder' => 'Student Result Correction Verified !',
                     'value' => 'Student Result Correction Verified !'
                 ])->label('<span class="is__form__label--title">Comments (If any)</span>');
-                ?>
-            </div>
-            
+                ?>               
+            </div>  
+            <?php endif; ?>
             <div class="col-3">
                 <div class="form-actions buttons-multiple  cmt-20">
                     <?= Html::submitButton('Submit', ['class' => 'btn btn-primary adm-u-pad10_30 theme-button ml-3 mb-3', 'name' => 'button']) ?>

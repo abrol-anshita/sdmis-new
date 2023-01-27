@@ -67,7 +67,7 @@ rsync -azq $CONF_DIR/apache/conf.modules.d/ /etc/httpd/conf.modules.d/
 ###########
 #PHP
 ###########
-cp -f $CONF_DIR/php/php-7.0.ini /etc/php-7.0.ini
+cp -f $CONF_DIR/php/php-7.0.ini /etc/php.ini
 cp -f $CONF_DIR/php/php-7.0.ini /etc/php-worker-7.0
 
 ##################################################################
