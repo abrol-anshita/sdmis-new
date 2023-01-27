@@ -20,10 +20,13 @@ class StudentResultCorrectionController extends AdminController
 {
    
     protected $regionalCode = NULL;
+    protected $mappedCode = NULL;
+    
     public function actionIndex()
     {
         $searchModel = new \common\models\search\StudentResultCorrectionSearch();
         $searchModel->regional_code = $this->regionalCode;
+        $searchModel->mapped_code = $this->mappedCode;
         $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
         return $this->render('index', [
                     'searchModel' => $searchModel,

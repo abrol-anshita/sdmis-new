@@ -38,6 +38,7 @@ class StudentResultCorrectionSearch extends StudentResultCorrection {
     public $approved_from_date;
     public $approved_to_date;
     public $assigned_user_id;
+    public $mapped_code;
     
     
     public $approved = FALSE;
@@ -174,7 +175,7 @@ class StudentResultCorrectionSearch extends StudentResultCorrection {
         }
         
         if (Yii::$app->user->hasSpotEvaluationCentreRole()) {   
-            $query->andWhere('student_result_correction.mapped_centre_code =:mappedCode' , [':mappedCode' => $this->regional_code]);
+            $query->andWhere('student_result_correction.mapped_centre_code =:mappedCode' , [':mappedCode' => $this->mapped_code]);
         }
          
         if (!empty($this->stream_code)) {
