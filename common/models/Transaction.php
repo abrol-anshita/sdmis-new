@@ -1191,7 +1191,7 @@ class Transaction extends BaseTransaction
             if (!$studentModel->save(true, ['pay_status'])) {
                 throw new \components\exceptions\AppException(\yii\helpers\Json::errorSummary($studentModel->errors));
             }
-
+            Student::generateReferenceNumber($studentModel->id);
             //Check student transaction already consumed or not.
             $transParams = [
                 'joinStudentFee' => 'innerJoin',
