@@ -15,7 +15,7 @@ class StudentResultCorrection extends BaseStudentResultCorrection
     const STATUS_APPROVED = 3;
     const STATUS_REJECTED = 4;
     const DOC_REQUIRED = 5;
-    const IS_FORWARD = 6;
+    const FORWARD_TO_SPOT_EVALUATION = 6;
     /**
      * @inheritdoc
      */
@@ -93,7 +93,14 @@ class StudentResultCorrection extends BaseStudentResultCorrection
                 $modelAQ->innerJoin('subject', 'subject.code = student_result_correction.subject_code');
 
             }
-            
+        
+        if (isset($params['mappedCentreCode'])) {
+            $modelAQ->andWhere($tableName . '.mapped_centre_code =:mappedCentreCode', [':mappedCentreCode' => $params['mappedCentreCode']]);
+        }
+        
+        if (isset($params['joinRegional'])) {
+            $modelAQ->innerJoin('regional', 'regional.code = student_result_correction.mapped_centre_code');
+        }
         if (isset($params['studentFeeId'])) {
             $modelAQ->andWhere($tableName . '.student_fee_id =:studentFeeId', [':studentFeeId' => $params['studentFeeId']]);
         }

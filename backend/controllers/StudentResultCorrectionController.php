@@ -470,7 +470,7 @@ class StudentResultCorrectionController extends AdminController
      * @return type
      * @throws \components\exceptions\AppException
      */
-    public function actionSpotEvaluation()
+    public function actionForwardToSpotEvaluation()
     {
         $postParams = Yii::$app->request->post();
         
@@ -486,14 +486,12 @@ class StudentResultCorrectionController extends AdminController
         
         $transaction = \Yii::$app->db->beginTransaction();
         try {   
-            $model->status = StudentResultCorrection::IS_FORWARD;
-            $model->comments = $postParams['reason'];
+            $model->status = StudentResultCorrection::FORWARD_TO_SPOT_EVALUATION;
             
             if ($model->save()) {
                 (new \common\models\LogStudentResultCorrection)->saveLog([
                     'student_result_correction_id' => $model->id,
-                    'application_status' => StudentResultCorrection::IS_FORWARD,
-                    'comments' => $postParams['reason'],
+                    'application_status' => StudentResultCorrection::FORWARD_TO_SPOT_EVALUATION,
                     'user_by' => Yii::$app->user->id
                 ]);
                 
