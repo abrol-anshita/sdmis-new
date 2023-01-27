@@ -115,8 +115,12 @@ class SearchController extends AppController
         
         
         $data = \common\models\PcpCalendar::hallTicket($model);
-        // echo '<pre>';
-        // print_r($data['list']);die;
+
+        //check for PCP Hall Ticket dates
+        if(empty($data['list'])){
+            throw new \components\exceptions\AppException('Dear learner, your PCP-Batch is not generated.');
+        }
+        
         $this->layout = false;
         return $this->render('@common/views/receipt/pcp-hall-ticket', [
                     'modal' => $model,
