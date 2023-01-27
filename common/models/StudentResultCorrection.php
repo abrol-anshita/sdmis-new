@@ -94,8 +94,8 @@ class StudentResultCorrection extends BaseStudentResultCorrection
 
             }
         
-        if (isset($params['mappedCentreCode'])) {
-            $modelAQ->andWhere($tableName . '.mapped_centre_code =:mappedCentreCode', [':mappedCentreCode' => $params['mappedCentreCode']]);
+        if (isset($params['mappedCode'])) {
+            $modelAQ->andWhere($tableName . '.mapped_centre_code =:mappedCode', [':mappedCode' => $params['mappedCode']]);
         }
         
         if (isset($params['joinRegional'])) {

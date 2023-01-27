@@ -175,7 +175,8 @@ class StudentResultCorrectionSearch extends StudentResultCorrection {
         }
         
         if (Yii::$app->user->hasSpotEvaluationCentreRole()) {   
-            $query->andWhere('student_result_correction.mapped_centre_code =:mappedCode' , [':mappedCode' => $this->mapped_code]);
+            $query->andWhere('student_result_correction.status =:status', [':status' => StudentResultCorrection::FORWARD_TO_SPOT_EVALUATION]);
+            //$query->andWhere('student_result_correction.mapped_centre_code =:mappedCode' , [':mappedCode' => $this->mapped_code]);
         }
          
         if (!empty($this->stream_code)) {

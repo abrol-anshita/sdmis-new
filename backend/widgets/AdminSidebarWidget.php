@@ -98,7 +98,10 @@ class AdminSidebarWidget extends Widget
             $this->ResultCorrectionVeMenu();
         }else if (Yii::$app->user->hasDdEvaluationRole()) {
             $this->DdEvaluationMenu();
+        }else if (Yii::$app->user->hasSpotEvaluationCentreRole()) {
+            $this->SpotEvaluationCentreRoleMenu();
         }
+        
 
     }
 
@@ -3195,6 +3198,16 @@ class AdminSidebarWidget extends Widget
     }
     
     public function DdEvaluationMenu(){
+        $this->menu = [
+          'student-result-correction' => [
+                'icon' => 'fa fa-universal-access',
+                'url' => Url::toRoute(['/modules/result-correction/index']),
+                'name' => 'Student Result Correction',
+            ],  
+        ]; 
+    }
+    
+    public function SpotEvaluationCentreRoleMenu(){
         $this->menu = [
           'student-result-correction' => [
                 'icon' => 'fa fa-universal-access',

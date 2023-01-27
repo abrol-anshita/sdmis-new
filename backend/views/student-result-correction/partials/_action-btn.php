@@ -14,6 +14,7 @@ $resultCorrectionModel = \common\models\ResultCorrection::findById($model->resul
                 && !Yii::$app->user->hasRCellStaffRole()
                 )
                 && $model->status == StudentResultCorrection::IS_NOT_PROCESS
+                || Yii::$app->user->hasSpotEvaluationCentreRole()
                 || $model->status == StudentResultCorrection::DOC_REQUIRED) :?>  
             
             <li>
