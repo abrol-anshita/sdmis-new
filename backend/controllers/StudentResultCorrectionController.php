@@ -478,10 +478,6 @@ class StudentResultCorrectionController extends AdminController
             throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
         }
         
-        if (!isset($postParams['reason']) || empty($postParams['reason'])) {
-            throw new \components\exceptions\AppException('Oops! Reason cannot be empty.');
-        }
-        
         $model = $this->findByModel($postParams['requestGuid']);
         
         $transaction = \Yii::$app->db->beginTransaction();
