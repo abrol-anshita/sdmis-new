@@ -14,6 +14,7 @@ $resultCorrectionModel = \common\models\ResultCorrection::findById($model->resul
                 && !Yii::$app->user->hasRCellStaffRole()
                 )
                 && $model->status == StudentResultCorrection::IS_NOT_PROCESS
+                || Yii::$app->user->hasSpotEvaluationCentreRole()
                 || $model->status == StudentResultCorrection::DOC_REQUIRED) :?>  
             
             <li>
@@ -24,9 +25,12 @@ $resultCorrectionModel = \common\models\ResultCorrection::findById($model->resul
         
         <?php endif; ?>
             
-        <?php if ((Yii::$app->user->hasDdEvaluationRole()
-                ||  Yii::$app->user->hasAdminRole())
-                && $model->status == StudentResultCorrection::STATUS_VERIFIED) : ?>
+        <?php if ((Yii::$app->user->hasDdEvaluationRole()|| (Yii::$app->user->hasAdminRole())
+                && ($model->status == StudentResultCorrection::STATUS_VERIFIED_BY_SE
+                    || $model->status == StudentResultCorrection::STATUS_VERIFIED)
+                    )
+                
+                ) : ?>
             <li>
             <a class="dropdown-item assignToUser" href="javascript:;">
                 <i class="fa fa-share-square"></i>&nbsp;&nbsp;Assign To User
@@ -46,9 +50,9 @@ $resultCorrectionModel = \common\models\ResultCorrection::findById($model->resul
                     </li>
                     
              <?php endif; ?>
-            <?php if($resultCorrectionModel['is_forward'] ==\common\models\ResultCorrection::IS_FORWARD_YES): ?>
+            <?php if(Yii::$app->user->hasResultCorrectionVeRole() && $resultCorrectionModel['is_forward'] ==\common\models\ResultCorrection::IS_FORWARD_YES): ?>
              <li class="red">
-                <a class="dropdown-item spotEvaluation" href="javascript:;" data-guid='<?= $model->guid ?>'>
+                <a class="dropdown-item spotEvaluation" href="javascript:;" data-guid='<?= $model->guid ?>' data-map = '<?= $mappedCode ?>'>
                     <i class="fa fa-share"></i>&nbsp;&nbsp;Forward To Spot Evaluation
                 </a>
             </li>
@@ -73,9 +77,11 @@ $resultCorrectionModel = \common\models\ResultCorrection::findById($model->resul
             <button href="javascript:void(0);" class="btn btn-info small pull-right">Pending</button>
         <?php elseif ($model->status == StudentResultCorrection::STATUS_VERIFIED): ?>
             <button href="javascript:void(0);" class="btn btn-info small pull-right">Verified</button>
+        <?php elseif ($model->status == StudentResultCorrection::STATUS_VERIFIED_BY_SE): ?>
+            <button href="javascript:void(0);" class="btn btn-info small pull-right">Verified by SE</button>    
         <?php elseif ($model->status == StudentResultCorrection::STATUS_ASSIGNED): ?>
             <button href="javascript:void(0);" class="btn btn-info small pull-right">Assigned</button>
-        <?php elseif ($model->status == StudentResultCorrection::STATUS_APPROVED): ?>
+        <?php elseif ($model->status == StudentResultCorrection::STATUS_CLOSED): ?>
             <button href="javascript:void(0);" class="btn btn-info small pull-right">Approved</button>
         <?php elseif ($model->status == StudentResultCorrection::DOC_REQUIRED): ?>
             <button href="javascript:void(0);" class="btn btn-info small pull-right">Document Required</button>

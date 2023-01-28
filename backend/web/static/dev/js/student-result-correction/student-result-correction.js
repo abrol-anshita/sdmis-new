@@ -192,26 +192,31 @@ var StudentResultCorrectionController = (function($) {
                 var elem = $(this);
                 var url = 'student-result-correction';
                 var guid = $(elem).data('guid');
+                var mappedCode = $(elem).data('map');
                 if (typeof guid === 'undefined' || guid === '') {
                     return;
                 }
-                $('#notificationModal').modal('show'); 
-                $('.notyMessage').html('Forward To Spot Evaluation ?');
-                $('.confirmMessage').off().on('click', function() {
-                    var message = $.trim($("#reason").val());  
-                    if (message === "undefined" || message === "") {
-                        $('.modal-body').append('<div class="alert alert-danger alert-dismissible fade in" role="alert">' +
-                                '<button class="close" aria-label="Close" data-dismiss="alert" type="button"><span aria-hidden="true">×</span></button>' +
-                                '<p>Oops! Comments can not be empty.</p>' +
-                                '</div>');
-                        return;
-                    }
-
+                bootbox.confirm({
+                    title: "Confirm",
+                    message: "Are  you sure to forward this request to Spot Evaluation Centre?",
+                    className: "modal__wrapper",
+                    buttons: {
+                        confirm: {
+                            label: 'Yes',
+                            className: 'btn btn-info text-white'
+                        },
+                        cancel: {
+                            label: 'Cancel',
+                            className: 'btn btn-secondary text-white'
+                        }
+                    },
+                callback: function (result) {
+                    if (result == true) {
                     $.ajax({
                         type: 'POST',
-                        url: baseHttpPath + '/' + url + '/spot-evaluation',
+                        url: baseHttpPath + '/' + url + '/forward-to-spot-evaluation',
                         dataType: 'json',
-                        data: {requestGuid: guid, reason: message, _csrf: yii.getCsrfToken()},
+                        data: {requestGuid: guid, mappedCode:mappedCode, approved: 1, _csrf: yii.getCsrfToken()},
                         success: function(data, textStatus, jqXHR) {
                             if (data.success == "1") {
                                 window.location = window.location;
@@ -227,6 +232,8 @@ var StudentResultCorrectionController = (function($) {
                             $().hideScreenLoader();
                         }
                     });
+                }
+            }
                 });
             });
         },

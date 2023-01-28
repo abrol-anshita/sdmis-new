@@ -35,7 +35,7 @@
                         echo "Verified";
                         }else if($model->status === common\models\StudentResultCorrection::STATUS_ASSIGNED){
                         echo "Assigned";    
-                        }else if($model->status === common\models\StudentResultCorrection::STATUS_APPROVED){
+                        }else if($model->status === common\models\StudentResultCorrection::STATUS_CLOSED){
                         echo "Approved";    
                         }else if($model->status === common\models\StudentResultCorrection::STATUS_REJECTED){
                         echo "Rejected";    

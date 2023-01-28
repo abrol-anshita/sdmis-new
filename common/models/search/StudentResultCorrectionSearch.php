@@ -174,8 +174,8 @@ class StudentResultCorrectionSearch extends StudentResultCorrection {
             $query->andWhere('student.regional_code =:regionalCode AND student.regional_code IS NOT NULL', [':regionalCode' => $this->regional_code]);
         }
         
-        if (Yii::$app->user->hasSpotEvaluationCentreRole()) {   
-            $query->andWhere('student_result_correction.mapped_centre_code =:mappedCode' , [':mappedCode' => $this->mapped_code]);
+        if (Yii::$app->user->hasSpotEvaluationCentreRole()) {       
+            $query->andWhere('student_result_correction.mapped_centre_code IS NOT NULL');
         }
          
         if (!empty($this->stream_code)) {
