@@ -6,9 +6,9 @@ use yii\base\Model;
 use common\models\Student;
 use common\models\caching\ModelCache;
 /**
- * VerifyResultCorrection Form
+ * GiveFinalCommentForm Form
  */
-class VerifyStudentResultCorrectionForm extends Model
+class GiveFinalCommentForm extends Model
 {
     public $supporting_document;
     public $supporting_document_2;

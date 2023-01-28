@@ -47,7 +47,12 @@ $resultCorrectionModel = \common\models\ResultCorrection::findById($model->resul
                         <a class="dropdown-item finalComment" href="javascript:;" data-guid='<?= $model->guid ?>'>
                             <i class="fa fa-comment"></i>&nbsp;&nbsp;Give Final Comments
                         </a>
-                    </li>
+                  </li>
+                  <li class="red">
+                        <a class="dropdown-item" href="<?= \yii\helpers\Url::toRoute(['student-result-correction/give-final-comments']) ?>?guid=<?= $model->guid ?>">
+                            <i class="fa fa-comment"></i>&nbsp;&nbsp;Give Final Comments
+                        </a>
+                  </li>
                     
              <?php endif; ?>
             <?php if(Yii::$app->user->hasResultCorrectionVeRole() && $resultCorrectionModel['is_forward'] ==\common\models\ResultCorrection::IS_FORWARD_YES): ?>

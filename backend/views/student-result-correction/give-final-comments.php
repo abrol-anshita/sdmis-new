@@ -3,21 +3,15 @@ use yii\helpers\Url;
 use yii\helpers\Html;
 use yii\bootstrap\ActiveForm;
 
-$this->registerJs('StudentResultCorrectionController.createUpdate();');
+
 $label = "Student Result Correction";
 $url =  Url::toRoute(['/student-result-correction/index']);
 $this->title = $title;
-
 $this->params['breadcrumb'][] = ['label' => 'Dashboard', 'url' => Url::toRoute(['/home/index'])];
 $this->params['breadcrumb'][] = ['label' => $label, 'url' =>$url];
 $this->params['breadcrumb'][] = ['label' => $title, 'class' => 'active'];
 
-$docStatus = common\models\StudentResultCorrection::DOC_REQUIRED;
-$appStatus = [
-    common\models\StudentResultCorrection::STATUS_CLOSED,
-    common\models\StudentResultCorrection::STATUS_VERIFIED,
-    common\models\StudentResultCorrection::STATUS_REJECTED
-];
+
 ?>
 <?= \backend\widgets\breadcrumb\BreadcrumbWidget::widget() ?>
 <div class="adm-c-mainContainer">   
@@ -25,7 +19,7 @@ $appStatus = [
         <div class="adm-basicBlock white adm-u-pad20_25">
         <?php
             $form = ActiveForm::begin([
-                'id' => 'VerifyStudentResultCorrectionForm',
+                'id' => 'GiveFinalCommentsForm',
                 'options' => [
                     'class' => 'widget__wrapper-searchFilter',
                     'autocomplete' => 'off',
@@ -35,7 +29,7 @@ $appStatus = [
         ?>   
 <div class="adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col2">
     <div class="row">
-        <?php if(common\models\StudentResultCorrection::DOC_REQUIRED || common\models\StudentResultCorrection::IS_NOT_PROCESS): ?>
+        <?php if(common\models\StudentResultCorrection::STATUS_ASSIGNED): ?>
         <div class="col-6 document__withdata">           
             <?=
                     $form->field($model, 'supporting_document', [
@@ -59,7 +53,7 @@ $appStatus = [
         </div> 
       
         <?= $form->field($model, 'supporting_document')->hiddenInput()->label(false); ?>
-        <?php if(common\models\StudentResultCorrection::DOC_REQUIRED || common\models\StudentResultCorrection::IS_NOT_PROCESS): ?>
+        <?php if(common\models\StudentResultCorrection::STATUS_ASSIGNED): ?>
         <div class="col-6 document__withdata">             
             <?=
                     $form->field($model, 'supporting_document_2', [
@@ -83,7 +77,7 @@ $appStatus = [
         </div> 
        
         <?= $form->field($model, 'supporting_document_2')->hiddenInput()->label(false); ?>
-        <?php if(common\models\StudentResultCorrection::DOC_REQUIRED || common\models\StudentResultCorrection::IS_NOT_PROCESS): ?>
+        <?php if(common\models\StudentResultCorrection::STATUS_ASSIGNED): ?>
         <div class="col-6 document__withdata">           
             <?=
                     $form->field($model, 'supporting_document_3', [
@@ -107,7 +101,7 @@ $appStatus = [
         </div>
         
         <?= $form->field($model, 'supporting_document_3')->hiddenInput()->label(false); ?>
-        <?php if(common\models\StudentResultCorrection::DOC_REQUIRED || common\models\StudentResultCorrection::IS_NOT_PROCESS): ?>
+        <?php if(common\models\StudentResultCorrection::STATUS_ASSIGNED): ?>
         <div class="col-6 document__withdata">             
             <?=
                     $form->field($model, 'supporting_document_4', [
@@ -130,7 +124,7 @@ $appStatus = [
            </div>
        
         <?= $form->field($model, 'supporting_document_4')->hiddenInput()->label(false); ?>
-        <?php if(common\models\StudentResultCorrection::DOC_REQUIRED || common\models\StudentResultCorrection::IS_NOT_PROCESS): ?>
+        <?php if(common\models\StudentResultCorrection::STATUS_ASSIGNED): ?>
             <div class="col-12">               
                 <?=
                 $form->field($model, 'comments')->textArea([

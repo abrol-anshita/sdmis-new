@@ -249,7 +249,7 @@ class StudentResultCorrectionController extends AdminController
      */
     public function actionVerifyStudentResultCorrection($guid)
     {
-        $title = "Student Result Correction";
+        $title = "Verify Student Result Correction Request";
         
         $model = new \backend\models\VerifyStudentResultCorrectionForm;
         $studentResultCorrection = StudentResultCorrection::findByGuid($guid, [
@@ -557,5 +557,18 @@ class StudentResultCorrectionController extends AdminController
         }
 
         return \components\Helper::outputJsonResponse(['success' => 1]);
-    }   
+    }  
+    
+    public function actionGiveFinalComments(){
+        $title = "Give Final Comments";
+        
+        $model = new \backend\models\GiveFinalCommentForm();
+        $studentResultCorrection = StudentResultCorrection::findByGuid($guid, [
+                            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
+        
+        return $this->render('give-final-comments', [
+                    'model' => $model,
+                    'title' => $title
+        ]);  
+    }
 }
