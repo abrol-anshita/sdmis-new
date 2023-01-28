@@ -77,3 +77,4 @@ $logs = common\models\LogStudentResultCorrection::findByStudentResultCorrectionI
 </section>
 <?= $this->render('partials/_notification-modal', ['model' => $model]) ?>
 <?= $this->render('partials/_result-correction-modal', ['model' => $model]) ?>
+<?= $this->render('partials/_reject-model', ['model' => $model]) ?>
