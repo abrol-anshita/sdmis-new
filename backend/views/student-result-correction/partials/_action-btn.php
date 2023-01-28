@@ -25,10 +25,12 @@ $resultCorrectionModel = \common\models\ResultCorrection::findById($model->resul
         
         <?php endif; ?>
             
-        <?php if ((Yii::$app->user->hasDdEvaluationRole()
-                ||  Yii::$app->user->hasAdminRole())
-                && $model->status == StudentResultCorrection::STATUS_VERIFIED 
-                || $model->status == StudentResultCorrection::STATUS_VERIFIED_BY_SE) : ?>
+        <?php if ((Yii::$app->user->hasDdEvaluationRole()|| (Yii::$app->user->hasAdminRole())
+                && ($model->status == StudentResultCorrection::STATUS_VERIFIED_BY_SE
+                    || $model->status == StudentResultCorrection::STATUS_VERIFIED)
+                    )
+                
+                ) : ?>
             <li>
             <a class="dropdown-item assignToUser" href="javascript:;">
                 <i class="fa fa-share-square"></i>&nbsp;&nbsp;Assign To User
