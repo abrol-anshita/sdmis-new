@@ -11,7 +11,7 @@
    <div class="form-grider design1">
       <div class="head-wrapper">
          <div class="head-wrapper__title label-required">
-            <div class="head-wrapper__title-label fs14__medium">End Date</div>
+            <div class="head-wrapper__title-label fs14__medium">From Date</div>
             <span class="is__form__label--title"> </span>
          </div>
       </div>
@@ -31,17 +31,17 @@
    <div class="form-grider design1">
       <div class="head-wrapper">
          <div class="head-wrapper__title label-required">
-            <div class="head-wrapper__title-label fs14__medium">Start Date</div>
+            <div class="head-wrapper__title-label fs14__medium">To Date</div>
             <span class="is__form__label--title"> </span>
          </div>
       </div>
       <div class="cop-form--container">
          <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
             <?=
-               yii\bootstrap\Html::textInput('from_date', '', [
+               yii\bootstrap\Html::textInput('to_date', '', [
                    'autofocus' => false,
                    'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 start__date',
-                   'placeholder' => 'From Date',
+                   'placeholder' => 'To Date',
                    'required' => TRUE
                ]);
                ?>
