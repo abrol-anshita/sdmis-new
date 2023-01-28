@@ -64,7 +64,7 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                             else if($model->application_status === common\models\StudentResultCorrection::DOC_REQUIRED){
                                                 return '<div class="check-status red__color">Doc Required</div>';
                                             }
-                                            else if($model->application_status === common\models\StudentResultCorrection::STATUS_APPROVED){
+                                            else if($model->application_status === common\models\StudentResultCorrection::STATUS_CLOSED){
                                                 return '<div class="check-status green__color">Approved</div>';
                                             }
                                             else {

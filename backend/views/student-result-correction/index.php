@@ -5,7 +5,6 @@ use yii\grid\GridView;
 use \yii\helpers\Url;
 use common\models\StudentResultCorrection;
 
-
 $typeArr = \common\models\ResultCorrection::getList();
 $params['selectCols'] = array('id', 'guid');
 Yii::$app->session->set('summaryUrl', Url::current([], TRUE));
@@ -29,7 +28,7 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
 $this->params['breadcrumb'][] = ['label' => 'Dashboard ', 'url' => Url::toRoute(['home/index'])];
 $this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
 $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-search', 'url' => "javascript:;", 'class' => 'js-searchBreadcrumb'];
-
+$mappedCode = $searchModel->mapped_code;
 
 ?>
 <!-- Main container -->
@@ -120,8 +119,9 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
                                     'filter' => false,
                                     'format' => 'raw', 
                                     'sortLinkOptions' => ['class' => 'sort'],
-                                    'value' => function($model) use($actionUrl){
-                                     return '<a href="'.(isset($actionUrl) ? yii\helpers\Url::toRoute([$actionUrl, 'guid' => $model->guid]) : 'javascript:void(0);' ).'" class="link-blue">'.strtoupper( $model->student->name ).'</a>'; 
+                                    'value' => function($model) use($actionUrl,$mappedCode){
+                                       
+                                     return '<a href="'.(isset($actionUrl) ? yii\helpers\Url::toRoute([$actionUrl, 'guid' => $model->guid, 'mappedCode'=>$mappedCode]) : 'javascript:void(0);' ).'" class="link-blue">'.strtoupper( $model->student->name ).'</a>'; 
                                     }
                                     ],
                                     
@@ -162,7 +162,7 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
                                             else if($model->status === common\models\StudentResultCorrection::DOC_REQUIRED){
                                                 return '<div class="check-status red__color">Doc Required</div>';
                                             }
-                                            else if($model->status === common\models\StudentResultCorrection::STATUS_APPROVED){
+                                            else if($model->status === common\models\StudentResultCorrection::STATUS_CLOSED){
                                                 return '<div class="check-status green__color">Approved</div>';
                                             }
                                             else {

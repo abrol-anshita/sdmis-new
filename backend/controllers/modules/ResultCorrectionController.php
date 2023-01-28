@@ -25,6 +25,13 @@ class ResultCorrectionController extends StudentResultCorrectionController
                     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
                 }
                 $this->regionalCode = $userConnectionModel['regional_code'];
+                $regional = \common\models\Regional::findByCode($this->regionalCode);
+                //echo "<pre>";print_r($regional);exit;
+                if(empty($regional['mapped_evaluation_centre'])){
+                    throw new \components\exceptions\AppException('Mapped Centre code cannot be empty');
+                }
+                $this->mappedCode = $regional['mapped_evaluation_centre'];
+                //echo $this->mappedCode;exit;
             }
         }
         
@@ -35,11 +42,6 @@ class ResultCorrectionController extends StudentResultCorrectionController
                     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
                 }
                 $this->regionalCode = $userConnectionModel['regional_code'];
-                $regional = \common\models\Regional::findByCode($this->regionalCode);
-                if(empty($regional['mapped_code'])){
-                    throw new \components\exceptions\AppException('Mapped Centre code cannot be empty');
-                }
-                $this->mappedCode = $regional['mapped_centre_code'];
             }
         }
         

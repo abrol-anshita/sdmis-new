@@ -74,9 +74,11 @@ $resultCorrectionModel = \common\models\ResultCorrection::findById($model->resul
             <button href="javascript:void(0);" class="btn btn-info small pull-right">Pending</button>
         <?php elseif ($model->status == StudentResultCorrection::STATUS_VERIFIED): ?>
             <button href="javascript:void(0);" class="btn btn-info small pull-right">Verified</button>
+        <?php elseif ($model->status == StudentResultCorrection::STATUS_VERIFIED_BY_SE): ?>
+            <button href="javascript:void(0);" class="btn btn-info small pull-right">Verified by SE</button>    
         <?php elseif ($model->status == StudentResultCorrection::STATUS_ASSIGNED): ?>
             <button href="javascript:void(0);" class="btn btn-info small pull-right">Assigned</button>
-        <?php elseif ($model->status == StudentResultCorrection::STATUS_APPROVED): ?>
+        <?php elseif ($model->status == StudentResultCorrection::STATUS_CLOSED): ?>
             <button href="javascript:void(0);" class="btn btn-info small pull-right">Approved</button>
         <?php elseif ($model->status == StudentResultCorrection::DOC_REQUIRED): ?>
             <button href="javascript:void(0);" class="btn btn-info small pull-right">Document Required</button>

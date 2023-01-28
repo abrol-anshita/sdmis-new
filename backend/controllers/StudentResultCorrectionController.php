@@ -224,7 +224,7 @@ class StudentResultCorrectionController extends AdminController
      * @param type $guid
      * @return type
      */
-    public function actionView($guid)
+    public function actionView($guid,$mappedCode)
     {
         $model = $this->findByModel($guid); 
         $studentDocuments = '';
@@ -237,6 +237,7 @@ class StudentResultCorrectionController extends AdminController
                     'model' => $model,
                     'studentDocuments' => $studentDocuments,
                     'historyUrl' => $historyUrl,
+                    'mappedCode' => $mappedCode
         ]);
     }
     
@@ -253,6 +254,12 @@ class StudentResultCorrectionController extends AdminController
         $model = new \backend\models\VerifyStudentResultCorrectionForm;
         $studentResultCorrection = StudentResultCorrection::findByGuid($guid, [
                             'resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
+        
+        $resultCorrectionModel = \common\models\ResultCorrection::findById($studentResultCorrection->result_correction_id);
+        
+        if($resultCorrectionModel['is_forward'] == \common\models\ResultCorrection::IS_FORWARD_YES){
+            throw new \components\exceptions\AppException("You are not allowed to verify the request");
+        }
         
         if(empty($studentResultCorrection)){
             throw new \components\exceptions\AppException("Invalid Request.");
@@ -435,7 +442,7 @@ class StudentResultCorrectionController extends AdminController
             throw new \components\exceptions\AppException('Oops! This Request has been already rejected.');
         }
         
-        if ($model->status == StudentResultCorrection::STATUS_APPROVED) {
+        if ($model->status == StudentResultCorrection::STATUS_CLOSED) {
             throw new \components\exceptions\AppException('Oops! This Request has been already approved. so you can not reject this request.');
         }
         
@@ -472,6 +479,7 @@ class StudentResultCorrectionController extends AdminController
      */
     public function actionForwardToSpotEvaluation()
     {
+        
         $postParams = Yii::$app->request->post();
         
         if ((!isset($postParams['requestGuid']) || empty($postParams['requestGuid']))) {
@@ -482,12 +490,12 @@ class StudentResultCorrectionController extends AdminController
         
         $transaction = \Yii::$app->db->beginTransaction();
         try {   
-            $model->status = StudentResultCorrection::FORWARD_TO_SPOT_EVALUATION;
-            
+            $model->status = StudentResultCorrection::IS_FORWARD;
+            $model->mapped_centre_code = $this->mappedCode;
             if ($model->save()) {
                 (new \common\models\LogStudentResultCorrection)->saveLog([
                     'student_result_correction_id' => $model->id,
-                    'application_status' => StudentResultCorrection::FORWARD_TO_SPOT_EVALUATION,
+                    'application_status' => StudentResultCorrection::IS_FORWARD,
                     'user_by' => Yii::$app->user->id
                 ]);
                 
@@ -520,20 +528,20 @@ class StudentResultCorrectionController extends AdminController
         
         $model = $this->findByModel($postParams['requestGuid']);
         
-        if ($model->status == StudentResultCorrection::STATUS_APPROVED) {
+        if ($model->status == StudentResultCorrection::STATUS_CLOSED) {
             throw new \components\exceptions\AppException('Oops! This Request has been already approved. so you can not reject this request.');
         }
         
         $transaction = \Yii::$app->db->beginTransaction();
         try {
-        $model->status = StudentResultCorrection::STATUS_APPROVED;           
+        $model->status = StudentResultCorrection::STATUS_CLOSED;           
         $model->comments = $postParams['comment'];
          
        
          if ($model->save()) {
                 (new \common\models\LogStudentResultCorrection)->saveLog([
                     'student_result_correction_id' => $model->id,
-                    'application_status' => StudentResultCorrection::STATUS_APPROVED,
+                    'application_status' => StudentResultCorrection::STATUS_CLOSED,
                     'comments' => $postParams['comment'],
                     'user_by' => Yii::$app->user->id
                 ]);

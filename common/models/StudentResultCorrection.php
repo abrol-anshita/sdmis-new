@@ -11,11 +11,13 @@ class StudentResultCorrection extends BaseStudentResultCorrection
 {
     const IS_NOT_PROCESS = 0;
     const STATUS_VERIFIED = 1;
-    const STATUS_ASSIGNED = 2;
-    const STATUS_APPROVED = 3;
-    const STATUS_REJECTED = 4;
+    const IS_FORWARD = 2;
+    const STATUS_VERIFIED_BY_SE = 3 ;
+    const STATUS_ASSIGNED = 4;
     const DOC_REQUIRED = 5;
-    const FORWARD_TO_SPOT_EVALUATION = 6;
+    const STATUS_REJECTED = 6;
+    const STATUS_CLOSED = 7;
+
     /**
      * @inheritdoc
      */
@@ -174,9 +176,15 @@ class StudentResultCorrection extends BaseStudentResultCorrection
         return [
             self::IS_NOT_PROCESS => 'Pending',
             self::STATUS_VERIFIED => 'Verified',
+            self::IS_FORWARD => 'Is Forward',
+            self::STATUS_VERIFIED_BY_SE => 'Status Verified by SE',
             self::STATUS_ASSIGNED => 'Assigned',
-            self::STATUS_APPROVED => 'Approved'
+            self::DOC_REQUIRED => 'Doc Required',
+            self::STATUS_REJECTED => 'Rejected',
+            self::STATUS_CLOSED => 'Status Closed'
         ];
+        
+    
     }
     
     /**
