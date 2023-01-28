@@ -224,7 +224,7 @@ class StudentResultCorrectionController extends AdminController
      * @param type $guid
      * @return type
      */
-    public function actionView($guid,$mappedCode)
+    public function actionView($guid,$mappedCode=NULL)
     {
         $model = $this->findByModel($guid); 
         $studentDocuments = '';
@@ -257,7 +257,7 @@ class StudentResultCorrectionController extends AdminController
         
         $resultCorrectionModel = \common\models\ResultCorrection::findById($studentResultCorrection->result_correction_id);
         
-        if($resultCorrectionModel['is_forward'] == \common\models\ResultCorrection::IS_FORWARD_YES){
+        if(Yii::$app->user->hasResultCorrectionVeRole() && $resultCorrectionModel['is_forward'] == \common\models\ResultCorrection::IS_FORWARD_YES){
             throw new \components\exceptions\AppException("You are not allowed to verify the request");
         }
         
@@ -307,13 +307,17 @@ class StudentResultCorrectionController extends AdminController
 
                 try {
                     $resultCorrectionId = $studentResultCorrection->id;
-                    $studentResultCorrection->status = StudentResultCorrection::STATUS_VERIFIED;
+                    if(Yii::$app->user->hasSpotEvaluationCentreRole()){
+                        $studentResultCorrection->status = StudentResultCorrection::STATUS_VERIFIED_BY_SE;
+                    }else{
+                        $studentResultCorrection->status = StudentResultCorrection::STATUS_VERIFIED;
+                    }
                     $status = $studentResultCorrection->status;
                     $model->saveDocuments($resultCorrectionId, $docs,$status);
                     if ($studentResultCorrection->save(TRUE, ['status'])) {
                         (new \common\models\LogStudentResultCorrection)->saveLog([
                             'student_result_correction_id' => $resultCorrectionId,
-                            'application_status' => StudentResultCorrection::STATUS_VERIFIED,
+                            'application_status' => $studentResultCorrection->status,
                             'comments' => $postParams['VerifyStudentResultCorrectionForm']['comments'],
                             'user_by' => Yii::$app->user->id
                         ]);
@@ -478,8 +482,7 @@ class StudentResultCorrectionController extends AdminController
      * @throws \components\exceptions\AppException
      */
     public function actionForwardToSpotEvaluation()
-    {
-        
+    {        
         $postParams = Yii::$app->request->post();
         
         if ((!isset($postParams['requestGuid']) || empty($postParams['requestGuid']))) {
@@ -491,14 +494,13 @@ class StudentResultCorrectionController extends AdminController
         $transaction = \Yii::$app->db->beginTransaction();
         try {   
             $model->status = StudentResultCorrection::IS_FORWARD;
-            $model->mapped_centre_code = $this->mappedCode;
+            $model->mapped_centre_code = $postParams['mappedCode'];
             if ($model->save()) {
                 (new \common\models\LogStudentResultCorrection)->saveLog([
                     'student_result_correction_id' => $model->id,
                     'application_status' => StudentResultCorrection::IS_FORWARD,
                     'user_by' => Yii::$app->user->id
                 ]);
-                
             }
             $transaction->commit();
         }

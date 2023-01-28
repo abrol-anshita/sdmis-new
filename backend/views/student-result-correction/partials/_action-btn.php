@@ -27,7 +27,8 @@ $resultCorrectionModel = \common\models\ResultCorrection::findById($model->resul
             
         <?php if ((Yii::$app->user->hasDdEvaluationRole()
                 ||  Yii::$app->user->hasAdminRole())
-                && $model->status == StudentResultCorrection::STATUS_VERIFIED) : ?>
+                && $model->status == StudentResultCorrection::STATUS_VERIFIED 
+                || $model->status == StudentResultCorrection::STATUS_VERIFIED_BY_SE) : ?>
             <li>
             <a class="dropdown-item assignToUser" href="javascript:;">
                 <i class="fa fa-share-square"></i>&nbsp;&nbsp;Assign To User
@@ -47,9 +48,9 @@ $resultCorrectionModel = \common\models\ResultCorrection::findById($model->resul
                     </li>
                     
              <?php endif; ?>
-            <?php if($resultCorrectionModel['is_forward'] ==\common\models\ResultCorrection::IS_FORWARD_YES): ?>
+            <?php if(Yii::$app->user->hasResultCorrectionVeRole() && $resultCorrectionModel['is_forward'] ==\common\models\ResultCorrection::IS_FORWARD_YES): ?>
              <li class="red">
-                <a class="dropdown-item spotEvaluation" href="javascript:;" data-guid='<?= $model->guid ?>'>
+                <a class="dropdown-item spotEvaluation" href="javascript:;" data-guid='<?= $model->guid ?>' data-map = '<?= $mappedCode ?>'>
                     <i class="fa fa-share"></i>&nbsp;&nbsp;Forward To Spot Evaluation
                 </a>
             </li>
