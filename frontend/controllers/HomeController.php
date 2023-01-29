@@ -527,13 +527,17 @@ class HomeController extends AppController
             'notResultBlocked' => true,
             'notToc' => true,
         ]);
-
+        $alreadyPassed = [];
         $studentSubjectsResult = StudentSubject::getSubjectResult($studentId, [
             'notResultBlocked' => true,
             'notToc' => true,
             'resultStatus' => StudentSubject::IS_RESULT_PASS,
             'resultCount' => ModelCache::RETURN_ALL,
         ]);
+        if(!empty($studentSubjectsResult)){
+             $alreadyPassed = array_keys($studentSubjectsResult);
+        }
+      
         $examSubjects = \yii\helpers\ArrayHelper::getColumn($examSubjects, 'subject_code');
         $examFeeStatusPaid = StudentFee::checkStudentFeeStatus([
             'studentId' => $studentId,
@@ -546,6 +550,10 @@ class HomeController extends AppController
                 unset($studentSubjects[$examSubject]);
             }
         }
+        
+        $passedPlusApplied = array_merge($alreadyPassed,$examSubjects);
+        $passedPlusApplied = array_unique($passedPlusApplied);
+        
         $model = new ExamFeeForm;
 
         if (Yii::$app->request->isPost) {
@@ -557,14 +565,21 @@ class HomeController extends AppController
                     $selectedSubjects[] = $value;
                 }
             }
+            
             if (empty($selectedSubjects)) {
                 throw new \components\exceptions\AppException('Please select atleast one subject.');
             }
-            $totalSelectedSubject = count($selectedSubjects);
-            if (!empty($examSubjects)) {
-                $totalSelectedSubject += count($examSubjects);
+            
+            if(!empty($passedPlusApplied)){
+                $combinedSubjects = array_merge($passedPlusApplied, $selectedSubjects);
+                $combinedSubjects = array_unique($combinedSubjects);
             }
-
+            
+            $totalSelectedSubject = count($selectedSubjects);
+            if (!empty($combinedSubjects)) {
+                $totalSelectedSubject = count($combinedSubjects);
+            }
+          
             if ($studentModel->course_code == \common\models\Course::SENIOR_SECONDARY) {
                 $year = $activeExamBlock['academicYearCode'] - $studentModel->x_passing_year;
                 if ($year < Student::YEAR_GAP && $totalSelectedSubject > StudentSubject::MAX_EXAM_SUBJECT_2018) {
