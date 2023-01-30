@@ -187,4 +187,14 @@ class StudentResultCorrection extends \yii\db\ActiveRecord
     {
         return $this->hasOne(Subject::className(), ['code' => 'subject_code']);
     }
+    
+    /**
+     * Gets query for [[StudentSubject]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getStudentSubject()
+    {
+        return $this->hasOne(StudentSubject::className(), ['student_id' => 'student_id']);
+    }
 }

@@ -314,8 +314,9 @@ class StudentResultCorrectionController extends AdminController
                     }
                     $category = StudentResultCorrection::CATEGORY_VERIFY;
                     $status = $studentResultCorrection->status;
+                    $studentResultCorrection->comments = $postParams['VerifyStudentResultCorrectionForm']['comments'];
                     $model->saveDocuments($resultCorrectionId, $docs, $status, $category);
-                    if ($studentResultCorrection->save(TRUE, ['status'])) {
+                    if ($studentResultCorrection->save(TRUE, ['status','comments'])) {
                         (new \common\models\LogStudentResultCorrection)->saveLog([
                             'student_result_correction_id' => $resultCorrectionId,
                             'application_status' => $studentResultCorrection->status,
@@ -620,8 +621,9 @@ class StudentResultCorrectionController extends AdminController
                     }
                     $category = StudentResultCorrection::CATEGORY_FOR_FINAL_COMMENTS;
                     $status = $studentResultCorrection->status;
+                    $studentResultCorrection->comments = $postParams['GiveFinalCommentForm']['comments'];
                     $model->saveDocuments($resultCorrectionId, $docs, $status, $category);
-                    if ($studentResultCorrection->save(TRUE, ['status'])) {
+                    if ($studentResultCorrection->save(TRUE, ['status','comments'])) {
                         (new \common\models\LogStudentResultCorrection)->saveLog([
                             'student_result_correction_id' => $resultCorrectionId,
                             'application_status' => $studentResultCorrection->status,

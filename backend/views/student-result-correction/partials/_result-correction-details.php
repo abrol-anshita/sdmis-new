@@ -33,6 +33,10 @@
                   <div class="field-value">
                       <?php if ($model->status === common\models\StudentResultCorrection::STATUS_VERIFIED) {
                         echo "Verified";
+                        }else if($model->status === common\models\StudentResultCorrection::STATUS_VERIFIED_BY_SE){
+                        echo "Verified by SE"; 
+                        }else if($model->status === common\models\StudentResultCorrection::IS_FORWARD){
+                        echo "Forward To SE";    
                         }else if($model->status === common\models\StudentResultCorrection::STATUS_ASSIGNED){
                         echo "Assigned";    
                         }else if($model->status === common\models\StudentResultCorrection::STATUS_CLOSED){

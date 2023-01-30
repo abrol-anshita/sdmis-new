@@ -14,7 +14,8 @@ $resultCorrectionModel = \common\models\ResultCorrection::findById($model->resul
                 && !Yii::$app->user->hasDdEvaluationRole()
                 && !Yii::$app->user->hasRCellStaffRole()
                 )
-                && $model->status == StudentResultCorrection::IS_NOT_PROCESS
+                && ($model->status == StudentResultCorrection::IS_NOT_PROCESS
+                || $model->status == StudentResultCorrection::IS_FORWARD)
                 
                 ) :?>  
             
@@ -84,8 +85,10 @@ $resultCorrectionModel = \common\models\ResultCorrection::findById($model->resul
         <?php elseif ($model->status == StudentResultCorrection::STATUS_VERIFIED): ?>
             <button href="javascript:void(0);" class="btn btn-info small pull-right">Verified</button>
         <?php elseif ($model->status == StudentResultCorrection::STATUS_VERIFIED_BY_SE): ?>
-            <button href="javascript:void(0);" class="btn btn-info small pull-right">Verified by SE</button>    
-        <?php elseif ($model->status == StudentResultCorrection::STATUS_ASSIGNED): ?>
+            <button href="javascript:void(0);" class="btn btn-info small pull-right">Verified by SE</button>
+         <?php elseif ($model->status == StudentResultCorrection::IS_FORWARD): ?>
+            <button href="javascript:void(0);" class="btn btn-info small pull-right">Forward To SE</button>
+        <?php elseif ($model->status == StudentResultCorrection::STATUS_ASSIGNED): ?>            
             <button href="javascript:void(0);" class="btn btn-info small pull-right">Assigned</button>
         <?php elseif ($model->status == StudentResultCorrection::STATUS_CLOSED): ?>
             <button href="javascript:void(0);" class="btn btn-info small pull-right">Approved</button>
