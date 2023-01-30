@@ -312,8 +312,9 @@ class StudentResultCorrectionController extends AdminController
                     }else{
                         $studentResultCorrection->status = StudentResultCorrection::STATUS_VERIFIED;
                     }
+                    $category = StudentResultCorrection::CATEGORY_VERIFY;
                     $status = $studentResultCorrection->status;
-                    $model->saveDocuments($resultCorrectionId, $docs,$status);
+                    $model->saveDocuments($resultCorrectionId, $docs, $status, $category);
                     if ($studentResultCorrection->save(TRUE, ['status'])) {
                         (new \common\models\LogStudentResultCorrection)->saveLog([
                             'student_result_correction_id' => $resultCorrectionId,
@@ -562,10 +563,7 @@ class StudentResultCorrectionController extends AdminController
     public function actionGiveFinalComments($guid){
         
         $title = "Give Final Comments";
-        
-        
-        
-        $model = new \backend\models\GiveFinalCommentForm();
+      $model = new \backend\models\GiveFinalCommentForm();
         
         $studentResultCorrection = StudentResultCorrection::findByGuid($guid, [
                             'resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
@@ -616,8 +614,9 @@ class StudentResultCorrectionController extends AdminController
                     if(Yii::$app->user->hasRCellStaffRole()){
                         $studentResultCorrection->status = StudentResultCorrection::STATUS_CLOSED;
                     }
+                    $category = StudentResultCorrection::CATEGORY_FOR_FINAL_COMMENTS;
                     $status = $studentResultCorrection->status;
-                    $model->saveDocuments($resultCorrectionId, $docs,$status);
+                    $model->saveDocuments($resultCorrectionId, $docs, $status, $category);
                     if ($studentResultCorrection->save(TRUE, ['status'])) {
                         (new \common\models\LogStudentResultCorrection)->saveLog([
                             'student_result_correction_id' => $resultCorrectionId,

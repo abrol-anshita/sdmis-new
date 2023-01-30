@@ -60,7 +60,7 @@ class VerifyStudentResultCorrectionForm extends Model
         return 0;
     }
         
-    public function saveDocuments($resultCorrectionId, $docs,$status){
+    public function saveDocuments($resultCorrectionId, $docs, $status, $category){
         $i = 1;
         foreach($docs as $doc)
         {
@@ -68,6 +68,7 @@ class VerifyStudentResultCorrectionForm extends Model
             $studentResultDocument->student_result_correction_id = $resultCorrectionId;
             $studentResultDocument->media_id = $doc;
             $studentResultDocument->type = $i;
+            $studentResultDocument->category = $category;
             $studentResultDocument->is_approved = $status;
             $studentResultDocument->save();
             $i++;
