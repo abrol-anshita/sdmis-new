@@ -17,6 +17,8 @@ class StudentResultCorrection extends BaseStudentResultCorrection
     const DOC_REQUIRED = 5;
     const STATUS_REJECTED = 6;
     const STATUS_CLOSED = 7;
+    const CATEGORY_VERIFY = 1;
+    const CATEGORY_FOR_FINAL_COMMENTS = 2;
 
     /**
      * @inheritdoc
