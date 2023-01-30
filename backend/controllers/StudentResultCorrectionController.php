@@ -559,13 +559,84 @@ class StudentResultCorrectionController extends AdminController
         return \components\Helper::outputJsonResponse(['success' => 1]);
     }  
     
-    public function actionGiveFinalComments(){
+    public function actionGiveFinalComments($guid){
+        
         $title = "Give Final Comments";
         
+        
+        
         $model = new \backend\models\GiveFinalCommentForm();
+        
         $studentResultCorrection = StudentResultCorrection::findByGuid($guid, [
                             'resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
         
+        if ($studentResultCorrection->status == StudentResultCorrection::STATUS_CLOSED) {
+            throw new \components\exceptions\AppException('Oops! This Request has been already approved.');
+        }
+        
+        if(!empty($studentResultCorrection->id)){
+         $model->loadUploads($guid);
+         $data = \common\models\StudentResultCorrectionDocument::getDocuments($studentResultCorrection->id);
+         $documents = \yii\helpers\ArrayHelper::map($data, 'type', 'cdn_path');
+         $documentComments = \common\models\StudentResultCorrectionDocument::getDocumentComment($studentResultCorrection->id);
+        }
+        
+        if (Yii::$app->request->isPost && $model->load(Yii::$app->request->post()) && $model->validate()) {
+         
+            $postParams = Yii::$app->request->post();
+            //echo "<pre>";print_r($postParams);exit;
+            $model->load(Yii::$app->request->post());
+            $model->supporting_document =   UploadedFile::getInstance($model, 'supporting_document');
+            $model->supporting_document_2 = UploadedFile::getInstance($model, 'supporting_document_2');
+            $model->supporting_document_3 = UploadedFile::getInstance($model, 'supporting_document_3');
+            $model->supporting_document_4 = UploadedFile::getInstance($model, 'supporting_document_4');
+            
+            if ($model->validate()) {
+                $media_id = $model->uploadFile($model->supporting_document);
+                if($media_id > 0){
+                  $docs[] = $media_id;    
+                }
+                $document2 = $model->uploadFile($model->supporting_document_2);
+                if ($document2){
+                   $docs[] = $document2; 
+                }
+                $document3 = $model->uploadFile($model->supporting_document_3);
+                if ($document3){
+                   $docs[] = $document3; 
+                }
+                $document4 = $model->uploadFile($model->supporting_document_4);
+                if ($document4){
+                   $docs[] = $document4; 
+                }
+              
+                $transaction = \Yii::$app->db->beginTransaction();
+
+                try {
+                    $resultCorrectionId = $studentResultCorrection->id;
+                    if(Yii::$app->user->hasRCellStaffRole()){
+                        $studentResultCorrection->status = StudentResultCorrection::STATUS_CLOSED;
+                    }
+                    $status = $studentResultCorrection->status;
+                    $model->saveDocuments($resultCorrectionId, $docs,$status);
+                    if ($studentResultCorrection->save(TRUE, ['status'])) {
+                        (new \common\models\LogStudentResultCorrection)->saveLog([
+                            'student_result_correction_id' => $resultCorrectionId,
+                            'application_status' => $studentResultCorrection->status,
+                            'comments' => $postParams['GiveFinalCommentForm']['comments'],
+                            'user_by' => Yii::$app->user->id
+                        ]);
+                    }
+                    $transaction->commit();
+                     $this->setSuccessMessage('Record Verified successfully');
+                     return $this->redirect(\yii\helpers\Url::toRoute(['student-result-correction/view', 'guid' => $guid]));
+                }
+                catch (\Exception $ex) {
+                    $transaction->rollBack();
+                    throw new \components\exceptions\AppException($ex->getMessage());
+                }
+
+            }
+        }
         return $this->render('give-final-comments', [
                     'model' => $model,
                     'title' => $title

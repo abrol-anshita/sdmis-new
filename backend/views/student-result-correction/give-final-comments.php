@@ -10,7 +10,7 @@ $this->title = $title;
 $this->params['breadcrumb'][] = ['label' => 'Dashboard', 'url' => Url::toRoute(['/home/index'])];
 $this->params['breadcrumb'][] = ['label' => $label, 'url' =>$url];
 $this->params['breadcrumb'][] = ['label' => $title, 'class' => 'active'];
-
+$this->registerJs('StudentResultCorrectionController.createUpdate();');
 
 ?>
 <?= \backend\widgets\breadcrumb\BreadcrumbWidget::widget() ?>
@@ -72,8 +72,7 @@ $this->params['breadcrumb'][] = ['label' => $title, 'class' => 'active'];
                 <figure>
                     <img height="100px" width="100px" id="support-document-image2" src="<?= Yii::$app->params['staticHttpPath'] . '/dist/images/avatar.png' ?>">
                 </figure>
-            </div>
-           
+            </div>         
         </div> 
        
         <?= $form->field($model, 'supporting_document_2')->hiddenInput()->label(false); ?>
