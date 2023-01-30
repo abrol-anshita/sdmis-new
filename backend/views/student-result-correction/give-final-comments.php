@@ -132,7 +132,7 @@ $this->registerJs('StudentResultCorrectionController.createUpdate();');
                     'rows' => 10,
                     'style' => 'height:auto !important;',
                     'placeholder' => 'Student Result Correction Approved !',
-                    'value' => 'Student Result Correction Verified !'
+                    'value' => 'Student Result Correction Approved !'
                 ])->label('<span class="is__form__label--title">Comments (If any)</span>');
                 ?>               
             </div>  

@@ -28,6 +28,7 @@ $correctionStatus = common\models\StudentResultCorrection::getStatus();
                                                             <th>Subject </th>
                                                             <th>Request Date </th>
                                                             <th> Status </th>
+                                                            <th>Comments</th>
                                                             <th>Action</th> 
                                                         </tr>
                                                     </thead>
@@ -41,7 +42,8 @@ $correctionStatus = common\models\StudentResultCorrection::getStatus();
                                                             <td><?= $correction['title'] ?></td>
                                                             <td><?= $correction['subject_code'].'-'.$correction['name'] ?></td>
                                                            <td><?= date('d M Y H:i A',$correction['created_on']); ?></td>                             
-                                                            <td><?= $correctionStatus[$correction['status']]; ?></td>       
+                                                            <td><?= $correctionStatus[$correction['status']]; ?></td>     
+                                                            <td><?= $correction['comments']; ?></td>
                                                             <td><?php echo Html::a('<i class="fa fa-file"></i>', yii\helpers\Url::toRoute(['/result-correction/result-correction-payment-receipt',  'receipt' => $correction['guid']]), [
                                                         'title' => Yii::t('yii', 'Print'),
                                                         'target' => '_blank',
