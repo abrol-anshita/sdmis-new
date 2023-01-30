@@ -492,6 +492,10 @@ class StudentResultCorrectionController extends AdminController
         
         $model = $this->findByModel($postParams['requestGuid']);
         
+        if($model->status == StudentResultCorrection::IS_FORWARD){
+            throw new \components\exceptions\AppException("Oops! This request is already Forward");
+        }
+        
         $transaction = \Yii::$app->db->beginTransaction();
         try {   
             $model->status = StudentResultCorrection::IS_FORWARD;
