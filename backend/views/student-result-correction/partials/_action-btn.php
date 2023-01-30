@@ -10,12 +10,13 @@ $resultCorrectionModel = \common\models\ResultCorrection::findById($model->resul
           
         <?php if ((Yii::$app->user->hasResultCorrectionVeRole()
                 ||  Yii::$app->user->hasAdminRole() 
+                || Yii::$app->user->hasSpotEvaluationCentreRole()
                 && !Yii::$app->user->hasDdEvaluationRole()
                 && !Yii::$app->user->hasRCellStaffRole()
                 )
                 && $model->status == StudentResultCorrection::IS_NOT_PROCESS
-                || Yii::$app->user->hasSpotEvaluationCentreRole()
-                || $model->status == StudentResultCorrection::DOC_REQUIRED) :?>  
+                
+                ) :?>  
             
             <li>
             <a class="dropdown-item" href="<?= \yii\helpers\Url::toRoute(['student-result-correction/verify-student-result-correction']) ?>?guid=<?= $model->guid ?>">
