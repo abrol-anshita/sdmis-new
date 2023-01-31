@@ -601,7 +601,7 @@ class StudentResultCorrectionController extends AdminController
         if (Yii::$app->request->isPost && $model->load(Yii::$app->request->post()) && $model->validate()) {
          
             $postParams = Yii::$app->request->post();
-            //echo "<pre>";print_r($postParams);exit;
+            
             $model->load(Yii::$app->request->post());
             $model->supporting_document =   UploadedFile::getInstance($model, 'supporting_document');
             $model->supporting_document_2 = UploadedFile::getInstance($model, 'supporting_document_2');
@@ -629,18 +629,16 @@ class StudentResultCorrectionController extends AdminController
                 $transaction = \Yii::$app->db->beginTransaction();
 
                 try {
-                    $resultCorrectionId = $studentResultCorrection->id;
-                    if(Yii::$app->user->hasRCellStaffRole()){
-                        $studentResultCorrection->status = StudentResultCorrection::STATUS_CLOSED;
-                    }
-                    $category = StudentResultCorrection::CATEGORY_FOR_FINAL_COMMENTS;
+                    $resultCorrectionId = $studentResultCorrection->id;                   
+                    $category = StudentResultCorrection::CATEGORY_FOR_FINAL_COMMENTS;                  
                     $status = $studentResultCorrection->status;
+                    $studentResultCorrection->status = StudentResultCorrection::STATUS_CLOSED;
                     $studentResultCorrection->comments = $postParams['GiveFinalCommentForm']['comments'];
                     $model->saveDocuments($resultCorrectionId, $docs, $status, $category);
                     if ($studentResultCorrection->save(TRUE, ['status','comments'])) {
                         (new \common\models\LogStudentResultCorrection)->saveLog([
                             'student_result_correction_id' => $resultCorrectionId,
-                            'application_status' => $studentResultCorrection->status,
+                            'application_status' => StudentResultCorrection::STATUS_CLOSED,
                             'comments' => $postParams['GiveFinalCommentForm']['comments'],
                             'user_by' => Yii::$app->user->id
                         ]);
