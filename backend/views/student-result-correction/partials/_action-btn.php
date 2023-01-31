@@ -20,7 +20,7 @@ $resultCorrectionModel = \common\models\ResultCorrection::findById($model->resul
                 ) :?>  
             
             <li>
-            <a class="dropdown-item" href="<?= \yii\helpers\Url::toRoute(['student-result-correction/verify-student-result-correction']) ?>?guid=<?= $model->guid ?>">
+            <a class="dropdown-item" href="<?= \yii\helpers\Url::toRoute(['verify-student-result-correction']) ?>?guid=<?= $model->guid ?>">
                 <i class="fa fa-thumbs-up"></i>&nbsp;&nbsp;Verify Request
             </a>
             </li>
@@ -44,7 +44,10 @@ $resultCorrectionModel = \common\models\ResultCorrection::findById($model->resul
                     <i class="icon fa fa-print"></i> 
                     Print</a>
             </li>
-            <?php if(Yii::$app->user->hasRCellStaffRole() || Yii::$app->user->hasDdEvaluationRole() ||  Yii::$app->user->hasAdminRole()):?>
+            <?php if((Yii::$app->user->hasRCellStaffRole()  
+                    ||  Yii::$app->user->hasAdminRole()) 
+                    && $model->status = StudentResultCorrection::STATUS_ASSIGNED )
+                :?>
                   <li class="red">
                         <a class="dropdown-item finalComment" href="javascript:;" data-guid='<?= $model->guid ?>'>
                             <i class="fa fa-comment"></i>&nbsp;&nbsp;Give Final Comments
@@ -80,7 +83,7 @@ $resultCorrectionModel = \common\models\ResultCorrection::findById($model->resul
  
 <a href="<?php echo isset($historyUrl) ? yii\helpers\Url::toRoute([$historyUrl, 'guid' => $studentModel['guid']]) : 'javascript:void(0);'; ?>" class="btn btn-flat mb-3 btn-warning mb-3 text-light adm-u-pad19_14 small pull-right has-margin-right-10" data-guid='<?= $studentModel['guid'] ?>'> View Student Result Correction</a>
 <div class="action-btn adm-u-pad19_14  pull-right has-margin-right-10"">
-        <?php if ($model->status == StudentResultCorrection::IS_NOT_PROCESS): ?>
+        <?php if($model->status == StudentResultCorrection::IS_NOT_PROCESS): ?>
             <button href="javascript:void(0);" class="btn btn-info small pull-right">Pending</button>
         <?php elseif ($model->status == StudentResultCorrection::STATUS_VERIFIED): ?>
             <button href="javascript:void(0);" class="btn btn-info small pull-right">Verified</button>

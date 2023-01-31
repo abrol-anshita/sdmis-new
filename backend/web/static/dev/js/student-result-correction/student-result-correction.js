@@ -190,7 +190,7 @@ var StudentResultCorrectionController = (function($) {
             $('.spotEvaluation').on('click', function (e) {
                 e.preventDefault();
                 var elem = $(this);
-                var url = 'student-result-correction';
+                //var url = 'student-result-correction';
                 var guid = $(elem).data('guid');
                 if (typeof guid === 'undefined' || guid === '') {
                     return;
@@ -213,7 +213,7 @@ var StudentResultCorrectionController = (function($) {
                     if (result == true) {
                     $.ajax({
                         type: 'POST',
-                        url: baseHttpPath + '/' + url + '/forward-to-spot-evaluation',
+                        url:  'forward-to-spot-evaluation',
                         dataType: 'json',
                         data: {requestGuid: guid, approved: 1, _csrf: yii.getCsrfToken()},
                         success: function(data, textStatus, jqXHR) {
@@ -241,7 +241,7 @@ var StudentResultCorrectionController = (function($) {
                 e.preventDefault();
                 
                 var elem = $(this);
-                var url = 'student-result-correction';
+                //var url = 'student-result-correction';
                 var guid = $(this).data("guid");
                 if (typeof guid === 'undefined' || guid === '') {
                     var guid = $(elem).closest('ul').data('guid');
@@ -268,7 +268,7 @@ var StudentResultCorrectionController = (function($) {
 
                     $.ajax({
                         type: 'POST',
-                        url: baseHttpPath + '/' + url + '/reject-request',
+                        url: 'reject-request',
                         dataType: 'json',
                         data: {requestGuid: guid, reason: message, _csrf: yii.getCsrfToken()},
                         success: function(data, textStatus, jqXHR) {
@@ -294,7 +294,7 @@ var StudentResultCorrectionController = (function($) {
                 e.preventDefault();
                 
                 var elem = $(this);
-                var url = 'student-result-correction';
+                //var url = 'student-result-correction';
                 var guid = $(this).data("guid");
                 if (typeof guid === 'undefined' || guid === '') {
                     var guid = $(elem).closest('ul').data('guid');
@@ -321,7 +321,7 @@ var StudentResultCorrectionController = (function($) {
 
                     $.ajax({
                         type: 'POST',
-                        url: baseHttpPath + '/' + url + '/final-comments',
+                        url: 'final-comments',
                         dataType: 'json',
                         data: {requestGuid: guid, comment: message, _csrf: yii.getCsrfToken()},
                         success: function(data, textStatus, jqXHR) {
@@ -378,7 +378,7 @@ var StudentResultCorrectionController = (function($) {
 
                         $.ajax({
                             type: 'POST',
-                            url: baseHttpPath + '/student-result-correction/send-message',
+                            url: 'send-message',
                             dataType: 'json',
                             data: {students: students, message: message, _csrf: yii.getCsrfToken()},
                             success: function(data, textStatus, jqXHR) {
@@ -415,7 +415,7 @@ var StudentResultCorrectionController = (function($) {
             $('.assignToUser').on('click', function(e) {
                 e.preventDefault();
                 var elem = $(this);
-                var url = 'student-result-correction';
+                //var url = 'student-result-correction';
                  
                 var guid = $(elem).closest('ul').data('guid');
                if (typeof guid === 'undefined' || guid === '') {
@@ -445,7 +445,7 @@ var StudentResultCorrectionController = (function($) {
 
                     $.ajax({
                         type: 'POST',
-                        url: baseHttpPath + '/' + url + '/assign-to-user',
+                        url: 'assign-to-user',
                         dataType: 'json',
                         data: {requestGuid: guid, comments: message, userid:user_id,  _csrf: yii.getCsrfToken()},
                         success: function(data, textStatus, jqXHR) {
@@ -513,7 +513,7 @@ var StudentResultCorrectionController = (function($) {
 
                         $.ajax({
                             type: 'POST',
-                            url: baseHttpPath + '/student-result-correction/send-email',
+                            url: 'send-email',
                             dataType: 'json',
                             data: {students: students, message: message, subject: subject, _csrf: yii.getCsrfToken()},
                             success: function(data, textStatus, jqXHR) {
@@ -624,7 +624,7 @@ var StudentResultCorrectionController = (function($) {
                         },
                         callback: function(result) {
                             if (result == true) {
-                                var url = baseHttpPath + '/student-result-correction/bulk-approve';
+                                var url = 'bulk-approve';
                             $.ajax({
                                     type: 'POST',
                                     url: url,
@@ -722,7 +722,7 @@ var StudentResultCorrectionController = (function($) {
                   },
                   callback: function (result) {
                       if (result == true) {
-                          var url = baseHttpPath + '/student-result-correction/call-student';
+                          var url = 'call-student';
                           $.ajax({
                               type: 'POST',
                               url: url,

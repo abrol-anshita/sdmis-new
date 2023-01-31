@@ -20,13 +20,6 @@ $docParams = [
 $studentDocuments = StudentResultCorrectionDocument::getDocuments($model->id);
 
 $allowApproveDocument = TRUE;
-//if ($model->status == StudentResultCorrection::STATUS_APPROVED || $model->status == StudentResultCorrection::STATUS_REJECTED  || $model->status == StudentResultCorrection::STATUS_VERIFIED) {
-//    $allowApproveDocument = FALSE;
-//}
-$url = '';
-if (Yii::$app->user->hasAdminRole() ) {
-    $url = 'student-result-correction';
-}
 $logs = common\models\LogStudentResultCorrection::findByStudentResultCorrectionId($model->id);
 ?>
 
