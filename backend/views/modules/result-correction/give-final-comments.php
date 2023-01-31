@@ -1,6 +1,5 @@
-<?=  $this->render('/student-result-correction/verify-student-result-correction', [
+<?=  $this->render('/student-result-correction/give-final-comments', [
                     'model' => $model,
                     'title' => $title,
-                  //  'documents' => $documents
         ]);   
 ?>
