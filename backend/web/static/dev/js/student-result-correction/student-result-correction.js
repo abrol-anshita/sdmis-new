@@ -192,7 +192,6 @@ var StudentResultCorrectionController = (function($) {
                 var elem = $(this);
                 var url = 'student-result-correction';
                 var guid = $(elem).data('guid');
-                var mappedCode = $(elem).data('map');
                 if (typeof guid === 'undefined' || guid === '') {
                     return;
                 }
@@ -216,7 +215,7 @@ var StudentResultCorrectionController = (function($) {
                         type: 'POST',
                         url: baseHttpPath + '/' + url + '/forward-to-spot-evaluation',
                         dataType: 'json',
-                        data: {requestGuid: guid, mappedCode:mappedCode, approved: 1, _csrf: yii.getCsrfToken()},
+                        data: {requestGuid: guid, approved: 1, _csrf: yii.getCsrfToken()},
                         success: function(data, textStatus, jqXHR) {
                             if (data.success == "1") {
                                 window.location = window.location;

@@ -36,7 +36,7 @@ $logs = common\models\LogStudentResultCorrection::findByStudentResultCorrectionI
     <?php if (!empty(\Yii::$app->session->has('summaryUrl'))): ?>        
             <a class="btn btn-info pull-right small text-white" href="<?= \Yii::$app->session->get('summaryUrl') ?>"> <i class="fa fa-arrow-left" aria-hidden="true"></i> Back </a>        
     <?php endif; ?>
-            <?= $this->render('partials/_action-btn.php',['model' => $model,'historyUrl' => $historyUrl, 'mappedCode' => $mappedCode]) ?>
+            <?= $this->render('partials/_action-btn.php',['model' => $model,'historyUrl' => $historyUrl]) ?>
              </div>
     
 <div class="is__review-section has-margin-top-20">
