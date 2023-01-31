@@ -317,7 +317,7 @@ class StudentResultCorrectionController extends AdminController
                         $studentResultCorrection->status = StudentResultCorrection::STATUS_VERIFIED;
                     }
                     $category = StudentResultCorrection::CATEGORY_VERIFY;
-                    $status = $studentResultCorrection->status;
+                    $status = \common\models\StudentResultCorrectionDocument::IS_APPROVED_YES;
                     $studentResultCorrection->comments = $postParams['VerifyStudentResultCorrectionForm']['comments'];
                     $model->saveDocuments($resultCorrectionId, $docs, $status, $category);
                     if ($studentResultCorrection->save(TRUE, ['status','comments'])) {
@@ -460,7 +460,7 @@ class StudentResultCorrectionController extends AdminController
         try {
         $model->status = StudentResultCorrection::STATUS_REJECTED;           
         $model->comments = $postParams['reason'];
-        $model->assigned_user_id = Yii::$app->user->id; 
+         
        
          if ($model->save()) {
                 (new \common\models\LogStudentResultCorrection)->saveLog([
@@ -601,7 +601,7 @@ class StudentResultCorrectionController extends AdminController
         if (Yii::$app->request->isPost && $model->load(Yii::$app->request->post()) && $model->validate()) {
          
             $postParams = Yii::$app->request->post();
-            //echo "<pre>";print_r($postParams);exit;
+            
             $model->load(Yii::$app->request->post());
             $model->supporting_document =   UploadedFile::getInstance($model, 'supporting_document');
             $model->supporting_document_2 = UploadedFile::getInstance($model, 'supporting_document_2');
@@ -629,24 +629,22 @@ class StudentResultCorrectionController extends AdminController
                 $transaction = \Yii::$app->db->beginTransaction();
 
                 try {
-                    $resultCorrectionId = $studentResultCorrection->id;
-                    if(Yii::$app->user->hasRCellStaffRole()){
-                        $studentResultCorrection->status = StudentResultCorrection::STATUS_CLOSED;
-                    }
-                    $category = StudentResultCorrection::CATEGORY_FOR_FINAL_COMMENTS;
-                    $status = $studentResultCorrection->status;
+                    $resultCorrectionId = $studentResultCorrection->id;                   
+                    $category = StudentResultCorrection::CATEGORY_FOR_FINAL_COMMENTS;                  
+                    $status = \common\models\StudentResultCorrectionDocument::IS_APPROVED_YES;
+                    $studentResultCorrection->status = StudentResultCorrection::STATUS_CLOSED;
                     $studentResultCorrection->comments = $postParams['GiveFinalCommentForm']['comments'];
                     $model->saveDocuments($resultCorrectionId, $docs, $status, $category);
                     if ($studentResultCorrection->save(TRUE, ['status','comments'])) {
                         (new \common\models\LogStudentResultCorrection)->saveLog([
                             'student_result_correction_id' => $resultCorrectionId,
-                            'application_status' => $studentResultCorrection->status,
+                            'application_status' => StudentResultCorrection::STATUS_CLOSED,
                             'comments' => $postParams['GiveFinalCommentForm']['comments'],
                             'user_by' => Yii::$app->user->id
                         ]);
                     }
                     $transaction->commit();
-                     $this->setSuccessMessage('Record Verified successfully');
+                     $this->setSuccessMessage('Record Approved Successfully');
                      return $this->redirect(\yii\helpers\Url::toRoute(['view', 'guid' => $guid]));
                 }
                 catch (\Exception $ex) {
