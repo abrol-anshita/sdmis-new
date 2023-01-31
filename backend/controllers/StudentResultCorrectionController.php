@@ -460,7 +460,7 @@ class StudentResultCorrectionController extends AdminController
         try {
         $model->status = StudentResultCorrection::STATUS_REJECTED;           
         $model->comments = $postParams['reason'];
-        $model->assigned_user_id = Yii::$app->user->id; 
+         
        
          if ($model->save()) {
                 (new \common\models\LogStudentResultCorrection)->saveLog([
