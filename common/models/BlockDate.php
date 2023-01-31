@@ -431,7 +431,7 @@ class BlockDate extends BaseBlockDate
         foreach ($blockData as $key => $value) {
             $startDateTime =  date('Y-m-d 00:00:00', strtotime($value['tma_receiving_start_date']));
             $endDateTime = date('Y-m-d 24:00:00', strtotime($value['tma_end_date_rc']));
-            if($currentDateTime > $startDateTime && $currentDateTime < $endDateTime){
+            if($currentDateTime >= $startDateTime && $currentDateTime <= $endDateTime){
                 $activeBlock = $value;
                 break;
             }
@@ -462,7 +462,7 @@ class BlockDate extends BaseBlockDate
         foreach ($blockData as $key => $value) {
             $startDateTime =  date('Y-m-d 00:00:00', strtotime($value['tma_receiving_start_date']));
             $endDateTime = date('Y-m-d 24:00:00', strtotime($value['tma_end_date_rc']));
-            if($currentDateTime > $startDateTime && $currentDateTime < $endDateTime){
+            if($currentDateTime >= $startDateTime && $currentDateTime <= $endDateTime){
                 $activeBlock = $value;
                 break;
             }
