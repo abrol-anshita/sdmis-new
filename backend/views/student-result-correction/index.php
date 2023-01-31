@@ -77,6 +77,17 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
                                         ]),
                                     ], 
                                     [
+                                        'attribute' => 'regional_centre_code',
+                                        'label' => 'From RC',
+                                        'format' => 'raw',
+                                        'filter' => false,
+                                         'visible' => (Yii::$app->user->hasSpotEvaluationCentreRole()),
+                                        'sortLinkOptions' => ['class' => 'sort'],
+                                        'value' => function ($model) {
+                                            return $model->student->regional_code. ' - '.$model->student->regionalCode->name;
+                                        },
+                                    ],
+                                    [
                                         'attribute' => 'result_correction_id',
                                         'label' => 'Result Correction', 
                                         'format' => 'html',
@@ -95,15 +106,15 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
                                             return $model->subject_code.'-'.$model->subjectCode->name;
                                         }
                                     ],             
-                                    [
-                                        'attribute' => 'academic_year_code',
-                                        'label' => 'Academic Year', 
-                                        'filter' => false,
-                                        'sortLinkOptions' => ['class' => 'sort'],
-                                        'value' => function ($model) {
-                                            return (isset($model->student->academic_year_code)) ? $model->student->academic_year_code : '';
-                                        }
-                                    ], 
+//                                    [
+//                                        'attribute' => 'academic_year_code',
+//                                        'label' => 'Academic Year', 
+//                                        'filter' => false,
+//                                        'sortLinkOptions' => ['class' => 'sort'],
+//                                        'value' => function ($model) {
+//                                            return (isset($model->student->academic_year_code)) ? $model->student->academic_year_code : '';
+//                                        }
+//                                    ], 
                                     [
                                         'attribute' => 'course_code',
                                         'label' => 'Course Code', 

@@ -118,7 +118,7 @@ $showSearchCls = (isset($searchParams['StudentResultCorrectionSearch']) && array
                 </div>
             </div>
         </div>
-        <div class="form-grider design1">
+<!--        <div class="form-grider design1">
             <div class="cop-form--container">
                 <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
                 <?=
@@ -132,7 +132,7 @@ $showSearchCls = (isset($searchParams['StudentResultCorrectionSearch']) && array
                     ?>
                 </div>
             </div>
-        </div>
+        </div>-->
         <div class="form-grider design1">
             <div class="cop-form--container">
                 <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
