@@ -13,7 +13,7 @@ $resultCorrectionModel = \common\models\ResultCorrection::findById($model->resul
                 || Yii::$app->user->hasSpotEvaluationCentreRole()
                 )
                 && ($model->status == StudentResultCorrection::IS_NOT_PROCESS
-                || $model->status == StudentResultCorrection::IS_FORWARD)
+                || $model->status == StudentResultCorrection::STATUS_FORWARDED)
                 
                 ) :?>  
             

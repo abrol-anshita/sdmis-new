@@ -11,7 +11,7 @@ class StudentResultCorrection extends BaseStudentResultCorrection
 {
     const IS_NOT_PROCESS = 0;
     const STATUS_VERIFIED = 1;
-    const IS_FORWARD = 2;
+    const STATUS_FORWARDED = 2;
     const STATUS_VERIFIED_BY_SE = 3 ;
     const STATUS_ASSIGNED = 4;
     const DOC_REQUIRED = 5;
@@ -180,8 +180,8 @@ class StudentResultCorrection extends BaseStudentResultCorrection
         return [
             self::IS_NOT_PROCESS => 'Pending',
             self::STATUS_VERIFIED => 'Verified',
-            self::IS_FORWARD => 'Forwarded to Spot Evaluation',
-            self::STATUS_VERIFIED_BY_SE => 'Status Verified by SE',
+            self::STATUS_FORWARDED => 'Forwarded to Spot Evaluation',
+            self::STATUS_VERIFIED_BY_SE => 'Verified by Spot Evaluation',
             self::STATUS_ASSIGNED => 'Assigned to RC Cell Staff',
             self::DOC_REQUIRED => 'Doc Required',
             self::STATUS_REJECTED => 'Rejected',

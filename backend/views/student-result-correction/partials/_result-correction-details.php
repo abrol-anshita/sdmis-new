@@ -35,7 +35,7 @@
                         echo "Verified";
                         }else if($model->status === common\models\StudentResultCorrection::STATUS_VERIFIED_BY_SE){
                         echo "Verified by SE"; 
-                        }else if($model->status === common\models\StudentResultCorrection::IS_FORWARD){
+                        }else if($model->status === common\models\StudentResultCorrection::STATUS_FORWARDED){
                         echo "Forward To SE";    
                         }else if($model->status === common\models\StudentResultCorrection::STATUS_ASSIGNED){
                         echo "Assigned";    

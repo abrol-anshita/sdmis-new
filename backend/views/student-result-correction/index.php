@@ -151,7 +151,15 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
                                         'filter' => false,
                                         'sortLinkOptions' => ['class' => 'sort'],
                                         'value' => function ($model) {
-                                            return '<div class="check-status green__color">'. StudentResultCorrection::getStatus()[$model->status]  .'</div>';
+                                            if($model->status == \common\models\StudentResultCorrection::STATUS_VERIFIED_BY_SE){
+                                                return '<div class="check-status green__color">'. StudentResultCorrection::getStatus()[$model->status] .' - '. $model->mapped_centre_code .'</div>';
+                                            }
+                                            if($model->status == \common\models\StudentResultCorrection::STATUS_FORWARDED){
+                                                return '<div class="check-status green__color">'. StudentResultCorrection::getStatus()[$model->status] .' - '. $model->mapped_centre_code .'</div>';
+                                            }
+                                            else{
+                                                return '<div class="check-status green__color">'. StudentResultCorrection::getStatus()[$model->status]  .'</div>';
+                                                }
                                         },
                                     ],
                                     [
@@ -166,10 +174,7 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
                                     [
                                     'header' => 'Action',
                                     'class' => 'yii\grid\ActionColumn',
-                                    'visibleButtons'=>[
-                                        'approveRequest' => (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasStudentEserviceApproverRole()),
-                                        'rejectRequest' => (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasStudentEserviceApproverRole() ),
-                                    ],
+                                    
                                     'template' => '<div class="action-bars dropdown show">'
                                . '<a data-toggle="dropdown" class="dropdown-toggle" href="javascript:;" aria-expanded="false"><div class="action-bars__label"> <span class="icon fa fa-cog"></span> Action</div></a>'
                                . '<ul class="dropdown-menu dropdown-withArrow dropdown-menu-right">'

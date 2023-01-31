@@ -497,7 +497,7 @@ class StudentResultCorrectionController extends AdminController
         
         $model = $this->findByModel($postParams['requestGuid']);
         
-        if($model->status == StudentResultCorrection::IS_FORWARD){
+        if($model->status == StudentResultCorrection::STATUS_FORWARDED){
             throw new \components\exceptions\AppException("Oops! This request is already Forward");
         }
         
@@ -510,12 +510,12 @@ class StudentResultCorrectionController extends AdminController
         
         $transaction = \Yii::$app->db->beginTransaction();
         try { 
-            $model->status = StudentResultCorrection::IS_FORWARD;
+            $model->status = StudentResultCorrection::STATUS_FORWARDED;
             $model->mapped_centre_code = $this->mappedCode;
             if ($model->save()) {
                 (new \common\models\LogStudentResultCorrection)->saveLog([
                     'student_result_correction_id' => $model->id,
-                    'application_status' => StudentResultCorrection::IS_FORWARD,
+                    'application_status' => StudentResultCorrection::STATUS_FORWARDED,
                     'user_by' => Yii::$app->user->id
                 ]);
             }

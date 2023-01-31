@@ -33,14 +33,7 @@
             <div class="field-label">Block</div>
             <div class="field-value"><?= $model->student->blockCode->name ?></div>
          </li>
-         <?php if($model->resultCorrection->assessment_type == common\models\ResultCorrection::ASSESSMENT_TYPE_TMA): ?>           
-         <li class="adm-c-readOnly__screen__container__list">
-            <div class="field-label">TMA Marks</div>
-            <div class="field-value">
-            <div class="field-value"><?= $model->studentSubject->tma_marks ?></div>
-            </div>
-         </li>
-         <?php endif;?>
+         
          <?php if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()): ?>
          <li class="adm-c-readOnly__screen__container__list">
             <div class="field-label">Email</div>
@@ -66,6 +59,22 @@
                <?= $model->student->mobile_no ?>
             </div>
          </li>
+         <li class="adm-c-readOnly__screen__container__list">
+            <div class="field-label">Theory Centre Code</div>
+            <div class="field-value"><?= $model->student->theory_centre_code ?></div>
+         </li>
+         <li class="adm-c-readOnly__screen__container__list">
+            <div class="field-label">Practical Centre Code</div>
+            <div class="field-value"><?= $model->student->practical_centre_code ?></div>
+         </li>
+         <?php if($model->resultCorrection->assessment_type == common\models\ResultCorrection::ASSESSMENT_TYPE_TMA): ?>           
+         <li class="adm-c-readOnly__screen__container__list">
+            <div class="field-label">TMA Marks</div>
+            <div class="field-value">
+            <div class="field-value"><?= $model->studentSubject->tma_marks ?></div>
+            </div>
+         </li>
+         <?php endif;?>
       </ul>
    </div>
 </div>
