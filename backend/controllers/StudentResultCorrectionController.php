@@ -502,6 +502,13 @@ class StudentResultCorrectionController extends AdminController
             throw new \components\exceptions\AppException("Oops! This request is already Forward");
         }
         
+        if(empty($this->mappedCode)){
+            $regionalCentre = Student::findById($model->student_id,[
+                    'joinRegional' =>  'innerJoin',
+                    'selectCols' => ['id', 'regional_code','regional.mapped_evaluation_centre']]);
+            $this->mappedCode = $regional['mapped_evaluation_centre'];
+        }
+        
         $transaction = \Yii::$app->db->beginTransaction();
         try { 
             $model->status = StudentResultCorrection::IS_FORWARD;
