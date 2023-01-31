@@ -151,33 +151,7 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
                                         'filter' => false,
                                         'sortLinkOptions' => ['class' => 'sort'],
                                         'value' => function ($model) {
-                                           if ($model->status === common\models\StudentResultCorrection::STATUS_VERIFIED) {
-                                                return '<div class="check-status green__color">Verified</div>';
-                                            }
-                                            else if($model->status === common\models\StudentResultCorrection::IS_FORWARD){
-                                                return '<div class="check-status green__color">Forward TO SE</div>';
-                                            }
-                                            else if($model->status === common\models\StudentResultCorrection::IS_NOT_PROCESS){
-                                                return '<div class="check-status green__color">Pending</div>';
-                                            }
-                                            else if($model->status === common\models\StudentResultCorrection::STATUS_VERIFIED_BY_SE){
-                                                return '<div class="check-status green__color">Verified by SE</div>';
-                                            }              
-                                            else if($model->status === common\models\StudentResultCorrection::STATUS_ASSIGNED){
-                                                return '<div class="check-status green__color">Assigned</div>';
-                                            }
-                                            else if($model->status === common\models\StudentResultCorrection::STATUS_REJECTED){
-                                                return '<div class="check-status red__color">Rejected</div>';
-                                            }
-                                            else if($model->status === common\models\StudentResultCorrection::DOC_REQUIRED){
-                                                return '<div class="check-status red__color">Doc Required</div>';
-                                            }
-                                            else if($model->status === common\models\StudentResultCorrection::STATUS_CLOSED){
-                                                return '<div class="check-status green__color">Approved</div>';
-                                            }
-                                            
-
-                                            return '-';
+                                            return '<div class="check-status green__color">'. StudentResultCorrection::getStatus()[$model->status]  .'</div>';
                                         },
                                     ],
                                     [

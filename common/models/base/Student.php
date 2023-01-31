@@ -132,6 +132,8 @@ use Yii;
  * @property int|null $pcp_centre_id
  * @property int|null $approved_by
  * @property int|null $verified_by
+ * @property string|null $theory_centre_code
+ * @property string|null $practical_centre_code
  *
  * @property AcademicYear $academicYearCode
  * @property ListType $annualFamilyIncome
@@ -245,6 +247,7 @@ class Student extends \yii\db\ActiveRecord
             [['otp_token'], 'string', 'max' => 43],
             [['ip_address'], 'string', 'max' => 15],
             [['master_name'], 'string', 'max' => 500],
+            [['theory_centre_code', 'practical_centre_code'], 'string', 'max' => 6],
             [['course_code', 'master_name', 'is_deleted'], 'unique', 'targetAttribute' => ['course_code', 'master_name', 'is_deleted']],
             [['reference_no'], 'unique'],
             [['enrollment_no'], 'unique'],
@@ -421,6 +424,8 @@ class Student extends \yii\db\ActiveRecord
             'pcp_centre_id' => 'Pcp Centre ID',
             'approved_by' => 'Approved By',
             'verified_by' => 'Verified By',
+            'theory_centre_code' => 'Theory Centre Code',
+            'practical_centre_code' => 'Practical Centre Code',
         ];
     }
 

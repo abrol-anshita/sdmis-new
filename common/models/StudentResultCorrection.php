@@ -17,8 +17,7 @@ class StudentResultCorrection extends BaseStudentResultCorrection
     const DOC_REQUIRED = 5;
     const STATUS_REJECTED = 6;
     const STATUS_CLOSED = 7;
-    const CATEGORY_VERIFY = 1;
-    const CATEGORY_FOR_FINAL_COMMENTS = 2;
+   
     
     public $assessment_type;
     public $is_forward;
@@ -181,12 +180,12 @@ class StudentResultCorrection extends BaseStudentResultCorrection
         return [
             self::IS_NOT_PROCESS => 'Pending',
             self::STATUS_VERIFIED => 'Verified',
-            self::IS_FORWARD => 'Is Forward',
+            self::IS_FORWARD => 'Forwarded to Spot Evaluation',
             self::STATUS_VERIFIED_BY_SE => 'Status Verified by SE',
-            self::STATUS_ASSIGNED => 'Assigned',
+            self::STATUS_ASSIGNED => 'Assigned to RC Cell Staff',
             self::DOC_REQUIRED => 'Doc Required',
             self::STATUS_REJECTED => 'Rejected',
-            self::STATUS_CLOSED => 'Status Closed'
+            self::STATUS_CLOSED => 'Closed'
         ];
         
     

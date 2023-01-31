@@ -81,21 +81,5 @@ $resultCorrectionModel = \common\models\ResultCorrection::findById($model->resul
  
 <a href="<?php echo isset($historyUrl) ? yii\helpers\Url::toRoute([$historyUrl, 'guid' => $studentModel['guid']]) : 'javascript:void(0);'; ?>" class="btn btn-flat mb-3 btn-warning mb-3 text-light adm-u-pad19_14 small pull-right has-margin-right-10" data-guid='<?= $studentModel['guid'] ?>'> View Student Result Correction</a>
 <div class="action-btn adm-u-pad19_14  pull-right has-margin-right-10"">
-        <?php if($model->status == StudentResultCorrection::IS_NOT_PROCESS): ?>
-            <button href="javascript:void(0);" class="btn btn-info small pull-right">Pending</button>
-        <?php elseif ($model->status == StudentResultCorrection::STATUS_VERIFIED): ?>
-            <button href="javascript:void(0);" class="btn btn-info small pull-right">Verified</button>
-        <?php elseif ($model->status == StudentResultCorrection::STATUS_VERIFIED_BY_SE): ?>
-            <button href="javascript:void(0);" class="btn btn-info small pull-right">Verified by SE</button>
-         <?php elseif ($model->status == StudentResultCorrection::IS_FORWARD): ?>
-            <button href="javascript:void(0);" class="btn btn-info small pull-right">Forward To SE</button>
-        <?php elseif ($model->status == StudentResultCorrection::STATUS_ASSIGNED): ?>            
-            <button href="javascript:void(0);" class="btn btn-info small pull-right">Assigned</button>
-        <?php elseif ($model->status == StudentResultCorrection::STATUS_CLOSED): ?>
-            <button href="javascript:void(0);" class="btn btn-info small pull-right">Approved</button>
-        <?php elseif ($model->status == StudentResultCorrection::DOC_REQUIRED): ?>
-            <button href="javascript:void(0);" class="btn btn-info small pull-right">Document Required</button>
-        <?php elseif ($model->status == StudentResultCorrection::STATUS_REJECTED): ?>
-            <button href="javascript:void(0);" class="btn btn-danger small pull-right has-margin-right-10">Rejected</button>
-        <?php endif; ?>
+    <button href="javascript:void(0);" class="btn btn-info small pull-right"><?= StudentResultCorrection::getStatus()[$model->status] ?></button>
 </div>   

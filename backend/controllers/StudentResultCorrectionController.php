@@ -8,6 +8,7 @@ use common\models\caching\ModelCache;
 use common\models\MessageTemplate;
 use common\models\Permission;
 use common\models\StudentResultCorrection;
+use common\models\StudentResultCorrectionDocument;
 use yii\web\UploadedFile;
 use yii\helpers\ArrayHelper;
 
@@ -228,14 +229,13 @@ class StudentResultCorrectionController extends AdminController
     {
         $model = $this->findByModel($guid); 
         $studentDocuments = '';
-        if(!empty($data) && (StudentResultCorrection::STATUS_VERIFIED) ){
-            $data = \common\models\StudentResultCorrectionDocument::getDocuments($model->id);        
-            $studentDocuments = $data[0]['cdn_path'];
-        }
         $historyUrl = 'history'; 
+        $verificationDocuments = StudentResultCorrectionDocument::getDocuments($model->id, ['category' => StudentResultCorrectionDocument::CATEGORY_VERIFY]);
+        $finalDocuments = StudentResultCorrectionDocument::getDocuments($model->id, ['category' => StudentResultCorrectionDocument::CATEGORY_FINAL_COMMENTS]);
         return $this->render('view', [
                     'model' => $model,
-                    'studentDocuments' => $studentDocuments,
+                    'verificationDocuments' => $verificationDocuments,
+                    'finalDocuments' => $finalDocuments,
                     'historyUrl' => $historyUrl,
                     
         ]);
@@ -316,10 +316,9 @@ class StudentResultCorrectionController extends AdminController
                     }else{
                         $studentResultCorrection->status = StudentResultCorrection::STATUS_VERIFIED;
                     }
-                    $category = StudentResultCorrection::CATEGORY_VERIFY;
-                    $status = \common\models\StudentResultCorrectionDocument::IS_APPROVED_YES;
+                    $category = \common\models\StudentResultCorrectionDocument::CATEGORY_VERIFY;
                     $studentResultCorrection->comments = $postParams['VerifyStudentResultCorrectionForm']['comments'];
-                    $model->saveDocuments($resultCorrectionId, $docs, $status, $category);
+                    $model->saveDocuments($resultCorrectionId, $docs, $category);
                     if ($studentResultCorrection->save(TRUE, ['status','comments'])) {
                         (new \common\models\LogStudentResultCorrection)->saveLog([
                             'student_result_correction_id' => $resultCorrectionId,
@@ -444,7 +443,7 @@ class StudentResultCorrectionController extends AdminController
         }
         
         if (empty($postParams['reason'])) {
-            throw new \components\exceptions\AppException("Result Correction reject request reason can not be empty.");
+            throw new \components\exceptions\AppException("Result Correction reject request reason cannot be empty.");
         }
         
         $model = $this->findByModel($postParams['requestGuid']);
@@ -534,48 +533,48 @@ class StudentResultCorrectionController extends AdminController
      * @return type
      * @throws \components\exceptions\AppException
      */
-    public function actionFinalComments()
-    {
-        $postParams = Yii::$app->request->post();
-        
-        if (empty($postParams['requestGuid'])) {
-            throw new \components\exceptions\AppException("Oops! You trying to update request doesn't exist.");
-        }
-        
-        if (empty($postParams['comment'])) {
-            throw new \components\exceptions\AppException("Comments can not be empty.");
-        }
-        
-        $model = $this->findByModel($postParams['requestGuid']);
-        
-        if ($model->status == StudentResultCorrection::STATUS_CLOSED) {
-            throw new \components\exceptions\AppException('Oops! This Request has been already approved. so you can not reject this request.');
-        }
-        
-        $transaction = \Yii::$app->db->beginTransaction();
-        try {
-        $model->status = StudentResultCorrection::STATUS_CLOSED;           
-        $model->comments = $postParams['comment'];
-         
-       
-         if ($model->save()) {
-                (new \common\models\LogStudentResultCorrection)->saveLog([
-                    'student_result_correction_id' => $model->id,
-                    'application_status' => StudentResultCorrection::STATUS_CLOSED,
-                    'comments' => $postParams['comment'],
-                    'user_by' => Yii::$app->user->id
-                ]);
-                
-            }
-            $transaction->commit();
-        }
-        catch (\Exception $ex) {
-            $transaction->rollBack();
-            throw new \components\exceptions\AppException($ex->getMessage());
-        }
-
-        return \components\Helper::outputJsonResponse(['success' => 1]);
-    }  
+//    public function actionFinalComments()
+//    {
+//        $postParams = Yii::$app->request->post();
+//        
+//        if (empty($postParams['requestGuid'])) {
+//            throw new \components\exceptions\AppException("Oops! You trying to update request doesn't exist.");
+//        }
+//        
+//        if (empty($postParams['comment'])) {
+//            throw new \components\exceptions\AppException("Comments cannot be empty.");
+//        }
+//        
+//        $model = $this->findByModel($postParams['requestGuid']);
+//        
+//        if ($model->status == StudentResultCorrection::STATUS_CLOSED) {
+//            throw new \components\exceptions\AppException('Oops! This Request has been already approved');
+//        }
+//        
+//        $transaction = \Yii::$app->db->beginTransaction();
+//        try {
+//        $model->status = StudentResultCorrection::STATUS_CLOSED;           
+//        $model->comments = $postParams['comment'];
+//         
+//       
+//         if ($model->save()) {
+//                (new \common\models\LogStudentResultCorrection)->saveLog([
+//                    'student_result_correction_id' => $model->id,
+//                    'application_status' => StudentResultCorrection::STATUS_CLOSED,
+//                    'comments' => $postParams['comment'],
+//                    'user_by' => Yii::$app->user->id
+//                ]);
+//                
+//            }
+//            $transaction->commit();
+//        }
+//        catch (\Exception $ex) {
+//            $transaction->rollBack();
+//            throw new \components\exceptions\AppException($ex->getMessage());
+//        }
+//
+//        return \components\Helper::outputJsonResponse(['success' => 1]);
+//    }  
     
     public function actionGiveFinalComments($guid){
         
@@ -630,11 +629,10 @@ class StudentResultCorrectionController extends AdminController
 
                 try {
                     $resultCorrectionId = $studentResultCorrection->id;                   
-                    $category = StudentResultCorrection::CATEGORY_FOR_FINAL_COMMENTS;                  
-                    $status = \common\models\StudentResultCorrectionDocument::IS_APPROVED_YES;
+                    $category = \common\models\StudentResultCorrectionDocument::CATEGORY_FINAL_COMMENTS;                  
                     $studentResultCorrection->status = StudentResultCorrection::STATUS_CLOSED;
                     $studentResultCorrection->comments = $postParams['GiveFinalCommentForm']['comments'];
-                    $model->saveDocuments($resultCorrectionId, $docs, $status, $category);
+                    $model->saveDocuments($resultCorrectionId, $docs, $category);
                     if ($studentResultCorrection->save(TRUE, ['status','comments'])) {
                         (new \common\models\LogStudentResultCorrection)->saveLog([
                             'student_result_correction_id' => $resultCorrectionId,
@@ -644,8 +642,8 @@ class StudentResultCorrectionController extends AdminController
                         ]);
                     }
                     $transaction->commit();
-                     $this->setSuccessMessage('Record Approved Successfully');
-                     return $this->redirect(\yii\helpers\Url::toRoute(['view', 'guid' => $guid]));
+                    $this->setSuccessMessage('Request Updates Successfully');
+                    return $this->redirect(\yii\helpers\Url::toRoute(['view', 'guid' => $guid]));
                 }
                 catch (\Exception $ex) {
                     $transaction->rollBack();

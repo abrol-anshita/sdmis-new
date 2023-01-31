@@ -1,6 +1,7 @@
 <?= $this->render('/student-result-correction/view', [
                     'model' => $model,
-                    'studentDocuments' => $studentDocuments,
+                    'verificationDocuments' => $verificationDocuments,
+                    'finalDocuments' => $finalDocuments,
                     'historyUrl' => "/modules/result-correction/".$historyUrl,
         ]);
 ?>

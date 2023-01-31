@@ -60,7 +60,7 @@ class GiveFinalCommentForm extends Model
         return 0;
     }
         
-    public function saveDocuments($resultCorrectionId, $docs,$status, $category){
+    public function saveDocuments($resultCorrectionId, $docs, $category){
         $i = 1;
         foreach($docs as $doc)
         {
@@ -69,7 +69,7 @@ class GiveFinalCommentForm extends Model
             $studentResultDocument->media_id = $doc;
             $studentResultDocument->type = $i;
             $studentResultDocument->category = $category;
-            $studentResultDocument->is_approved = $status;
+            $studentResultDocument->is_approved = \common\models\StudentResultCorrectionDocument::IS_APPROVED_NO;
             $studentResultDocument->save();
             $i++;
         }

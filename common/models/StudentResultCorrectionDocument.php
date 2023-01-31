@@ -21,6 +21,8 @@ class StudentResultCorrectionDocument extends BaseStudentResultCorrectionDocumen
     const SUPPORTING_DOCUMENT3 = 3;
     const SUPPORTING_DOCUMENT4 = 4;
     
+     const CATEGORY_VERIFY = 1;
+    const CATEGORY_FINAL_COMMENTS = 2;
     
     private static function findByParams($params = [])
     {
@@ -44,6 +46,10 @@ class StudentResultCorrectionDocument extends BaseStudentResultCorrectionDocumen
         
         if (isset($params['mediaId'])) {
             $modelAQ->andWhere($tableName . '.media_id =:mediaId', [':mediaId' => $params['mediaId']]);
+        }
+        
+        if (isset($params['category'])) {
+            $modelAQ->andWhere($tableName . '.category =:category', [':category' => $params['category']]);
         }
         
         if (isset($params['isPendingOrRejected'])) {

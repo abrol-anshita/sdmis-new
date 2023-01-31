@@ -176,25 +176,6 @@ $showSearchCls = (isset($searchParams['StudentResultCorrectionSearch']) && array
         <div class="form-grider design1">
             <div class="cop-form--container">
                 <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
-                    <?php
-                        $statusArr = common\models\Student::getStatusDropdown();
-                        
-                    ?>
-                    <?=
-                        $form->field($model, 'application_status', [
-                            'template' => "{label}\n{input}\n{hint}\n{error}",
-                        ])
-                        ->dropDownList(
-                            $statusArr, ['class' => 'chzn-select', 'prompt' => 'Select Application Status']
-                     )->label(FALSE);
-                    ?>
-                   
-                </div>
-            </div>
-        </div>
-        <div class="form-grider design1">
-            <div class="cop-form--container">
-                <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
             
                     <?=
                         $form->field($model, 'student_name')->textInput([

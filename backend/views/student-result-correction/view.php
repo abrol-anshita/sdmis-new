@@ -2,6 +2,7 @@
 use \common\models\StudentResultCorrection;
 use common\models\StudentResultCorrectionDocument;
 use \yii\helpers\Url;
+use yii\helpers\ArrayHelper;
 
 $this->registerJs('StudentResultCorrectionController.assignToUser();');
 $this->registerJs('StudentResultCorrectionController.rejectRequest();');
@@ -12,15 +13,13 @@ $this->registerJs('StudentResultCorrectionController.giveFinalComments();');
 //$this->registerJs('StudentResultCorrectionController.reApproveDocument();');
 Yii::$app->session->set('backUrl', Url::current([], TRUE));
 
-$docParams = [
-    'selectCols' => ['student_result_correction_document.*', 'media.cdn_path', 'media.id AS mediaId', 'media.created_on','media.modified_on'],
-    'joinMedia' => TRUE,
-    'resultCount' => \common\models\caching\ModelCache::RETURN_ALL
-];
-$studentDocuments = StudentResultCorrectionDocument::getDocuments($model->id);
 
 $allowApproveDocument = TRUE;
-$logs = common\models\LogStudentResultCorrection::findByStudentResultCorrectionId($model->id);
+$logs = common\models\LogStudentResultCorrection::findByStudentResultCorrectionId($model->id,
+        ['resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
+            'selectCols' => ['application_status', 'comments', 'created_on','user_by']]);
+$logs = ArrayHelper::index($logs, 'application_status');
+
 ?>
 
 <section class="widget__wrapper">
@@ -34,10 +33,10 @@ $logs = common\models\LogStudentResultCorrection::findByStudentResultCorrectionI
     
 <div class="is__review-section has-margin-top-20">
     <div class="is__review-section--title">
-        <span class="text">DOCUMENTS</span>
+        <span class="text">VERIFICATION DOCUMENTS</span>
         </div>
         <ul class="is__review-section__img-wrap">
-             <?php foreach ($studentDocuments as $doc): 
+             <?php foreach ($verificationDocuments as $doc): 
                  //echo "<pre>";print_r($doc);exit;
                  ?>
                 
@@ -59,9 +58,40 @@ $logs = common\models\LogStudentResultCorrection::findByStudentResultCorrectionI
                         
                 <?php endforeach; ?>
             </ul>                
-                            
+        
+    <div class="is__review-section--title">
+        <span class="text">FINAL DOCUMENTS</span>
+        </div>
+        <ul class="is__review-section__img-wrap">
+             <?php foreach ($finalDocuments as $doc): 
+                 //echo "<pre>";print_r($doc);exit;
+                 ?>
+                
+                <li class="danger">
+                    <figure data-fancybox="gallery" href="<?= Yii::$app->amazons3->getPrivateMediaUrl($doc['cdn_path']) ?>"> <img src="<?= Yii::$app->amazons3->getPrivateMediaUrl($doc['cdn_path']) ?>" alt="image">
+                    </figure>
+                    <div class="content-section">
+                        <div class="content-section--title">
+                            <small> Doc Upload:
+                               Created On:<?= date('d-F h:i A', $doc['created_on']); ?>
+                               
+                                </small>
+                            <br/>
+                            <small>
+                              Modified On:<?= date('d-F h:i A', $doc['modified_on']); ?> 
+                           
+                            </small> 
+                        </div>
+                        
+                <?php endforeach; ?>
+            </ul> 
+    
+         <?= $this->render('partials/_student-details', ['model' => $model]) ?>    
         <?= $this->render('partials/_result-correction-details', ['model' => $model]) ?>
-        <?= $this->render('partials/_student-details', ['model' => $model]) ?>
+       
+        <?php if(!empty($logs)): ?>
+            <?= $this->render('partials/_other-details', ['model' => $model, 'logs' => $logs]) ?>
+        <?php endif; ?>
         <?php if(!empty($model->student_fee_id)): ?>
             <?= $this->render('partials/_fee-details', ['model' => $model]) ?>
         <?php endif; ?>
