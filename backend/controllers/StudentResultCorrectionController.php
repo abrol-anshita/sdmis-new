@@ -317,7 +317,7 @@ class StudentResultCorrectionController extends AdminController
                         $studentResultCorrection->status = StudentResultCorrection::STATUS_VERIFIED;
                     }
                     $category = StudentResultCorrection::CATEGORY_VERIFY;
-                    $status = $studentResultCorrection->status;
+                    $status = \common\models\StudentResultCorrectionDocument::IS_APPROVED_YES;
                     $studentResultCorrection->comments = $postParams['VerifyStudentResultCorrectionForm']['comments'];
                     $model->saveDocuments($resultCorrectionId, $docs, $status, $category);
                     if ($studentResultCorrection->save(TRUE, ['status','comments'])) {
@@ -631,7 +631,7 @@ class StudentResultCorrectionController extends AdminController
                 try {
                     $resultCorrectionId = $studentResultCorrection->id;                   
                     $category = StudentResultCorrection::CATEGORY_FOR_FINAL_COMMENTS;                  
-                    $status = $studentResultCorrection->status;
+                    $status = \common\models\StudentResultCorrectionDocument::IS_APPROVED_YES;
                     $studentResultCorrection->status = StudentResultCorrection::STATUS_CLOSED;
                     $studentResultCorrection->comments = $postParams['GiveFinalCommentForm']['comments'];
                     $model->saveDocuments($resultCorrectionId, $docs, $status, $category);
@@ -644,7 +644,7 @@ class StudentResultCorrectionController extends AdminController
                         ]);
                     }
                     $transaction->commit();
-                     $this->setSuccessMessage('Record Verified successfully');
+                     $this->setSuccessMessage('Record Approved Successfully');
                      return $this->redirect(\yii\helpers\Url::toRoute(['view', 'guid' => $guid]));
                 }
                 catch (\Exception $ex) {
