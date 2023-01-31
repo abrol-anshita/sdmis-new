@@ -28,7 +28,7 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
 $this->params['breadcrumb'][] = ['label' => 'Dashboard ', 'url' => Url::toRoute(['home/index'])];
 $this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
 $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-search', 'url' => "javascript:;", 'class' => 'js-searchBreadcrumb'];
-$mappedCode = $searchModel->mapped_code;
+//$mappedCode = $searchModel->mapped_code;
 
 ?>
 <!-- Main container -->
@@ -119,9 +119,9 @@ $mappedCode = $searchModel->mapped_code;
                                     'filter' => false,
                                     'format' => 'raw', 
                                     'sortLinkOptions' => ['class' => 'sort'],
-                                    'value' => function($model) use($actionUrl,$mappedCode){
+                                    'value' => function($model) use($actionUrl){
                                        
-                                     return '<a href="'.(isset($actionUrl) ? yii\helpers\Url::toRoute([$actionUrl, 'guid' => $model->guid, 'mappedCode'=>$mappedCode]) : 'javascript:void(0);' ).'" class="link-blue">'.strtoupper( $model->student->name ).'</a>'; 
+                                     return '<a href="'.(isset($actionUrl) ? yii\helpers\Url::toRoute([$actionUrl, 'guid' => $model->guid]) : 'javascript:void(0);' ).'" class="link-blue">'.strtoupper( $model->student->name ).'</a>'; 
                                     }
                                     ],
                                     
@@ -153,7 +153,17 @@ $mappedCode = $searchModel->mapped_code;
                                         'value' => function ($model) {
                                            if ($model->status === common\models\StudentResultCorrection::STATUS_VERIFIED) {
                                                 return '<div class="check-status green__color">Verified</div>';
-                                            }else if($model->status === common\models\StudentResultCorrection::STATUS_ASSIGNED){
+                                            }
+                                            else if($model->status === common\models\StudentResultCorrection::IS_FORWARD){
+                                                return '<div class="check-status green__color">Forward TO SE</div>';
+                                            }
+                                            else if($model->status === common\models\StudentResultCorrection::IS_NOT_PROCESS){
+                                                return '<div class="check-status green__color">Pending</div>';
+                                            }
+                                            else if($model->status === common\models\StudentResultCorrection::STATUS_VERIFIED_BY_SE){
+                                                return '<div class="check-status green__color">Verified by SE</div>';
+                                            }              
+                                            else if($model->status === common\models\StudentResultCorrection::STATUS_ASSIGNED){
                                                 return '<div class="check-status green__color">Assigned</div>';
                                             }
                                             else if($model->status === common\models\StudentResultCorrection::STATUS_REJECTED){
@@ -165,9 +175,7 @@ $mappedCode = $searchModel->mapped_code;
                                             else if($model->status === common\models\StudentResultCorrection::STATUS_CLOSED){
                                                 return '<div class="check-status green__color">Approved</div>';
                                             }
-                                            else {
-                                                return '<div class="check-status red__color">Pending</div>';
-                                            }
+                                            
 
                                             return '-';
                                         },

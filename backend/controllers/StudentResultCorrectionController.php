@@ -343,7 +343,7 @@ class StudentResultCorrectionController extends AdminController
             return $this->render('verify-student-result-correction', [
                     'model' => $model,
                     'title' => $title,
-                    'documents' => $documents
+                  //  'documents' => $documents
         ]);   
     }  
     
@@ -489,8 +489,9 @@ class StudentResultCorrectionController extends AdminController
      */
     public function actionForwardToSpotEvaluation()
     {        
-        $postParams = Yii::$app->request->post();
         
+        $postParams = Yii::$app->request->post();
+        //echo "<pre>";print_r($postParams);exit;
         if ((!isset($postParams['requestGuid']) || empty($postParams['requestGuid']))) {
             throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
         }
@@ -502,7 +503,7 @@ class StudentResultCorrectionController extends AdminController
         }
         
         $transaction = \Yii::$app->db->beginTransaction();
-        try {   
+        try { 
             $model->status = StudentResultCorrection::IS_FORWARD;
             $model->mapped_centre_code = $this->mappedCode;
             if ($model->save()) {
@@ -572,21 +573,23 @@ class StudentResultCorrectionController extends AdminController
     public function actionGiveFinalComments($guid){
         
         $title = "Give Final Comments";
-      $model = new \backend\models\GiveFinalCommentForm();
+        $model = new \backend\models\GiveFinalCommentForm();
         
         $studentResultCorrection = StudentResultCorrection::findByGuid($guid, [
-                            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
-        
+                            'selectCols' => ['student_result_correction.*', 'result_correction.assessment_type', 'result_correction.is_forward'],
+                            'joinResultCorrection' => true,
+                            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+                            ]);
         if ($studentResultCorrection->status == StudentResultCorrection::STATUS_CLOSED) {
             throw new \components\exceptions\AppException('Oops! This Request has been already approved.');
         }
         
-        if(!empty($studentResultCorrection->id)){
-         $model->loadUploads($guid);
-         $data = \common\models\StudentResultCorrectionDocument::getDocuments($studentResultCorrection->id);
-         $documents = \yii\helpers\ArrayHelper::map($data, 'type', 'cdn_path');
-         $documentComments = \common\models\StudentResultCorrectionDocument::getDocumentComment($studentResultCorrection->id);
-        }
+//        if(!empty($studentResultCorrection->id)){
+//         $model->loadUploads($guid);
+//         $data = \common\models\StudentResultCorrectionDocument::getDocuments($studentResultCorrection->id);
+//         $documents = \yii\helpers\ArrayHelper::map($data, 'type', 'cdn_path');
+//         $documentComments = \common\models\StudentResultCorrectionDocument::getDocumentComment($studentResultCorrection->id);
+//        }
         
         if (Yii::$app->request->isPost && $model->load(Yii::$app->request->post()) && $model->validate()) {
          
@@ -637,7 +640,7 @@ class StudentResultCorrectionController extends AdminController
                     }
                     $transaction->commit();
                      $this->setSuccessMessage('Record Verified successfully');
-                     return $this->redirect(\yii\helpers\Url::toRoute(['student-result-correction/view', 'guid' => $guid]));
+                     return $this->redirect(\yii\helpers\Url::toRoute(['view', 'guid' => $guid]));
                 }
                 catch (\Exception $ex) {
                     $transaction->rollBack();
