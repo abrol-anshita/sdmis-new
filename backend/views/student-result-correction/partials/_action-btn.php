@@ -11,8 +11,6 @@ $resultCorrectionModel = \common\models\ResultCorrection::findById($model->resul
         <?php if ((Yii::$app->user->hasResultCorrectionVeRole()
                 ||  Yii::$app->user->hasAdminRole() 
                 || Yii::$app->user->hasSpotEvaluationCentreRole()
-                && !Yii::$app->user->hasDdEvaluationRole()
-                && !Yii::$app->user->hasRCellStaffRole()
                 )
                 && ($model->status == StudentResultCorrection::IS_NOT_PROCESS
                 || $model->status == StudentResultCorrection::IS_FORWARD)
@@ -46,15 +44,15 @@ $resultCorrectionModel = \common\models\ResultCorrection::findById($model->resul
             </li>
             <?php if((Yii::$app->user->hasRCellStaffRole()  
                     ||  Yii::$app->user->hasAdminRole()) 
-                    && $model->status = StudentResultCorrection::STATUS_ASSIGNED )
+                    && $model->status == StudentResultCorrection::STATUS_ASSIGNED )
                 :?>
-                  <li class="red">
-                        <a class="dropdown-item finalComment" href="javascript:;" data-guid='<?= $model->guid ?>'>
+<!--                  <li class="red">
+                        <a class="dropdown-item finalComment" href="javascript:;" data-guid='<? $model->guid ?>'>
                             <i class="fa fa-comment"></i>&nbsp;&nbsp;Give Final Comments
                         </a>
-                  </li>
+                  </li>-->
                   <li class="red">
-                        <a class="dropdown-item" href="<?= \yii\helpers\Url::toRoute(['student-result-correction/give-final-comments']) ?>?guid=<?= $model->guid ?>">
+                        <a class="dropdown-item" href="<?= \yii\helpers\Url::toRoute(['give-final-comments']) ?>?guid=<?= $model->guid ?>">
                             <i class="fa fa-comment"></i>&nbsp;&nbsp;Give Final Comments
                         </a>
                   </li>
