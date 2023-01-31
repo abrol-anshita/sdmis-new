@@ -253,24 +253,28 @@ class StudentResultCorrectionController extends AdminController
         
         $model = new \backend\models\VerifyStudentResultCorrectionForm;
         $studentResultCorrection = StudentResultCorrection::findByGuid($guid, [
-                            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
-        
-        $resultCorrectionModel = \common\models\ResultCorrection::findById($studentResultCorrection->result_correction_id);
-        
-        if(Yii::$app->user->hasResultCorrectionVeRole() && $resultCorrectionModel['is_forward'] == \common\models\ResultCorrection::IS_FORWARD_YES){
-            throw new \components\exceptions\AppException("You are not allowed to verify the request");
-        }
+                            'selectCols' => ['student_result_correction.*', 'result_correction.assessment_type', 'result_correction.is_forward'],
+                            'joinResultCorrection' => true,
+                            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+                            ]);
         
         if(empty($studentResultCorrection)){
             throw new \components\exceptions\AppException("Invalid Request.");
         }
+       //$resultCorrectionModel = \common\models\ResultCorrection::findById($studentResultCorrection->result_correction_id);
         
-        if(!empty($studentResultCorrection->id)){
-         $model->loadUploads($guid);
-         $data = \common\models\StudentResultCorrectionDocument::getDocuments($studentResultCorrection->id);
-         $documents = \yii\helpers\ArrayHelper::map($data, 'type', 'cdn_path');
-         $documentComments = \common\models\StudentResultCorrectionDocument::getDocumentComment($studentResultCorrection->id);
+        if(Yii::$app->user->hasResultCorrectionVeRole() && $studentResultCorrection->is_forward == \common\models\ResultCorrection::IS_FORWARD_YES){
+            throw new \components\exceptions\AppException("You are not allowed to verify the request");
         }
+        
+       
+        
+//        if(!empty($studentResultCorrection->id)){
+//         $model->loadUploads($guid);
+//         $data = \common\models\StudentResultCorrectionDocument::getDocuments($studentResultCorrection->id);
+//         $documents = \yii\helpers\ArrayHelper::map($data, 'type', 'cdn_path');
+//         $documentComments = \common\models\StudentResultCorrectionDocument::getDocumentComment($studentResultCorrection->id);
+//        }
          
         
         if($studentResultCorrection->status == StudentResultCorrection::STATUS_VERIFIED){
@@ -324,7 +328,7 @@ class StudentResultCorrectionController extends AdminController
                             'user_by' => Yii::$app->user->id
                         ]);
                     }
-                    $transaction->commit();
+                     $transaction->commit();
                      $this->setSuccessMessage('Record Verified successfully');
                      return $this->redirect(\yii\helpers\Url::toRoute(['student-result-correction/view', 'guid' => $guid]));
                 }

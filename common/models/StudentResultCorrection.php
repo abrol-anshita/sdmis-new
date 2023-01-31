@@ -19,6 +19,9 @@ class StudentResultCorrection extends BaseStudentResultCorrection
     const STATUS_CLOSED = 7;
     const CATEGORY_VERIFY = 1;
     const CATEGORY_FOR_FINAL_COMMENTS = 2;
+    
+    public $assessment_type;
+    public $is_forward;
 
     /**
      * @inheritdoc
@@ -94,9 +97,8 @@ class StudentResultCorrection extends BaseStudentResultCorrection
         }
 
         if (isset($params['joinSubject'])) {
-                $modelAQ->innerJoin('subject', 'subject.code = student_result_correction.subject_code');
-
-            }
+            $modelAQ->innerJoin('subject', 'subject.code = student_result_correction.subject_code');
+        }
         
         if (isset($params['mappedCode'])) {
             $modelAQ->andWhere($tableName . '.mapped_centre_code =:mappedCode', [':mappedCode' => $params['mappedCode']]);
@@ -145,6 +147,7 @@ class StudentResultCorrection extends BaseStudentResultCorrection
         }
 
         $rawSql = $modelAQ->createCommand()->getRawSql();
+       // print_r($rawSql);exit;
         if ($rawSql == 'SELECT `student_result_correction`.* FROM `student_result_correction`') {
             throw new \components\exceptions\AppException('Student Result Correction Model parameter empty case.');
         }
