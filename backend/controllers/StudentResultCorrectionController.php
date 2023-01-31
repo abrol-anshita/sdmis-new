@@ -224,7 +224,7 @@ class StudentResultCorrectionController extends AdminController
      * @param type $guid
      * @return type
      */
-    public function actionView($guid,$mappedCode=NULL)
+    public function actionView($guid)
     {
         $model = $this->findByModel($guid); 
         $studentDocuments = '';
@@ -237,7 +237,7 @@ class StudentResultCorrectionController extends AdminController
                     'model' => $model,
                     'studentDocuments' => $studentDocuments,
                     'historyUrl' => $historyUrl,
-                    'mappedCode' => $mappedCode
+                    
         ]);
     }
     
@@ -504,7 +504,7 @@ class StudentResultCorrectionController extends AdminController
         $transaction = \Yii::$app->db->beginTransaction();
         try {   
             $model->status = StudentResultCorrection::IS_FORWARD;
-            $model->mapped_centre_code = $postParams['mappedCode'];
+            $model->mapped_centre_code = $this->mappedCode;
             if ($model->save()) {
                 (new \common\models\LogStudentResultCorrection)->saveLog([
                     'student_result_correction_id' => $model->id,

@@ -44,7 +44,7 @@ $resultCorrectionModel = \common\models\ResultCorrection::findById($model->resul
                     <i class="icon fa fa-print"></i> 
                     Print</a>
             </li>
-            <?php if(Yii::$app->user->hasRCellStaffRole() ||  Yii::$app->user->hasAdminRole()):?>
+            <?php if(Yii::$app->user->hasRCellStaffRole() || Yii::$app->user->hasDdEvaluationRole() ||  Yii::$app->user->hasAdminRole()):?>
                   <li class="red">
                         <a class="dropdown-item finalComment" href="javascript:;" data-guid='<?= $model->guid ?>'>
                             <i class="fa fa-comment"></i>&nbsp;&nbsp;Give Final Comments
@@ -59,7 +59,7 @@ $resultCorrectionModel = \common\models\ResultCorrection::findById($model->resul
              <?php endif; ?>
             <?php if(Yii::$app->user->hasResultCorrectionVeRole() && $resultCorrectionModel['is_forward'] ==\common\models\ResultCorrection::IS_FORWARD_YES): ?>
              <li class="red">
-                <a class="dropdown-item spotEvaluation" href="javascript:;" data-guid='<?= $model->guid ?>' data-map = '<?= $mappedCode ?>'>
+                <a class="dropdown-item spotEvaluation" href="javascript:;" data-guid='<?= $model->guid ?>' >
                     <i class="fa fa-share"></i>&nbsp;&nbsp;Forward To Spot Evaluation
                 </a>
             </li>
