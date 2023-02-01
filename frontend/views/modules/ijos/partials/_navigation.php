@@ -37,7 +37,7 @@ use common\models\Student;
                                             </li>
                                         </ul>
                                 </li>
-                                <li><a href="javascript:;">Editorial Board</a></li>
+                                <li><a href="<?= Url::toRoute(['/modules/ijos/editorial-board']) ?>">Editorial Board</a></li>
                                 <li><a href="<?= Url::toRoute(['/modules/ijos/guidelines-authors']) ?>">Authors’ Guidelines</a></li>
                                 <!-- <li><a href="</?= Url::toRoute(['/modules/ijos/issues']) ?>">Issues</a></li> -->
                                 <li><a href="<?= Url::toRoute(['/modules/ijos/announcement']) ?>">Announcement</a></li>

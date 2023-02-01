@@ -32,7 +32,7 @@ use yii\helpers\Url;
                         <div class="oosctext__section">
                             <h2 class="head">About the Journal</h2>
                             <p class="text"><strong>The International Journal of Open Schooling is</strong> an international, peer reviewed journal. It aspires to publish high-quality original research papers, articles, review articles, and case studies, in the various fields of <strong>Distance Learning, Open Education, E-learning, Integrated education and Hybrid learning,</strong> which have not been published or considered for publication elsewhere.</p>
-                            <p class="text">The journal is published by National Institute of Open Schooling (NIOS), one of the national boards in India under the Ministry...<a class="text-link" href="/">Read More</a></p>
+                            <p class="text">The journal is published by National Institute of Open Schooling (NIOS), one of the national boards in India under the Ministry...<a class="text-link" href="<?= Url::toRoute(['/modules/ijos/about-journal']) ?>">Read More</a></p>
                         </div>
                     </div>
                 </div>
