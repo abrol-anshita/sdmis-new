@@ -227,8 +227,7 @@ class StudentResultCorrectionController extends AdminController
      */
     public function actionView($guid)
     {
-        $model = $this->findByModel($guid); 
-        $studentDocuments = '';
+        $model = $this->findByModel($guid);
         $historyUrl = 'history'; 
         $verificationDocuments = StudentResultCorrectionDocument::getDocuments($model->id, ['category' => StudentResultCorrectionDocument::CATEGORY_VERIFY]);
         $finalDocuments = StudentResultCorrectionDocument::getDocuments($model->id, ['category' => StudentResultCorrectionDocument::CATEGORY_FINAL_COMMENTS]);
@@ -236,8 +235,7 @@ class StudentResultCorrectionController extends AdminController
                     'model' => $model,
                     'verificationDocuments' => $verificationDocuments,
                     'finalDocuments' => $finalDocuments,
-                    'historyUrl' => $historyUrl,
-                    
+                    'historyUrl' => $historyUrl,                  
         ]);
     }
     
@@ -455,6 +453,10 @@ class StudentResultCorrectionController extends AdminController
             throw new \components\exceptions\AppException('Oops! This Request has been already approved. so you can not reject this request.');
         }
         
+        if(Yii::$app->user->hasDdEvaluationRole() && $model->status ==StudentResultCorrection::STATUS_ASSIGNED){
+             throw new \components\exceptions\AppException('Oops! You can not reject this request.');
+         } 
+         
         $transaction = \Yii::$app->db->beginTransaction();
         try {
         $model->status = StudentResultCorrection::STATUS_REJECTED;           
