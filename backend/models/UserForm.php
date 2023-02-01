@@ -177,6 +177,7 @@ class UserForm extends \yii\base\Model
                     || $this->role_id == \common\models\Role::ROLE_STUDENT_ESERVICE_VIEWER
                      || $this->role_id == \common\models\Role::ROLE_STUDENT_ESERVICE_APPROVER
                     || $this->role_id == \common\models\Role::ROLE_RESULT_CORRECTION_VE
+                    || $this->role_id == \common\models\Role::ROLE_SPOT_EVALUATION_CENTRE
                     ) && !empty($this->regional_code)) {
                 //Delete Attach Role Before adding new Role
                 \common\models\UserConnection::deleteAll(['user_id' => $model->id]);

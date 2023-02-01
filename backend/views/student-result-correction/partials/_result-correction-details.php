@@ -31,24 +31,7 @@
                 <li class="adm-c-readOnly__screen__container__list">
                   <div class="field-label">Status</div>
                   <div class="field-value">
-                      <?php if ($model->status === common\models\StudentResultCorrection::STATUS_VERIFIED) {
-                        echo "Verified";
-                        }else if($model->status === common\models\StudentResultCorrection::STATUS_VERIFIED_BY_SE){
-                        echo "Verified by SE"; 
-                        }else if($model->status === common\models\StudentResultCorrection::STATUS_FORWARDED){
-                        echo "Forward To SE";    
-                        }else if($model->status === common\models\StudentResultCorrection::STATUS_ASSIGNED){
-                        echo "Assigned";    
-                        }else if($model->status === common\models\StudentResultCorrection::STATUS_CLOSED){
-                        echo "Approved";    
-                        }else if($model->status === common\models\StudentResultCorrection::STATUS_REJECTED){
-                        echo "Rejected";    
-                        }else if($model->status === common\models\StudentResultCorrection::IS_NOT_PROCESS){
-                        echo "Pending";    
-                        }else if($model->status === common\models\StudentResultCorrection::DOC_REQUIRED){
-                        echo "Doc Required";    
-                        }
-                      ?>
+                      <?= \common\models\StudentResultCorrection::getStatus()[$model->status] ?>
                    </div>
                 </li>
               </ul>
