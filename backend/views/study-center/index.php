@@ -4,6 +4,7 @@ use yii\helpers\Html;
 use yii\grid\GridView;
 use \yii\helpers\Url;
 use yii\widgets\Pjax;
+use yii\helpers\ArrayHelper;
 
 
 $genderList = \common\models\StudyCenter::getGenderForList();
@@ -269,7 +270,17 @@ $this->params['breadcrumbMenu'][] = ['label' => 'New', 'icon' => 'fa fa-plus', '
                                             [
                                                 'attribute' => 'address1'
                                             ],
-                                            
+                                            [
+                                                'attribute' => 'email',
+                                                'filter' => false,
+                                                'sortLinkOptions' => ['class' => 'sort'],
+                                                'value' => function ($model) {
+                                                    return \components\Helper::emailMasking($model->email);
+                                                },
+                                            ],
+                                            [
+                                                'attribute' => 'phone_no'
+                                            ],            
                                             [
                                                 'header' => 'ACTION',
                                                 'class' => 'yii\grid\ActionColumn',
