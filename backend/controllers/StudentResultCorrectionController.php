@@ -228,6 +228,7 @@ class StudentResultCorrectionController extends AdminController
     public function actionView($guid)
     {
         $model = $this->findByModel($guid);
+        $actionUrl = "/student/view-details";
         $historyUrl = 'history'; 
         $verificationDocuments = StudentResultCorrectionDocument::getDocuments($model->id, ['category' => StudentResultCorrectionDocument::CATEGORY_VERIFY]);
         $finalDocuments = StudentResultCorrectionDocument::getDocuments($model->id, ['category' => StudentResultCorrectionDocument::CATEGORY_FINAL_COMMENTS]);
@@ -235,7 +236,8 @@ class StudentResultCorrectionController extends AdminController
                     'model' => $model,
                     'verificationDocuments' => $verificationDocuments,
                     'finalDocuments' => $finalDocuments,
-                    'historyUrl' => $historyUrl,                  
+                    'historyUrl' => $historyUrl,
+                    'actionUrl' => $actionUrl,
         ]);
     }
     
