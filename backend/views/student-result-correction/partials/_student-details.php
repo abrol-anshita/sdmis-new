@@ -74,7 +74,14 @@
             <div class="field-value"><?= $model->studentSubject->tma_marks ?></div>
             </div>
          </li>
-         <?php endif;?>
+          <li class="adm-c-readOnly__screen__container__list">
+            <div class="field-label">TMA Upload Date</div>
+            <div class="field-value">
+            <div class="field-value"><?= $model->studentSubject->tma_upload_date ?></div>
+            </div>
+         </li>
       </ul>
+      <?php endif;?>
+        
    </div>
 </div>
