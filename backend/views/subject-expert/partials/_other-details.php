@@ -64,7 +64,7 @@ $form = ActiveForm::begin([
     <div class="col-md-12 col-sm-12 col-xs-12">
         <div id="subject-form-container" class="is__form white--bg">
             <div class="subject-div" id="template-subject" data-form="<?=$subjectCount?>">
-                <div class="adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr4 col4 " id="subjectRow_0">
+                <div class="adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr4 col4 row" id="subjectRow_0">
 
                     <div class="form-grider cop-form design1">
                         <div class="head-wrapper">
@@ -88,7 +88,7 @@ $form = ActiveForm::begin([
                                 </select>
                             </div>
                         </div>
-                      <p class="help-block help-block-error"></p>
+                        <p class="help-block help-block-error"></p>
                     </div>
 
 
