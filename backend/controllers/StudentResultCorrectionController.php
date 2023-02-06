@@ -327,7 +327,7 @@ class StudentResultCorrectionController extends AdminController
                     }
                      $transaction->commit();
                      $this->setSuccessMessage('Record Verified successfully');
-                     return $this->redirect(\yii\helpers\Url::toRoute(['student-result-correction/view', 'guid' => $guid]));
+                     return $this->redirect(\yii\helpers\Url::toRoute(['view', 'guid' => $guid]));
                 }
                 catch (\Exception $ex) {
                     $transaction->rollBack();
@@ -405,7 +405,7 @@ class StudentResultCorrectionController extends AdminController
         return $this->render('history', [
                     'searchModel' => $searchModel,
                     'dataProvider' => $dataProvider,
-                    'actionUrl' => 'student-result-correction/view',
+                    'actionUrl' => 'view',
                     'studentModel' => $studentModel
         ]);
     }
