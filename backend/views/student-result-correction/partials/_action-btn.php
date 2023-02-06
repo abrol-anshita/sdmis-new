@@ -78,8 +78,12 @@ $resultCorrectionModel = \common\models\ResultCorrection::findById($model->resul
             <?php endif; ?>
         </ul>
     </div>
- 
+    <a href="<?php echo isset($actionUrl) ? yii\helpers\Url::toRoute([$actionUrl, 'guid' => $studentModel['guid']]) : 'javascript:void(0);'; ?>" class="btn btn-flat mb-3 btn-primary mb-3 text-light adm-u-pad19_14  small pull-right has-margin-right-10" data-guid='<?= $studentModel['guid'] ?>'> View Student</a> 
 <a href="<?php echo isset($historyUrl) ? yii\helpers\Url::toRoute([$historyUrl, 'guid' => $studentModel['guid']]) : 'javascript:void(0);'; ?>" class="btn btn-flat mb-3 btn-warning mb-3 text-light adm-u-pad19_14 small pull-right has-margin-right-10" data-guid='<?= $studentModel['guid'] ?>'> View Student Result Correction</a>
 <div class="action-btn adm-u-pad19_14  pull-right has-margin-right-10"">
-    <button href="javascript:void(0);" class="btn btn-info small pull-right"><?= StudentResultCorrection::getStatus()[$model->status] ?></button>
+    <?php if($model->status == StudentResultCorrection::STATUS_REJECTED): ?>
+        <button href="javascript:void(0);" class="btn btn-danger small pull-right"><?= StudentResultCorrection::getStatus()[$model->status] ?></button>
+    <?php else: ?>
+        <button href="javascript:void(0);" class="btn btn-info small pull-right"><?= StudentResultCorrection::getStatus()[$model->status] ?></button>
+    <?php endif; ?>
 </div>   

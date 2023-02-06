@@ -62,10 +62,17 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
                                        'linkOptions' => ['class' => 'page-link'],
                                          'linkContainerOptions' => ['class' => 'page-item']
                                           ],
+                                'rowOptions' => function ($model) {
+                                        if($model->status == \common\models\StudentResultCorrection::STATUS_REJECTED){
+                                                return ['class' => 'bg__red'];
+                                            }
+                            
+                                     },
                                 'columns' => [
                                     [
                                         'class' => 'yii\grid\SerialColumn',
                                     ],
+                                     
                                     [
                                         'class' => 'yii\grid\CheckboxColumn',
                                         'name' => 'id',
@@ -75,7 +82,26 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
                                             'label' => '<span></span>',
                                             'labelOptions' => ['class' => 'custom-checkbox']
                                         ]),
-                                    ], 
+                                    ],
+                                    [
+                                        'attribute' => 'status',
+                                        'label' => 'Request Status',
+                                        'format' => 'raw',
+                                        'filter' => false,
+                                        'sortLinkOptions' => ['class' => 'sort'],
+                                        'value' => function ($model) {
+                                            if($model->status == \common\models\StudentResultCorrection::STATUS_VERIFIED_BY_SE){
+                                                return '<div class="badge badge-primary">'. StudentResultCorrection::getStatusForIndex()[$model->status] .' - '.$model->mapped_centre_code .'</div>';
+                                            }
+                                            elseif($model->status == \common\models\StudentResultCorrection::STATUS_FORWARDED){
+                                                return '<div class="badge badge-secondary">'. StudentResultCorrection::getStatusForIndex()[$model->status] .' - '. $model->mapped_centre_code .'</div>';
+                                            }
+//                                          
+                                            else{
+                                                return  StudentResultCorrection::getStatusForIndex()[$model->status];
+                                                }
+                                        },
+                                    ],
                                     [
                                         'attribute' => 'regional_centre_code',
                                         'label' => 'From RC',
@@ -155,24 +181,7 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
                                         }
                                     ], 
                                     ['attribute' => 'request_id','sortLinkOptions' => ['class' => 'sort'],],
-                                        [
-                                        'attribute' => 'status',
-                                        'label' => 'Request Status',
-                                        'format' => 'raw',
-                                        'filter' => false,
-                                        'sortLinkOptions' => ['class' => 'sort'],
-                                        'value' => function ($model) {
-                                            if($model->status == \common\models\StudentResultCorrection::STATUS_VERIFIED_BY_SE){
-                                                return '<div class="check-status green__color">'. StudentResultCorrection::getStatus()[$model->status] .' - '. $model->mapped_centre_code .'</div>';
-                                            }
-                                            if($model->status == \common\models\StudentResultCorrection::STATUS_FORWARDED){
-                                                return '<div class="check-status green__color">'. StudentResultCorrection::getStatus()[$model->status] .' - '. $model->mapped_centre_code .'</div>';
-                                            }
-                                            else{
-                                                return '<div class="check-status green__color">'. StudentResultCorrection::getStatus()[$model->status]  .'</div>';
-                                                }
-                                        },
-                                    ],
+                                        
                                     [
                                         'attribute' => 'created_on',
                                         'label' => 'Request Date',

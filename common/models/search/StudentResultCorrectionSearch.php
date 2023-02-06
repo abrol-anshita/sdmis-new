@@ -128,17 +128,13 @@ class StudentResultCorrectionSearch extends StudentResultCorrection {
          if(!empty($this->approved_from_date)){
             //$query->innerJoin('student_activity', 'student_result_correction.id = student_activity.student_result_correction_id');
             $approvedFromDate = strtotime($this->approved_from_date);
-           // $query->andWhere('student_activity.created_on >= :approvedFromDate', [':approvedFromDate' => $approvedFromDate]);
-           // $query->andWhere('student_activity.application_status =:applicationStatus', [':applicationStatus' => \common\models\StudentEservice::STATUS_APPROVED]);
-            $query->andWhere('student_result_correction.status =:status', [':status' => StudentResultCorrection::STATUS_APPROVED]);
-        }
+            $query->andWhere('student_result_correction.created_on >= :approvedFromDate', [':approvedFromDate' => $approvedFromDate]);
+            }
         
         if(!empty($this->approved_to_date)){
             $approvedToDate = strtotime($this->approved_to_date);
-            //$query->andWhere('student_activity.created_on <= :approvedToDate', [':approvedToDate' => $approvedToDate]);
-            //$query->andWhere('student_activity.application_status =:applicationStatus', [':applicationStatus' => \common\models\StudentEservice::STATUS_APPROVED]);
-            $query->andWhere('student_result_correction.status =:status', [':status' => StudentResultCorrection::STATUS_APPROVED]);
-        }
+            $query->andWhere('student_result_correction.created_on <= :approvedToDate', [':approvedToDate' => $approvedToDate]);
+            }
         
         if(!empty($this->request_year)){
             $query->andWhere(new \yii\db\Expression('FROM_UNIXTIME(student_result_correction.created_on,"%Y")').'= :createdAt', [':createdAt' =>$this->request_year]);
@@ -156,7 +152,7 @@ class StudentResultCorrectionSearch extends StudentResultCorrection {
             'student.application_status' => $this->application_status,
             'result_correction_id' => $this->result_correction_id,
             'student_id' => $this->student_id,
-            
+            'student_result_correction.mapped_centre_code' =>$this->regional_code,            
         ]);
         
         if($addressArr){

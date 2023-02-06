@@ -190,6 +190,21 @@ class StudentResultCorrection extends BaseStudentResultCorrection
         
     
     }
+    public static function getStatusForIndex()
+    {
+        return [
+            self::IS_NOT_PROCESS => '<div class="badge badge-danger">Pending</div>',
+            self::STATUS_VERIFIED => '<div class="badge badge-primary">Verified</div>',
+            self::STATUS_FORWARDED => '<div class="badge badge-secondary">Forwarded to Spot Evaluation</div>',
+            self::STATUS_VERIFIED_BY_SE => '<div class="badge badge-primary">Verified by Spot Evaluation</div>',
+            self::STATUS_ASSIGNED => '<div class="badge badge-primary">Assigned to RC Cell Staff</div>',
+            self::DOC_REQUIRED => '<div class="badge badge-warning">Doc Required</div>',
+            self::STATUS_REJECTED => '<div class="badge badge-danger">Rejected</div>',
+            self::STATUS_CLOSED => '<div class="badge badge-success">Closed</div>'
+        ];
+        
+    
+    }
     
     /**
      * called after successful payment of result correction

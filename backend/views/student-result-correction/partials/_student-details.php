@@ -59,6 +59,10 @@
                <?= $model->student->mobile_no ?>
             </div>
          </li>
+          <li class="adm-c-readOnly__screen__container__list">
+            <div class="field-label">Subject Code</div>
+            <div class="field-value"><?= $model->subject_code ?></div>
+         </li>
          <li class="adm-c-readOnly__screen__container__list">
             <div class="field-label">Theory Centre Code</div>
             <div class="field-value"><?= $model->student->theory_centre_code ?></div>
@@ -74,7 +78,14 @@
             <div class="field-value"><?= $model->studentSubject->tma_marks ?></div>
             </div>
          </li>
-         <?php endif;?>
+          <li class="adm-c-readOnly__screen__container__list">
+            <div class="field-label">TMA Upload Date</div>
+            <div class="field-value">
+            <div class="field-value"><?= $model->studentSubject->tma_upload_date ?></div>
+            </div>
+         </li>
       </ul>
+      <?php endif;?>
+        
    </div>
 </div>

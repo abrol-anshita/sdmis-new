@@ -452,9 +452,9 @@ class Helper
     public static function emailMasking($email)
     {
         $maskEmail = '';
-        if (!empty($email)) {
-            $splitEmail = explode('@', $email);
-            $emailDomain = preg_replace('/\./', '[dot]', $splitEmail[1], 1);
+        if (!empty($email)) {      
+            $splitEmail = explode('@', trim($email));
+            $emailDomain = preg_replace('/\./', '[dot]', isset($splitEmail[1])?$splitEmail[1]:null, 1);
             $maskEmail = $splitEmail[0] . '[at]' . $emailDomain;
         }
         return $maskEmail;
