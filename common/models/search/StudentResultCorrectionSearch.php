@@ -152,7 +152,7 @@ class StudentResultCorrectionSearch extends StudentResultCorrection {
             'student.application_status' => $this->application_status,
             'result_correction_id' => $this->result_correction_id,
             'student_id' => $this->student_id,
-            'student_result_correction.mapped_centre_code' =>$this->regional_code,            
+           //'student_result_correction.mapped_centre_code' =>$this->regional_code,            
         ]);
         
         if($addressArr){
