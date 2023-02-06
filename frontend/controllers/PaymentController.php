@@ -113,6 +113,7 @@ class PaymentController extends HomeController
                     . 'if your payment does not get updated within 30 minutes. Then reinitiate the payment process again');
                 return $this->redirect(['/home/dashboard']);
             }
+            
             if(in_array($this->_studentModel->stream_code, [Stream::STREAM_1CODE, Stream::STREAM_2CODE, Stream::STREAM_5CODE])){
                 \common\models\StudentStudyCenter::checkStudyCenterSeats($this->studentId, $this->_studentModel->stream_code, $this->_studentModel->block_code , $this->_studentModel->academic_year_code);
             }
