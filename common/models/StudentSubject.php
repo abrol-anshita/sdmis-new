@@ -686,7 +686,7 @@ class StudentSubject extends BaseStudentSubject
             self::TMA_NOT_RECEIVE => 'Submission pending',
             self::TMA_RECEIVE_AI => 'Submitted at AI',
             self::TMA_RECEIVE_RC => 'Submitted at RC',
-            self::TMA_FEE_RECEIVED => 'TMA Late Fee submitted, TMA submission Pending at RC',
+            self::TMA_FEE_RECEIVED => 'TMA Late Fee submitted, TMA submission pending',
             self::TMA_UPLOADED_ONLINE => 'Uploaded Online',
             self::TMA_UPLOADED_ONLINE_WITH_LATE_FEE => 'Uploaded Online With Late Fee'
         ];
