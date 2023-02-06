@@ -1,0 +1,53 @@
+.c-issuelist {
+    $issuelist: &;
+    width:100%; 
+    &__listitem {
+        width: 100%;
+        border:1px #ccc solid;
+        @include box-shadow(rgba(0, 0, 0, 0.1) 0px 4px 12px); 
+        @include flexbox();
+        @include justify-content(space-between);
+        padding: 10px;
+        margin-top: 20px;
+        &-contentname {
+            width: calc(100% - 50px);
+            padding-right: 15px;
+            & .issuehead {
+                @include font-size(16);  
+                @extend .font-semiBold;
+                color: #333 ;
+            }
+            & .issuesubhead {
+                @include font-size(14);  
+                @extend .font-semiBold;
+                color: #ee1c25;
+
+            }
+        }
+        &-viewdata {
+            width:50px;
+            text-align: center;
+            & .imageswrap {
+                width: 100%;
+                text-align: center;
+                & .u-img {
+                    width: 30px;
+                    height: auto;
+                }
+            }
+            & .view {
+                text-align: center;
+                @include font-size(14);  
+                @extend .font-semiBold;
+                color: #333;
+                & .linkview {
+                    color: #333;
+                    @include transition(all 0.3s ease-in-out); 
+                    &:hover {
+                        color: #ee1c25;
+                    }
+                }
+            }
+        }
+    }
+}
