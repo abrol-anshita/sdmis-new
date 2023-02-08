@@ -14,7 +14,7 @@
                     <h2 class="head mt-4">Plagiarism Policy</h2>
                     <p class="text">The authors must submit the plagiarism report along with their manuscript. Authors to ensure that plagiarised content is within the permissible limits i.e., 10 percent. Appendices </p>
                     <p class="text">If there is more than one appendix, they should be identified as A, B, etc. Similarly for tables and figures: Table A.1; Fig. A.1, etc. Reference Authors are responsible for ensuring that the information in each reference is complete and accurate. <br/>
-                    Reference style = ‘APA’ (American Psychological Association). Text: Citations in the text should follow the referencing style used by the American Psychological Association, Fifth Edition. </p>
+                    Reference style = ‘APA’ (American Psychological Association). Text: Citations in the text should follow the referencing style used by the American Psychological Association, Seventh Edition. </p>
 
                     
 
