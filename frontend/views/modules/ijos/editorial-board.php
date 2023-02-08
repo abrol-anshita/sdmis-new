@@ -34,8 +34,8 @@
             <div class="imgwrap"><img class="u-img" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/board-image.png" class="u-img"/> </div>
             <div class="content">
               <h3 class="head">Dr. Daniel Tau </h3>
-              <h3 class="subhead">Vice-Chancellor, Botswana Open</h3>
-              <p class="detail">University, Botswana </p>
+              <h3 class="subhead">Vice-Chancellor </h3>
+              <p class="detail">Botswana Open University, Botswana </p>
             </div>
           </div>
           <div class="c-martyrs__listitem-item">
@@ -66,8 +66,8 @@
             <div class="imgwrap"><img class="u-img" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/board-image.png" /> </div>
             <div class="content">
               <h3 class="head">Prof. Chandra B. Sharma</h3>
-              <h3 class="subhead">Former Chairman</h3>
-              <p class="detail">NIOS Professor, School of Education, Indira Gandhi National Open University, India </p>
+              <h3 class="subhead">Former Chairman,</br> NIOS Professor</h3>
+              <p class="detail">School of Education, Indira Gandhi National Open University, India </p>
             </div>
           </div>
           <div class="c-martyrs__listitem-item">
@@ -75,7 +75,7 @@
             <div class="content">
               <h3 class="head">Prof. Pranati Panda</h3>
               <h3 class="subhead">Professor & Head</h3>
-              <p class="detail">Dept. of School & NFE, , National Institute of Educational Planning and Administration, India </p>
+              <p class="detail">Dept. of School & NFE, National Institute of Educational Planning and Administration, India </p>
             </div>
           </div>
           <div class="c-martyrs__listitem-item">
@@ -90,8 +90,8 @@
             <div class="imgwrap"><img class="u-img" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/board-image.png" /> </div>
             <div class="content">
               <h3 class="head">Ms. Francis Ferriera</h3>
-              <h3 class="subhead">Acting Director : Skills</h3>
-              <p class="detail">Commonwealth of Learning Canada</p>
+              <h3 class="subhead">Acting Director</h3>
+              <p class="detail">Skills, Commonwealth of Learning, Canada</p>
             </div>
           </div>
           <div class="c-martyrs__listitem-item">
@@ -114,14 +114,14 @@
             <div class="imgwrap"><img class="u-img" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/board-image.png" /> </div>
             <div class="content">
               <h3 class="head">Prof. Rose Ruto-Korir</h3>
-              <h3 class="subhead">Director, Institute for Open and Distance Learning,</h3>
-              <p class="detail">Moi University, Kenya</p>
+              <h3 class="subhead">Director </h3>
+              <p class="detail">Institute for Open and Distance Learning, Moi University, Kenya</p>
             </div>
           </div>
           <div class="c-martyrs__listitem-item">
             <div class="imgwrap"><img class="u-img" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/board-image.png" class="u-img"/> </div>
             <div class="content">
-              <h3 class="head">Prof. Anita Rast</h3>
+              <h3 class="head">Prof. Anita Rastogi</h3>
               <h3 class="subhead">Faculty of Education</h3>
               <p class="detail">Jamia Millia Islamia, India</p>
             </div>
@@ -142,19 +142,20 @@
               <p class="detail">Faculty of Humanities, Curtin University, Australia</p>
             </div>
           </div>
-          <div class="c-martyrs__listitem-item">
-            <div class="imgwrap"><img class="u-img" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/board-image.png" class="u-img"/> </div>
-            <div class="content">
-              <h3 class="head">Dr. Rajiv Kumar Singh</h3>
-              <h3 class="subhead">Chief Editor</h3>
-              <p class="detail">Director (Academic), NIOS</p>
-            </div>
-          </div>
+          
         </div>
       </div>
       <div class="ooschead"> EDITORIAL BOARD</div>
       <div class="c-martyrs c-martyrs-xs">
         <div class="c-martyrs__listitem">
+          <div class="c-martyrs__listitem-item">
+            <div class="imgwrap"> <img class="u-img" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/board-image2.png" class="u-img"/> </div>
+            <div class="content">
+              <h3 class="head">Dr. Rajiv Kumar Singh</h3>
+              <h3 class="subhead">Chief Editor,</br>Director (Academic)</h3>
+              <p class="detail">NIOS</p>
+            </div>
+          </div>
           <div class="c-martyrs__listitem-item">
             <div class="imgwrap"> <img class="u-img" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/board-image2.png" class="u-img"/> </div>
             <div class="content">
@@ -192,6 +193,22 @@
             <div class="content">
               <h3 class="head">Dr. Udayana</h3>
               <h3 class="subhead">Consultant (Teacher Education)  </h3>
+              <p class="detail">NIOS </p>
+            </div>
+          </div>
+          <div class="c-martyrs__listitem-item">
+            <div class="imgwrap"> <img class="u-img" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/board-image2.png" class="u-img"/> </div>
+            <div class="content">
+              <h3 class="head">Ms. Nidhi Mishra</h3>
+              <h3 class="subhead">Consultant (Teacher Education)</h3>
+              <p class="detail">NIOS </p>
+            </div>
+          </div>
+          <div class="c-martyrs__listitem-item">
+            <div class="imgwrap"> <img class="u-img" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/board-image2.png" class="u-img"/> </div>
+            <div class="content">
+              <h3 class="head">Ms. Bhumika Singh</h3>
+              <h3 class="subhead">Senior Executive Officer (English)</h3>
               <p class="detail">NIOS </p>
             </div>
           </div>
