@@ -737,6 +737,17 @@ class AuthController extends AdminController
             'records' => $records
         ]);
     }
+    
+    public function actionResultCorrectionStatusWiseReport()
+    {
+        $this->layout = 'public-report';
+        $model = new \common\models\report\StudentReports;
+        $records = $model->searchResultCorrectionStatus();
+        return $this->render('_result-correction-status-wise-report', [
+            'records' => $records
+        ]);
+    }
+    
 
     /**
      * student count for pcp screen

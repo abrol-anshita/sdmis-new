@@ -411,8 +411,44 @@ class StudentReports extends Model
         if(!empty($this->from_date) && !empty($this->to_date)){
             $query->andWhere('student_eservice.status = :eserviceStatus', [':eserviceStatus' => \common\models\StudentEservice::STATUS_APPROVED]);
         }
-        
+         //echo $query->createCommand()->getRawSql();die;
         return $query->asArray()->all();
+    }
+    
+    public function searchResultCorrectionStatus()
+    {
+        $selectOptions = [
+                new \yii\db\Expression("CASE WHEN student_result_correction.`status` = 0 THEN 'Not Processed'
+                        WHEN student_result_correction.`status` = 1 THEN 'Verified'
+                        WHEN student_result_correction.`status` = 2 THEN 'Forwarded'
+                        WHEN student_result_correction.`status` = 3 THEN 'Verified by SE'
+                        WHEN student_result_correction.`status` = 4 THEN 'Assigned'
+                        WHEN student_result_correction.`status` = 5 THEN 'Document Required'
+                        WHEN student_result_correction.`status` = 6 THEN 'Rejected'
+                        WHEN student_result_correction.`status` = 7 THEN 'Closed' END")
+            ];
+        $selectParams = [
+            new \yii\db\Expression("CASE WHEN student_result_correction.`status` = 0 THEN 'Not Processed'
+                        WHEN student_result_correction.`status` = 1 THEN 'Verified'
+                        WHEN student_result_correction.`status` = 2 THEN 'Forwarded'
+                        WHEN student_result_correction.`status` = 3 THEN 'Verified by SE'
+                        WHEN student_result_correction.`status` = 4 THEN 'Assigned'
+                        WHEN student_result_correction.`status` = 5 THEN 'Document Required'
+                        WHEN student_result_correction.`status` = 6 THEN 'Rejected'
+                        WHEN student_result_correction.`status` = 7 THEN 'Closed' END request_status"),
+            new \yii\db\Expression("COUNT(CASE WHEN result_correction_id = 1 THEN student_id END) Practical_Marks_Not_Included_in_Result"),
+            new \yii\db\Expression("COUNT(CASE WHEN result_correction_id = 2 THEN student_id END) TMA_Internal_Marks_Not_Included_in_Result"),
+            new \yii\db\Expression("COUNT(CASE WHEN result_correction_id = 3 THEN student_id END) TOC_Subjects_Not_Included_in_Result"),
+            new \yii\db\Expression("COUNT(CASE WHEN result_correction_id = 4 THEN student_id END) Marked_Absent_In_Theory"),
+            ];
+            $query = \common\models\Student::find()
+                ->select($selectParams)
+                ->innerJoin('student_result_correction', 'student.id = student_result_correction.student_id')
+                    
+                ->groupBy($selectOptions);  
+            
+             //echo $query->createCommand()->getRawSql();die;
+            return $query->asArray()->all();
     }
     
     public function getReportsByDropdown()
