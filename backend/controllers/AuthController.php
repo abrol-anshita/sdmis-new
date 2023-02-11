@@ -747,7 +747,15 @@ class AuthController extends AdminController
             'records' => $records
         ]);
     }
-    
+    public function actionResultCorrectionRegionalWiseReport()
+    {
+        $this->layout = 'public-report';
+        $model = new \common\models\report\StudentReports;
+        $records = $model->searchResultCorrectionRegionalCentre();
+        return $this->render('_result-correction-regional-wise-report', [
+            'records' => $records
+        ]);
+    }
 
     /**
      * student count for pcp screen

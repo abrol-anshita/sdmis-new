@@ -1,5 +1,5 @@
 <?php
-$this->title = "Result Correction Status Wise Number of Result Correction Requests";
+$this->title = "Regional Centre wise request correction wise number of Result correction requests";
 ?>
 
 <div class="container">
@@ -13,7 +13,8 @@ $this->title = "Result Correction Status Wise Number of Result Correction Reques
                     <table class="table-customized table-bordered table table-striped">
                         <thead>
                             <tr>
-                                <th>Request Status</th>
+                                <th>RC Name</th>
+                                <th>Correction Status</th>
                                 <th>AB in Theory</th>
                                 <th>Practical marks not included</th>
                                 <th>TMA/Internal marks not included</th>
@@ -29,18 +30,25 @@ $this->title = "Result Correction Status Wise Number of Result Correction Reques
                                     //echo "<pre>";print_r($records);exit;
                                     ?>
                                     <tr>
+                                        <td><?= $record['region']; ?></td>
                                         <td><?= $record['request_status']; ?></td>
                                         <td><?= $record['Practical_Marks_Not_Included_in_Result']; ?></td>
                                         <td><?= $record['TMA_Internal_Marks_Not_Included_in_Result']; ?></td>
                                         <td><?= $record['TOC_Subjects_Not_Included_in_Result']; ?></td>
                                         <td><?= $record['Marked_Absent_In_Theory']; ?></td>
-                                        <?php $grandtotal = $record['Practical_Marks_Not_Included_in_Result'] + $record['TMA_Internal_Marks_Not_Included_in_Result']+$record['TOC_Subjects_Not_Included_in_Result']+$record['Marked_Absent_In_Theory']; ?>
-                                        <td><?= $grandtotal; ?></td> 
+                                        
                                     </tr>
                                     <?php
                                 endforeach; ?>                      
                             <?php endif;
                             ?>
+                             <tr class="total-highlight">
+                                <td align="center" colspan="2">TOTAL</td>
+                                <td align="right"><?php ?></td>
+                                <td align="right"></td>
+                                <td align="right"></td>
+                                <td align="right"></td>
+                            </tr>       
                         </tbody>
                     </table>
                 </div>
