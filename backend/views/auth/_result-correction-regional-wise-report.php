@@ -25,18 +25,27 @@ $this->title = "Regional Centre wise request correction wise number of Result co
                         <tbody>
                             <?php
                             if (!empty($records)):
+                               $totalAbsent = 0;
+                               $totalPractical = 0;
+                               $totalTma = 0;
+                               $totalToc = 0;
                                
                                 foreach ($records as $key => $record):
-                                    //echo "<pre>";print_r($records);exit;
+                                    //echo "<pre>";print_r($records);exit;               
+                                     $totalAbsent += $record['Marked_Absent_In_Theory'];
+                                     $totalPractical += $record['Practical_Marks_Not_Included_in_Result'];
+                                     $totalTma += $record['TMA_Internal_Marks_Not_Included_in_Result'];
+                                     $totalToc += $record['TOC_Subjects_Not_Included_in_Result'];
                                     ?>
                                     <tr>
                                         <td><?= $record['region']; ?></td>
                                         <td><?= $record['request_status']; ?></td>
+                                        <td><?= $record['Marked_Absent_In_Theory']; ?></td>
                                         <td><?= $record['Practical_Marks_Not_Included_in_Result']; ?></td>
                                         <td><?= $record['TMA_Internal_Marks_Not_Included_in_Result']; ?></td>
-                                        <td><?= $record['TOC_Subjects_Not_Included_in_Result']; ?></td>
-                                        <td><?= $record['Marked_Absent_In_Theory']; ?></td>
-                                        
+                                        <td><?= $record['TOC_Subjects_Not_Included_in_Result']; ?></td>                      
+                                        <?php $grandtotal = $record['Practical_Marks_Not_Included_in_Result'] + $record['TMA_Internal_Marks_Not_Included_in_Result']+$record['TOC_Subjects_Not_Included_in_Result']+$record['Marked_Absent_In_Theory']; ?>
+                                        <td><?= $grandtotal; ?></td>
                                     </tr>
                                     <?php
                                 endforeach; ?>                      
@@ -44,10 +53,10 @@ $this->title = "Regional Centre wise request correction wise number of Result co
                             ?>
                              <tr class="total-highlight">
                                 <td align="center" colspan="2">TOTAL</td>
-                                <td align="right"><?php ?></td>
-                                <td align="right"></td>
-                                <td align="right"></td>
-                                <td align="right"></td>
+                                <td><?= $totalAbsent; ?></td>
+                                <td><?= $totalPractical; ?></td>
+                                <td><?= $totalTma ?></td>
+                                <td><?= $totalToc; ?></td>
                             </tr>       
                         </tbody>
                     </table>
