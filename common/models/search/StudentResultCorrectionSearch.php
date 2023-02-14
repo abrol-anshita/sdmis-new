@@ -195,7 +195,7 @@ class StudentResultCorrectionSearch extends StudentResultCorrection {
         
         
         //Regional Center filter for Admin & SubAdmin
-        if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()) {
+        if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasDdEvaluationRole()) {
           if (!empty($this->regional_code)) {
               $query->andWhere('student.regional_code =:regionalCode', [':regionalCode' => $this->regional_code]);
           }
