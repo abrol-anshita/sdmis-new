@@ -85,11 +85,15 @@ $studentModel = \common\models\Student::findById($model->student_id, $params);
             ) :
                 if ($model->status != StudentEservice::STATUS_APPROVED && $model->status != StudentEservice::STATUS_REJECTED && !$existMastername) :
             ?>
+                <?php
+                    if((Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasOnDemandMakerRole() ||  Yii::$app->user->hasStudentEserviceApproverRole() && $model->status == StudentEservice::STATUS_VERIFIED) || Yii::$app->user->hasAdminRole())
+                ?>
                     <li>
                         <a class="dropdown-item confirmEservice" href="javascript:;">
                             <i class="fa fa-check"></i>&nbsp;&nbsp;Confirm Request
                         </a>
                     </li>
+                <?php endif; ?>
             <?php endif;
             endif; ?>
 
