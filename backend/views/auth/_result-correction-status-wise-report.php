@@ -30,10 +30,11 @@ $this->title = "Result Correction Status Wise Number of Result Correction Reques
                                     ?>
                                     <tr>
                                         <td><?= $record['request_status']; ?></td>
+                                         <td><?= $record['Marked_Absent_In_Theory']; ?></td>
                                         <td><?= $record['Practical_Marks_Not_Included_in_Result']; ?></td>
                                         <td><?= $record['TMA_Internal_Marks_Not_Included_in_Result']; ?></td>
                                         <td><?= $record['TOC_Subjects_Not_Included_in_Result']; ?></td>
-                                        <td><?= $record['Marked_Absent_In_Theory']; ?></td>
+                                       
                                         <?php $grandtotal = $record['Practical_Marks_Not_Included_in_Result'] + $record['TMA_Internal_Marks_Not_Included_in_Result']+$record['TOC_Subjects_Not_Included_in_Result']+$record['Marked_Absent_In_Theory']; ?>
                                         <td><?= $grandtotal; ?></td> 
                                     </tr>
