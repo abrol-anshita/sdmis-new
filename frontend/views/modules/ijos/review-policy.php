@@ -5,11 +5,11 @@
     <div class="row">
         <div class="col-12">
             <div class="ooschead">
-            Policy
+            Review Policy
             </div>
             <div class="oosctext">
                 <div class="oosctext__section">
-                    <h2 class="head">Review Policy: </h2>
+                    
                     <p class="text">All manuscripts are subject to a double-blind review process. All the contributions willinitially be assessed by the editor. Thereafter, the papers deemed suitable would be sent to aminimum of two independent expert reviewers to assess the quality of the paper. The finaldecision regarding acceptance or rejection of articles/ paper rests with Editorial Board ofIJOS. </p>
                     
                 </div>
