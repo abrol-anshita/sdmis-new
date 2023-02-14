@@ -88,20 +88,20 @@ use yii\helpers\Url;
                     <h2 class="head">Important Section</h2>
                     <ul class="itemlist">
                         <li class="item">
-                            <a class="link" href="<?= Url::toRoute(['/modules/ijos/policy']) ?>">  
+                            <a class="link" href="<?= Url::toRoute(['/modules/ijos/review-policy']) ?>">  
                                 <div class="imgwrap">
-                                    <img class="u-img" src="http://frontend.sdmis.com/static/dist/images/obe/prospectus-icon.png">
+                                    <img class="u-img" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/obe/prospectus-icon.png">
                                 </div>
-                                </a><p class="text"><a class="link" href="javascript:;"></a><a href=" https://nios.ac.in/student-information-section/prospectus.aspx" target="_blank">Review Policy</a></p>
+                            </a><p class="text"><a class="link" href="javascript:;"></a><a href="<?= Url::toRoute(['/modules/ijos/review-policy']) ?>" target="_blank">Review Policy</a></p>
                             
                         </li>
 
                         <li class="item">
-                            <a class="link" href="<?= Url::toRoute(['/modules/ijos/policy']) ?>">  
+                            <a class="link" href="<?= Url::toRoute(['/modules/ijos/plagiarism-policy']) ?>">  
                                 <div class="imgwrap">
-                                    <img class="u-img" src="http://frontend.sdmis.com/static/dist/images/obe/img10.png">
+                                    <img class="u-img" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/obe/img10.png">
                                 </div>
-                                </a><p class="text"><a class="link" href="javascript:;"></a><a href=" https://nios.ac.in/student-information-section/prospectus.aspx" target="_blank">Plagiarism Policy</a></p>
+                            </a><p class="text"><a class="link" href="javascript:;"></a><a href="<?= Url::toRoute(['/modules/ijos/plagiarism-policy']) ?>" target="_blank">Plagiarism Policy</a></p>
                             
                         </li>
                       
@@ -109,17 +109,17 @@ use yii\helpers\Url;
                         <li class="item">
                             <a class="link" href="<?= Url::toRoute(['/modules/ijos/guidelines-authors']) ?>">  
                                 <div class="imgwrap">
-                                    <img class="u-img" src="http://frontend.sdmis.com/static/dist/images/obe/img5.png">
+                                    <img class="u-img" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/obe/img5.png">
                                 </div>
-                                </a><p class="text"><a class="link" href="javascript:;"></a><a href="https://nios.ac.in//departmentsunits/academic/open-basic-education-(obe).aspx" target="_blank">Guidelines for Authors</a></p>
+                            </a><p class="text"><a class="link" href="javascript:;"></a><a href="<?= Url::toRoute(['/modules/ijos/guidelines-authors']) ?>" target="_blank">Guidelines for Authors</a></p>
                             
                         </li>
                         <li class="item">
                             <a class="link" href="<?= Url::toRoute(['/modules/ijos/publishing-ethics']) ?>">  
                                 <div class="imgwrap">
-                                    <img class="u-img" src="http://frontend.sdmis.com/static/dist/images/obe/img9.png">
+                                    <img class="u-img" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/obe/img9.png">
                                 </div>
-                                </a><p class="text"><a class="link" href="javascript:;"></a><a href="https://nios.ac.in//departmentsunits/academic/open-basic-education-(obe).aspx" target="_blank">Publishing Ethics </a> </p>
+                            </a><p class="text"><a class="link" href="javascript:;"></a><a href="<?= Url::toRoute(['/modules/ijos/publishing-ethics']) ?>" target="_blank">Publishing Ethics </a> </p>
                             
                         </li>
                         

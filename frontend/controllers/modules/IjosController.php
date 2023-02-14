@@ -43,6 +43,14 @@ public function actionIjos()
     {
      return $this->render('policy');
     }
+    public function actionReviewPolicy()
+    {
+     return $this->render('review-policy');
+    }
+    public function actionPlagiarismPolicy()
+    {
+     return $this->render('plagiarism-policy');
+    }
     public function actionPublishingEthics()
     {
      return $this->render('publishing-ethics');
