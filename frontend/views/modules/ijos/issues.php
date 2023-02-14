@@ -11,7 +11,7 @@
                 
                 <div class="oosctext__section">
                     
-                    <p class="text" style="text-align: center;">All the papers published in earlier website to be lifted and put up on new website. </p>
+                    <p class="text" style="text-align: center;">International Journal of Open Schooling (IJOS) </br> Volume 1, Number 1, January 2022</p>
                     <div class="c-issuelist">
                         <div class="c-issuelist__listitem">
                             <div class="c-issuelist__listitem-contentname">

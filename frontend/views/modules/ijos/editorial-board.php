@@ -74,8 +74,8 @@
             <div class="imgwrap"><img class="u-img" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/board-image.png" class="u-img"/> </div>
             <div class="content">
               <h3 class="head">Prof. Pranati Panda</h3>
-              <h3 class="subhead">Professor & Head</h3>
-              <p class="detail">Dept. of School & NFE, National Institute of Educational Planning and Administration, India </p>
+              <h3 class="subhead">Professor & Head, Dept. of School & NFE</h3>
+              <p class="detail">National Institute of Educational Planning and Administration, India </p>
             </div>
           </div>
           <div class="c-martyrs__listitem-item">
