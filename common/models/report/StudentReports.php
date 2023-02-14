@@ -415,7 +415,7 @@ class StudentReports extends Model
         return $query->asArray()->all();
     }
     
-    public function searchResultCorrectionStatus()
+    public function searchResultCorrectionStatus($params = [])
     {
         $selectOptions = [
                 new \yii\db\Expression("CASE WHEN student_result_correction.`status` = 0 THEN 'Not Processed'
@@ -441,6 +441,7 @@ class StudentReports extends Model
             new \yii\db\Expression("COUNT(CASE WHEN result_correction_id = 3 THEN student_id END) TOC_Subjects_Not_Included_in_Result"),
             new \yii\db\Expression("COUNT(CASE WHEN result_correction_id = 4 THEN student_id END) Marked_Absent_In_Theory"),
             ];
+            $this->load($params);
             $query = \common\models\Student::find()
                 ->select($selectParams)
                 ->innerJoin('student_result_correction', 'student.id = student_result_correction.student_id')
@@ -451,7 +452,7 @@ class StudentReports extends Model
             return $query->asArray()->all();
     }
     
-    public function searchResultCorrectionRegionalCentre()
+    public function searchResultCorrectionRegionalCentre($params = [])
     {
         $selectOptions = [
                 'regional.code',
@@ -479,6 +480,7 @@ class StudentReports extends Model
             new \yii\db\Expression("COUNT(CASE WHEN result_correction_id = 3 THEN student_id END) TOC_Subjects_Not_Included_in_Result"),
             new \yii\db\Expression("COUNT(CASE WHEN result_correction_id = 4 THEN student_id END) Marked_Absent_In_Theory"),            
               ]; 
+            $this->load($params);
             $query = \common\models\Student::find()
                 ->select($selectParams)
                 ->innerJoin('student_result_correction', 'student.id = student_result_correction.student_id')
