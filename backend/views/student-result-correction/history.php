@@ -145,7 +145,7 @@
                                     'attribute' => 'admin_action',
                                     'filter' => false,
                                     'format' => 'raw',
-                                    'visible' => (Yii::$app->user->hasAdminRole()),
+                                    'visible' => (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasDdEvaluationRole()),
                                     'sortLinkOptions' => ['class' => 'sort'],
                                     'value' => function ($model) {
                                         return Html::a("<span class='badge badge-success'><span class='title'>logs</span></span>", [yii\helpers\Url::toRoute(['log-student-result-correction', 'guid' => $model->guid])], ['class' => 'FeeDetail', 'title' => 'View Detail', 'target' => '_blank']);
