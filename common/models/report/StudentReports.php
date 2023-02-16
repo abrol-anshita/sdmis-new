@@ -447,7 +447,9 @@ class StudentReports extends Model
                 ->select($selectParams)
                 ->innerJoin('student_result_correction', 'student.id = student_result_correction.student_id')
                     
-                ->groupBy($selectOptions);  
+                ->groupBy($selectOptions)
+                ->where('student_result_correction.exam_year = 2022')
+                ->andWhere('student_result_correction.exam_block = 12');
             
              //echo $query->createCommand()->getRawSql();die;
             return $query->asArray()->all();
@@ -488,7 +490,9 @@ class StudentReports extends Model
                 ->innerJoin('student_result_correction', 'student.id = student_result_correction.student_id')
                 ->innerJoin('study_center', 'student.study_center_id = study_center.id')
                 ->innerJoin('regional', 'study_center.regional_center_code= regional.code')
-                ->groupBy($selectOptions); 
+                ->groupBy($selectOptions)
+                ->where('student_result_correction.exam_year = 2022')
+                ->andWhere('student_result_correction.exam_block = 12');
             
             if (!empty($this->result_correction_status)) {
             $query->andWhere('student_result_correction.status = :studentResultCorrectionStatus', [':studentResultCorrectionStatus' => $this->result_correction_status]);

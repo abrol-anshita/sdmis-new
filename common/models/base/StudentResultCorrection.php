@@ -9,6 +9,8 @@ use Yii;
  *
  * @property int $id
  * @property string $guid
+ * @property string $exam_year
+ * @property string $exam_block
  * @property int $result_correction_id
  * @property int $student_id
  * @property int $subject_code
@@ -54,7 +56,7 @@ class StudentResultCorrection extends \yii\db\ActiveRecord
     {
         return [
             [['guid', 'result_correction_id', 'student_id', 'subject_code', 'student_fee_id'], 'required'],
-            [['result_correction_id', 'student_id', 'subject_code', 'student_fee_id', 'mapped_centre_code', 'assigned_user_id', 'status', 'status_on', 'status_by', 'verified_on', 'verified_by', 'created_by', 'created_on'], 'integer'],
+            [['exam_year','exam_block','result_correction_id', 'student_id', 'subject_code', 'student_fee_id', 'mapped_centre_code', 'assigned_user_id', 'status', 'status_on', 'status_by', 'verified_on', 'verified_by', 'created_by', 'created_on'], 'integer'],
             [['guid'], 'string', 'max' => 36],
             [['previous_details', 'updated_details', 'comments'], 'string', 'max' => 500],
             [['request_id'], 'string', 'max' => 13],
@@ -78,6 +80,8 @@ class StudentResultCorrection extends \yii\db\ActiveRecord
         return [
             'id' => 'ID',
             'guid' => 'Guid',
+            'exam_year' => 'Exam Year',
+            'exam_block' => 'Exam Block',
             'result_correction_id' => 'Result Correction ID',
             'student_id' => 'Student ID',
             'subject_code' => 'Subject Code',

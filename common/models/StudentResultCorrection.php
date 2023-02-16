@@ -79,6 +79,14 @@ class StudentResultCorrection extends BaseStudentResultCorrection
             $modelAQ->andWhere($tableName . '.guid =:guid', [':guid' => $params['guid']]);
         }
         
+        if (isset($params['examYear'])) {
+            $modelAQ->andWhere($tableName . '.exam_year =:examYear', [':examYear' => $params['examYear']]);
+        }
+        
+        if (isset($params['examBlock'])) {
+            $modelAQ->andWhere($tableName . '.exam_block =:examBlock', [':examBlock' => $params['examBlock']]);
+        }
+        
         if (isset($params['userId'])) {
             $modelAQ->andWhere($tableName . '.assigned_user_id =:userId', [':userId' => $params['userId']]);
         }
