@@ -1,6 +1,6 @@
 <?php
 $form = \yii\bootstrap\ActiveForm::begin([
-    'id' => 'EserviceReportForm',
+    'id' => 'ResultCorrectionReportForm',
     'action' => \yii\helpers\Url::toRoute(['auth/result-correction-regional-wise-report']),
     'method' => 'GET',
 ]);
