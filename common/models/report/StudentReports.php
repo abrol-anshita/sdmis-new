@@ -55,6 +55,7 @@ class StudentReports extends Model
     public $stream_arr;
     public $active = 1;
     public $is_not = 0;
+    public $result_correction_status;
     const WHOLE = 'complete';
     const STREAM_WISE  = 'stream';
     const CATEGORY_WISE = 'category';
@@ -79,7 +80,7 @@ class StudentReports extends Model
         return [
             [['state_code', 'district_code', 'course_code', 'regional_code', 'study_center_id', 'subject_code', 'is_practical',
             'academic_year_code', 'stream__block_code', 'exam_type', 'is_special_category', 'block_code', 'religion_id', 
-                'social_class_id', 'disability_id', 'eservice_id', 'eservice_status','stream_arr'], 'integer'],
+                'social_class_id', 'disability_id', 'eservice_id', 'eservice_status','result_correction_status','stream_arr'], 'integer'],
             [['sort', 'sort_type', 'enrollment_no', 'from_date', 'to_date', 'stream_code', 'selection_type', 'selection_wise'], 'string']
         ];
     }
@@ -452,7 +453,7 @@ class StudentReports extends Model
             return $query->asArray()->all();
     }
     
-    public function searchResultCorrectionRegionalCentre($params = [])
+    public function searchResultCorrectionRegionalCentre($params = [],$queryParams)
     {
         $selectOptions = [
                 'regional.code',
@@ -481,12 +482,21 @@ class StudentReports extends Model
             new \yii\db\Expression("COUNT(CASE WHEN result_correction_id = 4 THEN student_id END) Marked_Absent_In_Theory"),            
               ]; 
             $this->load($params);
+            $this->load($queryParams);
             $query = \common\models\Student::find()
                 ->select($selectParams)
                 ->innerJoin('student_result_correction', 'student.id = student_result_correction.student_id')
                 ->innerJoin('study_center', 'student.study_center_id = study_center.id')
                 ->innerJoin('regional', 'study_center.regional_center_code= regional.code')
                 ->groupBy($selectOptions); 
+            
+            if (!empty($this->result_correction_status)) {
+            $query->andWhere('student_result_correction.status = :studentResultCorrectionStatus', [':studentResultCorrectionStatus' => $this->result_correction_status]);
+                }
+                
+            if (!empty($this->regional_code)) {
+            $query->andWhere('student.regional_code = :regionalCode', [':regionalCode' => $this->regional_code]);
+        }
              //echo $query->createCommand()->getRawSql();die;
             return $query->asArray()->all();
     }

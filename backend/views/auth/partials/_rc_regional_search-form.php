@@ -1,56 +1,35 @@
 <?php
-use common\models\Eservice;
-use common\models\StudentEservice;
-
-$this->registerJs('CommonStudentController.createUpdate();');
 $form = \yii\bootstrap\ActiveForm::begin([
     'id' => 'EserviceReportForm',
-    'action' => \yii\helpers\Url::toRoute(['auth/eservice-report']),
+    'action' => \yii\helpers\Url::toRoute(['auth/result-correction-regional-wise-report']),
     'method' => 'GET',
 ]);
 ?>
     <ul>
         <li>
             <?=
-                    $form->field($model, 'eservice_id', [
+                    $form->field($model, 'regional_code', [
                         'template' => "{label}\n{input}\n{hint}\n{error}",
                     ])
                     ->dropDownList(
-                    Eservice::getEserviceDropdown(), ['class' => '', 'prompt' => 'Eservice']
+                    \common\models\Regional::getRegionalCenterDropdown(), ['class' => '', 'prompt' => 'Regional']
                     )->label(FALSE);
             ?>
         </li>
         <li>
             <?=
-                    $form->field($model, 'eservice_status', [
+                    $form->field($model, 'result_correction_status', [
                         'template' => "{label}\n{input}\n{hint}\n{error}",
                     ])
                     ->dropDownList(
-                    StudentEservice::getStatus(), ['class' => '', 'prompt' => 'Eservice Status']
+                            common\models\StudentResultCorrection::getStatus(), ['class' => '', 'prompt' => 'Result Correction Status']
                     )->label(FALSE);
             ?>
         </li>
-        <li>
-            <?=
-                $form->field($model, 'from_date')->textInput([
-                    'class' => 'c9n-ippt from__date',
-                    'placeholder' => 'Approved From Date',
-                    'autocomplete' => 'off'
-                ])->label(FALSE);
-            ?>
-        </li>
-        <li>
-            <?=
-                $form->field($model, 'to_date')->textInput([
-                    'class' => 'c9n-ippt to__date',
-                    'placeholder' => 'Approved To Date',
-                    'autocomplete' => 'off'
-                ])->label(FALSE);
-            ?>
-        </li>
+        
         <li class="action-button">
             <?= \yii\helpers\Html::submitButton('Search', ['class' => 'button blue small', 'type' => 'submit']) ?>
-            <?= \yii\helpers\Html::a('Reset', ['auth/eservice-report'], ['class' => 'button blue small resetForm', 'type' => 'reset']) ?>
+            <?= \yii\helpers\Html::a('Reset', ['auth/result-correction-regional-wise-report'], ['class' => 'button blue small resetForm', 'type' => 'reset']) ?>
         </li>
         <li class="action-button">
             

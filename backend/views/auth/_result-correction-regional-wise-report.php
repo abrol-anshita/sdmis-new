@@ -8,6 +8,7 @@ $this->title = "Regional Centre wise request correction wise number of Result co
             <div class="body-content__wrapper">
                 <h1 class="main-title">Result Correction Status Wise Number of Result Correction Requests</h1>
                 <div class="filters">
+                    <?= $this->render('partials/_rc_regional_search-form', ['model' => $model])?>
                 </div>
                 <div class="table-responsive withFixHeight">
                     <table class="table-customized table-bordered table table-striped">
@@ -24,6 +25,7 @@ $this->title = "Regional Centre wise request correction wise number of Result co
                         </thead>
                         <tbody>
                             <?php
+                            $totalAbsent = $totalPractical = $totalTma = $totalToc = '';
                             if (!empty($records)):
                                $totalAbsent = 0;
                                $totalPractical = 0;
