@@ -447,9 +447,8 @@ class StudentReports extends Model
                 ->select($selectParams)
                 ->innerJoin('student_result_correction', 'student.id = student_result_correction.student_id')
                     
-                ->groupBy($selectOptions)
-                ->where('student_result_correction.exam_year = 2022')
-                ->andWhere('student_result_correction.exam_block = 12');
+                ->groupBy($selectOptions);
+                
             
              //echo $query->createCommand()->getRawSql();die;
             return $query->asArray()->all();
