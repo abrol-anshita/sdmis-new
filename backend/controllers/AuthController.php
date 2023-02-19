@@ -737,6 +737,36 @@ class AuthController extends AdminController
             'records' => $records
         ]);
     }
+    
+    public function actionResultCorrectionStatusWiseReport()
+    {
+        ini_set("memory_limit", "-1");
+        set_time_limit(0);
+        $this->layout = 'public-report';
+        
+        $model = new \common\models\report\StudentReports;
+        $params['forceCache'] = true;
+        $params['cacheTime'] = \common\components\caching\base\Cache::CACHE_FOR_1HR;
+        $records = $model->searchResultCorrectionStatus($params);
+        return $this->render('_result-correction-status-wise-report', [
+            'records' => $records
+        ]);
+    }
+    public function actionResultCorrectionRegionalWiseReport()
+    {
+        ini_set("memory_limit", "-1");
+        set_time_limit(0);
+        $this->layout = 'public-report';
+        $queryParams = Yii::$app->request->queryParams; 
+        $model = new \common\models\report\StudentReports;
+        $params['forceCache'] = true;
+        $params['cacheTime'] = \common\components\caching\base\Cache::CACHE_FOR_1HR;
+        $records = $model->searchResultCorrectionRegionalCentre($params,$queryParams);
+        return $this->render('_result-correction-regional-wise-report', [
+            'records' => $records,
+            'model' => $model    
+        ]);
+    }
 
     /**
      * student count for pcp screen
