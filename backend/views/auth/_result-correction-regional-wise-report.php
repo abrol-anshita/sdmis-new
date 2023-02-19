@@ -25,12 +25,12 @@ $this->title = "Regional Centre wise request correction wise number of Result co
                         </thead>
                         <tbody>
                             <?php
-                            $totalAbsent = $totalPractical = $totalTma = $totalToc = '';
+                            $totalAbsent = $totalPractical = $totalTma = $totalToc = 0;
                             if (!empty($records)):
-                               $totalAbsent = 0;
-                               $totalPractical = 0;
-                               $totalTma = 0;
-                               $totalToc = 0;
+//                               $totalAbsent = 0;
+//                               $totalPractical = 0;
+//                               $totalTma = 0;
+//                               $totalToc = 0;
                                
                                 foreach ($records as $key => $record):
                                     //echo "<pre>";print_r($records);exit;               
