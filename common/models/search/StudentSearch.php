@@ -376,7 +376,7 @@ class StudentSearch extends \common\models\Student
         if (Yii::$app->user->hasProjectManagerJEURole()) {
             $query->andwhere('student.is_special_category = :isSpecialCategory', [':isSpecialCategory' => Student::SPECIAL_CATEGORY_JAMAAT_E_ULEMA]);
             // $query->andFilterWhere(['student.pay_status' => Student::PAY_STATUS_UNPAID]);
-            $query->andFilterWhere(['student.form_step' => Student::FORM_STEP_FINAL_SUBMITTED]);
+           // $query->andFilterWhere(['student.form_step' => Student::FORM_STEP_FINAL_SUBMITTED]);
             if ($this->paid) {
                 $query->andWhere('student.pay_status = :payStatus', [':payStatus' => Student::PAY_STATUS_PAID]);
             }
