@@ -316,13 +316,20 @@ class StudentEserviceController extends AdminController
             throw new \components\exceptions\AppException("Oops! You trying to update eservice request doesn't exist.");
         }
 
+        $model = $this->findByModel($postParams['requestGuid']);
+
+        if (!Yii::$app->user->hasAdminRole()) {
+            if($model->status != StudentEservice::STATUS_VERIFIED) {
+                throw new \components\exceptions\AppException('Oops! You are not allowed to approve this eservice.');
+            }
+        }
+
         if (!Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasOnDemandMakerRole() && !Yii::$app->user->hasStudentEserviceMakerRole() && !Yii::$app->user->hasStudentEserviceApproverRole()
         // && !Yii::$app->user->hasEvalApproverRole()
         ) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
         }
 
-        $model = $this->findByModel($postParams['requestGuid']);
         $studentModal= \common\models\Student::findById($model->student_id, [
                     'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
         ]);
