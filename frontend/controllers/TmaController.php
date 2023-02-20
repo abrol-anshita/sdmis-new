@@ -159,6 +159,7 @@ class TmaController extends AppController
             ],
             'isTmaReUploadDateNull' => true
         ]); 
+       
         if(empty($subjectModel)){
             throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
         }
@@ -174,7 +175,7 @@ class TmaController extends AppController
         }
 
         // Check If TMA Late Fee paid for the subject in current year
-        if(($currentDateTime > $blockData['tmaWithLateFeeEndDate'] && $subjectModel['tma_received'] == StudentSubject::TMA_FEE_RECEIVED )){
+        if(($currentDateTime < $blockData['tmaWithLateFeeEndDate'] && $subjectModel['tma_received'] == StudentSubject::TMA_FEE_RECEIVED )){
             $hasSubjectFees = $this->_checkTmaFeePaid($subjectCode, $blockData);
             if(!$hasSubjectFees){
                 throw new \components\exceptions\AppException("Sorry, Currently we are not allowing you to upload Tma. \n As due date to upload tma was - [".$tmaReceivingEndDate."]\n To upload tma pay tma late fee",0,0,null,true);
@@ -182,7 +183,7 @@ class TmaController extends AppController
         }
         
         // If Public Exam Fee Paid by previous year student
-        if(is_array($eligible)){
+       else if(is_array($eligible)){
            $eligibleSubjects = \yii\helpers\ArrayHelper::getColumn($eligible, 'subject_code');
            if(!in_array($subjectCode,$eligibleSubjects)){
                throw new \components\exceptions\AppException("Public Exam Fee not paid for this subject",0,0,null,false);
@@ -257,8 +258,9 @@ class TmaController extends AppController
             'resultCount' => ModelCache::RETURN_ALL,
             'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
         ]);
+       
         foreach($studentFeesModel as $feeModel){
-            if ($feeModel['created_on'] > strtotime($blockData['tmaWithLateFeeEndDate'])){
+            if ($feeModel['created_on'] < strtotime($blockData['tmaWithLateFeeEndDate']) && $feeModel['created_on'] > strtotime($blockData['tmaStartDate'])){
                 $otherDetails = \yii\helpers\Json::decode($feeModel['other_details']);
                 if(in_array($subjectCode, $otherDetails['selectedSubjects'])){
                     $hasSubjectFees = true;
@@ -321,7 +323,6 @@ class TmaController extends AppController
         $prev_student = false;
         
         $current_tma_academic_year = $blockData['academicYearCode'];
-        
         $eligible_year = $current_tma_academic_year - 5;
         $current_tma_block = $blockData['blockCode'];
         $currentDateTime = date('Y-m-d H:i:s');
