@@ -50,8 +50,9 @@ $form = ActiveForm::begin([
             <span class="is__review-section__list--detail"><?= $student['name'] ?></span>
         </li>
         <li>
-            <span class="is__review-section__list--field">Academic Year</span>
-            <span class="is__review-section__list--detail"><?= \common\models\AcademicYear::getActiveAcademicYearCode(\common\models\Stream::STREAM_1CODE) ?></span>
+           
+            <a class="image_link" href="javascript:;">Passing Criteria</a>
+            
         </li>
     </ul>
     <div class="is__review-section--title"><span class="text">Subject Details</span></div>
@@ -194,3 +195,4 @@ $form = ActiveForm::begin([
     </div>   
 </div>
 <?php ActiveForm::end(); ?>
+<?= $this->render('partials/_image-modal.php') ?>
