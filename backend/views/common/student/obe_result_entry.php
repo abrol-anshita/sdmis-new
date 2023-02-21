@@ -50,9 +50,11 @@ $form = ActiveForm::begin([
             <span class="is__review-section__list--detail"><?= $student['name'] ?></span>
         </li>
         <li>
-           
-            <a class="image_link" href="javascript:;">Passing Criteria</a>
-            
+           <span class="is__review-section__list--field"> 
+           <button href="javascript:void(0);" class="image_link btn btn-info small pull-right">
+           Passing Criteria
+           </button> 
+           </span>    
         </li>
     </ul>
     <div class="is__review-section--title"><span class="text">Subject Details</span></div>
