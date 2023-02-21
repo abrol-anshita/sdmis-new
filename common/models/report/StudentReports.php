@@ -503,7 +503,34 @@ class StudentReports extends Model
     }
     public function searchResultCorrectionUser($params = [],$queryParams)
     {
+        $selectParams = [
+            'user.firstname',
+            'user.lastname',
+            'result_correction.title result_correction_type',
+            new \yii\db\Expression("DATE(FROM_UNIXTIME(student_result_correction.`created_on`))request_date"),
+            'student.enrollment_no',
+            'student_result_correction.subject_code',
+            'student_result_correction.request_id',
+            new \yii\db\Expression("CASE WHEN student_result_correction.`status` = 0 THEN 'Not Processed'
+                        WHEN student_result_correction.`status` = 1 THEN 'Verified'
+                        WHEN student_result_correction.`status` = 2 THEN 'Forwarded'
+                        WHEN student_result_correction.`status` = 3 THEN 'Verified by SE'
+                        WHEN student_result_correction.`status` = 4 THEN 'Assigned'
+                        WHEN student_result_correction.`status` = 5 THEN 'Document Required'
+                        WHEN student_result_correction.`status` = 6 THEN 'Rejected'
+                        WHEN student_result_correction.`status` = 7 THEN 'Closed' END request_status"),
+            
+        ];
+        $this->load($params);
+        $this->load($queryParams);
+        $query = \common\models\Student::find()
+                 ->select($selectParams)
+                ->innerJoin('student_result_correction', 'student.id = student_result_correction.student_id')
+                ->innerJoin('result_correction','student_result_correction.result_correction_id = result_correction.id')
+                ->innerJoin('user','assigned_user_id = user.id ');
         
+        //echo $query->createCommand()->getRawSql();die;
+            return $query->asArray()->all();
     }
     public function getReportsByDropdown()
     {
