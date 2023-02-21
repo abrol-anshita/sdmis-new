@@ -1,7 +1,7 @@
 <?php
 $form = \yii\bootstrap\ActiveForm::begin([
-    'id' => 'ResultCorrectionReportForm',
-    'action' => \yii\helpers\Url::toRoute(['auth/result-correction-regional-wise-report']),
+    'id' => 'ResultCorrectionStatusReportForm',
+    'action' => \yii\helpers\Url::toRoute(['auth/result-correction-status-wise-report']),
     'method' => 'GET',
 ]);
 ?>
@@ -16,20 +16,11 @@ $form = \yii\bootstrap\ActiveForm::begin([
                     )->label(FALSE);
             ?>
         </li>
-        <li>
-            <?=
-                    $form->field($model, 'result_correction_status', [
-                        'template' => "{label}\n{input}\n{hint}\n{error}",
-                    ])
-                    ->dropDownList(
-                            common\models\StudentResultCorrection::getStatus(), ['class' => '', 'prompt' => 'Result Correction Status']
-                    )->label(FALSE);
-            ?>
-        </li>
+        
         
         <li class="action-button">
             <?= \yii\helpers\Html::submitButton('Search', ['class' => 'button blue small', 'type' => 'submit']) ?>
-            <?= \yii\helpers\Html::a('Reset', ['auth/result-correction-regional-wise-report'], ['class' => 'button blue small resetForm', 'type' => 'reset']) ?>
+            <?= \yii\helpers\Html::a('Reset', ['auth/result-correction-status-wise-report'], ['class' => 'button blue small resetForm', 'type' => 'reset']) ?>
         </li>
         <li class="action-button">
             

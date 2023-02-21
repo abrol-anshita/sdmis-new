@@ -416,7 +416,7 @@ class StudentReports extends Model
         return $query->asArray()->all();
     }
     
-    public function searchResultCorrectionStatus($params = [])
+    public function searchResultCorrectionStatus($params = [],$queryParams)
     {
         $selectOptions = [
                 new \yii\db\Expression("CASE WHEN student_result_correction.`status` = 0 THEN 'Not Processed'
@@ -443,12 +443,16 @@ class StudentReports extends Model
             new \yii\db\Expression("COUNT(CASE WHEN result_correction_id = 4 THEN student_id END) Marked_Absent_In_Theory"),
             ];
             $this->load($params);
+            $this->load($queryParams);
             $query = \common\models\Student::find()
                 ->select($selectParams)
                 ->innerJoin('student_result_correction', 'student.id = student_result_correction.student_id')
                     
                 ->groupBy($selectOptions);
-                
+            
+            if (!empty($this->regional_code)) {
+            $query->andWhere('student.regional_code = :regionalCode', [':regionalCode' => $this->regional_code]);
+        }    
             
              //echo $query->createCommand()->getRawSql();die;
             return $query->asArray()->all();
