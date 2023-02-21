@@ -767,6 +767,21 @@ class AuthController extends AdminController
             'model' => $model    
         ]);
     }
+    public function actionResultCorrectionUserWiseReport()
+    {
+        ini_set("memory_limit", "-1");
+        set_time_limit(0);
+        $this->layout = 'public-report';
+        $queryParams = Yii::$app->request->queryParams; 
+        $model = new \common\models\report\StudentReports;
+        $params['forceCache'] = true;
+        $params['cacheTime'] = \common\components\caching\base\Cache::CACHE_FOR_1HR;
+        $records = $model->searchResultCorrectionUser($params,$queryParams);
+        return $this->render('_result-correction-user-wise-report', [
+            'records' => $records,
+            'model' => $model    
+        ]);
+    }
 
     /**
      * student count for pcp screen

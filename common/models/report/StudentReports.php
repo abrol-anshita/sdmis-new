@@ -501,7 +501,10 @@ class StudentReports extends Model
              //echo $query->createCommand()->getRawSql();die;
             return $query->asArray()->all();
     }
-    
+    public function searchResultCorrectionUser($params = [],$queryParams)
+    {
+        
+    }
     public function getReportsByDropdown()
     {
         return [
