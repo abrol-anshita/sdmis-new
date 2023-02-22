@@ -771,16 +771,29 @@ class AuthController extends AdminController
     {
         ini_set("memory_limit", "-1");
         set_time_limit(0);
-        $this->layout = 'public-report';
+        //$this->layout = 'public-report';
         $queryParams = Yii::$app->request->queryParams; 
+        
         $model = new \common\models\report\StudentReports;
         $params['forceCache'] = true;
         $params['cacheTime'] = \common\components\caching\base\Cache::CACHE_FOR_1HR;
+        
+        $recordCountParams = $params;
+        $recordCountParams['countOnly'] = true;
+        $recordCountAll = $model->searchResultCorrectionUser($recordCountParams,$queryParams);
+        $pages = new \yii\data\Pagination(['totalCount' => $recordCountAll, 'pageSize' => \Yii::$app->params['paginationLimit']]);
+
+        $params['offset'] = $pages->offset;
+        $params['limit'] = $pages->limit;
+    
         $records = $model->searchResultCorrectionUser($params,$queryParams);
+        
         return $this->render('_result-correction-user-wise-report', [
             'records' => $records,
-            'model' => $model    
+            'model' => $model,
+            'pages' =>  $pages
         ]);
+        
     }
 
     /**

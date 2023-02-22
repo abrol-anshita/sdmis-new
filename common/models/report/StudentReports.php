@@ -10,6 +10,7 @@ use common\models\Course;
 use common\models\Medium;
 use common\models\StudyCenter;
 use common\models\StudentSubject;
+use common\models\User;
 
 
 /*
@@ -56,6 +57,11 @@ class StudentReports extends Model
     public $active = 1;
     public $is_not = 0;
     public $result_correction_status;
+    public $username;
+    public $request_id;
+    public $result_correction_type;
+    public $rc_from_date;
+    public $rc_to_date;
     const WHOLE = 'complete';
     const STREAM_WISE  = 'stream';
     const CATEGORY_WISE = 'category';
@@ -80,8 +86,8 @@ class StudentReports extends Model
         return [
             [['state_code', 'district_code', 'course_code', 'regional_code', 'study_center_id', 'subject_code', 'is_practical',
             'academic_year_code', 'stream__block_code', 'exam_type', 'is_special_category', 'block_code', 'religion_id', 
-                'social_class_id', 'disability_id', 'eservice_id', 'eservice_status','result_correction_status','stream_arr'], 'integer'],
-            [['sort', 'sort_type', 'enrollment_no', 'from_date', 'to_date', 'stream_code', 'selection_type', 'selection_wise'], 'string']
+                'social_class_id', 'disability_id', 'eservice_id', 'eservice_status','result_correction_status','stream_arr','request_id','result_correction_type'], 'integer'],
+            [['sort', 'sort_type', 'enrollment_no', 'from_date', 'to_date','rc_from_date', 'rc_to_date', 'stream_code', 'selection_type', 'selection_wise','username','result_correction_type'], 'string']
         ];
     }
 
@@ -501,12 +507,12 @@ class StudentReports extends Model
              //echo $query->createCommand()->getRawSql();die;
             return $query->asArray()->all();
     }
-    public function searchResultCorrectionUser($params = [],$queryParams)
+    public function searchResultCorrectionUser($params = [],$queryParams = null)
     {
         $selectParams = [
             'user.firstname',
             'user.lastname',
-            'result_correction.title result_correction_type',
+            'result_correction.title',
             new \yii\db\Expression("DATE(FROM_UNIXTIME(student_result_correction.`created_on`))request_date"),
             'student.enrollment_no',
             'student_result_correction.subject_code',
@@ -519,8 +525,7 @@ class StudentReports extends Model
                         WHEN student_result_correction.`status` = 5 THEN 'Document Required'
                         WHEN student_result_correction.`status` = 6 THEN 'Rejected'
                         WHEN student_result_correction.`status` = 7 THEN 'Closed' END request_status"),
-            
-        ];
+            ];
         $this->load($params);
         $this->load($queryParams);
         $query = \common\models\Student::find()
@@ -529,6 +534,51 @@ class StudentReports extends Model
                 ->innerJoin('result_correction','student_result_correction.result_correction_id = result_correction.id')
                 ->innerJoin('user','assigned_user_id = user.id ');
         
+        $username = $this->username;
+        $name = preg_split("/[^\w]*([\s]+[^\w]*|$)/", $username, -1, PREG_SPLIT_NO_EMPTY);
+        //print_r($name);die;
+        if (!empty($name[0])) {
+            $query->andWhere('user.firstname = :userFirstName', [':userFirstName' => $name[0]]);
+                }
+        
+        if (!empty($name[1])) {
+            $query->andWhere('user.lastname = :userLastName', [':userLastName' => $name[1]]);
+                }        
+                
+        if (!empty($this->request_id)) {
+            $query->andWhere('student_result_correction.request_id = :requestId', [':requestId' => $this->request_id]);
+                }
+                
+        if (!empty($this->result_correction_status)) {
+            $query->andWhere('student_result_correction.status = :studentResultCorrectionStatus', [':studentResultCorrectionStatus' => $this->result_correction_status]);
+                }
+        
+        if (!empty($this->result_correction_type)) {
+            $query->andWhere('student_result_correction.result_correction_id = :resultCorrectionType', [':resultCorrectionType' => $this->result_correction_type]);
+                }        
+                
+        if (!empty($this->enrollment_no)) {
+            $query->andWhere('student.enrollment_no = :enrollmentNo', [':enrollmentNo' => $this->enrollment_no]);
+                }
+        
+        if (!empty($this->rc_from_date)) {
+            $query->andWhere('student_result_correction.created_on >= :fromDate', [':fromDate' => strtotime($this->rc_from_date)]);
+        }
+        if (!empty($this->rc_to_date)) {
+            $query->andWhere('student_result_correction.created_on <= :toDate', [':toDate' => strtotime($this->rc_to_date)]);
+        }
+        
+        if (isset($params['offset']) && $params['offset'] >= 0) {
+            $query->offset($params['offset']);
+        }
+
+        if (isset($params['limit']) && $params['limit'] > 0) {
+            $query->limit($params['limit']);
+        }
+
+        if (isset($params['countOnly']) && $params['countOnly']) {
+            return $query->count();
+        }
         //echo $query->createCommand()->getRawSql();die;
             return $query->asArray()->all();
     }
