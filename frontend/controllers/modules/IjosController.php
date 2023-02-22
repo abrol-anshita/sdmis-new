@@ -15,7 +15,16 @@ use components\Helper;
  */
 class IjosController extends AppController
 {
-public function actionIjos()
+    public function beforeAction($action)
+    {
+        $parentAction = parent::beforeAction($action);
+        
+        Yii::$app->session->set('ijos_header', true);
+        
+        return $parentAction;
+    }
+
+    public function actionIjos()
     {
         return $this->render('ijos');
     }
