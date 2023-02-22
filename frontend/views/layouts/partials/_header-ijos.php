@@ -17,7 +17,7 @@ use yii\helpers\Url;
                     <div class="header__main__rs">
                         
                         <a href="<?= Yii::$app->homeUrl; ?>" class="header__main--sub-logo">
-                            <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/ijos-logo.jpg" alt="Student portal logo" class="img-fluid" />
+                            <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/ijos-logo-new.jpg" alt="Student portal logo" class="img-fluid" />
                         </a>
                         <span><?php echo (!empty(\Yii::$app->session->get('ip_address'))) ? 'IP : '.\Yii::$app->session->get('ip_address') : '' ;?></span>  
                     </div>
