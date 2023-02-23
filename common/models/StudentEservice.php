@@ -11,6 +11,7 @@ class StudentEservice extends BaseStudentEservice
 {
 
     const IS_NOT_PROCESS = 0;
+    const STATUS_PENDING = 0;
     const STATUS_APPROVED = 1;
     const STATUS_REJECTED = 2;
     const STATUS_VERIFIED = 3;
