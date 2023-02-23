@@ -319,7 +319,7 @@ class StudentEserviceController extends AdminController
         $model = $this->findByModel($postParams['requestGuid']);
 
         if (!Yii::$app->user->hasAdminRole()) {
-            if($model->status == StudentEservice::STATUS_PENDING) {
+            if($model->status == StudentEservice::IS_NOT_PROCESS) {
                 throw new \components\exceptions\AppException('Oops! You are not allowed to approve this eservice.');
             }
         }
