@@ -28,9 +28,10 @@ $this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
                         <thead>
                             <tr>
                                 <th>SR NO.</th>
-                                <th>Name</th>
+                                <th>Username</th>
                                 <th>Result Correction Type</th>
                                 <th>Request Date</th>
+                                <th>Student Name</th>
                                 <th>Enrollment No.</th>
                                 <th>Subject Code</th>
                                 <th>Request Id</th>
@@ -42,19 +43,22 @@ $this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
                             if (!empty($records)):
                                $count = 1;
                                 foreach ($records as $key => $record):
-                                    //echo "<pre>";print_r($records);exit;
+                                  //  echo "<pre>";print_r($records);exit;
+                                  if(isset($record['assigned_user_id']) && !empty($record['assigned_user_id'])):
                                     ?>
                                     <tr>
                                         <td align="right"><?= $count++; ?></td>
                                         <td><?= $record['firstname'] .' '.$record['lastname']; ?></td>
                                         <td><?= $record['title']; ?></td>
                                         <td><?= date("d-m-Y", strtotime($record['request_date'])); ?></td>
+                                        <td><?= $record['name']; ?></td>
                                         <td><?= $record['enrollment_no']; ?></td>
                                         <td align="center"><?= $record['subject_code']; ?></td>
                                         <td><?= $record['request_id']; ?></td>
                                         <td><?= $record['request_status']; ?></td>
                                     </tr>
                                     <?php
+                                 endif;   
                                 endforeach; ?>                      
                             <?php endif;
                             ?>

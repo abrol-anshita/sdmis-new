@@ -514,9 +514,11 @@ class StudentReports extends Model
             'user.lastname',
             'result_correction.title',
             new \yii\db\Expression("DATE(FROM_UNIXTIME(student_result_correction.`created_on`))request_date"),
+            'student.name',
             'student.enrollment_no',
             'student_result_correction.subject_code',
             'student_result_correction.request_id',
+            'student_result_correction.assigned_user_id',
             new \yii\db\Expression("CASE WHEN student_result_correction.`status` = 0 THEN 'Not Processed'
                         WHEN student_result_correction.`status` = 1 THEN 'Verified'
                         WHEN student_result_correction.`status` = 2 THEN 'Forwarded'
