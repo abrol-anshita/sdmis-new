@@ -29,10 +29,10 @@
                         Book Review: 500-1500 words <br/>
                     </p>
 
-                    <h2 class="head">Manuscript Preparation : </h2>
+                    <h2 class="head" style="color: #56bdea;">Manuscript Preparation : </h2>
                     <p class="text">Manuscript should be computer typed in double spacing on one side of A4 size white paper, leaving wide margins on both sides. Prepare and submit the manuscript strictly as per "Guidelines for Authors".</p>
 
-                    <h2 class="head mt-3">Page 1: Title and Authorship Information should contain the following information:</h3>
+                    <h2 class="head mt-3" style ="color: #ee7519;">Page 1: Title and Authorship Information should contain the following information:</h3>
                     <ul class="dotslist ml-3">
                         <li class="dotslist__item"><strong>1. Title of the manuscript:</strong> Short, informative, should not exceed two lines. Numbers and abbreviations should NOT be included. </li>
                         <li class="dotslist__item"><strong>2. Author(s) name(s): </strong> The names should be in the order: first and middle names and then surname (family name), Check that all names are spelled correctly. </li>
@@ -40,12 +40,12 @@
                         <li class="dotslist__item"><strong>4. E-mail ID: </strong>of Corresponding author only</li>
                     </ul>
 
-                    <h2 class="head mt-3">Page 2 should contain Title of the manuscript, followed by Abstract, and Key words.</h3>
+                    <h2 class="head mt-3" style ="color: #ee7519;">Page 2 should contain Title of the manuscript, followed by Abstract, and Key words.</h3>
                     <p class="text">To facilitate the review process, Name(s) and address (es) of the author(s) should not be given on this and subsequent pages of the text.</p>
                     <p class="text"><strong>5. Content of Abstract: </strong>The abstract should be self-contained and should not exceed 200 words, with no references and abbreviations.</p>
                     <p class="text"><strong>6. Key words:</strong> only 4-5 Key words to serve as subject index.</p>
                     
-                    <h2 class="head mt-3">Page 3 and onward should contain Text proper which should be subdivided into the following main headings</h3>
+                    <h2 class="head mt-3" style ="color: #ee7519;">Page 3 and onward should contain Text proper which should be subdivided into the following main headings</h3>
                     <p class="text"><strong>A. Introduction/Context e. Sub-items with headings relating to: </strong></p>
                     <ul class="dotslist ml-3">
                         <li class="dotslist__item">Field Situations/Scenario</li>

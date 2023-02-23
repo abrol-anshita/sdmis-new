@@ -66,7 +66,7 @@
             <div class="imgwrap"><img class="u-img" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/board-image.png" /> </div>
             <div class="content">
               <h3 class="head">Prof. Chandra B. Sharma</h3>
-              <h3 class="subhead">Former Chairman,</br> NIOS Professor</h3>
+              <h3 class="subhead">Former Chairman, NIOS </h3>
               <p class="detail">School of Education, Indira Gandhi National Open University, India </p>
             </div>
           </div>
@@ -90,16 +90,16 @@
             <div class="imgwrap"><img class="u-img" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/board-image.png" /> </div>
             <div class="content">
               <h3 class="head">Ms. Francis Ferriera</h3>
-              <h3 class="subhead">Acting Director</h3>
-              <p class="detail">Skills, Commonwealth of Learning, Canada</p>
+              <h3 class="subhead">Acting Director : Skills</h3>
+              <p class="detail">Commonwealth of Learning, Canada</p>
             </div>
           </div>
           <div class="c-martyrs__listitem-item">
             <div class="imgwrap"><img class="u-img" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/board-image.png" class="u-img"/> </div>
             <div class="content">
               <h3 class="head">Dr. Tony Mays</h3>
-              <h3 class="subhead">Education Specialist </h3>
-              <p class="detail">Open Schooling, Commonwealth of Learning, Canada</p>
+              <h3 class="subhead">Education Specialist : Open Schooling</h3>
+              <p class="detail">Commonwealth of Learning, Canada</p>
             </div>
           </div>
           <div class="c-martyrs__listitem-item">
@@ -195,23 +195,7 @@
               <h3 class="subhead">Consultant (Teacher Education)  </h3>
               <p class="detail">NIOS </p>
             </div>
-          </div>
-          <div class="c-martyrs__listitem-item">
-            <div class="imgwrap"> <img class="u-img" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/board-image2.png" class="u-img"/> </div>
-            <div class="content">
-              <h3 class="head">Ms. Nidhi Mishra</h3>
-              <h3 class="subhead">Consultant (Teacher Education)</h3>
-              <p class="detail">NIOS </p>
-            </div>
-          </div>
-          <div class="c-martyrs__listitem-item">
-            <div class="imgwrap"> <img class="u-img" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/board-image2.png" class="u-img"/> </div>
-            <div class="content">
-              <h3 class="head">Ms. Bhumika Singh</h3>
-              <h3 class="subhead">Senior Executive Officer (English)</h3>
-              <p class="detail">NIOS </p>
-            </div>
-          </div>
+          </div>          
         </div>
       </div>
     </div>
