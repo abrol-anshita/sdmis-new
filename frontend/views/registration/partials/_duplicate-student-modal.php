@@ -39,9 +39,26 @@ use common\models\Student;
                     <span class="is__review-section__list--detail"><?=$studentModel['gender']?></span>
                 </li>
                 <li style="flex: 0 0 100%;">
-                    <span class="is__review-section__list--field">Application Status</span>
-                    <span class="is__review-section__list--detail"><?=Student::getApplicationStatusNameById($studentModel)?></span>
+                    <span class="is__review-section__list--field">Course</span>
+                    <span class="is__review-section__list--detail"><?= \common\models\Course::getNameByCode($studentModel['course_code']) ?></span>
                 </li>
+                <li style="flex: 0 0 100%;">
+                    <span class="is__review-section__list--field">Stream</span>
+                    <span class="is__review-section__list--detail">
+                        <?= \common\models\Stream::getStreamName($studentModel['stream_code']) . ' - ' . \common\models\Block::getNameByCode($studentModel['block_code']) . '- ' . $studentModel['academic_year_code']; ?>
+                    </span>
+                </li>
+                <?php if(!empty($studentModel['reference_no'])) { ?>
+                    <li style="flex: 0 0 100%;">
+                        <span class="is__review-section__list--field">Reference No</span>
+                        <span class="is__review-section__list--detail"><?= $studentModel['reference_no'] ?></span>
+                    </li>
+                <?php } elseif(!empty($studentModel['enrollment_no'])) { ?>
+                <li style="flex: 0 0 100%;">
+                    <span class="is__review-section__list--field">Enrollment No</span>
+                    <span class="is__review-section__list--detail"><?= $studentModel['enrollment_no'] ?></span>
+                </li>
+                <?php } ?>
                 <li style="flex: 0 0 100%;">
                     <span class="is__review-section__list--field">Payment Status</span>
                     <span class="is__review-section__list--detail"><?=Student::getPaymentStatus($studentModel['pay_status'])?></span>
