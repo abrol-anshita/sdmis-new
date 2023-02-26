@@ -2223,6 +2223,26 @@ class RegistrationForm extends \yii\base\Model
         ) {
             throw new \components\exceptions\AppException("Previous passing year can not be same as Xth passing year");
         }
+
+        if ($studentModel->course_code === \common\models\Course::SECONDARY 
+            && (($studentModel->previous_qualification_id == \common\models\ListType::PREV_QUAL_X && $studentModel->previous_qualification_status == 1) 
+                || $studentModel->previous_qualification_id == \common\models\ListType::PREV_QUAL_XI
+                || $studentModel->previous_qualification_id == \common\models\ListType::PREV_QUAL_XII
+                || $studentModel->previous_qualification_id == \common\models\ListType::PREV_QUAL_MORE_XII
+            ) 
+            && count($mainSubjectCount) > 4
+        ){
+            throw new \components\exceptions\AppException('You can not apply in more than 4 subjects');
+        }
+
+        if ($studentModel->course_code === \common\models\Course::SENIOR_SECONDARY 
+            && (($studentModel->previous_qualification_id == \common\models\ListType::PREV_QUAL_XII && $studentModel->previous_qualification_status == 1) 
+                || $studentModel->previous_qualification_id == \common\models\ListType::PREV_QUAL_MORE_XII
+            ) 
+            && count($mainSubjectCount) > 4
+        ){
+            throw new \components\exceptions\AppException('You can not apply in more than 4 subjects');
+        }
         return true;
     }
 
