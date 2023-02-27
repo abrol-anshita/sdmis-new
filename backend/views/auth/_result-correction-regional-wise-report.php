@@ -40,14 +40,14 @@ $this->title = "Regional Centre wise request correction wise number of Result co
                                      $totalToc += $record['TOC_Subjects_Not_Included_in_Result'];
                                     ?>
                                     <tr>
-                                        <td><?= $record['region']; ?></td>
-                                        <td><?= $record['request_status']; ?></td>
-                                        <td><?= $record['Marked_Absent_In_Theory']; ?></td>
-                                        <td><?= $record['Practical_Marks_Not_Included_in_Result']; ?></td>
-                                        <td><?= $record['TMA_Internal_Marks_Not_Included_in_Result']; ?></td>
-                                        <td><?= $record['TOC_Subjects_Not_Included_in_Result']; ?></td>                      
+                                        <td align="center"><?= $record['region']; ?></td>
+                                        <td align="center"><?= $record['request_status']; ?></td>
+                                        <td align="right"><?= $record['Marked_Absent_In_Theory']; ?></td>
+                                        <td align="right"><?= $record['Practical_Marks_Not_Included_in_Result']; ?></td>
+                                        <td align="right"><?= $record['TMA_Internal_Marks_Not_Included_in_Result']; ?></td>
+                                        <td align="right"><?= $record['TOC_Subjects_Not_Included_in_Result']; ?></td>                      
                                         <?php $grandtotal = $record['Practical_Marks_Not_Included_in_Result'] + $record['TMA_Internal_Marks_Not_Included_in_Result']+$record['TOC_Subjects_Not_Included_in_Result']+$record['Marked_Absent_In_Theory']; ?>
-                                        <td><?= $grandtotal; ?></td>
+                                        <td align="right"><?= $grandtotal; ?></td>
                                     </tr>
                                     <?php
                                 endforeach; ?>                      

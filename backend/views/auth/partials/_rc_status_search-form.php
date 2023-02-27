@@ -1,0 +1,29 @@
+<?php
+$form = \yii\bootstrap\ActiveForm::begin([
+    'id' => 'ResultCorrectionStatusReportForm',
+    'action' => \yii\helpers\Url::toRoute(['auth/result-correction-status-wise-report']),
+    'method' => 'GET',
+]);
+?>
+    <ul>
+        <li>
+            <?=
+                    $form->field($model, 'regional_code', [
+                        'template' => "{label}\n{input}\n{hint}\n{error}",
+                    ])
+                    ->dropDownList(
+                    \common\models\Regional::getRegionalCenterDropdown(), ['class' => '', 'prompt' => 'Regional']
+                    )->label(FALSE);
+            ?>
+        </li>
+        
+        
+        <li class="action-button">
+            <?= \yii\helpers\Html::submitButton('Search', ['class' => 'button blue small', 'type' => 'submit']) ?>
+            <?= \yii\helpers\Html::a('Reset', ['auth/result-correction-status-wise-report'], ['class' => 'button blue small resetForm', 'type' => 'reset']) ?>
+        </li>
+        <li class="action-button">
+            
+        </li>
+    </ul>
+<?php \yii\bootstrap\ActiveForm::end(); ?>

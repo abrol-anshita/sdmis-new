@@ -23,6 +23,12 @@ var ObeResultController = (function ($) {
             
         },
         
+        popUp : function(){    
+            $('.image_link').click(function (e) {
+               $('#obeImageModalForAll').modal('show');
+            });
+        },
+        
         otherNames: function() {
 //          $('.other_talent1').hide();
 //          $('.other_talent2').hide();
@@ -59,6 +65,7 @@ ObeResultController.CreateUpdate = (function ($) {
         ObeResultController.exportReport();
         ObeResultController.printReport();
         ObeResultController.otherNames();
+        ObeResultController.popUp();
     };
     return {
         init: function () {
