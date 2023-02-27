@@ -8,9 +8,12 @@ return [
     'X-Mpdd-Token' => 'U8IlOg6elW7C8dBaarZQm92setv4WDcd9VCPPALL',
     'security-iv-ai' => 'niosav7539508521',
     'security-key-ai' => '7413690528niosav7413690528niosav',
+    'secret-key-token-pcp' => 'CVklKUELS12NQS160xsvaZMRL913ACE1',
+    'security-iv-pcp' => 'niospcp243149856',
+    'security-key-pcp' => '2483390578niospcp75166905niospcp',
     'examcentre-api-url' => 'https://examsapi.nios.ac.in/',
     'user.passwordResetTokenExpire' => 180,
     'authTokenITI' => 'oulRlXS4XEAhLcSbrO2aUtwMTsIQeGfj',
     'authTokenTejasvini' => 'GoqBgjwbCfP3dpjKT0imGo9pmvDxnfjS',
-    'authTokenBoi' => 'n6Nu2HjWE1f7p7FzDrV5qwyLPvRBS24G'
+    'authTokenBoi' => 'n6Nu2HjWE1f7p7FzDrV5qwyLPvRBS24G',
 ];

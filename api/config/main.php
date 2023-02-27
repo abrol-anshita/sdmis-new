@@ -32,6 +32,10 @@ return [
         'payment' => [
             'basePath' => '@app/modules/payment',
             'class' => 'api\modules\payment\Module'
+        ],
+        'pcp' => [
+            'basePath' => '@app/modules/pcp',
+            'class' => 'api\modules\pcp\Module'
         ]
     ],
     'components' => [
