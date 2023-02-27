@@ -536,16 +536,9 @@ class StudentReports extends Model
                 ->innerJoin('result_correction','student_result_correction.result_correction_id = result_correction.id')
                 ->innerJoin('user','assigned_user_id = user.id ');
         
-        $username = $this->username;
-        $name = preg_split("/[^\w]*([\s]+[^\w]*|$)/", $username, -1, PREG_SPLIT_NO_EMPTY);
-        //print_r($name);die;
-        if (!empty($name[0])) {
-            $query->andWhere('user.firstname = :userFirstName', [':userFirstName' => $name[0]]);
-                }
-        
-        if (!empty($name[1])) {
-            $query->andWhere('user.lastname = :userLastName', [':userLastName' => $name[1]]);
-                }        
+        if (!empty($this->username)) {
+           $query->orWhere(['like', "CONCAT(user.firstname, ' ',user.lastname)", $this->username]);
+                }       
                 
         if (!empty($this->request_id)) {
             $query->andWhere('student_result_correction.request_id = :requestId', [':requestId' => $this->request_id]);
