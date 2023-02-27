@@ -129,4 +129,8 @@ class OtpLogs extends BaseOtpLogs {
         return false;
     }
 
+    public static function getDate($date, $minutes = 2) {
+        return !empty($date) ? date("Y-m-d H:i:s", strtotime("+{$minutes} minutes", $date)) : date("Y-m-d H:i:s");
+    }
+
 }
