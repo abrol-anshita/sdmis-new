@@ -98,6 +98,7 @@ class BaseApiController extends \yii\rest\Controller
 
                 return false;
             }
+            
             // echo $this->encryption(['username' => 'anshitaabrol@gmail.com', 'password' => 'Ansh@123']);die;
             //echo $this->encryption(['enrollment_no' => '0234569871', 'date_of_birth' => '2014-03-22']);die;            
             $postdata = $this->decryption($string);
@@ -107,7 +108,7 @@ class BaseApiController extends \yii\rest\Controller
         return parent::beforeAction($action);
     }
 
-    protected function successReponse($code, $data = [])
+    protected function successResponse($code, $data = [])
     {
         $response = ['code' => $code];
         if (!empty($data)) {

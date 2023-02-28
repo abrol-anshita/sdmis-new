@@ -123,54 +123,77 @@ class AuthController extends BaseApiController
 
         $requestedParams = \Yii::$app->request->post();
 
-        if (!isset($requestedParams['email']) || !isset($requestedParams['fcm_id'])) {
-            return $this->failedResponse('ERR013', 'Mobile or FCM ID blank');
+        if (!isset($requestedParams['ai_code']) || !isset($requestedParams['fcm_id'])) {
+            return $this->failedResponse('ERR013', 'AI code or FCM ID blank');
         }
 
-        if (!isset($requestedParams['email']) && empty($requestedParams['mobile'])) {
-            return $this->failedResponse('ERR019', 'Mobile is empty');
+        if (!isset($requestedParams['ai_code']) && empty($requestedParams['ai_code'])) {
+            return $this->failedResponse('ERR019', 'AI Code is empty');
         }
 
         if (empty($requestedParams['fcm_id'])) {
-            return $this->failedResponse('ERR012', 'FCM ID is emptyS');
+            return $this->failedResponse('ERR012', 'FCM ID is empty');
         }
 
         // prevent brute force attack 
         $cachePrams = ['prevent' => $requestedParams['fcm_id'], 'cacheTime' => \common\models\caching\ModelCache::CACHE_FOR_1DAY];
-        $count = $this->preventBruteForce($cachePrams);
-        if ($count > $this->allowLimit) {
-            return $this->failedResponse('ERR219', 'Your account is temporarily locked. Please try again later.');
-        }
+        // $count = $this->preventBruteForce($cachePrams);
+        // if ($count > $this->allowLimit) {
+        //     return $this->failedResponse('ERR219', 'Your account is temporarily locked. Please try again later.');
+        // }
 
-        if (!filter_var($requestedParams['email'], FILTER_VALIDATE_EMAIL)) {
-            return $this->failedResponse('ERR035', 'Invalid mobile');
+        // if (!preg_match('/^[6-9]\d{9}$/', $requestedParams['mobile'])) {
+        //     return $this->failedResponse('ERR035', 'Invalid mobile');
+        // }
+
+        $studyCenterModel = StudyCenter::findByCode($requestedParams['ai_code']);
+        // print_r($studyCenterModel);die;
+        if (!$studyCenterModel) {
+            return $this->failedResponse('ERR021', 'AI code is not valid');
+        }
+        $userConnectionModel = \common\models\UserConnection::findByStudyCenterId($studyCenterModel['id']);
+
+        if (!$userConnectionModel || !$userConnectionModel['user_id']) {
+            return $this->failedResponse('ERR022', ['message' => 'Invalid AI user']);
         }
 
         $user = NULL;
-        $user = User::findByEmail($requestedParams['email'],[
+        // $searchtype = User::SEARCH_BY_USERNAME;
+        // if (filter_var($requestedParams['username'], FILTER_VALIDATE_EMAIL)) {
+        //     $searchtype = User::SEARCH_BY_EMAIL;
+        // }
+        
+        $user = User::findById($userConnectionModel['user_id'], [
             'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
         ]);
-        if ($user !== NULL) {
-            // if ($user->is_mobile_verified == Member::IS_NOT_MOBILE_VERIFIED) {
-            //     $this->auditTrail(['member_id' => $user->id, 'status' => LogUserActivity::FAILED, 'type' => LogUserActivity::USER_LOGIN]);
-            //     return $this->failedResponse('ERR096', 'Mole no not verified');
-            // }
 
-            // for login history
-            if (LogUserActivity::MAX_ATTEMPTS == $user->failed_attempt && \common\models\OtpLogs::getDate($user->failed_timestamp, LogUserActivity::ACCOUNT_LOCKING_MINUTES) > date("Y-m-d H:i:s")) {
-                $this->auditTrail(['user_id' => $user->id, 'status' => LogUserActivity::FAILED, 'type' => LogUserActivity::USER_LOGIN]);
-                return $this->failedResponse('ERR061', 'Max login attempts exceeded');
+        if ($user !== NULL && !User::isPasswordResetTokenValid($user->password_reset_token)) {
+            $user->generatePasswordResetToken();
+            if ($user->save()) {
+                // if ($user->is_mobile_verified == Member::IS_NOT_MOBILE_VERIFIED) {
+                //     $this->auditTrail(['member_id' => $user->id, 'status' => LogUserActivity::FAILED, 'type' => LogUserActivity::USER_LOGIN]);
+                //     return $this->failedResponse('ERR096', 'Mole no not verified');
+                // }
+
+                // for login history
+                if (LogUserActivity::MAX_ATTEMPTS == $user->failed_attempt && \common\models\OtpLogs::getDate($user->failed_timestamp, LogUserActivity::ACCOUNT_LOCKING_MINUTES) > date("Y-m-d H:i:s")) {
+                    $this->auditTrail(['user_id' => $user->id, 'status' => LogUserActivity::FAILED, 'type' => LogUserActivity::USER_LOGIN]);
+                    return $this->failedResponse('ERR061', 'Max login attempts exceeded');
+                }
+
+                //Send Message to Member 
+                $mobileOtpModel = OtpLogs::generateOtp(OtpLogs::MOBILE_OTP, $user->mobile);
+                \Yii::$app->sms->send($user->mobile, ['otp' => $mobileOtpModel->otp]);
+                return $this->successResponse($this->statusCode, [
+                    'password_reset_token' => $user->password_reset_token,
+                    'otp' => $mobileOtpModel->otp,
+                    'otp_id' =>  !empty($mobileOtpModel->id) ? $mobileOtpModel->id : 0,
+                    'otp_type' => OtpLogs::MOBILE_OTP,
+                    'message' => Yii::t('app', 'otp.sent', ['mobile' => substr($user->mobile, -4)])
+                ]);
+            } else {
+                return $this->failedResponse('ERR219', 'There is some error in sending otp');        
             }
-
-            //Send Message to Member 
-            $mobileOtpModel = OtpLogs::generateOtp(OtpLogs::MOBILE_OTP, $user->mobile);
-            \Yii::$app->sms->sendOtp($user->mobile, ['otp' => $mobileOtpModel->otp]);
-            return $this->successResponse($this->statusCode, [
-                'otp' => $mobileOtpModel->otp,
-                'otp_id' =>  !empty($mobileOtpModel->id) ? $mobileOtpModel->id : 0,
-                'otp_type' => OtpLogs::EMAIL_OTP,
-                'message' => Yii::t('app', 'otp.sent', ['mobile' => substr($user->mobile, -4)])
-            ]);
         }
 
         // set cache for brute force attack
@@ -178,169 +201,137 @@ class AuthController extends BaseApiController
         return $this->failedResponse('ERR217');
     }
 
-    /**
-     * @author Amit Handa <insphere.amit@gmail.com>
-     * @desciption : Verify Otp
-     */
-    public function actionOtpVerify()
+    public function actionVerifyOtp()
     {
-        if (!Yii::$app->request->isPost) {
-            return $this->failedResponse('ERR001');
+        // print_r(Yii::$app->request->post());die;
+        $password_reset_token = Yii::$app->request->post('password_reset_token');
+        $otp_id = Yii::$app->request->post('otp_id');
+        $otp = Yii::$app->request->post('otp');
+
+        $user = User::findOne([
+            // 'is_active' => \common\models\caching\ModelCache::IS_ACTIVE_YES,
+            'password_reset_token' => $password_reset_token
+        ]);
+
+        if (!$user) {
+            return $this->failedResponse('ERR217', 'Not valid username');
         }
 
-        $requestedParams = \Yii::$app->request->post();
+        if (!User::isPasswordResetTokenValid($user->password_reset_token)) {
+            return $this->failedResponse('ERR221', 'Password reset token expired');
+        }
+        
+        $params = [
+            'id' => $otp_id,
+            'otp' => $otp,
+            'type' => OtpLogs::MOBILE_OTP,
+            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+            'isVerified' => OtpLogs::NOT_VERIFIED
+        ];
+        
+        $validateOtp = OtpLogs::validateOtp($params);
 
-        if (!isset($requestedParams['otp']) || !isset($requestedParams['email']) || !isset($requestedParams['otp_id'])) {
-            return $this->failedResponse('ERR013', 'Mobile or OTP Empty or OTP ID Empty');
+        if ($validateOtp) {
+            return $this->successResponse(
+                $this->statusCode,
+                [
+                    'password_reset_token' => $user->password_reset_token
+                ],
+                'OTP verified successfully'
+            );
         }
 
-        // prevent brute force attack 
+        return $this->failedResponse('ERR222', 'OTP is not valid');     
+    }
 
-       $cachePrams = ['prevent' => $requestedParams['mobile'], 'cacheTime' => ModelCache::CACHE_300_SECS];
+    public function actionResetPassword()
+    {
+        $password_reset_token = Yii::$app->request->post('password_reset_token');
+        $password = Yii::$app->request->post('password');
+        $confirm_password = Yii::$app->request->post('confirm_password');
 
-        $count = $this->preventBruteForce($cachePrams);
-        if ($count > $this->allowLimit) {
-            return $this->failedResponse('ERR219', 'Your account is temporarily locked. Please try again later.');
+        if (!$password_reset_token) {
+            return $this->failedResponse('ERR217', 'Not valid username');
         }
 
-        if (empty($requestedParams['email'])) {
-            return $this->failedResponse('ERR019', 'Mobile No cannot be empty');
+        $user = User::findOne([
+            // 'is_active' => \common\models\caching\ModelCache::IS_ACTIVE_YES,
+            'password_reset_token' => $password_reset_token
+        ]);
+
+        if (!$user) {
+            return $this->failedResponse('ERR217', 'Not valid username');
         }
 
-        if (empty($requestedParams['otp'])) {
-            return $this->failedResponse('ERR005', 'OTP cannot be empty');
+        if (!User::isPasswordResetTokenValid($user->password_reset_token)) {
+            return $this->failedResponse('ERR221', 'Password reset token expired');
+        }
+        
+        $model = new \backend\models\ResetPasswordForm($user->password_reset_token);
+        $model->password = $password;
+        $model->confirm_password = $confirm_password;
+        
+        if ($model->validate() && $model->resetPassword()) {
+            // echo 'HERESS';die;
+            return $this->successResponse(
+                $this->statusCode,
+                [
+                    'message' => 'Password reset successfully'
+                ]
+            );
         }
 
-        if (empty($requestedParams['otp_id'])) {
-            return $this->failedResponse('ERR032', 'OTP ID cannot be empty');
-        }
-
-
-        $response = [];
-        $transaction = \Yii::$app->db->beginTransaction();
-        try {
-
-            $logOtpModel = \common\models\OtpLogs::findByOtpIdAndOtp(['id' => $requestedParams['otp_id'], 'otp' => $requestedParams['otp'], 'sentTo' => $requestedParams['mobile'], 'isVerified' => \common\models\OtpLogs::NOT_VERIFIED, 'resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
-
-            if ($logOtpModel === NULL) {
-                // set cache for brute force attack
-                (new \common\models\caching\ActionCache($cachePrams))->set(($count + 1));
-                return $this->failedResponse('ERR033', 'OTP Error');
-            }
-
-            $params = [
-                'id' => $requestedParams['otp_id'],
-                'otp' => $requestedParams['otp'],
-                'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
-                'isVerified' => \common\models\OtpLogs::NOT_VERIFIED
-            ];
-
-            if (!\common\models\OtpLogs::validateOtp($params)) {
-                // set cache for brute force attack
-                (new \common\models\caching\ActionCache($cachePrams))->set(($count + 1));
-                return $this->failedResponse('ERR006', 'Otp Validation failed');
-            }
-
-            $response = [];
-            $userModel = User::findByEmail($requestedParams['email'], ['applicationStatus' => User::STATUS_ACTIVE,  'resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
-            if ($userModel === NULL) {
-                $this->auditTrail(['member_id' => '', 'status' => LogUserActivity::FAILED, 'type' => LogUserActivity::USER_LOGIN]);
-                return $this->failedResponse('ERR218', 'Member Details not found');
-            }
-
-            /* save fcmId into LogAppInstall */
-            //                $appModel = new \common\models\LogAppInstall();
-            //                $appModel->saveLogAppInstall($userModel->id, ['fcmId' => $requestedParams['fcm_id']]);
-
-            //Update otp
-            // $userModel->is_mobile_verified = User::IS_MOBILE_VERIFIED;
-            $userModel->verification_token = \Yii::$app->security->generateRandomString(32);
-            $userModel->save(true, ['verification_token', 'is_mobile_verified']);
-
-            $response = [
-                'mobile' => $userModel->mobile,
-                'name' => $userModel->name,
-                'verification_token' => $userModel->verification_token,
-            ];
-
-            $this->auditTrail(['user_id' => $userModel->id, 'status' => LogUserActivity::SUCCESS, 'type' => LogUserActivity::USER_LOGIN]);
-            $userModel->last_login = time();
-            $userModel->save(true, ['last_login']);
-
-            $transaction->commit();
-        } catch (\Exception $ex) {
-            echo $ex->getMessage();
-            $transaction->rollBack();
-            return $this->failedResponse('ERR035');
-        }
-
-        return $this->successResponse($this->statusCode, $response);
+        return $this->failedResponse('ERR223', 'There is some while updating password');        
     }
 
     public function actionResendOtp()
     {
+        
         if (!Yii::$app->request->isPost) {
             return $this->failedResponse('ERR001');
         }
 
         $requestedParams = \Yii::$app->request->post();
 
-        if (!isset($requestedParams['otp_type']) || !isset($requestedParams['mobile'])) {
-            return $this->failedResponse('ERR013', 'Mobile or OTP Empty');
+        if (!isset($requestedParams['password_reset_token']) || !isset($requestedParams['mobile'])) {
+            // return $this->failedResponse('ERR013', 'Mobile or OTP Empty');
         }
 
         if (empty($requestedParams['mobile'])) {
-            return $this->failedResponse('ERR019', 'Mobile Empty');
+            // return $this->failedResponse('ERR019', 'Mobile Empty');
         }
 
-        if (empty($requestedParams['otp_type'])) {
-            return $this->failedResponse('ERR018', 'OTP Type Empty');
+        if (empty($requestedParams['password_reset_token'])) {
+            return $this->failedResponse('ERR018', 'password_reset_token Empty');
         }
 
-        $response = [];
+        $user = User::findOne([
+            // 'is_active' => \common\models\caching\ModelCache::IS_ACTIVE_YES,
+            'password_reset_token' => $requestedParams['password_reset_token']
+        ]);
+        if (!User::isPasswordResetTokenValid($user->password_reset_token)) {
+            return $this->failedResponse('ERR221', 'Password reset token expired');
+        }
+
         $transaction = \Yii::$app->db->beginTransaction();
         try {
-
-            if ($requestedParams['otp_type'] == OtpLogs::LOGIN) {
-
-                $userModel = User::findByEmail($requestedParams['email'], ['status' => User::STATUS_ACTIVE, 'isDeleted' => ModelCache::IS_DELETED_NO, 'resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
-
-                if ($userModel === NULL) {
-                    return $this->failedResponse('ERR217');
-                }
-
-                $data = [
-                    'email' => isset($userModel->email) ? $userModel->email : '',
-                    'mobile' => (int) $requestedParams['mobile'],
-                    'name' => isset($userModel->name) ? $userModel->name : 'Candidate',
-                    'otpType' => $requestedParams['otp_type'],
-                    'userId' => isset($userModel->id) ? $userModel->id : ''
-                ];
-            } else if ($requestedParams['otp_type'] == OtpLogs::SIGNUP) {
-                $data = [
-                    'mobile' => (int) $requestedParams['mobile'],
-                    'otpType' => $requestedParams['otp_type']
-                ];
-            }
-
-            //Send Message to Applicant 
-
-            $hook = new \components\communication\Hook($data);
-            $hook->process(MstMessageHook::VERIFY_MOBILE);
-
-            $response = [
-                'otp' => $hook->_otpLogModel->otp,
-                'otp_id' => $hook->_otpLogModel->id,
-                'otp_type' => $hook->_otpLogModel->otp_type,
-            ];
-
+            
+            $mobileOtpModel = OtpLogs::generateOtp(OtpLogs::MOBILE_OTP, $user->mobile);
+             \Yii::$app->sms->send($user->mobile, ['otp' => $mobileOtpModel->otp]);
             $transaction->commit();
+
+            return $this->successResponse($this->statusCode, [
+                'password_reset_token' => $user->password_reset_token,
+                'otp' => $mobileOtpModel->otp,
+                'otp_id' =>  !empty($mobileOtpModel->id) ? $mobileOtpModel->id : 0,
+                'otp_type' => OtpLogs::MOBILE_OTP,
+                'message' => Yii::t('app', 'otp.sent', ['mobile' => substr($user->mobile, -4)])
+            ]);
+
         } catch (\Exception $ex) {
             $transaction->rollBack();
             return $this->failedResponse('ERR035', $ex->getMessage());
         }
-
-        return $this->successResponse($this->statusCode, $response);
     }
 
     /**
