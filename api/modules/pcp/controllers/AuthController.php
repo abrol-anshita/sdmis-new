@@ -186,6 +186,7 @@ class AuthController extends BaseApiController
                 \Yii::$app->sms->send($user->mobile, ['otp' => $mobileOtpModel->otp]);
                 return $this->successResponse($this->statusCode, [
                     'password_reset_token' => $user->password_reset_token,
+                    'mobile' => $user->mobile,
                     'otp' => $mobileOtpModel->otp,
                     'otp_id' =>  !empty($mobileOtpModel->id) ? $mobileOtpModel->id : 0,
                     'otp_type' => OtpLogs::MOBILE_OTP,
