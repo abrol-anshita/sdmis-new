@@ -25,6 +25,7 @@ var ObeResultController = (function ($) {
         
         popUp : function(){    
             $('.image_link').click(function (e) {
+                e.preventDefault();
                $('#obeImageModalForAll').modal('show');
             });
         },

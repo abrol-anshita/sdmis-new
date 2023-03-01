@@ -39,6 +39,9 @@ trait StudentResultEntryTrait
         if($student->academic_year_code == $activeAcademicYear){
            // throw new \components\exceptions\AppException(Yii::t('app', 'OBE Result Entry not allowed for this year'));
         }
+        if($student->application_status != Student::APPLICATION_STATUS_APPROVED ){
+              throw new \components\exceptions\AppException(Yii::t('app', 'OBE Result Entry not allowed as Student is not approved'));
+        }
         if($student->is_result == Student::IS_RESULT_PASS ){
               throw new \components\exceptions\AppException(Yii::t('app', 'OBE Result Entry not allowed as Student is already pass'));
         }
