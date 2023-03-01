@@ -103,13 +103,16 @@ class LoginForm extends Model
      */
     protected function getUser()
     {
-       if ($this->_user === null) {
+        if ($this->_user === null) {
             $params = [
                 'isActive' => \common\models\caching\ModelCache::IS_ACTIVE_YES,
                 'isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO,
                 'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
             ];
             $this->_user = User::findByUsername($this->username, $params);
+            if (!$this->_user) {
+                return false;
+            }
             $this->_user->auth_key = Yii::$app->security->generateRandomString();
             $this->_user->save(true, ['auth_key']);
         }
