@@ -317,6 +317,11 @@ class User extends BaseUser implements IdentityInterface
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['apiAuthToken' => $token], $params));
     }
 
+    public static function findByVerificationToken($authKey, $params = [])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['authKey' => $authKey], $params));
+    }
+
     /**
      * {@inheritdoc}
      */
@@ -557,6 +562,10 @@ class User extends BaseUser implements IdentityInterface
         
         if (isset($params['username'])) {
             $modelAQ->andWhere('user.username =:username', [':username' => $params['username']]);
+        }
+
+        if (isset($params['authKey'])) {
+            $modelAQ->andWhere('user.auth_key =:authKey', [':authKey' => $params['authKey']]);
         }
         
         if (isset($params['roleId'])) {

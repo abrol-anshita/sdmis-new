@@ -22,12 +22,11 @@ use common\models\PcpBatchCalendarMedia;
  *
  * @author Pawan Kumar
  */
-class StudyCentreController extends BaseApiController
+class StudyCenterController extends BaseApiController
 {
     public function actionDashboard()
     {
-        $studyCenterModel = Yii::$app->session->get('studyCenterModel');
-        $studyCenterId = $studyCenterModel['id'];
+        $studyCenterId = $this->studyCenterModel->id;
         $params['studyCenterId'] = $studyCenterId;
         $params['isNotNullStudyCenter'] = true;
         $totalStudents = Student::getTotalStudents($params);
@@ -82,18 +81,7 @@ class StudyCentreController extends BaseApiController
             }
         }
 
-        // echo json_encode([
-        //     'total_students' => $totalStudents['total'],
-        //     'total_paid_students' => $totalPaidStudents['total'],
-        //     'total_unpaid_students' => $totalUnpaidStudents['total'],
-        //     'tma_details' => [
-        //         'no_of_student' => $tmaRecievedNoOfStudents['total'],
-        //         'no_of_subject' => $tmaRecievedNoOfSubjects['total'],
-        //     ],
-        //     'batches' => $batchData
-        // ]);die;
-
-        return $this->successReponse(
+        return $this->successResponse(
             $this->statusCode,
             [
                 'total_students' => $totalStudents['total'],
@@ -120,5 +108,51 @@ class StudyCentreController extends BaseApiController
             ],
             'Login successfully'
         );
+    }
+
+    /**
+     * student count for pcp screen
+     * @return type
+     */
+    public function actionPcpScheduleStudentCount()
+    {
+        Yii::$app->db->createCommand("SET SESSION sql_mode=(SELECT REPLACE(@@sql_mode,'ONLY_FULL_GROUP_BY',''))")->execute();
+
+        $studyCenterModel = StudyCenter::findById($this->studyCenterId);
+        
+        $params = [
+            'studyCenterCode' => $studyCenterModel['code'],
+            'regionalCode' => $studyCenterModel['regional_center_code'],
+        ];
+       
+        $totalStudents = \common\models\Student::getStudentsCountForPcp($params);
+        
+        $nonFunctionalCentres = \common\models\PcpStudyCentreAllocation::getStudyCentreByPcp($this->studyCenterId);
+       
+        foreach($totalStudents as $key => $val){
+                $mappedParams = [
+                'inStudyCentreIds' => $nonFunctionalCentres,
+                'regionalCode' => $studyCenterModel['regional_center_code'],
+                'subjectCode' => $val['subject_code'],
+                'mediumCode' => $val['medium_code'],
+                'courseCode' => $val['course_code']
+                ];
+                $mappedStudents = \common\models\Student::getMappedStudentsCountForPcp($mappedParams);
+                if(empty($mappedStudents)){
+                     $totalStudents[$key]['mappedStudents'] = 0;
+                }else{
+                    $totalStudents[$key]['mappedStudents'] = $mappedStudents['Totalstudents'];
+                }
+        }
+        // echo '<pre>'; print_r($totalStudents);die;
+        
+        return $this->successResponse(
+            $this->statusCode,
+            [
+                'totalStudents' => $totalStudents
+            ],
+            'Login successfully'
+        );
+        return $this->render('pcp-student-count', );
     }
 }

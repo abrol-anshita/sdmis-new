@@ -16,4 +16,11 @@ return [
     'authTokenITI' => 'oulRlXS4XEAhLcSbrO2aUtwMTsIQeGfj',
     'authTokenTejasvini' => 'GoqBgjwbCfP3dpjKT0imGo9pmvDxnfjS',
     'authTokenBoi' => 'n6Nu2HjWE1f7p7FzDrV5qwyLPvRBS24G',
+    //Mobile version
+    'android.current.version' => 1,
+    'ios.current.version' => 0,
+    'last.sync' => 1,
+    'app.undermaintenance' => 0,
+    //'app.message' => 'We are performing some maintenance at the moment. we will back online shortly!',
+    'app.message' => null,
 ];

@@ -16,7 +16,8 @@ class PcpHttpBearerAuth extends HttpBearerAuth
     /**
      * @inheritdoc
      */
-    public $model = [];
+    public $userModel = [];
+    public $studyCenterModel = [];
     public $authenticate = [];
     private $securityComponent = '';
     const SUCCESS_CODE = 'SUC200';
@@ -32,29 +33,31 @@ class PcpHttpBearerAuth extends HttpBearerAuth
                 return TRUE;
             }
 
+            if (!$authToken) {
+                $this->handleFailure('ERR048', 'Not a valid auth token');
+            }
+            // var_dump($authToken);die;
 
-            // if (!preg_match('/^Bearer\s+(.*?)$/', $authHeader, $matches) || $authHeader === null) {
-            //     $this->handleFailure('ERR048');
-            // }
+            $this->userModel = \common\models\User::findByVerificationToken($authToken, ['resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT]);
 
-            // $studentModel = \common\models\Student::findByVerificationToken($matches[1]);
+            if ($this->userModel === null) {
+                $this->handleFailure('ERR049', 'User not found');
+            }
 
-            // if ($studentModel === null) {
-            //     $this->handleFailure('ERR049');
-            // }
+            $userConnectionModel = \common\models\UserConnection::findByUserId($this->userModel->id);
+            if ($userConnectionModel == NULL || empty($userConnectionModel['study_center_id'])) {
+                $this->handleFailure('ERR050', 'Not a valid user');
+            }
 
-            // $this->model['studentModel'] = $studentModel;
-            // $this->model['verificationToken'] = $studentModel->auth_token;
+            $this->studyCenterModel = \common\models\StudyCenter::findById($userConnectionModel['study_center_id'], ['resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT]);
+            if ($this->studyCenterModel === null) {
+                $this->handleFailure('ERR051', 'Not a valid AI/AVI');
+            }
+
         }
 
-        //        if (isset($this->authenticate['languageAuthorization']) && $this->authenticate['languageAuthorization']) {
-        //
-        //            if ($languageHeader == NULL) {
-        //                $this->handleFailure('ERR053');
-        //            }
-        //        }
-
-        return $this->model;
+        
+        return $this->userModel;
     }
 
     public function handleFailure($code, $message = null)

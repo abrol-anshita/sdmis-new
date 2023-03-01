@@ -73,7 +73,7 @@ class AuthController extends BaseApiController
                 'name' => $studyCenterModel['name'],
                 'pincode' => $studyCenterModel['pincode'] ?? null
             ];
-            return $this->successReponse(
+            return $this->successResponse(
                 $this->statusCode,
                 $response,
                 'Login successfully'
