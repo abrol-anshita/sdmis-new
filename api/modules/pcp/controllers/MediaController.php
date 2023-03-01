@@ -64,7 +64,7 @@ class MediaController extends BaseApiController
 
             if (!empty($awsResponse)) {
                 $awsResponse['cdnPath'] = Yii::$app->amazons3->getPrivateMediaUrl($awsResponse['cdnPath']);
-                return $this->successReponse(
+                return $this->successResponse(
                     $this->statusCode,
                     [
                         'media_id' => $awsResponse['orig'],
@@ -143,7 +143,7 @@ class MediaController extends BaseApiController
                 $pcpBatchCalendarMediaModel->save();
             }
             $transaction->commit();
-            return $this->successReponse(
+            return $this->successResponse(
                 $this->statusCode,
                 ['msg' => 'Media updated successfully']
             );
@@ -212,7 +212,7 @@ class MediaController extends BaseApiController
                 // $pcpBatchCalendarMediaModel->save(true, ['is_deleted', 'status']);
             }
             $transaction->commit();
-            return $this->successReponse(
+            return $this->successResponse(
                 $this->statusCode,
                 ['msg' => 'Media updated successfully']
             );

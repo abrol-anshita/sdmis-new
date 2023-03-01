@@ -93,7 +93,7 @@ class StudyCentreController extends BaseApiController
         //     'batches' => $batchData
         // ]);die;
 
-        return $this->successReponse(
+        return $this->successResponse(
             $this->statusCode,
             [
                 'total_students' => $totalStudents['total'],
