@@ -18,6 +18,7 @@ class LogUserActivity extends BaseLogUserActivity
     const TAB_DEVICE = 'Tablet';
 
     const USER_LOGIN = 'LOGIN';
+    const USER_LOGOUT = 'LOGOUT';
     const USER_RESET_PASSWORD = 'RESET_PASSWORD';
     const USER_FORGOT_PASSWORD = 'FORGOT_PASSWORD';
     const SUCCESS = 1;

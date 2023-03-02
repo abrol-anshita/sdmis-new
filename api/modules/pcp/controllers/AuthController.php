@@ -340,9 +340,23 @@ class AuthController extends BaseApiController
      */
     public function actionLogout()
     {
-        $this->model->removeVerificationToken();
-        $this->model->save(true, ['verification_token']);
-        $this->auditTrail(['member_id' => $this->model->id, 'status' => LogUserActivity::SUCCESS, 'type' => LogUserActivity::USER_LOGOUT]);
-        return $this->successResponse($this->statusCode);
+        $this->userModel->removeAuthKey();
+        $this->userModel->save(true, ['auth_key']);
+        $this->auditTrail(['status' => LogUserActivity::SUCCESS, 'type' => LogUserActivity::USER_LOGOUT]);
+        return $this->successResponse($this->statusCode, ['message' => 'User logged out successfully.']);
+    }
+
+    protected function auditTrail($params)
+    {
+        $loginModel = new LogUserActivity();
+        $loginModel->type = LogUserActivity::USER_LOGOUT;
+        if ($this->userModel) {
+            $loginModel->user_id = $this->userModel->id;
+        }
+        $loginModel->ip_address = \components\Helper::GetUserIp();
+        $loginModel->device_type = LogUserActivity::getDeviceType();
+        $loginModel->useragent = Yii::$app->mobileDetect->getUserAgent();
+        $loginModel->status = $params['status'];
+        $loginModel->save();
     }
 }

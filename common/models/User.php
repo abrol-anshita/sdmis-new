@@ -390,6 +390,14 @@ class User extends BaseUser implements IdentityInterface
     {
         $this->password_reset_token = null;
     }
+
+    /**
+     * Removes auth_key
+     */
+    public function removeAuthKey()
+    {
+        $this->auth_key = null;
+    }
     
     public function isUserLocked()
     {
