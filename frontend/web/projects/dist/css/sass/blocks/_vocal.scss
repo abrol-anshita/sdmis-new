@@ -1,0 +1,203 @@
+/* Begin Vocal 
+   ================================ */  
+.vocal-wrapper { 
+    background: $white none repeat scroll 0 0;  
+
+    &__main {
+        &--head {
+            text-align: center;
+            @include font-size(26);
+            @include margin-bottom(30);
+        }
+        &--content {
+            h3 {
+                @include font-size(24);
+                font-family: $primary-fonts-light;
+                @include margin-bottom(20);
+                
+            }
+            &--action {
+                text-align: center;
+                
+               a { 
+                   &.btn-register {
+                       @include font-size(22);
+                       @extend .font-exBold;
+                       color: $white;
+                       background: #272b30 none repeat scroll 0 0;
+                       @include border-radius(5px); 
+                       @include padding(10); 
+                       @include transition(all 0.3s ease-in-out); 
+                       display: inline-block;
+                       @include margin(15 0 30 0);
+                       width: $viewportSize;
+                       max-width: 320px;
+                       &:hover, &:focus {
+                           background: $blue none repeat scroll 0 0;
+                       }
+                   }
+               } 
+            }
+            
+        }
+    }
+}
+
+$slider-height: 500px;
+$text-block-width: 400px;
+
+$dark-font-color: #212121;
+$accent-font-color: #CA9CE1;
+$light-font-color: #fff;
+$text-overlay-color: #000;
+$text-overlay-opacity: 0.6;
+$slide-overlay-color: #fff;
+$slide-overlay-opacity: 0.6;
+
+//transitions and mixins
+
+//transitions mixin
+@mixin transition-mix($property: all, $duration: 0.2s, $timing: linear, $delay: 0s) {
+    transition-property: $property;
+    transition-duration: $duration;
+    transition-timing-function: $timing;
+    transition-delay: $delay;
+} 
+//position absolute mixin
+@mixin position-absolute ($top: null, $left: null, $right: null, $bottom: null) {
+    position: absolute;
+    top: $top;
+    left: $left;
+    right: $right;
+    bottom: $bottom;
+} 
+.subheader {
+    text-align: center;
+    @include margin-top(15);
+}   
+.link {
+    @include flexbox(); 
+    @include justify-content(center);
+    width: 800px;
+    margin: 30px auto 0;
+
+    a {
+        @include transition-mix;
+
+        @include flexbox(); 
+        @include align-items(center); 
+        flex-shrink: 0;
+        margin-right: 40px;
+        color: inherit;
+        font: {
+            size: inherit;
+        }
+        text-decoration: none;
+
+        &:hover {
+            color: $accent-font-color;
+        }
+
+        &:last-child {
+            margin-right: 0;
+        }
+
+        i {
+            color: $accent-font-color;
+            margin-right: 9px;
+            font-size: 30px;
+        }
+    }
+} 
+.slider-containers {
+    width: $viewportSize; 
+} 
+.slider-container {
+    @include margin-bottom(30); 
+    h2 {
+        text-align: center;
+    }
+}  
+/*slide styles !!!YOU NEED THEM */
+.flexbox-slider {
+    @include flexbox();
+    width: $viewportSize;
+    height: $slider-height;
+    visibility: hidden;
+
+    .flexbox-slide {
+        @include transition-mix($duration: .3s); 
+        width: 20%;
+        height: $viewportSize;
+        position: relative;
+        overflow: hidden;
+        cursor: pointer;
+        visibility: visible;
+
+        //overlay
+        &:after {
+            @include position-absolute($top: 0, $left: 0);
+            content: "";
+            display: block;
+            width: 100%;
+            height: 100%;
+            background-color: rgba($slide-overlay-color, $slide-overlay-opacity);
+            z-index: 2; 
+            opacity: 0;
+        } 
+        img {
+            @include position-absolute($top: 50%, $left: 50%);
+            height: auto;
+            width: auto;
+            min-width: 100%;
+            min-height: 100%;
+            transform: translate(-50%, -50%);
+            z-index: 1;
+        } 
+        .text-block {
+            @include position-absolute($bottom: 30px, $left: 30px);
+            max-width: $text-block-width;
+            padding: 20px;
+            border-radius: 5px;
+            background-color: rgba($text-overlay-color, $text-overlay-opacity);
+            color: $light-font-color;
+
+            z-index: 4;
+
+            visibility: hidden;
+            opacity: 0;
+
+            h3 {
+                font: {
+                    size: 20px;
+                    weight: 700;
+                }
+            }
+        }
+    } 
+    &:hover {
+
+        .flexbox-slide:hover {
+            flex-shrink: 0;
+            width: 80%;
+        }
+    }
+} 
+/* effect  styles */
+.flexbox-slider.flexbox-slider-1 { 
+    .flexbox-slide { 
+        .text-block {
+            bottom: 60px;
+        }
+    } 
+    &:hover { 
+        .flexbox-slide:hover { 
+            .text-block {
+                @include transition-mix($delay: .5s);
+                bottom: 30px;
+                opacity: 1;
+                visibility: visible;
+            }
+        }
+    }
+} 

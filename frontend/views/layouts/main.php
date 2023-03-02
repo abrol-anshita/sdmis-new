@@ -64,12 +64,9 @@ use yii\helpers\Html;
     </head>
     <body class="body <?= isset(Yii::$app->params['bodyClass']) ? Yii::$app->params['bodyClass'] : '' ?>"> 
         <?php $this->beginBody() ?>
-        <?php if( Yii::$app->session->has('ijos_header') && (Yii::$app->session['ijos_header'])): ?>
-            <?= $this->render('partials/_header-ijos.php') ?>
-            <?php   Yii::$app->session->remove('ijos_header'); ?>
-        <?php else: ?>
-            <?= $this->render('partials/_header.php') ?>
-        <?php endif;?>
+        
+        <?= $this->render('partials/_header.php') ?>
+        
         <div class="clearfix"></div>
         <div class="page-bodySection">
             <div id="globalLoader" class="loading__wrapper theme3 hide d-print-none">
