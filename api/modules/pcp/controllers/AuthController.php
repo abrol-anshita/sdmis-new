@@ -18,7 +18,7 @@ class AuthController extends BaseApiController
     public function beforeAction($action)
     {
         $noAuthenticationActions = [
-            'login', 'other-login', 'get-media',
+            'login', 'version', 'forgot-password', 'verify-otp', 'reset-password', 'resend-otp'
         ];
         if (in_array($action->id, $noAuthenticationActions)) {
             $this->roleDetails = false;
