@@ -28,7 +28,6 @@ class MediaController extends BaseApiController
 
     public function actionUpload()
     {
-        die('sss');
         if (!Yii::$app->request->isPost) {
             return $this->failedResponse('ERR001');
         }
