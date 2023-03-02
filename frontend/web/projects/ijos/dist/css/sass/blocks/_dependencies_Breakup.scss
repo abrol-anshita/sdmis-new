@@ -1,0 +1,287 @@
+/* Dependencies Breakup section
+================================ */
+
+/* Begin choosen select styling */
+.chosen-container {
+    min-height:34px;
+
+    &.chosen-container-single .chosen-single {
+        height:34px;
+        border-color: $border;
+        @include border-radius(0);
+        @include box-shadow(none);
+        cursor: pointer;
+
+        span {
+            font-weight: $weightRegular;
+            color: $zblack; 
+            @include font-size(14);
+            line-height: 34px;
+        }
+
+        div > b {
+            display:none;
+        }
+
+        div:before {
+            @include size(20px);
+            content:"\f107";
+            display:block;
+            padding-top: 7px;
+            margin-left:-5px;
+            vertical-align:top;
+            font-family:"FontAwesome";
+            font-weight: $weightLight;
+            color: $zblack;
+            @include font-size(15);
+            cursor: pointer;
+        }
+    }
+    
+    &.chosen-container-active {
+        @include box-shadow(none);
+
+        .chosen-single {
+            border-color:$blue2;
+        }
+    }
+    .chosen-choices {
+        height:34px;
+        border-color: $border;
+        @include border-radius(0);
+        @include box-shadow(none);
+        cursor: pointer;
+    }
+    .chosen-drop {
+        @include border-radius(0px);
+        border:1px solid rgba(0, 0, 0, 0.15);
+        @include box-shadow(0 6px 12px rgba($black, 0.176));
+
+        .chosen-search {
+            padding:2.5px 5px;
+
+            input[type="text"] {
+                height:32px;
+                border-color:$border;
+                @include border-radius(2px);
+                @include box-shadow(none);
+                background-position:100% -21px;
+
+                &:focus {
+                    border-color:$blue2;
+                }
+            }
+        }
+
+        .chosen-results {
+            margin:0px;
+            padding:0px;
+            max-height:150px;
+            padding-bottom:5px;
+
+            li {
+                cursor:pointer;
+                padding:2px 5px;
+                text-align:left;
+                border:0px none!important;
+                color: $zblack;
+                @include font-size(14); 
+                line-height:25px;
+
+                &:hover {
+                    border:0px none!important;
+                    background:#f5f5f5 none repeat scroll 0 0!important;
+                }
+
+                &.highlighted {
+                    border:0px none!important;
+                    background: none repeat scroll 0 0;
+                }
+                &.result-selected {
+                    background:#f5f5f5 none repeat scroll 0 0!important;
+                }
+            }
+        }
+    }
+}
+/* Use this class if Search is not required under Select */
+.chsn-noSearch {
+    .chosen-container {
+        .chosen-drop {
+            .chosen-search {
+                input[type="text"] {
+                    display:none;
+                }
+            }
+        }
+    }
+}
+/* End choosen select styling */
+
+.fancybox-inner {
+    .fancybox-content, iframe {
+        background: none !important;
+        overflow: hidden !important;
+        img {
+            @include size($viewportSize); 
+        }
+    }
+    .fancybox-slide {
+        >* {
+            background: none !important;
+        }
+        .slick-video {
+            width: 60%; 
+            @media #{$media-tablet} {
+                width: 100%; 
+            } 
+        }
+    }
+}
+.datepicker {
+    @include font-size(14); 
+}
+.datepicker table tr td, .datepicker table tr th {
+    vertical-align: middle;
+    @extend .font-regular;
+    &.datepicker-switch {
+       @extend .font-bold; 
+    }
+}
+.ellip {
+  display: block;
+  height: 100%;
+} 
+
+.ellip-line {
+  display: inline-block;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  word-wrap: normal;
+  max-width: 100%;
+}
+
+.ellip,
+.ellip-line {
+  position: relative;
+  overflow: hidden;
+}
+/* Begin Multi select breakup section */
+.custom-multiSelect {
+    .sol-container {
+        .sol-selection-container {
+            @include border-radius(0);
+            .sol-action-buttons {
+                .sol-select-all, .sol-deselect-all {
+                    position: relative;
+                    @include font-size(14);
+                    @include padding-left(20);
+                    &:hover, &:focus {
+                        border-bottom: none;
+                    }
+                    &:before {
+                        content: '';
+                        position: absolute;
+                        left: 0;
+                        top: 0;
+                        display: block;
+                    }
+                }
+                .sol-select-all {
+                    &:before {
+                        content: '\f046';
+                        font-family: $iconfont;
+                    }
+                }
+                .sol-deselect-all {
+                    &:before {
+                        @include size(13px);
+                        @include border-radius(4px);
+                        background: #dedede none repeat scroll 0 0;
+                        border: 1px solid $border;
+                    }
+                }
+            }
+            .sol-option {
+                .sol-label {
+                    @include padding(7 10);
+                    .sol-checkbox {
+                        @include margin-top(4);
+                    }
+                    .sol-label-text {
+                        @include font-size(14);
+                    }
+                }
+                &:hover, &:focus {
+                    background:#f5f5f5 none repeat scroll 0 0!important;
+                    color: $zblack;
+                }
+            }
+        }
+        .sol-inner-container {
+            border: 1px solid $border;
+            @include border-radius(0);
+            min-height: 34px;
+            @include box-shadow(0 0 0 rgba($zblack,0));
+            .sol-input-container {
+                @include font-size(14);
+                font-weight: $weightRegular;
+                input {
+                    color: $zblack;
+                    cursor: pointer;
+                    @include placeholder {
+                        color: $zblack;
+                        @extend .font-regular;
+                    }
+                }
+            }
+            .sol-caret-container {
+                width: 23px;
+                cursor: pointer;
+                &:after {
+                    content: '\f107';
+                    display: block;
+                    font-family: $iconfont;
+                    @include font-size(15);
+                    line-height: 32px;
+                }
+                .sol-caret {
+                    display: none;
+                }
+            }
+        }
+        .sol-current-selection {
+            @include margin-top(5);
+            .sol-selected-display-item {
+                position: relative;
+                .sol-quick-delete {
+                    position: absolute;
+                    right: 0;
+                    display: block;
+                    line-height: 1;
+                    @extend .font-semiBold;
+                }
+                &-text {
+                    @include font-size(12);
+                    @extend .font-semiBold;
+                    @include padding(3 18 3 5);
+                }
+            }
+        }
+    }
+}
+/* End Multi select breakup section */
+
+/* Begin modal section */
+.modal-header {
+    background: $blue none repeat scroll 0 0;
+    color: $white;
+    @include border-radius(4px 4px 0 0);
+    .close {
+        color: $white;
+        @include opacity(1);
+        cursor: pointer;
+    }
+}
+/* End modal section */
+

@@ -1,0 +1,171 @@
+/* List view section
+================================ */
+.is__preference__list {
+    &-view {
+        @include flexbox();
+        border-bottom: 3px solid $defaultbg;
+        @media #{$media-ipadPortrait} {
+            @include flex-direction(column,vertical);
+        }
+        &.head {
+            border-bottom: none;
+            background: $blue none repeat scroll 0 0;
+            .is__preference__list-view--ls, .is__preference__list-view--rs {
+                ul {
+                    border-left: none;
+                    li {
+                        color: $white;
+                        @include padding(7 10);
+                    }
+                }
+            }
+            .is__preference__list-view--ls {
+                ul {
+                    flex-wrap: wrap;
+                    li {
+                        flex: 1;
+                        &:first-child {
+                            flex: 1 0 calc(#{$viewportSize} - 300px);
+                        }
+                        &:last-child {
+                            flex: 1;
+                            border-top: none;
+                            &:before {
+                                display: none;
+                            }
+                        }
+                    }
+                }
+            }
+            .is__preference__list-view--rs {
+                @media #{$media-ipadPortrait} {
+                    display: none;
+                }
+            }
+        }
+        &--ls, &--rs {
+            ul {
+               @include flexbox();
+               li {
+                   @include padding(18 10);
+                   position: relative;
+               }
+            }
+        }
+        &--ls {
+            width: calc(#{$viewportSize} - 200px);
+            @media #{$media-ipadPortrait} {
+                width: $viewportSize;
+            }
+            ul {
+                flex-wrap: wrap;
+                li {
+                    flex: 1;
+                    @include flexbox();
+                    @media #{$media-ipadSmall} {
+                        @include flex-direction(column,vertical);
+                    }
+                    &:first-child {
+                        flex: 1 0 calc(#{$viewportSize} - 300px);
+                    }
+                    &:last-child {
+                        flex: 1 0 $viewportSize;
+                        border-top: 2px solid $defaultbg;
+                        &:before {
+                            content: '';
+                            position: absolute;
+                            left: 0;
+                            top: -2px;
+                            width: 10px;
+                            height: 2px;
+                            background: $white none repeat scroll 0 0;
+                        }
+                    }
+                    .code {
+                        position: relative;
+                        @include padding-left(30);
+                        @include margin-left(15);
+                        @media #{$media-ipadSmall} {
+                            @include padding-left(0);
+                            @include margin-left(0);
+                            @include margin-top(4);
+                        }
+                        &:before {
+                            content: '';
+                            background: url('../images/icons/dots-icon.svg') no-repeat;
+                            position: absolute;
+                            @include size(15px);
+                            display: block;
+                            top: 40%;
+                            left: 0;
+                            @include translate(0,-50%);
+                            @include rotate(90);
+                            @media #{$media-ipadSmall} {
+                                display: none;
+                            }
+                        }
+                    }
+                    &.multi {
+                        @media #{$media-ipadSmall} {
+                            @include flex-direction(row,horizontal);
+                        }
+                        .label {
+                            color: $blue;
+                            position: relative;
+                            width: 90px; 
+                            &:after {
+                                content: '';
+                                background: url('../images/icons/dots-icon.svg') no-repeat;
+                                position: absolute;
+                                @include size(15px);
+                                display: block;
+                                top: 4px;
+                                right: 0;
+                            }
+                            + span {
+                                width: calc(#{$viewportSize} - 100px);
+                                @include margin-left(10);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        &--rs {
+            width: 200px;
+            @media #{$media-ipadPortrait} {
+                width: $viewportSize;
+            }
+            ul {
+                @include size(100%);
+                @include align-items(center);
+                border-left: 2px solid $defaultbg;
+                @media #{$media-ipadPortrait} {
+                    border-top: 2px solid $defaultbg;
+                    border-left: none;
+                    @include padding(15 0);
+                }
+                li {
+                    @include padding(0);
+                    &.label {
+                        display: none;
+                    }
+                    a {
+                        background: $defaultbg none repeat scroll 0 0;
+                        @include padding(4 12);
+                        @include border-radius(4px);
+                    }
+                    + li {
+                        @include margin-left(10);
+                    }
+                    &.active {
+                        a {
+                            background: $blue none repeat scroll 0 0;
+                            color: $white;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

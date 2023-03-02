@@ -1,0 +1,27 @@
+/* fees section
+================================ */
+.fees__wrapper {
+    &__block {
+        border-bottom: 10px solid darken($white,3%);
+        @include padding-bottom(15);
+        @include margin-bottom(30);
+        &--title {
+            @extend .font-semiBold;
+            color: $clrs-2;
+            span {
+                color: $black;
+            }
+        }
+        &--additional-text {
+            @extend .font-bold;
+            @include font-size(14);
+            line-height: 1.4;
+            &.lighter {
+                color: $black;
+            }
+            .highlight {
+                color: $clrs-2;
+            }
+        }
+    }
+}
