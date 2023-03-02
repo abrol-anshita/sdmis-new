@@ -1,0 +1,88 @@
+/* table section
+================================ */
+
+.table {
+    &--customized {
+        thead {
+            th {
+                @extend .font-bold;
+                @include font-size(16);
+                color: $zblack;
+                border: none; 
+            }
+        }
+        tbody {
+            td {
+                background: #f9f6f3 none repeat scroll 0 0;
+                border-top: 15px solid $white;
+                position: relative;
+                vertical-align: middle;
+                @extend .font-bold;
+                @include font-size(16);
+                color: $zblack;
+                span {
+                    display: block;
+                    @include font-size(12);
+                    @extend .font-regular;
+                    margin-top: 5px;
+                }
+                &:after {
+                    content: '';
+                    position: absolute;
+                    bottom: 0;
+                    left:0;
+                    width: $viewportSize;
+                    height: 1px;
+                    display: block;
+                    background: #adacac none repeat scroll 0 0;
+                }
+            }
+        }
+        
+    }
+    &--customize {
+        thead {
+            th {
+                @extend .font-bold;
+                @include font-size(14);
+                color: $zblack;
+                border: none;
+                background: darken($white,3%) none repeat scroll 0 0;
+            }
+        }
+        tbody {
+            td {
+                @extend .font-semiBold;
+                @include font-size(14);
+                color: $black;
+                vertical-align: middle;
+            }
+        }
+        .blocked {
+            display: block;
+            @include padding(4 0);
+        }
+        .small-content {
+            @include font-size(13);
+            @extend .font-semiBold;
+        }
+        .highlight {
+            background: #f9f6f3 none repeat scroll 0 0;
+            @extend .font-bold;
+            @include font-size(14);
+            color: $zblack;
+        }
+        .highlight2 {
+            background: darken($white,6%) none repeat scroll 0 0;
+        }
+    }
+}
+.child-table {
+    th {
+        @extend .font-bold;
+        @include font-size(12);
+        color: $zblack;
+        border: none;
+        background: #f7f7f7 none repeat scroll 0 0;   
+    } 
+} 

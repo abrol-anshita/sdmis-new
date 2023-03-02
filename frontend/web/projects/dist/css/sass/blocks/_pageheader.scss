@@ -1,0 +1,146 @@
+/* Page Header section
+================================ */
+.header {
+    background: $white none repeat scroll 0 0;
+    border-bottom: 2px solid $border;
+    &__main {
+        @include flexbox();
+        @include justify-content(space-between);
+        @include align-items(center);
+        @media #{$media-tablet} {
+            @include flex-direction(column,vertical);
+        }
+        &--logo {
+            width: 320px;
+            @media #{$media-phone} {   
+                width: 290px;
+            }
+            
+            img {
+                display: block;
+            }
+        }
+        &--sub-logo {
+            width: 200px;
+            img {
+                display: block;
+            }
+            @media #{$media-ipadPortrait} {
+                display: none;
+            }
+        } 
+        &__rs {
+            /* min-width: 185px;
+            min-height: 87px;
+            @include flexbox();
+            @include align-items(flex-end);  */
+            @media #{$media-tablet} {
+                @include flexbox();
+                min-height: inherit;
+                @include justify-content(space-between);
+                @include align-items(center); 
+                width: $viewportSize;
+                @include margin-top(12);
+            }
+            &__info {
+                @media #{$media-tablet} { 
+                    display: none;
+                }
+                li {
+                    @include flexbox();
+                    @include align-items(center);
+                    @include font-size(13);
+                    line-height: 1;
+                    @include margin-top(12);
+                    span {
+                        @extend .font-bold;
+                        &.icon {
+                            @include border-radius(50%);
+                            background: lighten($blue,10%) none repeat scroll 0 0;
+                            @include size(25px);
+                            @include flexbox();
+                            @include align-items(center);
+                            @include justify-content(center);
+                            margin-right: 10px;
+                            i {
+                                @include font-size(12);
+                                line-height: 1;
+                            }
+                        }
+                    }
+                    a {
+                        @extend .font-bold;
+                        @include font-size(13);
+                        line-height: 1;
+                    }
+                    @media #{$media-tablet} {
+                        @include margin-top(0);
+                        span {
+                            &.icon, &.resHide {
+                                display: none;
+                            }
+                        }
+                    }
+                }
+            }
+            &__login {
+                background: $blue none repeat scroll 0 0;
+                @include margin-top(15);
+                width: $viewportSize; 
+                max-width: 306px; 
+                @include flexbox();
+                
+                @media #{$media-tablet} {
+                    margin: 0 auto; 
+                }
+                a {
+                    + a {
+                        border-left: 1px solid $white;  
+                    }
+                }
+                .user-info {
+                    @include flexbox(); 
+                    @include align-items(center);
+                    @include justify-content(center);
+                    color: $white;
+                    cursor: pointer;
+                    @include padding(10 15);
+                    .icon {
+                        margin-right: 12px;
+                    }
+                    .title {
+                        @extend .font-bold;
+                        @include font-size(13);
+                        line-height: 1;
+                    }
+                    .user-image {
+                        @include size(25px);
+                        @include border-radius(50px);
+                        @include margin-right(10);
+                    }
+                    &--loggedIn {
+                        @include justify-content(flex-start);
+                        .title {
+                            text-overflow: ellipsis;
+                            overflow: hidden;
+                            white-space: nowrap;
+                            width: calc(100% - 46px);
+                        }
+                    }
+                }
+                .dropdown-menu {
+                    @include border-radius(0);
+                    @include padding(0);
+                    
+                    a {
+                        width: $viewportSize;
+                        display: block;  
+                        @include padding(15);
+                        border-bottom: 1px solid #efefef;
+                        min-width: 184px; 
+                    }
+                }
+            }
+        }
+    }
+}
