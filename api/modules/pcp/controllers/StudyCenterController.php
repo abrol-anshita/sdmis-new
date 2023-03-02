@@ -9,7 +9,7 @@
 namespace api\modules\pcp\controllers;
 
 use Yii;
-// use common\models\StudyCentre;
+use common\models\StudyCenter;
 use common\models\caching\ModelCache;
 use common\models\Student;
 use common\models\StudentSubject;
@@ -24,6 +24,11 @@ use common\models\PcpBatchCalendarMedia;
  */
 class StudyCenterController extends BaseApiController
 {
+    public function beforeAction($action)
+    {
+        $this->encryption = false;
+        return parent::beforeAction($action);
+    }
     public function actionDashboard()
     {
         $studyCenterId = $this->studyCenterModel->id;
@@ -87,11 +92,11 @@ class StudyCenterController extends BaseApiController
                 'total_students' => $totalStudents['total'],
                 'total_paid_students' => $totalPaidStudents['total'],
                 'total_unpaid_students' => $totalUnpaidStudents['total'],
-                'tma_details' => [
-                    'no_of_student' => $tmaRecievedNoOfStudents['total'],
-                    'no_of_subject' => $tmaRecievedNoOfSubjects['total'],
-                ],
-                'media_list' => [
+                // 'tma_details' => [
+                //     'no_of_student' => $tmaRecievedNoOfStudents['total'],
+                //     'no_of_subject' => $tmaRecievedNoOfSubjects['total'],
+                // ],
+                'schedule_list' => [
                     [
                         'name' => 'PCP Media',
                         'description' => 'Upload media for pcp batch',
@@ -118,11 +123,11 @@ class StudyCenterController extends BaseApiController
     {
         Yii::$app->db->createCommand("SET SESSION sql_mode=(SELECT REPLACE(@@sql_mode,'ONLY_FULL_GROUP_BY',''))")->execute();
 
-        $studyCenterModel = StudyCenter::findById($this->studyCenterId);
+        // $studyCenterModel = StudyCenter::findById($this->studyCenterModel->id);
         
         $params = [
-            'studyCenterCode' => $studyCenterModel['code'],
-            'regionalCode' => $studyCenterModel['regional_center_code'],
+            'studyCenterCode' => $this->studyCenterModel->code,
+            'regionalCode' => $this->studyCenterModel->regional_center_code,
         ];
        
         $totalStudents = \common\models\Student::getStudentsCountForPcp($params);
@@ -132,7 +137,7 @@ class StudyCenterController extends BaseApiController
         foreach($totalStudents as $key => $val){
                 $mappedParams = [
                 'inStudyCentreIds' => $nonFunctionalCentres,
-                'regionalCode' => $studyCenterModel['regional_center_code'],
+                'regionalCode' => $this->studyCenterModel->regional_center_code,
                 'subjectCode' => $val['subject_code'],
                 'mediumCode' => $val['medium_code'],
                 'courseCode' => $val['course_code']
