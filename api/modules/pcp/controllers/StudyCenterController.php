@@ -26,7 +26,7 @@ class StudyCenterController extends BaseApiController
 {
     public function beforeAction($action)
     {
-        $this->encryption = false;
+        // $this->encryption = false;
         return parent::beforeAction($action);
     }
     public function actionDashboard()
