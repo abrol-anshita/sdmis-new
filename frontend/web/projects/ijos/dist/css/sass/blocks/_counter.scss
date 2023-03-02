@@ -1,0 +1,148 @@
+/* Counter section
+================================ */
+.counters__wrapper {
+    &__main {
+        @include flexbox(); 
+        flex-wrap:wrap; 
+        @include padding(18);
+        
+        @media #{$media-ipadSmall} {
+            @include padding(0);
+        }
+        &--tile {
+            flex: 0 0 calc(#{$viewportSize} / 3 - 36px); 
+            @include background-size(contain !important);
+            background-position: bottom center !important;
+            @include box-shadow (0px 0px 47px -8px rgba(0,0,0,0.10));
+            @include padding(15);
+            @include margin(18);
+            position: relative;
+            @include flexbox();
+            @include flex-direction(column,vertical);
+            @include justify-content(space-between);
+            min-height: 130px;
+            
+            @media #{$media-desktop} {
+                flex: 0 0 calc(#{$viewportSize} / 2 - 36px);
+            }
+            @media #{$media-ipadSmall} {
+                flex: 0 0 calc(#{$viewportSize} - 36px);
+                @include margin(18 18 0 18);
+                
+                &:last-child {
+                    @include margin-bottom(18);
+                }
+            }
+            &:after {
+                content:'';
+                width: $viewportSize;
+                background: rgba(0, 0, 0, 0.3) none repeat scroll 0 0;
+                display: block;
+                position: absolute;
+                bottom: 0px;
+                left: 0;
+                height: 5px;
+            }
+            &--icon {  
+                position: absolute; 
+                right: 15px;
+                top: 15px;
+                
+                span {
+                    color: rgba(0, 0, 0, 0.3);
+                    @include font-size(55);
+                    line-height: 0.85;
+                }
+                @media screen and (min-width : 1200px) and (max-width : 1282px) {
+                    width: 60px;
+                }
+            }
+            &--title {
+                color: $white;
+                @include font-size(22);
+                @extend .font-semiBold;
+            }
+             
+            &.clr1 { 
+               background: url('../images/counter-bg.png') no-repeat #e2c736;
+            } 
+            &.clr2 { 
+               background: url('../images/counter-bg.png') no-repeat #aed45d;
+            } 
+            &.clr3 { 
+               background: url('../images/counter-bg.png') no-repeat #56d456;
+            } 
+            &.clr4 { 
+               background: url('../images/counter-bg.png') no-repeat #07d9ec;
+            } 
+            &.clr5 { 
+               background: url('../images/counter-bg.png') no-repeat #00beff;
+            } 
+            &.clr6 { 
+               background: url('../images/counter-bg.png') no-repeat #0891ea;
+            }
+            &.clr7 { 
+               background: url('../images/counter-bg.png') no-repeat #9a65ff;
+            }
+            &.clr8 { 
+               background: url('../images/counter-bg.png') no-repeat #cd64fd;
+            }
+            &.clr9 { 
+               background: url('../images/counter-bg.png') no-repeat #f754e7;
+            }
+            &.clr10 { 
+               background: url('../images/counter-bg.png') no-repeat #ff5992;
+            }
+            &.clr11 { 
+               background: url('../images/counter-bg.png') no-repeat #ff5969;
+            }
+            &.swayam { 
+                background: rgba(241,111,92,1);
+                background: -moz-linear-gradient(top, rgba(241,111,92,1) 0%, rgba(58,70,151,1) 0%, rgba(6,162,223,1) 100%);
+                background: -webkit-gradient(left top, left bottom, color-stop(0%, rgba(241,111,92,1)), color-stop(0%, rgba(58,70,151,1)), color-stop(100%, rgba(6,162,223,1)));
+                background: -webkit-linear-gradient(top, rgba(241,111,92,1) 0%, rgba(58,70,151,1) 0%, rgba(6,162,223,1) 100%);
+                background: -o-linear-gradient(top, rgba(241,111,92,1) 0%, rgba(58,70,151,1) 0%, rgba(6,162,223,1) 100%);
+                background: -ms-linear-gradient(top, rgba(241,111,92,1) 0%, rgba(58,70,151,1) 0%, rgba(6,162,223,1) 100%);
+                background: linear-gradient(to bottom, rgba(241,111,92,1) 0%, rgba(58,70,151,1) 0%, rgba(6,162,223,1) 100%);
+                filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#f16f5c', endColorstr='#06a2df', GradientType=0 ); 
+                position: relative;
+                
+                .swyam--icon {
+                    position: absolute;
+                    top: 10px;
+                    right: 10px;
+                    max-width: 120px;
+                    width: $viewportSize;
+                    background: $white none repeat scroll 0 0;
+                    @include padding(10);
+                    @include border-radius(2px);
+                }
+            }
+            &.digilocker {
+                background: url('../images/digilocker-bg.png') no-repeat #6c45fd !important;
+                background-position: center right !important;
+            }
+            /* Begin action status section */
+            &__action {
+                @include flexbox();
+                @include justify-content(space-between);
+                @include align-items(flex-end);
+                ul li, &--item {
+                    color: $white !important;
+                    @include font-size(14);
+                    line-height: 1;
+                    + li {
+                        @include margin-top(8);
+                    }
+                    span {
+                        @include margin-right(5);
+                    }
+                }
+                &--item {
+                    text-decoration: underline !important;
+                }
+            }
+            /* End action status section */
+        }
+    }  
+} 

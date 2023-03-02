@@ -1,0 +1,74 @@
+/* Error section
+================================ */
+.error__theme, .msg__theme {
+    text-align: center;
+    min-height: calc(100vh - 318px);
+    @include flexbox();
+    @include flex-direction(column,vertical);
+    @include justify-content(center);
+    figure {
+        height: 100px;
+        img {
+            margin: 0 auto;
+            height: 100%;
+        }
+    }
+    &__content {
+        h2 {
+            @include font-size(140); 
+            line-height: 1 !important;
+            color: #d71f29;
+            margin-top: 25px;
+            @extend .font-bold;
+        }
+        p {
+            @include font-size(20);
+            color: #d71f29;
+            text-transform: uppercase;
+            @extend .font-bold;
+        }
+    }
+    &__action {
+        text-align: center;
+        a { 
+            @include font-size(16);
+            @extend .font-semiBold;
+            color: $white;
+            background: #272b30 none repeat scroll 0 0;
+            @include border-radius(4px); 
+            @include padding(10 12); 
+            @include transition(all 0.3s ease-in-out); 
+            display: inline-block;
+            @include margin(15 0 30 0);
+            width: $viewportSize;
+            max-width: 200px;
+            &:hover, &:focus {
+                background: #d71f29 none repeat scroll 0 0;
+            }
+        } 
+    }
+    &.success {
+        h2 {
+            color: $success;
+            @include font-size(90);
+        }
+        p {
+            color: $zblack;
+        }
+        .msg__theme__action {
+            a { 
+                &:hover, &:focus {
+                    background: $success none repeat scroll 0 0;
+                }
+            }
+        }
+    }
+    &.thankyou {
+        h2 {
+            color: $blue;
+        }
+        p {
+            color: $zblack;
+        }
+    }
+}
