@@ -250,7 +250,7 @@ class AuthController extends BaseApiController
         $password_reset_token = Yii::$app->request->post('password_reset_token');
         $password = Yii::$app->request->post('password');
         $confirm_password = Yii::$app->request->post('confirm_password');
-
+        // echo $password_reset_token;die;
         if (!$password_reset_token) {
             return $this->failedResponse('ERR217', 'Not valid username');
         }
