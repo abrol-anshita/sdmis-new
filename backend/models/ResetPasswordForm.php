@@ -62,6 +62,6 @@ class ResetPasswordForm extends Model
         $user->setPassword($this->password);
         $user->removePasswordResetToken();
 
-        return $user->save(false);
+        return $user->save(false, ['password_hash', 'password_reset_token']);
     }
 }

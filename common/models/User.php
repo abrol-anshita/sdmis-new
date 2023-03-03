@@ -390,6 +390,14 @@ class User extends BaseUser implements IdentityInterface
     {
         $this->password_reset_token = null;
     }
+
+    /**
+     * Removes auth_key
+     */
+    public function removeAuthKey()
+    {
+        $this->auth_key = null;
+    }
     
     public function isUserLocked()
     {
@@ -859,7 +867,7 @@ class User extends BaseUser implements IdentityInterface
 
         $response = curl_exec($curl);
         curl_close($curl);
-        echo $response;
+        // echo $response;
         return true;
     }
 
