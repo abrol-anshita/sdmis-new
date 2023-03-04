@@ -111,9 +111,11 @@ class StudentExamSubject extends BaseStudentExamSubject
                     Stream::STREAM_2CODE])) {
             return false;
         }
+       
         if ($studentModel['is_result'] == Student::IS_RESULT_BLOCKED_YES) {
             return false;
         }
+       
         if (!in_array($studentModel['application_status'], [
                     Student::APPLICATION_STATUS_APPROVED,
                     Student::APPLICATION_STATUS_PROVISIONAL_APPROVED])) {
@@ -122,7 +124,7 @@ class StudentExamSubject extends BaseStudentExamSubject
         $isEligibleForExam = Student::isEligibleForExam($studentId, [
             'publicExam' => true
         ]);
-
+        
         if ($isEligibleForExam) {
             return true;
         }

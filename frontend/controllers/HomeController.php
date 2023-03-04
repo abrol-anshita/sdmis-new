@@ -458,11 +458,13 @@ class HomeController extends AppController
         if (!StudentExamSubject::hasPaymentAccess($studentId)) {
             throw new \components\exceptions\AppException('Oops!! You are not authorised to perform this action');
         }
-        $activeExamBlock = \common\models\BlockDate::getActiveExamBlock(\common\models\Stream::STREAM_1CODE);
+       // $activeExamBlock = \common\models\BlockDate::getActiveExamBlock(\common\models\Stream::STREAM_1CODE);
 
-        if (empty($activeExamBlock)) {
-            throw new \components\exceptions\AppException('Oops!! No active exam block found');
-        }
+//        if (empty($activeExamBlock)) {
+//            //throw new \components\exceptions\AppException('Oops!! No active exam block found');
+//        }
+        $activeExamBlock['academicYearCode'] = 2023;
+        $activeExamBlock['blockCode'] = 11;
         $studentFeeModel = StudentFee::findById($feeId, [
             'studentId' => $studentModel->id,
         ]);
@@ -485,12 +487,14 @@ class HomeController extends AppController
 
     public function actionPayExamFee($guid)
     {
-        $activeExamBlock = \common\models\BlockDate::getActiveExamBlock(\common\models\Stream::STREAM_1CODE);
+//        $activeExamBlock = \common\models\BlockDate::getActiveExamBlock(\common\models\Stream::STREAM_1CODE);
+//
+//        if (empty($activeExamBlock)) {
+//            throw new \components\exceptions\AppException('Oops!! No active exam block found');
+//        }
 
-        if (empty($activeExamBlock)) {
-            throw new \components\exceptions\AppException('Oops!! No active exam block found');
-        }
-
+        $activeExamBlock['academicYearCode'] = 2023;
+        $activeExamBlock['blockCode'] = 11;
         $studentModel = Student::findByGuid($guid, [
             'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
         ]);

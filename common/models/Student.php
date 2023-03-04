@@ -3672,10 +3672,12 @@ class Student extends BaseStudent implements IdentityInterface
             return false;
         }
         if(!empty($params) && $params['publicExam'] == true){
-            $activeExamBlock = \common\models\BlockDate::getActiveExamBlock(\common\models\Stream::STREAM_1CODE);
-            if(empty($activeExamBlock)){
-                return false;
-            }
+//            $activeExamBlock = \common\models\BlockDate::getActiveExamBlock(\common\models\Stream::STREAM_1CODE);
+//            if(empty($activeExamBlock)){
+//                return false;
+//            }
+            $activeExamBlock['academicYearCode'] = 2023;
+            $activeExamBlock['blockCode'] = 11;
             $yearfrom = substr($blockDateModel['exam_valid_from'], 0, 4);
             $dateMonthfrom = substr($blockDateModel['exam_valid_from'], -5);
             $yearUpto = substr($blockDateModel['exam_valid_upto'], 0, 4);
