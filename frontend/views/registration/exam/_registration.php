@@ -107,7 +107,7 @@ $form = ActiveForm::begin([
                                                 </div> 
                                             </div> -->
                                             <div class="data--table">
-                                                <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/ExamFeeDates.jpg" class="img-fluid">
+<!--                                                <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/ExamFeeDates.jpg" class="img-fluid">-->
                                                
 <!--                                                <table class="table table-bordered table-responsive"> 
                                                     <tbody>  
