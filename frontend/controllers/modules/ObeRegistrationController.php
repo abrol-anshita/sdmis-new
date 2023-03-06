@@ -810,7 +810,7 @@ class ObeRegistrationController extends AppController
     public function actionVerifyPassword($block_code, $special_category)
     {
         if (empty($block_code)) {
-            throw new \components\exceptions\AppException("Invalid argument passed.", 403);
+            throw new \components\exceptions\AppException("Registration is Closed yet");
         }
         $model = new \frontend\models\RegistrationForm;
         $token = null;
