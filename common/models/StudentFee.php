@@ -1093,13 +1093,12 @@ class StudentFee extends BaseStudentFee
     public static function _calculateExamFeeLateDays()
     {
         $days = 0;
-//        $activeExamBlock = \common\models\BlockDate::getActiveExamBlock(Stream::STREAM_1CODE);
-//
-//        if (empty($activeExamBlock)) {
-//            throw new \components\exceptions\AppException('Oops!! No active exam block found');
-//        }
+        $activeExamBlock = \common\models\BlockDate::getActiveExamBlock(Stream::STREAM_1CODE);
 
-        $activeExamBlock['examEndDate'] = '2023-03-10';
+        if (empty($activeExamBlock)) {
+            throw new \components\exceptions\AppException('Oops!! No active exam block found');
+        }
+
         $currentDateTimestamp = time();
         $endDateTimestamp = strtotime($activeExamBlock['examEndDate']);
         $endDate = date('Y-m-d H:i:s', $endDateTimestamp);

@@ -12,7 +12,7 @@ if ($type == Student::EXAM_REGISRTATION) {
     }
     //$title = Yii::$app->params['public.exam.label'];
   // $this->title = !empty($receipt) ? 'Download Fee Receipt' : "Registration for {$title}  Examination ";
-    $this->title = !empty($receipt) ? 'Download Fee Receipt' : "Exam Fee April-May 2023 (RW Cases)";
+  //  $this->title = !empty($receipt) ? 'Download Fee Receipt' : "Exam Fee April-May 2023 (RW Cases)";
 }
 
 if ($type == Student::PE_RECHECK_REGISRTATION) {
