@@ -11,6 +11,7 @@ $this->title = 'Student TMA Manager';
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
 $params['selectCols'] = array('id', 'guid');
 $tmaStatusList = common\models\StudentSubject::getTmaStatusList();
+$tmaEvaluationStatusList = common\models\StudentSubject::getTmaEvaluationStatus();
 $actionUrl = '';
 Yii::$app->session->set('summaryUrl', Url::current([], TRUE));
 Yii::$app->session->set('backUrl', Url::current([], TRUE));
@@ -243,8 +244,8 @@ $mappedDropdown = "<a href='javascript:;' class='button js-mappedStudents' style
                 'label' => 'TMA Evaluation Status', 
                 'filter' => false,
                 'sortLinkOptions' => ['class' => 'sort'],
-                'value' => function ($data )use($tmaStatusList) {
-                    return $data->tma_evaluation_status == common\models\StudentSubject::TMA_EVALUATION_STATUS_COMPLETED ? 'Tma Evaluated' : 'Tma Evaluation Pending';
+                'value' => function ($data )use($tmaEvaluationStatusList) {
+                    return (isset($data->tma_evaluation_status)) ? $tmaEvaluationStatusList[$data->tma_evaluation_status] : '';
                 }
             ], 
             [

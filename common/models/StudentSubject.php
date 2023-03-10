@@ -733,6 +733,7 @@ class StudentSubject extends BaseStudentSubject
         return [
             self::TMA_EVALUATION_STATUS_PENDING => 'TMA Evaluation Pending',
             self::TMA_EVALUATION_STATUS_COMPLETED => 'TMA Evaluated',
+            self::EVALUATION_STATUS_WRONG_TMA_UPLOADED => 'Wrong TMA Uploaded By Student',
         ]; 
     }
     public static function getIsTmaChecked()
