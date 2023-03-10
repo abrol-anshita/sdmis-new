@@ -53,6 +53,7 @@ class StudentSubject extends BaseStudentSubject
     const TMA_FEE_RECEIVED = 3;
     const TMA_UPLOADED_ONLINE = 4;
     const TMA_UPLOADED_ONLINE_WITH_LATE_FEE = 5;
+    const WRONG_TMA_UPLOADED = 6;
     
     const TMA_ALLOCATION_STATUS_PENDING = 0;
     const TMA_ALLOCATION_STATUS_ALLOCATED = 1;
@@ -69,6 +70,7 @@ class StudentSubject extends BaseStudentSubject
 
     const IS_TMA_EVALUATED_YES = 1;
     const IS_TMA_EVALUATED_NO = 0;
+    const EVALUATION_STATUS_WRONG_TMA_UPLOADED = 2;
     
     const IS_TMA_ALLOCATED_YES = 1;
     const IS_TMA_ALLOCATED_NO = 0;
@@ -94,6 +96,8 @@ class StudentSubject extends BaseStudentSubject
     public $mediumName;
     public $subExpName;
    //for AllocatedAndUnEvaluatedSearch modal
+
+   public $isWrongTma;
     
     /**
      * @inheritdoc
@@ -136,6 +140,10 @@ class StudentSubject extends BaseStudentSubject
 
         if (isset($params['isTmaEvaluated'])) {
             $modelAQ->andWhere($tableName . '.tma_evaluation_status =:isTmaEvaluated', [':isTmaEvaluated' => $params['isTmaEvaluated']]);
+        }
+
+        if (isset($params['inTmaEvaluated'])) {
+            $modelAQ->andWhere(['IN', $tableName. '.tma_evaluation_status', $params['inTmaEvaluated']]);
         }
         
         if (isset($params['isTmaAllocated'])) {

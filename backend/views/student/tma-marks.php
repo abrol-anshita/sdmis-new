@@ -72,7 +72,10 @@ $this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
         ],
     ]);
     $readonly = true; $openDefault = true ;
-    if(Yii::$app->user->hasSubjectExpertRole() && $model->tma_evaluation_status == \common\models\StudentSubject::IS_TMA_EVALUATED_NO){
+    if(Yii::$app->user->hasSubjectExpertRole() && 
+        (($model->tma_evaluation_status == \common\models\StudentSubject::IS_TMA_EVALUATED_NO) || 
+        ($model->tma_evaluation_status == \common\models\StudentSubject::EVALUATION_STATUS_WRONG_TMA_UPLOADED && $model->tma_allocation_status == \common\models\StudentSubject::IS_TMA_ALLOCATED_YES)
+        )){
         $readonly = false; $openDefault = false;
     }
 ?>
@@ -89,7 +92,26 @@ $this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
     </div>
 </div>
 <div class="js-tmaMarkingContainer <?=$openDefault ? '' : 'hide' ?> " data-max-marks=<?= $model->subjectCode->tma_max_marks;?>>
-<div class="row">
+<?php if(($model->tma_evaluation_status == \common\models\StudentSubject::IS_TMA_EVALUATED_NO) || 
+    ($model->tma_evaluation_status == \common\models\StudentSubject::EVALUATION_STATUS_WRONG_TMA_UPLOADED && $model->tma_allocation_status == \common\models\StudentSubject::IS_TMA_ALLOCATED_YES)):
+    ?>
+    <div class="row">
+        <div class="checkbox pull-left field-RememberMe">
+            <label>
+                <input id="wrongTma" class="js-wrongTmaChecked" name="wrong_tma_marking_checkbox" value="1" type="checkbox" <?=$readonly == true ? 'onclick="return false"': '' ?>>
+                <span for="RememberMe">Is Wrong TMA Uploaded By Student ?</span>
+            </label>
+        </div>
+    </div>
+    <div class="row js-wrongTmaNote hide">
+        <div class="checkbox pull-left field-RememberMe">
+            <label>
+                <span for="RememberMe">Note : (You can't give marks for this TMA as have selected wrong TMA Uploaded By Student. You can only give feedback)</span>
+            </label>
+        </div>
+    </div>
+<?php endif; ?>
+<div class="row js-noteBox">
     <div class="checkbox pull-left field-RememberMe">
         <label>
             <span for="RememberMe">Note : (Total Marks Cannot Be Greater Than Max Marks - <?= $model->subjectCode->tma_max_marks;?>)</span>
@@ -97,7 +119,7 @@ $this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
     </div>
 </div>
     <div class="row">
-        <div class="col-md-4 col-sm-4 col-xs-12">
+        <div class="col-md-4 col-sm-4 col-xs-12 js-input">
             <?=
             $form->field($model, 'tma_q1_mark')->textInput([
                 'type' => 'number',
@@ -107,7 +129,7 @@ $this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
             ]);
             ?>
         </div>
-        <div class="col-md-4 col-sm-4 col-xs-12">
+        <div class="col-md-4 col-sm-4 col-xs-12 js-input">
             <?=
                 $form->field($model, 'tma_q2_mark')->textInput([
                     'type' => 'number',
@@ -117,7 +139,7 @@ $this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
                 ]);
             ?>
         </div>
-        <div class="col-md-4 col-sm-4 col-xs-12">
+        <div class="col-md-4 col-sm-4 col-xs-12 js-input">
             <?=
                 $form->field($model, 'tma_q3_mark')->textInput([
                     'type' => 'number',
@@ -129,7 +151,7 @@ $this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
         </div>
     </div>
     <div class="row">
-        <div class="col-md-4 col-sm-4 col-xs-12">
+        <div class="col-md-4 col-sm-4 col-xs-12 js-input">
             <?=
             $form->field($model, 'tma_q4_mark')->textInput([
                 'type' => 'number',
@@ -139,7 +161,7 @@ $this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
             ]);
             ?>
         </div>
-        <div class="col-md-4 col-sm-4 col-xs-12">
+        <div class="col-md-4 col-sm-4 col-xs-12 js-input">
             <?=
                 $form->field($model, 'tma_q5_mark')->textInput([
                     'type' => 'number',
@@ -149,7 +171,7 @@ $this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
                 ]);
             ?>
         </div>
-        <div class="col-md-4 col-sm-4 col-xs-12">
+        <div class="col-md-4 col-sm-4 col-xs-12 js-input">
             <?=
                 $form->field($model, 'tma_q6_mark')->textInput([
                     'type' => 'number',
@@ -161,7 +183,7 @@ $this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
         </div>
     </div>
     <div class="row">
-        <div class="col-md-4 col-sm-4 col-xs-12">
+        <div class="col-md-4 col-sm-4 col-xs-12 js-input">
             <?=
                 $form->field($model, 'tma_marks')->textInput([
                     'type' => 'number',
@@ -182,12 +204,18 @@ $this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
                 ])->label("Evaluator\'s feedback about TMA");
             ?>
         </div>
-        
+        <?= Html::activeHiddenInput($model, 'isWrongTma') ?>
     </div>
-    <?php if(Yii::$app->user->hasSubjectExpertRole() && $model->tma_evaluation_status == \common\models\StudentSubject::IS_TMA_EVALUATED_NO) : ?>
+    <?php if(Yii::$app->user->hasSubjectExpertRole() && 
+        (($model->tma_evaluation_status == \common\models\StudentSubject::IS_TMA_EVALUATED_NO) || 
+        ($model->tma_evaluation_status == \common\models\StudentSubject::EVALUATION_STATUS_WRONG_TMA_UPLOADED && $model->tma_allocation_status == \common\models\StudentSubject::IS_TMA_ALLOCATED_YES)
+        )) : ?>
         <div class="filters-wrapper__action">
-            <div class="adm-c-button cml-10">
+            <div class="adm-c-button cml-10 js-tmaSubmitButton">
                 <?= Html::submitButton('Submit', ['class' => 'btn theme-button adm-u-pad15_22 text-light mb-1 js-confirmSubmitMarks', 'name' => 'button']) ?>
+            </div>
+            <div class="adm-c-button cml-10 js-WrongTmaSubmitButton hide">
+                <?= Html::submitButton('Submit', ['class' => 'btn theme-button adm-u-pad15_22 text-light mb-1 js-confirmWrongTmaSubmit', 'name' => 'button']) ?>
             </div>
         </div>
     <?php endif; ?>

@@ -61,7 +61,7 @@ class TmaAllocationSearch extends \common\models\StudentSubject
                         new \yii\db\Expression("COUNT(student_subject.student_id) AS total_students")
                         
                         ];
-                 $query ->where('student_subject.tma_evaluation_status = :evalStatus', [':evalStatus' => StudentSubject::TMA_EVALUATION_STATUS_PENDING])
+                 $query ->where('student_subject.tma_evaluation_status != :evalStatus', [':evalStatus' => StudentSubject::IS_TMA_EVALUATED_YES])
                 // ->andWhere('student_subject.tma_allocation_status = :allocStatus', [':allocStatus' => StudentSubject::TMA_ALLOCATION_STATUS_PENDING])
                  ->andWhere(['IN', 'student_subject.tma_received', [StudentSubject::TMA_UPLOADED_ONLINE, StudentSubject::TMA_UPLOADED_ONLINE_WITH_LATE_FEE]])
                  ->andWhere('student_subject_tma_log.student_id = student.id')

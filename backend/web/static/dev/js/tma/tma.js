@@ -134,6 +134,29 @@ var TmaController = (function ($) {
                 }
             });
         },
+        wrongTmaCheckBox: function () {
+            $(".js-wrongTmaChecked").on('click', function (e) {
+                if(this.checked) {
+                   $('.js-calc').attr('disabled',true);
+                   $('.js-totalTmaMarks').attr('disabled',true);
+                   $('.js-input').addClass('hide');
+                   $('.js-noteBox').addClass('hide');
+                   $('.js-tmaSubmitButton').addClass('hide');
+                   $('.js-WrongTmaSubmitButton').removeClass('hide');
+                   $('.js-wrongTmaNote').removeClass('hide');
+                   $('#studentsubject-iswrongtma').val(1);
+                }else{
+                    $('.js-calc').attr('disabled',false);
+                    $('.js-totalTmaMarks').attr('disabled',false);
+                    $('.js-wrongTmaNote').addClass('hide');
+                    $('.js-input').removeClass('hide');
+                    $('.js-noteBox').removeClass('hide');
+                    $('.js-tmaSubmitButton').removeClass('hide');
+                    $('.js-WrongTmaSubmitButton').addClass('hide');
+                    $('#studentsubject-iswrongtma').val(0);
+                }
+            });
+        },
 
         unallocateStudent: function () {
             $(".js-unallocate_student").on('click', function (e) {
@@ -464,6 +487,32 @@ var TmaController = (function ($) {
                 bootbox.confirm({
                     title: "Confirm",
                     message: 'Do you really want to submit tma marks? <br>Note: Once submitted can not be edited again',
+                    className: "modal__wrapper",
+                    buttons: {
+                        confirm: {
+                            label: 'Yes',
+                            className: 'button blue small'
+                        },
+                        cancel: {
+                            label: 'Cancel',
+                            className: 'button grey small'
+                        }
+                    },
+                    callback: function (result) {
+                        if (result == true) {
+                            $( "#tmaMarksForm" ).submit();
+                        }
+                    }
+                });
+            });
+           
+        },
+        confirmWrongTmaSubmit: function () {
+            $('.js-confirmWrongTmaSubmit').off().on('click', function (event) {
+                event.preventDefault();
+                bootbox.confirm({
+                    title: "Confirm",
+                    message: 'Do you really want to submit this TMA as "Worng TMA Uploaded By Student"? <br>Note: Once submitted can not be edited again',
                     className: "modal__wrapper",
                     buttons: {
                         confirm: {
@@ -829,8 +878,8 @@ TmaController.CreateUpdate = (function ($) {
         TmaController.tmaCommentRequired();
         TmaController.unallocateStudent();
         TmaController.bulkunallocateStudent();
-        TmaController.getSubjectExpertRC();
-        TmaController.getSubjectExpertStudyCentre();
+        TmaController.wrongTmaCheckBox();
+        TmaController.confirmWrongTmaSubmit();
     };
     return {
         init: function () {

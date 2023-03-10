@@ -23,7 +23,7 @@ class StudentSubjectTmaLog extends BaseStudentSubjectTmaLog
     const TMA_STATUS_ALLOCATED = 4;
     const TMA_STATUS_UNALLOCATED = 5;
     const TMA_STATUS_EVALUATED = 6;
-
+    const TMA_STATUS_WRONG_TMA_UPLOADED_BY_STUDENT = 7;
     
     /**
      * @inheritdoc

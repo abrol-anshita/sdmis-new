@@ -596,11 +596,19 @@ trait StudentTmaTrait
                 if(empty($model->tma_comments)){
                     throw new \components\exceptions\AppException('TMA Comments Required');
                 }
-                $model->tma_evaluation_status = \common\models\StudentSubject::IS_TMA_EVALUATED_YES;
+                if($postData['StudentSubject']['isWrongTma'] == 1){
+                    $model->tma_received = \common\models\StudentSubject::WRONG_TMA_UPLOADED;
+                    $model->tma_evaluation_status = \common\models\StudentSubject::EVALUATION_STATUS_WRONG_TMA_UPLOADED;
+                    $model->tma_allocation_status = \common\models\StudentSubject::IS_TMA_ALLOCATED_NO;
+                    $status = \common\models\StudentSubjectTmaLog::TMA_STATUS_WRONG_TMA_UPLOADED_BY_STUDENT;
+                }else{
+                    $model->tma_evaluation_status = \common\models\StudentSubject::IS_TMA_EVALUATED_YES;
+                    $status = \common\models\StudentSubjectTmaLog::TMA_STATUS_EVALUATED;
+                }
                 if($model->save()){
                     $loggingParams = [
                         'student_id' => $studentId,
-                        'status' => \common\models\StudentSubjectTmaLog::TMA_STATUS_EVALUATED,
+                        'status' => $status,
                         'subject_code' =>  $subjectCode,
                         'media_id' => $mediaId,
                         'academic_year_code' => \common\models\AcademicYear::getActiveAcademicYearCode(\common\models\Stream::STREAM_1CODE),
@@ -608,8 +616,7 @@ trait StudentTmaTrait
                         'block_code' => \common\models\Block::getActiveBlock(\common\models\Stream::STREAM_1CODE),
                         
                     ];
-                    //print_r($loggingParams);die;
-                    \common\models\StudentSubjectTmaLog::saveLog($loggingParams);
+                    (new \common\models\StudentSubjectTmaLog)->saveLog($loggingParams);
 
                     $this->setSuccessMessage('Tma Marks Saved Successfully.');
                 }
@@ -796,7 +803,7 @@ trait StudentTmaTrait
                     'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
                 ]);
                
-                if(!empty($studentSubject) && $studentSubject->tma_evaluation_status == \common\models\StudentSubject::TMA_EVALUATION_STATUS_PENDING){
+                if(!empty($studentSubject) && $studentSubject->tma_evaluation_status != \common\models\StudentSubject::IS_TMA_EVALUATED_YES){
 
                     $studentSubject->subject_expert_id = $val['subject_expert_id'];
                     $studentSubject->subject_expert_detail_id = $val['subject_expert_detail_id'];
@@ -816,7 +823,7 @@ trait StudentTmaTrait
                             
                         ];
                         //print_r($loggingParams);die;
-                        \common\models\StudentSubjectTmaLog::saveLog($loggingParams);
+                        (new \common\models\StudentSubjectTmaLog)->saveLog($loggingParams);
                     }
                 }
             }
@@ -886,7 +893,7 @@ trait StudentTmaTrait
                     'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
                 ]);
                
-                if(!empty($studentSubject) && $studentSubject->tma_evaluation_status == \common\models\StudentSubject::TMA_EVALUATION_STATUS_PENDING){
+                if(!empty($studentSubject) && $studentSubject->tma_evaluation_status != \common\models\StudentSubject::IS_TMA_EVALUATED_YES){
 
                     $studentSubject->subject_expert_id = $val['subject_expert_id'];
                     $studentSubject->subject_expert_detail_id = $val['subject_expert_detail_id'];
@@ -906,11 +913,12 @@ trait StudentTmaTrait
                             
                         ];
                         //print_r($loggingParams);die;
-                        \common\models\StudentSubjectTmaLog::saveLog($loggingParams);
+                        (new \common\models\StudentSubjectTmaLog)->saveLog($loggingParams);
+                        return \components\Helper::outputJsonResponse(['success' => 1]);
                     }
                 }
             }
-            return \components\Helper::outputJsonResponse(['success' => 1]);
+            
         }
         catch (\Exception $ex) {
             throw new  \components\exceptions\AppException("Invalid request.");
@@ -988,7 +996,7 @@ trait StudentTmaTrait
            'joinWithStudent' => 'innerJoin',
            //'studyCenterId' => $params['studyCentreId'],
            'inTmaReceived' => [\common\models\StudentSubject::TMA_UPLOADED_ONLINE, \common\models\StudentSubject::TMA_UPLOADED_ONLINE_WITH_LATE_FEE],
-           'isTmaEvaluated' => 0
+           'inTmaEvaluated' => [\common\models\StudentSubject::IS_TMA_EVALUATED_NO, \common\models\StudentSubject::EVALUATION_STATUS_WRONG_TMA_UPLOADED]
            
         ];
         $studentSubjects = array();

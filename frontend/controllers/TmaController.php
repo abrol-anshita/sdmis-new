@@ -136,7 +136,7 @@ class TmaController extends AppController
            throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
         } 
         
-        // Check Student eligible to upload TMA for particular subject only if not uploaded 
+        // Check Student eligible to upload TMA for particular subject only if Tma not uploaded or Wrong Tma uploaded
         $subjectModel = StudentSubject::findByStudentId($this->_studentModel->id, [ 
             'subjectCode' => $subjectCode, 
             'isToc' => StudentSubject::IS_TOC_NO,
@@ -149,6 +149,7 @@ class TmaController extends AppController
                 'inTmaReceived' => [
                     StudentSubject::TMA_NOT_RECEIVE, 
                     StudentSubject::TMA_FEE_RECEIVED, 
+                    StudentSubject::WRONG_TMA_UPLOADED, 
                     null
                 ],
                 'tmaUploadDateDaysCheck' => 7,
@@ -391,7 +392,8 @@ class TmaController extends AppController
            'tmaReuploadCheckCondition' => [
                 'inTmaReceived' => [
                     StudentSubject::TMA_NOT_RECEIVE, 
-                    StudentSubject::TMA_FEE_RECEIVED, 
+                    StudentSubject::TMA_FEE_RECEIVED,
+                    StudentSubject::WRONG_TMA_UPLOADED, 
                     null
                 ],
                 'tmaUploadDateDaysCheck' => 7,

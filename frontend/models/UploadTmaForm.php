@@ -116,7 +116,7 @@ class UploadTmaForm extends \yii\base\Model
             }
 
             //When student Re-upload TMA then tma_reupload_date will change otherwise null
-            if(in_array($studentSubjectModal->tma_received, [StudentSubject::TMA_UPLOADED_ONLINE_WITH_LATE_FEE, StudentSubject::TMA_UPLOADED_ONLINE])){
+            if(in_array($studentSubjectModal->tma_received, [StudentSubject::TMA_UPLOADED_ONLINE_WITH_LATE_FEE, StudentSubject::TMA_UPLOADED_ONLINE, StudentSubject::WRONG_TMA_UPLOADED])){
                 $studentSubjectModal->tma_reupload_date = date('Y-m-d');
             }else{
                 $studentSubjectModal->tma_reupload_date = NULL;
@@ -138,7 +138,7 @@ class UploadTmaForm extends \yii\base\Model
                     'block_code' => $this->blockCode
                     
                 ];
-                \common\models\StudentSubjectTmaLog::saveLog($loggingParams);
+                (new \common\models\StudentSubjectTmaLog)->saveLog($loggingParams);
             }else
             {
                 throw new \Exception('Opps! An error has occured. Tma not uploaded.');
