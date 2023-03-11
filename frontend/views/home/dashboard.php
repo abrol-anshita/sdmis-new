@@ -316,16 +316,16 @@ $this->title = 'Dashboard';
                                                         'module' => StudentFee::MODULE_EXAM_FEE,
                                                         'accountHead' =>\common\models\AccountHead::TYPE_PUBLIC_EXAMINATION,
                                                         'accountSubHead'=>\common\models\AccountHead::PUBLIC_EXAM_ACCOUNT_HEAD_APRIL,
-                                                        'academicYearCode' => $activeExamBlockModal['academicYearCode'],
+                                                        'academicYearCode' => $activeBlock['academic_year_code'],
                                                     ]); 
                                                     
                                                     //Check for exam fee paid and student is not of active block
-                                                    if(!empty($examFeePaid) && ($studentModel->academic_year_code != $activeBlock['academic_year_code'] && $studentModel->block_code != $activeBlock['block_code'])){
+                                                    if(!empty($examFeePaid) && ($studentModel->block_code != $activeBlock['block_code'])):
                                                     ?>
-                                                    <!-- <li>
-                                                        <a href="</?= Url::toRoute(['/search/hall-ticket']) ?>" target="_blank"><strong>Hall Ticket(Theory)<span class="new--highlighterV2">New</span></strong></a>  
-                                                    </li> -->
-                                                    <?php } ?>
+                                                    <li>
+                                                        <a href="<?= Url::toRoute(['/search/hall-ticket']) ?>" target="_blank"><strong>Hall Ticket<span class="new--highlighterV2">New</span></strong></a>  
+                                                    </li>
+                                                    <?php endif; ?>
 
                                                     <?php 
                                                     $examFeeStatusPaid = StudentFee::checkStudentFeeStatus([
