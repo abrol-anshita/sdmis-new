@@ -39,7 +39,7 @@ class StudyCenter extends BaseStudyCenter {
     const TYPE_IS_ITI = 6;
     const TYPE_SSSLSG = 7;
     const TYPE_IS_SAIED = 5;
-
+    const TYPE_IS_CORRECTIONHOME = 9;
     const TYPE_OOSC = 8;
 
     
@@ -964,6 +964,7 @@ class StudyCenter extends BaseStudyCenter {
             self::TYPE_IS_ARMY => 'NEPIA',
             self::TYPE_IS_ITI => 'ITI',
             self::TYPE_IS_SAIED => 'SAIED',
+            self::TYPE_IS_CORRECTIONHOME => 'Correction Home',
         ];
     }
     
