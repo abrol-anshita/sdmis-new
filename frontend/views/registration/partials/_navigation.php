@@ -217,7 +217,7 @@ use common\models\Student;
                                                     </ul>
                                                 </li>
                                                 
-<!--                                                 <li class="dropdown">
+                                                 <li class="dropdown">
                                                     <a href="javascript:;"> 
                                                         Correction Home - WB 
 
@@ -234,7 +234,7 @@ use common\models\Student;
                                                             </a>
                                                         </li> 
                                                     </ul>
-                                                </li>-->
+                                                </li>
                                                 
                                                  <li class="dropdown">
                                                     <a href="javascript:;"> 
