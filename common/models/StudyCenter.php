@@ -39,7 +39,7 @@ class StudyCenter extends BaseStudyCenter {
     const TYPE_IS_ITI = 6;
     const TYPE_SSSLSG = 7;
     const TYPE_IS_SAIED = 5;
-    const TYPE_IS_CORRECTIONHOME = 9;
+    const TYPE_IS_CORRECTIONHOME = 10;
     const TYPE_OOSC = 8;
 
     
@@ -886,12 +886,13 @@ class StudyCenter extends BaseStudyCenter {
         }
         
         if($studentModel->is_special_category == Student::SPECIAL_CATEGORY_CORRECTION_HOME){
-            $params['studyCenterType'] = self::TYPE_SSSLSG;
+            $params['studyCenterType'] = self::TYPE_IS_CORRECTIONHOME;
         }
         
         if($studentModel->is_special_category == Student::SPECIAL_CATEGORY_OOSC){
             $params['studyCenterType'] = self::TYPE_OOSC;
         }
+        
         if($studentModel->stream_code == Stream::STREAM_5CODE){
             $params['studyCenterCategory'] = self::CATEGORY_OBE;
         }

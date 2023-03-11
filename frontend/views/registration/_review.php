@@ -609,7 +609,7 @@ $form = ActiveForm::begin([
                             <?php elseif(empty($studentModel->reference_no) 
                             && $studentModel->pay_status == Student::PAY_STATUS_UNPAID 
                             && $studentModel->form_step != Student::FORM_STEP_FINAL_SUBMITTED 
-                            && ($studentModel->is_special_category == Student::SPECIAL_CATEGORY_SSSLSG || $studentModel->is_special_category == Student::SPECIAL_CATEGORY_OOSC)
+                            && ($studentModel->is_special_category == Student::SPECIAL_CATEGORY_SSSLSG || $studentModel->is_special_category == Student::SPECIAL_CATEGORY_OOSC || $studentModel->is_special_category == Student::SPECIAL_CATEGORY_CORRECTION_HOME)
                             ):?>
                             <span></span>
                                 <?= Html::a('Final Submit', ['/home/final-submit'], ['class' => 'button button--right-res-full button--small button--radius blue']) ?>
