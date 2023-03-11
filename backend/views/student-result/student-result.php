@@ -3,8 +3,7 @@
 use yii\helpers\Html;
 use yii\grid\GridView;
 use \yii\helpers\Url;
-$this->title = 'Student Result Subject Grades';
-
+$this->title = 'Student Result Manager';
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
 $this->params['breadcrumb'][] = ['label' => 'Dashboard ', 'url' => Url::toRoute(['student-result/student-result'])];
 $this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
@@ -21,7 +20,7 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
         <div class="adm-c-tableGrid  adm-c-tableGrid-xs design2">
             <div class="adm-c-tableGrid__wrapper">
                 <div class="adm-c-tableGrid__wrapper__head">
-                   <?= $this->render('partials/_search-form.php', ['model' => $searchModel]) ?>
+                   <?= $this->render('partials/_search-form.php', ['model' => $searchModel, 'url' => isset($searchUrl) ? $searchUrl : '']) ?>
                 </div>
                     <section class="adm-c-tableGrid__container">
                         <div class="table__structure table__structure-scrollable">
@@ -83,7 +82,20 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
                                         'filter' => false,
                                         'sortLinkOptions' => ['class' => 'sort'],
                                     ],
-                                    
+                                    [
+                                        'attribute' => 'result_details',
+                                        'filter' => false,
+                                        'format' => 'raw',
+                                        'sortLinkOptions' => ['class' => 'sort'],
+                                        'value' => function ($model) {
+                                            if(Yii::$app->user->hasAdminRole()){
+                                                $url ='/study-center/result-details';
+                                            }else{
+                                                $url ='/modules/study-center/result-details';
+                                            }
+                                            return Html::a("<span class='badge badge-info'><span class='title'>Details</span></span>", [yii\helpers\Url::toRoute(['/modules/study-center/result-details', 'guid' => $model->guid])], ['class' => 'FeeDetail', 'title' => 'View Detail', 'target' => '_blank']);
+                                        }
+                                    ],
                                     
                                 ],
                             ]);

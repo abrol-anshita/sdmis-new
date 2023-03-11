@@ -2,7 +2,7 @@
 $searchParams = Yii::$app->request->queryParams;
 $form = \yii\bootstrap\ActiveForm::begin([
             'id' => 'studentGradeForm',
-            'action' => \yii\helpers\Url::toRoute(['student-result/student-result']),
+            'action' => (isset($url) && !empty($url)) ? yii\helpers\Url::toRoute([$url]) : '',
             'method' => 'GET',
         ]);
 
@@ -107,7 +107,7 @@ $showSearchCls = (isset($searchParams['StudentResultGradeSearch']) && array_filt
         <div class="action-button">
             <div class="adm-c-button cml-10">
                <?= \yii\helpers\Html::submitButton('Search', ['class' => 'btn theme-button adm-u-pad15_22 text-light mb-1', 'type' => 'submit']) ?>
-               <a href="<?= yii\helpers\Url::toRoute(['student-result/student-result']) ?>" class="btn btn-dark  adm-u-pad15_22 mb-1">Reset</a>
+               <a href="<?= yii\helpers\Url::toRoute(['/' . Yii::$app->request->getPathInfo()]) ?>" class="btn btn-dark  adm-u-pad15_22 mb-1">Reset</a>
             </div>
         </diV>
      </div>

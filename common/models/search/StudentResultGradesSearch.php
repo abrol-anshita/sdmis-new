@@ -52,6 +52,7 @@ class StudentResultGradesSearch extends \common\models\StudentResult
             'student.enrollment_no',
             'study_center.code ai_code',
             'student.course_code', 
+            'student.guid',
             new \yii\db\Expression('CASE WHEN student.course_code = 11 THEN "Level A" WHEN student.course_code = 21 THEN "Level B" WHEN student.course_code = 31 THEN "Level C" END course' ),
             
             new \yii\db\Expression("GROUP_CONCAT(student_result.subject_code, '-', subject.name, ' : ',
