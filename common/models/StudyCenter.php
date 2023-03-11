@@ -884,6 +884,11 @@ class StudyCenter extends BaseStudyCenter {
         if($studentModel->is_special_category == Student::SPECIAL_CATEGORY_SSSLSG){
             $params['studyCenterType'] = self::TYPE_SSSLSG;
         }
+        
+        if($studentModel->is_special_category == Student::SPECIAL_CATEGORY_CORRECTION_HOME){
+            $params['studyCenterType'] = self::TYPE_SSSLSG;
+        }
+        
         if($studentModel->is_special_category == Student::SPECIAL_CATEGORY_OOSC){
             $params['studyCenterType'] = self::TYPE_OOSC;
         }

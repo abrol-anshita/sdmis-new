@@ -216,6 +216,26 @@ use common\models\Student;
                                                         </li> 
                                                     </ul>
                                                 </li>
+                                                
+<!--                                                 <li class="dropdown">
+                                                    <a href="javascript:;"> 
+                                                        Correction Home - WB 
+
+                                                    </a>
+                                                    <ul class="sub-sub-sub-menu">
+                                                        <li>
+                                                            <a href="<?= Url::toRoute(['/registration/verify-password','block_code' => $blockCode, 'special_category' => Student::SPECIAL_CATEGORY_CORRECTION_HOME]) ?>"> 
+                                                                Sec/Sr.Sec  - (<?= !empty($blockCode) && $blockCode == Block::BLOCK_1CODE ? 'APRIL' : 'OCT.' ?> <?= $academicYearCode + 1; ?>)
+                                                            </a>
+                                                        </li> 
+                                                        <li>
+                                                            <a href="<?= Url::toRoute(['/modules/obe-registration/verify-password','block_code' => $obeBlockCode, 'special_category' => Student::SPECIAL_CATEGORY_CORRECTION_HOME]) ?>"> 
+                                                                OBE  - (<?= !empty($blockCode) && $blockCode == Block::BLOCK_1CODE ? 'APRIL' : 'OCT.' ?> <?= $academicYearCode + 1; ?>)
+                                                            </a>
+                                                        </li> 
+                                                    </ul>
+                                                </li>-->
+                                                
                                                  <li class="dropdown">
                                                     <a href="javascript:;"> 
                                                         Jamiat Ulama-i-Hind Project
