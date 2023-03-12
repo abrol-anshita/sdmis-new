@@ -219,7 +219,7 @@ use common\models\Student;
                                                 
                                                  <li class="dropdown">
                                                     <a href="javascript:;"> 
-                                                        Correction Home - WB 
+                                                        CCI - WB
 
                                                     </a>
                                                     <ul class="sub-sub-sub-menu">
