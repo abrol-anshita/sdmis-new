@@ -453,11 +453,11 @@ use common\models\Student;
                                                         Download Receipt
                                                     </a> 
                                                 </li>
-                                                <!-- <li>
+                                                <li>
                                                     <a href="</?= Url::toRoute(['/search']) ?>" target="_blank">
-                                                    Public Exam Hall Ticket (Oct/Nov 2022)
+                                                    Practical Hall Ticket (March/April 2023)
                                                     </a>
-                                                </li> -->
+                                                </li> 
                                             <?php endif; ?>
                                             <?php if (!Yii::$app->student->isGuest && StudentExamSubject::hasPaymentAccess(Yii::$app->student->identity->id)): ?>
                                                 <li class="">
