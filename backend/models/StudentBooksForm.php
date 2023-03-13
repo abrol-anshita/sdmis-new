@@ -22,6 +22,9 @@ class StudentBooksForm extends \yii\base\Model
     public $book_status;
     public $is_books_sent;
     public $tracking_no;
+    public $csv_file;
+
+    public $schedulerJobError;
 
     public function init()
     {
@@ -49,9 +52,9 @@ class StudentBooksForm extends \yii\base\Model
 
             if ($id > 0) {
                 $model = Student::find()
-                        ->where('id=:id', [':id' => $id])
-                        ->andWhere('guid=:guid', [':guid' => $guid])
-                        ->one();
+                    ->where('id=:id', [':id' => $id])
+                    ->andWhere('guid=:guid', [':guid' => $guid])
+                    ->one();
             }
 
             $model->attributes = $this->attributes;
@@ -66,8 +69,7 @@ class StudentBooksForm extends \yii\base\Model
 
             $transaction->commit();
             return true;
-        }
-        catch (\Exception $ex) {
+        } catch (\Exception $ex) {
             $transaction->rollBack();
             throw $ex;
         }
@@ -82,16 +84,56 @@ class StudentBooksForm extends \yii\base\Model
         $params = [];
         $params['resultFormat'] = ModelCache::RETURN_TYPE_OBJECT;
         $studentData = Student::findByGuid($guid, $params);;
-        
+
         $model->id = $studentData->id;
         $model->guid = $studentData->guid;
         $model->dispatch_date = $studentData->dispatch_date;
         $model->post_office = $studentData->post_office;
         $model->book_status = $studentData->book_status;
         $model->is_books_sent = $studentData->is_books_sent;
-        $model->tracking_no = $studentData->tracking_no;        
-        
+        $model->tracking_no = $studentData->tracking_no;
+
         return $model;
     }
 
+    public function processBookStatusScheduler($bookStatusData, $bookStatusApi)
+    {
+        if (!is_array($bookStatusData)) {
+            $this->schedulerJobError = 'Not a valid data for book status';
+            return false;
+        }
+        if (!isset($bookStatusData['reference_no']) || empty($bookStatusData['reference_no'])) {
+            $this->schedulerJobError = 'Student reference no not provided';
+            return false;
+        }
+        $studentModel = Student::findByKeys(['referenceNo' => $bookStatusData['reference_no'], 'resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
+        // var_dump($studentModel);die('8888');
+        if (!$studentModel) {
+            $this->schedulerJobError = 'Not a valid student reference no: ' . $bookStatusData['reference_no'];
+            return false;
+        }
+
+        if (!isset($bookStatusData['post_office']) || empty($bookStatusData['post_office'])) {
+            $this->schedulerJobError = 'Student post office not provided';
+            return false;
+        }
+        if (!isset($bookStatusData['tracking_no']) || empty($bookStatusData['tracking_no'])) {
+            $this->schedulerJobError = 'Books tracking no not provided';
+            return false;
+        }
+
+        $studentModel->dispatch_date = $bookStatusData['dispatch_date'] ?? date('Y-m-d');
+        $studentModel->post_office = $bookStatusData['post_office'];
+        $studentModel->book_status = $bookStatusData['book_status'] ?? 1;
+        $studentModel->book_status = (string) $studentModel->book_status;
+        $studentModel->is_books_sent = $bookStatusData['is_books_sent'] ?? 1;
+        $studentModel->tracking_no = $bookStatusData['tracking_no'];
+        // print_r($studentModel);
+
+        if (!$studentModel->save()) {
+            $this->addErrors($studentModel->getErrors());
+            return false;
+        }
+        return true;
+    }
 }

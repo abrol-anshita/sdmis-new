@@ -31,6 +31,7 @@ class BeanstalkJob extends BaseBeanstalkJob
     const TRANSACTION_REFUND_SCHEDULER = 'transaction-refund-scheduler';
     const OTHER_TRANSACTION_REFUND_SCHEDULER = 'other-transaction-refund-scheduler';
     const BULK_PAYMENT_SCHEDULER = 'bulk-payment-scheduler';
+    const BOOK_STATUS_SCHEDULER = 'book-status-scheduler';
     
     /**
      * @inheritdoc
@@ -226,5 +227,10 @@ class BeanstalkJob extends BaseBeanstalkJob
     public static function createBulkPaymentSchedulerJob($data)
     {
         return self::_createJob(self::BULK_PAYMENT_SCHEDULER, $data);
+    }
+
+    public static function createBookStatusSchedulerJob($data)
+    {
+        return self::_createJob(self::BOOK_STATUS_SCHEDULER, $data);
     }
 }
