@@ -53,7 +53,14 @@ class StudentResult extends BaseStudentResult
     const VIRTUE_SIMPLICITY = 15;
     const VIRTUE_OTHERS = 16;
     
-    
+    public $regional_code;
+    public $rcName;
+    public $enrollment_no;
+    public $ai_code;
+    public $course_code;
+    public $course;
+    public $subjects_grade;
+    public $guid;
     
     /**
      * @inheritdoc

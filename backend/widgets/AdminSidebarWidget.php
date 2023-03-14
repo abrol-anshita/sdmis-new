@@ -1131,7 +1131,7 @@ class AdminSidebarWidget extends Widget
                     ],
                     [
                         'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/student/result-summary']),
+                        'url' => Url::toRoute(['/student-result/student-result']),
                         'name' => 'OBE Result Summary',
                     ],
                     [
@@ -2650,7 +2650,7 @@ class AdminSidebarWidget extends Widget
             ],
             'result-summary' => [
                 'icon' => 'fas fa-tv',
-                'url' => Url::toRoute(['/modules/study-center/result-summary']),
+                'url' => Url::toRoute(['/modules/student-result/student-result']),
                 'name' => 'Result Summary',
             ],
             'payment-history' => [
