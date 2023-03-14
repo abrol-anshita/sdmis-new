@@ -2277,7 +2277,11 @@ class RegistrationController extends AppController
                  return $this->redirect(Url::toRoute(['registration/index', 'stream_code' => Stream::STREAM_1CODE, 'block_code' => $block_code, 'is_special_category' => $special_category,'token' => $token]) );
             }
             
-            if($special_category != Student::SPECIAL_CATEGORY_TEJASVINI && $model->project_password == RegistrationForm::PROJECT_PASSWORD){
+            if($special_category == Student::SPECIAL_CATEGORY_JAMAAT_E_ULEMA && $model->project_password == RegistrationForm::PROJECT_JEU_PASSWORD ){
+                 return $this->redirect(Url::toRoute(['registration/index', 'stream_code' => Stream::STREAM_1CODE, 'block_code' => $block_code, 'is_special_category' => $special_category,'token' => $token]) );
+            }
+            
+            if($special_category == Student::SPECIAL_CATEGORY_SSSLSG && $model->project_password == RegistrationForm::PROJECT_PASSWORD){
                 return $this->redirect(Url::toRoute(['registration/index', 'stream_code' => Stream::STREAM_1CODE, 'block_code' => $block_code, 'is_special_category' => $special_category,'token' => $token]) );
             }
             
