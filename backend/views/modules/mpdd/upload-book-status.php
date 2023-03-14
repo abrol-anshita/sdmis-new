@@ -50,7 +50,9 @@ $this->registerJS('CommonStudentController.addressExport();');
             <div class="grouping equal-button grouping__leftAligned">
                 <?= \yii\helpers\Html::submitButton('Upload', ['class' => 'btn btn-primary adm-u-pad10_30 theme-button mb-3 pull-left', 'name' => 'submit', 'value' => 'csvFormat', 'onclick' => 'this.form.submitted=this.value']) ?>
             </div>
-            
+            <div class="grouping equal-button grouping__leftAligned">
+                <a style="color:white" href="<?=Url::toRoute(['/modules/mpdd/export-csv'])?>" type="submit" class="btn btn-primary adm-u-pad10_30 theme-button mb-3 pull-right" name="submit" value="export">Download CSV Format</a>
+            </div>
         </div>
     </div>
 </div>

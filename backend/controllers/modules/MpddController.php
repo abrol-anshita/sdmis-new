@@ -24,6 +24,33 @@ class MpddController extends StudentController
         return parent::beforeAction($action);
     }
 
+    public function actionExportCsv()
+    {
+        try {
+            $filename = "book_status" . time() . '.csv';
+            $headerFields = [
+                0 => 'reference_no',
+                1 => 'tracking_no',
+                2 => 'post_office',
+            ];
+
+            $output = "";
+            for ($f = 0; $f < count($headerFields); $f++) {
+                $output .= '"' . $headerFields[$f] . '",';
+            }
+            $output = rtrim($output, ",");
+
+            $output .= "\r\n";
+            
+            header('Content0-type: text/csv');
+            header('Content-Disposition: attachment; filename=' . $filename);
+            echo $output;
+            Yii::$app->end();
+        } catch (\Exception $ex) {
+            throw new \components\exceptions\AppException($ex->getMessage());
+        }
+    }
+
     public function actionUpdateBookStatus($guid) {
 
         $studentModel = \backend\models\StudentBooksForm::getStudent($guid);
