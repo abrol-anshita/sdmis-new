@@ -77,6 +77,17 @@ $studentModel = \common\models\Student::findById($model->student_id, $params);
                 </li>
             <?php endif; ?>
 
+            <?php if ((Yii::$app->user->hasAdminRole())
+                && $model->status != StudentEservice::STATUS_APPROVED
+            ) :
+            ?>
+                <li>
+                    <a class="dropdown-item forwardToComputerUnit" href="javascript:;">
+                        <i class="fa fa-share"></i>&nbsp;&nbsp;Forward to Computer Unit
+                    </a>
+                </li>
+            <?php endif; ?>
+
             <?php
             if (
                 Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()

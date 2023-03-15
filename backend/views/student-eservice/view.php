@@ -21,7 +21,7 @@ $this->registerJs('StudentEserviceController.markMastername();');
 $this->registerJs('StudentEserviceController.checkEserviceSuspension();');
 //$this->registerJs('StudentEserviceController.forwardEvalVerifier();');
 //$this->registerJs('StudentEserviceController.forwardEvalApprover();');
-
+$this->registerJs('StudentEserviceController.forwardToComputerUnitEservice();');
 Yii::$app->session->set('backUrl', Url::current([], TRUE));
 ?>
 

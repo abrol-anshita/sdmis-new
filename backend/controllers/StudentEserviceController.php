@@ -1729,5 +1729,59 @@ class StudentEserviceController extends AdminController
         return \components\Helper::outputJsonResponse(['success' => 1]);
      }
        
+    public function actionForwardToComputerUnitEservice()
+    {
+        $postParams = Yii::$app->request->post();
+        if (empty($postParams['requestGuid'])) {
+            throw new \components\exceptions\AppException("Oops! You trying to update eservice request doesn't exist.");
+        }
 
+        if (empty($postParams['reason'])) {
+            throw new \components\exceptions\AppException("Eservice Forward To Computer Unit request reason can not be empty.");
+        }
+
+        $model = $this->findByModel($postParams['requestGuid']);
+
+        if (!Yii::$app->user->hasAdminRole() && $model->status == StudentEservice::STATUS_APPROVED) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
+        }
+
+        if ($model->status == StudentEservice::STATUS_APPROVED) {
+            throw new \components\exceptions\AppException('Oops! This Request has been already approved. so you can not reject this request.');
+        }
+
+        $transaction = \Yii::$app->db->beginTransaction();
+
+        try {
+            $model->status = StudentEservice::STATUS_FORWARD_TO_COMPUTER_UNIT;
+            if ($model->save(TRUE, ['status'])) {
+                $data = [
+                    'student_id' => $model->student_id,
+                    'student_eservice_id' => $model->id,
+                    'message' => $postParams['reason'],
+                    'type' => \common\models\Notification::TYPE_FORWARDED_TO_COMPUTER_UNIT_ESERVICE,
+                    'user_created_by' => Yii::$app->user->id
+                ];
+
+                (new \common\models\Notification)->saveNotification($data);
+
+                (new StudentActivity)->saveLog([
+                    'student_id' => $model->student_id,
+                    'application_status' => $model->status,
+                    'student_eservice_id' => $model->id,
+                    'comments' => $postParams['reason'],
+                    'application_type' => StudentActivity::APPLICATION_TYPE_ESERVICE,
+                    'user_by' => Yii::$app->user->id
+                ]);
+                
+            }
+            $transaction->commit();
+        }
+        catch (\Exception $ex) {
+            $transaction->rollBack();
+            throw new \components\exceptions\AppException($ex->getMessage());
+        }
+
+        return \components\Helper::outputJsonResponse(['success' => 1]);
+    }
 }
