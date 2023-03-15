@@ -2378,7 +2378,8 @@ class RegistrationForm extends \yii\base\Model
         return [
             Student::SPECIAL_CATEGORY_OOSC,
             Student::SPECIAL_CATEGORY_TEJASVINI,
-            Student::SPECIAL_CATEGORY_JAMAAT_E_ULEMA
+            Student::SPECIAL_CATEGORY_JAMAAT_E_ULEMA,
+            Student::SPECIAL_CATEGORY_CORRECTION_HOME
         ];
     }
 
