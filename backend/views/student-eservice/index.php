@@ -210,6 +210,9 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
                                             elseif ($model->status === common\models\StudentEService::STATUS_HIGHLIGHTED) {
                                                 return '<div class="check-status green__color">Marked Master Name exists</div>';
                                             }
+                                            elseif ($model->status === common\models\StudentEService::STATUS_FORWARD_TO_COMPUTER_UNIT) {
+                                                return '<div class="check-status red__color">Forwarded To Computer Unit</div>';
+                                            }
                                             else {
                                                 return '<div class="check-status red__color">Pending</div>';
                                             }

@@ -60,7 +60,11 @@ $showSearchCls = (isset($searchParams['StudentEserviceSearch']) && array_filter(
                         $statusArr = common\models\StudentEservice::getStatus();
                         if (Yii::$app->user->hasAsstSSSRole() || Yii::$app->user->hasSOSSSRole()) {
                             unset($statusArr[1]);
-                            }
+                        }
+                        if (!Yii::$app->user->hasAdminRole()) {
+                            unset($statusArr[11]);
+                        }
+
                     ?>
                     <?=
                         $form->field($model, 'status', [
@@ -219,7 +223,7 @@ $showSearchCls = (isset($searchParams['StudentEserviceSearch']) && array_filter(
                             'template' => "{label}\n{input}\n{hint}\n{error}",
                         ])
                         ->dropDownList(
-                            $statusArr, ['class' => 'chzn-select', 'prompt' => 'Select Application Status']
+                            $statusArr, ['class' => 'chzn-select', 'prompt' => 'Student Application Status']
                      )->label(FALSE);
                     ?>
                    

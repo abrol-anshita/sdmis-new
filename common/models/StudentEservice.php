@@ -21,6 +21,7 @@ class StudentEservice extends BaseStudentEservice
     const STATUS_FORWARDED_EVAL_APPROVER = 8;
     const STATUS_SUSPENDED = 9;
     const STATUS_HIGHLIGHTED = 10;
+    const STATUS_FORWARD_TO_COMPUTER_UNIT = 11;
     const DELIVERY_BY_HAND = 1;
     const DELIVERY_BY_POST = 2;
 
@@ -576,7 +577,8 @@ class StudentEservice extends BaseStudentEservice
             self::STATUS_FINALVERIFIED => 'Final Verified',
             self::STATUS_FORWARDED => 'Forwarded to DIR',
             self::STATUS_SUSPENDED => 'Suspended',
-            self::STATUS_HIGHLIGHTED =>'Marked Master Name exists'
+            self::STATUS_HIGHLIGHTED =>'Marked Master Name exists',
+            self::STATUS_FORWARD_TO_COMPUTER_UNIT =>'Forwarded to Computer Unit'
         ];
     }
 
