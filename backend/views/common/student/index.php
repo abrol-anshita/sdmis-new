@@ -437,7 +437,7 @@
                                         },
                                         'bookStatus' => function ($url, $model, $key) use($studyCenterIsNodal) {
                                             if((Yii::$app->user->identity->role_id == \common\models\Role::ROLE_MPDD) || (Yii::$app->user->identity->role_id == \common\models\Role::ROLE_STUDYCENTER && !empty($studyCenterIsNodal))) {
-                                                return '<li><a   class="dropdown-item" href="javascript:;" class="bookStatusClass" data-url="'.Url::toRoute(['common/student/update-book-status', 'guid' => $model->guid]).'"><i class="icon fa fa-bandcamp"></i> Update Books Status</a></li>';
+                                                return '<li><a   class="dropdown-item bookStatusClass" href="javascript:;" data-url="'.Url::toRoute(['common/student/update-book-status', 'guid' => $model->guid]).'"><i class="icon fa fa-bandcamp"></i> Update Books Status</a></li>';
                                             }
                                             return '';
                                         },

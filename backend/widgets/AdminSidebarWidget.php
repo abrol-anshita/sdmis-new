@@ -1976,6 +1976,11 @@ class AdminSidebarWidget extends Widget
                 'url' => Url::toRoute(['/modules/mpdd/index']),
                 'name' => 'Study Material Dispatch',
             ],
+            'uploadBookStatus' => [
+                'icon' => 'fas fa-upload',
+                'url' => Url::toRoute(['/modules/mpdd/upload-book-status']),
+                'name' => 'Upload Book Status',
+            ],
         ];
     }
 

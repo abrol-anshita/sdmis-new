@@ -566,7 +566,7 @@ class Transaction extends BaseTransaction
                     'beanstalk_job_id' => $beanstalkJobId,
                 ], 'id=:id', [':id' => $transaction['id']]);
             }
-        } catch (\Exception$ex) {
+        } catch (\Exception $ex) {
             \Yii::error('Transaction Scheduler Job Error - ' . $ex->getMessage());
         }
         return true;
