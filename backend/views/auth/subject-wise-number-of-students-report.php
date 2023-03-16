@@ -11,8 +11,6 @@ foreach ($queryParams as $key => $value) {
 $queryString =  substr($queryString, 0, -1);
 
 $this->title = 'Subject Wise Number Of Student Report';
-$this->params['breadcrumb'][] = ['label' => 'Dashboard', 'url' => Url::toRoute(['home/index'])];
-$this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
 
 $rcList = \common\models\Regional::getRegionalCenterDropdown();
 $isVocDropdown = \common\models\Subject::getIsVocationalDropdown();
@@ -32,41 +30,35 @@ if(!empty($regionalCenterCode)){
 
 $this->registerJs('CommonStudentController.listing();');
 ?>
-<?= \backend\widgets\breadcrumb\BreadcrumbWidget::widget() ?>
 <div class="adm-c-mainContainer">
     <div class="row">
-        <div class="col-md-12 col-sm-12 col-xs-12">
-            <div class="adm-c-alert__customized">
-            <?= $this->render('/layouts/partials/flash-message.php') ?>
-            </div>
-            <div class="adm-c-tableGrid__container">
-                <div class="table__structure table__structure-scrollable">
-                    <div class="table__structure__head"></div>
-                    <div class="filters-wrapper  adm-u-pad7_10">
-                        <?php
-                            $route = ['/auth/subject-wise-number-of-students-report'];
-                        ?> 
-                        <form action="<?= \yii\helpers\Url::toRoute($route) ?>" method="get" id="student-and-subject-expert-report">
-                            <div class="adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col4 col4--withButton">                                   
-                                <?php if (Yii::$app->user->hasAdminRole()) { ?>
-                                <div class="form-grider design1">
-                                    <div class="form-group dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">            
-                                        <div class="form-group">
-                                            <select name="regionalCode" class="form-control chzn-select regionalCenter">
-                                                <option value="">All Regional</option>
-                                                <?php foreach ($rcList as $code => $rcName): ?>
-                                                    <option value="<?= $code ?>" <?= (isset($queryParams['regionalCode']) && $queryParams['regionalCode'] == $code) ? 'selected' : '' ?>><?= $code.'-'.$rcName ?></option>
-                                                <?php endforeach; ?>
-                                            </select>                
+        <div class="col-12">
+            <div class="body-content__wrapper">
+                <h1 class="main-title"><?= $this->title ?></h1>
+                <div class="filters-wrapper  adm-u-pad7_10">
+                    <?php
+                        $route = ['/auth/subject-wise-number-of-students-report'];
+                    ?> 
+                    <form action="<?= \yii\helpers\Url::toRoute($route) ?>" method="get" id="student-and-subject-expert-report">
+                        <div class="adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col4 col4--withButton">                               
+                                <?php if (!Yii::$app->user->id || Yii::$app->user->hasAdminRole()) { ?>
+                                    <div class="form-grider design1">
+                                        <div class="form-group dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">            
+                                            <div class="form-group">
+                                                <select name="regionalCode" class="form-control chzn-select">
+                                                    <option value="">All Regional</option>
+                                                    <?php foreach ($rcList as $code => $rcName): ?>
+                                                        <option value="<?= $code ?>" <?= (isset($queryParams['regionalCode']) && $queryParams['regionalCode'] == $code) ? 'selected' : '' ?>><?= $code.'-'.$rcName ?></option>
+                                                    <?php endforeach; ?>
+                                                </select>                
+                                            </div>
                                         </div>
                                     </div>
-                                </div>
                                 <?php } ?>
-
                                 <div class="form-grider design1">
                                     <div class="form-group dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">            
                                         <div class="form-group">
-                                            <select name="academicYearCode" class="form-control chzn-select regionalCenter">
+                                            <select name="academicYearCode" class="form-control chzn-select ">
                                                 <option value="">Academic Year</option>
                                                 <?php foreach ($academicList as $year => $text): ?>
                                                     <option value="<?= $year ?>" <?= (isset($queryParams['academicYearCode']) && $queryParams['academicYearCode'] == $year) ? 'selected' : '' ?>><?= $text ?></option>
@@ -92,7 +84,7 @@ $this->registerJs('CommonStudentController.listing();');
                                 <div class="form-grider design1">
                                     <div class="form-group dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">            
                                         <div class="form-group">
-                                            <select name="blockCode" class="form-control chzn-select regionalCenter">
+                                            <select name="blockCode" class="form-control chzn-select ">
                                                 <option value="">Block</option>
                                                 <?php foreach ($blockDropdown as $code => $blockName): ?>
                                                     <option value="<?= $code ?>" <?= (isset($queryParams['blockCode']) && $queryParams['blockCode'] == $code) ? 'selected' : '' ?>><?= $blockName ?></option>
@@ -105,7 +97,7 @@ $this->registerJs('CommonStudentController.listing();');
                                 <div class="form-grider design1">
                                     <div class="form-group dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">            
                                         <div class="form-group">
-                                            <select name="isVocational" class="form-control chzn-select regionalCenter">
+                                            <select name="isVocational" class="form-control chzn-select ">
                                                 <option value="">Is Vocational</option>
                                                 <?php foreach ($isVocDropdown as $code => $voc): ?>
                                                     <option value="<?= $code ?>" <?= (isset($queryParams['isVocational']) && $queryParams['isVocational'] === ((string)$code)) ? 'selected' : '' ?>><?= $voc ?></option>
@@ -118,7 +110,7 @@ $this->registerJs('CommonStudentController.listing();');
                                 <div class="form-grider design1">
                                     <div class="form-group dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">            
                                         <div class="form-group">
-                                            <select name="isPractical" class="form-control chzn-select regionalCenter">
+                                            <select name="isPractical" class="form-control chzn-select ">
                                                 <option value="">Is Practical</option>
                                                 <?php foreach ($isPracticalDropdown as $code => $practical): ?>
                                                     <option value="<?= $code ?>" <?= (isset($queryParams['isPractical']) && $queryParams['isPractical'] === ((string)$code)) ? 'selected' : '' ?>><?= $practical ?></option>
@@ -131,7 +123,7 @@ $this->registerJs('CommonStudentController.listing();');
                                 <div class="form-grider design1">
                                     <div class="form-group dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">            
                                         <div class="form-group">
-                                            <select name="courseCode" class="form-control chzn-select regionalCenter">
+                                            <select name="courseCode" class="form-control chzn-select ">
                                                 <option value="">Course</option>
                                                 <?php foreach ($course as $code => $courseName): ?>
                                                     <option value="<?= $code ?>" <?= (isset($queryParams['courseCode']) && $queryParams['courseCode'] == $code) ? 'selected' : '' ?>><?= $courseName ?></option>
@@ -144,7 +136,7 @@ $this->registerJs('CommonStudentController.listing();');
                                 <div class="form-grider design1">
                                     <div class="form-group dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">            
                                         <div class="form-group">
-                                            <select name="subjectCode" class="form-control chzn-select regionalCenter">
+                                            <select name="subjectCode" class="form-control chzn-select ">
                                                 <option value="">Subject</option>
                                                 <?php foreach ($subject as $code => $subjectName): ?>
                                                     <option value="<?= $code ?>" <?= (isset($queryParams['subjectCode']) && $queryParams['subjectCode'] == $code) ? 'selected' : '' ?>><?= $subjectName ?></option>
@@ -161,9 +153,9 @@ $this->registerJs('CommonStudentController.listing();');
                                     </div>
                                 </div>
                                 
-                            </div>
-                        </form>
-                    </div>
+                        </div>
+                    </form>
+                    
                     <div class="table-responsive scrolling" style="width: 99%;">
                         <table class="table-customized table-bordered table table-striped">
                             <thead>
@@ -209,23 +201,17 @@ $this->registerJs('CommonStudentController.listing();');
                                 <?php endif; ?>
                             </tbody>
                         </table>
-                        <div class="summary adm-u-flexed adm-u-align-center adm-u-justify-btw cmb-15 cmt-15">
-                            <div class="grid__results-summary">
-                                
-                            </div>
-                            <div class="summary-actions">
-                                
-                                <?= LinkPager::widget(['pagination' => $pages, 'linkContainerOptions' => ['class' => 'page-item'], 'linkOptions' => ['class' => 'page-link'], 'prevPageLabel' => 'Previous', 'nextPageLabel' => 'Next']) ?>
-                            </div>
-                        </div>  
-                        
                     </div>
+                    <div class="summary adm-u-flexed adm-u-align-center adm-u-justify-btw cmb-15 cmt-15">
+                        <div class="summary-actions">
+                            <?= LinkPager::widget(['pagination' => $pages, 'linkContainerOptions' => ['class' => 'page-item'], 'linkOptions' => ['class' => 'page-link'], 'prevPageLabel' => 'Previous', 'nextPageLabel' => 'Next']) ?>
+                        </div>
+                    </div> 
                 </div>
-            </div> 
-        </div>
+            </div>
+        </div> 
     </div>
 </div>
-
 <script type="text/javascript">
 var baseHttpPath = '<?= \yii\helpers\Url::base(TRUE) ?>';
 var staticPath = '<?= \Yii::$app->params['staticHttpPath'] ?>';
