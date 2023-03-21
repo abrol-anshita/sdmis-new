@@ -42,10 +42,12 @@ class ResultCorrectionController extends AppController
      * @return type
      */
     public function actionIndex(){
+        
 //         \common\models\StudentResultCorrection::processAfterResultCorrectionPayment([
 //                    'studentId' => 842321,
 //                    'studentFeeId' => 8849467,
 //                ]);exit;
+        throw new \components\exceptions\AppException('Result Correction is closed now');
         $mobileNo = Yii::$app->student->identity->mobile_no;
         $email = Yii::$app->student->identity->email;
         
