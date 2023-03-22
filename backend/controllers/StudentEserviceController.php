@@ -1742,12 +1742,9 @@ class StudentEserviceController extends AdminController
 
         $model = $this->findByModel($postParams['requestGuid']);
 
-        if (!Yii::$app->user->hasAdminRole() && $model->status == StudentEservice::STATUS_APPROVED) {
-            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
-        }
 
         if ($model->status == StudentEservice::STATUS_APPROVED) {
-            throw new \components\exceptions\AppException('Oops! This Request has been already approved. so you can not reject this request.');
+            throw new \components\exceptions\AppException('Oops! This Request has been already approved. so you cannot forward this request.');
         }
 
         $transaction = \Yii::$app->db->beginTransaction();
