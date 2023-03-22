@@ -134,6 +134,9 @@
                                         elseif ($model->status === common\models\StudentEService::STATUS_SUSPENDED) {
                                             return '<div class="check-status green__color">Suspended</div>';
                                         }
+                                        elseif ($model->status === common\models\StudentEService::STATUS_FORWARD_TO_COMPUTER_UNIT) {
+                                            return '<div class="check-status green__color">Forwarded to Computer Unit</div>';
+                                        }
                                         else {
                                             return '<div class="check-status red__color">Pending</div>';
                                         }
