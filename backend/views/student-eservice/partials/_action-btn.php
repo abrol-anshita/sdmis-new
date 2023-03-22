@@ -68,6 +68,7 @@ $studentModel = \common\models\Student::findById($model->student_id, $params);
                 && $model->status != StudentEservice::STATUS_REJECTED
                 && $model->status != StudentEservice::STATUS_FORWARDED
                 && $model->status != StudentEservice::STATUS_HIGHLIGHTED
+                && $model->status != StudentEservice::STATUS_FORWARD_TO_COMPUTER_UNIT
             ) :
             ?>
                 <li>
@@ -78,12 +79,17 @@ $studentModel = \common\models\Student::findById($model->student_id, $params);
             <?php endif; ?>
 
             
+            <?php if (
+                $model->status != StudentEservice::STATUS_FORWARD_TO_COMPUTER_UNIT
+                && $model->status != StudentEservice::STATUS_APPROVED
+            ) :
+            ?>
                 <li>
                     <a class="dropdown-item forwardToComputerUnit" href="javascript:;">
                         <i class="fa fa-share"></i>&nbsp;&nbsp;Forward to Computer Unit
                     </a>
                 </li>
-
+            <?php endif; ?>   
             <?php
             if (
                 Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()
@@ -118,12 +124,12 @@ $studentModel = \common\models\Student::findById($model->student_id, $params);
             <?php if (
                 ((Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()
                     || Yii::$app->user->hasSoSSSRole() || Yii::$app->user->hasStudentEserviceApproverRole()) && $model->status != StudentEservice::STATUS_APPROVED && $model->status != StudentEservice::STATUS_REJECTED)
-                || (Yii::$app->user->hasJDSSSRole() && $model->status != StudentEservice::STATUS_APPROVED && $model->status != StudentEservice::STATUS_REJECTED && $model->status != StudentEservice::STATUS_FORWARDED)
-                || (Yii::$app->user->hasSoSSSRole() && $model->status != StudentEservice::STATUS_APPROVED && $model->status != StudentEservice::STATUS_REJECTED && $model->status != StudentEservice::STATUS_FORWARDED && $model->status != StudentEservice::STATUS_FINALVERIFIED)
+                || (Yii::$app->user->hasJDSSSRole() && $model->status != StudentEservice::STATUS_APPROVED && $model->status != StudentEservice::STATUS_REJECTED && $model->status != StudentEservice::STATUS_FORWARDED  && $model->status != StudentEservice::STATUS_FORWARD_TO_COMPUTER_UNIT)
+                || (Yii::$app->user->hasSoSSSRole() && $model->status != StudentEservice::STATUS_APPROVED && $model->status != StudentEservice::STATUS_REJECTED && $model->status != StudentEservice::STATUS_FORWARDED && $model->status != StudentEservice::STATUS_FINALVERIFIED  && $model->status != StudentEservice::STATUS_FORWARD_TO_COMPUTER_UNIT)
                 || (Yii::$app->user->hasAsstSSSRole() && $model->status != StudentEservice::STATUS_APPROVED
                     && $model->status != StudentEservice::STATUS_REJECTED
                     && $model->status != StudentEservice::STATUS_FORWARDED
-                    && $model->status != StudentEservice::STATUS_FINALVERIFIED && $model->status != StudentEservice::STATUS_REVERIFIED)
+                    && $model->status != StudentEservice::STATUS_FINALVERIFIED && $model->status != StudentEservice::STATUS_REVERIFIED  && $model->status != StudentEservice::STATUS_FORWARD_TO_COMPUTER_UNIT)
                 ||  (Yii::$app->user->hasOnDemandMakerRole()
                     || Yii::$app->user->hasMakerRole()
                     || Yii::$app->user->hasVerifierRole()
