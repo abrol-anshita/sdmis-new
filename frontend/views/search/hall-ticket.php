@@ -242,9 +242,7 @@ $ip_address = \components\Helper::GetUserIp();
                                         <td align="center" style="  font-size:9pt; border-top: solid 0.264583333mm #000000; padding:2mm; text-align:center;"><?php $data = explode('-', $value['name']); echo $data[0] ?></td>
                                         <?php 
                                         $text = '';
-                                        if($data[0] == 332 && $value['date'] == '04-05-2022'){
-                                            $text = '  (kindly ignore if you have already appeared in the exam of this subject on 23rd April 2022)';
-                                        } ?>
+                                        ?>
                                         <td align="left" style="border-top: solid 0.264583333mm #000000; text-align: left; font-size:9pt; padding:2mm; border-left: solid 0.264583333mm #000000;"><?= !empty($text)? '*' : ''?> <?= $value['name'] . $text; ?></td>
                                         <td align="left" style="border-top: solid 0.264583333mm #000000; text-align: left; font-size:9pt; padding:2mm; border-left: solid 0.264583333mm #000000;"><?= $value['date'] ?></td>
                                     </tr>
@@ -296,7 +294,7 @@ $ip_address = \components\Helper::GetUserIp();
                             </tr>
                             <tr> 
                                 <td valign="top" align="left" style="width:15px; font-size:9pt; padding:1mm; line-height:150%;">3.</td>
-                                <td valign="top" align="left" style="font-size:9pt; padding:1mm; line-height:150%;">Theory Examination in INDIA will be from 2:30 PM to 5:30 PM and in other countries from 3:00 PM to 6:00 PM. The candidates must report minimum one hour before the commencement of the exam. </td>
+                                <td valign="top" align="left" style="font-size:9pt; padding:1mm; line-height:150%;">Theory Examination in India and Abroad will be as per the Time Schedule given in the table above. The candidate must reach atleast one hour before the commencement of the exam.</td>
                             </tr>
                             <tr> 
                                 <td valign="top" align="left" style="width:15px; font-size:9pt; padding:1mm; line-height:150%;">4.</td>

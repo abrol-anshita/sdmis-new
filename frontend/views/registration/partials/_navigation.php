@@ -458,6 +458,11 @@ use common\models\Student;
                                                     Practical Hall Ticket (March/April 2023)
                                                     </a>
                                                 </li> 
+                                                <li>
+                                                    <a href="<?= Url::toRoute(['/search']) ?>" target="_blank">
+                                                    Theory Hall Ticket (Public Exam - April/May 2023)
+                                                    </a>
+                                                </li> 
                                             <?php endif; ?>
                                             <?php if (!Yii::$app->student->isGuest && StudentExamSubject::hasPaymentAccess(Yii::$app->student->identity->id)): ?>
                                                 <li class="">
