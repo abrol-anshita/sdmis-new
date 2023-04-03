@@ -233,13 +233,14 @@ trait StudentResultEntryTrait
     
     private function _checkResultEntryOpen(){
         $entryOpen = true;
-        if (Yii::$app->user->hasStudyCenterRole())
-        {       
-            $entryOpen = \common\models\BlockDate::getAIObeValidity();
-        }
-       if(!$entryOpen){
-            throw new \components\exceptions\AppException(Yii::t('app', 'OBE Result Entry have been stopped'));
-        }
+//        if (Yii::$app->user->hasStudyCenterRole())
+//        {       
+//            $entryOpen = \common\models\BlockDate::getAIObeValidity();
+//        }
+//       if(!$entryOpen){
+//            throw new \components\exceptions\AppException(Yii::t('app', 'OBE Result Entry have been stopped'));
+//        }
+        
     }
      
 }
