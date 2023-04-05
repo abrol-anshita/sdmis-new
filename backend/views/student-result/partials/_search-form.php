@@ -108,6 +108,14 @@ $showSearchCls = (isset($searchParams['StudentResultGradeSearch']) && array_filt
             <div class="adm-c-button cml-10">
                <?= \yii\helpers\Html::submitButton('Search', ['class' => 'btn theme-button adm-u-pad15_22 text-light mb-1', 'type' => 'submit']) ?>
                <a href="<?= yii\helpers\Url::toRoute(['/' . Yii::$app->request->getPathInfo()]) ?>" class="btn btn-dark  adm-u-pad15_22 mb-1">Reset</a>
+               <?php if (\Yii::$app->user->hasAdminRole()): ?>
+               <input type="submit" class="btn btn-primary adm-u-pad10_30 theme-button ml-3 mb-3  theme-button" value="Export"
+                formaction="/student-result/export" />
+                <?php endif; ?>
+                <?php if (\Yii::$app->user->hasStudyCenterRole()): ?>
+               <input type="submit" class="btn btn-primary adm-u-pad10_30 theme-button ml-3 mb-3  theme-button" value="Export"
+                formaction="/modules/student-result/export" />
+                <?php endif; ?>
             </div>
         </diV>
      </div>

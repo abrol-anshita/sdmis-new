@@ -54,17 +54,26 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
                                         }
                                     ],
                                     [
+                                        'attribute' => 'ai_code',
+                                        'label' => 'Ai Code',
+                                        'filter' => false,
+                                        'sortLinkOptions' => ['class' => 'sort'],
+                                        
+                                    ],
+                                    [
                                         'attribute' => 'enrollment_no',
                                         'filter' => false,
                                         'sortLinkOptions' => ['class' => 'sort'],
                                         
                                     ],
                                     [
-                                        'attribute' => 'ai_code',
-                                        'label' => 'Ai Code',
+                                        'attribute' => 'stuName',
+                                        'label' => 'Student Name',
                                         'filter' => false,
                                         'sortLinkOptions' => ['class' => 'sort'],
-                                        
+                                        'value' => function ($model) {
+                                            return $model->stuName;
+                                        }
                                     ],
                                     [
                                         'attribute' => 'course_code',
