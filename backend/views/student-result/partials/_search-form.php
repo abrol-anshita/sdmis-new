@@ -113,8 +113,10 @@ $showSearchCls = (isset($searchParams['StudentResultGradeSearch']) && array_filt
                 formaction="/student-result/export" />
                 <?php endif; ?>
                 <?php if (\Yii::$app->user->hasStudyCenterRole()): ?>
-               <input type="submit" class="btn btn-primary adm-u-pad10_30 theme-button ml-3 mb-3  theme-button" value="Export"
+               <input type="submit" class="btn theme-button adm-u-pad15_22 text-light mb-1" value="Export CSV"
                 formaction="/modules/student-result/export" />
+               <input type="submit" class="btn theme-button adm-u-pad15_22 text-light mb-1" value="Print Pdf"
+                formaction="/modules/student-result/pdf-export" />
                 <?php endif; ?>
             </div>
         </diV>
