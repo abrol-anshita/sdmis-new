@@ -87,5 +87,21 @@ class StudentResultController extends AdminController
            throw new \components\exceptions\AppException($ex->getMessage());
         }
     }
-
+    
+    public function actionPdfExport()
+    {
+        $this->layout = false;
+        $model = new \common\models\search\StudentResultGradesSearch;
+            $model->study_center_id = $this->studyCenterId;
+            $searchParams = \Yii::$app->request->queryParams;
+            $records = $model->search($searchParams, TRUE);
+            if (empty($records)) {
+                throw new \components\exceptions\AppException(Yii::t('app', 'No Records found for export'));
+            }
+ 
+        return $this->render('pdf-export', [
+                    'searchModel' => $model,
+                    'dataProvider' => $records
+        ]);    
+    }
 }

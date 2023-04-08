@@ -1,120 +1,178 @@
-<?php
-
-use yii\helpers\Html;
-use yii\grid\GridView;
-use \yii\helpers\Url;
-$this->title = 'Student Result Manager';
-$noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
-$this->params['breadcrumb'][] = ['label' => 'Dashboard ', 'url' => Url::toRoute(['student-result/student-result'])];
-$this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
-$this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-search', 'url' => "javascript:;", 'class' => 'js-searchBreadcrumb'];
-
+ <?php
+//echo "<pre>";
+//print_r($dataProvider);exit;
 ?>
-<!-- Main container -->
-<?= \backend\widgets\breadcrumb\BreadcrumbWidget::widget() ?>
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+    <head>
+        <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+        <title>OBE(Open Basic Education)</title>
+        
+        <link rel="manifest" href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/favicon/manifest.json">
+        <meta name="msapplication-TileColor" content="#ffffff">
+        <meta name="msapplication-TileImage" content="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/favicon/ms-icon-144x144.png">
+        <meta name="theme-color" content="#ffffff">
+          
+        <link rel="stylesheet" type="text/css"  href="<?= Yii::$app->params['staticHttpPath'] ?>/dist/pdf/print.css?rel=<?= Yii::$app->params['cacheBustingTimestamp']?>"/>
+        <style>
+            * {
+                margin: 0px;
+                padding: 0px;
+                font-family: Arial, Helvetica, sans-serif;
+            }
+            body {
+                background: #fff !important;
+            }
+            img.icone {
+                width: 122px;
+                height: 140px;
+                overflow:hidden;
+                -webkit-object-fit: cover;
+                -moz-object-fit: cover;
+                -o-object-fit: cover;
+                -ms-object-fit: cover;
+                object-fit: cover;              
+            }
+            img.sign {
+                width: 50px;
+                height: 43px;
+                overflow:hidden;
+            }
+            .blueColor {
+                background: #333280;
+            }
+            .orangeColor {
+                background: #dd2a02;
+            }
 
-<div class="adm-c-mainContainer">
-    <div class="adm-c-alert__customized" >
-    <?= $this->render('/layouts/partials/flash-message.php') ?>
-</div>
-        <div class="adm-c-tableGrid  adm-c-tableGrid-xs design2">
-            <div class="adm-c-tableGrid__wrapper">
-                <div class="adm-c-tableGrid__wrapper__head">
-                   <?= $this->render('partials/_search-form.php', ['model' => $searchModel, 'url' => isset($searchUrl) ? $searchUrl : '']) ?>
-                </div>
-                    <section class="adm-c-tableGrid__container">
-                        <div class="table__structure table__structure-scrollable">
-                            <div class="table__structure__head">
-                            </div>
-                            <?php
+            @media print {
+                @page {
+                    background:#CCC;
+                    size:portrait;
+                }
+            }
+
+        </style>
+    </head>
+    <body>
+        <!-- page [[page_cu]]/[[page_nb]]-->
+        <div style="width:710px; padding:10px;  margin:auto; margin-top:5mm; border:1px #000 solid; ">
+            <table width="100%" cellspacing="0" cellpadding="0" style="width:100%">
+                <tr>
+                    <td width="100%"  valign="top" align="left">
+                        <table style="width:100%;" cellspacing="0" cellpadding="0">
+                            <tr> 
+                                <td style="width:100%; text-align: center;" valign="middle" >
+                                    <img align="center" src="https://dq4kzxd7fbbni.cloudfront.net/static/backend/dist/images/nios-logo-main.png" style="margin-left:10mm;"/>
+                                </td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+                
+                <tr>
+                    <td width="100%"  valign="top" align="left" style="padding-top:15px; padding-bottom:22px;">
+                        <table style="width:100%;" cellspacing="0" cellpadding="0">
+                            <tr>
+                                <td style="width:33.3%; padding:12px; text-align:left; color:#fff; font-size:11pt; font-weight:bold; border-top: 1px solid #3e3e3e; border-bottom: 1px solid #3e3e3e; border-left: 1px solid #3e3e3e; background:#3e3e3e none repeat scroll 0 0 !important;" valign="middle"><span class="exam--type">Date of Print - <?= $date = date(' M d Y'); ?></span></td>
+                                <td style="width:33.3%; padding:12px; text-align:right; color:#fff; font-size:11pt; font-weight:bold; border-top: 1px solid #3e3e3e; border-bottom: 1px solid #3e3e3e; border-left: 1px solid #3e3e3e; background:#3e3e3e none repeat scroll 0 0 !important;" valign="middle"><span class="exam--info">OBE (Open Basic Education)</span></td>
+                                <td style="width:33.3%; padding:12px; text-align:right; color:#fff; font-size:11pt; font-weight:bold; border-top: 1px solid #3e3e3e; border-bottom: 1px solid #3e3e3e; border-left: 1px solid #3e3e3e; background:#3e3e3e none repeat scroll 0 0 !important;" valign="middle"><span class="exam--info">Exam Year - <?= $year = date('M Y'); ?></span></td>
+                                 
+                            </tr>
+                        </table>
+                    </td>
+                </tr> 
+                
+                <tr>
+                    <td>
+                        <table width="100%" cellpadding="0" cellspacing="0">
+                            <tbody>
+                              <tr>
+                                <td width="50%" style="
+                                    background: #e3e4e4;
+                                    padding: 7px;
+                                    text-align: left;
+                                    font-size: 14px;
+                                    font-family: Arial, Helvetica, sans-serif;
+                                    font-weight: bold;
+                                  ">
+                                  Regional Centre - <?php echo $dataProvider[0]['rcName'] ?> - <?php echo $dataProvider[0]['regional_code'] ?>
+                                </td>
+                                <td width="50%" style="
+                                    background: #e3e4e4;
+                                    padding: 7px;
+                                    text-align: right;
+                                    font-size: 14px;
+                                    font-family: Arial, Helvetica, sans-serif;
+                                    font-weight: bold;
+                                  ">
+                                  AA Code - <?php echo $dataProvider[0]['ai_code'] ?>
+                                </td>
+                              </tr>
+                            </tbody>
+                          </table>
+                    </td>
+                </tr>
+                <tr>
+                    <td style="padding-top:5mm; padding-bottom:4mm"><table  cellspacing="0" style="width:100%;  border: solid 0.264583333mm #000000;">
+                            <tr> 
+                                <td  style="width: 3%; background: #efefef; font-size:8pt; font-weight:bold; padding:2mm; text-align:left;">
+                                    S.No
+                                </td>
+                                <td  style="width: 17%; background: #efefef; font-size:8pt; font-weight:bold; padding:2mm; text-align:left;">
+                                    Course Code/Name
+                                </td>
+                                <td  style="width: 18%; background: #efefef; font-size:8pt; font-weight:bold; padding:2mm; text-align:left;">
+                                    Enrollment No
+                                </td>
+                                <td  style=" width: 18%; background: #efefef; font-size:8pt; font-weight:bold; padding:2mm; text-align:left;">
+                                    Student Name
+                                </td>
+                                
+                                <td  style="width: 44%; background: #efefef; font-size:8pt; font-weight:bold; padding:2mm; text-align:left;">
+                                    Subject Grades
+                                </td>
+                                
+                            </tr> 
                             
-                            $gridView = GridView::begin([
-                                'tableOptions' => [
-                                    'class' => 'table'
-                                ],
-                                'dataProvider' => $dataProvider,
-                                'summary' => "<div class='summary'>Showing <b>{begin} - {end}</b> of <b>{totalCount}</b> items.</div>",
-                                'layout' => "<div class='summary adm-u-flexed adm-u-align-center adm-u-justify-btw cmb-15'><div class='grid__results-summary'>{summary}</div><div class='summary-actions'>{pager}</div></div><div class='adm-c-tableGrid__box table-responsive withScroll $noDataClass'>{items}</div><div class='summary adm-u-flexed adm-u-align-center adm-u-justify-btw cmb-15'><div class='grid__results-summary'>{summary}</div><div class='summary-actions'>{pager}</div></div>",
-                                'emptyTextOptions' => ['class' => 'empty text-center'],
-                                'formatter' => ['class' => 'yii\i18n\Formatter', 'nullDisplay' => ''],
-                                'pager' => [
-                                    'options' => ['class' =>  'pagination  cmr-10'],
-                                    'prevPageLabel' => 'Previous',
-                                    'nextPageLabel' => 'Next',
-                                    'linkOptions' => ['class' => 'page-link'],
-                                    'linkContainerOptions' => ['class' => 'page-item']
-                                ],
-                                'columns' => [
-                                    [
-                                        'attribute' => 'regional_code',
-                                        'filter' => false,
-                                        'sortLinkOptions' => ['class' => 'sort'],
-                                        'value' => function ($model) {
-                                            return $model->regional_code.'-'.$model->rcName;
-                                        }
-                                    ],
-                                    [
-                                        'attribute' => 'ai_code',
-                                        'label' => 'Ai Code',
-                                        'filter' => false,
-                                        'sortLinkOptions' => ['class' => 'sort'],
-                                        
-                                    ],
-                                    [
-                                        'attribute' => 'enrollment_no',
-                                        'filter' => false,
-                                        'sortLinkOptions' => ['class' => 'sort'],
-                                        
-                                    ],
-                                    [
-                                        'attribute' => 'stuName',
-                                        'label' => 'Student Name',
-                                        'filter' => false,
-                                        'sortLinkOptions' => ['class' => 'sort'],
-                                        'value' => function ($model) {
-                                            return $model->stuName;
-                                        }
-                                    ],
-                                    [
-                                        'attribute' => 'course_code',
-                                        'label' => 'Course Code/Name',
-                                        'filter' => false,
-                                        'sortLinkOptions' => ['class' => 'sort'],
-                                        'value' => function ($model) {
-                                            return $model->course_code.'-'.$model->course;
-                                        }
-                                    ],
-                                    
-                                    [
-                                        'attribute' => 'subjects_grade',
-                                        'label' => 'Subject Grades',
-                                        'filter' => false,
-                                        'sortLinkOptions' => ['class' => 'sort'],
-                                    ],
-                                    [
-                                        'attribute' => 'result_details',
-                                        'filter' => false,
-                                        'format' => 'raw',
-                                        'sortLinkOptions' => ['class' => 'sort'],
-                                        'value' => function ($model) {
-                                            if(Yii::$app->user->hasAdminRole()){
-                                                $url ='/study-center/result-details';
-                                            }else{
-                                                $url ='/modules/study-center/result-details';
-                                            }
-                                            return Html::a("<span class='badge badge-info'><span class='title'>Details</span></span>", [yii\helpers\Url::toRoute([$url, 'guid' => $model->guid])], ['class' => 'FeeDetail', 'title' => 'View Detail', 'target' => '_blank']);
-                                        }
-                                    ],
-                                    
-                                ],
-                            ]);
-
-                            $gridView->end();
-                            ?>
-                        </div>
-                    </section>
-                </div> 
-            </div>
+                           <?php 
+                           $i=1;
+                           if (!empty($dataProvider)) {
+                            foreach ($dataProvider as $data) { ?>
+                            <tr>
+                                <td valign="top" style="  font-size:8pt; border-top: solid 0.264583333mm #000000; padding:2mm; text-align:left;"><?=  $i++;?>                                        
+                                </td>
+                                <td valign="top" style="  font-size:8pt; border-top: solid 0.264583333mm #000000; padding:2mm; text-align:left;"><?= $data['course_code']."-".$data['course'] ?>                                       
+                                </td>
+                                <td valign="top" style="  font-size:8pt; border-top: solid 0.264583333mm #000000; padding:2mm; text-align:left;"><?= $data['enrollment_no']?>                                        
+                                </td>
+                                <td valign="top" style="  font-size:8pt; border-top: solid 0.264583333mm #000000; padding:2mm; text-align:left;"><?= $data['stuName']?>                                   </td>
+                                <td valign="top" style="  font-size:8pt; border-top: solid 0.264583333mm #000000; padding:2mm; text-align:left;"><?= $data['subjects_grade']?>                                 
+                                </td>
+                                </tr>
+                           <?php }
+                           }
+                           ?>    
+                        </table>
+                    </td>
+                </tr>
+                 
+                 
+                
+                 
+            </table>
         </div>
-    
-</div>
+        <div class="buttonSection" style="width:100%; text-align:center;">
+            <a href="javascript:;" class="print button blue button--small button--radius d-print-none">Print</a>
+            <a href="<?= yii\helpers\Url::toRoute(['search/hall-ticket']) ?>" style="background: #db524b none repeat scroll 0 0;">Back</a>
+        </div>
+
+       
+        <script type="text/javascript">
+            $('.print').on('click', function () {
+                window.print();
+            });
+        </script>
+
+    </body>
+</html>

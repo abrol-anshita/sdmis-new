@@ -41,5 +41,9 @@ class StudentResultController extends BaseStudentResultController
         
         return parent::actionExport();
     }
-
+    
+    public function actionPdfExport()
+    {
+        return parent::actionPdfExport();
+    }
 }
