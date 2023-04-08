@@ -167,7 +167,7 @@
             <a href="<?= yii\helpers\Url::toRoute(['search/hall-ticket']) ?>" style="background: #db524b none repeat scroll 0 0;">Back</a>
         </div>
 
-       
+       <?= $this->render('/layouts/partials/_javascript.php') ?>
         <script type="text/javascript">
             $('.print').on('click', function () {
                 window.print();
