@@ -42,7 +42,7 @@ class StudentResultGradesSearch extends \common\models\StudentResult
      * @return ActiveDataProvider
      */
     
-    public function search($params)
+    public function search($params, $isArray = false)
     {
         
         $this->load($params);
@@ -53,6 +53,7 @@ class StudentResultGradesSearch extends \common\models\StudentResult
             'study_center.code ai_code',
             'student.course_code', 
             'student.guid',
+            'student.name stuName',
             new \yii\db\Expression('CASE WHEN student.course_code = 11 THEN "Level A" WHEN student.course_code = 21 THEN "Level B" WHEN student.course_code = 31 THEN "Level C" END course' ),
             
             new \yii\db\Expression("GROUP_CONCAT(student_result.subject_code, '-', subject.name, ' : ',
@@ -110,6 +111,11 @@ class StudentResultGradesSearch extends \common\models\StudentResult
         if(isset($this->enrollment_no) && !empty($this->enrollment_no)){
             $query->andWhere('student.enrollment_no =:enrollNo', [':enrollNo' => $this->enrollment_no]);
         }
+        
+        if (isset($isArray)&& !empty($isArray)) {
+            return $query->asArray()->all();
+        }
+        
         //echo $query->createCommand()->rawSql;exit;
         return $dataProvider;
         

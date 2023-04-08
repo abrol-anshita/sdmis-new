@@ -29,4 +29,63 @@ class StudentResultController extends AdminController
         ]);
     }
 
+    public function actionExport()
+    {
+        try {
+            $model = new \common\models\search\StudentResultGradesSearch;
+            $model->study_center_id = $this->studyCenterId;
+            $searchParams = \Yii::$app->request->queryParams;
+            $records = $model->search($searchParams, TRUE);
+            if (empty($records)) {
+                throw new \components\exceptions\AppException(Yii::t('app', 'No Records found for export'));
+            }
+            
+            $filename = "Student_Result_".time().'.csv';
+            
+            $headerFields = [
+                0 => 'Regional Code',
+                1 => 'Ai Code',
+                2 => 'Enrollment No',
+                3 => 'Student Name',
+                4 => 'Course Code/Name',
+                5 => 'Subject Grades',
+            ];
+
+            $output = "";
+
+            for ($f = 0; $f < count($headerFields); $f++) {
+                $output .= '"' . $headerFields[$f] . '",';
+            }
+
+            $output .= "\r\n";
+
+            if (!empty($records)) {
+                foreach ($records as $data) {
+                    $output .= ('"' . $data['regional_code'] . ' - ' . $data['rcName']. '",');
+                    $output .= '"' . $data['ai_code'] . '",';
+                    $output .= '"' . $data['enrollment_no'] . '",';
+                    $output .= '"' . $data['stuName'] . '",';
+                    $output .= ('"' . $data['course_code'] . ' - ' . $data['course']. '",');
+                    
+                    if (isset($data['subjects_grade']) && !empty($data['subjects_grade'])) {
+                        $subjectGrades = explode(',',$data['subjects_grade']);
+                        foreach ($subjectGrades as $grades) {
+                            
+                           $output .= '"' . $grades . '",';
+                        }
+                    }
+                    $output .= "\r\n";
+                }
+            }
+
+            header('Content-Type: text/csv');
+            header('Content-Disposition: attachment; filename='.$filename);
+            echo $output; exit;
+        
+        }
+        catch (\Exception $ex) { 
+           throw new \components\exceptions\AppException($ex->getMessage());
+        }
+    }
+
 }

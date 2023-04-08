@@ -61,6 +61,7 @@ class StudentResult extends BaseStudentResult
     public $course;
     public $subjects_grade;
     public $guid;
+    public $stuName;
     
     /**
      * @inheritdoc
