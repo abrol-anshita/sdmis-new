@@ -2,17 +2,10 @@
 //echo "<pre>";
 //print_r($dataProvider);exit;
 ?>
-<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
 <html>
     <head>
-        <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
         <title>OBE(Open Basic Education)</title>
-        
         <link rel="manifest" href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/favicon/manifest.json">
-        <meta name="msapplication-TileColor" content="#ffffff">
-        <meta name="msapplication-TileImage" content="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/favicon/ms-icon-144x144.png">
-        <meta name="theme-color" content="#ffffff">
-          
         <link rel="stylesheet" type="text/css"  href="<?= Yii::$app->params['staticHttpPath'] ?>/dist/pdf/print.css?rel=<?= Yii::$app->params['cacheBustingTimestamp']?>"/>
         <style>
             * {
@@ -163,12 +156,11 @@
             </table>
         </div>
         <div class="buttonSection" style="width:100%; text-align:center;">
-            <a href="javascript:;" class="print button blue button--small button--radius d-print-none">Print</a>
+             <a onclick="window.print()" class="print button blue button--small button--radius d-print-none">Print</a>
             <a href="<?= yii\helpers\Url::toRoute(['search/hall-ticket']) ?>" style="background: #db524b none repeat scroll 0 0;">Back</a>
         </div>
 
-       <?= $this->render('/layouts/partials/_javascript.php') ?>
-        <script type="text/javascript">
+               <script type="text/javascript">
             $('.print').on('click', function () {
                 window.print();
             });
