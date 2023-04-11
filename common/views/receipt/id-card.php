@@ -234,7 +234,7 @@ size:portrait;
                               
                                 <tr>
                                     <td align="center" style="font-size:8pt; padding-top:1.2mm;  padding-bottom:2px; font-weight:bold; color:#000;">
-                                        <img src="<?= Yii::$app->params['staticHttpPath']?>/dist/pdf/images/sign-js-ad.jpg">
+                                        <img src="<?= Yii::$app->params['staticHttpPath']?>/dist/pdf/images/sign-js-ad-new.jpeg" style=" height: 35px;">
                                     </td>
                                 </tr>
                               
