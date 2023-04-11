@@ -15,27 +15,34 @@ include("includes/core/_global-header.php");
     <div class="row">
         <div class="col-12">
             <div class="ooschead">
-            Contact
+            Contact Us
             </div>
             <div class="row">
-                <div class="col-md-7">
+                <div class="col-md-6">
                     <div class="contact-text">
-                        <h3 class="contact-text__head">Office</h3>
+                        <h3 class="contact-text__head">PUBLISHER</h3>
                         <div class="contact-text__text">
                             <strong>National Institute of Open Schooling</strong><br/>
-                            An autonomous Institution under Department of School Education & Literacy, Ministry of Education, Government of India)<br/>
-                            A-24-25, Institutional Area, <br/>
-                            Sector-62, NOIDA-201309, <br/>
-                            Uttar Pradesh
+                            A-24-25, Institutional Area,<br/>
+                            Sector-62, NOIDA-201309,<br/>
+                            Uttar Pradesh<br/><br/>
+                            Website: www.nios.ac.in 
 
                         </div>
                     </div>
                 </div>
-                <div class="col-md-5">
+                <div class="col-md-6">
                     <div class="contact-text">
-                        <h3 class="contact-text__head">Email</h3>
+                        <h3 class="contact-text__head">CHIEF-EDITOR</h3>
                         <div class="contact-text__text">
-                            <strong>ijos@nios.ac.in</strong>
+                            <strong>Dr. Rajiv Kumar Singh</strong><br/>
+                            Director(Academic)<br/>
+                            National Institute of Open Schooling<br/>
+                            A-24-25, Institutional Area,<br/>
+                            Sector-62, NOIDA-201309,<br/>
+                            Uttar Pradesh<br/>
+                            Email: ijos@nios.ac.in <br/>
+                            Contact no-01204626903
                         </div>
                     </div>
                 </div>
