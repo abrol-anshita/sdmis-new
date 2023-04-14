@@ -1764,45 +1764,42 @@ class AuthController extends AdminController
             }
         }
 
-        $records = [];
-        $pages = new \yii\data\Pagination(['totalCount' => 0, 'pageSize' => \Yii::$app->params['paginationLimit']]);
         $queryParams = Yii::$app->request->queryParams;
-        if (!empty($queryParams)) {
-            $params = [];
+        
+        $params = [];
 
-            if (isset($queryParams['regionalCode']) && !empty($queryParams['regionalCode'])) {
-                $regionalCenterCode = $queryParams['regionalCode'];
-            }
-
-            if (isset($queryParams['studyCenterCode']) && !empty($queryParams['studyCenterCode'])) {
-                $studyCenterCode = $queryParams['studyCenterCode'];
-            }
-
-            if (!empty($queryParams) && (empty($queryParams['academicYearCode']) || empty($queryParams['blockCode']))) {
-                throw new \components\exceptions\AppException("Academic Year and Block can't be empty.");
-            }
-
-            $blockData = \common\models\BlockDate::getBlockAndAcademicYear($queryParams);
-
-            $params['offset'] = $pages->offset;
-            $params['limit'] = $pages->limit;
-
-            $params['forceCache'] = true;
-            $params['cacheTime'] = \common\components\caching\base\Cache::CACHE_FOR_1HR;
-
-            $records = \common\models\Student::getTmaAllocationAndEvaluationStatusReportAiWise($regionalCenterCode, $studyCenterCode, $params, $blockData);
-            $recordCountAll = count($records);
-            $pages = new \yii\data\Pagination(['totalCount' => $recordCountAll, 'pageSize' => \Yii::$app->params['paginationLimit']]);
-
-            
+        if (isset($queryParams['regionalCode']) && !empty($queryParams['regionalCode'])) {
+            $regionalCenterCode = $queryParams['regionalCode'];
         }
-        // die('sdfsdssssd');
+
+        if (isset($queryParams['studyCenterCode']) && !empty($queryParams['studyCenterCode'])) {
+            $studyCenterCode = $queryParams['studyCenterCode'];
+        }
+
+        if (!empty($queryParams) && (empty($queryParams['academicYearCode']) || empty($queryParams['blockCode']))) {
+            throw new \components\exceptions\AppException("Academic Year and Block can't be empty.");
+        }
+
+        $blockData = \common\models\BlockDate::getBlockAndAcademicYear($queryParams);
+
+        $records = [];
+
+        $recordCountParams = $params;
+        $recordCountParams['countOnly'] = true;
+        $recordCountAll = \common\models\Student::getTmaAllocationAndEvaluationStatusReportAiWise($regionalCenterCode, $studyCenterCode, $recordCountParams, $blockData);
+        $pages = new \yii\data\Pagination(['totalCount' => $recordCountAll, 'pageSize' => \Yii::$app->params['paginationLimit']]);
+
+        $params['offset'] = $pages->offset; 
+        $params['limit'] = $pages->limit;
+
+        $records = \common\models\Student::getTmaAllocationAndEvaluationStatusReportAiWise($regionalCenterCode, $studyCenterCode, $params, $blockData);
+
         return $this->render('tma-allocation-and-evaluation-status-report-ai-wise.php', [
             'records' =>  $records,
             'regionalCenterCode' => $regionalCenterCode,
             'studyCenterCode' => $studyCenterCode,
             'pages' =>  $pages,
-            'queryParam' => $queryParams
+            
         ]);
     }
 
