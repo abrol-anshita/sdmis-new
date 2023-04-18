@@ -829,8 +829,6 @@ TmaController.CreateUpdate = (function ($) {
         TmaController.tmaCommentRequired();
         TmaController.unallocateStudent();
         TmaController.bulkunallocateStudent();
-        TmaController.getSubjectExpertRC();
-        TmaController.getSubjectExpertStudyCentre();
     };
     return {
         init: function () {
