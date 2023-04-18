@@ -17,7 +17,7 @@ use common\models\Student;
                     <div class="navigation__wrapper-menu">
                         <div class="navigation__wrapper-menu-icon">Menu <i class="fa fa-bars"></i></div>
                         <ul class="menu-section">
-<?php if (Yii::$app->student->isGuest): ?>
+                        <?php if (Yii::$app->student->isGuest): ?>
                                 <li class="dropdown">
                                     <a href="javascript:;">Admission</a>
                                     <ul class="sub-menu"> 
@@ -235,7 +235,11 @@ use common\models\Student;
                                                         </li> 
                                                     </ul>
                                                 </li>
-                                                
+                                                <li>
+                                                    <a href="http://ggt.nios.ac.in"> 
+                                                        GGT  
+                                                    </a>
+                                                </li>
                                                  <li class="dropdown">
                                                     <a href="javascript:;"> 
                                                         Jamiat Ulama-i-Hind Project
