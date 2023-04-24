@@ -1495,7 +1495,7 @@ class StudentController extends \backend\controllers\AdminController
     
     public function actionQueueTransaction()
     {
-        if (!Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasAdminRole()) {
+        if (!Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasAdminRole() || !Yii::$app->user->hasMakerRole() || !Yii::$app->user->hasVerifierRole() || !Yii::$app->user->hasStudyCenterRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         $guid = Yii::$app->request->post('guid');
