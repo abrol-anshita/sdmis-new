@@ -840,6 +840,8 @@ $this->title = 'Dashboard';
                         <h1 class="title">TMA Status</h1>
                         <table class="table">
                             <?php $subjects = \common\models\StudentSubject::findByStudentId(Yii::$app->student->identity->id, [
+                                'selectCols' => ['student_subject.*', 'subject.code', 'subject.is_vocational'],
+                                'joinSubject' => 'innerJoin',
                                 'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
                                 'notToc' => 1
                             ]); 
@@ -865,8 +867,16 @@ $this->title = 'Dashboard';
                                         <th scope="row"><?= ++$key; ?></th>
                                         <td><?= $subject['subject_code'].'-'. \common\models\Subject::getName($subject['subject_code']); ?></td>
                                         <td>
-                                            <?= $subject['result'] != StudentSubject::IS_RESULT_PASS && !empty(StudentSubject::getTmsStatus()[$subject['tma_received']]) ? 
-                                                StudentSubject::getTmsStatus()[$subject['tma_received']] : '-';
+                                            <?php
+                                                if($subject['is_vocational'] == 1){
+                                                    $tmaReceivedStatus = 'TMA Not Applicable';
+                                                }else{
+                                                    $tmaReceivedStatus = StudentSubject::getTmsStatus()[$subject['tma_received']] ;
+                                                }
+                                                
+                                                echo $subject['result'] != StudentSubject::IS_RESULT_PASS && !empty(StudentSubject::getTmsStatus()[$subject['tma_received']]) ? 
+                                                $tmaReceivedStatus : '-';
+                                            
                                             ?>
                                         </td>
                                         <td>

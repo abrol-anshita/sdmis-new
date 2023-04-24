@@ -291,6 +291,12 @@ class StudentSubject extends BaseStudentSubject
 
         }
 
+        if (isset($params['joinSubject'])) {
+            $modelAQ->{$params['joinSubject']}('subject', 'subject.code = student_subject.subject_code');
+
+        }
+        
+
         if (isset($params['joinRegional'])) {
             $modelAQ->{$params['joinRegional']}('regional', 'regional.code = student.regional_code');
 
