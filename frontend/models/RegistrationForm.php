@@ -645,7 +645,7 @@ class RegistrationForm extends \yii\base\Model
     public static function getCCIIdentityType()
     {
         return [
-            Student::IDENTITY_CCI => 'CCI Tracking ID'
+            Student::IDENTITY_TYPE_CCI => 'CCI Tracking ID'
         ];
     }
     
