@@ -105,7 +105,7 @@ class RegistrationController extends AppController
         if (empty(Yii::$app->request->get('stream_code')) || empty(Yii::$app->request->get('block_code'))) {
             return $this->redirect(['home']);
         }
-        
+       
         $blockCode = \common\models\Block::getActiveBlock(Yii::$app->request->get('stream_code'));
         $academic_year_code = \common\models\AcademicYear::getActiveAcademicYearCode(Yii::$app->request->get('stream_code'));
         

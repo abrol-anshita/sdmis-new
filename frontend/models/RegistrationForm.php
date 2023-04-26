@@ -630,17 +630,25 @@ class RegistrationForm extends \yii\base\Model
             'ddu_gky_token_no_or_candidate_id' => 'DDU-GKY token no/Candidate ID',
             'iti_registration_no' => 'ITI Registration No',
             // 'iti_enrollment_no' => 'ITI Enrollment No',
-            Student::IDENTITY_TYPE_TEJASVANI => 'Tejasvani Enrollment No'
+            Student::IDENTITY_TYPE_TEJASVANI => 'Tejasvani Enrollment No',
+            Student::IDENTITY_TYPE_CCI => 'CCI Tracking ID'
         ];
     }
     
-     public static function getTejaswiniIdentityType()
+    public static function getTejaswiniIdentityType()
     {
         return [
             Student::IDENTITY_TYPE_TEJASVANI => 'Tejaswini Enrollment No'
         ];
     }
 
+    public static function getCCIIdentityType()
+    {
+        return [
+            Student::IDENTITY_CCI => 'CCI Tracking ID'
+        ];
+    }
+    
     public static function getGender()
     {
         return [

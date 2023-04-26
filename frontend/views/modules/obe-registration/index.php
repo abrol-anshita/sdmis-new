@@ -29,6 +29,9 @@ $form = ActiveForm::begin([
    if(!empty($model->is_special_category) && $model->is_special_category == Student::SPECIAL_CATEGORY_TEJASVINI):
        $identityTypes = \frontend\models\RegistrationForm::getTejaswiniIdentityType();
    endif;
+    if(!empty($model->is_special_category) && $model->is_special_category == Student::SPECIAL_CATEGORY_CORRECTION_HOME):
+                $identityTypes = \frontend\models\RegistrationForm::getCCIIdentityType();
+    endif;
           
 ?>
 <div class="container">

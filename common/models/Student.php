@@ -127,6 +127,8 @@ class Student extends BaseStudent implements IdentityInterface
     
     const IDENTITY_TYPE_TEJASVANI = 'tejasvani_no';
     
+    const IDENTITY_TYPE_CCI = 'cci_tracking_id';
+    
     public $jobError;
     public $data = '';
 
