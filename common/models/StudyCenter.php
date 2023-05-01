@@ -56,6 +56,7 @@ class StudyCenter extends BaseStudyCenter {
     
     const STATUS_ACTIVE = 1;
     const STATUS_INACTIVE = 0;
+    const STATUS_DISACCREDITED = 2;
     
     const AI_NAME_CHANGE = 1;
     const AI_NAME_CORRECTION = 2;
@@ -326,6 +327,10 @@ class StudyCenter extends BaseStudyCenter {
         
         if (isset($params['isNotActive'])) {
             $modelAQ->andWhere(self::tableName() . '.is_active = 0');
+        }
+        
+        if (isset($params['isDisaccredited'])) {
+            $modelAQ->andWhere(self::tableName() . '.is_active = 2');
         }
         
         if (isset($params['isJail'])) {
