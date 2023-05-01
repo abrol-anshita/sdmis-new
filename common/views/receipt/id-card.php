@@ -267,6 +267,11 @@ size:portrait;
         </table>
 </td>
 <td align="left"  valign="top" style="width:1mm">&nbsp;</td>
+</tr>
+<tr>
+    <td align="left"  valign="top" style="width:105mm;height:5mm">
+</tr>
+<tr>
 <td align="left"  valign="top" style="width:105mm">
 <table  cellspacing="0" cellpadding="0" style="width:105mm;">
           <tr>
@@ -297,7 +302,12 @@ size:portrait;
                                   <td valign="top" width="100%" style="width:100%; ">
                                   <table style="width:100%; padding-bottom:1mm;" cellspacing="0" cellpadding="0">
                                       <tr>
-                                        <td style="width: 68%;  padding-top:2mm; font-size:10pt;" valign="top"  align="left">
+                                        <td style="width: 33%;  font-size:10pt;  color:#000" valign="top" align="left">
+                                        <div style="width:120px; padding-top:2mm; text-align:center;">
+                                          <img src="../static/dist/images/new_qrcode.jpeg" width="100" height="100" class="code">
+                                        </div>
+                                        </td>
+                                        <td style="width: 33%;  padding-top:2mm; font-size:10pt;" valign="top"  align="left">
 
                                          <table width="100%" cellspacing="0" cellpadding="0">
 
@@ -330,7 +340,7 @@ size:portrait;
                                          </table>
 
                                         </td>
-                                        <td style="width: 32%;  font-size:10pt;  color:#000" valign="top" align="left">
+                                        <td style="width: 33%;  font-size:10pt;  color:#000" valign="top" align="left">
                                         <div style="width:120px; padding-top:2mm; text-align:center;">
                                           <img align="center" src="<?= yii\helpers\Url::toRoute([$qrAction, 'params' => $params]);?>"  width="100" height="100" class="code"/> 
                                         </div>
@@ -364,18 +374,18 @@ size:portrait;
 </td>
 </tr>
 </table>
-</div>
+    <?php if(empty($pdf)): ?>
+    <button onclick="printIt()" class="print" style="background:#56bdea; padding:2mm 8mm; cursor: pointer; margin: 30px auto 15px auto; border: 0; text-align:center;  font-size:11pt;  font-weight:bold; color:#fff;">Print</button>
 
-<?php if(empty($pdf)): ?>
-<div class="buttonSection" style="width:100%; text-align:center;">
-    <a href="javascript:;" class="print" onclick="printIt()">Print</a>
-</div>
 <script type="text/javascript">
    function printIt() {
     window.print();
   }
 </script>
 <?php endif; ?>
+</div>
+
+
 
 </body>
 </html>
