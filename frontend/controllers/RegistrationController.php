@@ -1330,7 +1330,10 @@ class RegistrationController extends AppController
             if ($model->status != "" && $model->status == \common\models\StudyCenter::STATUS_INACTIVE) {
                 $params['isNotActive'] = true;
             }
-
+            if ($model->status == \common\models\StudyCenter::STATUS_DISACCREDITED) {
+                $params['isDisaccredited'] = $model->status;
+            }
+            
             if (!empty($model->stream_code)) {
                 if (strlen($model->stream_code) > 1) {
                     $arr = str_split($model->stream_code);

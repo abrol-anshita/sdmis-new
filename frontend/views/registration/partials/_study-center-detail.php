@@ -15,7 +15,16 @@ $genderList = StudyCenter::getGenderForList();
     <div class="studycenter__main-content--tile">
         <div class="ai-data">
             <?= $key++.". ". $value['name']?>
-            <span class="ai-code"><?= $value['code']?><?= $value['is_active'] == StudyCenter::STATUS_ACTIVE ? ' <span class="text-primary">(Active)</span>' : ' <span class="text-danger">(Inactive)</span>' ?></span>
+            <span class="ai-code"><?= $value['code']?>
+                <?php
+                    if($value['is_active'] == StudyCenter::STATUS_ACTIVE){
+                        echo ' <span class="text-primary">(Active)</span>';
+                    }elseif($value['is_active'] == StudyCenter::STATUS_DISACCREDITED){
+                        echo ' <span class="text-danger">(Disaccredited)</span>';
+                    }else{
+                        echo ' <span class="text-danger">(Inactive)</span>';
+                    }
+                ?>
         </div>
         <div class="ai-address">
             <p><?= $value['address1']?> <?= !empty($value['address2']) ? ' '.$value['address2'] : ''?>  <?= !empty($value['address3']) ? ' '. $value['address3'] : '' ?></p>
