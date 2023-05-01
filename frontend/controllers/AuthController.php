@@ -272,6 +272,18 @@ class AuthController extends AppController
                         throw new \components\exceptions\AppException('No Active block found for stream 1');
                     }
                 }
+                if($studyCenterModel['category'] == \common\models\StudyCenter::CATEGORY_OBE){
+
+                    if (empty($streamCode)) {
+                        $streamCode = \common\models\Stream::STREAM_5CODE;
+                    }
+                    $blockCode = \common\models\Block::getActiveBlock($streamCode);
+            
+                    if (empty($blockCode)) {
+                        throw new \components\exceptions\AppException('No Active block found for stream 1');
+                    }
+
+                }
 
                 if ($studyCenterModel['study_center_type'] == \common\models\StudyCenter::TYPE_OOSC) {
                     if ($streamCode == \common\models\Stream::STREAM_5CODE) {
