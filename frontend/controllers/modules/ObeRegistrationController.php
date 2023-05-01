@@ -834,7 +834,7 @@ class ObeRegistrationController extends AppController
                 return $this->redirect(Url::toRoute(['/modules/obe-registration/index', 'stream_code' => Stream::STREAM_5CODE, 'block_code' => $block_code,  'is_special_category' => $special_category,'token' => $token]) );
             }
 
-            if($special_category != Student::SPECIAL_CATEGORY_CORRECTION_HOME && $model->project_password == RegistrationForm::PROJECT_CH_PASSWORD){
+            if($special_category == Student::SPECIAL_CATEGORY_CORRECTION_HOME && $model->project_password == RegistrationForm::PROJECT_CH_PASSWORD){
                 return $this->redirect(Url::toRoute(['/modules/obe-registration/index', 'stream_code' => Stream::STREAM_5CODE, 'block_code' => $block_code,  'is_special_category' => $special_category,'token' => $token]) );
             }
             
