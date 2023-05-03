@@ -994,15 +994,7 @@ $this->title = 'Dashboard';
                                     </ul>
                                 </td>
                             </tr>
-                            <tr>
-                                 <td> 
-                                    <ul>
-                                        <li>NIOS - Scheme of Admission </li>
-                                        <li>Duration 19:14 Minutes</li>
-                                        <li class="secondary_course"><a target="_blank" href ="https://youtu.be/NpNZ-BbiLag" style="color:blue">https://youtu.be/NpNZ-BbiLag</a></li>
-                                   </ul>
-                                </td>
-                            </tr>
+                            
                             <tr>
                                  <td> 
                                     <ul>
@@ -1010,6 +1002,15 @@ $this->title = 'Dashboard';
                                         <li>Duration 05:55 Minutes</li>
                                         <li class="secondary_course"><a target="_blank" href ="https://youtu.be/t-zPWbChjuQ" style="color:blue">https://youtu.be/t-zPWbChjuQ</a></li>
                                     </ul>
+                                </td>
+                            </tr>
+                            <tr>
+                                 <td> 
+                                    <ul>
+                                        <li>NIOS - Admission Fee - Stream 1 </li>
+                                        <li>Duration 05:09 Minutes</li>
+                                        <li class="secondary_course"><a target="_blank" href ="https://youtu.be/kGd-2OBcdH4" style="color:blue">https://youtu.be/kGd-2OBcdH4</a></li>
+                                   </ul>
                                 </td>
                             </tr>
                             <tr>
