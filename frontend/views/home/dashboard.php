@@ -880,7 +880,9 @@ $this->title = 'Dashboard';
                                                 if($subject['is_vocational'] == 1){
                                                     $tmaReceivedStatus = 'TMA Not Applicable';
                                                 }else{
+                                                    if(isset($subject['tma_received'])){
                                                     $tmaReceivedStatus = StudentSubject::getTmsStatus()[$subject['tma_received']] ;
+                                                    }
                                                 }
                                                 
                                                 echo $subject['result'] != StudentSubject::IS_RESULT_PASS && !empty(StudentSubject::getTmsStatus()[$subject['tma_received']]) ? 
