@@ -203,6 +203,15 @@ $this->title = 'Dashboard';
 
                                 </div>
                                 <div class="counters__wrapper__main">
+                                    <div class="counters__wrapper__main--tile clr9"> 
+                                        <div class="counters__wrapper__main--tile--icon"><span class="fa fa-sticky-note"></span></div>
+                                        <div class="counters__wrapper__main--tile--title" style="font-size:1.2rem">
+                                            Informative Video about Admission, Fee, TMA, PCP,</br> ToC, Exams and Results
+                                        </div>
+                                        <div class="counters__wrapper__main--tile__action">
+                                             <a class="counters__wrapper__main--tile__action--item" href="javascript:;" data-toggle="modal" data-target="#informativeLinks"><span class="fa fa-book"></span> Click here to view links</a>
+                                        </div>
+                                    </div> 
                                     <div class="counters__wrapper__main--tile clr1"> 
                                         <div class="counters__wrapper__main--tile--icon"><span class="fa fa-sticky-note"></span></div>
                                         <div class="counters__wrapper__main--tile--title">
@@ -931,6 +940,87 @@ $this->title = 'Dashboard';
                                  <?php endforeach;?>   
                             <?php endif;?>
                             </tbody>
+                        </table>
+                    </div>
+                </div> 
+            </div>
+        </div>
+    </div>
+</div>
+<!--End TMA Status model-->
+<div class="modal__wrapper">
+    <!-- The Modal -->
+    <div class="modal" id="informativeLinks">
+        <div class="modal-dialog" style="max-width: 1050px;">
+            <div class="modal-content"> 
+                <button type="button" class="close" data-dismiss="modal">&times;</button> 
+
+                <!-- Modal body -->
+                <div class="modal-body">
+                    <div class="centre__content">
+                        <h1 class="title">NIOS Informative Videos</h1>
+                        <table class="table">
+                           
+                              <tr>
+                                  <th scope="col">
+                                      Given below are some of the links for NIOS Informative Videos related with NIOS courses, scheme of admissions, admission sessions, admission fee for stream 1, 2, 3 and 4 (on-demand exams) and admission eligibility etc. 
+                                  </th>
+                                  
+                              </tr>
+                              <tr>
+                                 <td> 
+                                    <ul>
+                                        <li>NIOS - Courses and Official Websites</li>
+                                        <li>Duration 08:33 Minutes</li>
+                                        <li class="secondary_course"><a target="_blank" href ="https://youtu.be/4sXRDxXwhJA" style="color:blue">https://youtu.be/4sXRDxXwhJA</a></li>
+                                    </ul>
+                                </td>
+                            </tr>
+                           <tr>
+                                 <td> 
+                                    <ul>
+                                        <li>NIOS - Admission Sessions </li>
+                                        <li>Duration 04:59 Minutes</li>
+                                        <li class="secondary_course"><a target="_blank" href ="https://youtu.be/UyQC-SweW0E" style="color:blue">https://youtu.be/UyQC-SweW0E</a></li>
+                                    </ul>
+                                </td>
+                            </tr>
+                            <tr>
+                                 <td> 
+                                    <ul>
+                                        <li>NIOS - Scheme of Admission </li>
+                                        <li>Duration 19:14 Minutes</li>
+                                        <li class="secondary_course"><a target="_blank" href ="https://youtu.be/NpNZ-BbiLag" style="color:blue">https://youtu.be/NpNZ-BbiLag</a></li>
+                                    </ul>
+                                </td>
+                            </tr>
+                            <tr>
+                                 <td> 
+                                    <ul>
+                                        <li>NIOS - Scheme of Admission </li>
+                                        <li>Duration 19:14 Minutes</li>
+                                        <li class="secondary_course"><a target="_blank" href ="https://youtu.be/NpNZ-BbiLag" style="color:blue">https://youtu.be/NpNZ-BbiLag</a></li>
+                                   </ul>
+                                </td>
+                            </tr>
+                            <tr>
+                                 <td> 
+                                    <ul>
+                                        <li>NIOS - Admisison Eligibility for Sec. and Sr. Sec. courses</li>
+                                        <li>Duration 05:55 Minutes</li>
+                                        <li class="secondary_course"><a target="_blank" href ="https://youtu.be/t-zPWbChjuQ" style="color:blue">https://youtu.be/t-zPWbChjuQ</a></li>
+                                    </ul>
+                                </td>
+                            </tr>
+                            <tr>
+                                 <td> 
+                                    <ul>
+                                        <li>NIOS - Admission Fee - Stream 2, 3 and 4 </li>
+                                        <li>Duration 10:48 Minutes</li>
+                                        <li class="secondary_course"><a target="_blank" href ="https://youtu.be/76a6J32Rlks" style="color:blue">https://youtu.be/76a6J32Rlks</a></li>
+                                    </ul>
+                                </td>
+                            </tr>
                         </table>
                     </div>
                 </div> 
