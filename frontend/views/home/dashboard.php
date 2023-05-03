@@ -206,7 +206,7 @@ $this->title = 'Dashboard';
                                     <div class="counters__wrapper__main--tile clr9"> 
                                         <div class="counters__wrapper__main--tile--icon"><span class="fa fa-sticky-note"></span></div>
                                         <div class="counters__wrapper__main--tile--title" style="font-size:1.2rem">
-                                            Informative Video about Admission, Fee, TMA, PCP,</br> ToC, Exams and Results
+                                            Informative Video about Admission, Fee, TMA, PCP,<br> ToC, Exams and Results
                                         </div>
                                         <div class="counters__wrapper__main--tile__action">
                                              <a class="counters__wrapper__main--tile__action--item" href="javascript:;" data-toggle="modal" data-target="#informativeLinks"><span class="fa fa-book"></span> Click here to view links</a>
