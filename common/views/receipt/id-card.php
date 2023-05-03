@@ -72,7 +72,7 @@ img.sign {
 }
 
 img.code {
-  width:100px;
+  width:80px;
   height: auto;
 }
 .blueColor {
@@ -234,12 +234,12 @@ size:portrait;
                               
                                 <tr>
                                     <td align="center" style="font-size:8pt; padding-top:1.2mm;  padding-bottom:2px; font-weight:bold; color:#000;">
-                                        <img src="<?= Yii::$app->params['staticHttpPath']?>/dist/pdf/images/sign-js-ad-new.jpeg" style=" height: 35px;">
+                                        <img src="<?= Yii::$app->params['staticHttpPath']?>/dist/pdf/images/sign-js-sd.jpg">
                                     </td>
                                 </tr>
                               
                               <tr>
-                                <td align="center" style="font-size:8pt;  padding-bottom:2px; font-weight:bold; color:#000;">AD (SSS)</td>
+                                <td align="center" style="font-size:8pt;  padding-bottom:2px; font-weight:bold; color:#000;">JD (SSS)</td>
                               </tr>
                               
                             </table>
@@ -267,11 +267,6 @@ size:portrait;
         </table>
 </td>
 <td align="left"  valign="top" style="width:1mm">&nbsp;</td>
-</tr>
-<tr>
-    <td align="left"  valign="top" style="width:105mm;height:5mm">
-</tr>
-<tr>
 <td align="left"  valign="top" style="width:105mm">
 <table  cellspacing="0" cellpadding="0" style="width:105mm;">
           <tr>
@@ -288,63 +283,65 @@ size:portrait;
              
                 <table width="100%" cellspacing="0" cellpadding="0">
                     <tr>
-                        <td style="padding:2mm; height: 185px; padding-bottom:0mm;">
+                        <td valign="top" style="padding:2mm; height: 185px; padding-bottom:0mm;">
                              <table width="100%" cellspacing="0" cellpadding="0">
                                 <tr>
-                                    <td valign="top" style="width:100%; height: 62px; font-size:8.5pt; color:#202070; font-weight: bold; line-height:120%; text-align:center;">
-                                        Regional Centre: <?= $model->regionalCode->name ?><br/>
-                                        <?= $model->regionalCode->address;  ?>
+                                    <td valign="top" style="width:100%; height:30px; font-size:8.5pt; color:#202070; font-weight: bold; line-height:120%; text-align:center;">
+                                         Regional Centre: <?= $model->regionalCode->name ?><br/>
+                                        <?= $model->regionalCode->address;  ?>                                   
                                     </td>
                                 </tr>
                               </table>
-                              <table width="100%" cellspacing="0" cellpadding="0">
+                             <table width="100%" cellspacing="0" cellpadding="0">
                                 <tr>
                                   <td valign="top" width="100%" style="width:100%; ">
                                   <table style="width:100%; padding-bottom:1mm;" cellspacing="0" cellpadding="0">
                                       <tr>
-                                        <td style="width: 33%;  font-size:10pt;  color:#000" valign="top" align="left">
-                                        <div style="width:120px; padding-top:2mm; text-align:center;">
-                                          <img src="../static/dist/images/new_qrcode.jpeg" width="100" height="100" class="code">
-                                        </div>
+                                        <td style="width: 25%;  font-size:10pt;  color:#000" valign="top" align="left">
+                                          <div style="width:80px; padding-top:2mm; text-align:center;">
+                                            <img align="center" src="../static/dist/images/new_qrcode.jpeg"  width="80" height="80" class="code"/> 
+                                          </div>
+                                          </td>
+                                        <td style="width: 50%;  padding-top:2mm; font-size:10pt;" valign="top"  align="left">
+
+                                     
+                                          <table width="100%" cellspacing="0" cellpadding="0">
+
+
+
+                                            <tr>
+                                            <td valign="top" colspan="2" align="left"><div  style="font-size:10pt; font-weight:bold;">Note</div></td>
+                                            </tr>
+    
+                                            <tr>
+                                            <td valign="top" colspan="2"><div  style="height:2mm;"></div></td>
+                                            </tr>
+    
+                                             <tr>
+                                            <td valign="top" align="left"><div  style="font-size:8pt; font-weight:bold;">1.</div></td>
+                                            <td valign="top" align="left"><div  style="font-size:8pt; line-height:130%;">Valid for 5 years from the year <br/>of Registration</div></td>
+                                            </tr>
+    
+    
+                                            <tr>
+                                            <td valign="top" colspan="2"><div  style=" height:2mm;"></div></td>
+                                            </tr>
+    
+                                             <tr>
+                                            <td valign="top" align="left"><div  style="font-size:8pt; font-weight:bold;">2.</div></td>
+                                            <td valign="top" align="left"><div  style="font-size:8pt; line-height:130%;">You will be allowed only twice to download the icard from the dashboard. After that the download of the icard will be charged @Rs.100/- each times.</div></td>
+                                            </tr>
+    
+    
+                                             </table>
                                         </td>
-                                        <td style="width: 33%;  padding-top:2mm; font-size:10pt;" valign="top"  align="left">
 
-                                         <table width="100%" cellspacing="0" cellpadding="0">
-
-
-
-                                        <tr>
-                                        <td valign="top" colspan="2" align="left"><div  style=" width:255px;  font-size:10pt; font-weight:bold;">Note</div></td>
-                                        </tr>
-
-                                        <tr>
-                                        <td valign="top" colspan="2"><div  style=" height:2mm;"></div></td>
-                                        </tr>
-
-                                         <tr>
-                                        <td valign="top" align="left"><div  style="width:25px;font-size:8pt; font-weight:bold;">1.</div></td>
-                                        <td valign="top" align="left"><div  style="width:230px;font-size:8pt; line-height:130%;">Valid for 5 years from the year of Registration</div></td>
-                                        </tr>
-
-
-                                        <tr>
-                                        <td valign="top" colspan="2"><div  style=" height:2mm;"></div></td>
-                                        </tr>
-
-                                         <tr>
-                                        <td valign="top" align="left"><div  style="width:25px;font-size:8pt; font-weight:bold;">2.</div></td>
-                                        <td valign="top" align="left"><div  style="width:230px;font-size:8pt; line-height:130%;">You will be allowed only twice to download the icard from the dashboard. After that the download of the icard will be charged @Rs.100/- each times.</div></td>
-                                        </tr>
-
-
-                                         </table>
-
-                                        </td>
-                                        <td style="width: 33%;  font-size:10pt;  color:#000" valign="top" align="left">
-                                        <div style="width:120px; padding-top:2mm; text-align:center;">
-                                          <img align="center" src="<?= yii\helpers\Url::toRoute([$qrAction, 'params' => $params]);?>"  width="100" height="100" class="code"/> 
-                                        </div>
-                                        </td>
+                                        <td style="width: 25%;  font-size:10pt;  color:#000" valign="top" align="right">
+                                          <div style="width:80px; padding-top:2mm; text-align:center;">
+                                           <img align="center" src="<?= yii\helpers\Url::toRoute([$qrAction, 'params' => $params]);?>"  width="80" height="80" class="code"/> 
+                            </div>
+                                          </td>
+                                       
 
                                       </tr>
                                     </table></td>
@@ -374,18 +371,16 @@ size:portrait;
 </td>
 </tr>
 </table>
-    <?php if(empty($pdf)): ?>
-    <button onclick="printIt()" class="print" style="background:#56bdea; padding:2mm 8mm; cursor: pointer; margin: 30px auto 15px auto; border: 0; text-align:center;  font-size:11pt;  font-weight:bold; color:#fff;">Print</button>
+</div>
 
+<div class="buttonSection" style="width:100%; text-align:center;">
+    <a href="javascript:;" class="print" onclick="printIt()">Print</a>
+</div>
 <script type="text/javascript">
    function printIt() {
     window.print();
   }
 </script>
-<?php endif; ?>
-</div>
-
-
 
 </body>
 </html>
