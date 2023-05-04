@@ -5,6 +5,19 @@ use common\models\OtherFee;
 use yii\helpers\Url;
 
 $this->title = "Dashboard";
+if (Yii::$app->user->hasStudyCenterRole()) {
+//Dashboard Popup shown to all AI start
+    if( Yii::$app->session->has('ai_logged_in_dashboard_notification') && (Yii::$app->session['ai_logged_in_dashboard_notification'])){
+        $js =<<<JS
+            $(document).ready(function(){
+                $('#dashboardImageModalForAllAI').modal('show');
+        });
+        JS;
+        $this->registerJs($js, $this::POS_END);
+        Yii::$app->session->remove('ai_logged_in_dashboard_notification');
+    }
+}
+//Dashboard Popup shown to all AI end
 if (!Yii::$app->user->hasStudyCenterRole()) {
     $this->registerJs("HomeController.secondaryDashboard(" . $secondary['graph']['xLabels'] . ", " . $secondary['graph']['graphData'] . ", " . $secondary['graph']['graphPaidData'] . ");");
     $this->registerJs("HomeController.srSecondaryDashboard(" . $srSecondary['graph']['xLabels'] . ", " . $srSecondary['graph']['graphData'] . ", ". $srSecondary['graph']['graphPaidData'] . ");");
@@ -186,3 +199,4 @@ else {
         </div>
     </div>
 </div>
+<?= $this->render('partials/image_modal.php') ?>

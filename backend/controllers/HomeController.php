@@ -64,6 +64,7 @@ class HomeController extends AdminController
 
             $params['studyCenterId'] = $userConnectionModel['study_center_id'];
             $params['isNotNullStudyCenter'] = true;
+            Yii::$app->session->set('ai_logged_in_dashboard_notification', true);
         }
 
         if (Yii::$app->user->hasNodalCenterRole()) {

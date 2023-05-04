@@ -84,6 +84,9 @@ class AuthController extends AdminController
                 if (Yii::$app->user->hasProjectManagerRole()) {
                     return $this->redirect(\yii\helpers\Url::toRoute(['modules/project-manager/index']));
                 }
+                if (Yii::$app->user->hasStudyCenterRole()) {
+                    Yii::$app->session->set('ai_logged_in_dashboard_notification', true);
+                }
                 return $this->redirect(\Yii::$app->homeUrl);
             }
             $this->setErrorMessage(\components\Helper::convertModelErrorsToString($model->getErrors()));
