@@ -78,7 +78,7 @@
                     <h2 class="head">Important Section</h2>
                     <ul class="itemlist">
                         <li class="item">
-                            <a class="link" href="javascript:;">  
+                            <a href=" https://nios.ac.in/student-information-section/prospectus.aspx" target="_blank"> 
                                 <div class="imgwrap">
                                     <img class="u-img" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/obe/prospectus-icon.png"/>
                                 </div>
@@ -86,7 +86,7 @@
                             </a>
                         </li>
                         <li class="item">
-                            <a class="link" href="javascript:;">  
+                            <a href="/registration/locate-study-center">  
                                 <div class="imgwrap">
                                     <img class="u-img" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/obe/img2.png"/>
                                 </div>
@@ -94,7 +94,7 @@
                             </a>
                         </li>
                         <li class="item">
-                            <a class="link" href="javascript:;">  
+                            <a href="/modules/obe-registration/index?stream_code=5&block_code=51">  
                                 <div class="imgwrap">
                                     <img class="u-img" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/obe/img3.png"/>
                                 </div>
@@ -102,7 +102,7 @@
                             </a>
                         </li>
                         <li class="item">
-                            <a class="link" href="javascript:;">  
+                            <a href="https://nios.ac.in/departmentsunits/academic/open-basic-education-(obe)/obesimen.aspx" target="_blank">  
                                 <div class="imgwrap">
                                     <img class="u-img" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/obe/img4.png"/>
                                 </div>
@@ -110,7 +110,7 @@
                             </a>
                         </li>
                         <li class="item">
-                            <a class="link" href="javascript:;">  
+                            <a href="https://nios.ac.in//departmentsunits/academic/open-basic-education-(obe).aspx" target="_blank">  
                                 <div class="imgwrap">
                                     <img class="u-img" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/obe/img5.png"/>
                                 </div>
@@ -118,7 +118,7 @@
                             </a>
                         </li>
                         <li class="item">
-                            <a class="link" href="javascript:;">  
+                            <a href="https://nios.ac.in//departmentsunits/academic/open-basic-education-(obe).aspx" target="_blank">  
                                 <div class="imgwrap">
                                     <img class="u-img" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/obe/img6.png"/>
                                 </div>
@@ -126,7 +126,7 @@
                             </a>
                         </li>
                         <li class="item">
-                            <a class="link" href="javascript:;">  
+                            <a href="https://nios.ac.in//departmentsunits/academic/open-basic-education-(obe).aspx" target="_blank">  
                                 <div class="imgwrap">
                                     <img class="u-img" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/obe/img7.png"/>
                                 </div>
@@ -134,7 +134,7 @@
                             </a>
                         </li>
                         <li class="item">
-                            <a class="link" href="javascript:;">  
+                            <a href="https://nios.ac.in//departmentsunits/academic/open-basic-education-(obe).aspx" target="_blank"> 
                                 <div class="imgwrap">
                                     <img class="u-img" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/obe/img8.png"/>
                                 </div>

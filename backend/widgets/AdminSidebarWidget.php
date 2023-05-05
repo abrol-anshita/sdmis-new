@@ -1315,7 +1315,7 @@ class AdminSidebarWidget extends Widget
             'examcenter' => [
                 'icon' => 'fa fa-server',
                 'url' => 'javascript:void(0);',
-                'name' => 'Exam Center Manager',
+                'name' => 'On Demand Manager',
                 'children' => [
                     [
                         'icon' => 'fa fa-server',
