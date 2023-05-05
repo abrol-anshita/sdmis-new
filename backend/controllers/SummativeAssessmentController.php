@@ -31,7 +31,7 @@ class SummativeAssessmentController extends AdminController
         // if ($examDates == FALSE || empty($examDates)) {
         //     $this->isEditable = false;
         // }
-        throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        //throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         return parent::beforeAction($action);
     }
 
