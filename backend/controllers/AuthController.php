@@ -2071,17 +2071,19 @@ class AuthController extends AdminController
 
     public function actionSubjectWiseNumberOfStudentsReport()
     {
-
-        $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
-
+        $this->layout = "public-report";
         $regionalCenterCode = null;
+        
+        if (!empty(Yii::$app->user->id)) {
+            $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
 
-        if (Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole()) {
-            if ($userConnectionModel == NULL || empty($userConnectionModel['regional_code'])) {
-                throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+            if (Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole()) {
+                if ($userConnectionModel == NULL || empty($userConnectionModel['regional_code'])) {
+                    throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+                }
+
+                $regionalCenterCode = $userConnectionModel['regional_code'];
             }
-
-            $regionalCenterCode = $userConnectionModel['regional_code'];
         }
 
         $queryParams = Yii::$app->request->queryParams;
