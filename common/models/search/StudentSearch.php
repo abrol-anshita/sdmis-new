@@ -62,6 +62,7 @@ class StudentSearch extends \common\models\Student
     public $form_step;
     public $admission_category;
     public $is_deleted;
+    public $religion_id;
     
     public $paid = FALSE;    
     public $approved = FALSE;
@@ -105,7 +106,7 @@ class StudentSearch extends \common\models\Student
             [['course_code', 'stream_code', 'state_code', 'medium_code', 'is_existing_learner', 'is_toc', 'is_deleted', 'status', 
                 'regional_code', 'study_center_id', 'is_books_sent', 'application_status', 'pay_status', 
                 'previous_board', 'short_fee','part_admission', 'doc_status', 'admission_type', 'academic_year_code', 
-                'verified_by', 'approved_by', 'applied_eservice', 'result_status', 'e_service_id', 'marksheet_received', 'form_step', 'admission_category', 'vos_pay_status'], 'integer']
+                'verified_by', 'approved_by', 'applied_eservice', 'result_status', 'e_service_id', 'marksheet_received', 'form_step', 'admission_category', 'vos_pay_status','religion_id'], 'integer']
         ];
     }
 
@@ -142,7 +143,7 @@ class StudentSearch extends \common\models\Student
             ],
             'sort' => [
                 'attributes' => [
-                    'application_status', 'created_on','reference_no', 'name', 'father_name', 'mother_name', 'stream_code', 'course_code', 'medium_code', 'enrollment_no', 'email', 'mobile_no',
+                    'application_status','religion_id', 'created_on','reference_no', 'name', 'father_name', 'mother_name', 'stream_code', 'course_code', 'medium_code', 'enrollment_no', 'email', 'mobile_no',
                     'state_code' => [
                         'asc' => ['state.name' => SORT_ASC],
                         'desc' => ['state.name' => SORT_DESC],
@@ -355,6 +356,9 @@ class StudentSearch extends \common\models\Student
             }
             if(!empty($this->admission_type) && $this->admission_type == self::IS_TEJASWINI)    {
                 $query->andwhere('student.is_special_category = :isSpecialCategory', [':isSpecialCategory' => Student::SPECIAL_CATEGORY_TEJASVINI]);
+            }           
+            if(!empty($this->religion_id)){
+             $query->andWhere('student.religion_id = :isReligionId', [':isReligionId' => $this->religion_id]);    
             }
         }
 
