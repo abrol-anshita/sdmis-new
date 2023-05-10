@@ -129,7 +129,7 @@
                 <input type="hidden" name="format" value="pdf">
                 <button type="button" class="button blue submitStudentFromDigiLocker classSubmitBtn" data-format="xml">Compare Data</button>
                 <button type="button" class="button blue submitStudentFromDigiLocker classSubmitBtn" data-format="pdf">Download Marksheet</button>
-                <button type="button" class="button blue submitStudentFromDigiLocker classSubmitBtn" data-format="json">Result Details</Details></button>
+                <button type="button" class="button blue submitStudentFromDigiLocker classSubmitBtn" data-format="result">Result Details</Details></button>
               </div>
               <?php ActiveForm::end(); ?>
             </div>
