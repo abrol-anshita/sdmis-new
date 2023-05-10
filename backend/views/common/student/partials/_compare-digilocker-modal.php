@@ -41,40 +41,40 @@ $studentDocuments = StudentDocument::findByStudentId($model->id, $docParams);
                 <?php endforeach; ?>
               </td>
               <td style="text-align: center;">
-                <?php if(isset($data['Photo']) && !empty($data['Photo'])): ?>
-                <img width="225px" src="data:image/gif;base64,<?=($data['Photo'])?>" width="250px">
+                <?php if(isset($data['IssuedTo']['Person']['Photo']) && !empty($data['IssuedTo']['Person']['Photo'])): ?>
+                <img width="225px" src="data:image/gif;base64,<?=($data['IssuedTo']['Person']['Photo'])?>" width="250px">
                 <?php endif;?>
               </td>
             </tr>
             <tr>
               <td>Name</td>
               <td><?=$model->name?></td>
-              <td><?=$data['name']?></td>
+              <td><?=$data['IssuedTo']['Person']['@attributes']['name']?></td>
             </tr>
             <tr>
               <td>Father Name</td>
               <td><?=$model->father_name?></td>
-              <td><?=$data['swd']?></td>
+              <td><?=$data['IssuedTo']['Person']['@attributes']['swd']?></td>
             </tr>
             <tr>
               <td>Mother Name</td>
               <td><?=$model->mother_name?></td>
-              <td><?=$data['motherName']?></td>
+              <td><?=$data['IssuedTo']['Person']['@attributes']['motherName']?></td>
             </tr>
             <tr>
               <td>Date of Birth</td>
               <td><?=date('d-m-Y', strtotime($model->date_of_birth))?></td>
-              <td><?=$data['dob']?></td>
+              <td><?=$data['IssuedTo']['Person']['@attributes']['dob']?></td>
             </tr>
             <tr>
               <td>Gender</td>
               <td><?=ucfirst($model->gender)?></td>
-              <td><?=$data['gender']?></td>
+              <td><?=$data['IssuedTo']['Person']['@attributes']['gender']?></td>
             </tr>
             <tr>
               <td>Religion</td>
               <td><?=\common\models\ListType::getListTypeName($model->religion_id)?></td>
-              <td><?=$data['religion']?></td>
+              <td><?=$data['IssuedTo']['Person']['@attributes']['religion']?></td>
             </tr>
           </tbody>
         </table>
