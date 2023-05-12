@@ -865,6 +865,9 @@ class StudyCenter extends BaseStudyCenter {
             'academicYearCode' => $studentModel->academic_year_code,
             'orderBy' => ['study_center.name' => SORT_ASC],
         ];
+        if($studentModel->is_special_category != Student::SPECIAL_CATEGORY_CORRECTION_HOME){
+            $params['studyCenterType'] != self::TYPE_IS_CORRECTIONHOME;
+        }
 
         if($studentModel->disability_id !== ListType::DISABILITY_NOT_APPLICABLE || in_array($studentModel->disadvantage_group_id , ListType::getDisadvantageGroupForSAIED())){
             unset($params['isDisabled']);
