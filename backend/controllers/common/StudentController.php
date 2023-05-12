@@ -2088,6 +2088,27 @@ class StudentController extends \backend\controllers\AdminController
             ]);
             exit;
         }
+        if (Yii::$app->request->post('format') == 'result') {
+            header("Content-type:application/json");
+            if (is_array($resp) && isset($resp['error'])) {
+                echo json_encode([
+                    'success' => 0,
+                    'error' => $resp['error'] . ': ' . $resp['errorDescription']
+                ]);
+                exit;    
+            }
+
+            $modalHtml = $this->renderPartial('/common/student/partials/_digilocker-result-modal', [
+                'model' => $model,
+                'data' => $resp
+            ]);
+            
+            echo json_encode([
+                'success' => 1,
+                'modalHtml' => $modalHtml
+            ]);
+            exit;
+        }
         if (is_array($resp) && isset($resp['error'])) {
             $this->setErrorMessage($resp['error'] . ': ' . $resp['errorDescription']);
             return $this->redirect('/student/view-details?guid=' . $guid);

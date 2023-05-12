@@ -104,20 +104,24 @@ class DigiLocker extends \yii\base\Component
 
     private function prepareBody($body) {        
         if ($this->format == 'xml') {
-            $data = [];
+            // $data = ['person' => [], ['performance']];
             $xmlObj = simplexml_load_string($body);
-            foreach($xmlObj->IssuedTo->Person->attributes() as $key=>$valObject) {
-                $data[$key] = (string) $valObject;
+            if (!is_object($xmlObj)) {
+                return false;
             }
-            $data['Photo'] = '';
-            // var_dump($xmlObj->IssuedTo->Person->Photo);
-            if (isset($xmlObj->IssuedTo->Person->Photo)) {
-                foreach($xmlObj->IssuedTo->Person->Photo->attributes() as $pk => $pv) {
-                    // $data['Photo'][$pk] = (string) $pv;
-                }
-                $data['Photo'] = (string) $xmlObj->IssuedTo->Person->Photo;
-            }            
-            return $data;
+            $json = json_encode($xmlObj);
+            return json_decode($json, TRUE);
+            // foreach($xmlObj->IssuedTo->Person->attributes() as $key=>$valObject) {
+            //     $data[$key] = (string) $valObject;
+            // }
+            // $data['Photo'] = '';
+            // if (isset($xmlObj->IssuedTo->Person->Photo)) {
+            //     foreach($xmlObj->IssuedTo->Person->Photo->attributes() as $pk => $pv) {
+            //         // $data['Photo'][$pk] = (string) $pv;
+            //     }
+            //     $data['Photo'] = (string) $xmlObj->IssuedTo->Person->Photo;
+            // }            
+            // return $data;
         }
         return $body;
     }

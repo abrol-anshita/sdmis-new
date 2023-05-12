@@ -5,7 +5,7 @@
 <?php if($model->x_board == \common\models\Board::CBSE_BOARD_CODE || $model->previous_board == \common\models\Board::CBSE_BOARD_CODE):?>
 
 <div id="studentDigiLockerModal"  class="modal modal__wrapper fade" tabindex="-1" role="dialog" aria-labelledby="gridSystemModalLabel">
-  <div class="modal-dialog" role="document">
+  <div class="modal-dialog" role="document" style="max-width:60%">
     <div class="modal-content">
       <div class="modal-header">
         <button type="button" class="close" data-dismiss="modal" aria-label="Close"> <span aria-hidden="true">&times;</span> </button>
@@ -72,6 +72,7 @@
                 <input type="hidden" name="guid" value="<?=$model->guid?>">
                 <button type="button" class="button blue submitStudentFromDigiLocker classSubmitBtn" data-format="xml">Compare Data</button>
                 <button type="button" class="button blue submitStudentFromDigiLocker classSubmitBtn"  data-format="pdf">Download Marksheet</button>
+                <button type="button" class="button blue submitStudentFromDigiLocker classSubmitBtn"  data-format="result">Result Details</Details></button>
               </div>
               <?php ActiveForm::end(); ?>
             </div>
@@ -128,6 +129,7 @@
                 <input type="hidden" name="format" value="pdf">
                 <button type="button" class="button blue submitStudentFromDigiLocker classSubmitBtn" data-format="xml">Compare Data</button>
                 <button type="button" class="button blue submitStudentFromDigiLocker classSubmitBtn" data-format="pdf">Download Marksheet</button>
+                <button type="button" class="button blue submitStudentFromDigiLocker classSubmitBtn" data-format="result">Result Details</Details></button>
               </div>
               <?php ActiveForm::end(); ?>
             </div>
