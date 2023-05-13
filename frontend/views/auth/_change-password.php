@@ -16,6 +16,9 @@ $this->params['breadcrumbs'][] = $this->title;
         'autocomplete' => 'off'
     ]]); ?>
 <div class="login__content is__form">
+    <div class="adm-c-alert__customized" style="position:relative;top:-20px;left:-30px;">
+       <?= $this->render('/layouts/partials/flash-message.php') ?>
+      </div>
     <form class="login__content-form">
         <h3 class="login__content-form-title">Change Your Password</h3>
         <?=
