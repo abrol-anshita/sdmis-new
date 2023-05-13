@@ -48,7 +48,7 @@ class ChangePasswordForm extends Model
         return [
             [['new_password', 'confirm_new_password'], 'required'],
             ['confirm_new_password', 'compare', 'compareAttribute' => 'new_password'],
-            ['new_password', 'match', 'pattern' => Helper::passwordRegex(), 'message' => 'Password must be 8 chanacter long, contain at least one lower and upper case chanacter, one special character and a digit.'],
+            ['new_password', 'match', 'pattern' => Helper::passwordRegex(), 'message' => 'Password must be 8 character long, contain at least one lower and upper case chanacter, one special character and a digit.'],
         ];
     }
     
@@ -60,8 +60,9 @@ class ChangePasswordForm extends Model
     public function resetPassword()
     {
         $student = $this->getStudent();
+        $student->password = $this->new_password;
         $student->setPassword($this->new_password);
-        return $student->save(false);
+        return $student->save(true);
     }
     
     /**

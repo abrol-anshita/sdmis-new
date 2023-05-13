@@ -1,11 +1,8 @@
 <?php
-
 use yii\helpers\Html;
 use yii\bootstrap\ActiveForm;
-
-$this->title = 'Reset Password';
-$this->params['breadcrumbs'][] = $this->title;
 ?>
+
 <?php $form = ActiveForm::begin([
     'id' => 'reset-password-form',
     'options'=>[

@@ -143,7 +143,8 @@ class Student extends BaseStudent implements IdentityInterface
     public $subjectName;
     public $mediumName;
     public $tma_medium_code;
-
+    public $password;
+    public $prevData = null;
     /**
      * @inheritdoc
      */
@@ -239,6 +240,48 @@ class Student extends BaseStudent implements IdentityInterface
         }
         return parent::afterSave($insert, $changedAttributes);
     }
+    
+    public function beforeSave($insert)
+    {
+        if (!$insert) {
+            $this->prevData = Student::findById($this->id);
+            if($this->prevData['password_hash'] != $this->password_hash){
+                $this->old_password3 = $this->old_password2;
+                $this->old_password2 = $this->old_password1;
+                $this->old_password1 = md5($this->password);
+            }
+           
+        }
+        
+
+        return parent::beforeSave($insert);
+    }
+    
+        public function afterValidate()
+    {
+       if(!empty($this->id)) {
+        $student = Student::findById($this->id);
+        //print_r(md5($this->password));die;
+        if(!empty($student) && !empty($this->password)) {  
+        // echo  md5($this->password) .':'. $student['password_hash1'];die;
+            if(!empty($student['old_password1']) &&  md5($this->password)  === $student['old_password1']) {
+                $this->addError('password', 'Sorry,  System cannot be allowed to use last 3 password again.'); 
+                return FALSE;
+            }
+            if(!empty($student['old_password2'])  &&  md5($this->password)  === $student['old_password2']) {
+                $this->addError('password', 'Sorry,  System cannot be allowed to use last 3 password again.'); 
+                return FALSE;
+            }
+            if(!empty($student['old_password3']) &&  md5($this->password)  === $student['old_password3']) {
+                $this->addError('password', 'Sorry,  System cannot be allowed to use last 3 password again.'); 
+                return FALSE;
+            }
+        }
+      }
+        
+        return parent::afterValidate();
+    }
+   
 
     /**
      * @inheritdoc
