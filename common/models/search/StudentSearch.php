@@ -358,7 +358,7 @@ class StudentSearch extends \common\models\Student
                 $query->andwhere('student.is_special_category = :isSpecialCategory', [':isSpecialCategory' => Student::SPECIAL_CATEGORY_TEJASVINI]);
             }           
             if(!empty($this->religion_id)){
-             $query->andWhere('student.religion_id = :isReligionId', [':isReligionId' => $this->religion_id]);    
+             $query->andWhere('student.religion_id = :isreligionId', [':isreligionId' => $this->religion_id]);    
             }
         }
 

@@ -870,8 +870,8 @@ class Student extends BaseStudent implements IdentityInterface
             $modelAQ->andWhere($tableName . '.is_special_category =:isSpecialCategory', [':isSpecialCategory' => $params['isSpecialCategory']]);
         }
         
-        if (isset($params['isReligionId'])) {
-            $modelAQ->andWhere($tableName . '.religion_id =:isReligionId', [':isReligionId' => $params['isReligionId']]);
+        if (isset($params['isreligionId'])) {
+            $modelAQ->andWhere($tableName . '.religion_id =:isreligionId', [':isreligionId' => $params['isreligionId']]);
         }
         
         if (isset($params['formStep'])) {
