@@ -886,6 +886,10 @@ class Student extends BaseStudent implements IdentityInterface
         if (isset($params['isDeleted'])) {
             $modelAQ->andWhere($tableName . '.is_deleted =:isDeleted', [':isDeleted' => $params['isDeleted']]);
         }
+
+        if (isset($params['admissionType'])) {
+            $modelAQ->andWhere($tableName . '.admission_type =:admissionType', [':admissionType' => $params['admissionType']]);
+        }
         
         $rawSql = $modelAQ->createCommand()->getRawSql();
         if($rawSql == 'SELECT `student`.* FROM `student`'){

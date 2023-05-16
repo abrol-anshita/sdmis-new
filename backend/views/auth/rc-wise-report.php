@@ -16,13 +16,14 @@ foreach ($queryParam as $key => $value) {
 $queryString =  substr($queryString, 0, -1);
 
 $academicList = common\models\AcademicYear::getAcademicYearsForFilter();
+$admissionType = \common\models\Student::getAdmissionType();
 $this->title = "Regional centre wise admission data status";
 
-$this->registerJs("$(document).ready(function () {
-    $('select').on('change', '', function (e) {
-        $('#rc-wise-report').submit();
-    });
-})");
+// $this->registerJs("$(document).ready(function () {
+//     $('select').on('change', '', function (e) {
+//         $('#rc-wise-report').submit();
+//     });
+// })");
 ?>
 <div class="adm-c-mainContainer">
     <div class="row">
@@ -114,6 +115,20 @@ $this->registerJs("$(document).ready(function () {
                                 <div class="form-group dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
                                     <div class="form-group ">
 
+                                        <select class="chzn-select" name="admissionType">
+                                        <option value="">Admission Type</option>
+                                        <?php foreach ($admissionType as $type => $text): ?>
+                                            <option value="<?= $type ?>" <?= (isset($queryParam['admissionType']) && $queryParam['admissionType'] == $type) ? 'selected' : '' ?>><?= $text ?></option>
+                                        <?php endforeach; ?>
+                                        </select>
+                                        
+                                    </div>            
+                                </div>
+                            </div>
+                            <div class="form-grider design1">
+                                <div class="form-group dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+                                    <div class="form-group ">
+
                                         <select class="chzn-select" name="order">
                                             <option value="<?= 'SORT_ASC' ?>" <?= (isset($queryParam['order']) && $queryParam['order'] == 'SORT_ASC') ? 'selected' : '' ?>>SORT_ASC</option>
                                             <option value="<?= 'SORT_DESC' ?>" <?= (isset($queryParam['order']) && $queryParam['order'] == 'SORT_DESC') ? 'selected' : '' ?>>SORT_DESC</option>
@@ -125,6 +140,7 @@ $this->registerJs("$(document).ready(function () {
                             
                             <div class="filters-wrapper__action">
                                 <div class="adm-c-button cml-10">
+                                    <?= \yii\helpers\Html::submitButton('Search', ['class' => 'btn theme-button adm-u-pad15_22 text-light mb-1', 'style'=>"background: #193170;", 'type' => 'submit']) ?>
                                     <a href="<?= \yii\helpers\Url::toRoute(['auth/rc-wise-report']) ?>" class="btn btn-dark  adm-u-pad15_22 mb-1" style="color: #fff;">Reset</a>
                                 </div>
                             </div>
