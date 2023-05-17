@@ -316,6 +316,16 @@
                                 ],
 
                                 [
+                                    'attribute' => 'religion_id',
+                                    'label' => 'Religion',
+                                    'filter' => false,
+                                    'sortLinkOptions' => ['class' => 'sort'],
+                                    'value' => function ($model) {
+                                        return isset($model->religion->name) ? $model->religion->name: '';
+                                    }
+                                ],
+
+                                [
                                     'attribute' => 'medium_code',
                                     'label' => 'Medium',
                                     'filter' => false,
