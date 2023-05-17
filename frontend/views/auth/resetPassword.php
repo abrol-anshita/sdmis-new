@@ -8,6 +8,8 @@ use yii\bootstrap\ActiveForm;
 
 $this->title = 'Reset Password';
 $this->params['breadcrumbs'][] = $this->title;
+
+$this->registerJs("AuthController.encryptReset()");
 ?>
 <?php $form = ActiveForm::begin([
     'id' => 'reset-password-form',
