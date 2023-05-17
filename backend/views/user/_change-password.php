@@ -3,6 +3,8 @@ use yii\helpers\Url;
 use yii\helpers\Html;
 use yii\bootstrap\ActiveForm;
 
+$this->registerJs("UserController.encrypt()");
+
 $this->title = "Change Password";
 $this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
 ?>

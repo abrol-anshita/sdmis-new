@@ -112,6 +112,10 @@ class UserController extends AdminController
         $userModel = $this->findByModel($guid);
         if (Yii::$app->request->isPost) {
             $postParams = Yii::$app->request->post();
+            
+            $postParams['UserForm']['password'] = Security::cryptoAesDecrypt($postParams['UserForm']['password'], Yii::$app->params['hashKey']);
+            $postParams['UserForm']['verifypassword'] = Security::cryptoAesDecrypt($postParams['UserForm']['verifypassword'], Yii::$app->params['hashKey']);
+            
             if ($model->load($postParams) && $model->resetPassword($guid)) {
                 Yii::$app->session->setFlash('success', 'User Password has been changed successfully.');
                 return $this->redirect(\yii\helpers\Url::toRoute(['user/index']));
