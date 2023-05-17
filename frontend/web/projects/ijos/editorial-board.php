@@ -172,7 +172,7 @@ include("includes/core/_global-header.php");
           <div class="c-martyrs__listitem-item">
             <div class="imgwrap"><img class="u-img" src="../dist/images/board-image.png" /> </div>
             <div class="content">
-              <h3 class="head">Dr B K Rai</h3>
+              <h3 class="head">Dr. B K Rai</h3>
               <h3 class="subhead">Deputy Director</h3>
               <p class="detail">Academic in the IJOS editorial board</p>
             </div>
