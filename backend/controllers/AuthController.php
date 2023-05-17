@@ -239,8 +239,8 @@ class AuthController extends AdminController
             $params['courseCode'] = $queryParams['course'];
         }
 
-        if (isset($queryParams['admissionType']) && !empty($queryParams['admissionType'])) {
-            $params['admissionType'] = $queryParams['admissionType'];
+        if (isset($queryParams['isSpecialCategory']) && !empty($queryParams['isSpecialCategory'])) {
+            $params['isSpecialCategory'] = $queryParams['isSpecialCategory'];
         }
 
         if (isset($queryParams['academicYearCode']) && !empty($queryParams['academicYearCode'])) {
