@@ -200,7 +200,7 @@ include("includes/core/_global-header.php");
               <h3 class="subhead">Deputy Director(Academic)  </h3>
               <p class="detail">NIOS </p>
               <p class="detail">Room No.302, NIOS,A-24-25, Sector 62, NOIDA, Uttar Pradesh-201309 </p>
-              <p class="detail">Contact No-0120-4626907, Email: sukantamahapatra@nios.ac.in </p>
+              <p class="detail">Contact No-0120-4626907, Email: bkrai@nios.ac.in </p>
             </div>
           </div>
           <div class="c-martyrs__listitem-item">
