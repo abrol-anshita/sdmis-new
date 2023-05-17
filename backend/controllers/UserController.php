@@ -5,6 +5,7 @@ use Yii;
 use common\models\User;
 use common\models\caching\ModelCache;
 use common\models\Permission;
+use components\Security;
 /**
  * Description of UserController
  *
@@ -84,7 +85,12 @@ class UserController extends AdminController
         $model->attributes = $userModel->attributes;
 
         if (Yii::$app->request->isPost) {
-            if ($model->load(Yii::$app->request->post()) && $model->validate() && $model->save()) {
+            $postParams = Yii::$app->request->post();
+            
+            $postParams['UserForm']['password'] = Security::cryptoAesDecrypt($postParams['UserForm']['password'], Yii::$app->params['hashKey']);
+            $postParams['UserForm']['verifypassword'] = Security::cryptoAesDecrypt($postParams['UserForm']['verifypassword'], Yii::$app->params['hashKey']);
+            
+            if ($model->load($postParams) && $model->validate() && $model->save()) {
                 $this->setSuccessMessage('User has been updated successfully.');
                 return $this->redirect(\yii\helpers\Url::toRoute(['user/index']));
             }
