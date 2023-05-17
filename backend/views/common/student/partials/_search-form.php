@@ -749,7 +749,8 @@ $form = yii\bootstrap\ActiveForm::begin([
                         $form->field($model, 'religion_id', [
                             'template' => "{label}\n{input}\n{hint}\n{error}",
                         ])->dropDownList(
-                                \common\models\ListType::getReligionDropdown(),
+                                \common\models\ListType::getDisabilityDropdown(['type' => \common\models\ListType::RELIGION
+                                ]),
                                 ['class' => 'chzn-select', 'prompt' => 'Select Religion']
                         )->label(FALSE);
                     ?>
