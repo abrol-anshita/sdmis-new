@@ -741,7 +741,7 @@ $form = yii\bootstrap\ActiveForm::begin([
                 </div>
             </div>
         </div>
-        <div class="form-grider design1" data-index='43'>
+                <div class="form-grider design1" data-index='43'>
             <div class="cop-form--container">
                 <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
 
@@ -749,8 +749,7 @@ $form = yii\bootstrap\ActiveForm::begin([
                         $form->field($model, 'religion_id', [
                             'template' => "{label}\n{input}\n{hint}\n{error}",
                         ])->dropDownList(
-                                \common\models\ListType::getDisabilityDropdown(['type' => \common\models\ListType::RELIGION
-                                ]),
+                                \common\models\ListType::getReligionDropdown(),
                                 ['class' => 'chzn-select', 'prompt' => 'Select Religion']
                         )->label(FALSE);
                     ?>

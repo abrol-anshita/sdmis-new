@@ -323,6 +323,27 @@ class ListType extends BaseListType
             self::DISADVANTAGE_GROUP_STREET_CHILDREN,
         ];
     }
-
+        public static function getReligionDropdown($params = [])
+    {
+        $queryParams = [
+            'selectCols' => [
+                'list_type.id', 'list_type.name'
+            ],
+            'status' => \common\models\caching\ModelCache::IS_ACTIVE_YES,
+            'isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO,
+            'type' => self::RELIGION,
+            'resultCount' => 'all',
+            'forceCache' => true
+        ];
+        $listModel = self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
+        $list = [];
+        if ($listModel !== NULL) {
+            foreach ($listModel as $value) {
+                $list[$value['id']] = $value['name'];
+            }
+        }
+       
+        return $list;
+    }
 }
 
