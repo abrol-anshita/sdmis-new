@@ -169,14 +169,7 @@ include("includes/core/_global-header.php");
               <p class="detail">Faculty of Humanities, Curtin University, Australia</p>
             </div>
           </div>
-          <div class="c-martyrs__listitem-item">
-            <div class="imgwrap"><img class="u-img" src="../dist/images/board-image.png" /> </div>
-            <div class="content">
-              <h3 class="head">Dr. B K Rai</h3>
-              <h3 class="subhead">Deputy Director</h3>
-              <p class="detail">Academic in the IJOS editorial board</p>
-            </div>
-          </div>
+          
         </div>
       </div>
       <div class="ooschead"> EDITORIAL BOARD</div>
@@ -198,6 +191,16 @@ include("includes/core/_global-header.php");
               <h3 class="subhead">Deputy Director (Academic) </h3>
               <p class="detail"> Room No.302, NIOS,A-24-25, Sector 62, NOIDA, Uttar Pradesh-201309</p>
               <p class="detail">Contact No-0120-4626912, Email: sandhyakumar@nios.ac.in</p>
+            </div>
+          </div>
+             <div class="c-martyrs__listitem-item">
+            <div class="imgwrap orange"> <img class="u-img" src="../dist/images/board-image2.png" class="u-img"/> </div>
+            <div class="content">
+              <h3 class="head">Dr. B K Rai</h3>
+              <h3 class="subhead">Deputy Director(Academic)  </h3>
+              <p class="detail">NIOS </p>
+              <p class="detail">Room No.302, NIOS,A-24-25, Sector 62, NOIDA, Uttar Pradesh-201309 </p>
+              <p class="detail">Contact No-0120-4626907, Email: sukantamahapatra@nios.ac.in </p>
             </div>
           </div>
           <div class="c-martyrs__listitem-item">
