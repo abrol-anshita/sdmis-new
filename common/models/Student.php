@@ -1761,9 +1761,21 @@ class Student extends BaseStudent implements IdentityInterface
     public static function getApprovedStudentGroupByStudyCenter($params = [])
     {
         $queryParams = [
-            'selectCols' => [new \yii\db\Expression("study_center.code as ai_code, study_center.name as ai_name, study_center.district_code, study_center.state_code, student.stream_code, student.block_code, SUM(CASE WHEN student.course_code = " . Course::SECONDARY . " THEN 1 ELSE 0 END) as secondary, SUM(CASE WHEN student.course_code = " . Course::SENIOR_SECONDARY . " THEN 1 ELSE 0 END) as sec_secondary, COUNT(student.id) total")],
+            'selectCols' => [new \yii\db\Expression("study_center.code as ai_code, 
+            study_center.name as ai_name, 
+            study_center.district_code, 
+            study_center.state_code, 
+            student.stream_code, 
+            student.block_code, 
+            SUM(CASE WHEN student.course_code = " . Course::SECONDARY . " THEN 1 ELSE 0 END) as secondary, 
+            SUM(CASE WHEN student.course_code = " . Course::SENIOR_SECONDARY . " THEN 1 ELSE 0 END) as sec_secondary, 
+            COUNT(student.id) total,
+            stream.name streamName,
+            block.name blockName")],
             'joinRegional' => 'innerJoin',
             'joinStudyCenter' => 'innerJoin',
+            'joinStream' => 'innerjoin',
+            'joinBlock' => 'innerjoin',
             'groupBy' => ["student.academic_year_code", "CONCAT(regional.code,'-',regional.name)", "study_center.code", "study_center.name", "study_center.district_code", "study_center.state_code", "student.stream_code", "student.block_code"],
             'resultCount' => caching\ModelCache::RETURN_ALL
         ];

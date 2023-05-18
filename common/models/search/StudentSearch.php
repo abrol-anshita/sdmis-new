@@ -63,6 +63,7 @@ class StudentSearch extends \common\models\Student
     public $admission_category;
     public $is_deleted;
     public $religion_id;
+    public $is_special_category;
     
     public $paid = FALSE;    
     public $approved = FALSE;
@@ -106,7 +107,7 @@ class StudentSearch extends \common\models\Student
             [['course_code', 'stream_code', 'state_code', 'medium_code', 'is_existing_learner', 'is_toc', 'is_deleted', 'status', 
                 'regional_code', 'study_center_id', 'is_books_sent', 'application_status', 'pay_status', 
                 'previous_board', 'short_fee','part_admission', 'doc_status', 'admission_type', 'academic_year_code', 
-                'verified_by', 'approved_by', 'applied_eservice', 'result_status', 'e_service_id', 'marksheet_received', 'form_step', 'admission_category', 'vos_pay_status','religion_id'], 'integer']
+                'verified_by', 'approved_by', 'applied_eservice', 'result_status', 'e_service_id', 'marksheet_received', 'form_step', 'admission_category', 'vos_pay_status','religion_id','is_special_category'], 'integer']
         ];
     }
 
@@ -172,6 +173,7 @@ class StudentSearch extends \common\models\Student
             'student.marksheet_received' => $this->marksheet_received,
             'student.form_step' => $this->form_step,
             'student.admission_type' => $this->admission_category,
+            'student.is_special_category' => $this->is_special_category,
         ]);
         
         if (!empty($this->stream_code)) {

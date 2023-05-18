@@ -741,7 +741,7 @@ $form = yii\bootstrap\ActiveForm::begin([
                 </div>
             </div>
         </div>
-                <div class="form-grider design1" data-index='43'>
+        <div class="form-grider design1" data-index='44'>
             <div class="cop-form--container">
                 <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
 
@@ -751,6 +751,19 @@ $form = yii\bootstrap\ActiveForm::begin([
                         ])->dropDownList(
                                 \common\models\ListType::getReligionDropdown(),
                                 ['class' => 'chzn-select', 'prompt' => 'Select Religion']
+                        )->label(FALSE);
+                    ?>
+                </div>
+            </div>
+        </div>
+        <div class="form-grider design1" data-index='45'>
+            <div class="cop-form--container">
+                <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+
+                    <?=
+                        $form->field($model, 'is_special_category', [
+                            'template' => "{label}\n{input}\n{hint}\n{error}",
+                        ])->dropDownList(\common\models\Student::getSpecialCategoryDropDown(), ['class' => 'chzn-select', 'prompt' => 'Select Category']
                         )->label(FALSE);
                     ?>
                 </div>
