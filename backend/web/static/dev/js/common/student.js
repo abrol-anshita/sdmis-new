@@ -6,6 +6,19 @@ var CommonStudentController = (function ($) {
         createUpdate: function () {
             CommonStudentController.CreateUpdate.init();
         },
+        encrypt: function(){
+            $('#reset-password-form').on('beforeSubmit', function(e){
+                var newPassword = $('#changepasswordform-new_password').val();
+                var confirmNewPassword = $('#changepasswordform-confirm_new_password').val();
+                
+                var encryptedNewPassword = CryptoJS.AES.encrypt(newPassword, encriptionKey).toString();
+                var encryptedConfirmNewPassword = CryptoJS.AES.encrypt(confirmNewPassword, encriptionKey).toString();
+                
+                $('#changepasswordform-new_password').val(encryptedNewPassword);
+                $('#changepasswordform-confirm_new_password').val(encryptedConfirmNewPassword);
+                return true;
+            });
+        },
         verifyStudentFromDigiLocker: function() {
             $('.submitStudentFromDigiLocker').click(function(){
                 $(this).closest('form').find('input[name="format"]').val($(this).data('format'));
@@ -2009,6 +2022,7 @@ CommonStudentController.CreateUpdate = (function ($) {
         CommonStudentController.callStudent();
         CommonStudentController.verifyStudentFromDigiLocker();
         CommonStudentController.reRegisterActive();
+        CommonStudentController.encrypt();
         
         //Filter Validation
         $.each($('.studentSummaryFilters > div').not('.action-button'), function (index, obj) {

@@ -1359,6 +1359,13 @@ class StudentController extends \backend\controllers\AdminController
         $model = new \backend\models\ChangePasswordForm($guid);
         if (Yii::$app->request->isPost) {
             $postParams = Yii::$app->request->post();
+            //print_r($postParams);die;
+            if (!empty($postParams['ChangePasswordForm']['new_password'])) {
+                //print_r($postParams['ChangePasswordForm']['password']);die;
+                $postParams['ChangePasswordForm']['new_password'] = Security::cryptoAesDecrypt($postParams['ChangePasswordForm']['new_password'], Yii::$app->params['hashKey']);
+                $postParams['ChangePasswordForm']['confirm_new_password'] = Security::cryptoAesDecrypt($postParams['ChangePasswordForm']['confirm_new_password'], Yii::$app->params['hashKey']);
+            }
+            
             if ($model->load($postParams) && $model->resetPassword()) {
                 Yii::$app->session->setFlash('success', 'Student Password has been changed successfully.');
                 return $this->redirect(['view-details', 'guid' => $guid]);
