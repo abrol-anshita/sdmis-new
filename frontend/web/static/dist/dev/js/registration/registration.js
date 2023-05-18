@@ -1,4 +1,4 @@
-
+var generateOTPCounter = 0;
 var RegistrationController = (function ($) {
     return {
         createUpdate: function () {
@@ -1338,6 +1338,12 @@ RegistrationController.CreateUpdate = (function ($) {
     
     function getSendOtp() {
         $('#GenerateOTP').on('click', function () {
+            //otp restrict
+            var elem = $(this);
+                if(generateOTPCounter >= 5) {
+                    bootbox.alert('Please try again after sometime.');
+                    return;
+                }
             var name = $('#registrationform-name').val();
             var fname = $('#registrationform-father_name').val();
             var mname = $('#registrationform-mother_name').val();
@@ -1433,6 +1439,7 @@ RegistrationController.CreateUpdate = (function ($) {
                 data: {name: name, email: email, mobile: mobile},
                 success: function (data) {
                     if (data.status == 1) {
+                        generateOTPCounter = generateOTPCounter + 1;
                         $('#globalLoader').addClass('hide');
                         $('#ShowModal').html(data.modal);
                         $('#ShowModal').data('email', data.emailOtpId);

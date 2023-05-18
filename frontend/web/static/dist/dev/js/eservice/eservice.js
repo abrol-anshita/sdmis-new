@@ -1,4 +1,4 @@
-
+var generateOTPCounter = 0;
 var EserviceController = (function ($) {
     return {
         createUpdate: function () {
@@ -493,12 +493,20 @@ EserviceController.CreateUpdate = (function ($) {
     function getSendOtp() {
          $('#sendOTP').on('click', function () {
             var mobile = $(".new-mobile").val();
+            //otp restrict
+            var elem = $(this);
+                if(generateOTPCounter >= 5) {
+                    bootbox.alert('Please try again after sometime.');
+                    return;
+                }
+           
             $.ajax({
                 url: 'send-otp',
                 method: 'post',
                 data: {'mobile' : mobile},
                 success: function (data) {
                     if (data.status == 1) {
+                        generateOTPCounter = generateOTPCounter + 1;
                         $('#globalLoader').addClass('hide');
                         $('#ShowModal').html(data.modal);
                         $('#ShowModal').data('email', data.emailOtpId);
