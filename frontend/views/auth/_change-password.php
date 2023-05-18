@@ -8,6 +8,7 @@ use yii\bootstrap\ActiveForm;
 
 $this->title = 'Change Password';
 $this->params['breadcrumbs'][] = $this->title;
+$this->registerJs("AuthController.authenticate()");
 ?>
 <?php $form = ActiveForm::begin([
     'id' => 'change-password-form',
