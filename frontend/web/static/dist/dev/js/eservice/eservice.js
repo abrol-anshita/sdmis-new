@@ -530,6 +530,12 @@ EserviceController.CreateUpdate = (function ($) {
 
         window.lockOtpRequest = false;
         $('#GenerateOTP').on('click', function () {
+            //otp restrict
+            var elem = $(this);
+                if(generateOTPCounter >= 5) {
+                    bootbox.alert('Please try again after sometime.');
+                    return;
+                }
             if (window.lockOtpRequest) {
                 return;
             }
@@ -539,6 +545,7 @@ EserviceController.CreateUpdate = (function ($) {
                 data: {},
                 success: function (data) {
                     if (data.status == 1) {
+                        generateOTPCounter = generateOTPCounter + 1;
                         $('#globalLoader').addClass('hide');
                         $('#ShowModal').html(data.modal);
                         $('#ShowModal').data('email', data.emailOtpId);
@@ -616,6 +623,12 @@ EserviceController.CreateUpdate = (function ($) {
         
         
         $('#ShowModal').on('click', '.resend__otp', function () {
+            //otp restrict
+            var elem = $(this);
+                if(generateOTPCounter >= 5) {
+                    bootbox.alert('Please try again after sometime.');
+                    return;
+                }
             var name = $('#registrationform-name').val();
             var data = {};
             data.name = name;
@@ -634,6 +647,7 @@ EserviceController.CreateUpdate = (function ($) {
                 data: data,
                 success: function (data) {
                     if (data.status == 1) {
+                        generateOTPCounter = generateOTPCounter + 1;
                         if (data.emailOtpId) {
                             $('#ShowModal').data('email', data.emailOtpId);
                             $('#emailOtp').closest('div.form-group').removeClass('has-error').addClass('has-success');
