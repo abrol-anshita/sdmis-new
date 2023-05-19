@@ -13,7 +13,7 @@ class ResetPasswordForm extends Model
 {
     public $password;
     public $confirm_password;
-
+    public $google_recapcha_response;
     /**
      * @var \common\models\Student
      */
@@ -38,7 +38,20 @@ class ResetPasswordForm extends Model
         }
         parent::__construct($config);
     }
+    
+    public function beforeValidate()
+    {
 
+        //Verify Re-Captcha only for Production Environments
+        if (!\components\Helper::isDevlopmentApplication()) {
+            $googleValidation = $this->validateGoogleReCaptcha($this->google_recapcha_response);
+            if(!$googleValidation){
+                return false;
+            }
+        }
+
+        return parent::beforeValidate();
+    }
     /**
      * {@inheritdoc}
      */
@@ -63,5 +76,14 @@ class ResetPasswordForm extends Model
         $student->removePasswordResetToken();
 
         return $student->save(false);
+    }
+    
+    public function validateGoogleReCaptcha($token)
+    {
+        $response =  Yii::$app->googleReCaptcha->verify($token);
+        if(!$response){
+            $this->addError('googleReCaptcha', 'Google Re-Captcha Verfication Failed.');
+        }
+        return $response;
     }
 }

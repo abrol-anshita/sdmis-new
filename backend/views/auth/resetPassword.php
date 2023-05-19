@@ -12,12 +12,12 @@ $this->params['breadcrumbs'][] = $this->title;
 <?php $form = ActiveForm::begin([
     'id' => 'reset-password-form',
     'options'=>[
-        'class'=> 'login__main',
+        'class'=> 'login__main js-google-re-captcha',
         'autocomplete' => 'off'
     ]]); ?>
 
 
-
+<?= $this->render('@common/views/google-re-captcha/google-re-captcha.php') ?>
 <div class="adm-c-login__container adm-c-login__container-xs themeClr-1 adm-c-login-page">
     <div class="container-fluid">
       <div class="row">
@@ -60,6 +60,9 @@ $this->params['breadcrumbs'][] = $this->title;
                 ->passwordInput(['placeholder' => 'Confirm New Password', 'class' => 'form-control is__form__field'])
                 ->label('<label class="is__form__label">Confirm New Password</label>');
         ?>
+        <!-- recaptcha-token -->
+        <?php echo Html::activeHiddenInput($model, 'google_recapcha_response',['id' => 'google_recapcha_response']) ?>
+
         <?= Html::submitButton('Submit', ['class' => 'button blue button--small button--block button--radius', 'name' => 'login-button']) ?>
     </form>
 </div>
