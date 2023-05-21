@@ -126,10 +126,10 @@ $form = ActiveForm::begin([
                                                                         </ul>                                     
                                                                     </div>
                                                                 </div>
-                                                                                                                <div class="page__head-detail">
-                                                    <span>Dear Learners of Senior Secondary Course (Class 12th),</span></br></br>
 
-<span>Kindly note that there should be minimum two year gap between passing 10th and passing 12th class hence, it is the responsibility of the learners (who have passed class 10th in Oct 2021 or April 2022 and are registered to appear in class 12th) to submit the exam fee for not more than 4 subjects for the public exams for Senior Secondary courses to be held in April-May 2023 session. Result of the learners who submit the fee for more then 4 subjects will not be declared if the mandatory gap of two years as mentioned above is not completed. For details, you may refer the Prospectus available on the website.</span> 
+                                                                                                                <div class="page__head-detail">
+                                                    <span>Dear Learners of Senior Secondary Course (Class 12th),</span></br></br>                                                            
+                                                    <span>Kindly note that there should be minimum two year gap between passing 10th and passing 12th class hence, it is the responsibility of the learners (who have passed class 10th in April 2022 or October 2022 and are registered to appear in class 12th) to submit the exam fee for not more than 4 subjects for the public exams for Senior Secondary courses to be held in Oct-Nov 2023 session. Result of the learners who submit the fee for more then 4 subjects will not be declared if the mandatory gap of two years as mentioned above is not completed. For details, you may refer the Prospectus available on the website</span> 
                                                 </div> 
                                             </div> 
                                                                 <div class="row">

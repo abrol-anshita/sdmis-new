@@ -98,7 +98,7 @@ $form = ActiveForm::begin([
                                                 <div class="page__head-detail">
                                                     <span>Dear Learners of Senior Secondary Course (Class 12th),</span></br></br>
 
-<span>Kindly note that there should be minimum two year gap between passing 10th and passing 12th class hence, it is the responsibility of the learners (who have passed class 10th in Oct 2021 or April 2022 and are registered to appear in class 12th) to submit the exam fee for not more than 4 subjects for the public exams for Senior Secondary courses to be held in April-May 2023 session. Result of the learners who submit the fee for more then 4 subjects will not be declared if the mandatory gap of two years as mentioned above is not completed. For details, you may refer the Prospectus available on the website.</span> 
+<span>Kindly note that there should be minimum two year gap between passing 10th and passing 12th class hence, it is the responsibility of the learners (who have passed class 10th in April 2022 or October 2022 and are registered to appear in class 12th) to submit the exam fee for not more than 4 subjects for the public exams for Senior Secondary courses to be held in Oct-Nov 2023 session. Result of the learners who submit the fee for more then 4 subjects will not be declared if the mandatory gap of two years as mentioned above is not completed. For details, you may refer the Prospectus available on the website.</span> 
                                                 </div> 
                                             </div> 
 <!--                                            <div class="page__head m-0 mb-4"> 
@@ -107,7 +107,7 @@ $form = ActiveForm::begin([
                                                 </div> 
                                             </div> -->
                                             <div class="data--table">
-<!--                                                <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/ExamFeeDates.jpg" class="img-fluid">-->
+                                            <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/ExamFee_Payment_Schedule_OctNov2023.jpg" class="img-fluid">
                                                
 <!--                                                <table class="table table-bordered table-responsive"> 
                                                     <tbody>  
@@ -139,7 +139,7 @@ for April 2023 and unsuccessful eligible learners of previous examinations  </td
                                                     </tbody>
                                                 </table>-->
                                             </div> 
-                                            <div class="data--table">
+<!--                                            <div class="data--table">
                                                 <table class="table table-bordered table-responsive"> 
                                                     <tbody>  
                                                         <tr>
@@ -159,7 +159,7 @@ for April 2023 and unsuccessful eligible learners of previous examinations  </td
                                                         </tr> 
                                                     </tbody>
                                                 </table>
-                                            </div> 
+                                            </div> -->
                                         <?php endif; ?>
                                         <?php if ($type == Student::RECHECK_REGISRTATION || $type == Student::PE_RECHECK_REGISRTATION): ?>
                                             <div class="page__head m-0 mb-4"> 
