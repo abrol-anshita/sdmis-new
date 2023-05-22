@@ -121,6 +121,8 @@ $this->registerJs("$(document).ready(function () {
                                 <th>SR NO.</th>
                                 <th>AI CODE</th>
                                 <th>AI NAME</th>
+                                <th>STREAM</th>
+                                <th>BLOCK</th>
                                 <th>DISTRICT</th>
                                 <th>STATE</th>                                
                                 <th>SECONDARY</th>
@@ -143,6 +145,8 @@ $this->registerJs("$(document).ready(function () {
                                         <td align="right"><?= $count++; ?></td>
                                         <td><?= $record['ai_code']; ?></td>
                                         <td><?= $record['ai_name']; ?></td>
+                                        <td><?= $record['streamName']; ?></td>
+                                        <td><?= $record['blockName']; ?></td>
                                         <td><?= \common\models\location\District::getName($record['district_code']); ?></td>
                                         <td><?= \common\models\location\State::getName($record['state_code']); ?></td>
                                         <td><?= $record['secondary']; ?></td>
