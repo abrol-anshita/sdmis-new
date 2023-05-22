@@ -2166,7 +2166,7 @@ class RegistrationForm extends \yii\base\Model
             }
         }
 
-        if ($studentModel->part_admission == Student::IS_PART_ADMISSION_YES && count($mainSubjectCount) > $courseModel['part_admission_maximum_subjects']) {
+        if ($studentModel->part_admission == Student::IS_PART_ADMISSION_YES && (count($mainSubjectCount) + count($tocCount)) > $courseModel['part_admission_maximum_subjects']) {
             throw new \components\exceptions\AppException('You can apply in maximum of 4 subjects in Part Admission');
         }
 
