@@ -26,7 +26,7 @@ class Stream extends BaseStream
     const STREAM_5CODE = 5;
     
     const STREAM1_BLOCK1_ENDTIME = '2018-01-08 24:00:00';
-    const STREAM1_BLOCK1_CODE = 12;
+    const STREAM1_BLOCK1_CODE = 11;
     const STREAM1_BLOCK1_ENDTIME_KERALA = '2018-10-15 24:00:00';
 
     /**
