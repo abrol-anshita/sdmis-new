@@ -13,8 +13,8 @@ $this->params['breadcrumbs'][] = $this->title;
 <?php $form = ActiveForm::begin([
     'id' => 'change-password-form',
     'options'=>[
-        'class'=> 'login__main',
-        'autocomplete' => 'off  js-google-re-captcha'
+        'class'=> 'login__main js-google-re-captcha',
+        'autocomplete' => 'off'
     ]]); ?>
 <div class="login__content is__form">
     <form class="login__content-form">
