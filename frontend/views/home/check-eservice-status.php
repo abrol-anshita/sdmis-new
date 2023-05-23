@@ -10,7 +10,8 @@ $this->title = 'Check Eservice Status';
 $this->params['breadcrumbs'][] = $this->title;
 $this->registerJs('RegistrationController.createUpdate();');
 ?>
-<?php $form = ActiveForm::begin(['id' => 'locate-ai-form', 'options'=>['autocomplete' => 'off']]); ?>
+<?= $this->render('@common/views/google-re-captcha/google-re-captcha.php') ?>
+<?php $form = ActiveForm::begin(['id' => 'locate-ai-form','class'=>'js-google-re-captcha', 'options'=>['autocomplete' => 'off']]); ?>
 <div class="container">
     <div class="row">
         <div class="col-12">
@@ -57,6 +58,9 @@ $this->registerJs('RegistrationController.createUpdate();');
                                             ?>
                                         </div>
                                     </div>
+                                    <!-- recaptcha-token -->
+                                    <?php echo Html::activeHiddenInput($model, 'google_recapcha_response',['id' => 'google_recapcha_response']) ?>
+
                                     <div class="row">
                                         <div class="col-12"> 
                                             <div class="is__button__container is__button__container--right">

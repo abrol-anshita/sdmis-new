@@ -17,11 +17,13 @@ $this->registerJs("RegistrationController.getLabSubject()");
 
 $this->title = 'Lab Practical';
 ?>
+<?= $this->render('@common/views/google-re-captcha/google-re-captcha.php') ?>
 <?php
 $form = \yii\bootstrap\ActiveForm::begin([
             'id' => 'LabPracticalForm',
             'action' => \yii\helpers\Url::toRoute(['home/lab-practical']),
             'method' => 'GET',
+            'class' => 'js-google-re-captcha'
         ]);
 ?>
 <div class="page-bodySection">
@@ -89,6 +91,9 @@ $form = \yii\bootstrap\ActiveForm::begin([
                                                 ?>
                                             
                                         </div>
+                                           <!-- recaptcha-token -->
+                                            <?php echo Html::activeHiddenInput($model, 'google_recapcha_response',['id' => 'google_recapcha_response']) ?>
+
                                             <div class="col-12 col-md-6 mt-lg-4">
                                                 <div class="is__button__container is__button__container--right">
                                                     <?= Html::submitButton('Submit', ['class' => 'button button--right-res-full button--small button--radius blue']) ?>
