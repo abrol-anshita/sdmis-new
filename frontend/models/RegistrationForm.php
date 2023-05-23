@@ -2126,19 +2126,54 @@ class RegistrationForm extends \yii\base\Model
 
         if (!empty($this->subjects)) {
             foreach ($this->subjects as $courseGroupId => $subjects) {
-                if (empty($subjects)) {
-                    // if ((($courseGroupId  == \common\models\CourseGroup::SEC_VOCATIONAL_GROUP) || ($courseGroupId  == \common\models\CourseGroup::SR_SEC_VOCATIONAL_GROUP)) && ($studentModel->part_admission == Student::IS_PART_ADMISSION_NO) && $courseModel['maximum_subjects'] > 5) {
-                    //     $this->addError("subjects[$courseGroupId]", 'Vocational subject is required.');
-                    //     return false;
-                    // }
-                    continue;
-                }
+                // if (empty($subjects)) {
+                //     // if ((($courseGroupId  == \common\models\CourseGroup::SEC_VOCATIONAL_GROUP) || ($courseGroupId  == \common\models\CourseGroup::SR_SEC_VOCATIONAL_GROUP)) && ($studentModel->part_admission == Student::IS_PART_ADMISSION_NO) && $courseModel['maximum_subjects'] > 5) {
+                //     //     $this->addError("subjects[$courseGroupId]", 'Vocational subject is required.');
+                //     //     return false;
+                //     // }
+                //     continue;
+                // }
                 if (!is_array($subjects)) {
                     $mainSubjectCount[] = $subjects;
                 } else {
                     foreach ($subjects as $subjectCode) {
                         if (!empty($subjectCode)) {
                             $mainSubjectCount[] = $subjectCode;
+                        }
+                    }
+                }
+                if($studentModel->course_code == \common\models\Course::OBE_LEVEL_A || $studentModel->course_code == \common\models\Course::OBE_LEVEL_B) {
+                    if(in_array($courseGroupId, [\common\models\CourseGroup::LEVEL_A_ACADEMIC, \common\models\CourseGroup::LEVEL_B_ACADEMIC])){
+                        if(count($subjects) < 2){
+                            throw new \components\exceptions\AppException('2 Academic subjects are required.');
+                        }
+                    }
+                    if(in_array($courseGroupId, [\common\models\CourseGroup::LEVEL_A_LANGUAGE, \common\models\CourseGroup::LEVEL_B_LANGUAGE])){
+                        if(empty($subjects)){
+                            throw new \components\exceptions\AppException('1 Language subject is required.');
+                        }
+                    }
+                    if(in_array($courseGroupId, [\common\models\CourseGroup::LEVEL_A_PRE_VOCATIONAL, \common\models\CourseGroup::LEVEL_B_PRE_VOCATIONAL])){
+                        if(empty($subjects)){
+                            throw new \components\exceptions\AppException('1 Pre-Vocational subject is required.');
+                        }
+                    }
+                    
+                }
+                if($studentModel->course_code == \common\models\Course::OBE_LEVEL_C ) {
+                    if($courseGroupId == \common\models\CourseGroup::LEVEL_C_LANGUAGE){
+                        if(count($mainSubjectCount) < 1){
+                            throw new \components\exceptions\AppException('1 Language subject is required.');
+                        }
+                    }
+                    if($courseGroupId == \common\models\CourseGroup::LEVEL_C_ACADEMIC){
+                        if(count($mainSubjectCount) < 1){
+                            throw new \components\exceptions\AppException('3 Academic subjects are required.');
+                        }
+                    }
+                    if($courseGroupId == \common\models\CourseGroup::LEVEL_C_PRE_VOCATIONAL){
+                        if(count($mainSubjectCount) < 1){
+                            throw new \components\exceptions\AppException('1 Pre-Vocational subject is required.');
                         }
                     }
                 }
