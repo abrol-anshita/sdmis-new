@@ -133,7 +133,7 @@ class ExamOnDemandPractical extends BaseExamOnDemandPractical
     public static function getSummativeStudentList($subjectCode,$params = [])
     {
         $columns = 'exam_on_demand.id as exam_on_demand_id,exam_on_demand.subject_code,'.
-                    'subject.name as subject_name,student.enrollment_no, student.stream_code,student.course_code,'.
+                    'subject.name as subject_name,student.enrollment_no, student.name, student.reference_no, student.stream_code,student.course_code,'.
                     'exam_on_demand.exam_center_code,student.regional_code,exam_on_demand.academic_year_code as exam_year,exam_on_demand.block_code as exam_block,regional.name as regional_name';
         //Student list filtered by subject
         $queryParams = [
