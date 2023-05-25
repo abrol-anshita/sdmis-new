@@ -19,6 +19,11 @@ class StudentRecheckSubject extends BaseStudentRecheckSubject
     const TYPE_RECHECK = 3;
     const TYPE_REVALUATE = 4;
 
+    const EXPORT_RECHECK_PUBLIC_EXAM = 'export_recheck_public_exam';
+    const EXPORT_RE_EVAL_PUBLIC_EXAM = 'export_re_eval_public_exam';
+    const EXPORT_RECHECK_ON_DEMAND = 'export_recheck_on_demand';
+    const EXPORT_RE_EVAL_ON_DEMAND = 'export_re_eval_on_demand';
+
     /**
      * @inheritdoc
      */
