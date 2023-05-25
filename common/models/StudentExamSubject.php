@@ -235,5 +235,32 @@ class StudentExamSubject extends BaseStudentExamSubject
         return $academicArr;
     }
 
+    public static function getExamDate($studentId, $params = [])
+    {
+        if(empty($params['subjectCode']) || empty($params['examYear']) || empty($params['accountSubHead'])){
+            return NULL;
+        }
+        
+        $block = substr($params['accountSubHead'], 3, 2);
+
+        if($block == 10){
+            $block = Block::BLOCK_2CODE;
+        }elseif($block == 04){
+            $block = Block::BLOCK_1CODE;
+        }
+        
+        $publicRecords = self::findByStudentId($studentId, [
+            'subjectCode' => $params['subjectCode'],
+            'academicYearCode' => $params['examYear'],
+            'blockCode' => $block,
+        ]);
+        
+        if(empty($publicRecords)){
+            return NULL;
+        }
+        
+        return $publicRecords['exam_date'];
+    }
+
 
 }
