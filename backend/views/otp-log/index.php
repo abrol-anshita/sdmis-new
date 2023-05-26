@@ -64,6 +64,17 @@
                                         'label' => 'Sent To',
                                         'filter' => false,
                                         'sortLinkOptions' => ['class' => 'sort'],
+                                        'value' => function ($model) {
+                                            $value = $model->sent_to;
+                                            if(strstr($value,'@')){
+                                                $value=$model->sent_to;
+                                                 return \components\Helper::emailMasking($value);
+                                            }else{
+                                                $value=$model->sent_to;
+                                                return $value;
+                                            }
+                                       
+                                    },
                                     ],
                                     [
                                         'attribute' => 'created_on',
