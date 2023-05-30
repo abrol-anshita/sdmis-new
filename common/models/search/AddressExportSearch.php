@@ -40,10 +40,11 @@ class AddressExportSearch extends Student
         return [
             [['type','academic_year_code'],'required', 'on' => self::SCENARIO_FORM],
             [['address_type','identity_type'],'required', 'on' => self::SCENARIO_UPLOAD_CSV],
+            [['csv_file'], 'file', 'extensions' => ['csv'], 'maxSize' => 1024 * 1024],
             [
                 'csv_file', 'required', 'whenClient' => "function (attribute, value) {
                     $('#AddressExportForm').submit(function(){
-                        if ($('#
+                       
                         if(this.submitted == 'export') {
 
                         }
