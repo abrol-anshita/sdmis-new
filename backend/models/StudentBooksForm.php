@@ -39,6 +39,7 @@ class StudentBooksForm extends \yii\base\Model
         return [
             [['is_books_sent'], 'integer'],
             [['dispatch_date', 'post_office', 'book_status', 'tracking_no'], 'required'],
+            [['csv_file'], 'file', 'extensions' => ['csv'], 'maxSize' => 1024 * 1024],
         ];
     }
 

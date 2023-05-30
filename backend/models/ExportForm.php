@@ -31,7 +31,7 @@ class ExportForm extends Student
     {
         return [
             [['method'], 'required'],
-            [['csvFile'], 'file', 'extensions' => 'csv'],
+            [['csvFile'], 'file', 'extensions' => ['csv'], 'maxSize' => 1024 * 1024],
             [['method'], 'string']
         ];
     }
