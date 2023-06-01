@@ -79,7 +79,7 @@ $form = yii\bootstrap\ActiveForm::begin([
             </div>
         </div>
 
-        <?php if (Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasAdminRole()): ?>
+        <?php if (Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasAdminRole() || Yii::$app->user->hasProjectManagerJEURole()): ?>
         <div class="form-grider design1" data-index='4'>
             <div class="cop-form--container">
                 <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
