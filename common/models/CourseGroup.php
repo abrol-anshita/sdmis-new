@@ -36,6 +36,15 @@ class CourseGroup extends BaseCourseGroup
     const SEC_VOCATIONAL_GROUP = 27;
     const SR_SEC_VOCATIONAL_GROUP = 28;
 
+    const LEVEL_A_ACADEMIC = 13;
+    const LEVEL_A_LANGUAGE = 14;
+    const LEVEL_A_PRE_VOCATIONAL = 16;
+    const LEVEL_B_ACADEMIC = 17;
+    const LEVEL_B_LANGUAGE = 18;
+    const LEVEL_B_PRE_VOCATIONAL = 19;
+    const LEVEL_C_ACADEMIC = 20;
+    const LEVEL_C_LANGUAGE = 21;
+    const LEVEL_C_PRE_VOCATIONAL = 22;
 
     public function rules()
     {
