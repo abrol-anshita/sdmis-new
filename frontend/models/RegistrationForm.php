@@ -478,9 +478,9 @@ class RegistrationForm extends \yii\base\Model
             ],
             [
                 ['previous_board', 'previous_passing_year', 'previous_roll_number'], 'required', 'when' => function ($model) {
-                    return $model->not_stream_one == 1;
+                    return $model->not_stream_one == 1 and $model->is_toc == 1;
                 }, 'whenClient' => "function (attribute, value) {
-                return $('#registrationform-not_stream_one').val() == '1';
+                return $('#registrationform-not_stream_one').val() == '1' && $('#registrationform-is_toc').val() == '1';
                 }", 'on' => self::SCENARIO_FOURTH_STEP
             ],
             [['previous_marksheet'], 'file', 'extensions' => ['png', 'jpg', 'jpeg', 'gif'], 'maxSize' => 1024 * 1024],
@@ -2133,6 +2133,9 @@ class RegistrationForm extends \yii\base\Model
                 //     // }
                 //     continue;
                 // }
+                if (empty($subjects)) {
+                    continue;
+                }
                 if (!is_array($subjects)) {
                     $mainSubjectCount[] = $subjects;
                 } else {
