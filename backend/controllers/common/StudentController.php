@@ -1924,7 +1924,7 @@ class StudentController extends \backend\controllers\AdminController
 
     public function actionBulkPaymentExamFee()
     {
-        throw new \components\exceptions\AppException('Temporarily closed');
+        // throw new \components\exceptions\AppException('Temporarily closed');
         $postParams = Yii::$app->request->post();
         
         if(empty($postParams['students'])){
