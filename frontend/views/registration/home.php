@@ -119,7 +119,7 @@ $academicYearCode = !empty($academicYearCode) ? $academicYearCode : date('Y');
                 <?= $this->render('partials/_banner.php') ?>
                 <?php $blockCode = \common\models\Block::getActiveBlock(Stream::STREAM_1CODE); ?>
                 <?php $blockName = !empty($blockCode) ? \common\models\Block::getNameByCode($blockCode) : '';  ?>
-                <div class="streams__wrapper-stream">
+<!--                <div class="streams__wrapper-stream">
                     <ul class="nav nav-tabs main--tabs">
                         <li class="nav-item">
                             <a class="nav-link active" data-toggle="tab" href="#tab1">Stream 1 (<?= $blockName; ?>) </a>
@@ -137,7 +137,7 @@ $academicYearCode = !empty($academicYearCode) ? $academicYearCode : date('Y');
                     <div class="tab-content main--content">
                         <div class="tab-pane active p-0" id="tab1">
                             <div class="stream__content">
-                                <!-- Begin Custom tabbing -->
+                                 Begin Custom tabbing 
                                 <ul class="sub-tabs">
                                     <li>
                                         <?php if (Yii::$app->student->isGuest) : ?>
@@ -163,8 +163,8 @@ $academicYearCode = !empty($academicYearCode) ? $academicYearCode : date('Y');
                                                 </div>
                                             </div>
                                             <?php //$form = ActiveForm::begin(['id' => 'SelectStreamForm']); ?>
-<!--                                            <input hidden="true" name="stream" value="1" type="text" />
-                                            <input hidden="true" name="block" value="<?php //echo $blockCode; ?>" type="text" />-->
+                                            <input hidden="true" name="stream" value="1" type="text" />
+                                            <input hidden="true" name="block" value="<?php //echo $blockCode; ?>" type="text" />
                                             <?php //echo Yii::$app->student->isGuest ? Html::submitButton('Click here to Register', ['class' => 'button blue']) : '' ?>
                                             <?php //ActiveForm::end(); ?>
                                         </div>
@@ -179,9 +179,9 @@ $academicYearCode = !empty($academicYearCode) ? $academicYearCode : date('Y');
                                                             <tr>
                                                                 <td><strong>Secondary:</strong> The minimum age to take admission in the Secondary Course is 14 years as on 31st July of Current year (for details, see prospectus)</td>
                                                             </tr>
-                                                            <!--<tr>
+                                                            <tr>
                                                                         <td>A learner who has passed class VIII and has valid proof of attaining 14 years of age can apply for registration to the Secondary Course.</td> 
-                                                                    </tr>-->
+                                                                    </tr>
                                                             <tr>
                                                                 <td>A learner giving a self-certificate "I have studied enough to be able to pursue secondary course" is also eligible for admission to the Secondary Course.</td>
                                                             </tr>
@@ -751,12 +751,12 @@ $academicYearCode = !empty($academicYearCode) ? $academicYearCode : date('Y');
                                     </div>
 
                                 </div>
-                                <!-- End Custom tabbing -->
+                                 End Custom tabbing 
                             </div>
                         </div>
                         <div class="tab-pane fade p-0" id="tab2">
                             <div class="stream__content">
-                                <!-- Begin Custom tabbing -->
+                                 Begin Custom tabbing 
                                 <ul class="sub-tabs">
                                     <li>
                                         <?php if (Yii::$app->student->isGuest) : ?>
@@ -783,8 +783,8 @@ $academicYearCode = !empty($academicYearCode) ? $academicYearCode : date('Y');
                                                 </div>
                                             </div>
                                             <?php // $form = ActiveForm::begin(['id' => 'ondemand']); ?>
-<!--                                            <input hidden="true" name="stream" value="3" type="text" />
-                                            <input hidden="true" name="block" value="1" type="text" />-->
+                                            <input hidden="true" name="stream" value="3" type="text" />
+                                            <input hidden="true" name="block" value="1" type="text" />
                                             <?php // echo Yii::$app->student->isGuest ? Html::submitButton('Click here to Register', ['class' => 'button blue']) : '' ?>
                                             <?php // ActiveForm::end(); ?>
                                         </div>
@@ -798,9 +798,9 @@ $academicYearCode = !empty($academicYearCode) ? $academicYearCode : date('Y');
                                                         <tr>
                                                             <td><strong>Secondary:</strong> The minimum age to take admission in the Secondary Course is 14 years as on 31st July 2020 (born on or before 31.07.2005)</td>
                                                         </tr>
-                                                        <!--                                                        <tr>
+                                                                                                                <tr>
                                                             <td>A learner who has passed class VIII and has valid proof of attaining 14 years of age can apply for registration to the Secondary Course.</td> 
-                                                        </tr>-->
+                                                        </tr>
                                                         <tr>
                                                             <td>A learner giving a self-certificate "I have studied enough to be able to pursue secondary course" is also eligible for admission to the Secondary Course.</td>
                                                         </tr>
@@ -1273,7 +1273,7 @@ $academicYearCode = !empty($academicYearCode) ? $academicYearCode : date('Y');
                         </div>
                         <div class="tab-pane fade p-0" id="tab3">
                             <div class="stream__content">
-                                <!-- Begin Custom tabbing -->
+                                 Begin Custom tabbing 
                                 <ul class="sub-tabs">
                                     <li>
                                         <?php if (Yii::$app->student->isGuest) : ?>
@@ -1312,9 +1312,9 @@ $academicYearCode = !empty($academicYearCode) ? $academicYearCode : date('Y');
                                                 </div>
                                             </div>
                                             <?php // $form = ActiveForm::begin(['id' => 'nepia']); ?>
-<!--                                            <input hidden="true" name="stream" value="1" type="text" />
+                                            <input hidden="true" name="stream" value="1" type="text" />
                                             <input hidden="true" name="is_special_category" value="<?php //echo Student::SPECIAL_CATEGORY_NEPIA; ?>" type="text" />
-                                            <input hidden="true" name="block" value="<?php //echo \common\models\Block::getActiveBlock(Stream::STREAM_1CODE); ?>" type="text" />-->
+                                            <input hidden="true" name="block" value="<?php //echo \common\models\Block::getActiveBlock(Stream::STREAM_1CODE); ?>" type="text" />
                                             <?php //echo Yii::$app->student->isGuest ? Html::submitButton('Click here to Register', ['class' => 'button blue']) : '' ?>
                                             <?php // ActiveForm::end(); ?>
                                         </div>
@@ -1463,7 +1463,7 @@ $academicYearCode = !empty($academicYearCode) ? $academicYearCode : date('Y');
                         </div>
                         <div class="tab-pane fade p-0" id="tab5">
                             <div class="stream__content">
-                                <!-- Begin Custom tabbing -->
+                                 Begin Custom tabbing 
                                 <ul class="sub-tabs">
                                     <li>
                                         <a class="sub-tabs--links selected" id="sub41" href="javascript:;">Related Links</a>
@@ -1491,9 +1491,9 @@ $academicYearCode = !empty($academicYearCode) ? $academicYearCode : date('Y');
                                             <a href="<?= Url::toRoute(['/home/regional-center']) ?>" target="_blank">List of Regional Centre</a>
                                             
                                             <?php // $form = ActiveForm::begin(['id' => 'jail']); ?>
-<!--                                            <input hidden="true" name="stream" value="1" type="text" />
+                                            <input hidden="true" name="stream" value="1" type="text" />
                                             <input hidden="true" name="is_special_category" value="<?php //echo Student::SPECIAL_CATEGORY_JAIL; ?>" type="text" />
-                                            <input hidden="true" name="block" value="<?php //echo \common\models\Block::getActiveBlock(Stream::STREAM_1CODE); ?>" type="text" />-->
+                                            <input hidden="true" name="block" value="<?php //echo \common\models\Block::getActiveBlock(Stream::STREAM_1CODE); ?>" type="text" />
                                             <?php //echo Yii::$app->student->isGuest ? Html::submitButton('Click here to Register jail learners', ['class' => 'button blue']) : '' ?>
                                             <?php //ActiveForm::end(); ?>
                                         </div>
@@ -1679,7 +1679,53 @@ $academicYearCode = !empty($academicYearCode) ? $academicYearCode : date('Y');
                             </div>
                         </div>
                     </div>
-                </div>
+                </div>-->
+                <!--Youtube links-->
+                <div class="container">
+                    <div class="row">
+                        <div class="col">
+                          <iframe style="margin-top:10px" width="100%" height="315" src="https://www.youtube.com/embed/4sXRDxXwhJA" allow="fullscreen;"></iframe>
+
+                        </div>
+                        <div class="col">
+                         <iframe style="margin-top:10px" width="100%" height="315" src="https://www.youtube.com/embed/UyQC-SweW0E" allow="fullscreen;"></iframe>
+
+                        </div>
+                        <div class="col">
+                          <iframe style="margin-top:10px" width="100%" height="315" src="https://www.youtube.com/embed/NpNZ-BbiLag" allow="fullscreen;"></iframe>
+
+                        </div>
+                     </div>
+                    <div class="row">
+                        <div class="col">
+                          <iframe style="margin-top:10px" width="100%" height="315" src="https://www.youtube.com/embed/t-zPWbChjuQ" allow="fullscreen;"></iframe>
+
+                        </div>
+                        <div class="col">
+                         <iframe style="margin-top:10px" width="100%" height="315" src="https://www.youtube.com/embed/kGd-2OBcdH4" allow="fullscreen;"></iframe>
+
+                        </div>
+                        <div class="col">
+                          <iframe style="margin-top:10px" width="100%" height="315" src="https://www.youtube.com/embed/76a6J32Rlks" allow="fullscreen;"></iframe>
+
+                        </div>
+                     </div>
+                    <div class="row">
+                        <div class="col">
+                          <iframe style="margin-top:10px" width="100%" height="315" src="https://www.youtube.com/embed/QQTmBiF6L0s" allow="fullscreen;"></iframe>
+                        </div>
+                        <div class="col">
+                         <iframe style="margin-top:10px" width="100%" height="315" src="https://www.youtube.com/embed/Gp9OPLYErHw" allow="fullscreen;"></iframe>
+
+                        </div>
+                        <div class="col">
+                          <iframe style="margin-top:10px" width="100%" height="315" src="https://www.youtube.com/embed/fjSsar3sLPs" allow="fullscreen;"></iframe>
+
+                        </div>
+                     </div>
+                    
+                </div> 
+                <!--Youtube links ends here-->
             </div>
         </div>
         <!-- <div>
