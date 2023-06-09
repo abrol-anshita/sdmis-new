@@ -29,6 +29,7 @@ $this->title = 'Hall Ticket';
                     ->textInput([
                         'autofocus' => false,
                         'placeholder' => 'Enrollment Number',
+                        'maxlength' => true,
                         'class' => 'form-control is__form__field'])
                     ->label('<span class="is__form__label--title">Enrollment Number</span>');
             ?> 
