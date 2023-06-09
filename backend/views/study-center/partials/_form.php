@@ -180,6 +180,7 @@ $form = ActiveForm::begin([
                 'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48'>{input}</div></div>{hint}\n{error}"
             ])->textInput([
                 'autofocus' => false,
+                'maxlength' => true,
                 'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
             ])->label('Head Name');
             ?>
@@ -191,6 +192,7 @@ $form = ActiveForm::begin([
                 'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48'>{input}</div></div>{hint}\n{error}"
             ])->textInput([
                 'autofocus' => false,
+                'maxlength' => true,
                 'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
             ])->label('Designation');
         ?>
@@ -202,6 +204,7 @@ $form = ActiveForm::begin([
                 'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48'>{input}</div></div>{hint}\n{error}"
             ])->textInput([
                 'autofocus' => false,
+                'maxlength' => true,
                 'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
             ])->label('Address Line 1');
             ?>
@@ -213,6 +216,7 @@ $form = ActiveForm::begin([
                 'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48'>{input}</div></div>{hint}\n{error}"
             ])->textInput([
                 'autofocus' => false,
+                'maxlength' => true,
                 'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
             ])->label('Address Line 2');
             ?>
@@ -224,6 +228,7 @@ $form = ActiveForm::begin([
                 'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48'>{input}</div></div>{hint}\n{error}"
             ])->textInput([
                 'autofocus' => false,
+                'maxlength' => true,
                 'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
             ])->label('Address Line 3');
             ?>
@@ -282,6 +287,7 @@ $form = ActiveForm::begin([
                 'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48'>{input}</div></div>{hint}\n{error}"
         ])->textInput([
                     'autofocus' => false,
+                    'maxlength' => true,
                     'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
                 ])->label('Phone Number');
         ?>
@@ -293,6 +299,7 @@ $form = ActiveForm::begin([
                 'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48'>{input}</div></div>{hint}\n{error}"
         ])->textInput([
                     'autofocus' => false,
+                    'maxlength' => true,
                     'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
                 ])->label('Email Id');
         ?>

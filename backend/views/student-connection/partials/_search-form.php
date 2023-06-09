@@ -17,6 +17,7 @@ $showSearchCls = (isset($searchParams['StudentConnectionSearch']) && array_filte
                  <?=
                         $form->field($model, 'student_name')->textInput([
                             'class'    =>  'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+                            'maxlength' => true,
                             'placeholder' => 'Student Name'
                         ])->label(FALSE)
                     ?>

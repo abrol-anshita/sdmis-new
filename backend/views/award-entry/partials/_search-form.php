@@ -165,6 +165,7 @@ $showSearchCls = (isset($searchParams['OndemandSearch']) && array_filter($search
                     <?=
                         $form->field($model, 'fictitious_rollno')->textInput([
                             'class'  => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+                            'maxlength' => true,
                             'placeholder' => 'Fictitious Roll No.'
                         ])->label(FALSE)
                     ?>

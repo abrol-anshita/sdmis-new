@@ -21,6 +21,7 @@ $showSearchCls = (isset($searchParams['BlockSearch']) && array_filter($searchPar
                     <?=
                         $form->field($model, 'code')->textInput([
                             'class'  => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+                            'maxlength' => true,
                             'placeholder' => 'Code'
                         ])->label(FALSE)
                     ?>
@@ -34,7 +35,8 @@ $showSearchCls = (isset($searchParams['BlockSearch']) && array_filter($searchPar
                     <?=
                         $form->field($model, 'name')->textInput([
                             'class'  => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
-                            'placeholder' => 'Name'
+                            'placeholder' => 'Name',
+                            'maxlength' => true,
                             
                         ])->label(FALSE)
                     ?>

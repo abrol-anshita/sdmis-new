@@ -99,6 +99,7 @@ $showSearchCls = (isset($searchParams['PcpAllocationSearch']) && array_filter($s
                 <?=
                         $form->field($model, 'code')->textInput([
                             'placeholder' => 'AI Code',
+                            'maxlength' => true,
                             'class'  => 'cop-form--container-field fs14__regular adm-u-fieldHeight48'
                         ])->label(FALSE)
                    ?>
@@ -112,6 +113,7 @@ $showSearchCls = (isset($searchParams['PcpAllocationSearch']) && array_filter($s
                 <?=
                     $form->field($model, 'name')->textInput([
                         'placeholder' => 'Centre Name',
+                        'maxlength' => true,
                         'class'  => 'cop-form--container-field fs14__regular adm-u-fieldHeight48'
                     ])->label(FALSE)
                   ?>

@@ -16,6 +16,7 @@ $showSearchCls = (isset($searchParams['StudyCenterRefundSearch']) && array_filte
                     <?=
                     $form->field($model, 'transaction_id')->textInput([
                         'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+                        'maxlength' => true,
                         'placeholder' => 'Transaction No'
                     ])->label(FALSE);
                     ?>
@@ -71,6 +72,7 @@ $showSearchCls = (isset($searchParams['StudyCenterRefundSearch']) && array_filte
             <?=
             $form->field($model, 'amount')->textInput([
                 'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+                'maxlength' => true,
                 'placeholder' => 'Amount'
             ])->label(FALSE);
             ?>

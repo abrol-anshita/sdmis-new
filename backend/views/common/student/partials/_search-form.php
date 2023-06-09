@@ -171,6 +171,7 @@ $form = yii\bootstrap\ActiveForm::begin([
                     <?=
                         $form->field($model, 'reference_no')->textInput([
                             'placeholder' => 'Reference Number',
+                            'maxlength' => true,
                             'class'      =>  'cop-form--container-field fs14__regular adm-u-fieldHeight48'
                         ])->label(FALSE)
                     ?>
@@ -185,6 +186,7 @@ $form = yii\bootstrap\ActiveForm::begin([
                     <?=
                         $form->field($model, 'enrollment_no')->textInput([
                             'placeholder' => 'Enrollment Number',
+                            'maxlength' => true,
                             'class'      =>  'cop-form--container-field fs14__regular adm-u-fieldHeight48'
                         ])->label(FALSE)
                     ?>
@@ -199,6 +201,7 @@ $form = yii\bootstrap\ActiveForm::begin([
                     <?=
                         $form->field($model, 'mobile_no')->textInput([
                             'placeholder' => 'Mobile Number',
+                            'maxlength' => true,
                             'class'      =>  'cop-form--container-field fs14__regular adm-u-fieldHeight48'
                         ])->label(FALSE)
                     ?>
@@ -215,6 +218,7 @@ $form = yii\bootstrap\ActiveForm::begin([
                     <?=
                         $form->field($model, 'name')->textInput([
                             'placeholder' => 'Student Name',
+                            'maxlength' => true,
                             'class'      =>  'cop-form--container-field fs14__regular adm-u-fieldHeight48'
                         ])->label(FALSE)
                     ?>
@@ -230,6 +234,7 @@ $form = yii\bootstrap\ActiveForm::begin([
                     <?=
                         $form->field($model, 'father_name')->textInput([
                             'placeholder' => 'Father Name',
+                            'maxlength' => true,
                             'class'      =>  'cop-form--container-field fs14__regular adm-u-fieldHeight48'
                         ])->label(FALSE)
                     ?>
@@ -244,6 +249,7 @@ $form = yii\bootstrap\ActiveForm::begin([
                     <?=
                         $form->field($model, 'mother_name')->textInput([
                             'placeholder' => 'Mother Name',
+                            'maxlength' => true,
                             'class'      =>  'cop-form--container-field fs14__regular adm-u-fieldHeight48'
                         ])->label(FALSE)
                     ?>
@@ -258,6 +264,7 @@ $form = yii\bootstrap\ActiveForm::begin([
                     <?=
                         $form->field($model, 'email')->textInput([
                             'placeholder' => 'Email',
+                            'maxlength' => true,
                             'class'      =>  'cop-form--container-field fs14__regular adm-u-fieldHeight48'
                         ])->label(FALSE)
                     ?>
@@ -273,6 +280,7 @@ $form = yii\bootstrap\ActiveForm::begin([
                     <?=
                         $form->field($model, 'aadhaar_number')->textInput([
                             'placeholder' => 'Aadhaar Number',
+                            'maxlength' => true,
                             'class'      =>  'cop-form--container-field fs14__regular adm-u-fieldHeight48'
                         ])->label(FALSE)
                     ?>
@@ -439,6 +447,7 @@ $form = yii\bootstrap\ActiveForm::begin([
                     <?=
                         $form->field($model, 'transaction_id')->textInput([
                             'placeholder' => 'Transaction ID',
+                            'maxlength' => true,
                             'class'      =>  'cop-form--container-field fs14__regular adm-u-fieldHeight48'
                         ])->label(FALSE)
                     ?>
@@ -454,6 +463,7 @@ $form = yii\bootstrap\ActiveForm::begin([
                     <?=
                         $form->field($model, 'transaction_date')->textInput([
                             'placeholder' => 'Transaction Date',
+                            'maxlength' => true,
                             'class'      =>  'cop-form--container-field fs14__regular adm-u-fieldHeight48 from__date'
                         ])->label(FALSE)
                     ?>
@@ -704,6 +714,7 @@ $form = yii\bootstrap\ActiveForm::begin([
                     <?=
                         $form->field($model, 'master_name')->textInput([
                             'placeholder' => 'Student Master Name',
+                            'maxlength' => true,
                             'class'      =>  'cop-form--container-field fs14__regular adm-u-fieldHeight48 to_date'
                         ])->label(FALSE)
                     ?>

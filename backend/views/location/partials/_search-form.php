@@ -51,7 +51,7 @@ $showSearchCls = (isset($searchParams['CountrySearch']) && array_filter($searchP
                $form->field($model, 'name')->textInput([
                    'placeholder' => 'Search',
                    'class'  => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
-               
+                   'maxlength' => true,
                ])->label(false)
                ?>            
          </div>

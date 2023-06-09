@@ -25,6 +25,7 @@ $showSearchCls = (isset($searchParams['BulkTransactionSearch']) && array_filter(
                $form->field($searchModel, 'transaction_id')->textInput([
                    'autofocus' => true,
                    'class'  => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+                   'maxlength' => true,
                    'placeholder' => 'Transaction Id'
                ])->label(False)
                ?>
@@ -35,6 +36,7 @@ $showSearchCls = (isset($searchParams['BulkTransactionSearch']) && array_filter(
             <?=
                $form->field($searchModel, 'gateway_id')->textInput([
                    'autofocus' => true,
+                   'maxlength' => true,
                    'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
                    'placeholder' => 'Gateway Id'
                ])->label(False)

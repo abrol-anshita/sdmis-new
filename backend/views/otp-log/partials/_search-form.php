@@ -28,6 +28,7 @@ $showSearchCls = (isset($searchParams['OtpSearch']) && array_filter($searchParam
             <?=
                 $form->field($model, 'sent_to')->textInput([
                     'autofocus' => true,
+                    'maxlength' => true,
                     'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
                     'placeholder' => 'Sent To',
                 ])->label(False)

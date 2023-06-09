@@ -42,6 +42,7 @@ $form = ActiveForm::begin([
         ])->textInput([
             'type' => 'text',
             'autofocus' => true,
+            'maxlength' => true,
             'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
             'autocomplete' => 'off',
             'placeholder' => 'Name'
@@ -58,6 +59,7 @@ $form = ActiveForm::begin([
         ])->textInput([
             'type' => 'text',
             'autofocus' => true,
+            'maxlength' => true,
             'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
             'autocomplete' => 'off',
             'placeholder' => 'Code'
@@ -74,6 +76,7 @@ $form = ActiveForm::begin([
         ])->textInput([
             'type' => 'text',
             'autofocus' => true,
+            'maxlength' => true,
             'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
             'autocomplete' => 'off',
             'placeholder' => 'Pincode'

@@ -23,6 +23,7 @@ $form = ActiveForm::begin([
             'autofocus' => true,
             'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
             'autocomplete' => 'off',
+            'maxlength' => true,
             'placeholder' => 'Code'
         ])->label('Code');
     ?>
@@ -35,6 +36,7 @@ $form = ActiveForm::begin([
             'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'>{input}</div>{hint}\n{error}"
         ])->textInput([
             'autofocus' => true,
+            'maxlength' => true,
             'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
             'autocomplete' => 'off',
             'placeholder' => 'Name'
@@ -51,6 +53,7 @@ $form = ActiveForm::begin([
             'autofocus' => false,
             'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
             'autocomplete' => 'off',
+            'maxlength' => true,
             'type' => 'number',
             'placeholder' => 'Toc min year limit'
         ])->label('Toc min year limit');
@@ -66,6 +69,7 @@ $form = ActiveForm::begin([
             'autofocus' => false,
             'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
             'autocomplete' => 'off',
+            'maxlength' => true,
             'type' => 'number',
             'placeholder' => 'Toc min year limit'
         ])->label('Toc max year limit');

@@ -53,6 +53,7 @@ $form = ActiveForm::begin([
                         <?=
                         $form->field($model, 'name')->textInput([
                             'autofocus' => true,
+                            'maxlength' => true,
                             'placeholder' => 'Student Name',
                             'class'      =>  'cop-form--container-field fs14__regular adm-u-fieldHeight48'
                         ])->label(False);

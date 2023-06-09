@@ -21,6 +21,7 @@ $form = ActiveForm::begin([
         <?=
                     $form->field($model, 'title')->textInput([
                         'autofocus' => true,
+                        'maxlength' => true,
                         'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
                         'placeholder' => ($source == 'email' ? 'Subject' : 'Title')
                     ])->label(($source == 'email' ? 'Subject' : 'Title'))

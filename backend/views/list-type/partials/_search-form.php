@@ -17,6 +17,7 @@ $showSearchCls = (isset($searchParams['ListTypeSearch']) && array_filter($search
                         <?=
                             $form->field($model, 'name')->textInput([
                                 'placeholder' => 'Search',
+                                'maxlength' => true,
                                 'class'      =>  'cop-form--container-field fs14__regular adm-u-fieldHeight48 to__date'
                             ])->label(FALSE)
                         ?>

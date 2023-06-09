@@ -80,7 +80,8 @@ $form = \yii\bootstrap\ActiveForm::begin([
         <li>
             <?=
             $form->field($model, 'enrollment_no')->textInput([
-                'placeholder' => 'Enrollment No'
+                'placeholder' => 'Enrollment No',
+                'maxlength' => true,
             ])->label(FALSE)
             ?>
         </li>

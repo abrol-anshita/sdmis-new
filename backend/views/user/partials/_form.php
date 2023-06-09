@@ -29,6 +29,7 @@ $form = ActiveForm::begin([
         ])->textInput([
             'type' => 'text',
             'autofocus' => False,
+            'maxlength' => true,
             'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 from__date',
             'autocomplete' => 'off',
             'placeholder' => 'Username',
@@ -45,6 +46,7 @@ $form = ActiveForm::begin([
         ])->textInput([
             'type' => 'text',
             'autofocus' => False,
+            'maxlength' => true,
             'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 from__date',
             'autocomplete' => 'off',
             'disabled' => $disbled,
@@ -60,6 +62,7 @@ $form = ActiveForm::begin([
         ])->textInput([
             'type' => 'text',
             'autofocus' => False,
+            'maxlength' => true,
             'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 from__date',
             'autocomplete' => 'off',
             'disabled' => $disbled,
@@ -75,6 +78,7 @@ $form = ActiveForm::begin([
         ])->textInput([
             'type' => 'text',
             'autofocus' => False,
+            'maxlength' => true,
             'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 from__date',
             'autocomplete' => 'off',
             'disabled' => $disbled,
@@ -90,6 +94,7 @@ $form = ActiveForm::begin([
         ])->textInput([
             'type' => 'text',
             'autofocus' => False,
+            'maxlength' => true,
             'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 from__date',
             'autocomplete' => 'off',
             'disabled' => $disbled,
@@ -104,6 +109,7 @@ $form = ActiveForm::begin([
             'template' => "<div class='head-wrapper'><div class='head-wrapper__title'>{label}</div></div><div class='cop-form--container '>{input}</div>{hint}\n{error}"
         ])->passwordInput([
             'autofocus' => False,
+            'maxlength' => true,
             'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 from__date',
             'autocomplete' => 'off',
             'placeholder' => 'Password'
@@ -117,6 +123,7 @@ $form = ActiveForm::begin([
             'template' => "<div class='head-wrapper'><div class='head-wrapper__title'>{label}</div></div><div class='cop-form--container '>{input}</div>{hint}\n{error}"
         ])->passwordInput([
             'autofocus' => False,
+            'maxlength' => true,
             'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 from__date',
             'autocomplete' => 'off',
             'placeholder' => 'Verify Password'

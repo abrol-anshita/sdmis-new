@@ -36,7 +36,7 @@ $this->registerJs('AcademicYearController.createUpdate();');
             'autofocus' => true,
             'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
             'autocomplete' => 'off',
-            
+            'maxlength' => true,
             'placeholder' => 'Title'
         ])->label('Title');
     ?>

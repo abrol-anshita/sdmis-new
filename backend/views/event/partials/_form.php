@@ -92,6 +92,7 @@ $form = ActiveForm::begin([
             'autofocus' => false,
             'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
             'autocomplete' => 'off',
+            'maxlength' => true,
             'placeholder' => 'Title'
         ])->label('Title');
     ?>

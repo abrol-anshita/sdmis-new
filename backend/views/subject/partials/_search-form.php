@@ -28,6 +28,7 @@ $showSearchCls = (isset($searchParams['SubjectSearch']) && array_filter($searchP
                          <?=
                             $form->field($model, 'code')->textInput([
                                 'placeholder' => 'Code',
+                                'maxlength' => true,
                                 'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
                             ])->label(FALSE)
                         ?>
@@ -68,6 +69,7 @@ $showSearchCls = (isset($searchParams['SubjectSearch']) && array_filter($searchP
                         <?=
                             $form->field($model, 'name')->textInput([
                                 'placeholder' => 'Name',
+                                'maxlength' => true,
                                 'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
                             ])->label(FALSE)
                         ?>

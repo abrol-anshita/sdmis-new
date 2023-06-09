@@ -25,6 +25,7 @@ $form = ActiveForm::begin([
             'autofocus' => true,
             'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
             'autocomplete' => 'off',
+            'maxlength' => true,
             'readonly' => !$model->isNewRecord,
             'placeholder' => 'Course Code'
         ])->label('Course Code');
@@ -40,6 +41,7 @@ $form = ActiveForm::begin([
             'autofocus' => true,
             'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
             'autocomplete' => 'off',
+            'maxlength' => true,
             'placeholder' => 'Name'
         ])->label('Name');
     ?>
@@ -53,6 +55,7 @@ $form = ActiveForm::begin([
         ])->textInput([
             'type' => 'number',
             'autofocus' => true,
+            'maxlength' => true,
             'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
             'autocomplete' => 'off',
             'placeholder' => 'Maximum Subjects'

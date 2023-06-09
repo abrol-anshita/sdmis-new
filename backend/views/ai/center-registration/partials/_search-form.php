@@ -74,6 +74,7 @@ $form = \yii\bootstrap\ActiveForm::begin([
                 <?=
                   $form->field($model, 'name')->textInput([
                       'placeholder' => 'Search',
+                      'maxlength' => true,
                       'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
                   ])->label(FALSE)
                   ?>

@@ -17,7 +17,8 @@ $showSearchCls = (isset($searchParams['VideoGallerySearch']) && array_filter($se
           <?=
             $form->field($model, 'title')->textInput([
                 'placeholder' => 'Title',
-                'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48'
+                'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+                'maxlength' => true,
                 
             ])->label(FALSE)
           ?>

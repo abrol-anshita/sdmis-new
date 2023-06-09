@@ -18,6 +18,7 @@ $showSearchCls = (isset($searchParams['LogUserActivitySearch']) && array_filter(
                 <?=
                     $form->field($model, 'username')->textInput([
                         'placeholder' => 'Username',
+                        'maxlength' => true,
                         'class'   => 'cop-form--container-field fs14__regular adm-u-fieldHeight48'
                     ])->label(FALSE)
                     ?>
@@ -30,6 +31,7 @@ $showSearchCls = (isset($searchParams['LogUserActivitySearch']) && array_filter(
                 <?=
                     $form->field($model, 'name')->textInput([
                         'placeholder' => 'Student Name',
+                        'maxlength' => true,
                         'class'   => 'cop-form--container-field fs14__regular adm-u-fieldHeight48'
                     ])->label(FALSE)
                     ?>
@@ -42,6 +44,7 @@ $showSearchCls = (isset($searchParams['LogUserActivitySearch']) && array_filter(
                 <?=
                     $form->field($model, 'enrollment_no')->textInput([
                         'placeholder' => 'Student Enrollment No',
+                        'maxlength' => true,
                         'class'   => 'cop-form--container-field fs14__regular adm-u-fieldHeight48'
 
                     ])->label(FALSE)
@@ -55,6 +58,7 @@ $showSearchCls = (isset($searchParams['LogUserActivitySearch']) && array_filter(
                 <?=
                     $form->field($model, 'ip_address')->textInput([
                         'placeholder' => 'IP Address',
+                        'maxlength' => true,
                         'class'   => 'cop-form--container-field fs14__regular adm-u-fieldHeight48'
 
                     ])->label(FALSE)
