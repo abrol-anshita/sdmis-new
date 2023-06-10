@@ -61,6 +61,18 @@ use common\models\Student;
                                             </li>
                                         </ul>
                                     </li>
+                                    <li class="dropdown">
+                                            <a href="javascript:;"> 
+                                                Process Flow
+                                            </a>
+                                            <ul class="sub-sub-menu">
+                                                <li class="dropdown">
+                                                    <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/process-flow/ProcessFlowDetailed_SecSrSec_Stream1and2_June2023.pdf"> 
+                                                        Registration Process Stream 1 & 2
+                                                    </a>
+                                                </li>
+                                            </ul>
+                                        </li>
                                         <li class="dropdown">
                                             <a href="javascript:;"> 
                                                 Academic
@@ -99,23 +111,7 @@ use common\models\Student;
                                                 </li>
                                             </ul>
                                         </li>
-                                        <li class="dropdown">
-                                            <a href="javascript:;"> 
-                                                Admission
-                                            </a>
-                                            <ul class="sub-sub-menu">
-                                                <li class="dropdown">
-                                                    <a href='javascript:;'>Process Flow</a>
-                                                    <ul class="sub-sub-sub-menu">
-                                                        <li>
-                                                            <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/process-flow/ProcessFlowDetailed_SecSrSec_Stream1and2_June2023.pdf"> 
-                                                                Registration Process Stream 1 & 2
-                                                            </a>
-                                                        </li> 
-                                                    </ul>
-                                                </li>
-                                            </ul>
-                                        </li>
+                                        
                                         <li class="dropdown">
                                             <a href="javascript:;"> 
                                                 On-Demand
