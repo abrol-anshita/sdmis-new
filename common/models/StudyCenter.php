@@ -5,6 +5,7 @@ namespace common\models;
 use Yii;
 use common\models\base\StudyCenter as BaseStudyCenter;
 use common\models\caching\ModelCache;
+use common\models\OtherFee;
 
 /**
  * Description of StudyCenter
@@ -407,6 +408,27 @@ class StudyCenter extends BaseStudyCenter {
 
         if (isset($params['isOoscCenter'])) {
             $modelAQ->andWhere(self::tableName() . '.study_center_type =:isOoscCenter', [':isOoscCenter' => self::TYPE_OOSC]);
+        }
+
+        if (isset($params['joinOtherFee']) && in_array($params['joinOtherFee'], ['innerJoin', 'leftJoin', 'rightJoin'])) {
+            $modelAQ->{$params['joinOtherFee']}('other_fee', 'other_fee.reference_id = study_center.id');
+
+            if (isset($params['referenceType'])) {
+                $modelAQ->andWhere('other_fee.reference_type =:referenceType', [':referenceType' => $params['referenceType']]);
+            }
+
+            if (isset($params['module'])) {
+                $modelAQ->andWhere('other_fee.module =:module', [':module' => $params['module']]);
+            }
+
+            if (isset($params['payStatus'])) {
+                $modelAQ->andWhere('other_fee.status =:payStatus', [':payStatus' => $params['payStatus']]);
+            }
+
+            if (isset($params['notPayStatus'])) {
+                $modelAQ->andWhere('other_fee.status !=:notPayStatus', [':notPayStatus' => $params['notPayStatus']]);
+            }
+
         }
         
         //var_dump($modelAQ->createCommand()->getRawSql());die;
@@ -1007,11 +1029,34 @@ class StudyCenter extends BaseStudyCenter {
             'forceCache' => TRUE,
             'resultCount' => caching\ModelCache::RETURN_ALL,
             'isRenewalRequired' => TRUE,
+            'joinOtherFee' => 'leftJoin',
+            'referenceType' => OtherFee::STUDY_CENTER_RENEWAL_FEES,
+            'module' => OtherFee::MODULE_RENEWAL,
+            'notPayStatus' => OtherFee::STATUS_PAID,
+            'groupBy' => 'study_center.id'
         ];
         
         return self::findByParams($params);
     }
     
+    public static function getPaidRenewalFeeAI($params = [])
+    {
+        $queryParams = [
+            'selectCols' => [
+                'study_center.*', 'other_fee.created_on as otherCreatedOn', 'other_fee.total_fee'
+            ],
+            'orderBy' => 'study_center.code',
+            'forceCache' => TRUE,
+            'resultCount' => caching\ModelCache::RETURN_ALL,
+            'isRenewalRequired' => TRUE,
+            'joinOtherFee' => 'innerJoin',
+            'referenceType' => OtherFee::STUDY_CENTER_RENEWAL_FEES,
+            'module' => OtherFee::MODULE_RENEWAL,
+            'payStatus' => OtherFee::STATUS_PAID
+        ];
+        
+        return self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
+    }
     public static function getStatusDropDown()
     {
         return [
