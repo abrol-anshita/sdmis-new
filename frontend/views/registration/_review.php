@@ -643,18 +643,20 @@ $form = ActiveForm::begin([
                                         </thead>
                                         <tbody>
                                             <?php foreach($studentTransaction as $key => $value): ?>
-                                            <tr class="<?= $value['status'] == common\models\Transaction::TYPE_STATUS_PAID ? 'bg-success' : ''?>">
-                                                    <td><?= ++$key; ?></td>
-                                                    <td><?= $value['transaction_id']; ?></td>
-                                                    <td><?= $value['gateway_id']; ?></td>
-                                                    <td><?= ($value['module'] == \common\models\StudentFee::MODULE_RECHECK_FEE) ? 'RECHECK/RE-EVALUATION' : $value['module']; ?> <?= !empty($value['eservice_id']) ? ' ('.common\models\Eservice::getName($value['eservice_id']).')' : ''?></td>
-                                                    <td><?= $value['type'] ?></td>
-                                                    <td><?= Student::currencySign($studentModel->admission_type).$value['amount'] ?></td>
-                                                    <td><?= $value['payment_mode'] ?></td>
-                                                    <td><?= $value['status'] ?></td>
-                                                    <td><?= !empty(Transaction::getIsconsumedStatus()[$value['is_consumed']]) ? Transaction::getIsconsumedStatus()[$value['is_consumed']] : ''; ?></td>
-                                                    <td><?= !empty($value['modified_on']) ? date('d-m-Y H:i:s', $value['modified_on']) : '' ?></td>
-                                                </tr>
+                                                <?php if($value['type'] != Transaction::PAYMENT_TYPE_OFFLINE): ?>
+                                                    <tr class="<?= $value['status'] == common\models\Transaction::TYPE_STATUS_PAID ? 'bg-success' : ''?>">
+                                                        <td><?= ++$key; ?></td>
+                                                        <td><?= $value['transaction_id']; ?></td>
+                                                        <td><?= $value['gateway_id']; ?></td>
+                                                        <td><?= ($value['module'] == \common\models\StudentFee::MODULE_RECHECK_FEE) ? 'RECHECK/RE-EVALUATION' : $value['module']; ?> <?= !empty($value['eservice_id']) ? ' ('.common\models\Eservice::getName($value['eservice_id']).')' : ''?></td>
+                                                        <td><?= $value['type'] ?></td>
+                                                        <td><?= Student::currencySign($studentModel->admission_type).$value['amount'] ?></td>
+                                                        <td><?= $value['payment_mode'] ?></td>
+                                                        <td><?= $value['status'] ?></td>
+                                                        <td><?= !empty(Transaction::getIsconsumedStatus()[$value['is_consumed']]) ? Transaction::getIsconsumedStatus()[$value['is_consumed']] : ''; ?></td>
+                                                        <td><?= !empty($value['modified_on']) ? date('d-m-Y H:i:s', $value['modified_on']) : '' ?></td>
+                                                    </tr>
+                                                <?php endif; ?>
                                             <?php endforeach; ?>
                                         </tbody>
                                     </table>

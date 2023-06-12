@@ -39,6 +39,7 @@ class Transaction extends BaseTransaction
     const PAYMENT_TYPE_CSC = 'CSC';
     const PAYMENT_TYPE_BOI = 'BOI';
     const PAYMENT_TYPE_BULK = 'BULK_TRANSACTION';
+    const PAYMENT_TYPE_OFFLINE = 'OFFLINE';
 
     const PAYMENT_SUCCESS = 'success';
     const PAYMENT_FAILURE = 'failure';
