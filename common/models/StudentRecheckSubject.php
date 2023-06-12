@@ -251,9 +251,11 @@ class StudentRecheckSubject extends BaseStudentRecheckSubject
                 'examYear' => $params['examYear'],
                 'accountSubHead' => $params['accountSubHead']
             ]);
+
              if(!empty($examDate)){
                 $model->exam_date = substr($examDate['start_datetime'], 0, 10);
             }
+
             $model->student_fees_id = !empty($params['feeId']) ? $params['feeId'] : NULL;
             $model->save();
         }
