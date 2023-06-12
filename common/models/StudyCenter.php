@@ -79,6 +79,7 @@ class StudyCenter extends BaseStudyCenter {
     const AI_TRUST_DETAILS = 27;
     const AI_ADD_MEDIUM = 28;
     const AI_INCREASE_TRADE_SEATS = 29;
+    const AI_ADD_SCIENCE = 30;
     
     public function rules() {
         $baseRules = parent::rules();
@@ -1145,6 +1146,11 @@ class StudyCenter extends BaseStudyCenter {
                 $prevData = $studyCenterModel->email;
                 $studyCenterModel->email = $params['data'];
                 $saveParams[] = 'email';
+            }
+
+            if($params['eserviceType']==self::AI_ADD_SCIENCE){
+                $studyCenterModel->is_science = 1;
+                $saveParams[] = 'is_science';
             }
 
             if($params['eserviceType']==self::AI_CHANGE_MOBILE_NUMBER){
