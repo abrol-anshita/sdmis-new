@@ -61,6 +61,18 @@ use common\models\Student;
                                             </li>
                                         </ul>
                                     </li>
+                                    <li class="dropdown">
+                                            <a href="javascript:;"> 
+                                                Process Flow
+                                            </a>
+                                            <ul class="sub-sub-menu">
+                                                <li class="dropdown">
+                                                    <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/process-flow/ProcessFlowDetailed_SecSrSec_Stream1and2_June2023.pdf"> 
+                                                        Registration Process Stream 1 & 2
+                                                    </a>
+                                                </li>
+                                            </ul>
+                                        </li>
                                         <li class="dropdown">
                                             <a href="javascript:;"> 
                                                 Academic
@@ -99,6 +111,7 @@ use common\models\Student;
                                                 </li>
                                             </ul>
                                         </li>
+                                        
                                         <li class="dropdown">
                                             <a href="javascript:;"> 
                                                 On-Demand
@@ -555,9 +568,11 @@ use common\models\Student;
                                         </a> 
                                     </li>
                                     <li class="">
-                                        <a href="https://sdmisadmin.nios.ac.in/auth/non-functional">Pay Renewal Fee</a> 
+                                        <a href="https://sdmisadmin.nios.ac.in/auth/non-functional?type=1">Pay Renewal Fee</a> 
                                     </li> 
-                                    
+                                    <li class="">
+                                        <a href="https://sdmisadmin.nios.ac.in/auth/non-functional?type=2">Paid Renewal Fee</a> 
+                                    </li>
                                 </ul>
                             </li>
                             <li>

@@ -8,6 +8,7 @@ use common\models\caching\ModelCache;
 use common\models\Student;
 use components\Security;
 use common\models\User;
+use common\models\Regional;
 
 /**
  * Description of AuthController
@@ -632,16 +633,109 @@ class AuthController extends AdminController
      * student count for pcp screen
      * @return type
      */
-    public function actionNonFunctional()
+    public function actionNonFunctional($type)
     {
         $this->layout = 'public-report';
         $queryParams = Yii::$app->request->queryParams;
 
-        $nonFunctionalList = \common\models\StudyCenter::getNonFunctionalAI();
-        // print_r($nonFunctionalList);exit;
-        return $this->render('non-functional-ai', [
-            'nonFunctionalList' => $nonFunctionalList
-        ]);
+        if($type == '1'){
+
+            $nonFunctionalList = \common\models\StudyCenter::getNonFunctionalAI();
+            return $this->render('non-functional-ai', [
+                'nonFunctionalList' => $nonFunctionalList
+            ]);
+
+        }else{
+
+            $params = [];
+            if (isset($queryParams['regionalCenterCode']) && !empty($queryParams['regionalCenterCode'])) {
+                $params['regionalCenterCode'] = $queryParams['regionalCenterCode'];
+            }
+
+            if (isset($queryParams['code']) && !empty($queryParams['code'])) {
+                $params['code'] = $queryParams['code'];
+            }
+
+            if (isset($queryParams['stateCode']) && !empty($queryParams['stateCode'])) {
+                $params['stateCode'] = $queryParams['stateCode'];
+            }
+    
+            if (isset($queryParams['districtCode']) && !empty($queryParams['districtCode'])) {
+                $params['districtCode'] = $queryParams['districtCode'];
+            }
+
+            $nonFunctionalList = \common\models\StudyCenter::getPaidRenewalFeeAI($params);
+            return $this->render('paid-ai', [
+                'nonFunctionalList' => $nonFunctionalList
+            ]);
+
+        }
+    }
+
+    public function actionExportCsvPaidAi()
+    {
+        ini_set("memory_limit", "-1");
+        set_time_limit(0);
+        try {
+            
+            $queryParams = Yii::$app->request->queryParams;
+            
+            $params = [];
+            if (isset($queryParams['regionalCenterCode']) && !empty($queryParams['regionalCenterCode'])) {
+                $params['regionalCenterCode'] = $queryParams['regionalCenterCode'];
+            }
+
+            if (isset($queryParams['code']) && !empty($queryParams['code'])) {
+                $params['code'] = $queryParams['code'];
+            }
+
+            if (isset($queryParams['stateCode']) && !empty($queryParams['stateCode'])) {
+                $params['stateCode'] = $queryParams['stateCode'];
+            }
+    
+            if (isset($queryParams['districtCode']) && !empty($queryParams['districtCode'])) {
+                $params['districtCode'] = $queryParams['districtCode'];
+            }
+            
+            $nonFunctionalList = \common\models\StudyCenter::getPaidRenewalFeeAI($params);
+            $filename = "List_Of_AI_Renewal_Fee_Paid" . time() . ".csv";
+            $headerFields = [
+                0 => 'RC Code/NAME',
+                1 => 'AI CODE',
+                2 => 'AI NAME',
+                3 => 'STATE',
+                4 => 'DISTRICT',
+                5 => 'AMOUNT PAID',
+                6 => 'DATE OF PAYMENT'
+            ];
+           
+            $output = "";
+            for ($f = 0; $f < count($headerFields); $f++) {
+                $output .= '"' . $headerFields[$f] . '",';
+            }
+
+            $output .= "\r\n";
+            if (!empty($nonFunctionalList)) {
+               
+                foreach ($nonFunctionalList as $data) {
+                    $output .= '"' . $data['regional_center_code'] .'-'. Regional::getName($data['regional_center_code']) . '",';
+                    $output .= '"' . $data['code'] . '",';
+                    $output .= '"' . $data['name'] . '",';
+                    $output .= '"' . \common\models\location\State::getName($data['state_code']) . '",';
+                    $output .= '"' . \common\models\location\District::getName($data['district_code']) . '",';
+                    $output .= '"' . $data['total_fee'] . '",';
+                    $output .= '"' . \components\Helper::convertNetworkTimeZone($data['otherCreatedOn'], 'd F Y', Yii::$app->timeZone, 'UTC') . '",';
+                    $output .= "\r\n";
+                }
+            }
+           
+            header('Content-type: text/csv');
+            header('Content-Disposition: attachment; filename=' . $filename);
+            echo $output;
+            Yii::$app->end();
+        } catch (\Exception $ex) {
+            throw new \components\exceptions\AppException($ex->getMessage());
+        }
     }
 
     public function actionNonFunctionalRenewal($code)
