@@ -165,39 +165,17 @@ use common\models\Student;
                                                         </li> 
                                                     </ul>
                                                 </li> 
-                                                <li class="dropdown">
-                                                    <a href="javascript:;"> 
+                                                <li>
+                                                    <a href="<?= Url::toRoute(['/home/jail']); ?>" target="_blank"> 
                                                     JAIL
                                                     </a>
-                                                    <ul class="sub-sub-sub-menu">
-                                                        <!--                                                <li>
-                                                                                                            <a href="<?= Url::toRoute(['registration/index', 'stream_code' => Stream::STREAM_1CODE, 'block_code' => $blockCode, 'is_special_category' => Student::SPECIAL_CATEGORY_JAIL]) ?>"> 
-                                                                                                                Jail Inmates - (Apr. 2020)
-                                                                                                            </a>
-                                                                                                        </li> -->
-                                                        <li>
-                                                            <a href="#JailInmatesModal" data-toggle="modal"> 
-                                                                Jail Inmates - (<?= !empty($blockCode) && $blockCode == Block::BLOCK_1CODE ? 'APRIL' : 'OCT.' ?> <?= $academicYearCode + 1; ?>)
-                                                            </a>
-                                                        </li> 
-                                                        <li>
-                                                            <a href="<?= Url::toRoute(['registration/index', 'stream_code' => Stream::STREAM_1CODE, 'block_code' => $blockCode, 'is_special_category' => Student::SPECIAL_CATEGORY_JAIL]) ?>"> 
-                                                                Register Inmates (<?= !empty($blockCode) && $blockCode == Block::BLOCK_1CODE ? 'APRIL' : 'OCT.' ?> <?= $academicYearCode + 1; ?>)
-                                                            </a>
-                                                        </li> 
-                                                    </ul>
+                                                   
                                                 </li>
-                                                <li class="dropdown">
-                                                    <a href="javascript:;"> 
+                                                <li>
+                                                    <a href="<?= Url::toRoute(['/home/spqem']); ?>" target="_blank"> 
                                                     SPQEM
                                                     </a>
-                                                    <ul class="sub-sub-sub-menu">
-                                                        <li>
-                                                            <a href="<?= Url::toRoute(['registration/index', 'stream_code' => Stream::STREAM_1CODE, 'block_code' => $blockCode, 'is_special_category' => Student::SPECIAL_CATEGORY_SPQEM]) ?>"> 
-                                                                SPQEM - (<?= !empty($blockCode) && $blockCode == Block::BLOCK_1CODE ? 'APRIL' : 'OCT.' ?> <?= $academicYearCode + 1; ?>)
-                                                            </a>
-                                                        </li> 
-                                                    </ul>
+                                                   
                                                 </li>
                                                 <li class="dropdown">
                                                     <a href="javascript:;"> 

@@ -225,6 +225,15 @@ class HomeController extends AppController
         return $this->render('exam-results');
     }
 
+     public function actionSpqem()
+    {
+        return $this->render('spqem');
+    }
+    public function actionJail()
+    {
+        return $this->render('jail');
+    }
+
     public function actionEServices()
     {
         $payStatus = $this->_studentModel->pay_status;
