@@ -143,13 +143,14 @@ class StudyCenter extends BaseStudyCenter {
             ],
             [
                 'class' => \components\behaviors\PurifyStringBehavior::className(),
-                'attributes' => ['code', 'nodal_center_code', 'pincode', 'ai_code', 'name', 'town_name', 'temp', 'school', 'address1', 'address2', 'address3', 'bank_account_holder_name', 'bank_name', 'bank_account_number', 'ifsc_code', 'phone_no', 'std_code', 'email', 'head_name', 'designation', 'mobile_no']
+                'attributes' => ['code','seat', 'nodal_center_code', 'pincode', 'ai_code', 'name', 'town_name', 'temp', 'school', 'address1', 'address2', 'address3', 'bank_account_holder_name', 'bank_name', 'bank_account_number', 'ifsc_code', 'phone_no', 'std_code', 'email', 'head_name', 'designation', 'mobile_no']
             ],
             [
                 'class' => \components\behaviors\PurifyValidateBehavior::className(),
                 'attributes' => [
                     \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => [
                         'code' => 'cleanEncodeUTF8',
+                        'seat' => 'cleanEncodeUTF8',
                         'nodal_center_code' => 'cleanEncodeUTF8',
                         'pincode' => 'cleanEncodeUTF8',
                         'ai_code' => 'cleanEncodeUTF8',

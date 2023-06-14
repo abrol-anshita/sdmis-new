@@ -64,6 +64,10 @@ class ExamCenterCalendarSearch extends ExamCenterCalendar
             'exam_center_code' => $this->exam_center_code
         ]);
         
+        if (!$this->validate()) {
+            return $dataProvider;
+        }
+        
         if(isset($this->from_date) && !empty($this->from_date)) {
             $query->andWhere('exam_center_calendar.date >= :fromDate', [':fromDate' => date('Y-m-d H:i:s', strtotime($this->from_date))]); 
         }

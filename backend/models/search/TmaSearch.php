@@ -67,7 +67,10 @@ class TmaSearch extends Tma
             ],
         ]);
 
-  
+        if (!$this->validate()) {
+            return $dataProvider;
+        }
+        
         $query->andFilterWhere([
             'tma.is_deleted' => \common\models\caching\ModelCache::IS_DELETED_NO,
             'tma.medium_code' => $this->medium_code,

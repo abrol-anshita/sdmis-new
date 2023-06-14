@@ -111,6 +111,10 @@ class StudentEserviceSearch extends StudentEservice {
 
         $this->load($params);
        
+        if (!$this->validate()) {
+            return $dataProvider;
+        }
+        
         $query->innerJoin('student', 'student_eservice.student_id = student.id');
         
         if($dataArr || $addressArr){

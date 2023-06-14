@@ -36,6 +36,25 @@ class State extends BaseState
                     \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => ['modified_on'],
                 ],
             ],
+                       [
+                'class' => \components\behaviors\PurifyStringBehavior::className(),
+                'attributes' => ['name', 'code','pincode']
+            ],
+            [
+                'class' => \components\behaviors\PurifyValidateBehavior::className(),
+                'attributes' => [
+                    \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => [
+                        'name' => 'cleanEncodeUTF8',
+                        'code' => 'cleanEncodeUTF8',
+                        'pincode' => 'cleanEncodeUTF8'
+                    ],
+                    \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => [
+                        'name' => 'cleanEncodeUTF8',
+                        'code' => 'cleanEncodeUTF8',
+                        'pincode' => 'cleanEncodeUTF8'
+                    ]
+                ]
+            ],
             \components\behaviors\GuidBehavior::className(),
             \components\behaviors\ModelCacheBehavior::className()
         ];

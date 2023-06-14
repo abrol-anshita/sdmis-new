@@ -56,7 +56,11 @@ class ExamCenterPracticalSearch extends ExamCentrePractical
         ]);
 
         $this->load($params);
-
+        
+        if (!$this->validate()) {
+            return $dataProvider;
+        }
+        
         $query->andFilterWhere([
             'regional_code' => $this->regional_code,
             'state_code' => $this->state_code,

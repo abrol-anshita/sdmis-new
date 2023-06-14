@@ -61,13 +61,14 @@ class User extends BaseUser implements IdentityInterface
             ],
             [
                 'class' => \components\behaviors\PurifyStringBehavior::className(),
-                'attributes' => ['username', 'password_hash', 'password_reset_token', 'api_auth_token', 'api_auth_token_expiry', 'firstname', 'lastname', 'email', 'auth_key', 'access_token']
+                'attributes' => ['username','mobile', 'password_hash', 'password_reset_token', 'api_auth_token', 'api_auth_token_expiry', 'firstname', 'lastname', 'email', 'auth_key', 'access_token']
             ],
             [
                 'class' => \components\behaviors\PurifyValidateBehavior::className(),
                 'attributes' => [
                     \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => [
                         'username' => 'cleanEncodeUTF8',
+                        'mobile' => 'cleanEncodeUTF8',
                         'password_hash' => 'cleanEncodeUTF8',
                         'password_reset_token' => 'cleanEncodeUTF8',
                         'api_auth_token' => 'cleanEncodeUTF8',

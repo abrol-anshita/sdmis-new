@@ -67,7 +67,11 @@ class StudentSubjectTmaLogSearch extends StudentSubjectTmaLog
         ]);
 
         $this->load($params);
-
+        
+        if (!$this->validate()) {
+            return $dataProvider;
+        }
+        
         $query->innerJoin('student', 'student_subject_tma_log.student_id = student.id');
         $query->innerJoin('subject', 'student_subject_tma_log.subject_code = subject.code');
         

@@ -41,7 +41,7 @@ class MstEvent extends BaseMstEvent
             ],
             [
                 'class' => \components\behaviors\PurifyStringBehavior::className(),
-                'attributes' => ['name']
+                'attributes' => ['name','external_link','title','start_date','end_date']
             ],
             [
                 'class' => \components\behaviors\PurifyValidateBehavior::className(),

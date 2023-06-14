@@ -51,7 +51,11 @@ class CourseSearch extends Course {
         ]);
 
         $this->load($params);
-
+        
+        if (!$this->validate()) {
+            return $dataProvider;
+        }
+        
         $query->andFilterWhere([
             'code' => $this->code
         ]);

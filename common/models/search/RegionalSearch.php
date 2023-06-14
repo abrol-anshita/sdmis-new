@@ -44,6 +44,10 @@ class RegionalSearch extends Regional
         
         $this->load($params);
         
+        if (!$this->validate()) {
+            return $dataProvider;
+        }
+        
          $query->andFilterWhere([
             'state_code' => $this->state_code,
             'district_code' => $this->district_code

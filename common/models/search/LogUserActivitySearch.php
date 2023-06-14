@@ -69,6 +69,12 @@ class LogUserActivitySearch extends LogUserActivity
             $query->andWhere(['like', 'user.username',  $this->username]);
         }
         
+        $this->load($params);
+        
+        if (!$this->validate()) {
+            return $dataProvider;
+        }
+        
         $query->andFilterWhere(['like', 'log_user_activity.ip_address', $this->ip_address]);
         $query->orderBy(['log_user_activity.id' => SORT_DESC ]);
         return $dataProvider;

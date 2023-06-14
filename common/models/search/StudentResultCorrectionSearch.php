@@ -104,6 +104,10 @@ class StudentResultCorrectionSearch extends StudentResultCorrection {
 
         $this->load($params);
        
+        if (!$this->validate()) {
+            return $dataProvider;
+        }
+        
         $query->innerJoin('student', 'student_result_correction.student_id = student.id');
         $query->innerJoin('subject', 'student_result_correction.subject_code = subject.code');
         

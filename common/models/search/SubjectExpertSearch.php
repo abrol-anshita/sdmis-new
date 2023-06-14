@@ -70,7 +70,11 @@ class SubjectExpertSearch extends SubjectExpert
             ]]
         ]);
         $this->load($params);
-
+        
+        if (!$this->validate()) {
+            return $dataProvider;
+        }
+        
         $query->innerJoin('user', 'user.id = subject_expert.user_id')
                 ->innerJoin('role', 'role.id = user.role_id')
                 ->leftJoin('regional', 'regional.code = subject_expert.regional_code')

@@ -52,6 +52,10 @@ class CourseGroupSearch extends CourseGroup
 
         $this->load($params);
         
+        if (!$this->validate()) {
+            return $dataProvider;
+        }
+        
         $query->andFilterWhere([
             'parent_id' => $this->parent_id,
             'course_code' => $this->course_code

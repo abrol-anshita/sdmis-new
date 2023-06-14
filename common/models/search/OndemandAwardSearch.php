@@ -51,6 +51,11 @@ class OndemandAwardSearch extends Model
         ]);
         
         $this->load($params);
+        
+        if (!$this->validate()) {
+            return $dataProvider;
+        }
+        
         $query->andFilterWhere([
             'ondemand_award.academic_year_code'=> $this->academic_year_code,
             'ondemand_award.block_code'=> $this->block_code,

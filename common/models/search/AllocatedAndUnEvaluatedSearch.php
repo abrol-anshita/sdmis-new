@@ -49,6 +49,11 @@ class AllocatedAndUnEvaluatedSearch extends StudentSubject
     public function search($params)
     {
         $this->load($params);
+        
+        if (!$this->validate()) {
+            return $dataProvider;
+        }
+        
         $selectParams = [
             new \yii\db\Expression('student.enrollment_no AS stuEnroll'),
             'student_subject.student_id',

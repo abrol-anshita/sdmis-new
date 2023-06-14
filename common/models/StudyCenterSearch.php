@@ -78,6 +78,10 @@ class StudyCenterSearch extends StudyCenter
 
         $this->load($params);
         
+        if (!$this->validate()) {
+            return $dataProvider;
+        }
+        
         $query ->andWhere(['study_center.is_deleted' => \common\models\caching\ModelCache::IS_DELETED_NO]);
         $query->andFilterWhere([
             'study_center.country_code' => $this->country_code,

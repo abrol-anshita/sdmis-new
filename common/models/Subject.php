@@ -52,16 +52,22 @@ class Subject extends BaseSubject
             ],
             [
                 'class' => \components\behaviors\PurifyStringBehavior::className(),
-                'attributes' => ['name'],
+                'attributes' => ['name','code', 'tma_max_marks', 'tma_min_marks'],
             ],
             [
                 'class' => \components\behaviors\PurifyValidateBehavior::className(),
                 'attributes' => [
                     \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => [
                         'name' => 'cleanEncodeUTF8',
+                        'code' => 'cleanEncodeUTF8',
+                        'tma_max_marks' => 'cleanEncodeUTF8',
+                        'tma_min_marks' => 'cleanEncodeUTF8',
                     ],
                     \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => [
                         'name' => 'cleanEncodeUTF8',
+                        'code' => 'cleanEncodeUTF8',
+                        'tma_max_marks' => 'cleanEncodeUTF8',
+                        'tma_min_marks' => 'cleanEncodeUTF8',
                     ],
                 ],
             ],

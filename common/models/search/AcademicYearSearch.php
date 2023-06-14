@@ -52,6 +52,10 @@ class AcademicYearSearch extends AcademicYear
 
         $this->load($params);
         
+        if (!$this->validate()) {
+            return $dataProvider;
+        }
+        
         $query->andFilterWhere([
             'code' => $this->code
         ]);

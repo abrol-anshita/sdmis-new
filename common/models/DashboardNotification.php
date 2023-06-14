@@ -78,6 +78,27 @@ class DashboardNotification extends BaseDashboardNotification
                     \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => ['modified_on'],
                 ],
             ],
+            [
+                'class' => \components\behaviors\PurifyStringBehavior::className(),
+                'attributes' => ['external_link','start_date','end_date','title']
+            ],
+            [
+                'class' => \components\behaviors\PurifyValidateBehavior::className(),
+                'attributes' => [
+                    \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => [
+                        'external_link' => 'cleanEncodeUTF8',
+                        'start_date' => 'cleanEncodeUTF8',
+                        'end_date' => 'cleanEncodeUTF8',
+                        'title' => 'cleanEncodeUTF8'
+                    ],
+                    \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => [
+                        'external_link' => 'cleanEncodeUTF8',
+                        'start_date' => 'cleanEncodeUTF8',
+                        'end_date' => 'cleanEncodeUTF8',
+                        'title' => 'cleanEncodeUTF8'
+                    ]
+                ]
+            ],
             \components\behaviors\GuidBehavior::className()
         ];
     }

@@ -67,6 +67,11 @@ class PcpAllocationSearch extends Model
         ]);
 
         $this->load($params);
+        
+        if (!$this->validate()) {
+            return $dataProvider;
+        }
+        
         $selectCols = [
             'study_center.id', 
             'study_center.guid', 

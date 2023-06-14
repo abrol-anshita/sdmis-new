@@ -102,7 +102,11 @@ class ExistingStudentTmaSearch extends ExistingStudentSubject
 
         $this->load($params);
         // grid filtering conditions
-
+        
+        if (!$this->validate()) {
+            return $dataProvider;
+        }
+        
         $query->andFilterWhere(['existing_student.COURSE' => $this->course_code])
                 ->andFilterWhere(['existing_student.ENROL_N' => $this->enrollment_no])
                 ->andFilterWhere(['existing_student.ENROL' => $this->reference_no])

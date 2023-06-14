@@ -76,6 +76,10 @@ class TransactionSearch extends Transaction
 
         $this->load($params);
         
+        if (!$this->validate()) {
+            return $dataProvider;
+        }
+        
         $query->andFilterWhere([
             'student_id' => $this->student_id,
             'type' => $this->type,

@@ -52,6 +52,10 @@ class SubjectSearch extends Subject
 
         $this->load($params);
         
+        if (!$this->validate()) {
+            return $dataProvider;
+        }
+        
         $query->andFilterWhere([
             'code' => $this->code,
             'course_code' => $this->course_code,

@@ -56,6 +56,10 @@ class StudyCenterShiftSearch extends Student
 
         $this->load($params);
         
+        if (!$this->validate()) {
+            return $dataProvider;
+        }
+        
         $query->andWhere([
             'application_status' => Student::APPLICATION_STATUS_APPROVED,
             'stream_code' => array(\common\models\Stream::STREAM_1CODE,\common\models\Stream::STREAM_2CODE ),

@@ -57,6 +57,11 @@ class MessageTemplateSearch extends MessageTemplate
         ]);
 
         $this->load($params);
+        
+        if (!$this->validate()) {
+            return $dataProvider;
+        }
+        
         if (isset($this->status) && $this->status !== '') {
             $query->andWhere('message_template.is_active=:status', [':status' => $this->status]);
         }
@@ -67,5 +72,5 @@ class MessageTemplateSearch extends MessageTemplate
         
         return $dataProvider;
     }
-
+    
 }

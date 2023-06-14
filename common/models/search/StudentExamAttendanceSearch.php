@@ -55,7 +55,11 @@ class StudentExamAttendanceSearch extends \common\models\StudentExamAttendance
         ]);
 
         $this->load($params);
-
+        
+        if (!$this->validate()) {
+            return $dataProvider;
+        }
+        
         $query->andFilterWhere([
             'public_exam_center_code' => $this->public_exam_center_code,
             'public_sub_exam_center_code' => $this->code,

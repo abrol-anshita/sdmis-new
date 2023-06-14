@@ -71,7 +71,11 @@ class CenterRegistrationSearch extends \common\models\CenterRegistration
         ]);
 
         $this->load($params);
-
+        
+        if (!$this->validate()) {
+            return $dataProvider;
+        }
+        
         $query->andFilterWhere([
             'regional_center_code' => $this->regional_code,
             'state_code' => $this->state_code,

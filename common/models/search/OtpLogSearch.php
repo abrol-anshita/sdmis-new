@@ -49,6 +49,11 @@ class OtpLogSearch extends OtpLogs
         $query->orderBy(['id' => SORT_DESC]);
         
         $this->load($params);
+        
+        if (!$this->validate()) {
+            return $dataProvider;
+        }
+        
         if(isset($this->sent_to) && !empty($this->sent_to)){
             $query->andWhere('otp_logs.sent_to = :sentTo', [':sentTo' => $this->sent_to]);
         }

@@ -72,6 +72,10 @@ class BulkTransactionSearch extends BulkTransaction
             $query->andFilterWhere(['bulk_transaction.created_by' => Yii::$app->user->id]);
         }
         
+        if (!$this->validate()) {
+            return $dataProvider;
+        }
+        
         $query->andFilterWhere(['like', 'bulk_transaction.amount', $this->amount]);
         $query->andFilterWhere(['like', 'bulk_transaction.transaction_id', $this->transaction_id]);
         $query->andFilterWhere(['like', 'bulk_transaction.gateway_id', $this->gateway_id]);

@@ -80,6 +80,10 @@ class PublicExamSearch extends \yii\base\Model {
         ];
         $this->load($params);
         
+        if (!$this->validate()) {
+            return $dataProvider;
+        }
+        
         $query = Student::find()
                 ->select($selectParams)
                 ->innerJoin('regional', 'regional.code = student.regional_code')
@@ -155,7 +159,11 @@ class PublicExamSearch extends \yii\base\Model {
             'student_fee.other_details'
         ];
         $this->load($params);
-
+        
+        if (!$this->validate()) {
+            return $dataProvider;
+        }
+        
         $query = Student::find()
                 ->select($selectParams)
                 ->innerJoin('regional', 'regional.code = student.regional_code')
@@ -229,6 +237,10 @@ class PublicExamSearch extends \yii\base\Model {
             'account_head.Title AS AccountHead',
         ];
         $this->load($params);
+        
+        if (!$this->validate()) {
+            return $dataProvider;
+        }
         
         $query = Student::find()
                 ->select($selectParams)
@@ -305,7 +317,11 @@ class PublicExamSearch extends \yii\base\Model {
             'student_fee.other_details'
         ];
         $this->load($params);
-
+        
+        if (!$this->validate()) {
+            return $dataProvider;
+        }
+        
         $query = Student::find()
                 ->select($selectParams)
                 ->innerJoin('regional', 'regional.code = student.regional_code')
@@ -398,6 +414,11 @@ class PublicExamSearch extends \yii\base\Model {
             new \yii\db\Expression("CONCAT(study_center.code,'-',study_center.name)")
         ]);
         $this->load($params);
+        
+        if (!$this->validate()) {
+            return $dataProvider;
+        }
+        
         if(empty($this->academic_year_code) || empty($this->stream_block_code)){
             return [];
         }
@@ -458,6 +479,11 @@ class PublicExamSearch extends \yii\base\Model {
     public function searchExamFeeSubjectWise($params) 
     {
         $this->load($params);
+        
+        if (!$this->validate()) {
+            return $dataProvider;
+        }
+        
         $selectParams = [
             'state.name stateName',
             'state.code stateCode',
@@ -707,6 +733,11 @@ class PublicExamSearch extends \yii\base\Model {
                 ->andWhere(['IN', 'application_status', [Student::APPLICATION_STATUS_APPROVED, Student::APPLICATION_STATUS_PROVISIONAL_APPROVED]])
                 ->orderBy(['student.regional_code' => SORT_ASC, 'student.course_code' => SORT_ASC]);
         $this->load($params);
+        
+        if (!$this->validate()) {
+            return $dataProvider;
+        }
+        
         if (empty($this->sort)) {
             $query->orderBy([
                 'student.regional_code' => SORT_ASC,
@@ -823,6 +854,11 @@ class PublicExamSearch extends \yii\base\Model {
             new \yii\db\Expression("CONCAT(study_center.code,'-',study_center.name)")
         ]);
         $this->load($params);
+        
+        if (!$this->validate()) {
+            return $dataProvider;
+        }
+        
         if (empty($this->sort)) {
             $query->orderBy([
                 'student.regional_code' => SORT_ASC,
@@ -914,6 +950,11 @@ class PublicExamSearch extends \yii\base\Model {
             new \yii\db\Expression("CONCAT(subject.code,'-',subject.name)")
         ]);
         $this->load($params);
+        
+        if (!$this->validate()) {
+            return $dataProvider;
+        }
+        
         if (empty($this->sort)) {
             $query->orderBy([
                 'student.regional_code' => SORT_ASC,

@@ -53,6 +53,10 @@ class BannerSearch extends Model
 
         $this->load($params);
         
+        if (!$this->validate()) {
+            return $dataProvider;
+        }
+        
         $query->andFilterWhere([
             'is_active' => $this->status
         ]);

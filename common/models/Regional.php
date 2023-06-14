@@ -34,7 +34,7 @@ class Regional extends BaseRegional
             ],
             [
                 'class' => \components\behaviors\PurifyStringBehavior::className(),
-                'attributes' => ['name', 'address1', 'states_covered', 'designation', 'address', 'mobile_no', 'fax_no', 'phone_no', 'email', 'alternet_email', 'area', 'head_name']
+                'attributes' => ['name','code', 'address1', 'states_covered', 'designation', 'address', 'mobile_no', 'fax_no', 'phone_no', 'email', 'alternet_email', 'area', 'head_name']
             ],
             [
                 'class' => \components\behaviors\PurifyValidateBehavior::className(),

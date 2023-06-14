@@ -62,7 +62,11 @@ class StudentConnectionSearch extends StudentConnection
         ]);
 
         $this->load($params);
-
+        
+        if (!$this->validate()) {
+            return $dataProvider;
+        }
+        
         $query->innerJoin('student', 'student_connection.student_id = student.id');
         $query->innerJoin('message_log', 'student_connection.message_log_id = message_log.id');
 

@@ -83,6 +83,9 @@ class TocSearch extends Model
         if(!empty($this->block_code)){
             $this->stream_code = substr($this->block_code, 0, 1);
         }
+        if (!$this->validate()) {
+            return $dataProvider;
+        }
         $query->andFilterWhere([
             'student.academic_year_code'=> $this->academic_year_code,
             'student.stream_code'=> $this->stream_code,

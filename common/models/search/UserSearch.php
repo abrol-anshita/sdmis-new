@@ -66,6 +66,11 @@ class UserSearch extends User
         ]);
 
         $this->load($params);
+        
+        if (!$this->validate()) {
+            return $dataProvider;
+        }
+        
         $query->andFilterWhere([
             'status' => $this->status,
             'role_id' => $this->role_id,

@@ -53,7 +53,11 @@ class EserviceSearch extends Eservice
         ]);
 
         $this->load($params);
-
+        
+        if (!$this->validate()) {
+            return $dataProvider;
+        }
+        
         // grid filtering conditions
         $query->andFilterWhere([
             'id' => $this->id,

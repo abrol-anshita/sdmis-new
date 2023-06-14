@@ -54,13 +54,16 @@ class AcademicYear extends BaseAcademicYear
             ],
             [
                 'class' => \components\behaviors\PurifyStringBehavior::className(),
-                'attributes' => ['name']
+                'attributes' => ['name','code','from_date','to_date']
             ],
             [
                 'class' => \components\behaviors\PurifyValidateBehavior::className(),
                 'attributes' => [
                     \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => [
                         'name' => 'cleanEncodeUTF8',
+                        'code' => 'cleanEncodeUTF8',
+                        'from_date' => 'cleanEncodeUTF8',
+                        'to_date' => 'cleanEncodeUTF8',
                     ],
                 ]
             ],

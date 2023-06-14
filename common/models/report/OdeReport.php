@@ -46,6 +46,11 @@ class OdeReport extends Model
                 $this->regional_code = $examCenterRegionalCode;
             }
         }
+        
+        if (!$this->validate()) {
+            return $dataProvider;
+        }
+        
         $query = ExamOnDemand::find();
         $selectCols = [
                     new \yii\db\Expression("COUNT( CASE WHEN attendance = '".self::PRESENT."' THEN exam_on_demand.id END ) AS present"),

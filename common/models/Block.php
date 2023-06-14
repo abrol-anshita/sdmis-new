@@ -64,16 +64,20 @@ class Block extends BaseBlock
             ],
             [
                 'class' => \components\behaviors\PurifyStringBehavior::className(),
-                'attributes' => ['name']
+                'attributes' => ['code','name','reference_code']
             ],
             [
                 'class' => \components\behaviors\PurifyValidateBehavior::className(),
                 'attributes' => [
                     \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => [
+                        'code' => 'cleanEncodeUTF8',
                         'name' => 'cleanEncodeUTF8',
+                        'reference_code' => 'cleanEncodeUTF8'
                     ],
                     \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => [
+                        'code' => 'cleanEncodeUTF8',
                         'name' => 'cleanEncodeUTF8',
+                        'reference_code' => 'cleanEncodeUTF8',
                     ]
                 ]
             ],

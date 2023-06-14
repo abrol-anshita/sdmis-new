@@ -66,6 +66,10 @@ class OtherTransactionSearch extends OtherTransaction
         
         $this->load($params);
         
+        if (!$this->validate()) {
+            return $dataProvider;
+        }
+        
         $query->andFilterWhere([
             'reference_id' => $this->reference_id,
             'type' => $this->type,
@@ -107,6 +111,10 @@ class OtherTransactionSearch extends OtherTransaction
         //print_r($this);die;
         $this->load($params);
         
+        if (!$this->validate()) {
+            return $dataProvider;
+        }
+        
         $query->andFilterWhere([
             'reference_id' => $this->reference_id,
             'type' => $this->type,
@@ -147,7 +155,11 @@ class OtherTransactionSearch extends OtherTransaction
         ]);
 
         $this->load($params);
-
+        
+        if (!$this->validate()) {
+            return $dataProvider;
+        }
+        
         $query->andFilterWhere([
             // 'transaction.student_id' => $this->student_id,
             'other_transaction.type' => $this->type,
