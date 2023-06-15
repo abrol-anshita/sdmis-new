@@ -70,7 +70,7 @@ ResultCorrectionController.CreateUpdate = (function ($) {
                 $.ajax({
                     url: 'change-fees',
                     method: 'post',
-                    data: {new_details: detail_id, eservice_id : eservice_id},
+                    data: {new_details: detail_id, eservice_id : eservice_id,_csrf: yii.getCsrfToken()},
                     success: function(data){
                         if(data.differenceFees > 0){
                             $(".change-fee").show();
@@ -89,7 +89,7 @@ ResultCorrectionController.CreateUpdate = (function ($) {
             $.ajax({
                 url: 'send-otp',
                 method: 'post',
-                data: {'mobile' : mobile},
+                data: {'mobile' : mobile,_csrf: yii.getCsrfToken()},
                 success: function (data) {
                     if (data.status == 1) {
                         $('#globalLoader').addClass('hide');
@@ -163,7 +163,7 @@ ResultCorrectionController.CreateUpdate = (function ($) {
             $.ajax({
                 url: '/result-correction/validate-otp',
                 method: 'post',
-                data: {mobileOtp: mobileOtp, mobileOtpId: mobileOtpId, emailOtp: emailOtp, emailOtpId: emailOtpId},
+                data: {mobileOtp: mobileOtp, mobileOtpId: mobileOtpId, emailOtp: emailOtp, emailOtpId: emailOtpId,_csrf: yii.getCsrfToken()},
                 success: function (data) {
                     if (data.mobileValidated == 1) {
                         $('#mobileOtp').closest('div.form-group').addClass('disabled');
@@ -213,6 +213,7 @@ ResultCorrectionController.CreateUpdate = (function ($) {
                 var mobile = $('#registrationform-mobile_no').val();
                 data.mobile = mobile;
             }
+            data._csrf = yii.getCsrfToken();
             $.ajax({
                 url: 're-send-otp',
                 method: 'post',

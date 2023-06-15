@@ -116,7 +116,7 @@ var ExamFeeController = (function ($) {
                 $.ajax({
                     url: 'check-student-data',
                     method: 'post',
-                    data: {email: email, mobile: mobile},
+                    data: {email: email, mobile: mobile,_csrf: yii.getCsrfToken()},
                     success: function(data){
                         if(data.existEmail == 1){
                             existStudentEmail = true;
@@ -139,7 +139,7 @@ var ExamFeeController = (function ($) {
                 $.ajax({
                     url: 'send-otp',
                     method: 'post',
-                    data: {name: name, email: email, mobile: mobile},
+                    data: {name: name, email: email, mobile: mobile,_csrf: yii.getCsrfToken()},
                     success: function (data) {
                         if (data.status == 1) {
                             $('#globalLoader').addClass('hide');
@@ -176,7 +176,7 @@ var ExamFeeController = (function ($) {
                 $.ajax({
                     url: 'validate-otp',
                     method: 'post',
-                    data: {emailOtp: emailOtp, emailOtpId: emailOtpId, mobileOtp: mobileOtp, mobileOtpId: mobileOtpId},
+                    data: {emailOtp: emailOtp, emailOtpId: emailOtpId, mobileOtp: mobileOtp, mobileOtpId: mobileOtpId,_csrf: yii.getCsrfToken()},
                     success: function (data) {
                         if (data.emailValidated == 1) {
                             $('#emailOtp').closest('div.form-group').addClass('disabled');
@@ -208,7 +208,7 @@ var ExamFeeController = (function ($) {
 
             $('#ShowModal').on('click', '.resend__otp', function () {
                 var name = $('#registrationform-name').val();
-                var data = {};
+                var data = {_csrf: yii.getCsrfToken()};
                 data.name = name;
                 if ($(this).data('type') == 1) {
                     var email = $('#registrationform-email').val();

@@ -469,7 +469,7 @@ SubjectExpertController.CreateUpdate = (function ($) {
                 $.ajax({
                     url: '/subject-expert/check-subject-expert-data',
                     method: 'post',
-                    data: {email: email, mobile: mobile},
+                    data: {email: email, mobile: mobile,_csrf: yii.getCsrfToken()},
                     success: function (data) {
                         if (data.existEmail == 1) {
                             existSubjectExpertEmail = true;
@@ -495,7 +495,7 @@ SubjectExpertController.CreateUpdate = (function ($) {
                 $.ajax({
                     url: '/api/send-subject-expert-otp',
                     method: 'post',
-                    data: {name: name, email: email, mobile: mobile},
+                    data: {name: name, email: email, mobile: mobile,_csrf: yii.getCsrfToken()},
                     success: function (data) {
                     if (data.status == 1) {
                         $('#globalLoader').addClass('hide');
@@ -534,7 +534,7 @@ SubjectExpertController.CreateUpdate = (function ($) {
                     $.ajax({
                         url: '/api/validate-otp',
                         method: 'post',
-                        data: {emailOtp: emailOtp, emailOtpId: emailOtpId, mobileOtp: mobileOtp, mobileOtpId: mobileOtpId},
+                        data: {emailOtp: emailOtp, emailOtpId: emailOtpId, mobileOtp: mobileOtp, mobileOtpId: mobileOtpId,_csrf: yii.getCsrfToken()},
                         success: function (data) {
                             if (data.emailValidated == 1) {
                                 $('#emailOtp').closest('div.form-group').addClass('disabled');
@@ -578,6 +578,7 @@ SubjectExpertController.CreateUpdate = (function ($) {
                         var mobile = $('#subjectexpertform-mobileno_office').val();
                         data.mobile = mobile;
                     }
+                    data._csrf = yii.getCsrfToken();
                     $.ajax({
                         url: '/api/re-send-otp',
                         method: 'post',
