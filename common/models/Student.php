@@ -1783,6 +1783,19 @@ class Student extends BaseStudent implements IdentityInterface
         return self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
     }
 
+    public function getStudyCentreTypeByCategory(){
+        return[
+            self::SPECIAL_CATEGORY_JAIL => StudyCenter::TYPE_IS_JAIL,
+            self::SPECIAL_CATEGORY_NEPIA => StudyCenter::TYPE_IS_ARMY,
+            self::SPECIAL_CATEGORY_SPQEM => StudyCenter::TYPE_IS_SPQEM,
+            self::SPECIAL_CATEGORY_ITI => StudyCenter::TYPE_IS_ITI,
+           // self::SPECIAL_CATEGORY_DELHI_GOVT = 8;
+            self:: SPECIAL_CATEGORY_SSSLSG => StudyCenter:: TYPE_SSSLSG,
+            self::SPECIAL_CATEGORY_OOSC=> StudyCenter::TYPE_OOSC ,
+            self::SPECIAL_CATEGORY_CORRECTION_HOME => StudyCenter::TYPE_IS_CORRECTIONHOME
+        ];
+    }
+    
     public static function getStudentFeeGroupByRegion($params = [])
     {
         $queryParams = [

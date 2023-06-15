@@ -179,9 +179,9 @@ class ObeRegistrationController extends AppController
             $model->load(Yii::$app->request->post());
             if (empty($model->guid)) {
                 if($model->validate_otp == 0){
-                    $model->mobile_no = Student::generateMobileNumber($model->is_special_category);
+                   // $model->mobile_no = Student::generateMobileNumber($model->is_special_category);
                     //$model->mobile_no = '1111111110';
-                    $model->email = $model->mobile_no.'@nios.ac.in';
+                    //$model->email = $model->mobile_no.'@nios.ac.in';
                 }
             }
             $isCourseChanged = !empty($this->_studentModel) && ($model->course_code != $this->_studentModel->course_code) ? true : false;
