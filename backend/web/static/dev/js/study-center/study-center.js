@@ -306,7 +306,7 @@ var StudyCenterController = (function ($) {
                 $.ajax({
                     url: 'validate-otp',
                     method: 'post',
-                    data: {emailOtp: emailOtp, emailOtpId: emailOtpId, mobileOtp: mobileOtp, mobileOtpId: mobileOtpId, guid:guid},
+                    data: {emailOtp: emailOtp, emailOtpId: emailOtpId, mobileOtp: mobileOtp, mobileOtpId: mobileOtpId, guid:guid, _csrf: yii.getCsrfToken()},
                     success: function (data) {
                         if (data.emailValidated == 1) {
                             $('#emailOtp').closest('div.form-group').addClass('disabled');
@@ -363,7 +363,7 @@ StudyCenterController.CreateUpdate = (function ($) {
             $.ajax({
                 url: 'check-study-center-data',
                 method: 'post',
-                data: {email: email, mobile: mobile},
+                data: {email: email, mobile: mobile, _csrf: yii.getCsrfToken()},
                 success: function(data){
                     if(data.existEmail == 1){
                         existStudyCenterEmail = true;
@@ -388,7 +388,7 @@ StudyCenterController.CreateUpdate = (function ($) {
             $.ajax({
                 url: 'send-otp',
                 method: 'post',
-                data: {name: name, email: email, mobile: mobile},
+                data: {name: name, email: email, mobile: mobile, _csrf: yii.getCsrfToken()},
                 success: function (data) {
                     if (data.status == 1) {
                         $('#globalLoader').addClass('hide');

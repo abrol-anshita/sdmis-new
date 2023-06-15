@@ -24,7 +24,7 @@ ExamOnDemandController.CreateUpdate = (function ($) {
             $.ajax({type: 'post',
                     url: baseHttpPath + '/exam-on-demand/get-subject',
                     dataType: 'json',
-                    data: {enrollment_no: enr_no},
+                    data: {enrollment_no: enr_no, _csrf: yii.getCsrfToken()},
                     success: function (data, textStatus, jqXHR) {
                         if (data.success == "1") {
                             $(".subcode").html(data.template);
