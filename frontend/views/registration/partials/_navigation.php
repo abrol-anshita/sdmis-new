@@ -71,6 +71,11 @@ use common\models\Student;
                                                         Registration Process Stream 1 & 2
                                                     </a>
                                                 </li>
+                                                <li class="dropdown">
+                                                    <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/process-flow/ProcessFlowDetailed_On-Demand_Stream3and4_June2023.pdf"> 
+                                                        Registration for On-Demand Examination
+                                                    </a>
+                                                </li>
                                             </ul>
                                         </li>
                                         <li class="dropdown">
