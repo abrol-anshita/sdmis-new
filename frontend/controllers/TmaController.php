@@ -291,25 +291,7 @@ class TmaController extends AppController
     }
     
     
-    private function _checkTmaLateFeePaid($blockData){
-        $result = false;
-
-        
-        //to check tma late fee paid for current year or not
-        $studentFeesModel = StudentFee::findByStudentId($this->_studentModel->id, [
-            'module' => StudentFee::MODULE_TMA_FEE,
-            'createdOn' => strtotime($blockData['tmaStartDate']),
-            'payStatus' => StudentFee::STATUS_PAID,
-            'resultCount' => ModelCache::RETURN_ALL,
-            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
-        ]);
-        
-        if(!empty($studentFeesModel)){
-            $result = true;
-        }
-        
-        return $result;
-    }
+   
     
     /**
      * Check if student is eligible to upload TMA
@@ -371,12 +353,32 @@ class TmaController extends AppController
             }
         }
        
-        if($currentDateTime > $tmaEndDate && $currentDateTime < $tmaEndDateWithLateFee){
+        
+        if($currentDateTime < $tmaEndDateWithLateFee){
             $eligible = $this->_checkTmaLateFeePaid($blockData);
         }
         
        
         return $eligible;
+    }
+    
+     private function _checkTmaLateFeePaid($blockData){
+        $result = false;
+       
+        //to check tma late fee paid for current year or not
+        $studentFeesModel = StudentFee::findByStudentId($this->_studentModel->id, [
+            'module' => StudentFee::MODULE_TMA_FEE,
+            'createdOn' => strtotime($blockData['tmaStartDate']),
+            'payStatus' => StudentFee::STATUS_PAID,
+            'resultCount' => ModelCache::RETURN_ALL,
+            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+        ]);
+        
+        if(!empty($studentFeesModel)){
+            $result = true;
+        }
+        
+        return $result;
     }
 
     
