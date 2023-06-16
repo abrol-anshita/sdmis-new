@@ -368,7 +368,7 @@ class TmaController extends AppController
         //to check tma late fee paid for current year or not
         $studentFeesModel = StudentFee::findByStudentId($this->_studentModel->id, [
             'module' => StudentFee::MODULE_TMA_FEE,
-            'createdOn' => strtotime($blockData['tmaStartDate']),
+           // 'createdOn' => strtotime($blockData['tmaStartDate']),
             'payStatus' => StudentFee::STATUS_PAID,
             'resultCount' => ModelCache::RETURN_ALL,
             'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
