@@ -100,8 +100,7 @@ $form = ActiveForm::begin([
                                                                                                     <td><?= Html::encode($studentSubject['subject_code']) ?></td>
                                                                                                     <td><?= Html::encode(strtoupper($studentSubject['name'])) ?></td>
                                                                                                     <!--<td><?php //echo Html::encode(strtoupper($studentSubject['tma_marks']))     ?></td>-->
-                                                                                                    <td>
-                                                                                                        <?php if (empty($studentSubject['tma_marks'])): ?>
+                                                                                                    <td>                
                                                                                                             <div class="form-group section__inline">
                                                                                                                 <div class="checkbox pull-left">
                                                                                                                     <label>
@@ -109,11 +108,10 @@ $form = ActiveForm::begin([
                                                                                                                         <span for="subject"></span>
                                                                                                                     </label>
                                                                                                                 </div>  
-                                                                                                            </div>
-                                                                                                        <?php endif; ?>
+                                                                                                            </div> 
                                                                                                     </td>
                                                                                                 </tr>
-                                                                                            <?php endif; ?>
+                                                                                           <?php endif; ?>
                                                                                         <?php endforeach; ?>
                                                                                     </tbody>
                                                                                 </table>
