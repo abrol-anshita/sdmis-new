@@ -314,6 +314,7 @@ class TmaController extends AppController
       
         if($currentDateTime > $tmaEndDateWithLateFee){
              $eligible = false;
+             return $eligible;
         }
         
         if($student_academic_year == $current_tma_academic_year && $student_block == $current_tma_block ){
@@ -334,9 +335,11 @@ class TmaController extends AppController
         
         if($this->_studentModel->stream_code != \common\models\Stream::STREAM_1CODE){
             $eligible = false;
+            return $eligible;
         }
         if($this->_studentModel->application_status != Student::APPLICATION_STATUS_APPROVED){
             $eligible = false;
+            return $eligible;
         }
         
         // Check if exam Fee paid by previous year student
@@ -353,8 +356,8 @@ class TmaController extends AppController
             }
         }
        
-        
-        if($currentDateTime < $tmaEndDateWithLateFee){
+       
+        if($currentDateTime < $tmaEndDateWithLateFee && !$eligible){
             $eligible = $this->_checkTmaLateFeePaid($blockData);
         }
         
@@ -368,7 +371,7 @@ class TmaController extends AppController
         //to check tma late fee paid for current year or not
         $studentFeesModel = StudentFee::findByStudentId($this->_studentModel->id, [
             'module' => StudentFee::MODULE_TMA_FEE,
-           // 'createdOn' => strtotime($blockData['tmaStartDate']),
+            //'createdOn' => strtotime($blockData['tmaStartDate']),
             'payStatus' => StudentFee::STATUS_PAID,
             'resultCount' => ModelCache::RETURN_ALL,
             'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
