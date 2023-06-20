@@ -208,7 +208,7 @@ var ExamFeeController = (function ($) {
 
             $('#ShowModal').on('click', '.resend__otp', function () {
                 var name = $('#registrationform-name').val();
-                var data = {_csrf: yii.getCsrfToken()};
+                var data = {};
                 data.name = name;
                 if ($(this).data('type') == 1) {
                     var email = $('#registrationform-email').val();
@@ -219,6 +219,7 @@ var ExamFeeController = (function ($) {
                     var mobile = $('#registrationform-mobile_no').val();
                     data.mobile = mobile;
                 }
+                data._csrf = yii.getCsrfToken();
                 $.ajax({
                     url: 're-send-otp',
                     method: 'post',
