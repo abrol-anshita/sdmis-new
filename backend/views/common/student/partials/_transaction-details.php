@@ -39,7 +39,7 @@ $studentTransaction = Transaction::getAllSuccessfulTransaction($model->id);
         <tbody>
           <?php if (!empty($studentTransaction)): ?>
             <?php foreach ($studentTransaction as $key => $value): ?>
-              <?php if($value['type'] != Transaction::PAYMENT_TYPE_OFFLINE): ?>
+              
                 <tr class="<?= $value['status'] == common\models\Transaction::TYPE_STATUS_PAID ? 'bg-success' : '' ?>">
                   <td><?= ++$key; ?></td>
                   <td><?= $value['transaction_id']; ?></td>
@@ -62,7 +62,7 @@ $studentTransaction = Transaction::getAllSuccessfulTransaction($model->id);
                     ?>
                   </td>
                 </tr>
-              <?php endif; ?>
+              
             <?php endforeach; ?>
           <?php endif; ?>
         </tbody>

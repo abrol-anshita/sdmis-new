@@ -169,6 +169,10 @@ class Transaction extends BaseTransaction
             $modelAQ->andWhere($tableName . '.type =:type', [':type' => $params['type']]);
         }
 
+        if (isset($params['notType'])) {
+            $modelAQ->andWhere($tableName . '.type != :notType', [':notType' => $params['notType']]);
+        }
+
         if (isset($params['payStatus'])) {
             if (is_array($params['payStatus'])) {
                 $modelAQ->andWhere(['in', $tableName . '.status', $params['payStatus']]);
@@ -414,6 +418,7 @@ class Transaction extends BaseTransaction
             'payStatus' => [self::TYPE_STATUS_PAID, self::TYPE_STATUS_FAILED],
             'joinStudentFee' => 'innerJoin',
             'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
+            'notType' => Transaction::PAYMENT_TYPE_OFFLINE
         ];
         if (!empty($params['paidOnly']) && $params['paidOnly'] == true) {
             $queryParams['payStatus'] = self::TYPE_STATUS_PAID;

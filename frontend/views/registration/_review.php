@@ -643,7 +643,7 @@ $form = ActiveForm::begin([
                                         </thead>
                                         <tbody>
                                             <?php foreach($studentTransaction as $key => $value): ?>
-                                                <?php if($value['type'] != Transaction::PAYMENT_TYPE_OFFLINE): ?>
+                                                
                                                     <tr class="<?= $value['status'] == common\models\Transaction::TYPE_STATUS_PAID ? 'bg-success' : ''?>">
                                                         <td><?= ++$key; ?></td>
                                                         <td><?= $value['transaction_id']; ?></td>
@@ -656,7 +656,7 @@ $form = ActiveForm::begin([
                                                         <td><?= !empty(Transaction::getIsconsumedStatus()[$value['is_consumed']]) ? Transaction::getIsconsumedStatus()[$value['is_consumed']] : ''; ?></td>
                                                         <td><?= !empty($value['modified_on']) ? date('d-m-Y H:i:s', $value['modified_on']) : '' ?></td>
                                                     </tr>
-                                                <?php endif; ?>
+                                                
                                             <?php endforeach; ?>
                                         </tbody>
                                     </table>
