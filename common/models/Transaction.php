@@ -39,6 +39,7 @@ class Transaction extends BaseTransaction
     const PAYMENT_TYPE_CSC = 'CSC';
     const PAYMENT_TYPE_BOI = 'BOI';
     const PAYMENT_TYPE_BULK = 'BULK_TRANSACTION';
+    const PAYMENT_TYPE_OFFLINE = 'OFFLINE';
 
     const PAYMENT_SUCCESS = 'success';
     const PAYMENT_FAILURE = 'failure';
@@ -166,6 +167,10 @@ class Transaction extends BaseTransaction
 
         if (isset($params['type'])) {
             $modelAQ->andWhere($tableName . '.type =:type', [':type' => $params['type']]);
+        }
+
+        if (isset($params['notType'])) {
+            $modelAQ->andWhere($tableName . '.type != :notType', [':notType' => $params['notType']]);
         }
 
         if (isset($params['payStatus'])) {
@@ -413,6 +418,7 @@ class Transaction extends BaseTransaction
             'payStatus' => [self::TYPE_STATUS_PAID, self::TYPE_STATUS_FAILED],
             'joinStudentFee' => 'innerJoin',
             'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
+            'notType' => Transaction::PAYMENT_TYPE_OFFLINE
         ];
         if (!empty($params['paidOnly']) && $params['paidOnly'] == true) {
             $queryParams['payStatus'] = self::TYPE_STATUS_PAID;

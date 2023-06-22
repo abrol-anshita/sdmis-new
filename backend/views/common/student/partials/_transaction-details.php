@@ -38,29 +38,32 @@ $studentTransaction = Transaction::getAllSuccessfulTransaction($model->id);
         </thead>
         <tbody>
           <?php if (!empty($studentTransaction)): ?>
-          <?php foreach ($studentTransaction as $key => $value): ?>
-          <tr class="<?= $value['status'] == common\models\Transaction::TYPE_STATUS_PAID ? 'bg-success' : '' ?>">
-            <td><?= ++$key; ?></td>
-            <td><?= $value['transaction_id']; ?></td>
-            <td><?= $value['gateway_id']; ?></td>
-            <td><?= ($value['module'] == \common\models\StudentFee::MODULE_RECHECK_FEE) ? 'RECHECK/RE-EVALUATION' : $value['module']; ?>
-              <?= !empty($value['eservice_id']) ? ' (' . common\models\Eservice::getName($value['eservice_id']) . ')' : '' ?></td>
-            <td><?= $value['type'] ?></td>
-            <td><?= common\models\Student::currencySign($model->admission_type) . $value['amount'] ?></td>
-            <td><?= $value['payment_mode'] ?></td>
-            <td><?= $value['status'] ?></td>
-            <td><?= !empty(Transaction::getIsconsumedStatus()[$value['is_consumed']]) ? Transaction::getIsconsumedStatus()[$value['is_consumed']] : ''; ?></td>
-            <td><?= !empty($value['modified_on']) ? date('d-m-Y H:i:s', $value['modified_on']) : '' ?></td>
-            <td><?=
-                                    $value['status'] == Transaction::TYPE_STATUS_FAILED ?
-                                            Html::a('<i class="fa fa-reply"></i>', ['student/schedule', 
-                                                'transactionId' => $value['transaction_id']], [
-                                                'title' => Yii::t('yii', 'Update Transaction'),
-                                                'class' => 'update',
-                                            ]) : '';
-                                    ?></td>
-          </tr>
-          <?php endforeach; ?>
+            <?php foreach ($studentTransaction as $key => $value): ?>
+              
+                <tr class="<?= $value['status'] == common\models\Transaction::TYPE_STATUS_PAID ? 'bg-success' : '' ?>">
+                  <td><?= ++$key; ?></td>
+                  <td><?= $value['transaction_id']; ?></td>
+                  <td><?= $value['gateway_id']; ?></td>
+                  <td><?= ($value['module'] == \common\models\StudentFee::MODULE_RECHECK_FEE) ? 'RECHECK/RE-EVALUATION' : $value['module']; ?>
+                    <?= !empty($value['eservice_id']) ? ' (' . common\models\Eservice::getName($value['eservice_id']) . ')' : '' ?></td>
+                  <td><?= $value['type'] ?></td>
+                  <td><?= common\models\Student::currencySign($model->admission_type) . $value['amount'] ?></td>
+                  <td><?= $value['payment_mode'] ?></td>
+                  <td><?= $value['status'] ?></td>
+                  <td><?= !empty(Transaction::getIsconsumedStatus()[$value['is_consumed']]) ? Transaction::getIsconsumedStatus()[$value['is_consumed']] : ''; ?></td>
+                  <td><?= !empty($value['modified_on']) ? date('d-m-Y H:i:s', $value['modified_on']) : '' ?></td>
+                  <td><?= $value['status'] == Transaction::TYPE_STATUS_FAILED ? Html::a('<i class="fa fa-reply"></i>', 
+                    [
+                      'student/schedule', 
+                      'transactionId' => $value['transaction_id']], [
+                      'title' => Yii::t('yii', 'Update Transaction'),
+                      'class' => 'update',
+                    ]) : '';
+                    ?>
+                  </td>
+                </tr>
+              
+            <?php endforeach; ?>
           <?php endif; ?>
         </tbody>
       </table>
