@@ -2618,11 +2618,23 @@ class Student extends BaseStudent implements IdentityInterface
      */
     public static function ValidateDateOfBirth($params)
     {
-        if (empty($params) || empty($params['dob']) || empty($params['streamCode']) 
-                || empty($params['blockCode']) || empty($params['courseCode'])
-                || empty($params['academicYearCode'])) {
-
-            throw new \components\exceptions\AppException('Invalid.dob.args');
+        if (empty($params)) {
+            throw new \components\exceptions\AppException('Invalid Parameters');
+        }
+        if (empty($params['dob'])) {
+            throw new \components\exceptions\AppException('Empty DOB');
+        }
+        if (empty($params['streamCode'])) {
+            throw new \components\exceptions\AppException('Stream Code is empty');
+        }
+        if (empty($params['blockCode'])) {
+            throw new \components\exceptions\AppException('Block Code is empty');
+        }
+        if (empty($params['courseCode'])) {
+            throw new \components\exceptions\AppException('Course Code is empty');
+        }
+        if (empty($params['academicYearCode'])) {
+            throw new \components\exceptions\AppException('Academic Year is empty');
         }
         $dob = date('Y-m-d', strtotime($params['dob']));
         
