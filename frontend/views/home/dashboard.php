@@ -320,6 +320,7 @@ $this->title = 'Dashboard';
                                                     $activeBlock = \common\models\Block::getActiveBlockDate(Stream::STREAM_1CODE);
                                                     
                                                     //check for exam fee paid for active exam block
+                                                    if(!empty($activeBlock)):
                                                     $examFeePaid = StudentFee::checkStudentFeeStatus([
                                                         'studentId' => $studentModel->id,
                                                         'module' => StudentFee::MODULE_EXAM_FEE,
@@ -335,7 +336,7 @@ $this->title = 'Dashboard';
                                                         <a href="<?= Url::toRoute(['/search/hall-ticket']) ?>" target="_blank"><strong>Hall Ticket<span class="new--highlighterV2">New</span></strong></a>  
                                                     </li>
                                                     <?php endif; ?>
-
+                                                    <?php endif; ?>
                                                     <?php 
                                                     $examFeeStatusPaid = StudentFee::checkStudentFeeStatus([
                                                                 'studentId' => $studentModel->id,
