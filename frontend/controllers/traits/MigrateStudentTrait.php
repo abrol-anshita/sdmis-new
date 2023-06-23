@@ -71,7 +71,7 @@ trait MigrateStudentTrait
             }
             $studentModel->save();
             $this->_copyAddressDetails($studentModel->id);
-            $this->_copyDocument($studentModel->id);
+            //$this->_copyDocument($studentModel->id);
             $this->_updateParent($studentModel->id);
             $transaction->commit();
             $this->setSuccessMessage('Your details have been successfully copied for ' . Course::getNameByCode($studentModel->course_code) . '. Please go to your dashboard and fill the other form details');

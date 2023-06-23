@@ -2028,6 +2028,34 @@ class RegistrationForm extends \yii\base\Model
         ];
     }
 
+    public static function checkSecondaryRegistrationWithoutToc($studentModel)
+    {
+        if ($studentModel->course_code === \common\models\Course::SECONDARY 
+            && (($studentModel->previous_qualification_id == \common\models\ListType::PREV_QUAL_VIII && $studentModel->previous_qualification_status == \common\models\ListType::PREV_QUAL_STATUS_PASSED) 
+                || ($studentModel->previous_qualification_id == \common\models\ListType::PREV_QUAL_IX && $studentModel->previous_qualification_status == \common\models\ListType::PREV_QUAL_STATUS_FAIL_COMPARTMENT) 
+                || ($studentModel->previous_qualification_id == \common\models\ListType::PREV_QUAL_X && $studentModel->previous_qualification_status == \common\models\ListType::PREV_QUAL_STATUS_FAIL_COMPARTMENT)
+            )
+            
+        ){
+            return true;
+        }else{
+            throw new \components\exceptions\AppException('You are not elegible');
+        }
+    }
+
+    public static function checkSeniourSecondaryRegistrationWithoutToc($studentModel)
+    {
+        if ($studentModel->course_code === \common\models\Course::SENIOR_SECONDARY 
+            && (($studentModel->previous_qualification_id == \common\models\ListType::PREV_QUAL_X && $studentModel->previous_qualification_status == \common\models\ListType::PREV_QUAL_STATUS_PASSED)
+            || $studentModel->previous_qualification_id == \common\models\ListType::PREV_QUAL_XI
+            || ($studentModel->previous_qualification_id == \common\models\ListType::PREV_QUAL_XII && $studentModel->previous_qualification_status == \common\models\ListType::PREV_QUAL_STATUS_FAIL_COMPARTMENT))
+        ){
+            return true;
+        }else{
+            throw new \components\exceptions\AppException('You are not elegible');
+        }
+    }
+
     public function validateSubject($studentModel)
     {
         $courseModel = \common\models\Course::findByCode($studentModel->course_code);
@@ -2203,7 +2231,7 @@ class RegistrationForm extends \yii\base\Model
                 throw new \components\exceptions\AppException('You have to apply in atleast one pilot subject');
             }
         }
-
+        //If Part Adm is YES then subject is restricted for 4 subjects
         if ($studentModel->part_admission == Student::IS_PART_ADMISSION_YES && (count($mainSubjectCount) + count($tocCount)) > $courseModel['part_admission_maximum_subjects']) {
             throw new \components\exceptions\AppException('You can apply in maximum of 4 subjects in Part Admission');
         }
@@ -2271,22 +2299,52 @@ class RegistrationForm extends \yii\base\Model
             throw new \components\exceptions\AppException("Previous passing year can not be same as Xth passing year");
         }
 
+        //elegiblity check for secondary registration without toc
+        if($studentModel->course_code === \common\models\Course::SECONDARY && $this->is_toc == Student::IS_TOC_NO){
+            self::checkSecondaryRegistrationWithoutToc($studentModel);
+        }
+
+        //elegiblity check for Inprovement without TOC for secondary
         if ($studentModel->course_code === \common\models\Course::SECONDARY 
-            && (($studentModel->previous_qualification_id == \common\models\ListType::PREV_QUAL_X && $studentModel->previous_qualification_status == 1) 
-                || $studentModel->previous_qualification_id == \common\models\ListType::PREV_QUAL_XI
-                || $studentModel->previous_qualification_id == \common\models\ListType::PREV_QUAL_XII
+            && (($studentModel->previous_qualification_id == \common\models\ListType::PREV_QUAL_X && $studentModel->previous_qualification_status == \common\models\ListType::PREV_QUAL_STATUS_PASSED) 
+                || $studentModel->previous_qualification_id == \common\models\ListType::PREV_QUAL_XI && $studentModel->previous_qualification_status == \common\models\ListType::PREV_QUAL_STATUS_PASSED
+                || $studentModel->previous_qualification_id == \common\models\ListType::PREV_QUAL_XII && $studentModel->previous_qualification_status == \common\models\ListType::PREV_QUAL_STATUS_PASSED
                 || $studentModel->previous_qualification_id == \common\models\ListType::PREV_QUAL_MORE_XII
-            ) 
+            ) && $this->is_toc == Student::IS_TOC_NO
+            && count($mainSubjectCount)  > 4
+        ){
+            throw new \components\exceptions\AppException('You can not apply in more than 4 subjects');
+        }
+
+        //elegiblity check for Improvement with TOC for secondary
+        if ($studentModel->course_code === \common\models\Course::SECONDARY 
+            && ($studentModel->previous_qualification_id == \common\models\ListType::PREV_QUAL_X && $studentModel->previous_qualification_status == \common\models\ListType::PREV_QUAL_STATUS_FAIL_COMPARTMENT)
+            && $this->is_toc == Student::IS_TOC_YES
+            && count($mainSubjectCount) + count($tocCount) > 4
+        ){
+            throw new \components\exceptions\AppException('You can not apply in more than 4 subjects');
+        }
+
+        //elegiblity check for Seniour secondary registration without toc
+        if($studentModel->course_code === \common\models\Course::SENIOR_SECONDARY && $this->is_toc == Student::IS_TOC_NO){
+            self::checkSeniourSecondaryRegistrationWithoutToc($studentModel);
+        }
+
+        //elegiblity check for Improvement without TOC for seniour secondary
+        if ($studentModel->course_code === \common\models\Course::SENIOR_SECONDARY 
+            && (($studentModel->previous_qualification_id == \common\models\ListType::PREV_QUAL_XII && $studentModel->previous_qualification_status == \common\models\ListType::PREV_QUAL_STATUS_PASSED) 
+                || $studentModel->previous_qualification_id == \common\models\ListType::PREV_QUAL_MORE_XII
+            ) && $this->is_toc == Student::IS_TOC_NO
             && count($mainSubjectCount) > 4
         ){
             throw new \components\exceptions\AppException('You can not apply in more than 4 subjects');
         }
 
+        //elegiblity check for Improvement with TOC for seniour secondary
         if ($studentModel->course_code === \common\models\Course::SENIOR_SECONDARY 
-            && (($studentModel->previous_qualification_id == \common\models\ListType::PREV_QUAL_XII && $studentModel->previous_qualification_status == 1) 
-                || $studentModel->previous_qualification_id == \common\models\ListType::PREV_QUAL_MORE_XII
-            ) 
-            && count($mainSubjectCount) > 4
+            && ($studentModel->previous_qualification_id == \common\models\ListType::PREV_QUAL_XII && $studentModel->previous_qualification_status == \common\models\ListType::PREV_QUAL_STATUS_FAIL_COMPARTMENT)
+            && $this->is_toc == Student::IS_TOC_YES
+            && count($mainSubjectCount) + count($tocCount) > 4
         ){
             throw new \components\exceptions\AppException('You can not apply in more than 4 subjects');
         }
