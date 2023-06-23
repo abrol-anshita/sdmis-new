@@ -2348,6 +2348,22 @@ class RegistrationForm extends \yii\base\Model
         ){
             throw new \components\exceptions\AppException('You can not apply in more than 4 subjects');
         }
+
+        //check for 10th pass and applying in 10th again
+        if ($studentModel->course_code == \common\models\Course::SECONDARY 
+            && ($studentModel->previous_qualification_id == \common\models\ListType::PREV_QUAL_X && $studentModel->previous_qualification_status == \common\models\ListType::PREV_QUAL_STATUS_PASSED)
+            && count($mainSubjectCount) + count($tocCount) > 4
+        ){
+            throw new \components\exceptions\AppException('You can not apply in more than 4 subjects');
+        }
+
+        //check for 12th pass and applying in 12th again
+        if ($studentModel->course_code == \common\models\Course::SENIOR_SECONDARY 
+            && ($studentModel->previous_qualification_id == \common\models\ListType::PREV_QUAL_XII && $studentModel->previous_qualification_status == \common\models\ListType::PREV_QUAL_STATUS_PASSED)
+            && count($mainSubjectCount) + count($tocCount) > 4
+        ){
+            throw new \components\exceptions\AppException('You can not apply in more than 4 subjects');
+        }
         return true;
     }
 
