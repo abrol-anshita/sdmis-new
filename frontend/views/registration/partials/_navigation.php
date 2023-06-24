@@ -485,7 +485,7 @@ use common\models\Student;
                                         <ul class="sub-sub-menu"> 
                                             <li class="">
                                                 <a href="https://results.nios.ac.in/" target="_blank"> 
-                                                    Check Result (Oct/Nov - 2022)
+                                                    Check Result (April /May - 2023)
                                                 </a> 
                                             </li>
                                             <li class="">
