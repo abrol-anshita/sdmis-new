@@ -676,9 +676,21 @@ class AuthController extends AdminController
                 $params['districtCode'] = $queryParams['districtCode'];
             }
 
+            $params['forceCache'] = true;
+            $params['cacheTime'] = \common\components\caching\base\Cache::CACHE_FOR_1HR;
+
+            $recordCountParams = $params;
+            $recordCountParams['countOnly'] = true;
+            $recordCountAll = \common\models\StudyCenter::getPaidRenewalFeeAI($recordCountParams);
+            $pages = new \yii\data\Pagination(['totalCount' => $recordCountAll, 'pageSize' => \Yii::$app->params['paginationLimit']]);
+
+            $params['offset'] = $pages->offset;
+            $params['limit'] = $pages->limit;
+
             $nonFunctionalList = \common\models\StudyCenter::getPaidRenewalFeeAI($params);
             return $this->render('paid-ai', [
-                'nonFunctionalList' => $nonFunctionalList
+                'nonFunctionalList' => $nonFunctionalList,
+                'pages' =>  $pages
             ]);
 
         }
