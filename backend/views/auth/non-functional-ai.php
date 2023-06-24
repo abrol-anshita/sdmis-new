@@ -3,6 +3,7 @@
 /* @var $content string */
 
 use common\models\OtherFee;
+use yii\widgets\LinkPager;
 $queryParams = Yii::$app->request->queryParams;
 $this->title ="List of AIs with Renewal Fees due";
 ?>
@@ -46,6 +47,11 @@ $this->title ="List of AIs with Renewal Fees due";
                                     <?php  endforeach; endif;?>
                         </tbody>
                     </table>
+                </div>
+                <div class="summary adm-u-flexed adm-u-align-center adm-u-justify-btw cmb-15 cmt-15">
+                    <div class="summary-actions">
+                        <?= LinkPager::widget(['pagination' => $pages, 'linkContainerOptions' => ['class' => 'page-item'], 'linkOptions' => ['class' => 'page-link'], 'prevPageLabel' => 'Previous', 'nextPageLabel' => 'Next']) ?>
+                    </div>
                 </div>
             </div>
         </div>

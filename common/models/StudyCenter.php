@@ -1020,9 +1020,9 @@ class StudyCenter extends BaseStudyCenter {
         ];
     }
     
-    public static function getNonFunctionalAI()
+    public static function getNonFunctionalAI($params = [])
     {
-        $params = [
+        $queryParams = [
             'orderBy' => 'study_center.code',
             'forceCache' => TRUE,
             'resultCount' => caching\ModelCache::RETURN_ALL,
@@ -1033,8 +1033,8 @@ class StudyCenter extends BaseStudyCenter {
             'notPayStatus' => OtherFee::STATUS_PAID,
             'groupBy' => 'study_center.id'
         ];
-        
-        return self::findByParams($params);
+
+        return self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
     }
     
     public static function getPaidRenewalFeeAI($params = [])

@@ -4,6 +4,7 @@
 
 use common\models\OtherFee;
 use common\models\Regional;
+use yii\widgets\LinkPager;
 $queryParams = Yii::$app->request->queryParams;
 array_unshift($queryParams,'/auth/export-csv-paid-ai');
 
@@ -128,6 +129,11 @@ $this->title ="List of AIs with Renewal Fees Paid";
                                     <?php  endforeach; endif;?>
                         </tbody>
                     </table>
+                </div>
+                <div class="summary adm-u-flexed adm-u-align-center adm-u-justify-btw cmb-15 cmt-15">
+                    <div class="summary-actions">
+                        <?= LinkPager::widget(['pagination' => $pages, 'linkContainerOptions' => ['class' => 'page-item'], 'linkOptions' => ['class' => 'page-link'], 'prevPageLabel' => 'Previous', 'nextPageLabel' => 'Next']) ?>
+                    </div>
                 </div>
             </div>
         </div>
