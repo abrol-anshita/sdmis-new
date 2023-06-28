@@ -1,6 +1,7 @@
 <?php
 
 use common\models\Course;
+use common\models\Block;
 use components\Security;
 
 if (!empty($studentModel->enrollment_no)) {
@@ -114,7 +115,7 @@ $params = $encrypt->getData();
                                   </tr>
                                 </table></td>
                               <td style="width:1%; background:#fff;" valign="top" align="left"></td>-->
-                                <td style="width:62%; text-align:right; color:#fff; font-size:11pt; padding: 10px 0px; font-weight:bold; background:#3e3e3e none repeat scroll 0 0 !important;" valign="middle">Hall Ticket (On Demand)</td>
+                                <td style="width:62%; text-align:right; color:#fff; font-size:11pt; padding: 10px 0px; font-weight:bold; background:#3e3e3e none repeat scroll 0 0 !important;" valign="middle">Hall Ticket (On Demand) <?= Block::getNameByCode($examOnDemandModel[0]['block_code']); ?> <?= $examOnDemandModel[0]['academic_year_code']; ?></td>
                                 <td style="width:38%; text-align:right; color:#fff; font-size:11pt; padding: 10px 15px; font-weight:bold; background:#3e3e3e none repeat scroll 0 0 !important;" valign="middle"><?= date('d-F-Y h:m:s') ?></td>
                             </tr>
                         </table></td>

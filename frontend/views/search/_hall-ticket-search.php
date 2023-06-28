@@ -1,9 +1,13 @@
 <?php
 
+use common\models\Stream;
+use common\models\Block;
 use yii\helpers\Html;
 use yii\bootstrap\ActiveForm;
 
 $this->title = 'Hall Ticket';
+
+$activeExamBlock = \common\models\BlockDate::getActiveExamBlock(Stream::STREAM_1CODE);
 ?>
 
 <div class="page-bodySection">   
@@ -20,7 +24,7 @@ $this->title = 'Hall Ticket';
             <figure>
                 <img align="center" src="<?= Yii::$app->params['staticHttpPath'] ?>/dist/pdf/images/nios-hall-ticket-logo.png" alt="Intimation / Hall Ticket For <?= \Yii::$app->params['public.exam.label'] ?> - Secondary & Sr. Secondary Examination" class="img-fluid" />
             </figure> 
-            <h2 class="title">Hall Ticket for Secondary and Senior Secondary courses for <?= \Yii::$app->params['public.exam.label'] ?>  Public Exams
+            <h2 class="title">Hall Ticket for Secondary and Senior Secondary courses for  <?= $activeExamBlock['blockCode'] == 12 ? 'Oct/Nov' : 'April/May' ; ?> <?= $activeExamBlock['academicYearCode']; ?> Public Exams
 </h2>
             <?=
                     $form->field($model, 'roll_number', [
