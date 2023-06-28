@@ -311,7 +311,11 @@ class AuthController extends AppController
                         $streamCode = \common\models\Stream::STREAM_5CODE;
                         $blockCode = \common\models\Block::getActiveBlock($streamCode);
                         $redirectUrl = Yii::$app->params['domain'] . "/modules/obe-registration/index?stream_code=$streamCode&block_code=$blockCode&token=$token";
-                    }else{
+                    }
+                    else if($studyCenterModel['study_center_type'] == \common\models\StudyCenter::TYPE_IS_SPQEM){
+                        $redirectUrl = Yii::$app->params['domain'] . "/registration/select-type?stream_code=$streamCode&block_code=$blockCode&token=$token";
+                    }
+                    else{
                         $redirectUrl = Yii::$app->params['domain'] . "/registration/index?stream_code=$streamCode&block_code=$blockCode&token=$token";
                     }
                     

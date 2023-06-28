@@ -197,6 +197,7 @@ class RegistrationForm extends \yii\base\Model
     public $is_ai_register;
     public $is_api;    
     public $created_by;
+    public $selected_category;
 
     const SCENARIO_FIRST_STEP = 'firstStep';
     const SCENARIO_SECOND_STEP = 'secondStep';
@@ -210,6 +211,7 @@ class RegistrationForm extends \yii\base\Model
     const SCENARIO_OBE_REGISTRATION = 'obeRegistration';
     const SCENARIO_OBE_SUBJECT = 'obeSubjact';
     const SCENARIO_PASSWORD_VERIFICATION = 'passwordVerification';
+    const SCENARIO_SELECT_AI_TYPE = 'selectAiType';
     const IDENTITY_TYPE_ITI_REG_NO = 'iti_registration_no';
 
     const PROJECT_PASSWORD = 'Project@123';
@@ -540,6 +542,7 @@ class RegistrationForm extends \yii\base\Model
             [['enrolment_no'], 'required', 'on' => self::SCENARIO_EXAM_REGISTRATION],
             [['project_password'], 'required', 'on' => self::SCENARIO_PASSWORD_VERIFICATION],
             [['enrolment_no'], 'string', 'max' => 12, 'on' => self::SCENARIO_EXAM_REGISTRATION],
+            [['selected_category'], 'required' , 'on' => self::SCENARIO_SELECT_AI_TYPE],
         ];
     }
 
@@ -564,7 +567,7 @@ class RegistrationForm extends \yii\base\Model
             'mobile_no', 'gender', 'aadhaar_no', 'permanent_house_no', 'permanent_street', 'permanent_village', 'permanent_state', 'permanent_district', 'permanent_pin_code', 'permanent_telephone_code', 'permanent_telephone_no',
             'correspondence_house_no', 'correspondence_street', 'correspondence_village', 'correspondence_state', 'correspondence_district', 'correspondence_pin_code', 'correspondence_telephone_code', 'correspondence_telephone_no',
             'category', 'disability', 'ex_serviceman', 'orphan', 'study_medium', 'previous_qualification', 'previous_qualification_status', 'part_admission', 'email_verified', 'mobile_verified', 'same_as_permanent_address',
-            'x_passing_year', 'x_passing_month', 'x_roll_number', 'x_board', 'pursuing_pilot_licence', 'is_army_ward', 'guardian_name', 'is_self_certificate', 'declaration', 'form_step', 'enrolment_no', 'trade_id', 'parent_child_id'
+            'x_passing_year', 'x_passing_month', 'x_roll_number', 'x_board', 'pursuing_pilot_licence', 'is_army_ward', 'guardian_name', 'is_self_certificate', 'declaration', 'form_step', 'enrolment_no', 'trade_id', 'parent_child_id','is_special_category'
         ];
         $scenarios[self::SCENARIO_EXISTING_LEARNER] = [
             'state_code', 'course_code', 'identity_type', 'identity_no', 'stream_code', 'block_code', 'existing_learner', 'enrolment_no', 'name', 'father_name', 'mother_name', 'date_of_birth', 'email',
@@ -613,6 +616,7 @@ class RegistrationForm extends \yii\base\Model
         ];
 
         $scenarios[self::SCENARIO_PASSWORD_VERIFICATION] = ['project_password'];
+        $scenarios[self::SCENARIO_SELECT_AI_TYPE] = ['selected_category'];
 
         return $scenarios;
     }
