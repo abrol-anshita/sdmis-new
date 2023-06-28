@@ -260,7 +260,7 @@ class TmaController extends AppController
         ]);
        
         foreach($studentFeesModel as $feeModel){
-            if ($feeModel['created_on'] < strtotime($blockData['tmaWithLateFeeEndDate']) && $feeModel['created_on'] > strtotime($blockData['tmaStartDate'])){
+            if ($feeModel['created_on'] < strtotime($blockData['tmaWithLateFeeEndDate'])){
                 $otherDetails = \yii\helpers\Json::decode($feeModel['other_details']);
                 if(in_array($subjectCode, $otherDetails['selectedSubjects'])){
                     $hasSubjectFees = true;
