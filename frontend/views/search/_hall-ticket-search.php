@@ -47,6 +47,27 @@ $activeExamBlock = \common\models\BlockDate::getActiveExamBlock(Stream::STREAM_1
                     )->label('<span class="is__form__label--title">Hall Ticket Type</span>');
             ?>
 
+            <?=
+                    $form->field($model, 'academic_year_code', [
+                        'template' => "{label}\n <div>{input} </div> \n{hint}\n{error}",
+                        'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
+                    ->dropDownList(\common\models\AcademicYear::getAcademicYearDropdown([
+                        'disallowStatus' => true,
+                        'isAllowFilter' => 1]), ['class' => 'chzn-search chznSearchSingle']
+                    )->label('<span class="is__form__label--title">Academic Year</span>');
+            ?>
+
+            <?=
+                    $form->field($model, 'block_code', [
+                        'template' => "{label}\n <div>{input} </div> \n{hint}\n{error}",
+                        'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
+                    ->dropDownList([
+                        Block::BLOCK_1CODE => 'Block 1',
+                        Block::BLOCK_2CODE => 'Block 2',
+                    ], ['class' => 'chzn-search chznSearchSingle']
+                    )->label('<span class="is__form__label--title">Block</span>');
+            ?>
+
             <?= Html::submitButton('Submit', ['class' => 'button blue button--small button--block button--radius', 'name' => 'search-button']) ?>
             <p class="mt-2"><a href="<?=Yii::$app->params['staticHttpPath']?>/dist/Instructions_for exam_in_Covid-19_Pandemic_New.pdf" class="text-warning"><i class="fa fa-download"></i>Download Instructions for Practical and Theory Exams during Covid-19</a></p>
             <div class="check__element-content-note">
