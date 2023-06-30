@@ -133,9 +133,15 @@ class Transaction extends \yii\db\ActiveRecord
      *
      * @return \yii\db\ActiveQuery
      */
-    public function getStudent()
+
+     public function getStudent()
     {
-        return $this->hasOne(StudentFee::class, ['student_id' => 'student_id', 'id' => 'student_fees_id']);
+        return $this->hasOne(Student::className(), ['id' => 'student_id']);
+    }
+
+    public function getStudentFees()
+    {
+        return $this->hasOne(StudentFee::className(), ['id' => 'student_fees_id']);
     }
 
     /**
