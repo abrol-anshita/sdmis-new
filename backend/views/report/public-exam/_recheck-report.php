@@ -1,8 +1,7 @@
 <?php
 
-use yii\helpers\Html;
-use yii\grid\GridView;
 use \yii\helpers\Url;
+use yii\widgets\LinkPager;
 
 $this->title = 'Recheck Report Public Exam';
 
@@ -88,6 +87,11 @@ $this->registerJs("ReportController.summary()");
                                     </tbody>
                                 </table>
                         
+                            </div>
+                            <div class="summary adm-u-flexed adm-u-align-center adm-u-justify-btw cmb-15 cmt-15">
+                                <div class="summary-actions">
+                                    <?= LinkPager::widget(['pagination' => $pages, 'linkContainerOptions' => ['class' => 'page-item'], 'linkOptions' => ['class' => 'page-link'], 'prevPageLabel' => 'Previous', 'nextPageLabel' => 'Next']) ?>
+                                </div>
                             </div>
                         </div>
                     </div>
