@@ -279,6 +279,54 @@ $showSearchCls = (isset($searchParams['AccountSearchForm']) && array_filter($sea
                     </div>
                 </div>
             </div>
+            <div class="form-grider design1">
+                <div class="cop-form--container">
+                    <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+
+
+                        <?=
+                            $form->field($model, 'enrollment_no')->textInput([
+                                'placeholder' => 'Enrollment Number',
+                                'class'      =>  'cop-form--container-field fs14__regular adm-u-fieldHeight48'
+                            ])->label(FALSE)
+                        ?>
+                    </div>
+                </div>
+            </div>
+            <div class="form-grider design1">
+                <div class="cop-form--container">
+                    <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+                        <div class="chosen-container chosen-container-single">
+
+                            <?=
+                            $form->field($model, 'course_code', [
+                                'template' => "{label}\n{input}\n{hint}\n{error}",
+                            ])
+                            ->dropDownList(
+                                common\models\Course::getCourseDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Course']
+                            )->label(FALSE);
+                            ?>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="form-grider design1">
+                <div class="cop-form--container">
+                    <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+                
+                    <?=
+                            $form->field($model, 'subject_code', [
+                                'template' => "{label}\n{input}\n{hint}\n{error}",
+                            ])
+                            ->dropDownList(
+                                common\models\Subject::getSubjectDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Subject']
+                        )->label(FALSE);
+                    ?>
+                    
+                        
+                    </div>
+                </div>
+            </div>
             <?php endif; ?>
             <?php if (!$isRecheckReval): ?>
                 <div class="form-grider design1">

@@ -160,53 +160,110 @@ class PublicExamController extends \backend\controllers\AdminController
 
     public function actionRecheckReportPublicExam()
     {
+        $params = [];
         $model = new PublicExamSearch;
 //        if (!empty($this->regionalCode)) {
 //            $model->regional_code = $this->regionalCode;
 //        }
         $model->exam_type = StudentRecheckSubject::TYPE_PUBLIC_EXAM;
-        $report = $model->searchRecheckFee(Yii::$app->request->queryParams);
+
+        $params['forceCache'] = true;
+        $params['cacheTime'] = \common\components\caching\base\Cache::CACHE_FOR_1HR;
+
+        $recordCountParams = $params;
+        $recordCountParams['countOnly'] = true;
+        $recordCountAll = $model->searchRecheckFee(\yii\helpers\ArrayHelper::merge(Yii::$app->request->queryParams, $recordCountParams));
+        $pages = new \yii\data\Pagination(['totalCount' => $recordCountAll, 'pageSize' => \Yii::$app->params['paginationLimit']]);
+
+        $params['offset'] = $pages->offset;
+        $params['limit'] = $pages->limit;
+        $mergedParams = \yii\helpers\ArrayHelper::merge(Yii::$app->request->queryParams, $params);
+        $report = $model->searchRecheckFee($mergedParams);
         return $this->render('_recheck-report', [
                     'model' => $model,
-                    'reports' => $report
+                    'reports' => $report,
+                    'pages' =>  $pages
         ]);
          
     }
 
     public function actionReEvalReportPublicExam()
     {
+        $params = [];
         $model = new PublicExamSearch;
 //        if (!empty($this->regionalCode)) {
 //            $model->regional_code = $this->regionalCode;
 //        }
         $model->exam_type = StudentRecheckSubject::TYPE_PUBLIC_EXAM;
-        $report = $model->searchReevalFee(Yii::$app->request->queryParams);
+
+        $params['forceCache'] = true;
+        $params['cacheTime'] = \common\components\caching\base\Cache::CACHE_FOR_1HR;
+
+        $recordCountParams = $params;
+        $recordCountParams['countOnly'] = true;
+        $recordCountAll = $model->searchReevalFee(\yii\helpers\ArrayHelper::merge(Yii::$app->request->queryParams, $recordCountParams));
+        $pages = new \yii\data\Pagination(['totalCount' => $recordCountAll, 'pageSize' => \Yii::$app->params['paginationLimit']]);
+
+        $params['offset'] = $pages->offset;
+        $params['limit'] = $pages->limit;
+        $mergedParams = \yii\helpers\ArrayHelper::merge(Yii::$app->request->queryParams, $params);
+
+        $report = $model->searchReevalFee($mergedParams);
         return $this->render('_re-eval-report', [
                     'model' => $model,
-                    'reports' => $report
+                    'reports' => $report,
+                    'pages' =>  $pages
         ]);
     }
 
     public function actionRecheckReportOnDemand()
     {
+        $params = [];
         $model = new PublicExamSearch;
         $model->exam_type = StudentRecheckSubject::TYPE_ONDEMAND_EXAM;
-        $report = $model->searchRecheckFeeOnDemand(Yii::$app->request->queryParams);
+
+        $params['forceCache'] = true;
+        $params['cacheTime'] = \common\components\caching\base\Cache::CACHE_FOR_1HR;
+
+        $recordCountParams = $params;
+        $recordCountParams['countOnly'] = true;
+        $recordCountAll = $model->searchRecheckFeeOnDemand(\yii\helpers\ArrayHelper::merge(Yii::$app->request->queryParams, $recordCountParams));
+        $pages = new \yii\data\Pagination(['totalCount' => $recordCountAll, 'pageSize' => \Yii::$app->params['paginationLimit']]);
+
+        $params['offset'] = $pages->offset;
+        $params['limit'] = $pages->limit;
+        $mergedParams = \yii\helpers\ArrayHelper::merge(Yii::$app->request->queryParams, $params);
+
+        $report = $model->searchRecheckFeeOnDemand($mergedParams);
         return $this->render('_recheck-report-on-demand', [
                     'model' => $model,
-                    'reports' => $report
+                    'reports' => $report,
+                    'pages' =>  $pages
         ]);
          
     }
 
     public function actionReEvalReportOnDemand()
     {
+        $params = [];
         $model = new PublicExamSearch;
         $model->exam_type = StudentRecheckSubject::TYPE_ONDEMAND_EXAM;
-        $report = $model->searchReevalFeeOnDemand(Yii::$app->request->queryParams);
+        $params['forceCache'] = true;
+        $params['cacheTime'] = \common\components\caching\base\Cache::CACHE_FOR_1HR;
+
+        $recordCountParams = $params;
+        $recordCountParams['countOnly'] = true;
+        $recordCountAll = $model->searchReevalFeeOnDemand(\yii\helpers\ArrayHelper::merge(Yii::$app->request->queryParams, $recordCountParams));
+        $pages = new \yii\data\Pagination(['totalCount' => $recordCountAll, 'pageSize' => \Yii::$app->params['paginationLimit']]);
+
+        $params['offset'] = $pages->offset;
+        $params['limit'] = $pages->limit;
+        $mergedParams = \yii\helpers\ArrayHelper::merge(Yii::$app->request->queryParams, $params);
+        $report = $model->searchReevalFeeOnDemand($mergedParams);
         return $this->render('_re-eval-report-on-demand', [
                     'model' => $model,
-                    'reports' => $report
+                    'reports' => $report,
+                    'pages' =>  $pages
         ]);
     }
     

@@ -133,6 +133,30 @@ class PublicExamSearch extends \yii\base\Model {
             $query->andWhere('study_center.district_code = :districtCode', [':districtCode' => $this->district_code]);
         }
 
+        if (!empty($this->enrollment_no)) {
+            $query->andWhere('student.enrollment_no = :enrollment_no', [':enrollment_no' => $this->enrollment_no]);
+        }
+
+        if (!empty($this->course_code)) {
+            $query->andWhere('student.course_code = :course_code', [':course_code' => $this->course_code]);
+        }
+
+        if (!empty($this->subject_code)) {
+            $query->andWhere('student_recheck_subject.subject_code = :subject_code', [':subject_code' => $this->subject_code]);
+        }
+
+        if (isset($params['offset']) && $params['offset'] >= 0) {
+            $query->offset($params['offset']);
+        }
+
+        if (isset($params['limit']) && $params['limit'] > 0) {
+            $query->limit($params['limit']);
+        }
+
+        if (isset($params['countOnly']) && $params['countOnly']) {
+            return $query->count();
+        }
+
         return $report = $query->asArray()->all();
     }
 
@@ -207,6 +231,30 @@ class PublicExamSearch extends \yii\base\Model {
         }
         if (!empty($this->district_code)) {
             $query->andWhere('study_center.district_code = :districtCode', [':districtCode' => $this->district_code]);
+        }
+
+        if (!empty($this->enrollment_no)) {
+            $query->andWhere('student.enrollment_no = :enrollment_no', [':enrollment_no' => $this->enrollment_no]);
+        }
+
+        if (!empty($this->course_code)) {
+            $query->andWhere('student.course_code = :course_code', [':course_code' => $this->course_code]);
+        }
+
+        if (!empty($this->subject_code)) {
+            $query->andWhere('student_recheck_subject.subject_code = :subject_code', [':subject_code' => $this->subject_code]);
+        }
+
+        if (isset($params['offset']) && $params['offset'] >= 0) {
+            $query->offset($params['offset']);
+        }
+
+        if (isset($params['limit']) && $params['limit'] > 0) {
+            $query->limit($params['limit']);
+        }
+
+        if (isset($params['countOnly']) && $params['countOnly']) {
+            return $query->count();
         }
         
         return $report = $query->asArray()->all();
@@ -283,6 +331,30 @@ class PublicExamSearch extends \yii\base\Model {
             $query->andWhere('study_center.district_code = :districtCode', [':districtCode' => $this->district_code]);
         }
 
+        if (!empty($this->enrollment_no)) {
+            $query->andWhere('student.enrollment_no = :enrollment_no', [':enrollment_no' => $this->enrollment_no]);
+        }
+
+        if (!empty($this->course_code)) {
+            $query->andWhere('student.course_code = :course_code', [':course_code' => $this->course_code]);
+        }
+
+        if (!empty($this->subject_code)) {
+            $query->andWhere('student_recheck_subject.subject_code = :subject_code', [':subject_code' => $this->subject_code]);
+        }
+
+        if (isset($params['offset']) && $params['offset'] >= 0) {
+            $query->offset($params['offset']);
+        }
+
+        if (isset($params['limit']) && $params['limit'] > 0) {
+            $query->limit($params['limit']);
+        }
+
+        if (isset($params['countOnly']) && $params['countOnly']) {
+            return $query->count();
+        }
+
         return $report = $query->asArray()->all();
     }
 
@@ -357,6 +429,30 @@ class PublicExamSearch extends \yii\base\Model {
         }
         if (!empty($this->district_code)) {
             $query->andWhere('study_center.district_code = :districtCode', [':districtCode' => $this->district_code]);
+        }
+
+        if (!empty($this->enrollment_no)) {
+            $query->andWhere('student.enrollment_no = :enrollment_no', [':enrollment_no' => $this->enrollment_no]);
+        }
+
+        if (!empty($this->course_code)) {
+            $query->andWhere('student.course_code = :course_code', [':course_code' => $this->course_code]);
+        }
+
+        if (!empty($this->subject_code)) {
+            $query->andWhere('student_recheck_subject.subject_code = :subject_code', [':subject_code' => $this->subject_code]);
+        }
+
+        if (isset($params['offset']) && $params['offset'] >= 0) {
+            $query->offset($params['offset']);
+        }
+
+        if (isset($params['limit']) && $params['limit'] > 0) {
+            $query->limit($params['limit']);
+        }
+
+        if (isset($params['countOnly']) && $params['countOnly']) {
+            return $query->count();
         }
         
         return $report = $query->asArray()->all();
