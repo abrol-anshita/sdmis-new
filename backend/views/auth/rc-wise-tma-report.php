@@ -18,7 +18,7 @@ $queryString =  substr($queryString, 0, -1);
 
 //$academicList = common\models\AcademicYear::getAcademicYears();
 $blockCodeList = common\models\Block::getBlockStreamDropdown(['streamCode' => Stream::STREAM_1CODE]);
-$academicList = ['2021' => 2021];
+$academicList = ['2021' => 2021, '2022' => 2022, '2023' => 2023];
 $this->title = "Regional Centre Wise Tma Status";
 $this->params['breadcrumb'][] = ['label' => 'Dashboard', 'url' => Url::toRoute(['home/index'])];
 $this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];

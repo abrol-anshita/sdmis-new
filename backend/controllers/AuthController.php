@@ -985,7 +985,7 @@ class AuthController extends AdminController
             $params['regionalDistrictName'] = $queryParams['regionalDistrictName'];
         }
 
-        $params['tmaStatus'] = \common\models\StudentSubjectTmaLog::TMA_UPLOAD;
+        //$params['tmaStatus'] = \common\models\StudentSubjectTmaLog::TMA_UPLOAD;
         $params['forceCache'] = true;
         $params['cacheTime'] = \common\components\caching\base\Cache::CACHE_FOR_1HR;
         $records = \common\models\Student::getStudentTmaRcWise($params);
@@ -995,7 +995,7 @@ class AuthController extends AdminController
         ]);
     }
 
-    public function actionScWiseTmaReport()
+    public function actionScWiseTmaReport($queryString=null, $regionalCode)
     {
         // throw new \components\exceptions\AppException('this report is closed for now');
         $this->layout = "tma-report";
@@ -1003,9 +1003,9 @@ class AuthController extends AdminController
         $queryParams = Yii::$app->request->queryParams;
         $params = [];
 
-        if (isset($queryParams['regionalCode']) && !empty($queryParams['regionalCode'])) {
-            $regionalCode = $queryParams['regionalCode'];
-        }
+        // if (isset($queryParams['regionalCode']) && !empty($queryParams['regionalCode'])) {
+        //     $regionalCode = $queryParams['regionalCode'];
+        // }
 
         if (isset($queryParams['studyCenterCode']) && !empty($queryParams['studyCenterCode'])) {
             $params['studyCenterCode'] = $queryParams['studyCenterCode'];
@@ -1025,14 +1025,18 @@ class AuthController extends AdminController
 
         if (isset($queryParams['academicYearCode']) && !empty($queryParams['academicYearCode'])) {
             $params['uploadYear'] = $queryParams['academicYearCode'];
-        } else {
+        } else if (isset($queryString['academicYearCode']) && !empty($queryString['academicYearCode'])){
+            $params['uploadYear'] = $queryString['academicYearCode'];
+        } else{
             $params['uploadYear'] = $blockData['academicYearCode'];
         }
 
         if (isset($queryParams['blockCode']) && !empty($queryParams['blockCode'])) {
             $params['uploadBlock'] = $queryParams['blockCode'];
+        } else if (isset($queryString['blockCode']) && !empty($queryString['blockCode'])){
+            $params['uploadBlock'] = $queryString['blockCode'];
         } else {
-            $params['uploadBlock'] = $blockData['blockCode'];
+            $params['uploadBlock'] = $queryString['blockCode'];
         }
 
         $params['forceCache'] = true;
@@ -1044,7 +1048,7 @@ class AuthController extends AdminController
         ]);
     }
 
-    public function actionStudentWiseTmaReport()
+    public function actionStudentWiseTmaReport($queryString=null, $studyCenterCode)
     {
         // throw new \components\exceptions\AppException('this report is closed for now');
         $this->layout = "tma-report";
@@ -1066,12 +1070,16 @@ class AuthController extends AdminController
 
         if (isset($queryParams['academicYearCode']) && !empty($queryParams['academicYearCode'])) {
             $params['uploadYear'] = $queryParams['academicYearCode'];
+        } else if (isset($queryString['academicYearCode']) && !empty($queryString['academicYearCode'])){
+            $params['uploadYear'] = $queryString['academicYearCode'];
         } else {
             $params['uploadYear'] = $blockData['academicYearCode'];
         }
 
         if (isset($queryParams['blockCode']) && !empty($queryParams['blockCode'])) {
             $params['uploadBlock'] = $queryParams['blockCode'];
+        } else if (isset($queryString['blockCode']) && !empty($queryString['blockCode'])){
+            $params['uploadBlock'] = $queryString['blockCode'];
         } else {
             $params['uploadBlock'] = $blockData['blockCode'];
         }

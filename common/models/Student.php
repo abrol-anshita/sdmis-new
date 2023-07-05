@@ -711,6 +711,10 @@ class Student extends BaseStudent implements IdentityInterface
                 }
             }
 
+            if (isset($params['isNotNullTmaUploadDate'])) {
+                $modelAQ->andWhere('student_subject.tma_upload_date IS NOT NULL');
+            }
+
             if (isset($params['tmaUploadDateGreaterThanEqualTo'])) {
                 $modelAQ->andWhere('student_subject.tma_upload_date >= :tmaUploadDateGreaterThanEqualTo', [':tmaUploadDateGreaterThanEqualTo' => $params['tmaUploadDateGreaterThanEqualTo']]);
             }
@@ -4112,7 +4116,8 @@ class Student extends BaseStudent implements IdentityInterface
             'joinStudentSubject' => 'innerjoin',
             'joinRegional' => 'innerjoin',
             'joinStateByRegional' => 'innerjoin',
-            'joinStudentSubjectTmaLog' => 'innerjoin',
+            'isNotNullTmaUploadDate' => true,
+            //'joinStudentSubjectTmaLog' => 'innerjoin',
             'joinDistrictByRegional' => 'innerjoin',
             'studentSubjectTmaRecieved' => \common\models\StudentSubject::TMA_UPLOADED_ONLINE,
             'groupBy' => ['student.regional_code', 'regional.name','regionalDistrict.name', 'regionalState.name'],
@@ -4143,7 +4148,8 @@ class Student extends BaseStudent implements IdentityInterface
             'joinRegional' => 'innerjoin',
             'joinState' => 'innerjoin',
             'joinDistrict' => 'innerjoin',
-            'joinStudentSubjectTmaLog' => 'innerjoin',
+            'isNotNullTmaUploadDate' => true,
+            //'joinStudentSubjectTmaLog' => 'innerjoin',
             'studentSubjectTmaRecieved' => \common\models\StudentSubject::TMA_UPLOADED_ONLINE,
             'groupBy' => ['student.regional_code', 'regional.name', 'study_center.code', 'study_center.name', 'district.name', 'state.name'],
             'resultCount' => caching\ModelCache::RETURN_ALL
@@ -4177,7 +4183,8 @@ class Student extends BaseStudent implements IdentityInterface
             'joinRegional' => 'innerjoin',
             'joinState' => 'innerjoin',
             'joinDistrict' => 'innerjoin',
-             'joinStudentSubjectTmaLog' => 'innerjoin',
+            'isNotNullTmaUploadDate' => true,
+            //'joinStudentSubjectTmaLog' => 'innerjoin',
             'studentSubjectTmaRecieved' => \common\models\StudentSubject::TMA_UPLOADED_ONLINE,
             'groupBy' => ['student.enrollment_no', 'student.name','student.regional_code', 'regional.name', 'study_center.code', 'study_center.name', 'district.name', 'state.name'],
             'resultCount' => caching\ModelCache::RETURN_ALL
