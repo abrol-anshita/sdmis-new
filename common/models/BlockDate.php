@@ -449,6 +449,24 @@ class BlockDate extends BaseBlockDate
         ];
     }
 
+    public static function getTmaReceivingStartEndDate($blockCode, $academicYear)
+    {
+        $blockData = BlockDate::findByAcademicYearCode($academicYear, [
+            'blockCode' => $blockCode
+        ]);
+        if(empty($blockData)){
+            return false;
+        }
+       
+        $startDateTime =  date('Y-m-d 00:00:00', strtotime($blockData['tma_receiving_start_date']));
+        $endDateTime = date('Y-m-d 24:00:00', strtotime($blockData['tma_end_date_rc']));
+        
+        return [
+            'tmaReceivingStartDate' => $startDateTime,
+            'tmaEndDateRc' => $endDateTime,
+        ];
+    }
+
     public static function getActiveTmaBlockForLateFee($params = [])
     {
         $blockData = BlockDate::findByStreamCode(Stream::STREAM_1CODE, [

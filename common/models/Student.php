@@ -715,6 +715,18 @@ class Student extends BaseStudent implements IdentityInterface
                 $modelAQ->andWhere('student_subject.tma_upload_date IS NOT NULL');
             }
 
+            if (isset($params['tmaUploadYear'])) {
+                $modelAQ->andWhere(new \yii\db\Expression('YEAR(student_subject.tma_upload_date)').'= :tmaUploadYear', [':tmaUploadYear' => $params['tmaUploadYear']]);
+            }
+
+            if (isset($params['tmaReceivingStartDate'])) {
+                $modelAQ->andWhere('student_subject.tma_upload_date >= :tmaReceivingStartDate', [':tmaReceivingStartDate' => $params['tmaReceivingStartDate']]);
+            }
+
+            if (isset($params['tmaEndDateRc'])) {
+                $modelAQ->andWhere('student_subject.tma_upload_date <= :tmaEndDateRc', [':tmaEndDateRc' => $params['tmaEndDateRc']]);
+            }
+
             if (isset($params['tmaUploadDateGreaterThanEqualTo'])) {
                 $modelAQ->andWhere('student_subject.tma_upload_date >= :tmaUploadDateGreaterThanEqualTo', [':tmaUploadDateGreaterThanEqualTo' => $params['tmaUploadDateGreaterThanEqualTo']]);
             }
