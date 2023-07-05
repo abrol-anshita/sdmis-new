@@ -1509,7 +1509,7 @@ $academicYearCode = !empty($academicYearCode) ? $academicYearCode : date('Y');
                                                                 <strong>National Institute of Open Schooling</strong><br>
                                                                
                                                                 Central Warehousing Corporation<br>Mohan Nagar, Sahibabad-1,<br>Ghaziabad, Uttar Pradesh
-                                                                <br>E-mail:mpdd@nios.ac.in<br>Phone: 011-27416329, 27462690
+                                                                <br>E-mail:<?= \components\Helper::emailMasking('mpdd@nios.ac.in'); ?><br>Phone: 011-27416329, 27462690
                                                             </td>
                                                         </tr>
                                                     </tbody>

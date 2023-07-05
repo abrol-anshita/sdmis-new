@@ -20,7 +20,7 @@ $this->title = 'Technical Support';
                                                 <table class="table table-bordered table-responsive"> 
                                                     <tbody>
                                                         <tr>
-                                                            <td><strong>Mail Us:</strong> <a href="mailto:sap.nios@gmail.com">sap.nios@gmail.com</a>
+                                                            <td><strong>Mail Us:</strong> <a href="mailto:sap.nios@gmail.com"><?= \components\Helper::emailMasking('sap.nios@gmail.com'); ?></a>
                                                             </td> 
                                                         </tr> 
                                                     </tbody>

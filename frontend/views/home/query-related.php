@@ -23,7 +23,7 @@ $this->title = 'For any query related Books / Study Material contact';
                                                                 <strong>National Institute of Open Schooling</strong><br>
                                                                
                                                                 Central Warehousing Corporation<br>Mohan Nagar, Sahibabad-1,<br>Ghaziabad, Uttar Pradesh
-                                                                <br>E-mail:mpdd@nios.ac.in<br>Mobile:8178547494
+                                                                <br>E-mail:<?= \components\Helper::emailMasking('mpdd@nios.ac.in'); ?><br>Mobile:8178547494
                                                             </td> 
                                                         </tr> 
                                                         <tr>
