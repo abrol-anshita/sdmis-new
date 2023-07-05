@@ -25,7 +25,7 @@ class PublicExamController extends \backend\controllers\AdminController
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
 
-        if (Yii::$app->user->hasMakerRole() || Yii::$app->user->hasRcExaminationRole()) {
+        if (Yii::$app->user->hasMakerRole() || Yii::$app->user->hasRcExaminationRole() || Yii::$app->user->hasAllRcExaminationRole()) {
             $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
             if ($userConnectionModel == NULL || empty($userConnectionModel['regional_code'])) {
                 throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
@@ -162,9 +162,9 @@ class PublicExamController extends \backend\controllers\AdminController
     {
         $params = [];
         $model = new PublicExamSearch;
-//        if (!empty($this->regionalCode)) {
-//            $model->regional_code = $this->regionalCode;
-//        }
+       if (!empty($this->regionalCode)) {
+           $model->regional_code = $this->regionalCode;
+       }
         $model->exam_type = StudentRecheckSubject::TYPE_PUBLIC_EXAM;
 
         $params['forceCache'] = true;
@@ -191,9 +191,9 @@ class PublicExamController extends \backend\controllers\AdminController
     {
         $params = [];
         $model = new PublicExamSearch;
-//        if (!empty($this->regionalCode)) {
-//            $model->regional_code = $this->regionalCode;
-//        }
+        if (!empty($this->regionalCode)) {
+            $model->regional_code = $this->regionalCode;
+        }
         $model->exam_type = StudentRecheckSubject::TYPE_PUBLIC_EXAM;
 
         $params['forceCache'] = true;
@@ -220,6 +220,9 @@ class PublicExamController extends \backend\controllers\AdminController
     {
         $params = [];
         $model = new PublicExamSearch;
+        if (!empty($this->regionalCode)) {
+            $model->regional_code = $this->regionalCode;
+        }
         $model->exam_type = StudentRecheckSubject::TYPE_ONDEMAND_EXAM;
 
         $params['forceCache'] = true;
@@ -247,6 +250,9 @@ class PublicExamController extends \backend\controllers\AdminController
     {
         $params = [];
         $model = new PublicExamSearch;
+        if (!empty($this->regionalCode)) {
+            $model->regional_code = $this->regionalCode;
+        }
         $model->exam_type = StudentRecheckSubject::TYPE_ONDEMAND_EXAM;
         $params['forceCache'] = true;
         $params['cacheTime'] = \common\components\caching\base\Cache::CACHE_FOR_1HR;

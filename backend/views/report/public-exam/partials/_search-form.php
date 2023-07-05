@@ -279,6 +279,7 @@ $showSearchCls = (isset($searchParams['AccountSearchForm']) && array_filter($sea
                     </div>
                 </div>
             </div>
+            <?php endif; ?>
             <div class="form-grider design1">
                 <div class="cop-form--container">
                     <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
@@ -327,7 +328,6 @@ $showSearchCls = (isset($searchParams['AccountSearchForm']) && array_filter($sea
                     </div>
                 </div>
             </div>
-            <?php endif; ?>
             <?php if (!$isRecheckReval): ?>
                 <div class="form-grider design1">
                     <div class="cop-form--container">
