@@ -1411,7 +1411,7 @@ $academicYearCode = !empty($academicYearCode) ? $academicYearCode : date('Y');
                                                     </tbody>
                                                 </table>
                                             </div>
-                                            <h4>For any query/clarification Please feel free to write to skp@nios.ac.in or sap@nios.ac.in</h4>
+                                            <h4>For any query/clarification Please feel free to write to <?= \components\Helper::emailMasking('skp@nios.ac.in');?> or <?= \components\Helper::emailMasking('sap@nios.ac.in');?></h4>
                                             <div class="data--table">
                                                 <table class="table table-bordered table-responsive">
                                                     <tbody>

@@ -181,7 +181,7 @@ include("includes/core/_global-header.php");
               <h3 class="head">Dr. Rajiv Kumar Singh</h3>
               <h3 class="subhead">Chief Editor,</br>Director (Academic)</h3>
               <p class="detail">Academic Department, National Institute of Open Schooling(NIOS), A-24-25, Sector 62, NOIDA, Uttar Pradesh-201309</p>
-              <p class="detail"> Contact No-0120-4089899, Email: diracad@nios.ac.in</p>
+              <p class="detail"> Contact No-0120-4089899, Email: <?= \components\Helper::emailMasking('diracad@nios.ac.in');?></p>
             </div>
           </div>
           <div class="c-martyrs__listitem-item">
@@ -190,7 +190,7 @@ include("includes/core/_global-header.php");
               <h3 class="head">Dr. Sandhya Kumar</h3>
               <h3 class="subhead">Deputy Director (Academic) </h3>
               <p class="detail"> Room No.302, NIOS,A-24-25, Sector 62, NOIDA, Uttar Pradesh-201309</p>
-              <p class="detail">Contact No-0120-4626912, Email: sandhyakumar@nios.ac.in</p>
+              <p class="detail">Contact No-0120-4626912, Email: <?= \components\Helper::emailMasking('sandhyakumar@nios.ac.in');?></p>
             </div>
           </div>
              <div class="c-martyrs__listitem-item">
@@ -200,7 +200,7 @@ include("includes/core/_global-header.php");
               <h3 class="subhead">Deputy Director(Academic)  </h3>
               <p class="detail">NIOS </p>
               <p class="detail">Room No.302, NIOS,A-24-25, Sector 62, NOIDA, Uttar Pradesh-201309 </p>
-              <p class="detail">Contact No-0120-4626907, Email: bkrai@nios.ac.in </p>
+              <p class="detail">Contact No-0120-4626907, Email: <?= \components\Helper::emailMasking('bkrai@nios.ac.in');?> </p>
             </div>
           </div>
           <div class="c-martyrs__listitem-item">
@@ -210,7 +210,7 @@ include("includes/core/_global-header.php");
               <h3 class="subhead">Assistant Director (Academic)  </h3>
               <p class="detail">NIOS </p>
               <p class="detail">Room No.302, NIOS,A-24-25, Sector 62, NOIDA, Uttar Pradesh-201309 </p>
-              <p class="detail">Contact No-0120-4626907, Email: sukantamahapatra@nios.ac.in </p>
+              <p class="detail">Contact No-0120-4626907, Email: <?= \components\Helper::emailMasking('sukantamahapatra@nios.ac.in');?> </p>
             </div>
           </div>
           <div class="c-martyrs__listitem-item">
@@ -219,7 +219,7 @@ include("includes/core/_global-header.php");
               <h3 class="head">Ms. Anshul Kharbanda</h3>
               <h3 class="subhead">Academic Officer </h3>
               <p class="detail">Room No.308, NIOS,A-24-25, Sector 62, NOIDA, Uttar Pradesh-201309 </p>
-              <p class="detail">Contact No-0120-4626944, Email: anshulkharbanda@nios.ac.in </p>
+              <p class="detail">Contact No-0120-4626944, Email: <?= \components\Helper::emailMasking('anshulkharbanda@nios.ac.in');?> </p>
             </div>
           </div>
           <div class="c-martyrs__listitem-item">
@@ -228,7 +228,7 @@ include("includes/core/_global-header.php");
               <h3 class="head">Ms. Manju Churungu </h3>
               <h3 class="subhead">Assistant Librarian </h3>
               <p class="detail">Library Unit, NIOS,A-24-25, Sector 62, NOIDA, Uttar Pradesh-201309 </p>
-              <p class="detail">Contact No-0120-4089890, Email: manjuchrungu@nios.ac.in </p>
+              <p class="detail">Contact No-0120-4089890, Email: <?= \components\Helper::emailMasking('manjuchrungu@nios.ac.in');?> </p>
             </div>
           </div>
           <div class="c-martyrs__listitem-item">
@@ -237,7 +237,7 @@ include("includes/core/_global-header.php");
               <h3 class="head">Dr. Udayana</h3>
               <h3 class="subhead">Consultant (Teacher Education)  </h3>
               <p class="detail">Library Unit, NIOS,A-24-25, Sector 62, NOIDA, Uttar Pradesh-201309 </p>
-              <p class="detail">Contact No-0120-4626933, Email: manjuchrungu@nios.ac.in </p>
+              <p class="detail">Contact No-0120-4626933, Email: <?= \components\Helper::emailMasking('manjuchrungu@nios.ac.in');?> </p>
             </div>
           </div>          
         </div>
