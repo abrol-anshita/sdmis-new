@@ -46,7 +46,7 @@ class ResetPasswordForm extends Model
     {
         return [
             [['password', 'confirm_password'], 'required'],
-            ['password', 'match', 'pattern' => Helper::passwordRegex(), 'message' => 'Password must be 8 chanacter long, contain at least one lower and upper case chanacter, one special character and a digit.'],
+            ['password', 'match', 'pattern' => Helper::passwordRegex(), 'message' => 'Password must be 8 character long, contain at least one lower and upper case chanacter, one special character and a digit.'],
             ['confirm_password', 'compare', 'compareAttribute' => 'password'],
         ];
     }
