@@ -16,6 +16,7 @@ $this->params['breadcrumbs'][] = $this->title;
     'autocomplete' => 'off']
     ]); ?>
 <div class="login__content is__form">
+<?= $this->render('/layouts/partials/flash-message.php') ?> 
     <form class="login__content-form">
         <h3 class="login__content-form-title"><?= $this->title; ?></h3>
         <?=
@@ -25,7 +26,7 @@ $this->params['breadcrumbs'][] = $this->title;
                 ->textInput(['autofocus' => true, 'placeholder' => 'Name', 'class' => 'form-control is__form__field'])
                 ->label('<label class="is__form__label">Name</label>');
         ?>
-        <span class="text-center d-block">OR</span>
+        
         <?=
                 $form->field($model, 'father_name', [
                     'template' => "{label}\n <div class='input-icon'><i class='fa fa-file'></i>{input} </div> \n{hint}\n{error}",
@@ -42,7 +43,7 @@ $this->params['breadcrumbs'][] = $this->title;
                 ->label('<label class="is__form__label">Mother Name</label>');
         ?>
         <div class="is__button__container">
-            <?= Html::a('Reset', ['registration/check-student'], ['class' => 'button button--right-res-full button--small button--radius blue', 'name' => 'button', 'id' => 'state-reset']) ?>
+            <?= Html::a('Reset', ['home/check-student'], ['class' => 'button button--right-res-full button--small button--radius blue', 'name' => 'button', 'id' => 'state-reset']) ?>
             <?= Html::submitButton('Submit', ['class' => 'button blue button--small button--block button--radius', 'name' => 'login-button']) ?>
         </div>
         
