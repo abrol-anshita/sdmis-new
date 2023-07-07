@@ -35,7 +35,7 @@ class CheckStudent extends Model
     public function validateForm()
     {
         
-        if((!isset($this->father_name) && empty($this->father_name)) && (!isset($this->mother_name) && empty($this->mother_name))){
+        if(empty($this->father_name) && empty($this->mother_name)){
             throw new \components\exceptions\AppException('Please fill atleast one of Father Name or Mother Name');
         }else{
             return true;

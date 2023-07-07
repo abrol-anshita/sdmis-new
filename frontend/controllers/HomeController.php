@@ -1504,7 +1504,7 @@ class HomeController extends AppController
     {
         $model = new \frontend\models\CheckStudent();
 
-        if ($model->load(Yii::$app->request->queryParams) && $model->validate() && $model->validateForm()) {
+        if ($model->load(Yii::$app->request->queryParams) && $model->validateForm() && $model->validate()) {
 
             $params = [
                 'resultCount' => ModelCache::RETURN_ALL
