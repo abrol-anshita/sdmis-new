@@ -1531,8 +1531,6 @@ class HomeController extends AppController
                         'records' => $records,
                         'pages' => $pages
             ]);
-        }else{
-            $this->setErrorMessage("Please fill atleast one of Father Name or Mother Name.");
         }
         return $this->render('check-student', [
                     'model' => $model

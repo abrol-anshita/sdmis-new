@@ -16,7 +16,6 @@ $this->params['breadcrumbs'][] = $this->title;
     'autocomplete' => 'off']
     ]); ?>
 <div class="login__content is__form">
-<?= $this->render('/layouts/partials/flash-message.php') ?> 
     <form class="login__content-form">
         <h3 class="login__content-form-title"><?= $this->title; ?></h3>
         <?=
