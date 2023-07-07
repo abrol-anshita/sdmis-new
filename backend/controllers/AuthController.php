@@ -966,15 +966,21 @@ class AuthController extends AdminController
         $params = [];
 
         if (isset($queryParams['academicYearCode']) && !empty($queryParams['academicYearCode'])) {
-            $params['uploadYear'] = $queryParams['academicYearCode'];
+            $params['tmaUploadYear'] = $queryParams['academicYearCode'];
         } else {
-            $params['uploadYear'] = $blockData['academicYearCode'];
+            $params['tmaUploadYear'] = $blockData['academicYearCode'];
         }
 
         if (isset($queryParams['blockCode']) && !empty($queryParams['blockCode'])) {
-            $params['uploadBlock'] = $queryParams['blockCode'];
+            $tmaReceivingStartEndDate = \common\models\BlockDate::getTmaReceivingStartEndDate($queryParams['blockCode'], $params['tmaUploadYear']);
+            $params['tmaReceivingStartDate'] = $tmaReceivingStartEndDate['tmaReceivingStartDate'];
+            $params['tmaEndDateRc'] = $tmaReceivingStartEndDate['tmaEndDateRc'];
         } else {
-            $params['uploadBlock'] = $blockData['blockCode'];
+            //by defalut take active block and active year
+            $activeBlockCode =  $blockData['blockCode'];
+            $tmaReceivingStartEndDate = \common\models\BlockDate::getTmaReceivingStartEndDate($activeBlockCode, $params['tmaUploadYear']);
+            $params['tmaReceivingStartDate'] = $tmaReceivingStartEndDate['tmaReceivingStartDate'];
+            $params['tmaEndDateRc'] = $tmaReceivingStartEndDate['tmaEndDateRc'];
         }
 
         if (isset($queryParams['regionalStateName']) && !empty($queryParams['regionalStateName'])) {
@@ -985,7 +991,7 @@ class AuthController extends AdminController
             $params['regionalDistrictName'] = $queryParams['regionalDistrictName'];
         }
 
-        $params['tmaStatus'] = \common\models\StudentSubjectTmaLog::TMA_UPLOAD;
+        //$params['tmaStatus'] = \common\models\StudentSubjectTmaLog::TMA_UPLOAD;
         $params['forceCache'] = true;
         $params['cacheTime'] = \common\components\caching\base\Cache::CACHE_FOR_1HR;
         $records = \common\models\Student::getStudentTmaRcWise($params);
@@ -995,7 +1001,7 @@ class AuthController extends AdminController
         ]);
     }
 
-    public function actionScWiseTmaReport()
+    public function actionScWiseTmaReport($queryString=null, $regionalCode)
     {
         // throw new \components\exceptions\AppException('this report is closed for now');
         $this->layout = "tma-report";
@@ -1003,9 +1009,9 @@ class AuthController extends AdminController
         $queryParams = Yii::$app->request->queryParams;
         $params = [];
 
-        if (isset($queryParams['regionalCode']) && !empty($queryParams['regionalCode'])) {
-            $regionalCode = $queryParams['regionalCode'];
-        }
+        // if (isset($queryParams['regionalCode']) && !empty($queryParams['regionalCode'])) {
+        //     $regionalCode = $queryParams['regionalCode'];
+        // }
 
         if (isset($queryParams['studyCenterCode']) && !empty($queryParams['studyCenterCode'])) {
             $params['studyCenterCode'] = $queryParams['studyCenterCode'];
@@ -1024,15 +1030,29 @@ class AuthController extends AdminController
         }
 
         if (isset($queryParams['academicYearCode']) && !empty($queryParams['academicYearCode'])) {
-            $params['uploadYear'] = $queryParams['academicYearCode'];
-        } else {
-            $params['uploadYear'] = $blockData['academicYearCode'];
+            $params['tmaUploadYear'] = $queryParams['academicYearCode'];
+        } else if (isset($queryString['academicYearCode']) && !empty($queryString['academicYearCode'])){
+            $params['tmaUploadYear'] = $queryString['academicYearCode'];
+        } else{
+            $params['tmaUploadYear'] = $blockData['academicYearCode'];
         }
 
         if (isset($queryParams['blockCode']) && !empty($queryParams['blockCode'])) {
-            $params['uploadBlock'] = $queryParams['blockCode'];
+            $tmaReceivingStartEndDate = \common\models\BlockDate::getTmaReceivingStartEndDate($queryParams['blockCode'], $params['tmaUploadYear']);
+            $params['tmaReceivingStartDate'] = $tmaReceivingStartEndDate['tmaReceivingStartDate'];
+            $params['tmaEndDateRc'] = $tmaReceivingStartEndDate['tmaEndDateRc'];
+        } 
+        else if (isset($queryString['blockCode']) && !empty($queryString['blockCode'])){
+
+            $tmaReceivingStartEndDate = \common\models\BlockDate::getTmaReceivingStartEndDate($queryString['blockCode'], $params['tmaUploadYear']);
+            $params['tmaReceivingStartDate'] = $tmaReceivingStartEndDate['tmaReceivingStartDate'];
+            $params['tmaEndDateRc'] = $tmaReceivingStartEndDate['tmaEndDateRc'];
         } else {
-            $params['uploadBlock'] = $blockData['blockCode'];
+            //by defalut take active block and active year
+            $activeBlockCode =  $blockData['blockCode'];
+            $tmaReceivingStartEndDate = \common\models\BlockDate::getTmaReceivingStartEndDate($activeBlockCode, $params['tmaUploadYear']);
+            $params['tmaReceivingStartDate'] = $tmaReceivingStartEndDate['tmaReceivingStartDate'];
+            $params['tmaEndDateRc'] = $tmaReceivingStartEndDate['tmaEndDateRc'];
         }
 
         $params['forceCache'] = true;
@@ -1044,7 +1064,7 @@ class AuthController extends AdminController
         ]);
     }
 
-    public function actionStudentWiseTmaReport()
+    public function actionStudentWiseTmaReport($queryString=null, $studyCenterCode)
     {
         // throw new \components\exceptions\AppException('this report is closed for now');
         $this->layout = "tma-report";
@@ -1065,15 +1085,29 @@ class AuthController extends AdminController
         }
 
         if (isset($queryParams['academicYearCode']) && !empty($queryParams['academicYearCode'])) {
-            $params['uploadYear'] = $queryParams['academicYearCode'];
+            $params['tmaUploadYear'] = $queryParams['academicYearCode'];
+        } else if (isset($queryString['academicYearCode']) && !empty($queryString['academicYearCode'])){
+            $params['tmaUploadYear'] = $queryString['academicYearCode'];
         } else {
-            $params['uploadYear'] = $blockData['academicYearCode'];
+            $params['tmaUploadYear'] = $blockData['academicYearCode'];
         }
 
         if (isset($queryParams['blockCode']) && !empty($queryParams['blockCode'])) {
-            $params['uploadBlock'] = $queryParams['blockCode'];
+            $tmaReceivingStartEndDate = \common\models\BlockDate::getTmaReceivingStartEndDate($queryParams['blockCode'], $params['tmaUploadYear']);
+            $params['tmaReceivingStartDate'] = $tmaReceivingStartEndDate['tmaReceivingStartDate'];
+            $params['tmaEndDateRc'] = $tmaReceivingStartEndDate['tmaEndDateRc'];
+        } 
+        else if (isset($queryString['blockCode']) && !empty($queryString['blockCode'])){
+
+            $tmaReceivingStartEndDate = \common\models\BlockDate::getTmaReceivingStartEndDate($queryString['blockCode'], $params['tmaUploadYear']);
+            $params['tmaReceivingStartDate'] = $tmaReceivingStartEndDate['tmaReceivingStartDate'];
+            $params['tmaEndDateRc'] = $tmaReceivingStartEndDate['tmaEndDateRc'];
         } else {
-            $params['uploadBlock'] = $blockData['blockCode'];
+            //by defalut take active block and active year
+            $activeBlockCode =  $blockData['blockCode'];
+            $tmaReceivingStartEndDate = \common\models\BlockDate::getTmaReceivingStartEndDate($activeBlockCode, $params['tmaUploadYear']);
+            $params['tmaReceivingStartDate'] = $tmaReceivingStartEndDate['tmaReceivingStartDate'];
+            $params['tmaEndDateRc'] = $tmaReceivingStartEndDate['tmaEndDateRc'];
         }
 
         $params['forceCache'] = true;

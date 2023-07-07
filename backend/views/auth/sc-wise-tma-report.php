@@ -17,7 +17,7 @@ foreach ($queryParam as $key => $value) {
 $queryString =  substr($queryString, 0, -1);
 
 // $academicList = common\models\AcademicYear::getAcademicYears();
-$academicList = ['2021' => 2021];
+$academicList = ['2021' => 2021, '2022' => 2022, '2023' => 2023];
 $blockCodeList = common\models\Block::getBlockStreamDropdown(['streamCode' => Stream::STREAM_1CODE]);
 $regionalCentre = \common\models\Regional::getRegionalCenterDropdown();
 $this->title = "Study Centre Wise Tma Data Status";
