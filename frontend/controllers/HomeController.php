@@ -1504,7 +1504,7 @@ class HomeController extends AppController
     {
         $model = new \frontend\models\CheckStudent();
 
-        if ($model->load(Yii::$app->request->queryParams) && $model->validate() && $model->validateForm()) {
+        if ($model->load(Yii::$app->request->queryParams) && $model->validateForm() && $model->validate()) {
 
             $params = [
                 'resultCount' => ModelCache::RETURN_ALL
@@ -1520,7 +1520,7 @@ class HomeController extends AppController
 
             $params['offset'] = $pages->offset; 
             $params['limit'] = $pages->limit;
-            $params['printQ'] = 1;
+            //$params['printQ'] = 1;
             $records = $model->searchStudent($params);
 
             // echo "<pre>";
@@ -1531,6 +1531,8 @@ class HomeController extends AppController
                         'records' => $records,
                         'pages' => $pages
             ]);
+        }else{
+            $this->setErrorMessage("Please fill atleast one of Father Name or Mother Name.");
         }
         return $this->render('check-student', [
                     'model' => $model

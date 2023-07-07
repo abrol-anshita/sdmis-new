@@ -21,6 +21,7 @@ class CheckStudent extends Model
     public function rules()
     {
         return [
+            [['name'], 'required'],
             [['name', 'father_name', 'mother_name'], 'trim'],
             [['name', 'father_name', 'mother_name'], 'string']
         ];
@@ -33,11 +34,13 @@ class CheckStudent extends Model
     
     public function validateForm()
     {
-        if(empty($this->name) && empty($this->father_name) && empty($this->mother_name)){
-            throw new \components\exceptions\AppException('Please fill atleast on of Name, Father Name or Mother Name');
+        
+        if(empty($this->father_name) && empty($this->mother_name)){
+            throw new \components\exceptions\AppException('Please fill atleast one of Father Name or Mother Name');
+        }else{
+            return true;
         }
         
-        return true;
     }
 
     public function searchStudent($params = [])
