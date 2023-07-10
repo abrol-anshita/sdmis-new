@@ -215,4 +215,19 @@ class UserForm extends \yii\base\Model
             throw $ex;
         }
     }
+     /**
+     * Resets password.
+     *
+     * @return bool if password was reset.
+     */
+    public function resetPassword($guid)
+    {
+        $user = User::findByGuid($guid, [
+            'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
+        ]);      
+        $user->password = $this->password;
+        $user->setPassword($this->password);
+        return $user->save(true);
+    }
+    
 }
