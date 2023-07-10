@@ -196,12 +196,13 @@ class AuthController extends AppController
         } catch (InvalidParamException $e) {
             throw new BadRequestHttpException($e->getMessage());
         }
-
-        if ($model->load(Yii::$app->request->post()) && $model->validate() && $model->resetPassword()) {
+        if(Yii::$app->request->post()){
+          $postParams =  Yii::$app->request->post();
+        if ($model->load($postParams) && $model->validate() && $model->resetPassword()) {
             Yii::$app->session->setFlash('success', 'Your Password has been updated successfully.');
             return $this->redirect(['login']);
         }
-
+        }
         return $this->render('resetPassword', [
             'model' => $model,
         ]);
