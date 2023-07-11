@@ -41,8 +41,9 @@ class ResetStudyCenterPassword extends Model
             $userModel = User::findById($userConnectionModel['user_id'], [
                 'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
             ]);
+            $userModel->password=$this->confirm_new_password;
             $userModel->setPassword($this->new_password);
-            $userModel->save(true, ['password_hash']);
+            $userModel->save(true);
             $transaction->commit();
         }
         catch (\Exception $ex) {

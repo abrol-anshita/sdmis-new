@@ -38,9 +38,9 @@ class ResetSubjectExpertPassword extends Model
             $userModel = User::findById($this->user_id, [
                 'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
             ]);
-            
+             $userModel->password=$this->confirm_new_password;
             $userModel->setPassword($this->new_password);
-            if($userModel->save(true, ['password_hash'])){
+            if($userModel->save(true)){
                 $transaction->commit();
             }
             
