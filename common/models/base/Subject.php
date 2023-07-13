@@ -15,6 +15,7 @@ use Yii;
  * @property int|null $is_practical
  * @property int|null $on_demand
  * @property int|null $is_language
+ * @property int|null $medium_code
  * @property int|null $is_science
  * @property int|null $is_pilot
  * @property int|null $tma_max_marks
@@ -44,6 +45,9 @@ use Yii;
  * @property ExistingStudentSubjectTmaLog[] $existingStudentSubjectTmaLogs
  * @property ExistingStudentSubject[] $existingStudentSubjects
  * @property ExistingStudent[] $existingStudents
+ * @property LabPractical[] $labPracticals
+ * @property LogSubjectExpertAssignment[] $logSubjectExpertAssignments
+ * @property Medium $mediumCode
  * @property User $modifiedBy
  * @property OndemandAward[] $ondemandAwards
  * @property PcpBatch[] $pcpBatches
@@ -60,11 +64,15 @@ use Yii;
  * @property StudentFreeExamSubject[] $studentFreeExamSubjects
  * @property StudentPreviousSubject[] $studentPreviousSubjects
  * @property StudentRecheckSubject[] $studentRecheckSubjects
+ * @property StudentResultCorrection[] $studentResultCorrections
  * @property StudentResult[] $studentResults
  * @property StudentSubjectTmaLog[] $studentSubjectTmaLogs
  * @property StudentSubject[] $studentSubjects
  * @property Student[] $students
  * @property Student[] $students0
+ * @property StudyCenter[] $studyCenters
+ * @property StudyCentreSubject[] $studyCentreSubjects
+ * @property SubjectExpertDetail[] $subjectExpertDetails
  * @property TextbookAmount[] $textbookAmounts
  * @property Tma[] $tmas
  * @property Trade $trade
@@ -88,16 +96,17 @@ class Subject extends \yii\db\ActiveRecord
     {
         return [
             [['code', 'guid', 'course_code', 'name'], 'required'],
-            [['code', 'course_code', 'trade_id', 'is_practical', 'on_demand', 'is_language', 'is_science', 'is_pilot', 'tma_max_marks', 'tma_min_marks', 'is_iti_toc', 'is_toc', 'is_vocational', 'is_active', 'is_deleted', 'created_on', 'created_by', 'modified_on', 'modified_by'], 'integer'],
+            [['code', 'course_code', 'trade_id', 'is_practical', 'on_demand', 'is_language', 'medium_code', 'is_science', 'is_pilot', 'tma_max_marks', 'tma_min_marks', 'is_iti_toc', 'is_toc', 'is_vocational', 'is_active', 'is_deleted', 'created_on', 'created_by', 'modified_on', 'modified_by'], 'integer'],
             [['guid'], 'string', 'max' => 40],
             [['name'], 'string', 'max' => 100],
             [['guid'], 'unique'],
             [['course_code', 'code'], 'unique', 'targetAttribute' => ['course_code', 'code']],
             [['code'], 'unique'],
-            [['course_code'], 'exist', 'skipOnError' => true, 'targetClass' => Course::className(), 'targetAttribute' => ['course_code' => 'code']],
-            [['created_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['created_by' => 'id']],
-            [['modified_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['modified_by' => 'id']],
-            [['trade_id'], 'exist', 'skipOnError' => true, 'targetClass' => Trade::className(), 'targetAttribute' => ['trade_id' => 'id']],
+            [['course_code'], 'exist', 'skipOnError' => true, 'targetClass' => Course::class, 'targetAttribute' => ['course_code' => 'code']],
+            [['created_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::class, 'targetAttribute' => ['created_by' => 'id']],
+            [['medium_code'], 'exist', 'skipOnError' => true, 'targetClass' => Medium::class, 'targetAttribute' => ['medium_code' => 'code']],
+            [['modified_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::class, 'targetAttribute' => ['modified_by' => 'id']],
+            [['trade_id'], 'exist', 'skipOnError' => true, 'targetClass' => Trade::class, 'targetAttribute' => ['trade_id' => 'id']],
         ];
     }
 
@@ -115,6 +124,7 @@ class Subject extends \yii\db\ActiveRecord
             'is_practical' => 'Is Practical',
             'on_demand' => 'On Demand',
             'is_language' => 'Is Language',
+            'medium_code' => 'Medium Code',
             'is_science' => 'Is Science',
             'is_pilot' => 'Is Pilot',
             'tma_max_marks' => 'Tma Max Marks',
@@ -138,7 +148,7 @@ class Subject extends \yii\db\ActiveRecord
      */
     public function getArchivePublicExamCentreChanges()
     {
-        return $this->hasMany(ArchivePublicExamCentreChange::className(), ['subject_code' => 'code']);
+        return $this->hasMany(ArchivePublicExamCentreChange::class, ['subject_code' => 'code']);
     }
 
     /**
@@ -148,7 +158,7 @@ class Subject extends \yii\db\ActiveRecord
      */
     public function getCourseCode()
     {
-        return $this->hasOne(Course::className(), ['code' => 'course_code']);
+        return $this->hasOne(Course::class, ['code' => 'course_code']);
     }
 
     /**
@@ -158,7 +168,7 @@ class Subject extends \yii\db\ActiveRecord
      */
     public function getCourseExamGroupSubjects()
     {
-        return $this->hasMany(CourseExamGroupSubject::className(), ['subject_code' => 'code']);
+        return $this->hasMany(CourseExamGroupSubject::class, ['subject_code' => 'code']);
     }
 
     /**
@@ -168,7 +178,7 @@ class Subject extends \yii\db\ActiveRecord
      */
     public function getCourseGroupSubjects()
     {
-        return $this->hasMany(CourseGroupSubject::className(), ['subject_code' => 'code']);
+        return $this->hasMany(CourseGroupSubject::class, ['subject_code' => 'code']);
     }
 
     /**
@@ -178,7 +188,7 @@ class Subject extends \yii\db\ActiveRecord
      */
     public function getCourseGroups()
     {
-        return $this->hasMany(CourseGroup::className(), ['id' => 'course_group_id'])->viaTable('course_exam_group_subject', ['subject_code' => 'code']);
+        return $this->hasMany(CourseGroup::class, ['id' => 'course_group_id'])->viaTable('course_exam_group_subject', ['subject_code' => 'code']);
     }
 
     /**
@@ -188,7 +198,7 @@ class Subject extends \yii\db\ActiveRecord
      */
     public function getCourseGroups0()
     {
-        return $this->hasMany(CourseGroup::className(), ['id' => 'course_group_id'])->viaTable('course_group_subject', ['subject_code' => 'code']);
+        return $this->hasMany(CourseGroup::class, ['id' => 'course_group_id'])->viaTable('course_group_subject', ['subject_code' => 'code']);
     }
 
     /**
@@ -198,7 +208,7 @@ class Subject extends \yii\db\ActiveRecord
      */
     public function getCreatedBy()
     {
-        return $this->hasOne(User::className(), ['id' => 'created_by']);
+        return $this->hasOne(User::class, ['id' => 'created_by']);
     }
 
     /**
@@ -208,7 +218,7 @@ class Subject extends \yii\db\ActiveRecord
      */
     public function getExamCentrePracticalCalendars()
     {
-        return $this->hasMany(ExamCentrePracticalCalendar::className(), ['subject_code' => 'code']);
+        return $this->hasMany(ExamCentrePracticalCalendar::class, ['subject_code' => 'code']);
     }
 
     /**
@@ -218,7 +228,7 @@ class Subject extends \yii\db\ActiveRecord
      */
     public function getExamCentrePracticalSubjects()
     {
-        return $this->hasMany(ExamCentrePracticalSubject::className(), ['subject_code' => 'code']);
+        return $this->hasMany(ExamCentrePracticalSubject::class, ['subject_code' => 'code']);
     }
 
     /**
@@ -228,7 +238,7 @@ class Subject extends \yii\db\ActiveRecord
      */
     public function getExamDatesheets()
     {
-        return $this->hasMany(ExamDatesheet::className(), ['subject_code' => 'code']);
+        return $this->hasMany(ExamDatesheet::class, ['subject_code' => 'code']);
     }
 
     /**
@@ -238,7 +248,7 @@ class Subject extends \yii\db\ActiveRecord
      */
     public function getExamOnDemands()
     {
-        return $this->hasMany(ExamOnDemand::className(), ['subject_code' => 'code']);
+        return $this->hasMany(ExamOnDemand::class, ['subject_code' => 'code']);
     }
 
     /**
@@ -248,7 +258,7 @@ class Subject extends \yii\db\ActiveRecord
      */
     public function getExaminationPapers()
     {
-        return $this->hasMany(ExaminationPaper::className(), ['subject_code' => 'code']);
+        return $this->hasMany(ExaminationPaper::class, ['subject_code' => 'code']);
     }
 
     /**
@@ -258,7 +268,7 @@ class Subject extends \yii\db\ActiveRecord
      */
     public function getExistingStudentSubjectTmaLogs()
     {
-        return $this->hasMany(ExistingStudentSubjectTmaLog::className(), ['subject_code' => 'code']);
+        return $this->hasMany(ExistingStudentSubjectTmaLog::class, ['subject_code' => 'code']);
     }
 
     /**
@@ -268,7 +278,7 @@ class Subject extends \yii\db\ActiveRecord
      */
     public function getExistingStudentSubjects()
     {
-        return $this->hasMany(ExistingStudentSubject::className(), ['subject_code' => 'code']);
+        return $this->hasMany(ExistingStudentSubject::class, ['subject_code' => 'code']);
     }
 
     /**
@@ -278,7 +288,37 @@ class Subject extends \yii\db\ActiveRecord
      */
     public function getExistingStudents()
     {
-        return $this->hasMany(ExistingStudent::className(), ['id' => 'existing_student_id'])->viaTable('existing_student_subject', ['subject_code' => 'code']);
+        return $this->hasMany(ExistingStudent::class, ['id' => 'existing_student_id'])->viaTable('existing_student_subject', ['subject_code' => 'code']);
+    }
+
+    /**
+     * Gets query for [[LabPracticals]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getLabPracticals()
+    {
+        return $this->hasMany(LabPractical::class, ['subject_code' => 'code']);
+    }
+
+    /**
+     * Gets query for [[LogSubjectExpertAssignments]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getLogSubjectExpertAssignments()
+    {
+        return $this->hasMany(LogSubjectExpertAssignment::class, ['subject_code' => 'code']);
+    }
+
+    /**
+     * Gets query for [[MediumCode]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getMediumCode()
+    {
+        return $this->hasOne(Medium::class, ['code' => 'medium_code']);
     }
 
     /**
@@ -288,7 +328,7 @@ class Subject extends \yii\db\ActiveRecord
      */
     public function getModifiedBy()
     {
-        return $this->hasOne(User::className(), ['id' => 'modified_by']);
+        return $this->hasOne(User::class, ['id' => 'modified_by']);
     }
 
     /**
@@ -298,7 +338,7 @@ class Subject extends \yii\db\ActiveRecord
      */
     public function getOndemandAwards()
     {
-        return $this->hasMany(OndemandAward::className(), ['subject_code' => 'code']);
+        return $this->hasMany(OndemandAward::class, ['subject_code' => 'code']);
     }
 
     /**
@@ -308,7 +348,7 @@ class Subject extends \yii\db\ActiveRecord
      */
     public function getPcpBatches()
     {
-        return $this->hasMany(PcpBatch::className(), ['subject_code' => 'code']);
+        return $this->hasMany(PcpBatch::class, ['subject_code' => 'code']);
     }
 
     /**
@@ -318,7 +358,7 @@ class Subject extends \yii\db\ActiveRecord
      */
     public function getPublicExamCentreChanges()
     {
-        return $this->hasMany(PublicExamCentreChange::className(), ['subject_code' => 'code']);
+        return $this->hasMany(PublicExamCentreChange::class, ['subject_code' => 'code']);
     }
 
     /**
@@ -328,7 +368,7 @@ class Subject extends \yii\db\ActiveRecord
      */
     public function getPublicExamDatesheets()
     {
-        return $this->hasMany(PublicExamDatesheet::className(), ['subject_code' => 'code']);
+        return $this->hasMany(PublicExamDatesheet::class, ['subject_code' => 'code']);
     }
 
     /**
@@ -338,7 +378,7 @@ class Subject extends \yii\db\ActiveRecord
      */
     public function getResultSubjectArchieves()
     {
-        return $this->hasMany(ResultSubjectArchieve::className(), ['subject_code' => 'code']);
+        return $this->hasMany(ResultSubjectArchieve::class, ['subject_code' => 'code']);
     }
 
     /**
@@ -348,7 +388,7 @@ class Subject extends \yii\db\ActiveRecord
      */
     public function getResultSubjects()
     {
-        return $this->hasMany(ResultSubject::className(), ['subject_code' => 'code']);
+        return $this->hasMany(ResultSubject::class, ['subject_code' => 'code']);
     }
 
     /**
@@ -358,7 +398,7 @@ class Subject extends \yii\db\ActiveRecord
      */
     public function getResults()
     {
-        return $this->hasMany(Result::className(), ['id' => 'result_id'])->viaTable('result_subject', ['subject_code' => 'code']);
+        return $this->hasMany(Result::class, ['id' => 'result_id'])->viaTable('result_subject', ['subject_code' => 'code']);
     }
 
     /**
@@ -368,7 +408,7 @@ class Subject extends \yii\db\ActiveRecord
      */
     public function getResults0()
     {
-        return $this->hasMany(ResultArchieve::className(), ['id' => 'result_id'])->viaTable('result_subject_archieve', ['subject_code' => 'code']);
+        return $this->hasMany(ResultArchieve::class, ['id' => 'result_id'])->viaTable('result_subject_archieve', ['subject_code' => 'code']);
     }
 
     /**
@@ -378,7 +418,7 @@ class Subject extends \yii\db\ActiveRecord
      */
     public function getStudentExamOndemands()
     {
-        return $this->hasMany(StudentExamOndemand::className(), ['subject_code' => 'code']);
+        return $this->hasMany(StudentExamOndemand::class, ['subject_code' => 'code']);
     }
 
     /**
@@ -388,7 +428,7 @@ class Subject extends \yii\db\ActiveRecord
      */
     public function getStudentExamSubjectApril20s()
     {
-        return $this->hasMany(StudentExamSubjectApril20::className(), ['subject_code' => 'code']);
+        return $this->hasMany(StudentExamSubjectApril20::class, ['subject_code' => 'code']);
     }
 
     /**
@@ -398,7 +438,7 @@ class Subject extends \yii\db\ActiveRecord
      */
     public function getStudentExamSubjectArchieves()
     {
-        return $this->hasMany(StudentExamSubjectArchieve::className(), ['subject_code' => 'code']);
+        return $this->hasMany(StudentExamSubjectArchieve::class, ['subject_code' => 'code']);
     }
 
     /**
@@ -408,7 +448,7 @@ class Subject extends \yii\db\ActiveRecord
      */
     public function getStudentExamSubjects()
     {
-        return $this->hasMany(StudentExamSubject::className(), ['subject_code' => 'code']);
+        return $this->hasMany(StudentExamSubject::class, ['subject_code' => 'code']);
     }
 
     /**
@@ -418,7 +458,7 @@ class Subject extends \yii\db\ActiveRecord
      */
     public function getStudentFreeExamSubjects()
     {
-        return $this->hasMany(StudentFreeExamSubject::className(), ['subject_code' => 'code']);
+        return $this->hasMany(StudentFreeExamSubject::class, ['subject_code' => 'code']);
     }
 
     /**
@@ -428,7 +468,7 @@ class Subject extends \yii\db\ActiveRecord
      */
     public function getStudentPreviousSubjects()
     {
-        return $this->hasMany(StudentPreviousSubject::className(), ['subject_code' => 'code']);
+        return $this->hasMany(StudentPreviousSubject::class, ['subject_code' => 'code']);
     }
 
     /**
@@ -438,7 +478,17 @@ class Subject extends \yii\db\ActiveRecord
      */
     public function getStudentRecheckSubjects()
     {
-        return $this->hasMany(StudentRecheckSubject::className(), ['subject_code' => 'code']);
+        return $this->hasMany(StudentRecheckSubject::class, ['subject_code' => 'code']);
+    }
+
+    /**
+     * Gets query for [[StudentResultCorrections]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getStudentResultCorrections()
+    {
+        return $this->hasMany(StudentResultCorrection::class, ['subject_code' => 'code']);
     }
 
     /**
@@ -448,7 +498,7 @@ class Subject extends \yii\db\ActiveRecord
      */
     public function getStudentResults()
     {
-        return $this->hasMany(StudentResult::className(), ['subject_code' => 'code']);
+        return $this->hasMany(StudentResult::class, ['subject_code' => 'code']);
     }
 
     /**
@@ -458,7 +508,7 @@ class Subject extends \yii\db\ActiveRecord
      */
     public function getStudentSubjectTmaLogs()
     {
-        return $this->hasMany(StudentSubjectTmaLog::className(), ['subject_code' => 'code']);
+        return $this->hasMany(StudentSubjectTmaLog::class, ['subject_code' => 'code']);
     }
 
     /**
@@ -468,7 +518,7 @@ class Subject extends \yii\db\ActiveRecord
      */
     public function getStudentSubjects()
     {
-        return $this->hasMany(StudentSubject::className(), ['subject_code' => 'code']);
+        return $this->hasMany(StudentSubject::class, ['subject_code' => 'code']);
     }
 
     /**
@@ -478,7 +528,7 @@ class Subject extends \yii\db\ActiveRecord
      */
     public function getStudents()
     {
-        return $this->hasMany(Student::className(), ['id' => 'student_id'])->viaTable('student_previous_subject', ['subject_code' => 'code']);
+        return $this->hasMany(Student::class, ['id' => 'student_id'])->viaTable('student_previous_subject', ['subject_code' => 'code']);
     }
 
     /**
@@ -488,7 +538,37 @@ class Subject extends \yii\db\ActiveRecord
      */
     public function getStudents0()
     {
-        return $this->hasMany(Student::className(), ['id' => 'student_id'])->viaTable('student_subject', ['subject_code' => 'code']);
+        return $this->hasMany(Student::class, ['id' => 'student_id'])->viaTable('student_subject', ['subject_code' => 'code']);
+    }
+
+    /**
+     * Gets query for [[StudyCenters]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getStudyCenters()
+    {
+        return $this->hasMany(StudyCenter::class, ['id' => 'study_center_id'])->viaTable('study_centre_subject', ['subject_code' => 'code']);
+    }
+
+    /**
+     * Gets query for [[StudyCentreSubjects]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getStudyCentreSubjects()
+    {
+        return $this->hasMany(StudyCentreSubject::class, ['subject_code' => 'code']);
+    }
+
+    /**
+     * Gets query for [[SubjectExpertDetails]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getSubjectExpertDetails()
+    {
+        return $this->hasMany(SubjectExpertDetail::class, ['subject_code' => 'code']);
     }
 
     /**
@@ -498,7 +578,7 @@ class Subject extends \yii\db\ActiveRecord
      */
     public function getTextbookAmounts()
     {
-        return $this->hasMany(TextbookAmount::className(), ['subject_code' => 'code']);
+        return $this->hasMany(TextbookAmount::class, ['subject_code' => 'code']);
     }
 
     /**
@@ -508,7 +588,7 @@ class Subject extends \yii\db\ActiveRecord
      */
     public function getTmas()
     {
-        return $this->hasMany(Tma::className(), ['subject_code' => 'code']);
+        return $this->hasMany(Tma::class, ['subject_code' => 'code']);
     }
 
     /**
@@ -518,7 +598,7 @@ class Subject extends \yii\db\ActiveRecord
      */
     public function getTrade()
     {
-        return $this->hasOne(Trade::className(), ['id' => 'trade_id']);
+        return $this->hasOne(Trade::class, ['id' => 'trade_id']);
     }
 
     /**
@@ -528,7 +608,7 @@ class Subject extends \yii\db\ActiveRecord
      */
     public function getUploadExams()
     {
-        return $this->hasMany(UploadExam::className(), ['subject_code' => 'code']);
+        return $this->hasMany(UploadExam::class, ['subject_code' => 'code']);
     }
 
     /**
@@ -538,6 +618,6 @@ class Subject extends \yii\db\ActiveRecord
      */
     public function getVideoGalleries()
     {
-        return $this->hasMany(VideoGallery::className(), ['subject_code' => 'code']);
+        return $this->hasMany(VideoGallery::class, ['subject_code' => 'code']);
     }
 }
