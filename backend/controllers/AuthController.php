@@ -640,6 +640,23 @@ class AuthController extends AdminController
 
         if($type == '1'){
             $params = [];
+            
+            if (isset($queryParams['regionalCenterCode']) && !empty($queryParams['regionalCenterCode'])) {
+                $params['regionalCenterCode'] = $queryParams['regionalCenterCode'];
+            }
+
+            if (isset($queryParams['code']) && !empty($queryParams['code'])) {
+                $params['code'] = $queryParams['code'];
+            }
+
+            if (isset($queryParams['stateCode']) && !empty($queryParams['stateCode'])) {
+                $params['stateCode'] = $queryParams['stateCode'];
+            }
+    
+            if (isset($queryParams['districtCode']) && !empty($queryParams['districtCode'])) {
+                $params['districtCode'] = $queryParams['districtCode'];
+            }
+
             $params['forceCache'] = true;
             $params['cacheTime'] = \common\components\caching\base\Cache::CACHE_FOR_1HR;
 
