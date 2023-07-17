@@ -38,7 +38,7 @@ class Course extends BaseCourse
             ],
             [
                 'class' => \components\behaviors\PurifyStringBehavior::className(),
-                'attributes' => ['name',code]
+                'attributes' => ['name','code']
             ],
             [
                 'class' => \components\behaviors\PurifyValidateBehavior::className(),
