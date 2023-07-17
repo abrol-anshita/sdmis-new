@@ -25,6 +25,14 @@ return [
         '@npm'   => '@vendor/npm-asset',
     ],
     'components' => [
+         'request' => [
+            // !!! insert a secret key in the following (if it is empty) - this is required by cookie validation
+            'csrfCookie' => [
+                //'path' => $domain,
+                'httpOnly' => true,
+                'secure' => (YII_ENV == "prod") ? true : false,
+            ],
+        ],
         'user' => [
             'class' => 'common\components\User',
             'identityClass' => 'common\models\User',

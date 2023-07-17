@@ -13,6 +13,19 @@ return [
             ];  
         }     
     },
+    'as hostControl' => [
+        'class' => 'yii\filters\HostControl',
+        'allowedHosts' =>function()  {
+			if(Yii::$app->id != "app-console") {
+				return [
+                    'sdmisadmin.nios.ac.in',
+                    'sdmis.nios.ac.in',
+                    'sdmisapi.nios.ac.in',
+                    'resultsadmin.nios.ac.in',
+				];
+			}
+		} 
+    ],
     'components' => [
         'cache' => [
             'class' => 'yii\caching\FileCache',
