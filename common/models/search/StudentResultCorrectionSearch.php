@@ -39,7 +39,8 @@ class StudentResultCorrectionSearch extends StudentResultCorrection {
     public $approved_to_date;
     public $assigned_user_id;
     public $mapped_code;
-    
+    public $exam_year;
+    public $exam_block;
     
     public $approved = FALSE;
     
@@ -48,7 +49,7 @@ class StudentResultCorrectionSearch extends StudentResultCorrection {
      */
     public function rules() {
         return [
-            [['result_correction_id', 'status', 'academic_year_code','subject_code', 'stream_code', 'block_code', 'course_code', 'request_year', 'regional_code', 'result_status', 'application_status', ], 'integer'],
+            [['result_correction_id', 'status', 'academic_year_code','subject_code', 'stream_code', 'block_code', 'course_code', 'request_year', 'regional_code', 'result_status', 'application_status', 'exam_year', 'exam_block'], 'integer'],
             [['created_on', 'request_id','from_date', 'to_date','approved_from_date', 'approved_to_date'], 'safe'],
             [['reference_no', 'enrollment_no', 'student_name'], 'string'],
         ];
@@ -152,7 +153,9 @@ class StudentResultCorrectionSearch extends StudentResultCorrection {
             'student.application_status' => $this->application_status,
             'result_correction_id' => $this->result_correction_id,
             'student_id' => $this->student_id,
-           //'student_result_correction.mapped_centre_code' =>$this->regional_code,            
+           //'student_result_correction.mapped_centre_code' =>$this->regional_code,     
+           'student_result_correction.exam_year' => $this->exam_year,
+           'student_result_correction.exam_block' => $this->exam_block,       
         ]);
         
         if($addressArr){

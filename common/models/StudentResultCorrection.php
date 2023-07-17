@@ -5,7 +5,6 @@ namespace common\models;
 use Yii;
 use common\models\base\StudentResultCorrection as BaseStudentResultCorrection;
 use common\models\caching\ModelCache;
-use common\models\StudentResultCorrection;
 
 class StudentResultCorrection extends BaseStudentResultCorrection
 {
@@ -259,7 +258,7 @@ class StudentResultCorrection extends BaseStudentResultCorrection
                         self::sendReceiptEmail($studentResultCorrectionId, $val->result_correction_id);
                     }
                 }
-                catch (Exception $ex) {
+                catch (\Exception $ex) {
                     return false;
                 }
             }
@@ -343,7 +342,7 @@ class StudentResultCorrection extends BaseStudentResultCorrection
                 return $model->id;
             }
         }
-        catch (Exception $ex) {
+        catch (\Exception $ex) {
             throw $ex;
         }
         return FALSE;

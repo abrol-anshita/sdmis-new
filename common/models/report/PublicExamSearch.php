@@ -721,12 +721,12 @@ class PublicExamSearch extends \yii\base\Model {
                 1 => 'Course Name',
                 2 => 'Enrollment No',
                 3 => 'Subject Code/Name',
-                4 => 'Exam Date',
-                5 => 'Exam Block',
-                6 => 'Exam Month',
-                7 => 'Date Of Application',
-                8 => 'Academic Year',
-                9 => 'Account Head'
+                // 4 => 'Exam Date',
+                4 => 'Exam Block',
+                5 => 'Exam Month',
+                6 => 'Date Of Application',
+                7 => 'Academic Year',
+                8 => 'Account Head'
             ];
         }
         if ($type == self::TYPE_REEVAL_FEE) {
@@ -735,12 +735,12 @@ class PublicExamSearch extends \yii\base\Model {
                 1 => 'Course Name',
                 2 => 'Enrollment No',
                 3 => 'Subject Code/Name',
-                4 => 'Exam Date',
-                5 => 'Exam Block',
-                6 => 'Exam Month',
-                7 => 'Date Of Application',
-                8 => 'Academic Year',
-                9 => 'Account Head'
+                // 4 => 'Exam Date',
+                4 => 'Exam Block',
+                5 => 'Exam Month',
+                6 => 'Date Of Application',
+                7 => 'Academic Year',
+                8 => 'Account Head'
             ];
         }
         if ($type == self::TYPE_RECHECK_FEE_ON_DEMAND) {
