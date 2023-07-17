@@ -194,6 +194,8 @@ use Yii;
  * @property StudentExamSubject[] $studentExamSubjects
  * @property StudentFee[] $studentFees
  * @property StudentFreeExamSubject[] $studentFreeExamSubjects
+ * @property StudentParentChild[] $studentParentChildren
+ * @property StudentParentChild[] $studentParentChildren0
  * @property StudentPreviousSubject[] $studentPreviousSubjects
  * @property StudentRecheckSubject[] $studentRecheckSubjects
  * @property StudentResultCorrection[] $studentResultCorrections
@@ -253,7 +255,6 @@ class Student extends \yii\db\ActiveRecord
             [['enrollment_no'], 'unique'],
             [['guid'], 'unique'],
             [['email'], 'unique'],
-            [['study_center_id'], 'exist', 'skipOnError' => true, 'targetClass' => StudyCenter::className(), 'targetAttribute' => ['study_center_id' => 'id']],
             [['residence_place_id'], 'exist', 'skipOnError' => true, 'targetClass' => ListType::className(), 'targetAttribute' => ['residence_place_id' => 'id']],
             [['academic_year_code'], 'exist', 'skipOnError' => true, 'targetClass' => AcademicYear::className(), 'targetAttribute' => ['academic_year_code' => 'code']],
             [['annual_family_income_id'], 'exist', 'skipOnError' => true, 'targetClass' => ListType::className(), 'targetAttribute' => ['annual_family_income_id' => 'id']],
@@ -289,6 +290,7 @@ class Student extends \yii\db\ActiveRecord
             [['trade_id'], 'exist', 'skipOnError' => true, 'targetClass' => Trade::className(), 'targetAttribute' => ['trade_id' => 'id']],
             [['verified_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['verified_by' => 'id']],
             [['x_board'], 'exist', 'skipOnError' => true, 'targetClass' => Board::className(), 'targetAttribute' => ['x_board' => 'code']],
+            [['study_center_id'], 'exist', 'skipOnError' => true, 'targetClass' => StudyCenter::className(), 'targetAttribute' => ['study_center_id' => 'id']],
             [['employment_id'], 'exist', 'skipOnError' => true, 'targetClass' => ListType::className(), 'targetAttribute' => ['employment_id' => 'id']],
         ];
     }
@@ -1017,6 +1019,26 @@ class Student extends \yii\db\ActiveRecord
     public function getStudentFreeExamSubjects()
     {
         return $this->hasMany(StudentFreeExamSubject::className(), ['student_id' => 'id']);
+    }
+
+    /**
+     * Gets query for [[StudentParentChildren]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getStudentParentChildren()
+    {
+        return $this->hasMany(StudentParentChild::className(), ['child_id' => 'id']);
+    }
+
+    /**
+     * Gets query for [[StudentParentChildren0]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getStudentParentChildren0()
+    {
+        return $this->hasMany(StudentParentChild::className(), ['parent_id' => 'id']);
     }
 
     /**
