@@ -58,7 +58,7 @@ $this->registerJs("ReportController.summary()");
                                             <th>Course Name</th>
                                             <th>Enrollment No</th>
                                             <th>Subject Code/Name</th>
-                                            <th>Exam Date</th>
+                                            <!-- <th>Exam Date</th> -->
                                             <th>Exam Block</th>
                                             <th>Exam Month</th>
                                             <th>Date Of Application</th>
@@ -79,7 +79,7 @@ $this->registerJs("ReportController.summary()");
                                                     <td><?= $report['courseName'] ?></td>
                                                     <td><?= $report['enrollment_no'] ?></td>
                                                     <td><?= $report['subject_Code'].'-'.$report['subjectName'] ?></td>
-                                                    <td><?= $report['exam_date'] ?></td>
+                                                    <!-- <td></?= $report['exam_date'] ?></td> -->
                                                     <td><?= $report['block_code'] == common\models\Block::STREAM_1BLOCK_1_CODE ? 'Block 1' : 'Block 2' ?></td>
                                                     <td><?= $report['block_code'] == common\models\Block::STREAM_1BLOCK_1_CODE ? 'April' : 'October'; ?></td>
                                                     <td><?= $report['dateofapplication'] ?></td>

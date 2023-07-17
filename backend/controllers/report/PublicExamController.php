@@ -295,7 +295,7 @@ class PublicExamController extends \backend\controllers\AdminController
                     $output .= '"' . $student['courseName'] . '",';
                     $output .= '"' . $student['enrollment_no'] . '",';
                     $output .= '"' . $student['subject_Code'].'-'.$student['subjectName'] . '",';
-                    $output .= '"' . $student['exam_date'] . '",';
+                    // $output .= '"' . $student['exam_date'] . '",';
                     $output .= '"' . $student['block_code'] . '",';
                     $output .= '"' . $student['exam_month'] . '",';
                     $output .= '"' . $student['dateofapplication'] . '",';
@@ -335,7 +335,7 @@ class PublicExamController extends \backend\controllers\AdminController
                     $output .= '"' . $student['courseName'] . '",';
                     $output .= '"' . $student['enrollment_no'] . '",';
                     $output .= '"' . $student['subject_Code'].'-'.$student['subjectName'] . '",';
-                    $output .= '"' . $student['exam_date'] . '",';
+                    // $output .= '"' . $student['exam_date'] . '",';
                     $output .= '"' . $student['block_code'] . '",';
                     $output .= '"' . $student['exam_month'] . '",';
                     $output .= '"' . $student['dateofapplication'] . '",';
