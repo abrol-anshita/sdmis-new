@@ -10,7 +10,7 @@ namespace components;
 class Maintenance extends \yii\base\Component
 {
 
-    public $enable = false;
+    public $enable = true;
     public $message = 'The site is under Maintenance. Will be back soon';
 
     public function init()
