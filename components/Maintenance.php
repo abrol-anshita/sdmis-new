@@ -11,7 +11,7 @@ class Maintenance extends \yii\base\Component
 {
 
     public $enable = false;
-    public $message = NULL;
+    public $message = 'The site is under Maintenance. Will be back soon';
 
     public function init()
     {
