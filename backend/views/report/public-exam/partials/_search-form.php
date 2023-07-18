@@ -406,6 +406,7 @@ $showSearchCls = (isset($searchParams['AccountSearchForm']) && array_filter($sea
                         ])
                         ->dropDownList(\common\models\AcademicYear::getAcademicYearDropdown([
                             'disallowStatus' => true,
+                            'startCode' => '2022',
                             'isAllowFilter' => 1]), ['class' => 'chzn-select', 'prompt' => 'Exam Year']
                         )->label(FALSE);
                     ?>

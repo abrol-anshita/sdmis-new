@@ -73,7 +73,7 @@ class PublicExamSearch extends \yii\base\Model {
             'subject.name AS subjectName',
             'student_recheck_subject.exam_date AS exam_date', 
             'student_recheck_subject.block_code',
-            'DATE(FROM_UNIXTIME(student_recheck_subject.created_on)) AS dateofapplication', 
+            'DATE(FROM_UNIXTIME(transaction.created_on)) AS dateofapplication', 
             new \yii\db\Expression("CASE WHEN student.course_code = {$secondary} THEN 'Secondary' WHEN student.course_code = {$srSecondary} THEN 'Senior Secondary' END courseName"),
             'student_fee.academic_year_code',
             'account_head.Title AS AccountHead',
@@ -87,8 +87,10 @@ class PublicExamSearch extends \yii\base\Model {
                 ->innerJoin('subject', 'student_recheck_subject.subject_code = subject.code')
                 ->leftJoin('study_center', 'study_center.id = student.study_center_id')
                 ->innerJoin('student_fee', 'student_fee.id=student_recheck_subject.student_fees_id')
+                ->innerJoin('transaction', 'student_fee.id=transaction.student_fees_id')
                 ->innerJoin('account_head', 'account_head.code=student_fee.account_sub_head')
                 ->where('student_recheck_subject.type = :type', [':type' => StudentRecheckSubject::TYPE_RECHECK])
+                ->andWhere('transaction.status = :status', [':status' => \common\models\Transaction::TYPE_STATUS_PAID])
                 ->andWhere('student_recheck_subject.exam_type = :examType', [':examType' => StudentRecheckSubject::TYPE_PUBLIC_EXAM])
                 ->andWhere('student_fee.status = :payStatus', [':payStatus' => StudentFee::STATUS_PAID]);
 
@@ -108,10 +110,10 @@ class PublicExamSearch extends \yii\base\Model {
         }
         
         if (!empty($this->application_from_date)) {
-            $query->andWhere('student_recheck_subject.created_on >= :fromDate', [':fromDate' => strtotime($this->application_from_date)]);
+            $query->andWhere('transaction.created_on >= :fromDate', [':fromDate' => strtotime($this->application_from_date)]);
         }
         if (!empty($this->application_to_date)) {
-            $query->andWhere('student_recheck_subject.created_on <= :toDate', [':toDate' => strtotime($this->application_to_date)]);
+            $query->andWhere('transaction.created_on <= :toDate', [':toDate' => strtotime($this->application_to_date)]);
         }
         if (!empty($this->exam_from_date)) {
             $query->andWhere('student_recheck_subject.exam_date >= :fromDate', [':fromDate' => date('Y-m-d', strtotime($this->exam_from_date))]);
@@ -156,7 +158,7 @@ class PublicExamSearch extends \yii\base\Model {
         if (isset($params['countOnly']) && $params['countOnly']) {
             return $query->count();
         }
-
+        //print_r($query->createCommand()->getRawSql());exit;
         return $report = $query->asArray()->all();
     }
 
@@ -171,7 +173,7 @@ class PublicExamSearch extends \yii\base\Model {
             'subject.name AS subjectName',
             'student_recheck_subject.exam_date AS exam_date', 
             'student_recheck_subject.block_code',
-            'DATE(FROM_UNIXTIME(student_recheck_subject.created_on)) AS dateofapplication', 
+            'DATE(FROM_UNIXTIME(transaction.created_on)) AS dateofapplication', 
             new \yii\db\Expression("CASE WHEN student.course_code = {$secondary} THEN 'Secondary' WHEN student.course_code = {$srSecondary} THEN 'Senior Secondary' END courseName"),
             'student_fee.academic_year_code',
             'account_head.Title AS AccountHead',
@@ -187,8 +189,10 @@ class PublicExamSearch extends \yii\base\Model {
                 ->innerJoin('subject', 'student_recheck_subject.subject_code = subject.code')
                 ->leftJoin('study_center', 'study_center.id = student.study_center_id')
                 ->innerJoin('student_fee', 'student_fee.id=student_recheck_subject.student_fees_id')
+                 ->innerJoin('transaction', 'student_fee.id=transaction.student_fees_id')
                 ->innerJoin('account_head', 'account_head.code=student_fee.account_sub_head')
                 ->where('student_recheck_subject.type = :type', [':type' => StudentRecheckSubject::TYPE_REVALUATE])
+                ->andWhere('transaction.status = :status', [':status' => \common\models\Transaction::TYPE_STATUS_PAID])
                 ->andWhere('student_recheck_subject.exam_type = :examType', [':examType' => StudentRecheckSubject::TYPE_PUBLIC_EXAM])
                 ->andWhere('student_fee.status = :payStatus', [':payStatus' => StudentFee::STATUS_PAID]);
 
@@ -208,10 +212,10 @@ class PublicExamSearch extends \yii\base\Model {
         }
         
         if (!empty($this->application_from_date)) {
-            $query->andWhere('student_recheck_subject.created_on >= :fromDate', [':fromDate' => strtotime($this->application_from_date)]);
+            $query->andWhere('transaction.created_on >= :fromDate', [':fromDate' => strtotime($this->application_from_date)]);
         }
         if (!empty($this->application_to_date)) {
-            $query->andWhere('student_recheck_subject.created_on <= :toDate', [':toDate' => strtotime($this->application_to_date)]);
+            $query->andWhere('transaction.created_on <= :toDate', [':toDate' => strtotime($this->application_to_date)]);
         }
         if (!empty($this->exam_from_date)) {
             $query->andWhere('student_recheck_subject.exam_date >= :fromDate', [':fromDate' => date('Y-m-d', strtotime($this->exam_from_date))]);
@@ -256,7 +260,7 @@ class PublicExamSearch extends \yii\base\Model {
         if (isset($params['countOnly']) && $params['countOnly']) {
             return $query->count();
         }
-        
+        //print_r($query->createCommand()->getRawSql());exit;
         return $report = $query->asArray()->all();
     }
 
@@ -271,7 +275,7 @@ class PublicExamSearch extends \yii\base\Model {
             'subject.name AS subjectName',
             'student_recheck_subject.exam_date AS exam_date', 
             'student_recheck_subject.block_code',
-            'DATE(FROM_UNIXTIME(student_recheck_subject.created_on)) AS dateofapplication', 
+            'DATE(FROM_UNIXTIME(transaction.created_on)) AS dateofapplication', 
             new \yii\db\Expression("CASE WHEN student.course_code = {$secondary} THEN 'Secondary' WHEN student.course_code = {$srSecondary} THEN 'Senior Secondary' END courseName"),
             'student_fee.academic_year_code',
             'account_head.Title AS AccountHead',
@@ -285,8 +289,10 @@ class PublicExamSearch extends \yii\base\Model {
                 ->innerJoin('subject', 'student_recheck_subject.subject_code = subject.code')
                 ->leftJoin('study_center', 'study_center.id = student.study_center_id')
                 ->innerJoin('student_fee', 'student_fee.id=student_recheck_subject.student_fees_id')
+                 ->innerJoin('transaction', 'student_fee.id=transaction.student_fees_id')
                 ->innerJoin('account_head', 'account_head.code=student_fee.account_sub_head')
                 ->where('student_recheck_subject.type = :type', [':type' => StudentRecheckSubject::TYPE_RECHECK])
+                 ->andWhere('transaction.status = :status', [':status' => \common\models\Transaction::TYPE_STATUS_PAID])
                 ->andWhere('student_recheck_subject.exam_type = :examType', [':examType' => StudentRecheckSubject::TYPE_ONDEMAND_EXAM])
                 ->andWhere('student_fee.status = :payStatus', [':payStatus' => StudentFee::STATUS_PAID]);
 
@@ -306,10 +312,10 @@ class PublicExamSearch extends \yii\base\Model {
         }
         
         if (!empty($this->application_from_date)) {
-            $query->andWhere('student_recheck_subject.created_on >= :fromDate', [':fromDate' => strtotime($this->application_from_date)]);
+            $query->andWhere('transaction.created_on >= :fromDate', [':fromDate' => strtotime($this->application_from_date)]);
         }
         if (!empty($this->application_to_date)) {
-            $query->andWhere('student_recheck_subject.created_on <= :toDate', [':toDate' => strtotime($this->application_to_date)]);
+            $query->andWhere('transaction.created_on <= :toDate', [':toDate' => strtotime($this->application_to_date)]);
         }
         if (!empty($this->exam_from_date)) {
             $query->andWhere('student_recheck_subject.exam_date >= :fromDate', [':fromDate' => date('Y-m-d', strtotime($this->exam_from_date))]);
@@ -369,7 +375,7 @@ class PublicExamSearch extends \yii\base\Model {
             'subject.name AS subjectName',
             'student_recheck_subject.exam_date AS exam_date', 
             'student_recheck_subject.block_code',
-            'DATE(FROM_UNIXTIME(student_recheck_subject.created_on)) AS dateofapplication', 
+            'DATE(FROM_UNIXTIME(transaction.created_on)) AS dateofapplication', 
             new \yii\db\Expression("CASE WHEN student.course_code = {$secondary} THEN 'Secondary' WHEN student.course_code = {$srSecondary} THEN 'Senior Secondary' END courseName"),
             'student_fee.academic_year_code',
             'account_head.Title AS AccountHead',
@@ -385,8 +391,10 @@ class PublicExamSearch extends \yii\base\Model {
                 ->innerJoin('subject', 'student_recheck_subject.subject_code = subject.code')
                 ->leftJoin('study_center', 'study_center.id = student.study_center_id')
                 ->innerJoin('student_fee', 'student_fee.id=student_recheck_subject.student_fees_id')
+                  ->innerJoin('transaction', 'student_fee.id=transaction.student_fees_id')
                 ->innerJoin('account_head', 'account_head.code=student_fee.account_sub_head')
                 ->where('student_recheck_subject.type = :type', [':type' => StudentRecheckSubject::TYPE_REVALUATE])
+                ->andWhere('transaction.status = :status', [':status' => \common\models\Transaction::TYPE_STATUS_PAID])
                 ->andWhere('student_recheck_subject.exam_type = :examType', [':examType' => StudentRecheckSubject::TYPE_ONDEMAND_EXAM])
                 ->andWhere('student_fee.status = :payStatus', [':payStatus' => StudentFee::STATUS_PAID]);
 
@@ -406,10 +414,10 @@ class PublicExamSearch extends \yii\base\Model {
         }
         
         if (!empty($this->application_from_date)) {
-            $query->andWhere('student_recheck_subject.created_on >= :fromDate', [':fromDate' => strtotime($this->application_from_date)]);
+            $query->andWhere('transaction.created_on >= :fromDate', [':fromDate' => strtotime($this->application_from_date)]);
         }
         if (!empty($this->application_to_date)) {
-            $query->andWhere('student_recheck_subject.created_on <= :toDate', [':toDate' => strtotime($this->application_to_date)]);
+            $query->andWhere('transaction.created_on <= :toDate', [':toDate' => strtotime($this->application_to_date)]);
         }
         if (!empty($this->exam_from_date)) {
             $query->andWhere('student_recheck_subject.exam_date >= :fromDate', [':fromDate' => date('Y-m-d', strtotime($this->exam_from_date))]);
