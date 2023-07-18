@@ -9,19 +9,36 @@ $this->title = 'Select Type';
 <?php
 
 $specialCategoryDropdown = student::getSpecialCategoryDropDown();
-unset($specialCategoryDropdown[1]);
-unset($specialCategoryDropdown[2]);
-unset($specialCategoryDropdown[4]);
-unset($specialCategoryDropdown[5]);
-unset($specialCategoryDropdown[6]);
-unset($specialCategoryDropdown[7]);
-unset($specialCategoryDropdown[8]);
-unset($specialCategoryDropdown[10]);
-unset($specialCategoryDropdown[11]);
-unset($specialCategoryDropdown[12]);
-unset($specialCategoryDropdown[14]);
-unset($specialCategoryDropdown[15]);
-unset($specialCategoryDropdown[16]);
+
+if($studyCentreType == \common\models\StudyCenter::TYPE_IS_SPQEM){
+    unset($specialCategoryDropdown[1]);
+    unset($specialCategoryDropdown[2]);
+    unset($specialCategoryDropdown[4]);
+    unset($specialCategoryDropdown[5]);
+    unset($specialCategoryDropdown[6]);
+    unset($specialCategoryDropdown[7]);
+    unset($specialCategoryDropdown[8]);
+    unset($specialCategoryDropdown[10]);
+    unset($specialCategoryDropdown[11]);
+    unset($specialCategoryDropdown[12]);
+    unset($specialCategoryDropdown[14]);
+    unset($specialCategoryDropdown[15]);
+    unset($specialCategoryDropdown[16]);
+}else if($studyCentreType == \common\models\StudyCenter::TYPE_IS_ITI){
+    unset($specialCategoryDropdown[1]);
+    unset($specialCategoryDropdown[2]);
+    unset($specialCategoryDropdown[3]);
+    unset($specialCategoryDropdown[5]);
+    unset($specialCategoryDropdown[6]);
+    unset($specialCategoryDropdown[7]);
+    unset($specialCategoryDropdown[8]);
+    unset($specialCategoryDropdown[10]);
+    unset($specialCategoryDropdown[11]);
+    unset($specialCategoryDropdown[12]);
+    unset($specialCategoryDropdown[14]);
+    unset($specialCategoryDropdown[15]);
+    unset($specialCategoryDropdown[16]);
+}
 $form = ActiveForm::begin([
             'id' => 'BasicDetailForm',
             'options' => [

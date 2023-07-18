@@ -108,9 +108,11 @@ class RegistrationController extends AppController
 
         $model = new \frontend\models\RegistrationForm;
         $token = null;
+        $aiType = null;
         $aiUserInfo = $this->_validateAiRegistration();
         if (!empty($aiUserInfo)) {
             $token = $aiUserInfo['token'];
+            $aiType = $aiUserInfo['aiType'];
 
             $model->scenario = RegistrationForm::SCENARIO_SELECT_AI_TYPE;
             if (Yii::$app->request->isPost) {
@@ -121,7 +123,8 @@ class RegistrationController extends AppController
         }
        
         return $this->render('partials/_select-type', [
-                    'model' => $model
+                    'model' => $model,
+                    'studyCentreType' => $aiType
         ]);
     }
 
@@ -156,7 +159,7 @@ class RegistrationController extends AppController
         if (!empty($aiUserInfo)) {
             $token = $aiUserInfo['token'];
             $countryCode = $aiUserInfo['country_code'];
-            if($aiUserInfo['aiType'] == StudyCenter::TYPE_IS_SPQEM){
+            if($aiUserInfo['aiType'] == StudyCenter::TYPE_IS_SPQEM || $aiUserInfo['aiType'] == StudyCenter::TYPE_IS_ITI){
                 $selectedCategory = Yii::$app->request->get('selectedCategory');
             }
         }
@@ -226,6 +229,16 @@ class RegistrationController extends AppController
 
                 if($selectedCategory == Student::SPECIAL_CATEGORY_SPQEM){
                     $model->is_special_category = Student::SPECIAL_CATEGORY_SPQEM;
+                }
+                else if($selectedCategory == Student::SPECIAL_CATEGORY_GENERAL){
+                    $model->is_special_category = Student::SPECIAL_CATEGORY_GENERAL;
+                }
+            }
+            else if($aiUserInfo['aiType'] == StudyCenter::TYPE_IS_ITI){
+                $selectedCategory = Yii::$app->request->get('selectedCategory');
+
+                if($selectedCategory == Student::SPECIAL_CATEGORY_ITI){
+                    $model->is_special_category = Student::SPECIAL_CATEGORY_ITI;
                 }
                 else if($selectedCategory == Student::SPECIAL_CATEGORY_GENERAL){
                     $model->is_special_category = Student::SPECIAL_CATEGORY_GENERAL;
