@@ -60,7 +60,7 @@ $this->registerJs("ReportController.summary()");
                                             <th>Exam Block</th>
                                             <th>Exam Month</th>
                                             <th>Date Of Application</th>
-                                            <th>Academic Year</th>
+                                            <th>Exam Year</th>
                                             <th>Account Head</th>
                                         </tr>
                                     </thead>

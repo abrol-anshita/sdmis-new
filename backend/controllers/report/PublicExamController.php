@@ -297,7 +297,8 @@ class PublicExamController extends \backend\controllers\AdminController
                     $output .= '"' . $student['subject_Code'].'-'.$student['subjectName'] . '",';
                     // $output .= '"' . $student['exam_date'] . '",';
                     $output .= '"' . $student['block_code'] . '",';
-                    $output .= '"' . $student['exam_month'] . '",';
+                    $exam_month = $student['block_code'] == \common\models\Block::STREAM_1BLOCK_1_CODE ? 'April' : 'October'; 
+                    $output .= '"' . $exam_month . '",';
                     $output .= '"' . $student['dateofapplication'] . '",';
                     $output .= '"' . $student['academic_year_code'] . '",';
                     $output .= '"' . $student['AccountHead'] . '",';
@@ -337,7 +338,8 @@ class PublicExamController extends \backend\controllers\AdminController
                     $output .= '"' . $student['subject_Code'].'-'.$student['subjectName'] . '",';
                     // $output .= '"' . $student['exam_date'] . '",';
                     $output .= '"' . $student['block_code'] . '",';
-                    $output .= '"' . $student['exam_month'] . '",';
+                    $exam_month = $student['block_code'] == \common\models\Block::STREAM_1BLOCK_1_CODE ? 'April' : 'October'; 
+                    $output .= '"' . $exam_month . '",';
                     $output .= '"' . $student['dateofapplication'] . '",';
                     $output .= '"' . $student['academic_year_code'] . '",';
                     $output .= '"' . $student['AccountHead'] . '",';
