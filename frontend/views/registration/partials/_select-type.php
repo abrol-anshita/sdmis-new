@@ -11,7 +11,7 @@ $this->title = 'Select Type';
 $specialCategoryDropdown = student::getSelectedSpecialCategoryDropDown();
 
 if($studyCentreType == \common\models\StudyCenter::TYPE_IS_SPQEM){
-    unset($specialCategoryDropdown[1]);
+    unset($specialCategoryDropdown[4]);
 }else if($studyCentreType == \common\models\StudyCenter::TYPE_IS_ITI){
     unset($specialCategoryDropdown[3]);
 }

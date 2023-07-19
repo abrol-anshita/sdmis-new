@@ -3546,7 +3546,7 @@ class Student extends BaseStudent implements IdentityInterface
     {
         return [
             self::SPECIAL_CATEGORY_GENERAL => 'GENERAL',
-            self::SPECIAL_CATEGORY_JAIL => 'Jail',
+            self::SPECIAL_CATEGORY_ITI => 'ITI',
             self::SPECIAL_CATEGORY_SPQEM => 'SPQEM',
         ];
     }
