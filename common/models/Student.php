@@ -3542,6 +3542,15 @@ class Student extends BaseStudent implements IdentityInterface
         ];
     }
 
+    public static function getSelectedSpecialCategoryDropDown()
+    {
+        return [
+            self::SPECIAL_CATEGORY_GENERAL => 'GENERAL',
+            self::SPECIAL_CATEGORY_JAIL => 'Jail',
+            self::SPECIAL_CATEGORY_SPQEM => 'SPQEM',
+        ];
+    }
+
     public static function isAppliedForChange($studentId, $params = [])
     {
         $studentModel = self::findById($studentId);
