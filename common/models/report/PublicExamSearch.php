@@ -116,18 +116,18 @@ class PublicExamSearch extends \yii\base\Model {
             $query->andWhere('student_subject_recheck.exam_date <= :toDate', [':toDate' => date('Y-m-d', strtotime($this->exam_to_date))]);
         }
         if (!empty($this->exam_year)) {
-            $query->andWhere('student_subject_recheck.academic_year_code = :examYear', [':examYear' => $this->exam_year]);
+            $query->andWhere('student_subject_recheck.exam_year = :examYear', [':examYear' => $this->exam_year]);
         }
-        if (!empty($this->exam_month)) {
-            $blockCode = $this->exam_month == \common\models\PublicExamAttendance::APRIL_EXAM ? \common\models\Block::STREAM_1BLOCK_1_CODE : \common\models\Block::STREAM_1BLOCK_2_CODE;
-            $query->andWhere('student_subject_recheck.block_code = :blockCode', [':blockCode' => $blockCode]);
-        }
-        if (!empty($this->state_code)) {
-            $query->andWhere('study_center.state_code = :stateCode', [':stateCode' => $this->state_code]);
-        }
-        if (!empty($this->district_code)) {
-            $query->andWhere('study_center.district_code = :districtCode', [':districtCode' => $this->district_code]);
-        }
+//        if (!empty($this->exam_month)) {
+//            $blockCode = $this->exam_month == \common\models\PublicExamAttendance::APRIL_EXAM ? \common\models\Block::STREAM_1BLOCK_1_CODE : \common\models\Block::STREAM_1BLOCK_2_CODE;
+//            $query->andWhere('student_subject_recheck.block_code = :blockCode', [':blockCode' => $blockCode]);
+//        }
+//        if (!empty($this->state_code)) {
+//            $query->andWhere('study_center.state_code = :stateCode', [':stateCode' => $this->state_code]);
+//        }
+//        if (!empty($this->district_code)) {
+//            $query->andWhere('study_center.district_code = :districtCode', [':districtCode' => $this->district_code]);
+//        }
 
         if (!empty($this->enrollment_no)) {
             $query->andWhere('student.enrollment_no = :enrollment_no', [':enrollment_no' => $this->enrollment_no]);
