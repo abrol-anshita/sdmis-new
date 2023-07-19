@@ -474,29 +474,47 @@ var StudentResultCorrectionController = (function($) {
             }
             return results;
         },
-        _bulkAssignToUserAjax: function (students, type, chunkStudents, start, end, errorMessages) {
-            var url = baseHttpPath + 'bulk-assign-to-user';
-            var message = $('.comments').val('Assign To User Successfully !');
-            $.ajax({
-                type: 'POST',
-                url: url,
-                dataType: 'json',
-                data: {students: students, type: type,comments: message, _csrf: yii.getCsrfToken()},
-                success: function (data, textStatus, jqXHR) {
-                    if (data.success == "1") {
-                        if (start >= end) {
-                            if (errorMessages.length <= 0) {
+        
+        bulkAssignToUser : function (students, type) {
+            
+            $('#resultcorrectionModal').modal('show');
+            $('.notyMessage').html('Comments');
+            $(".chzn-select").chosen({width: '100%'});
+
+            $('.comments').val('Bulk Assign To User');
+            $('.confirmMessage').off().on('click', function() {
+                var message = $('.comments').val();
+                var user_id = $('.userid').val();
+                var url = baseHttpPath + '/student-result-correction/bulk-assign-to-user';
+                
+                if (message === "undefined" || message === "") {
+                    $('.modal-body').append('<div class="alert alert-danger alert-dismissible fade in" role="alert">' +
+                        '<button class="close" aria-label="Close" data-dismiss="alert" type="button"><span aria-hidden="true">×</span></button>' +
+                        '<p>Oops! Comments can not be empty.</p>' +
+                        '</div>');
+                    return;
+                }
+
+                $.ajax({
+                    type: 'POST',
+                    url: url,
+                    dataType: 'json',
+                    data: {students: students, type: type, comments: message, userid:user_id, _csrf: yii.getCsrfToken()},
+                    success: function (data, textStatus, jqXHR) {
+                        if (data.success == "1") {
+                            
+                            if (data.failedMessages.length <= 0) {
                                 $.fn.General_ShowErrorMessage({
                                     title: 'Message',
-                                    message: 'Bulk Assign To User Successfully.',
+                                    message: 'Records(s) Assigned to User successfully.',
                                     eventCallback: function () {
                                         window.location = window.location;
                                     }
                                 });
                             } else {
-                                var messages = 'Some record(s) assign to user successfully.</br> Some (record)s raise error below. </br>';
-                                for (var i in errorMessages) {
-                                    messages += errorMessages[i] + '</br>';
+                                var messages = 'Some Records(s) cant be Assigned .</br>Their assigned raise error below. </br>';
+                                for (var i in data.failedMessages) {
+                                    messages += data.failedMessages[i] + '</br>';
                                 }
                                 $.fn.General_ShowErrorMessage({
                                     title: 'Alert',
@@ -507,105 +525,21 @@ var StudentResultCorrectionController = (function($) {
                                 });
                             }
                         }
-                        else {
-                            var start = parseInt(start)+1;
-                            StudentResultCorrectionController._bulkConfirmationAjax(chunkStudents[start], type, chunkStudents, start, end, errorMessages);
-                        }
-
-                    }
-                },
-                error: function (jqXHR, textStatus, errorThrown) {
-                    $().General_ShowErrorMessage({message: jqXHR.responseText});
-                },
-                beforeSend: function (jqXHR, settings) {
-                    $().showScreenLoader();
-                },
-                complete: function (jqXHR, textStatus) {
-                    $().hideScreenLoader();
-                }
-            });
-        },
-        _recursive: function (url, students, type,  errorMessages) {
-
-            var $def = $.Deferred();
-            var chunk = students.splice(0, 10);
-            var payload = {};
-
-            payload.students = chunk;
-            payload.type = type;
-            if (payload.students.length == 0) {
-                return $def.resolve(errorMessages).promise();
-            }
-
-            return $.post(url, payload)
-                    .success(function (response) {
-                        if (response.success == '1') {
-                            if (response.failedMessages.length > 0) {
-                                 for (var i in response.failedMessages) {
-                                    errorMessages.push(response.failedMessages[i]);
-                                }
-                            }
-                        }
-                    })
-                    .fail(function (response) {
-                        $def.reject(response.responseText);
-                    })
-                    .then(function () {
-                        return StudentResultCorrectionController._recursive(url, students, type, errorMessages);
-                    });
-        },
-
-        bulkAssignToUser: function (students, type) {
-            bootbox.confirm({
-                title: "Confirm",
-                message: 'Do you really want to assign selected record(s) to user?',
-                className: "modal__wrapper",
-                buttons: {
-                    confirm: {
-                        label: 'Yes',
-                        className: 'button blue small'
                     },
-                    cancel: {
-                        label: 'Cancel',
-                        className: 'button grey small'
-                    }
-                },
-                callback: function (result) {
-                    if (result == true) {
-                         
-                        var url = 'bulk-assign-to-user';
-                        
-                        
-                        var errorMessages = [];
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        $().General_ShowErrorMessage({message: jqXHR.responseText});
+                    },
+                    beforeSend: function (jqXHR, settings) {
                         $().showScreenLoader();
-                        StudentResultCorrectionController._recursive(url, students, type, errorMessages).then(function (responseErrorMsg) {
-                            $().hideScreenLoader();
-                            if (responseErrorMsg.length <= 0) {
-                                $.fn.General_ShowErrorMessage({
-                                    title: 'Message',
-                                    message: 'Bulk Assign To User Successfully.',
-                                    eventCallback: function () {
-                                        window.location = window.location;
-                                    }
-                                });
-                            } else {
-                                var messages = 'Some record(s) assign to user successfully.</br> Some record(s) raise error below. </br>';
-                                for (var i in responseErrorMsg) {
-                                    messages += responseErrorMsg[i] + '</br>';
-                                }
-                                $.fn.General_ShowErrorMessage({
-                                    title: 'Alert',
-                                    message: messages,
-                                    eventCallback: function () {
-                                        window.location = window.location;
-                                    }
-                                });
-                            }
-                        });
+                    },
+                    complete: function (jqXHR, textStatus) {
+                        $().hideScreenLoader();
                     }
-                }
+                });
             });
+            
         },
+        
         
         uncheckAllStudent: function() {
             $('.select-on-check-all').prop('checked', false);

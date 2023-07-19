@@ -390,7 +390,8 @@ class StudentResultCorrectionController extends AdminController
         if (!isset($postParams['students']) || empty($postParams['students'])) {
             throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
         }
-
+        
+        $transaction = \Yii::$app->db->beginTransaction();
         $messages = [];
         foreach ($postParams['students'] as $recordID) {
 
@@ -403,8 +404,8 @@ class StudentResultCorrectionController extends AdminController
                 continue;
             }
 
-            if ((Yii::$app->user->hasDdEvaluationRole()) || (Yii::$app->user->hasAdminRole())
-            && ($studentResultCorrectionModel->status == StudentResultCorrection::STATUS_VERIFIED_BY_SE || $studentResultCorrectionModel->status == StudentResultCorrection::STATUS_VERIFIED)
+            if (((Yii::$app->user->hasDdEvaluationRole()) || (Yii::$app->user->hasAdminRole()))
+            && !($studentResultCorrectionModel->status == StudentResultCorrection::STATUS_VERIFIED_BY_SE || $studentResultCorrectionModel->status == StudentResultCorrection::STATUS_VERIFIED)
             ) {
                 $messages[] = "Record ID :- $studentResultCorrectionModel->id can not Assign due to invalid access.";
                 continue;
@@ -415,31 +416,30 @@ class StudentResultCorrectionController extends AdminController
                 continue;
             } 
 
-            $transaction = \Yii::$app->db->beginTransaction();
+            
             try {
                 $studentResultCorrectionModel->status = StudentResultCorrection::STATUS_ASSIGNED;
                 $studentResultCorrectionModel->comments = $postParams['comments'];
                 $studentResultCorrectionModel->assigned_user_id = $postParams['userid']; 
        
                 if ($studentResultCorrectionModel->save()) {
-                    $resultCorrectionId = $studentResultCorrectionModel->id;
                     (new \common\models\LogStudentResultCorrection)->saveLog([
-                        'student_result_correction_id' => $resultCorrectionId,
+                        'student_result_correction_id' =>  $studentResultCorrectionModel->id,
                         'application_status' => $studentResultCorrectionModel->status,
                         'comments' => $studentResultCorrectionModel->comments,
                         'user_by' => Yii::$app->user->id
                     ]);
                 }
-                
-                $transaction->commit();
             }
             catch (\Exception $ex) {
                 $transaction->rollBack();
                 $messages[] = "Record ID :- $studentResultCorrectionModel->id raised error:-" . $ex->getMessage();
                 continue;
             } 
-        }
-
+            
+            
+        }  
+        $transaction->commit(); 
         return \components\Helper::outputJsonResponse(['success' => 1, 'failedMessages' => $messages]);
     }
     
