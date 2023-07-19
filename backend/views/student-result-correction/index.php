@@ -14,13 +14,17 @@ $role = '';
 $actionDropdown = "<div class='adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col2 col2--withButton p-2'><div class='form-grider cop-form design1 mb-0'><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48 '>"
 . "<select class='chzn-select selectAction' data-role='$role'>"
 . "<option value='sendMessage'>Send Message</option>"
-. "<option value='sendEmail'>Send Email</option>"
-. "</select>"
+. "<option value='sendEmail'>Send Email</option>";
+if(Yii::$app->user->hasDdEvaluationRole() || Yii::$app->user->hasAdminRole()){
+    $actionDropdown .= "<option value='bulkAssign'>Bulk Assign</option>";
+}
+
+$actionDropdown .= "</select>"
 . "</div></div></div>"
 . "<div class='filters-wrapper__action mb-0'><div class='adm-c-button ml-5'><a href='javascript:;' class='btn theme-button adm-u-pad15_22 text-light mb-1 triggerAction'>Apply</a></div></div></div>";
 
-$this->registerJs('StudentResultCorrectionController.callStudent();');
-$this->registerJs('StudentResultCorrectionController.bulkApprove();');
+
+$this->registerJs('StudentResultCorrectionController.createUpdate();');
 $this->title = 'Student Result Correction Manager';
 
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
