@@ -1,11 +1,11 @@
 <?php if (isset(\Yii::$app->params['applicationEnv']) && \Yii::$app->params['applicationEnv'] === 'PROD'): ?>
     <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/deploy/app.min.js?rel=<?= Yii::$app->params['cacheBustingTimestamp'] ?>"></script>
 <?php else: ?>
-    <script type="text/javascript" src="<?= Yii::$app->params['staticHttpPath'] ?>/dist/plugins/jquery/js/jquery.min.js"></script>
+    <script type="text/javascript" src="<?= Yii::$app->params['staticHttpPath'] ?>/dist/plugins/jquery/js/jquery-v3.5.1.min.js"></script>
     <script type="text/javascript" src="<?= Yii::$app->params['staticHttpPath'] ?>/dist/plugins/dropzone/dropzone.min.js"></script>
     <script type="text/javascript" src="<?= Yii::$app->params['staticHttpPath'] ?>/dist/plugins/bootbox.min.js"></script>
     <script type="text/javascript" src="<?= Yii::$app->params['staticHttpPath'] ?>/dist/plugins/bootstrap/js/popper.min.js"></script>
-    <script type="text/javascript" src="<?= Yii::$app->params['staticHttpPath'] ?>/dist/plugins/bootstrap/js/bootstrap.min.js"></script>
+    <script type="text/javascript" src="<?= Yii::$app->params['staticHttpPath'] ?>/dist/plugins/bootstrap/js/bootstrap-v4.3.1.min.js"></script>
     <script type="text/javascript" src="<?= Yii::$app->params['staticHttpPath'] ?>/dist/plugins/slick/js/slick.min.js"></script>
     <script type="text/javascript" src="<?= Yii::$app->params['staticHttpPath'] ?>/dist/plugins/fancybox/js/jquery.fancybox.js"></script>
     <script type="text/javascript" src="<?= Yii::$app->params['staticHttpPath'] ?>/dist/plugins/bootstrap-datepicker/js/bootstrap-datepicker.js"></script>
