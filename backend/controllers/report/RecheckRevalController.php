@@ -14,7 +14,7 @@ use common\models\StudentFee;
  *
  * @author Nitish Mallick
  */
-class PublicExamController extends \backend\controllers\AdminController
+class RecheckRevalController extends \backend\controllers\AdminController
 {
 
     public $regionalCode = NULL;
@@ -36,140 +36,20 @@ class PublicExamController extends \backend\controllers\AdminController
         return parent::beforeAction($action);
     }
 
-    public function actionExamFeeReport()
-    {
-        ini_set("memory_limit", "-1");
-        set_time_limit(0);
-        $model = new PublicExamSearch;
-        if (!empty($this->regionalCode)) {
-            $model->regional_code = $this->regionalCode;
-        }
-        $dataProvider = $model->searchExamFee(Yii::$app->request->queryParams);
-
-        return $this->render('_exam-fee-report', [
-                    'model' => $model,
-                    'reports' => $dataProvider
-        ]);
-    }
-
-    public function actionExamFeeExport()
-    {
-        try {
-            $model = new PublicExamSearch;
-            if (!empty($model->regionalCode)) {
-                $model->regional_code = $this->regionalCode;
-            }
-            $studentData = $model->searchExamFee(Yii::$app->request->queryParams);
-            $filename = "student_exam_fee" . time() . '.csv';
-            $headerFields = PublicExamSearch::getExamFeeHeader(PublicExamSearch::TYPE_EXAM_FEE);
-            $output = "";
-            for ($f = 0; $f < count($headerFields); $f++) {
-                $output .= '"' . $headerFields[$f] . '",';
-            }
-            $output .= "\r\n";
-
-            if (!empty($studentData)) {
-                foreach ($studentData as $student) {
-                    $output .= '"' . $student['regional'] . '",';
-                    $output .= '"' . $student['stateName'] . '",';
-                    $output .= '"' . $student['districtName'] . '",';
-                    $output .= '"' . $student['studyCenterName'] . '",';
-                    $output .= '"' . $student['secondary'] . '",';
-                    $output .= '"' . $student['seniorSecondary'] . '",';
-                    $output .= '"' . $student['totalCount'] . '",';
-                    $output .= "\r\n";
-                }
-            }
-            $response = Yii::$app->getResponse();
-            $response->setDownloadHeaders($filename);
-            $response->content = $output;
-        }
-        catch (\Exception $ex) {
-            throw new \components\exceptions\AppException($ex->getMessage());
-        }
-    }
     
-    public function actionExamFeeSubjectWise()
-    {
-        ini_set("memory_limit", "-1");
-        set_time_limit(0);
-        $model = new PublicExamSearch;
-        $model->regional_code = \common\models\Regional::REGION_CODE_HYDERABAD;
-        if(!empty($this->regionalCode)){
-            $model->regional_code = $this->regionalCode;
-        }
-        $dataProvider = $model->searchExamFeeSubjectWise(Yii::$app->request->queryParams);
-        
-        return $this->render('_exam-fee-report-subject', [
-                    'model' => $model,
-                    'reports' => $dataProvider
-        ]);
-    }
-    
-    public function actionExamFeeSubjectWiseExport()
-    {
-        ini_set("memory_limit", "-1");
-        set_time_limit(0);
-        try {
-            $model = new PublicExamSearch;
-            if (!empty($this->regionalCode)) {
-                $model->regional_code = $this->regionalCode;
-            }
-            $studentData = $model->searchExamFeeSubjectWise(Yii::$app->request->queryParams);
-            $filename = "student_exam_fee_subject_Wise" . time() . '.csv';
-            $output = "";
-            $totalCount = "Total Count";
-            $headerFields = [
-                0 => 'Regional Center',
-                1 => 'State',
-                2 => 'District',
-                3 => 'Study Center',
-            ];
-            for ($f = 0; $f < count($headerFields); $f++) {
-                $output .= '"' . $headerFields[$f] . '",';
-            }
-            foreach ($studentData['subjectHeader'] as $key => $subjectName) {
-                $output .= '"' . $subjectName . '",';
-            }
-            $output .= '"' . $totalCount  . '",';
-            $output .= "\r\n";
-
-            if (!empty($studentData['data'])) {
-                foreach ($studentData['data'] as $student) {
-                    $totalRowCount = 0;
-                    $output .= '"' . $student['regional'] . '",';
-                    $output .= '"' . $student['stateName'] . '",';
-                    $output .= '"' . $student['districtName'] . '",';
-                    $output .= '"' . $student['studyCenterName'] . '",';
-                    foreach ($student['subject'] as $total) {
-                        $output .= '"' . $total . '",';
-                        $totalRowCount += $total;
-                    }
-                    $output .= '"' . $totalRowCount . '",';
-                    $output .= "\r\n";
-                }
-            }
-            $response = Yii::$app->getResponse();
-            $response->setDownloadHeaders($filename);
-            $response->content = $output;
-        }
-        catch (\Exception $ex) {
-            throw new \components\exceptions\AppException($ex->getMessage());
-        }
-    }
-
     public function actionRecheckReportPublicExam()
     {
         $params = [];
         $model = new PublicExamSearch;
-       if (!empty($this->regionalCode)) {
-           $model->regional_code = $this->regionalCode;
-       }
-        $model->exam_type = StudentRecheckSubject::TYPE_PUBLIC_EXAM;
-
+        if (!empty($this->regionalCode)) {
+            $model->regional_code = $this->regionalCode;
+        }
+//        $model->exam_type = StudentRecheckSubject::TYPE_PUBLIC_EXAM;
+//        $model->type = StudentRecheckSubject::TYPE_RECHECK;
         $params['forceCache'] = true;
         $params['cacheTime'] = \common\components\caching\base\Cache::CACHE_FOR_1HR;
-
+        $params['examType'] = StudentRecheckSubject::TYPE_PUBLIC_EXAM;;
+        $params['type'] = StudentRecheckSubject::TYPE_RECHECK;
         $recordCountParams = $params;
         $recordCountParams['countOnly'] = true;
         $recordCountAll = $model->searchRecheckFee(\yii\helpers\ArrayHelper::merge(Yii::$app->request->queryParams, $recordCountParams));
