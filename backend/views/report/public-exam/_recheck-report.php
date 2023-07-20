@@ -25,8 +25,8 @@ $this->registerJs("ReportController.summary()");
                 <?= $this->render('partials/_search-form.php', [
                     'model' => $model, 
                     'target' => 'recheck-report-public-exam',
-                    'isRecheckReval' => \common\models\StudentRecheckSubject::TYPE_RECHECK,
-                    'exportCheck' => \common\models\StudentRecheckSubject::EXPORT_RECHECK_PUBLIC_EXAM, 
+                    'isRecheckReval' => $isRecheckReval,
+                    'exportCheck' => $exportCheck
                 ]) ?>
             </div>
             <div class="adm-c-tabbing adm-c-tabbing-xs design5 withBorder flash_message-ajax">
@@ -52,16 +52,13 @@ $this->registerJs("ReportController.summary()");
                                     <thead>
                                         <tr>
                                             <th>#</th>
-                                            <th>Region Code/Name</th>
-                                            <th>Course Name</th>
-                                            <th>Enrollment No</th>
-                                            <th>Subject Code/Name</th>
-                                            <!-- <th>Exam Date</th> -->
-                                            <th>Exam Block</th>
-                                            <th>Exam Month</th>
-                                            <th>Date Of Application</th>
                                             <th>Exam Year</th>
-                                            <th>Account Head</th>
+                                            <th>Exam Month</th>
+                                            <th>RC</th>
+                                            <th>Course</th>
+                                            <th>Enrollment No</th>
+                                            <th>Subject </th>
+                                            <th>Applied Date</th>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -69,16 +66,13 @@ $this->registerJs("ReportController.summary()");
                                         <?php $i = 1; $total = 0; foreach($reports as $report):?> 
                                         <tr>
                                                     <td><?= $i++; ?></td>
-                                                    <td><?= $report['region_code'].'-'.$report['region_name'] ?></td>
+                                                    <td><?= $report['exam_year'] ?></td>
+                                                     <td><?= $report['block_code'] == common\models\Block::STREAM_1BLOCK_1_CODE ? '1 - April' : '2 - October' ?></td>
+                                                    <td><?= $report['region_code'].' - '.$report['region_name'] ?></td>
                                                     <td><?= $report['courseName'] ?></td>
                                                     <td><?= $report['enrollment_no'] ?></td>
-                                                    <td><?= $report['subject_Code'].'-'.$report['subjectName'] ?></td>
-                                                    <!-- <td></?= $report['exam_date'] ?></td> -->
-                                                    <td><?= $report['block_code'] == common\models\Block::STREAM_1BLOCK_1_CODE ? 'Block 1' : 'Block 2' ?></td>
-                                                    <td><?= $report['block_code'] == common\models\Block::STREAM_1BLOCK_1_CODE ? 'April' : 'October'; ?></td>
+                                                    <td><?= $report['subject_Code'].' - '.$report['subjectName'] ?></td>
                                                     <td><?= $report['dateofapplication'] ?></td>
-                                                    <td><?= $report['academic_year_code'] ?></td>
-                                                    <td><?= $report['AccountHead'] ?></td>
                                                 </tr>
                                         <?php endforeach; ?>
                                         <?php else:?>

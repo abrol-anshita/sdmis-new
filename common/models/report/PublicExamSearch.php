@@ -72,21 +72,21 @@ class PublicExamSearch extends \yii\base\Model {
             'subject.code AS subject_Code', 
             'subject.name AS subjectName',
             'student_subject_recheck.exam_date AS exam_date', 
-            'student_subject_recheck.block_code',
+            'student_subject_recheck.exam_block',
             'DATE(FROM_UNIXTIME(student_subject_recheck.applied_date)) AS dateofapplication', 
             new \yii\db\Expression("CASE WHEN student.course_code = {$secondary} THEN 'Secondary' WHEN student.course_code = {$srSecondary} THEN 'Senior Secondary' END courseName"),
-            'student_fee.academic_year_code'
+            'student_subject_recheck.exam_year'
         ];
         $this->load($params);
         
         $query = Student::find()
                 ->select($selectParams)
                 ->innerJoin('regional', 'regional.code = student.regional_code')
-                ->innerJoin('student_subject_recheck', 'student_recheck_subject.student_id = student.id')
-                ->innerJoin('subject', 'student_recheck_subject.subject_code = subject.code')
-                ->where('student_subject_recheck.type = :type', [':type' => StudentRecheckSubject::TYPE_RECHECK])
+                ->innerJoin('student_subject_recheck', 'student_subject_recheck.student_id = student.id')
+                ->innerJoin('subject', 'student_subject_recheck.subject_code = subject.code')
+                ->where('student_subject_recheck.recheck_type = :type', [':type' => StudentRecheckSubject::TYPE_RECHECK])
                 ->andWhere('student_subject_recheck.exam_type = :examType', [':examType' => StudentRecheckSubject::TYPE_PUBLIC_EXAM])
-                ->andWhere('student_fee.status = :payStatus', [':payStatus' => StudentFee::STATUS_PAID]);
+               ;
 
         if (empty($this->sort)) {
             $query->orderBy([

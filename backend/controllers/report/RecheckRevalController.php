@@ -5,7 +5,7 @@ namespace backend\controllers\report;
 use Yii;
 use common\models\report\PublicExamSearch;
 use common\models\Student;
-use common\models\StudentRecheckSubject;
+use common\models\StudentSubjectRecheck;
 use common\models\StudentSubject;
 use common\models\StudentFee;
 
@@ -48,51 +48,56 @@ class RecheckRevalController extends \backend\controllers\AdminController
 //        $model->type = StudentRecheckSubject::TYPE_RECHECK;
         $params['forceCache'] = true;
         $params['cacheTime'] = \common\components\caching\base\Cache::CACHE_FOR_1HR;
-        $params['examType'] = StudentRecheckSubject::TYPE_PUBLIC_EXAM;;
-        $params['type'] = StudentRecheckSubject::TYPE_RECHECK;
+        $params['examType'] = StudentSubjectRecheck::EXAM_TYPE_PUBLIC;;
+        $params['type'] = StudentSubjectRecheck::TYPE_RECHECK;
         $recordCountParams = $params;
         $recordCountParams['countOnly'] = true;
-        $recordCountAll = $model->searchRecheckFee(\yii\helpers\ArrayHelper::merge(Yii::$app->request->queryParams, $recordCountParams));
+        $recordCountAll = $model->searchRecheckRevalFee(\yii\helpers\ArrayHelper::merge(Yii::$app->request->queryParams, $recordCountParams));
         $pages = new \yii\data\Pagination(['totalCount' => $recordCountAll, 'pageSize' => \Yii::$app->params['paginationLimit']]);
 
         $params['offset'] = $pages->offset;
         $params['limit'] = $pages->limit;
         $mergedParams = \yii\helpers\ArrayHelper::merge(Yii::$app->request->queryParams, $params);
-        $report = $model->searchRecheckFee($mergedParams);
+        $report = $model->searchRecheckRevalFee($mergedParams);
         return $this->render('_recheck-report', [
                     'model' => $model,
                     'reports' => $report,
-                    'pages' =>  $pages
+                    'pages' =>  $pages,
+                    'isRecheckReval' => \common\models\StudentSubjectRecheck::TYPE_RECHECK,
+                    'exportCheck' => \common\models\StudentSubjectRecheck::EXPORT_RECHECK_PUBLIC_EXAM, 
         ]);
          
     }
 
     public function actionReEvalReportPublicExam()
     {
+        
         $params = [];
         $model = new PublicExamSearch;
         if (!empty($this->regionalCode)) {
             $model->regional_code = $this->regionalCode;
         }
-        $model->exam_type = StudentRecheckSubject::TYPE_PUBLIC_EXAM;
-
+//        $model->exam_type = StudentRecheckSubject::TYPE_PUBLIC_EXAM;
+//        $model->type = StudentRecheckSubject::TYPE_RECHECK;
         $params['forceCache'] = true;
         $params['cacheTime'] = \common\components\caching\base\Cache::CACHE_FOR_1HR;
-
+        $params['examType'] = StudentSubjectRecheck::EXAM_TYPE_PUBLIC;;
+        $params['type'] = StudentSubjectRecheck::TYPE_REVALUATE;
         $recordCountParams = $params;
         $recordCountParams['countOnly'] = true;
-        $recordCountAll = $model->searchReevalFee(\yii\helpers\ArrayHelper::merge(Yii::$app->request->queryParams, $recordCountParams));
+        $recordCountAll = $model->searchRecheckRevalFee(\yii\helpers\ArrayHelper::merge(Yii::$app->request->queryParams, $recordCountParams));
         $pages = new \yii\data\Pagination(['totalCount' => $recordCountAll, 'pageSize' => \Yii::$app->params['paginationLimit']]);
 
         $params['offset'] = $pages->offset;
         $params['limit'] = $pages->limit;
         $mergedParams = \yii\helpers\ArrayHelper::merge(Yii::$app->request->queryParams, $params);
-
-        $report = $model->searchReevalFee($mergedParams);
-        return $this->render('_re-eval-report', [
+        $report = $model->searchRecheckRevalFee($mergedParams);
+        return $this->render('_recheck-report', [
                     'model' => $model,
                     'reports' => $report,
-                    'pages' =>  $pages
+                    'pages' =>  $pages,
+                    'isRecheckReval' => \common\models\StudentSubjectRecheck::TYPE_REVALUATE,
+                    'exportCheck' => \common\models\StudentSubjectRecheck::EXPORT_RE_EVAL_PUBLIC_EXAM, 
         ]);
     }
 
@@ -103,25 +108,28 @@ class RecheckRevalController extends \backend\controllers\AdminController
         if (!empty($this->regionalCode)) {
             $model->regional_code = $this->regionalCode;
         }
-        $model->exam_type = StudentRecheckSubject::TYPE_ONDEMAND_EXAM;
-
+//        $model->exam_type = StudentRecheckSubject::TYPE_PUBLIC_EXAM;
+//        $model->type = StudentRecheckSubject::TYPE_RECHECK;
         $params['forceCache'] = true;
         $params['cacheTime'] = \common\components\caching\base\Cache::CACHE_FOR_1HR;
-
+        $params['examType'] = StudentSubjectRecheck::EXAM_TYPE_ONDEMAND;;
+        $params['type'] = StudentSubjectRecheck::TYPE_RECHECK;
         $recordCountParams = $params;
         $recordCountParams['countOnly'] = true;
-        $recordCountAll = $model->searchRecheckFeeOnDemand(\yii\helpers\ArrayHelper::merge(Yii::$app->request->queryParams, $recordCountParams));
+        $recordCountAll = $model->searchRecheckRevalFee(\yii\helpers\ArrayHelper::merge(Yii::$app->request->queryParams, $recordCountParams));
         $pages = new \yii\data\Pagination(['totalCount' => $recordCountAll, 'pageSize' => \Yii::$app->params['paginationLimit']]);
 
         $params['offset'] = $pages->offset;
         $params['limit'] = $pages->limit;
         $mergedParams = \yii\helpers\ArrayHelper::merge(Yii::$app->request->queryParams, $params);
-
-        $report = $model->searchRecheckFeeOnDemand($mergedParams);
-        return $this->render('_recheck-report-on-demand', [
+        $report = $model->searchRecheckRevalFee($mergedParams);
+        return $this->render('_recheck-report', [
                     'model' => $model,
                     'reports' => $report,
-                    'pages' =>  $pages
+                    'pages' =>  $pages,
+                    'isRecheckReval' => \common\models\StudentSubjectRecheck::TYPE_RECHECK,
+                    'exportCheck' => \common\models\StudentSubjectRecheck::EXPORT_RECHECK_ON_DEMAND, 
+                    'isOnDemad' => 1
         ]);
          
     }
@@ -133,24 +141,28 @@ class RecheckRevalController extends \backend\controllers\AdminController
         if (!empty($this->regionalCode)) {
             $model->regional_code = $this->regionalCode;
         }
-        $model->exam_type = StudentRecheckSubject::TYPE_ONDEMAND_EXAM;
+//        $model->exam_type = StudentRecheckSubject::TYPE_PUBLIC_EXAM;
+//        $model->type = StudentRecheckSubject::TYPE_RECHECK;
         $params['forceCache'] = true;
         $params['cacheTime'] = \common\components\caching\base\Cache::CACHE_FOR_1HR;
-
+        $params['examType'] = StudentSubjectRecheck::EXAM_TYPE_ONDEMAND;;
+        $params['type'] = StudentSubjectRecheck::TYPE_RECHECK;
         $recordCountParams = $params;
         $recordCountParams['countOnly'] = true;
-        $recordCountAll = $model->searchReevalFeeOnDemand(\yii\helpers\ArrayHelper::merge(Yii::$app->request->queryParams, $recordCountParams));
+        $recordCountAll = $model->searchRecheckRevalFee(\yii\helpers\ArrayHelper::merge(Yii::$app->request->queryParams, $recordCountParams));
         $pages = new \yii\data\Pagination(['totalCount' => $recordCountAll, 'pageSize' => \Yii::$app->params['paginationLimit']]);
 
         $params['offset'] = $pages->offset;
         $params['limit'] = $pages->limit;
         $mergedParams = \yii\helpers\ArrayHelper::merge(Yii::$app->request->queryParams, $params);
-        $report = $model->searchReevalFeeOnDemand($mergedParams);
-        return $this->render('_re-eval-report-on-demand', [
+        $report = $model->searchRecheckRevalFee($mergedParams);
+        return $this->render('_recheck-report', [
                     'model' => $model,
                     'reports' => $report,
-                    'pages' =>  $pages
-        ]);
+                    'pages' =>  $pages,
+                    'isRecheckReval' => \common\models\StudentSubjectRecheck::TYPE_REVALUATE,
+                    'exportCheck' => \common\models\StudentSubjectRecheck::EXPORT_RE_EVAL_ON_DEMAND
+                ]);
     }
     
     public function actionRecheckFeeExport()
@@ -160,7 +172,7 @@ class RecheckRevalController extends \backend\controllers\AdminController
             if (!empty($model->regionalCode)) {
                 $model->regional_code = $this->regionalCode;
             }
-            $studentData = $model->searchRecheckFee(Yii::$app->request->queryParams);
+            $studentData = $model->searchRecheckRevalFee(Yii::$app->request->queryParams);
             $filename = "student_recheck_fee" . time() . '.csv';
             $headerFields = PublicExamSearch::getExamFeeHeader(PublicExamSearch::TYPE_RECHECK_FEE);
             $output = "";
@@ -171,17 +183,14 @@ class RecheckRevalController extends \backend\controllers\AdminController
 
             if (!empty($studentData)) {
                 foreach ($studentData as $student) {
-                    $output .= '"' . $student['region_code'].'-'. $student['region_name'] . '",';
-                    $output .= '"' . $student['courseName'] . '",';
-                    $output .= '"' . $student['enrollment_no'] . '",';
-                    $output .= '"' . $student['subject_Code'].'-'.$student['subjectName'] . '",';
-                    // $output .= '"' . $student['exam_date'] . '",';
-                    $output .= '"' . $student['block_code'] . '",';
+                    $output .= '"' . $student['exam_year'] . '",';
                     $exam_month = $student['block_code'] == \common\models\Block::STREAM_1BLOCK_1_CODE ? 'April' : 'October'; 
                     $output .= '"' . $exam_month . '",';
+                    $output .= '"' . $student['region_code'].' - '. $student['region_name'] . '",';
+                    $output .= '"' . $student['courseName'] . '",';
+                    $output .= '"' . $student['enrollment_no'] . '",';
+                    $output .= '"' . $student['subject_Code'].' - '.$student['subjectName'] . '",';
                     $output .= '"' . $student['dateofapplication'] . '",';
-                    $output .= '"' . $student['academic_year_code'] . '",';
-                    $output .= '"' . $student['AccountHead'] . '",';
                     $output .= "\r\n";
                 }
             }
