@@ -41,6 +41,7 @@ class PublicExamSearch extends \yii\base\Model {
     public $exam_year;
     public $exam_month;
     public $stream_block_code;
+    public $recheck_type;
 
     const TYPE_EXAM_FEE = 1;
     const TYPE_TMA_FEE = 2;
@@ -62,6 +63,101 @@ class PublicExamSearch extends \yii\base\Model {
         ];
     }
 
+    public function searchRecheckRevalFee($params) {
+        $secondary = \common\models\Course::SECONDARY;
+        $srSecondary = \common\models\Course::SENIOR_SECONDARY;
+        $selectParams = [
+            'regional.code AS region_code', 
+            'regional.name AS region_name',
+            'student.enrollment_no', 
+            'subject.code AS subject_Code', 
+            'subject.name AS subjectName',
+            'student_subject_recheck.exam_date AS exam_date', 
+            'student_subject_recheck.exam_block',
+            'student_subject_recheck.applied_date AS dateofapplication', 
+            new \yii\db\Expression("CASE WHEN student.course_code = {$secondary} THEN 'Secondary' WHEN student.course_code = {$srSecondary} THEN 'Senior Secondary' END courseName"),
+            'student_subject_recheck.exam_year'
+        ];
+        $this->load($params);
+        
+        $query = Student::find()
+                ->select($selectParams)
+                ->innerJoin('regional', 'regional.code = student.regional_code')
+                ->innerJoin('student_subject_recheck', 'student_subject_recheck.student_id = student.id')
+                ->innerJoin('subject', 'student_subject_recheck.subject_code = subject.code')
+                ->where('exam_year > 2021')
+                ;
+                
+
+        if (empty($this->sort)) {
+            $query->orderBy([
+                'regional.code' => SORT_ASC,
+                'exam_date' => SORT_ASC,
+                'dateofapplication' => SORT_ASC,
+                'subject.code' =>SORT_ASC
+            ]);
+        } else {
+            $query->orderBy([$this->sort => $this->sort_type == 4 ? SORT_ASC : SORT_DESC]);
+        }
+        
+        if (!empty($this->regional_code)) {
+            $query->andWhere('student.regional_code = :regionalCode', [':regionalCode' => $this->regional_code]);
+        }
+        
+        if (!empty($this->application_from_date)) {
+            $query->andWhere('student_subject_recheck.applied_date >= :fromDate', [':fromDate' => date('Y-m-d', strtotime($this->application_from_date))]);
+        }
+        if (!empty($this->application_to_date)) {
+            $query->andWhere('student_subject_recheck.applied_date <= :toDate', [':toDate' => date('Y-m-d', strtotime($this->application_to_date))]);
+        }
+        if (!empty($this->exam_from_date)) {
+            $query->andWhere('student_subject_recheck.exam_date >= :fromDate', [':fromDate' => date('Y-m-d', strtotime($this->exam_from_date))]);
+        }
+        if (!empty($this->exam_to_date)) {
+            $query->andWhere('student_subject_recheck.exam_date <= :toDate', [':toDate' => date('Y-m-d', strtotime($this->exam_to_date))]);
+        }
+        
+        if (!empty($this->exam_type)) {
+            $query->andWhere('student_subject_recheck.exam_type = :examType', [':examType' => $this->exam_type]);
+        }
+        
+        if (!empty($this->recheck_type)) {
+            $query->andWhere('student_subject_recheck.recheck_type = :recheckType', [':recheckType' => $this->recheck_type]);
+        }
+        
+        if (!empty($this->exam_year)) {
+            $query->andWhere('student_subject_recheck.exam_year = :examYear', [':examYear' => $this->exam_year]);
+        }else{
+            $query->andWhere('student_subject_recheck.exam_year = :examYear', [':examYear' => AcademicYear::getActiveAcademicYearCode(Stream::STREAM_1CODE)]);
+        }
+
+        if (!empty($this->enrollment_no)) {
+            $query->andWhere('student.enrollment_no = :enrollment_no', [':enrollment_no' => $this->enrollment_no]);
+        }
+
+        if (!empty($this->course_code)) {
+            $query->andWhere('student.course_code = :course_code', [':course_code' => $this->course_code]);
+        }
+
+        if (!empty($this->subject_code)) {
+            $query->andWhere('student_subject_recheck.subject_code = :subject_code', [':subject_code' => $this->subject_code]);
+        }
+
+        if (isset($params['offset']) && $params['offset'] >= 0) {
+            $query->offset($params['offset']);
+        }
+
+        if (isset($params['limit']) && $params['limit'] > 0) {
+            $query->limit($params['limit']);
+        }
+
+        if (isset($params['countOnly']) && $params['countOnly']) {
+            return $query->count();
+        }
+        //print_r($query->createCommand()->getRawSql());exit;
+        return $report = $query->asArray()->all();
+    }
+    
     public function searchRecheckFee($params) {
         $secondary = \common\models\Course::SECONDARY;
         $srSecondary = \common\models\Course::SENIOR_SECONDARY;
@@ -781,6 +877,18 @@ class PublicExamSearch extends \yii\base\Model {
         }
     }
 
+    public static function getRecheckRevalFeeHeader() {
+            return [
+                0 => 'Exam Year',
+                1 => 'Exam Month',
+                2 => 'RC',
+                3 => 'Course',
+                4 => 'Enrollment No',
+                5 => 'Subject',
+                6 => 'Applied Date',
+                ];
+    }
+        
     /**
      * Creates data provider instance with search query applied
      *
