@@ -167,7 +167,7 @@ class StudentSubjectRecheck extends BaseStudentSubjectRecheck
         }
     }
 
-    public static function saveData($submittedSubjects, $studentId, $params = [])
+    public static function saveOnDemandData($submittedSubjects, $studentId, $params = [])
     {
         if (empty($submittedSubjects) || empty($studentId)) {
             return false;
@@ -180,33 +180,17 @@ class StudentSubjectRecheck extends BaseStudentSubjectRecheck
         if (empty($studentModel)) {
             throw new \components\exceptions\AppException('No student found!!');
         }
-
-        $streamCode = \common\models\Stream::STREAM_1CODE;
-        if ($studentModel->course_code == \common\models\Course::SECONDARY) {
-            $streamCode = \common\models\Stream::STREAM_3CODE;
-        }
-        else {
-            $streamCode = \common\models\Stream::STREAM_4CODE;
-        }
         
-        $academicYearCode = \common\models\AcademicYear::getActiveAcademicYearCode($streamCode);
-        $blockCode = \common\models\Block::getActiveBlock($streamCode);
-        if(empty($blockCode)){
-            $lastActiveBlock = \common\models\Block::getLastActiveBlock($streamCode);
-            if(!empty($lastActiveBlock)){
-                $academicYearCode = $lastActiveBlock['academicYearCode'];
-                $blockCode = $lastActiveBlock['blockCode'];
-            }
-        }
-        
+        $exam_block = substr($params['accountSubHead'],2,3);
+        $exam_year = $params['examYear'];
         foreach ($submittedSubjects as $subjectCode => $type) {
             $model = new StudentRecheckSubject;
             $model->student_id = $studentId;
-            $model->academic_year_code = $academicYearCode;
-            $model->block_code = $blockCode;
+            $model->exam_year = $exam_year;
+            $model->exam_block = $exam_block;
             $model->subject_code = $subjectCode;
-            $model->exam_type = self::TYPE_ONDEMAND_EXAM;
-            $model->type = $type;
+            $model->exam_type = self::EXAM_TYPE_ONDEMAND;
+            $model->recheck_type = $type;
             $model->exam_date = ExamOnDemand::getExamDate($studentId, [
                                     'subjectCode' => $subjectCode,
                                     'examYear' => $params['examYear'],
@@ -232,29 +216,26 @@ class StudentSubjectRecheck extends BaseStudentSubjectRecheck
             throw new \components\exceptions\AppException('No student found!!');
         }
 
-        $blockCode = Block::getActiveBlock(Stream::STREAM_1CODE);
-        $academicYearCode = AcademicYear::getActiveAcademicYearCode(Stream::STREAM_1CODE);
-
-        if (empty($blockCode) || empty($academicYearCode)) {
-            throw new \components\exceptions\AppException("Oops!! no active public exam block or academic year found");
-        }
-
+         $exam_block = substr($params['accountSubHead'],2,3);
+         $exam_year = $params['examYear'];
+            
         foreach ($submittedSubjects as $subjectCode => $type) {
-            $model = new StudentRecheckSubject;
+           
+            $model = new StudentSubjectRecheck;
             $model->student_id = $studentId;
-            $model->academic_year_code = $academicYearCode;
-            $model->block_code = $blockCode;
+            $model->exam_year = $exam_year;
+            $model->exam_block = $exam_block;
             $model->subject_code = $subjectCode;
-            $model->exam_type = self::TYPE_PUBLIC_EXAM;
-            $model->type = $type;
-            $model->exam_date = StudentExamSubject::getExamDate($studentId, [
+            $model->exam_type = self::EXAM_TYPE_PUBLIC;
+            $model->recheck_type = $type;
+            $datesheet  = PublicExamDatesheet::findByKeys( [
                 'subjectCode' => $subjectCode,
-                'examYear' => $params['examYear'],
-                'accountSubHead' => $params['accountSubHead']
+                'examYear' => $exam_year,
+                'examBlock' => $exam_block,
+                'isOverseas' => $studentModel->admission_type
             ]);
-
-             if(!empty($examDate)){
-                $model->exam_date = substr($examDate['start_datetime'], 0, 10);
+            if(!empty($datesheet)){
+                $model->exam_date = $datesheet['theory_exam_date'];
             }
 
             $model->student_fees_id = !empty($params['feeId']) ? $params['feeId'] : NULL;

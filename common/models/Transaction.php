@@ -1394,13 +1394,13 @@ class Transaction extends BaseTransaction
                 $data = \yii\helpers\Json::decode($studentFeesModel->other_details);
                 if (!empty($data['submittedSubjects'])) {
                     if (!empty($data['publicExam']) && $data['publicExam'] == true) {
-                        StudentRecheckSubject::savePublicExamData($data['submittedSubjects'], $studentId, [
+                        StudentSubjectRecheck::savePublicExamData($data['submittedSubjects'], $studentId, [
                             'feeId' => $studentFeesModel->id,
                             'examYear' => $data['examYear'],
                             'accountSubHead' => $studentFeesModel->account_sub_head,
                         ]);
                     } else {
-                        StudentRecheckSubject::saveData($data['submittedSubjects'], $studentId, [
+                        StudentSubjectRecheck::saveOnDemandData($data['submittedSubjects'], $studentId, [
                             'feeId' => $studentFeesModel->id,
                             'examYear' => $data['examYear'],
                             'accountSubHead' => $studentFeesModel->account_sub_head,

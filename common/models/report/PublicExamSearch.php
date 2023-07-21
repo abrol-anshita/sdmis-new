@@ -131,6 +131,10 @@ class PublicExamSearch extends \yii\base\Model {
             $query->andWhere('student_subject_recheck.exam_year = :examYear', [':examYear' => AcademicYear::getActiveAcademicYearCode(Stream::STREAM_1CODE)]);
         }
 
+        if (!empty($this->exam_month)) {
+            $query->andWhere('student_subject_recheck.exam_block = :examBlock', [':examBlock' => $this->exam_month]);
+        }
+        
         if (!empty($this->enrollment_no)) {
             $query->andWhere('student.enrollment_no = :enrollment_no', [':enrollment_no' => $this->enrollment_no]);
         }

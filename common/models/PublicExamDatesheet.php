@@ -69,6 +69,23 @@ class PublicExamDatesheet extends BasePublicExamDatesheet
         if (isset($params['subjectCode'])) {
             $modelAQ->andWhere($tableName . '.subject_code =:subjectCode', [':subjectCode' => $params['subjectCode']]);
         }
+        
+        if (isset($params['examYear'])) {
+            $modelAQ->andWhere($tableName . '.exam_year =:examYear', [':examYear' => $params['examYear']]);
+        }
+        
+        if (isset($params['examBlock'])) {
+            $modelAQ->andWhere($tableName . '.exam_block =:examBlock', [':examBlock' => $params['examBlock']]);
+        }
+        
+        if (isset($params['examBlock'])) {
+            $modelAQ->andWhere($tableName . '.exam_block =:examBlock', [':examBlock' => $params['examBlock']]);
+        }
+        
+        if (isset($params['isOverseas'])) {
+            $modelAQ->andWhere($tableName . '.is_overseas =:isOverseas', [':isOverseas' => $params['isOverseas']]);
+        }
+
 
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
@@ -86,5 +103,10 @@ class PublicExamDatesheet extends BasePublicExamDatesheet
     public static function findBySubjectCode($subjectCode, $params = [])
     {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['subjectCode' => $subjectCode], $params));
+    }
+    
+    public static function findByKeys($params = [])
+    {
+        return self::findByParams($params);
     }
 }
