@@ -271,5 +271,34 @@ class StudentSubjectRecheck extends BaseStudentSubjectRecheck
         }
         return false;
     }
+    
+    public static function getPublicExamBlocks(){
+        return[
+            '104' => '1 - April',
+            '110' => '2 - October'
+        ];
+    }
+    
+    public static function getOnDemandBlocks(){
+        return[
+            '101' => 'A - Jan',
+            '102' => 'A - Feb',
+            '103' => 'A - Mar',
+            '106' => 'A - Jun',
+            '107' => 'A - Jul',
+            '108' => 'A - Aug',
+            '109' => 'A - Sep',
+            '112' => 'A - Dec',
+            '201' => 'B - Jan',
+            '202' => 'B - Feb',
+            '203' => 'B - Mar',
+            '206' => 'B - Jun',
+            '207' => 'B - Jul',
+            '208' => 'B - Aug',
+            '209' => 'B - Sep',
+            '212' => 'B - Dec',
+           
+        ];
+    }
 
 }

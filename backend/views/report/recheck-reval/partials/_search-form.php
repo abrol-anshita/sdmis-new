@@ -3,15 +3,17 @@
 use common\models\report\PublicExamSearch;
 use common\models\StudentRecheckSubject;
 use common\models\StudentExamSubject;
+use yii\helpers\Url;
 
 $this->registerJs('CommonStudentController.createUpdate();');
 $searchParams = Yii::$app->request->queryParams;
-
+$searchParams['PublicExamSearch']['recheck_type'] = $isRecheckReval;
+$searchParams['PublicExamSearch']['exam_type'] = $examType;
 $form = \yii\bootstrap\ActiveForm::begin([
             'id' => 'publicExamSearchForm',
             'method' => 'GET',
         ]);
-$showSearchCls = (isset($searchParams['AccountSearchForm']) && array_filter($searchParams['AccountSearchForm'])) ? "" : "hide";
+$showSearchCls = (isset($searchParams['PublicExamSearch']) && array_filter($searchParams['PublicExamSearch'])) ? "" : "hide";
 ?>
 <div class="filters-wrapper adm-u-pad7_10 <?= $showSearchCls ?>">
     <div class="adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col4 col4--withButton">
@@ -38,10 +40,7 @@ $showSearchCls = (isset($searchParams['AccountSearchForm']) && array_filter($sea
                         $form->field($model, 'exam_month', [
                             'template' => "{label}\n{input}\n{hint}\n{error}",
                         ])
-                        ->dropDownList([
-                            common\models\PublicExamAttendance::APRIL_EXAM => 'April',
-                            common\models\PublicExamAttendance::OCTOBER_EXAM => 'October',
-                        ], ['class' => 'chzn-select', 'prompt' => 'Exam Month']
+                        ->dropDownList($examMonths, ['class' => 'chzn-select', 'prompt' => 'Exam Month']
                         )->label(FALSE);
                     ?>
                 </div>
@@ -165,18 +164,12 @@ $showSearchCls = (isset($searchParams['AccountSearchForm']) && array_filter($sea
             <div class="adm-c-button cml-10">
                 <?= \yii\helpers\Html::submitButton('Search', ['class' => 'btn theme-button adm-u-pad15_22 text-light mb-1','style'=>'background-color: #2e3281' , 'type' => 'submit']) ?>
                 <?php
-                $link = '#';
-                    if($exportCheck == \common\models\StudentRecheckSubject::EXPORT_RECHECK_PUBLIC_EXAM){
-                        $link = "/report/public-exam/recheck-fee-export";
-                    }elseif($exportCheck == \common\models\StudentRecheckSubject::EXPORT_RE_EVAL_PUBLIC_EXAM){
-                        $link = "/report/public-exam/re-eval-fee-export";
-                    }elseif($exportCheck == \common\models\StudentRecheckSubject::EXPORT_RECHECK_ON_DEMAND){
-                        $link = "/report/public-exam/recheck-fee-export-on-demand";
-                    }elseif($exportCheck == \common\models\StudentRecheckSubject::EXPORT_RE_EVAL_ON_DEMAND){
-                        $link = "/report/public-exam/re-eval-fee-export-on-demand";
-                    }
+                $link = "/report/recheck-reval/recheck-fee-export/";
+                $url =  Url::toRoute([$link, $searchParams]) ;
                 ?>
-            <input type="submit" class="btn theme-button adm-u-pad15_22 text-light mb-1 exportStudent" style="background-color: #2e3281" value="Export" formaction="<?= $link; ?>">
+                
+                 <?= \yii\helpers\Html::a('Export', $url, ['class' => 'btn theme-button adm-u-pad15_22 text-light mb-1 exportStudent', 'style'=>'background-color: #2e3281', 'type' => 'reset']) ?>
+            
             <?= \yii\helpers\Html::a('Reset', $target, ['class' => 'btn btn-dark  adm-u-pad15_22 mb-1 resetForm', 'style'=>'color: #fff', 'type' => 'reset']) ?>
        </div>
     </div>

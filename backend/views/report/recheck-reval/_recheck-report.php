@@ -3,7 +3,10 @@
 use \yii\helpers\Url;
 use yii\widgets\LinkPager;
 
-$this->title = 'Recheck Report Public Exam';
+
+$examTitle = $examType == \common\models\StudentSubjectRecheck::EXAM_TYPE_ONDEMAND ? "On Demand"  :"Public Exam" ;
+$recheckTitle = $isRecheckReval == \common\models\StudentSubjectRecheck::TYPE_RECHECK ? "Recheck Report "  :"Reval Report " ;
+$this->title = $recheckTitle . $examTitle;
 
 $this->params['breadcrumb'][] = ['label' => 'Dashboard / Report', 'url' => Url::toRoute(['home/index'])];
 $this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
@@ -11,6 +14,13 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
 
 
 $this->registerJs("ReportController.summary()");
+
+$examMonths = \common\models\StudentSubjectRecheck::getPublicExamBlocks();
+if($examType == \common\models\StudentSubjectRecheck::EXAM_TYPE_ONDEMAND){
+    $examMonths = \common\models\StudentSubjectRecheck::getOnDemandBlocks();
+}
+
+
 ?>
 <!-- Main container -->
 <?= \backend\widgets\breadcrumb\BreadcrumbWidget::widget() ?>
@@ -26,21 +36,28 @@ $this->registerJs("ReportController.summary()");
                     'model' => $model, 
                     'target' => 'recheck-report-public-exam',
                     'isRecheckReval' => $isRecheckReval,
-                    'exportCheck' => $exportCheck
+                    'exportCheck' => $exportCheck,
+                    'examType' => $examType,
+                    'examMonths' => $examMonths
                 ]) ?>
             </div>
             <div class="adm-c-tabbing adm-c-tabbing-xs design5 withBorder flash_message-ajax">
                 <ul class="adm-c-tabbing__nav js-navTabs nav-tabs nav u-flexed">
+                    <?php if($examType == \common\models\StudentSubjectRecheck::EXAM_TYPE_PUBLIC) : ?>
                     <li><a class="adm-c-tabbing__nav__link  active" href="<?= \yii\helpers\Url::toRoute(['report/recheck-reval/recheck-report-public-exam']) ?>">Recheck Report Public Exam</a></li>
                     <li><a class="adm-c-tabbing__nav__link  " href="<?= \yii\helpers\Url::toRoute(['report/recheck-reval/re-eval-report-public-exam']) ?>">Re-evaluation Report Public Exam</a></li>   
-                    
+                     <?php endif; ?>
+                    <?php if($examType == \common\models\StudentSubjectRecheck::EXAM_TYPE_ONDEMAND) : ?>
+                    <li><a class="adm-c-tabbing__nav__link  active" href="<?= \yii\helpers\Url::toRoute(['report/recheck-reval/recheck-report-on-demand']) ?>">Recheck Report On Demand</a></li>
+                    <li><a class="adm-c-tabbing__nav__link  " href="<?= \yii\helpers\Url::toRoute(['report/recheck-reval/re-eval-report-on-demand']) ?>">Re-evaluation Report On Demand</a></li>   
+                    <?php endif; ?>
                 </ul>
-
+               
                 <div class="adm-c-readOnly__screen design1">
                  <div class="adm-c-sectionHeader design4">
                     <div class="adm-c-sectionHeader__container">
                         <div class="adm-c-sectionHeader__label">
-                        <div class="adm-c-sectionHeader__label__title fs16__medium">Recheck Report Public Exam</div>
+                        <div class="adm-c-sectionHeader__label__title fs16__medium">Recheck Report <?= $examType == \common\models\StudentSubjectRecheck::EXAM_TYPE_ONDEMAND ? "On Demand"  :"Public Exam" ?></div>
                         </div>
                     </div>
                  </div>
@@ -67,12 +84,12 @@ $this->registerJs("ReportController.summary()");
                                         <tr>
                                                     <td><?= $i++; ?></td>
                                                     <td><?= $report['exam_year'] ?></td>
-                                                     <td><?= $report['block_code'] == common\models\Block::STREAM_1BLOCK_1_CODE ? '1 - April' : '2 - October' ?></td>
+                                                    <td><?= $examMonths[$report['exam_block']] ?></td>
                                                     <td><?= $report['region_code'].' - '.$report['region_name'] ?></td>
                                                     <td><?= $report['courseName'] ?></td>
                                                     <td><?= $report['enrollment_no'] ?></td>
                                                     <td><?= $report['subject_Code'].' - '.$report['subjectName'] ?></td>
-                                                    <td><?= $report['dateofapplication'] ?></td>
+                                                    <td><?= date('d-m-Y', strtotime($report['dateofapplication'])) ?></td>
                                                 </tr>
                                         <?php endforeach; ?>
                                         <?php else:?>

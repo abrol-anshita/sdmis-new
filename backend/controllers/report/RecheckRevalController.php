@@ -44,12 +44,10 @@ class RecheckRevalController extends \backend\controllers\AdminController
         if (!empty($this->regionalCode)) {
             $model->regional_code = $this->regionalCode;
         }
-//        $model->exam_type = StudentRecheckSubject::TYPE_PUBLIC_EXAM;
-//        $model->type = StudentRecheckSubject::TYPE_RECHECK;
         $params['forceCache'] = true;
         $params['cacheTime'] = \common\components\caching\base\Cache::CACHE_FOR_1HR;
-        $params['examType'] = StudentSubjectRecheck::EXAM_TYPE_PUBLIC;;
-        $params['type'] = StudentSubjectRecheck::TYPE_RECHECK;
+        $model->exam_type  = StudentSubjectRecheck::EXAM_TYPE_PUBLIC;
+        $model->recheck_type = StudentSubjectRecheck::TYPE_RECHECK;
         $recordCountParams = $params;
         $recordCountParams['countOnly'] = true;
         $recordCountAll = $model->searchRecheckRevalFee(\yii\helpers\ArrayHelper::merge(Yii::$app->request->queryParams, $recordCountParams));
@@ -65,6 +63,7 @@ class RecheckRevalController extends \backend\controllers\AdminController
                     'pages' =>  $pages,
                     'isRecheckReval' => \common\models\StudentSubjectRecheck::TYPE_RECHECK,
                     'exportCheck' => \common\models\StudentSubjectRecheck::EXPORT_RECHECK_PUBLIC_EXAM, 
+                    'examType' => StudentSubjectRecheck::EXAM_TYPE_PUBLIC
         ]);
          
     }
@@ -77,12 +76,10 @@ class RecheckRevalController extends \backend\controllers\AdminController
         if (!empty($this->regionalCode)) {
             $model->regional_code = $this->regionalCode;
         }
-//        $model->exam_type = StudentRecheckSubject::TYPE_PUBLIC_EXAM;
-//        $model->type = StudentRecheckSubject::TYPE_RECHECK;
         $params['forceCache'] = true;
         $params['cacheTime'] = \common\components\caching\base\Cache::CACHE_FOR_1HR;
-        $params['examType'] = StudentSubjectRecheck::EXAM_TYPE_PUBLIC;;
-        $params['type'] = StudentSubjectRecheck::TYPE_REVALUATE;
+        $model->exam_type  = StudentSubjectRecheck::EXAM_TYPE_PUBLIC;;
+        $model->recheck_type = StudentSubjectRecheck::TYPE_REVALUATE;
         $recordCountParams = $params;
         $recordCountParams['countOnly'] = true;
         $recordCountAll = $model->searchRecheckRevalFee(\yii\helpers\ArrayHelper::merge(Yii::$app->request->queryParams, $recordCountParams));
@@ -98,6 +95,7 @@ class RecheckRevalController extends \backend\controllers\AdminController
                     'pages' =>  $pages,
                     'isRecheckReval' => \common\models\StudentSubjectRecheck::TYPE_REVALUATE,
                     'exportCheck' => \common\models\StudentSubjectRecheck::EXPORT_RE_EVAL_PUBLIC_EXAM, 
+                    'examType' => StudentSubjectRecheck::EXAM_TYPE_PUBLIC   
         ]);
     }
 
@@ -108,12 +106,10 @@ class RecheckRevalController extends \backend\controllers\AdminController
         if (!empty($this->regionalCode)) {
             $model->regional_code = $this->regionalCode;
         }
-//        $model->exam_type = StudentRecheckSubject::TYPE_PUBLIC_EXAM;
-//        $model->type = StudentRecheckSubject::TYPE_RECHECK;
         $params['forceCache'] = true;
         $params['cacheTime'] = \common\components\caching\base\Cache::CACHE_FOR_1HR;
-        $params['examType'] = StudentSubjectRecheck::EXAM_TYPE_ONDEMAND;;
-        $params['type'] = StudentSubjectRecheck::TYPE_RECHECK;
+        $model->exam_type = StudentSubjectRecheck::EXAM_TYPE_ONDEMAND;;
+        $model->recheck_type = StudentSubjectRecheck::TYPE_RECHECK;
         $recordCountParams = $params;
         $recordCountParams['countOnly'] = true;
         $recordCountAll = $model->searchRecheckRevalFee(\yii\helpers\ArrayHelper::merge(Yii::$app->request->queryParams, $recordCountParams));
@@ -129,7 +125,7 @@ class RecheckRevalController extends \backend\controllers\AdminController
                     'pages' =>  $pages,
                     'isRecheckReval' => \common\models\StudentSubjectRecheck::TYPE_RECHECK,
                     'exportCheck' => \common\models\StudentSubjectRecheck::EXPORT_RECHECK_ON_DEMAND, 
-                    'isOnDemad' => 1
+                    'examType' => StudentSubjectRecheck::EXAM_TYPE_ONDEMAND
         ]);
          
     }
@@ -141,12 +137,10 @@ class RecheckRevalController extends \backend\controllers\AdminController
         if (!empty($this->regionalCode)) {
             $model->regional_code = $this->regionalCode;
         }
-//        $model->exam_type = StudentRecheckSubject::TYPE_PUBLIC_EXAM;
-//        $model->type = StudentRecheckSubject::TYPE_RECHECK;
         $params['forceCache'] = true;
-        $params['cacheTime'] = \common\components\caching\base\Cache::CACHE_FOR_1HR;
-        $params['examType'] = StudentSubjectRecheck::EXAM_TYPE_ONDEMAND;;
-        $params['type'] = StudentSubjectRecheck::TYPE_RECHECK;
+        $params['cachee2oTime'] = \common\components\caching\base\Cache::CACHE_FOR_1HR;
+        $model->exam_type = StudentSubjectRecheck::EXAM_TYPE_ONDEMAND;;
+        $model->recheck_type = StudentSubjectRecheck::TYPE_RECHECK;
         $recordCountParams = $params;
         $recordCountParams['countOnly'] = true;
         $recordCountAll = $model->searchRecheckRevalFee(\yii\helpers\ArrayHelper::merge(Yii::$app->request->queryParams, $recordCountParams));
@@ -161,36 +155,47 @@ class RecheckRevalController extends \backend\controllers\AdminController
                     'reports' => $report,
                     'pages' =>  $pages,
                     'isRecheckReval' => \common\models\StudentSubjectRecheck::TYPE_REVALUATE,
-                    'exportCheck' => \common\models\StudentSubjectRecheck::EXPORT_RE_EVAL_ON_DEMAND
+                    'exportCheck' => \common\models\StudentSubjectRecheck::EXPORT_RE_EVAL_ON_DEMAND,
+                     'examType' => StudentSubjectRecheck::EXAM_TYPE_ONDEMAND
                 ]);
     }
     
     public function actionRecheckFeeExport()
     {
         try {
+           $queryParams = Yii::$app->request->queryParams[1]['PublicExamSearch'];
+           $exam_type = $queryParams['exam_type'];
+           $recheck_type = $queryParams['recheck_type'];
             $model = new PublicExamSearch;
+            if($exam_type == \common\models\StudentSubjectRecheck::EXAM_TYPE_ONDEMAND){
+                $examMonths = \common\models\StudentSubjectRecheck::getOnDemandBlocks();
+            }else{
+               $examMonths = \common\models\StudentSubjectRecheck::getPublicExamBlocks(); 
+            }
             if (!empty($model->regionalCode)) {
                 $model->regional_code = $this->regionalCode;
             }
-            $studentData = $model->searchRecheckRevalFee(Yii::$app->request->queryParams);
+//            $model->exam_type = $exam_type;
+//            $model->recheck_type = $recheck_type;
+            $model->attributes = $queryParams;
+          
+            $studentData = $model->searchRecheckRevalFee($queryParams);
             $filename = "student_recheck_fee" . time() . '.csv';
-            $headerFields = PublicExamSearch::getExamFeeHeader(PublicExamSearch::TYPE_RECHECK_FEE);
+            $headerFields = PublicExamSearch::getRecheckRevalFeeHeader();
             $output = "";
             for ($f = 0; $f < count($headerFields); $f++) {
                 $output .= '"' . $headerFields[$f] . '",';
             }
             $output .= "\r\n";
-
             if (!empty($studentData)) {
                 foreach ($studentData as $student) {
                     $output .= '"' . $student['exam_year'] . '",';
-                    $exam_month = $student['block_code'] == \common\models\Block::STREAM_1BLOCK_1_CODE ? 'April' : 'October'; 
-                    $output .= '"' . $exam_month . '",';
+                    $output .= '"' . $examMonths[$student['exam_block']] . '",';
                     $output .= '"' . $student['region_code'].' - '. $student['region_name'] . '",';
                     $output .= '"' . $student['courseName'] . '",';
                     $output .= '"' . $student['enrollment_no'] . '",';
                     $output .= '"' . $student['subject_Code'].' - '.$student['subjectName'] . '",';
-                    $output .= '"' . $student['dateofapplication'] . '",';
+                    $output .= '"' . date('d-m-Y', strtotime($student['dateofapplication'])) . '",';
                     $output .= "\r\n";
                 }
             }
@@ -203,47 +208,7 @@ class RecheckRevalController extends \backend\controllers\AdminController
         }
     }
     
-    public function actionReEvalFeeExport()
-    {
-        try {
-            $model = new PublicExamSearch;
-            if (!empty($model->regionalCode)) {
-                $model->regional_code = $this->regionalCode;
-            }
-            $studentData = $model->searchReevalFee(Yii::$app->request->queryParams);
-            $filename = "student_re-eval_fee" . time() . '.csv';
-            $headerFields = PublicExamSearch::getExamFeeHeader(PublicExamSearch::TYPE_REEVAL_FEE);
-            $output = "";
-            for ($f = 0; $f < count($headerFields); $f++) {
-                $output .= '"' . $headerFields[$f] . '",';
-            }
-            $output .= "\r\n";
-
-            if (!empty($studentData)) {
-                foreach ($studentData as $student) {
-                    $output .= '"' . $student['region_code'].'-'. $student['region_name'] . '",';
-                    $output .= '"' . $student['courseName'] . '",';
-                    $output .= '"' . $student['enrollment_no'] . '",';
-                    $output .= '"' . $student['subject_Code'].'-'.$student['subjectName'] . '",';
-                    // $output .= '"' . $student['exam_date'] . '",';
-                    $output .= '"' . $student['block_code'] . '",';
-                    $exam_month = $student['block_code'] == \common\models\Block::STREAM_1BLOCK_1_CODE ? 'April' : 'October'; 
-                    $output .= '"' . $exam_month . '",';
-                    $output .= '"' . $student['dateofapplication'] . '",';
-                    $output .= '"' . $student['academic_year_code'] . '",';
-                    $output .= '"' . $student['AccountHead'] . '",';
-                    $output .= "\r\n";
-                }
-            }
-            $response = Yii::$app->getResponse();
-            $response->setDownloadHeaders($filename);
-            $response->content = $output;
-        }
-        catch (\Exception $ex) {
-            throw new \components\exceptions\AppException($ex->getMessage());
-        }
-    }
-
+  
     public function actionRecheckFeeExportOnDemand()
     {
         // try {
@@ -387,133 +352,6 @@ class RecheckRevalController extends \backend\controllers\AdminController
         catch (\Exception $ex) {
             throw new \components\exceptions\AppException($ex->getMessage());
         }
-    }
-
-    public function actionTma()
-    {
-        $model = new PublicExamSearch;
-        if (!empty($this->regionalCode)) {
-            $model->regional_code = $this->regionalCode;
-        }
-        $dataProvider = $model->searchTma(Yii::$app->request->queryParams);
-        return $this->render('_tma-report', [
-                    'model' => $model,
-                    'reports' => $dataProvider
-        ]);
-    }
-
-    public function actionTmaExport()
-    {
-        try {
-            $model = new PublicExamSearch;
-            if (!empty($model->regionalCode)) {
-                $model->regional_code = $this->regionalCode;
-            }
-            $studentData = $model->searchTma(Yii::$app->request->queryParams);
-            $filename = "student_tma_fee" . time() . '.csv';
-            $headerFields = PublicExamSearch::getExamFeeHeader(PublicExamSearch::TYPE_TMA_FEE);
-            $output = "";
-            for ($f = 0; $f < count($headerFields); $f++) {
-                $output .= '"' . $headerFields[$f] . '",';
-            }
-            $output .= "\r\n";
-
-            if (!empty($studentData)) {
-                foreach ($studentData as $student) {
-                    $subjectCode = explode("-", $student['subjectName']);
-                    $output .= '"' . $student['regional'] . '",';
-                    $output .= '"' . $student['courseName'] . '",';
-                    $output .= '"' . $subjectCode[1] . '",';
-                    $output .= '"' . $student['subjectName'] . '",';
-                    $output .= '"' . $student['enrollmentNo'] . '",';
-                    $output .= '"' . date('d-m-Y', $student['feeDate']) . '",';
-                    $output .= '"' . $student['totalFee'] . '",';
-                    $output .= "\r\n";
-                }
-            }
-            $response = Yii::$app->getResponse();
-            $response->setDownloadHeaders($filename);
-            $response->content = $output;
-        }
-        catch (\Exception $ex) {
-            throw new \components\exceptions\AppException($ex->getMessage());
-        }
-    }
-
-    public function actionTmaFeeReceipt($enrollmentNo)
-    {
-        $studentModel = Student::findByKeys([
-                    'enrollmentNumber' => $enrollmentNo
-        ]);
-        $tmaSubjects = StudentSubject::findByStudentId($studentModel['id'], [
-                    'selectCols' => ['student_subject.*', 'subject.name as subjectName'],
-                    'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
-                    'joinWithSubject' => 'innerJoin',
-                    'isTma' => StudentSubject::IS_TMA_YES,
-                    'orderBy' => ['subject.name' => SORT_ASC]
-        ]);
-        if (empty($tmaSubjects)) {
-            throw new \components\exceptions\AppException("No TMA subjects found");
-        }
-        $tmaFeeStatusPaid = StudentFee::checkStudentFeeStatus([
-                    'studentId' => $studentModel['id'],
-                    'module' => StudentFee::MODULE_TMA_FEE
-        ]);
-        if (empty($tmaFeeStatusPaid)) {
-            throw new \components\exceptions\AppException("No TMA fee not paid !!");
-        }
-        $studentTmaFee = StudentFee::getStudentTmaFeeByStudentId($studentModel['id']);
-        if (empty($studentTmaFee)) {
-            throw new \components\exceptions\AppException("No TMA fee not paid !!");
-        }
-        $transaction = \common\models\Transaction::findByStudentId($studentModel['id'], [
-                    'studentFeeId' => $studentTmaFee['id'],
-                    'payStatus' => \common\models\Transaction::TYPE_STATUS_PAID,
-        ]);
-
-        return $this->renderPartial('@common/views/receipt/tma_receipt.php', [
-                    'studentModel' => $studentModel,
-                    'studentFee' => $studentTmaFee,
-                    'subjects' => $tmaSubjects,
-                    'transaction' => $transaction
-        ]);
-    }
-    
-    public function actionAdmissionCourseWise()
-    {
-
-        ini_set("memory_limit", "-1");
-        set_time_limit(0);       
-        
-        $model = new PublicExamSearch;
-        
-        
-        if (!empty($this->regionalCode)) {
-            $model->regional_code = $this->regionalCode;
-        }
-        $dataProvider = $model->searchAdmissionCourseWise(Yii::$app->request->queryParams);
-
-        return $this->render('_admission-report-course', [
-                    'model' => $model,
-                    'reports' => $dataProvider
-        ]);
-    }
-    
-    public function actionAdmissionSubjectWise()
-    {
-        ini_set("memory_limit", "-1");
-        set_time_limit(0);
-        $model = new PublicExamSearch;
-        $model->regional_code = \common\models\Regional::REGION_CODE_HYDERABAD;
-        if(!empty($this->regionalCode)){
-            $model->regional_code = $this->regionalCode;
-        }
-        $dataProvider = $model->searchAdmissionSubjectWise(Yii::$app->request->queryParams);
-        
-        return $this->render('_admission-report-subject', [
-                    'model' => $model,
-                    'reports' => $dataProvider
-        ]);
     }
 
 }
