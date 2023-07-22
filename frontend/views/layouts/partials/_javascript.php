@@ -1,5 +1,5 @@
 <?php if (isset(\Yii::$app->params['applicationEnv']) && \Yii::$app->params['applicationEnv'] === 'PROD'): ?>
-    <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/deploy/app.min.js?rel=<?= Yii::$app->params['cacheBustingTimestamp'] ?>"></script>
+    <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/deploy/app.min.js?rel=<?= Yii::$app->params['cacheBustingTimestamp'] ?>" integrity="sha384-5DuXvdptO+cPhI2zke9IbWJQlbB/hnC4Qc10NOdl6czSRT5w7e+LnuoVvpgFmJ76" crossorigin="anonymous"></script>
 <?php else: ?>
     <script type="text/javascript" src="<?= Yii::$app->params['staticHttpPath'] ?>/dist/plugins/jquery/js/jquery.min.js"></script>
     <script type="text/javascript" src="<?= Yii::$app->params['staticHttpPath'] ?>/dist/plugins/dropzone/dropzone.min.js"></script>

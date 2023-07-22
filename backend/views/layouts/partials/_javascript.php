@@ -1,5 +1,5 @@
 <?php if (isset(\Yii::$app->params['applicationEnv']) && \Yii::$app->params['applicationEnv'] === 'PROD'): ?>
-    <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/deploy/app.min.js?rel=<?= Yii::$app->params['cacheBustingTimestamp']?>"></script>
+    <script type="text/javascript" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/deploy/app.min.js?rel=<?= Yii::$app->params['cacheBustingTimestamp']?>" integrity="sha384-58I6kj/poXA1Pip8vp1t2zg3wyhSQNzg8xeZPH80EUrPZfCA25hSMc3mi5zBvk+1" crossorigin="anonymous"></script>
 <?php else: ?>
 
     <!-- Begin Core Plugins -->
