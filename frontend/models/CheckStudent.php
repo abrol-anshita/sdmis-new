@@ -13,17 +13,30 @@ class CheckStudent extends Model
     public $name;
     public $father_name;
     public $mother_name;
-
+    public $google_recapcha_response;
 
     /**
      * {@inheritdoc}
      */
+    public function beforeValidate()
+    {
+        //Verify Re-Captcha only for Production Environments
+        if (!\components\Helper::isDevlopmentApplication()) {
+            $googleValidation = $this->validateGoogleReCaptcha($this->google_recapcha_response);
+            if(!$googleValidation){
+                return false;
+            }
+        }
+
+        return parent::beforeValidate();
+    }
     public function rules()
     {
         return [
             [['name'], 'required'],
             [['name', 'father_name', 'mother_name'], 'trim'],
-            [['name', 'father_name', 'mother_name'], 'string']
+            [['name', 'father_name', 'mother_name'], 'string'],
+            [['google_recapcha_response'], 'string']
         ];
     }
 
@@ -128,5 +141,14 @@ class CheckStudent extends Model
         // die;
 
         return (new \common\models\caching\ModelCache(self::className(), $params))->getOrSet($query, $returnAllOrOne);
+    }
+    
+    public function validateGoogleReCaptcha($token)
+    {
+        $response =  Yii::$app->googleReCaptcha->verify($token);
+        if(!$response){
+            $this->addError('googleReCaptcha', 'Google Re-Captcha Verfication Failed.');
+        }
+        return $response;
     }
 }

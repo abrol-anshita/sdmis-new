@@ -9,6 +9,7 @@
    $this->title = 'Login';
    $this->params['breadcrumbs'][] = $this->title;
    ?>
+<?= $this->render('@common/views/google-re-captcha/google-re-captcha.php') ?>
 <?= $this->render('/layouts/partials/flash-message.php') ?>
 <div class="adm-c-login__container themeClr-1  adm-c-login__container-xs">
 <div class="container-fluid">
@@ -54,7 +55,7 @@
          <?php
             $form = ActiveForm::begin(['id' => 'admin-login-form',
                 'options' => [
-                'class' => 'login__content-form',
+                'class' => 'login__content-form js-google-re-captcha',
                 'autocomplete' => 'off'
                 ],
             ]);
@@ -71,7 +72,10 @@
                 'autocomplete' => 'off',
                 'placeholder' => 'Enter registered email'
             ])->label('Email');
-        ?>                         
+        ?> 
+          <!-- recaptcha-token -->
+        <?php echo Html::activeHiddenInput($model, 'google_recapcha_response',['id' => 'google_recapcha_response']) ?>
+
         <div class="form-actions buttons-multiple  cmt-20">
             <?= Html::submitButton('Submit', ['class' => 'btn btn-primary adm-u-pad10_30 theme-button mb-3', 'name' => 'login-button']) ?>
         </div>

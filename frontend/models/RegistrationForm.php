@@ -197,7 +197,12 @@ class RegistrationForm extends \yii\base\Model
     public $is_ai_register;
     public $is_api;    
     public $created_by;
+
     public $selected_category;
+
+
+    public $google_recapcha_response;
+    
 
     const SCENARIO_FIRST_STEP = 'firstStep';
     const SCENARIO_SECOND_STEP = 'secondStep';
@@ -219,10 +224,24 @@ class RegistrationForm extends \yii\base\Model
     const PROJECT_JEU_PASSWORD = 'JEU@123';
     const PROJECT_CH_PASSWORD = 'CH@2023';
     
+    public function beforeValidate()
+    {
+        //Verify Re-Captcha only for Production Environments
+        if (!\components\Helper::isDevlopmentApplication()) {
+            $googleValidation = $this->validateGoogleReCaptcha($this->google_recapcha_response);
+            if(!$googleValidation){
+                return false;
+            }
+        }
+
+        return parent::beforeValidate();
+    }
+    
     public function rules()
     {
         return [
             [['email', 'name', 'father_name', 'mother_name'], 'filter', 'filter' => 'trim'],
+            [['google_recapcha_response'], 'string'],
             [['state_code', 'course_code', 'identity_type', 'stream_code', 'identity_no'], 'required', 'on' => self::SCENARIO_FIRST_STEP],
             //            ['study_center_country', 'required', 'when' => function ($model) {
             //                    return $model->stream_code == Stream::STREAM_1CODE;
@@ -2692,5 +2711,14 @@ class RegistrationForm extends \yii\base\Model
         //        var_dump($filePath);die;
         //        unlink($filePath);
         return $response = ['success' => 1, 'extension' => $extension, 'fileName' => $fileName, 'media' => $awsResponse];
+    }
+    
+    public function validateGoogleReCaptcha($token)
+    {
+        $response =  Yii::$app->googleReCaptcha->verify($token);
+        if(!$response){
+            $this->addError('googleReCaptcha', 'Google Re-Captcha Verfication Failed.');
+        }
+        return $response;
     }
 }

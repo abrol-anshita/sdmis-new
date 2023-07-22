@@ -21,12 +21,27 @@ class VideoGallerySearch extends Model
     public $course_code;
     public $subject_code;
     public $is_chapter;
+    public $google_recapcha_response;
+    
+    public function beforeValidate()
+    {
+        //Verify Re-Captcha only for Production Environments
+        if (!\components\Helper::isDevlopmentApplication()) {
+            $googleValidation = $this->validateGoogleReCaptcha($this->google_recapcha_response);
+            if(!$googleValidation){
+                return false;
+            }
+        }
 
+        return parent::beforeValidate();
+    }
+    
     public function rules()
     {
         return [
             [['status', 'course_code', 'medium_code', 'is_chapter', 'subject_code'], 'integer'],
-            ['title', 'string']
+            ['title', 'string'],
+            [['google_recapcha_response'], 'string']
         ];
     }
 
@@ -98,5 +113,13 @@ class VideoGallerySearch extends Model
         }
         return $list;
     }
-
+         
+    public function validateGoogleReCaptcha($token)
+    {
+        $response =  Yii::$app->googleReCaptcha->verify($token);
+        if(!$response){
+            $this->addError('googleReCaptcha', 'Google Re-Captcha Verfication Failed.');
+        }
+        return $response;
+    }
 }

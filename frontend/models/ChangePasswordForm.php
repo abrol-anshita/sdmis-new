@@ -14,7 +14,7 @@ class ChangePasswordForm extends Model
     public $current_password;
     public $new_password;
     public $confirm_new_password;
-
+    public $google_recapcha_response;
     /**
      * @var \common\models\User
      */
@@ -24,13 +24,29 @@ class ChangePasswordForm extends Model
     /**
      * {@inheritdoc}
      */
+     public function beforeValidate()
+    {
+        //Verify Re-Captcha only for Production Environments
+        if (!\components\Helper::isDevlopmentApplication()) {
+            $googleValidation = $this->validateGoogleReCaptcha($this->google_recapcha_response);
+            if(!$googleValidation){
+                return false;
+            }
+        }
+
+        return parent::beforeValidate();
+    }
+    
     public function rules()
     {
         return [
             [['current_password', 'new_password', 'confirm_new_password'], 'required'],
             ['confirm_new_password', 'compare', 'compareAttribute' => 'new_password'],
             ['current_password', 'validatePassword'],
-            ['new_password', 'match', 'pattern' => Helper::passwordRegex(), 'message' => 'Password must be 8 character long, contain at least one lower and upper case character, one special character and a digit.'],
+
+            [['google_recapcha_response'], 'string'],
+            ['new_password', 'match', 'pattern' => Helper::passwordRegex(), 'message' => 'Password must be 8 chanacter long, contain at least one lower and upper case chanacter, one special character and a digit.'],
+
         ];
     }
 
@@ -75,5 +91,14 @@ class ChangePasswordForm extends Model
             $this->_student = Student::findIdentity(Yii::$app->student->identity->id);
         }
         return $this->_student;
+    }
+     
+    public function validateGoogleReCaptcha($token)
+    {
+        $response =  Yii::$app->googleReCaptcha->verify($token);
+        if(!$response){
+            $this->addError('googleReCaptcha', 'Google Re-Captcha Verfication Failed.');
+        }
+        return $response;
     }
 }

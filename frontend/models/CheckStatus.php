@@ -13,11 +13,24 @@ class CheckStatus extends Model
     public $email;
     public $reference_no;
     public $enrollment_no;
-
+    public $google_recapcha_response;
 
     /**
      * {@inheritdoc}
      */
+    public function beforeValidate()
+    {
+        //Verify Re-Captcha only for Production Environments
+        if (!\components\Helper::isDevlopmentApplication()) {
+            $googleValidation = $this->validateGoogleReCaptcha($this->google_recapcha_response);
+            if(!$googleValidation){
+                return false;
+            }
+        }
+
+        return parent::beforeValidate();
+    }
+    
     public function rules()
     {
         return [
@@ -25,6 +38,7 @@ class CheckStatus extends Model
             ['email', 'email'],
             ['reference_no', 'string'],
             ['enrollment_no', 'string'],
+            [['google_recapcha_response'], 'string'],
 //            ['email', 'required', 'when' => function ($model) {
 //                return $model->reference_no == NULL;
 //            }, 'whenClient' => "function (attribute, value) {
@@ -56,5 +70,14 @@ class CheckStatus extends Model
         }
         
         return true;
+    }
+    
+    public function validateGoogleReCaptcha($token)
+    {
+        $response =  Yii::$app->googleReCaptcha->verify($token);
+        if(!$response){
+            $this->addError('googleReCaptcha', 'Google Re-Captcha Verfication Failed.');
+        }
+        return $response;
     }
 }
