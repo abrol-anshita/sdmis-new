@@ -1529,10 +1529,11 @@ class StudentController extends \backend\controllers\AdminController
                     continue;
                 }
             }
+            return \components\Helper::outputJsonResponse(['success' => 1]);
         }
         \common\models\Transaction::UpdateOndemandFailedTransactions($model->id);
         
-         return \components\Helper::outputJsonResponse(['success' => 1]);
+        return \components\Helper::outputJsonResponse(['success' => 0]);
     }
     
     public function actionQueueReference()
