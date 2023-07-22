@@ -13,7 +13,7 @@ use common\models\Stream;
 use common\models\Student;
 use common\models\StudentExamSubject;
 use common\models\StudentFee;
-use common\models\StudentRecheckSubject;
+use common\models\StudentSubjectRecheck;
 use common\models\StudentSubject;
 use common\models\Subject;
 use common\models\Transaction;
@@ -656,7 +656,7 @@ class HomeController extends AppController
             throw new \components\exceptions\AppException('No student found!!');
         }
 
-        $result = StudentRecheckSubject::getResult($studentModel->enrollment_no, false, true);
+        $result = \common\models\StudentSubjectRecheck::getResult($studentModel->enrollment_no, false, true);
         if (empty($result['data'])) {
             throw new \components\exceptions\AppException("No exam result found with enrollment no {$studentModel->enrollment_no}!!");
         }
@@ -706,7 +706,7 @@ class HomeController extends AppController
             $streamCode = \common\models\Stream::STREAM_4CODE;
         }
 
-        $result = \common\models\StudentRecheckSubject::getResult($studentModel->enrollment_no, false, true);
+        $result = \common\models\StudentSubjectRecheck::getResult($studentModel->enrollment_no, false, true);
         if (empty($result['data'])) {
             throw new \components\exceptions\AppException("No exam result found with enrollment no {$studentModel->enrollment_no}!!");
         }
@@ -725,7 +725,7 @@ class HomeController extends AppController
         $dateDiff = date_diff($currentDate,$resultDeclaredDate);
         $days = $dateDiff->format("%a");
 
-        if ($days > \common\models\StudentRecheckSubject::RECHECK_REVAL_OPEN_DAYS) {
+        if ($days > \common\models\StudentSubjectRecheck::RECHECK_REVAL_OPEN_DAYS) {
             throw new \components\exceptions\AppException("Recheck/Re-val Is Closed Now");
         }
         /** Process End 
@@ -816,7 +816,7 @@ class HomeController extends AppController
             throw new \components\exceptions\AppException('No student found!!');
         }
 
-        $result = StudentRecheckSubject::getResult($studentModel->enrollment_no, true, false);
+        $result = StudentSubjectRecheck::getResult($studentModel->enrollment_no, true, false);
         if (empty($result['data'])) {
             throw new \components\exceptions\AppException("No public exam result found with enrollment no {$studentModel->enrollment_no}!!");
         }
@@ -883,7 +883,7 @@ class HomeController extends AppController
             throw new \components\exceptions\AppException("Oops!! no active public exam block or academic year found");
         }
 
-        $result = StudentRecheckSubject::getResult($studentModel->enrollment_no, true, false);
+        $result = StudentSubjectRecheck::getResult($studentModel->enrollment_no, true, false);
         if (empty($result['data'])) {
             throw new \components\exceptions\AppException("No public exam result found with enrollment no {$studentModel->enrollment_no}!!");
         }
@@ -902,7 +902,7 @@ class HomeController extends AppController
         $dateDiff = date_diff($currentDate,$resultDeclaredDate);
         $days = $dateDiff->format("%a");
 
-        if ($days > \common\models\StudentRecheckSubject::RECHECK_REVAL_OPEN_DAYS) {
+        if ($days > \common\models\StudentSubjectRecheck::RECHECK_REVAL_OPEN_DAYS) {
             throw new \components\exceptions\AppException("Recheck/Re-val Is Closed Now");
         }
         /** Process End

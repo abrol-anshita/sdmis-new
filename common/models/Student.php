@@ -2357,14 +2357,14 @@ class Student extends BaseStudent implements IdentityInterface
             \common\models\StudentExamSubject::deleteAll('student_id =:studentId', [':studentId' => $model->id]);
         }
 
-        $studentRecheckSubjects = \common\models\StudentRecheckSubject::findByStudentId($model->id, [
+        $studentRecheckSubjects = \common\models\StudentSubjectRecheck::findByStudentId($model->id, [
                     'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
                     'resultCount' => 'all'
         ]);
         $data['student_recheck_subject'] = [];
         if (!empty($studentRecheckSubjects)) {
             $data['student_recheck_subject'] = \yii\helpers\ArrayHelper::toArray($studentRecheckSubjects);
-            \common\models\StudentRecheckSubject::deleteAll('student_id =:studentId', [':studentId' => $model->id]);
+            \common\models\StudentSubjectRecheck::deleteAll('student_id =:studentId', [':studentId' => $model->id]);
         }
 
         $studentConnection = \common\models\StudentConnection::findByStudentId($model->id, [

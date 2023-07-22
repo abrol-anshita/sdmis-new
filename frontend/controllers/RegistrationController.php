@@ -2017,7 +2017,7 @@ class RegistrationController extends AppController
         Yii::$app->session->remove('enrollmentNo');
         if (Yii::$app->request->isPost) {
             $model->load(Yii::$app->request->post());
-//            $publicExamResult = \common\models\StudentRecheckSubject::getResult($model->enrolment_no, true, false);
+//            $publicExamResult = \common\models\StudentSubjectRecheck::getResult($model->enrolment_no, true, false);
 //            if (empty($publicExamResult['data'])) {
 //                throw new \components\exceptions\AppException("No Public Exam Result for RW found with enrollment no {$model->enrolment_no} !!");
 //            }

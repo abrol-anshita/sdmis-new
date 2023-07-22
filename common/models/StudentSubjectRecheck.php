@@ -184,7 +184,7 @@ class StudentSubjectRecheck extends BaseStudentSubjectRecheck
         $exam_block = substr($params['accountSubHead'],2,3);
         $exam_year = $params['examYear'];
         foreach ($submittedSubjects as $subjectCode => $type) {
-            $model = new StudentRecheckSubject;
+            $model = new StudentSubjectRecheck;
             $model->student_id = $studentId;
             $model->exam_year = $exam_year;
             $model->exam_block = $exam_block;
