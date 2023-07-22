@@ -1362,9 +1362,9 @@ class StudentController extends \backend\controllers\AdminController
             if ($model->validate() && $model->resetPassword()) {
                 Yii::$app->session->setFlash('success', 'Student Password has been changed successfully.');
                 return $this->redirect(['view-details', 'guid' => $guid]);
-            }
-            else {
-                Yii::$app->session->setFlash('error', \yii\helpers\Html::errorSummary($model, ['header' => '']));
+            }else {
+                Yii::$app->session->setFlash('failed', 'Sorry, System cannot be allowed to use last 3 password again.');
+               
             }
         }
         return $this->render('change_password', [

@@ -196,12 +196,13 @@ class AuthController extends AppController
         } catch (InvalidParamException $e) {
             throw new BadRequestHttpException($e->getMessage());
         }
-
-        if ($model->load(Yii::$app->request->post()) && $model->validate() && $model->resetPassword()) {
+        if(Yii::$app->request->post()){
+          $postParams =  Yii::$app->request->post();
+        if ($model->load($postParams) && $model->validate() && $model->resetPassword()) {
             Yii::$app->session->setFlash('success', 'Your Password has been updated successfully.');
             return $this->redirect(['login']);
         }
-
+        }
         return $this->render('resetPassword', [
             'model' => $model,
         ]);
@@ -216,7 +217,7 @@ class AuthController extends AppController
                 Yii::$app->session->setFlash('success', 'Your Password has been changed successfully.');
                 return $this->redirect(['/home/dashboard']);
             } else {
-                Yii::$app->session->setFlash('error', \yii\helpers\Html::errorSummary($model, ['header' => '']));
+                Yii::$app->session->setFlash('failed', 'System not allowed to use last 3 password again.');
             }
         }
         return $this->render('_change-password', [

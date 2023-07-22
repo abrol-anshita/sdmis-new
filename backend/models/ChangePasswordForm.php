@@ -60,8 +60,9 @@ class ChangePasswordForm extends Model
     public function resetPassword()
     {
         $student = $this->getStudent();
+        $student->password = $this->new_password;
         $student->setPassword($this->new_password);
-        return $student->save(false);
+        return $student->save(true);
     }
     
     /**

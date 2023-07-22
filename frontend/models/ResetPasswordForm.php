@@ -59,9 +59,10 @@ class ResetPasswordForm extends Model
     public function resetPassword()
     {
         $student = $this->_student;
+        $student->password = $this->confirm_password;
         $student->setPassword($this->password);
         $student->removePasswordResetToken();
 
-        return $student->save(false);
+        return $student->save(true);
     }
 }
