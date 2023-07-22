@@ -3208,16 +3208,13 @@ class Student extends BaseStudent implements IdentityInterface
             'status' => false,
             'message' => '',
         ];
-        if ($studentModel['course_code'] != \common\models\Course::SECONDARY) {
+
+        $lastStudentParentChild = self::getLastStudentParentChild($studentId);
+        print_r($lastStudentParentChild);die;
+        if ($lastStudentParentChild->student->course_code != \common\models\Course::SECONDARY) {
             $data['message'] = 'You are not allowed to perform this action. You are already registered in Senior Secondary';
         }
-        if (!empty($studentModel['parent_child_id'])) {
-            $data['message'] = 'You have already registered in senior secondary.';
-        }
-        $childStudent = self::findByParentChildId($studentId);
-        if (!empty($childStudent)) {
-            $data['message'] = 'You have already registered in senior secondary. with student email -' . $childStudent['email'];
-        }
+        
         if (!in_array($studentModel['application_status'], [
                     Student::APPLICATION_STATUS_APPROVED,
                     Student::APPLICATION_STATUS_PROVISIONAL_APPROVED])) {
@@ -3251,11 +3248,12 @@ class Student extends BaseStudent implements IdentityInterface
         ];
 
         
-        
-        $childStudent = self::findByParentChildId($studentId);
-        if (!empty($childStudent)) {
-            $data['message'] = 'You have already registered in '. Course::getNameByCode($childStudent['course_code']).'. with student email -' . $childStudent['email'];
-        }
+        $childStudent = \common\models\StudentParentChild::findByStudentId($studentId);
+
+        //$childStudent = self::findByParentChildId($studentId);
+        // if (!empty($childStudent)) {
+        //     $data['message'] = 'You have already registered in '. Course::getNameByCode($childStudent['course_code']).'. with student email -' . $childStudent['email'];
+        // }
         
         if (!in_array($studentModel['application_status'], [
                     Student::APPLICATION_STATUS_APPROVED,
@@ -3279,10 +3277,10 @@ class Student extends BaseStudent implements IdentityInterface
         return $data;
     }
 
-    public function checkAgeValidation($student)
+    public static function checkAgeValidation($student)
     {
         $studentDob = $student['date_of_birth'];
-        $nextCourse = self::getNextObeCourse($student['course_code']);
+        $nextCourse = self::checkForNextLevelCourseName($student['id']);
         $dob = new DateTime($studentDob);
 
         if($nextCourse == Course::SECONDARY){
@@ -3315,6 +3313,19 @@ class Student extends BaseStudent implements IdentityInterface
         }    
         return false;
     }
+
+    public static function checkForNextLevelCourseName($studentId){
+
+        $studentParentChild = \common\models\StudentParentChild::findByStudentId($studentId,[
+            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+        ]);
+
+        if(empty($studentParentChild['child_id'])){
+            $courseCode = $studentParentChild->student->courseCode->code;
+            return self::getNextObeCourse($courseCode);
+        }
+        return self::checkForNextLevelCourseName($studentParentChild['child_id']);
+    }
     
     public static function getNextObeCourse($courseCode, $params = [])
     {
@@ -3325,6 +3336,19 @@ class Student extends BaseStudent implements IdentityInterface
         }elseif($courseCode == Course::OBE_LEVEL_C){
             return Course::SECONDARY;
         }
+    }
+
+    public static function getLastStudentParentChild($studentId){
+
+        $studentParentChild = \common\models\StudentParentChild::findByStudentId($studentId,[
+            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+        ]);
+
+        if(empty($studentParentChild['child_id'])){
+            return $studentParentChild;
+            
+        }
+        return self::getLastStudentParentChild($studentParentChild['child_id']);
     }
 
     public static function isChangeAllowed($studentId)

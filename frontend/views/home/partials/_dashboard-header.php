@@ -48,9 +48,13 @@ $studentData = Yii::$app->student->identity;
                     <a href="<?= \yii\helpers\Url::toRoute(['/home/migrate-student']) ?>"><span class="fa fa-book"></span> Apply for Sr. Secondary</a>
                 </li>
             <?php endif; ?>
-            <?php if (!empty($studentData->parent_child_id)): ?>
+            <?php 
+            $studentParentChild = \common\models\StudentParentChild::findByStudentId($studentData->id);
+            if (!empty($studentParentChild->parent_id) || !empty($studentParentChild->child_id)): 
+            $parentChild = $studentParentChild->parent ? $studentParentChild->parent : $studentParentChild->child
+            ?>
                 <li>
-                    <a href="<?= \yii\helpers\Url::toRoute(['/home/migrate-student-login']) ?>"><span class="fa fa-link"></span> Go to <?= $studentData->parentChild->courseCode->name; ?></a>
+                    <a href="<?= \yii\helpers\Url::toRoute(['/home/migrate-student-login']) ?>"><span class="fa fa-link"></span> Go to <?= $parentChild->studentId->courseCode->name; ?></a>
                 </li>
             <?php endif; ?>
         <?php endif; ?>
@@ -60,15 +64,19 @@ $studentData = Yii::$app->student->identity;
             <?php $isEligibleForLevelChange = Student::isEligibleForLevelChange($studentData->id); ?>
                 <?php 
                     if ($isEligibleForLevelChange['status'] == true): 
-                    $nextCourse = Student::getNextObeCourse($studentData->course_code);    
+                    $nextCourse = Student::checkForNextLevelCourseName($studentData->id);    
                 ?>
                     <li>
                         <a href="<?= \yii\helpers\Url::toRoute(['/home/migrate-student']) ?>"><span class="fa fa-book"></span> Apply for <?= Course::getNameByCode($nextCourse); ?></a>
                     </li>
                 <?php endif; ?>
-                <?php if (!empty($studentData->parent_child_id)): ?>
+                <?php 
+                    $studentParentChild = \common\models\StudentParentChild::findByStudentId($studentData->id);
+                    if (!empty($studentParentChild->parent_id) || !empty($studentParentChild->child_id)): 
+                    $parentChild = $studentParentChild->parent ? $studentParentChild->parent : $studentParentChild->child
+                ?>
                     <li>
-                        <a href="<?= \yii\helpers\Url::toRoute(['/home/migrate-student-login']) ?>"><span class="fa fa-link"></span> Go to <?= $studentData->parentChild->courseCode->name; ?></a>
+                        <a href="<?= \yii\helpers\Url::toRoute(['/home/migrate-student-login']) ?>"><span class="fa fa-link"></span> Go to <?= $parentChild->studentId->courseCode->name; ?></a>
                     </li>
                 <?php endif; ?>
         <?php endif; ?>

@@ -85,7 +85,7 @@ trait MigrateStudentTrait
     private function _copyBasicDetails($studentModel, $studentExistingData, $params = [])
     {
         if ($studentExistingData->stream_code == Stream::STREAM_5CODE) {
-            $nextCourse = Student::getNextObeCourse($studentExistingData->course_code);
+            $nextCourse = Student::checkForNextLevelCourseName($studentExistingData->id);
             $streamCode = in_array($nextCourse, [Course::OBE_LEVEL_A, Course::OBE_LEVEL_B, Course::OBE_LEVEL_C]) ? Stream::STREAM_5CODE : Stream::STREAM_1CODE;
             $blockCode = Block::getActiveBlock($streamCode);
 
@@ -234,15 +234,38 @@ trait MigrateStudentTrait
 
     private function _updateParent($studentId)
     {
-        $studentModel = Student::findById($this->studentId, [
-            'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
-        ]);
-        if (!empty($studentModel->parent_child_id)) {
-            throw new \components\exceptions\AppException('You have already registered in senior secondary.');
-        }
-        $studentModel->parent_child_id = $studentId;
-        if (!$studentModel->save(true, ['parent_child_id'])) {
-            throw new \components\exceptions\AppException(\components\Helper::convertModelErrorsToString($studentModel->getErrors()));
+        $oldStudentId = $this->_studentModel->id;
+        $studentParentChild = \common\models\StudentParentChild::findByStudentId($oldStudentId);
+
+        if(empty($studentParentChild)){
+            $newStudentParentChild= new \common\models\StudentParentChild;
+            $newStudentParentChild->student_id = $studentId;
+            $newStudentParentChild->parent_id = $oldStudentId;
+            if (!$newStudentParentChild->save(true, ['student_id','parent_id'])) {
+                throw new \components\exceptions\AppException(\components\Helper::convertModelErrorsToString($newStudentParentChild->getErrors()));
+            }
+
+            $oldStudentParentChild= new \common\models\StudentParentChild;
+            $oldStudentParentChild->student_id = $oldStudentId;
+            $oldStudentParentChild->child_id = $studentId;
+            if (!$oldStudentParentChild->save(true, ['student_id','child_id'])) {
+                throw new \components\exceptions\AppException(\components\Helper::convertModelErrorsToString($oldStudentParentChild->getErrors()));
+            }
+        }else{
+            $studentParentChild = \common\models\Student::getLastStudentParentChild($oldStudentId);
+
+            $newStudentParentChild= new \common\models\StudentParentChild;
+            $newStudentParentChild->student_id = $studentId;
+            $newStudentParentChild->parent_id = $studentParentChild->id;
+            if (!$newStudentParentChild->save(true, ['student_id','parent_id'])) {
+                throw new \components\exceptions\AppException(\components\Helper::convertModelErrorsToString($newStudentParentChild->getErrors()));
+            }
+
+            $studentParentChild->child_id = $studentId;
+            if (!$studentParentChild->save(true, ['child_id'])) {
+                throw new \components\exceptions\AppException(\components\Helper::convertModelErrorsToString($studentParentChild->getErrors()));
+            }
+
         }
     }
 
