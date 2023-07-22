@@ -284,6 +284,11 @@ class User extends \yii\web\User
         return ($this->getIdentity()->role_id == Role::ROLE_SPOT_EVALUATION_CENTRE) ? TRUE : FALSE;
     }
 
+    public function hasDevRole()
+    {
+        return ($this->getIdentity()->role_id == Role::ROLE_DEV) ? TRUE : FALSE;
+    }
+
     public function hasOoscManagerRole()
     {
         $studyCenterRole = (!empty($this->getIdentity()) &&($this->getIdentity()->role_id == Role::ROLE_STUDYCENTER) ? TRUE : FALSE);
