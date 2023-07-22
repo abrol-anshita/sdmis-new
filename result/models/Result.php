@@ -122,7 +122,7 @@ class Result extends BaseResult
     public function afterDelete()
     {
         //Update Student Table Result flag
-        \common\models\Student::updateAll(['final_result' => NULL], 'enrollment_no =:enrollment', [':enrollment' => $this->enrollment_no]);
+        \common\models\Student::updateAll(['is_result' => NULL], 'enrollment_no =:enrollment', [':enrollment' => $this->enrollment_no]);
         ResultSubject::deleteAll(['result_id' => $this->id]);
         return parent::afterDelete();
     }

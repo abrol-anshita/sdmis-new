@@ -231,5 +231,20 @@ class AcademicYear extends BaseAcademicYear
             $academicYearArr[$academicYear['code']] = $academicYear['code'];
         }
         return $academicYearArr;
-    }    
+    }   
+
+    public static function getYear($descOrder = false)
+    {
+        $year = [];
+        for ($i = 1970; $i<= date('Y'); $i++)
+        {
+            $year[$i] = $i;
+        }
+
+        if ($descOrder) {
+            krsort($year);
+        }
+
+        return $year;
+    }
 }

@@ -10,6 +10,8 @@ use backend\controllers\AdminController;
 use common\models\OtherFee;
 use common\models\OtherFeeDetail;
 use common\models\StudyCenterNotification;
+use components\Security;
+use Exception;
 
 /**
  * Description of RegionalCenterController
@@ -709,14 +711,27 @@ class StudyCenterController extends AdminController
         ]);
     }
     
-     public function actionOtherLogin($guid)
+    public function actionOtherLogin($guid)
     {
+        try {
             $studyCentreModel = $this->findByModel($guid);
             $valid = time() + (5 * 60); //5 min
             $token = md5(Yii::$app->security->generateRandomString(32)) . '_' . $valid;
-            $redirectUrl =  Yii::$app->params['examDomain'] . '/auth/sso-login?otp=' . $token.'&code='.$studyCentreModel ->code;
+            $secObj = Security::encrypt(Yii::$app->params['hashKeySSO'], $token);
+            $token = $secObj->getData();
+            // $token = urlencode($token);
+            $token = strtr($token, '+/=', '._-');
+            $secObj = Security::encrypt(Yii::$app->params['hashKeySSO'], $studyCentreModel->code);
+            $code = $secObj->getData();
+            // $code = urlencode($code);
+            $code = strtr($code, '+/=', '._-');
+            $redirectUrl =  Yii::$app->params['examDomain'] . '/auth/sso-login?otp=' . $token.'&code='.$code;
             //$redirectUrl =  'http://dev.exam-portal-admin.com' . '/auth/sso-login?otp=' . $token.'&code='.$studyCentreModel ->code;
             return $this->redirect($redirectUrl);
+        } catch (Exception $e) {
+            throw new \components\exceptions\AppException('Not able to do sso login');
+        }
+            
     }
 
     public function actionAddRemark($guid)
