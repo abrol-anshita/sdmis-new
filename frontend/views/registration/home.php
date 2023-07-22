@@ -1411,7 +1411,7 @@ $academicYearCode = !empty($academicYearCode) ? $academicYearCode : date('Y');
                                                     </tbody>
                                                 </table>
                                             </div>
-                                            <h4>For any query/clarification Please feel free to write to skp@nios.ac.in or sap@nios.ac.in</h4>
+                                            <h4>For any query/clarification Please feel free to write to <?= \components\Helper::emailMasking('skp@nios.ac.in');?> or <?= \components\Helper::emailMasking('sap@nios.ac.in');?></h4>
                                             <div class="data--table">
                                                 <table class="table table-bordered table-responsive">
                                                     <tbody>
@@ -1509,7 +1509,7 @@ $academicYearCode = !empty($academicYearCode) ? $academicYearCode : date('Y');
                                                                 <strong>National Institute of Open Schooling</strong><br>
                                                                
                                                                 Central Warehousing Corporation<br>Mohan Nagar, Sahibabad-1,<br>Ghaziabad, Uttar Pradesh
-                                                                <br>E-mail:mpdd@nios.ac.in<br>Phone: 011-27416329, 27462690
+                                                                <br>E-mail:<?= \components\Helper::emailMasking('mpdd@nios.ac.in'); ?><br>Phone: 011-27416329, 27462690
                                                             </td>
                                                         </tr>
                                                     </tbody>

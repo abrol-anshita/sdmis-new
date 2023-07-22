@@ -16,7 +16,7 @@
                                     <ul class="navigation__menu">
                                         <li class="information">
                                             For any technical query contact on  <br>
-                                            <span class="fa fa-envelope"></span><a class="email_link" href="mailto:lsc@nios.ac.in">lsc@nios.ac.in</a><br/>
+                                            <span class="fa fa-envelope"></span><a class="email_link" href="mailto:lsc@nios.ac.in"><?= \components\Helper::emailMasking('lsc@nios.ac.in'); ?></a><br/>
                                             <span class="fa fa-phone"></span><a class="email_link" >Toll Free:1800-180-9393</a>
                                         </li>
                                     </ul>

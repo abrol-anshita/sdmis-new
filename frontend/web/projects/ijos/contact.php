@@ -41,7 +41,7 @@ include("includes/core/_global-header.php");
                             A-24-25, Institutional Area,<br/>
                             Sector-62, NOIDA-201309,<br/>
                             Uttar Pradesh<br/>
-                            Email: ijos@nios.ac.in <br/>
+                            Email: <?= \components\Helper::emailMasking('ijos@nios.ac.in')?> <br/>
                             Contact no-01204626903
                         </div>
                     </div>

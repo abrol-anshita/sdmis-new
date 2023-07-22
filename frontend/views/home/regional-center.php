@@ -23,7 +23,7 @@ $this->title = 'Regional Centers';
                                                                     <p><?= !empty($regionalCenter['address']) ? $regionalCenter['address'] : '' ?></p>
                                                                     <p><strong>Tel:M</strong> <?= $regionalCenter['mobile_no']. '/'. $regionalCenter['phone_no'] ?></p>
                                                                     <p><strong>Fax:</strong> <?= $regionalCenter['fax_no'] ?></p>
-                                                                    <p><strong>Email:</strong> <?= $regionalCenter['email'] ?> <?= !empty($regionalCenter['alternet_email']) ? '/'.$regionalCenter['alternet_email'] : ''?></p>
+                                                                    <p><strong>Email:</strong> <?= \components\Helper::emailMasking($regionalCenter['email']) ?> <?= !empty($regionalCenter['alternet_email']) ? '/'. \components\Helper::emailMasking($regionalCenter['alternet_email']) : ''?></p>
                                                                 </div>
                                                                 <div class="center__content--rightblock">
                                                                     <?= !empty($regionalCenter['states_covered']) ? $regionalCenter['states_covered'] : '' ?>
