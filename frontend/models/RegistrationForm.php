@@ -199,7 +199,7 @@ class RegistrationForm extends \yii\base\Model
     public $created_by;
 
     public $selected_category;
-    
+    public $google_recapcha_response;
 
     const SCENARIO_FIRST_STEP = 'firstStep';
     const SCENARIO_SECOND_STEP = 'secondStep';
@@ -543,6 +543,7 @@ class RegistrationForm extends \yii\base\Model
             [['study_center_country', 'study_center_state', 'study_center_district'], 'integer'],
             [['study_center_country', 'study_center_state', 'study_center_district'], 'required', 'on' => self::SCENARIO_SIXTH_STEP],
             [['enrolment_no'], 'required', 'on' => self::SCENARIO_EXAM_REGISTRATION],
+            [['google_recapcha_response'], 'string', 'on' => self::SCENARIO_EXAM_REGISTRATION],
             [['project_password'], 'required', 'on' => self::SCENARIO_PASSWORD_VERIFICATION],
             [['enrolment_no'], 'string', 'max' => 12, 'on' => self::SCENARIO_EXAM_REGISTRATION],
             [['selected_category'], 'required' , 'on' => self::SCENARIO_SELECT_AI_TYPE],

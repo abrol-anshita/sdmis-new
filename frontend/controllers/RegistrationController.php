@@ -2016,6 +2016,12 @@ class RegistrationController extends AppController
         $model->scenario = RegistrationForm::SCENARIO_EXAM_REGISTRATION;
         Yii::$app->session->remove('enrollmentNo');
         if (Yii::$app->request->isPost) {
+            if (!\components\Helper::isDevlopmentApplication()) {
+                $googleValidation = $this->validateGoogleReCaptcha($this->google_recapcha_response);
+                if(!$googleValidation){
+                    return false;
+                }
+            }
             $model->load(Yii::$app->request->post());
 //            $publicExamResult = \common\models\StudentSubjectRecheck::getResult($model->enrolment_no, true, false);
 //            if (empty($publicExamResult['data'])) {
@@ -2041,6 +2047,15 @@ class RegistrationController extends AppController
         ]);
     }
 
+    public function validateGoogleReCaptcha($token)
+    {
+        $response =  Yii::$app->googleReCaptcha->verify($token);
+        if(!$response){
+            $this->addError('googleReCaptcha', 'Google Re-Captcha Verfication Failed.');
+        }
+        return $response;
+    }
+    
     public function actionExamRegistration($type)
     {
         $enrollmentNo = Yii::$app->session->get('enrollmentNo');
