@@ -33,7 +33,7 @@ if ($type == Student::TMA_REGISRTATION) {
 $form = ActiveForm::begin([
             'id' => 'BasicDetailForm',
             'options' => [
-                'class' => 'widget__wrapper-searchFilter js-google-re-captcha',
+                'class' => 'widget__wrapper-searchFilter',
                 'autocomplete' => 'off',
                 'enctype' => 'multipart/form-data'
             ],
