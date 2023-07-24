@@ -256,7 +256,7 @@ trait MigrateStudentTrait
 
             $newStudentParentChild= new \common\models\StudentParentChild;
             $newStudentParentChild->student_id = $studentId;
-            $newStudentParentChild->parent_id = $studentParentChild->id;
+            $newStudentParentChild->parent_id = $studentParentChild->student_id;
             if (!$newStudentParentChild->save(true, ['student_id','parent_id'])) {
                 throw new \components\exceptions\AppException(\components\Helper::convertModelErrorsToString($newStudentParentChild->getErrors()));
             }
@@ -274,9 +274,20 @@ trait MigrateStudentTrait
         if (empty($this->studentId)) {
             return $this->redirect(['/home/dashboard']);
         }
-
-        $studentModel = Student::findById($this->studentId);
-        $loginModel = Student::findById($studentModel['parent_child_id'], [
+        $studentParentChild = \common\models\StudentParentChild::findByStudentId($this->studentId,[
+            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+        ]);
+        $isChild = Yii::$app->request->get('isChild');
+        $isParent = Yii::$app->request->get('isParent');
+        if (!empty($studentParentChild['parent_id']) || !empty($studentParentChild['child_id'])){
+            
+            if($isChild == true){
+                $parentChild =  $studentParentChild['child_id'];
+            }else if($isParent == true){
+                $parentChild =  $studentParentChild['parent_id'];
+            }
+        }
+        $loginModel = Student::findById($parentChild, [
             'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
         ]);
         if (empty($loginModel)) {

@@ -2,6 +2,7 @@
 use common\models\Student;
 use common\models\Stream;
 use common\models\Course;
+use common\models\caching\ModelCache;
 
 $controller  = Yii::$app->controller->id;
 $action = Yii::$app->controller->action->id;
@@ -49,12 +50,24 @@ $studentData = Yii::$app->student->identity;
                 </li>
             <?php endif; ?>
             <?php 
-            $studentParentChild = \common\models\StudentParentChild::findByStudentId($studentData->id);
-            if (!empty($studentParentChild->parent_id) || !empty($studentParentChild->child_id)): 
-            $parentChild = $studentParentChild->parent ? $studentParentChild->parent : $studentParentChild->child
+            $studentParentChild = \common\models\StudentParentChild::findByStudentId($studentData->id,[
+                'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+            ]);
+            if (!empty($studentParentChild['parent_id'])): 
             ?>
                 <li>
-                    <a href="<?= \yii\helpers\Url::toRoute(['/home/migrate-student-login']) ?>"><span class="fa fa-link"></span> Go to <?= $parentChild->studentId->courseCode->name; ?></a>
+                    <a href="<?= \yii\helpers\Url::toRoute(['/home/migrate-student-login','isParent' => true]) ?>"><span class="fa fa-link"></span> Go to <?= $studentParentChild->parent->courseCode->name; ?></a>
+                </li>
+            <?php endif; ?>
+            <?php 
+            $studentParentChild = \common\models\StudentParentChild::findByStudentId($studentData->id,[
+                'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+            ]);
+            
+            if (!empty($studentParentChild['child_id'])): 
+            ?>
+                <li>
+                    <a href="<?= \yii\helpers\Url::toRoute(['/home/migrate-student-login','isChild' => true]) ?>"><span class="fa fa-link"></span> Go to <?= $studentParentChild->child->courseCode->name; ?></a>
                 </li>
             <?php endif; ?>
         <?php endif; ?>
@@ -71,13 +84,25 @@ $studentData = Yii::$app->student->identity;
                     </li>
                 <?php endif; ?>
                 <?php 
-                    $studentParentChild = \common\models\StudentParentChild::findByStudentId($studentData->id);
-                    if (!empty($studentParentChild->parent_id) || !empty($studentParentChild->child_id)): 
-                    $parentChild = $studentParentChild->parent ? $studentParentChild->parent : $studentParentChild->child
-                ?>
-                    <li>
-                        <a href="<?= \yii\helpers\Url::toRoute(['/home/migrate-student-login']) ?>"><span class="fa fa-link"></span> Go to <?= $parentChild->studentId->courseCode->name; ?></a>
-                    </li>
+                    $studentParentChild = \common\models\StudentParentChild::findByStudentId($studentData->id,[
+                        'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+                    ]);
+                    if (!empty($studentParentChild['parent_id'])): 
+                    ?>
+                        <li>
+                            <a href="<?= \yii\helpers\Url::toRoute(['/home/migrate-student-login','isParent' => true]) ?>"><span class="fa fa-link"></span> Go to <?= $studentParentChild->parent->courseCode->name; ?></a>
+                        </li>
+                <?php endif; ?>
+                <?php 
+                    $studentParentChild = \common\models\StudentParentChild::findByStudentId($studentData->id,[
+                        'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+                    ]);
+                    
+                    if (!empty($studentParentChild['child_id'])): 
+                    ?>
+                        <li>
+                            <a href="<?= \yii\helpers\Url::toRoute(['/home/migrate-student-login','isChild' => true]) ?>"><span class="fa fa-link"></span> Go to <?= $studentParentChild->child->courseCode->name; ?></a>
+                        </li>
                 <?php endif; ?>
         <?php endif; ?>
         
