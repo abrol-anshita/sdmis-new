@@ -1,6 +1,6 @@
 <?php
 namespace frontend\models;
-
+use Yii;
 use yii\base\Model;
 use yii\base\InvalidParamException;
 use common\models\Student;
@@ -77,7 +77,7 @@ class ResetPasswordForm extends Model
         $student->setPassword($this->password);
         $student->removePasswordResetToken();
 
-        return $student->save(false);
+        return $student->save(true);
     }
     
     public function validateGoogleReCaptcha($token)
