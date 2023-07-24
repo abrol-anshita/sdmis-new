@@ -1,7 +1,7 @@
 <?php
 $this->title = 'Reset Student Password';
 $this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
-
+$this->registerJs('CommonStudentController.createUpdate()');
 ?>
 <?= \backend\widgets\breadcrumb\BreadcrumbWidget::widget() ?>
 <div class="adm-c-mainContainer">
