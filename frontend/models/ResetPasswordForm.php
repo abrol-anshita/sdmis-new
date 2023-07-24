@@ -77,7 +77,7 @@ class ResetPasswordForm extends Model
         $student->setPassword($this->password);
         $student->removePasswordResetToken();
 
-        return $student->save(true);
+        return $student->save(false);
     }
     
     public function validateGoogleReCaptcha($token)
