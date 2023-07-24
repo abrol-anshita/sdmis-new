@@ -6,12 +6,12 @@ use common\models\Student;
 
 $this->title = 'Verify Password';
 ?>
-<?= $this->render('@common/views/google-re-captcha/google-re-captcha.php') ?>
+
 <?php
 $form = ActiveForm::begin([
             'id' => 'BasicDetailForm',
             'options' => [
-                'class' => 'widget__wrapper-searchFilter js-google-re-captcha',
+                'class' => 'widget__wrapper-searchFilter',
                 'autocomplete' => 'off',
                 'enctype' => 'multipart/form-data'
             ],
@@ -43,8 +43,6 @@ $form = ActiveForm::begin([
                                                     ->label('<span class="is__form__label--title">Password</span>
                                                 <span class="is__form__label--info" data-toggle="tooltip" title=""><i class="fa fa-question-circle-o"></i></span>');
                                             ?>   
-                                            <!-- recaptcha-token -->
-                                            <?php echo Html::activeHiddenInput($model, 'google_recapcha_response',['id' => 'google_recapcha_response']) ?>
 
                                             <div class="is__button__container">
                                                 <button onClick="window.location.reload()" type="reset" class="button button--right-res-full button--small button--radius blue" name="reset-button" href="">Reset</button>            
