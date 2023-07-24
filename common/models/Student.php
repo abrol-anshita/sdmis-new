@@ -3264,7 +3264,7 @@ class Student extends BaseStudent implements IdentityInterface
             'message' => '',
         ];
 
-        
+        //get last child
         $lastStudentParentChild = self::getLastStudentParentChild($studentId);
 
         //if student doing level change for first time
@@ -3376,6 +3376,7 @@ class Student extends BaseStudent implements IdentityInterface
 
     public static function getLastStudentParentChild($studentId){
 
+        //process to get the last child
         $studentParentChild = \common\models\StudentParentChild::findByStudentId($studentId,[
             'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
         ]);

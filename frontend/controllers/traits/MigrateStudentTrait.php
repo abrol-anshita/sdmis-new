@@ -281,6 +281,7 @@ trait MigrateStudentTrait
         $isParent = Yii::$app->request->get('isParent');
         if (!empty($studentParentChild['parent_id']) || !empty($studentParentChild['child_id'])){
             
+            //check for login : parent or child
             if($isChild == true){
                 $parentChild =  $studentParentChild['child_id'];
             }else if($isParent == true){
