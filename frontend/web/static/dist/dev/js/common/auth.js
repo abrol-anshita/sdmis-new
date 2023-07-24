@@ -16,6 +16,20 @@ var AuthController = (function ($) {
                 
                 return true;
             });
+            $('#change-password-form').on('beforeSubmit', function(e){
+                var currentPassword = $('#changepasswordform-current_password').val();
+                var newPassword = $('#changepasswordform-new_password').val();
+                var confirmNewPassword = $('#changepasswordform-confirm_new_password').val();
+                
+                var encryptedCurrentPassword = CryptoJS.AES.encrypt(currentPassword, encriptionKey).toString();
+                var encryptedNewPassword = CryptoJS.AES.encrypt(newPassword, encriptionKey).toString();
+                var encryptedConfirmNewPassword = CryptoJS.AES.encrypt(confirmNewPassword, encriptionKey).toString();
+                
+                $('#changepasswordform-current_password').val(encryptedCurrentPassword);
+                $('#changepasswordform-new_password').val(encryptedNewPassword);
+                $('#changepasswordform-confirm_new_password').val(encryptedConfirmNewPassword);
+                return true;
+            });
         }
     };
 }(jQuery));

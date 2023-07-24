@@ -1,4 +1,4 @@
-<?php
+    <?php
 /* @var $this yii\web\View */
 /* @var $form yii\bootstrap\ActiveForm */
 /* @var $model \common\models\LoginForm */
@@ -8,6 +8,7 @@ use yii\bootstrap\ActiveForm;
 
 $this->title = 'Change Password';
 $this->params['breadcrumbs'][] = $this->title;
+$this->registerJs("AuthController.authenticate()");
 ?>
 <?= $this->render('@common/views/google-re-captcha/google-re-captcha.php') ?>
 <?php $form = ActiveForm::begin([

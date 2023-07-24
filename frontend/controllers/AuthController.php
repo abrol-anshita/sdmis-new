@@ -211,8 +211,16 @@ class AuthController extends AppController
     public function actionChangePassword()
     {
         $model = new \frontend\models\ChangePasswordForm();
-        if (Yii::$app->request->isPost) {
-            $model->load(Yii::$app->request->post());
+         if (Yii::$app->request->isPost) {
+        $postParams = Yii::$app->request->post();
+            //print_r($postParams);die;
+            if (!empty($postParams['ChangePasswordForm']['new_password'])) {
+                //print_r($postParams['ChangePasswordForm']['password']);die;
+                $postParams['ChangePasswordForm']['current_password'] = Security::cryptoAesDecrypt($postParams['ChangePasswordForm']['current_password'], Yii::$app->params['hashKey']);
+                $postParams['ChangePasswordForm']['new_password'] = Security::cryptoAesDecrypt($postParams['ChangePasswordForm']['new_password'], Yii::$app->params['hashKey']);
+                $postParams['ChangePasswordForm']['confirm_new_password'] = Security::cryptoAesDecrypt($postParams['ChangePasswordForm']['confirm_new_password'], Yii::$app->params['hashKey']);
+            }
+            $model->load($postParams);
             if ($model->validate() && $model->resetPassword()) {
                 Yii::$app->session->setFlash('success', 'Your Password has been changed successfully.');
                 return $this->redirect(['/home/dashboard']);
