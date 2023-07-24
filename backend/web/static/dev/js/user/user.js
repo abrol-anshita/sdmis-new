@@ -54,6 +54,20 @@ var UserController = (function ($) {
                 
                 return true;
             });
+            },
+        encryptReset: function(){
+            $('#userForm').on('beforeSubmit', function(e){
+                var password = $('#resetsubjectexpertpassword-new_password').val();
+                var verifypassword = $('#resetsubjectexpertpassword-confirm_new_password').val();
+                
+                var encryptedPassword = CryptoJS.AES.encrypt(password, encriptionKey).toString();
+                var encryptedVerifypassword = encryptedPassword;
+                
+                $('#resetsubjectexpertpassword-new_password').val(encryptedPassword);
+                $('#resetsubjectexpertpassword-confirm_new_password').val(encryptedVerifypassword);
+                
+                return true;
+            });
         }
     };
 }(jQuery));
@@ -74,6 +88,7 @@ UserController.Permission = (function ($) {
             }
         });
          UserController.encrypt();
+         UserController.encryptReset();
     };
     return {
         init: function () {

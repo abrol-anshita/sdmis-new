@@ -249,7 +249,11 @@ class UserController extends AdminController
         $model->user_id = $user->id;
 
         if (Yii::$app->request->isPost) {
-            if ($model->load(Yii::$app->request->post()) && $model->validate() && $model->save()) {
+            $postParams =  Yii::$app->request->post();
+          $postParams['ResetSubjectExpertPassword']['new_password'] = Security::cryptoAesDecrypt($postParams['ResetSubjectExpertPassword']['new_password'], Yii::$app->params['hashKey']);
+            $postParams['ResetSubjectExpertPassword']['confirm_new_password'] = Security::cryptoAesDecrypt($postParams['ResetSubjectExpertPassword']['confirm_new_password'], Yii::$app->params['hashKey']);
+        
+        if ($model->load($postParams) && $model->validate() && $model->save()) {
                 $this->setSuccessMessage('Subject Expert password updated successfully.');
                 return $this->redirect(\yii\helpers\Url::toRoute(['home/index']));
             }

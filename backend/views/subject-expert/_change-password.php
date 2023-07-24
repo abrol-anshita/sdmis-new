@@ -5,7 +5,7 @@ use yii\bootstrap\ActiveForm;
 
 $this->title = "Change Subject Expert Password";
 $url =  Url::toRoute(['/subject-expert/basic-details']);
-
+$this->registerJs("UserController.encryptReset()");
 
 $this->params['breadcrumb'][] = ['label' => 'Dashboard / Subject Expert', 'url' => Url::toRoute(['home/index'])];
 $this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
