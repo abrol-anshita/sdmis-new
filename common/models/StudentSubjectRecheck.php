@@ -191,12 +191,13 @@ class StudentSubjectRecheck extends BaseStudentSubjectRecheck
             $model->subject_code = $subjectCode;
             $model->exam_type = self::EXAM_TYPE_ONDEMAND;
             $model->recheck_type = $type;
+            $model->applied_date = $params['appliedDate'];
             $model->exam_date = ExamOnDemand::getExamDate($studentId, [
                                     'subjectCode' => $subjectCode,
                                     'examYear' => $params['examYear'],
                                     'accountSubHead' => $params['accountSubHead']
                                 ]);
-            $model->student_fees_id = !empty($params['feeId']) ? $params['feeId'] : NULL;
+            $model->student_fee_id = !empty($params['feeId']) ? $params['feeId'] : NULL;
             $model->save();
         }
         return true;
@@ -228,6 +229,7 @@ class StudentSubjectRecheck extends BaseStudentSubjectRecheck
             $model->subject_code = $subjectCode;
             $model->exam_type = self::EXAM_TYPE_PUBLIC;
             $model->recheck_type = $type;
+            $model->applied_date = $params['appliedDate'];
             $datesheet  = PublicExamDatesheet::findByKeys( [
                 'subjectCode' => $subjectCode,
                 'examYear' => $exam_year,
@@ -238,7 +240,7 @@ class StudentSubjectRecheck extends BaseStudentSubjectRecheck
                 $model->exam_date = $datesheet['theory_exam_date'];
             }
 
-            $model->student_fees_id = !empty($params['feeId']) ? $params['feeId'] : NULL;
+            $model->student_fee_id = !empty($params['feeId']) ? $params['feeId'] : NULL;
             $model->save();
         }
         return true;

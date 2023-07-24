@@ -1318,7 +1318,7 @@ class Transaction extends BaseTransaction
         if (empty($model) || empty($studentModel)) {
             return false;
         }
-
+        
         $studentFeesModel = StudentFee::findById($model->student_fees_id, [
             'resultFormat' => caching\ModelCache::RETURN_TYPE_OBJECT,
         ]);
@@ -1391,6 +1391,8 @@ class Transaction extends BaseTransaction
                 }
             } 
             elseif ($studentFeesModel->module == StudentFee::MODULE_RECHECK_FEE) {
+                $applied_date = date('Y-m-d',$model->created_on);
+                
                 $data = \yii\helpers\Json::decode($studentFeesModel->other_details);
                 if (!empty($data['submittedSubjects'])) {
                     if (!empty($data['publicExam']) && $data['publicExam'] == true) {
@@ -1398,12 +1400,14 @@ class Transaction extends BaseTransaction
                             'feeId' => $studentFeesModel->id,
                             'examYear' => $data['examYear'],
                             'accountSubHead' => $studentFeesModel->account_sub_head,
+                            'appliedDate' => $applied_date
                         ]);
                     } else {
                         StudentSubjectRecheck::saveOnDemandData($data['submittedSubjects'], $studentId, [
                             'feeId' => $studentFeesModel->id,
                             'examYear' => $data['examYear'],
                             'accountSubHead' => $studentFeesModel->account_sub_head,
+                            'appliedDate' => $applied_date
                         ]);
                     }
                 }
