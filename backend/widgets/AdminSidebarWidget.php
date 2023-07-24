@@ -100,6 +100,8 @@ class AdminSidebarWidget extends Widget
             $this->DdEvaluationMenu();
         }else if (Yii::$app->user->hasSpotEvaluationCentreRole()) {
             $this->SpotEvaluationCentreRoleMenu();
+        }else if (Yii::$app->user->hasDevRole()) {
+            $this->DevRoleMenu();
         }
         
 
@@ -3254,6 +3256,33 @@ class AdminSidebarWidget extends Widget
                 'url' => Url::toRoute(['/modules/result-correction/index']),
                 'name' => 'Student Result Correction',
             ],  
+        ]; 
+    }
+    public function DevRoleMenu(){
+        $this->menu = [
+            'dashboard' => [
+                'icon' => 'fas fa-tv',
+                'url' => Url::toRoute(['/home/index']),
+                'name' => 'Dashboard',
+            ],
+            'report' => [
+                'icon' => 'fa fa-bar-chart',
+                'url' => 'javascript:void()',
+                'name' => 'Reports',
+                'children' => [
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/report/public-exam/recheck-report-public-exam']),
+                        'name' => 'Recheck/Re-eval Report Public Exam',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/report/public-exam/recheck-report-on-demand']),
+                        'name' => 'Recheck/Re-eval Report On-Demand',
+                    ],
+                    
+                ],
+            ],
         ]; 
     }
 }
