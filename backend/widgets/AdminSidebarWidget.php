@@ -3272,13 +3272,13 @@ class AdminSidebarWidget extends Widget
                 'children' => [
                     [
                         'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/report/public-exam/recheck-report-public-exam']),
-                        'name' => 'Recheck/Re-eval Report Public Exam',
+                        'url' => Url::toRoute(['/report/recheck-reval/recheck-report-public-exam']),
+                        'name' => 'Recheck/Re-eval Report Public Exam(New)',
                     ],
                     [
                         'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/report/public-exam/recheck-report-on-demand']),
-                        'name' => 'Recheck/Re-eval Report On-Demand',
+                        'url' => Url::toRoute(['/report/recheck-reval/recheck-report-on-demand']),
+                        'name' => 'Recheck/Re-eval Report On-Demand(New)',
                     ],
                     
                 ],
