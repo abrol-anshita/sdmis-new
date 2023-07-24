@@ -30,6 +30,20 @@ var AuthController = (function ($) {
                 $('#changepasswordform-confirm_new_password').val(encryptedConfirmNewPassword);
                 return true;
             });
+              },
+        encryptReset: function(){
+            $('#reset-password-form').on('beforeSubmit', function(e){
+                var password = $('#resetpasswordform-password').val();
+                var confirmPassword = $('#resetpasswordform-confirm_password').val();
+                
+                var encryptedPassword = CryptoJS.AES.encrypt(password, encriptionKey).toString();
+                var encryptedconfirmPassword = encryptedPassword;
+                
+                $('#resetpasswordform-password').val(encryptedPassword);
+                $('#resetpasswordform-confirm_password').val(encryptedconfirmPassword);
+                
+                return true;
+            });
         }
     };
 }(jQuery));
@@ -37,6 +51,7 @@ var AuthController = (function ($) {
 AuthController.Authenticate = (function ($) {
     var attachEvents = function () {
         AuthController.encrypt();
+        AuthController.encryptReset();
     };
     return {
         init: function () {
