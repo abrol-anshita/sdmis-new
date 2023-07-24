@@ -3,6 +3,7 @@ use \yii\helpers\Url;
 $this->title = (isset($model->id) && $model->id > 0) ? "Edit User" : "Create User";
 $this->registerJs("UserController.permission()");
 $this->registerJs("UserController.getRole()");
+$this->registerJs("UserController.encrypt()");
 $this->params['breadcrumb'][] = ['label' => 'Dashboard / User Manager ', 'url' => Url::toRoute(['home/index'])];
 $this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
 
