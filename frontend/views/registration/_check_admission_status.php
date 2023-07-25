@@ -10,10 +10,10 @@ $this->title = 'Check Admission Status';
 $this->params['breadcrumbs'][] = $this->title;
 $this->registerJs('RegistrationController.createUpdate();');
 ?>
-
+<?= $this->render('@common/views/google-re-captcha/google-re-captcha.php') ?>
 <?php $form = ActiveForm::begin([
     'id' => 'check-admission-status', 
-    'options'=>['class'=> 'login__main ',
+    'options'=>['class'=> 'login__main  js-google-re-captcha',
     'autocomplete' => 'off']
     ]); ?>
 <div class="login__content is__form">
@@ -42,7 +42,9 @@ $this->registerJs('RegistrationController.createUpdate();');
                 ->textInput(['autofocus' => true, 'placeholder' => 'Enrollment No', 'class' => 'form-control is__form__field'])
                 ->label('<label class="is__form__label">Enrollment No</label>');
         ?>
-       
+       <!-- recaptcha-token -->
+        <?php echo Html::activeHiddenInput($model, 'google_recapcha_response',['id' => 'google_recapcha_response']) ?>
+
         <div class="is__button__container">
             <?= Html::a('Reset', ['registration/check-admission-status'], ['class' => 'button button--right-res-full button--small button--radius blue', 'name' => 'button', 'id' => 'state-reset']) ?>
             <?= Html::submitButton('Submit', ['class' => 'button blue button--small button--block button--radius', 'name' => 'login-button']) ?>
