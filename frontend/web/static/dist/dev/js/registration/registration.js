@@ -1517,21 +1517,28 @@ RegistrationController.CreateUpdate = (function ($) {
         });
 
         $('#ShowModal').on('click', '.resend__otp', function () {
-             //otp restrict
-            var elem = $(this);
-                if(generateOTPCounter >= 1) {
-                    bootbox.alert('Please try again after sometime.');
-                    return;
-                }
+            
             var name = $('#registrationform-name').val();
             var data = {};
             data.name = name;
             if ($(this).data('type') == 1) {
+                 //otp restrict
+            var elem = $(this);
+                if(generateOTPCounter >= 5) {
+                    bootbox.alert('Please try again after sometime.');
+                    return;
+                }
                 var email = $('#registrationform-email').val();
                 data.email = email;
             }
 
             if ($(this).data('type') == 2) {
+                 //otp restrict
+            var elem = $(this);
+                if(generateOTPCounter >= 5) {
+                    bootbox.alert('Please try again after sometime.');
+                    return;
+                }
                 var mobile = $('#registrationform-mobile_no').val();
                 data.mobile = mobile;
             }
