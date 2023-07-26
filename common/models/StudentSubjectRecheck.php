@@ -38,8 +38,8 @@ class StudentSubjectRecheck extends BaseStudentSubjectRecheck
             [
                 'class' => \yii\behaviors\TimestampBehavior::className(),
                 'attributes' => [
-                    \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => ['modified_on', 'created_on'],
-                    \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => ['modified_on'],
+                    \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => ['created_on'],
+                   
                 ],
             ],
             [
