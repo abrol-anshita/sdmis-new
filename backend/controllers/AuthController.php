@@ -305,6 +305,10 @@ class AuthController extends AdminController
             $params['academicYearCode'] = $queryParams['academicYearCode'];
         }
 
+        if (isset($queryParams['isSpecialCategory']) && !empty($queryParams['isSpecialCategory'])) {
+            $params['isSpecialCategory'] = $queryParams['isSpecialCategory'];
+        }
+
         if (isset($queryParams['column']) && !empty($queryParams['column'])) {
             $params['orderBy'] = $queryParams['column'];
             $params['orderDirection'] = ($queryParams['order'] == 'SORT_ASC') ? SORT_ASC : SORT_DESC;

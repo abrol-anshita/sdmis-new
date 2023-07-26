@@ -10,6 +10,7 @@ use common\models\Student;
 $queryParam = Yii::$app->request->queryParams;
 $academicList = common\models\AcademicYear::getAcademicYearsForFilter();
 $regionalCentre = \common\models\Regional::getRegionalCenterDropdown();
+$specialCategory = \common\models\Student::getSpecialCategoryDropDown();
 
 $this->title = "AI wise students";
 $this->registerJs("$(document).ready(function () {
@@ -86,6 +87,20 @@ $this->registerJs("$(document).ready(function () {
                                         <option value="<?= 'secondary' ?>" <?= (isset($queryParam['column']) && $queryParam['column'] == 'secondary') ? 'selected' : '' ?>>SECONDARY</option>
                                         <option value="<?= 'sec_secondary' ?>" <?= (isset($queryParam['column']) && $queryParam['column'] == 'sec_secondary') ? 'selected' : '' ?>>SENIOR SECONDARY</option>
                                         <option value="<?= 'total' ?>" <?= (isset($queryParam['column']) && $queryParam['column'] == 'total') ? 'selected' : '' ?>>TOTAL</option>
+                                        </select>
+                                        
+                                    </div>            
+                                </div>
+                            </div>
+                            <div class="form-grider design1">
+                                <div class="form-group dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+                                    <div class="form-group ">
+
+                                        <select class="chzn-select" name="isSpecialCategory" required="required">
+                                        <option value="">Special Category</option>
+                                        <?php foreach ($specialCategory as $code => $list): ?>
+                                            <option value="<?= $code ?>" <?= (isset($queryParam['isSpecialCategory']) && $queryParam['isSpecialCategory'] == $code) ? 'selected' : '' ?>><?= $list ?></option>
+                                        <?php endforeach; ?>
                                         </select>
                                         
                                     </div>            
