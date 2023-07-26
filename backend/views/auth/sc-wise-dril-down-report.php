@@ -97,7 +97,7 @@ $this->registerJs("$(document).ready(function () {
                                     <div class="form-group ">
 
                                         <select class="chzn-select" name="isSpecialCategory" required="required">
-                                        <option value="">Special Category</option>
+                                        <option value="">Admission Category</option>
                                         <?php foreach ($specialCategory as $code => $list): ?>
                                             <option value="<?= $code ?>" <?= (isset($queryParam['isSpecialCategory']) && $queryParam['isSpecialCategory'] == $code) ? 'selected' : '' ?>><?= $list ?></option>
                                         <?php endforeach; ?>
