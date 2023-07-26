@@ -243,7 +243,7 @@ $ip_address = \components\Helper::GetUserIp();
                                         <?php 
                                         $text = '';
                                         ?>
-                                        <td align="left" style="border-top: solid 0.264583333mm #000000; text-align: left; font-size:9pt; padding:2mm; border-left: solid 0.264583333mm #000000;"><?= !empty($text)? '*' : ''?> <?= $value['name'] . $text; ?></td>
+                                        <td align="left" style="border-top: solid 0.264583333mm #000000; text-align: left; font-size:9pt; padding:2mm; border-left: solid 0.264583333mm #000000;"><?= !empty($text)? '*' : ''?><?php $data = explode('-', $value['name']); echo $data[1]. $text; ?></td>
                                         <td align="left" style="border-top: solid 0.264583333mm #000000; text-align: left; font-size:9pt; padding:2mm; border-left: solid 0.264583333mm #000000;"><?= $value['date'] ?></td>
                                     </tr>
                                 <?php endforeach;?>
@@ -263,7 +263,7 @@ $ip_address = \components\Helper::GetUserIp();
                                 <?php foreach ($restrictedSubjects as $key => $val): ?>
                                     <tr>
                                         <td align="center" style="  font-size:9pt; border-top: solid 0.264583333mm #000000; padding:2mm; text-align:center;"><?php $data = explode('-', $val['name']); echo $data[0] ?></td>
-                                        <td align="left" style="border-top: solid 0.264583333mm #000000; text-align: left; font-size:9pt; padding:2mm; border-left: solid 0.264583333mm #000000;"><?= $val['name'] ?></td>
+                                        <td align="left" style="border-top: solid 0.264583333mm #000000; text-align: left; font-size:9pt; padding:2mm; border-left: solid 0.264583333mm #000000;"><?php $data = explode('-', $val['name']); echo $data[1] ?></td>
                                         <td align="left" style="border-top: solid 0.264583333mm #000000; text-align: left; font-size:9pt; padding:2mm; border-left: solid 0.264583333mm #000000;"><?= $val['restricted_category'] ?> - (Not allowed to appear in this subject)</td>
                                     </tr>
                                 <?php endforeach;?>
