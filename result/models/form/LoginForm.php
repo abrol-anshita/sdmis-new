@@ -16,8 +16,22 @@ class LoginForm extends Model
     public $password;
     public $rememberMe = true;
     public $captcha;
+    public $google_recapcha_response;
 
     private $_user;
+
+    public function beforeValidate()
+    {
+        //Verify Re-Captcha only for Production Environments
+        if (!\components\Helper::isDevlopmentApplication()) {
+            $googleValidation = $this->validateGoogleReCaptcha($this->google_recapcha_response);
+            if(!$googleValidation){
+                return false;
+            }
+        }
+
+        return parent::beforeValidate();
+    }
 
     /**
      * @inheritdoc
@@ -28,10 +42,10 @@ class LoginForm extends Model
             // username and password are both required
             [['username'], 'required','message' => 'Username or email cannot be blank.'],
             [[ 'password'], 'required'],
-            [[ 'captcha'], 'required'],
-            [['captcha'], 'captcha', 
-                'captchaAction' => \yii\helpers\Url::toRoute('auth/captcha'),
-                'message' => 'The captcha code is incorrect.'],
+            // [[ 'captcha'], 'required'],
+            // [['captcha'], 'captcha', 
+            //     'captchaAction' => \yii\helpers\Url::toRoute('auth/captcha'),
+            //     'message' => 'The captcha code is incorrect.'],
             // rememberMe must be a boolean value
             ['rememberMe', 'boolean'],
             // password is validated by validatePassword()

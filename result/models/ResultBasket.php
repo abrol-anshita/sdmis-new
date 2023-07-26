@@ -146,7 +146,7 @@ class ResultBasket extends BaseResultBasket
                 $list[$i][$cols] = NULL;
             }
 
-            // $list[$i]['result_stats_id'] = $resultStatsId;
+            $list[$i]['result_stats_id'] = $resultStatsId;
             foreach ($columns as $column) {
                 $columUpperCase = trim(strtoupper($column));
                 //Avoid extra column in uploaded file
@@ -201,9 +201,9 @@ class ResultBasket extends BaseResultBasket
         $mappingPublicExamMonthList = self::publicExamMonthCodeList();
         $mappingOnDemandMonthList = self::onDemandExamMonthCodeList();
         $finalResultMappingConst = Result::getFinalResultMapping();
-
         $resultStatsArr = [];
         foreach ($resultData as $resultId) {
+            
             $transaction = \Yii::$app->db->beginTransaction();
             try {
 
@@ -323,7 +323,8 @@ class ResultBasket extends BaseResultBasket
                     'date_of_birth' => $bdate->format('Y-m-d'),
                     'final_result' => empty($finalResult) ? Result::RESULT_FAILED : $finalResult,
                     'exam_year' => (int) $examYear,
-                    'exam_month' => $resultExamMonth,
+                    // 'exam_month' => $resultExamMonth,
+                    'exam_month' => $resultStats['exam_block'],
                     'penalty_tag' => $resultBasket['OLTAG'],
                     'is_improvement' => $resultBasket['OLIND']
                 ];
@@ -339,7 +340,7 @@ class ResultBasket extends BaseResultBasket
                 $model->mediaId = $resultStats['media_id'];
                 if ($model->load(['Result' => $loadData]) && $model->validate() && $model->save()) {
                     // Update Result subjects
-                    $this->captureResultSubject($model->id, $resultBasket);
+                    $this->captureResultSubject($model, $resultBasket);
 
                     //update flag on student Table
                     $this->updateStudentResult($model->enrollment_no, $model->final_result);
@@ -383,10 +384,10 @@ class ResultBasket extends BaseResultBasket
         return true;
     }
 
-    public function captureResultSubject($resultId, $resultBasket, $update = false)
+    public function captureResultSubject($resultModel, $resultBasket, $update = false)
     {
         if ($update) {
-            ResultSubject::deleteAll('result_id = :resultId', [':resultId' => $resultId]);
+            ResultSubject::deleteAll('result_id = :resultId', [':resultId' => $resultModel->id]);
         }
 
         $passResultFlag = ResultSubject::getResultPassFlags();
@@ -409,12 +410,13 @@ class ResultBasket extends BaseResultBasket
                 }
 
                 $model = ResultSubject::findBySubjectCode($columnData, [
-                            'resultId' => $resultId
+                        'resultId' => $resultModel->id,
+                        'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
                 ]);
                 if ($model === null) {
                     $model = new ResultSubject;
                     $model->isNewRecord = true;
-                    $model->result_id = $resultId;
+                    $model->result_id = $resultModel->id;
                 }
 
                 $model->subject_code = (int) $columnData;
@@ -424,15 +426,17 @@ class ResultBasket extends BaseResultBasket
                 $model->total_marks = (int) $resultBasket["OLTOT$i"];
 
                 $flag = strtoupper(trim($resultBasket["OLRES$i"]));
+                $result_category = null;
                 if (ArrayHelper::isIn($flag, $passResultFlag)) {
-                    $model->is_result = ResultSubject::PASS;
+                    $result_category = ResultSubject::PASS;
                 }
                 else if (ArrayHelper::isIn($flag, $absentResultFlag)) {
-                    $model->is_result = ResultSubject::ABSENT;
+                    $result_category = ResultSubject::ABSENT;
                 }
                 else if (ArrayHelper::isIn($flag, $failResultFlag)) {
-                    $model->is_result = ResultSubject::FAIL;
+                    $result_category = ResultSubject::FAIL;
                 }
+                $model->is_result = $flag;
 
                 $isSubExamAttempt = 1;
                 if (isset($resultBasket["olach$i"]) && !empty($resultBasket["olach$i"]) && ArrayHelper::isIn($resultBasket["olach$i"], $prevAttempt)) {
@@ -443,6 +447,9 @@ class ResultBasket extends BaseResultBasket
                 if (!$model->save(true)) {
                     throw new \components\exceptions\AppException(\components\Helper::convertModelErrorsToString($model->errors));
                 }
+                
+                $this->updateStudentSubjectResult($resultModel, $model->subject_code, $result_category);
+            
             }
             catch (\Exception $ex) {
                 throw new \components\exceptions\AppException($ex->getMessage());
@@ -476,6 +483,52 @@ class ResultBasket extends BaseResultBasket
             $finalResult = $result == Result::RESULT_PASS ? Student::IS_RESULT_PASS : Student::IS_RESULT_FAIL;
             \common\models\Student::updateAll(['is_result' => $finalResult], 'id=:id', [':id' => $student['id']]);
         }
+    }
+
+    public function updateStudentSubjectResult($resultModel, $subjectCode, $result)
+    {
+        if (empty($resultModel) || empty($subjectCode)) {
+            return false;
+        }
+        $student = \common\models\Student::findByEnrollment($resultModel->enrollment_no);
+        if (!$student) {
+            return false;
+        }
+        $studentSubject = \common\models\StudentSubject::findByStudentId($student['id'], ['subjectCode' => $subjectCode]);
+        if ($studentSubject !== null) {
+            \common\models\StudentSubject::updateAll(['result' => $result], 'id=:id', [':id' => $studentSubject['id']]);
+        }
+
+        if ($resultModel->type == Result::RESULT_TYPE_PUBLIC) {
+            $blockCode = \common\models\Block::BLOCK_1CODE;
+            if ($resultModel->exam_month == \common\models\Block::EXAM_BLOCK_1CODE) {
+                $blockCode = \common\models\Block::BLOCK_1CODE;
+            } elseif ($resultModel->exam_month == \common\models\Block::EXAM_BLOCK_2CODE) {
+                $blockCode = \common\models\Block::BLOCK_2CODE;
+            }
+            
+            $studentExamSubject = \common\models\StudentExamSubject::findByStudentId($student['id'], ['subjectCode' => $subjectCode, 'academicYearCode' => $resultModel->exam_year, 'blockCode' => $blockCode, 'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT]);
+
+            if ($studentExamSubject) {
+                $studentExamSubject->is_appear = 1;
+                $studentExamSubject->save();
+            }
+        } elseif ($resultModel->type == Result::RESULT_TYPE_ONDEMAND) {
+            if ($resultModel->exam_month == \common\models\Block::EXAM_BLOCK_1CODE) {
+                $blockCode = \common\models\Block::BLOCK_1CODE;
+            } elseif ($resultModel->exam_month == \common\models\Block::EXAM_BLOCK_2CODE) {
+                $blockCode = \common\models\Block::BLOCK_2CODE;
+            }
+            list($confirmFromDate, $confirmToDate) = self::getOnDemandDateRange($resultModel->exam_year, $resultModel->exam_month);
+            
+            $examOnDemand = \common\models\ExamOnDemand::findByStudentId($student['id'], ['subjectCode' => $subjectCode, 'academicYearCode' => $resultModel->exam_year, 'confirmFromDate' => $confirmFromDate, 'confirmToDate' => $confirmToDate, 'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT]);
+
+            if ($examOnDemand) {
+                $examOnDemand->is_appear = 1;
+                $examOnDemand->save();
+            }
+        }
+
     }
 
     public static function publicExamMonthCodeList($value = null)
@@ -552,6 +605,81 @@ class ResultBasket extends BaseResultBasket
             $months[strtoupper(date("F", strtotime(date('Y-m-01') . " -$i months")))] = date("m", strtotime(date('Y-m-01') . " -$i months"));
         }
         return $months;
+    }
+
+    public static function getOnDemandDateRange($examYear, $examMonth) {
+        $startDate = $examYear;
+        $endDate = $examYear;
+        switch($examMonth) {
+            case 101:
+                $startDate .= '-01-01';
+                $endDate .= '-01-15';
+                break;
+            case 201:
+                $startDate .= '-01-16';
+                $endDate .= '-01-31';
+                break;
+            case 102:
+                $startDate .= '-02-01';
+                $endDate .= '-02-15';
+                break;
+            case 202:
+                $startDate .= '-02-16';
+                $endDate .= '-02-29';
+                break;
+            case 103:
+                $startDate .= '-03-01';
+                $endDate .= '-03-15';
+                break;
+            case 203:
+                $startDate .= '-03-16';
+                $endDate .= '-03-31';
+                break;
+            case 106:
+                $startDate .= '-06-01';
+                $endDate .= '-06-15';
+                break;
+            case 206:
+                $startDate .= '-06-16';
+                $endDate .= '-06-30';
+                break;
+            case 107:
+                $startDate .= '-07-01';
+                $endDate .= '-07-15';
+                break;
+            case 207:
+                $startDate .= '-07-16';
+                $endDate .= '-07-31';
+                break;
+            case 108:
+                $startDate .= '-08-01';
+                $endDate .= '-08-15';
+                break;
+            case 208:
+                $startDate .= '-08-16';
+                $endDate .= '-08-31';
+                break;
+            case 109:
+                $startDate .= '-09-01';
+                $endDate .= '-09-15';
+                break;
+            case 209:
+                $startDate .= '-09-16';
+                $endDate .= '-09-30';
+                break;
+            case 112:
+                $startDate .= '-12-01';
+                $endDate .= '-12-15';
+                break;
+            case 212:
+                $startDate .= '-12-16';
+                $endDate .= '-12-31';
+                break;
+            default:
+                $startDate = '';
+                $endDate = '';
+        }
+        return [$startDate, $endDate];
     }
 
 }

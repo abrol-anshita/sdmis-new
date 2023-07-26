@@ -48,6 +48,9 @@ class Block extends BaseBlock
     const BLOCK_1_DAYMONTH = '31-07';
     const BLOCK_2_DAYMONTH = '31-01';
 
+    const EXAM_BLOCK_1CODE = 104;
+    const EXAM_BLOCK_2CODE = 110;
+
     
     /**
      * @inheritdoc

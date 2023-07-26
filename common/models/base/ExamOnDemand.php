@@ -21,12 +21,14 @@ use Yii;
  * @property int|null $practical_centre_code
  * @property string|null $practical_date
  * @property string|null $remarks
+ * @property int|null $is_appear
  * @property int|null $created_on
  * @property int|null $modified_on
  *
  * @property AcademicYear $academicYearCode
  * @property Block $blockCode
  * @property ExamCenter $examCenterCode
+ * @property ExamCentrePractical $practicalCentreCode
  * @property ExamCenterCalendar $proposedDate
  * @property Student $student
  * @property Subject $subjectCode
@@ -48,17 +50,18 @@ class ExamOnDemand extends \yii\db\ActiveRecord
     {
         return [
             [['academic_year_code', 'block_code', 'exam_center_code', 'student_id', 'subject_code', 'proposed_date'], 'required'],
-            [['academic_year_code', 'block_code', 'exam_center_code', 'student_id', 'subject_code', 'qr_attendance', 'unfair_type', 'practical_centre_code', 'created_on', 'modified_on'], 'integer'],
+            [['academic_year_code', 'block_code', 'exam_center_code', 'student_id', 'subject_code', 'qr_attendance', 'unfair_type', 'practical_centre_code', 'is_appear', 'created_on', 'modified_on'], 'integer'],
             [['proposed_date', 'confirm_date', 'practical_date'], 'safe'],
             [['attendance'], 'string'],
             [['remarks'], 'string', 'max' => 255],
-            [['exam_center_code', 'student_id', 'subject_code', 'proposed_date'], 'unique', 'targetAttribute' => ['exam_center_code', 'student_id', 'subject_code', 'proposed_date']],
-            [['academic_year_code'], 'exist', 'skipOnError' => true, 'targetClass' => AcademicYear::className(), 'targetAttribute' => ['academic_year_code' => 'code']],
-            [['block_code'], 'exist', 'skipOnError' => true, 'targetClass' => Block::className(), 'targetAttribute' => ['block_code' => 'code']],
-            [['exam_center_code'], 'exist', 'skipOnError' => true, 'targetClass' => ExamCenter::className(), 'targetAttribute' => ['exam_center_code' => 'code']],
-            [['proposed_date', 'exam_center_code'], 'exist', 'skipOnError' => true, 'targetClass' => ExamCenterCalendar::className(), 'targetAttribute' => ['proposed_date' => 'date', 'exam_center_code' => 'exam_center_code']],
-            [['student_id'], 'exist', 'skipOnError' => true, 'targetClass' => Student::className(), 'targetAttribute' => ['student_id' => 'id']],
-            [['subject_code'], 'exist', 'skipOnError' => true, 'targetClass' => Subject::className(), 'targetAttribute' => ['subject_code' => 'code']],
+            [['student_id', 'proposed_date'], 'unique', 'targetAttribute' => ['student_id', 'proposed_date']],
+            [['academic_year_code'], 'exist', 'skipOnError' => true, 'targetClass' => AcademicYear::class, 'targetAttribute' => ['academic_year_code' => 'code']],
+            [['block_code'], 'exist', 'skipOnError' => true, 'targetClass' => Block::class, 'targetAttribute' => ['block_code' => 'code']],
+            [['exam_center_code'], 'exist', 'skipOnError' => true, 'targetClass' => ExamCenter::class, 'targetAttribute' => ['exam_center_code' => 'code']],
+            [['practical_centre_code'], 'exist', 'skipOnError' => true, 'targetClass' => ExamCentrePractical::class, 'targetAttribute' => ['practical_centre_code' => 'code']],
+            [['proposed_date', 'exam_center_code'], 'exist', 'skipOnError' => true, 'targetClass' => ExamCenterCalendar::class, 'targetAttribute' => ['proposed_date' => 'date', 'exam_center_code' => 'exam_center_code']],
+            [['student_id'], 'exist', 'skipOnError' => true, 'targetClass' => Student::class, 'targetAttribute' => ['student_id' => 'id']],
+            [['subject_code'], 'exist', 'skipOnError' => true, 'targetClass' => Subject::class, 'targetAttribute' => ['subject_code' => 'code']],
         ];
     }
 
@@ -82,6 +85,7 @@ class ExamOnDemand extends \yii\db\ActiveRecord
             'practical_centre_code' => 'Practical Centre Code',
             'practical_date' => 'Practical Date',
             'remarks' => 'Remarks',
+            'is_appear' => 'Is Appear',
             'created_on' => 'Created On',
             'modified_on' => 'Modified On',
         ];
@@ -94,7 +98,7 @@ class ExamOnDemand extends \yii\db\ActiveRecord
      */
     public function getAcademicYearCode()
     {
-        return $this->hasOne(AcademicYear::className(), ['code' => 'academic_year_code']);
+        return $this->hasOne(AcademicYear::class, ['code' => 'academic_year_code']);
     }
 
     /**
@@ -104,7 +108,7 @@ class ExamOnDemand extends \yii\db\ActiveRecord
      */
     public function getBlockCode()
     {
-        return $this->hasOne(Block::className(), ['code' => 'block_code']);
+        return $this->hasOne(Block::class, ['code' => 'block_code']);
     }
 
     /**
@@ -114,7 +118,17 @@ class ExamOnDemand extends \yii\db\ActiveRecord
      */
     public function getExamCenterCode()
     {
-        return $this->hasOne(ExamCenter::className(), ['code' => 'exam_center_code']);
+        return $this->hasOne(ExamCenter::class, ['code' => 'exam_center_code']);
+    }
+
+    /**
+     * Gets query for [[PracticalCentreCode]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getPracticalCentreCode()
+    {
+        return $this->hasOne(ExamCentrePractical::class, ['code' => 'practical_centre_code']);
     }
 
     /**
@@ -124,7 +138,7 @@ class ExamOnDemand extends \yii\db\ActiveRecord
      */
     public function getProposedDate()
     {
-        return $this->hasOne(ExamCenterCalendar::className(), ['date' => 'proposed_date', 'exam_center_code' => 'exam_center_code']);
+        return $this->hasOne(ExamCenterCalendar::class, ['date' => 'proposed_date', 'exam_center_code' => 'exam_center_code']);
     }
 
     /**
@@ -134,7 +148,7 @@ class ExamOnDemand extends \yii\db\ActiveRecord
      */
     public function getStudent()
     {
-        return $this->hasOne(Student::className(), ['id' => 'student_id']);
+        return $this->hasOne(Student::class, ['id' => 'student_id']);
     }
 
     /**
@@ -144,11 +158,6 @@ class ExamOnDemand extends \yii\db\ActiveRecord
      */
     public function getSubjectCode()
     {
-        return $this->hasOne(Subject::className(), ['code' => 'subject_code']);
-    }
-
-    public function getPracticalCentreCode()
-    {
-        return $this->hasOne(ExamCentrePractical::className(), ['code' => 'practical_centre_code']);
+        return $this->hasOne(Subject::class, ['code' => 'subject_code']);
     }
 }

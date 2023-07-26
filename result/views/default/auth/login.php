@@ -40,21 +40,22 @@ $this->params['breadcrumbs'][] = $this->title;
             'placeholder' => 'Password'
         ])->label('<span class="is__form__label--title">Password<span>');
         ?>
-     <?=
-        $form->field($model, 'captcha', [
-            'labelOptions' => [ 'class' => 'is__form__label fullwidth']
-        ])->widget(yii\captcha\Captcha::className(), [
-            'captchaAction' => yii\helpers\Url::toRoute(['auth/captcha']),
-            'template' => '{image}{input}<button type="button" id="refresh-captcha" class="refresh-captcha"><i class="fa fa-refresh"></i></button>',
-            'options' => [
-                'class' => 'form-control is__form__field'
-            ],
+     <?php
+        // $form->field($model, 'captcha', [
+        //     'labelOptions' => [ 'class' => 'is__form__label fullwidth']
+        // ])->widget(yii\captcha\Captcha::className(), [
+        //     'captchaAction' => yii\helpers\Url::toRoute(['auth/captcha']),
+        //     'template' => '{image}{input}<button type="button" id="refresh-captcha" class="refresh-captcha"><i class="fa fa-refresh"></i></button>',
+        //     'options' => [
+        //         'class' => 'form-control is__form__field'
+        //     ],
            
-            'imageOptions' => [
-                'id' => 'captcha-image'
-            ]
-        ])->label(FALSE)
+        //     'imageOptions' => [
+        //         'id' => 'captcha-image'
+        //     ]
+        // ])->label(FALSE)
         ?>
+    <?php echo Html::activeHiddenInput($model, 'google_recapcha_response',['id' => 'google_recapcha_response']) ?>
     <div class="row">
         <div class="col-md-6 col-sm-6 col-xs-6 mob-fullwidth-599">
             <?=
@@ -73,12 +74,14 @@ $this->params['breadcrumbs'][] = $this->title;
 </div>
 <!-- //End Login container -->
 
-<?php $this->registerJs("
-    $('#loginform-captcha').val('');
-    $('#captcha-image').yiiCaptcha('refresh');
-    $('#refresh-captcha').on('click', function(e){
-        e.preventDefault();
-        $('#loginform-captcha').val('');
-        $('#captcha-image').yiiCaptcha('refresh');
-    })
-"); ?>
+<?php 
+// $this->registerJs("
+//     $('#loginform-captcha').val('');
+//     $('#captcha-image').yiiCaptcha('refresh');
+//     $('#refresh-captcha').on('click', function(e){
+//         e.preventDefault();
+//         $('#loginform-captcha').val('');
+//         $('#captcha-image').yiiCaptcha('refresh');
+//     })
+// "); 
+?>
