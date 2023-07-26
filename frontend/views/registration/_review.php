@@ -543,22 +543,23 @@ $form = ActiveForm::begin([
                             </div>
                             
                             <ul class="is__review-section__payment-mode">
+                                 
                                 <li class="is__form is__form__check-inc">
                                     <div class="radio pull-left">
                                         <label>
-                                            <input class="boi" name="paymentMethod" id="exampleRadios4" value="<?= \common\models\StudentFee::PAYMENT_MODE_BOI ?>" type="radio" checked>
+                                            <input class="payu" name="paymentMethod" id="exampleRadios1" value="<?= \common\models\StudentFee::PAYMENT_MODE_UBI ?>" type="radio" checked>
+                                            <span for="exampleRadios1">UBI</span>
+                                        </label>
+                                    </div>
+                                </li>
+                                <li class="is__form is__form__check-inc">
+                                    <div class="radio pull-left">
+                                        <label>
+                                            <input class="boi" name="paymentMethod" id="exampleRadios4" value="<?= \common\models\StudentFee::PAYMENT_MODE_BOI ?>" type="radio">
                                             <span for="exampleRadios4">BOI</span>
                                         </label>
                                     </div>
                                     <input class="payu" name="appModule" value="<?= \common\models\StudentFee::MODULE_REGISTRATION; ?>" type="hidden">
-                                </li> 
-                                <li class="is__form is__form__check-inc">
-                                    <div class="radio pull-left">
-                                        <label>
-                                            <input class="payu" name="paymentMethod" id="exampleRadios1" value="<?= \common\models\StudentFee::PAYMENT_MODE_UBI ?>" type="radio">
-                                            <span for="exampleRadios1">UBI</span>
-                                        </label>
-                                    </div>
                                 </li>
                                 <li class="is__form is__form__check-inc">
                                     <div class="radio pull-left">
