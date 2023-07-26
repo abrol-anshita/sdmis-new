@@ -460,7 +460,7 @@ use common\models\Student;
                                                 </li> 
                                                 <li>
                                                     <a href="<?= Url::toRoute(['/search']) ?>" target="_blank">
-                                                    Theory Hall Ticket(Tejasvini) (Public Exam - July/Aug 2023)
+                                                    Theory Hall Ticket(Tejaswini) (Public Exam - July/Aug 2023)
                                                     </a>
                                                 </li> 
                                             <?php endif; ?>
