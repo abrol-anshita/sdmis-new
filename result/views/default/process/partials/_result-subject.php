@@ -3,7 +3,7 @@
     <div class="table-responsive">
         <table class="table">
             <thead>
-                <tr>
+                <!-- <tr>
                     <th>#</th>
                     <th>OLSUB(Suject Code)</th>
                     <th>OLMR1(Theory)</th>
@@ -12,6 +12,17 @@
                     <th>OLTOT(Total)</th>
                     <th>OLRES(Total Result)</th>
                     <th>OLACH(Exam Attempt)</th>
+                </tr> -->
+                <tr>
+                    <th>#</th>
+                    <th>OLSUB(Suject Code)</th>
+                    <th>SUBNAME(Suject Name)</th>
+                    <th>OLMR1(Theory)</th>
+                    <th>OLMR2(Practical)</th>
+                    <th>OLMR3(Tma)</th>
+                    <th>OLTOT(Total)</th>
+                    <th>OLRES(Total Result)</th>
+                    <!-- <th>OLACH(Exam Attempt)</th> -->
                 </tr>
             </thead>
             <tbody>
@@ -20,13 +31,14 @@
                     ?> 
                     <tr>
                         <td><?= $i ?></td>
-                        <td><?= $result["olsub$i"] ?></td>
-                        <td><?= $result["olmr1$i"] ?></td>
-                        <td><?= $result["olmr2$i"] ?></td>
-                        <td><?= $result["olmr3$i"] ?></td>
-                        <td><?= $result["oltot$i"] ?></td>
-                        <td><?= $result["olres$i"] ?></td>
-                        <td><?= $result["olach$i"] ?></td>
+                        <td><?= $result["OLSUB$i"] ?></td>
+                        <td><?= $result["SUBNAME$i"] ?></td>
+                        <td><?= $result["TH$i"] ?></td>
+                        <td><?= $result["PR$i"] ?></td>
+                        <td><?= $result["TMA$i"] ?></td>
+                        <td><?= $result["OLTOT$i"] ?></td>
+                        <td><?= $result["OLRES$i"] ?></td>
+                        <!-- <td><?php // $result["olach$i"] ?></td> -->
                     </tr>
                     <?php
                 endfor;

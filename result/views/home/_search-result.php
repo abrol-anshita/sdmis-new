@@ -29,20 +29,20 @@ $this->title = 'Result';
                                 ->textInput(['maxlength' => TRUE, 'autofocus' => TRUE, 'autocomplete' => 'off'])
                                 ->label('Enrollment Number')
                         ?>
-                        <?=
-                        $form->field($model, 'captcha', [
-                            'labelOptions' => ['class' => 'is__form__label fullwidth']
-                        ])->widget(yii\captcha\Captcha::className(), [
-                            'captchaAction' => yii\helpers\Url::toRoute(['home/captcha']),
-                            'template' => '{image}{input}<button type="button" id="refresh-captcha" class="refresh-captcha"><i class="fa fa-refresh"></i></button>',
-                            'options' => [
-                                'class' => 'form-control is__form__field',
-                                'autofocus' => true
-                            ],
-                            'imageOptions' => [
-                                'id' => 'captcha-image'
-                            ]
-                        ])->label(FALSE)
+                        <?php
+                        // $form->field($model, 'captcha', [
+                        //     'labelOptions' => ['class' => 'is__form__label fullwidth']
+                        // ])->widget(yii\captcha\Captcha::className(), [
+                        //     'captchaAction' => yii\helpers\Url::toRoute(['home/captcha']),
+                        //     'template' => '{image}{input}<button type="button" id="refresh-captcha" class="refresh-captcha"><i class="fa fa-refresh"></i></button>',
+                        //     'options' => [
+                        //         'class' => 'form-control is__form__field',
+                        //         'autofocus' => true
+                        //     ],
+                        //     'imageOptions' => [
+                        //         'id' => 'captcha-image'
+                        //     ]
+                        // ])->label(FALSE)
                         ?>
                         <p style="margin-bottom:10px;">Enter your enrollment number and captcha to view the result</p>
                         <div class="hide">

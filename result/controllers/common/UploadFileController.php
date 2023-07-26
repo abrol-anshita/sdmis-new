@@ -40,6 +40,8 @@ class UploadFileController extends \result\controllers\AdminController
     {
         $resultDate = Yii::$app->request->post('date', NULL);
         $resultType = Yii::$app->request->post('result_type', NULL);
+        $examYear = Yii::$app->request->post('exam_year', NULL);
+        $examBlock = Yii::$app->request->post('exam_block', NULL);
         $file = \yii\web\UploadedFile::getInstanceByName('file');
 
         $uploadDir = ResultMedia::getMediaUploadDirectory();
@@ -66,6 +68,8 @@ class UploadFileController extends \result\controllers\AdminController
                 'file_name' => $file->name,
                 'result_type' => $resultType,
                 'media_id' => $mediaResponse["orig"],
+                'exam_year' => $examYear,
+                'exam_block' => $examBlock
             ]);
         }
         
