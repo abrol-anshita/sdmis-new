@@ -86,7 +86,7 @@ class PublicExamSearch extends \yii\base\Model {
                 ->innerJoin('regional', 'regional.code = student.regional_code')
                 ->innerJoin('student_subject_recheck', 'student_subject_recheck.student_id = student.id')
                 ->innerJoin('subject', 'student_subject_recheck.subject_code = subject.code')
-                ->where('exam_year > 2021')
+               // ->where('exam_year > 2021')
                 ;
                 
 
@@ -890,8 +890,8 @@ class PublicExamSearch extends \yii\base\Model {
                 3 => 'Course',
                 4 => 'Enrollment No',
                 5 => 'Subject',
-                6 => 'Exam Date',
-                7 => 'Applied Date',
+                6 => 'Applied Date',
+                7 => 'Exam Date',
                 ];
     }
         

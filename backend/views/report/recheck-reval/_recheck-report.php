@@ -76,6 +76,7 @@ if($examType == \common\models\StudentSubjectRecheck::EXAM_TYPE_ONDEMAND){
                                             <th>Enrollment No</th>
                                             <th>Subject </th>
                                             <th>Applied Date</th>
+                                            <th>Exam Date</th>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -90,6 +91,7 @@ if($examType == \common\models\StudentSubjectRecheck::EXAM_TYPE_ONDEMAND){
                                                     <td><?= $report['enrollment_no'] ?></td>
                                                     <td><?= $report['subject_Code'].' - '.$report['subjectName'] ?></td>
                                                     <td><?= date('d-m-Y', strtotime($report['dateofapplication'])) ?></td>
+                                                    <td><?= date('d-m-Y', strtotime($report['examDate'])) ?></td>
                                                 </tr>
                                         <?php endforeach; ?>
                                         <?php else:?>

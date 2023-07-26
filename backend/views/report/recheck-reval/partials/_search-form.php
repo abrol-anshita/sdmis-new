@@ -26,7 +26,7 @@ $showSearchCls = (isset($searchParams['PublicExamSearch']) && array_filter($sear
                         ])
                         ->dropDownList(\common\models\AcademicYear::getAcademicYearDropdown([
                             'disallowStatus' => true,
-                            'startCode' => '2022',
+                            'startCode' => '2018',
                             'isAllowFilter' => 1]), ['class' => 'chzn-select', 'prompt' => 'Exam Year']
                         )->label(FALSE);
                     ?>
