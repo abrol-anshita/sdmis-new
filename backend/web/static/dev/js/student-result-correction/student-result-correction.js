@@ -466,14 +466,14 @@ var StudentResultCorrectionController = (function($) {
                 });
             });
         },
-        
-        arrayChunks: function (array, size) {
-            var results = [];
-            while (array.length) {
-                results.push(array.splice(0, size));
-            }
-            return results;
-        },
+//        
+//        arrayChunks: function (array, size) {
+//            var results = [];
+//            while (array.length) {
+//                results.push(array.splice(0, size));
+//            }
+//            return results;
+//        },
         
         bulkAssignToUser : function (students, type) {
             
@@ -481,7 +481,7 @@ var StudentResultCorrectionController = (function($) {
             $('.notyMessage').html('Comments');
             $(".chzn-select").chosen({width: '100%'});
 
-            $('.comments').val('Bulk Assign To User');
+            $('.comments').val('Bulk Assignmemt To User');
             $('.confirmMessage').off().on('click', function() {
                 var message = $('.comments').val();
                 var user_id = $('.userid').val();
@@ -490,7 +490,7 @@ var StudentResultCorrectionController = (function($) {
                 if (message === "undefined" || message === "") {
                     $('.modal-body').append('<div class="alert alert-danger alert-dismissible fade in" role="alert">' +
                         '<button class="close" aria-label="Close" data-dismiss="alert" type="button"><span aria-hidden="true">×</span></button>' +
-                        '<p>Oops! Comments can not be empty.</p>' +
+                        '<p>Oops! Comments cannot be empty.</p>' +
                         '</div>');
                     return;
                 }
@@ -512,7 +512,7 @@ var StudentResultCorrectionController = (function($) {
                                     }
                                 });
                             } else {
-                                var messages = 'Some Records(s) cant be Assigned .</br>Their assigned raise error below. </br>';
+                                var messages = 'Some Records(s) cant be Assigned .</br>Their assignment raise error below. </br>';
                                 for (var i in data.failedMessages) {
                                     messages += data.failedMessages[i] + '</br>';
                                 }

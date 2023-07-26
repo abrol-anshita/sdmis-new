@@ -354,6 +354,9 @@ class StudentResultCorrectionController extends AdminController
     public function actionAssignToUser()
     {
         $postParams = Yii::$app->request->post();
+        if(empty($postParams['userid'])){
+            throw new \components\exceptions\AppException("Invalid User or No User selected");
+        }
         $assigned_user_id  = $postParams['userid'];
         $requestGuid = $postParams['requestGuid'];
         $model = $this->findByModel($postParams['requestGuid']);
@@ -391,6 +394,10 @@ class StudentResultCorrectionController extends AdminController
             throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
         }
         
+        if(empty($postParams['userid'])){
+            throw new \components\exceptions\AppException("Invalid User or No User selected");
+        }
+        
         $transaction = \Yii::$app->db->beginTransaction();
         $messages = [];
         foreach ($postParams['students'] as $recordID) {
@@ -400,21 +407,31 @@ class StudentResultCorrectionController extends AdminController
             ]);
             
             if ($studentResultCorrectionModel == NULL) {
-                $messages[] = "Record ID -$studentResultCorrectionModel->id doesn't exist.";
+                $messages[] = "REQUEST ID -$studentResultCorrectionModel->request_id doesn't exist.";
                 continue;
             }
 
-            if (((Yii::$app->user->hasDdEvaluationRole()) || (Yii::$app->user->hasAdminRole()))
-            && !($studentResultCorrectionModel->status == StudentResultCorrection::STATUS_VERIFIED_BY_SE || $studentResultCorrectionModel->status == StudentResultCorrection::STATUS_VERIFIED)
+            if (!((Yii::$app->user->hasDdEvaluationRole()) || (Yii::$app->user->hasAdminRole()))
             ) {
-                $messages[] = "Record ID :- $studentResultCorrectionModel->id can not Assign due to invalid access.";
+                $messages[] = "REQUEST ID :- $studentResultCorrectionModel->request_id cannot be assigned due to invalid access.";
                 continue;
             }
-
+            
             if ($studentResultCorrectionModel->status == StudentResultCorrection::STATUS_ASSIGNED) {
-                $messages[] = "Record ID :- $studentResultCorrectionModel->id is already assigned to user.";
+                $messages[] = "REQUEST ID :- $studentResultCorrectionModel->request_id is already assigned to user.";
                 continue;
             } 
+            
+            if ($studentResultCorrectionModel->status == StudentResultCorrection::STATUS_CLOSED) {
+                $messages[] = "REQUEST ID :- $studentResultCorrectionModel->request_id is already closed";
+                continue;
+            } 
+
+            if (!($studentResultCorrectionModel->status == StudentResultCorrection::STATUS_VERIFIED_BY_SE) && !($studentResultCorrectionModel->status == StudentResultCorrection::STATUS_VERIFIED))
+            {
+                $messages[] = "REQUEST ID :- $studentResultCorrectionModel->request_id cannot be assigned as it is not in verified state";
+                continue;
+            }
 
             
             try {
@@ -433,7 +450,7 @@ class StudentResultCorrectionController extends AdminController
             }
             catch (\Exception $ex) {
                 $transaction->rollBack();
-                $messages[] = "Record ID :- $studentResultCorrectionModel->id raised error:-" . $ex->getMessage();
+                $messages[] = "REQUEST ID :- $studentResultCorrectionModel->request_id raised error:-" . $ex->getMessage();
                 continue;
             } 
             

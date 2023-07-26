@@ -127,6 +127,7 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
                                             return isset($typeArr[$data->result_correction_id]) ? $typeArr[$data->result_correction_id] : $data->result_correction_id;
                                         },
                                     ],
+                                    ['attribute' => 'request_id','sortLinkOptions' => ['class' => 'sort'],],
                                     [
                                         'attribute' => 'subject_code',
                                         'label' => 'Subject Code', 
@@ -184,7 +185,7 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
                                             return (isset($model->student->enrollment_no)) ? $model->student->enrollment_no : '';
                                         }
                                     ], 
-                                    ['attribute' => 'request_id','sortLinkOptions' => ['class' => 'sort'],],
+                                    
                                         
                                     [
                                         'attribute' => 'created_on',
