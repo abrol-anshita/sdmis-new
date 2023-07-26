@@ -195,6 +195,7 @@ class RecheckRevalController extends \backend\controllers\AdminController
                     $output .= '"' . $student['courseName'] . '",';
                     $output .= '"' . $student['enrollment_no'] . '",';
                     $output .= '"' . $student['subject_Code'].' - '.$student['subjectName'] . '",';
+                    $output .= '"' . date('d-m-Y', strtotime($student['examDate'])) . '",';
                     $output .= '"' . date('d-m-Y', strtotime($student['dateofapplication'])) . '",';
                     $output .= "\r\n";
                 }

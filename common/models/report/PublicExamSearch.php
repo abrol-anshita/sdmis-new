@@ -74,6 +74,7 @@ class PublicExamSearch extends \yii\base\Model {
             'subject.name AS subjectName',
             'student_subject_recheck.exam_date AS exam_date', 
             'student_subject_recheck.exam_block',
+            'student_subject_recheck.exam_date AS examDate', 
             'student_subject_recheck.applied_date AS dateofapplication', 
             new \yii\db\Expression("CASE WHEN student.course_code = {$secondary} THEN 'Secondary' WHEN student.course_code = {$srSecondary} THEN 'Senior Secondary' END courseName"),
             'student_subject_recheck.exam_year'
@@ -889,7 +890,8 @@ class PublicExamSearch extends \yii\base\Model {
                 3 => 'Course',
                 4 => 'Enrollment No',
                 5 => 'Subject',
-                6 => 'Applied Date',
+                6 => 'Exam Date',
+                7 => 'Applied Date',
                 ];
     }
         
