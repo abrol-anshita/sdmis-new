@@ -78,7 +78,7 @@ class StudentResultCorrectionController extends AdminController
         ]);
 
         if ($model === NULL) {
-            throw new \components\exceptions\AppException("Invalid Stream!");
+            throw new \components\exceptions\AppException("Invalid Record!");
         }
         return $model;
     }
@@ -381,6 +381,66 @@ class StudentResultCorrectionController extends AdminController
                         ]);
                 return \components\Helper::outputJsonResponse(['success' => 1]);
             }
+    }
+
+    public function actionBulkAssignToUser()
+    {
+        $postParams = Yii::$app->request->post();
+    
+        if (!isset($postParams['students']) || empty($postParams['students'])) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
+        }
+        
+        $transaction = \Yii::$app->db->beginTransaction();
+        $messages = [];
+        foreach ($postParams['students'] as $recordID) {
+
+            $studentResultCorrectionModel = StudentResultCorrection::findById($recordID,[
+                'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+            ]);
+            
+            if ($studentResultCorrectionModel == NULL) {
+                $messages[] = "Record ID -$studentResultCorrectionModel->id doesn't exist.";
+                continue;
+            }
+
+            if (((Yii::$app->user->hasDdEvaluationRole()) || (Yii::$app->user->hasAdminRole()))
+            && !($studentResultCorrectionModel->status == StudentResultCorrection::STATUS_VERIFIED_BY_SE || $studentResultCorrectionModel->status == StudentResultCorrection::STATUS_VERIFIED)
+            ) {
+                $messages[] = "Record ID :- $studentResultCorrectionModel->id can not Assign due to invalid access.";
+                continue;
+            }
+
+            if ($studentResultCorrectionModel->status == StudentResultCorrection::STATUS_ASSIGNED) {
+                $messages[] = "Record ID :- $studentResultCorrectionModel->id is already assigned to user.";
+                continue;
+            } 
+
+            
+            try {
+                $studentResultCorrectionModel->status = StudentResultCorrection::STATUS_ASSIGNED;
+                $studentResultCorrectionModel->comments = $postParams['comments'];
+                $studentResultCorrectionModel->assigned_user_id = $postParams['userid']; 
+       
+                if ($studentResultCorrectionModel->save()) {
+                    (new \common\models\LogStudentResultCorrection)->saveLog([
+                        'student_result_correction_id' =>  $studentResultCorrectionModel->id,
+                        'application_status' => $studentResultCorrectionModel->status,
+                        'comments' => $studentResultCorrectionModel->comments,
+                        'user_by' => Yii::$app->user->id
+                    ]);
+                }
+            }
+            catch (\Exception $ex) {
+                $transaction->rollBack();
+                $messages[] = "Record ID :- $studentResultCorrectionModel->id raised error:-" . $ex->getMessage();
+                continue;
+            } 
+            
+            
+        }  
+        $transaction->commit(); 
+        return \components\Helper::outputJsonResponse(['success' => 1, 'failedMessages' => $messages]);
     }
     
     /**
