@@ -2,6 +2,7 @@
 use common\models\Student;
 use common\models\Stream;
 use common\models\Course;
+use common\models\caching\ModelCache;
 
 $controller  = Yii::$app->controller->id;
 $action = Yii::$app->controller->action->id;
@@ -41,38 +42,35 @@ $studentData = Yii::$app->student->identity;
                 <a href="<?= \yii\helpers\Url::toRoute(['/home/e-services']) ?>"><span class="fa fa-tasks"></span> E-Services</a>
             </li>
         <?php endif; ?>
-        <?php if($studentData->stream_code != Stream::STREAM_5CODE): ?>
-            <?php $isEligibleForSrSecondary = Student::isEligibleForSrSecondary($studentData->id); ?>
-            <?php if ($isEligibleForSrSecondary['status'] == true): ?>
-                <li>
-                    <a href="<?= \yii\helpers\Url::toRoute(['/home/migrate-student']) ?>"><span class="fa fa-book"></span> Apply for Sr. Secondary</a>
-                </li>
-            <?php endif; ?>
-            <?php if (!empty($studentData->parent_child_id)): ?>
-                <li>
-                    <a href="<?= \yii\helpers\Url::toRoute(['/home/migrate-student-login']) ?>"><span class="fa fa-link"></span> Go to <?= $studentData->parentChild->courseCode->name; ?></a>
-                </li>
-            <?php endif; ?>
+            
+    <?php $isEligibleForChange = Student::isEligibleForNextCourse($studentData->id); ?>
+        <?php 
+            //print_r($isEligibleForChange);exit;
+            if ($isEligibleForChange['status'] == true): 
+            $nextCourse = Student::getNextCourse()[$studentData->course_code];    
+        ?>
+            <li>
+                <a href="<?= \yii\helpers\Url::toRoute(['/home/migrate-student']) ?>"><span class="fa fa-book"></span> Apply for <?= Course::getNameByCode($nextCourse); ?></a>
+            </li>
         <?php endif; ?>
-                
-        <!--Level change for OBE.-->
-        <?php if($studentData->stream_code == Stream::STREAM_5CODE): ?>
-            <?php $isEligibleForLevelChange = Student::isEligibleForLevelChange($studentData->id); ?>
-                <?php 
-                    if ($isEligibleForLevelChange['status'] == true): 
-                    $nextCourse = Student::getNextObeCourse($studentData->course_code);    
-                ?>
-                    <li>
-                        <a href="<?= \yii\helpers\Url::toRoute(['/home/migrate-student']) ?>"><span class="fa fa-book"></span> Apply for <?= Course::getNameByCode($nextCourse); ?></a>
-                    </li>
-                <?php endif; ?>
-                <?php if (!empty($studentData->parent_child_id)): ?>
-                    <li>
-                        <a href="<?= \yii\helpers\Url::toRoute(['/home/migrate-student-login']) ?>"><span class="fa fa-link"></span> Go to <?= $studentData->parentChild->courseCode->name; ?></a>
-                    </li>
-                <?php endif; ?>
+        <?php 
+            $studentParentChild = \common\models\StudentParentChild::findByStudentId($studentData->id,[
+                'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+            ]);
+            if (!empty($studentParentChild['parent_id'])): 
+            ?>
+                <li>
+                    <a href="<?= \yii\helpers\Url::toRoute(['/home/migrate-student-login','isParent' => true]) ?>"><span class="fa fa-link"></span> Go to <?= $studentParentChild->parent->courseCode->name; ?></a>
+                </li>
         <?php endif; ?>
-        
+        <?php 
+            if (!empty($studentParentChild['child_id'])): 
+            ?>
+                <li>
+                    <a href="<?= \yii\helpers\Url::toRoute(['/home/migrate-student-login','isChild' => true]) ?>"><span class="fa fa-link"></span> Go to <?= $studentParentChild->child->courseCode->name; ?></a>
+                </li>
+        <?php endif; ?>
+       
         
         <li class="menu-icon">
             <a href="javascript:;"><span class="fa fa-bars"></span> Menu</a>
