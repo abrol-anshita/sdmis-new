@@ -21,6 +21,7 @@ foreach ($mediums as $medium) {
 
 $all_course_array = \common\models\Course::getAllCourseDropdown();
 $all_medium_array = \common\models\Medium::getStudyMediumDropdown();
+$this->registerJs('CommonStudentController.createUpdate();');
 ?>
 <?php
 $form = ActiveForm::begin([
@@ -295,6 +296,19 @@ $form = ActiveForm::begin([
                     'autofocus' => false,
                     'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
                 ])->label('Email Id');
+        ?>
+        <?=
+            $form->field($model, 'accreditation_date', [
+                'options' => ['class' => 'form-grider cop-form design1'],
+                'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium', 'tag' => 'div'],
+                'errorOptions' => ['class' => ' cop-form--help-block'],
+                'template' => "<div class='head-wrapper'><div class='head-wrapper__title'>{label}</div></div><div class='cop-form--container'>{input}</div>{hint}\n{error}"
+            ])->textInput([
+                'autofocus' => true,
+                'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 from__date',
+                'autocomplete' => 'off',
+                'placeholder' => 'Accreditation Date'
+            ])->label('Accreditation Date');
         ?>
         <?=
             $form->field($model, 'renewal_required', [
