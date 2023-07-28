@@ -1826,6 +1826,7 @@ class Student extends BaseStudent implements IdentityInterface
             study_center.state_code, 
             student.stream_code, 
             student.block_code, 
+            student.is_special_category,
             SUM(CASE WHEN student.course_code = " . Course::SECONDARY . " THEN 1 ELSE 0 END) as secondary, 
             SUM(CASE WHEN student.course_code = " . Course::SENIOR_SECONDARY . " THEN 1 ELSE 0 END) as sec_secondary, 
             COUNT(student.id) total,
