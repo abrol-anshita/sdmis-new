@@ -122,12 +122,12 @@ class AdminSidebarWidget extends Widget
                 'children' => [
                     [
                         'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/report/public-exam/recheck-report-public-exam']),
+                        'url' => Url::toRoute(['/report/recheck-reval/recheck-report-public-exam']),
                         'name' => 'Recheck/Re-eval Report Public Exam',
                     ],
                     [
                         'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/report/public-exam/recheck-report-on-demand']),
+                        'url' => Url::toRoute(['/report/recheck-reval/recheck-report-on-demand']),
                         'name' => 'Recheck/Re-eval Report On-Demand',
                     ],
                     [
@@ -216,12 +216,12 @@ class AdminSidebarWidget extends Widget
                 'children' => [
                     [
                         'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/report/public-exam/recheck-report-public-exam']),
+                        'url' => Url::toRoute(['/report/recheck-reval/recheck-report-public-exam']),
                         'name' => 'Recheck/Re-eval Report Public Exam',
                     ],
                     [
                         'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/report/public-exam/recheck-report-on-demand']),
+                        'url' => Url::toRoute(['/report/recheck-reval/recheck-report-on-demand']),
                         'name' => 'Recheck/Re-eval Report On-Demand',
                     ],
                     [
@@ -640,12 +640,12 @@ class AdminSidebarWidget extends Widget
                 ],
                 [
                     'icon' => 'fa fa-angle-double-right',
-                    'url' => Url::toRoute(['/report/public-exam/recheck-report-public-exam']),
+                    'url' => Url::toRoute(['/report/recheck-reval/recheck-report-public-exam']),
                     'name' => 'Recheck/Re-eval Report Public Exam',
                 ],
                 [
                     'icon' => 'fa fa-angle-double-right',
-                    'url' => Url::toRoute(['/report/public-exam/recheck-report-on-demand']),
+                    'url' => Url::toRoute(['/report/recheck-reval/recheck-report-on-demand']),
                     'name' => 'Recheck/Re-eval Report On-Demand',
                 ],
                 [
@@ -2153,12 +2153,12 @@ class AdminSidebarWidget extends Widget
                     ],
                     [
                         'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/report/public-exam/recheck-report-public-exam']),
+                        'url' => Url::toRoute(['/report/recheck-reval/recheck-report-public-exam']),
                         'name' => 'Recheck/Re-eval Report Public Exam',
                     ],
                     [
                         'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/report/public-exam/recheck-report-on-demand']),
+                        'url' => Url::toRoute(['/report/recheck-reval/recheck-report-on-demand']),
                         'name' => 'Recheck/Re-eval Report On-Demand',
                     ],
                     [
