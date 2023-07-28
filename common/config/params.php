@@ -161,8 +161,8 @@ return [
             '24Format' => '14:00'   //15:00
         ],
         'endTime' => [
-            '12Format' => '6:00 PM',
-            '24Format' => '18:00'
+            '12Format' => '6:45 PM',
+            '24Format' => '18:45'
         ],
     ],
     'apiAuthToken' => 'YgTZdmIXJWuDU22utPNMxm68yhHyuHla',
