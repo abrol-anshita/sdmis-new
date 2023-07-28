@@ -44,12 +44,12 @@ if($examType == \common\models\StudentSubjectRecheck::EXAM_TYPE_ONDEMAND){
             <div class="adm-c-tabbing adm-c-tabbing-xs design5 withBorder flash_message-ajax">
                 <ul class="adm-c-tabbing__nav js-navTabs nav-tabs nav u-flexed">
                     <?php if($examType == \common\models\StudentSubjectRecheck::EXAM_TYPE_PUBLIC) : ?>
-                    <li><a class="adm-c-tabbing__nav__link  active" href="<?= \yii\helpers\Url::toRoute(['report/recheck-reval/recheck-report-public-exam']) ?>">Recheck Report Public Exam</a></li>
-                    <li><a class="adm-c-tabbing__nav__link  " href="<?= \yii\helpers\Url::toRoute(['report/recheck-reval/re-eval-report-public-exam']) ?>">Re-evaluation Report Public Exam</a></li>   
+                    <li><a class="adm-c-tabbing__nav__link  <?= (isset($tab) && $tab === 'RCP')  ? 'active' : '' ?>" href="<?= \yii\helpers\Url::toRoute(['report/recheck-reval/recheck-report-public-exam']) ?>">Recheck Report Public Exam</a></li>
+                    <li><a class="adm-c-tabbing__nav__link <?= (isset($tab) && $tab === 'RVP')  ? 'active' : '' ?> " href="<?= \yii\helpers\Url::toRoute(['report/recheck-reval/re-eval-report-public-exam']) ?>">Re-evaluation Report Public Exam</a></li>   
                      <?php endif; ?>
                     <?php if($examType == \common\models\StudentSubjectRecheck::EXAM_TYPE_ONDEMAND) : ?>
-                    <li><a class="adm-c-tabbing__nav__link  active" href="<?= \yii\helpers\Url::toRoute(['report/recheck-reval/recheck-report-on-demand']) ?>">Recheck Report On Demand</a></li>
-                    <li><a class="adm-c-tabbing__nav__link  " href="<?= \yii\helpers\Url::toRoute(['report/recheck-reval/re-eval-report-on-demand']) ?>">Re-evaluation Report On Demand</a></li>   
+                    <li><a class="adm-c-tabbing__nav__link <?= (isset($tab) && $tab === 'RCD')  ? 'active' : '' ?>" href="<?= \yii\helpers\Url::toRoute(['report/recheck-reval/recheck-report-on-demand']) ?>">Recheck Report On Demand</a></li>
+                    <li><a class="adm-c-tabbing__nav__link <?= (isset($tab) && $tab === 'RVD')  ? 'active' : '' ?> " href="<?= \yii\helpers\Url::toRoute(['report/recheck-reval/re-eval-report-on-demand']) ?>">Re-evaluation Report On Demand</a></li>   
                     <?php endif; ?>
                 </ul>
                
@@ -57,7 +57,7 @@ if($examType == \common\models\StudentSubjectRecheck::EXAM_TYPE_ONDEMAND){
                  <div class="adm-c-sectionHeader design4">
                     <div class="adm-c-sectionHeader__container">
                         <div class="adm-c-sectionHeader__label">
-                        <div class="adm-c-sectionHeader__label__title fs16__medium">Recheck Report <?= $examType == \common\models\StudentSubjectRecheck::EXAM_TYPE_ONDEMAND ? "On Demand"  :"Public Exam" ?></div>
+                        <div class="adm-c-sectionHeader__label__title fs16__medium"><?= $recheckTitle ?> <?= $examType == \common\models\StudentSubjectRecheck::EXAM_TYPE_ONDEMAND ? "On Demand"  :"Public Exam" ?></div>
                         </div>
                     </div>
                  </div>

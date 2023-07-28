@@ -63,7 +63,8 @@ class RecheckRevalController extends \backend\controllers\AdminController
                     'pages' =>  $pages,
                     'isRecheckReval' => \common\models\StudentSubjectRecheck::TYPE_RECHECK,
                     'exportCheck' => \common\models\StudentSubjectRecheck::EXPORT_RECHECK_PUBLIC_EXAM, 
-                    'examType' => StudentSubjectRecheck::EXAM_TYPE_PUBLIC
+                    'examType' => StudentSubjectRecheck::EXAM_TYPE_PUBLIC,
+                    'tab' => 'RCP'
         ]);
          
     }
@@ -95,7 +96,8 @@ class RecheckRevalController extends \backend\controllers\AdminController
                     'pages' =>  $pages,
                     'isRecheckReval' => \common\models\StudentSubjectRecheck::TYPE_REVALUATE,
                     'exportCheck' => \common\models\StudentSubjectRecheck::EXPORT_RE_EVAL_PUBLIC_EXAM, 
-                    'examType' => StudentSubjectRecheck::EXAM_TYPE_PUBLIC   
+                    'examType' => StudentSubjectRecheck::EXAM_TYPE_PUBLIC  ,
+                    'tab' => 'RVP'
         ]);
     }
 
@@ -125,7 +127,8 @@ class RecheckRevalController extends \backend\controllers\AdminController
                     'pages' =>  $pages,
                     'isRecheckReval' => \common\models\StudentSubjectRecheck::TYPE_RECHECK,
                     'exportCheck' => \common\models\StudentSubjectRecheck::EXPORT_RECHECK_ON_DEMAND, 
-                    'examType' => StudentSubjectRecheck::EXAM_TYPE_ONDEMAND
+                    'examType' => StudentSubjectRecheck::EXAM_TYPE_ONDEMAND,
+                     'tab' => 'RCD'
         ]);
          
     }
@@ -156,7 +159,8 @@ class RecheckRevalController extends \backend\controllers\AdminController
                     'pages' =>  $pages,
                     'isRecheckReval' => \common\models\StudentSubjectRecheck::TYPE_REVALUATE,
                     'exportCheck' => \common\models\StudentSubjectRecheck::EXPORT_RE_EVAL_ON_DEMAND,
-                     'examType' => StudentSubjectRecheck::EXAM_TYPE_ONDEMAND
+                     'examType' => StudentSubjectRecheck::EXAM_TYPE_ONDEMAND,
+                     'tab' => 'RVD'
                 ]);
     }
     
@@ -180,9 +184,15 @@ class RecheckRevalController extends \backend\controllers\AdminController
             $model->attributes = $queryParams;
           
             $studentData = $model->searchRecheckRevalFee($queryParams);
-            $filename = "student_recheck_fee" . time() . '.csv';
+            
+            
+            $examTitle = $exam_type == \common\models\StudentSubjectRecheck::EXAM_TYPE_ONDEMAND ? "On Demand"  :"Public Exam" ;
+            $recheckTitle = $recheck_type == \common\models\StudentSubjectRecheck::TYPE_RECHECK ? "Recheck Report "  :"Reval Report " ;
+            $filename =  $recheckTitle.$examTitle.time() . '.csv';
             $headerFields = PublicExamSearch::getRecheckRevalFeeHeader();
             $output = "";
+            $output .= '"' . $recheckTitle ." " . $examTitle . '",';
+            $output .= "\r\n";
             for ($f = 0; $f < count($headerFields); $f++) {
                 $output .= '"' . $headerFields[$f] . '",';
             }
