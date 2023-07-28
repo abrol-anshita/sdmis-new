@@ -30,17 +30,17 @@ trait MigrateStudentTrait
 
     public function actionMigrateStudent()
     {
-        if ($this->_studentModel->stream_code == Stream::STREAM_5CODE) {
-            $isEligibleForLevelChange = Student::isEligibleForLevelChange($this->_studentModel->id);
-            if ($isEligibleForLevelChange['status'] == false) {
-                throw new \components\exceptions\AppException($isEligibleForLevelChange['message']);
+        //if ($this->_studentModel->stream_code == Stream::STREAM_5CODE) {
+            $isEligibleForCourseChange = Student::isEligibleForNextCourse($this->_studentModel->id);
+            if ($isEligibleForCourseChange['status'] == false) {
+                throw new \components\exceptions\AppException($isEligibleForCourseChange['message']);
             }
-        } else {
-            $isEligibleForSrSecondary = \common\models\Student::isEligibleForSrSecondary($this->studentId);
-            if ($isEligibleForSrSecondary['status'] == false) {
-                throw new \components\exceptions\AppException($isEligibleForSrSecondary['message']);
-            }
-        }
+//        } else {
+//            $isEligibleForSrSecondary = \common\models\Student::isEligibleForSrSecondary($this->studentId);
+//            if ($isEligibleForSrSecondary['status'] == false) {
+//                throw new \components\exceptions\AppException($isEligibleForSrSecondary['message']);
+//            }
+//        }
 
         $nameParams = [
             'name' => strtolower($this->_studentModel->name),
@@ -70,6 +70,7 @@ trait MigrateStudentTrait
                 $transaction->rollBack();
             }
             $studentModel->save();
+            
             $this->_copyAddressDetails($studentModel->id);
             $this->_copyDocument($studentModel->id);
             $this->_updateParent($studentModel->id);
@@ -85,7 +86,8 @@ trait MigrateStudentTrait
     private function _copyBasicDetails($studentModel, $studentExistingData, $params = [])
     {
         if ($studentExistingData->stream_code == Stream::STREAM_5CODE) {
-            $nextCourse = Student::checkForNextLevelCourseName($studentExistingData->id);
+            //$nextCourse = Student::checkForNextLevelCourseName($studentExistingData->id);
+            $nextCourse = Student::getNextCourse()[$studentExistingData->course_code];
             $streamCode = in_array($nextCourse, [Course::OBE_LEVEL_A, Course::OBE_LEVEL_B, Course::OBE_LEVEL_C]) ? Stream::STREAM_5CODE : Stream::STREAM_1CODE;
             $blockCode = Block::getActiveBlock($streamCode);
 
@@ -235,7 +237,9 @@ trait MigrateStudentTrait
     private function _updateParent($studentId)
     {
         $oldStudentId = $this->_studentModel->id;
-        $studentParentChild = \common\models\StudentParentChild::findByStudentId($oldStudentId);
+        $studentParentChild = \common\models\StudentParentChild::findByStudentId($oldStudentId,[
+            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+        ]);
 
         if(empty($studentParentChild)){
             $newStudentParentChild= new \common\models\StudentParentChild;
@@ -252,8 +256,6 @@ trait MigrateStudentTrait
                 throw new \components\exceptions\AppException(\components\Helper::convertModelErrorsToString($oldStudentParentChild->getErrors()));
             }
         }else{
-            $studentParentChild = \common\models\Student::getLastStudentParentChild($oldStudentId);
-
             $newStudentParentChild= new \common\models\StudentParentChild;
             $newStudentParentChild->student_id = $studentId;
             $newStudentParentChild->parent_id = $studentParentChild->student_id;

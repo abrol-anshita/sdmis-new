@@ -3194,128 +3194,197 @@ class Student extends BaseStudent implements IdentityInterface
         return false;
     }
 
-    public static function isEligibleForSrSecondary($studentId)
+    public static function isEligibleForNextCourse($studentId)
     {
-        if(empty($studentId)){
-            return [
-                'status' => false,
-                'message' => '',
-            ];
-        }
-        
-        $studentModel = self::findById($studentId);
         $data = [
             'status' => false,
             'message' => '',
         ];
-
-        $lastStudentParentChild = self::getLastStudentParentChild($studentId);
         
-        if ((isset($lastStudentParentChild['isStudentId']) && $lastStudentParentChild['isStudentId'] == true && $studentModel['course_code'] != \common\models\Course::SECONDARY) 
-        || ($lastStudentParentChild->student->course_code != \common\models\Course::SECONDARY)) {
-            $data['message'] = 'You are not allowed to perform this action. You are already registered in Senior Secondary';
+        if(empty($studentId)){
+            return $data;
         }
+        
+        $studentModel = self::findById($studentId,[
+            'selectCols' => ['application_status', 'is_result', 'course_code','date_of_birth']
+        ]);
 
-        //if student doing level change for first time
-        if(isset($lastStudentParentChild['isStudentId']) && ($lastStudentParentChild['isStudentId'] == true) && ($studentModel['course_code'] != \common\models\Course::SECONDARY)){
-            if (!in_array($studentModel['application_status'], [
+        if($studentModel['course_code'] == Course::SENIOR_SECONDARY){
+            $data['message'] = 'You are not allowed to perform this action as you are already registered in Sr. Secondary';
+        }
+        
+        if (!in_array($studentModel['application_status'], [
                         Student::APPLICATION_STATUS_APPROVED,
                         Student::APPLICATION_STATUS_PROVISIONAL_APPROVED])) {
                 $data['message'] = 'You are not allowed to perform this action. Your application is not approved';
-            }
-            if (!in_array($studentModel['is_result'], [
-                        Student::IS_RESULT_PASS,
-                        Student::IS_RESULT_PASS_ATTEMPTED,
-                    ])) {
-                $data['message'] = 'Your are not allowed to perform this action. Your result status is not passed.';
-            }
-        }  
-        else{
-            if (!in_array($lastStudentParentChild->student->application_status, [
-                Student::APPLICATION_STATUS_APPROVED,
-                Student::APPLICATION_STATUS_PROVISIONAL_APPROVED])) {
-                $data['message'] = 'You are not allowed to perform this action. Your application is not approved';
-            }
-            if (!in_array($lastStudentParentChild->student->is_result, [
-                        Student::IS_RESULT_PASS,
-                        Student::IS_RESULT_PASS_ATTEMPTED,
-                    ])) {
-                $data['message'] = 'Your are not allowed to perform this action. Your result status is not passed.';
-            }
         }
+        if (!in_array($studentModel['is_result'], [
+                    Student::IS_RESULT_PASS,
+                    Student::IS_RESULT_PASS_ATTEMPTED,
+                ])) {
+            $data['message'] = 'Your are not allowed to perform this action. Your result status is not passed.';
+        }
+        
+        if(!self::checkAgeValidation($studentModel['course_code'],$studentModel['date_of_birth'])){
+            $data['message'] = 'Under age for Course Upgradation';
+        }
+        
+        $studentParentChild = \common\models\StudentParentChild::findByStudentId($studentId,[
+            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+        ]);
+        
+        if(empty($studentParentChild)){
+            $data['status'] = true;
+        }
+        
+        if(!empty($studentParentChild) && !empty($studentParentChild['child_id'])){
+            $data['message'] = 'Your are not allowed to perform this action. You are already registered for next course.';
+        }
+        
         if ($data['status'] == false && empty($data['message'])) {
             $data['status'] = true;
         }
         return $data;
     }
     
-    public static function isEligibleForLevelChange($studentId)
+    
+//    public static function checkNextCourse($studentId){
+//         //process to get the last child
+//        $studentParentChild = \common\models\StudentParentChild::findByStudentId($studentId,[
+//            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+//        ]);
+//        
+//        if(!empty($studentParentChild) && empty($studentParentChild['child_id'])){
+//            return $studentParentChild;
+//            
+//        }else if(empty($studentParentChild)){
+//            return ['isStudentId' => true];
+//        }
+//        return self::getLastStudentParentChild($studentParentChild['child_id']);
+//    }
+    
+//    public static function isEligibleForSrSecondary($studentId)
+//    {
+//        if(empty($studentId)){
+//            return [
+//                'status' => false,
+//                'message' => '',
+//            ];
+//        }
+//        
+//        $studentModel = self::findById($studentId);
+//        $data = [
+//            'status' => false,
+//            'message' => '',
+//        ];
+//
+//        $lastStudentParentChild = self::getLastStudentParentChild($studentId);
+//        
+//        if ((isset($lastStudentParentChild['isStudentId']) && $lastStudentParentChild['isStudentId'] == true && $studentModel['course_code'] != \common\models\Course::SECONDARY) 
+//        || ($lastStudentParentChild->student->course_code != \common\models\Course::SECONDARY)) {
+//            $data['message'] = 'You are not allowed to perform this action. You are already registered in Senior Secondary';
+//        }
+//
+//        //if student doing level change for first time
+//        if(isset($lastStudentParentChild['isStudentId']) && ($lastStudentParentChild['isStudentId'] == true) && ($studentModel['course_code'] != \common\models\Course::SECONDARY)){
+//            if (!in_array($studentModel['application_status'], [
+//                        Student::APPLICATION_STATUS_APPROVED,
+//                        Student::APPLICATION_STATUS_PROVISIONAL_APPROVED])) {
+//                $data['message'] = 'You are not allowed to perform this action. Your application is not approved';
+//            }
+//            if (!in_array($studentModel['is_result'], [
+//                        Student::IS_RESULT_PASS,
+//                        Student::IS_RESULT_PASS_ATTEMPTED,
+//                    ])) {
+//                $data['message'] = 'Your are not allowed to perform this action. Your result status is not passed.';
+//            }
+//        }  
+//        else{
+//            if (!in_array($lastStudentParentChild->student->application_status, [
+//                Student::APPLICATION_STATUS_APPROVED,
+//                Student::APPLICATION_STATUS_PROVISIONAL_APPROVED])) {
+//                $data['message'] = 'You are not allowed to perform this action. Your application is not approved';
+//            }
+//            if (!in_array($lastStudentParentChild->student->is_result, [
+//                        Student::IS_RESULT_PASS,
+//                        Student::IS_RESULT_PASS_ATTEMPTED,
+//                    ])) {
+//                $data['message'] = 'Your are not allowed to perform this action. Your result status is not passed.';
+//            }
+//        }
+//        if ($data['status'] == false && empty($data['message'])) {
+//            $data['status'] = true;
+//        }
+//        return $data;
+//    }
+//    
+//    public static function isEligibleForLevelChange($studentId)
+//    {
+//        if(empty($studentId)){
+//            return [
+//                'status' => false,
+//                'message' => '',
+//            ];
+//        }
+//        
+//        $studentModel = self::findById($studentId);
+//        $data = [
+//            'status' => false,
+//            'message' => '',
+//        ];
+//
+//        //get last child
+//        $lastStudentParentChild = self::getLastStudentParentChild($studentId);
+//
+//        //if student doing level change for first time
+//        if(isset($lastStudentParentChild['isStudentId']) && ($lastStudentParentChild['isStudentId'] == true)){
+//            
+//            if (!in_array($studentModel['application_status'], [
+//                Student::APPLICATION_STATUS_APPROVED,
+//                Student::APPLICATION_STATUS_PROVISIONAL_APPROVED])) {
+//                $data['message'] = 'You are not allowed to perform this action. Your application is not approved';
+//            }
+//            if (!in_array($studentModel['is_result'], [
+//                        Student::IS_RESULT_PASS,
+//                        Student::IS_RESULT_PASS_ATTEMPTED,
+//                    ])) {
+//                $data['message'] = 'Your are not allowed to perform this action. Your result status is not passed.';
+//            }
+//        }else{
+//            if (!in_array($lastStudentParentChild->student->application_status, [
+//                Student::APPLICATION_STATUS_APPROVED,
+//                Student::APPLICATION_STATUS_PROVISIONAL_APPROVED])) {
+//                $data['message'] = 'You are not allowed to perform this action. Your application is not approved';
+//            }
+//            if (!in_array($lastStudentParentChild->student->is_result, [
+//                        Student::IS_RESULT_PASS,
+//                        Student::IS_RESULT_PASS_ATTEMPTED,
+//                    ])) {
+//                $data['message'] = 'Your are not allowed to perform this action. Your result status is not passed.';
+//            }
+//        }
+//        
+//        if ($data['status'] == false && empty($data['message'])) {
+//            if(!empty($lastStudentParentChild->student)){
+//                $studentModel = $lastStudentParentChild->student;
+//            }
+//            if(self::checkAgeValidation($studentModel)){
+//                $data['status'] = true;
+//            }else{
+//                $data['message'] = 'Under age for Course Upgradation';
+//            }
+//        }
+//
+//        return $data;
+//    }
+
+    public static function checkAgeValidation($courseCode, $studentDob)
     {
-        if(empty($studentId)){
-            return [
-                'status' => false,
-                'message' => '',
-            ];
-        }
+        $nextCourse = self::getNextCourse()[$courseCode];
         
-        $studentModel = self::findById($studentId);
-        $data = [
-            'status' => false,
-            'message' => '',
-        ];
-
-        //get last child
-        $lastStudentParentChild = self::getLastStudentParentChild($studentId);
-
-        //if student doing level change for first time
-        if(isset($lastStudentParentChild['isStudentId']) && ($lastStudentParentChild['isStudentId'] == true)){
-            
-            if (!in_array($studentModel['application_status'], [
-                Student::APPLICATION_STATUS_APPROVED,
-                Student::APPLICATION_STATUS_PROVISIONAL_APPROVED])) {
-                $data['message'] = 'You are not allowed to perform this action. Your application is not approved';
-            }
-            if (!in_array($studentModel['is_result'], [
-                        Student::IS_RESULT_PASS,
-                        Student::IS_RESULT_PASS_ATTEMPTED,
-                    ])) {
-                $data['message'] = 'Your are not allowed to perform this action. Your result status is not passed.';
-            }
-        }else{
-            if (!in_array($lastStudentParentChild->student->application_status, [
-                Student::APPLICATION_STATUS_APPROVED,
-                Student::APPLICATION_STATUS_PROVISIONAL_APPROVED])) {
-                $data['message'] = 'You are not allowed to perform this action. Your application is not approved';
-            }
-            if (!in_array($lastStudentParentChild->student->is_result, [
-                        Student::IS_RESULT_PASS,
-                        Student::IS_RESULT_PASS_ATTEMPTED,
-                    ])) {
-                $data['message'] = 'Your are not allowed to perform this action. Your result status is not passed.';
-            }
-        }
-        
-        if ($data['status'] == false && empty($data['message'])) {
-            if(!empty($lastStudentParentChild->student)){
-                $studentModel = $lastStudentParentChild->student;
-            }
-            if(self::checkAgeValidation($studentModel)){
-                $data['status'] = true;
-            }else{
-                $data['message'] = 'Under age for Course Upgradation';
-            }
-        }
-
-        return $data;
-    }
-
-    public static function checkAgeValidation($student)
-    {
-        $studentDob = $student['date_of_birth'];
-        $nextCourse = self::checkForNextLevelCourseName($student['id']);
         $dob = new DateTime($studentDob);
 
-        if($nextCourse == Course::SECONDARY){
+        if($nextCourse == Course::SECONDARY || $nextCourse == Course::SENIOR_SECONDARY){
             $activeBlock = Block::getActiveBlockDate(Stream::STREAM_1CODE);
             if($activeBlock['block_code'] == Block::STREAM_1BLOCK_1_CODE){
                 $limit = '31-07-'. date("Y"); 
@@ -3346,49 +3415,59 @@ class Student extends BaseStudent implements IdentityInterface
         return false;
     }
 
-    public static function checkForNextLevelCourseName($studentId){
-
-        $studentParentChild = \common\models\StudentParentChild::findByStudentId($studentId,[
-            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
-        ]);
-
-        if(!empty($studentParentChild) && empty($studentParentChild['child_id'])){
-            $courseCode = $studentParentChild->student->courseCode->code;
-            return self::getNextObeCourse($courseCode);
-        }else if(empty($studentParentChild)){
-            $studentModel = self::findById($studentId);
-            $courseCode = $studentModel['course_code'];
-            return self::getNextObeCourse($courseCode);
-        }
-        return self::checkForNextLevelCourseName($studentParentChild['child_id']);
-    }
+//    public static function checkForNextLevelCourseName($studentId){
+//
+//        $studentParentChild = \common\models\StudentParentChild::findByStudentId($studentId,[
+//            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+//        ]);
+//
+//        if(!empty($studentParentChild) && empty($studentParentChild['child_id'])){
+//            $courseCode = $studentParentChild->student->courseCode->code;
+//            return self::getNextObeCourse($courseCode);
+//        }else if(empty($studentParentChild)){
+//            $studentModel = self::findById($studentId);
+//            $courseCode = $studentModel['course_code'];
+//            return self::getNextObeCourse($courseCode);
+//        }
+//        return self::checkForNextLevelCourseName($studentParentChild['child_id']);
+//    }
+//    
+//    public static function getNextObeCourse($courseCode, $params = [])
+//    {
+//        if($courseCode == Course::OBE_LEVEL_A){
+//            return Course::OBE_LEVEL_B;
+//        }elseif($courseCode == Course::OBE_LEVEL_B){
+//            return Course::OBE_LEVEL_C;
+//        }elseif($courseCode == Course::OBE_LEVEL_C){
+//            return Course::SECONDARY;
+//        }
+//    }
     
-    public static function getNextObeCourse($courseCode, $params = [])
+    public static function getNextCourse()
     {
-        if($courseCode == Course::OBE_LEVEL_A){
-            return Course::OBE_LEVEL_B;
-        }elseif($courseCode == Course::OBE_LEVEL_B){
-            return Course::OBE_LEVEL_C;
-        }elseif($courseCode == Course::OBE_LEVEL_C){
-            return Course::SECONDARY;
-        }
+       return[
+           Course::OBE_LEVEL_A => Course::OBE_LEVEL_B,
+           Course::OBE_LEVEL_B => Course::OBE_LEVEL_C,
+           Course::OBE_LEVEL_C => Course::SECONDARY,
+           Course::SECONDARY => Course::SENIOR_SECONDARY,
+       ];
     }
 
-    public static function getLastStudentParentChild($studentId){
-
-        //process to get the last child
-        $studentParentChild = \common\models\StudentParentChild::findByStudentId($studentId,[
-            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
-        ]);
-        
-        if(!empty($studentParentChild) && empty($studentParentChild['child_id'])){
-            return $studentParentChild;
-            
-        }else if(empty($studentParentChild)){
-            return ['isStudentId' => true];
-        }
-        return self::getLastStudentParentChild($studentParentChild['child_id']);
-    }
+//    public static function getLastStudentParentChild($studentId){
+//
+//        //process to get the last child
+//        $studentParentChild = \common\models\StudentParentChild::findByStudentId($studentId,[
+//            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+//        ]);
+//        
+//        if(!empty($studentParentChild) && empty($studentParentChild['child_id'])){
+//            return $studentParentChild;
+//            
+//        }else if(empty($studentParentChild)){
+//            return ['isStudentId' => true];
+//        }
+//        return self::getLastStudentParentChild($studentParentChild['child_id']);
+//    }
 
     public static function isChangeAllowed($studentId)
     {
