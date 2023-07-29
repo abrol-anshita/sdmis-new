@@ -15,59 +15,59 @@ $this->title = 'Queued Result View';
             <ul class="is__review-section__list">
                 <li>
                     <span class="is__review-section__list--field">OLROLL</span>
-                    <span class="is__review-section__list--detail"><?= $result['olroll'] ?></span>
+                    <span class="is__review-section__list--detail"><?= $result['OLROLL'] ?></span>
                 </li>
                 <li>
                     <span class="is__review-section__list--field">NAME</span>
-                    <span class="is__review-section__list--detail"><?= $result['name'] ?></span>
+                    <span class="is__review-section__list--detail"><?= $result['NAME'] ?></span>
                 </li>
                 <li>
                     <span class="is__review-section__list--field">FNAME</span>
-                    <span class="is__review-section__list--detail"><?= $result['fname'] ?></span>
+                    <span class="is__review-section__list--detail"><?= $result['FNAME'] ?></span>
                 </li>
                 <li>
                     <span class="is__review-section__list--field">MNAME</span>
-                    <span class="is__review-section__list--detail"><?= $result['mname'] ?></span>
+                    <span class="is__review-section__list--detail"><?= $result['MNAME'] ?></span>
                 </li>
-                <li>
+                <!-- <li>
                     <span class="is__review-section__list--field">GNAME</span>
-                    <span class="is__review-section__list--detail"><?= $result['gname'] ?></span>
-                </li>
+                    <span class="is__review-section__list--detail"><?php // $result['GNAME'] ?></span>
+                </li> -->
                 <li>
                     <span class="is__review-section__list--field">BDATE</span>
-                    <span class="is__review-section__list--detail"><?= $result['bdate'] ?></span>
+                    <span class="is__review-section__list--detail"><?= $result['BDATE'] ?></span>
                 </li>
                 <li>
                     <span class="is__review-section__list--field">OLCENT(Exam Center)</span>
-                    <span class="is__review-section__list--detail"><?= $result['olcent'] ?></span>
+                    <span class="is__review-section__list--detail"><?= $result['OLCENT'] ?></span>
                 </li>
                 <li>
                     <span class="is__review-section__list--field">EX_YR (Exam Year)</span>
-                    <span class="is__review-section__list--detail"><?= $result['ex_yr'] ?></span>
+                    <span class="is__review-section__list--detail"><?= $result['EX_YR'] ?></span>
                 </li>
                 <li>
                     <span class="is__review-section__list--field">ODE_MONTH</span>
-                    <span class="is__review-section__list--detail"><?= $result['ode_month'] ?></span>
+                    <span class="is__review-section__list--detail"><?= $result['ODE_MONTH'] ?></span>
                 </li>
                 <li>
                     <span class="is__review-section__list--field">REGION</span>
-                    <span class="is__review-section__list--detail"><?= $result['region'] ?></span>
+                    <span class="is__review-section__list--detail"><?= $result['REGION'] ?></span>
                 </li>
                 <li>
                     <span class="is__review-section__list--field">OLIND(Improvement)</span>
-                    <span class="is__review-section__list--detail"><?= $result['olind'] ?></span>
+                    <span class="is__review-section__list--detail"><?= $result['OLIND'] ?></span>
                 </li>
                 <li>
                     <span class="is__review-section__list--field">OLTAG(Penalty Tag)</span>
-                    <span class="is__review-section__list--detail"><?= $result['oltag'] ?></span>
+                    <span class="is__review-section__list--detail"><?= $result['OLTAG'] ?></span>
                 </li>
                 <li>
                     <span class="is__review-section__list--field">AINO(Study Center)</span>
-                    <span class="is__review-section__list--detail"><?= $result['aino'] ?></span>
+                    <span class="is__review-section__list--detail"><?= $result['OLAI_N'] ?></span>
                 </li>
                 <li>
                     <span class="is__review-section__list--field">OLTRES(Final Result)</span>
-                    <span class="is__review-section__list--detail"><?= $result['oltres'] ?></span>
+                    <span class="is__review-section__list--detail"><?= $result['OLTRES'] ?></span>
                 </li>
             </ul>
             

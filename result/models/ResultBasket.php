@@ -127,17 +127,16 @@ class ResultBasket extends BaseResultBasket
         $imgAbsoluteLocalPath = $uploadDir . "/" . $media['filename'];
 
         //Download File Locally
-        \components\Helper::DownloadRemoteFile($media['cdn_path'], $imgAbsoluteLocalPath);
+        $cdnPath = Yii::$app->amazons3->getDownloadMediaUrl($media['cdn_path'], $media['filename']);
+        \components\Helper::DownloadRemoteFile($cdnPath, $imgAbsoluteLocalPath);
 
         $table = new \common\components\xbase\Table($imgAbsoluteLocalPath);
-
         $columns = [];
         $resultBasketColumns = array_keys($this->attributes);
         $tableColumns = $table->getColumns();
         foreach (array_keys($tableColumns) as $column) {
             $columns[] = strtolower($column);
         }
-
         $i = 0;
         $list = [];
         while ($record = $table->nextRecord()) {
@@ -147,15 +146,18 @@ class ResultBasket extends BaseResultBasket
                 $list[$i][$cols] = NULL;
             }
 
-            $list[$i]['result_stats_id'] = $resultStatsId;
+            // $list[$i]['result_stats_id'] = $resultStatsId;
             foreach ($columns as $column) {
+                $columUpperCase = trim(strtoupper($column));
                 //Avoid extra column in uploaded file
-                if (\yii\helpers\ArrayHelper::isIn($column, $resultBasketColumns)) {
-                    $list[$i][$column] = (string) $record->{strtolower($column)};
+                if (\yii\helpers\ArrayHelper::isIn($columUpperCase, $resultBasketColumns)) {
+                    // $list[$i][$column] = (string) $record->{strtolower($column)};
+                    $list[$i][$columUpperCase] = (string) $record->{strtolower($column)};
                 }
             }
             $i++;
         }
+        // print_r($list[0]); die;
 
         $records = array_chunk($list, 100);
         if (count($records) > 0) {
@@ -202,7 +204,6 @@ class ResultBasket extends BaseResultBasket
 
         $resultStatsArr = [];
         foreach ($resultData as $resultId) {
-
             $transaction = \Yii::$app->db->beginTransaction();
             try {
 
@@ -217,24 +218,24 @@ class ResultBasket extends BaseResultBasket
                 }
                 
                 $resultStatsArr[] = $resultStats['id'];
-
+                
                 $studyCenterCode = NULL;
-                if (ArrayHelper::isIn($resultBasket['aino'], $studyCenterCodeList)) {
-                    $studyCenterCode = $resultBasket['aino'];
+                if (ArrayHelper::isIn($resultBasket['OLAI_N'], $studyCenterCodeList)) {
+                    $studyCenterCode = $resultBasket['OLAI_N'];
                 }
-
+                
                 $examCenterCode = NULL;
-                if (ArrayHelper::isIn($resultBasket['olcent'], $examCenterCodeList)) {
-                    $examCenterCode = $resultBasket['olcent'];
+                if (ArrayHelper::isIn($resultBasket['OLCENT'], $examCenterCodeList)) {
+                    $examCenterCode = $resultBasket['OLCENT'];
                 }
 
-                if (empty($resultBasket['region'])) {
+                if (empty($resultBasket['REGION'])) {
                     throw new \components\exceptions\AppException('Region cannot be empty.');
                 }
 
                 $regionalCode = null;
-                if (!empty($resultBasket['region'])) {
-                    $regional = substr($resultBasket['region'], 3);
+                if (!empty($resultBasket['REGION'])) {
+                    $regional = substr($resultBasket['REGION'], 3);
                     $regionalCode = '1' . $regional;
 
                     if (!ArrayHelper::isIn($regionalCode, $regionalCodeList)) {
@@ -243,16 +244,16 @@ class ResultBasket extends BaseResultBasket
                 }
 
                 $examYear = $examMonth = $academicYearCode = null;
-                if (!empty($resultBasket['ex_yr'])) {
+                if (!empty($resultBasket['EX_YR'])) {
 
                     $examYear = NULL;
-                    if (strpos($resultBasket['ex_yr'], '-') !== FALSE) {
-                        $examYearArr = explode('-', trim($resultBasket['ex_yr']));
+                    if (strpos($resultBasket['EX_YR'], '-') !== FALSE) {
+                        $examYearArr = explode('-', trim($resultBasket['EX_YR']));
                         $examMonth = trim($examYearArr[0]);
                         $examYear = trim($examYearArr[1]);
                     }
                     else {
-                        $examYearArr = explode(' ', trim($resultBasket['ex_yr']));
+                        $examYearArr = explode(' ', trim($resultBasket['EX_YR']));
                         $examMonth = trim($examYearArr[0]);
                         $examYear = trim($examYearArr[1]);
                     }
@@ -288,24 +289,25 @@ class ResultBasket extends BaseResultBasket
                 $mappingExamMonth = strtoupper(trim($examMonth)) . '-' . $examYear;
 
                 $resultExamMonth = null;
-                if (!empty($resultBasket['ode_month'])) {
-                    $odeMonth = preg_replace('/\\s/', '', trim($resultBasket['ode_month']));
+                if (!empty($resultBasket['ODE_MONTH'])) {
+                    $odeMonth = preg_replace('/\\s/', '', trim($resultBasket['ODE_MONTH']));
                     $resultExamMonth = isset($mappingOnDemandMonthList[$odeMonth]) ? $mappingOnDemandMonthList[$odeMonth] : null;
                 }
                 else {
                     $resultExamMonth = isset($mappingPublicExamMonthList[$mappingExamMonth]) ? (int) $mappingPublicExamMonthList[$mappingExamMonth] : null;
                 }
 
-
                 $finalResult = null;
-                if (!empty($resultBasket['oltres']) && !empty($finalResultMappingConst)) {
+                if (!empty($resultBasket['OLTRES']) && !empty($finalResultMappingConst)) {
                     foreach ($finalResultMappingConst as $mapping) {
-                        if (trim(strtolower($resultBasket['oltres'])) == trim(strtolower($mapping['name']))) {
+                        if (trim(strtolower($resultBasket['OLTRES'])) == trim(strtolower($mapping['name']))) {
                             $finalResult = Result::mappListTypeResult($mapping['type']);
                             break;
                         }
                     }
                 }
+
+                $bdate = \DateTime::createFromFormat('d/m/Y', $resultBasket['BDATE']);
 
                 $loadData = [
                     'type' => $resultStats['result_type'],
@@ -313,21 +315,21 @@ class ResultBasket extends BaseResultBasket
                     'regional_code' => $regionalCode,
                     'exam_center_code' => $examCenterCode,
                     'study_center_code' => $studyCenterCode,
-                    'enrollment_no' => $resultBasket['olroll'],
-                    'student_name' => $resultBasket['name'],
-                    'father_name' => $resultBasket['fname'],
-                    'mother_name' => $resultBasket['mname'],
-                    'guardian_name' => $resultBasket['gname'],
-                    'date_of_birth' => date("Y-m-d", strtotime($resultBasket['bdate'])),
+                    'enrollment_no' => $resultBasket['OLROLL'],
+                    'student_name' => $resultBasket['NAME'],
+                    'father_name' => $resultBasket['FNAME'],
+                    'mother_name' => $resultBasket['MNAME'],
+                    // 'guardian_name' => $resultBasket['gname'],
+                    'date_of_birth' => $bdate->format('Y-m-d'),
                     'final_result' => empty($finalResult) ? Result::RESULT_FAILED : $finalResult,
                     'exam_year' => (int) $examYear,
                     'exam_month' => $resultExamMonth,
-                    'penalty_tag' => $resultBasket['oltag'],
-                    'is_improvement' => $resultBasket['olind']
+                    'penalty_tag' => $resultBasket['OLTAG'],
+                    'is_improvement' => $resultBasket['OLIND']
                 ];
                 
                 //Check Enrollment number is exist or not
-                $resultModel = Result::findByEnrollment($resultBasket['olroll'], ['resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT]);
+                $resultModel = Result::findByEnrollment($resultBasket['OLROLL'], ['resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT]);
                 if (!empty($resultModel)) {
                     $resultModel->delete();
                 }
@@ -336,7 +338,6 @@ class ResultBasket extends BaseResultBasket
                 $model = new Result;
                 $model->mediaId = $resultStats['media_id'];
                 if ($model->load(['Result' => $loadData]) && $model->validate() && $model->save()) {
-
                     // Update Result subjects
                     $this->captureResultSubject($model->id, $resultBasket);
 
@@ -395,7 +396,7 @@ class ResultBasket extends BaseResultBasket
         for ($i = 1; $i <= 7; $i++) {
             try {
 
-                $column = "olsub$i";
+                $column = "OLSUB$i";
                 $columnData = $resultBasket[$column];
                 if (empty($columnData)) {
                     continue;
@@ -417,12 +418,12 @@ class ResultBasket extends BaseResultBasket
                 }
 
                 $model->subject_code = (int) $columnData;
-                $model->theory_marks = (int) $resultBasket["olmr1$i"];
-                $model->tma_marks = (int) $resultBasket["olmr2$i"];
-                $model->practical_marks = (int) $resultBasket["olmr3$i"];
-                $model->total_marks = (int) $resultBasket["oltot$i"];
+                $model->theory_marks = (int) $resultBasket["TH$i"];
+                $model->tma_marks = (int) $resultBasket["TMA$i"];
+                $model->practical_marks = (int) $resultBasket["PR$i"];
+                $model->total_marks = (int) $resultBasket["OLTOT$i"];
 
-                $flag = strtoupper(trim($resultBasket["olres$i"]));
+                $flag = strtoupper(trim($resultBasket["OLRES$i"]));
                 if (ArrayHelper::isIn($flag, $passResultFlag)) {
                     $model->is_result = ResultSubject::PASS;
                 }
@@ -434,7 +435,7 @@ class ResultBasket extends BaseResultBasket
                 }
 
                 $isSubExamAttempt = 1;
-                if (!empty($resultBasket["olach$i"]) && ArrayHelper::isIn($resultBasket["olach$i"], $prevAttempt)) {
+                if (isset($resultBasket["olach$i"]) && !empty($resultBasket["olach$i"]) && ArrayHelper::isIn($resultBasket["olach$i"], $prevAttempt)) {
                     $isSubExamAttempt = 0;
                 }
 
