@@ -1,0 +1,85 @@
+<?php
+
+namespace backend\controllers;
+
+use Yii;
+use common\models\LogStudentDelete;
+use common\models\search\LogStudentDeleteSearch;
+
+
+/**
+ * Description of LogStudentDeleteController
+ *
+ * @author Jaspreet Kaur
+ */
+class LogStudentDeleteController extends AdminController
+{
+    public function actionIndex()
+    {
+        $searchModel = new LogStudentDeleteSearch;
+        $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
+
+        return $this->render('index', [
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider
+        ]);
+    }
+    
+    public function actionExport()
+    {
+        try {
+            $model = new \common\models\search\LogStudentDeleteSearch;
+            $searchParams = \Yii::$app->request->queryParams;
+            $records = $model->search($searchParams, TRUE);
+            if (empty($records)) {
+                throw new \components\exceptions\AppException(Yii::t('app', 'No Records found for export'));
+            }
+            
+            $filename = "Log_Student_Delete_".time().'.csv';
+            
+            $headerFields = [
+                0 => 'Name',
+                1 => 'Stream Code',
+                2 => 'Block Code',
+                3 => 'Course Name',
+                4 => 'Student Name',
+                5 => 'Email',
+                6 => 'Mobile',
+                7 => 'Registration Date',
+                8 => 'Last Modified Date',
+            ];
+
+            $output = "";
+
+            for ($f = 0; $f < count($headerFields); $f++) {
+                $output .= '"' . $headerFields[$f] . '",';
+            }
+
+            $output .= "\r\n";
+
+            if (!empty($records)) {
+                foreach ($records as $data) {
+                    $output .= ('"' . $data['name'] .'",');
+                    $output .= '"' . \common\models\Stream::getStreamName($data['stream_code']) . '",';
+                    $output .= '"' . \common\models\Block::getNameByCode($data['block_code']) . '",';
+                    $output .= '"' . \common\models\Course::getCourseDropdown()[$data['course_code']] . '",';
+                    $output .= ('"' . $data['master_name'] . '",');
+                    $output .= ('"' . $data['email'] . '",');
+                    $output .= ('"' . $data['mobile_no'] . '",');
+                    $output .= ('"' . $data['registration_date'] . '",');
+                    $output .= ('"' . $data['last_modified_date'] . '",');
+                    
+                    $output .= "\r\n";
+                }
+            }
+
+            header('Content-Type: text/csv');
+            header('Content-Disposition: attachment; filename='.$filename);
+            echo $output; exit;
+        
+        }
+        catch (\Exception $ex) { 
+           throw new \components\exceptions\AppException($ex->getMessage());
+        }
+    }
+}
