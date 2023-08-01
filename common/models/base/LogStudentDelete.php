@@ -8,6 +8,7 @@ use Yii;
  * This is the model class for table "log_student_delete".
  *
  * @property int $id
+ * @property string $guid
  * @property string $name
  * @property string $email
  * @property string $mobile_no
@@ -37,13 +38,15 @@ class LogStudentDelete extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [['name', 'email', 'mobile_no', 'stream_code', 'block_code', 'course_code', 'master_name', 'registration_date', 'last_modified_date'], 'required'],
+            [['guid', 'name', 'email', 'mobile_no', 'stream_code', 'block_code', 'course_code', 'master_name', 'registration_date', 'last_modified_date'], 'required'],
             [['stream_code', 'block_code', 'course_code', 'created_on', 'created_by'], 'integer'],
             [['registration_date', 'last_modified_date'], 'safe'],
             [['data'], 'string'],
+            [['guid'], 'string', 'max' => 36],
             [['name', 'email'], 'string', 'max' => 225],
             [['mobile_no'], 'string', 'max' => 10],
             [['master_name'], 'string', 'max' => 255],
+            [['guid'], 'unique'],
         ];
     }
 
@@ -54,6 +57,7 @@ class LogStudentDelete extends \yii\db\ActiveRecord
     {
         return [
             'id' => 'ID',
+            'guid' => 'Guid',
             'name' => 'Name',
             'email' => 'Email',
             'mobile_no' => 'Mobile No',
