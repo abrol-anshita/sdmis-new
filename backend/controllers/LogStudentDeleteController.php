@@ -38,15 +38,16 @@ class LogStudentDeleteController extends AdminController
             $filename = "Log_Student_Delete_".time().'.csv';
             
             $headerFields = [
-                0 => 'Name',
+                0 => 'Sr.No',
                 1 => 'Stream Code',
                 2 => 'Block Code',
                 3 => 'Course Name',
                 4 => 'Student Name',
-                5 => 'Email',
-                6 => 'Mobile',
-                7 => 'Registration Date',
-                8 => 'Last Modified Date',
+                5 => 'Master Name',
+                6 => 'Email',
+                7 => 'Mobile',
+                8 => 'Registration Date',
+                9 => 'Last Modified Date',
             ];
 
             $output = "";
@@ -58,14 +59,16 @@ class LogStudentDeleteController extends AdminController
             $output .= "\r\n";
 
             if (!empty($records)) {
+                $count = 1;
                 foreach ($records as $data) {
-                    $output .= ('"' . $data['name'] .'",');
+                    $output .= ('"' . $count++ .'",');
                     $output .= '"' . \common\models\Stream::getStreamName($data['stream_code']) . '",';
                     $output .= '"' . \common\models\Block::getNameByCode($data['block_code']) . '",';
                     $output .= '"' . \common\models\Course::getCourseDropdown()[$data['course_code']] . '",';
+                    $output .= ('"' . $data['name'] .'",');
                     $output .= ('"' . $data['master_name'] . '",');
-                    $output .= ('"' . $data['email'] . '",');
-                    $output .= ('"' . $data['mobile_no'] . '",');
+                    $output .= ('"' . \components\Helper::emailMasking($data['email']) . '",');
+                    $output .= ('"' . \components\Helper::mobileMasking($data['mobile_no']) . '",');
                     $output .= ('"' . $data['registration_date'] . '",');
                     $output .= ('"' . $data['last_modified_date'] . '",');
                     

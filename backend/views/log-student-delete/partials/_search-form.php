@@ -138,7 +138,7 @@ $this->registerJs('CommonStudentController.createUpdate();');
       <div class="adm-c-button cml-10">
         <?= \yii\helpers\Html::submitButton('Search', ['class' => 'btn theme-button adm-u-pad15_22 text-light mb-1', 'type' => 'submit']) ?>
         <a href="/log-student-delete/index" class="btn btn-dark  adm-u-pad15_22 mb-1">Reset</a>
-        <input type="submit" class="btn btn-primary adm-u-pad10_30 theme-button ml-3 mb-3  theme-button" value="Export" formaction="/log-student-delete/export" />
+        <input type="submit" class="btn btn-success adm-u-pad15_22 text-light mb-1" value="Export" formaction="/log-student-delete/export" />
       </div>
     </diV>
   </div>

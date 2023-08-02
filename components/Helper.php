@@ -460,6 +460,19 @@ class Helper
         return $maskEmail;
     }
 
+    public static function mobileMasking($mobileNo)
+    {
+        $maskMobileNo = '';
+        if (!empty($mobileNo)) {      
+            $splitMobile = substr( $mobileNo, 0, 2 ); 
+            $asterisksNumber = str_repeat( '*', ( strlen( $mobileNo ) - 4 ) );
+            $last2Number = substr( $mobileNo, -2 );
+
+            $maskMobileNo = $splitMobile . $asterisksNumber. $last2Number;
+        }
+        return $maskMobileNo;
+    }
+
     public static function passwordRegex($minlength = 8, $smallCharac = 'a-z', $minsmallCharaLen = 1, $bigCharac = 'A-Z', $minbigCharaLen = 1, $number = '\d', $minNumberLen = 1, $specialChara = '\W', $specialCharaLen = 1)
     {
         $startRegex = '/^\S*';

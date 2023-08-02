@@ -45,12 +45,7 @@
                                 'linkContainerOptions' => ['class' => 'page-item']
                             ],
                                                 'columns' => [
-                                    //'code',
-                                    [
-                                        'attribute' => 'name',
-                                        'filter' => false,
-                                        'sortLinkOptions' => ['class' => 'sort'],
-                                    ],
+                                    
                                     [
                                         'attribute' => 'stream_code',
                                         'filter' => false,
@@ -76,6 +71,11 @@
                                         },
                                     ],
                                     [
+                                        'attribute' => 'name',
+                                        'filter' => false,
+                                        'sortLinkOptions' => ['class' => 'sort'],
+                                    ],
+                                    [
                                         'attribute' => 'master_name',
                                         'filter' => false,
                                         'sortLinkOptions' => ['class' => 'sort'],
@@ -92,6 +92,9 @@
                                         'attribute' => 'mobile_no',
                                         'filter' => false,
                                         'sortLinkOptions' => ['class' => 'sort'],
+                                        'value' => function ($model) {
+                                            return \components\Helper::mobileMasking($model->mobile_no);
+                                        },
                                     ],
                                     [
                                         'attribute' => 'registration_date',
