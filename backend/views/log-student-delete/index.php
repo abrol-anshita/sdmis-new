@@ -44,7 +44,8 @@
                                 'linkOptions' => ['class' => 'page-link'],
                                 'linkContainerOptions' => ['class' => 'page-item']
                             ],
-                                                'columns' => [
+                                'columns' => [
+                                    ['class' => 'yii\grid\SerialColumn'],
                                     
                                     [
                                         'attribute' => 'stream_code',
