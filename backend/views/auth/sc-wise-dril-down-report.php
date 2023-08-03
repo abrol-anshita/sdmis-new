@@ -162,15 +162,15 @@ $this->title = "AI wise students";
                                         <td><?= Student::getSpecialCategory($record['is_special_category']); ?></td>
                                         <td><?= \common\models\location\District::getName($record['district_code']); ?></td>
                                         <td><?= \common\models\location\State::getName($record['state_code']); ?></td>
-                                        <td><?= $record['secondary']; ?></td>
-                                        <td><?= $record['sec_secondary']; ?></td>
+                                        <td align="right"><?= $record['secondary']; ?></td>
+                                        <td align="right"><?= $record['sec_secondary']; ?></td>
                                         <td align="right"><?= $record['total']; ?></td>
                                     </tr>
                                     <?php
                                 endforeach;
                                 ?>
                                     <tr>
-                                        <td bgcolor="#e6fff3" align="center" colspan="5">GRAND TOTAL</td>
+                                        <td bgcolor="#e6fff3" align="center" colspan="8">GRAND TOTAL</td>
                                         <td bgcolor="#e6fff3" align="right"><?= $sec; ?></td>
                                         <td bgcolor="#e6fff3" align="right"><?= $sr; ?></td>
                                         <td bgcolor="#e6fff3" align="right"><?= $grandTotal; ?></td>

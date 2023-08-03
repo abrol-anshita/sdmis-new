@@ -42,16 +42,17 @@ $studentData = Yii::$app->student->identity;
                 <a href="<?= \yii\helpers\Url::toRoute(['/home/e-services']) ?>"><span class="fa fa-tasks"></span> E-Services</a>
             </li>
         <?php endif; ?>
-            
-    <?php $isEligibleForChange = Student::isEligibleForNextCourse($studentData->id); ?>
-        <?php 
-            //print_r($isEligibleForChange);exit;
-            if ($isEligibleForChange['status'] == true): 
-            $nextCourse = Student::getNextCourse()[$studentData->course_code];    
-        ?>
-            <li>
-                <a href="<?= \yii\helpers\Url::toRoute(['/home/migrate-student']) ?>"><span class="fa fa-book"></span> Apply for <?= Course::getNameByCode($nextCourse); ?></a>
-            </li>
+        <?php if ($studentData->course_code != Course::SENIOR_SECONDARY): ?>    
+            <?php $isEligibleForChange = Student::isEligibleForNextCourse($studentData->id); ?>
+            <?php 
+                //print_r($isEligibleForChange);exit;
+                if ($isEligibleForChange['status'] == true): 
+                $nextCourse = Student::getNextCourse()[$studentData->course_code];    
+            ?>
+                <li>
+                    <a href="<?= \yii\helpers\Url::toRoute(['/home/migrate-student']) ?>"><span class="fa fa-book"></span> Apply for <?= Course::getNameByCode($nextCourse); ?></a>
+                </li>
+            <?php endif; ?>
         <?php endif; ?>
         <?php 
             $studentParentChild = \common\models\StudentParentChild::findByStudentId($studentData->id,[
