@@ -1168,6 +1168,11 @@ class AdminSidebarWidget extends Widget
                     ],
                 ],
             ],
+            'log-student-delete' => [
+                'icon' => 'fa fa-list',
+                'url' => Url::toRoute(['/log-student-delete/index']),
+                'name' => 'Log Student Delete Summary',
+            ],
             'tma-upload' => [
                 'icon' => 'fa fa-file-upload',
                 'url' => 'javascript:void()',
