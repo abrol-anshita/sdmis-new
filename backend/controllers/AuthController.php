@@ -273,14 +273,16 @@ class AuthController extends AdminController
         ]);
     }
 
-    public function actionScWiseDrilDownReport()
+    public function actionScWiseDrilDownReport($regionalCode)
     {
         //        throw new \components\exceptions\AppException('this report is closed for now');
         $this->layout = "public-report";
 
         $queryParams = Yii::$app->request->queryParams;
         $params = [];
-
+        if(empty($regionalCode)){
+            throw new \components\exceptions\AppException('Regional Code is Required');
+        }
         if (isset($queryParams['stream']) && !empty($queryParams['stream'])) {
             if ($queryParams['stream'] == \common\models\Stream::STREAM_3CODE) {
                 $params['inStreamCode'] = [
@@ -299,6 +301,10 @@ class AuthController extends AdminController
                     $params['blockCode'] = \common\models\Block::BLOCK_2CODE;
                 }
             }
+        }
+
+        if (isset($regionalCode) && !empty($regionalCode)) {
+            $params['regionalCode'] = $regionalCode;
         }
 
         if (isset($queryParams['academicYearCode']) && !empty($queryParams['academicYearCode'])) {
@@ -321,15 +327,11 @@ class AuthController extends AdminController
 
         $params['forceCache'] = true;
         $params['cacheTime'] = \common\components\caching\base\Cache::CACHE_FOR_1HR;
-        if (isset($queryParams['regionalCode']) && !empty($queryParams['regionalCode'])) {
-            $params['regionalCode'] = $queryParams['regionalCode'];
-            $records = \common\models\Student::getApprovedStudentGroupByStudyCenter($params);
-        } else {
-            $records = [];
-        }
-
+        $records = \common\models\Student::getApprovedStudentGroupByStudyCenter($params);
+        
         return $this->render('sc-wise-dril-down-report.php', [
-            'records' => $records
+            'records' => $records,
+            'regionalCode' => $regionalCode,
         ]);
     }
 
