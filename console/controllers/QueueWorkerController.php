@@ -112,6 +112,9 @@ class QueueWorkerController extends \yii\console\Controller
                             case BeanstalkJob::BOOK_STATUS_SCHEDULER:
                                 self::processBookStatusScheduler($body, $messageId);
                                 break;
+                            case BeanstalkJob::STUDENT_DELETE:
+                                self::processStudentDeleteScheduler($body, $messageId);
+                                break;
                             default:
                                 throw new \components\exceptions\LogException("Invalid SQS Queue Message Tube Name : " . $tube);
                         }
@@ -479,6 +482,35 @@ class QueueWorkerController extends \yii\console\Controller
             return self::JOB_ERROR;
         }
         
+        return self::JOB_SUCCESS;
+    }
+    
+    private static function processStudentDeleteScheduler($data, $jobId)
+    {
+        if (empty($data) || empty($jobId)) {
+            return self::JOB_ERROR;
+        }
+
+        if (!isset($data['studentData']) || empty($data['studentData'])) {
+            return self::JOB_ERROR;
+        }
+
+        $beanstalkJobId = isset($data['beanstalkJobId']) ? $data['beanstalkJobId'] : NULL;
+        try {
+            $studentModel = new \common\models\Student;
+            if (!$studentModel->processStudentDelete($data['studentData'])) {
+                BeanstalkJob::setJobAsError($jobId, $beanstalkJobId);
+                BeanstalkJob::appendJobLog($jobId, $beanstalkJobId, $studentModel->jobError);
+                return self::JOB_ERROR;
+            }
+            BeanstalkJob::setJobAsCompleted($jobId, $beanstalkJobId);
+        }
+        catch (\Exception $ex) {
+            BeanstalkJob::appendJobLog($jobId, $beanstalkJobId, $ex->getMessage());
+            BeanstalkJob::setJobAsError($jobId, $beanstalkJobId);
+            return self::JOB_ERROR;
+        }
+
         return self::JOB_SUCCESS;
     }
    

@@ -206,7 +206,7 @@ trait MigrateStudentTrait
         $studentModel->is_result = 0;
         $studentModel->is_jail = 0;
         $studentModel->is_special_category = $studentExistingData->is_special_category;
-        $studentModel->parent_child_id = $studentExistingData->id;
+        //$studentModel->parent_child_id = $studentExistingData->id;
         $studentModel->alternate_email = $studentExistingData->email;
         $studentModel->alternate_mobile = $studentExistingData->mobile_no;
         $studentModel->other_docname = $studentExistingData->other_docname;

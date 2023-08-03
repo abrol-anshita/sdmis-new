@@ -2636,6 +2636,115 @@ class Student extends BaseStudent implements IdentityInterface
 
         return TRUE;
     }
+    
+    
+    public function createStudentDeleteJob()
+    {
+        try {
+
+        $query = \common\models\Student::find()->where(['pay_status' => 0]);
+
+        $subQuery = \common\models\Transaction::find()->select(new \yii\db\Expression('1'));
+
+        $subQuery->andWhere("transaction.student_id = student.id");
+      
+        $query->select(['id']);
+        $query->andWhere(['NOT EXISTS', $subQuery]);
+        $query->andWhere('enrollment_no IS  NULL');
+        $query->andWhere('reference_no IS NULL');
+        $query ->andWhere(['application_status' => 0]);
+        $query->andWhere(new \yii\db\Expression("from_unixtime(created_on) < (now() - INTERVAL 1200 DAY)")) ;
+       
+        $students =  $query ->asArray()->all();
+        if (empty($students)) {
+            return FALSE;
+        }
+
+        $studentData = \yii\helpers\ArrayHelper::getColumn($students, 'id');
+        $beanstalkJobId = \common\models\BeanstalkJob::createStudentDeleteSchedulerJob(['studentData' => $studentData]);
+        Student::updateAll([
+            'is_processed' => self::IS_READY_TO_PROCESS,
+            'beanstalk_job_id' => $beanstalkJobId], 'id IN(' . implode(',', $studentData) . ')');
+        }
+        catch (\Exception $ex) {
+            \Yii::error('Student Create Ref. Number Job Error - ' . $ex->getMessage());
+        }
+        return TRUE;
+    }
+    
+    public function processStudentDelete($studentData)
+    {
+        if (empty($studentData)) {
+            return FALSE;
+        }
+
+//        $studentModel = Student::findByParams($params);
+//        if (empty($studentModel)) {
+//            return FALSE;
+//        }
+//
+//        $studentIds = \yii\helpers\ArrayHelper::getColumn($studentModel, 'id');
+//        $alreadyGeneratedRefNo = array_diff($studentData, $studentIds);
+//
+//        if (!empty($alreadyGeneratedRefNo)) {
+//            Student::updateAll(['is_processed' => self::IS_PROCESSED], 'id IN(' . implode(',', $alreadyGeneratedRefNo) . ')');
+//        }
+
+        foreach ($studentData as $id) {
+            try {
+                $this->deleteSingle($id);
+                $this->updateProcessedSqsStudent($student['id']);
+
+                //Generate Payment Email to Student
+                (new \components\EmailComponent)->sendPaymentSuccessEmail($student['id']);
+            }
+            catch (\Exception $ex) {
+                $this->jobError = 'Student Ref no sqs error : ' . $ex->getMessage();
+                \Yii::error($this->jobError);
+                $this->updateFailedSqsStudent($student['id']);
+                continue;
+            }
+        }
+
+        return TRUE;
+    }
+    
+    public static function deleteSingle($id)
+    {
+        $model = \common\models\Student::findById($id,
+                ['resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT]);
+        if ($model->pay_status == \common\models\Student::PAY_STATUS_UNPAID) {
+            $transaction = \Yii::$app->db->beginTransaction();
+            try {
+                $dummyData = $model->getAllStudentChildData($model);
+                $modified = max($dummyData['studentModified']);
+                // save data in deleted_paid_student table
+                $deletedStudent = new \common\models\LogStudentDelete;
+                $deletedStudent->name = $model->name;
+                $deletedStudent->email = $model->email;
+                $deletedStudent->mobile_no = $model->mobile_no;
+                $deletedStudent->stream_code = $model->stream_code;
+                $deletedStudent->block_code =$model->block_code;
+                $deletedStudent->course_code = $model->course_code;
+                $deletedStudent->master_name = $model->master_name;
+                $deletedStudent->data = \yii\helpers\Json::encode($dummyData); // json encode them
+                $deletedStudent->created_by = Yii::$app->user->identity->id; // json encode them
+                $deletedStudent->registration_date = date('Y-m-d',$model->created_on);
+                $deletedStudent->last_modified_date = date('Y-m-d',$modified);
+                if(!$deletedStudent->save()){
+                    print_r($deletedStudent->errors) ;exit;
+                }
+                $model->delete();
+                $transaction->commit();
+                
+            } catch (Exception $ex) {
+                $transaction->rollBack();
+                throw new \components\exceptions\AppException($ex->getMessage());
+            }
+        }
+        
+    }
+
 
     public function updateProcessedSqsStudent($id)
     {
@@ -5119,6 +5228,208 @@ class Student extends BaseStudent implements IdentityInterface
         }
 
         return $query->all();
+    }
+    
+    public static function getAllStudentChildData($model = [])
+    {
+        if (empty($model)) {
+            return;
+        }
+        $data = [];
+
+        $data['studentData'] = \yii\helpers\ArrayHelper::toArray($model);
+
+        $studentDocumentModels = \common\models\StudentDocument::findByStudentId($model->id, [
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+                    'resultCount' => 'all'
+        ]);
+        $data['student_document'] = [];
+        $data['student_notification'] = [];
+        $data['student_media'] = [];
+        $data['student_document_archive'] = [];
+        $data['studentModified'] = [];
+        if (!empty($studentDocumentModels)) {
+            $data['student_document'] = \yii\helpers\ArrayHelper::toArray($studentDocumentModels);
+            $tempModified = array_column($data['student_document'], 'modified_on');
+            $data['studentModified'] = array_merge($data['studentModified'],$tempModified );
+            $studentNotificationModels = \common\models\Notification::findByStudentId($model->id, [
+                        'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+                        'resultCount' => 'all'
+            ]);
+            if (!empty($studentNotificationModels)) {
+                $data['student_notification'] = \yii\helpers\ArrayHelper::toArray($studentNotificationModels);
+            }
+           \common\models\Notification::deleteAll('student_id =:studentId', [':studentId' => $model->id]);
+            foreach ($studentDocumentModels as $key => $studentDocumentModel) {
+                $mediaModel = \common\models\Media::find()->where('id=:id', [':id' => $studentDocumentModel['media_id']])->one();
+                $data['student_media'][] = \yii\helpers\ArrayHelper::toArray($mediaModel);
+                $studentDoc = \common\models\StudentDocument::deleteAll('id =:id', [':id' => $studentDocumentModel['id']]);
+                if ($studentDoc) {
+                    if ($model->pay_status == \common\models\Student::PAY_STATUS_UNPAID) {
+                        $result = Yii::$app->amazons3->deleteFile($mediaModel->cdn_path);
+                    }
+                   $mediaModel->delete();
+                }
+            }
+            $studentDocumentArchive = \common\models\StudentDocumentArchive::findByStudentId($model->id, [
+                        'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+                        'resultCount' => 'all'
+            ]);
+            if(!empty($studentDocumentArchive)){
+                $data['student_document_archive'] = \yii\helpers\ArrayHelper::toArray($studentDocumentArchive);
+                foreach ($studentDocumentArchive as $key => $studentDocumentArchiveModel) {
+                    $mediaModel = \common\models\Media::find()->where('id=:id', [':id' => $studentDocumentArchiveModel['media_id']])->one();
+                    $data['student_media'][] = \yii\helpers\ArrayHelper::toArray($mediaModel);
+                    $studentDocArchive = \common\models\StudentDocumentArchive::deleteAll('id =:id', [':id' => $studentDocumentArchiveModel['id']]);
+                    if ($studentDocArchive) {
+                        if ($model->pay_status == \common\models\Student::PAY_STATUS_UNPAID) {
+                            $result = Yii::$app->amazons3->deleteFile($mediaModel->cdn_path);
+                        }
+                        $mediaModel->delete();
+                    }
+                }
+            }
+        }
+
+        $studentPreviousSubjects = \common\models\StudentPreviousSubject::findByStudentId($model->id, [
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+                    'resultCount' => 'all'
+        ]);
+        $data['student_previous_subjects'] = [];
+        if (!empty($studentPreviousSubjects)) {
+            $data['student_previous_subjects'] = \yii\helpers\ArrayHelper::toArray($studentPreviousSubjects);
+            \common\models\StudentPreviousSubject::deleteAll('student_id =:studentId', [':studentId' => $model->id]);
+        }
+
+
+        $studentStudyCenter = \common\models\StudentStudyCenter::findByStudentId($model->id, [
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+                    'resultCount' => 'all'
+        ]);
+        $data['student_study_center'] = [];
+        if (!empty($studentStudyCenter)) {
+            $data['student_study_center'] = \yii\helpers\ArrayHelper::toArray($studentStudyCenter);
+            \common\models\StudentStudyCenter::deleteAll('student_id =:studentId', [':studentId' => $model->id]);
+        }
+
+        $studentSubjects = \common\models\StudentSubject::findByStudentId($model->id, [
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+                    'resultCount' => 'all'
+        ]);
+        $data['student_subjects'] = [];
+        if (!empty($studentSubjects)) {
+            $data['student_subjects'] = \yii\helpers\ArrayHelper::toArray($studentSubjects);
+            $tempModified = array_column( $data['student_subjects'], 'modified_on');
+             $data['studentModified'] = array_merge($data['studentModified'],$tempModified );
+            \common\models\StudentSubject::deleteAll('student_id =:studentId', [':studentId' => $model->id]);
+        }
+
+       
+        $studentTransactions = \common\models\Transaction::findByStudentId($model->id, [
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+                    'resultCount' => 'all'
+        ]);
+        $data['student_transactions'] = [];
+        if (!empty($studentTransactions)) {
+            $data['student_transactions'] = \yii\helpers\ArrayHelper::toArray($studentTransactions);
+            foreach ($studentTransactions as $studentTransaction) {
+                $studentTransactionDetails = \common\models\TransactionDetail::findByTransactionId($studentTransaction->id, [
+                            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+                            'resultCount' => 'all'
+                ]);
+                if (!empty($studentTransactionDetails)) {
+                    foreach ($studentTransactionDetails as $studentTransactionDetail) {
+                        $data['student_transaction_details'][] = \yii\helpers\ArrayHelper::toArray($studentTransactionDetail);
+                       \common\models\TransactionDetail::deleteAll('transaction_id =:transactionId', [':transactionId' => $studentTransaction->id]);
+                    }
+                }
+            }
+            // array_push($data['studentModified'], array_column( $data['student_transactions'], 'modified_on'));
+              $tempModified = array_column( $data['student_transactions'], 'modified_on');
+             $data['studentModified'] = array_merge($data['studentModified'],$tempModified );
+            \common\models\Transaction::deleteAll('student_id =:studentId', [':studentId' => $model->id]);
+        }
+
+        $studentFees = \common\models\StudentFee::findByStudentId($model->id, [
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+                    'resultCount' => 'all'
+        ]);
+        $data['student_fees'] = [];
+        $data['student_fee_details'] = [];
+        if (!empty($studentFees)) {
+            $data['student_fees'] = \yii\helpers\ArrayHelper::toArray($studentFees);
+            foreach ($studentFees as $studentFee) {
+                $studentFeeDetails = \common\models\StudentFeeDetail::findByStudentFeesId($studentFee->id, [
+                            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+                            'resultCount' => 'all'
+                ]);
+                if (!empty($studentFeeDetails)) {
+                    foreach ($studentFeeDetails as $studentFeeDetail) {
+                        $data['student_fee_details'][] = \yii\helpers\ArrayHelper::toArray($studentFeeDetail);
+                        \common\models\StudentFeeDetail::deleteAll('student_fees_id =:studentFeesId', [':studentFeesId' => $studentFeeDetail->student_fees_id]);
+                    }
+                }
+            }
+             $tempModified = array_column($data['student_fees'] , 'modified_on');
+             $data['studentModified'] = array_merge($data['studentModified'],$tempModified );
+            \common\models\StudentFee::deleteAll('student_id =:studentId', [':studentId' => $model->id]);
+        }
+
+        $examsOnDemand = \common\models\ExamOnDemand::findByStudentId($model->id, [
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+                    'resultCount' => 'all'
+        ]);
+        $data['exam_on_demand'] = [];
+        if (!empty($examsOnDemand)) {
+            $data['exam_on_demand'] = \yii\helpers\ArrayHelper::toArray($examsOnDemand);
+            $tempModified = array_column( $data['exam_on_demand'], 'modified_on');
+            $data['studentModified'] = array_merge($data['studentModified'],$tempModified );
+            \common\models\ExamOnDemand::deleteAll('student_id =:studentId', [':studentId' => $model->id]);
+        }
+
+        $data['student_activity'] = [];
+        $studentActivityModel = StudentActivity::findByStudentId($model->id, ['resultCount' => 'all']);
+        if (!empty($studentActivityModel)) {
+            $data['student_activity'] = \yii\helpers\ArrayHelper::toArray($studentActivityModel);
+            StudentActivity::deleteAll('student_id =:studentId', [':studentId' => $model->id]);
+        }
+
+        $studentAddress = \common\models\StudentAddress::findByStudentId($model->id, [
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+                    'resultCount' => 'all'
+        ]);
+        $data['student_address'] = [];
+        if (!empty($studentAddress)) {
+            $data['student_address'] = \yii\helpers\ArrayHelper::toArray($studentAddress);
+             $tempModified = array_column(  $data['student_address'], 'modified_on');
+            $data['studentModified'] = array_merge($data['studentModified'],$tempModified );
+            \common\models\StudentAddress::deleteAll('student_id =:studentId', [':studentId' => $model->id]);
+        }
+
+        $studentExamSubjects = \common\models\StudentExamSubject::findByStudentId($model->id, [
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+                    'resultCount' => 'all'
+        ]);
+
+        $data['student_exam_subject'] = [];
+        if (!empty($studentExamSubjects)) {
+            $data['student_exam_subject'] = \yii\helpers\ArrayHelper::toArray($studentExamSubjects);
+           \common\models\StudentExamSubject::deleteAll('student_id =:studentId', [':studentId' => $model->id]);
+        }
+
+        $studentExamOndemand = \common\models\StudentExamOndemand::findByStudentId($model->id, [
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+                    'resultCount' => 'all'
+        ]);
+        $data['student_exam_ondemand'] = [];
+        if (!empty($studentExamOndemand)) {
+            $data['student_exam_ondemand'] = \yii\helpers\ArrayHelper::toArray($studentExamOndemand);
+              $tempModified = array_column($data['student_exam_ondemand'], 'modified_on');
+            $data['studentModified'] = array_merge($data['studentModified'],$tempModified );
+            \common\models\StudentExamOndemand::deleteAll('student_id =:studentId', [':studentId' => $model->id]);
+        }
+       // echo "<pre>";print_r($data);exit;
+        return $data;
     }
 }
 
