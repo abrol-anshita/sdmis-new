@@ -17,6 +17,7 @@ class StudentDeleteController extends \api\controllers\cron\CronController
 
     public function actionIndex()
     {
+       // print_r(unserialize(base64_decode('YToyOntzOjE1OiJ0cmFuc2FjdGlvbkRhdGEiO3M6NDoiMTEyNiI7czoxMDoicGF5bWVudEFwaSI7czo0OiJIREZDIjt9')));exit;
         (new Student)->createStudentDeleteJob();
 
         return "SUCCESS";

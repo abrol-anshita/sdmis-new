@@ -2654,7 +2654,7 @@ class Student extends BaseStudent implements IdentityInterface
         $query->andWhere('reference_no IS NULL');
         $query ->andWhere(['application_status' => 0]);
         $query->andWhere(new \yii\db\Expression("from_unixtime(created_on) < (now() - INTERVAL 1200 DAY)")) ;
-       
+        $query->limit(5);
         $students =  $query ->asArray()->all();
         if (empty($students)) {
             return FALSE;
