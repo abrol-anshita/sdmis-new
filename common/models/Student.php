@@ -2699,7 +2699,7 @@ class Student extends BaseStudent implements IdentityInterface
                 $deletedStudent->course_code = $model->course_code;
                 $deletedStudent->master_name = $model->master_name;
                 $deletedStudent->data = \yii\helpers\Json::encode($dummyData); // json encode them
-                $deletedStudent->created_by = Yii::$app->user->identity->id; // json encode them
+                $deletedStudent->created_by = 1; // json encode them
                 $deletedStudent->registration_date = date('Y-m-d',$model->created_on);
                 $deletedStudent->last_modified_date = date('Y-m-d',$model->created_on);
                 $deletedStudent->save();
