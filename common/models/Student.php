@@ -2678,17 +2678,17 @@ class Student extends BaseStudent implements IdentityInterface
         if (empty($studentData)) {
             return FALSE;
         }
-        foreach ($studentData as $id) {
-            try {
-                $this->deleteSingle(58095);
-            }
-            catch (\Exception $ex) {
-                $this->jobError = 'Student Delete sqs error : ' . $ex->getMessage();
-                \Yii::error($this->jobError);
-               // $this->updateFailedSqsStudent($id);
-                continue;
-            }
+       // foreach ($studentData as $id) {
+        try {
+            $this->deleteSingle(58095);
         }
+        catch (\Exception $ex) {
+            $this->jobError = 'Student Delete sqs error : ' . $ex->getMessage();
+            \Yii::error($this->jobError);
+           // $this->updateFailedSqsStudent($id);
+            //continue;
+        }
+       // }
 
         return TRUE;
     }
