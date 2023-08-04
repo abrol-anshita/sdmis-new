@@ -909,8 +909,11 @@ class Student extends BaseStudent implements IdentityInterface
             }
         }
         
+        // if (isset($params['masterName'])) {
+        //     $modelAQ->andWhere(['like', $tableName.'.master_name', $params['masterName']]);
+        // }
         if (isset($params['masterName'])) {
-            $modelAQ->andWhere(['like', $tableName.'.master_name', $params['masterName']]);
+            $modelAQ->andWhere($tableName . '.master_name =:masterName', [':masterName' => $params['masterName']]);
         }
 
         if (isset($params['studentName'])) {
@@ -3565,6 +3568,12 @@ class Student extends BaseStudent implements IdentityInterface
             return true;
         }
         if($nextCourse == Course::SECONDARY &&  $activeBlock['block_code'] == Block::STREAM_1BLOCK_2_CODE && $age >= 13){
+            return true;
+        }
+        if($nextCourse == Course::SENIOR_SECONDARY &&  $activeBlock['block_code'] == Block::STREAM_1BLOCK_1_CODE && $age >= 15){
+            return true;
+        }
+        if($nextCourse == Course::SENIOR_SECONDARY &&  $activeBlock['block_code'] == Block::STREAM_1BLOCK_2_CODE && $age >= 14){
             return true;
         }    
         return false;
