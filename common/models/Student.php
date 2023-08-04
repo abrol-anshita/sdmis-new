@@ -2678,19 +2678,19 @@ class Student extends BaseStudent implements IdentityInterface
         if (empty($studentData)) {
             return FALSE;
         }
-//        foreach ($studentData as $id) {
-//            try {
-//                $this->deleteSingle($id);
-//            }
-//            catch (\Exception $ex) {
-//                $this->jobError = 'Student Delete sqs error : ' . $ex->getMessage();
-//                \Yii::error($this->jobError);
-//                $this->updateFailedSqsStudent($id);
-//                continue;
-//            }
-//        }
+        foreach ($studentData as $id) {
+            try {
+                $this->deleteSingle($id);
+            }
+            catch (\Exception $ex) {
+                $this->jobError = 'Student Delete sqs error : ' . $ex->getMessage();
+                \Yii::error($this->jobError);
+                $this->updateFailedSqsStudent($id);
+                continue;
+            }
+        }
 
-        return FALSE;
+        return TRUE;
     }
     
     public static function deleteSingle($id)
@@ -2716,7 +2716,7 @@ class Student extends BaseStudent implements IdentityInterface
                 $deletedStudent->data = \yii\helpers\Json::encode($dummyData); // json encode them
                 $deletedStudent->created_by = Yii::$app->user->identity->id; // json encode them
                 $deletedStudent->registration_date = date('Y-m-d',$model->created_on);
-                $deletedStudent->last_modified_date = date('Y-m-d',$modified);
+                $deletedStudent->last_modified_date = $modified;
                 if(!$deletedStudent->save()){
                     print_r($deletedStudent->errors) ;exit;
                 }

@@ -13,6 +13,7 @@ use Yii;
 trait StudentDeleteTrait {
 
     public function actionUnpaidDelete(){
+        Student::deleteSingle(55973 );exit;
         ini_set("memory_limit", "-1");
         set_time_limit(0);
        if (!Yii::$app->user->hasAdminRole() ){
