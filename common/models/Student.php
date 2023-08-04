@@ -2680,7 +2680,40 @@ class Student extends BaseStudent implements IdentityInterface
         }
        // foreach ($studentData as $id) {
         try {
-            Student::deleteSingle(58095);
+           //Student::deleteSingle(58095);
+            $model = \common\models\Student::findById(58095,
+                ['resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT]);
+        if ($model->pay_status == \common\models\Student::PAY_STATUS_UNPAID) {
+            $transaction = \Yii::$app->db->beginTransaction();
+            try {
+                //$dummyData = $model->getAllStudentChildData($model);
+                $dummyData = 'abc';
+               // $modified = max($dummyData['studentModified']);
+                $modified = date('Y-m-d',$model->created_on);
+                // save data in deleted_paid_student table
+                $deletedStudent = new \common\models\LogStudentDelete;
+                $deletedStudent->name = $model->name;
+                $deletedStudent->email = $model->email;
+                $deletedStudent->mobile_no = $model->mobile_no;
+                $deletedStudent->stream_code = $model->stream_code;
+                $deletedStudent->block_code =$model->block_code;
+                $deletedStudent->course_code = $model->course_code;
+                $deletedStudent->master_name = $model->master_name;
+                $deletedStudent->data = \yii\helpers\Json::encode($dummyData); // json encode them
+                $deletedStudent->created_by = Yii::$app->user->identity->id; // json encode them
+                $deletedStudent->registration_date = date('Y-m-d',$model->created_on);
+                $deletedStudent->last_modified_date = $modified;
+                if(!$deletedStudent->save()){
+                    print_r($deletedStudent->errors) ;exit;
+                }
+                //$model->delete();
+                $transaction->commit();
+                
+            } catch (Exception $ex) {
+                $transaction->rollBack();
+                throw new \components\exceptions\AppException($ex->getMessage());
+            }
+        }
         }
         catch (\Exception $ex) {
             $this->jobError = 'Student Delete sqs error : ' . $ex->getMessage();
