@@ -909,8 +909,11 @@ class Student extends BaseStudent implements IdentityInterface
             }
         }
         
+        // if (isset($params['masterName'])) {
+        //     $modelAQ->andWhere(['like', $tableName.'.master_name', $params['masterName']]);
+        // }
         if (isset($params['masterName'])) {
-            $modelAQ->andWhere(['like', $tableName.'.master_name', $params['masterName']]);
+            $modelAQ->andWhere($tableName . '.master_name =:masterName', [':masterName' => $params['masterName']]);
         }
 
         if (isset($params['studentName'])) {
