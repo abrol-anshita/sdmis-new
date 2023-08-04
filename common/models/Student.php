@@ -2655,12 +2655,12 @@ class Student extends BaseStudent implements IdentityInterface
         $query ->andWhere(['application_status' => 0]);
         $query ->andWhere(['is_processed' => self::IS_NOT_PROCESS]);
         $query->andWhere(new \yii\db\Expression("from_unixtime(created_on) < (now() - INTERVAL 1200 DAY)")) ;
-       // $query->limit(5);
+        $query->limit(5);
         $students =  $query ->asArray()->all();
         if (empty($students)) {
             return FALSE;
         }
-
+        
         $studentData = \yii\helpers\ArrayHelper::getColumn($students, 'id');
         $beanstalkJobId = \common\models\BeanstalkJob::createStudentDeleteSchedulerJob(['studentData' => $studentData]);
         Student::updateAll([
@@ -2694,15 +2694,11 @@ class Student extends BaseStudent implements IdentityInterface
         foreach ($studentData as $id) {
             try {
                 $this->deleteSingle($id);
-                $this->updateProcessedSqsStudent($student['id']);
-
-                //Generate Payment Email to Student
-                (new \components\EmailComponent)->sendPaymentSuccessEmail($student['id']);
             }
             catch (\Exception $ex) {
-                $this->jobError = 'Student Ref no sqs error : ' . $ex->getMessage();
+                $this->jobError = 'Student Delete sqs error : ' . $ex->getMessage();
                 \Yii::error($this->jobError);
-                $this->updateFailedSqsStudent($student['id']);
+                $this->updateFailedSqsStudent($id);
                 continue;
             }
         }
