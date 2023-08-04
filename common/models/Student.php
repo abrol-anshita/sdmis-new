@@ -2713,8 +2713,10 @@ class Student extends BaseStudent implements IdentityInterface
         if ($model->pay_status == \common\models\Student::PAY_STATUS_UNPAID) {
             $transaction = \Yii::$app->db->beginTransaction();
             try {
-                $dummyData = $model->getAllStudentChildData($model);
-                $modified = max($dummyData['studentModified']);
+                //$dummyData = $model->getAllStudentChildData($model);
+                $dummyData = 'abc';
+               // $modified = max($dummyData['studentModified']);
+                $modified = date('Y-m-d',$model->created_on);
                 // save data in deleted_paid_student table
                 $deletedStudent = new \common\models\LogStudentDelete;
                 $deletedStudent->name = $model->name;
@@ -2731,7 +2733,7 @@ class Student extends BaseStudent implements IdentityInterface
                 if(!$deletedStudent->save()){
                     print_r($deletedStudent->errors) ;exit;
                 }
-                $model->delete();
+                //$model->delete();
                 $transaction->commit();
                 
             } catch (Exception $ex) {
