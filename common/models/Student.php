@@ -2658,7 +2658,7 @@ class Student extends BaseStudent implements IdentityInterface
         $query ->andWhere(['application_status' => 0]);
         $query ->andWhere(['is_processed' => self::IS_NOT_PROCESS]);
         $query->andWhere(new \yii\db\Expression("from_unixtime(created_on) < (now() - INTERVAL 1200 DAY)")) ;
-        $query->limit(5);
+        $query->limit(2);
         $students =  $query ->asArray()->all();
         if (empty($students)) {
             return FALSE;
@@ -2683,36 +2683,36 @@ class Student extends BaseStudent implements IdentityInterface
         }
 
         //foreach ($studentData as $id) {
-            try {
-                //self::deleteSingle($id);
-                $model = \common\models\Student::findById(55877,
-                ['resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT]);
-                $dummyData = 'abc';
-               // $modified = max($dummyData['studentModified']);
-                // save data in deleted_paid_student table
-                $deletedStudent = new \common\models\LogStudentDelete;
-                $deletedStudent->name = $model->name;
-                $deletedStudent->email = $model->email;
-                $deletedStudent->mobile_no = $model->mobile_no;
-                $deletedStudent->stream_code = $model->stream_code;
-                $deletedStudent->block_code =$model->block_code;
-                $deletedStudent->course_code = $model->course_code;
-                $deletedStudent->master_name = $model->master_name;
-                $deletedStudent->data = \yii\helpers\Json::encode($dummyData); // json encode them
-                $deletedStudent->created_by = Yii::$app->user->identity->id; // json encode them
-                $deletedStudent->registration_date = date('Y-m-d',$model->created_on);
-                $deletedStudent->last_modified_date = date('Y-m-d',$model->created_on);
-                $deletedStudent->save();
-            }
-            catch (\Exception $ex) {
-                $this->jobError = 'Student Delete sqs error : ' . $ex->getMessage();
-                \Yii::error($this->jobError);
-                $this->updateFailedSqsStudent($id);
-               // continue;
-            }
+//            try {
+//                //self::deleteSingle($id);
+//                $model = \common\models\Student::findById(55877,
+//                ['resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT]);
+//                $dummyData = 'abc';
+//               // $modified = max($dummyData['studentModified']);
+//                // save data in deleted_paid_student table
+//                $deletedStudent = new \common\models\LogStudentDelete;
+//                $deletedStudent->name = $model->name;
+//                $deletedStudent->email = $model->email;
+//                $deletedStudent->mobile_no = $model->mobile_no;
+//                $deletedStudent->stream_code = $model->stream_code;
+//                $deletedStudent->block_code =$model->block_code;
+//                $deletedStudent->course_code = $model->course_code;
+//                $deletedStudent->master_name = $model->master_name;
+//                $deletedStudent->data = \yii\helpers\Json::encode($dummyData); // json encode them
+//                $deletedStudent->created_by = Yii::$app->user->identity->id; // json encode them
+//                $deletedStudent->registration_date = date('Y-m-d',$model->created_on);
+//                $deletedStudent->last_modified_date = date('Y-m-d',$model->created_on);
+//                $deletedStudent->save();
+//            }
+//            catch (\Exception $ex) {
+//                $this->jobError = 'Student Delete sqs error : ' . $ex->getMessage();
+//                \Yii::error($this->jobError);
+//                $this->updateFailedSqsStudent($id);
+//               // continue;
+//            }
         //}
 
-        return TRUE;
+        return FALSE;
     }
     
     public static function deleteSingle($id)
