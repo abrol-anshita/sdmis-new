@@ -2680,7 +2680,7 @@ class Student extends BaseStudent implements IdentityInterface
         }
        // foreach ($studentData as $id) {
         try {
-            $this->deleteSingle(58095);
+            Student::deleteSingle(58095);
         }
         catch (\Exception $ex) {
             $this->jobError = 'Student Delete sqs error : ' . $ex->getMessage();
