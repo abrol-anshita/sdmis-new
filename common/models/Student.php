@@ -2655,7 +2655,7 @@ class Student extends BaseStudent implements IdentityInterface
         $query ->andWhere(['application_status' => 0]);
         $query ->andWhere(['is_processed' => self::IS_NOT_PROCESS]);
         $query->andWhere(new \yii\db\Expression("from_unixtime(created_on) < (now() - INTERVAL 1200 DAY)")) ;
-        $query->limit(2);
+        $query->limit(5);
         $students =  $query ->asArray()->all();
         if (empty($students)) {
             return FALSE;
@@ -2678,18 +2678,14 @@ class Student extends BaseStudent implements IdentityInterface
         if (empty($studentData)) {
             return FALSE;
         }
-       // foreach ($studentData as $id) {
-        try {
-           //Student::deleteSingle(58095);
-            $model = \common\models\Student::findById(58095,
-                ['resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT]);
-        if ($model->pay_status == \common\models\Student::PAY_STATUS_UNPAID) {
-            $transaction = \Yii::$app->db->beginTransaction();
+
+        //foreach ($studentData as $id) {
             try {
-                //$dummyData = $model->getAllStudentChildData($model);
+                //self::deleteSingle($id);
+                $model = \common\models\Student::findById(55877,
+                ['resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT]);
                 $dummyData = 'abc';
                // $modified = max($dummyData['studentModified']);
-                $modified = date('Y-m-d',$model->created_on);
                 // save data in deleted_paid_student table
                 $deletedStudent = new \common\models\LogStudentDelete;
                 $deletedStudent->name = $model->name;
@@ -2702,26 +2698,16 @@ class Student extends BaseStudent implements IdentityInterface
                 $deletedStudent->data = \yii\helpers\Json::encode($dummyData); // json encode them
                 $deletedStudent->created_by = Yii::$app->user->identity->id; // json encode them
                 $deletedStudent->registration_date = date('Y-m-d',$model->created_on);
-                $deletedStudent->last_modified_date = $modified;
-                if(!$deletedStudent->save()){
-                    print_r($deletedStudent->errors) ;exit;
-                }
-                //$model->delete();
-                $transaction->commit();
-                
-            } catch (Exception $ex) {
-                $transaction->rollBack();
-                throw new \components\exceptions\AppException($ex->getMessage());
+                $deletedStudent->last_modified_date = date('Y-m-d',$model->created_on);
+                $deletedStudent->save();
             }
-        }
-        }
-        catch (\Exception $ex) {
-            $this->jobError = 'Student Delete sqs error : ' . $ex->getMessage();
-            \Yii::error($this->jobError);
-           // $this->updateFailedSqsStudent($id);
-            //continue;
-        }
-       // }
+            catch (\Exception $ex) {
+                $this->jobError = 'Student Delete sqs error : ' . $ex->getMessage();
+                \Yii::error($this->jobError);
+                $this->updateFailedSqsStudent($id);
+               // continue;
+            }
+        //}
 
         return TRUE;
     }
@@ -2736,7 +2722,6 @@ class Student extends BaseStudent implements IdentityInterface
                 //$dummyData = $model->getAllStudentChildData($model);
                 $dummyData = 'abc';
                // $modified = max($dummyData['studentModified']);
-                $modified = date('Y-m-d',$model->created_on);
                 // save data in deleted_paid_student table
                 $deletedStudent = new \common\models\LogStudentDelete;
                 $deletedStudent->name = $model->name;
@@ -2749,10 +2734,8 @@ class Student extends BaseStudent implements IdentityInterface
                 $deletedStudent->data = \yii\helpers\Json::encode($dummyData); // json encode them
                 $deletedStudent->created_by = Yii::$app->user->identity->id; // json encode them
                 $deletedStudent->registration_date = date('Y-m-d',$model->created_on);
-                $deletedStudent->last_modified_date = $modified;
-                if(!$deletedStudent->save()){
-                    print_r($deletedStudent->errors) ;exit;
-                }
+                $deletedStudent->last_modified_date = date('Y-m-d',$model->created_on);
+                $deletedStudent->save();
                 //$model->delete();
                 $transaction->commit();
                 
