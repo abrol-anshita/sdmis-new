@@ -3565,6 +3565,12 @@ class Student extends BaseStudent implements IdentityInterface
         }
         if($nextCourse == Course::SECONDARY &&  $activeBlock['block_code'] == Block::STREAM_1BLOCK_2_CODE && $age >= 13){
             return true;
+        }
+        if($nextCourse == Course::SENIOR_SECONDARY &&  $activeBlock['block_code'] == Block::STREAM_1BLOCK_1_CODE && $age >= 15){
+            return true;
+        }
+        if($nextCourse == Course::SENIOR_SECONDARY &&  $activeBlock['block_code'] == Block::STREAM_1BLOCK_2_CODE && $age >= 14){
+            return true;
         }    
         return false;
     }
