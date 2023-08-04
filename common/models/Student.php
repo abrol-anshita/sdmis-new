@@ -2691,17 +2691,17 @@ class Student extends BaseStudent implements IdentityInterface
 //            Student::updateAll(['is_processed' => self::IS_PROCESSED], 'id IN(' . implode(',', $alreadyGeneratedRefNo) . ')');
 //        }
 
-        foreach ($studentData as $id) {
-            try {
-                $this->deleteSingle($id);
-            }
-            catch (\Exception $ex) {
-                $this->jobError = 'Student Delete sqs error : ' . $ex->getMessage();
-                \Yii::error($this->jobError);
-                $this->updateFailedSqsStudent($id);
-                continue;
-            }
-        }
+//        foreach ($studentData as $id) {
+//            try {
+//                $this->deleteSingle($id);
+//            }
+//            catch (\Exception $ex) {
+//                $this->jobError = 'Student Delete sqs error : ' . $ex->getMessage();
+//                \Yii::error($this->jobError);
+//                $this->updateFailedSqsStudent($id);
+//                continue;
+//            }
+//        }
 
         return TRUE;
     }
