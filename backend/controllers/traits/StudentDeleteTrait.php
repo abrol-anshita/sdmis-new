@@ -24,16 +24,17 @@ trait StudentDeleteTrait {
 
         $subQuery->andWhere("transaction.student_id = student.id");
       
-        $query->select(['id','master_name','reference_no']);
+        $query->select(['id']);
         $query->andWhere(['NOT EXISTS', $subQuery]);
         $query->andWhere('enrollment_no IS  NULL');
         $query->andWhere('reference_no IS NULL');
         $query ->andWhere(['application_status' => 0]);
+        $query ->andWhere(['is_processed' => Student::IS_NOT_PROCESS]);
         $query->andWhere(new \yii\db\Expression("from_unixtime(created_on) < (now() - INTERVAL 1200 DAY)")) ;
-        $query->limit(200);
+       // $query->limit(5);
         $students =  $query ->asArray()->all();
-//        echo "<pre>";
-//        print_r($students);exit;
+        echo "<pre>";
+        print_r($students);exit;
         if (empty($students)) {
             return FALSE;
         }

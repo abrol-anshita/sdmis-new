@@ -5241,10 +5241,15 @@ class Student extends BaseStudent implements IdentityInterface
         $data['student_media'] = [];
         $data['student_document_archive'] = [];
         $data['studentModified'] = [];
+        
+        // DEelying Student Documents , Notifications &  Media
         if (!empty($studentDocumentModels)) {
             $data['student_document'] = \yii\helpers\ArrayHelper::toArray($studentDocumentModels);
+            
+            //Get Document Modified date
             $tempModified = array_column($data['student_document'], 'modified_on');
             $data['studentModified'] = array_merge($data['studentModified'],$tempModified );
+            
             $studentNotificationModels = \common\models\Notification::findByStudentId($model->id, [
                         'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
                         'resultCount' => 'all'
@@ -5253,6 +5258,8 @@ class Student extends BaseStudent implements IdentityInterface
                 $data['student_notification'] = \yii\helpers\ArrayHelper::toArray($studentNotificationModels);
             }
            \common\models\Notification::deleteAll('student_id =:studentId', [':studentId' => $model->id]);
+           
+           // Finding Media and deleting
             foreach ($studentDocumentModels as $key => $studentDocumentModel) {
                 $mediaModel = \common\models\Media::find()->where('id=:id', [':id' => $studentDocumentModel['media_id']])->one();
                 $data['student_media'][] = \yii\helpers\ArrayHelper::toArray($mediaModel);
@@ -5264,6 +5271,8 @@ class Student extends BaseStudent implements IdentityInterface
                    $mediaModel->delete();
                 }
             }
+            
+            // Deleting Student Documents Archive & media
             $studentDocumentArchive = \common\models\StudentDocumentArchive::findByStudentId($model->id, [
                         'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
                         'resultCount' => 'all'
@@ -5284,6 +5293,7 @@ class Student extends BaseStudent implements IdentityInterface
             }
         }
 
+        // Deleting Student Previous Subjects
         $studentPreviousSubjects = \common\models\StudentPreviousSubject::findByStudentId($model->id, [
                     'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
                     'resultCount' => 'all'
@@ -5316,6 +5326,7 @@ class Student extends BaseStudent implements IdentityInterface
             \common\models\StudentStudyCenter::deleteAll('student_id =:studentId', [':studentId' => $model->id]);
         }
 
+        // Deleting Student Subjects
         $studentSubjects = \common\models\StudentSubject::findByStudentId($model->id, [
                     'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
                     'resultCount' => 'all'
@@ -5329,31 +5340,6 @@ class Student extends BaseStudent implements IdentityInterface
         }
 
        
-        $studentTransactions = \common\models\Transaction::findByStudentId($model->id, [
-                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
-                    'resultCount' => 'all'
-        ]);
-        $data['student_transactions'] = [];
-        if (!empty($studentTransactions)) {
-            $data['student_transactions'] = \yii\helpers\ArrayHelper::toArray($studentTransactions);
-            foreach ($studentTransactions as $studentTransaction) {
-                $studentTransactionDetails = \common\models\TransactionDetail::findByTransactionId($studentTransaction->id, [
-                            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
-                            'resultCount' => 'all'
-                ]);
-                if (!empty($studentTransactionDetails)) {
-                    foreach ($studentTransactionDetails as $studentTransactionDetail) {
-                        $data['student_transaction_details'][] = \yii\helpers\ArrayHelper::toArray($studentTransactionDetail);
-                       \common\models\TransactionDetail::deleteAll('transaction_id =:transactionId', [':transactionId' => $studentTransaction->id]);
-                    }
-                }
-            }
-            // array_push($data['studentModified'], array_column( $data['student_transactions'], 'modified_on'));
-              $tempModified = array_column( $data['student_transactions'], 'modified_on');
-             $data['studentModified'] = array_merge($data['studentModified'],$tempModified );
-            \common\models\Transaction::deleteAll('student_id =:studentId', [':studentId' => $model->id]);
-        }
-
         $studentFees = \common\models\StudentFee::findByStudentId($model->id, [
                     'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
                     'resultCount' => 'all'
@@ -5374,11 +5360,15 @@ class Student extends BaseStudent implements IdentityInterface
                     }
                 }
             }
+            
+            // student Fee Modified Date
              $tempModified = array_column($data['student_fees'] , 'modified_on');
              $data['studentModified'] = array_merge($data['studentModified'],$tempModified );
+             
             \common\models\StudentFee::deleteAll('student_id =:studentId', [':studentId' => $model->id]);
         }
 
+        // Deleting Exam On Demand
         $examsOnDemand = \common\models\ExamOnDemand::findByStudentId($model->id, [
                     'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
                     'resultCount' => 'all'
@@ -5386,11 +5376,15 @@ class Student extends BaseStudent implements IdentityInterface
         $data['exam_on_demand'] = [];
         if (!empty($examsOnDemand)) {
             $data['exam_on_demand'] = \yii\helpers\ArrayHelper::toArray($examsOnDemand);
+            
+            // Getting Exam On demand Modified Date
             $tempModified = array_column( $data['exam_on_demand'], 'modified_on');
             $data['studentModified'] = array_merge($data['studentModified'],$tempModified );
             \common\models\ExamOnDemand::deleteAll('student_id =:studentId', [':studentId' => $model->id]);
         }
 
+        
+        // Deleting Student activity
         $data['student_activity'] = [];
         $studentActivityModel = StudentActivity::findByStudentId($model->id, ['resultCount' => 'all']);
         if (!empty($studentActivityModel)) {
@@ -5398,6 +5392,7 @@ class Student extends BaseStudent implements IdentityInterface
             StudentActivity::deleteAll('student_id =:studentId', [':studentId' => $model->id]);
         }
 
+        // Deleting Student Address
         $studentAddress = \common\models\StudentAddress::findByStudentId($model->id, [
                     'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
                     'resultCount' => 'all'
@@ -5405,11 +5400,14 @@ class Student extends BaseStudent implements IdentityInterface
         $data['student_address'] = [];
         if (!empty($studentAddress)) {
             $data['student_address'] = \yii\helpers\ArrayHelper::toArray($studentAddress);
-             $tempModified = array_column(  $data['student_address'], 'modified_on');
+            
+            // Getting Student address modified
+            $tempModified = array_column(  $data['student_address'], 'modified_on');
             $data['studentModified'] = array_merge($data['studentModified'],$tempModified );
             \common\models\StudentAddress::deleteAll('student_id =:studentId', [':studentId' => $model->id]);
         }
 
+        // Deleting Student Exam Subjects
         $studentExamSubjects = \common\models\StudentExamSubject::findByStudentId($model->id, [
                     'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
                     'resultCount' => 'all'
@@ -5428,7 +5426,7 @@ class Student extends BaseStudent implements IdentityInterface
         $data['student_exam_ondemand'] = [];
         if (!empty($studentExamOndemand)) {
             $data['student_exam_ondemand'] = \yii\helpers\ArrayHelper::toArray($studentExamOndemand);
-              $tempModified = array_column($data['student_exam_ondemand'], 'modified_on');
+            $tempModified = array_column($data['student_exam_ondemand'], 'modified_on');
             $data['studentModified'] = array_merge($data['studentModified'],$tempModified );
             \common\models\StudentExamOndemand::deleteAll('student_id =:studentId', [':studentId' => $model->id]);
         }
