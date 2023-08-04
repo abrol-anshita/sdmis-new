@@ -2678,19 +2678,6 @@ class Student extends BaseStudent implements IdentityInterface
         if (empty($studentData)) {
             return FALSE;
         }
-
-//        $studentModel = Student::findByParams($params);
-//        if (empty($studentModel)) {
-//            return FALSE;
-//        }
-//
-//        $studentIds = \yii\helpers\ArrayHelper::getColumn($studentModel, 'id');
-//        $alreadyGeneratedRefNo = array_diff($studentData, $studentIds);
-//
-//        if (!empty($alreadyGeneratedRefNo)) {
-//            Student::updateAll(['is_processed' => self::IS_PROCESSED], 'id IN(' . implode(',', $alreadyGeneratedRefNo) . ')');
-//        }
-
 //        foreach ($studentData as $id) {
 //            try {
 //                $this->deleteSingle($id);
@@ -2703,7 +2690,7 @@ class Student extends BaseStudent implements IdentityInterface
 //            }
 //        }
 
-        return TRUE;
+        return FALSE;
     }
     
     public static function deleteSingle($id)
