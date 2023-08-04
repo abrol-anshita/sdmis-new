@@ -2645,32 +2645,33 @@ class Student extends BaseStudent implements IdentityInterface
     {
         try {
 
-        $query = \common\models\Student::find()->where(['pay_status' => 0]);
+                $query = \common\models\Student::find()->where(['pay_status' => 0]);
 
-        $subQuery = \common\models\Transaction::find()->select(new \yii\db\Expression('1'));
+                $subQuery = \common\models\Transaction::find()->select(new \yii\db\Expression('1'));
 
-        $subQuery->andWhere("transaction.student_id = student.id");
-      
-        $query->select(['id']);
-        $query->andWhere(['NOT EXISTS', $subQuery]);
-        $query->andWhere('enrollment_no IS  NULL');
-        $query->andWhere('reference_no IS NULL');
-        $query ->andWhere(['application_status' => 0]);
-        $query ->andWhere(['is_processed' => self::IS_NOT_PROCESS]);
-        $query->andWhere(new \yii\db\Expression("from_unixtime(created_on) < (now() - INTERVAL 1200 DAY)")) ;
-        $query->limit(100);
-        $students =  $query ->asArray()->all();
-        if (empty($students)) {
-            return FALSE;
-        }
-        
-        $studentData = \yii\helpers\ArrayHelper::getColumn($students, 'id');
-        $beanstalkJobId = \common\models\BeanstalkJob::createStudentDeleteSchedulerJob(['studentData' => $studentData]);
-        Student::updateAll([
-            'is_processed' => self::IS_READY_TO_PROCESS,
-            'beanstalk_job_id' => $beanstalkJobId], 'id IN(' . implode(',', $studentData) . ')');
+                $subQuery->andWhere("transaction.student_id = student.id");
+
+                $query->select(['id']);
+                $query->andWhere(['NOT EXISTS', $subQuery]);
+                $query->andWhere('enrollment_no IS  NULL');
+                $query->andWhere('reference_no IS NULL');
+                $query ->andWhere(['application_status' => 0]);
+               // $query ->andWhere(['is_processed' => self::IS_NOT_PROCESS]);
+                $query->andWhere(new \yii\db\Expression("from_unixtime(created_on) < (now() - INTERVAL 1200 DAY)")) ;
+                $query->limit(100);
+                $students =  $query ->asArray()->all();
+                if (empty($students)) {
+                    return FALSE;
+                }
+               
+                $studentData = \yii\helpers\ArrayHelper::getColumn($students, 'id');
+                $beanstalkJobId = \common\models\BeanstalkJob::createStudentDeleteSchedulerJob(['studentData' => $studentData]);
+                Student::updateAll([
+                    'is_processed' => self::IS_READY_TO_PROCESS,
+                    'beanstalk_job_id' => $beanstalkJobId], 'id IN(' . implode(',', $studentData) . ')');
         }
         catch (\Exception $ex) {
+            print_r($ex->getMessage());exit;
             \Yii::error('Student Create Ref. Number Job Error - ' . $ex->getMessage());
         }
         return TRUE;
