@@ -2662,7 +2662,7 @@ class Student extends BaseStudent implements IdentityInterface
                 $query->andWhere('reference_no IS NULL');
                 $query ->andWhere(['application_status' => 0]);
                // $query ->andWhere(['is_processed' => self::IS_NOT_PROCESS]);
-                $query->andWhere(new \yii\db\Expression("from_unixtime(created_on) < (now() - INTERVAL 1200 DAY)")) ;
+                $query->andWhere(new \yii\db\Expression("from_unixtime(created_on) < (now() - INTERVAL 1400 DAY)")) ;
                // $query->limit(1000);
                 $students =  $query ->asArray()->all();
                 if (empty($students)) {
