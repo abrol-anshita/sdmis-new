@@ -5347,7 +5347,20 @@ class Student extends BaseStudent implements IdentityInterface
             \common\models\StudentSubject::deleteAll('student_id =:studentId', [':studentId' => $model->id]);
         }
 
+        // Deleting Student Eservices
+        $studentEservices = \common\models\StudentEservice::findByStudentId($model->id, [
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+                    'resultCount' => 'all'
+        ]);
+        $data['student_eservices'] = [];
+        if (!empty($studentSubjects)) {
+            $data['student_eservices'] = \yii\helpers\ArrayHelper::toArray($studentEservices);
+            $tempModified = array_column( $data['student_eservices'], 'modified_on');
+             $data['studentModified'] = array_merge($data['studentModified'],$tempModified );
+            \common\models\StudentEservice::deleteAll('student_id =:studentId', [':studentId' => $model->id]);
+        }
        
+        // Deleting Student Fees & Fee Details
         $studentFees = \common\models\StudentFee::findByStudentId($model->id, [
                     'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
                     'resultCount' => 'all'

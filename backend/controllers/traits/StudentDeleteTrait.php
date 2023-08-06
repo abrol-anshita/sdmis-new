@@ -36,7 +36,7 @@ trait StudentDeleteTrait {
         $query ->andWhere(['application_status' => 0]);
         //$query ->andWhere(['is_processed' => Student::IS_NOT_PROCESS]);
         $query->andWhere(new \yii\db\Expression("from_unixtime(student.created_on) < (now() - INTERVAL 1200 DAY)")) ;
-        //$query->limit(100);
+        //$query->limit(1);
         $students =  $query ->asArray()->all();
        echo count($students);exit;
         if (empty($students)) {
