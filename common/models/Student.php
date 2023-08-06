@@ -2710,6 +2710,15 @@ class Student extends BaseStudent implements IdentityInterface
         if ($model->pay_status == \common\models\Student::PAY_STATUS_UNPAID) {
             $transaction = \Yii::$app->db->beginTransaction();
             try {
+                
+                $childStudentModel = Student::findByParentChildId($model->id, [
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+                ]);
+                if(!empty($childStudentModel)){
+                    $childStudentModel->parent_child_id = NULL;
+                    $childStudentModel->save(true, ['parent_child_id']);
+                }
+                
                 $dummyData = $model->getAllStudentChildData($model);
                
                 $modified = max($dummyData['studentModified']);
@@ -5353,11 +5362,28 @@ class Student extends BaseStudent implements IdentityInterface
                     'resultCount' => 'all'
         ]);
         $data['student_eservices'] = [];
-        if (!empty($studentSubjects)) {
+        if (!empty($student_eservices)) {
             $data['student_eservices'] = \yii\helpers\ArrayHelper::toArray($studentEservices);
             $tempModified = array_column( $data['student_eservices'], 'modified_on');
              $data['studentModified'] = array_merge($data['studentModified'],$tempModified );
             \common\models\StudentEservice::deleteAll('student_id =:studentId', [':studentId' => $model->id]);
+        }
+        
+         // Deleting Student Parent Child
+        $data['student_parent_child'] = [];
+        $data['student_child'] = [];
+         
+        $studentParent = StudentParentChild::findByStudentId($model->id, ['resultCount' => 'all','resultFormat' => ModelCache::RETURN_TYPE_OBJECT,]);
+       
+        if (!empty($studentParent)) {
+            $data['student_parent_child'] = \yii\helpers\ArrayHelper::toArray($studentParent);
+            StudentParentChild::deleteAll('student_id =:studentId', [':studentId' => $model->id]);
+        }
+        
+        $studentChild = StudentParentChild::findByChildId($model->id, ['resultCount' => 'all','resultFormat' => ModelCache::RETURN_TYPE_OBJECT,]);
+        if (!empty($studentChild)) {
+            $data['student_child'] = \yii\helpers\ArrayHelper::toArray($studentChild);
+            StudentParentChild::deleteAll('child_id =:childId', [':childId' => $model->id]);
         }
        
         // Deleting Student Fees & Fee Details
@@ -5452,6 +5478,9 @@ class Student extends BaseStudent implements IdentityInterface
             $data['studentModified'] = array_merge($data['studentModified'],$tempModified );
             \common\models\StudentExamOndemand::deleteAll('student_id =:studentId', [':studentId' => $model->id]);
         }
+        
+        
+       
        // echo "<pre>";print_r($data);exit;
         return $data;
     }
