@@ -2650,9 +2650,14 @@ class Student extends BaseStudent implements IdentityInterface
                 $subQuery = \common\models\Transaction::find()->select(new \yii\db\Expression('1'));
 
                 $subQuery->andWhere("transaction.student_id = student.id");
+                
+                $subQuery2 = \common\models\BleapStudentLog::find()->select(new \yii\db\Expression('1'));
+
+                $subQuery2->andWhere("bleap_student_log.student_id = student.id");
 
                 $query->select(['id']);
                 $query->andWhere(['NOT EXISTS', $subQuery]);
+                $query->andWhere(['NOT EXISTS', $subQuery2]);
                 $query->andWhere('enrollment_no IS  NULL');
                 $query->andWhere('reference_no IS NULL');
                 $query ->andWhere(['application_status' => 0]);
@@ -2722,8 +2727,10 @@ class Student extends BaseStudent implements IdentityInterface
                 $deletedStudent->registration_date = date('Y-m-d',$model->created_on);
                 $deletedStudent->last_modified_date = date('Y-m-d',$modified);
                 $deletedStudent->save();
-                $model->delete();
-                $transaction->commit();
+                if($model->delete()){
+                    $transaction->commit();
+                }
+               
                 
             } catch (Exception $ex) {
                 $transaction->rollBack();
@@ -5374,6 +5381,7 @@ class Student extends BaseStudent implements IdentityInterface
                     'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
                     'resultCount' => 'all'
         ]);
+        
         $data['exam_on_demand'] = [];
         if (!empty($examsOnDemand)) {
             $data['exam_on_demand'] = \yii\helpers\ArrayHelper::toArray($examsOnDemand);
