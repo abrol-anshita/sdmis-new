@@ -5281,13 +5281,13 @@ class Student extends BaseStudent implements IdentityInterface
                 $mediaModel = \common\models\Media::find()->where('id=:id', [':id' => $studentDocumentModel['media_id']])->one();
                 $data['student_media'][] = \yii\helpers\ArrayHelper::toArray($mediaModel);
                 $studentDoc = \common\models\StudentDocument::deleteAll('id =:id', [':id' => $studentDocumentModel['id']]);
-                if ($studentDoc) {
-                    if ($model->pay_status == \common\models\Student::PAY_STATUS_UNPAID) {
-                        $mediaIds[] = $mediaModel->id;
-                        //$result = Yii::$app->amazons3->deleteFile($mediaModel->cdn_path);
-                    }
-                       // $mediaModel->delete();
-                }
+//                if ($studentDoc) {
+//                 //   if ($model->pay_status == \common\models\Student::PAY_STATUS_UNPAID) {
+//                       // $mediaIds[] = $mediaModel->id;
+//                        //$result = Yii::$app->amazons3->deleteFile($mediaModel->cdn_path);
+//                  //  }
+//                       // $mediaModel->delete();
+//                }
             }
             
             // Deleting Student Documents Archive & media
@@ -5301,17 +5301,17 @@ class Student extends BaseStudent implements IdentityInterface
                     $mediaModel = \common\models\Media::find()->where('id=:id', [':id' => $studentDocumentArchiveModel['media_id']])->one();
                     $data['student_media'][] = \yii\helpers\ArrayHelper::toArray($mediaModel);
                     $studentDocArchive = \common\models\StudentDocumentArchive::deleteAll('id =:id', [':id' => $studentDocumentArchiveModel['id']]);
-                    if ($studentDocArchive) {
-                        if ($model->pay_status == \common\models\Student::PAY_STATUS_UNPAID) {
-                            $mediaIds[] = $mediaModel->id;
-                            //$result = Yii::$app->amazons3->deleteFile($mediaModel->cdn_path);
-                        }
-                        //$mediaModel->delete();
-                    }
+//                    if ($studentDocArchive) {
+////                        if ($model->pay_status == \common\models\Student::PAY_STATUS_UNPAID) {
+////                          //  $mediaIds[] = $mediaModel->id;
+////                            //$result = Yii::$app->amazons3->deleteFile($mediaModel->cdn_path);
+////                        }
+//                        //$mediaModel->delete();
+//                    }
                 }
             }
-            $result = Yii::$app->amazons3->deleteFile($mediaModel->cdn_path);
-            $medis = \common\models\Media::deleteAll('id =:id', [':id' => $mediaIds]);
+           //$result = Yii::$app->amazons3->deleteFile($mediaModel->cdn_path);
+            //$medis = \common\models\Media::deleteAll('id =:id', [':id' => $mediaIds]);
             
         }
 
