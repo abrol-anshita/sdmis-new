@@ -262,7 +262,7 @@
 	color: #1e733e;
 	display: inline-block;
 	padding: 0px 5px;
-	vetical-align: middle;
+	vertical-align: middle;
 	font-weight: 500;
 }
 .galleryWrap section .galleryPostWrap a {
@@ -275,4 +275,57 @@
 }
 .galleryWrap section .galleryPostWrap a:hover {
 	color: #333;
+}
+
+.spqem__head {
+	width: 100%;
+	padding:12px 8px;
+	@include font-size(20);
+	color:white;
+	background: #56bdea;
+	text-align: center;
+	font-weight: bold;
+}
+
+
+.spqem__contant .spqem__contant-text {
+	@include font-size(16);
+	color:#000;
+	line-height: 22px;
+	margin:30px 0px;
+}
+
+.spqem__contant .spqem__contant-text .spqemimg {
+	float: right;
+	width: 300px;
+	height: auto;
+	margin-left:100px;
+	margin-top:30px;
+	@media #{$media-ipadPortrait} {
+		float: none;
+		margin:auto;
+		display: block;
+		margin-bottom: 20px;
+		
+	}
+}
+.spqem__contant .spqem__contant-text span.highlight {
+	color: #ff7379;
+	@include font-size(18);
+	font-weight: bold;
+}
+.pdf-detail {
+	@include flexbox();
+	align-items: center;
+	color: #ff7379;
+
+}
+.pdf-detail span {
+	display: inline-block;
+	padding-right:10px;
+	color:#000;
+	
+}
+.pdf-detail:hover span {
+	color: #ff7379;
 }

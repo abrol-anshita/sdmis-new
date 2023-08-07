@@ -1,11 +1,12 @@
 <?php
-
+use yii\helpers\Html;
 use yii\helpers\Url;
 use yii\bootstrap\ActiveForm;
 use common\models\Student;
 
 $this->title = 'Verify Password';
 ?>
+
 <?php
 $form = ActiveForm::begin([
             'id' => 'BasicDetailForm',
@@ -41,7 +42,8 @@ $form = ActiveForm::begin([
                                                     ->passwordInput(['maxlength' => true, 'class' => 'form-control is__form__field', 'placeholder' => 'Enter Password'])
                                                     ->label('<span class="is__form__label--title">Password</span>
                                                 <span class="is__form__label--info" data-toggle="tooltip" title=""><i class="fa fa-question-circle-o"></i></span>');
-                                            ?>         
+                                            ?>   
+
                                             <div class="is__button__container">
                                                 <button onClick="window.location.reload()" type="reset" class="button button--right-res-full button--small button--radius blue" name="reset-button" href="">Reset</button>            
                                                 <button type="submit" class="button blue button--small button--block button--radius" name="login-button">Submit</button>        

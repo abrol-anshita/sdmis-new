@@ -19,6 +19,15 @@ class StudentRecheckSubject extends BaseStudentRecheckSubject
     const TYPE_RECHECK = 3;
     const TYPE_REVALUATE = 4;
 
+
+    const EXPORT_RECHECK_PUBLIC_EXAM = 'export_recheck_public_exam';
+    const EXPORT_RE_EVAL_PUBLIC_EXAM = 'export_re_eval_public_exam';
+    const EXPORT_RECHECK_ON_DEMAND = 'export_recheck_on_demand';
+    const EXPORT_RE_EVAL_ON_DEMAND = 'export_re_eval_on_demand';
+
+    const RECHECK_REVAL_OPEN_DAYS = 15;
+
+
     /**
      * @inheritdoc
      */
@@ -237,14 +246,16 @@ class StudentRecheckSubject extends BaseStudentRecheckSubject
             $model->subject_code = $subjectCode;
             $model->exam_type = self::TYPE_PUBLIC_EXAM;
             $model->type = $type;
-            $examDate = ExamDatesheet::findBySubjectCode($subjectCode, [
+            $model->exam_date = StudentExamSubject::getExamDate($studentId, [
+                'subjectCode' => $subjectCode,
                 'examYear' => $params['examYear'],
-                'isOverseas' => $studentModel->regional_code == 108 ? 1 : 0
+                'accountSubHead' => $params['accountSubHead']
             ]);
-            
-            if(!empty($examDate)){
+
+             if(!empty($examDate)){
                 $model->exam_date = substr($examDate['start_datetime'], 0, 10);
             }
+
             $model->student_fees_id = !empty($params['feeId']) ? $params['feeId'] : NULL;
             $model->save();
         }

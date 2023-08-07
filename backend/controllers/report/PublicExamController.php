@@ -21,11 +21,11 @@ class PublicExamController extends \backend\controllers\AdminController
 
     public function beforeAction($action)
     {
-        if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasRcExaminationRole() && !Yii::$app->user->hasMakerRole() && !Yii::$app->user->hasAllRcExaminationRole()) {
+        if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasRcExaminationRole() && !Yii::$app->user->hasMakerRole() && !Yii::$app->user->hasAllRcExaminationRole() && !Yii::$app->user->hasDevRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
 
-        if (Yii::$app->user->hasMakerRole() || Yii::$app->user->hasRcExaminationRole()) {
+        if (Yii::$app->user->hasMakerRole() || Yii::$app->user->hasRcExaminationRole() || Yii::$app->user->hasAllRcExaminationRole()) {
             $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
             if ($userConnectionModel == NULL || empty($userConnectionModel['regional_code'])) {
                 throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
@@ -158,32 +158,118 @@ class PublicExamController extends \backend\controllers\AdminController
         }
     }
 
-    public function actionRecheckReport()
+    public function actionRecheckReportPublicExam()
     {
+        $params = [];
         $model = new PublicExamSearch;
-//        if (!empty($this->regionalCode)) {
-//            $model->regional_code = $this->regionalCode;
-//        }
+       if (!empty($this->regionalCode)) {
+           $model->regional_code = $this->regionalCode;
+       }
         $model->exam_type = StudentRecheckSubject::TYPE_PUBLIC_EXAM;
-        $report = $model->searchRecheckFee(Yii::$app->request->queryParams);
+
+        $params['forceCache'] = true;
+        $params['cacheTime'] = \common\components\caching\base\Cache::CACHE_FOR_1HR;
+
+        $recordCountParams = $params;
+        $recordCountParams['countOnly'] = true;
+        $recordCountAll = $model->searchRecheckFee(\yii\helpers\ArrayHelper::merge(Yii::$app->request->queryParams, $recordCountParams));
+        $pages = new \yii\data\Pagination(['totalCount' => $recordCountAll, 'pageSize' => \Yii::$app->params['paginationLimit']]);
+
+        $params['offset'] = $pages->offset;
+        $params['limit'] = $pages->limit;
+        $mergedParams = \yii\helpers\ArrayHelper::merge(Yii::$app->request->queryParams, $params);
+        $report = $model->searchRecheckFee($mergedParams);
         return $this->render('_recheck-report', [
                     'model' => $model,
-                    'reports' => $report
+                    'reports' => $report,
+                    'pages' =>  $pages
         ]);
          
     }
 
-    public function actionReEvalReport()
+    public function actionReEvalReportPublicExam()
     {
+        $params = [];
         $model = new PublicExamSearch;
-//        if (!empty($this->regionalCode)) {
-//            $model->regional_code = $this->regionalCode;
-//        }
+        if (!empty($this->regionalCode)) {
+            $model->regional_code = $this->regionalCode;
+        }
         $model->exam_type = StudentRecheckSubject::TYPE_PUBLIC_EXAM;
-        $report = $model->searchReevalFee(Yii::$app->request->queryParams);
+
+        $params['forceCache'] = true;
+        $params['cacheTime'] = \common\components\caching\base\Cache::CACHE_FOR_1HR;
+
+        $recordCountParams = $params;
+        $recordCountParams['countOnly'] = true;
+        $recordCountAll = $model->searchReevalFee(\yii\helpers\ArrayHelper::merge(Yii::$app->request->queryParams, $recordCountParams));
+        $pages = new \yii\data\Pagination(['totalCount' => $recordCountAll, 'pageSize' => \Yii::$app->params['paginationLimit']]);
+
+        $params['offset'] = $pages->offset;
+        $params['limit'] = $pages->limit;
+        $mergedParams = \yii\helpers\ArrayHelper::merge(Yii::$app->request->queryParams, $params);
+
+        $report = $model->searchReevalFee($mergedParams);
         return $this->render('_re-eval-report', [
                     'model' => $model,
-                    'reports' => $report
+                    'reports' => $report,
+                    'pages' =>  $pages
+        ]);
+    }
+
+    public function actionRecheckReportOnDemand()
+    {
+        $params = [];
+        $model = new PublicExamSearch;
+        if (!empty($this->regionalCode)) {
+            $model->regional_code = $this->regionalCode;
+        }
+        $model->exam_type = StudentRecheckSubject::TYPE_ONDEMAND_EXAM;
+
+        $params['forceCache'] = true;
+        $params['cacheTime'] = \common\components\caching\base\Cache::CACHE_FOR_1HR;
+
+        $recordCountParams = $params;
+        $recordCountParams['countOnly'] = true;
+        $recordCountAll = $model->searchRecheckFeeOnDemand(\yii\helpers\ArrayHelper::merge(Yii::$app->request->queryParams, $recordCountParams));
+        $pages = new \yii\data\Pagination(['totalCount' => $recordCountAll, 'pageSize' => \Yii::$app->params['paginationLimit']]);
+
+        $params['offset'] = $pages->offset;
+        $params['limit'] = $pages->limit;
+        $mergedParams = \yii\helpers\ArrayHelper::merge(Yii::$app->request->queryParams, $params);
+
+        $report = $model->searchRecheckFeeOnDemand($mergedParams);
+        return $this->render('_recheck-report-on-demand', [
+                    'model' => $model,
+                    'reports' => $report,
+                    'pages' =>  $pages
+        ]);
+         
+    }
+
+    public function actionReEvalReportOnDemand()
+    {
+        $params = [];
+        $model = new PublicExamSearch;
+        if (!empty($this->regionalCode)) {
+            $model->regional_code = $this->regionalCode;
+        }
+        $model->exam_type = StudentRecheckSubject::TYPE_ONDEMAND_EXAM;
+        $params['forceCache'] = true;
+        $params['cacheTime'] = \common\components\caching\base\Cache::CACHE_FOR_1HR;
+
+        $recordCountParams = $params;
+        $recordCountParams['countOnly'] = true;
+        $recordCountAll = $model->searchReevalFeeOnDemand(\yii\helpers\ArrayHelper::merge(Yii::$app->request->queryParams, $recordCountParams));
+        $pages = new \yii\data\Pagination(['totalCount' => $recordCountAll, 'pageSize' => \Yii::$app->params['paginationLimit']]);
+
+        $params['offset'] = $pages->offset;
+        $params['limit'] = $pages->limit;
+        $mergedParams = \yii\helpers\ArrayHelper::merge(Yii::$app->request->queryParams, $params);
+        $report = $model->searchReevalFeeOnDemand($mergedParams);
+        return $this->render('_re-eval-report-on-demand', [
+                    'model' => $model,
+                    'reports' => $report,
+                    'pages' =>  $pages
         ]);
     }
     
@@ -205,17 +291,17 @@ class PublicExamController extends \backend\controllers\AdminController
 
             if (!empty($studentData)) {
                 foreach ($studentData as $student) {
-                    $output .= '"' . $student['region_code'] . '",';
-                    $output .= '"' . $student['region_name'] . '",';
+                    $output .= '"' . $student['region_code'].'-'. $student['region_name'] . '",';
                     $output .= '"' . $student['courseName'] . '",';
                     $output .= '"' . $student['enrollment_no'] . '",';
-                    $output .= '"' . $student['subject_Code'] . '",';
-                    $output .= '"' . $student['subjectName'] . '",';
-                    $output .= '"' . $student['exam_date'] . '",';
+                    $output .= '"' . $student['subject_Code'].'-'.$student['subjectName'] . '",';
+                    // $output .= '"' . $student['exam_date'] . '",';
                     $output .= '"' . $student['block_code'] . '",';
-                    $output .= '"' . $student['exam_month'] . '",';
+                    $exam_month = $student['block_code'] == \common\models\Block::STREAM_1BLOCK_1_CODE ? 'April' : 'October'; 
+                    $output .= '"' . $exam_month . '",';
                     $output .= '"' . $student['dateofapplication'] . '",';
-                    $output .= '"' . $student['total_fee'] . '",';
+                    $output .= '"' . $student['academic_year_code'] . '",';
+                    $output .= '"' . $student['AccountHead'] . '",';
                     $output .= "\r\n";
                 }
             }
@@ -246,17 +332,162 @@ class PublicExamController extends \backend\controllers\AdminController
 
             if (!empty($studentData)) {
                 foreach ($studentData as $student) {
-                     $output .= '"' . $student['region_code'] . '",';
-                    $output .= '"' . $student['region_name'] . '",';
+                    $output .= '"' . $student['region_code'].'-'. $student['region_name'] . '",';
                     $output .= '"' . $student['courseName'] . '",';
                     $output .= '"' . $student['enrollment_no'] . '",';
-                    $output .= '"' . $student['subject_Code'] . '",';
-                    $output .= '"' . $student['subjectName'] . '",';
-                    $output .= '"' . $student['exam_date'] . '",';
+                    $output .= '"' . $student['subject_Code'].'-'.$student['subjectName'] . '",';
+                    // $output .= '"' . $student['exam_date'] . '",';
                     $output .= '"' . $student['block_code'] . '",';
-                    $output .= '"' . $student['exam_month'] . '",';
+                    $exam_month = $student['block_code'] == \common\models\Block::STREAM_1BLOCK_1_CODE ? 'April' : 'October'; 
+                    $output .= '"' . $exam_month . '",';
                     $output .= '"' . $student['dateofapplication'] . '",';
-                    $output .= '"' . $student['total_fee'] . '",';
+                    $output .= '"' . $student['academic_year_code'] . '",';
+                    $output .= '"' . $student['AccountHead'] . '",';
+                    $output .= "\r\n";
+                }
+            }
+            $response = Yii::$app->getResponse();
+            $response->setDownloadHeaders($filename);
+            $response->content = $output;
+        }
+        catch (\Exception $ex) {
+            throw new \components\exceptions\AppException($ex->getMessage());
+        }
+    }
+
+    public function actionRecheckFeeExportOnDemand()
+    {
+        // try {
+            $model = new PublicExamSearch;
+            if (!empty($model->regionalCode)) {
+                $model->regional_code = $this->regionalCode;
+            }
+            $studentData = $model->searchRecheckFeeOnDemand(Yii::$app->request->queryParams);
+            $filename = "student_recheck_fee_on_demand" . time() . '.csv';
+            $headerFields = PublicExamSearch::getExamFeeHeader(PublicExamSearch::TYPE_RECHECK_FEE_ON_DEMAND);
+            $output = "";
+            for ($f = 0; $f < count($headerFields); $f++) {
+                $output .= '"' . $headerFields[$f] . '",';
+            }
+            $output .= "\r\n";
+
+            if (!empty($studentData)) {
+                foreach ($studentData as $student) {
+                    if($student['block_code'] == \common\models\Block::STREAM_3BLOCK_1_CODE){
+                        $block = 'Stream-3 Block-1';
+                    }elseif($student['block_code'] == \common\models\Block::STREAM_3BLOCK_2_CODE){
+                        $block = 'Stream-3 Block-2';
+                    }elseif($student['block_code'] == \common\models\Block::STREAM_4BLOCK_1_CODE){
+                        $block = 'Stream-4 Block-1';
+                    }elseif($student['block_code'] == \common\models\Block::STREAM_4BLOCK_2_CODE){
+                        $block = 'Stream-4 Block-2';
+                    }
+                    
+                    $months = [
+                        'JAN',
+                        'FEB',
+                        'MAR',
+                        'APRIL',
+                        'MAY',
+                        'JUN',
+                        'JUL',
+                        'AUG',
+                        'SEP',
+                        'OCTOBER',
+                        'NOV',
+                        'DEC'
+                    ];
+                    
+                    $explodedHead = explode('_', $student['AccountHead']);
+                    $examMonth = array_filter($explodedHead,function ($month) use ($months) {
+                        return in_array($month, $months);
+                    });
+                    $examMonthKey = array_keys($examMonth)[0];
+                    $monthBlock = !empty($explodedHead[$examMonthKey + 1]) ? ('_'.$explodedHead[$examMonthKey + 1]) : '';
+
+                    $output .= '"' . $student['region_code'].'-'. $student['region_name'] . '",';
+                    $output .= '"' . $student['courseName'] . '",';
+                    $output .= '"' . $student['enrollment_no'] . '",';
+                    $output .= '"' . $student['subject_Code'].'-'.$student['subjectName'] . '",';
+                    $output .= '"' . $student['exam_date'] . '",';
+                    $output .= '"' . $block . '",';
+                    $output .= '"' . array_values($examMonth)[0]. $monthBlock . '",';
+                    $output .= '"' . $student['dateofapplication'] . '",';
+                    $output .= '"' . $student['academic_year_code'] . '",';
+                    $output .= '"' . $student['AccountHead'] . '",';
+                    $output .= "\r\n";
+                }
+            }
+            $response = Yii::$app->getResponse();
+            $response->setDownloadHeaders($filename);
+            $response->content = $output;
+        // }
+        // catch (\Exception $ex) {
+        //     throw new \components\exceptions\AppException($ex->getMessage());
+        // }
+    }
+    
+    public function actionReEvalFeeExportOnDemand()
+    {
+        try {
+            $model = new PublicExamSearch;
+            if (!empty($model->regionalCode)) {
+                $model->regional_code = $this->regionalCode;
+            }
+            $studentData = $model->searchReevalFeeOnDemand(Yii::$app->request->queryParams);
+            $filename = "student_re-eval_fee_on_demand" . time() . '.csv';
+            $headerFields = PublicExamSearch::getExamFeeHeader(PublicExamSearch::TYPE_REEVAL_FEE_ON_DEMAND);
+            $output = "";
+            for ($f = 0; $f < count($headerFields); $f++) {
+                $output .= '"' . $headerFields[$f] . '",';
+            }
+            $output .= "\r\n";
+
+            if (!empty($studentData)) {
+                foreach ($studentData as $student) {
+
+                    if($student['block_code'] == \common\models\Block::STREAM_3BLOCK_1_CODE){
+                        $block = 'Stream-3 Block-1';
+                    }elseif($student['block_code'] == \common\models\Block::STREAM_3BLOCK_2_CODE){
+                        $block = 'Stream-3 Block-2';
+                    }elseif($student['block_code'] == \common\models\Block::STREAM_4BLOCK_1_CODE){
+                        $block = 'Stream-4 Block-1';
+                    }elseif($student['block_code'] == \common\models\Block::STREAM_4BLOCK_2_CODE){
+                        $block = 'Stream-4 Block-2';
+                    }
+                    
+                    $months = [
+                        'JAN',
+                        'FEB',
+                        'MAR',
+                        'APRIL',
+                        'MAY',
+                        'JUN',
+                        'JUL',
+                        'AUG',
+                        'SEP',
+                        'OCTOBER',
+                        'NOV',
+                        'DEC'
+                    ];
+                    
+                    $explodedHead = explode('_', $student['AccountHead']);
+                    $examMonth = array_filter($explodedHead,function ($month) use ($months) {
+                        return in_array($month, $months);
+                    });
+                    $examMonthKey = array_keys($examMonth)[0];
+                    $monthBlock = !empty($explodedHead[$examMonthKey + 1]) ? ('_'.$explodedHead[$examMonthKey + 1]) : '';
+
+                    $output .= '"' . $student['region_code'].'-'. $student['region_name'] . '",';
+                    $output .= '"' . $student['courseName'] . '",';
+                    $output .= '"' . $student['enrollment_no'] . '",';
+                    $output .= '"' . $student['subject_Code'].'-'.$student['subjectName'] . '",';
+                    $output .= '"' . $student['exam_date'] . '",';
+                    $output .= '"' . $block . '",';
+                    $output .= '"' . array_values($examMonth)[0]. $monthBlock . '",';
+                    $output .= '"' . $student['dateofapplication'] . '",';
+                    $output .= '"' . $student['academic_year_code'] . '",';
+                    $output .= '"' . $student['AccountHead'] . '",';
                     $output .= "\r\n";
                 }
             }

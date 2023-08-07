@@ -11,17 +11,33 @@ use common\models\User;
 class PasswordResetRequestForm extends Model
 {
     public $email;
-
+    public $google_recapcha_response;
 
     /**
      * {@inheritdoc}
      */
+    
+    public function beforeValidate()
+    {
+
+        //Verify Re-Captcha only for Production Environments
+        if (!\components\Helper::isDevlopmentApplication()) {
+            $googleValidation = $this->validateGoogleReCaptcha($this->google_recapcha_response);
+            if(!$googleValidation){
+                return false;
+            }
+        }
+
+        return parent::beforeValidate();
+    }
+    
     public function rules()
     {
         return [
             ['email', 'trim'],
             ['email', 'required'],
             ['email', 'email'],
+            [['google_recapcha_response'], 'string'],
             ['email', 'exist',
                 'targetClass' => '\common\models\Student',
                 'filter' => ['is_active' => \common\models\caching\ModelCache::IS_ACTIVE_YES],
@@ -56,6 +72,14 @@ class PasswordResetRequestForm extends Model
         }
 
         return FALSE;
+    }
+    public function validateGoogleReCaptcha($token)
+    {
+        $response =  Yii::$app->googleReCaptcha->verify($token);
+        if(!$response){
+            $this->addError('googleReCaptcha', 'Google Re-Captcha Verfication Failed.');
+        }
+        return $response;
     }
 
 }

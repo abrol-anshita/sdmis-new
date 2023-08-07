@@ -391,17 +391,29 @@ $this->registerJs('CropController.crop();');
                 <div class="field-label">Part Admission <br/>
                 or Dual Enrollment</div>
                 <div class="field-value">
-                <?= $model->part_admission == Student::IS_PART_ADMISSION_YES ? 'Yes' : 'No';; ?>
+                <?= $model->part_admission == Student::IS_PART_ADMISSION_YES ? 'Yes' : 'No'; ?>
                 </div>
             </li>
             <?php if ($model->course_code == \common\models\Course::SENIOR_SECONDARY): ?>
             <li class="adm-c-readOnly__screen__container__list">
                 <div class="field-label">Pursuing Pilot License</div>
                 <div class="field-value">
-                <?= !empty($model->persuing_pilot_licence) ? 'Yes' : 'No';; ?>
+                <?= !empty($model->persuing_pilot_licence) ? 'Yes' : 'No'; ?>
                 </div>
             </li>
             <?php endif; ?>
+            <li class="adm-c-readOnly__screen__container__list">
+                <div class="field-label">Admission Category</div>
+                <div class="field-value">
+                <?= isset($model->is_special_category) ? Student::getSpecialCategoryDropDown()[$model->is_special_category] : '-'; ?>
+                </div>
+            </li>
+            <li class="adm-c-readOnly__screen__container__list">
+                <div class="field-label">Identity ID</div>
+                <div class="field-value">
+                <?= isset($model->identity_no) ? $model->identity_no : '-'; ?>
+                </div>
+            </li>
             </ul>
             </div>
         </div>

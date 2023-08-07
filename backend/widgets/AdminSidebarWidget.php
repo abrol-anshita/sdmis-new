@@ -100,6 +100,8 @@ class AdminSidebarWidget extends Widget
             $this->DdEvaluationMenu();
         }else if (Yii::$app->user->hasSpotEvaluationCentreRole()) {
             $this->SpotEvaluationCentreRoleMenu();
+        }else if (Yii::$app->user->hasDevRole()) {
+            $this->DevRoleMenu();
         }
         
 
@@ -120,8 +122,13 @@ class AdminSidebarWidget extends Widget
                 'children' => [
                     [
                         'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/report/public-exam/recheck-report']),
-                        'name' => 'Recheck/Re-eval Report',
+                        'url' => Url::toRoute(['/report/recheck-reval/recheck-report-public-exam']),
+                        'name' => 'Recheck/Re-eval Report Public Exam',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/report/recheck-reval/recheck-report-on-demand']),
+                        'name' => 'Recheck/Re-eval Report On-Demand',
                     ],
                     [
                         'icon' => 'fa fa-angle-double-right',
@@ -209,8 +216,13 @@ class AdminSidebarWidget extends Widget
                 'children' => [
                     [
                         'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/report/public-exam/recheck-report']),
-                        'name' => 'Recheck/Re-eval Report',
+                        'url' => Url::toRoute(['/report/recheck-reval/recheck-report-public-exam']),
+                        'name' => 'Recheck/Re-eval Report Public Exam',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/report/recheck-reval/recheck-report-on-demand']),
+                        'name' => 'Recheck/Re-eval Report On-Demand',
                     ],
                     [
                         'icon' => 'fa fa-angle-double-right',
@@ -628,8 +640,13 @@ class AdminSidebarWidget extends Widget
                 ],
                 [
                     'icon' => 'fa fa-angle-double-right',
-                    'url' => Url::toRoute(['/report/public-exam/recheck-report']),
-                    'name' => 'Recheck/Re-eval Report',
+                    'url' => Url::toRoute(['/report/recheck-reval/recheck-report-public-exam']),
+                    'name' => 'Recheck/Re-eval Report Public Exam',
+                ],
+                [
+                    'icon' => 'fa fa-angle-double-right',
+                    'url' => Url::toRoute(['/report/recheck-reval/recheck-report-on-demand']),
+                    'name' => 'Recheck/Re-eval Report On-Demand',
                 ],
                 [
                     'icon' => 'fa fa-angle-double-right',
@@ -1150,6 +1167,11 @@ class AdminSidebarWidget extends Widget
                         'name' => 'Student Video Screen',
                     ],
                 ],
+            ],
+            'log-student-delete' => [
+                'icon' => 'fa fa-list',
+                'url' => Url::toRoute(['/log-student-delete/index']),
+                'name' => 'Log Student Delete Summary',
             ],
             'tma-upload' => [
                 'icon' => 'fa fa-file-upload',
@@ -1683,8 +1705,23 @@ class AdminSidebarWidget extends Widget
                     ],
                     [
                         'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/report/public-exam/recheck-report']),
-                        'name' => 'Recheck/Re-eval Report',
+                        'url' => Url::toRoute(['/report/public-exam/recheck-report-public-exam']),
+                        'name' => 'Recheck/Re-eval Report Public Exam',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/report/public-exam/recheck-report-on-demand']),
+                        'name' => 'Recheck/Re-eval Report On-Demand',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/report/recheck-reval/recheck-report-public-exam']),
+                        'name' => 'Recheck/Re-eval Report Public Exam(New)',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/report/recheck-reval/recheck-report-on-demand']),
+                        'name' => 'Recheck/Re-eval Report On-Demand(New)',
                     ],
                     [
                         'icon' => 'fa fa-angle-double-right',
@@ -2121,8 +2158,13 @@ class AdminSidebarWidget extends Widget
                     ],
                     [
                         'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/report/public-exam/recheck-report']),
-                        'name' => 'Recheck/Re-eval Report',
+                        'url' => Url::toRoute(['/report/recheck-reval/recheck-report-public-exam']),
+                        'name' => 'Recheck/Re-eval Report Public Exam',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/report/recheck-reval/recheck-report-on-demand']),
+                        'name' => 'Recheck/Re-eval Report On-Demand',
                     ],
                     [
                         'icon' => 'fa fa-angle-double-right',
@@ -3219,6 +3261,33 @@ class AdminSidebarWidget extends Widget
                 'url' => Url::toRoute(['/modules/result-correction/index']),
                 'name' => 'Student Result Correction',
             ],  
+        ]; 
+    }
+    public function DevRoleMenu(){
+        $this->menu = [
+            'dashboard' => [
+                'icon' => 'fas fa-tv',
+                'url' => Url::toRoute(['/home/index']),
+                'name' => 'Dashboard',
+            ],
+            'report' => [
+                'icon' => 'fa fa-bar-chart',
+                'url' => 'javascript:void()',
+                'name' => 'Reports',
+                'children' => [
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/report/recheck-reval/recheck-report-public-exam']),
+                        'name' => 'Recheck/Re-eval Report Public Exam(New)',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/report/recheck-reval/recheck-report-on-demand']),
+                        'name' => 'Recheck/Re-eval Report On-Demand(New)',
+                    ],
+                    
+                ],
+            ],
         ]; 
     }
 }

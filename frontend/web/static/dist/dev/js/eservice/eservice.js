@@ -357,7 +357,7 @@ EserviceController.CreateUpdate = (function ($) {
                     data: {enrollmentNo: enrollmentNo},
                     success: function(data){
                         if(data.existEnrollment == 0){
-                            alert("No such enrollment exists");
+                            alert("No correspondence address  exist. Please upadte your correspondence address first");
                             return false;
                         }
                         if(data.existEnrollment == 1){

@@ -143,7 +143,8 @@ class Student extends BaseStudent implements IdentityInterface
     public $subjectName;
     public $mediumName;
     public $tma_medium_code;
-
+    public $password;
+    public $prevData = null;
     /**
      * @inheritdoc
      */
@@ -239,7 +240,49 @@ class Student extends BaseStudent implements IdentityInterface
         }
         return parent::afterSave($insert, $changedAttributes);
     }
+    
+    
+    public function beforeSave($insert)
+    {
+        if (!$insert) {
+            $this->prevData = Student::findById($this->id);
+            if($this->prevData['password_hash'] != $this->password_hash){
+                $this->old_password3 = $this->old_password2;
+                $this->old_password2 = $this->old_password1;
+                $this->old_password1 = md5($this->password);
+            }
+           
+        }
+        
 
+        return parent::beforeSave($insert);
+    }
+    
+        public function afterValidate()
+    {
+       if(!empty($this->id)) {
+        $student = Student::findById($this->id);
+        //print_r(md5($this->password));die;
+        if(!empty($student) && !empty($this->password)) {  
+        // echo  md5($this->password) .':'. $student['password_hash1'];die;
+            if(!empty($student['old_password1']) &&  md5($this->password)  === $student['old_password1']) {
+                $this->addError('password', 'Sorry,  System cannot be allowed to use last 3 password again.'); 
+                return FALSE;
+            }
+            if(!empty($student['old_password2'])  &&  md5($this->password)  === $student['old_password2']) {
+                $this->addError('password', 'Sorry,  System cannot be allowed to use last 3 password again.'); 
+                return FALSE;
+            }
+            if(!empty($student['old_password3']) &&  md5($this->password)  === $student['old_password3']) {
+                $this->addError('password', 'Sorry,  System cannot be allowed to use last 3 password again.'); 
+                return FALSE;
+            }
+        }
+      }
+        
+        return parent::afterValidate();
+    }
+    
     /**
      * @inheritdoc
      */
@@ -711,6 +754,22 @@ class Student extends BaseStudent implements IdentityInterface
                 }
             }
 
+            if (isset($params['isNotNullTmaUploadDate'])) {
+                $modelAQ->andWhere('student_subject.tma_upload_date IS NOT NULL');
+            }
+
+            if (isset($params['tmaUploadYear'])) {
+                $modelAQ->andWhere(new \yii\db\Expression('YEAR(student_subject.tma_upload_date)').'= :tmaUploadYear', [':tmaUploadYear' => $params['tmaUploadYear']]);
+            }
+
+            if (isset($params['tmaReceivingStartDate'])) {
+                $modelAQ->andWhere('student_subject.tma_upload_date >= :tmaReceivingStartDate', [':tmaReceivingStartDate' => $params['tmaReceivingStartDate']]);
+            }
+
+            if (isset($params['tmaEndDateRc'])) {
+                $modelAQ->andWhere('student_subject.tma_upload_date <= :tmaEndDateRc', [':tmaEndDateRc' => $params['tmaEndDateRc']]);
+            }
+
             if (isset($params['tmaUploadDateGreaterThanEqualTo'])) {
                 $modelAQ->andWhere('student_subject.tma_upload_date >= :tmaUploadDateGreaterThanEqualTo', [':tmaUploadDateGreaterThanEqualTo' => $params['tmaUploadDateGreaterThanEqualTo']]);
             }
@@ -850,8 +909,11 @@ class Student extends BaseStudent implements IdentityInterface
             }
         }
         
+        // if (isset($params['masterName'])) {
+        //     $modelAQ->andWhere(['like', $tableName.'.master_name', $params['masterName']]);
+        // }
         if (isset($params['masterName'])) {
-            $modelAQ->andWhere(['like', $tableName.'.master_name', $params['masterName']]);
+            $modelAQ->andWhere($tableName . '.master_name =:masterName', [':masterName' => $params['masterName']]);
         }
 
         if (isset($params['studentName'])) {
@@ -1767,6 +1829,7 @@ class Student extends BaseStudent implements IdentityInterface
             study_center.state_code, 
             student.stream_code, 
             student.block_code, 
+            student.is_special_category,
             SUM(CASE WHEN student.course_code = " . Course::SECONDARY . " THEN 1 ELSE 0 END) as secondary, 
             SUM(CASE WHEN student.course_code = " . Course::SENIOR_SECONDARY . " THEN 1 ELSE 0 END) as sec_secondary, 
             COUNT(student.id) total,
@@ -1783,6 +1846,19 @@ class Student extends BaseStudent implements IdentityInterface
         return self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
     }
 
+    public function getStudyCentreTypeByCategory(){
+        return[
+            self::SPECIAL_CATEGORY_JAIL => StudyCenter::TYPE_IS_JAIL,
+            self::SPECIAL_CATEGORY_NEPIA => StudyCenter::TYPE_IS_ARMY,
+            self::SPECIAL_CATEGORY_SPQEM => StudyCenter::TYPE_IS_SPQEM,
+            self::SPECIAL_CATEGORY_ITI => StudyCenter::TYPE_IS_ITI,
+           // self::SPECIAL_CATEGORY_DELHI_GOVT = 8;
+            self:: SPECIAL_CATEGORY_SSSLSG => StudyCenter:: TYPE_SSSLSG,
+            self::SPECIAL_CATEGORY_OOSC=> StudyCenter::TYPE_OOSC ,
+            self::SPECIAL_CATEGORY_CORRECTION_HOME => StudyCenter::TYPE_IS_CORRECTIONHOME
+        ];
+    }
+    
     public static function getStudentFeeGroupByRegion($params = [])
     {
         $queryParams = [
@@ -2328,14 +2404,14 @@ class Student extends BaseStudent implements IdentityInterface
             \common\models\StudentExamSubject::deleteAll('student_id =:studentId', [':studentId' => $model->id]);
         }
 
-        $studentRecheckSubjects = \common\models\StudentRecheckSubject::findByStudentId($model->id, [
+        $studentRecheckSubjects = \common\models\StudentSubjectRecheck::findByStudentId($model->id, [
                     'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
                     'resultCount' => 'all'
         ]);
         $data['student_recheck_subject'] = [];
         if (!empty($studentRecheckSubjects)) {
             $data['student_recheck_subject'] = \yii\helpers\ArrayHelper::toArray($studentRecheckSubjects);
-            \common\models\StudentRecheckSubject::deleteAll('student_id =:studentId', [':studentId' => $model->id]);
+            \common\models\StudentSubjectRecheck::deleteAll('student_id =:studentId', [':studentId' => $model->id]);
         }
 
         $studentConnection = \common\models\StudentConnection::findByStudentId($model->id, [
@@ -2563,6 +2639,116 @@ class Student extends BaseStudent implements IdentityInterface
 
         return TRUE;
     }
+    
+    
+    public function createStudentDeleteJob()
+    {
+        try {
+
+                $query = \common\models\Student::find()->where(['pay_status' => 0]);
+
+                $subQuery = \common\models\Transaction::find()->select(new \yii\db\Expression('1'));
+
+                $subQuery->andWhere("transaction.student_id = student.id");
+                
+                $subQuery2 = \common\models\BleapStudentLog::find()->select(new \yii\db\Expression('1'));
+
+                $subQuery2->andWhere("bleap_student_log.student_id = student.id");
+
+                $query->select(['id']);
+                $query->andWhere(['NOT EXISTS', $subQuery]);
+                $query->andWhere(['NOT EXISTS', $subQuery2]);
+                $query->andWhere('enrollment_no IS  NULL');
+                $query->andWhere('reference_no IS NULL');
+                $query ->andWhere(['application_status' => 0]);
+               // $query ->andWhere(['is_processed' => self::IS_NOT_PROCESS]);
+                $query->andWhere(new \yii\db\Expression("from_unixtime(created_on) < (now() - INTERVAL 1400 DAY)")) ;
+                $query->limit(5000);
+                $students =  $query ->asArray()->all();
+                if (empty($students)) {
+                    return FALSE;
+                }
+               
+                $studentData = \yii\helpers\ArrayHelper::getColumn($students, 'id');
+                $beanstalkJobId = \common\models\BeanstalkJob::createStudentDeleteSchedulerJob(['studentData' => $studentData]);
+                Student::updateAll([
+                    'is_processed' => self::IS_READY_TO_PROCESS,
+                    'beanstalk_job_id' => $beanstalkJobId], 'id IN(' . implode(',', $studentData) . ')');
+        }
+        catch (\Exception $ex) {
+            print_r($ex->getMessage());exit;
+            \Yii::error('Student Create Ref. Number Job Error - ' . $ex->getMessage());
+        }
+        return TRUE;
+    }
+    
+    public function processStudentDelete($studentData)
+    {
+        if (empty($studentData)) {
+            return FALSE;
+        }
+
+        foreach ($studentData as $id) {
+            try {
+                self::deleteSingle($id);
+            }
+            catch (\Exception $ex) {
+                $this->jobError = 'Student Delete sqs error : ' . $ex->getMessage();
+                \Yii::error($this->jobError);
+                $this->updateFailedSqsStudent($id);
+                continue;
+            }
+        }
+
+        return TRUE;
+    }
+    
+    public static function deleteSingle($id)
+    {
+        $model = \common\models\Student::findById($id,
+                ['resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT]);
+        if ($model->pay_status == \common\models\Student::PAY_STATUS_UNPAID) {
+            $transaction = \Yii::$app->db->beginTransaction();
+            try {
+                
+                $childStudentModel = Student::findByParentChildId($model->id, [
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+                ]);
+                if(!empty($childStudentModel)){
+                    $childStudentModel->parent_child_id = NULL;
+                    $childStudentModel->save(true, ['parent_child_id']);
+                }
+                
+                $dummyData = $model->getAllStudentChildData($model);
+               
+                $modified = max($dummyData['studentModified']);
+                // save data in deleted_paid_student table
+                $deletedStudent = new \common\models\LogStudentDelete;
+                $deletedStudent->name = $model->name;
+                $deletedStudent->email = $model->email;
+                $deletedStudent->mobile_no = $model->mobile_no;
+                $deletedStudent->stream_code = $model->stream_code;
+                $deletedStudent->block_code =$model->block_code;
+                $deletedStudent->course_code = $model->course_code;
+                $deletedStudent->master_name = $model->master_name;
+                $deletedStudent->data = \yii\helpers\Json::encode($dummyData); // json encode them
+                $deletedStudent->created_by = 1; // json encode them
+                $deletedStudent->registration_date = date('Y-m-d',$model->created_on);
+                $deletedStudent->last_modified_date = date('Y-m-d',$modified);
+                $deletedStudent->save();
+                if($model->delete()){
+                    $transaction->commit();
+                }
+               
+                
+            } catch (Exception $ex) {
+                $transaction->rollBack();
+                throw new \components\exceptions\AppException($ex->getMessage());
+            }
+        }
+        
+    }
+
 
     public function updateProcessedSqsStudent($id)
     {
@@ -2605,11 +2791,23 @@ class Student extends BaseStudent implements IdentityInterface
      */
     public static function ValidateDateOfBirth($params)
     {
-        if (empty($params) || empty($params['dob']) || empty($params['streamCode']) 
-                || empty($params['blockCode']) || empty($params['courseCode'])
-                || empty($params['academicYearCode'])) {
-
-            throw new \components\exceptions\AppException('Invalid.dob.args');
+        if (empty($params)) {
+            throw new \components\exceptions\AppException('Invalid Parameters');
+        }
+        if (empty($params['dob'])) {
+            throw new \components\exceptions\AppException('Empty DOB');
+        }
+        if (empty($params['streamCode'])) {
+            throw new \components\exceptions\AppException('Stream Code is empty');
+        }
+        if (empty($params['blockCode'])) {
+            throw new \components\exceptions\AppException('Block Code is empty');
+        }
+        if (empty($params['courseCode'])) {
+            throw new \components\exceptions\AppException('Course Code is empty');
+        }
+        if (empty($params['academicYearCode'])) {
+            throw new \components\exceptions\AppException('Academic Year is empty');
         }
         $dob = date('Y-m-d', strtotime($params['dob']));
         
@@ -3153,34 +3351,29 @@ class Student extends BaseStudent implements IdentityInterface
         return false;
     }
 
-    public static function isEligibleForSrSecondary($studentId)
+    public static function isEligibleForNextCourse($studentId)
     {
-        if(empty($studentId)){
-            return [
-                'status' => false,
-                'message' => '',
-            ];
-        }
-        
-        $studentModel = self::findById($studentId);
         $data = [
             'status' => false,
             'message' => '',
         ];
-        if ($studentModel['course_code'] != \common\models\Course::SECONDARY) {
-            $data['message'] = 'You are not allowed to perform this action. You are already registered in Senior Secondary';
+        
+        if(empty($studentId)){
+            return $data;
         }
-        if (!empty($studentModel['parent_child_id'])) {
-            $data['message'] = 'You have already registered in senior secondary.';
+        
+        $studentModel = self::findById($studentId,[
+            'selectCols' => ['application_status', 'is_result', 'course_code','date_of_birth']
+        ]);
+
+        if($studentModel['course_code'] == Course::SENIOR_SECONDARY){
+            $data['message'] = 'You are not allowed to perform this action as you are already registered in Sr. Secondary';
         }
-        $childStudent = self::findByParentChildId($studentId);
-        if (!empty($childStudent)) {
-            $data['message'] = 'You have already registered in senior secondary. with student email -' . $childStudent['email'];
-        }
+        
         if (!in_array($studentModel['application_status'], [
-                    Student::APPLICATION_STATUS_APPROVED,
-                    Student::APPLICATION_STATUS_PROVISIONAL_APPROVED])) {
-            $data['message'] = 'You are not allowed to perform this action. Your application is not approved';
+                        Student::APPLICATION_STATUS_APPROVED,
+                        Student::APPLICATION_STATUS_PROVISIONAL_APPROVED])) {
+                $data['message'] = 'You are not allowed to perform this action. Your application is not approved';
         }
         if (!in_array($studentModel['is_result'], [
                     Student::IS_RESULT_PASS,
@@ -3188,63 +3381,167 @@ class Student extends BaseStudent implements IdentityInterface
                 ])) {
             $data['message'] = 'Your are not allowed to perform this action. Your result status is not passed.';
         }
+        
+        if(!self::checkAgeValidation($studentModel['course_code'],$studentModel['date_of_birth'])){
+            $data['message'] = 'Under age for Course Upgradation';
+        }
+        
+        $studentParentChild = \common\models\StudentParentChild::findByStudentId($studentId,[
+            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+        ]);
+        
+        if(empty($studentParentChild)){
+            $data['status'] = true;
+        }
+        
+        if(!empty($studentParentChild) && !empty($studentParentChild['child_id'])){
+            $data['message'] = 'Your are not allowed to perform this action. You are already registered for next course.';
+        }
+        
         if ($data['status'] == false && empty($data['message'])) {
             $data['status'] = true;
         }
         return $data;
     }
     
-    public static function isEligibleForLevelChange($studentId)
+    
+//    public static function checkNextCourse($studentId){
+//         //process to get the last child
+//        $studentParentChild = \common\models\StudentParentChild::findByStudentId($studentId,[
+//            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+//        ]);
+//        
+//        if(!empty($studentParentChild) && empty($studentParentChild['child_id'])){
+//            return $studentParentChild;
+//            
+//        }else if(empty($studentParentChild)){
+//            return ['isStudentId' => true];
+//        }
+//        return self::getLastStudentParentChild($studentParentChild['child_id']);
+//    }
+    
+//    public static function isEligibleForSrSecondary($studentId)
+//    {
+//        if(empty($studentId)){
+//            return [
+//                'status' => false,
+//                'message' => '',
+//            ];
+//        }
+//        
+//        $studentModel = self::findById($studentId);
+//        $data = [
+//            'status' => false,
+//            'message' => '',
+//        ];
+//
+//        $lastStudentParentChild = self::getLastStudentParentChild($studentId);
+//        
+//        if ((isset($lastStudentParentChild['isStudentId']) && $lastStudentParentChild['isStudentId'] == true && $studentModel['course_code'] != \common\models\Course::SECONDARY) 
+//        || ($lastStudentParentChild->student->course_code != \common\models\Course::SECONDARY)) {
+//            $data['message'] = 'You are not allowed to perform this action. You are already registered in Senior Secondary';
+//        }
+//
+//        //if student doing level change for first time
+//        if(isset($lastStudentParentChild['isStudentId']) && ($lastStudentParentChild['isStudentId'] == true) && ($studentModel['course_code'] != \common\models\Course::SECONDARY)){
+//            if (!in_array($studentModel['application_status'], [
+//                        Student::APPLICATION_STATUS_APPROVED,
+//                        Student::APPLICATION_STATUS_PROVISIONAL_APPROVED])) {
+//                $data['message'] = 'You are not allowed to perform this action. Your application is not approved';
+//            }
+//            if (!in_array($studentModel['is_result'], [
+//                        Student::IS_RESULT_PASS,
+//                        Student::IS_RESULT_PASS_ATTEMPTED,
+//                    ])) {
+//                $data['message'] = 'Your are not allowed to perform this action. Your result status is not passed.';
+//            }
+//        }  
+//        else{
+//            if (!in_array($lastStudentParentChild->student->application_status, [
+//                Student::APPLICATION_STATUS_APPROVED,
+//                Student::APPLICATION_STATUS_PROVISIONAL_APPROVED])) {
+//                $data['message'] = 'You are not allowed to perform this action. Your application is not approved';
+//            }
+//            if (!in_array($lastStudentParentChild->student->is_result, [
+//                        Student::IS_RESULT_PASS,
+//                        Student::IS_RESULT_PASS_ATTEMPTED,
+//                    ])) {
+//                $data['message'] = 'Your are not allowed to perform this action. Your result status is not passed.';
+//            }
+//        }
+//        if ($data['status'] == false && empty($data['message'])) {
+//            $data['status'] = true;
+//        }
+//        return $data;
+//    }
+//    
+//    public static function isEligibleForLevelChange($studentId)
+//    {
+//        if(empty($studentId)){
+//            return [
+//                'status' => false,
+//                'message' => '',
+//            ];
+//        }
+//        
+//        $studentModel = self::findById($studentId);
+//        $data = [
+//            'status' => false,
+//            'message' => '',
+//        ];
+//
+//        //get last child
+//        $lastStudentParentChild = self::getLastStudentParentChild($studentId);
+//
+//        //if student doing level change for first time
+//        if(isset($lastStudentParentChild['isStudentId']) && ($lastStudentParentChild['isStudentId'] == true)){
+//            
+//            if (!in_array($studentModel['application_status'], [
+//                Student::APPLICATION_STATUS_APPROVED,
+//                Student::APPLICATION_STATUS_PROVISIONAL_APPROVED])) {
+//                $data['message'] = 'You are not allowed to perform this action. Your application is not approved';
+//            }
+//            if (!in_array($studentModel['is_result'], [
+//                        Student::IS_RESULT_PASS,
+//                        Student::IS_RESULT_PASS_ATTEMPTED,
+//                    ])) {
+//                $data['message'] = 'Your are not allowed to perform this action. Your result status is not passed.';
+//            }
+//        }else{
+//            if (!in_array($lastStudentParentChild->student->application_status, [
+//                Student::APPLICATION_STATUS_APPROVED,
+//                Student::APPLICATION_STATUS_PROVISIONAL_APPROVED])) {
+//                $data['message'] = 'You are not allowed to perform this action. Your application is not approved';
+//            }
+//            if (!in_array($lastStudentParentChild->student->is_result, [
+//                        Student::IS_RESULT_PASS,
+//                        Student::IS_RESULT_PASS_ATTEMPTED,
+//                    ])) {
+//                $data['message'] = 'Your are not allowed to perform this action. Your result status is not passed.';
+//            }
+//        }
+//        
+//        if ($data['status'] == false && empty($data['message'])) {
+//            if(!empty($lastStudentParentChild->student)){
+//                $studentModel = $lastStudentParentChild->student;
+//            }
+//            if(self::checkAgeValidation($studentModel)){
+//                $data['status'] = true;
+//            }else{
+//                $data['message'] = 'Under age for Course Upgradation';
+//            }
+//        }
+//
+//        return $data;
+//    }
+
+    public static function checkAgeValidation($courseCode, $studentDob)
     {
-        if(empty($studentId)){
-            return [
-                'status' => false,
-                'message' => '',
-            ];
-        }
+        $nextCourse = self::getNextCourse()[$courseCode];
         
-        $studentModel = self::findById($studentId);
-        $data = [
-            'status' => false,
-            'message' => '',
-        ];
-
-        
-        
-        $childStudent = self::findByParentChildId($studentId);
-        if (!empty($childStudent)) {
-            $data['message'] = 'You have already registered in '. Course::getNameByCode($childStudent['course_code']).'. with student email -' . $childStudent['email'];
-        }
-        
-        if (!in_array($studentModel['application_status'], [
-                    Student::APPLICATION_STATUS_APPROVED,
-                    Student::APPLICATION_STATUS_PROVISIONAL_APPROVED])) {
-            $data['message'] = 'You are not allowed to perform this action. Your application is not approved';
-        }
-        if (!in_array($studentModel['is_result'], [
-                    Student::IS_RESULT_PASS,
-                    Student::IS_RESULT_PASS_ATTEMPTED,
-                ])) {
-            $data['message'] = 'Your are not allowed to perform this action. Your result status is not passed.';
-        }
-        if ($data['status'] == false && empty($data['message'])) {
-            if(self::checkAgeValidation($studentModel)){
-                $data['status'] = true;
-            }else{
-                $data['message'] = 'Under age for Course Upgradation';
-            }
-        }
-
-        return $data;
-    }
-
-    public function checkAgeValidation($student)
-    {
-        $studentDob = $student['date_of_birth'];
-        $nextCourse = self::getNextObeCourse($student['course_code']);
         $dob = new DateTime($studentDob);
 
-        if($nextCourse == Course::SECONDARY){
+        if($nextCourse == Course::SECONDARY || $nextCourse == Course::SENIOR_SECONDARY){
             $activeBlock = Block::getActiveBlockDate(Stream::STREAM_1CODE);
             if($activeBlock['block_code'] == Block::STREAM_1BLOCK_1_CODE){
                 $limit = '31-07-'. date("Y"); 
@@ -3271,20 +3568,69 @@ class Student extends BaseStudent implements IdentityInterface
         }
         if($nextCourse == Course::SECONDARY &&  $activeBlock['block_code'] == Block::STREAM_1BLOCK_2_CODE && $age >= 13){
             return true;
+        }
+        if($nextCourse == Course::SENIOR_SECONDARY &&  $activeBlock['block_code'] == Block::STREAM_1BLOCK_1_CODE && $age >= 15){
+            return true;
+        }
+        if($nextCourse == Course::SENIOR_SECONDARY &&  $activeBlock['block_code'] == Block::STREAM_1BLOCK_2_CODE && $age >= 14){
+            return true;
         }    
         return false;
     }
+
+//    public static function checkForNextLevelCourseName($studentId){
+//
+//        $studentParentChild = \common\models\StudentParentChild::findByStudentId($studentId,[
+//            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+//        ]);
+//
+//        if(!empty($studentParentChild) && empty($studentParentChild['child_id'])){
+//            $courseCode = $studentParentChild->student->courseCode->code;
+//            return self::getNextObeCourse($courseCode);
+//        }else if(empty($studentParentChild)){
+//            $studentModel = self::findById($studentId);
+//            $courseCode = $studentModel['course_code'];
+//            return self::getNextObeCourse($courseCode);
+//        }
+//        return self::checkForNextLevelCourseName($studentParentChild['child_id']);
+//    }
+//    
+//    public static function getNextObeCourse($courseCode, $params = [])
+//    {
+//        if($courseCode == Course::OBE_LEVEL_A){
+//            return Course::OBE_LEVEL_B;
+//        }elseif($courseCode == Course::OBE_LEVEL_B){
+//            return Course::OBE_LEVEL_C;
+//        }elseif($courseCode == Course::OBE_LEVEL_C){
+//            return Course::SECONDARY;
+//        }
+//    }
     
-    public static function getNextObeCourse($courseCode, $params = [])
+    public static function getNextCourse()
     {
-        if($courseCode == Course::OBE_LEVEL_A){
-            return Course::OBE_LEVEL_B;
-        }elseif($courseCode == Course::OBE_LEVEL_B){
-            return Course::OBE_LEVEL_C;
-        }elseif($courseCode == Course::OBE_LEVEL_C){
-            return Course::SECONDARY;
-        }
+       return[
+           Course::OBE_LEVEL_A => Course::OBE_LEVEL_B,
+           Course::OBE_LEVEL_B => Course::OBE_LEVEL_C,
+           Course::OBE_LEVEL_C => Course::SECONDARY,
+           Course::SECONDARY => Course::SENIOR_SECONDARY,
+       ];
     }
+
+//    public static function getLastStudentParentChild($studentId){
+//
+//        //process to get the last child
+//        $studentParentChild = \common\models\StudentParentChild::findByStudentId($studentId,[
+//            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+//        ]);
+//        
+//        if(!empty($studentParentChild) && empty($studentParentChild['child_id'])){
+//            return $studentParentChild;
+//            
+//        }else if(empty($studentParentChild)){
+//            return ['isStudentId' => true];
+//        }
+//        return self::getLastStudentParentChild($studentParentChild['child_id']);
+//    }
 
     public static function isChangeAllowed($studentId)
     {
@@ -3498,6 +3844,15 @@ class Student extends BaseStudent implements IdentityInterface
             self::SPECIAL_CATEGORY_JAMAAT_E_ULEMA => 'JAMAAT-E-ULEMA',
             self::SPECIAL_CATEGORY_PLAN_INDIA => 'PLAN INDIA',
             self::SPECIAL_CATEGORY_CORRECTION_HOME => 'CCI',
+        ];
+    }
+
+    public static function getSelectedSpecialCategoryDropDown()
+    {
+        return [
+            self::SPECIAL_CATEGORY_GENERAL => 'GENERAL',
+            self::SPECIAL_CATEGORY_ITI => 'ITI',
+            self::SPECIAL_CATEGORY_SPQEM => 'SPQEM',
         ];
     }
 
@@ -4087,7 +4442,8 @@ class Student extends BaseStudent implements IdentityInterface
             'joinStudentSubject' => 'innerjoin',
             'joinRegional' => 'innerjoin',
             'joinStateByRegional' => 'innerjoin',
-            'joinStudentSubjectTmaLog' => 'innerjoin',
+            'isNotNullTmaUploadDate' => true,
+            //'joinStudentSubjectTmaLog' => 'innerjoin',
             'joinDistrictByRegional' => 'innerjoin',
             'studentSubjectTmaRecieved' => \common\models\StudentSubject::TMA_UPLOADED_ONLINE,
             'groupBy' => ['student.regional_code', 'regional.name','regionalDistrict.name', 'regionalState.name'],
@@ -4118,7 +4474,8 @@ class Student extends BaseStudent implements IdentityInterface
             'joinRegional' => 'innerjoin',
             'joinState' => 'innerjoin',
             'joinDistrict' => 'innerjoin',
-            'joinStudentSubjectTmaLog' => 'innerjoin',
+            'isNotNullTmaUploadDate' => true,
+            //'joinStudentSubjectTmaLog' => 'innerjoin',
             'studentSubjectTmaRecieved' => \common\models\StudentSubject::TMA_UPLOADED_ONLINE,
             'groupBy' => ['student.regional_code', 'regional.name', 'study_center.code', 'study_center.name', 'district.name', 'state.name'],
             'resultCount' => caching\ModelCache::RETURN_ALL
@@ -4152,7 +4509,8 @@ class Student extends BaseStudent implements IdentityInterface
             'joinRegional' => 'innerjoin',
             'joinState' => 'innerjoin',
             'joinDistrict' => 'innerjoin',
-             'joinStudentSubjectTmaLog' => 'innerjoin',
+            'isNotNullTmaUploadDate' => true,
+            //'joinStudentSubjectTmaLog' => 'innerjoin',
             'studentSubjectTmaRecieved' => \common\models\StudentSubject::TMA_UPLOADED_ONLINE,
             'groupBy' => ['student.enrollment_no', 'student.name','student.regional_code', 'regional.name', 'study_center.code', 'study_center.name', 'district.name', 'state.name'],
             'resultCount' => caching\ModelCache::RETURN_ALL
@@ -4880,6 +5238,256 @@ class Student extends BaseStudent implements IdentityInterface
         }
 
         return $query->all();
+    }
+    
+    public static function getAllStudentChildData($model = [])
+    {
+        if (empty($model)) {
+            return;
+        }
+        $data = [];
+
+        $data['studentData'] = \yii\helpers\ArrayHelper::toArray($model);
+
+        $studentDocumentModels = \common\models\StudentDocument::findByStudentId($model->id, [
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+                    'resultCount' => 'all'
+        ]);
+        $data['student_document'] = [];
+        $data['student_notification'] = [];
+        $data['student_media'] = [];
+        $data['student_document_archive'] = [];
+        $data['studentModified'] = [];
+        
+        // DEelying Student Documents , Notifications &  Media
+        if (!empty($studentDocumentModels)) {
+            $data['student_document'] = \yii\helpers\ArrayHelper::toArray($studentDocumentModels);
+            
+            //Get Document Modified date
+            $tempModified = array_column($data['student_document'], 'modified_on');
+            $data['studentModified'] = array_merge($data['studentModified'],$tempModified );
+            
+            $studentNotificationModels = \common\models\Notification::findByStudentId($model->id, [
+                        'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+                        'resultCount' => 'all'
+            ]);
+            if (!empty($studentNotificationModels)) {
+                $data['student_notification'] = \yii\helpers\ArrayHelper::toArray($studentNotificationModels);
+            }
+           \common\models\Notification::deleteAll('student_id =:studentId', [':studentId' => $model->id]);
+           
+           // Finding Media and deleting
+            foreach ($studentDocumentModels as $key => $studentDocumentModel) {
+                $mediaModel = \common\models\Media::find()->where('id=:id', [':id' => $studentDocumentModel['media_id']])->one();
+                $data['student_media'][] = \yii\helpers\ArrayHelper::toArray($mediaModel);
+                $studentDoc = \common\models\StudentDocument::deleteAll('id =:id', [':id' => $studentDocumentModel['id']]);
+//                if ($studentDoc) {
+//                 //   if ($model->pay_status == \common\models\Student::PAY_STATUS_UNPAID) {
+//                       // $mediaIds[] = $mediaModel->id;
+//                        //$result = Yii::$app->amazons3->deleteFile($mediaModel->cdn_path);
+//                  //  }
+//                       // $mediaModel->delete();
+//                }
+            }
+            
+            // Deleting Student Documents Archive & media
+            $studentDocumentArchive = \common\models\StudentDocumentArchive::findByStudentId($model->id, [
+                        'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+                        'resultCount' => 'all'
+            ]);
+            if(!empty($studentDocumentArchive)){
+                $data['student_document_archive'] = \yii\helpers\ArrayHelper::toArray($studentDocumentArchive);
+                foreach ($studentDocumentArchive as $key => $studentDocumentArchiveModel) {
+                    $mediaModel = \common\models\Media::find()->where('id=:id', [':id' => $studentDocumentArchiveModel['media_id']])->one();
+                    $data['student_media'][] = \yii\helpers\ArrayHelper::toArray($mediaModel);
+                    $studentDocArchive = \common\models\StudentDocumentArchive::deleteAll('id =:id', [':id' => $studentDocumentArchiveModel['id']]);
+//                    if ($studentDocArchive) {
+////                        if ($model->pay_status == \common\models\Student::PAY_STATUS_UNPAID) {
+////                          //  $mediaIds[] = $mediaModel->id;
+////                            //$result = Yii::$app->amazons3->deleteFile($mediaModel->cdn_path);
+////                        }
+//                        //$mediaModel->delete();
+//                    }
+                }
+            }
+           //$result = Yii::$app->amazons3->deleteFile($mediaModel->cdn_path);
+            //$medis = \common\models\Media::deleteAll('id =:id', [':id' => $mediaIds]);
+            
+        }
+
+        // Deleting Student Previous Subjects
+        $studentPreviousSubjects = \common\models\StudentPreviousSubject::findByStudentId($model->id, [
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+                    'resultCount' => 'all'
+        ]);
+        $data['student_previous_subjects'] = [];
+        if (!empty($studentPreviousSubjects)) {
+            $data['student_previous_subjects'] = \yii\helpers\ArrayHelper::toArray($studentPreviousSubjects);
+            \common\models\StudentPreviousSubject::deleteAll('student_id =:studentId', [':studentId' => $model->id]);
+        }
+
+        // Deleting Student Connections
+        $studentConnections = \common\models\StudentConnection::findByStudentId($model->id, [
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+                    'resultCount' => 'all'
+        ]);
+        $data['student_connections'] = [];
+        if (!empty($studentConnections)) {
+            $data['student_connections'] = \yii\helpers\ArrayHelper::toArray($studentConnections);
+            \common\models\StudentConnection::deleteAll('student_id =:studentId', [':studentId' => $model->id]);
+        }
+
+        //Deleting Student Study Centres
+        $studentStudyCenter = \common\models\StudentStudyCenter::findByStudentId($model->id, [
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+                    'resultCount' => 'all'
+        ]);
+        $data['student_study_center'] = [];
+        if (!empty($studentStudyCenter)) {
+            $data['student_study_center'] = \yii\helpers\ArrayHelper::toArray($studentStudyCenter);
+            \common\models\StudentStudyCenter::deleteAll('student_id =:studentId', [':studentId' => $model->id]);
+        }
+
+        // Deleting Student Subjects
+        $studentSubjects = \common\models\StudentSubject::findByStudentId($model->id, [
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+                    'resultCount' => 'all'
+        ]);
+        $data['student_subjects'] = [];
+        if (!empty($studentSubjects)) {
+            $data['student_subjects'] = \yii\helpers\ArrayHelper::toArray($studentSubjects);
+            $tempModified = array_column( $data['student_subjects'], 'modified_on');
+             $data['studentModified'] = array_merge($data['studentModified'],$tempModified );
+            \common\models\StudentSubject::deleteAll('student_id =:studentId', [':studentId' => $model->id]);
+        }
+
+        // Deleting Student Eservices
+        $studentEservices = \common\models\StudentEservice::findByStudentId($model->id, [
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+                    'resultCount' => 'all'
+        ]);
+        $data['student_eservices'] = [];
+        if (!empty($student_eservices)) {
+            $data['student_eservices'] = \yii\helpers\ArrayHelper::toArray($studentEservices);
+            $tempModified = array_column( $data['student_eservices'], 'modified_on');
+             $data['studentModified'] = array_merge($data['studentModified'],$tempModified );
+            \common\models\StudentEservice::deleteAll('student_id =:studentId', [':studentId' => $model->id]);
+        }
+        
+         // Deleting Student Parent Child
+        $data['student_parent_child'] = [];
+        $data['student_child'] = [];
+         
+        $studentParent = StudentParentChild::findByStudentId($model->id, ['resultCount' => 'all','resultFormat' => ModelCache::RETURN_TYPE_OBJECT,]);
+       
+        if (!empty($studentParent)) {
+            $data['student_parent_child'] = \yii\helpers\ArrayHelper::toArray($studentParent);
+            StudentParentChild::deleteAll('student_id =:studentId', [':studentId' => $model->id]);
+        }
+        
+        $studentChild = StudentParentChild::findByChildId($model->id, ['resultCount' => 'all','resultFormat' => ModelCache::RETURN_TYPE_OBJECT,]);
+        if (!empty($studentChild)) {
+            $data['student_child'] = \yii\helpers\ArrayHelper::toArray($studentChild);
+            StudentParentChild::deleteAll('child_id =:childId', [':childId' => $model->id]);
+        }
+       
+        // Deleting Student Fees & Fee Details
+        $studentFees = \common\models\StudentFee::findByStudentId($model->id, [
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+                    'resultCount' => 'all'
+        ]);
+        $data['student_fees'] = [];
+        $data['student_fee_details'] = [];
+        if (!empty($studentFees)) {
+            $data['student_fees'] = \yii\helpers\ArrayHelper::toArray($studentFees);
+            foreach ($studentFees as $studentFee) {
+                $studentFeeDetails = \common\models\StudentFeeDetail::findByStudentFeesId($studentFee->id, [
+                            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+                            'resultCount' => 'all'
+                ]);
+                if (!empty($studentFeeDetails)) {
+                    foreach ($studentFeeDetails as $studentFeeDetail) {
+                        $data['student_fee_details'][] = \yii\helpers\ArrayHelper::toArray($studentFeeDetail);
+                        \common\models\StudentFeeDetail::deleteAll('student_fees_id =:studentFeesId', [':studentFeesId' => $studentFeeDetail->student_fees_id]);
+                    }
+                }
+            }
+            
+            // student Fee Modified Date
+             $tempModified = array_column($data['student_fees'] , 'modified_on');
+             $data['studentModified'] = array_merge($data['studentModified'],$tempModified );
+             
+            \common\models\StudentFee::deleteAll('student_id =:studentId', [':studentId' => $model->id]);
+        }
+
+        // Deleting Exam On Demand
+        $examsOnDemand = \common\models\ExamOnDemand::findByStudentId($model->id, [
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+                    'resultCount' => 'all'
+        ]);
+        
+        $data['exam_on_demand'] = [];
+        if (!empty($examsOnDemand)) {
+            $data['exam_on_demand'] = \yii\helpers\ArrayHelper::toArray($examsOnDemand);
+            
+            // Getting Exam On demand Modified Date
+            $tempModified = array_column( $data['exam_on_demand'], 'modified_on');
+            $data['studentModified'] = array_merge($data['studentModified'],$tempModified );
+            \common\models\ExamOnDemand::deleteAll('student_id =:studentId', [':studentId' => $model->id]);
+        }
+
+        
+        // Deleting Student activity
+        $data['student_activity'] = [];
+        $studentActivityModel = StudentActivity::findByStudentId($model->id, ['resultCount' => 'all']);
+        if (!empty($studentActivityModel)) {
+            $data['student_activity'] = \yii\helpers\ArrayHelper::toArray($studentActivityModel);
+            StudentActivity::deleteAll('student_id =:studentId', [':studentId' => $model->id]);
+        }
+
+        // Deleting Student Address
+        $studentAddress = \common\models\StudentAddress::findByStudentId($model->id, [
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+                    'resultCount' => 'all'
+        ]);
+        $data['student_address'] = [];
+        if (!empty($studentAddress)) {
+            $data['student_address'] = \yii\helpers\ArrayHelper::toArray($studentAddress);
+            
+            // Getting Student address modified
+            $tempModified = array_column(  $data['student_address'], 'modified_on');
+            $data['studentModified'] = array_merge($data['studentModified'],$tempModified );
+            \common\models\StudentAddress::deleteAll('student_id =:studentId', [':studentId' => $model->id]);
+        }
+
+        // Deleting Student Exam Subjects
+        $studentExamSubjects = \common\models\StudentExamSubject::findByStudentId($model->id, [
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+                    'resultCount' => 'all'
+        ]);
+
+        $data['student_exam_subject'] = [];
+        if (!empty($studentExamSubjects)) {
+            $data['student_exam_subject'] = \yii\helpers\ArrayHelper::toArray($studentExamSubjects);
+           \common\models\StudentExamSubject::deleteAll('student_id =:studentId', [':studentId' => $model->id]);
+        }
+
+        $studentExamOndemand = \common\models\StudentExamOndemand::findByStudentId($model->id, [
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+                    'resultCount' => 'all'
+        ]);
+        $data['student_exam_ondemand'] = [];
+        if (!empty($studentExamOndemand)) {
+            $data['student_exam_ondemand'] = \yii\helpers\ArrayHelper::toArray($studentExamOndemand);
+            $tempModified = array_column($data['student_exam_ondemand'], 'modified_on');
+            $data['studentModified'] = array_merge($data['studentModified'],$tempModified );
+            \common\models\StudentExamOndemand::deleteAll('student_id =:studentId', [':studentId' => $model->id]);
+        }
+        
+        
+       
+       // echo "<pre>";print_r($data);exit;
+        return $data;
     }
 }
 

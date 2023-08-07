@@ -339,7 +339,7 @@ $this->registerJs('RegistrationController.createUpdate();');
                                         </tbody>
                                     </table> 
                                 </div>
-                                <h4>For any query/clarification Please feel free to write to skp@nios.ac.in or sap@nios.ac.in</h4> 
+                                <h4>For any query/clarification Please feel free to write to <?= \components\Helper::emailMasking('skp@nios.ac.in');?> or <?= \components\Helper::emailMasking('sap@nios.ac.in');?></h4> 
                                 <div class="is__button--left">
                                     <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/nepia/SOPNEPIA2018.pdf" target="_blank" class="button blue">SoP for NEPIA</a>
                                     <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/nepia/Process Flow - NEPIA.pdf" target="_blank" class="button orange">Process Flow - NEPIA</a>

@@ -888,9 +888,6 @@ class StudyCenter extends BaseStudyCenter {
             'academicYearCode' => $studentModel->academic_year_code,
             'orderBy' => ['study_center.name' => SORT_ASC],
         ];
-        if($studentModel->is_special_category != Student::SPECIAL_CATEGORY_CORRECTION_HOME){
-            $params['studyCenterType'] != self::TYPE_IS_CORRECTIONHOME;
-        }
 
         if($studentModel->disability_id !== ListType::DISABILITY_NOT_APPLICABLE || in_array($studentModel->disadvantage_group_id , ListType::getDisadvantageGroupForSAIED())){
             unset($params['isDisabled']);
@@ -1023,9 +1020,9 @@ class StudyCenter extends BaseStudyCenter {
         ];
     }
     
-    public static function getNonFunctionalAI()
+    public static function getNonFunctionalAI($params = [])
     {
-        $params = [
+        $queryParams = [
             'orderBy' => 'study_center.code',
             'forceCache' => TRUE,
             'resultCount' => caching\ModelCache::RETURN_ALL,
@@ -1036,8 +1033,8 @@ class StudyCenter extends BaseStudyCenter {
             'notPayStatus' => OtherFee::STATUS_PAID,
             'groupBy' => 'study_center.id'
         ];
-        
-        return self::findByParams($params);
+
+        return self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
     }
     
     public static function getPaidRenewalFeeAI($params = [])

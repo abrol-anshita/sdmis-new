@@ -21,8 +21,21 @@ return [
             \Yii::$app->response->redirect($redirectUrl, 301)->send();
             \Yii::$app->end();
         }
+        if (\Yii::$app->maintenance->enable) {
+          \Yii::$app->catchAll = [
+                'maintenance/index',
+            ];  
+       }   
     },
     'components' => [
+         'request' => [
+            // !!! insert a secret key in the following (if it is empty) - this is required by cookie validation
+            'csrfCookie' => [
+                //'path' => $domain,
+                'httpOnly' => true,
+                'secure' => (YII_ENV == "prod") ? true : false,
+            ],
+        ],
         'log' => [
             'traceLevel' => YII_DEBUG ? 3 : 0,
             'targets' => [

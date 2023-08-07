@@ -543,22 +543,23 @@ $form = ActiveForm::begin([
                             </div>
                             
                             <ul class="is__review-section__payment-mode">
+                                 
                                 <li class="is__form is__form__check-inc">
                                     <div class="radio pull-left">
                                         <label>
-                                            <input class="boi" name="paymentMethod" id="exampleRadios4" value="<?= \common\models\StudentFee::PAYMENT_MODE_BOI ?>" type="radio" checked>
+                                            <input class="payu" name="paymentMethod" id="exampleRadios1" value="<?= \common\models\StudentFee::PAYMENT_MODE_UBI ?>" type="radio" checked>
+                                            <span for="exampleRadios1">UBI</span>
+                                        </label>
+                                    </div>
+                                </li>
+                                <li class="is__form is__form__check-inc">
+                                    <div class="radio pull-left">
+                                        <label>
+                                            <input class="boi" name="paymentMethod" id="exampleRadios4" value="<?= \common\models\StudentFee::PAYMENT_MODE_BOI ?>" type="radio">
                                             <span for="exampleRadios4">BOI</span>
                                         </label>
                                     </div>
                                     <input class="payu" name="appModule" value="<?= \common\models\StudentFee::MODULE_REGISTRATION; ?>" type="hidden">
-                                </li> 
-                                <li class="is__form is__form__check-inc">
-                                    <div class="radio pull-left">
-                                        <label>
-                                            <input class="payu" name="paymentMethod" id="exampleRadios1" value="<?= \common\models\StudentFee::PAYMENT_MODE_UBI ?>" type="radio">
-                                            <span for="exampleRadios1">UBI</span>
-                                        </label>
-                                    </div>
                                 </li>
                                 <li class="is__form is__form__check-inc">
                                     <div class="radio pull-left">
@@ -643,18 +644,20 @@ $form = ActiveForm::begin([
                                         </thead>
                                         <tbody>
                                             <?php foreach($studentTransaction as $key => $value): ?>
-                                            <tr class="<?= $value['status'] == common\models\Transaction::TYPE_STATUS_PAID ? 'bg-success' : ''?>">
-                                                    <td><?= ++$key; ?></td>
-                                                    <td><?= $value['transaction_id']; ?></td>
-                                                    <td><?= $value['gateway_id']; ?></td>
-                                                    <td><?= ($value['module'] == \common\models\StudentFee::MODULE_RECHECK_FEE) ? 'RECHECK/RE-EVALUATION' : $value['module']; ?> <?= !empty($value['eservice_id']) ? ' ('.common\models\Eservice::getName($value['eservice_id']).')' : ''?></td>
-                                                    <td><?= $value['type'] ?></td>
-                                                    <td><?= Student::currencySign($studentModel->admission_type).$value['amount'] ?></td>
-                                                    <td><?= $value['payment_mode'] ?></td>
-                                                    <td><?= $value['status'] ?></td>
-                                                    <td><?= !empty(Transaction::getIsconsumedStatus()[$value['is_consumed']]) ? Transaction::getIsconsumedStatus()[$value['is_consumed']] : ''; ?></td>
-                                                    <td><?= !empty($value['modified_on']) ? date('d-m-Y H:i:s', $value['modified_on']) : '' ?></td>
-                                                </tr>
+                                                
+                                                    <tr class="<?= $value['status'] == common\models\Transaction::TYPE_STATUS_PAID ? 'bg-success' : ''?>">
+                                                        <td><?= ++$key; ?></td>
+                                                        <td><?= $value['transaction_id']; ?></td>
+                                                        <td><?= $value['gateway_id']; ?></td>
+                                                        <td><?= ($value['module'] == \common\models\StudentFee::MODULE_RECHECK_FEE) ? 'RECHECK/RE-EVALUATION' : $value['module']; ?> <?= !empty($value['eservice_id']) ? ' ('.common\models\Eservice::getName($value['eservice_id']).')' : ''?></td>
+                                                        <td><?= $value['type'] ?></td>
+                                                        <td><?= Student::currencySign($studentModel->admission_type).$value['amount'] ?></td>
+                                                        <td><?= $value['payment_mode'] ?></td>
+                                                        <td><?= $value['status'] ?></td>
+                                                        <td><?= !empty(Transaction::getIsconsumedStatus()[$value['is_consumed']]) ? Transaction::getIsconsumedStatus()[$value['is_consumed']] : ''; ?></td>
+                                                        <td><?= !empty($value['modified_on']) ? date('d-m-Y H:i:s', $value['modified_on']) : '' ?></td>
+                                                    </tr>
+                                                
                                             <?php endforeach; ?>
                                         </tbody>
                                     </table>

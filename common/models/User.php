@@ -115,7 +115,8 @@ class User extends BaseUser implements IdentityInterface
             [['password'], 'required', 'when' => function ($model, $attribute) {
                     return ((int) $model->id <= 0 ) ? TRUE : FALSE;
                 }],
-            ['password', 'string', 'min' => 6],
+            //['password', 'match', 'pattern' => Helper::passwordRegex(), 'message' => 'Password must be 8 character long, contain at least one lower and upper case character, one special character and a digit.'],
+
             [['verifypassword'], 'compare', 'compareAttribute' => 'password', 'message' => 'Verify Password should exactly match Password'],
         ];
         return \yii\helpers\ArrayHelper::merge($baseRules, $myRules);

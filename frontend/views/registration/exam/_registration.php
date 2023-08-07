@@ -4,6 +4,7 @@ use yii\helpers\Url;
 use yii\bootstrap\ActiveForm;
 use common\models\Student;
 use common\models\StudentExamSubject;
+use yii\helpers\Html;
 
 $title = '';
 if ($type == Student::EXAM_REGISRTATION) {
@@ -27,6 +28,7 @@ if ($type == Student::TMA_REGISRTATION) {
     $this->title = !empty($receipt) ? 'Download TMA Receipt' : 'Apply for TMA';
 }
 ?>
+
 <?php
 $form = ActiveForm::begin([
             'id' => 'BasicDetailForm',
@@ -107,7 +109,7 @@ $form = ActiveForm::begin([
                                                 </div> 
                                             </div> -->
                                             <div class="data--table">
-                                            <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/ExamFee_Payment_Schedule_OctNov2023.jpg" class="img-fluid">
+                                            <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/ExamFee_Schedule_OctNov2023.jpg" class="img-fluid">
                                                
 <!--                                                <table class="table table-bordered table-responsive"> 
                                                     <tbody>  

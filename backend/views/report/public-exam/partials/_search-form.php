@@ -280,21 +280,71 @@ $showSearchCls = (isset($searchParams['AccountSearchForm']) && array_filter($sea
                 </div>
             </div>
             <?php endif; ?>
-        <div class="form-grider design1">
-            <div class="cop-form--container">
-                <div class="form-group dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
-                    <?=
-                        $form->field($model, 'exam_type', [
-                            'template' => "{label}\n{input}\n{hint}\n{error}",
-                        ])
-                        ->dropDownList([
-                            StudentRecheckSubject::TYPE_ONDEMAND_EXAM => 'On Demand',
-                            StudentRecheckSubject::TYPE_PUBLIC_EXAM => 'Public Exam',
-                        ])->label(FALSE);
-                    ?>
+            <div class="form-grider design1">
+                <div class="cop-form--container">
+                    <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+
+
+                        <?=
+                            $form->field($model, 'enrollment_no')->textInput([
+                                'placeholder' => 'Enrollment Number',
+                                'class'      =>  'cop-form--container-field fs14__regular adm-u-fieldHeight48'
+                            ])->label(FALSE)
+                        ?>
+                    </div>
                 </div>
             </div>
-        </div>
+            <div class="form-grider design1">
+                <div class="cop-form--container">
+                    <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+                        <div class="chosen-container chosen-container-single">
+
+                            <?=
+                            $form->field($model, 'course_code', [
+                                'template' => "{label}\n{input}\n{hint}\n{error}",
+                            ])
+                            ->dropDownList(
+                                common\models\Course::getCourseDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Course']
+                            )->label(FALSE);
+                            ?>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="form-grider design1">
+                <div class="cop-form--container">
+                    <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+                
+                    <?=
+                            $form->field($model, 'subject_code', [
+                                'template' => "{label}\n{input}\n{hint}\n{error}",
+                            ])
+                            ->dropDownList(
+                                common\models\Subject::getSubjectDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Subject']
+                        )->label(FALSE);
+                    ?>
+                    
+                        
+                    </div>
+                </div>
+            </div>
+            <?php if (!$isRecheckReval): ?>
+                <div class="form-grider design1">
+                    <div class="cop-form--container">
+                        <div class="form-group dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+                            <?=
+                                $form->field($model, 'exam_type', [
+                                    'template' => "{label}\n{input}\n{hint}\n{error}",
+                                ])
+                                ->dropDownList([
+                                    StudentRecheckSubject::TYPE_ONDEMAND_EXAM => 'On Demand',
+                                    StudentRecheckSubject::TYPE_PUBLIC_EXAM => 'Public Exam',
+                                ])->label(FALSE);
+                            ?>
+                        </div>
+                    </div>
+                </div>
+            <?php endif; ?>
         <div class="form-grider design1">
             <div class="cop-form--container">
                 <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
@@ -356,6 +406,7 @@ $showSearchCls = (isset($searchParams['AccountSearchForm']) && array_filter($sea
                         ])
                         ->dropDownList(\common\models\AcademicYear::getAcademicYearDropdown([
                             'disallowStatus' => true,
+                            'startCode' => '2022',
                             'isAllowFilter' => 1]), ['class' => 'chzn-select', 'prompt' => 'Exam Year']
                         )->label(FALSE);
                     ?>
@@ -437,10 +488,14 @@ $showSearchCls = (isset($searchParams['AccountSearchForm']) && array_filter($sea
                 elseif (!empty($isTmaFee)) {
                     $link = "/report/public-exam/tma-export";
                 }elseif ($isRecheckReval) {
-                    if($isRecheckReval == \common\models\StudentRecheckSubject::TYPE_RECHECK){
+                    if($exportCheck == \common\models\StudentRecheckSubject::EXPORT_RECHECK_PUBLIC_EXAM){
                         $link = "/report/public-exam/recheck-fee-export";
-                    }else{
+                    }elseif($exportCheck == \common\models\StudentRecheckSubject::EXPORT_RE_EVAL_PUBLIC_EXAM){
                         $link = "/report/public-exam/re-eval-fee-export";
+                    }elseif($exportCheck == \common\models\StudentRecheckSubject::EXPORT_RECHECK_ON_DEMAND){
+                        $link = "/report/public-exam/recheck-fee-export-on-demand";
+                    }elseif($exportCheck == \common\models\StudentRecheckSubject::EXPORT_RE_EVAL_ON_DEMAND){
+                        $link = "/report/public-exam/re-eval-fee-export-on-demand";
                     }
                 }
             ?>

@@ -13,7 +13,7 @@ use common\models\Stream;
 use common\models\Student;
 use common\models\StudentExamSubject;
 use common\models\StudentFee;
-use common\models\StudentRecheckSubject;
+use common\models\StudentSubjectRecheck;
 use common\models\StudentSubject;
 use common\models\Subject;
 use common\models\Transaction;
@@ -223,6 +223,15 @@ class HomeController extends AppController
     public function actionExamResults()
     {
         return $this->render('exam-results');
+    }
+
+     public function actionSpqem()
+    {
+        return $this->render('spqem');
+    }
+    public function actionJail()
+    {
+        return $this->render('jail');
     }
 
     public function actionEServices()
@@ -647,7 +656,7 @@ class HomeController extends AppController
             throw new \components\exceptions\AppException('No student found!!');
         }
 
-        $result = StudentRecheckSubject::getResult($studentModel->enrollment_no, false, true);
+        $result = \common\models\StudentSubjectRecheck::getResult($studentModel->enrollment_no, false, true);
         if (empty($result['data'])) {
             throw new \components\exceptions\AppException("No exam result found with enrollment no {$studentModel->enrollment_no}!!");
         }
@@ -697,10 +706,31 @@ class HomeController extends AppController
             $streamCode = \common\models\Stream::STREAM_4CODE;
         }
 
-        $result = \common\models\StudentRecheckSubject::getResult($studentModel->enrollment_no, false, true);
+        $result = \common\models\StudentSubjectRecheck::getResult($studentModel->enrollment_no, false, true);
         if (empty($result['data'])) {
             throw new \components\exceptions\AppException("No exam result found with enrollment no {$studentModel->enrollment_no}!!");
         }
+
+        /** Process Start 
+         * To open recheck/re-val for 15 days after result declared  
+        **/
+        $resultDeclaredDate = date_create($result['data']['result_date']);
+        $currentDate = date_create(date('Y-m-d'));
+
+        //Check for result declared or not
+        if($currentDate < $resultDeclaredDate || empty($result['data']['result_date'])){
+            throw new \components\exceptions\AppException("Recheck/Re-val Is Not Opened Yet");
+        }
+
+        $dateDiff = date_diff($currentDate,$resultDeclaredDate);
+        $days = $dateDiff->format("%a");
+
+        if ($days > \common\models\StudentSubjectRecheck::RECHECK_REVAL_OPEN_DAYS) {
+            throw new \components\exceptions\AppException("Recheck/Re-val Is Closed Now");
+        }
+        /** Process End 
+         * to open recheck/re-val for 15 days after result declared  
+        **/
 
         if (empty($result['data']['year'])) {
             throw new \components\exceptions\AppException("Year not found in result data !!");
@@ -786,7 +816,7 @@ class HomeController extends AppController
             throw new \components\exceptions\AppException('No student found!!');
         }
 
-        $result = StudentRecheckSubject::getResult($studentModel->enrollment_no, true, false);
+        $result = StudentSubjectRecheck::getResult($studentModel->enrollment_no, true, false);
         if (empty($result['data'])) {
             throw new \components\exceptions\AppException("No public exam result found with enrollment no {$studentModel->enrollment_no}!!");
         }
@@ -853,10 +883,31 @@ class HomeController extends AppController
             throw new \components\exceptions\AppException("Oops!! no active public exam block or academic year found");
         }
 
-        $result = StudentRecheckSubject::getResult($studentModel->enrollment_no, true, false);
+        $result = StudentSubjectRecheck::getResult($studentModel->enrollment_no, true, false);
         if (empty($result['data'])) {
             throw new \components\exceptions\AppException("No public exam result found with enrollment no {$studentModel->enrollment_no}!!");
         }
+
+        /** Process Start 
+         * To open recheck/re-val for 15 days after result declared  
+        **/
+        $resultDeclaredDate = date_create($result['data']['result_date']);
+        $currentDate = date_create(date('Y-m-d'));
+
+        //Check for result declared or not
+        if($currentDate < $resultDeclaredDate || empty($result['data']['result_date'])){
+            throw new \components\exceptions\AppException("Recheck/Re-val Is Not Opened Yet");
+        }
+
+        $dateDiff = date_diff($currentDate,$resultDeclaredDate);
+        $days = $dateDiff->format("%a");
+
+        if ($days > \common\models\StudentSubjectRecheck::RECHECK_REVAL_OPEN_DAYS) {
+            throw new \components\exceptions\AppException("Recheck/Re-val Is Closed Now");
+        }
+        /** Process End
+         * to open recheck/re-val for 15 days after result declared  
+        **/
 
         $studentFeeModel = StudentFee::findByStudentId($studentId, [
             'academicYearCode' => $academicYearCode,
@@ -1453,7 +1504,7 @@ class HomeController extends AppController
     {
         $model = new \frontend\models\CheckStudent();
 
-        if ($model->load(Yii::$app->request->queryParams) && $model->validate() && $model->validateForm()) {
+        if ($model->load(Yii::$app->request->queryParams) && $model->validateForm() && $model->validate()) {
 
             $params = [
                 'resultCount' => ModelCache::RETURN_ALL
@@ -1469,7 +1520,7 @@ class HomeController extends AppController
 
             $params['offset'] = $pages->offset; 
             $params['limit'] = $pages->limit;
-            $params['printQ'] = 1;
+            //$params['printQ'] = 1;
             $records = $model->searchStudent($params);
 
             // echo "<pre>";

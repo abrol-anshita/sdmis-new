@@ -94,7 +94,7 @@ $this->title = 'Check Student';
                                     </thead>
                                     <tbody>
                                         <?php foreach($records as $key => $value): ?>
-                                           
+                                        <tr>
                                             <td><?= ++$key; ?></td>
                                             <td><?= $value['name']; ?></td>
                                             <td><?= $value['referenceNumber'] ?></td>
@@ -103,9 +103,7 @@ $this->title = 'Check Student';
                                             <td><?= $value['academicYear'] ?></td>
                                             <td><?= $value['fatherName']; ?></td>
                                             <td><?= $value['motherName'] ?></td>
-                                            
-                                            
-                                            </tr>
+                                        </tr>
                                         <?php endforeach; ?>
                                     </tbody>
                                 </table>

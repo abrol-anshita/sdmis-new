@@ -21,7 +21,8 @@ class HallTicketForm extends \yii\base\Model
     public $roll_number;
     public $type;
     public $regional_center_code;
-
+    public $google_recapcha_response;
+    
     const TYPE_THEORY = 1;
     const TYPE_PRACTICAL = 2;
 
@@ -34,11 +35,25 @@ class HallTicketForm extends \yii\base\Model
     /**
      * {@inheritdoc}
      */
+    public function beforeValidate()
+    {
+        //Verify Re-Captcha only for Production Environments
+        if (!\components\Helper::isDevlopmentApplication()) {
+            $googleValidation = $this->validateGoogleReCaptcha($this->google_recapcha_response);
+            if(!$googleValidation){
+                return false;
+            }
+        }
+
+        return parent::beforeValidate();
+    }
+    
     public function rules()
     {
         return [
             [['roll_number', 'type'], 'required'],
             [['type', 'regional_center_code'], 'integer'],
+            [['google_recapcha_response'], 'string']
         ];
     }
     
@@ -186,6 +201,14 @@ class HallTicketForm extends \yii\base\Model
             }
             return false;
         }
+    }
+    public function validateGoogleReCaptcha($token)
+    {
+        $response =  Yii::$app->googleReCaptcha->verify($token);
+        if(!$response){
+            $this->addError('googleReCaptcha', 'Google Re-Captcha Verfication Failed.');
+        }
+        return $response;
     }
     
 }

@@ -71,6 +71,11 @@ use common\models\Student;
                                                         Registration Process Stream 1 & 2
                                                     </a>
                                                 </li>
+                                                <li class="dropdown">
+                                                    <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/process-flow/ProcessFlowDetailed_On-Demand_Stream3and4_June2023.pdf"> 
+                                                        Registration for On-Demand Examination
+                                                    </a>
+                                                </li>
                                             </ul>
                                         </li>
                                         <li class="dropdown">
@@ -165,39 +170,17 @@ use common\models\Student;
                                                         </li> 
                                                     </ul>
                                                 </li> 
-                                                <li class="dropdown">
-                                                    <a href="javascript:;"> 
+                                                <li>
+                                                    <a href="<?= Url::toRoute(['/home/jail']); ?>" target="_blank"> 
                                                     JAIL
                                                     </a>
-                                                    <ul class="sub-sub-sub-menu">
-                                                        <!--                                                <li>
-                                                                                                            <a href="<?= Url::toRoute(['registration/index', 'stream_code' => Stream::STREAM_1CODE, 'block_code' => $blockCode, 'is_special_category' => Student::SPECIAL_CATEGORY_JAIL]) ?>"> 
-                                                                                                                Jail Inmates - (Apr. 2020)
-                                                                                                            </a>
-                                                                                                        </li> -->
-                                                        <li>
-                                                            <a href="#JailInmatesModal" data-toggle="modal"> 
-                                                                Jail Inmates - (<?= !empty($blockCode) && $blockCode == Block::BLOCK_1CODE ? 'APRIL' : 'OCT.' ?> <?= $academicYearCode + 1; ?>)
-                                                            </a>
-                                                        </li> 
-                                                        <li>
-                                                            <a href="<?= Url::toRoute(['registration/index', 'stream_code' => Stream::STREAM_1CODE, 'block_code' => $blockCode, 'is_special_category' => Student::SPECIAL_CATEGORY_JAIL]) ?>"> 
-                                                                Register Inmates (<?= !empty($blockCode) && $blockCode == Block::BLOCK_1CODE ? 'APRIL' : 'OCT.' ?> <?= $academicYearCode + 1; ?>)
-                                                            </a>
-                                                        </li> 
-                                                    </ul>
+                                                   
                                                 </li>
-                                                <li class="dropdown">
-                                                    <a href="javascript:;"> 
+                                                <li>
+                                                    <a href="<?= Url::toRoute(['/home/spqem']); ?>" target="_blank"> 
                                                     SPQEM
                                                     </a>
-                                                    <ul class="sub-sub-sub-menu">
-                                                        <li>
-                                                            <a href="<?= Url::toRoute(['registration/index', 'stream_code' => Stream::STREAM_1CODE, 'block_code' => $blockCode, 'is_special_category' => Student::SPECIAL_CATEGORY_SPQEM]) ?>"> 
-                                                                SPQEM - (<?= !empty($blockCode) && $blockCode == Block::BLOCK_1CODE ? 'APRIL' : 'OCT.' ?> <?= $academicYearCode + 1; ?>)
-                                                            </a>
-                                                        </li> 
-                                                    </ul>
+                                                   
                                                 </li>
                                                 <li class="dropdown">
                                                     <a href="javascript:;"> 
@@ -477,7 +460,7 @@ use common\models\Student;
                                                 </li> 
                                                 <li>
                                                     <a href="<?= Url::toRoute(['/search']) ?>" target="_blank">
-                                                    Theory Hall Ticket (Public Exam - April/May 2023)
+                                                    Theory Hall Ticket(Tejaswini) (Public Exam - July/Aug 2023)
                                                     </a>
                                                 </li> 
                                             <?php endif; ?>
@@ -502,7 +485,7 @@ use common\models\Student;
                                         <ul class="sub-sub-menu"> 
                                             <li class="">
                                                 <a href="https://results.nios.ac.in/" target="_blank"> 
-                                                    Check Result (Oct/Nov - 2022)
+                                                    Check Result (April /May - 2023)
                                                 </a> 
                                             </li>
                                             <li class="">

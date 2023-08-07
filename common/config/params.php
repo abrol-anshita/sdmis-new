@@ -38,7 +38,7 @@ return [
     'email.fromEmail' => 'admin@nios.ac.in',
     
     'applicationEnv' => 'PROD',
-    'cacheBustingTimestamp' => '201912308', 
+    'cacheBustingTimestamp' => '201912315', 
     'master.password' => 'ispl@nios!@12',
     
     'paginationLimit' => 100,
@@ -162,8 +162,8 @@ return [
             '24Format' => '14:00'   //15:00
         ],
         'endTime' => [
-            '12Format' => '6:00 PM',
-            '24Format' => '18:00'
+            '12Format' => '6:45 PM',
+            '24Format' => '18:45'
         ],
     ],
     'apiAuthToken' => 'YgTZdmIXJWuDU22utPNMxm68yhHyuHla',
@@ -175,7 +175,7 @@ return [
     'practical.attendance.url' => "https://examsapi.nios.ac.in/v1/student/get-attendance",
     'update.examai.password' => "https://examsapi.nios.ac.in/v1/user/update-password",
     'exam.centre.details' => "https://examsapi.nios.ac.in/v1/exam-center/get-name",
-    'public.exam.label' => 'Oct/Nov 2023',
+    'public.exam.label' => 'July/Aug 2023',
     'public.exam.year' => '2023',
     'public.exam.block' => '12',
     'mime.type' => 'image/jpeg, image/png, image/x-png,image/gif, image/webp, image/tiff, image/svg+xml, application/pdf, application/octet-stream',

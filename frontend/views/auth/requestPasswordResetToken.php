@@ -9,11 +9,12 @@ use yii\bootstrap\ActiveForm;
 $this->title = 'Login';
 $this->params['breadcrumbs'][] = $this->title;
 ?>
+<?= $this->render('@common/views/google-re-captcha/google-re-captcha.php') ?>
  <?= $this->render('/layouts/partials/flash-message.php') ?>
 <?php $form = ActiveForm::begin([
     'id' => 'request-reset-password-form', 
     'options'=>[
-        'class'=> 'login__main',
+        'class'=> 'login__main js-google-re-captcha',
         'autocomplete' => 'off'
         ]]); ?>
 <div class="login__content is__form">
@@ -26,6 +27,9 @@ $this->params['breadcrumbs'][] = $this->title;
                 ->textInput(['autofocus' => true, 'placeholder' => 'Username / Email', 'class' => 'form-control is__form__field'])
                 ->label('<label class="is__form__label">Username / Email</label>');
         ?>
+        <!-- recaptcha-token -->
+        <?php echo Html::activeHiddenInput($model, 'google_recapcha_response',['id' => 'google_recapcha_response']) ?>
+
         <?= Html::submitButton('Submit', ['class' => 'button blue button--small button--block button--radius', 'name' => 'login-button']) ?>
     </form>
 </div>

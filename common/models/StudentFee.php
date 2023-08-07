@@ -7,7 +7,7 @@ use common\models\caching\ModelCache;
 use common\models\FeeDetail;
 use common\models\Stream;
 use common\models\Student;
-use common\models\StudentRecheckSubject;
+use common\models\StudentSubjectRecheck;
 use common\models\ListType;
 use Yii;
 
@@ -1671,9 +1671,9 @@ class StudentFee extends BaseStudentFee
         }
 
         foreach ($params['submittedSubjects'] as $subjectCode => $type) {
-            if ($type == StudentRecheckSubject::TYPE_RECHECK) {
+            if ($type == StudentSubjectRecheck::TYPE_RECHECK) {
                 $recheckSubjects[] = $subjectCode;
-            } elseif ($type == StudentRecheckSubject::TYPE_REVALUATE) {
+            } elseif ($type == StudentSubjectRecheck::TYPE_REVALUATE) {
                 $revaluationSubjects[] = $subjectCode;
             }
         }
@@ -1684,17 +1684,17 @@ class StudentFee extends BaseStudentFee
         $total_fee = 0;
         if ($totalRecheckSubject > 0) {
             $totalRecheckSubjectfee = $totalRecheckSubject * FeeDetail::ONDEMAND_RECHECK_FEE_PER_SUBJECT;
-            $studentFeeDetail[StudentRecheckSubject::TYPE_RECHECK]['unit'] = $totalRecheckSubject;
-            $studentFeeDetail[StudentRecheckSubject::TYPE_RECHECK]['unit_fee'] = FeeDetail::ONDEMAND_RECHECK_FEE_PER_SUBJECT;
-            $studentFeeDetail[StudentRecheckSubject::TYPE_RECHECK]['total_unit_fee'] = $totalRecheckSubjectfee;
+            $studentFeeDetail[StudentSubjectRecheck::TYPE_RECHECK]['unit'] = $totalRecheckSubject;
+            $studentFeeDetail[StudentSubjectRecheck::TYPE_RECHECK]['unit_fee'] = FeeDetail::ONDEMAND_RECHECK_FEE_PER_SUBJECT;
+            $studentFeeDetail[StudentSubjectRecheck::TYPE_RECHECK]['total_unit_fee'] = $totalRecheckSubjectfee;
             $total_fee += $totalRecheckSubjectfee;
         }
 
         if ($totalRevaluationSubject > 0) {
             $totalRevaluationSubjectfee = $totalRevaluationSubject * FeeDetail::ONDEMAND_EXAM_REVAL_FEE_PER_SUBJECT;
-            $studentFeeDetail[StudentRecheckSubject::TYPE_REVALUATE]['unit'] = $totalRevaluationSubject;
-            $studentFeeDetail[StudentRecheckSubject::TYPE_REVALUATE]['unit_fee'] = FeeDetail::ONDEMAND_EXAM_REVAL_FEE_PER_SUBJECT;
-            $studentFeeDetail[StudentRecheckSubject::TYPE_REVALUATE]['total_unit_fee'] = $totalRevaluationSubjectfee;
+            $studentFeeDetail[StudentSubjectRecheck::TYPE_REVALUATE]['unit'] = $totalRevaluationSubject;
+            $studentFeeDetail[StudentSubjectRecheck::TYPE_REVALUATE]['unit_fee'] = FeeDetail::ONDEMAND_EXAM_REVAL_FEE_PER_SUBJECT;
+            $studentFeeDetail[StudentSubjectRecheck::TYPE_REVALUATE]['total_unit_fee'] = $totalRevaluationSubjectfee;
             $total_fee += $totalRevaluationSubjectfee;
         }
         if (!empty($total_fee)) {
@@ -1770,9 +1770,9 @@ class StudentFee extends BaseStudentFee
         }
 
         foreach ($params['submittedSubjects'] as $subjectCode => $type) {
-            if ($type == StudentRecheckSubject::TYPE_RECHECK) {
+            if ($type == StudentSubjectRecheck::TYPE_RECHECK) {
                 $recheckSubjects[] = $subjectCode;
-            } elseif ($type == StudentRecheckSubject::TYPE_REVALUATE) {
+            } elseif ($type == StudentSubjectRecheck::TYPE_REVALUATE) {
                 $revaluationSubjects[] = $subjectCode;
             }
         }
@@ -1793,17 +1793,17 @@ class StudentFee extends BaseStudentFee
 
         if ($totalRecheckSubject > 0) {
             $totalRecheckSubjectfee = $totalRecheckSubject * $recheckFee;
-            $studentFeeDetail[StudentRecheckSubject::TYPE_RECHECK]['unit'] = $totalRecheckSubject;
-            $studentFeeDetail[StudentRecheckSubject::TYPE_RECHECK]['unit_fee'] = $recheckFee;
-            $studentFeeDetail[StudentRecheckSubject::TYPE_RECHECK]['total_unit_fee'] = $totalRecheckSubjectfee;
+            $studentFeeDetail[StudentSubjectRecheck::TYPE_RECHECK]['unit'] = $totalRecheckSubject;
+            $studentFeeDetail[StudentSubjectRecheck::TYPE_RECHECK]['unit_fee'] = $recheckFee;
+            $studentFeeDetail[StudentSubjectRecheck::TYPE_RECHECK]['total_unit_fee'] = $totalRecheckSubjectfee;
             $total_fee += $totalRecheckSubjectfee;
         }
 
         if ($totalRevaluationSubject > 0) {
             $totalRevaluationSubjectfee = $totalRevaluationSubject * $revalFee;
-            $studentFeeDetail[StudentRecheckSubject::TYPE_REVALUATE]['unit'] = $totalRevaluationSubject;
-            $studentFeeDetail[StudentRecheckSubject::TYPE_REVALUATE]['unit_fee'] = $revalFee;
-            $studentFeeDetail[StudentRecheckSubject::TYPE_REVALUATE]['total_unit_fee'] = $totalRevaluationSubjectfee;
+            $studentFeeDetail[StudentSubjectRecheck::TYPE_REVALUATE]['unit'] = $totalRevaluationSubject;
+            $studentFeeDetail[StudentSubjectRecheck::TYPE_REVALUATE]['unit_fee'] = $revalFee;
+            $studentFeeDetail[StudentSubjectRecheck::TYPE_REVALUATE]['total_unit_fee'] = $totalRevaluationSubjectfee;
             $total_fee += $totalRevaluationSubjectfee;
         }
         if (!empty($total_fee)) {

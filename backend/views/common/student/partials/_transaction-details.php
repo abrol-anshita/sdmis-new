@@ -50,7 +50,7 @@ $studentTransaction = Transaction::getAllSuccessfulTransaction($model->id);
             <td><?= $value['payment_mode'] ?></td>
             <td><?= $value['status'] ?></td>
             <td><?= !empty(Transaction::getIsconsumedStatus()[$value['is_consumed']]) ? Transaction::getIsconsumedStatus()[$value['is_consumed']] : ''; ?></td>
-            <td><?= !empty($value['modified_on']) ? date('d-m-Y H:i:s', $value['modified_on']) : '' ?></td>
+            <td><?= !empty($value['created_on']) ? date('d-m-Y H:i:s', $value['created_on']) : '' ?></td>
             <td><?=
                                     $value['status'] == Transaction::TYPE_STATUS_FAILED ?
                                             Html::a('<i class="fa fa-reply"></i>', ['student/schedule', 

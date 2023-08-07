@@ -343,17 +343,17 @@ $this->title = 'Dashboard';
                                                     ]); 
                                                     ?>
                                                     <?php if($examFeeStatusPaid): ?>
-                                                        <li><a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/Date sheet Jan2021_India.pdf" target="_blank"><strong>Date Sheet (India)<span class="new--highlighterV2">New</span></strong></a></li>
-                                                        <li><a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/Date sheet Jan 2021_Overseas.pdf" target="_blank"><strong>Date Sheet (Overseas)<span class="new--highlighterV2">New</span></strong></a></li>
+                                                      <!--  <li><a href="<?php // \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/Date sheet Jan2021_India.pdf" target="_blank"><strong>Date Sheet (India)<span class="new--highlighterV2">New</span></strong></a></li>
+                                                        <li><a href="<?php // \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/Date sheet Jan 2021_Overseas.pdf" target="_blank"><strong>Date Sheet (Overseas)<span class="new--highlighterV2">New</span></strong></a></li>-->
                                                     <?php endif;?>
                                                     <?php if(StudentExamSubject::hasPaymentAccess($studentModel->id) 
                                                             && StudentExamSubject::checkExamSubjects($studentModel->id)):  ?>
                                                         <li><a href="<?= Url::toRoute(['/home/pay-exam-fee', 'guid' => $studentModel->guid])?>"><strong>Pay Public Exam Fee <?= Yii::$app->params['public.exam.label'] ?> <span class="new--highlighterV2">New</span></strong></a></li>
                                                     <?php endif; ?>
-                                                    <?php if(common\models\StudentRecheckSubject::checkResult($studentModel->enrollment_no, true, false)): ?>
+                                                    <?php if(common\models\StudentSubjectRecheck::checkResult($studentModel->enrollment_no, true, false)): ?>
                                                         <!--<li><a href="<?= Url::toRoute(['/home/view-public-exam-recheck', 'guid' => $studentModel->guid])?>"><strong>Recheck/Revaluation Oct-Nov 2019<span class="new--highlighterV2">New</span></strong></a></li>-->
                                                     <?php endif; ?>
-                                                    <?php if(common\models\StudentRecheckSubject::checkResult($studentModel->enrollment_no) && Student::isTmaEligible($studentModel->id)): ?>
+                                                    <?php if(common\models\StudentSubjectRecheck::checkResult($studentModel->enrollment_no) && Student::isTmaEligible($studentModel->id)): ?>
                                                         <li><a href="<?php echo Url::toRoute(['/home/pay-tma-fee', 'guid' => $studentModel->guid])?>"><strong>Apply for TMA<span class="new--highlighterV2">New</span></strong></a></li>
                                                     <?php endif; ?>
                                                 </ul>
@@ -506,7 +506,7 @@ $this->title = 'Dashboard';
                                         </div>
                                         <div class="counters__wrapper__main--tile__action">
                                             <ul>
-                                                <?php if($studentModel->stream_code == Stream::STREAM_1CODE && $studentModel->block_code == Block::BLOCK_1CODE && $studentModel->academic_year_code == AcademicYear::ACADEMIC_YEAR_2022): ?>
+                                                <?php if($studentModel->stream_code == Stream::STREAM_1CODE && $studentModel->block_code == Block::BLOCK_2CODE && $studentModel->academic_year_code == AcademicYear::ACADEMIC_YEAR_2022): ?>
                                                     <li><a class="counters__wrapper__main--tile__action--item" href="<?= Url::toRoute(['/search/pcp-hall-ticket']) ?>" target="_blank"><span class="fa fa-eye"></span>Hall Ticket(PCP Batch)<span class="new--highlighterV2">New</span></a></li>
                                                 <?php endif; ?>
                                                     <li><a class="counters__wrapper__main--tile__action--item" target="_blank" href="<?= yii\helpers\Url::toRoute(['/home/view-pcp-detail'])?>"><span class="fa fa-eye"></span>View</a></li> 

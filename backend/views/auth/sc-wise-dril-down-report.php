@@ -10,13 +10,10 @@ use common\models\Student;
 $queryParam = Yii::$app->request->queryParams;
 $academicList = common\models\AcademicYear::getAcademicYearsForFilter();
 $regionalCentre = \common\models\Regional::getRegionalCenterDropdown();
+$specialCategory = \common\models\Student::getSpecialCategoryDropDown();
 
 $this->title = "AI wise students";
-$this->registerJs("$(document).ready(function () {
-    /*$('select').on('change', '', function (e) {
-        $('#sc-wise-report').submit();
-    });*/
-})");
+
 ?>
 <div class="adm-c-mainContainer">
     <div class="row">
@@ -24,7 +21,7 @@ $this->registerJs("$(document).ready(function () {
             <div class="body-content__wrapper">
                 <h1 class="main-title"><?= $this->title ?> (<?= date('d-M-Y H:i:s') ?>)</h1>
                 <div class="filters-wrapper  adm-u-pad7_10">
-                    <form action="<?= \yii\helpers\Url::toRoute(['auth/sc-wise-dril-down-report']) ?>" method="get" id="sc-wise-report">
+                    <form action="<?= \yii\helpers\Url::toRoute(['/auth/sc-wise-dril-down-report']) ?>" method="get" id="sc-wise-report">
                         <input type="hidden" value="<?= isset($queryParam['regionalCode']) ? $queryParam['regionalCode'] : '' ?>" name="regionalCode" />
                         <div class="adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col4 col4--withButton">
                             
@@ -32,7 +29,7 @@ $this->registerJs("$(document).ready(function () {
                                 <div class="form-group dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
                                     <div class="form-group ">
 
-                                        <select class="chzn-select" name="academicYearCode" required="required">
+                                        <select class="chzn-select" name="academicYearCode">
                                         <option value="">Academic Year</option>
                                         <?php foreach ($academicList as $year => $text): ?>
                                             <option value="<?= $year ?>" <?= (isset($queryParam['academicYearCode']) && $queryParam['academicYearCode'] == $year) ? 'selected' : '' ?>><?= $text ?></option>
@@ -47,7 +44,7 @@ $this->registerJs("$(document).ready(function () {
                                 <div class="form-group dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
                                     <div class="form-group ">
 
-                                        <select class="chzn-select" name="stream" required="required">
+                                        <select class="chzn-select" name="stream">
                                         <option value="">All Stream</option>
                                         <option value="11" <?= (isset($queryParam['stream']) && $queryParam['stream'] == 11) ? 'selected' : '' ?>>Stream 1 - Block 1</option>
                                         <option value="12" <?= (isset($queryParam['stream']) && $queryParam['stream'] == 12) ? 'selected' : '' ?>>Stream 1 - Block 2</option>
@@ -91,6 +88,20 @@ $this->registerJs("$(document).ready(function () {
                                     </div>            
                                 </div>
                             </div>
+                            <div class="form-grider design1">
+                                <div class="form-group dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+                                    <div class="form-group ">
+
+                                        <select class="chzn-select" name="isSpecialCategory">
+                                        <option value="">Admission Category</option>
+                                        <?php foreach ($specialCategory as $code => $list): ?>
+                                            <option value="<?= $code ?>" <?= (isset($queryParam['isSpecialCategory']) && $queryParam['isSpecialCategory'] == $code) ? 'selected' : '' ?>><?= $list ?></option>
+                                        <?php endforeach; ?>
+                                        </select>
+                                        
+                                    </div>            
+                                </div>
+                            </div>
                             
                             <div class="form-grider design1">
                                 <div class="form-group dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
@@ -108,7 +119,7 @@ $this->registerJs("$(document).ready(function () {
                                 <div class="adm-c-button cml-10">
                                     <?= \yii\helpers\Html::submitButton('Search', ['class' => 'btn theme-button adm-u-pad15_22 text-light mb-1', 'style'=>"background: #193170;", 'type' => 'submit']) ?>
                                     <!-- <input type="submit" value="Search" class="btn theme-button adm-u-pad15_22 text-light mb-1" /> -->
-                                    <a href="<?= \yii\helpers\Url::toRoute(['auth/sc-wise-dril-down-report']) ?>" class="btn btn-dark  adm-u-pad15_22 mb-1" style="color: #fff;">Reset</a>
+                                    <a href="<?= \yii\helpers\Url::toRoute(['/auth/sc-wise-dril-down-report', 'regionalCode' => $regionalCode]) ?>" class="btn btn-dark  adm-u-pad15_22 mb-1" style="color: #fff;">Reset</a>
                                 </div>
                             </div>
                         </div>
@@ -123,6 +134,7 @@ $this->registerJs("$(document).ready(function () {
                                 <th>AI NAME</th>
                                 <th>STREAM</th>
                                 <th>BLOCK</th>
+                                <th>ADMISSION CATEGORY</th>
                                 <th>DISTRICT</th>
                                 <th>STATE</th>                                
                                 <th>SECONDARY</th>
@@ -147,24 +159,25 @@ $this->registerJs("$(document).ready(function () {
                                         <td><?= $record['ai_name']; ?></td>
                                         <td><?= $record['streamName']; ?></td>
                                         <td><?= $record['blockName']; ?></td>
+                                        <td><?= Student::getSpecialCategory($record['is_special_category']); ?></td>
                                         <td><?= \common\models\location\District::getName($record['district_code']); ?></td>
                                         <td><?= \common\models\location\State::getName($record['state_code']); ?></td>
-                                        <td><?= $record['secondary']; ?></td>
-                                        <td><?= $record['sec_secondary']; ?></td>
+                                        <td align="right"><?= $record['secondary']; ?></td>
+                                        <td align="right"><?= $record['sec_secondary']; ?></td>
                                         <td align="right"><?= $record['total']; ?></td>
                                     </tr>
                                     <?php
                                 endforeach;
                                 ?>
                                     <tr>
-                                        <td bgcolor="#e6fff3" align="center" colspan="5">GRAND TOTAL</td>
+                                        <td bgcolor="#e6fff3" align="center" colspan="8">GRAND TOTAL</td>
                                         <td bgcolor="#e6fff3" align="right"><?= $sec; ?></td>
                                         <td bgcolor="#e6fff3" align="right"><?= $sr; ?></td>
                                         <td bgcolor="#e6fff3" align="right"><?= $grandTotal; ?></td>
                                     </tr>
                             <?php else: ?>
                                 <tr>
-                                    <td colspan="8" align="center" class="total-highlight"><strong>No Record Found!</strong></td>
+                                    <td colspan="11" align="center" class="total-highlight"><strong>No Record Found!</strong></td>
                                 </tr>
                             <?php endif; ?>
                         </tbody>

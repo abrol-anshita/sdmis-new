@@ -49,6 +49,7 @@ class StudentController extends \backend\controllers\AdminController
     use \backend\controllers\traits\StudentStudyCenterTrait;
     use \backend\controllers\traits\StudentTmaTrait;
     use \backend\controllers\traits\StudentResultEntryTrait;
+    use \backend\controllers\traits\StudentDeleteTrait;
 
     
     public function beforeAction($action)
@@ -56,15 +57,15 @@ class StudentController extends \backend\controllers\AdminController
         //This is use in ajax calls
         $allowActions = [];
         if (Yii::$app->user->hasMakerRole() || Yii::$app->user->hasVerifierRole()) {
-            $allowActions = ['load-study-center-modal', 'find-study-center', 'save-study-center', 'delete-study-center', 'update-tma-marks','call-student','verify-student-digi-locker','rc-and-ai-wise-re-allocate-tma','tma-student-re-allocation-subject-list','re-allocation','re-allocate-tma','get-subject-expert-data','get-study-center','allocated-and-un-evaluated-tma','bulk-un-allocate-student-tma'];
+            $allowActions = ['load-study-center-modal', 'find-study-center', 'save-study-center', 'delete-study-center', 'update-tma-marks','call-student','verify-student-digi-locker','rc-and-ai-wise-re-allocate-tma','tma-student-re-allocation-subject-list','re-allocation','re-allocate-tma','get-subject-expert-data','get-study-center','allocated-and-un-evaluated-tma','bulk-un-allocate-student-tma','queue-transaction','schedule'];
         }
 
         if (Yii::$app->user->hasRegionalCenterRole() ) {
-            $allowActions = ['allocated-and-un-evaluated-tma','bulk-un-allocate-student-tma','rc-and-ai-wise-re-allocate-tma','tma-student-re-allocation-subject-list','re-allocation','re-allocate-tma','get-subject-expert-data','get-study-center'];
+            $allowActions = ['allocated-and-un-evaluated-tma','bulk-un-allocate-student-tma','rc-and-ai-wise-re-allocate-tma','tma-student-re-allocation-subject-list','re-allocation','re-allocate-tma','get-subject-expert-data','get-study-center','queue-transaction','schedule'];
         }
 
         if (Yii::$app->user->hasMakerRole() || Yii::$app->user->hasOnDemandMakerRole() ) {
-            array_push($allowActions, 'queue-reference','verify-student-digi-locker');
+            array_push($allowActions, 'queue-reference','verify-student-digi-locker','queue-transaction','schedule');
         }
         
         if (Yii::$app->user->hasMakerRole() 
@@ -80,17 +81,17 @@ class StudentController extends \backend\controllers\AdminController
             || Yii::$app->user->hasResultCorrectionVeRole()
                 || Yii::$app->user->hasDdEvaluationRole()
                 || Yii::$app->user->hasRCellStaffRole()    ) {
-            $allowActions = ['view-details','verify-student-digi-locker', 'call-student'];
+            $allowActions = ['view-details','verify-student-digi-locker', 'call-student','schedule'];
         }
         
         if (Yii::$app->user->hasStudyCenterRole() || Yii::$app->user->hasRcExaminationRole() || Yii::$app->user->hasProjectManagerRole()) {
 
-            $allowActions = ['update-tma-marks', 'bulk-freeze-tma', 'tma-report', 'export-tma', 'bulk-receive-tma','verify-student-digi-locker', 'call-student','is-tma-checked'];
+            $allowActions = ['update-tma-marks', 'bulk-freeze-tma', 'tma-report', 'export-tma', 'bulk-receive-tma','verify-student-digi-locker', 'call-student','is-tma-checked','queue-transaction','schedule'];
 
         }
         
         if (Yii::$app->user->hasNodalCenterRole()) {
-            $allowActions = ['bulk-id-card', 'qrcode','call-student'];
+            $allowActions = ['bulk-id-card', 'qrcode','call-student','schedule'];
         }
 
         if (Yii::$app->user->hasSubjectExpertRole()) {
@@ -1362,9 +1363,9 @@ class StudentController extends \backend\controllers\AdminController
             if ($model->validate() && $model->resetPassword()) {
                 Yii::$app->session->setFlash('success', 'Student Password has been changed successfully.');
                 return $this->redirect(['view-details', 'guid' => $guid]);
-            }
-            else {
-                Yii::$app->session->setFlash('error', \yii\helpers\Html::errorSummary($model, ['header' => '']));
+            }else {
+                Yii::$app->session->setFlash('failed', 'Sorry, System cannot be allowed to use last 3 password again.');
+               
             }
         }
         return $this->render('change_password', [
@@ -1529,10 +1530,11 @@ class StudentController extends \backend\controllers\AdminController
                     continue;
                 }
             }
+            return \components\Helper::outputJsonResponse(['success' => 1]);
         }
         \common\models\Transaction::UpdateOndemandFailedTransactions($model->id);
         
-         return \components\Helper::outputJsonResponse(['success' => 1]);
+        return \components\Helper::outputJsonResponse(['success' => 0]);
     }
     
     public function actionQueueReference()

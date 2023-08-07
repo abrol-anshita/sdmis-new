@@ -168,7 +168,7 @@ class AuthController extends AdminController
         $model = new \backend\models\PasswordResetRequestForm();
         if ($model->load(Yii::$app->request->post()) && $model->validate()) {
             if ($model->sendEmail()) {
-                Yii::$app->session->setFlash('success', 'If you are registered with us, please check your registered email for further instructions.');
+                $this->setSuccessMessage('If you are registered with us, please check your registered email for further instructions.');
             } else {
                 Yii::$app->session->setFlash('error', 'Sorry, we are unable to reset password for the provided email address.');
             }
@@ -273,14 +273,16 @@ class AuthController extends AdminController
         ]);
     }
 
-    public function actionScWiseDrilDownReport()
+    public function actionScWiseDrilDownReport($regionalCode)
     {
         //        throw new \components\exceptions\AppException('this report is closed for now');
         $this->layout = "public-report";
 
         $queryParams = Yii::$app->request->queryParams;
         $params = [];
-
+        if(empty($regionalCode)){
+            throw new \components\exceptions\AppException('Regional Code is Required');
+        }
         if (isset($queryParams['stream']) && !empty($queryParams['stream'])) {
             if ($queryParams['stream'] == \common\models\Stream::STREAM_3CODE) {
                 $params['inStreamCode'] = [
@@ -301,8 +303,16 @@ class AuthController extends AdminController
             }
         }
 
+        if (isset($regionalCode) && !empty($regionalCode)) {
+            $params['regionalCode'] = $regionalCode;
+        }
+
         if (isset($queryParams['academicYearCode']) && !empty($queryParams['academicYearCode'])) {
             $params['academicYearCode'] = $queryParams['academicYearCode'];
+        }
+
+        if (isset($queryParams['isSpecialCategory']) && !empty($queryParams['isSpecialCategory'])) {
+            $params['isSpecialCategory'] = $queryParams['isSpecialCategory'];
         }
 
         if (isset($queryParams['column']) && !empty($queryParams['column'])) {
@@ -317,15 +327,11 @@ class AuthController extends AdminController
 
         $params['forceCache'] = true;
         $params['cacheTime'] = \common\components\caching\base\Cache::CACHE_FOR_1HR;
-        if (isset($queryParams['regionalCode']) && !empty($queryParams['regionalCode'])) {
-            $params['regionalCode'] = $queryParams['regionalCode'];
-            $records = \common\models\Student::getApprovedStudentGroupByStudyCenter($params);
-        } else {
-            $records = [];
-        }
-
+        $records = \common\models\Student::getApprovedStudentGroupByStudyCenter($params);
+        
         return $this->render('sc-wise-dril-down-report.php', [
-            'records' => $records
+            'records' => $records,
+            'regionalCode' => $regionalCode,
         ]);
     }
 
@@ -639,10 +645,39 @@ class AuthController extends AdminController
         $queryParams = Yii::$app->request->queryParams;
 
         if($type == '1'){
+            $params = [];
+            
+            if (isset($queryParams['regionalCenterCode']) && !empty($queryParams['regionalCenterCode'])) {
+                $params['regionalCenterCode'] = $queryParams['regionalCenterCode'];
+            }
 
-            $nonFunctionalList = \common\models\StudyCenter::getNonFunctionalAI();
+            if (isset($queryParams['code']) && !empty($queryParams['code'])) {
+                $params['code'] = $queryParams['code'];
+            }
+
+            if (isset($queryParams['stateCode']) && !empty($queryParams['stateCode'])) {
+                $params['stateCode'] = $queryParams['stateCode'];
+            }
+    
+            if (isset($queryParams['districtCode']) && !empty($queryParams['districtCode'])) {
+                $params['districtCode'] = $queryParams['districtCode'];
+            }
+
+            $params['forceCache'] = true;
+            $params['cacheTime'] = \common\components\caching\base\Cache::CACHE_FOR_1HR;
+
+            $recordCountParams = $params;
+            $recordCountParams['countOnly'] = true;
+            $recordCountAll = \common\models\StudyCenter::getNonFunctionalAI($recordCountParams);
+            $pages = new \yii\data\Pagination(['totalCount' => $recordCountAll, 'pageSize' => \Yii::$app->params['paginationLimit']]);
+
+            $params['offset'] = $pages->offset;
+            $params['limit'] = $pages->limit;
+
+            $nonFunctionalList = \common\models\StudyCenter::getNonFunctionalAI($params);
             return $this->render('non-functional-ai', [
-                'nonFunctionalList' => $nonFunctionalList
+                'nonFunctionalList' => $nonFunctionalList,
+                'pages' =>  $pages
             ]);
 
         }else{
@@ -664,9 +699,21 @@ class AuthController extends AdminController
                 $params['districtCode'] = $queryParams['districtCode'];
             }
 
+            $params['forceCache'] = true;
+            $params['cacheTime'] = \common\components\caching\base\Cache::CACHE_FOR_1HR;
+
+            $recordCountParams = $params;
+            $recordCountParams['countOnly'] = true;
+            $recordCountAll = \common\models\StudyCenter::getPaidRenewalFeeAI($recordCountParams);
+            $pages = new \yii\data\Pagination(['totalCount' => $recordCountAll, 'pageSize' => \Yii::$app->params['paginationLimit']]);
+
+            $params['offset'] = $pages->offset;
+            $params['limit'] = $pages->limit;
+
             $nonFunctionalList = \common\models\StudyCenter::getPaidRenewalFeeAI($params);
             return $this->render('paid-ai', [
-                'nonFunctionalList' => $nonFunctionalList
+                'nonFunctionalList' => $nonFunctionalList,
+                'pages' =>  $pages
             ]);
 
         }
@@ -942,15 +989,21 @@ class AuthController extends AdminController
         $params = [];
 
         if (isset($queryParams['academicYearCode']) && !empty($queryParams['academicYearCode'])) {
-            $params['uploadYear'] = $queryParams['academicYearCode'];
+            $academicYear = $queryParams['academicYearCode'];
         } else {
-            $params['uploadYear'] = $blockData['academicYearCode'];
+            $academicYear = $blockData['academicYearCode'];
         }
 
         if (isset($queryParams['blockCode']) && !empty($queryParams['blockCode'])) {
-            $params['uploadBlock'] = $queryParams['blockCode'];
+            $tmaReceivingStartEndDate = \common\models\BlockDate::getTmaReceivingStartEndDate($queryParams['blockCode'], $academicYear);
+            $params['tmaReceivingStartDate'] = $tmaReceivingStartEndDate['tmaReceivingStartDate'];
+            $params['tmaEndDateRc'] = $tmaReceivingStartEndDate['tmaEndDateRc'];
         } else {
-            $params['uploadBlock'] = $blockData['blockCode'];
+            //by defalut take active block and active year
+            $activeBlockCode =  $blockData['blockCode'];
+            $tmaReceivingStartEndDate = \common\models\BlockDate::getTmaReceivingStartEndDate($activeBlockCode, $academicYear);
+            $params['tmaReceivingStartDate'] = $tmaReceivingStartEndDate['tmaReceivingStartDate'];
+            $params['tmaEndDateRc'] = $tmaReceivingStartEndDate['tmaEndDateRc'];
         }
 
         if (isset($queryParams['regionalStateName']) && !empty($queryParams['regionalStateName'])) {
@@ -961,7 +1014,7 @@ class AuthController extends AdminController
             $params['regionalDistrictName'] = $queryParams['regionalDistrictName'];
         }
 
-        $params['tmaStatus'] = \common\models\StudentSubjectTmaLog::TMA_UPLOAD;
+        //$params['tmaStatus'] = \common\models\StudentSubjectTmaLog::TMA_UPLOAD;
         $params['forceCache'] = true;
         $params['cacheTime'] = \common\components\caching\base\Cache::CACHE_FOR_1HR;
         $records = \common\models\Student::getStudentTmaRcWise($params);
@@ -971,7 +1024,7 @@ class AuthController extends AdminController
         ]);
     }
 
-    public function actionScWiseTmaReport()
+    public function actionScWiseTmaReport($queryString=null, $regionalCode)
     {
         // throw new \components\exceptions\AppException('this report is closed for now');
         $this->layout = "tma-report";
@@ -979,9 +1032,9 @@ class AuthController extends AdminController
         $queryParams = Yii::$app->request->queryParams;
         $params = [];
 
-        if (isset($queryParams['regionalCode']) && !empty($queryParams['regionalCode'])) {
-            $regionalCode = $queryParams['regionalCode'];
-        }
+        // if (isset($queryParams['regionalCode']) && !empty($queryParams['regionalCode'])) {
+        //     $regionalCode = $queryParams['regionalCode'];
+        // }
 
         if (isset($queryParams['studyCenterCode']) && !empty($queryParams['studyCenterCode'])) {
             $params['studyCenterCode'] = $queryParams['studyCenterCode'];
@@ -1000,15 +1053,29 @@ class AuthController extends AdminController
         }
 
         if (isset($queryParams['academicYearCode']) && !empty($queryParams['academicYearCode'])) {
-            $params['uploadYear'] = $queryParams['academicYearCode'];
-        } else {
-            $params['uploadYear'] = $blockData['academicYearCode'];
+            $academicYear = $queryParams['academicYearCode'];
+        } else if (isset($queryString['academicYearCode']) && !empty($queryString['academicYearCode'])){
+            $academicYear = $queryString['academicYearCode'];
+        } else{
+            $academicYear = $blockData['academicYearCode'];
         }
 
         if (isset($queryParams['blockCode']) && !empty($queryParams['blockCode'])) {
-            $params['uploadBlock'] = $queryParams['blockCode'];
+            $tmaReceivingStartEndDate = \common\models\BlockDate::getTmaReceivingStartEndDate($queryParams['blockCode'], $academicYear);
+            $params['tmaReceivingStartDate'] = $tmaReceivingStartEndDate['tmaReceivingStartDate'];
+            $params['tmaEndDateRc'] = $tmaReceivingStartEndDate['tmaEndDateRc'];
+        } 
+        else if (isset($queryString['blockCode']) && !empty($queryString['blockCode'])){
+
+            $tmaReceivingStartEndDate = \common\models\BlockDate::getTmaReceivingStartEndDate($queryString['blockCode'], $academicYear);
+            $params['tmaReceivingStartDate'] = $tmaReceivingStartEndDate['tmaReceivingStartDate'];
+            $params['tmaEndDateRc'] = $tmaReceivingStartEndDate['tmaEndDateRc'];
         } else {
-            $params['uploadBlock'] = $blockData['blockCode'];
+            //by defalut take active block and active year
+            $activeBlockCode =  $blockData['blockCode'];
+            $tmaReceivingStartEndDate = \common\models\BlockDate::getTmaReceivingStartEndDate($activeBlockCode, $academicYear);
+            $params['tmaReceivingStartDate'] = $tmaReceivingStartEndDate['tmaReceivingStartDate'];
+            $params['tmaEndDateRc'] = $tmaReceivingStartEndDate['tmaEndDateRc'];
         }
 
         $params['forceCache'] = true;
@@ -1020,7 +1087,7 @@ class AuthController extends AdminController
         ]);
     }
 
-    public function actionStudentWiseTmaReport()
+    public function actionStudentWiseTmaReport($queryString=null, $studyCenterCode)
     {
         // throw new \components\exceptions\AppException('this report is closed for now');
         $this->layout = "tma-report";
@@ -1041,15 +1108,29 @@ class AuthController extends AdminController
         }
 
         if (isset($queryParams['academicYearCode']) && !empty($queryParams['academicYearCode'])) {
-            $params['uploadYear'] = $queryParams['academicYearCode'];
+            $academicYear = $queryParams['academicYearCode'];
+        } else if (isset($queryString['academicYearCode']) && !empty($queryString['academicYearCode'])){
+            $academicYear = $queryString['academicYearCode'];
         } else {
-            $params['uploadYear'] = $blockData['academicYearCode'];
+            $academicYear = $blockData['academicYearCode'];
         }
 
         if (isset($queryParams['blockCode']) && !empty($queryParams['blockCode'])) {
-            $params['uploadBlock'] = $queryParams['blockCode'];
+            $tmaReceivingStartEndDate = \common\models\BlockDate::getTmaReceivingStartEndDate($queryParams['blockCode'], $academicYear);
+            $params['tmaReceivingStartDate'] = $tmaReceivingStartEndDate['tmaReceivingStartDate'];
+            $params['tmaEndDateRc'] = $tmaReceivingStartEndDate['tmaEndDateRc'];
+        } 
+        else if (isset($queryString['blockCode']) && !empty($queryString['blockCode'])){
+
+            $tmaReceivingStartEndDate = \common\models\BlockDate::getTmaReceivingStartEndDate($queryString['blockCode'], $academicYear);
+            $params['tmaReceivingStartDate'] = $tmaReceivingStartEndDate['tmaReceivingStartDate'];
+            $params['tmaEndDateRc'] = $tmaReceivingStartEndDate['tmaEndDateRc'];
         } else {
-            $params['uploadBlock'] = $blockData['blockCode'];
+            //by defalut take active block and active year
+            $activeBlockCode =  $blockData['blockCode'];
+            $tmaReceivingStartEndDate = \common\models\BlockDate::getTmaReceivingStartEndDate($activeBlockCode, $academicYear);
+            $params['tmaReceivingStartDate'] = $tmaReceivingStartEndDate['tmaReceivingStartDate'];
+            $params['tmaEndDateRc'] = $tmaReceivingStartEndDate['tmaEndDateRc'];
         }
 
         $params['forceCache'] = true;

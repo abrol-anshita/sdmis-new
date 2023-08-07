@@ -170,7 +170,7 @@ class AuthController extends AppController
         $model = new \frontend\models\PasswordResetRequestForm();
         if ($model->load(Yii::$app->request->post()) && $model->validate()) {
             if ($model->sendEmail()) {
-                Yii::$app->session->setFlash('success', 'If you are registered with us, please check your registered email for further instructions.');
+                $this->setSuccessMessage('If you are registered with us, please check your registered email for further instructions.');
             } else {
                 Yii::$app->session->setFlash('error', 'Sorry, we are unable to reset password for the provided email address.');
             }
@@ -196,12 +196,13 @@ class AuthController extends AppController
         } catch (InvalidParamException $e) {
             throw new BadRequestHttpException($e->getMessage());
         }
-
-        if ($model->load(Yii::$app->request->post()) && $model->validate() && $model->resetPassword()) {
+        if(Yii::$app->request->post()){
+          $postParams =  Yii::$app->request->post();
+        if ($model->load($postParams) && $model->validate() && $model->resetPassword()) {
             Yii::$app->session->setFlash('success', 'Your Password has been updated successfully.');
             return $this->redirect(['login']);
         }
-
+        }
         return $this->render('resetPassword', [
             'model' => $model,
         ]);
@@ -216,7 +217,7 @@ class AuthController extends AppController
                 Yii::$app->session->setFlash('success', 'Your Password has been changed successfully.');
                 return $this->redirect(['/home/dashboard']);
             } else {
-                Yii::$app->session->setFlash('error', \yii\helpers\Html::errorSummary($model, ['header' => '']));
+                Yii::$app->session->setFlash('failed', 'System not allowed to use last 3 password again.');
             }
         }
         return $this->render('_change-password', [
@@ -311,7 +312,11 @@ class AuthController extends AppController
                         $streamCode = \common\models\Stream::STREAM_5CODE;
                         $blockCode = \common\models\Block::getActiveBlock($streamCode);
                         $redirectUrl = Yii::$app->params['domain'] . "/modules/obe-registration/index?stream_code=$streamCode&block_code=$blockCode&token=$token";
-                    }else{
+                    }
+                    else if(($studyCenterModel['study_center_type'] == \common\models\StudyCenter::TYPE_IS_SPQEM) || ($studyCenterModel['study_center_type'] == \common\models\StudyCenter::TYPE_IS_ITI)){
+                        $redirectUrl = Yii::$app->params['domain'] . "/registration/select-type?stream_code=$streamCode&block_code=$blockCode&token=$token";
+                    }
+                    else{
                         $redirectUrl = Yii::$app->params['domain'] . "/registration/index?stream_code=$streamCode&block_code=$blockCode&token=$token";
                     }
                     

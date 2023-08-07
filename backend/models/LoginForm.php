@@ -97,7 +97,8 @@ class LoginForm extends Model
                     if($failedAttempts >= LogUserActivity::MAX_ATTEMPTS) {
                         $this->addError($attribute, "Your Account is currently Locked due to maximum failed attempts. Please try again in 5 mins."); 
                     }else {
-                        $this->addError($attribute, 'Incorrect username or password. ');
+                        $this->addError($attribute, 'Incorrect username or password.'.$message);
+
                     }
                 }
             }else if($user->isUserLocked()) {

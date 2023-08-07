@@ -95,6 +95,7 @@ class StudyCenterController extends AdminController
                 $model->command_id = empty($model->command_id) ? 0 : $model->command_id;
                 $model->is_disabled = empty($model->is_disabled) ? 0 : $model->is_disabled;
                 $model->study_center_type = empty($model->study_center_type) ? 0 : $model->study_center_type;
+                $model->accreditation_date = date('Y-m-d', strtotime($model->accreditation_date));
                 if($model->save()){
                     $this->__saveUser($model);
                     $this->setSuccessMessage('Study center saved successfully.');

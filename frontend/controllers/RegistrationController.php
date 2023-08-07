@@ -18,6 +18,7 @@ use common\models\StudentSubject;
 use common\models\StudentAddress;
 use common\models\Course;
 use common\models\location\State;
+use common\models\StudyCenter;
 use common\models\Transaction;
 use yii\helpers\Url;
 use components\Helper;
@@ -96,6 +97,37 @@ class RegistrationController extends AppController
         return $this->render('home');
     }
 
+    public function actionSelectType()
+    {
+        if (empty(Yii::$app->request->get('stream_code')) || empty(Yii::$app->request->get('block_code'))) {
+            return $this->redirect(['home']);
+        }
+
+        $streamCode = Yii::$app->request->get('stream_code');
+        $blockCode = Yii::$app->request->get('block_code');
+
+        $model = new \frontend\models\RegistrationForm;
+        $token = null;
+        $aiType = null;
+        $aiUserInfo = $this->_validateAiRegistration();
+        if (!empty($aiUserInfo)) {
+            $token = $aiUserInfo['token'];
+            $aiType = $aiUserInfo['aiType'];
+
+            $model->scenario = RegistrationForm::SCENARIO_SELECT_AI_TYPE;
+            if (Yii::$app->request->isPost) {
+                $model->load(Yii::$app->request->post());
+                
+                return $this->redirect(Url::toRoute(['registration/index', 'stream_code' => $streamCode, 'block_code' => $blockCode, 'selectedCategory' => $model->selected_category,'token' => $token]) );
+            }
+        }
+       
+        return $this->render('partials/_select-type', [
+                    'model' => $model,
+                    'studyCentreType' => $aiType
+        ]);
+    }
+
     public function actionIndex()
     {        
         if(Yii::$app->request->get('stream_code') == Stream::STREAM_3CODE){
@@ -122,10 +154,14 @@ class RegistrationController extends AppController
         
         $token = null;
         $countryCode = null;
+        $selectedCategory = null;
         $aiUserInfo = $this->_validateAiRegistration();
         if (!empty($aiUserInfo)) {
             $token = $aiUserInfo['token'];
             $countryCode = $aiUserInfo['country_code'];
+            if($aiUserInfo['aiType'] == StudyCenter::TYPE_IS_SPQEM || $aiUserInfo['aiType'] == StudyCenter::TYPE_IS_ITI){
+                $selectedCategory = Yii::$app->request->get('selectedCategory');
+            }
         }
 
         $model->scenario = RegistrationForm::SCENARIO_FIRST_STEP;
@@ -140,11 +176,11 @@ class RegistrationController extends AppController
                 }
               
                 $model->setIndexData();
-                return $this->redirect(\components\Helper::buildUrl('basic-detail', ['token' => $token]));
+                return $this->redirect(\components\Helper::buildUrl('basic-detail', ['token' => $token, 'selectedCategory' => $selectedCategory]));
             }
             $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
         }
-        return $this->render('index', ['model' => $model, 'token' => $token, 'countryCode' => $countryCode,'academic_year_code' => $academic_year_code]);
+        return $this->render('index', ['model' => $model, 'token' => $token, 'countryCode' => $countryCode,'academic_year_code' => $academic_year_code, 'selectedCategory' => $selectedCategory]);
     }
 
     public function actionBasicDetail()
@@ -181,6 +217,34 @@ class RegistrationController extends AppController
         if (!empty($aiUserInfo)) {
             $token = $aiUserInfo['token'];
             $model->is_ai_register = Student::IS_AI_REGISTER_YES;
+
+            if($aiUserInfo['aiType'] == StudyCenter::TYPE_IS_JAIL){
+                $model->is_special_category = Student::SPECIAL_CATEGORY_JAIL;
+            }
+            else if($aiUserInfo['aiType'] == StudyCenter::TYPE_IS_CORRECTIONHOME){
+                $model->is_special_category = Student::SPECIAL_CATEGORY_CORRECTION_HOME;
+            }
+            else if($aiUserInfo['aiType'] == StudyCenter::TYPE_IS_SPQEM){
+                $selectedCategory = Yii::$app->request->get('selectedCategory');
+
+                if($selectedCategory == Student::SPECIAL_CATEGORY_SPQEM){
+                    $model->is_special_category = Student::SPECIAL_CATEGORY_SPQEM;
+                }
+                else if($selectedCategory == Student::SPECIAL_CATEGORY_GENERAL){
+                    $model->is_special_category = Student::SPECIAL_CATEGORY_GENERAL;
+                }
+            }
+            else if($aiUserInfo['aiType'] == StudyCenter::TYPE_IS_ITI){
+                $selectedCategory = Yii::$app->request->get('selectedCategory');
+
+                if($selectedCategory == Student::SPECIAL_CATEGORY_ITI){
+                    $model->is_special_category = Student::SPECIAL_CATEGORY_ITI;
+                }
+                else if($selectedCategory == Student::SPECIAL_CATEGORY_GENERAL){
+                    $model->is_special_category = Student::SPECIAL_CATEGORY_GENERAL;
+                }
+            }
+            
             $userConnection = \common\models\UserConnection::findByStudyCenterId($aiUserInfo['studyCenterId']);
             if(!empty($userConnection)) {
                 $model->created_by = $userConnection['user_id'];
@@ -1953,7 +2017,7 @@ class RegistrationController extends AppController
         Yii::$app->session->remove('enrollmentNo');
         if (Yii::$app->request->isPost) {
             $model->load(Yii::$app->request->post());
-//            $publicExamResult = \common\models\StudentRecheckSubject::getResult($model->enrolment_no, true, false);
+//            $publicExamResult = \common\models\StudentSubjectRecheck::getResult($model->enrolment_no, true, false);
 //            if (empty($publicExamResult['data'])) {
 //                throw new \components\exceptions\AppException("No Public Exam Result for RW found with enrollment no {$model->enrolment_no} !!");
 //            }
@@ -1977,6 +2041,7 @@ class RegistrationController extends AppController
         ]);
     }
 
+    
     public function actionExamRegistration($type)
     {
         $enrollmentNo = Yii::$app->session->get('enrollmentNo');
@@ -2103,7 +2168,9 @@ class RegistrationController extends AppController
 
     public function actionPublicExamRecheckReval()
     {
-        throw new \components\exceptions\AppException('Recheck/Re-evaluation of public exam is now closed!!');
+
+       // throw new \components\exceptions\AppException('Recheck/Re-evaluation of public exam is now closed!!');
+
         
         if(!Yii::$app->student->isGuest){
             return $this->redirect(['/home/pay-public-exam-recheck', 'guid' => $this->_studentModel->guid]);
@@ -2255,6 +2322,7 @@ class RegistrationController extends AppController
                 'expiry' => $userModel['api_auth_token_expiry'],
                 'studyCenterId' => $connection['study_center_id'],
                 'country_code' => $studyCenterModel['country_code'],
+                'aiType' => $studyCenterModel['study_center_type'],
             ];
         }
 

@@ -5,7 +5,6 @@ namespace common\models;
 use Yii;
 use common\models\base\StudentResultCorrection as BaseStudentResultCorrection;
 use common\models\caching\ModelCache;
-use common\models\StudentResultCorrection;
 
 class StudentResultCorrection extends BaseStudentResultCorrection
 {
@@ -243,7 +242,8 @@ class StudentResultCorrection extends BaseStudentResultCorrection
                     $model->student_fee_id = $studentFeeId;
                     $model->created_by = $studentId;
                     $model->status = $status;
-                    
+                    $model->exam_year = \common\models\AcademicYear::getActiveAcademicYearCode(\common\models\Stream::STREAM_1CODE);
+                    $model->exam_block = \common\models\Block::BLOCK_1CODE;
                     $existSameEntry = self::findByStudentId($studentId, [
                                 'resultCorrectionId' => $val->result_correction_id,
                                 'studentFeeId' => $studentFeeId,
@@ -259,7 +259,7 @@ class StudentResultCorrection extends BaseStudentResultCorrection
                         self::sendReceiptEmail($studentResultCorrectionId, $val->result_correction_id);
                     }
                 }
-                catch (Exception $ex) {
+                catch (\Exception $ex) {
                     return false;
                 }
             }
@@ -343,7 +343,7 @@ class StudentResultCorrection extends BaseStudentResultCorrection
                 return $model->id;
             }
         }
-        catch (Exception $ex) {
+        catch (\Exception $ex) {
             throw $ex;
         }
         return FALSE;

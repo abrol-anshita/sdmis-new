@@ -39,6 +39,7 @@ class Transaction extends BaseTransaction
     const PAYMENT_TYPE_CSC = 'CSC';
     const PAYMENT_TYPE_BOI = 'BOI';
     const PAYMENT_TYPE_BULK = 'BULK_TRANSACTION';
+    const PAYMENT_TYPE_OFFLINE = 'OFFLINE';
 
     const PAYMENT_SUCCESS = 'success';
     const PAYMENT_FAILURE = 'failure';
@@ -166,6 +167,10 @@ class Transaction extends BaseTransaction
 
         if (isset($params['type'])) {
             $modelAQ->andWhere($tableName . '.type =:type', [':type' => $params['type']]);
+        }
+
+        if (isset($params['notType'])) {
+            $modelAQ->andWhere($tableName . '.type != :notType', [':notType' => $params['notType']]);
         }
 
         if (isset($params['payStatus'])) {
@@ -413,6 +418,7 @@ class Transaction extends BaseTransaction
             'payStatus' => [self::TYPE_STATUS_PAID, self::TYPE_STATUS_FAILED],
             'joinStudentFee' => 'innerJoin',
             'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
+            'notType' => Transaction::PAYMENT_TYPE_OFFLINE
         ];
         if (!empty($params['paidOnly']) && $params['paidOnly'] == true) {
             $queryParams['payStatus'] = self::TYPE_STATUS_PAID;
@@ -1312,7 +1318,7 @@ class Transaction extends BaseTransaction
         if (empty($model) || empty($studentModel)) {
             return false;
         }
-
+        
         $studentFeesModel = StudentFee::findById($model->student_fees_id, [
             'resultFormat' => caching\ModelCache::RETURN_TYPE_OBJECT,
         ]);
@@ -1385,19 +1391,23 @@ class Transaction extends BaseTransaction
                 }
             } 
             elseif ($studentFeesModel->module == StudentFee::MODULE_RECHECK_FEE) {
+                $applied_date = date('Y-m-d',$model->created_on);
+                
                 $data = \yii\helpers\Json::decode($studentFeesModel->other_details);
                 if (!empty($data['submittedSubjects'])) {
                     if (!empty($data['publicExam']) && $data['publicExam'] == true) {
-                        StudentRecheckSubject::savePublicExamData($data['submittedSubjects'], $studentId, [
+                        StudentSubjectRecheck::savePublicExamData($data['submittedSubjects'], $studentId, [
                             'feeId' => $studentFeesModel->id,
                             'examYear' => $data['examYear'],
                             'accountSubHead' => $studentFeesModel->account_sub_head,
+                            'appliedDate' => $applied_date
                         ]);
                     } else {
-                        StudentRecheckSubject::saveData($data['submittedSubjects'], $studentId, [
+                        StudentSubjectRecheck::saveOnDemandData($data['submittedSubjects'], $studentId, [
                             'feeId' => $studentFeesModel->id,
                             'examYear' => $data['examYear'],
                             'accountSubHead' => $studentFeesModel->account_sub_head,
+                            'appliedDate' => $applied_date
                         ]);
                     }
                 }

@@ -218,8 +218,44 @@ $showSearchCls = (isset($searchParams['StudentResultCorrectionSearch']) && array
                 </div>
             </div>
         </div>
-                
-
+        <div class="form-grider design1">
+            <div class="cop-form--container">
+                <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+               
+                    <?=
+                        $form->field($model, 'exam_year', [
+                            'template' => "{label}\n{input}\n{hint}\n{error}",
+                        ])
+                        ->dropDownList(
+                            \common\models\AcademicYear::getAcademicYearDropdown([
+                                'disallowStatus' => true,
+                                'isAllowFilter' => 1]), ['class' => 'chzn-select', 'prompt' => 'Select Exam Year']
+                            )->label(FALSE);
+                    ?>
+                   
+                </div>
+            </div>
+        </div>
+        <div class="form-grider design1">
+            <div class="cop-form--container">
+                <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+               
+                    <?=
+                        $form->field($model, 'exam_block', [
+                            'template' => "{label}\n{input}\n{hint}\n{error}",
+                        ])
+                        ->dropDownList([
+                            \common\models\Block::BLOCK_1CODE => 'Block 1', 
+                            \common\models\Block::BLOCK_2CODE => 'Block 2'
+                            ]
+                            , ['class' => 'chzn-select', 'prompt' => 'Select Exam Block']
+                            )->label(FALSE);
+                    ?>
+                   
+                </div>
+            </div>
+        </div>   
+        
         <div class="action-button">
             <?= \yii\helpers\Html::submitButton('Search', ['class' => 'btn btn-primary adm-u-pad10_30 theme-button ml-3 mb-3', 'type' => 'submit']) ?>
 

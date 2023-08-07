@@ -9,13 +9,17 @@ use Yii;
  *
  * @property int $id
  * @property int $student_id
- * @property int|null $academic_year_code
- * @property int|null $block_code
+ * @property int $academic_year_code
+ * @property int $block_code
  * @property int $subject_code
  * @property string|null $exam_date
- * @property int|null $is_appear
  * @property int|null $created_on
  * @property int|null $modified_on
+ *
+ * @property AcademicYear $academicYearCode
+ * @property Block $blockCode
+ * @property Student $student
+ * @property Subject $subjectCode
  */
 class StudentExamSubject extends \yii\db\ActiveRecord
 {
@@ -33,10 +37,15 @@ class StudentExamSubject extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [['student_id', 'subject_code'], 'required'],
-            [['student_id', 'academic_year_code', 'block_code', 'subject_code', 'is_appear', 'created_on', 'modified_on'], 'integer'],
+            [['student_id', 'academic_year_code', 'block_code', 'subject_code'], 'required'],
+            [['student_id', 'academic_year_code', 'block_code', 'subject_code', 'created_on', 'modified_on'], 'integer'],
             [['exam_date'], 'safe'],
-            [['student_id', 'subject_code'], 'unique', 'targetAttribute' => ['student_id', 'subject_code']],
+            [['academic_year_code', 'block_code', 'student_id', 'subject_code'], 'unique', 'targetAttribute' => ['academic_year_code', 'block_code', 'student_id', 'subject_code']],
+            [['student_id', 'academic_year_code', 'block_code', 'subject_code'], 'unique', 'targetAttribute' => ['student_id', 'academic_year_code', 'block_code', 'subject_code']],
+            [['academic_year_code'], 'exist', 'skipOnError' => true, 'targetClass' => AcademicYear::class, 'targetAttribute' => ['academic_year_code' => 'code']],
+            [['block_code'], 'exist', 'skipOnError' => true, 'targetClass' => Block::class, 'targetAttribute' => ['block_code' => 'code']],
+            [['student_id'], 'exist', 'skipOnError' => true, 'targetClass' => Student::class, 'targetAttribute' => ['student_id' => 'id']],
+            [['subject_code'], 'exist', 'skipOnError' => true, 'targetClass' => Subject::class, 'targetAttribute' => ['subject_code' => 'code']],
         ];
     }
 
@@ -52,9 +61,48 @@ class StudentExamSubject extends \yii\db\ActiveRecord
             'block_code' => 'Block Code',
             'subject_code' => 'Subject Code',
             'exam_date' => 'Exam Date',
-            'is_appear' => 'Is Appear',
             'created_on' => 'Created On',
             'modified_on' => 'Modified On',
         ];
+    }
+
+    /**
+     * Gets query for [[AcademicYearCode]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getAcademicYearCode()
+    {
+        return $this->hasOne(AcademicYear::class, ['code' => 'academic_year_code']);
+    }
+
+    /**
+     * Gets query for [[BlockCode]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getBlockCode()
+    {
+        return $this->hasOne(Block::class, ['code' => 'block_code']);
+    }
+
+    /**
+     * Gets query for [[Student]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getStudent()
+    {
+        return $this->hasOne(Student::class, ['id' => 'student_id']);
+    }
+
+    /**
+     * Gets query for [[SubjectCode]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getSubjectCode()
+    {
+        return $this->hasOne(Subject::class, ['code' => 'subject_code']);
     }
 }

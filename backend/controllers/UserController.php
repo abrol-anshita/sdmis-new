@@ -103,22 +103,19 @@ class UserController extends AdminController
         
         $model = new \backend\models\UserForm;
         $model->setScenario(\backend\models\UserForm::SCENARIO_CHANGE_PASSWORD);
-        
+        $userModel = $this->findByModel($guid);
         if (Yii::$app->request->isPost) {
-            if ($model->load(Yii::$app->request->post())) {
-                $userModel = $this->findByModel($guid);
-                $userModel->setPassword($model->password);
-                $userModel->save(true, ['password_hash']);
-                $this->setSuccessMessage('User password has been updated successfully.');
+            $postParams = Yii::$app->request->post();
+            if ($model->load($postParams) && $model->resetPassword($guid)) {
+                Yii::$app->session->setFlash('success', 'User Password has been changed successfully.');
                 return $this->redirect(\yii\helpers\Url::toRoute(['user/index']));
-            }
-            else {
-                $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
+            }else {
+                Yii::$app->session->setFlash('failed', 'Sorry, System cannot be allowed to use last 3 password again.');
+               
             }
         }
         return $this->render('_change-password', ['model' => $model]);
     }
-    
     public function actionProfile()
     {
         $userModel = $this->findByModel(Yii::$app->user->identity->guid);

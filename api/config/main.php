@@ -15,6 +15,11 @@ return [
             \Yii::$app->response->redirect($redirectUrl, 301)->send();
             \Yii::$app->end();
         }
+        if (\Yii::$app->maintenance->enable) {
+          \Yii::$app->catchAll = [
+                'maintenance/index',
+            ];  
+       }   
     },
     'modules' => [
         'v1' => [

@@ -13,7 +13,7 @@ class ResetPasswordForm extends Model
 {
     public $password;
     public $confirm_password;
-
+    public $google_recapcha_response;
     /**
      * @var \common\models\Student
      */
@@ -42,11 +42,25 @@ class ResetPasswordForm extends Model
     /**
      * {@inheritdoc}
      */
+    public function beforeValidate()
+    {
+
+        //Verify Re-Captcha only for Production Environments
+        if (!\components\Helper::isDevlopmentApplication()) {
+            $googleValidation = $this->validateGoogleReCaptcha($this->google_recapcha_response);
+            if(!$googleValidation){
+                return false;
+            }
+        }
+
+        return parent::beforeValidate();
+    }
+    
     public function rules()
     {
         return [
             [['password', 'confirm_password'], 'required'],
-            ['password', 'match', 'pattern' => Helper::passwordRegex(), 'message' => 'Password must be 8 chanacter long, contain at least one lower and upper case chanacter, one special character and a digit.'],
+            ['password', 'match', 'pattern' => Helper::passwordRegex(), 'message' => 'Password must be 8 character long, contain at least one lower and upper case character, one special character and a digit.'],
             ['confirm_password', 'compare', 'compareAttribute' => 'password'],
         ];
     }
@@ -59,9 +73,21 @@ class ResetPasswordForm extends Model
     public function resetPassword()
     {
         $user = $this->_user;
+        $user->password=$this->confirm_password;
         $user->setPassword($this->password);
         $user->removePasswordResetToken();
 
-        return $user->save(false, ['password_hash', 'password_reset_token']);
+        return $user->save(true);
+        }
+
+    
+    public function validateGoogleReCaptcha($token)
+    {
+        $response =  Yii::$app->googleReCaptcha->verify($token);
+        if(!$response){
+            $this->addError('googleReCaptcha', 'Google Re-Captcha Verfication Failed.');
+        }
+        return $response;
     }
+
 }
