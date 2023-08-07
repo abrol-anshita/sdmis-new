@@ -2720,8 +2720,13 @@ class Student extends BaseStudent implements IdentityInterface
                 }
                 
                 $dummyData = $model->getAllStudentChildData($model);
-               
-                $modified = max($dummyData['studentModified']);
+                
+                if(!empty($dummyData['studentModified'])){
+                    $modified = max($dummyData['studentModified']);
+                }
+                else{
+                    $modified = $model->modified_on;
+                }
                 // save data in deleted_paid_student table
                 $deletedStudent = new \common\models\LogStudentDelete;
                 $deletedStudent->name = $model->name;
