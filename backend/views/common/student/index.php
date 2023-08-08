@@ -419,7 +419,7 @@
                                     'header' => 'Action',
                                     'class' => 'yii\grid\ActionColumn',
                                     'visibleButtons'=>[
-                                        'view' => !Yii::$app->user->hasAccountantRole(),
+                                        //'view' => !Yii::$app->user->hasAccountantRole(),
                                         'delete' => (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()),
                                         'hall-ticket' => (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasOnDemandMakerRole() || Yii::$app->user->hasOnDemandCheckerRole()),
                                         'id-card' => Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasOnDemandMakerRole() || Yii::$app->user->hasOnDemandCheckerRole(),
