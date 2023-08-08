@@ -110,6 +110,9 @@ class StudentController extends \backend\controllers\AdminController
         if (Yii::$app->user->hasMediaUserRole()) {
             $allowActions = ['student-video-screen', 'approve-reject-video'];
         }
+        if(Yii::$app->user->hasAccountantRole()){
+            $allowActions = ['view-details','schedule'];
+        }
         
         if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole()) {
             if (Yii::$app->controller->id == "student" && !\yii\helpers\ArrayHelper::isIn($action->id, $allowActions)) {
