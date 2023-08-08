@@ -204,7 +204,6 @@ $params = serialize($params);
                                     <td style="width:8%; border-left: solid 0.264583333mm #000000; font-size:11pt;  font-weight:bold; padding:2mm; font-weight:bold; text-align:left;">Result</td>
                                 </tr>
                                 <?php foreach ($resultSubjects as $subject): ?>
-
                                     <tr> 
                                         <td style="width:20%; font-size:9pt; border-top: solid 0.264583333mm #000000;  padding:2mm; font-weight:bold; text-align:left;"><?= $subject['subject_code'] ?></td>
                                         <td style="width:40%; border-top: solid 0.264583333mm #000000;  border-left: solid 0.264583333mm #000000; font-size:9pt; padding:2mm; font-weight:bold; text-align:left;" align="center"><?= $subject['subjectName'] ?></td>
@@ -212,7 +211,8 @@ $params = serialize($params);
                                         <td style="width:8%; border-top: solid 0.264583333mm #000000;  border-left: solid 0.264583333mm #000000; font-size:9pt; padding:2mm; font-weight:bold; text-align:right;" align="right"><?= $subject['practical_marks'] ?></td>
                                         <td style="width:8%; border-top: solid 0.264583333mm #000000;  border-left: solid 0.264583333mm #000000; font-size:9pt; padding:2mm; font-weight:bold; text-align:right;" align="right"><?= $subject['tma_marks'] ?></td>
                                         <td style="width:8%; border-top: solid 0.264583333mm #000000;  border-left: solid 0.264583333mm #000000; font-size:9pt; padding:2mm; font-weight:bold; text-align:right;" align="right"><?= $subject['total_marks'] ?></td>
-                                        <td style="width:8%; border-top: solid 0.264583333mm #000000;  border-left: solid 0.264583333mm #000000; font-size:9pt; padding:2mm; font-weight:bold; text-align:left;" align="center"><?= \result\models\ResultSubject::getResultOutcome($subject['is_result']) ?></td>
+                                        <td style="width:8%; border-top: solid 0.264583333mm #000000;  border-left: solid 0.264583333mm #000000; font-size:9pt; padding:2mm; font-weight:bold; text-align:right;" align="right"><?= $subject['total_marks'] ?></td>
+                                        <!-- <td style="width:8%; border-top: solid 0.264583333mm #000000;  border-left: solid 0.264583333mm #000000; font-size:9pt; padding:2mm; font-weight:bold; text-align:left;" align="center"><?= \result\models\ResultSubject::getResultOutcome($subject['is_result']) ?></td> -->
                                     </tr>
                                 <?php endforeach; ?>
                                 <tr> 
@@ -262,7 +262,7 @@ $params = serialize($params);
                 <tr><td colspan="2"  height="10px"></td></tr>
                 <tr>
                     <td colspan="2"  style="text-align: center; font-size: 9pt; color: #000000;">
-                        P -- Passed, AB -- Absent, SYC -- Subject Yet to be Cleared, SYCT -- Subject Yet to be Cleared in Theory, SYCP -- Subject Yet to be Cleared in Practical, TMA -- Tutor Marked Assignments 
+                        P -- Passed, NC -- Not computable as the required data for result calculation is unavailable, AB -- Absent, SYC -- Subject Yet to be Cleared, SYCT -- Subject Yet to be Cleared in Theory, SYCP -- Subject Yet to be Cleared in Practical, TMA -- Tutor Marked Assignments  IMPR -- Pass and Appeared for Improvement  ADDL -- Pass and Appeared for Additional Subject, RW -- Result Withheld, RL -- Result Later, SF - Short Fee pending, UFM -- Unfair Means Case.
                     </td>
                 </tr>
                 <tr><td colspan="2"  height="10px"></td></tr>

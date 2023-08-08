@@ -300,7 +300,7 @@ class BulkTransaction extends BaseBulkTransaction
                         'is_consumed' => self::IS_CONSUMED_YES,
                         'response' => \yii\helpers\Json::encode($response),
                         'is_processed' => self::IS_PROCESSED,
-                        'modified_by' => Yii::$app->user->id
+                        // 'modified_by' => Yii::$app->user->id
                     ];
                     
                     BulkTransaction::updateAll($updateAttr, 'id=:id', [':id' => $model->id]);
@@ -323,7 +323,7 @@ class BulkTransaction extends BaseBulkTransaction
                     'is_processed' => self::IS_PROCESSED,
                     'response' => !empty($response) ? \yii\helpers\Json::encode($response) : NULL,
                     'gateway_id' => !empty($response['mihpayid']) ? $response['mihpayid'] : NULL,
-                    'modified_by' => Yii::$app->user->id,
+                    // 'modified_by' => Yii::$app->user->id,
                 ], 'transaction_id =:transactionId', [':transactionId' => $txnId]);
             }
         }
@@ -379,7 +379,7 @@ class BulkTransaction extends BaseBulkTransaction
                         'is_consumed' => self::IS_CONSUMED_YES,
                         'response' => \yii\helpers\Json::encode($response),
                         'is_processed' => self::IS_PROCESSED,
-                        'modified_by' => Yii::$app->user->id
+                        // 'modified_by' => Yii::$app->user->id
                     ];
                     
                     BulkTransaction::updateAll($updateAttr, 'id=:id', [':id' => $model->id]);
@@ -402,7 +402,7 @@ class BulkTransaction extends BaseBulkTransaction
                     'is_processed' => self::IS_PROCESSED,
                     'response' => !empty($response) ? \yii\helpers\Json::encode($response) : NULL,
                     'gateway_id' => !empty($response['mihpayid']) ? $response['mihpayid'] : NULL,
-                    'modified_by' => Yii::$app->user->id,
+                    // 'modified_by' => Yii::$app->user->id,
                 ], 'transaction_id =:transactionId', [':transactionId' => $pendingTransactionId]);
             }
         }

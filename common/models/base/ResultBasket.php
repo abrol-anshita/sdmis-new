@@ -7,6 +7,7 @@ use Yii;
 /**
  * This is the model class for table "result_basket".
  *
+ * @property int $id
  * @property string|null $OLROLL9
  * @property string|null $OLROLL
  * @property string|null $OLSUB1
@@ -84,21 +85,10 @@ use Yii;
  * @property string|null $BDATE
  * @property string|null $BDATE1
  * @property string|null $BDATE2
- * @property int|null $stat_sub1
- * @property int|null $stat_sub2
- * @property int|null $stat_sub3
- * @property int|null $stat_sub4
- * @property int|null $stat_sub5
- * @property int|null $stat_sub6
- * @property int|null $stat_sub7
- * @property int|null $account_sub_head
- * @property int|null $year
- * @property string|null $result_date
  * @property int|null $is_processed
  * @property int|null $beanstalk_job_id
  * @property string|null $pros_error
  * @property int|null $result_stats_id
- * @property int $id
  */
 class ResultBasket extends \yii\db\ActiveRecord
 {
@@ -116,8 +106,7 @@ class ResultBasket extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [['stat_sub1', 'stat_sub2', 'stat_sub3', 'stat_sub4', 'stat_sub5', 'stat_sub6', 'stat_sub7', 'account_sub_head', 'year', 'is_processed', 'beanstalk_job_id', 'result_stats_id'], 'integer'],
-            [['result_date'], 'safe'],
+            [['is_processed', 'beanstalk_job_id', 'result_stats_id'], 'integer'],
             [['pros_error'], 'string'],
             [['OLROLL9'], 'string', 'max' => 11],
             [['OLROLL'], 'string', 'max' => 20],
@@ -144,6 +133,7 @@ class ResultBasket extends \yii\db\ActiveRecord
     public function attributeLabels()
     {
         return [
+            'id' => 'ID',
             'OLROLL9' => 'Olroll 9',
             'OLROLL' => 'Olroll',
             'OLSUB1' => 'Olsub 1',
@@ -221,21 +211,10 @@ class ResultBasket extends \yii\db\ActiveRecord
             'BDATE' => 'Bdate',
             'BDATE1' => 'Bdate 1',
             'BDATE2' => 'Bdate 2',
-            'stat_sub1' => 'Stat Sub 1',
-            'stat_sub2' => 'Stat Sub 2',
-            'stat_sub3' => 'Stat Sub 3',
-            'stat_sub4' => 'Stat Sub 4',
-            'stat_sub5' => 'Stat Sub 5',
-            'stat_sub6' => 'Stat Sub 6',
-            'stat_sub7' => 'Stat Sub 7',
-            'account_sub_head' => 'Account Sub Head',
-            'year' => 'Year',
-            'result_date' => 'Result Date',
             'is_processed' => 'Is Processed',
             'beanstalk_job_id' => 'Beanstalk Job ID',
             'pros_error' => 'Pros Error',
             'result_stats_id' => 'Result Stats ID',
-            'id' => 'ID',
         ];
     }
 }
