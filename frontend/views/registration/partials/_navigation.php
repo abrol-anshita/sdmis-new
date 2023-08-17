@@ -453,16 +453,16 @@ use common\models\Student;
                                                         Download Receipt
                                                     </a> 
                                                 </li>
-                                                <li>
-                                                    <a href="<?= Url::toRoute(['/search']) ?>" target="_blank">
+                                                <!-- <li>
+                                                    <a href="</?= Url::toRoute(['/search']) ?>" target="_blank">
                                                     Practical Hall Ticket (March/April 2023)
                                                     </a>
-                                                </li> 
-                                                <li>
-                                                    <a href="<?= Url::toRoute(['/search']) ?>" target="_blank">
-                                                    Theory Hall Ticket(Tejaswini) (Public Exam - July/Aug 2023)
+                                                </li>  -->
+                                                <!-- <li>
+                                                    <a href="</?= Url::toRoute(['/search']) ?>" target="_blank">
+                                                    Theory Hall Ticket (Public Exam - April/May 2023)
                                                     </a>
-                                                </li> 
+                                                </li>  -->
                                             <?php endif; ?>
                                             <?php if (!Yii::$app->student->isGuest && StudentExamSubject::hasPaymentAccess(Yii::$app->student->identity->id)): ?>
                                                 <li class="">
