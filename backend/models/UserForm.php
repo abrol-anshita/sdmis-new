@@ -4,6 +4,8 @@ namespace backend\models;
 
 use Yii;
 use common\models\User;
+use common\models\UserConnection;
+use common\models\AuthItem;
 use common\models\caching\ModelCache;
 use components\Helper;
 
@@ -46,9 +48,10 @@ class UserForm extends \yii\base\Model
     {
         return [
             [['firstname', 'lastname', 'username', 'email', 'status'], 'required'],
+            ['role_id', 'each', 'rule' => ['string']],
             [['password', 'verifypassword','role_id' ], 'required', 'except' => self::SCENARIO_USER_UPDATE],
             [['password', 'verifypassword'], 'required', 'on' => self::SCENARIO_CHANGE_PASSWORD],
-            [['id', 'exam_center_code','regional_code', 'role_id', 'study_center_id', 'public_exam_center_code', 'student_capacity', 'is_overflow'], 'integer'],
+            [['id', 'exam_center_code','regional_code', 'study_center_id', 'public_exam_center_code', 'student_capacity', 'is_overflow'], 'integer'],
             ['regional_code', 'required', 'when' => function ($model) {
                     return ($model->role_id == '4' 
                             || $model->role_id == '9' 
@@ -111,10 +114,10 @@ class UserForm extends \yii\base\Model
     
     public function beforeValidate()
     {
-        $roleModel = \common\models\Role::findById($this->role_id);
-        if (isset($roleModel['name']) && $roleModel['name'] == \common\models\Role::ROLE_SUPERADMIN) {
-            $this->addError('role_id', 'Oops! You have selected invalid Role.');
-        }
+        // $roleModel = \common\models\Role::findById($this->role_id);
+        // if (isset($roleModel['name']) && $roleModel['name'] == \common\models\Role::ROLE_SUPERADMIN) {
+        //     $this->addError('role_id', 'Oops! You have selected invalid Role.');
+        // }
         return parent::beforeValidate();
     }
     
@@ -130,26 +133,51 @@ class UserForm extends \yii\base\Model
 
     public function save()
     {
-        
         $userId = (int) $this->id;
         $userGuid = $this->guid;
         $transaction = \Yii::$app->db->beginTransaction();
         try {
+            $role_id = null;
             if ($userId > 0) {
                 $model = User::findByGuid($userGuid, ['id' => $userId, 'resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
                 if ($model === NULL) {
                     throw new \components\exceptions\AppException("Oops! You trying to access user model doesn't exist.");
                 }
+                $role_id = $model->role_id;
             }
             else {
                 $model = new User;
                 $model->loadDefaultValues(TRUE);
             }
-
-            if (!$model->saveUser($this->attributes)) {
+            $attributes = $this->attributes;
+            unset($attributes['role_id']);
+            $attributes['role_id'] = $role_id;
+            if (!$model->saveUser($attributes)) {
                 $this->addErrors($model->getErrors());
                 return FALSE;
             }
+
+            if ($this->scenario == self::SCENARIO_USER_UPDATE) {
+                if (!empty($this->role_id)) {
+
+                    $auth = Yii::$app->authManager;
+                    $userRoles = $auth->getRolesByUser($this->id);
+                    $assignedRoles = (array_keys($userRoles));
+    
+                    $rolesToRevoke = array_diff($assignedRoles, $this->role_id);
+                    $rolesToAdd = array_diff($this->role_id, $assignedRoles);
+    
+                    foreach ($rolesToRevoke as $key => $val) {
+                        $auth->revoke($auth->getRole($val), $this->id);
+                    }
+                    foreach ($rolesToAdd as $key => $val) {
+                        $auth->assign($val, $this->id);
+                    }
+    
+                }  
+            }
+
+            
             
             if ($this->role_id == \common\models\Role::ROLE_REGIONALCENTER && !empty($this->regional_code)) {
                 //Delete Attach Role Before adding new Role
@@ -228,6 +256,20 @@ class UserForm extends \yii\base\Model
         $user->password = $this->password;
         $user->setPassword($this->password);
         return $user->save(true);
+    }
+
+    public function loadUserData(User $model)
+    {
+        $this->attributes = $model->attributes;
+        if ($model->id > 0) {
+            $auth = Yii::$app->authManager;
+            $userRoles = $auth->getRolesByUser($model->id);
+            if (!empty($userRoles)) {
+                //$this->role_id = array_shift($userRoles)->name;
+                $this->role_id = array_keys($userRoles);
+            }            
+        }
+
     }
     
 }

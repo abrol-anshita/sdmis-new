@@ -59,6 +59,7 @@ class UserController extends AdminController
         $model->setScenario(\backend\models\UserForm::SCENARIO_USER_UPDATE);
 
         // Bind User Role Also
+        $model->loadUserData($userModel);
         if($userModel->role_id == \common\models\Role::ROLE_COORDINATOR){
             $params = [
             'selectCols' => ['regional_code'],
@@ -84,6 +85,7 @@ class UserController extends AdminController
         $model->attributes = $userModel->attributes;
 
         if (Yii::$app->request->isPost) {
+            // echo '<pre>'; print_r($model); print_r(Yii::$app->request->post());die('ss');
             if ($model->load(Yii::$app->request->post()) && $model->validate() && $model->save()) {
                 $this->setSuccessMessage('User has been updated successfully.');
                 return $this->redirect(\yii\helpers\Url::toRoute(['user/index']));
