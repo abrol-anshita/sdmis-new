@@ -111,6 +111,13 @@
     }
     $this->registerJs('CommonStudentController.listing();');
    ?>
+    <?php
+        $selectPages = Yii::$app->params['paginationLimit'];
+        if(Yii::$app->session->has("_pageSize")) {
+        $selectPages =  Yii::$app->session->get("_pageSize");
+        }
+        $pages = [100,500];
+    ?>
 <div class="adm-c-mainContainer">
     <section class="adm-c-tableGrid  adm-c-tableGrid-xs design2">
         <div class="adm-c-tableGrid__wrapper">
@@ -130,6 +137,17 @@
         </div>
     </div>
     <?php endif;?>
+    <div class="adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col2 col2--withButton p-2">
+        <div class="form-grider cop-form design1">
+            <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+                <select class="chzn-select js-pageSelect" name="StudentSearch[page_size]">
+                    <?php foreach ($pages as $page): ?>
+                        <option value="<?= $page ?>" <?= ($selectPages == $page)? "selected='selected'": ""?>><?= $page ?></option>
+                    <?php endforeach; ?>
+                </select>
+            </div>  
+        </div>
+    </div>
     <div class="adm-c-tableGrid__container adm-c-tableGrid__container--scrolling">
         <div class="table__structure table__structure-scrollable">
             <div class="table__structure__head"></div>
@@ -281,6 +299,15 @@
                                     'sortLinkOptions' => ['class' => 'sort'],
                                     'value' => function($model) use($actionUrl){
                                         return '<a target="_blank" href="'.(isset($actionUrl) ? yii\helpers\Url::toRoute([$actionUrl, 'guid' => $model->guid]) : 'javascript:void(0);' ).'" class="link-blue">'.strtoupper($model->name).'</a>'; 
+                                    }
+                                ],
+                                [
+                                    'attribute' => 'father_name',
+                                    'label' => 'Father Name',
+                                    'filter' => false,
+                                    'sortLinkOptions' => ['class' => 'sort'],
+                                    'value' => function ($model) {
+                                        return (isset($model->father_name)) ? $model->father_name: '';
                                     }
                                 ],
                                 [

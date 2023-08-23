@@ -1983,6 +1983,13 @@ CommonStudentController.Listing = (function ($) {
         CommonStudentController.queueReference();
         CommonStudentController.changeStudyCenter();
         CommonStudentController.export();
+
+        $('.js-pageSelect').on('change', function(e){
+            var elem = $(this);
+            var pageSize = elem.val();
+            $('#studentsearch-page_size').val(pageSize);
+            $(".studentSearchBtn").trigger('click');
+        });
     };
     return {
         init: function () {
