@@ -73,6 +73,8 @@ class StudentSearch extends \common\models\Student
     public $recheckFeePaid = FALSE;
     public $ooscUnpaid = FALSE;
     public $vos_pay_status = FALSE;
+
+    public $page_size;
     
     const SHORT_FEE_PAID = 1;
     const SHORT_FEE_UNPAID = 2;
@@ -107,7 +109,7 @@ class StudentSearch extends \common\models\Student
             [['course_code', 'stream_code', 'state_code', 'medium_code', 'is_existing_learner', 'is_toc', 'is_deleted', 'status', 
                 'regional_code', 'study_center_id', 'is_books_sent', 'application_status', 'pay_status', 
                 'previous_board', 'short_fee','part_admission', 'doc_status', 'admission_type', 'academic_year_code', 
-                'verified_by', 'approved_by', 'applied_eservice', 'result_status', 'e_service_id', 'marksheet_received', 'form_step', 'admission_category', 'vos_pay_status','religion_id','is_special_category'], 'integer']
+                'verified_by', 'approved_by', 'applied_eservice', 'result_status', 'e_service_id', 'marksheet_received', 'form_step', 'admission_category', 'vos_pay_status','religion_id','is_special_category','page_size'], 'integer']
         ];
     }
 
@@ -136,11 +138,17 @@ class StudentSearch extends \common\models\Student
         if(isset($params['selectCols'])) {
            $query->select($params['selectCols']);
         }
+        $this->load($params);
+        $pageLimit = Yii::$app->params['paginationLimit'];
+        if (!empty($this->page_size)) {
+            $pageLimit = $this->page_size;
+            Yii::$app->session->set("_pageSize", $pageLimit);
+        }
         
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
             'pagination' => [
-                'pageSize' => Yii::$app->params['paginationLimit']
+                'pageSize' => $pageLimit
             ],
             'sort' => [
                 'attributes' => [
@@ -154,7 +162,7 @@ class StudentSearch extends \common\models\Student
             ]
         ]);
         
-        $this->load($params);
+        
         $query->andFilterWhere([
             'student.academic_year_code' => $this->academic_year_code,
             'student.course_code' => $this->course_code,

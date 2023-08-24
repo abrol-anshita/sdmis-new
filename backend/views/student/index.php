@@ -12,6 +12,7 @@ $this->params['breadcrumb'][] = ['label' => 'Dashboard', 'url' => Url::toRoute([
 $this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
 $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-search', 'url' => "javascript:;", 'class' => 'js-searchBreadcrumb'];
 
+$searchUrl = Yii::$app->controller->id . '/' . Yii::$app->controller->action->id;
 ?>
 <?= \backend\widgets\breadcrumb\BreadcrumbWidget::widget() ?>
 
@@ -29,7 +30,8 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
                 'dataProvider' => $dataProvider,
                 'title' => $this->title,
                 'url' => 'student',
-                'actionUrl' => 'student/view-details'
+                'actionUrl' => 'student/view-details',
+                'searchUrl' => $searchUrl,
             ]);
             ?>
         </div>
