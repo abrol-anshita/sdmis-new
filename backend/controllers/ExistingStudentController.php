@@ -3,7 +3,7 @@
 namespace backend\controllers;
 
 use Yii;
-use common\models\Permission;
+use common\models\AuthItem;
 use common\models\Student;
 use common\models\StudentSubject;
 use common\models\ExistingStudent;
@@ -20,7 +20,7 @@ class ExistingStudentController extends AdminController
 {
     public function beforeAction($action)
     {
-        if (!Yii::$app->user->hasModulePermission(Permission::EXISTING_STUDENT)) {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::EXISTING_STUDENT)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
 

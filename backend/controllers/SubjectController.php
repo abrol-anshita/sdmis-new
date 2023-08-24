@@ -5,7 +5,7 @@ namespace backend\controllers;
 use Yii;
 use common\models\Subject;
 use common\models\caching\ModelCache;
-use common\models\Permission;
+use common\models\AuthItem;
 
 /**
  * Description of SubjectController
@@ -16,7 +16,7 @@ class SubjectController extends AdminController
 {
     public function beforeAction($action)
     {
-        if (!Yii::$app->user->hasModulePermission(Permission::SUBJECT)) {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::SUBJECT_VIEW)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         return parent::beforeAction($action);
@@ -35,7 +35,7 @@ class SubjectController extends AdminController
 
     public function actionSave($guid = NULL)
     {
-        if (!Yii::$app->user->hasModulePermission(Permission::SUBJECT)) {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::SUBJECT_ADD)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         if($guid !== NULL) {
@@ -61,7 +61,7 @@ class SubjectController extends AdminController
 
     public function actionDelete($guid)
     {
-        if (!Yii::$app->user->hasModulePermission(Permission::SUBJECT)) {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::SUBJECT_DELETE)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }  
         try {
@@ -81,7 +81,7 @@ class SubjectController extends AdminController
     
     public function actionStatus($guid)
     {
-        if (!Yii::$app->user->hasModulePermission(Permission::SUBJECT)) {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::SUBJECT_EDIT)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         try {

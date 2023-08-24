@@ -10,7 +10,7 @@ namespace backend\controllers;
 
 use Yii;
 use yii\web\UploadedFile;
-use common\models\Permission;
+use common\models\AuthItem;
 use backend\models\ExportForm;
 use common\models\caching\ModelCache;
 
@@ -21,6 +21,15 @@ use common\models\caching\ModelCache;
  */
 class ExportController extends AdminController
 {
+
+    public function beforeAction($action)
+    {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::EXPORT_STUDENT)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        return parent::beforeAction($action);
+    }
+
     public function actionIndex()
     {
         $model = new ExportForm;

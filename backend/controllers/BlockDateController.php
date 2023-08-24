@@ -5,7 +5,7 @@ namespace backend\controllers;
 use Yii;
 use common\models\BlockDate;
 use common\models\caching\ModelCache;
-use common\models\Permission;
+use common\models\AuthItem;
 
 /**
  * Description of BlockDateController
@@ -16,7 +16,7 @@ class BlockDateController extends AdminController
 {
     public function beforeAction($action)
     {
-        if (!Yii::$app->user->hasModulePermission(Permission::BLOCK_DATE)) {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::BLOCK_DATE_VIEW)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         return parent::beforeAction($action);
@@ -24,6 +24,9 @@ class BlockDateController extends AdminController
 
     public function actionIndex()
     {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::BLOCK_DATE_VIEW)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $searchModel = new \common\models\search\BlockDateSearch();
         $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
 
@@ -35,7 +38,7 @@ class BlockDateController extends AdminController
 
     public function actionSave($streamCode = NULL, $blockCode = NULL, $academicYearCode = NULL)
     {
-        if (!Yii::$app->user->hasModulePermission(Permission::BLOCK_DATE)) {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::BLOCK_DATE_ADD)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         
@@ -63,7 +66,7 @@ class BlockDateController extends AdminController
 
     public function actionDelete($streamCode = NULL, $blockCode = NULL, $academicYearCode = NULL)
     {
-        if (!Yii::$app->user->hasModulePermission(Permission::BLOCK_DATE)) {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::BLOCK_DATE_DELETE)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
 
@@ -83,7 +86,7 @@ class BlockDateController extends AdminController
 
     public function actionStatus($streamCode = NULL, $blockCode = NULL, $academicYearCode = NULL)
     {
-        if (!Yii::$app->user->hasModulePermission(Permission::BLOCK_DATE)) {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::BLOCK_DATE_EDIT)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         try {

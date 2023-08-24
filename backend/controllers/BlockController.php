@@ -2,6 +2,7 @@
 
 namespace backend\controllers;
 
+use common\models\AuthItem;
 use Yii;
 use common\models\Block;
 use common\models\search\BlockSearch;
@@ -17,7 +18,7 @@ class BlockController extends AdminController
 {
     public function beforeAction($action)
     {
-        if (!Yii::$app->user->hasModulePermission(Permission::BLOCK)) {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::BLOCK_VIEW)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
 
@@ -30,6 +31,9 @@ class BlockController extends AdminController
      */
     public function actionIndex()
     {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::BLOCK_VIEW)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $searchModel = new BlockSearch();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
 
@@ -41,7 +45,7 @@ class BlockController extends AdminController
     
     public function actionSave($guid = NULL)
     {
-        if (!Yii::$app->user->hasModulePermission(Permission::BLOCK)) {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::BLOCK_ADD)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         if($guid !== NULL) {
@@ -67,7 +71,7 @@ class BlockController extends AdminController
 
     public function actionDelete($guid)
     {
-        if (!Yii::$app->user->hasModulePermission(Permission::BLOCK)) {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::BLOCK_DELETE)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         try {
@@ -86,7 +90,7 @@ class BlockController extends AdminController
 
     public function actionStatus($guid)
     {
-        if (!Yii::$app->user->hasModulePermission(Permission::BLOCK)) {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::BLOCK_EDIT)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         try {

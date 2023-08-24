@@ -7,7 +7,7 @@ use Yii;
 use common\models\StudentEservice;
 use common\models\caching\ModelCache;
 use common\models\MessageTemplate;
-use common\models\Permission;
+use common\models\AuthItem;
 use common\models\StudentActivity;
 
 /**
@@ -24,10 +24,10 @@ class StudentEserviceController extends AdminController
     {
         //This is use in ajax calls
         $allowActions = [];
-        if (!Yii::$app->user->hasModulePermission(Permission::STUDENT_ESERVICE)) {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::STUDENT_ESERVICE)) {
             //throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
-        if (!Yii::$app->user->hasStudentEserviceViewerRole(Permission::STUDENT_ESERVICE)) {
+        if (!Yii::$app->user->hasStudentEserviceViewerRole(AuthItem::STUDENT_ESERVICE)) {
             $allowActions = ['call-student'];
         }
         return parent::beforeAction($action);
@@ -48,7 +48,7 @@ class StudentEserviceController extends AdminController
 
     public function actionStatus($guid)
     {
-        if (!Yii::$app->user->hasModulePermission(Permission::STUDENT_ESERVICE)) {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::STUDENT_ESERVICE)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
 

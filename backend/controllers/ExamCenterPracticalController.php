@@ -45,6 +45,9 @@ class ExamCenterPracticalController extends AdminController
 
     public function actionEdit($guid)
     {
+        if (!Yii::$app->user->hasAdminRole()) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $examCenterModel = $this->__validateExamCenterModel(['guid' => $guid], TRUE);
         $model = new ExamCenterPracticalForm;
         $model->attributes = $examCenterModel->attributes;

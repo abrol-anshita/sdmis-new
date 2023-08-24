@@ -46,7 +46,8 @@ class UserSearch extends User
     public function search($params)
     {
         $query = User::find()
-                ->innerJoin('role', 'role.id = user.role_id')
+                // ->innerJoin('role', 'role.id = user.role_id')
+                ->leftJoin('role', 'role.id = user.role_id')
                 ->select(['user.*'])
                 ->where('user.is_deleted = :isDeleted', [':isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO]);
 

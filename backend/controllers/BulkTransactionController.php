@@ -10,7 +10,7 @@ namespace backend\controllers;
 
 use Yii;
 use backend\controllers\AdminController;
-use common\models\Permission;
+use common\models\AuthItem;
 use common\models\BulkTransaction;
 use common\models\search\BulkTransactionSearch;
 use common\models\caching\ModelCache;

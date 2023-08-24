@@ -6,6 +6,7 @@ use Yii;
 use common\models\MstEvent;
 use common\models\caching\ModelCache;
 use common\models\search\EventSearch;
+use common\models\AuthItem;
 use yii\web\UploadedFile;
 
 /**
@@ -15,6 +16,14 @@ use yii\web\UploadedFile;
  */
 class EventController extends AdminController
 {
+    public function beforeAction($action)
+    {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::EVENT_VIEW)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        return parent::beforeAction($action);
+    }
+    
     public function actionIndex()
     {
         $searchModel = new EventSearch;
@@ -28,6 +37,9 @@ class EventController extends AdminController
     
     public function actionSave($guid = NULL)
     {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::EVENT_ADD)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         
         if($guid !== NULL) {
             $model = MstEvent::findByGuid($guid, [
@@ -69,6 +81,9 @@ class EventController extends AdminController
 
     public function actionDelete($guid)
     {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::EVENT_DELETE)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $model = MstEvent::findByGuid($guid, [
             'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
         ]);
@@ -89,6 +104,9 @@ class EventController extends AdminController
 
     public function actionStatus($guid)
     {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::EVENT_EDIT)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         try {
             $model = MstEvent::findByGuid($guid, [
                 'resultFormat' => ModelCache::RETURN_TYPE_OBJECT

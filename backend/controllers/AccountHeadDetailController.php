@@ -5,7 +5,7 @@ use Yii;
 use common\models\AccountHeadDetail;
 use common\models\search\AccountHeadDetailSearch;
 use common\models\caching\ModelCache;
-use common\models\Permission;
+use common\models\AuthItem;
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -19,8 +19,20 @@ use common\models\Permission;
  */
 class AccountHeadDetailController extends AdminController 
 {
+    public function beforeAction($action)
+    {
+        if (!Yii::$app->user->can(AuthItem::ACCOUNT_HEAD_VIEW)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+
+        return parent::beforeAction($action);
+    }
+    
     public function actionIndex($accountHeadCode)
     {
+        if (!Yii::$app->user->can(AuthItem::ACCOUNT_HEAD_VIEW)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         
         $searchModel = new AccountHeadDetailSearch();
         $searchModel->account_head_code = $accountHeadCode;
@@ -37,6 +49,9 @@ class AccountHeadDetailController extends AdminController
     }
     public function actionSave($guid = NULL)
     {
+        if (!Yii::$app->user->can(AuthItem::ACCOUNT_HEAD_ADD)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
      
         if($guid !== NULL) {
             $model = AccountHeadDetail::findByGuid($guid, [
@@ -66,6 +81,9 @@ class AccountHeadDetailController extends AdminController
     }
      public function actionUpdate($guid = NULL)
     {
+        if (!Yii::$app->user->can(AuthItem::ACCOUNT_HEAD_EDIT)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         if($guid == NULL) {
             throw new \yii\web\HttpException("Invalid ID!");
         }
@@ -94,6 +112,9 @@ class AccountHeadDetailController extends AdminController
 
     public function actionDelete($guid)
     {
+        if (!Yii::$app->user->can(AuthItem::ACCOUNT_HEAD_DELETE)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         
         $model = AccountHeadDetail::findByGuid($guid, [
             'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
@@ -117,6 +138,9 @@ class AccountHeadDetailController extends AdminController
     }
     public function actionStatus($guid)
     {
+        if (!Yii::$app->user->can(AuthItem::ACCOUNT_HEAD_EDIT)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         
         try {
             $model = AccountHeadDetail::findByGuid($guid, [

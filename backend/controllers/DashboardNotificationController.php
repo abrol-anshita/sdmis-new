@@ -8,7 +8,7 @@
 namespace backend\controllers;
 
 Use Yii;
-use common\models\Permission;
+use common\models\AuthItem;
 use common\models\DashboardNotification;
 use common\models\search\DashboardNotificationSearch;
 use common\models\caching\ModelCache;

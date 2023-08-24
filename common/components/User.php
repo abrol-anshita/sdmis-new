@@ -19,6 +19,7 @@ class User extends \yii\web\User
     private $_examCenter;
     private $_regionalCenter;
     private $_studyCentre;
+    private $_userRoles;
 
     
     public function beforeLogin( $identity, $cookieBased, $duration )
@@ -65,12 +66,12 @@ class User extends \yii\web\User
 
     public function hasAdminRole()
     {
-
-        return $this->hasRole(AuthItem::ROLE_ADMIN);
-
         if ($this->hasSuperAdminRole()) {
             return TRUE;
         }
+
+        return $this->hasRole(AuthItem::ROLE_ADMIN);
+
         return ($this->getIdentity()->role_id === Role::ROLE_ADMIN) ? TRUE : FALSE;
     }
 
@@ -419,7 +420,7 @@ class User extends \yii\web\User
 
         // check if superadmin
         if (ArrayHelper::isIn(AuthItem::ROLE_SUPERADMIN, $this->_userRoles)) {
-            return true;
+            // return true;
         }
 
         return ArrayHelper::isIn($role, $this->_userRoles);

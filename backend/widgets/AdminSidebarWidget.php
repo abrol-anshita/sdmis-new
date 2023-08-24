@@ -2,7 +2,7 @@
 
 namespace backend\widgets;
 
-use common\models\Permission;
+use common\models\AuthItem;
 use common\models\StudyCenter;
 use Yii;
 use yii\base\Widget;
@@ -21,7 +21,6 @@ class AdminSidebarWidget extends Widget
     {
 
         parent::init();
-        
         if (Yii::$app->user->hasAdminRole()) {
             $this->adminMenu();
         } else if (Yii::$app->user->hasExamCenterRole()) {
@@ -382,7 +381,7 @@ class AdminSidebarWidget extends Widget
 
         ];
 
-        if (Yii::$app->user->hasModulePermission(Permission::STUDENT)) {
+        if (Yii::$app->user->hasModulePermission(AuthItem::STUDENT)) {
             $this->menu['student'] = [
                 'icon' => 'fa fa-graduation-cap',
                 'url' => 'javascript:void()',
@@ -541,42 +540,42 @@ class AdminSidebarWidget extends Widget
                 ],
             ];
         }
-        if (Yii::$app->user->hasModulePermission(Permission::USER)) {
+        if (Yii::$app->user->hasModulePermission(AuthItem::USER)) {
             $this->menu['user'] = [
                 'icon' => 'fa fa-users',
                 'url' => Url::toRoute(['/user/index']),
                 'name' => 'User Manager',
             ];
         }
-        if (Yii::$app->user->hasModulePermission(Permission::STUDY_CENTER)) {
+        if (Yii::$app->user->hasModulePermission(AuthItem::STUDY_CENTER)) {
             $this->menu['study-center'] = [
                 'icon' => 'fas fa-tv',
                 'url' => Url::toRoute(['/study-center/index']),
                 'name' => 'Study Center',
             ];
         }
-        if (Yii::$app->user->hasModulePermission(Permission::REGIONAL_CENTER)) {
+        if (Yii::$app->user->hasModulePermission(AuthItem::REGIONAL_CENTER)) {
             $this->menu['regional'] = [
                 'icon' => 'fas fa-tv',
                 'url' => Url::toRoute(['/regional/index']),
                 'name' => 'Regional Center',
             ];
         }
-        if (Yii::$app->user->hasModulePermission(Permission::EXISTING_STUDENT)) {
+        if (Yii::$app->user->hasModulePermission(AuthItem::EXISTING_STUDENT)) {
             $this->menu['existing-student'] = [
                 'icon' => 'fas fa-tv',
                 'url' => Url::toRoute(['/existing-student/index']),
                 'name' => 'Existing Student',
             ];
         }
-        if (Yii::$app->user->hasModulePermission(Permission::EXAM_CENTER)) {
+        if (Yii::$app->user->hasModulePermission(AuthItem::EXAM_CENTER)) {
             $this->menu['exam-center'] = [
                 'icon' => 'fas fa-tv',
                 'url' => Url::toRoute(['/exam-center/index']),
                 'name' => 'Exam Center',
             ];
         }
-        //if (Yii::$app->user->hasModulePermission(Permission::STUDENT_ESERVICE)) {
+        //if (Yii::$app->user->hasModulePermission(AuthItem::STUDENT_ESERVICE)) {
         $this->menu['student-eservice'] = [
             'icon' => 'fa fa-universal-access',
             'url' => Url::toRoute(['/student-eservice/index']),
@@ -1406,8 +1405,9 @@ class AdminSidebarWidget extends Widget
                     ],
                     [
                         'icon' => 'fa fa fa-key',
-                        'url' => Url::toRoute(['/role']),
-                        'name' => 'User Groups',
+                        // 'url' => Url::toRoute(['/role']),
+                        'url' => Url::toRoute(['/auth-item']),
+                        'name' => 'User Roles',
                     ],
                     [
                         'icon' => 'fa fa-list',

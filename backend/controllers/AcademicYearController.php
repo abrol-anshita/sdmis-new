@@ -5,6 +5,7 @@ namespace backend\controllers;
 use Yii;
 use common\models\Permission;
 use common\models\AcademicYear;
+use common\models\AuthItem;
 use common\models\caching\ModelCache;
 
 /**
@@ -16,7 +17,7 @@ class AcademicYearController extends AdminController
 {
     public function beforeAction($action)
     {
-        if (!Yii::$app->user->hasModulePermission(Permission::ACADEMIC_YEAR)) {
+        if (!Yii::$app->user->can(AuthItem::ACADEMIC_YEAR_VIEW)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
 
@@ -36,7 +37,7 @@ class AcademicYearController extends AdminController
 
     public function actionSave($guid = NULL)
     {
-        if (!Yii::$app->user->hasModulePermission(Permission::ACADEMIC_YEAR)) {
+        if (!Yii::$app->user->can(AuthItem::ACADEMIC_YEAR_ADD)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         
@@ -78,7 +79,7 @@ class AcademicYearController extends AdminController
 
     public function actionDelete($guid)
     {
-        if (!Yii::$app->user->hasModulePermission(Permission::ACADEMIC_YEAR)) {
+        if (!Yii::$app->user->can(AuthItem::ACADEMIC_YEAR_DELETE)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         $model = AcademicYear::findByGuid($guid, [
@@ -104,7 +105,7 @@ class AcademicYearController extends AdminController
 
     public function actionStatus($guid)
     {
-        if (!Yii::$app->user->hasModulePermission(Permission::ACADEMIC_YEAR)) {
+        if (!Yii::$app->user->can(AuthItem::ACADEMIC_YEAR_EDIT)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         

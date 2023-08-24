@@ -8,13 +8,25 @@ use common\models\Block;
 use common\models\StudentExamSubject;
 use common\models\StudentAddress;
 use common\models\Stream;
+use common\models\AuthItem;
 use yii\web\UploadedFile;
 
 class AddressExportController extends AdminController
 {
+    public function beforeAction($action)
+    {
+        if (!Yii::$app->user->can(AuthItem::ADDRESS_EXPORT)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+
+        return parent::beforeAction($action);
+    }
 
     public function actionIndex()
     {
+        if (!Yii::$app->user->can(AuthItem::ADDRESS_EXPORT)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $searchModel = new AddressExportSearch;
         $searchModel->scenario = AddressExportSearch::SCENARIO_FORM;
         return $this->render('address-export', [
@@ -25,6 +37,9 @@ class AddressExportController extends AdminController
 
     public function actionUploadCsv()
     {
+        if (!Yii::$app->user->can(AuthItem::ADDRESS_EXPORT)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $searchModel = new AddressExportSearch;
         $searchModel->scenario = AddressExportSearch::SCENARIO_UPLOAD_CSV;
         return $this->render('address-export', [
@@ -35,6 +50,9 @@ class AddressExportController extends AdminController
 
     public function actionExport()
     {
+        if (!Yii::$app->user->can(AuthItem::ADDRESS_EXPORT)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         ini_set("memory_limit", "-1");
         set_time_limit(0);
         $searchModel = new AddressExportSearch;
@@ -94,6 +112,9 @@ class AddressExportController extends AdminController
 
     public function actionExportFromCsv()
     {
+        if (!Yii::$app->user->can(AuthItem::ADDRESS_EXPORT)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         ini_set("memory_limit", "-1");
         set_time_limit(0);
         $searchModel = new AddressExportSearch;

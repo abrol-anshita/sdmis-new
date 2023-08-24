@@ -5,7 +5,7 @@ namespace backend\controllers;
 use Yii;
 use common\models\Stream;
 use common\models\caching\ModelCache;
-use common\models\Permission;
+use common\models\AuthItem;
 
 /**
  * Description of StreamController
@@ -16,7 +16,7 @@ class StreamController extends AdminController
 {
     public function beforeAction($action)
     {
-        if (!Yii::$app->user->hasModulePermission(Permission::STREAM)) {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::STREAM_VIEW)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
 
@@ -36,7 +36,7 @@ class StreamController extends AdminController
 
     public function actionSave($guid = NULL)
     {
-        if (!Yii::$app->user->hasModulePermission(Permission::STREAM)) {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::STREAM_ADD)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         
@@ -63,7 +63,7 @@ class StreamController extends AdminController
 
     public function actionDelete($guid)
     {
-        if (!Yii::$app->user->hasModulePermission(Permission::STREAM)) {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::STREAM_DELETE)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         $model = Stream::findByGuid($guid, [
@@ -89,7 +89,7 @@ class StreamController extends AdminController
 
     public function actionStatus($guid)
     {
-        if (!Yii::$app->user->hasModulePermission(Permission::STREAM)) {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::STREAM_EDIT)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         try {

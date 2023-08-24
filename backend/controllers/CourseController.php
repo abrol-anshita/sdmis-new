@@ -5,7 +5,7 @@ namespace backend\controllers;
 use Yii;
 use common\models\Course;
 use common\models\caching\ModelCache;
-use common\models\Permission;
+use common\models\AuthItem;
 
 /**
  * Description of CourseController
@@ -16,7 +16,7 @@ class CourseController extends AdminController
 {
     public function beforeAction($action)
     {
-        if (!Yii::$app->user->hasModulePermission(Permission::COURSE)) {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::COURSE_VIEW)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         return parent::beforeAction($action);
@@ -35,7 +35,7 @@ class CourseController extends AdminController
 
     public function actionSave($guid = NULL)
     {
-        if (!Yii::$app->user->hasModulePermission(Permission::COURSE)) {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::COURSE_ADD)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         
@@ -62,7 +62,7 @@ class CourseController extends AdminController
 
     public function actionDelete($guid)
     {
-        if (!Yii::$app->user->hasModulePermission(Permission::COURSE)) {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::COURSE_DELETE)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
 
@@ -82,7 +82,7 @@ class CourseController extends AdminController
 
     public function actionStatus($guid)
     {
-        if (!Yii::$app->user->hasModulePermission(Permission::COURSE)) {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::COURSE_EDIT)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         

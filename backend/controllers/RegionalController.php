@@ -5,6 +5,7 @@ namespace backend\controllers;
 use Yii;
 use common\models\Regional;
 use common\models\caching\ModelCache;
+use common\models\AuthItem;
 
 /**
  * Description of RegionalController
@@ -13,6 +14,13 @@ use common\models\caching\ModelCache;
  */
 class RegionalController extends AdminController
 {
+    public function beforeAction($action)
+    {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::REGIONAL_CENTER)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        return parent::beforeAction($action);
+    }
     
     public function actionIndex()
     {
@@ -26,6 +34,9 @@ class RegionalController extends AdminController
 
     public function actionCreate()
     {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::ADD_EDIT_REGIONAL_CENTER)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $model = new \backend\models\RegionalForm;
         if (Yii::$app->request->isPost) {
             if ($model->load(Yii::$app->request->post()) && $model->validate() && $model->save()) {
@@ -39,6 +50,9 @@ class RegionalController extends AdminController
 
     public function actionEdit($guid)
     {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::ADD_EDIT_REGIONAL_CENTER)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $regionalModel = $this->findByModel($guid);
         $model = new \backend\models\RegionalForm;
         $model->attributes = $regionalModel->attributes;
@@ -53,6 +67,9 @@ class RegionalController extends AdminController
 
     public function actionDelete($guid)
     {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::DELETE_REGIONAL_CENTER)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         try {
             
             $model = $this->findByModel($guid);
@@ -68,6 +85,9 @@ class RegionalController extends AdminController
 
     public function actionStatus($guid)
     {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::ADD_EDIT_REGIONAL_CENTER)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         try {
             $model = $this->findByModel($guid);
             $status = ($model->is_active == ModelCache::IS_ACTIVE_YES) ? ModelCache::IS_ACTIVE_NO : ModelCache::IS_ACTIVE_YES;

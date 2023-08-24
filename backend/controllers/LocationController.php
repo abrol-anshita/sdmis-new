@@ -4,6 +4,7 @@ namespace backend\controllers;
 
 use Yii;
 use backend\controllers\AdminController;
+use common\models\AuthItem;
 
 /**
  * Description of LocationController
@@ -12,6 +13,14 @@ use backend\controllers\AdminController;
  */
 class LocationController extends AdminController
 {
+    public function beforeAction($action)
+    {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::LOCATION_VIEW)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        
+        return parent::beforeAction($action);
+    }
     /**
      * List country 
      * @return type
@@ -35,6 +44,9 @@ class LocationController extends AdminController
      */
     public function actionAddCountry()
     {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::LOCATION_ADD)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $model = new \common\models\location\Country;
         if (\Yii::$app->request->isPost) {
             $model->created_by = \Yii::$app->user->id;
@@ -57,7 +69,9 @@ class LocationController extends AdminController
      */
     public function actionUpdateCountry($guid)
     {
-
+        if (!Yii::$app->user->hasModulePermission(AuthItem::LOCATION_EDIT)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $params['isDeleted'] = \common\models\caching\ModelCache::IS_DELETED_NO;
         $params['resultFormat'] = \common\models\caching\ModelCache::RETURN_TYPE_OBJECT;
         $model = $this->findCountryModel($guid, $params);
@@ -98,6 +112,9 @@ class LocationController extends AdminController
      */
     public function actionAddState()
     {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::LOCATION_ADD)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $model = new \common\models\location\State;
         if (\Yii::$app->request->isPost) {
             $model->created_by = \Yii::$app->user->id;
@@ -120,6 +137,9 @@ class LocationController extends AdminController
      */
     public function actionUpdateState($guid)
     {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::LOCATION_EDIT)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $params['isDeleted'] = \common\models\caching\ModelCache::IS_DELETED_NO;
         $params['resultFormat'] = \common\models\caching\ModelCache::RETURN_TYPE_OBJECT;
         $model = $this->findStateModel($guid, $params);
@@ -159,6 +179,9 @@ class LocationController extends AdminController
      */
     public function actionAddDistrict()
     {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::LOCATION_ADD)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $model = new \common\models\location\District;
         if (\Yii::$app->request->isPost) {
             $model->created_by = \Yii::$app->user->id;
@@ -181,6 +204,9 @@ class LocationController extends AdminController
      */
     public function actionUpdateDistrict($guid)
     {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::LOCATION_DELETE)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $params['isDeleted'] = \common\models\caching\ModelCache::IS_DELETED_NO;
         $params['resultFormat'] = \common\models\caching\ModelCache::RETURN_TYPE_OBJECT;
         $model = $this->findDistrictModel($guid, $params);
@@ -205,6 +231,9 @@ class LocationController extends AdminController
      */
     function actionDelete($guid, $type)
     {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::LOCATION_DELETE)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         try {
             $model = $this->_findModelByType($guid, $type);
             $model->is_deleted = \common\models\caching\ModelCache::IS_DELETED_YES;
@@ -225,6 +254,9 @@ class LocationController extends AdminController
      */
     public function actionStatus($guid, $type)
     {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::LOCATION_EDIT)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         try {
             $model = $this->_findModelByType($guid, $type);
             $status = ($model->is_active == \common\models\caching\ModelCache::IS_ACTIVE_YES) ? \common\models\caching\ModelCache::IS_ACTIVE_NO : \common\models\caching\ModelCache::IS_ACTIVE_YES;

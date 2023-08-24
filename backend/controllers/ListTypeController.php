@@ -5,6 +5,7 @@ namespace backend\controllers;
 use Yii;
 use common\models\ListType;
 use common\models\caching\ModelCache;
+use common\models\AuthItem;
 
 /**
  * Description of ListTypeController
@@ -16,7 +17,7 @@ class ListTypeController extends AdminController
     
     public function beforeAction($action)
     {
-        if (!Yii::$app->user->hasAdminRole()) {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::LISTTYPE_VIEW)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         
@@ -35,6 +36,9 @@ class ListTypeController extends AdminController
 
     public function actionCreate()
     {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::LISTTYPE_ADD)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $model = new \backend\models\ListTypeForm;
         if (Yii::$app->request->isPost) {
             if ($model->load(Yii::$app->request->post()) && $model->validate() && $model->save()) {
@@ -48,6 +52,9 @@ class ListTypeController extends AdminController
 
     public function actionEdit($guid)
     {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::LISTTYPE_EDIT)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $listModel = $this->findByModel($guid);
         $model = new \backend\models\ListTypeForm;
         $model->attributes = $listModel->attributes;
@@ -62,6 +69,9 @@ class ListTypeController extends AdminController
 
     public function actionDelete($guid)
     {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::LISTTYPE_DELETE)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         try {
             $model = $this->findByModel($guid);
             $model->is_deleted = ListType::IS_DELETED_YES;
@@ -78,6 +88,9 @@ class ListTypeController extends AdminController
 
     public function actionStatus($guid)
     {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::LISTTYPE_EDIT)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         try {
             $model = $this->findByModel($guid);
             $status = ($model->is_active == ModelCache::IS_ACTIVE_YES) ? ModelCache::IS_ACTIVE_NO : ModelCache::IS_ACTIVE_YES;

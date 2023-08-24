@@ -5,7 +5,7 @@ namespace backend\controllers;
 use Yii;
 use common\models\Eservice;
 use common\models\caching\ModelCache;
-use common\models\Permission;
+use common\models\AuthItem;
 
 /**
  * Description of EserviceController
@@ -16,7 +16,7 @@ class EserviceController extends AdminController
 {
     public function beforeAction($action)
     {
-        if (!Yii::$app->user->hasModulePermission(Permission::ESERVICE)) {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::ESERVICE)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         return parent::beforeAction($action);
@@ -34,6 +34,9 @@ class EserviceController extends AdminController
     
     public function actionSave($guid = NULL)
     {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::ESERVICE_CREATE_UPDATE)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         if (!empty($guid)) {
             $model = $this->findByModel($guid);
         }
@@ -55,7 +58,10 @@ class EserviceController extends AdminController
 
     public function actionDelete($guid)
     {
-       $model = $this->findByModel($guid);
+        if (!Yii::$app->user->hasModulePermission(AuthItem::ESERVICE_DELETE)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        $model = $this->findByModel($guid);
             
         try {
             
@@ -73,6 +79,9 @@ class EserviceController extends AdminController
 
     public function actionStatus($guid)
     {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::ESERVICE_CREATE_UPDATE)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $model = $this->findByModel($guid);
         try {
             $status = ($model->is_active == ModelCache::IS_ACTIVE_YES) ? ModelCache::IS_ACTIVE_NO : ModelCache::IS_ACTIVE_YES;

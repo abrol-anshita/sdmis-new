@@ -9,6 +9,7 @@ use common\models\Student;
 use components\Security;
 use common\models\User;
 use common\models\Regional;
+use common\models\AuthItem;
 
 /**
  * Description of AuthController
@@ -2418,5 +2419,31 @@ class AuthController extends AdminController
                     'records' =>  $records,
                     'pages' =>  $pages
         ]);
+    }
+
+    public function actionGenerateAuthItemSql()
+    {
+        ini_set('memory_limit', '-1');
+        ini_set('set_time_limit', 0);
+        $rows = (new \yii\db\Query())
+            ->select(['id', 'role_id'])
+            ->from('user')
+            // ->where(['last_name' => 'Smith'])
+            ->limit(50000)
+            ->all();
+        // echo '<pre>'; print_r($rows);die;
+        $time = time();
+        $notFound = [];
+        $insertSQL = "insert into auth_assignment (item_name,user_id,created_on) values";
+        foreach ($rows as $row) {
+            $authItem = AuthItem::getAuthItemRoleMapping($row['role_id']);
+            if (empty($authItem)) {
+                $notFound[] = $row;
+            }
+            $insertSQL .= "('".$authItem."',".$row['id'].",$time),";
+        }
+        // echo $insertSQL;
+        // echo '<pre>';print_r($notFound);
+        // die;
     }
 }

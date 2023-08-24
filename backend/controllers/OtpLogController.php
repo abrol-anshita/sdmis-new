@@ -11,7 +11,7 @@ namespace backend\controllers;
 use Yii;
 use common\models\OtpLogs;
 use common\models\search\OtpLogSearch;
-use common\models\Permission;
+use common\models\AuthItem;
 /**
  * Description of OtpLogController
  *

@@ -1,0 +1,719 @@
+<?php
+
+namespace common\models;
+
+use Yii;
+use common\models\base\AuthItem As BaseAuthItem;
+
+/**
+ * This is the model class for table "AuthItem".
+ * 
+ *@author Anshita
+ */
+class AuthItem extends BaseAuthItem
+{
+
+    const TYPE_ROLE = 1;
+    const TYPE_PERMISSION = 2;
+
+    const ROLE_SUPERADMIN = 'SUPERADMIN';
+    const ROLE_ADMIN = 'ADMIN';
+    const ROLE_EXAMCENTER = 'EXAMCENTER';
+    const ROLE_REGIONALCENTER = 'REGIONALCENTER';
+    const ROLE_SUBADMIN = 'SUBADMIN';
+    const ROLE_EXAMINER = 'EXAMINER';
+    const ROLE_ACCOUNTANT = 'ACCOUNTANT';
+    const ROLE_MPDD = 'MPDD';
+    const ROLE_VERIFIER = 'VERIFIER';
+    const ROLE_MAKER = 'MAKER';
+    const ROLE_CSCWALLETMIS = 'CSCWALLETMIS';
+    const ROLE_STUDYCENTER = 'STUDYCENTER';
+    const ROLE_ONDEMAND_MAKER = 'ONDEMAND_MAKER';
+    const ROLE_ONDEMAND_CHECKER = 'ONDEMAND_CHECKER';
+    const ROLE_NEPIA_MAKER = 'NEPIA_MAKER';
+    const ROLE_NEPIA_CHECKER = 'NEPIA_CHECKER';
+    const ROLE_PUBLIC_EXAM_CENTER = 'PUBLIC_EXAM_CENTER';
+    const ROLE_STUDY_CENTER_ACCREDIATION = 'STUDY_CENTER_ACCREDIATION';
+    const ROLE_RC_EXAM_CENTER = 'RC_EXAM_CENTER';
+    const ROLE_EDP_VIEW = 'EDP_VIEW';
+    const ROLE_STUDENT_ESERVICE_MAKER = 'STUDENT_ESERVICE_MAKER';
+    const ROLE_STUDENT_ESERVICE_VERIFIER = 'STUDENT_ESERVICE_VERIFIER';
+    const ROLE_RC_EXAMINATION = 'RC_EXAMINATION';
+    const ROLE_NODAL_CENTER = 'NODAL_CENTER';
+    const ROLE_TOC_MANAGER = 'TOC_MANAGER';
+    const ROLE_STUDENT_ESERVICE_VIEWER = 'STUDENT_ESERVICE_VIEWER';
+    const ROLE_STUDENT_ESERVICE_APPROVER = 'STUDENT_ESERVICE_APPROVER';
+    const ROLE_ALL_RC_EXAMINATION = 'ALL_RC_EXAMINATION';
+    const ROLE_ASST_SSS = 'ASST_SSS';
+    const ROLE_SO_SSS = 'SO_SSS';
+    const ROLE_JD_SSS = 'JD_SSS';
+    const ROLE_ESVerifier_Eval = 'ESVerifier_Eval';
+    const ROLE_ESApprover_Eval = 'ESApprover_Eval';
+    const ROLE_ADMISSION_VERIFIER = 'ADMISSION_VERIFIER';
+    const ROLE_ADMISSION_APPROVER = 'ADMISSION_APPROVER';
+    const ROLE_COORDINATOR = 'COORDINATOR';
+    const ROLE_ACCOUNTS_MAKER = 'ACCOUNTS_MAKER';
+    const ROLE_PROJECT_MANAGER = 'PROJECT_MANAGER';
+    const ROLE_SUBJECT_EXPERT = 'SUBJECT_EXPERT';
+    const ROLE_MEDIA_USER = 'MEDIA_USER';
+    const ROLE_OOSC_PROJECT_MANAGER = 'OOSC_PROJECT_MANAGER';
+    const ROLE_PROJECT_MANAGER_JEU = 'PROJECT_MANAGER_JEU';
+    const ROLE_RESULT_CORRECTION_VE = 'RESULT_CORRECTION_VE';
+    const ROLE_DD_EVALUATION = 'DD_EVALUATION';
+    const ROLE_RCELL_STAFF = 'RCELL_STAFF';
+    const ROLE_SPOT_EVALUATION_CENTRE = 'SPOT_EVALUATION_CENTRE';
+    const ROLE_DEV = 'DEV';
+
+    const IS_SYSTEM_NO = 0;
+    const IS_SYSTEM_YES = 1;
+
+    const IS_END_USER_ROLE_YES = 1;
+    const IS_END_USER_ROLE_NO = 0;
+
+    const ACADEMIC_YEAR = 'ACADEMIC_YEAR';
+    const ACADEMIC_YEAR_VIEW = 'ACADEMIC_YEAR_VIEW';
+    const ACADEMIC_YEAR_ADD = 'ACADEMIC_YEAR_ADD';
+    const ACADEMIC_YEAR_EDIT = 'ACADEMIC_YEAR_EDIT';
+    const ACADEMIC_YEAR_DELETE = 'ACADEMIC_YEAR_DELETE';
+    const ACCOUNT_HEAD = 'ACCOUNT_HEAD';
+    const ACCOUNT_HEAD_VIEW = 'ACCOUNT_HEAD_VIEW';
+    const ACCOUNT_HEAD_ADD = 'ACCOUNT_HEAD_ADD';
+    const ACCOUNT_HEAD_EDIT = 'ACCOUNT_HEAD_EDIT';
+    const ACCOUNT_HEAD_DELETE = 'ACCOUNT_HEAD_DELETE';
+    const BLOCK = 'BLOCK';
+    const BLOCK_VIEW = 'BLOCK_VIEW';
+    const BLOCK_ADD = 'BLOCK_ADD';
+    const BLOCK_EDIT = 'BLOCK_EDIT';
+    const BLOCK_DELETE = 'BLOCK_DELETE';
+    const BLOCK_DATE = 'BLOCK_DATE';
+    const BLOCK_DATE_VIEW = 'BLOCK_DATE_VIEW';
+    const BLOCK_DATE_ADD = '_ADD';
+    const BLOCK_DATE_EDIT = 'BLOCK_DATE_EDIT';
+    const BLOCK_DATE_DELETE = 'BLOCK_DATE_DELETE';
+    const BOARD = 'BOARD';
+    const BOARD_VIEW = 'BOARD_VIEW';
+    const BOARD_ADD = 'BOARD_ADD';
+    const BOARD_EDIT = 'BOARD_EDIT';
+    const BOARD_DELETE = 'BOARD_DELETE';
+    const CALENDAR = 'CALENDAR';
+    const CALENDAR_VIEW = 'CALENDAR_VIEW';
+    const CALENDAR_ADD = 'CALENDAR_ADD';
+    const CALENDAR_EDIT = 'CALENDAR_EDIT';
+    const CALENDAR_DELETE = 'CALENDAR_DELETE';
+    const COURSE = 'COURSE';
+    const COURSE_VIEW = 'COURSE_VIEW';
+    const COURSE_ADD = 'COURSE_ADD';
+    const COURSE_EDIT = 'COURSE_EDIT';
+    const COURSE_DELETE = 'COURSE_DELETE';
+    const COURSE_GROUP = 'COURSE_GROUP';
+    const COURSE_GROUP_VIEW = 'COURSE_GROUP_VIEW';
+    const COURSE_GROUP_ADD = 'COURSE_GROUP_ADD';
+    const COURSE_GROUP_EDIT = 'COURSE_GROUP_EDIT';
+    const COURSE_GROUP_DELETE = 'COURSE_GROUP_DELETE';
+    const COURSE_GROUP_SUBJECT = 'COURSE_GROUP_SUBJECT';
+    const COURSE_GROUP_SUBJECT_VIEW = 'COURSE_GROUP_SUBJECT_VIEW';
+    const COURSE_GROUP_SUBJECT_ADD = 'COURSE_GROUP_SUBJECT_ADD';
+    const COURSE_GROUP_SUBJECT_EDIT = 'COURSE_GROUP_SUBJECT_EDIT';
+    const COURSE_GROUP_SUBJECT_DELETE = 'COURSE_GROUP_SUBJECT_DELETE';
+    const COURSE_MEDIUM = 'COURSE_MEDIUM';
+    const COURSE_MEDIUM_VIEW = 'COURSE_MEDIUM_VIEW';
+    const COURSE_MEDIUM_ADD = 'COURSE_MEDIUM_ADD';
+    const COURSE_MEDIUM_EDIT = 'COURSE_MEDIUM_EDIT';
+    const COURSE_MEDIUM_DELETE = 'COURSE_MEDIUM_DELETE';
+    const LOCATION = 'LOCATION';
+    const LOCATION_VIEW = 'LOCATION_VIEW';
+    const LOCATION_ADD = 'LOCATION_ADD';
+    const LOCATION_EDIT = 'LOCATION_EDIT';
+    const LOCATION_DELETE = 'LOCATION_DELETE';
+    const ROLE = 'ROLE';
+    const ROLE_VIEW = 'ROLE_VIEW';
+    const ROLE_ADD = 'ROLE_ADD';
+    const ROLE_EDIT = 'ROLE_EDIT';
+    const ROLE_DELETE = 'ROLE_DELETE';
+    const BANNER = 'BANNER';
+    const BANNER_VIEW = 'BANNER_VIEW';
+    const BANNER_ADD = 'BANNER_ADD';
+    const BANNER_EDIT = 'BANNER_EDIT';
+    const BANNER_DELETE = 'BANNER_DELETE';
+    const STREAM = 'STREAM';
+    const STREAM_VIEW = 'STREAM_VIEW';
+    const STREAM_ADD = 'STREAM_ADD';
+    const STREAM_EDIT = 'STREAM_EDIT';
+    const STREAM_DELETE = 'STREAM_DELETE';
+    const MEDIUM = 'MEDIUM';
+    const MEDIUM_VIEW = 'MEDIUM_VIEW';
+    const MEDIUM_ADD = 'MEDIUM_ADD';
+    const MEDIUM_EDIT = 'MEDIUM_EDIT';
+    const MEDIUM_DELETE = 'MEDIUM_DELETE';
+    const SUBJECT = 'SUBJECT';
+    const SUBJECT_VIEW = 'SUBJECT_VIEW';
+    const SUBJECT_ADD = 'SUBJECT_ADD';
+    const SUBJECT_EDIT = 'SUBJECT_EDIT';
+    const SUBJECT_DELETE = 'SUBJECT_DELETE';
+    const PERMISSION = 'PERMISSION';
+    const PERMISSION_VIEW = '_VIEW';
+    const PERMISSION_ADD = 'PERMISSION_ADD';
+    const PERMISSION_EDIT = 'PERMISSION_EDIT';
+    const PERMISSION_DELETE = 'PERMISSION_DELETE';
+    const LISTTYPE = 'LISTTYPE';
+    const LISTTYPE_VIEW = 'LISTTYPE_VIEW';
+    const LISTTYPE_ADD = 'LISTTYPE_ADD';
+    const LISTTYPE_EDIT = 'LISTTYPE_EDIT';
+    const LISTTYPE_DELETE = 'LISTTYPE_DELETE';
+    const EXISTING_STUDENT = 'EXISTING_STUDENT';
+    const EXISTING_STUDENT_VIEW = 'EXISTING_STUDENT_VIEW';
+    const EXISTING_STUDENT_ADD = 'EXISTING_STUDENT_ADD';
+    const EXISTING_STUDENT_EDIT = 'EXISTING_STUDENT_EDIT';
+    const EXISTING_STUDENT_DELETE = 'EXISTING_STUDENT_DELETE';
+    const MEDIA = 'MEDIA';
+    const MEDIA_VIEW = 'MEDIA_VIEW';
+    const MEDIA_ADD = 'MEDIA_ADD';
+    const MEDIA_EDIT = 'MEDIA_EDIT';
+    const MEDIA_DELETE = 'MEDIA_DELETE';
+    const REPORT = 'REPORT';
+    const REPORT_VIEW = 'REPORT_VIEW';
+    const REPORT_ADD = 'REPORT_ADD';
+    const REPORT_EDIT = 'REPORT_EDIT';
+    const REPORT_DELETE = 'REPORT_DELETE';
+    const FEES = 'FEES';
+    const FEES_VIEW = 'FEES_VIEW';
+    const FEES_ADD = 'FEES_ADD';
+    const FEES_EDIT = 'FEES_EDIT';
+    const FEES_DELETE = 'FEES_DELETE';
+    const FEE_DETAIL = 'FEE_DETAIL';
+    const FEE_DETAIL_VIEW = 'FEE_DETAIL_VIEW';
+    const FEE_DETAIL_ADD = 'FEE_DETAIL_ADD';
+    const FEE_DETAIL_EDIT = 'FEE_DETAIL_EDIT';
+    const FEE_DETAIL_DELETE = 'FEE_DETAIL_DELETE';
+
+    const USER = 'USER';
+    const USER_ADD_EDIT = 'USER_ADD_EDIT';
+    const USER_DELETE = 'USER_DELETE';
+    const USER_PERMISSION = 'USER_PERMISSION';
+    const USER_AUTO_LOGIN = 'USER_AUTO_LOGIN';
+
+    const STUDY_CENTRE = 'STUDY_CENTRE';
+    const CREATE_UPDATE_STUDY_CENTRE = 'CREATE_UPDATE_STUDY_CENTRE';
+    const DELETE_STUDY_CENTRE = 'DELETE_STUDY_CENTRE';
+    const STUDY_CENTRE_SEAT_VIEW = 'STUDY_CENTRE_SEAT_VIEW';
+    const STUDY_CENTRE_SEAT_UPDATE = 'STUDY_CENTRE_SEAT_UPDATE';
+    const STUDY_CENTRE_SEAT_DELETE = 'STUDY_CENTRE_SEAT_DELETE';
+    
+    const STUDENT = 'STUDENT';
+    const ADD_EDIT_STUDENT = 'ADD_EDIT_STUDENT';
+    const DELETE_STUDENT = 'DELETE_STUDENT';
+    const RESTORE_STUDENT = 'RESTORE_STUDENT';
+    const PAID_STUDENT = 'PAID_STUDENT';
+    const UNPAID_STUDENT = 'UNPAID_STUDENT';
+    const APPROVED_STUDENT = 'APPROVED_STUDENT';
+    const ADDRESS_EXPORT = 'ADDRESS_EXPORT';
+    
+    const EXAM_CENTER = 'EXAM_CENTR';
+    const ADD_EDIT_EXAM_CENTER = 'ADD_EDIT_EXAM_CENTER';
+    const DELETE_EXAM_CENTER = 'DELETE_EXAM_CENTER';
+    
+    CONST REGIONAL_CENTER = 'REGIONAL_CENTER';
+    CONST ADD_EDIT_REGIONAL_CENTER = 'ADD_EDIT_REGIONAL_CENTER';
+    CONST DELETE_REGIONAL_CENTER = 'DELETE_REGIONAL_CENTER';
+    
+    const STUDY_CENTER = 'STUDY_CENTER';
+    const ADD_EDIT_STUDY_CENTER = 'ADD_EDIT_STUDY_CENTER';
+    const IMPORT_STUDY_CENTER = 'IMPORT_STUDY_CENTER';
+    
+    const AWARD_ENTRY = 'AWARD_ENTRY';
+    const IMPORT_AWARD_ENTRY = 'IMPORT_AWARD_ENTRY';
+
+    const SUBJECT_EXPERT = 'SUBJECT_EXPERT';
+    const ADD_EDIT_SUBJECT_EXPERT = 'ADD_EDIT_SUBJECT_EXPERT';
+    const DELETE_SUBJECT_EXPERT = 'DELETE_SUBJECT_EXPERT';
+    
+    const VERIFY_ADM = 'VERIFY_ADM';
+    const CONFIRM_ADM = 'CONFIRM_ADM';
+    const REJECT_ADM = 'REJECT_ADM';
+    const SEND_EMAIL = 'SEND_EMAIL';
+    const SEND_MESSAGE = 'SEND_MESSAGE';
+    const UPDATE_STUDENT = 'UPDATE_STUDENT';
+    const EXPORT_STUDENT = 'EXPORT_STUDENT';
+    const BULK_CONFIRMATION = 'BULK_CONFIRMATION';
+    const BULK_ID_CARD = 'BULK_ID_CARD';
+    const BULK_SEND_EMAIL = 'BULK_SEND_EMAIL';
+    const BULK_SEND_SMS = 'BULK_SEND_SMS';
+    const ALLOW_UPDATE_PAYMENT = 'ALLOW_UPDATE_PAYMENT';
+    const AUTO_LOGIN_STUDENT = 'AUTO_LOGIN_STUDENT';
+    
+    const CHANGE_PASSWORD_STUDENT = 'CHANGE_PASSWORD_STUDENT';
+    const TRANSACTION = 'TRANSACTION';
+
+    const ESERVICE = 'ESERVICE';
+    const ESERVICE_CREATE_UPDATE = 'ESERVICE_CREATE_UPDATE';
+    const ESERVICE_DELETE = 'ESERVICE_DELETE';
+    const ESERVICE_DETAIL = 'ESERVICE_DETAIL';
+    const STUDENT_ESERVICE = 'STUDENT_ESERVICE';
+    const VERIFY_ESERVICE = 'VERIFY_ESERVICE';
+    const CONFIRM_ESERVICE = 'CONFIRM_ESERVICE';
+    const REJECT_ESERVICE = 'REJECT_ESERVICE';
+    const BULK_CONFIRM_ESERVICE = 'BULK_CONFIRM_ESERVICE';
+    const BULK_REJECT_ESERVICE = 'BULK_REJECT_ESERVICE';
+    const BULK_SMS_ESERVICE = 'BULK_SMS_ESERVICE';
+    const BULK_EMAIL_ESERVICE = 'BULK_EMAIL_ESERVICE';
+
+    const EVENT = 'EVENT';
+    const EVENT_VIEW = 'EVENT_VIEW';
+    const EVENT_ADD = 'EVENT_ADD';
+    const EVENT_EDIT = 'EVENT_EDIT';
+    const EVENT_DELETE = 'EVENT_DELETE';
+
+    public function behaviors()
+    {
+        return [
+            [
+                'class' => \yii\behaviors\TimestampBehavior::className(),
+                'attributes' => [
+                    \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => ['created_on', 'modified_on'],
+                    \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => ['modified_on'],
+                ],
+            ],
+            [
+                'class' => \components\behaviors\PurifyStringBehavior::className(),
+                'attributes' => ['name','type','description','rule_name']
+            ],
+            [
+                'class' => \components\behaviors\PurifyValidateBehavior::className(),
+                'attributes' => [
+                    \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => [
+                        'name' => 'cleanEncodeUTF8',
+                        'type' => 'cleanEncodeUTF8',
+                        'description' => 'cleanEncodeUTF8',
+                        'rule_name' => 'cleanEncodeUTF8',
+                    ],
+                    \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => [
+                        'name' => 'cleanEncodeUTF8',
+                        'type' => 'cleanEncodeUTF8',
+                        'description' => 'cleanEncodeUTF8',
+                        'rule_name' => 'cleanEncodeUTF8',
+                    ]
+                ]
+            ],
+
+            \components\behaviors\GuidBehavior::className(),
+        ];
+    }
+
+    public static function reservedConstants()
+    {
+        return [
+            'afterDelete','afterFind','afterInsert','afterRefresh','afterUpdate','afterValidate','beforeDelete','beforeInsert','beforeUpdate','beforeValidate','EVENT', 'OP', 'init','default','type'
+        ];
+    }
+    
+
+    public static function savePermissions()
+    {
+        try {
+            $class = new \ReflectionClass('common\models\AuthItem');
+            $constantList = $class->getConstants();
+            foreach ($constantList as $constant) {
+                $words = explode('_', $constant);
+                if (isset($words[0]) && \yii\helpers\ArrayHelper::isIn($words[0], self::reservedConstants())) {
+                    continue;
+                }
+
+                $model = self::findByName($constant);
+                if ($model == NULL) {
+                    $model = new AuthItem;
+                    $model->isNewRecord = TRUE;
+                    $model->name = $constant;
+                    $model->type = AuthItem::TYPE_PERMISSION;
+                    $model->save();
+                }
+            }
+        }
+        catch (\Exception $ex) {
+            throw $ex;
+        }
+        return TRUE;
+    }
+
+
+    /**
+     * {@inheritdoc}
+     */
+    public function attributeLabels()
+    {
+        return [
+            'guid' => 'Guid',
+        ];
+    }
+
+    private static function findByParams($options = [])
+    {
+        $tableName = self::tableName();
+        
+        $modelAQ = static::find();
+        
+        //Table columns to return in results, string or array
+        if(isset($options['selectCols']) && !empty($options['selectCols'])) {
+            $modelAQ->select($options['selectCols']);
+        }
+        else {
+            $modelAQ->select($tableName.'.*');
+        }        
+        // integer only        
+        
+        if(isset($options['type'])) {
+            $modelAQ->andWhere($tableName.'.type = :type', [':type' => (int)$options['type']]);
+        }
+        // string only
+        if(isset($options['guid'])) {
+            $modelAQ->andWhere($tableName.'.guid = :guid', [':guid' => $options['guid']]);
+        }
+        if(isset($options['isSystem'])) {
+            $modelAQ->andWhere($tableName.'.is_system = :isSystem', [':isSystem' => $options['isSystem']]);
+        }
+        if(isset($options['isEndUserRole'])) {
+            $modelAQ->andWhere($tableName.'.is_end_user_role = :isEndUserRole', [':isEndUserRole' => $options['isEndUserRole']]);
+        }
+        
+        if(isset($options['name'])) {
+            $modelAQ->andWhere($tableName.'.name = :name', [':name' => $options['name']]);
+        }
+        
+
+        return (new caching\ModelCache(self::className(), $options))->getOrSetByParams($modelAQ, $options);
+    }
+
+    public static function findByGuid($guid, $params =[])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['guid' => $guid], $params));
+    }
+    public static function findByName($name, $params =[])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['name' => $name], $params));
+    }
+
+    public static function findEndUserRole($params =[])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['isSystem' => 1, 'isEndUserRole' => 1], $params));
+    }
+
+    public static function getRoles()
+    {
+        $rolesArr = [];
+        $auth = Yii::$app->authManager;
+        $roles = $auth->getRoles();
+        if (!empty($roles)) {
+            foreach ($roles as $role) {
+                $rolesArr[$role->name] = $role->name;
+            }
+        }
+        return $rolesArr;
+    }
+
+
+    public static function getMasterPermissionArr($key = null)
+    {
+        $permission = [
+            self::ACADEMIC_YEAR => [
+                self::ACADEMIC_YEAR_VIEW => ucwords(strtolower(str_replace('_', ' ', self::ACADEMIC_YEAR_VIEW))),
+                self::ACADEMIC_YEAR_ADD => ucwords(strtolower(str_replace('_', ' ', self::ACADEMIC_YEAR_ADD))),
+                self::ACADEMIC_YEAR_EDIT => ucwords(strtolower(str_replace('_', ' ', self::ACADEMIC_YEAR_EDIT))),
+                self::ACADEMIC_YEAR_DELETE => ucwords(strtolower(str_replace('_', ' ', self::ACADEMIC_YEAR_DELETE))),
+            ],
+            self::BLOCK => [
+                self::BLOCK_VIEW => ucwords(strtolower(str_replace('_', ' ', self::BLOCK_VIEW))),
+                self::BLOCK_ADD => ucwords(strtolower(str_replace('_', ' ', self::BLOCK_ADD))),
+                self::BLOCK_EDIT => ucwords(strtolower(str_replace('_', ' ', self::BLOCK_EDIT))),
+                self::BLOCK_DELETE => ucwords(strtolower(str_replace('_', ' ', self::BLOCK_DELETE))),
+            ],
+            self::STREAM => [
+                self::STREAM_VIEW => ucwords(strtolower(str_replace('_', ' ', self::STREAM_VIEW))),
+                self::STREAM_ADD => ucwords(strtolower(str_replace('_', ' ', self::STREAM_ADD))),
+                self::STREAM_EDIT => ucwords(strtolower(str_replace('_', ' ', self::STREAM_EDIT))),
+                self::STREAM_DELETE => ucwords(strtolower(str_replace('_', ' ', self::STREAM_DELETE))),
+            ],
+            self::BLOCK_DATE => [
+                self::BLOCK_DATE_VIEW => ucwords(strtolower(str_replace('_', ' ', self::BLOCK_DATE_VIEW))),
+                self::BLOCK_DATE_ADD => ucwords(strtolower(str_replace('_', ' ', self::BLOCK_DATE_ADD))),
+                self::BLOCK_DATE_EDIT => ucwords(strtolower(str_replace('_', ' ', self::BLOCK_DATE_EDIT))),
+                self::BLOCK_DATE_DELETE => ucwords(strtolower(str_replace('_', ' ', self::BLOCK_DATE_DELETE))),
+            ],
+            self::BOARD => [
+                self::BOARD_VIEW => ucwords(strtolower(str_replace('_', ' ', self::BOARD_VIEW))),
+                self::BOARD_ADD => ucwords(strtolower(str_replace('_', ' ', self::BOARD_ADD))),
+                self::BOARD_EDIT => ucwords(strtolower(str_replace('_', ' ', self::BOARD_EDIT))),
+                self::BOARD_DELETE => ucwords(strtolower(str_replace('_', ' ', self::BOARD_DELETE))),
+            ],
+            self::COURSE => [
+                self::COURSE_VIEW => ucwords(strtolower(str_replace('_', ' ', self::COURSE_VIEW))),
+                self::COURSE_ADD => ucwords(strtolower(str_replace('_', ' ', self::COURSE_ADD))),
+                self::COURSE_EDIT => ucwords(strtolower(str_replace('_', ' ', self::COURSE_EDIT))),
+                self::COURSE_DELETE => ucwords(strtolower(str_replace('_', ' ', self::COURSE_DELETE))),
+            ],
+            self::COURSE_GROUP => [
+                self::COURSE_GROUP_VIEW => ucwords(strtolower(str_replace('_', ' ', self::COURSE_GROUP_VIEW))),
+                self::COURSE_GROUP_ADD => ucwords(strtolower(str_replace('_', ' ', self::COURSE_GROUP_ADD))),
+                self::COURSE_GROUP_EDIT => ucwords(strtolower(str_replace('_', ' ', self::COURSE_GROUP_EDIT))),
+                self::COURSE_GROUP_DELETE => ucwords(strtolower(str_replace('_', ' ', self::COURSE_GROUP_DELETE))),
+            ],
+            self::COURSE_GROUP_SUBJECT => [
+                self::COURSE_GROUP_SUBJECT_VIEW => ucwords(strtolower(str_replace('_', ' ', self::COURSE_GROUP_SUBJECT_VIEW))),
+                self::COURSE_GROUP_SUBJECT_ADD => ucwords(strtolower(str_replace('_', ' ', self::COURSE_GROUP_SUBJECT_ADD))),
+                self::COURSE_GROUP_SUBJECT_EDIT => ucwords(strtolower(str_replace('_', ' ', self::COURSE_GROUP_SUBJECT_EDIT))),
+                self::COURSE_GROUP_SUBJECT_DELETE => ucwords(strtolower(str_replace('_', ' ', self::COURSE_GROUP_SUBJECT_DELETE))),
+            ],
+            self::EVENT => [
+                self::EVENT_VIEW => ucwords(strtolower(str_replace('_', ' ', self::EVENT_VIEW))),
+                self::EVENT_ADD => ucwords(strtolower(str_replace('_', ' ', self::EVENT_ADD))),
+                self::EVENT_EDIT => ucwords(strtolower(str_replace('_', ' ', self::EVENT_EDIT))),
+                self::EVENT_DELETE => ucwords(strtolower(str_replace('_', ' ', self::EVENT_DELETE))),
+            ],
+            self::FEES => [
+                self::FEES_VIEW => ucwords(strtolower(str_replace('_', ' ', self::FEES_VIEW))),
+                self::FEES_ADD => ucwords(strtolower(str_replace('_', ' ', self::FEES_ADD))),
+                self::FEES_EDIT => ucwords(strtolower(str_replace('_', ' ', self::FEES_EDIT))),
+                self::FEES_DELETE => ucwords(strtolower(str_replace('_', ' ', self::FEES_DELETE))),
+            ],
+            self::FEE_DETAIL => [
+                self::FEE_DETAIL_VIEW => ucwords(strtolower(str_replace('_', ' ', self::FEE_DETAIL_VIEW))),
+                self::FEE_DETAIL_ADD => ucwords(strtolower(str_replace('_', ' ', self::FEE_DETAIL_ADD))),
+                self::FEE_DETAIL_EDIT => ucwords(strtolower(str_replace('_', ' ', self::FEE_DETAIL_EDIT))),
+                self::FEE_DETAIL_DELETE => ucwords(strtolower(str_replace('_', ' ', self::FEE_DETAIL_DELETE))),
+            ],
+            self::LOCATION => [
+                self::LOCATION_VIEW => ucwords(strtolower(str_replace('_', ' ', self::LOCATION_VIEW))),
+                self::LOCATION_ADD => ucwords(strtolower(str_replace('_', ' ', self::LOCATION_ADD))),
+                self::LOCATION_EDIT => ucwords(strtolower(str_replace('_', ' ', self::LOCATION_EDIT))),
+                self::LOCATION_DELETE => ucwords(strtolower(str_replace('_', ' ', self::LOCATION_DELETE))),
+            ],
+            self::ROLE => [
+                self::ROLE_VIEW => ucwords(strtolower(str_replace('_', ' ', self::ROLE_VIEW))),
+                self::ROLE_ADD => ucwords(strtolower(str_replace('_', ' ', self::ROLE_ADD))),
+                self::ROLE_EDIT => ucwords(strtolower(str_replace('_', ' ', self::ROLE_EDIT))),
+                self::ROLE_DELETE => ucwords(strtolower(str_replace('_', ' ', self::ROLE_DELETE))),
+            ],
+            self::MEDIUM => [
+                self::MEDIUM_VIEW => ucwords(strtolower(str_replace('_', ' ', self::MEDIUM_VIEW))),
+                self::MEDIUM_ADD => ucwords(strtolower(str_replace('_', ' ', self::MEDIUM_ADD))),
+                self::MEDIUM_EDIT => ucwords(strtolower(str_replace('_', ' ', self::MEDIUM_EDIT))),
+                self::MEDIUM_DELETE => ucwords(strtolower(str_replace('_', ' ', self::MEDIUM_DELETE))),
+            ],
+            self::SUBJECT => [
+                self::SUBJECT_VIEW => ucwords(strtolower(str_replace('_', ' ', self::SUBJECT_VIEW))),
+                self::SUBJECT_ADD => ucwords(strtolower(str_replace('_', ' ', self::SUBJECT_ADD))),
+                self::SUBJECT_EDIT => ucwords(strtolower(str_replace('_', ' ', self::SUBJECT_EDIT))),
+                self::SUBJECT_DELETE => ucwords(strtolower(str_replace('_', ' ', self::SUBJECT_DELETE))),
+            ],
+            self::PERMISSION => [
+                self::PERMISSION_VIEW => ucwords(strtolower(str_replace('_', ' ', self::PERMISSION_VIEW))),
+                self::PERMISSION_ADD => ucwords(strtolower(str_replace('_', ' ', self::PERMISSION_ADD))),
+                self::PERMISSION_EDIT => ucwords(strtolower(str_replace('_', ' ', self::PERMISSION_EDIT))),
+                self::PERMISSION_DELETE => ucwords(strtolower(str_replace('_', ' ', self::PERMISSION_DELETE))),
+            ],
+            self::LISTTYPE => [
+                self::LISTTYPE_VIEW => ucwords(strtolower(str_replace('_', ' ', self::LISTTYPE_VIEW))),
+                self::LISTTYPE_ADD => ucwords(strtolower(str_replace('_', ' ', self::LISTTYPE_ADD))),
+                self::LISTTYPE_EDIT => ucwords(strtolower(str_replace('_', ' ', self::LISTTYPE_EDIT))),
+                self::LISTTYPE_DELETE => ucwords(strtolower(str_replace('_', ' ', self::LISTTYPE_DELETE))),
+            ],
+            self::EXISTING_STUDENT => [
+                self::EXISTING_STUDENT_VIEW => ucwords(strtolower(str_replace('_', ' ', self::EXISTING_STUDENT_VIEW))),
+                self::EXISTING_STUDENT_ADD => ucwords(strtolower(str_replace('_', ' ', self::EXISTING_STUDENT_ADD))),
+                self::EXISTING_STUDENT_EDIT => ucwords(strtolower(str_replace('_', ' ', self::EXISTING_STUDENT_EDIT))),
+                self::EXISTING_STUDENT_DELETE => ucwords(strtolower(str_replace('_', ' ', self::EXISTING_STUDENT_DELETE))),
+            ],
+            self::MEDIA => [
+                self::MEDIA_VIEW => ucwords(strtolower(str_replace('_', ' ', self::MEDIA_VIEW))),
+                self::MEDIA_ADD => ucwords(strtolower(str_replace('_', ' ', self::MEDIA_ADD))),
+                self::MEDIA_EDIT => ucwords(strtolower(str_replace('_', ' ', self::MEDIA_EDIT))),
+                self::MEDIA_DELETE => ucwords(strtolower(str_replace('_', ' ', self::MEDIA_DELETE))),
+            ],
+            self::REPORT => [
+                self::REPORT_VIEW => ucwords(strtolower(str_replace('_', ' ', self::REPORT_VIEW))),
+                self::REPORT_ADD => ucwords(strtolower(str_replace('_', ' ', self::REPORT_ADD))),
+                self::REPORT_EDIT => ucwords(strtolower(str_replace('_', ' ', self::REPORT_EDIT))),
+                self::REPORT_DELETE => ucwords(strtolower(str_replace('_', ' ', self::REPORT_DELETE))),
+            ],
+            self::ACCOUNT_HEAD => [
+                self::ACCOUNT_HEAD_VIEW => ucwords(strtolower(str_replace('_', ' ', self::ACCOUNT_HEAD_VIEW))),
+                self::ACCOUNT_HEAD_ADD => ucwords(strtolower(str_replace('_', ' ', self::ACCOUNT_HEAD_ADD))),
+                self::ACCOUNT_HEAD_EDIT => ucwords(strtolower(str_replace('_', ' ', self::ACCOUNT_HEAD_EDIT))),
+                self::ACCOUNT_HEAD_DELETE => ucwords(strtolower(str_replace('_', ' ', self::ACCOUNT_HEAD_DELETE))),
+            ],
+        ];
+
+        return !empty($key) ? $permission[$key] : $permission;
+    }
+
+    public static function getUserPermissionArr($key = null)
+    {
+        $permission = [
+            self::USER => 'Access User',
+            self::USER_ADD_EDIT => 'Create / Update User',
+            self::USER_DELETE => 'Delete User',
+            self::USER_PERMISSION => 'Assign / Revoke User Permission',
+            self::USER_AUTO_LOGIN => 'Auto login user',
+        ];
+
+        return !empty($key) ? $permission[$key] : $permission;
+    }
+
+    public static function getStudyCentrePremissionArr($key = null)
+    {
+        $permission = [
+            self::STUDY_CENTRE => 'Access Study Centre',
+            self::CREATE_UPDATE_STUDY_CENTRE => 'Create / Update Study Centre',
+            self::DELETE_STUDY_CENTRE => 'Delete Study Centre',
+            self::STUDY_CENTRE_SEAT_VIEW => 'View Study Centre Seats',
+            self::STUDY_CENTRE_SEAT_UPDATE => 'Update Study Centre Seats',
+            self::STUDY_CENTRE_SEAT_DELETE => 'Delate Study Centre Seats'
+        ];
+
+        return !empty($key) ? $permission[$key] : $permission;
+    }
+   
+    public static function getStudyCentrePermissionArr($key = null)
+    {
+        $permission = [
+            self::STUDY_CENTRE => 'Access Study Centre',
+            self::CREATE_UPDATE_STUDY_CENTRE => 'Create / Update Study Centre',
+            self::DELETE_STUDY_CENTRE => 'Delete Study Centre',
+        ];
+
+        return !empty($key) ? $permission[$key] : $permission;
+    } 
+    
+    public static function getRegionalCentrePermissionArr($key = null)
+    {
+        $permission = [
+            self::STUDY_CENTRE => 'Access Regional Centre',
+            self::CREATE_UPDATE_STUDY_CENTRE => 'Create / Update Regional Centre',
+            self::DELETE_STUDY_CENTRE => 'Delete Regional Centre',
+        ];
+
+        return !empty($key) ? $permission[$key] : $permission;
+    } 
+
+    public static function getReportPermissionArr($key = null)
+    {
+        $permission = [
+            self::REPORT => 'Report',
+           
+        ];
+
+        return !empty($key) ? $permission[$key] : $permission;
+    }
+   
+    public static function getSubPermissionArr($key = null)
+    {
+        $permission = [
+            self::STUDENT => 'Module Student',
+            self::PAID_STUDENT => 'Paid Student',
+            self::UNPAID_STUDENT => 'Unpaid Student',
+            self::APPROVED_STUDENT => 'Approved Student',
+            self::VERIFY_ADM => 'Verify Adm',
+            self::CONFIRM_ADM => 'Confirm Adm',
+            self::REJECT_ADM => 'Reject Adm',
+            self::SEND_EMAIL => 'Send Email',
+            self::SEND_MESSAGE => 'Send Message',
+            self::UPDATE_STUDENT => 'Update Student',
+            self::EXPORT_STUDENT => 'Export Student',            
+            self::BULK_CONFIRMATION => 'Bulk Confirm',
+            self::BULK_ID_CARD => 'Bulk Id Card',
+            self::BULK_SEND_EMAIL => 'Bulk Send Email',
+            self::BULK_SEND_SMS => 'Bulk Send SMS',
+            self::ALLOW_UPDATE_PAYMENT => 'Update Payment',
+            self::AUTO_LOGIN_STUDENT => 'Auto Login Student',
+            self::DELETE_STUDENT => 'Delete Student',
+            self::RESTORE_STUDENT => 'RestoreS tudent',
+            self::CHANGE_PASSWORD_STUDENT => 'Change Password Student',
+            self::TRANSACTION => 'Access Transaction Module',
+            self::ADDRESS_EXPORT => 'Address Export'
+        ];
+
+        return !empty($key) ? $permission[$key] : $permission;
+    }
+   
+    public static function getStudentEservicePermissionArr($key = null)
+    {
+        $permission = [
+            self::ESERVICE => 'Access Eservice',
+            self::ESERVICE_CREATE_UPDATE => 'Eservice Create/Update',
+            self::ESERVICE_DELETE => 'Eservice Delete',
+            self::ESERVICE_DETAIL => 'Eservice Detail',
+            self::STUDENT_ESERVICE => 'Access Student Eservice',
+            self::VERIFY_ESERVICE => 'Verify Eservice',
+            self::CONFIRM_ESERVICE => 'Confirm eservice',
+            self::REJECT_ESERVICE => 'Reject Eservice',
+            self::BULK_CONFIRM_ESERVICE => 'Bulk Confirm Eservice',
+            self::BULK_REJECT_ESERVICE => 'Bulk Reject Eservice',
+            self::BULK_SMS_ESERVICE => 'Bulk SMS Student Eservice',
+            self::BULK_EMAIL_ESERVICE => 'Bulk Email Student Eservice'
+        ];
+
+        return !empty($key) ? $permission[$key] : $permission;
+    }
+
+    public static function getAuthItemRoleMapping($roleId = null)
+    {
+        $roleAuthMapping = [
+            Role::ROLE_SUPERADMIN => AuthItem::ROLE_SUPERADMIN, 
+            Role::ROLE_ADMIN => AuthItem::ROLE_ADMIN, 
+            Role::ROLE_EXAMCENTER => AuthItem::ROLE_EXAMCENTER, 
+            Role::ROLE_REGIONALCENTER => AuthItem::ROLE_REGIONALCENTER, 
+            Role::ROLE_SUBADMIN => AuthItem::ROLE_SUBADMIN, 
+            Role::ROLE_EXAMINER => AuthItem::ROLE_EXAMINER, 
+            Role::ROLE_ACCOUNTANT => AuthItem::ROLE_ACCOUNTANT, 
+            Role::ROLE_MPDD => AuthItem::ROLE_MPDD, 
+            Role::ROLE_VERIFIER => AuthItem::ROLE_VERIFIER, 
+            Role::ROLE_MAKER => AuthItem::ROLE_MAKER, 
+            Role::ROLE_CSCWALLETMIS => AuthItem::ROLE_CSCWALLETMIS, 
+            Role::ROLE_STUDYCENTER => AuthItem::ROLE_STUDYCENTER, 
+            Role::ROLE_ONDEMAND_MAKER => AuthItem::ROLE_ONDEMAND_MAKER, 
+            Role::ROLE_ONDEMAND_CHECKER => AuthItem::ROLE_ONDEMAND_CHECKER, 
+            Role::ROLE_NEPIA_MAKER => AuthItem::ROLE_NEPIA_MAKER, 
+            Role::ROLE_NEPIA_CHECKER => AuthItem::ROLE_NEPIA_CHECKER, 
+            Role::ROLE_PUBLIC_EXAM_CENTER => AuthItem::ROLE_PUBLIC_EXAM_CENTER, 
+            Role::ROLE_STUDY_CENTER_ACCREDIATION => AuthItem::ROLE_STUDY_CENTER_ACCREDIATION, 
+            Role::ROLE_RC_EXAM_CENTER => AuthItem::ROLE_RC_EXAM_CENTER, 
+            Role::ROLE_EDP_VIEW => AuthItem::ROLE_EDP_VIEW, 
+            Role::ROLE_STUDENT_ESERVICE_MAKER => AuthItem::ROLE_STUDENT_ESERVICE_MAKER, 
+            Role::ROLE_STUDENT_ESERVICE_VERIFIER => AuthItem::ROLE_STUDENT_ESERVICE_VERIFIER, 
+            Role::ROLE_RC_EXAMINATION => AuthItem::ROLE_RC_EXAMINATION, 
+            Role::ROLE_NODAL_CENTER => AuthItem::ROLE_NODAL_CENTER, 
+            Role::ROLE_TOC_MANAGER => AuthItem::ROLE_TOC_MANAGER, 
+            Role::ROLE_STUDENT_ESERVICE_VIEWER => AuthItem::ROLE_STUDENT_ESERVICE_VIEWER, 
+            Role::ROLE_STUDENT_ESERVICE_APPROVER => AuthItem::ROLE_STUDENT_ESERVICE_APPROVER, 
+            Role::ROLE_ALL_RC_EXAMINATION => AuthItem::ROLE_ALL_RC_EXAMINATION, 
+            Role::ROLE_ASST_SSS => AuthItem::ROLE_ASST_SSS, 
+            Role::ROLE_SO_SSS => AuthItem::ROLE_SO_SSS, 
+            Role::ROLE_JD_SSS => AuthItem::ROLE_JD_SSS, 
+            Role::ROLE_ESVerifier_Eval => AuthItem::ROLE_ESVerifier_Eval, 
+            Role::ROLE_ESApprover_Eval => AuthItem::ROLE_ESApprover_Eval, 
+            Role::ROLE_ADMISSION_VERIFIER => AuthItem::ROLE_ADMISSION_VERIFIER, 
+            Role::ROLE_ADMISSION_APPROVER => AuthItem::ROLE_ADMISSION_APPROVER, 
+            Role::ROLE_COORDINATOR => AuthItem::ROLE_COORDINATOR, 
+            Role::ROLE_ACCOUNTS_MAKER => AuthItem::ROLE_ACCOUNTS_MAKER, 
+            Role::ROLE_PROJECT_MANAGER => AuthItem::ROLE_PROJECT_MANAGER,
+            Role::ROLE_SUBJECT_EXPERT => AuthItem::ROLE_SUBJECT_EXPERT, 
+            Role::ROLE_MEDIA_USER => AuthItem::ROLE_MEDIA_USER , 
+            Role::ROLE_OOSC_PROJECT_MANAGER => AuthItem::ROLE_OOSC_PROJECT_MANAGER, 
+            Role::ROLE_PROJECT_MANAGER_JEU => AuthItem::ROLE_PROJECT_MANAGER_JEU, 
+            Role::ROLE_RESULT_CORRECTION_VE => AuthItem::ROLE_RESULT_CORRECTION_VE, 
+            Role::ROLE_DD_EVALUATION => AuthItem::ROLE_DD_EVALUATION, 
+            Role::ROLE_RCELL_STAFF => AuthItem::ROLE_RCELL_STAFF, 
+            Role::ROLE_SPOT_EVALUATION_CENTRE => AuthItem::ROLE_SPOT_EVALUATION_CENTRE, 
+            Role::ROLE_DEV => AuthItem::ROLE_DEV
+        ];
+
+        if (!empty($roleId)) {
+            if (isset($roleAuthMapping[$roleId])) {
+                return $roleAuthMapping[$roleId];
+            } else {
+                return '';
+            }
+        }
+
+        return $roleAuthMapping;
+    }
+   
+}

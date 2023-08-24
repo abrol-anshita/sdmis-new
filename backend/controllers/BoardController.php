@@ -5,6 +5,7 @@ namespace backend\controllers;
 use Yii;
 use common\models\Board;
 use common\models\caching\ModelCache;
+use common\models\AuthItem;
 
 /**
  * Description of BoardController
@@ -15,7 +16,7 @@ class BoardController extends AdminController
 {
     public function beforeAction($action)
     {
-        if(!Yii::$app->user->hasModulePermission(\common\models\Permission::BOARD)) {
+        if(!Yii::$app->user->hasModulePermission(AuthItem::BOARD_VIEW)) {
             throw new \components\exceptions\AppException("Forbidden Access.");
         }
         return parent::beforeAction($action);
@@ -34,7 +35,7 @@ class BoardController extends AdminController
 
     public function actionSave($guid = NULL)
     {
-        if(!Yii::$app->user->hasModulePermission(\common\models\Permission::BOARD)) {
+        if(!Yii::$app->user->hasModulePermission(AuthItem::BOARD_ADD)) {
             throw new \components\exceptions\AppException("Forbidden Access.");
         }
         if($guid !== NULL) {
@@ -60,7 +61,7 @@ class BoardController extends AdminController
 
     public function actionDelete($guid)
     {
-        if(!Yii::$app->user->hasModulePermission(\common\models\Permission::BOARD)) {
+        if(!Yii::$app->user->hasModulePermission(AuthItem::BOARD_DELETE)) {
             throw new \components\exceptions\AppException("Forbidden Access.");
         }
             
@@ -80,7 +81,7 @@ class BoardController extends AdminController
 
     public function actionStatus($guid)
     {
-        if(!Yii::$app->user->hasModulePermission(\common\models\Permission::BOARD)) {
+        if(!Yii::$app->user->hasModulePermission(AuthItem::BOARD_EDIT)) {
             throw new \components\exceptions\AppException("Forbidden Access.");
         }
         try {
