@@ -37,6 +37,24 @@ $sign = Student::currencySign($studentModel->admission_type);
                                     <div class="counters__wrapper__main--tile clr1">  
                                         <div class="counters__wrapper__main--tile--icon"><span class="fa fa-edit"></span></div>
                                         <div class="counters__wrapper__main--tile--title">
+                                                E-Service Guidelines
+                                        </div>
+
+                                        <div class="counters__wrapper__main--tile__action">
+                                            <ul>
+                                                
+                                                <li>
+                                                    <a class="counters__wrapper__main--tile__action--item" href="<?php \Yii::$app->params['staticHttpPath'] ?>/dist/pdf/SSS_NOTIFICATION-23-2022.pdf">
+                                                    Norms for Basic details correction
+                                                    </a>
+                                                </li>
+                                                        
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    <div class="counters__wrapper__main--tile clr1">  
+                                        <div class="counters__wrapper__main--tile--icon"><span class="fa fa-edit"></span></div>
+                                        <div class="counters__wrapper__main--tile--title">
                                             Basic Details Change
                                         </div>
 
