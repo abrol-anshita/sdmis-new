@@ -82,7 +82,7 @@ class UserController extends AdminController
             }
         }
         
-        $model->attributes = $userModel->attributes;
+        // $model->attributes = $userModel->attributes;
 
         if (Yii::$app->request->isPost) {
             // echo '<pre>'; print_r($model); print_r(Yii::$app->request->post());die('ss');

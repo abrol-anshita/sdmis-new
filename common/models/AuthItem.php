@@ -406,6 +406,7 @@ class AuthItem extends BaseAuthItem
                 $rolesArr[$role->name] = $role->name;
             }
         }
+        // print_r($rolesArr);die;
         return $rolesArr;
     }
 
