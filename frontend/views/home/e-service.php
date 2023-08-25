@@ -34,7 +34,7 @@ $sign = Student::currencySign($studentModel->admission_type);
                                     </div>
                                 </div>
                                 <div class="counters__wrapper__main">
-                                    <div class="counters__wrapper__main--tile clr1">  
+                                    <div class="counters__wrapper__main--tile clr6">  
                                         <div class="counters__wrapper__main--tile--icon"><span class="fa fa-edit"></span></div>
                                         <div class="counters__wrapper__main--tile--title">
                                                 E-Service Guidelines
