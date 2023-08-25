@@ -44,7 +44,7 @@ $sign = Student::currencySign($studentModel->admission_type);
                                             <ul>
                                                 
                                                 <li>
-                                                    <a class="counters__wrapper__main--tile__action--item" href="<?php \Yii::$app->params['staticHttpPath'] ?>/dist/pdf/SSS_NOTIFICATION-23-2022.pdf">
+                                                    <a class="counters__wrapper__main--tile__action--item" href="<?php \Yii::$app->params['staticHttpPath'] ?>/static/dist/pdf/SSS_NOTIFICATION-23-2022.pdf">
                                                     Norms for Basic details correction
                                                     </a>
                                                 </li>
