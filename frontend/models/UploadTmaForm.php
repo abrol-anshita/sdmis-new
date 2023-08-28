@@ -135,14 +135,13 @@ class UploadTmaForm extends \yii\base\Model
                     'subject_code' => $this->subject_code,
                     'media_id' => $studentSubjectModal->tma_media_id,
                     'academic_year_code' => $this->academicYearCode,
-                    'block_code' => $this->blockCode
+                    'block_code' => $this->blockCode 
                     
                 ];
-                \common\models\StudentSubjectTmaLog::saveLog($loggingParams);
-            }else
-            {
-                throw new \Exception('Opps! An error has occured. Tma not uploaded.');
-                //print_r($studentSubjectModal->errors);exit;
+                (new \common\models\StudentSubjectTmaLog)->saveLog($loggingParams);
+            }
+            else{
+                throw new \Exception('Opps! An error has occured. Tma not uploaded.'); 
             }
            
             $transaction->commit();
