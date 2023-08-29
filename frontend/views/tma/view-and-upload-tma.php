@@ -152,7 +152,7 @@ if(!empty($model->tma_media_id)){
 
                               <?php
                               foreach ($tmaPapers as $key => $medium) :
-                                $key = !empty($medium->medium_code) ?  $medium->medium_code : NULL ;
+                                $key = !empty($medium->medium_code) ?  $medium->medium_code : $medium->subjectCode->medium_code ;
                                 ?>
                                 <option value="<?= $key ?>"><?php echo !empty($medium->mediumCode) ? $medium->mediumCode->name : $medium->subjectCode->name ; ?></option>
                               <?php endforeach; ?> 
