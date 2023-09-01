@@ -1129,6 +1129,7 @@ class HomeController extends AppController
             $tmaSubjects = \common\models\StudentSubject::findByStudentId($studentId, [
                 'isTma' => StudentSubject::IS_TMA_YES,
                 'resultCount' => ModelCache::RETURN_ALL,
+                
             ]);
             $tmaSubjects = \yii\helpers\ArrayHelper::getColumn($tmaSubjects, 'subject_code');
         }
@@ -1141,6 +1142,7 @@ class HomeController extends AppController
             'joinWithSubject' => 'innerJoin',
             'isTma' => StudentSubject::IS_TMA_NO,
             'notToc' => true,
+            'isVocational' => Subject::IS_VOCATIONAL_NO,
             'resultCount' => ModelCache::RETURN_ALL,
         ]);
 

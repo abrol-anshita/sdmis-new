@@ -156,6 +156,9 @@ class StudentSubject extends BaseStudentSubject
             if (isset($params['isPractical'])) {
                 $modelAQ->andWhere('subject.is_practical =:isPractical', [':isPractical' => $params['isPractical']]);
             }
+            if (isset($params['isVocational'])) {
+                $modelAQ->andWhere('subject.is_vocational =:isVocational', [':isVocational' => $params['isVocational']]);
+            }
         }
 
         if (isset($params['joinWithStudentSubjectTmaLog']) && in_array($params['joinWithStudentSubjectTmaLog'], ['innerJoin', 'leftJoin', 'rightJoin'])) {
