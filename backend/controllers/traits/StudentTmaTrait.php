@@ -583,19 +583,20 @@ trait StudentTmaTrait
             $postData = Yii::$app->request->post();
             $model->created_by = Yii::$app->user->id;
             $model->modified_by = Yii::$app->user->id;
-            if ($model->load($postData) && $model->validate()) {
-                $model->tma_q1_mark = empty($model->tma_q1_mark) ? Null : $model->tma_q1_mark;
-                $model->tma_q2_mark = empty($model->tma_q2_mark) ? Null : $model->tma_q2_mark;
-                $model->tma_q3_mark = empty($model->tma_q3_mark) ? Null : $model->tma_q3_mark;
-                $model->tma_q4_mark = empty($model->tma_q4_mark) ? Null : $model->tma_q4_mark;
-                $model->tma_q5_mark = empty($model->tma_q5_mark) ? Null : $model->tma_q5_mark;
-                $model->tma_q6_mark = empty($model->tma_q6_mark) ? Null : $model->tma_q6_mark;
-                $model->tma_marks = empty($model->tma_marks) ? Null : $model->tma_marks;
+            if ($model->load($postData) && $model->validate() && $model->validateMarks($model)) {
+                
+                $model->tma_q1_mark =  $model->tma_q1_mark;
+                $model->tma_q2_mark =  $model->tma_q2_mark;
+                $model->tma_q3_mark =  $model->tma_q3_mark;
+                $model->tma_q4_mark =  $model->tma_q4_mark;
+                $model->tma_q5_mark =  $model->tma_q5_mark;
+                $model->tma_q6_mark =   $model->tma_q6_mark;
+                $model->tma_marks =     $model->tma_marks;
                 $model->tma_comments = $model->tma_comments;
                 $model->tma_evaluation_date = date('Y-m-d');
-                if(empty($model->tma_comments)){
-                    throw new \components\exceptions\AppException('TMA Comments Required');
-                }
+//                if(empty($model->tma_comments)){
+//                    throw new \components\exceptions\AppException('TMA Comments Required');
+//                }
                 $model->tma_evaluation_status = \common\models\StudentSubject::IS_TMA_EVALUATED_YES;
                 if($model->save()){
                     $loggingParams = [
@@ -613,8 +614,6 @@ trait StudentTmaTrait
 
                     $this->setSuccessMessage('Tma Marks Saved Successfully.');
                 }
-            }else{
-                $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
             }
             
         }
