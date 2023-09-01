@@ -87,7 +87,7 @@ class StudyCenterController extends AdminController
             $model->modified_by = Yii::$app->user->id;
            
         }
-
+        $model->accreditation_date = date('d-m-Y', strtotime($model->accreditation_date));
         if (Yii::$app->request->isPost) {
             $model->school = $model->name;
             $postData = Yii::$app->request->post();
