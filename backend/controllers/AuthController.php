@@ -962,6 +962,8 @@ class AuthController extends AdminController
 
     public function actionGenerateReferenceNo()
     {
+        ini_set("memory_limit", "-1");
+        set_time_limit(0);
         $students = Student::find()
             ->select('id')
             ->where(['pay_status' => 1, 'existing_learner' => 0])
