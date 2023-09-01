@@ -1454,7 +1454,7 @@ class RegistrationController extends AppController
             $studentData['documentComments'] = \common\models\StudentDocument::getStudentDocumentComment($studentModel['id']);
             $studentData['comments'] = \common\models\Notification::getStudentOtherComments($studentModel['id']);
             $subjects = \common\models\StudentSubject::findByStudentId($studentModel['id'], [
-                'selectCols' => ['student_subject.*', 'subject.name'],
+                'selectCols' => ['student_subject.*', 'subject.name', 'subject.is_vocational'],
                 'notToc' => 1,
                 'joinWithSubject' => 'innerJoin',
                 'resultCount' => ModelCache::RETURN_ALL
