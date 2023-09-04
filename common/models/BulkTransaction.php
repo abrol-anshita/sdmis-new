@@ -100,6 +100,14 @@ class BulkTransaction extends BaseBulkTransaction
             $modelAQ->andWhere($tableName . '.id =:id', [':id' => $params['id']]);
         }
 
+        if (isset($params['createdBy'])) {
+            $modelAQ->andWhere($tableName . '.created_by =:createdBy', [':createdBy' => $params['createdBy']]);
+        }
+
+        if (isset($params['modifiedBy'])) {
+            $modelAQ->andWhere($tableName . '.id =:modifiedBy', [':modifiedBy' => $params['modifiedBy']]);
+        }
+
         if (isset($params['bankType'])) {
             $modelAQ->andWhere($tableName . '.bank_type =:bankType', [':bankType' => $params['bankType']]);
         }

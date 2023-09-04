@@ -8,10 +8,19 @@ use common\models\Block;
 use common\models\StudentExamSubject;
 use common\models\StudentAddress;
 use common\models\Stream;
+use common\models\Permission;
 use yii\web\UploadedFile;
 
 class AddressExportController extends AdminController
 {
+    public function beforeAction($action)
+    {
+        if (!Yii::$app->user->hasModulePermission(Permission::ADDRESS_EXPORT)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+
+        return parent::beforeAction($action);
+    }
 
     public function actionIndex()
     {

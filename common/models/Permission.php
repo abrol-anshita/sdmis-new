@@ -13,12 +13,18 @@ use common\models\base\Permission as BasePermission;
 class Permission extends BasePermission
 {
     const ACADEMIC_YEAR = 'ACADEMIC_YEAR';
+    const ACCOUNT_HEAD = 'ACCOUNT_HEAD';
+    const ACCOUNT_HEAD_DETAIL = 'ACCOUNT_HEAD_DETAIL';
+    const ADDRESS_EXPORT = 'ADDRESS_EXPORT';
+    const BANNER = 'BANNER';
     const BLOCK = 'BLOCK';
     const BLOCK_DATE = 'BLOCK_DATE';
     const BOARD = 'BOARD';
+    const CALENDAR = 'CALENDAR';
     const COURSE = 'COURSE';
     const COURSE_GROUP = 'COURSE_GROUP';
     const COURSE_GROUP_SUBJECT = 'COURSE_GROUP_SUBJECT';
+    const COURSE_MEDIUM = 'COURSE_MEDIUM';
     const LOCATION = 'LOCATION';
     const ROLE = 'ROLE';
     const STREAM = 'STREAM';

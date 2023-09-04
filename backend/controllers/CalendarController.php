@@ -11,6 +11,7 @@ namespace backend\controllers;
 use Yii;
 use common\models\ExamCenter;
 use common\models\caching\ModelCache;
+use common\models\Permission;
 
 /**
  * Description of CalendarController
@@ -19,6 +20,14 @@ use common\models\caching\ModelCache;
  */
 class CalendarController extends AdminController
 {
+    public function beforeAction($action)
+    {
+        if (!Yii::$app->user->hasModulePermission(Permission::CALENDAR)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+
+        return parent::beforeAction($action);
+    }
 
     public function actionIndex($guid = NULL, $month = NULL, $year = NULL)
     {

@@ -31,6 +31,8 @@ class DashboardNotificationController extends \backend\controllers\AdminControll
             }
 
             $this->regionalCenterCode = $userConnection['regional_code'];
+        } else {
+            // throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         return parent::beforeAction($action);
     }

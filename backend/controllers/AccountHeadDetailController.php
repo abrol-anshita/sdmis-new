@@ -19,6 +19,15 @@ use common\models\Permission;
  */
 class AccountHeadDetailController extends AdminController 
 {
+    public function beforeAction($action)
+    {
+        if (!Yii::$app->user->hasModulePermission(Permission::ADDRESS_EXPORT)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+
+        return parent::beforeAction($action);
+    }
+    
     public function actionIndex($accountHeadCode)
     {
         

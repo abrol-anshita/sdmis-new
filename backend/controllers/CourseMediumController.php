@@ -6,6 +6,7 @@ use Yii;
 use common\models\CourseMedium;
 use common\models\search\CourseMediumSearch;
 use common\models\caching\ModelCache;
+use common\models\Permission;
 
 /**
  * Description of CourseMediumController
@@ -14,6 +15,13 @@ use common\models\caching\ModelCache;
  */
 class CourseMediumController extends AdminController
 {
+    public function beforeAction($action)
+    {
+        if (!Yii::$app->user->hasModulePermission(Permission::COURSE_MEDIUM)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        return parent::beforeAction($action);
+    }
     /**
      * Lists all CourseMedium models.
      * @return mixed

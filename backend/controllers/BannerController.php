@@ -6,6 +6,7 @@ use Yii;
 use common\models\MstBanner;
 use common\models\caching\ModelCache;
 use common\models\search\BannerSearch;
+use common\models\Permission;
 use yii\web\UploadedFile;
 
 /**
@@ -15,6 +16,15 @@ use yii\web\UploadedFile;
  */
 class BannerController extends AdminController
 {
+    public function beforeAction($action)
+    {
+        if (!Yii::$app->user->hasModulePermission(Permission::BANNER)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+
+        return parent::beforeAction($action);
+    }
+    
     public function actionIndex()
     {
         $searchModel = new BannerSearch;
