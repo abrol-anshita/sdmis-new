@@ -3395,7 +3395,7 @@ class Student extends BaseStudent implements IdentityInterface
             'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
         ]);
         
-        if(empty($studentParentChild)){
+        if(empty($studentParentChild) && empty($data['message'])){
             $data['status'] = true;
         }
         
