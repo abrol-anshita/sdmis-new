@@ -616,12 +616,18 @@ class BulkTransaction extends BaseBulkTransaction
             'resultCount' => caching\ModelCache::RETURN_ALL
         ]);
         
+        $i = 1;
         foreach ($bulkTransactionDetails as $key => $bulkTransactionDetail) {
             $studentFeeModel = StudentFee::findById($bulkTransactionDetail['student_fee_id']);
-            
+            if($i <= 9){
+                $transactionId =  $bulkTransactionModel->transaction_id . '-0'. $i;
+            }
+            else{
+                $transactionId =  $bulkTransactionModel->transaction_id . '-'. $i;
+            }
             $data = [
                 'gateway_id' => $bulkTransactionDetail['student_id']."_".$bulkTransactionModel->gateway_id,
-                'transaction_id' => $bulkTransactionDetail['student_id']."_".$bulkTransactionModel->transaction_id,
+                'transaction_id' => $transactionId,
                 'admission_type' => $studentFeeModel['admission_type'],
                 'student_id' => $bulkTransactionDetail['student_id'],
                 'student_fees_id' => $bulkTransactionDetail['student_fee_id'],
@@ -640,6 +646,7 @@ class BulkTransaction extends BaseBulkTransaction
 
             $transactionObj = new Transaction;
             $transactionModel = $transactionObj->saveRecord($data);
+            $i = $i + 1;
 
             Transaction::updateStudentFee($transactionModel->student_id, $transactionModel->student_fees_id, $transactionModel->id);
         }
