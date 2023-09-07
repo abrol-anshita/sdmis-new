@@ -16,9 +16,9 @@ class CronController extends Controller
     public function behaviors()
     {
         $behaviors = parent::behaviors();
-        $behaviors['authenticator'] = [
-            'class' => AwsLambdaAuth::className()
-        ];
+//        $behaviors['authenticator'] = [
+//            'class' => AwsLambdaAuth::className()
+//        ];
 
         return $behaviors;
     }

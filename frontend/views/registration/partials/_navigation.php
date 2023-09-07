@@ -446,7 +446,7 @@ use common\models\Student;
                                                 <li class="">
                                                     <a href="<?= Url::toRoute(['/registration/exam']); ?>"> 
 <!--                                                        Pay Exam Fee - <?= \Yii::$app->params['public.exam.label'] ?> (RW Cases)-->
-                                                         Pay Exam Fee - Sept 2023 (RL Cases)
+                                                         Pay Exam Fee - Oct/Nov 2023 (RL Cases)
                                                     </a>
                                                 </li>
                                                 <li class="">
