@@ -5,6 +5,7 @@ namespace backend\controllers;
 use Yii;
 use common\models\Regional;
 use common\models\caching\ModelCache;
+use common\models\Permission;
 
 /**
  * Description of RegionalController
@@ -13,6 +14,13 @@ use common\models\caching\ModelCache;
  */
 class RegionalController extends AdminController
 {
+    public function beforeAction($action)
+    {
+        if (!Yii::$app->user->hasModulePermission(Permission::REGIONAL_CENTER)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        return parent::beforeAction($action);
+    }
     
     public function actionIndex()
     {

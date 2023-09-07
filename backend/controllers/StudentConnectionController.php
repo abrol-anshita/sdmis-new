@@ -21,7 +21,9 @@ class StudentConnectionController extends AdminController
 {
     public function beforeAction($action)
     {
-        
+        if (!Yii::$app->user->hasAdminModule()) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         return parent::beforeAction($action);
     }
     

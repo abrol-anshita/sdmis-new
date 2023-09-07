@@ -21,6 +21,14 @@ use common\models\caching\ModelCache;
  */
 class ExportController extends AdminController
 {
+    public function beforeAction($action)
+    {
+        if (!Yii::$app->user->hasModulePermission(Permission::EXPORT)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        return parent::beforeAction($action);
+    }
+    
     public function actionIndex()
     {
         $model = new ExportForm;

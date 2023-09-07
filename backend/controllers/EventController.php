@@ -4,6 +4,7 @@ namespace backend\controllers;
 
 use Yii;
 use common\models\MstEvent;
+use common\models\Permission;
 use common\models\caching\ModelCache;
 use common\models\search\EventSearch;
 use yii\web\UploadedFile;
@@ -15,6 +16,14 @@ use yii\web\UploadedFile;
  */
 class EventController extends AdminController
 {
+    public function beforeAction($action)
+    {
+        if (!Yii::$app->user->hasModulePermission(Permission::EVENT)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        return parent::beforeAction($action);
+    }
+
     public function actionIndex()
     {
         $searchModel = new EventSearch;

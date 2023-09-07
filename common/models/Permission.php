@@ -25,7 +25,14 @@ class Permission extends BasePermission
     const COURSE_GROUP = 'COURSE_GROUP';
     const COURSE_GROUP_SUBJECT = 'COURSE_GROUP_SUBJECT';
     const COURSE_MEDIUM = 'COURSE_MEDIUM';
+    const ESERVICE = 'ESERVICE';
+    const ESERVICE_DETAIL = 'ESERVICE_DETAIL';
+    const EVENT = 'EVENT';
+    const EXPORT = 'EXPORT';
+    const FEES = 'FEES';
+    const FEE_DETAIL = 'FEE_DETAIL';
     const LOCATION = 'LOCATION';
+    const LOG_STUDENT = 'LOG_STUDENT';
     const ROLE = 'ROLE';
     const STREAM = 'STREAM';
     const MEDIUM = 'MEDIUM';
@@ -53,11 +60,9 @@ class Permission extends BasePermission
     const ADD_EDIT_STUDY_CENTER = 'ADD_EDIT_STUDY_CENTER';
     const IMPORT_STUDY_CENTER = 'IMPORT_STUDY_CENTER';
     
-    const FEES = 'FEES';
-    const FEE_DETAIL = 'FEE_DETAIL';
     
-    const ESERVICE = 'ESERVICE';
-    const ESERVICE_DETAIL = 'ESERVICE_DETAIL';
+    
+    
     const STUDENT_ESERVICE = 'STUDENT_ESERVICE';
     
     const AWARD_ENTRY = 'AWARD_ENTRY';
