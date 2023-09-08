@@ -159,6 +159,7 @@ class StudyCenterController extends AdminController
         if ($model === NULL) {
             throw new \components\exceptions\AppException("Sorry, You are trying to access Study center doesn't exists or deleted.");
         }
+        $this->__validateAccess($model);
         return $model;
     }
 
@@ -269,6 +270,8 @@ class StudyCenterController extends AdminController
         if ($model === NULL) {
             throw new  \components\exceptions\AppException("Invalid Study Center!");
         }
+
+        $this->__validateAccess($model);
          
         $result1 = \common\models\StudyCenterSeat::checkStudyCenterDeleteEligibility($model->id, \common\models\Stream::STREAM_1CODE);
         $result2 = \common\models\StudyCenterSeat::checkStudyCenterDeleteEligibility($model->id, \common\models\Stream::STREAM_2CODE);
@@ -317,6 +320,7 @@ class StudyCenterController extends AdminController
             if ($model === NULL) {
                 throw new  \components\exceptions\AppException("Invalid Study Center!");
             }
+            $this->__validateAccess($model);
             $result1 = \common\models\StudyCenterSeat::changeStatus($model->id, \common\models\Stream::STREAM_1CODE, $model->is_active, $status);
             $result2 = \common\models\StudyCenterSeat::changeStatus($model->id, \common\models\Stream::STREAM_2CODE, $model->is_active, $status);
             
@@ -367,6 +371,7 @@ class StudyCenterController extends AdminController
             if ($model === NULL) {
                 throw new  \components\exceptions\AppException("Invalid Study Center!");
             }
+            $this->__validateAccess($model);
             $status = ($model->is_active == ModelCache::IS_ACTIVE_YES) ? ModelCache::IS_ACTIVE_NO : ModelCache::IS_ACTIVE_YES;
             $activeBlock = \common\models\Block::getActiveBlock(\common\models\Stream::STREAM_1CODE);
             $activeAcademicYear = \common\models\AcademicYear::getActiveAcademicYearCode(\common\models\Stream::STREAM_1CODE);
@@ -489,6 +494,7 @@ class StudyCenterController extends AdminController
     public function actionView($guid)
     {
         $model = StudyCenter::findByGuid($guid);
+        $this->__validateAccess($model);
         $searchModel = new \common\models\search\StudyCenterStatusActivitySearch;
         $searchModel->study_center_id = $model['id'];
         $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
