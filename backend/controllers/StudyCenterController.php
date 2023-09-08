@@ -24,12 +24,14 @@ class StudyCenterController extends AdminController
     protected $regionalCode = NULL;
     public function beforeAction($action)
     {
-        if (Yii::$app->user->hasMakerRole()){
+        if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasMakerRole() && !Yii::$app->user->hasRegionalCenterRole() && !Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasStudyCenterAccrediationRole()){
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        if (Yii::$app->user->hasMakerRole() || Yii::$app->user->hasRegionalCenterRole()){
             $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
             if ($userConnectionModel == NULL || empty($userConnectionModel['regional_code'])) {
                 throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
             }
-
             $this->regionalCode = $userConnectionModel['regional_code'];
         }
        
@@ -158,6 +160,21 @@ class StudyCenterController extends AdminController
             throw new \components\exceptions\AppException("Sorry, You are trying to access Study center doesn't exists or deleted.");
         }
         return $model;
+    }
+
+    private function __validateAccess($model)
+    {
+        if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasStudyCenterAccrediationRole()) {
+            return true;
+        }
+
+        if (Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole()) {
+            $userConnection = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
+            if ($userConnection == NULL || empty($userConnection['regional_code']) || $model->regional_code != $userConnection['regional_code']) {
+                throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+            }
+        }
+
     }
     
     
