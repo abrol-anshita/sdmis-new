@@ -178,7 +178,6 @@ class StudyCenterController extends AdminController
 
     }
     
-    
     private function __validateStudyCenterModel($params = [], $isObject = FALSE)
     {
         $model = NULL;
