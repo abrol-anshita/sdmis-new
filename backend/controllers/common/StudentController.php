@@ -9,6 +9,7 @@ use common\models\Student;
 use common\models\Stream;
 use common\models\Permission;
 use common\models\StudentActivity;
+use common\models\StudentStudyCenter;
 use components\Security;
 use common\models\AccountHead;
 use common\models\StudentFee;
@@ -1238,6 +1239,9 @@ class StudentController extends \backend\controllers\AdminController
 
     private function __validateAccess($model)
     {
+        if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()) {
+            return true;
+        }
         // validation against Eservice Verifier * Eservice Maker
         if(Yii::$app->user->hasStudentEserviceVerifierRole() || Yii::$app->user->hasStudentEserviceMakerRole()){
             $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
@@ -1280,6 +1284,24 @@ class StudentController extends \backend\controllers\AdminController
                 throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
             }
         }
+
+        if (Yii::$app->user->hasStudyCenterRole()) {
+            $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);            
+            if(empty($userConnectionModel) || empty($userConnectionModel['study_center_id'])){
+                throw new \components\exceptions\AppException('No study center are assigned to you. Please contact the administrator');
+            }
+            if ($model->study_center_id == $userConnectionModel['study_center_id']) {
+                return true;
+            }
+            if (!$model->study_center_id) {
+                $studentStudyCenter = StudentStudyCenter::findByStudentId($model->id, ['perference' => 1]);
+                if (empty($studentStudyCenter)) {
+                    throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+                }
+            }
+        }
+
+        throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
     }
     
     public function actionPrintForm($guid)

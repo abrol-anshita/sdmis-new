@@ -557,7 +557,7 @@ trait StudentTmaTrait
         //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         // }
         
-        $studentModel = \common\models\Student::findByGuid($guid);
+        $studentModel = \common\models\Student::findByGuid($guid, ['resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT]);
         $studentId = $studentModel['id'];
 
         if(empty($studentId)){
@@ -577,6 +577,12 @@ trait StudentTmaTrait
             if(empty($subjectExpertId)){
                 throw new \components\exceptions\AppException("Oops! Subject Expert doesn'\t exist.");
             }
+
+            if ($subjectExpertId != $model->subject_expert_id) {
+                throw new \components\exceptions\AppException("Oops! You are not assigned this Subject.");
+            }
+        } else {
+            $this->__validateAccess($studentModel);
         }
 
         if (Yii::$app->request->isPost) {
@@ -609,7 +615,7 @@ trait StudentTmaTrait
                         
                     ];
                     //print_r($loggingParams);die;
-                    \common\models\StudentSubjectTmaLog::saveLog($loggingParams);
+                    (new \common\models\StudentSubjectTmaLog())->saveLog($loggingParams);
 
                     $this->setSuccessMessage('Tma Marks Saved Successfully.');
                 }
