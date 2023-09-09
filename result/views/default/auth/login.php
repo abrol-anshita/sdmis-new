@@ -9,7 +9,7 @@ use yii\bootstrap\ActiveForm;
 $this->title = 'Login';
 $this->params['breadcrumbs'][] = $this->title;
 ?>
-
+<?= $this->render('@common/views/google-re-captcha/google-re-captcha.php') ?>
 <!-- Begin Login container -->
 <div class="login__content">
     <?php
