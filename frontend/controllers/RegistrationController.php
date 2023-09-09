@@ -1454,7 +1454,7 @@ class RegistrationController extends AppController
             $studentData['documentComments'] = \common\models\StudentDocument::getStudentDocumentComment($studentModel['id']);
             $studentData['comments'] = \common\models\Notification::getStudentOtherComments($studentModel['id']);
             $subjects = \common\models\StudentSubject::findByStudentId($studentModel['id'], [
-                'selectCols' => ['student_subject.*', 'subject.name'],
+                'selectCols' => ['student_subject.*', 'subject.name', 'subject.is_vocational'],
                 'notToc' => 1,
                 'joinWithSubject' => 'innerJoin',
                 'resultCount' => ModelCache::RETURN_ALL
@@ -2004,14 +2004,14 @@ class RegistrationController extends AppController
 
     public function actionExam()
     {
-        $activeExamBlock = BlockDate::getActiveExamBlock(Stream::STREAM_1CODE);
-        if (empty($activeExamBlock)) {
-            throw new \components\exceptions\AppException('Oops!! Exam Fee is closed');
-        }
+//        $activeExamBlock = BlockDate::getActiveExamBlock(Stream::STREAM_1CODE);
+//        if (empty($activeExamBlock)) {
+//            throw new \components\exceptions\AppException('Oops!! Exam Fee is closed');
+//        }
         
         // temporary for RW cases
-//        $activeExamBlock['academicYearCode'] = 2023;
-//        $activeExamBlock['blockCode'] = 11;
+        $activeExamBlock['academicYearCode'] = 2023;
+        $activeExamBlock['blockCode'] = 12;
         $model = new \frontend\models\RegistrationForm;
         $model->scenario = RegistrationForm::SCENARIO_EXAM_REGISTRATION;
         Yii::$app->session->remove('enrollmentNo');

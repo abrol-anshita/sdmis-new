@@ -467,13 +467,13 @@ class HomeController extends AppController
         if (!StudentExamSubject::hasPaymentAccess($studentId)) {
             throw new \components\exceptions\AppException('Oops!! You are not authorised to perform this action');
         }
-        $activeExamBlock = \common\models\BlockDate::getActiveExamBlock(\common\models\Stream::STREAM_1CODE);
-
-        if (empty($activeExamBlock)) {
-            throw new \components\exceptions\AppException('Oops!! No active exam block found');
-        }
-//        $activeExamBlock['academicYearCode'] = 2023;
-//        $activeExamBlock['blockCode'] = 11;
+//        $activeExamBlock = \common\models\BlockDate::getActiveExamBlock(\common\models\Stream::STREAM_1CODE);
+//
+//        if (empty($activeExamBlock)) {
+//            throw new \components\exceptions\AppException('Oops!! No active exam block found');
+//        }
+        $activeExamBlock['academicYearCode'] = 2023;
+        $activeExamBlock['blockCode'] = 12;
         $studentFeeModel = StudentFee::findById($feeId, [
             'studentId' => $studentModel->id,
         ]);
@@ -496,14 +496,14 @@ class HomeController extends AppController
 
     public function actionPayExamFee($guid)
     {
-        $activeExamBlock = \common\models\BlockDate::getActiveExamBlock(\common\models\Stream::STREAM_1CODE);
+//        $activeExamBlock = \common\models\BlockDate::getActiveExamBlock(\common\models\Stream::STREAM_1CODE);
+//
+//        if (empty($activeExamBlock)) {
+//            throw new \components\exceptions\AppException('Oops!! No active exam block found');
+//        }
 
-        if (empty($activeExamBlock)) {
-            throw new \components\exceptions\AppException('Oops!! No active exam block found');
-        }
-
-//        $activeExamBlock['academicYearCode'] = 2023;
-//        $activeExamBlock['blockCode'] = 11;
+        $activeExamBlock['academicYearCode'] = 2023;
+        $activeExamBlock['blockCode'] = 12;
         $studentModel = Student::findByGuid($guid, [
             'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
         ]);
@@ -512,10 +512,14 @@ class HomeController extends AppController
             throw new \components\exceptions\AppException('No student found!!');
         }
 
-        if ($studentModel->is_exam_fee == Student::EXAM_FEE_BLOCKED) {
+//        if ($studentModel->is_exam_fee == Student::EXAM_FEE_BLOCKED) {
+//            throw new \components\exceptions\AppException('You are not eligible to pay exam fee');
+//        }
+
+        if ($studentModel->is_exam_fee != Student::EXAM_FEE_RW) {
             throw new \components\exceptions\AppException('You are not eligible to pay exam fee');
         }
-
+        
         $studentId = $studentModel->id;
 
 //        $result = StudentRecheckSubject::getResult($studentModel->enrollment_no, true, false);
@@ -1129,6 +1133,7 @@ class HomeController extends AppController
             $tmaSubjects = \common\models\StudentSubject::findByStudentId($studentId, [
                 'isTma' => StudentSubject::IS_TMA_YES,
                 'resultCount' => ModelCache::RETURN_ALL,
+                
             ]);
             $tmaSubjects = \yii\helpers\ArrayHelper::getColumn($tmaSubjects, 'subject_code');
         }
@@ -1141,6 +1146,7 @@ class HomeController extends AppController
             'joinWithSubject' => 'innerJoin',
             'isTma' => StudentSubject::IS_TMA_NO,
             'notToc' => true,
+            'isVocational' => Subject::IS_VOCATIONAL_NO,
             'resultCount' => ModelCache::RETURN_ALL,
         ]);
 

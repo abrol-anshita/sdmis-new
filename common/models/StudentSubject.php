@@ -156,6 +156,9 @@ class StudentSubject extends BaseStudentSubject
             if (isset($params['isPractical'])) {
                 $modelAQ->andWhere('subject.is_practical =:isPractical', [':isPractical' => $params['isPractical']]);
             }
+            if (isset($params['isVocational'])) {
+                $modelAQ->andWhere('subject.is_vocational =:isVocational', [':isVocational' => $params['isVocational']]);
+            }
         }
 
         if (isset($params['joinWithStudentSubjectTmaLog']) && in_array($params['joinWithStudentSubjectTmaLog'], ['innerJoin', 'leftJoin', 'rightJoin'])) {
@@ -1155,4 +1158,45 @@ class StudentSubject extends BaseStudentSubject
 
         return self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
     }
-}
+    
+    public function validateMarks($model)
+    {
+       if($model->tma_q1_mark == '') {
+            $this->addError('tma_q1_mark', 'TMA Que 1 Marks required or enter 0'); 
+            return FALSE;
+        }
+        if($model->tma_q2_mark == '' ){
+            $this->addError('tma_q2_mark', 'TMA Que 2 Marks required or enter 0'); 
+            return FALSE;
+        }
+        
+        if($model->tma_q3_mark == '' ){
+            $this->addError('tma_q3_mark', 'TMA Que 3 Marks required or enter 0'); 
+            return FALSE;
+        }
+        
+        if($model->tma_q4_mark == ''){
+            $this->addError('tma_q4_mark', 'TMA Que 4 Marks required or enter 0'); 
+            return FALSE;
+        }
+        
+        if($model->tma_q5_mark == '' ){
+            $this->addError('tma_q5_mark', 'TMA Que 5 Marks required or enter 0'); 
+            return FALSE;
+        }
+        
+        if( $model->tma_q6_mark == '') {
+            $this->addError('tma_q6_mark', 'TMA Que 6 Marks required or enter 0'); 
+            return FALSE;
+        }
+        
+        if( $model->tma_comments == '' || empty($model->tma_comments)) {
+            $this->addError('tma_comments', 'Comments cannot be empty'); 
+            return FALSE;
+        }
+       
+         return true;
+      }
+        
+       
+    }

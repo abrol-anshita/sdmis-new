@@ -12,8 +12,8 @@ if ($type == Student::EXAM_REGISRTATION) {
         $title = $activeExamBlock['blockCode'] == \common\models\Block::STREAM_1BLOCK_1_CODE ? "April-May ". $activeExamBlock['academicYearCode'] : "Oct-Nov ". $activeExamBlock['academicYearCode'];
     }
     //$title = Yii::$app->params['public.exam.label'];
-  $this->title = !empty($receipt) ? 'Download Fee Receipt' : "Exam Fee Registration for {$title}  Examination ";
-  //  $this->title = !empty($receipt) ? 'Download Fee Receipt' : "Exam Fee April-May 2023 (RW Cases)";
+  //$this->title = !empty($receipt) ? 'Download Fee Receipt' : "Exam Fee Registration for {$title}  Examination ";
+    $this->title = !empty($receipt) ? 'Download Fee Receipt' : "Exam Fee Oct/Nov 2023 (RL Cases)";
 }
 
 if ($type == Student::PE_RECHECK_REGISRTATION) {
@@ -103,13 +103,13 @@ $form = ActiveForm::begin([
 <span>Kindly note that there should be minimum two year gap between passing 10th and passing 12th class hence, it is the responsibility of the learners (who have passed class 10th in April 2022 or October 2022 and are registered to appear in class 12th) to submit the exam fee for not more than 4 subjects for the public exams for Senior Secondary courses to be held in Oct-Nov 2023 session. Result of the learners who submit the fee for more then 4 subjects will not be declared if the mandatory gap of two years as mentioned above is not completed. For details, you may refer the Prospectus available on the website.</span> 
                                                 </div> 
                                             </div> 
-<!--                                            <div class="page__head m-0 mb-4"> 
+                                            <div class="page__head m-0 mb-4"> 
                                                 <div class="page__head-detail">
-                                                    <span>The schedule for registration and payment of examination fee for Secondary and Senior Secondary examination to be conducted during <?= $title; ?> is as under:</span> 
+                                                    <span>The last date to pay the exam fee (only for RL cases) is 11th Sep 2023</span> 
                                                 </div> 
-                                            </div> -->
+                                            </div> 
                                             <div class="data--table">
-                                            <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/ExamFee_Schedule_OctNov2023.jpg" class="img-fluid">
+<!--                                            <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/ExamFee_Schedule_OctNov2023.jpg" class="img-fluid">-->
                                                
 <!--                                                <table class="table table-bordered table-responsive"> 
                                                     <tbody>  

@@ -461,7 +461,7 @@ class PublicExamSearch extends \yii\base\Model {
         if (isset($params['countOnly']) && $params['countOnly']) {
             return $query->count();
         }
-
+        //print_r($query->createCommand()->getRawSql());exit;
         return $report = $query->asArray()->all();
     }
 
