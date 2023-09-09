@@ -42,6 +42,7 @@ class LoginForm extends Model
             // username and password are both required
             [['username'], 'required','message' => 'Username or email cannot be blank.'],
             [[ 'password'], 'required'],
+            [['google_recapcha_response'], 'string'],
             // [[ 'captcha'], 'required'],
             // [['captcha'], 'captcha', 
             //     'captchaAction' => \yii\helpers\Url::toRoute('auth/captcha'),
@@ -104,6 +105,15 @@ class LoginForm extends Model
             $this->_user = User::getUserByEmailOrUsername($this->username, $searchColumn, $params);
         }
         return $this->_user;
+    }
+
+    public function validateGoogleReCaptcha($token)
+    {
+        $response =  Yii::$app->googleReCaptcha->verify($token);
+        if(!$response){
+            $this->addError('googleReCaptcha', 'Google Re-Captcha Verfication Failed.');
+        }
+        return $response;
     }
 
 }

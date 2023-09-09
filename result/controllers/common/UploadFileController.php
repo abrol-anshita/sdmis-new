@@ -55,6 +55,8 @@ class UploadFileController extends \result\controllers\AdminController
         //Upload file on aws s3 bucket
         $options = [
             'ProcessLocalFile' => true,
+            'resultFile' => true,
+            'folder' => \Yii::$app->params['amazons3.bucket.result.dir'],
             'uploadedDate' => date('Y-m-d', strtotime($resultDate)),
             'RenameFile' => false,
         ];
