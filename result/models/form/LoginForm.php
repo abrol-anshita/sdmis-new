@@ -98,7 +98,8 @@ class LoginForm extends Model
             $params = [
                 'roleId' => [
                     \common\models\Role::ROLE_SUPERADMIN,
-                    \common\models\Role::ROLE_SUBADMIN
+                    \common\models\Role::ROLE_SUBADMIN,
+                    \common\models\Role::ROLE_RESULT_MANAGER,
                 ]
             ];
             $searchColumn = (!filter_var($this->username, FILTER_VALIDATE_EMAIL) === false) ? User::SEARCH_BY_EMAIL : User::SEARCH_BY_USERNAME;

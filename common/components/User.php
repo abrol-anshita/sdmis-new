@@ -400,6 +400,11 @@ class User extends \yii\web\User
 
         return false;
     }
+
+    public function hasResultManagerRole()
+    {
+        return ($this->getIdentity()->role_id == Role::ROLE_RESULT_MANAGER) ? TRUE : FALSE;
+    }
     
    
 }
