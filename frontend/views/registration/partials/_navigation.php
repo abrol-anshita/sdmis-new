@@ -454,11 +454,11 @@ use common\models\Student;
                                                         Download Receipt
                                                     </a> 
                                                 </li>
-                                                <!-- <li>
-                                                    <a href="</?= Url::toRoute(['/search']) ?>" target="_blank">
-                                                    Practical Hall Ticket (March/April 2023)
+                                               <li>
+                                                    <a href="<?= Url::toRoute(['/search']) ?>" target="_blank">
+                                                    Practical Hall Ticket (Sep/Oct 2023)
                                                     </a>
-                                                </li>  -->
+                                                </li>  
                                                 <!-- <li>
                                                     <a href="</?= Url::toRoute(['/search']) ?>" target="_blank">
                                                     Theory Hall Ticket (Public Exam - April/May 2023)

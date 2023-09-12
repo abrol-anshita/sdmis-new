@@ -160,7 +160,7 @@ class SearchController extends AppController
     public function actionHallTicket()
     {
         //Hall titcket booking is Closed
-       throw new AppException("Hall Ticket is not yet released");
+      // throw new AppException("Hall Ticket is not yet released");
 
         $model = new \frontend\models\HallTicketForm;
         if (!\Yii::$app->student->isGuest) {
