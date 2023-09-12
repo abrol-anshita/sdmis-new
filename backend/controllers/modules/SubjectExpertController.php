@@ -86,7 +86,7 @@ class SubjectExpertController extends StudentController
                     'block_code' => \common\models\Block::getActiveBlock(\common\models\Stream::STREAM_1CODE),
                     
                 ];
-                if(\common\models\StudentSubjectTmaLog::saveLog($loggingParams)){
+                if((new \common\models\StudentSubjectTmaLog())->saveLog($loggingParams)){
                     return \components\Helper::outputJsonResponse(['success' => 1]);
                 }else{
                     print_r($studentSubjectModel->errors);exit;
