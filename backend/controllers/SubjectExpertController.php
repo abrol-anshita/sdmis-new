@@ -295,7 +295,24 @@ class SubjectExpertController extends AdminController
         if ($model === NULL) {
             throw new \components\exceptions\AppException("Sorry, You are trying to access user doesn't exists or deleted.");
         }
+        $this->__validateAccess($model);
         return $model;
+    }
+
+    private function __validateAccess($model)
+    {
+        if (Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole()) {
+            $userConnection = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
+            if ($userConnection == NULL || empty($userConnection['regional_code']) || $model->regional_code != $userConnection['regional_code']) {
+                throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+            }
+        }
+        if (Yii::$app->user->hasStudyCenterRole()) {
+            $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
+            if ($userConnectionModel == NULL || empty($userConnectionModel['study_center_id']) || $model->study_center_id != $userConnectionModel['study_center_id']) {
+                throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+            }
+        }
     }
     
     public function actionAutoLogin($guid)
