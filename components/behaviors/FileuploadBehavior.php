@@ -94,7 +94,7 @@ class FileuploadBehavior extends Behavior
     //https://hotexamples.com/examples/yii.imagine/Image/getImagine/php-image-getimagine-method-examples.html
     public function uploadFile(\yii\web\UploadedFile $attribute, $options = array())
     {
-
+        
         if (!empty($options['studentId']) && !empty($options['folder'])) {
             $student  = Student::findById($options['studentId']);
             if (!empty($student) && !empty($student['enrollment_no'])) {
@@ -123,7 +123,7 @@ class FileuploadBehavior extends Behavior
             //lets create the directory structure
             $this->_createDirectoryByLimiter();
         }
-
+        
         if (isset($options['appendedDir']) && !empty($options['appendedDir'])) {
             $this->appendedDir = $options['appendedDir'];
         }
@@ -136,9 +136,7 @@ class FileuploadBehavior extends Behavior
         }
   
         $renamePrefix = '';
-        
         if (!isset($options['ProcessLocalFile']) && !isset($options['ProcessRemoteFile'])) {
-           
             $uniqueFileName = $this->generateRandomFileName($this->dirPath, $attribute->extension);
             $origLocalAbsFilePath = $this->dirPath . DIRECTORY_SEPARATOR . $uniqueFileName;
             $origFileName = $attribute->name;
