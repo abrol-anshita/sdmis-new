@@ -557,12 +557,13 @@ trait StudentTmaTrait
         //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         // }
         
+        // $studentModel = \common\models\Student::findByGuid($guid);
         $studentModel = \common\models\Student::findByGuid($guid, ['resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT]);
-        $studentId = $studentModel['id'];
-
-        if(empty($studentId)){
+        
+        if(empty($studentModel)){
             throw new \components\exceptions\AppException("Oops! Student Doesn'\t exist.");
         }
+        $studentId = $studentModel->id;
 
         $model = $this->findByStudentSubjectModel($studentId, $subjectCode);
         $mediaId = $model->tma_media_id;
@@ -616,6 +617,7 @@ trait StudentTmaTrait
                         
                     ];
                     //print_r($loggingParams);die;
+                    // \common\models\StudentSubjectTmaLog::saveLog($loggingParams);
                     (new \common\models\StudentSubjectTmaLog())->saveLog($loggingParams);
 
                     $this->setSuccessMessage('Tma Marks Saved Successfully.');

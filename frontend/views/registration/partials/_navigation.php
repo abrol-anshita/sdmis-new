@@ -445,8 +445,8 @@ use common\models\Student;
                                             <?php if (Yii::$app->student->isGuest): ?>
                                                 <li class="">
                                                     <a href="<?= Url::toRoute(['/registration/exam']); ?>"> 
-<!--                                                        Pay Exam Fee - <?= \Yii::$app->params['public.exam.label'] ?> (RW Cases)-->
-                                                         Pay Exam Fee - Oct/Nov 2023 (RL Cases)
+                                                        Pay Exam Fee - <?= \Yii::$app->params['public.exam.label'] ?> (RW Cases)
+<!--                                                         Pay Exam Fee - Oct/Nov 2023 (RL Cases)-->
                                                     </a>
                                                 </li>
                                                 <li class="">
@@ -454,11 +454,11 @@ use common\models\Student;
                                                         Download Receipt
                                                     </a> 
                                                 </li>
-                                                <!-- <li>
-                                                    <a href="</?= Url::toRoute(['/search']) ?>" target="_blank">
-                                                    Practical Hall Ticket (March/April 2023)
+                                               <li>
+                                                    <a href="<?= Url::toRoute(['/search']) ?>" target="_blank">
+                                                    Practical Hall Ticket (Sep/Oct 2023)
                                                     </a>
-                                                </li>  -->
+                                                </li>  
                                                 <!-- <li>
                                                     <a href="</?= Url::toRoute(['/search']) ?>" target="_blank">
                                                     Theory Hall Ticket (Public Exam - April/May 2023)

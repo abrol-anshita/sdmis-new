@@ -2004,14 +2004,14 @@ class RegistrationController extends AppController
 
     public function actionExam()
     {
-//        $activeExamBlock = BlockDate::getActiveExamBlock(Stream::STREAM_1CODE);
-//        if (empty($activeExamBlock)) {
-//            throw new \components\exceptions\AppException('Oops!! Exam Fee is closed');
-//        }
+        $activeExamBlock = BlockDate::getActiveExamBlock(Stream::STREAM_1CODE);
+        if (empty($activeExamBlock)) {
+            throw new \components\exceptions\AppException('Oops!! Exam Fee is closed');
+        }
         
         // temporary for RW cases
-        $activeExamBlock['academicYearCode'] = 2023;
-        $activeExamBlock['blockCode'] = 12;
+//        $activeExamBlock['academicYearCode'] = 2023;
+//        $activeExamBlock['blockCode'] = 12;
         $model = new \frontend\models\RegistrationForm;
         $model->scenario = RegistrationForm::SCENARIO_EXAM_REGISTRATION;
         Yii::$app->session->remove('enrollmentNo');

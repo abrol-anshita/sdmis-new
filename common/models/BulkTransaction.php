@@ -643,7 +643,7 @@ class BulkTransaction extends BaseBulkTransaction
                 // 'amount' => $studentFeeModel['total_fee'],
                 // 'response_amount' => $studentFeeModel['total_fee'],
                 'type' => Transaction::PAYMENT_TYPE_BULK,
-                'amount' => $studentFeeModel['total_fee'],,
+                'amount' => $studentFeeModel['total_fee'],
                 'response_amount' => $studentFeeModel['total_fee'],
                 'status' => $bulkTransactionModel->status,
                 'response' => NULL, //$bulkTransactionModel->response,

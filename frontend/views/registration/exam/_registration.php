@@ -11,9 +11,9 @@ if ($type == Student::EXAM_REGISRTATION) {
     if(!empty($activeExamBlock)){
         $title = $activeExamBlock['blockCode'] == \common\models\Block::STREAM_1BLOCK_1_CODE ? "April-May ". $activeExamBlock['academicYearCode'] : "Oct-Nov ". $activeExamBlock['academicYearCode'];
     }
-    //$title = Yii::$app->params['public.exam.label'];
+    $title = Yii::$app->params['public.exam.label'];
   //$this->title = !empty($receipt) ? 'Download Fee Receipt' : "Exam Fee Registration for {$title}  Examination ";
-    $this->title = !empty($receipt) ? 'Download Fee Receipt' : "Exam Fee Oct/Nov 2023 (RL Cases)";
+   // $this->title = !empty($receipt) ? 'Download Fee Receipt' : "Exam Fee Oct/Nov 2023 (RL Cases)";
 }
 
 if ($type == Student::PE_RECHECK_REGISRTATION) {

@@ -2663,7 +2663,7 @@ class Student extends BaseStudent implements IdentityInterface
                 $query->andWhere('reference_no IS NULL');
                 $query ->andWhere(['application_status' => 0]);
                // $query ->andWhere(['is_processed' => self::IS_NOT_PROCESS]);
-                $query->andWhere(new \yii\db\Expression("from_unixtime(created_on) < (now() - INTERVAL 600 DAY)")) ;
+                $query->andWhere(new \yii\db\Expression("from_unixtime(created_on) < (now() - INTERVAL 500 DAY)")) ;
                 $query->limit(500);
                 $students =  $query ->asArray()->all();
                 if (empty($students)) {
@@ -4079,12 +4079,12 @@ class Student extends BaseStudent implements IdentityInterface
             return false;
         }
         if(!empty($params) && $params['publicExam'] == true){
-//            $activeExamBlock = \common\models\BlockDate::getActiveExamBlock(\common\models\Stream::STREAM_1CODE);
-//            if(empty($activeExamBlock)){
-//                return false;
-//            }
-            $activeExamBlock['academicYearCode'] = 2023;
-            $activeExamBlock['blockCode'] = 12;
+            $activeExamBlock = \common\models\BlockDate::getActiveExamBlock(\common\models\Stream::STREAM_1CODE);
+            if(empty($activeExamBlock)){
+                return false;
+            }
+//            $activeExamBlock['academicYearCode'] = 2023;
+//            $activeExamBlock['blockCode'] = 12;
             $yearfrom = substr($blockDateModel['exam_valid_from'], 0, 4);
             $dateMonthfrom = substr($blockDateModel['exam_valid_from'], -5);
             $yearUpto = substr($blockDateModel['exam_valid_upto'], 0, 4);
