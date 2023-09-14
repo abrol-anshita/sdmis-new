@@ -1252,16 +1252,12 @@ class StudentController extends \backend\controllers\AdminController
              if ((int)$model->regional_code !== (int)$this->regionalCode || $model->pay_status !== \common\models\Student::PAY_STATUS_PAID) {
                 throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
             }
-        }
-        //Validation against regional verifier and maker
-        if (Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole()  ) {
+        } elseif (Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole()  ) { //Validation against regional verifier and maker
             if ((int)$model->regional_code !== (int)$this->regionalCode || $model->pay_status !== \common\models\Student::PAY_STATUS_PAID) {
                 throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
             }
-        }
-        
-        //Validation against regional verifier and maker
-        if (Yii::$app->user->hasAdmissionVerifierRole() || Yii::$app->user->hasAdmissionApproverRole() ) {
+        } elseif (Yii::$app->user->hasAdmissionVerifierRole() || Yii::$app->user->hasAdmissionApproverRole() ) {
+            //Validation against regional verifier and maker
             $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);            
             if(empty($userConnectionModel) || empty($userConnectionModel['stream'])){
                 throw new \components\exceptions\AppException('No streams are assigned to you. Please contact the administrator');
@@ -1271,37 +1267,33 @@ class StudentController extends \backend\controllers\AdminController
             if ($model->pay_status !== \common\models\Student::PAY_STATUS_PAID && !in_array($model->stream_code, $stream)) {
                 throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
             }
-        }
-
-        if (Yii::$app->user->hasOnDemandMakerRole() || Yii::$app->user->hasOnDemandCheckerRole()) {
+        } elseif (Yii::$app->user->hasOnDemandMakerRole() || Yii::$app->user->hasOnDemandCheckerRole()) {
             if (!\yii\helpers\ArrayHelper::isIn($model->stream_code, [\common\models\Stream::STREAM_3CODE, \common\models\Stream::STREAM_4CODE,]) || $model->pay_status !== \common\models\Student::PAY_STATUS_PAID) {
                 throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
             }
-        }
-        
-        if (Yii::$app->user->hasNepiaMakerRole() || Yii::$app->user->hasNepiaCheckerRole()) {
+        } elseif (Yii::$app->user->hasNepiaMakerRole() || Yii::$app->user->hasNepiaCheckerRole()) {
             if (!\yii\helpers\ArrayHelper::isIn($model->stream_code, [\common\models\Stream::STREAM_1CODE, \common\models\Stream::STREAM_1CODE,]) || $model->pay_status !== \common\models\Student::PAY_STATUS_PAID || $model->is_nepia !== \common\models\Student::IS_NEPIA_YES) {
                 throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
             }
-        }
-
-        if (Yii::$app->user->hasStudyCenterRole()) {
-            $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);            
+        } elseif (Yii::$app->user->hasStudyCenterRole()) {
+            $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);      
             if(empty($userConnectionModel) || empty($userConnectionModel['study_center_id'])){
                 throw new \components\exceptions\AppException('No study center are assigned to you. Please contact the administrator');
             }
+
             if ($model->study_center_id == $userConnectionModel['study_center_id']) {
                 return true;
             }
             if (!$model->study_center_id) {
-                $studentStudyCenter = StudentStudyCenter::findByStudentId($model->id, ['perference' => 1]);
+                $studentStudyCenter = StudentStudyCenter::findByStudentId($model->id);
                 if (empty($studentStudyCenter)) {
                     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
                 }
             }
+        } else {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
-
-        throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+       
     }
     
     public function actionPrintForm($guid)
