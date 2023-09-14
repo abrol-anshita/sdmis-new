@@ -203,6 +203,9 @@ class SearchController extends AppController
                 }
                 if (!empty($studentHallTicket)) {
                     if ($model->type == \frontend\models\HallTicketForm::TYPE_THEORY) {
+                       if(!Yii::$app->params['hall.ticket.theory']){
+                            throw new \components\exceptions\AppException('Theory Hall Ticket is not yet released');
+                        }
                         $this->layout = FALSE;
                         return $this->render('hall-ticket', [
                                     'student' => $studentHallTicket,
@@ -210,6 +213,9 @@ class SearchController extends AppController
                         ]);
                     }
                     else {
+                        if(!Yii::$app->params['hall.ticket.practical']){
+                            throw new \components\exceptions\AppException('Practical Hall Ticket is not yet released');
+                        }
                         $this->layout = FALSE;
                         return $this->render('practical-hall-ticket', [
                                     'student' => $studentHallTicket,
