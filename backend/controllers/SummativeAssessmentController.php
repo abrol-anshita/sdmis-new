@@ -20,6 +20,9 @@ class SummativeAssessmentController extends AdminController
     
     public function beforeAction($action)
     {
+        if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasRegionalCenterRole() && !Yii::$app->user->hasStudyCenterRole()) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         // $blockData= \common\models\BlockDate::getActiveBlockDateData();
         // if(empty($blockData)){
         //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));

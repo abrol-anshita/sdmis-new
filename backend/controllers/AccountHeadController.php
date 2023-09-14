@@ -23,7 +23,7 @@ class AccountHeadController extends \backend\controllers\AdminController
 {
     public function beforeAction($action)
     {
-        if (!Yii::$app->user->hasModulePermission(Permission::ACCOUNT_HEAD)) {
+        if (!Yii::$app->user->hasAdminRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
 
