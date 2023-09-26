@@ -62,6 +62,25 @@ class ProcessController extends AdminController
             'result' => $result]);
     }
 
+    public function actionRetryPending()
+    {
+        $id = \Yii::$app->request->post('id');
+        if (empty($id)) {
+            return \components\Helper::outputJsonResponse(['success' => 0, 'error' => 'Please provide a valid id.']);
+        }
+        $result = \result\models\ResultBasket::findById($id, [
+            'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
+        ]);
+        if ($result == null) {
+            return \components\Helper::outputJsonResponse(['success' => 0, 'error' => 'You trying to access result doesn\'t exist or deleted.']);
+        }
+
+        $result->is_processed = \result\models\ResultBasket::IS_NOT_PROCESS;
+        $result->save();
+
+        return \components\Helper::outputJsonResponse(['success' => 1]);
+    }
+
     protected function findModel($guid)
     {
         $model = \result\models\ResultStats::findByGuid($guid, [
