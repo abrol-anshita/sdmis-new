@@ -235,7 +235,7 @@ class ResultBasket extends BaseResultBasket
 
                 $regionalCode = null;
                 if (!empty($resultBasket['REGION'])) {
-                    $regional = substr($resultBasket['REGION'], 3);
+                    $regional = substr($resultBasket['REGION'], -2);
                     $regionalCode = '1' . $regional;
 
                     if (!ArrayHelper::isIn($regionalCode, $regionalCodeList)) {
