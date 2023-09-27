@@ -2,7 +2,38 @@ var ResultController = (function ($) {
     return {
         summary: function () {
             ResultController.Summary.init();
-        }
+        },
+        retryPending: function() {
+            $('.retryPending').on('click', function (){
+                var elem = $(this);
+                var id = elem.data('id');
+                if (typeof id === "undefined" || id === "") {
+                    return;
+                }
+                $.ajax({
+                    type: 'POST',
+                    url: baseHttpPath + '/process/retry-pending',
+                    dataType: 'json',
+                    data: {id: id, _csrf: yii.getCsrfToken()},
+                    success: function (data, textStatus, jqXHR) {
+                        if (data.success == "1") {
+                            $('.subject_code').html(data.template);
+                            $(".subject_code").trigger("chosen:updated");
+                            $(".chzn-search").chosen({width: '100%'});
+                        }
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+//                        $().General_ShowErrorMessage({message: jqXHR.responseText});
+                    },
+                    beforeSend: function (jqXHR, settings) {
+//                        $().showScreenLoader();
+                    },
+                    complete: function (jqXHR, textStatus) {
+//                        $().hideScreenLoader();
+                    }
+                });
+            });
+        },
     };
 }(jQuery));
 ResultController.Summary = (function ($) {
@@ -40,6 +71,7 @@ ResultController.Summary = (function ($) {
     return {
         init: function () {
             attachEvents();
+            ResultController.retryPending();
         }
     };
 }(jQuery));
