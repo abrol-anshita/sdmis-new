@@ -5,7 +5,6 @@ var ResultController = (function ($) {
         },
         retryPending: function() {
             $('.retryPending').on('click', function (){
-                alert('5');
                 var elem = $(this);
                 var id = elem.data('id');
                 if (typeof id === "undefined" || id === "") {
