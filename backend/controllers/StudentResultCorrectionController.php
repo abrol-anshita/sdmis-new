@@ -25,8 +25,18 @@ class StudentResultCorrectionController extends AdminController
 
     public function beforeAction($action)
     {
-        if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasRegionalCenterRole() ) {
+        if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasRegionalCenterRole() && !Yii::$app->user->hasRCellStaffRole()
+        && !Yii::$app->user->hasDdEvaluationRole() && !Yii::$app->user->hasSpotEvaluationCentreRole() && !Yii::$app->user->hasResultCorrectionVeRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+
+        if (!Yii::$app->user->hasRegionalCenterRole() &&  !Yii::$app->user->hasSpotEvaluationCentreRole() && !Yii::$app->user->hasResultCorrectionVeRole()) {
+            $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
+            if ($userConnectionModel == NULL || empty($userConnectionModel['regional_code'])) {
+                throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+            }
+            $this->regionalCode = $userConnectionModel['regional_code'];
+            $this->mappedCode = $this->regionalCode;
         }
 
         return parent::beforeAction($action);
@@ -35,9 +45,18 @@ class StudentResultCorrectionController extends AdminController
     public function actionIndex()
     {
         $searchModel = new \common\models\search\StudentResultCorrectionSearch();
+        $searchParams = \Yii::$app->request->queryParams;
         $searchModel->regional_code = $this->regionalCode;
         $searchModel->mapped_code = $this->mappedCode;
-        $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
+        if (isset($searchParams['StudentResultCorrectionSearch'])) {
+            if (!empty($this->regionalCode)) {
+                $searchParams['StudentResultCorrectionSearch']['regional_code'] = $this->regionalCode;
+            }
+            if (!empty($this->mappedCode)) {
+                $searchParams['StudentResultCorrectionSearch']['mapped_code'] = $this->mappedCode;
+            }
+        }
+        $dataProvider = $searchModel->search($searchParams);
         return $this->render('index', [
                     'searchModel' => $searchModel,
                     'dataProvider' => $dataProvider,

@@ -125,7 +125,7 @@ class SummativeAssessmentController extends AdminController
                 $response = ['success' => $success,'attendanceType' => $summativeModel->attendance_type,'sumMarks' => $summativeModel->practical_marks,'id' => $summativeModel->id];
                 return \components\Helper::outputJsonResponse($response);      
             }      
-        } catch (Exception $ex) {
+        } catch (\Exception $ex) {
             throw new \components\exceptions\AppException($ex->getMessage());
         }  
     }
