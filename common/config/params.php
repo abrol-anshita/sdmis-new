@@ -38,7 +38,7 @@ return [
     'email.fromEmail' => 'admin@nios.ac.in',
     
     'applicationEnv' => 'PROD',
-    'cacheBustingTimestamp' => '201912316', 
+    'cacheBustingTimestamp' => '201912317', 
     'master.password' => 'ispl@nios!@12',
     
     'paginationLimit' => 100,
@@ -175,9 +175,11 @@ return [
     'practical.attendance.url' => "https://examsapi.nios.ac.in/v1/student/get-attendance",
     'update.examai.password' => "https://examsapi.nios.ac.in/v1/user/update-password",
     'exam.centre.details' => "https://examsapi.nios.ac.in/v1/exam-center/get-name",
-    'public.exam.label' => 'Sep/Oct 2023',
+    'public.exam.label' => 'Oct/Nov 2023',
     'public.exam.year' => '2023',
     'public.exam.block' => '12',
+    'hall.ticket.theory' => true,
+    'hall.ticket.practical' => true,
     'mime.type' => 'image/jpeg, image/png, image/x-png,image/gif, image/webp, image/tiff, image/svg+xml, application/pdf, application/octet-stream',
     'currencyApi' => 'https://api.exchangeratesapi.io/latest?base=USD',
     'currencyApiNew' => 'https://free.currconv.com/api/v7/convert?q=USD_INR&compact=ultra&apiKey=7e4d06d28143165018d0',

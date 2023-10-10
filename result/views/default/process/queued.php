@@ -6,6 +6,7 @@ $this->title = 'Queued Result';
 
 $guid = $resultStats['guid'];
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
+$this->registerJs('ResultController.summary();');
 ?>
 <div class="page-main-content">
     <section class="container" >
@@ -72,7 +73,7 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
                                                 return "<span class='badge badge-success'><span class='Success'>Success</span></span>";
                                             }
                                             if($model->is_processed == result\models\ResultBasket::RETRY_IS_PROCESSED_FAILED) {
-                                                return "<span class='badge badge-warning'><span class='Success'>Retry Pending</span></span>";
+                                                return "<span class='badge badge-warning'><span class='Success retryPending' data-id='$model->id'>Retry Pending</span></span>";
                                             }
                                             if($model->is_processed == result\models\ResultBasket::IS_NOT_PROCESS) {
                                                 return "<span class='badge badge-info'><span class='Pending'>Pending</span></span>";

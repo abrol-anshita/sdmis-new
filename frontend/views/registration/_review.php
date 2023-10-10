@@ -491,7 +491,7 @@ $form = ActiveForm::begin([
                         </ul>
 
                     </div>
-                    <?php if ($studentModel->pay_status == Student::PAY_STATUS_UNPAID && $studentModel->is_special_category != Student::SPECIAL_CATEGORY_JAIL && $studentModel->is_special_category != Student::SPECIAL_CATEGORY_SPQEM
+                    <?php if ($studentModel->pay_status == Student::PAY_STATUS_UNPAID && $studentModel->is_special_category != Student::SPECIAL_CATEGORY_JAIL
                             && $studentModel->is_special_category != Student::SPECIAL_CATEGORY_TEJASVINI && $studentModel->is_special_category != Student::SPECIAL_CATEGORY_CORRECTION_HOME) { ?>
                     <?php if($studentModel->admission_type == Student::ADMISSION_TYPE_FOREIGN ): ?>
                         <div class="is__review-section">
@@ -669,7 +669,6 @@ $form = ActiveForm::begin([
                     <div class="is__review-section">
                         <?php if(empty($studentModel->reference_no) 
                             && ($studentModel->is_special_category == Student::SPECIAL_CATEGORY_JAIL
-                            || $studentModel->is_special_category == Student::SPECIAL_CATEGORY_SPQEM
                                     || $studentModel->is_special_category == Student::SPECIAL_CATEGORY_TEJASVINI
                                     || $studentModel->is_special_category == Student::SPECIAL_CATEGORY_CORRECTION_HOME)):?>
                             <?= Html::a('Final Submit', ['/home/generate-referenc-no'], ['class' => 'button button--right-res-full button--small button--radius blue pull-right']) ?>
