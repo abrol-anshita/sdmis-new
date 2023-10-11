@@ -58,7 +58,7 @@ class StudentController extends \backend\controllers\AdminController
         //This is use in ajax calls
         $allowActions = [];
         if (Yii::$app->user->hasMakerRole() || Yii::$app->user->hasVerifierRole()) {
-            $allowActions = ['approved', 'unpaid', 'paid', 'export', 'view-details', 'load-study-center-modal', 'find-study-center', 'save-study-center', 'delete-study-center', 'update-tma-marks','call-student','verify-student-digi-locker','rc-and-ai-wise-re-allocate-tma','tma-student-re-allocation-subject-list','re-allocation','re-allocate-tma','get-subject-expert-data','get-study-center','allocated-and-un-evaluated-tma','bulk-un-allocate-student-tma','queue-transaction','schedule', ''];
+            $allowActions = ['approved', 'unpaid', 'paid', 'export', 'view-details', 'load-study-center-modal', 'find-study-center', 'save-study-center', 'delete-study-center', 'update-tma-marks','call-student','verify-student-digi-locker','rc-and-ai-wise-re-allocate-tma','tma-student-re-allocation-subject-list','re-allocation','re-allocate-tma','get-subject-expert-data','get-study-center','allocated-and-un-evaluated-tma','bulk-un-allocate-student-tma','queue-transaction','schedule', 'verify-admission', 'allocate-center'];
         }
 
         if (Yii::$app->user->hasRegionalCenterRole() ) {
@@ -66,7 +66,7 @@ class StudentController extends \backend\controllers\AdminController
         }
 
         if (Yii::$app->user->hasMakerRole() || Yii::$app->user->hasOnDemandMakerRole() || Yii::$app->user->hasOnDemandCheckerRole()) {
-            array_push($allowActions, 'queue-reference','verify-student-digi-locker','queue-transaction','schedule');
+            array_push($allowActions, 'queue-reference','verify-student-digi-locker','queue-transaction','schedule', 'verify-admission', 'allocate-center');
         }
         
         if (Yii::$app->user->hasMakerRole() 
