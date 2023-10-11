@@ -110,6 +110,7 @@
 
     }
     $this->registerJs('CommonStudentController.listing();');
+    $searchUrl = Yii::$app->controller->id . '/' . Yii::$app->controller->action->id;
    ?>
     <?php
         $selectPages = Yii::$app->params['paginationLimit'];
