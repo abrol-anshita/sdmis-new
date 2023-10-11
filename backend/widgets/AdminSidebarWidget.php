@@ -1928,7 +1928,7 @@ class AdminSidebarWidget extends Widget
                 'children' => [
                     [
                         'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/modules/accountant/index']),
+                        'url' => Url::toRoute(['/modules/accountant/paid']),
                         'name' => 'Paid',
                     ],
                     [

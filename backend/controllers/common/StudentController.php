@@ -9,6 +9,7 @@ use common\models\Student;
 use common\models\Stream;
 use common\models\Permission;
 use common\models\StudentActivity;
+use common\models\StudentStudyCenter;
 use components\Security;
 use common\models\AccountHead;
 use common\models\StudentFee;
@@ -57,19 +58,20 @@ class StudentController extends \backend\controllers\AdminController
         //This is use in ajax calls
         $allowActions = [];
         if (Yii::$app->user->hasMakerRole() || Yii::$app->user->hasVerifierRole()) {
-            $allowActions = ['load-study-center-modal', 'find-study-center', 'save-study-center', 'delete-study-center', 'update-tma-marks','call-student','verify-student-digi-locker','rc-and-ai-wise-re-allocate-tma','tma-student-re-allocation-subject-list','re-allocation','re-allocate-tma','get-subject-expert-data','get-study-center','allocated-and-un-evaluated-tma','bulk-un-allocate-student-tma','queue-transaction','schedule'];
+            $allowActions = ['approved', 'unpaid', 'paid', 'export', 'view-details', 'load-study-center-modal', 'find-study-center', 'save-study-center', 'delete-study-center', 'update-tma-marks','call-student','verify-student-digi-locker','rc-and-ai-wise-re-allocate-tma','tma-student-re-allocation-subject-list','re-allocation','re-allocate-tma','get-subject-expert-data','get-study-center','allocated-and-un-evaluated-tma','bulk-un-allocate-student-tma','queue-transaction','schedule'];
         }
 
         if (Yii::$app->user->hasRegionalCenterRole() ) {
-            $allowActions = ['allocated-and-un-evaluated-tma','bulk-un-allocate-student-tma','rc-and-ai-wise-re-allocate-tma','tma-student-re-allocation-subject-list','re-allocation','re-allocate-tma','get-subject-expert-data','get-study-center','queue-transaction','schedule'];
+            $allowActions = ['approved', 'unpaid', 'paid', 'export', 'view-details','allocated-and-un-evaluated-tma','bulk-un-allocate-student-tma','rc-and-ai-wise-re-allocate-tma','tma-student-re-allocation-subject-list','re-allocation','re-allocate-tma','get-subject-expert-data','get-study-center','queue-transaction','schedule'];
         }
 
-        if (Yii::$app->user->hasMakerRole() || Yii::$app->user->hasOnDemandMakerRole() ) {
+        if (Yii::$app->user->hasMakerRole() || Yii::$app->user->hasOnDemandMakerRole() || Yii::$app->user->hasOnDemandCheckerRole()) {
             array_push($allowActions, 'queue-reference','verify-student-digi-locker','queue-transaction','schedule');
         }
         
         if (Yii::$app->user->hasMakerRole() 
                 || Yii::$app->user->hasOnDemandMakerRole() 
+                || Yii::$app->user->hasOnDemandCheckerRole()
                 || Yii::$app->user->hasVerifierRole()) {
             $allowActions[] = 'send-email';
             $allowActions[] = 'send-message';
@@ -80,26 +82,25 @@ class StudentController extends \backend\controllers\AdminController
             || Yii::$app->user->hasSOSSSRole()  || Yii::$app->user->hasJDSSSRole()
             || Yii::$app->user->hasResultCorrectionVeRole()
                 || Yii::$app->user->hasDdEvaluationRole()
-                || Yii::$app->user->hasRCellStaffRole()    ) {
+                || Yii::$app->user->hasRCellStaffRole() || Yii::$app->user->hasSpotEvaluationCentreRole()) {
             $allowActions = ['view-details','verify-student-digi-locker', 'call-student','schedule'];
         }
         
         if (Yii::$app->user->hasStudyCenterRole() || Yii::$app->user->hasRcExaminationRole() || Yii::$app->user->hasProjectManagerRole()) {
-
-            $allowActions = ['update-tma-marks', 'bulk-freeze-tma', 'tma-report', 'export-tma', 'bulk-receive-tma','verify-student-digi-locker', 'call-student','is-tma-checked','queue-transaction','schedule'];
-
+            $allowActions = ['approved', 'unpaid', 'oosc-unpaid', 'register-student', 'update-tma-marks', 'bulk-freeze-tma', 'tma-report', 'export-tma', 'bulk-receive-tma','verify-student-digi-locker', 'call-student','is-tma-checked','queue-transaction', 'schedule', 'tma-received-list', 'tma-archived-received-list', 'tma-late-fee-received-list', 'tma-recieved-rc-ai', 'tma-list', 'tma-archived-list', 'tma-late-fee-list', 'result-summary'];
         }
         
         if (Yii::$app->user->hasNodalCenterRole()) {
-            $allowActions = ['bulk-id-card', 'qrcode','call-student','schedule'];
+            $allowActions = ['paid', 'bulk-id-card', 'qrcode','call-student','schedule'];
         }
 
         if (Yii::$app->user->hasSubjectExpertRole()) {
-            $allowActions = ['tma-marks'];
+            $allowActions = ['tma-marks', 'tma-listing'];
         }
 
         if ( Yii::$app->user->hasStudyCenterRole()) {
-            $allowActions = ['allocated-and-un-evaluated-tma','bulk-un-allocate-student-tma'];
+            $allowActions[] = 'allocated-and-un-evaluated-tma';
+            $allowActions[] = 'bulk-un-allocate-student-tma';
         }
 
         if (Yii::$app->user->hasNodalCenterRole() || Yii::$app->user->hasStudyCenterRole()) {
@@ -110,12 +111,31 @@ class StudentController extends \backend\controllers\AdminController
         if (Yii::$app->user->hasMediaUserRole()) {
             $allowActions = ['student-video-screen', 'approve-reject-video'];
         }
+
         if(Yii::$app->user->hasAccountantRole()){
-            $allowActions = ['view-details','schedule'];
+            $allowActions = ['paid', 'unpaid', 'view-details','schedule'];
         }
-        
+
+        if(Yii::$app->user->hasNepiaCheckerRole()){
+            $allowActions = ['paid', 'approved', 'view-details', 'schedule', 'notification', 'document', 'reject-application', 'verify-admission', 'document-archive', 'add-short-fee'];
+        }
+
+        if(Yii::$app->user->hasNepiaMakerRole()){
+            $allowActions = ['paid', 'approved', 'view-details', 'schedule', 'notification', 'document', 'reject-application', 'verify-admission', 'document-archive', 'add-short-fee', 'allocate-center', 'cancel-verification', 'queue-reference', 'print-form', 'view-transaction', 'queue-transaction'];
+        }
+
+        if(Yii::$app->user->hasProjectManagerJEURole() || Yii::$app->user->hasProjectManagerRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasVerifierRole() ){
+            $allowActions = ['index', 'approved', 'unpaid', 'paid', 'view-details'];
+        }
+
+        if (Yii::$app->user->hasTocManagerRole()){
+            $allowActions = ['index', 'view-details'];
+        }
+
+        // print_r($allowActions);die;
         if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole()) {
-            if (Yii::$app->controller->id == "student" && !\yii\helpers\ArrayHelper::isIn($action->id, $allowActions)) {
+            // if (Yii::$app->controller->id == "student" && 
+            if (!\yii\helpers\ArrayHelper::isIn($action->id, $allowActions)) {
                 throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
             }
         }
@@ -335,7 +355,6 @@ class StudentController extends \backend\controllers\AdminController
     public function actionViewDetails($guid)
     {
         $model = $this->findByModel($guid);
-        $this->__validateAccess($model);
         
         return $this->render('view_details', [
                     'model' => $model
@@ -1200,6 +1219,18 @@ class StudentController extends \backend\controllers\AdminController
                 \common\models\Stream::STREAM_4CODE
             ];
         }
+
+        if (Yii::$app->user->hasProjectManagerRole()) {
+            $stdParams['isSpecialCategory'] = [
+                Student::SPECIAL_CATEGORY_SSSLSG
+            ];
+        }
+
+        if (Yii::$app->user->hasProjectManagerJEURole()) {
+            $stdParams['isSpecialCategory'] = [
+                Student::SPECIAL_CATEGORY_JAMAAT_E_ULEMA
+            ];
+        }
         
         $model = \common\models\Student::findByGuid($guid, $stdParams);
         if ($model === NULL) {
@@ -1238,6 +1269,9 @@ class StudentController extends \backend\controllers\AdminController
 
     private function __validateAccess($model)
     {
+        if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()) {
+            return true;
+        }
         // validation against Eservice Verifier * Eservice Maker
         if(Yii::$app->user->hasStudentEserviceVerifierRole() || Yii::$app->user->hasStudentEserviceMakerRole()){
             $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
@@ -1248,16 +1282,12 @@ class StudentController extends \backend\controllers\AdminController
              if ((int)$model->regional_code !== (int)$this->regionalCode || $model->pay_status !== \common\models\Student::PAY_STATUS_PAID) {
                 throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
             }
-        }
-        //Validation against regional verifier and maker
-        if (Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole()  ) {
+        } elseif (Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole()  ) { //Validation against regional verifier and maker
             if ((int)$model->regional_code !== (int)$this->regionalCode || $model->pay_status !== \common\models\Student::PAY_STATUS_PAID) {
                 throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
             }
-        }
-        
-        //Validation against regional verifier and maker
-        if (Yii::$app->user->hasAdmissionVerifierRole() || Yii::$app->user->hasAdmissionApproverRole() ) {
+        } elseif (Yii::$app->user->hasAdmissionVerifierRole() || Yii::$app->user->hasAdmissionApproverRole() ) {
+            //Validation against regional verifier and maker
             $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);            
             if(empty($userConnectionModel) || empty($userConnectionModel['stream'])){
                 throw new \components\exceptions\AppException('No streams are assigned to you. Please contact the administrator');
@@ -1267,19 +1297,33 @@ class StudentController extends \backend\controllers\AdminController
             if ($model->pay_status !== \common\models\Student::PAY_STATUS_PAID && !in_array($model->stream_code, $stream)) {
                 throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
             }
-        }
-
-        if (Yii::$app->user->hasOnDemandMakerRole() || Yii::$app->user->hasOnDemandCheckerRole()) {
+        } elseif (Yii::$app->user->hasOnDemandMakerRole() || Yii::$app->user->hasOnDemandCheckerRole()) {
             if (!\yii\helpers\ArrayHelper::isIn($model->stream_code, [\common\models\Stream::STREAM_3CODE, \common\models\Stream::STREAM_4CODE,]) || $model->pay_status !== \common\models\Student::PAY_STATUS_PAID) {
                 throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
             }
-        }
-        
-        if (Yii::$app->user->hasNepiaMakerRole() || Yii::$app->user->hasNepiaCheckerRole()) {
+        } elseif (Yii::$app->user->hasNepiaMakerRole() || Yii::$app->user->hasNepiaCheckerRole()) {
             if (!\yii\helpers\ArrayHelper::isIn($model->stream_code, [\common\models\Stream::STREAM_1CODE, \common\models\Stream::STREAM_1CODE,]) || $model->pay_status !== \common\models\Student::PAY_STATUS_PAID || $model->is_nepia !== \common\models\Student::IS_NEPIA_YES) {
                 throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
             }
+        } elseif (Yii::$app->user->hasStudyCenterRole()) {
+            $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);      
+            if(empty($userConnectionModel) || empty($userConnectionModel['study_center_id'])){
+                throw new \components\exceptions\AppException('No study center are assigned to you. Please contact the administrator');
+            }
+
+            if ($model->study_center_id == $userConnectionModel['study_center_id']) {
+                return true;
+            }
+            if (!$model->study_center_id) {
+                $studentStudyCenter = StudentStudyCenter::findByStudentId($model->id);
+                if (empty($studentStudyCenter)) {
+                    throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+                }
+            }
+        } else {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
+       
     }
     
     public function actionPrintForm($guid)

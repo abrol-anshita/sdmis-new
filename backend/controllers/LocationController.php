@@ -4,6 +4,7 @@ namespace backend\controllers;
 
 use Yii;
 use backend\controllers\AdminController;
+use common\models\Permission;
 
 /**
  * Description of LocationController
@@ -12,6 +13,14 @@ use backend\controllers\AdminController;
  */
 class LocationController extends AdminController
 {
+    public function beforeAction($action)
+    {
+        if (!Yii::$app->user->hasAdminRole()) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        return parent::beforeAction($action);
+    }
+    
     /**
      * List country 
      * @return type

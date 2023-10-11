@@ -5,6 +5,7 @@ namespace backend\controllers;
 use Yii;
 use common\models\LogStudentDelete;
 use common\models\search\LogStudentDeleteSearch;
+use common\models\Permission;
 
 
 /**
@@ -14,6 +15,14 @@ use common\models\search\LogStudentDeleteSearch;
  */
 class LogStudentDeleteController extends AdminController
 {
+    public function beforeAction($action)
+    {
+        if (!Yii::$app->user->hasAdminRole()) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        return parent::beforeAction($action);
+    }
+
     public function actionIndex()
     {
         $searchModel = new LogStudentDeleteSearch;

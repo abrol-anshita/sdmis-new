@@ -15,7 +15,7 @@ class BoardController extends AdminController
 {
     public function beforeAction($action)
     {
-        if(!Yii::$app->user->hasModulePermission(\common\models\Permission::BOARD)) {
+        if (!Yii::$app->user->hasAdminRole()) {
             throw new \components\exceptions\AppException("Forbidden Access.");
         }
         return parent::beforeAction($action);

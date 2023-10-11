@@ -20,6 +20,9 @@ class SummativeAssessmentController extends AdminController
     
     public function beforeAction($action)
     {
+        if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasRegionalCenterRole() && !Yii::$app->user->hasStudyCenterRole()) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         // $blockData= \common\models\BlockDate::getActiveBlockDateData();
         // if(empty($blockData)){
         //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
@@ -122,7 +125,7 @@ class SummativeAssessmentController extends AdminController
                 $response = ['success' => $success,'attendanceType' => $summativeModel->attendance_type,'sumMarks' => $summativeModel->practical_marks,'id' => $summativeModel->id];
                 return \components\Helper::outputJsonResponse($response);      
             }      
-        } catch (Exception $ex) {
+        } catch (\Exception $ex) {
             throw new \components\exceptions\AppException($ex->getMessage());
         }  
     }
