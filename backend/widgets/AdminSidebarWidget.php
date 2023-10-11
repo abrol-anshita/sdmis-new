@@ -2036,7 +2036,7 @@ class AdminSidebarWidget extends Widget
                 'children' => [
                     [
                         'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/modules/maker']),
+                        'url' => Url::toRoute(['/modules/maker/paid']),
                         'name' => 'Paid',
                     ],
                     [
@@ -2426,7 +2426,7 @@ class AdminSidebarWidget extends Widget
                 'children' => [
                     [
                         'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/modules/verifier']),
+                        'url' => Url::toRoute(['/modules/verifier/paid']),
                         'name' => 'Paid',
                     ],
                     [
