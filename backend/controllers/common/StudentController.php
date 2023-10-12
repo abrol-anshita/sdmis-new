@@ -134,7 +134,7 @@ class StudentController extends \backend\controllers\AdminController
         if (Yii::$app->user->hasTocManagerRole()){
             $allowActions = ['index', 'view-details'];
         }
-
+        array_push($allowActions, 'comment', 'activity', 'all-activity', 'activity-report');
         // print_r($allowActions);
         // echo $action->id;die;
         if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole()) {
