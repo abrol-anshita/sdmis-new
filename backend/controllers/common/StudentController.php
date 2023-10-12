@@ -56,6 +56,7 @@ class StudentController extends \backend\controllers\AdminController
     public function beforeAction($action)
     {
         //This is use in ajax calls
+        
         $allowActions = [];
         if (Yii::$app->user->hasMakerRole() || Yii::$app->user->hasVerifierRole()) {
             $allowActions = ['approved', 'unpaid', 'paid', 'export', 'view-details', 'load-study-center-modal', 'find-study-center', 'save-study-center', 'delete-study-center', 'update-tma-marks','call-student','verify-student-digi-locker','rc-and-ai-wise-re-allocate-tma','tma-student-re-allocation-subject-list','re-allocation','re-allocate-tma','get-subject-expert-data','get-study-center','allocated-and-un-evaluated-tma','bulk-un-allocate-student-tma','queue-transaction','schedule', 'verify-admission', 'allocate-center'];
@@ -131,6 +132,20 @@ class StudentController extends \backend\controllers\AdminController
         if (Yii::$app->user->hasTocManagerRole()){
             $allowActions = ['index', 'view-details'];
         }
+
+        if (Yii::$app->user->hasMakerRole() 
+                   || Yii::$app->user->hasOnDemandMakerRole()
+                   || Yii::$app->user->hasSubAdminRole()
+                   || Yii::$app->user->hasAdminRole()
+                   || Yii::$app->user->hasVerifierRole()
+                   || Yii::$app->user->hasOnDemandCheckerRole()
+                   || Yii::$app->user->hasNepiaCheckerRole()
+                   || Yii::$app->user->hasNepiaMakerRole()
+                   || Yii::$app->user->hasAdmissionVerifierRole()
+                   || Yii::$app->user->hasAdmissionApproverRole()) {
+                    $allowActions[] = 'document';
+                    $allowActions[] = 'notification';
+            }
 
         // print_r($allowActions);
         // echo $action->id;die;
