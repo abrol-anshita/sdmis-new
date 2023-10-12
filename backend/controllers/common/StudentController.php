@@ -135,25 +135,11 @@ class StudentController extends \backend\controllers\AdminController
             $allowActions = ['index', 'view-details'];
         }
 
-        if (Yii::$app->user->hasMakerRole() 
-                   || Yii::$app->user->hasOnDemandMakerRole()
-                   || Yii::$app->user->hasSubAdminRole()
-                   || Yii::$app->user->hasAdminRole()
-                   || Yii::$app->user->hasVerifierRole()
-                   || Yii::$app->user->hasOnDemandCheckerRole()
-                   || Yii::$app->user->hasNepiaCheckerRole()
-                   || Yii::$app->user->hasNepiaMakerRole()
-                   || Yii::$app->user->hasAdmissionVerifierRole()
-                   || Yii::$app->user->hasAdmissionApproverRole()) {
-                    $allowActions[] = 'document';
-                    $allowActions[] = 'notification';
-            }
-
         // print_r($allowActions);
         // echo $action->id;die;
         if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole()) {
             // if (Yii::$app->controller->id == "student" && 
-            if (!\yii\helpers\ArrayHelper::isIn($action->id, $allowActions) && !\yii\helpers\ArrayHelper::isIn($action->id, $openActions)) {
+            if (!\yii\helpers\ArrayHelper::isIn($action->id, $allowActions) && \yii\helpers\ArrayHelper::isIn($action->id, $openActions)) {
                 throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
             }
         }
