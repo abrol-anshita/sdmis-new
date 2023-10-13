@@ -15,9 +15,9 @@ include("includes/core/_global-header.php");
     <div class="ooscbanner__imgsection">
             <img class="u-img" src="../dist/images/banner/journal-banner.jpg"/>
     </div>
-    <div class="ooscbanner__imgsection">
+   <!-- <div class="ooscbanner__imgsection">
             <img class="u-img" src="../dist/images/banner/journal-banner2.jpg"/>
-    </div>
+    </div>-->
 </div>
 
 
@@ -41,15 +41,22 @@ include("includes/core/_global-header.php");
                 <div class="col-md-5">
                     <div class="joural-img"><img  src="../dist/images/journal-img1.png"/></div>
                 </div>
-            </div>
-
-           
-                    
-               
+            </div>               
         </div>
     </div>
 </div>
-
+<div>
+    <div class="implementation__content">
+        <div class="container mt-4">
+            <div class="row">
+                <div class="col-12">
+                    <h2 class="head">Current Issue</h2>
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
 <div class="implementation">
     <div class="implementation__content">
         <div class="container">
@@ -80,14 +87,13 @@ include("includes/core/_global-header.php");
     <div class="implementation__overlay v2"></div>
 </div>
 
-
 <div class="container mt-4">
     <div class="row">
         <div class="col-12">
             
                 <div class="obecontent">
                 <div class="obecontent__linksection">
-                    <h2 class="head">Important Section</h2>
+                    <!--<h2 class="head">Important Section</h2>-->
                     <ul class="itemlist">
                         <li class="item">
                             <a class="link" href="review-policy.php">  
@@ -124,6 +130,14 @@ include("includes/core/_global-header.php");
                             </a><p class="text"><a class="link" href="javascript:;"></a><a href="publishing-ethics.php" target="_blank">Publishing Ethics </a> </p>
                             
                         </li>
+                        <li class="item">
+                            <a class="link" href="editorial-board.php">  
+                                <div class="imgwrap">
+                                    <img class="u-img" src="../dist/images/obe/img10.png">
+                                </div>
+                            </a><p class="text"><a class="link" href="javascript:;"></a><a href="editorial-board.php" target="_blank">Details of Editorial Board Members </a> </p>
+                            
+                        </li>
                         
                     </ul>
                 </div>
@@ -132,6 +146,13 @@ include("includes/core/_global-header.php");
         </div>
     </div>
 </div>
+<div >
+
+    <div style='background-color:#0355b8;color:white;text-align:center;font-size:0.8125rem;line-height: 1.5;font-family: "NunitoRegular",Arial,sans-serif; '>
+        <span>To submit your Article send an email:</span>
+        ijos@nios.ac.in    
+    </div>
+           
 <?php
     include("includes/layout/_footer.php");
     include("includes/core/_script.php");
