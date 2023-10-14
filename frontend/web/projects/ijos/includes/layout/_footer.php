@@ -7,12 +7,19 @@
         <li class="fb">
             <a href="https://m.facebook.com/NIOSHQ" target="_blank"><span class="fa fa-facebook"></span></a>
         </li>
-         <li class="twi">
-            <a href="https://twitter.com/niostwit?s=09" target="_blank"><span class="fa fa-twitter"></span></a>
-        </li>
-         <li class="y-tube">
+        <li class="y-tube">
             <a href="https://www.youtube.com/channel/UCXBn5q8Zv4Bz-LZXWWD7Jxw" target="_blank"><span class="fa fa-youtube"></span></a>
         </li> 
+         <li class="twi">
+            <a href="https://twitter.com/niostwit?s=09" target="_blank"><span class="fa fa-twitter"></span></a>
+        </li> 
+        <li class="fb">
+            <a href="https://www.kooapp.com/profile/NIOSHQ" target="_blank"><span class="fa fa-plane" style="color:yellow" ></span></a>
+        </li>
+        <li class="y-tube">
+            <a href="https://www.instagram.com/nioshq/" target="_blank"><span class="fa fa-instagram"></span></a>
+        </li>
+        
     </ul>
 </div>
 <!-- Social Wrapper End -->
@@ -37,7 +44,7 @@
                         <div class="footer__bottom__main--rs">
 <!--                            <a href="javascript:;">Toll Free : 1800-180-9393</a>-->
                             <a href="/home/fake-website-lists">Fake Website List</a>  
-                            <a href="mailto:lsc@nios.ac.in"><?= \components\Helper::emailMasking('lsc@nios.ac.in'); ?></a>   
+                            <a href="mailto:lsc@nios.ac.in">lsc@nios.ac.in</a>   
                         </div>
                     </div>
                 </div>

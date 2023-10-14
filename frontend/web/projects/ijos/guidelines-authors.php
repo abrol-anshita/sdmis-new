@@ -35,7 +35,7 @@ include("includes/core/_global-header.php");
                     <p class="text"><strong>Types of Manuscripts considered in IJOS Journals</strong> </p>
                     <p class="text"><strong>Length</strong> </p>
                     <p class="text">Research Paper/Article: 3500-5000 words <br/>
-                        Research Review: 1000-2000 words <br/>
+                        Research Review/General Article: 1000-2000 words <br/>
                         Book Review: 500-1500 words <br/>
                     </p>
 
@@ -55,7 +55,7 @@ include("includes/core/_global-header.php");
                     <p class="text"><strong>5. Content of Abstract: </strong>The abstract should be self-contained and should not exceed 200 words, with no references and abbreviations.</p>
                     <p class="text"><strong>6. Key words:</strong> only 4-5 Key words to serve as subject index.</p>
                     
-                    <h2 class="head mt-3" style ="color: #ee7519;">Page 3 and onward should contain Text proper which should be subdivided into the following main headings</h3>
+                    <h2 class="head mt-3" style ="color: #ee7519;">Page 3 and onward should contain Text proper which should be subdivided into the following main headings for Research Paper/Article </h3>
                     <p class="text"><strong>A. Introduction/Context e. Sub-items with headings relating to: </strong></p>
                     <ul class="dotslist ml-3">
                         <li class="dotslist__item">Field Situations/Scenario</li>
