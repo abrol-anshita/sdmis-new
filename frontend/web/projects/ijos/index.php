@@ -130,15 +130,6 @@ include("includes/core/_global-header.php");
                             </a><p class="text"><a class="link" href="javascript:;"></a><a href="publishing-ethics.php" target="_blank">Publishing Ethics </a> </p>
                             
                         </li>
-                        <li class="item">
-                            <a class="link" href="editorial-board.php">  
-                                <div class="imgwrap">
-                                    <img class="u-img" src="../dist/images/obe/img10.png">
-                                </div>
-                            </a><p class="text"><a class="link" href="javascript:;"></a><a href="editorial-board.php" target="_blank">Details of Editorial Board Members </a> </p>
-                            
-                        </li>
-                        
                     </ul>
                 </div>
                 </div>
