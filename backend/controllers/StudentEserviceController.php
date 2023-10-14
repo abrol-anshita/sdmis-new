@@ -27,7 +27,7 @@ class StudentEserviceController extends AdminController
         if (!Yii::$app->user->hasMakerRole() && !Yii::$app->user->hasOnDemandMakerRole() && !Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasVerifierRole() && !Yii::$app->user->hasOnDemandCheckerRole() && !Yii::$app->user->hasStudentEserviceMakerRole() && !Yii::$app->user->hasStudentEserviceVerifierRole() && !Yii::$app->user->hasStudentEserviceApproverRole() && !Yii::$app->user->hasAsstSSSRole() && !Yii::$app->user->hasSOSSSRole() && !Yii::$app->user->hasJDSSSRole() && !Yii::$app->user->hasStudentEserviceViewerRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
-        if (!Yii::$app->user->hasStudentEserviceViewerRole()) {
+        if (Yii::$app->user->hasStudentEserviceViewerRole()) {
             $allowActions = ['call-student', 'index', 'view'];
         }
         if (count($allowActions) > 0 && !\yii\helpers\ArrayHelper::isIn($action->id, $allowActions)) {
