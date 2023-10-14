@@ -330,7 +330,7 @@ include("includes/core/_global-header.php");
                         <h3 class="subhead">Assistant Director (Academic)</h3>
                         <p class="detail">National Institute of Open Schooling,A 24/25, Sector-62, NOIDA 201309 (UP), India 
                         </p>
-                        <p class="detail">EMail:sukantamahapatra@nios.ac.in </p>
+                        <p class="detail">Email:sukantamahapatra@nios.ac.in </p>
                         <p class="detail"><img class="u-img" src="../dist/images/icons/check-orange.svg" class="u-img"/> <a href="https://www.nios.ac.in/about-us/staff-list/brief-profile-academic/sukanta.aspx" target="_blank">https://www.nios.ac.in/about-us/staff-list/brief-profile-academic/sukanta.aspx</a>   </p>
                     </div>
                 </div>
