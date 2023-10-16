@@ -25,12 +25,13 @@ class StudentResultCorrectionController extends AdminController
 
     public function beforeAction($action)
     {
+        
         if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasRegionalCenterRole() && !Yii::$app->user->hasRCellStaffRole()
         && !Yii::$app->user->hasDdEvaluationRole() && !Yii::$app->user->hasSpotEvaluationCentreRole() && !Yii::$app->user->hasResultCorrectionVeRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
-
-        if (!Yii::$app->user->hasRegionalCenterRole() &&  !Yii::$app->user->hasSpotEvaluationCentreRole() && !Yii::$app->user->hasResultCorrectionVeRole()) {
+        
+        if (Yii::$app->user->hasRegionalCenterRole() ||  Yii::$app->user->hasSpotEvaluationCentreRole() || Yii::$app->user->hasResultCorrectionVeRole()) {
             $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
             if ($userConnectionModel == NULL || empty($userConnectionModel['regional_code'])) {
                 throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
@@ -38,6 +39,7 @@ class StudentResultCorrectionController extends AdminController
             $this->regionalCode = $userConnectionModel['regional_code'];
             $this->mappedCode = $this->regionalCode;
         }
+        
 
         return parent::beforeAction($action);
     }
