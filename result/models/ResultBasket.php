@@ -257,7 +257,7 @@ class ResultBasket extends BaseResultBasket
                         $examMonth = trim($examYearArr[0]);
                         $examYear = trim($examYearArr[1]);
                     }
-
+                    
                     if (!empty($examYear)) {
                         $mappingStartYr = $examYear;
                         $mappingEndYr = ($examYear + 1);
@@ -307,6 +307,7 @@ class ResultBasket extends BaseResultBasket
                     }
                 }
 
+                // echo '<pre>'; print_r($resultBasket); die;
                 $bdate = \DateTime::createFromFormat('d/m/Y', $resultBasket['BDATE']);
 
                 $loadData = [
@@ -320,7 +321,7 @@ class ResultBasket extends BaseResultBasket
                     'father_name' => $resultBasket['FNAME'],
                     'mother_name' => $resultBasket['MNAME'],
                     // 'guardian_name' => $resultBasket['gname'],
-                    'date_of_birth' => $bdate->format('Y-m-d'),
+                    'date_of_birth' => ($bdate)?$bdate->format('Y-m-d'):'',
                     'final_result' => empty($finalResult) ? Result::RESULT_FAILED : $finalResult,
                     'exam_year' => (int) $examYear,
                     // 'exam_month' => $resultExamMonth,
