@@ -333,6 +333,7 @@ class ResultBasket extends BaseResultBasket
                 //Check Enrollment number is exist or not
                 $resultModel = Result::findByEnrollment($resultBasket['OLROLL'], ['resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT]);
                 if (!empty($resultModel)) {
+                    ResultSubject::deleteAll("result_id=:result_id", [':result_id' => $resultModel->id]);
                     $resultModel->delete();
                 }
 
@@ -460,7 +461,7 @@ class ResultBasket extends BaseResultBasket
 
     public function updateProcessedResult($id)
     {
-        self::updateAll(['is_processed' => self::IS_PROCESSED], 'id=:id', [':id' => $id]);
+        self::updateAll(['is_processed' => self::IS_PROCESSED, 'pros_error' => ''], 'id=:id', [':id' => $id]);
     }
 
     public function updateFailedResult($id, $message = NULL)
