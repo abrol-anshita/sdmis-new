@@ -7,6 +7,8 @@ $this->render('/student-eservice/view.php', [
             'actionUrl' => 'ondemand/maker/view-details',
             'searchUrl' => 'ondemand/eservice-maker/index',
             'historyUrl' => 'ondemand/eservice-maker/history',
+            'existMastername' => $existMastername,
+            'existStudentModel' => $existStudentModel
         ]);
 ?>
 
