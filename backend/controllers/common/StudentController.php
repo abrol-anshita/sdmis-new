@@ -97,8 +97,9 @@ class StudentController extends \backend\controllers\AdminController
                 || Yii::$app->user->hasRCellStaffRole() || Yii::$app->user->hasSpotEvaluationCentreRole()) {
             $allowActions = ['view-details','verify-student-digi-locker', 'call-student','schedule'];
         }
-        
-        if (Yii::$app->user->hasStudyCenterRole() || Yii::$app->user->hasRcExaminationRole() || Yii::$app->user->hasProjectManagerRole()) {
+
+        if (Yii::$app->user->hasStudyCenterRole() || Yii::$app->user->hasRcExaminationRole() ||
+        Yii::$app->user->hasAllRcExaminationRole() || Yii::$app->user->hasProjectManagerRole()) {
             $allowActions = ['approved', 'unpaid', 'oosc-unpaid', 'register-student', 'update-tma-marks', 'bulk-freeze-tma', 'tma-report', 'export-tma', 'bulk-receive-tma','verify-student-digi-locker', 'call-student','is-tma-checked','queue-transaction', 'schedule', 'tma-received-list', 'tma-archived-received-list', 'tma-late-fee-received-list', 'tma-recieved-rc-ai', 'tma-list', 'tma-archived-list', 'tma-late-fee-list', 'result-summary',];
         }
         
@@ -109,7 +110,7 @@ class StudentController extends \backend\controllers\AdminController
         if (Yii::$app->user->hasSubjectExpertRole()) {
             $allowActions = ['tma-marks', 'tma-listing'];
         }
-
+       
         if ( Yii::$app->user->hasStudyCenterRole()) {
             array_push($allowActions, 'allocated-and-un-evaluated-tma', 'bulk-un-allocate-student-tma', 'payment-history', 'study-material-dispatch', 'study-center-list', 'pcp-schedule-student-count', 'batch', 'calendar', 'edit-profile', 'renewal', 'accreditation-save', 'tma-student-subject-list', 'tma-mapped-student-subject-list');
         }
@@ -148,6 +149,7 @@ class StudentController extends \backend\controllers\AdminController
             array_push($allowActions, 'index');
         }
         // echo $action->id;die;
+        //  print_r($allowActions);die;
         if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole()) {
             // if (Yii::$app->controller->id == "student" && 
             if (!\yii\helpers\ArrayHelper::isIn($action->id, $allowActions) && \yii\helpers\ArrayHelper::isIn($action->id, $openActions)) {
