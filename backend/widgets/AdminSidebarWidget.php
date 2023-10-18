@@ -716,7 +716,7 @@ class AdminSidebarWidget extends Widget
                 'children' => [
                     [
                         'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/nepia/checker']),
+                        'url' => Url::toRoute(['/nepia/checker/paid']),
                         'name' => 'Paid',
                     ],
                     [
@@ -817,7 +817,7 @@ class AdminSidebarWidget extends Widget
                 'children' => [
                     [
                         'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/nepia/maker']),
+                        'url' => Url::toRoute(['/nepia/maker/paid']),
                         'name' => 'Paid',
                     ],
                     [
