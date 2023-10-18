@@ -69,7 +69,7 @@ class StudentController extends \backend\controllers\AdminController
         }
 
         if (Yii::$app->user->hasMakerRole() || Yii::$app->user->hasOnDemandMakerRole() || Yii::$app->user->hasOnDemandCheckerRole()) {
-            array_push($allowActions, 'queue-reference','verify-student-digi-locker','queue-transaction','schedule', 'verify-admission', 'allocate-center');
+            array_push($allowActions, 'paid', 'approved', 'toc', 'view-details', 'queue-reference','verify-student-digi-locker','queue-transaction','schedule', 'verify-admission', 'allocate-center');
         }
         
         if (Yii::$app->user->hasMakerRole() 
