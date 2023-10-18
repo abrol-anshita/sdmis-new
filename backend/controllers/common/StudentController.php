@@ -61,7 +61,7 @@ class StudentController extends \backend\controllers\AdminController
         // $authorizedActions = ['posc-unpaid', 'notification', 'add-short-fee', 'update', 'update-student-basic-details', 'delete', 'document', 'reject-admission', 'un-reject-admission', 'reject-application', 'bulk-confirm-admission', 'verify-admission', 'allocate-center', 'hall-ticket', 'id-card', 'print-form', 'view-transaction', 'change-password', 'cancel-verification', 'qrcode', 'auto-login', 'queue-transaction', 'queue-reference', 'update-book-status', 'document-archive', 'change-block', 'bulk-id-card', 'delete-subject', 'get-user', 'assign-user', 'marksheet-status-update', 'delete-short-fee', 'approve-reject-video', 'secrecy', 'toc', 'admission-export', 'photo-export', 'export-student', 'load-study-center-modal', 'find-study-center', 'save-study-center', 'delete-study-center', 'preference', 'tma-list', 'tma-archived-list', 'tma-received-list', 'tma-archived-received-list', 'tma-late-ree-received-list', 'is-tma-checked', 'update-tma-marks', 'bulk-freeze-tma', 'bulk-receive-tma', 'export-previous-tma', 'export-late-tma', 'tma-report', 'tma-previous-report', 'tma-late-report', 'gma-marks', 'tma-student-re-allocation-subject-list', 'get-subject-expert-data', 'export-allocated-and-unevaluated-tma', 'result-details', 'obe-result-report', 'obe-result-export'];
         $allowActions = [];
         if (Yii::$app->user->hasMakerRole() || Yii::$app->user->hasVerifierRole()) {
-            $allowActions = ['approved', 'unpaid', 'paid', 'export', 'view-details', 'load-study-center-modal', 'find-study-center', 'save-study-center', 'delete-study-center', 'update-tma-marks','call-student','verify-student-digi-locker','rc-and-ai-wise-re-allocate-tma','tma-student-re-allocation-subject-list','re-allocation','re-allocate-tma','get-subject-expert-data','get-study-center','allocated-and-un-evaluated-tma','bulk-un-allocate-student-tma','queue-transaction','schedule', 'verify-admission', 'reject-application', 'allocate-center'];
+            $allowActions = ['approved', 'unpaid', 'paid', 'export', 'view-details', 'load-study-center-modal', 'find-study-center', 'save-study-center', 'delete-study-center', 'update-tma-marks','call-student','verify-student-digi-locker','rc-and-ai-wise-re-allocate-tma','tma-student-re-allocation-subject-list','re-allocation','re-allocate-tma','get-subject-expert-data','get-study-center','allocated-and-un-evaluated-tma','bulk-un-allocate-student-tma','queue-transaction','schedule', 'verify-admission', 'reject-application', 'allocate-center', 'attendance'];
         }
 
         if (Yii::$app->user->hasRegionalCenterRole() ) {
@@ -70,6 +70,14 @@ class StudentController extends \backend\controllers\AdminController
 
         if (Yii::$app->user->hasMakerRole() || Yii::$app->user->hasOnDemandMakerRole() || Yii::$app->user->hasOnDemandCheckerRole()) {
             array_push($allowActions, 'paid', 'approved', 'toc', 'view-details', 'queue-reference','verify-student-digi-locker','queue-transaction','schedule', 'verify-admission', 'allocate-center');
+        }
+
+        if (Yii::$app->user->hasAdmissionVerifierRole()) {
+            array_push($allowActions, 'paid', 'approved', 'view-details');
+        }
+
+        if (Yii::$app->user->hasAdmissionApproverRole()) {
+            array_push($allowActions, 'paid', 'approved', 'admission-export', 'view-details');
         }
         
         if (Yii::$app->user->hasMakerRole() 
@@ -135,7 +143,10 @@ class StudentController extends \backend\controllers\AdminController
             $allowActions = ['index', 'view-details'];
         }
         array_push($allowActions, 'comment', 'activity', 'all-activity', 'activity-report');
-        // print_r($allowActions);
+
+        if (Yii::$app->user->hasMPDDRole()) {
+            array_push($allowActions, 'index');
+        }
         // echo $action->id;die;
         if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole()) {
             // if (Yii::$app->controller->id == "student" && 

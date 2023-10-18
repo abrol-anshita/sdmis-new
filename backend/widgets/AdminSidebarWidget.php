@@ -2585,7 +2585,7 @@ class AdminSidebarWidget extends Widget
                 'children' => [
                     [
                         'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/modules/admission-verifier']),
+                        'url' => Url::toRoute(['/modules/admission-verifier/paid']),
                         'name' => 'Paid',
                     ],
                     [
