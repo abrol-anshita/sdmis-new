@@ -219,6 +219,7 @@ class RegistrationForm extends \yii\base\Model
     const PROJECT_PASSWORD_TEJASWINI = 'Tej@sw1ni@1978#';
     const PROJECT_JEU_PASSWORD = 'JEU@123';
     const PROJECT_CH_PASSWORD = 'CH@2023';
+    const PROJECT_PASSWORD_KARNATAKA = 'P@ssword#Gram123';
     
     
     public function rules()
