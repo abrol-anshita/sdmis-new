@@ -1291,6 +1291,15 @@ RegistrationController.CreateUpdate = (function ($) {
 //            RegistrationController.previewImage(this, 'photo-image');
         });
         
+        $('#registrationform-approval_letter_from_force').on('change', function () {
+            var filename = $("#registrationform-approval_letter_from_force").val();
+            if (/^\s*$/.test(filename)) {
+                $("#approvalLetterFromForceUpload").val('No files selected !!');
+            } else {
+                $("#approvalLetterFromForceUpload").val(filename.replace("C:\\fakepath\\", ""));
+            }
+            RegistrationController.previewImage(this, 'approval-letter-from-force-document-image');
+        });
     };
     
     function getDistrict() {
