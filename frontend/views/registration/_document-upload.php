@@ -720,7 +720,8 @@ $form = ActiveForm::begin([
                                                 <?= $form->field($model, 'isXCertiUpload')->hiddenInput()->label(false); ?>
                                             </div>
                                         <?php } ?>
-                                        
+                                         <?php if (in_array(Yii::$app->student->identity->identity_type, [Student::AGNIVEER_ID_AIRFORCE, Student::AGNIVEER_ID_ARMY, Student::AGNIVEER_ID_NAVY])): ?>
+                                   
                                          <div class="col-12 document__withdata">
                                             <?php if(in_array($docStatus[\common\models\StudentDocument::APPROVAL_LETTER_FROM_FORCE], $studentDocStatus)){ 
                                                 $forceDocGuidlines = MessageTemplate::SERVICE_APPROVAL_LETTER_FROM_FORCE_GUIDLINES;
@@ -762,6 +763,7 @@ $form = ActiveForm::begin([
                                             <?php } ?>
                                             <?= $form->field($model, 'isApprovalLetterFromForce')->hiddenInput()->label(false); ?>
                                         </div>
+                                        <?php endif; ?>
                                     </div>
                                 </div>
                             </div>

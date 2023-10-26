@@ -647,7 +647,10 @@ class RegistrationForm extends \yii\base\Model
             'iti_registration_no' => 'ITI Registration No',
             // 'iti_enrollment_no' => 'ITI Enrollment No',
             Student::IDENTITY_TYPE_TEJASVANI => 'Tejasvani Enrollment No',
-            Student::IDENTITY_TYPE_CCI => 'CCI Tracking ID'
+            Student::IDENTITY_TYPE_CCI => 'CCI Tracking ID',
+            Student::AGNIVEER_ID_ARMY => 'Agniveer Id - Army',
+            Student::AGNIVEER_ID_NAVY => 'Agniveer Id - Navy',
+            Student::AGNIVEER_ID_AIRFORCE => 'Agniveer Id - Air Force'
         ];
     }
     
@@ -747,6 +750,17 @@ class RegistrationForm extends \yii\base\Model
         
         if ($this->identity_type == Student::IDENTITY_TYPE_TEJASVANI) {
             $this->is_special_category = Student::SPECIAL_CATEGORY_TEJASVINI;
+        }
+        if ($this->identity_type == Student::AGNIVEER_ID_ARMY) {
+            $this->is_special_category = Student::AGNIVEER_ID_ARMY;
+        }
+        
+        if ($this->identity_type == Student::AGNIVEER_ID_NAVY) {
+            $this->is_special_category = Student::AGNIVEER_ID_NAVY;
+        }
+        
+        if ($this->identity_type == Student::AGNIVEER_ID_AIRFORCE) {
+            $this->is_special_category = Student::AGNIVEER_ID_AIRFORCE;
         }
         
         if ($stateList['stream_code'] == Stream::STREAM_3CODE && $this->course_code == \common\models\Course::SENIOR_SECONDARY) {
