@@ -3861,9 +3861,9 @@ class Student extends BaseStudent implements IdentityInterface
             self::SPECIAL_CATEGORY_JAMAAT_E_ULEMA => 'JAMAAT-E-ULEMA',
             self::SPECIAL_CATEGORY_PLAN_INDIA => 'PLAN INDIA',
             self::SPECIAL_CATEGORY_CORRECTION_HOME => 'CCI',
-            self::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY => 'ARMY',
-            self::SPECIAL_CATEGORY_AGNIVEER_ID_NAVY => 'NAVY',
-            self::SPECIAL_CATEGORY_AGNIVEER_ID_AIRFORCE => 'AIRFORCE'
+            self::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY => 'AGNIVEER - ARMY',
+            self::SPECIAL_CATEGORY_AGNIVEER_ID_NAVY => 'AGNIVEER - NAVY',
+            self::SPECIAL_CATEGORY_AGNIVEER_ID_AIRFORCE => 'AGNIVEER - AIRFORCE'
         ];
     }
 

@@ -733,10 +733,10 @@ $form = ActiveForm::begin([
                                                     'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']]
                                                     )
                                                     ->fileInput(['class' => 'd-none upload',])
-                                                    ->label('<span class="is__form__label--title">One new document - Approval Letter from Force</span>')
+                                                    ->label('<span class="is__form__label--title">Approval Letter from Force</span>')
                                             ?>
                                             <?php  }else{
-                                                echo '<span class="is__form__label--title">One new document - Approval Letter from Force</span>';
+                                                echo '<span class="is__form__label--title">Approval Letter from Force</span>';
                                             } ?>
                                             <?php if(!empty($studentDocuments[\common\models\StudentDocument::APPROVAL_LETTER_FROM_FORCE])){ ?>
                                                 <div class="document__data">
