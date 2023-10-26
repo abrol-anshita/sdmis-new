@@ -720,7 +720,7 @@ $form = ActiveForm::begin([
                                                 <?= $form->field($model, 'isXCertiUpload')->hiddenInput()->label(false); ?>
                                             </div>
                                         <?php } ?>
-                                         <?php if (in_array(Yii::$app->student->identity->identity_type, [Student::AGNIVEER_ID_AIRFORCE, Student::AGNIVEER_ID_ARMY, Student::AGNIVEER_ID_NAVY])): ?>
+                                         <?php if (in_array(Yii::$app->student->identity->is_special_category, [Student::SPECIAL_CATEGORY_AGNIVEER_ID_AIRFORCE, Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY, Student::SPECIAL_CATEGORY_AGNIVEER_ID_NAVY])): ?>
                                    
                                          <div class="col-12 document__withdata">
                                             <?php if(in_array($docStatus[\common\models\StudentDocument::APPROVAL_LETTER_FROM_FORCE], $studentDocStatus)){ 

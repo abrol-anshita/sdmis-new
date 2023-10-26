@@ -75,6 +75,10 @@ $form = ActiveForm::begin([
                 <?= !empty($model->is_special_category) && $model->is_special_category == Student::SPECIAL_CATEGORY_ITI ? ' under ITI registration programme' : '' ?>
                 <?= !empty($model->is_special_category) && $model->is_special_category == Student::SPECIAL_CATEGORY_OOSC ? ' under OoSC programme' : '' ?>
                 <?= !empty($model->is_special_category) && $model->is_special_category == Student::SPECIAL_CATEGORY_TEJASVINI ? ' under Tejasvni Program' : '' ?>
+                <?= !empty($model->is_special_category) && $model->is_special_category == Student::SPECIAL_CATEGORY_AGNIVEER_ID_AIRFORCE ? ' under Airforce Program' : '' ?>
+                <?= !empty($model->is_special_category) && $model->is_special_category == Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY ? ' under Army Program' : '' ?>
+                <?= !empty($model->is_special_category) && $model->is_special_category == Student::SPECIAL_CATEGORY_AGNIVEER_ID_NAVY? ' under Navy Program' : '' ?>
+                
                 | <?= Course::getNameByCode($courseCode) ?>
             </div>
             <?= $this->render('/layouts/partials/flash-message.php') ?>

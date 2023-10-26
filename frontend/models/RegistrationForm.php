@@ -667,6 +667,26 @@ class RegistrationForm extends \yii\base\Model
             Student::IDENTITY_TYPE_CCI => 'CCI Tracking ID'
         ];
     }
+    public static function getAgniveerIdAirForceType()
+    {
+        return [
+            Student::AGNIVEER_ID_AIRFORCE => 'Agniveer Id Airforce'
+        ];
+    }
+    
+    public static function getAgniveerIdArmyType()
+    {
+        return [
+            Student::AGNIVEER_ID_ARMY => 'Agniveer Id Army'
+        ];
+    }
+    
+    public static function getAgniveerIdNavyType()
+    {
+        return [
+            Student::AGNIVEER_ID_NAVY => 'Agniveer Id Navy'
+        ];
+    }
     
     public static function getGender()
     {
@@ -752,15 +772,15 @@ class RegistrationForm extends \yii\base\Model
             $this->is_special_category = Student::SPECIAL_CATEGORY_TEJASVINI;
         }
         if ($this->identity_type == Student::AGNIVEER_ID_ARMY) {
-            $this->is_special_category = Student::AGNIVEER_ID_ARMY;
+            $this->is_special_category = Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY;
         }
         
         if ($this->identity_type == Student::AGNIVEER_ID_NAVY) {
-            $this->is_special_category = Student::AGNIVEER_ID_NAVY;
+            $this->is_special_category = Student::SPECIAL_CATEGORY_AGNIVEER_ID_NAVY;
         }
         
         if ($this->identity_type == Student::AGNIVEER_ID_AIRFORCE) {
-            $this->is_special_category = Student::AGNIVEER_ID_AIRFORCE;
+            $this->is_special_category = Student::SPECIAL_CATEGORY_AGNIVEER_ID_AIRFORCE;
         }
         
         if ($stateList['stream_code'] == Stream::STREAM_3CODE && $this->course_code == \common\models\Course::SENIOR_SECONDARY) {
