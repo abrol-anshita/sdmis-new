@@ -311,8 +311,6 @@ class Transaction extends BaseTransaction
             $model->isNewRecord = true;
             $model->setAttributes($data);
             if (!$model->save()) {
-                echo '<pre>';
-                print_r($model);die;
                 return false;
             }
         } catch (\Exception$ex) {
