@@ -120,6 +120,26 @@ class Transaction extends BaseTransaction
             // Send email notification to student regrading payment
             \Yii::$app->email->sendTransactionSuccessEmail($this->id);
         }
+        
+        try {
+            if(!$insert) {
+                if(!empty($this->response) && !empty($changedAttributes)) {
+                    $logTransaction = new \common\models\LogTransaction();
+                    $logTransaction->gateway_id = (string)$this->gateway_id;
+                    $logTransaction->transaction_id = $this->id;
+                    $logTransaction->response_amount = $changedAttributes['response_amount'] ?? $this->response_amount;
+                    $logTransaction->status = $changedAttributes['status'] ?? $this->status;
+                    $logTransaction->response = $changedAttributes['response'] ?? $this->response;
+                    if(!$logTransaction->save()){
+                        echo "hi";
+                        print_r($logTransaction->errors);exit;
+                    }
+                }
+            }
+        }
+        catch (\Exception $ex) {
+            print_r($ex->getMessage());exit;
+        }
 
         return parent::afterSave($insert, $changedAttributes);
     }
@@ -413,7 +433,7 @@ class Transaction extends BaseTransaction
         }
         $queryParams = [
             'selectCols' => ['transaction.*', 'student_fee.module', 'student_fee.other_details'],
-            'payStatus' => [self::TYPE_STATUS_PAID, self::TYPE_STATUS_FAILED],
+            'payStatus' => [self::TYPE_STATUS_PAID, self::TYPE_STATUS_FAILED, self::TYPE_STATUS_PENDING],
             'joinStudentFee' => 'innerJoin',
             'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
             'notType' => Transaction::PAYMENT_TYPE_OFFLINE
@@ -836,64 +856,97 @@ class Transaction extends BaseTransaction
             throw new \components\exceptions\AppException('Sorry, Transaction Model cannot be null');
         }
 
+
         $payuObj = new \components\PayuMoney(['paymentMethod' => $paymentApi]);
         $pendingTransactionIds = \yii\helpers\ArrayHelper::getColumn($transactionModel, 'transaction_id');
         $payuObj->verifyPayment($pendingTransactionIds);
-
+        
         // empty payu response
         if (empty($payuObj->response)) {
             Transaction::updateAll(['is_processed' => self::IS_PROCESSED_FAILED], 'id =:id', [':id' => $transactionIds]);
             // Transaction::updateAll(['is_processed' => self::IS_PROCESSED_FAILED], 'id IN(' . implode(',', $transactionIds) . ')');
             throw new \components\exceptions\AppException('No Response Captured from payu');
         }
-
+        
         foreach ($payuObj->response['transaction_details'] as $txnId => $response) {
 
+            $model = Transaction::findByParams(['transactionId' => $txnId]);
+            if ($model === null) {
+                continue;
+            }
+//            $transactionDetails = \common\models\TransactionDetail::findByTransactionId($model['id'], [
+//                    'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT,
+//            ]);
+            
             if (isset($response['status']) && $response['status'] == self::PAYMENT_SUCCESS) {
 
                 $model = Transaction::findByParams(['transactionId' => $txnId]);
                 if ($model === null) {
                     continue;
                 }
+                
+               
+//                $updateAttr = [
+//                    'gateway_id' => $response['mihpayid'],
+//                    'response_amount' => $response['amt'],
+//                    'status' => self::TYPE_STATUS_PAID,
+//                    'is_processed' => self::IS_PROCESSED,
+//                    'is_consumed' => self::IS_CONSUMED_YES,
+//                ];
+//                
+//           
+//                Transaction::updateAll($updateAttr, 'id=:id', [':id' => $model['id']]);
 
-                $updateAttr = [
-                    'gateway_id' => $response['mihpayid'],
-                    'response_amount' => $response['amt'],
-                    'status' => self::TYPE_STATUS_PAID,
-                    'is_processed' => self::IS_PROCESSED,
-                    'is_consumed' => self::IS_CONSUMED_YES,
-                ];
-
-                Transaction::updateAll($updateAttr, 'id=:id', [':id' => $model['id']]);
-
-                $transactionDetails = \common\models\TransactionDetail::findByTransactionId($model['id'], [
-                    'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT,
-                ]);
-
-                if (!empty($transactionDetails)) {
-                    $transactionDetails->response_data = \yii\helpers\Json::encode($response);
-                    $transactionDetails->save(true, ['response_data']);
-                }
+                $transaction = Transaction::findOne(['id' => $model['id']]);
+                $transaction->gateway_id = $response['mihpayid'];
+                $transaction['response_amount'] =  $response['amt'];
+                $transaction->status = self::TYPE_STATUS_PAID;
+                $transaction->response = \yii\helpers\Json::encode($response);
+                $transaction->is_processed = self::IS_PROCESSED;
+                $transaction->is_consumed = self::IS_CONSUMED_YES;
+               
+                $transaction->save();
+            
+//                $transactionDetails = \common\models\TransactionDetail::findByTransactionId($model['id'], [
+//                    'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT,
+//                ]);
+//
+//                if (!empty($transactionDetails)) {
+//                    $transactionDetails->response_data = \yii\helpers\Json::encode($response);
+//                    $transactionDetails->save(true, ['response_data']);
+//                }
 
                 try {
-
                     self::processAfterTransaction($model['student_id'], $model['id']);
-                } catch (\Exception$ex) {
+                } catch (\Exception $ex) {
                     \Yii::error('SQS Transaction Error - ' . $model['id'] . ':' . $ex->getMessage());
                     $this->updateFailedTransaction($model['id'], $ex->getMessage());
                     continue;
                 }
-            } else {
-                Transaction::updateAll([
-                    'status' => self::TYPE_STATUS_FAILED,
-                    'is_processed' => self::IS_PROCESSED,
-                    'gateway_id' => !empty($response['mihpayid']) ? $response['mihpayid'] : null,
-                ], 'transaction_id =:transactionId', [':transactionId' => $txnId]);
+            }
+            else {
+//                Transaction::updateAll([
+//                    'status' => self::TYPE_STATUS_FAILED,
+//                    'is_processed' => self::IS_PROCESSED,
+//                    'gateway_id' => !empty($response['mihpayid']) ? $response['mihpayid'] : null,
+//                ], 'transaction_id =:transactionId', [':transactionId' => $txnId]);
+                
+                $transaction = Transaction::findOne(['transaction_id' => $txnId]);
+                $transaction->gateway_id = !empty($response['mihpayid']) ? $response['mihpayid'] : null;
+                $transaction->response = \yii\helpers\Json::encode($response);
+                $transaction->status =   $response['status'] == self::PAYMENT_FAILURE ? self::TYPE_STATUS_FAILED : self::TYPE_STATUS_PENDING;
+                //$transaction->status =    self::TYPE_STATUS_PENDING;
+                $transaction['response_amount'] =  $response['amt'];
+                $transaction->is_processed = self::IS_PROCESSED;
+                if(!$transaction->save()){
+                    print_r($transaction->errors);exit;
+                }
             }
         }
 
         return true;
     }
+    
 
     /**
      * Payment Verification by ICICI
