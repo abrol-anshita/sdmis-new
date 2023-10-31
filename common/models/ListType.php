@@ -31,7 +31,8 @@ class ListType extends BaseListType
     const PART_ADMISSION = 'PART_ADMISSION';
     const PREVIOUS_QUAL = 'PREVIOUS_QUAL';
     const DASH_NOTIFICATION = 'DASH_NOTIFICATION';
-    
+    const AGNIVEER_NAVY = 'AGNIVEER_NAVY';
+    const AGNIVEER_AIRFORCE = 'AGNIVEER_AIRFORCE';
     const IS_DELETED_YES = 1;
     const IS_DELETED_NO = 0;
     
