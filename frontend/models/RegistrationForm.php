@@ -635,6 +635,22 @@ class RegistrationForm extends \yii\base\Model
 
     public static function getIdentityType()
     {
+        if(isset($_GET['special_category']) && ($_GET['special_category'] == Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY)){
+            return [
+                Student::AGNIVEER_ID_ARMY => 'Agniveer Id - Army',
+            ];
+        }  
+        elseif(isset($_GET['special_category']) && ($_GET['special_category'] == Student::SPECIAL_CATEGORY_AGNIVEER_ID_NAVY)){
+            return [
+                Student::AGNIVEER_ID_ARMY => 'Agniveer Id - Navy',
+            ];
+        }  
+        elseif(isset($_GET['special_category']) && ($_GET['special_category'] == Student::SPECIAL_CATEGORY_AGNIVEER_ID_AIRFORCE)){
+            return [
+                Student::AGNIVEER_ID_ARMY => 'Agniveer Id - Airforce',
+            ];
+        }  
+        else{
         return [
             'aadhar' => 'Aadhaar',
             'aadhar_enrollment' => 'Aadhaar Enrollment',
@@ -652,6 +668,7 @@ class RegistrationForm extends \yii\base\Model
             Student::AGNIVEER_ID_NAVY => 'Agniveer Id - Navy',
             Student::AGNIVEER_ID_AIRFORCE => 'Agniveer Id - Air Force'
         ];
+        }
     }
     
     public static function getTejaswiniIdentityType()
