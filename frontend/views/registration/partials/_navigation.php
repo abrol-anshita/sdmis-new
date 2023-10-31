@@ -272,16 +272,16 @@ use common\models\Student;
                                     </ul>
                                 </li>
 <?php endif; ?> 
-                              <li class="dropdown">
+<!--                              <li class="dropdown">
                                             <a href="javascript:;"> 
                                                 Projects
                                             </a>
-                                            <ul class="sub-menu">  
+                                            <ul class="sub-menu">  -->
                                     <li class="dropdown">
                                         <a href="javascript:;"> 
-                                            Projects/Schemes
+                                            Projects
                                         </a>
-                                            <ul class="sub-sub-menu">
+                                            <ul class="sub-menu">
    
                                                 <li class="dropdown">
                                                     <a href="javascript:;"> 
@@ -440,9 +440,28 @@ use common\models\Student;
                                                         </li>
                                                     </ul>
                                                 </li>
+                                               <?php $blockCode = Block::getActiveBlock(Stream::STREAM_1CODE); ?>
+                                                <?php $academicYearCode = AcademicYear::getActiveAcademicYearCode(Stream::STREAM_1CODE); ?>
+    <?php $blockName = !empty($blockCode) ? Block::getNameByCode($blockCode) : ''; ?>
+                                                 <li>
+                                                    <a href="<?=  Url::toRoute(['registration/index', 'stream_code' => Stream::STREAM_1CODE, 'block_code' => $blockCode, 'special_category' => Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY]) ?>"> 
+                                                       Agniveer - Army (<?= !empty($blockCode) && $blockCode == Block::BLOCK_1CODE ? 'APRIL' : 'OCT.' ?> <?= $academicYearCode + 1; ?>)
+                                                    </a>
+                                                </li>
+                                                <li>
+                                                    <a href="<?=  Url::toRoute(['registration/index', 'stream_code' => Stream::STREAM_1CODE, 'block_code' => $blockCode, 'special_category' => Student::SPECIAL_CATEGORY_AGNIVEER_ID_NAVY]) ?>"> 
+                                                       Agniveer - Navy (<?= !empty($blockCode) && $blockCode == Block::BLOCK_1CODE ? 'APRIL' : 'OCT.' ?> <?= $academicYearCode + 1; ?>)
+                                                    </a>
+                                                </li>
+                                                <li>
+                                                    <a href="<?=  Url::toRoute(['registration/index', 'stream_code' => Stream::STREAM_1CODE, 'block_code' => $blockCode, 'special_category' => Student::SPECIAL_CATEGORY_AGNIVEER_ID_AIRFORCE]) ?>"> 
+                                                       Agniveer - Airforce (<?= !empty($blockCode) && $blockCode == Block::BLOCK_1CODE ? 'APRIL' : 'OCT.' ?> <?= $academicYearCode + 1; ?>)
+                                                    </a>
+                                                </li>
+                                               
                                             </ul>
                                         </li> 
-                                            </ul>    
+                                            
                             <li class="dropdown">
                                 <a href="javascript:;">Exams &amp; Results</a>
                                 <ul class="sub-menu">  
