@@ -509,6 +509,7 @@ class RegistrationController extends AppController
             $model->other_certificate = UploadedFile::getInstance($model, 'other_certificate');
             $model->x_certificate = UploadedFile::getInstance($model, 'x_certificate');
             $model->previous_marksheet = UploadedFile::getInstance($model, 'previous_marksheet');
+            $model->approval_letter_from_force = UploadedFile::getInstance($model, 'approval_letter_from_force');
 
             if ($model->validate() && $model->validateUploads() && $model->UploadFiles()) {
                 $model->postDocumentUpload();

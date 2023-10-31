@@ -25,6 +25,7 @@ class StudentDocument extends BaseStudentDocument
     const OTHER_CERTIFICATE = 10;
     const X_CERTIFICATE = 11;
     const PREV_CERTIFICATE = 12;
+    const APPROVAL_LETTER_FROM_FORCE = 13;
     const APP_VIDEO = 20;
     const IS_APPROVED_NO = 0;
     const IS_APPROVED_YES = 1;
@@ -220,7 +221,8 @@ class StudentDocument extends BaseStudentDocument
             self::CORRESPONDENCE_CERTIFICATE => 'Correspondence Certificate',
             self::OTHER_CERTIFICATE => 'Other Certificate',
             self::X_CERTIFICATE => 'Xth Certificate',
-            self::PREV_CERTIFICATE => 'Previous Marksheet'
+            self::PREV_CERTIFICATE => 'Previous Marksheet',
+            self::APPROVAL_LETTER_FROM_FORCE => 'Appproval letter from force'
         ];
     }
     

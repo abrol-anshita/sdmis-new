@@ -80,6 +80,9 @@ class Student extends BaseStudent implements IdentityInterface
     const SPECIAL_CATEGORY_PLAN_INDIA = 15;
     const SPECIAL_CATEGORY_CORRECTION_HOME = 16;
     const SPECIAL_CATEGORY_KARNATAKA_GRAM_PANCHAYAT_PROJECT = 17;
+    const SPECIAL_CATEGORY_AGNIVEER_ID_ARMY = 18;
+    const SPECIAL_CATEGORY_AGNIVEER_ID_NAVY = 19;
+    const SPECIAL_CATEGORY_AGNIVEER_ID_AIRFORCE = 20;
     const IS_TOC_YES = 1;
     const IS_TOC_NO = 0;
     const PREVIOS_QUAL_STATUS_PASS = 1;
@@ -130,6 +133,9 @@ class Student extends BaseStudent implements IdentityInterface
     const IDENTITY_TYPE_TEJASVANI = 'tejasvani_no';
     
     const IDENTITY_TYPE_CCI = 'cci_tracking_id';
+    const AGNIVEER_ID_ARMY = 'angiveer_id_army';
+    const AGNIVEER_ID_NAVY = 'angiveer_id_navy';
+    const AGNIVEER_ID_AIRFORCE = 'angiveer_id_airforce';
     
     public $jobError;
     public $data = '';
@@ -3855,6 +3861,9 @@ class Student extends BaseStudent implements IdentityInterface
             self::SPECIAL_CATEGORY_JAMAAT_E_ULEMA => 'JAMAAT-E-ULEMA',
             self::SPECIAL_CATEGORY_PLAN_INDIA => 'PLAN INDIA',
             self::SPECIAL_CATEGORY_CORRECTION_HOME => 'CCI',
+            self::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY => 'AGNIVEER - ARMY',
+            self::SPECIAL_CATEGORY_AGNIVEER_ID_NAVY => 'AGNIVEER - NAVY',
+            self::SPECIAL_CATEGORY_AGNIVEER_ID_AIRFORCE => 'AGNIVEER - AIRFORCE'
         ];
     }
 
