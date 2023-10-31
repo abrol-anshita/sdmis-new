@@ -359,7 +359,27 @@ class StudentFee extends BaseStudentFee
             }
             $list['totalFees'] = $totalFees;
             return self::addFees($list, $studentModel);
-        } elseif ($studentModel->stream_code == Stream::STREAM_1CODE && $studentModel->existing_learner == Student::IS_EXISTING_LEARNER_NO) {
+        }
+        elseif ($studentModel->is_special_category == Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY ||
+               Student::SPECIAL_CATEGORY_AGNIVEER_ID_NAVY || Student::SPECIAL_CATEGORY_AGNIVEER_ID_AIRFORCE) {
+            foreach ($feeDetail as $value) {
+                if ($value['fee_type'] == FeeDetail::TYPE_AGNIVEER_REGISTRATION_FEE) {
+                    $list[$value['fee_type']][] = $amount = $value['amount'];
+                    $list[$value['fee_type']][] = $value['amount'];
+                    $list[$value['fee_type']][] = 1;
+                    $totalFees += $amount;
+                }
+                if ($value['fee_type'] == FeeDetail::APPLICATION_FORM_FEE) {
+                    $list[$value['fee_type']][] = $amount = $value['amount'];
+                    $list[$value['fee_type']][] = $value['amount'];
+                    $list[$value['fee_type']][] = 1;
+                    $totalFees += $amount;
+                }
+            }
+            $list['totalFees'] = $totalFees;
+            return self::addFees($list, $studentModel);
+        }
+        elseif ($studentModel->stream_code == Stream::STREAM_1CODE && $studentModel->existing_learner == Student::IS_EXISTING_LEARNER_NO) {
             if ($studentModel->part_admission == Student::IS_PART_ADMISSION_YES || $mainSubjectsCount < 5) {
                 foreach ($feeDetail as $value) {
                     if ($value['fee_type'] == FeeDetail::PART_ADMISSION_REGISTRATION_FEE_PER_SUBJECT) {
