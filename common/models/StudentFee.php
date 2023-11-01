@@ -361,7 +361,7 @@ class StudentFee extends BaseStudentFee
             return self::addFees($list, $studentModel);
         }
         elseif ($studentModel->is_special_category == Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY ||
-               Student::SPECIAL_CATEGORY_AGNIVEER_ID_NAVY || Student::SPECIAL_CATEGORY_AGNIVEER_ID_AIRFORCE) {
+              $studentModel->is_special_category == Student::SPECIAL_CATEGORY_AGNIVEER_ID_NAVY || $studentModel->is_special_category ==Student::SPECIAL_CATEGORY_AGNIVEER_ID_AIRFORCE) {
             foreach ($feeDetail as $value) {
                 if ($value['fee_type'] == FeeDetail::TYPE_AGNIVEER_REGISTRATION_FEE) {
                     $list[$value['fee_type']][] = $amount = $value['amount'];
@@ -377,6 +377,7 @@ class StudentFee extends BaseStudentFee
                 }
             }
             $list['totalFees'] = $totalFees;
+            print_r($list);exit;
             return self::addFees($list, $studentModel);
         }
         elseif ($studentModel->stream_code == Stream::STREAM_1CODE && $studentModel->existing_learner == Student::IS_EXISTING_LEARNER_NO) {
