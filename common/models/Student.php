@@ -168,7 +168,7 @@ class Student extends BaseStudent implements IdentityInterface
             ],
             [
                 'class' => \components\behaviors\PurifyStringBehavior::className(),
-                'attributes' => ['gender', 'publishers_comments', 'reference_no', 'identity_type','associated_program', 'identity_no', 'enrollment_no', 'dispatch_date', 'api_auth_token', 'password_hash', 'password_reset_token', 'name', 'father_name', 'mother_name', 'email', 'guardian_name', 'other_docname', 'alternate_email', 'aadhaar_number', 'previous_roll_number', 'x_roll_number', 'device_type', 'mobile_no', 'otp_token', 'ip_address', 'master_name']
+                'attributes' => ['gender', 'publishers_comments', 'reference_no', 'identity_type','identity_no', 'enrollment_no', 'dispatch_date', 'api_auth_token', 'password_hash', 'password_reset_token', 'name', 'father_name', 'mother_name', 'email', 'guardian_name', 'other_docname', 'alternate_email', 'aadhaar_number', 'previous_roll_number', 'x_roll_number', 'device_type', 'mobile_no', 'otp_token', 'ip_address', 'master_name']
             ],
             [
                 'class' => \components\behaviors\PurifyValidateBehavior::className(),
@@ -178,7 +178,6 @@ class Student extends BaseStudent implements IdentityInterface
                         'publishers_comments' => 'cleanEncodeUTF8',
                         'reference_no' => 'cleanEncodeUTF8',
                         'identity_type' => 'cleanEncodeUTF8',
-                        'associated_program' => 'cleanEncodeUTF8',
                         'identity_no' => 'cleanEncodeUTF8',
                         'enrollment_no' => 'cleanEncodeUTF8',
                         'dispatch_date' => 'cleanEncodeUTF8',
@@ -2903,7 +2902,6 @@ class Student extends BaseStudent implements IdentityInterface
         $studentModel->enrollment_no = !empty($studentData['enrollmentNo']) ? $studentData['enrollmentNo'] : NULL;
         $studentModel->reference_no = !empty($studentData['referenceNo']) ? $studentData['referenceNo'] : NULL;
         $studentModel->identity_type = $studentData['identityType'];
-        $studentModel->associated_program = $studentData['associated_program'];
         $studentModel->identity_no = $studentData['identityNo'];
         $studentModel->is_nepia = !empty($studentData['isNepia']) ? $studentData['isNepia'] : 0;
         $studentModel->is_special_category = !empty($studentData['isSpecialCategory']) ? $studentData['isSpecialCategory'] : 0;
