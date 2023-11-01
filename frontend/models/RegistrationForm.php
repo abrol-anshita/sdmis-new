@@ -427,14 +427,7 @@ class RegistrationForm extends \yii\base\Model
                 }, 'whenClient' => "function (attribute, value) {
                 return $('#registrationform-isprevmarksheetupload').val() === '0';
                 }", 'on' => self::SCENARIO_DOCUMENT_UPLOAD
-            ],
-            [
-                'approval_letter_from_force', 'required', 'when' => function ($model) {
-                    return $model->isApprovalLetterFromForce === 0;
-                }, 'whenClient' => "function (attribute, value) {
-                return $('#registrationform-isapprovalletterfromforce').val() === '0';
-                }", 'on' => self::SCENARIO_DOCUMENT_UPLOAD
-            ],            
+            ],           
             [
                 'guardian_name', 'required', 'when' => function ($model) {
                     return $model->orphan != 117;
