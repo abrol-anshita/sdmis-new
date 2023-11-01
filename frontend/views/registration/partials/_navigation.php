@@ -287,7 +287,10 @@ use common\models\Student;
                                                     <a href="javascript:;"> 
                                                     NEPIA Project
                                                     </a>
-                                                    <ul class="sub-sub-sub-menu">
+                                                    <ul class="sub-sub-menu">
+                                                         <?php $blockCode = Block::getActiveBlock(Stream::STREAM_1CODE); ?>
+                                                            <?php $academicYearCode = AcademicYear::getActiveAcademicYearCode(Stream::STREAM_1CODE); ?>
+                                                            <?php $blockName = !empty($blockCode) ? Block::getNameByCode($blockCode) : ''; ?>
                                                         <li>
                                                             <a href="<?= Url::toRoute(['registration/index', 'stream_code' => Stream::STREAM_1CODE, 'block_code' => $blockCode, 'is_special_category' => Student::SPECIAL_CATEGORY_NEPIA]) ?>"> 
                                                                 Army Personnel - (<?= !empty($blockCode) && $blockCode == Block::BLOCK_1CODE ? 'APRIL' : 'OCT.' ?> <?= $academicYearCode + 1; ?>)
@@ -299,7 +302,7 @@ use common\models\Student;
                                                     <a href="javascript:;"> 
                                                     ITI Learners
                                                     </a>
-                                                    <ul class="sub-sub-sub-menu">
+                                                    <ul class="sub-sub-menu">
                                                         <li>
                                                             <a href="<?= Url::toRoute(['registration/index', 'stream_code' => Stream::STREAM_1CODE, 'block_code' => $blockCode, 'is_special_category' => Student::SPECIAL_CATEGORY_ITI]) ?>"> 
                                                                 ITI - (<?= !empty($blockCode) && $blockCode == Block::BLOCK_1CODE ? 'APRIL' : 'OCT.' ?> <?= $academicYearCode + 1; ?>)
@@ -323,7 +326,7 @@ use common\models\Student;
                                                     <a href="javascript:;"> 
                                                     ORMAS Project (Odisha)
                                                     </a>
-                                                    <ul class="sub-sub-sub-menu">
+                                                    <ul class="sub-sub-menu">
                                                         <li>
                                                             <a href="<?= Url::toRoute(['registration/index', 'stream_code' => Stream::STREAM_1CODE, 'block_code' => $blockCode, 'is_special_category' => Student::SPECIAL_CATEGORY_ORMAS]) ?>"> 
                                                                 ORMAS - (<?= !empty($blockCode) && $blockCode == Block::BLOCK_1CODE ? 'APRIL' : 'OCT.' ?> <?= $academicYearCode + 1; ?>)
@@ -336,7 +339,7 @@ use common\models\Student;
                                                     <a href="javascript:;"> 
                                                         SSSLSG Project (Sri Sathya Sai Loka Seva Gurukulam)
                                                     </a>
-                                                    <ul class="sub-sub-sub-menu">
+                                                    <ul class="sub-sub-menu">
                                                         <li>
                                                             <a href="<?= Url::toRoute(['/registration/verify-password','block_code' => $blockCode, 'special_category' => Student::SPECIAL_CATEGORY_SSSLSG]) ?>"> 
                                                                 Sec/Sr.Sec  - (<?= !empty($blockCode) && $blockCode == Block::BLOCK_1CODE ? 'APRIL' : 'OCT.' ?> <?= $academicYearCode + 1; ?>)
@@ -377,7 +380,7 @@ use common\models\Student;
                                                     <a href="javascript:;"> 
                                                         Jamiat Ulama-i-Hind Project
                                                     </a>
-                                                    <ul class="sub-sub-sub-menu">
+                                                    <ul class="sub-sub-menu">
                                                         <li>
                                                             <a href="<?= Url::toRoute(['/registration/verify-password','block_code' => $blockCode, 'special_category' => Student::SPECIAL_CATEGORY_JAMAAT_E_ULEMA]) ?>"> 
                                                                 Sec/Sr.Sec  - (<?= !empty($blockCode) && $blockCode == Block::BLOCK_1CODE ? 'APRIL' : 'OCT.' ?> <?= $academicYearCode + 1; ?>)
@@ -394,7 +397,7 @@ use common\models\Student;
                                                     <a href="javascript:;"> 
                                                         OoSC
                                                     </a>
-                                                    <ul class="sub-sub-sub-menu">    
+                                                    <ul class="sub-sub-menu">    
                                                         <li>
                                                             <a href="<?= Url::toRoute(['/modules/oosc/oosc']) ?>" > OoSC
                                                             </a>
@@ -415,7 +418,7 @@ use common\models\Student;
                                                     <a href="javascript:;"> 
                                                         Tejaswini
                                                     </a>
-                                                    <ul class="sub-sub-sub-menu">                                                       
+                                                    <ul class="sub-sub-menu">                                                       
                                                         <li>
                                                             <a href="<?= Url::toRoute(['/registration/verify-password','block_code' => $blockCode, 'special_category' => Student::SPECIAL_CATEGORY_TEJASVINI]) ?>"> 
                                                                 Sec/Sr.Sec  - (<?= !empty($blockCode) && $blockCode == Block::BLOCK_1CODE ? 'APRIL' : 'OCT.' ?> <?= $academicYearCode + 1; ?>)
@@ -432,7 +435,7 @@ use common\models\Student;
                                                     <a href="javascript:;"> 
                                                         Karnataka Gram Panchayat Project
                                                     </a>
-                                                    <ul class="sub-sub-sub-menu">                                                       
+                                                    <ul class="sub-sub-menu">                                                       
                                                         <li>
                                                             <a href="<?= Url::toRoute(['/registration/verify-password', 'block_code' => $blockCode, 'special_category' => Student::SPECIAL_CATEGORY_KARNATAKA_GRAM_PANCHAYAT_PROJECT]) ?>"> 
                                                                 Sec/Sr.Sec  - (<?= !empty($blockCode) && $blockCode == Block::BLOCK_1CODE ? 'APRIL' : 'OCT.' ?> <?= $academicYearCode + 1; ?>)
@@ -442,8 +445,13 @@ use common\models\Student;
                                                 </li>
                                                <?php $blockCode = Block::getActiveBlock(Stream::STREAM_1CODE); ?>
                                                 <?php $academicYearCode = AcademicYear::getActiveAcademicYearCode(Stream::STREAM_1CODE); ?>
-    <?php $blockName = !empty($blockCode) ? Block::getNameByCode($blockCode) : ''; ?>
-                                                 <li>
+                                                <?php $blockName = !empty($blockCode) ? Block::getNameByCode($blockCode) : ''; ?>
+                                                <li class="dropdown">
+                                                    <a href="javascript:;"> 
+                                                        Agniveer
+                                                    </a>
+                                                    <ul class="sub-sub-menu"> 
+                                                <li>
                                                     <a href="<?=  Url::toRoute(['registration/index', 'stream_code' => Stream::STREAM_1CODE, 'block_code' => $blockCode, 'special_category' => Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY]) ?>"> 
                                                        Agniveer - Army (<?= !empty($blockCode) && $blockCode == Block::BLOCK_1CODE ? 'APRIL' : 'OCT.' ?> <?= $academicYearCode + 1; ?>)
                                                     </a>
@@ -457,6 +465,8 @@ use common\models\Student;
                                                     <a href="<?=  Url::toRoute(['registration/index', 'stream_code' => Stream::STREAM_1CODE, 'block_code' => $blockCode, 'special_category' => Student::SPECIAL_CATEGORY_AGNIVEER_ID_AIRFORCE]) ?>"> 
                                                        Agniveer - Airforce (<?= !empty($blockCode) && $blockCode == Block::BLOCK_1CODE ? 'APRIL' : 'OCT.' ?> <?= $academicYearCode + 1; ?>)
                                                     </a>
+                                                
+                                                    </ul> 
                                                 </li>
                                                
                                             </ul>
