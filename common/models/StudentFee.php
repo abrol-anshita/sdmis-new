@@ -377,7 +377,6 @@ class StudentFee extends BaseStudentFee
                 }
             }
             $list['totalFees'] = $totalFees;
-            print_r($list);exit;
             return self::addFees($list, $studentModel);
         }
         elseif ($studentModel->stream_code == Stream::STREAM_1CODE && $studentModel->existing_learner == Student::IS_EXISTING_LEARNER_NO) {
