@@ -427,7 +427,18 @@ class RegistrationForm extends \yii\base\Model
                 }, 'whenClient' => "function (attribute, value) {
                 return $('#registrationform-isprevmarksheetupload').val() === '0';
                 }", 'on' => self::SCENARIO_DOCUMENT_UPLOAD
-            ],           
+            ], 
+                        
+            [
+                'approval_letter_from_force', 'required', 'when' => function ($model) {
+                    return $model->isApprovalLetterFromForce === 0 && 
+                            ($model->is_special_category == Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY || $model->is_special_category == Student::SPECIAL_CATEGORY_AGNIVEER_ID_NAVY
+                            || $model->is_special_category == Student::SPECIAL_CATEGORY_AGNIVEER_ID_AIRFORCE);
+                }, 'whenClient' => "function (attribute, value) {
+                return $('#registrationform-isapprovalletterfromforce').val() === '0';
+                }", 'on' => self::SCENARIO_DOCUMENT_UPLOAD
+            ],  
+                        
             [
                 'guardian_name', 'required', 'when' => function ($model) {
                     return $model->orphan != 117;
