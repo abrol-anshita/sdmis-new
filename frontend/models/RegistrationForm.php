@@ -647,12 +647,12 @@ class RegistrationForm extends \yii\base\Model
         }  
         elseif(isset($_GET['special_category']) && ($_GET['special_category'] == Student::SPECIAL_CATEGORY_AGNIVEER_ID_NAVY)){
             return [
-                Student::AGNIVEER_ID_ARMY => 'Agniveer Id - Navy',
+                Student::AGNIVEER_ID_NAVY => 'Agniveer Id - Navy',
             ];
         }  
         elseif(isset($_GET['special_category']) && ($_GET['special_category'] == Student::SPECIAL_CATEGORY_AGNIVEER_ID_AIRFORCE)){
             return [
-                Student::AGNIVEER_ID_ARMY => 'Agniveer Id - Airforce',
+                Student::AGNIVEER_ID_AIRFORCE => 'Agniveer Id - Airforce',
             ];
         }  
         else{
@@ -669,9 +669,9 @@ class RegistrationForm extends \yii\base\Model
             // 'iti_enrollment_no' => 'ITI Enrollment No',
             Student::IDENTITY_TYPE_TEJASVANI => 'Tejasvani Enrollment No',
             Student::IDENTITY_TYPE_CCI => 'CCI Tracking ID',
-            Student::AGNIVEER_ID_ARMY => 'Agniveer Id - Army',
-            Student::AGNIVEER_ID_NAVY => 'Agniveer Id - Navy',
-            Student::AGNIVEER_ID_AIRFORCE => 'Agniveer Id - Air Force'
+//            Student::AGNIVEER_ID_ARMY => 'Agniveer Id - Army',
+//            Student::AGNIVEER_ID_NAVY => 'Agniveer Id - Navy',
+//            Student::AGNIVEER_ID_AIRFORCE => 'Agniveer Id - Air Force'
         ];
         }
     }
