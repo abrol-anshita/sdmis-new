@@ -259,11 +259,11 @@ class StudentEserviceController extends AdminController
             throw new \components\exceptions\AppException("Oops! You trying to update eservice request doesn't exist.");
         }
 
-//        if (!Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasOnDemandMakerRole() && !Yii::$app->user->hasStudentEserviceMakerRole() && !Yii::$app->user->hasStudentEserviceApproverRole()
-//        // && !Yii::$app->user->hasEvalApproverRole()
-//        ) {
-//            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
-//        }
+       if (!Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasOnDemandMakerRole() && !Yii::$app->user->hasStudentEserviceMakerRole() && !Yii::$app->user->hasStudentEserviceApproverRole()
+       && !Yii::$app->user->hasEvalApproverRole()
+       ) {
+           throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
+       }
 
         $model = $this->findByModel($postParams['requestGuid']);
         if ($model->status == StudentEservice::STATUS_REJECTED) {
@@ -1301,10 +1301,10 @@ class StudentEserviceController extends AdminController
      */
     public function actionExportEservice()
     {
-//        if (!Yii::$app->user->hasAdminRole()
-//                && !Yii::$app->user->hasSubAdminRole()) {
-//            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
-//        }
+       if (!Yii::$app->user->hasAdminRole()
+               && !Yii::$app->user->hasSubAdminRole()) {
+           throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
+       }
 
         ini_set('memory_limit', '-1');
         set_time_limit(-1);

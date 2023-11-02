@@ -509,6 +509,7 @@ class RegistrationController extends AppController
             $model->other_certificate = UploadedFile::getInstance($model, 'other_certificate');
             $model->x_certificate = UploadedFile::getInstance($model, 'x_certificate');
             $model->previous_marksheet = UploadedFile::getInstance($model, 'previous_marksheet');
+            $model->approval_letter_from_force = UploadedFile::getInstance($model, 'approval_letter_from_force');
 
             if ($model->validate() && $model->validateUploads() && $model->UploadFiles()) {
                 $model->postDocumentUpload();
@@ -1454,7 +1455,7 @@ class RegistrationController extends AppController
             $studentData['documentComments'] = \common\models\StudentDocument::getStudentDocumentComment($studentModel['id']);
             $studentData['comments'] = \common\models\Notification::getStudentOtherComments($studentModel['id']);
             $subjects = \common\models\StudentSubject::findByStudentId($studentModel['id'], [
-                'selectCols' => ['student_subject.*', 'subject.name'],
+                'selectCols' => ['student_subject.*', 'subject.name', 'subject.is_vocational'],
                 'notToc' => 1,
                 'joinWithSubject' => 'innerJoin',
                 'resultCount' => ModelCache::RETURN_ALL
@@ -2011,7 +2012,7 @@ class RegistrationController extends AppController
         
         // temporary for RW cases
 //        $activeExamBlock['academicYearCode'] = 2023;
-//        $activeExamBlock['blockCode'] = 11;
+//        $activeExamBlock['blockCode'] = 12;
         $model = new \frontend\models\RegistrationForm;
         $model->scenario = RegistrationForm::SCENARIO_EXAM_REGISTRATION;
         Yii::$app->session->remove('enrollmentNo');
@@ -2361,6 +2362,10 @@ class RegistrationController extends AppController
             }
 
             if($special_category == Student::SPECIAL_CATEGORY_OOSC && $model->project_password == RegistrationForm::PROJECT_PASSWORD){
+                return $this->redirect(Url::toRoute(['registration/index', 'stream_code' => Stream::STREAM_1CODE, 'block_code' => $block_code, 'is_special_category' => $special_category,'token' => $token]) );
+            }
+
+            if($special_category == Student::SPECIAL_CATEGORY_KARNATAKA_GRAM_PANCHAYAT_PROJECT && $model->project_password == RegistrationForm::PROJECT_PASSWORD_KARNATAKA){
                 return $this->redirect(Url::toRoute(['registration/index', 'stream_code' => Stream::STREAM_1CODE, 'block_code' => $block_code, 'is_special_category' => $special_category,'token' => $token]) );
             }
             

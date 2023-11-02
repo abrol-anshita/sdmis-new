@@ -18,8 +18,12 @@ return [
     'upload.uploadToS3' => true,
     'staticHttpPath' => $httpProtocol . '://' . $domain . '/static',
 
-    'amazons3.key' => 'AKIAYRB2UWTK6SGDTYXI',
-    'amazons3.secret' => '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',
-    'amazons3.bucket' => 'nios-result',
+    // 'amazons3.key' => 'AKIAYRB2UWTK6SGDTYXI',
+    // 'amazons3.secret' => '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',
+    // 'amazons3.bucket' => 'nios-result',
     'amazons3.region' => 'ap-south-1',
+    'amazons3.key' => 'AKIAYRB2UWTKWIVV3XG7',
+    'amazons3.secret' => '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',
+    'amazons3.bucket' => 'sdmis',
+    'amazons3.bucket.result.dir' => 'nios-result',
 ];

@@ -19,9 +19,9 @@ class AttendanceController extends \backend\controllers\AdminController
     
     public function beforeAction($action)
     {
-//        if (!Yii::$app->user->hasPublicExamCenterRole() && !Yii::$app->user->hasAdminRole()) {
-//            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
-//        }
+       if (!Yii::$app->user->hasPublicExamCenterRole() && !Yii::$app->user->hasAdminRole()) {
+           throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+       }
 
         if (Yii::$app->user->hasPublicExamCenterRole()) {
             $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
@@ -34,7 +34,7 @@ class AttendanceController extends \backend\controllers\AdminController
                 'examYear' => Yii::$app->params['examYear']
             ]);
             if(empty($publicExamCenterModel)){
-                throw new components\exceptions\AppException('Invalid Public exam center code');
+                throw new \components\exceptions\AppException('Invalid Public exam center code');
             }
             
             $this->publicExamCenterId = $publicExamCenterModel['id'];

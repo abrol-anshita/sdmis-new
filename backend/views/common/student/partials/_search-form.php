@@ -3,6 +3,7 @@ use common\models\User;
 use common\models\Role;
 use common\models\search\StudentSearch;
 use common\models\Student;
+use yii\helpers\Html;
 
 $this->registerJs('CommonStudentController.createUpdate();');
 $searchParams = Yii::$app->request->queryParams;
@@ -17,6 +18,7 @@ $form = yii\bootstrap\ActiveForm::begin([
             ]
         ]);
 ?>
+<?= Html::activeHiddenInput($model, 'page_size') ?>
 <div class="filters-wrapper adm-u-pad7_10 <?= $showSearchCls ?>">
     
     <div class="adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col4 col4--withButton studentSummaryFilters">
@@ -771,7 +773,7 @@ $form = yii\bootstrap\ActiveForm::begin([
         </div>
 
         <div class="action-button">
-            <?= \yii\helpers\Html::submitButton('Search', ['class' => 'btn btn-primary adm-u-pad10_30 theme-button ml-3 mb-3', 'type' => 'submit']) ?>
+            <?= \yii\helpers\Html::submitButton('Search', ['class' => 'btn btn-primary adm-u-pad10_30 theme-button ml-3 mb-3 studentSearchBtn', 'type' => 'submit']) ?>
             <a href="<?= yii\helpers\Url::toRoute(['/' . Yii::$app->request->getPathInfo()]) ?>"
                 class="btn  adm-u-pad10_30 ml-3 mb-3 btn-secondary  ">Reset</a>
             <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole()): ?>

@@ -140,159 +140,7 @@ use common\models\Student;
                                                 </li>
                                             </ul>
                                         </li>
-                                        <li class="dropdown">
-                                            <a href="javascript:;"> 
-                                                Projects/Schemes
-                                            </a>
-                                            <ul class="sub-sub-menu">
-   
-                                                <li class="dropdown">
-                                                    <a href="javascript:;"> 
-                                                    NEPIA Project
-                                                    </a>
-                                                    <ul class="sub-sub-sub-menu">
-                                                        <li>
-                                                            <a href="<?= Url::toRoute(['registration/index', 'stream_code' => Stream::STREAM_1CODE, 'block_code' => $blockCode, 'is_special_category' => Student::SPECIAL_CATEGORY_NEPIA]) ?>"> 
-                                                                Army Personnel - (<?= !empty($blockCode) && $blockCode == Block::BLOCK_1CODE ? 'APRIL' : 'OCT.' ?> <?= $academicYearCode + 1; ?>)
-                                                            </a>
-                                                        </li> 
-                                                    </ul>
-                                                </li> 
-                                                <li class="dropdown">
-                                                    <a href="javascript:;"> 
-                                                    ITI Learners
-                                                    </a>
-                                                    <ul class="sub-sub-sub-menu">
-                                                        <li>
-                                                            <a href="<?= Url::toRoute(['registration/index', 'stream_code' => Stream::STREAM_1CODE, 'block_code' => $blockCode, 'is_special_category' => Student::SPECIAL_CATEGORY_ITI]) ?>"> 
-                                                                ITI - (<?= !empty($blockCode) && $blockCode == Block::BLOCK_1CODE ? 'APRIL' : 'OCT.' ?> <?= $academicYearCode + 1; ?>)
-                                                            </a>
-                                                        </li> 
-                                                    </ul>
-                                                </li> 
-                                                <li>
-                                                    <a href="<?= Url::toRoute(['/home/jail']); ?>" target="_blank"> 
-                                                    JAIL
-                                                    </a>
-                                                   
-                                                </li>
-                                                <li>
-                                                    <a href="<?= Url::toRoute(['/home/spqem']); ?>" target="_blank"> 
-                                                    SPQEM
-                                                    </a>
-                                                   
-                                                </li>
-                                                <li class="dropdown">
-                                                    <a href="javascript:;"> 
-                                                    ORMAS Project (Odisha)
-                                                    </a>
-                                                    <ul class="sub-sub-sub-menu">
-                                                        <li>
-                                                            <a href="<?= Url::toRoute(['registration/index', 'stream_code' => Stream::STREAM_1CODE, 'block_code' => $blockCode, 'is_special_category' => Student::SPECIAL_CATEGORY_ORMAS]) ?>"> 
-                                                                ORMAS - (<?= !empty($blockCode) && $blockCode == Block::BLOCK_1CODE ? 'APRIL' : 'OCT.' ?> <?= $academicYearCode + 1; ?>)
-                                                            </a>
-                                                        </li> 
-                                                    </ul>
-                                                </li>
-                                                <?php $obeBlockCode = \common\models\Block::getActiveBlock(Stream::STREAM_5CODE); ?>
-                                                <li class="dropdown">
-                                                    <a href="javascript:;"> 
-                                                        SSSLSG Project (Sri Sathya Sai Loka Seva Gurukulam)
-                                                    </a>
-                                                    <ul class="sub-sub-sub-menu">
-                                                        <li>
-                                                            <a href="<?= Url::toRoute(['/registration/verify-password','block_code' => $blockCode, 'special_category' => Student::SPECIAL_CATEGORY_SSSLSG]) ?>"> 
-                                                                Sec/Sr.Sec  - (<?= !empty($blockCode) && $blockCode == Block::BLOCK_1CODE ? 'APRIL' : 'OCT.' ?> <?= $academicYearCode + 1; ?>)
-                                                            </a>
-                                                        </li> 
-                                                        <li>
-                                                            <a href="<?= Url::toRoute(['/modules/obe-registration/verify-password','block_code' => $obeBlockCode, 'special_category' => Student::SPECIAL_CATEGORY_SSSLSG]) ?>"> 
-                                                                OBE  - (<?= !empty($blockCode) && $blockCode == Block::BLOCK_1CODE ? 'APRIL' : 'OCT.' ?> <?= $academicYearCode + 1; ?>)
-                                                            </a>
-                                                        </li> 
-                                                    </ul>
-                                                </li>
-                                                
-                                                 <li class="dropdown">
-                                                    <a href="javascript:;"> 
-                                                        CCI - WB
-
-                                                    </a>
-                                                    <ul class="sub-sub-sub-menu">
-                                                        <li>
-                                                            <a href="<?= Url::toRoute(['/registration/verify-password','block_code' => $blockCode, 'special_category' => Student::SPECIAL_CATEGORY_CORRECTION_HOME]) ?>"> 
-                                                                Sec/Sr.Sec  - (<?= !empty($blockCode) && $blockCode == Block::BLOCK_1CODE ? 'APRIL' : 'OCT.' ?> <?= $academicYearCode + 1; ?>)
-                                                            </a>
-                                                        </li> 
-                                                        <li>
-                                                            <a href="<?= Url::toRoute(['/modules/obe-registration/verify-password','block_code' => $obeBlockCode, 'special_category' => Student::SPECIAL_CATEGORY_CORRECTION_HOME]) ?>"> 
-                                                                OBE  - (<?= !empty($blockCode) && $blockCode == Block::BLOCK_1CODE ? 'APRIL' : 'OCT.' ?> <?= $academicYearCode + 1; ?>)
-                                                            </a>
-                                                        </li> 
-                                                    </ul>
-                                                </li>
-                                                <li>
-                                                    <a href="http://ggt.nios.ac.in"> 
-                                                        GGT  
-                                                    </a>
-                                                </li>
-                                                 <li class="dropdown">
-                                                    <a href="javascript:;"> 
-                                                        Jamiat Ulama-i-Hind Project
-                                                    </a>
-                                                    <ul class="sub-sub-sub-menu">
-                                                        <li>
-                                                            <a href="<?= Url::toRoute(['/registration/verify-password','block_code' => $blockCode, 'special_category' => Student::SPECIAL_CATEGORY_JAMAAT_E_ULEMA]) ?>"> 
-                                                                Sec/Sr.Sec  - (<?= !empty($blockCode) && $blockCode == Block::BLOCK_1CODE ? 'APRIL' : 'OCT.' ?> <?= $academicYearCode + 1; ?>)
-                                                            </a>
-                                                        </li> 
-                                                        <li>
-                                                            <a href="<?= Url::toRoute(['/modules/obe-registration/verify-password','block_code' => $obeBlockCode, 'special_category' => Student::SPECIAL_CATEGORY_JAMAAT_E_ULEMA]) ?>"> 
-                                                                OBE  - (<?= !empty($blockCode) && $blockCode == Block::BLOCK_1CODE ? 'APRIL' : 'OCT.' ?> <?= $academicYearCode + 1; ?>)
-                                                            </a>
-                                                        </li> 
-                                                    </ul>
-                                                </li>
-                                                <li class="dropdown">
-                                                    <a href="javascript:;"> 
-                                                        OoSC
-                                                    </a>
-                                                    <ul class="sub-sub-sub-menu">    
-                                                        <li>
-                                                            <a href="<?= Url::toRoute(['/modules/oosc/oosc']) ?>" > OoSC
-                                                            </a>
-                                                        </li> 
-                                                        <li>
-                                                            <a href="<?= Url::toRoute(['/registration/verify-password','block_code' => $blockCode, 'special_category' => Student::SPECIAL_CATEGORY_OOSC]) ?>"> 
-                                                                Sec/Sr.Sec  - (<?= !empty($blockCode) && $blockCode == Block::BLOCK_1CODE ? 'APRIL' : 'OCT.' ?> <?= $academicYearCode + 1; ?>)
-                                                            </a>
-                                                        </li> 
-                                                        <li>
-                                                            <a href="<?= Url::toRoute(['/modules/obe-registration/verify-password','block_code' => $obeBlockCode, 'special_category' => Student::SPECIAL_CATEGORY_OOSC]) ?>"> 
-                                                                OBE  - (<?= !empty($blockCode) && $blockCode == Block::BLOCK_1CODE ? 'APRIL' : 'OCT.' ?> <?= $academicYearCode + 1; ?>)
-                                                            </a>
-                                                        </li>
-                                                    </ul>
-                                                </li>
-                                                 <li class="dropdown">
-                                                    <a href="javascript:;"> 
-                                                        Tejaswini
-                                                    </a>
-                                                    <ul class="sub-sub-sub-menu">                                                       
-                                                        <li>
-                                                            <a href="<?= Url::toRoute(['/registration/verify-password','block_code' => $blockCode, 'special_category' => Student::SPECIAL_CATEGORY_TEJASVINI]) ?>"> 
-                                                                Sec/Sr.Sec  - (<?= !empty($blockCode) && $blockCode == Block::BLOCK_1CODE ? 'APRIL' : 'OCT.' ?> <?= $academicYearCode + 1; ?>)
-                                                            </a>
-                                                        </li> 
-                                                        <li>
-                                                            <a href="<?= Url::toRoute(['/modules/obe-registration/verify-password','block_code' => $obeBlockCode, 'special_category' => Student::SPECIAL_CATEGORY_TEJASVINI]) ?>"> 
-                                                                OBE  - (<?= !empty($blockCode) && $blockCode == Block::BLOCK_1CODE ? 'APRIL' : 'OCT.' ?> <?= $academicYearCode + 1; ?>)
-                                                            </a>
-                                                        </li>
-                                                    </ul>
-                                                </li>
-                                            </ul>
-                                        </li>
+                                       
                                         <!-- <li class="dropdown">
                                             <a href="javascript:;"> 
                                                 NEPIA Project
@@ -424,6 +272,206 @@ use common\models\Student;
                                     </ul>
                                 </li>
 <?php endif; ?> 
+<!--                              <li class="dropdown">
+                                            <a href="javascript:;"> 
+                                                Projects
+                                            </a>
+                                            <ul class="sub-menu">  -->
+                                    <li class="dropdown">
+                                        <a href="javascript:;"> 
+                                            Projects
+                                        </a>
+                                            <ul class="sub-menu">
+   
+                                                <li class="dropdown">
+                                                    <a href="javascript:;"> 
+                                                    NEPIA Project
+                                                    </a>
+                                                    <ul class="sub-sub-menu">
+                                                         <?php $blockCode = Block::getActiveBlock(Stream::STREAM_1CODE); ?>
+                                                            <?php $academicYearCode = AcademicYear::getActiveAcademicYearCode(Stream::STREAM_1CODE); ?>
+                                                            <?php $blockName = !empty($blockCode) ? Block::getNameByCode($blockCode) : ''; ?>
+                                                        <li>
+                                                            <a href="<?= Url::toRoute(['registration/index', 'stream_code' => Stream::STREAM_1CODE, 'block_code' => $blockCode, 'is_special_category' => Student::SPECIAL_CATEGORY_NEPIA]) ?>"> 
+                                                                Army Personnel - (<?= !empty($blockCode) && $blockCode == Block::BLOCK_1CODE ? 'APRIL' : 'OCT.' ?> <?= $academicYearCode + 1; ?>)
+                                                            </a>
+                                                        </li> 
+                                                    </ul>
+                                                </li> 
+                                                <li class="dropdown">
+                                                    <a href="javascript:;"> 
+                                                    ITI Learners
+                                                    </a>
+                                                    <ul class="sub-sub-menu">
+                                                        <li>
+                                                            <a href="<?= Url::toRoute(['registration/index', 'stream_code' => Stream::STREAM_1CODE, 'block_code' => $blockCode, 'is_special_category' => Student::SPECIAL_CATEGORY_ITI]) ?>"> 
+                                                                ITI - (<?= !empty($blockCode) && $blockCode == Block::BLOCK_1CODE ? 'APRIL' : 'OCT.' ?> <?= $academicYearCode + 1; ?>)
+                                                            </a>
+                                                        </li> 
+                                                    </ul>
+                                                </li> 
+                                                <li>
+                                                    <a href="<?= Url::toRoute(['/home/jail']); ?>" target="_blank"> 
+                                                    JAIL
+                                                    </a>
+                                                   
+                                                </li>
+                                                <li>
+                                                    <a href="<?= Url::toRoute(['/home/spqem']); ?>" target="_blank"> 
+                                                    SPQEM
+                                                    </a>
+                                                   
+                                                </li>
+                                                <li class="dropdown">
+                                                    <a href="javascript:;"> 
+                                                    ORMAS Project (Odisha)
+                                                    </a>
+                                                    <ul class="sub-sub-menu">
+                                                        <li>
+                                                            <a href="<?= Url::toRoute(['registration/index', 'stream_code' => Stream::STREAM_1CODE, 'block_code' => $blockCode, 'is_special_category' => Student::SPECIAL_CATEGORY_ORMAS]) ?>"> 
+                                                                ORMAS - (<?= !empty($blockCode) && $blockCode == Block::BLOCK_1CODE ? 'APRIL' : 'OCT.' ?> <?= $academicYearCode + 1; ?>)
+                                                            </a>
+                                                        </li> 
+                                                    </ul>
+                                                </li>
+                                                <?php $obeBlockCode = \common\models\Block::getActiveBlock(Stream::STREAM_5CODE); ?>
+                                                <li class="dropdown">
+                                                    <a href="javascript:;"> 
+                                                        SSSLSG Project (Sri Sathya Sai Loka Seva Gurukulam)
+                                                    </a>
+                                                    <ul class="sub-sub-menu">
+                                                        <li>
+                                                            <a href="<?= Url::toRoute(['/registration/verify-password','block_code' => $blockCode, 'special_category' => Student::SPECIAL_CATEGORY_SSSLSG]) ?>"> 
+                                                                Sec/Sr.Sec  - (<?= !empty($blockCode) && $blockCode == Block::BLOCK_1CODE ? 'APRIL' : 'OCT.' ?> <?= $academicYearCode + 1; ?>)
+                                                            </a>
+                                                        </li> 
+                                                        <li>
+                                                            <a href="<?= Url::toRoute(['/modules/obe-registration/verify-password','block_code' => $obeBlockCode, 'special_category' => Student::SPECIAL_CATEGORY_SSSLSG]) ?>"> 
+                                                                OBE  - (<?= !empty($blockCode) && $blockCode == Block::BLOCK_1CODE ? 'APRIL' : 'OCT.' ?> <?= $academicYearCode + 1; ?>)
+                                                            </a>
+                                                        </li> 
+                                                    </ul>
+                                                </li>
+                                                
+                                                 <li class="dropdown">
+                                                    <a href="javascript:;"> 
+                                                        CCI - WB
+
+                                                    </a>
+                                                    <ul class="sub-sub-sub-menu">
+                                                        <li>
+                                                            <a href="<?= Url::toRoute(['/registration/verify-password','block_code' => $blockCode, 'special_category' => Student::SPECIAL_CATEGORY_CORRECTION_HOME]) ?>"> 
+                                                                Sec/Sr.Sec  - (<?= !empty($blockCode) && $blockCode == Block::BLOCK_1CODE ? 'APRIL' : 'OCT.' ?> <?= $academicYearCode + 1; ?>)
+                                                            </a>
+                                                        </li> 
+                                                        <li>
+                                                            <a href="<?= Url::toRoute(['/modules/obe-registration/verify-password','block_code' => $obeBlockCode, 'special_category' => Student::SPECIAL_CATEGORY_CORRECTION_HOME]) ?>"> 
+                                                                OBE  - (<?= !empty($blockCode) && $blockCode == Block::BLOCK_1CODE ? 'APRIL' : 'OCT.' ?> <?= $academicYearCode + 1; ?>)
+                                                            </a>
+                                                        </li> 
+                                                    </ul>
+                                                </li>
+                                                <li>
+                                                    <a href="http://ggt.nios.ac.in"> 
+                                                        GGT  
+                                                    </a>
+                                                </li>
+                                                 <li class="dropdown">
+                                                    <a href="javascript:;"> 
+                                                        Jamiat Ulama-i-Hind Project
+                                                    </a>
+                                                    <ul class="sub-sub-menu">
+                                                        <li>
+                                                            <a href="<?= Url::toRoute(['/registration/verify-password','block_code' => $blockCode, 'special_category' => Student::SPECIAL_CATEGORY_JAMAAT_E_ULEMA]) ?>"> 
+                                                                Sec/Sr.Sec  - (<?= !empty($blockCode) && $blockCode == Block::BLOCK_1CODE ? 'APRIL' : 'OCT.' ?> <?= $academicYearCode + 1; ?>)
+                                                            </a>
+                                                        </li> 
+                                                        <li>
+                                                            <a href="<?= Url::toRoute(['/modules/obe-registration/verify-password','block_code' => $obeBlockCode, 'special_category' => Student::SPECIAL_CATEGORY_JAMAAT_E_ULEMA]) ?>"> 
+                                                                OBE  - (<?= !empty($blockCode) && $blockCode == Block::BLOCK_1CODE ? 'APRIL' : 'OCT.' ?> <?= $academicYearCode + 1; ?>)
+                                                            </a>
+                                                        </li> 
+                                                    </ul>
+                                                </li>
+                                                <li class="dropdown">
+                                                    <a href="javascript:;"> 
+                                                        OoSC
+                                                    </a>
+                                                    <ul class="sub-sub-menu">    
+                                                        <li>
+                                                            <a href="<?= Url::toRoute(['/modules/oosc/oosc']) ?>" > OoSC
+                                                            </a>
+                                                        </li> 
+                                                        <li>
+                                                            <a href="<?= Url::toRoute(['/registration/verify-password','block_code' => $blockCode, 'special_category' => Student::SPECIAL_CATEGORY_OOSC]) ?>"> 
+                                                                Sec/Sr.Sec  - (<?= !empty($blockCode) && $blockCode == Block::BLOCK_1CODE ? 'APRIL' : 'OCT.' ?> <?= $academicYearCode + 1; ?>)
+                                                            </a>
+                                                        </li> 
+                                                        <li>
+                                                            <a href="<?= Url::toRoute(['/modules/obe-registration/verify-password','block_code' => $obeBlockCode, 'special_category' => Student::SPECIAL_CATEGORY_OOSC]) ?>"> 
+                                                                OBE  - (<?= !empty($blockCode) && $blockCode == Block::BLOCK_1CODE ? 'APRIL' : 'OCT.' ?> <?= $academicYearCode + 1; ?>)
+                                                            </a>
+                                                        </li>
+                                                    </ul>
+                                                </li>
+                                                <li class="dropdown">
+                                                    <a href="javascript:;"> 
+                                                        Tejaswini
+                                                    </a>
+                                                    <ul class="sub-sub-menu">                                                       
+                                                        <li>
+                                                            <a href="<?= Url::toRoute(['/registration/verify-password','block_code' => $blockCode, 'special_category' => Student::SPECIAL_CATEGORY_TEJASVINI]) ?>"> 
+                                                                Sec/Sr.Sec  - (<?= !empty($blockCode) && $blockCode == Block::BLOCK_1CODE ? 'APRIL' : 'OCT.' ?> <?= $academicYearCode + 1; ?>)
+                                                            </a>
+                                                        </li> 
+                                                        <li>
+                                                            <a href="<?= Url::toRoute(['/modules/obe-registration/verify-password','block_code' => $obeBlockCode, 'special_category' => Student::SPECIAL_CATEGORY_TEJASVINI]) ?>"> 
+                                                                OBE  - (<?= !empty($blockCode) && $blockCode == Block::BLOCK_1CODE ? 'APRIL' : 'OCT.' ?> <?= $academicYearCode + 1; ?>)
+                                                            </a>
+                                                        </li>
+                                                    </ul>
+                                                </li>
+                                                <li class="dropdown">
+                                                    <a href="javascript:;"> 
+                                                        Karnataka Gram Panchayat Project
+                                                    </a>
+                                                    <ul class="sub-sub-menu">                                                       
+                                                        <li>
+                                                            <a href="<?= Url::toRoute(['/registration/verify-password', 'block_code' => $blockCode, 'special_category' => Student::SPECIAL_CATEGORY_KARNATAKA_GRAM_PANCHAYAT_PROJECT]) ?>"> 
+                                                                Sec/Sr.Sec  - (<?= !empty($blockCode) && $blockCode == Block::BLOCK_1CODE ? 'APRIL' : 'OCT.' ?> <?= $academicYearCode + 1; ?>)
+                                                            </a>
+                                                        </li>
+                                                    </ul>
+                                                </li>
+                                               <?php $blockCode = Block::getActiveBlock(Stream::STREAM_1CODE); ?>
+                                                <?php $academicYearCode = AcademicYear::getActiveAcademicYearCode(Stream::STREAM_1CODE); ?>
+                                                <?php $blockName = !empty($blockCode) ? Block::getNameByCode($blockCode) : ''; ?>
+                                                <li class="dropdown">
+                                                    <a href="javascript:;"> 
+                                                        Agniveer
+                                                    </a>
+                                                    <ul class="sub-sub-menu"> 
+                                                <li>
+                                                    <a href="<?=  Url::toRoute(['registration/index', 'stream_code' => Stream::STREAM_1CODE, 'block_code' => $blockCode, 'special_category' => Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY]) ?>"> 
+                                                       Agniveer - Army (<?= !empty($blockCode) && $blockCode == Block::BLOCK_1CODE ? 'APRIL' : 'OCT.' ?> <?= $academicYearCode + 1; ?>)
+                                                    </a>
+                                                </li>
+                                                <li>
+                                                    <a href="<?=  Url::toRoute(['registration/index', 'stream_code' => Stream::STREAM_1CODE, 'block_code' => $blockCode, 'special_category' => Student::SPECIAL_CATEGORY_AGNIVEER_ID_NAVY]) ?>"> 
+                                                       Agniveer - Navy (<?= !empty($blockCode) && $blockCode == Block::BLOCK_1CODE ? 'APRIL' : 'OCT.' ?> <?= $academicYearCode + 1; ?>)
+                                                    </a>
+                                                </li>
+                                                <li>
+                                                    <a href="<?=  Url::toRoute(['registration/index', 'stream_code' => Stream::STREAM_1CODE, 'block_code' => $blockCode, 'special_category' => Student::SPECIAL_CATEGORY_AGNIVEER_ID_AIRFORCE]) ?>"> 
+                                                       Agniveer - Airforce (<?= !empty($blockCode) && $blockCode == Block::BLOCK_1CODE ? 'APRIL' : 'OCT.' ?> <?= $academicYearCode + 1; ?>)
+                                                    </a>
+                                                
+                                                    </ul> 
+                                                </li>
+                                               
+                                            </ul>
+                                        </li> 
+                                            
                             <li class="dropdown">
                                 <a href="javascript:;">Exams &amp; Results</a>
                                 <ul class="sub-menu">  
@@ -445,7 +493,8 @@ use common\models\Student;
                                             <?php if (Yii::$app->student->isGuest): ?>
                                                 <li class="">
                                                     <a href="<?= Url::toRoute(['/registration/exam']); ?>"> 
-                                                        Pay Exam Fee - <?= \Yii::$app->params['public.exam.label'] ?> 
+                                                        Pay Exam Fee - <?= \Yii::$app->params['public.exam.label'] ?> (RW Cases)
+<!--                                                         Pay Exam Fee - Oct/Nov 2023 (RL Cases)-->
                                                     </a>
                                                 </li>
                                                 <li class="">
@@ -453,11 +502,11 @@ use common\models\Student;
                                                         Download Receipt
                                                     </a> 
                                                 </li>
-                                                <!-- <li>
-                                                    <a href="</?= Url::toRoute(['/search']) ?>" target="_blank">
-                                                    Practical Hall Ticket (March/April 2023)
+                                               <li>
+                                                    <a href="<?= Url::toRoute(['/search']) ?>" target="_blank">
+                                                    Hall Ticket (Oct/Nov 2023) 
                                                     </a>
-                                                </li>  -->
+                                                </li>  
                                                 <!-- <li>
                                                     <a href="</?= Url::toRoute(['/search']) ?>" target="_blank">
                                                     Theory Hall Ticket (Public Exam - April/May 2023)
@@ -558,7 +607,11 @@ use common\models\Student;
                                     </li>
                                 </ul>
                             </li>
-                            <li>
+                           
+                            <li class="dropdown">
+                                <a href="javascript:;">Important Links</a>
+                                <ul class="sub-menu">  
+                                     <li>
                                 <a href="<?= Url::toRoute(['/registration/home-notifications']); ?>">Notifications</a>
                                 <!-- <ul class="sub-menu">  -->
                                     <!-- <li class="">
@@ -591,9 +644,6 @@ use common\models\Student;
                                     </li> -->
                                 <!-- </ul> -->
                             </li>
-                            <li class="dropdown">
-                                <a href="javascript:;">Important Links</a>
-                                <ul class="sub-menu">  
                                     <li class="">
                                         <a href="<?= Url::toRoute(['/home/digital-library']); ?>" target="_blank"> 
                                             Digital Library

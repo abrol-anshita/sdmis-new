@@ -311,8 +311,8 @@ $examSubjectsArchive = common\models\StudentExamSubjectArchieve::findByStudentId
                                                     <td><?= $subject['is_tma'] == StudentSubject::IS_TMA_YES? 'Yes' : '' ?></td>
                                                     
                                                     <td>
-                                                        <?= $subject['result'] != StudentSubject::IS_RESULT_PASS && !empty(StudentSubject::getTmsStatus()[$subject['tma_received']]) ? 
-                                                            StudentSubject::getTmsStatus()[$subject['tma_received']] : '-';
+                                                        <?= $subject['result'] != StudentSubject::IS_RESULT_PASS &&  $subject['is_vocational'] != common\models\Subject::IS_VOCATIONAL_YES && !empty(StudentSubject::getTmsStatus()[$subject['tma_received']]) ? 
+                                                            StudentSubject::getTmsStatus()[$subject['tma_received']] : 'Not Applicable';
                                                         ?>
                                                     </td>
                                                     <td>
@@ -346,7 +346,7 @@ $examSubjectsArchive = common\models\StudentExamSubjectArchieve::findByStudentId
                                                     ]);
                                                     ?>
                                                     <?php if(!empty($subject['tma_media_id'])) :?>
-                                                        <td><?= $urlTma ;?></td>
+                                                      <?= $urlTma ;?>
                                                     <?php endif; ?>
                                                     <?php endif; ?>
                                                     </td>

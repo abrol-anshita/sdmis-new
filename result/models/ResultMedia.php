@@ -175,11 +175,14 @@ class ResultMedia extends BaseResultMedia
     public static function getMediaRelatedPath($mediaName)
     {
         return \Yii::getAlias('@webroot') . \Yii::$app->params['upload.baseHttpPath.relative'] . '/' . \Yii::$app->params['upload.dir.tempFolderName'] . '/' . $mediaName;
+
+        // return \Yii::getAlias('@webroot') . \Yii::$app->params['upload.baseHttpPath.relative'] . '/' . \Yii::$app->params['upload.dir.tempFolderName'] . '/' . \Yii::$app->params['amazons3.bucket.result.dir'] . '/' . $mediaName;
     }
 
     public static function getMediaUploadDirectory()
     {
         return \Yii::$app->params['upload.dir'] . "/" . \Yii::$app->params['upload.dir.tempFolderName'];
+        // return \Yii::$app->params['upload.dir'] . "/" . \Yii::$app->params['upload.dir.tempFolderName']. '/' . \Yii::$app->params['amazons3.bucket.result.dir'];
     }
 
 }

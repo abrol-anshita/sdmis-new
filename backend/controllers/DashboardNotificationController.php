@@ -27,11 +27,13 @@ class DashboardNotificationController extends \backend\controllers\AdminControll
         if (!Yii::$app->user->hasModulePermission(AuthItem::DASHBOARD_NOTIFICATION_VIEW)) {
         //if (Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasMakerRole()) {
             $userConnection = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
-            if (!Yii::$app->user->hasAdminRole() && ($userConnection == NULL || empty($userConnection['regional_code']))) {
+            if (($userConnection == NULL || empty($userConnection['regional_code']))) {
                 throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
             }
 
             $this->regionalCenterCode = $userConnection['regional_code'];
+        } elseif(!Yii::$app->user->hasAdminRole()) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         return parent::beforeAction($action);
     }

@@ -582,4 +582,12 @@ class Helper
 
         return FALSE;
     }
+
+    public static function converCamelCaseStringToHypenCase($str)
+    {
+        $str = lcfirst($str);
+        return preg_replace_callback('/([A-Z])/', function ($word) {
+            return '-'.strtolower($word[1]);
+        }, $str);
+    }
 }

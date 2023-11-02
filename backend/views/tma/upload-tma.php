@@ -44,7 +44,10 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
                 <?php if(!empty($course)): ?>
                     <div class="c-accordion c-accordion--withicon c-accordion--titlebg c-accordion--titlebg-danger" id="accordion2">
                         <?php if(!empty($languageSubjects)): ?>
-                            <?php foreach ($languageSubjects as $tmaPaperId => $name): ?>
+                            <?php foreach ($languageSubjects as $tmaPaperId => $name): 
+                                $subjectModal = \common\models\Subject::findByCode($tmaPaperId);
+                                $languageSubjectMedium = $subjectModal['medium_code'];
+                                ?>
                                 <div class="c-accordion__panel">
                                     <div class="c-accordion__panel-header" id="heading-1">
                                         <a role="button" data-toggle="collapse" href="#collapse-4" aria-expanded="true" aria-controls="collapse-1"> <?= ucfirst($name) ?> </a> 
@@ -55,7 +58,7 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
                                             <div class="row">
                                                 <div class="col-sm-12 col-md-6 col-lg-4 mb-3 ">
                                                     <?= 
-                                                        $form->field($model, "file[$tmaPaperId]", [
+                                                        $form->field($model, "file[$tmaPaperId][$languageSubjectMedium]", [
                                                             'template' => "{label}\n<div class='fileuploadsection'><div class='file-upload-wrapper'>
                                                                     {input} \n
                                                                     </div></div>\n{error}\n{hint}",

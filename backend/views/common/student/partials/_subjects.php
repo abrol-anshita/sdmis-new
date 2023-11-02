@@ -67,13 +67,14 @@ $studentSubjects = StudentSubject::findByStudentId($model->id, $subjectParams);
                                 }
                             ?></td>
                               <?php if($model->stream_code == Stream::STREAM_1CODE): ?>
-                            <td><?php
+                              <td><?php
                                 if($subject->is_tma == StudentSubject::IS_TMA_YES){
                                     echo 'Yes';
                                 }else{
                                     echo '';      
                                 }
-                            ?></td>
+                                ?>
+                              </td>
                             
                             <td>
                                 <?php //$subject->result != StudentSubject::IS_RESULT_PASS && !empty(StudentSubject::getTmsStatus()[$subject->tma_received]) ? 
@@ -88,23 +89,6 @@ $studentSubjects = StudentSubject::findByStudentId($model->id, $subjectParams);
                                     }
                                 }
                                   ?>
-                          
-                                
-                            </td>
-                            <td>
-                                <?php
-                                
-                                $status = $subject->tma_allocation_status  == StudentSubject::TMA_ALLOCATION_STATUS_ALLOCATED ? 'Tma Allocated' : 'Tma Allocation Pending';
-                                
-
-                                if($subject->tma_received == common\models\StudentSubject::TMA_UPLOADED_ONLINE || $subject->tma_received == common\models\StudentSubject::TMA_UPLOADED_ONLINE_WITH_LATE_FEE){
-                                    echo $status;
-                                }elseif($subject->subjectCode->is_vocational == \common\models\Subject::IS_VOCATIONAL_YES){
-                                      echo "Not Applicable";
-                                    }else{
-                                    echo "-";
-                                }
-                                ?>
                             </td>
                             <td>
                             <?php 
@@ -126,7 +110,23 @@ $studentSubjects = StudentSubject::findByStudentId($model->id, $subjectParams);
                             <td>
                                 <?php
                                 
-                                $status = $subject->tma_evaluation_status  == StudentSubject::TMA_EVALUATION_STATUS_COMPLETED ? 'Tma Evaluated' : 'Evaluation in Progress';
+                                $status = $subject->tma_allocation_status  == StudentSubject::TMA_ALLOCATION_STATUS_ALLOCATED ? 'Tma Allocated' : 'Tma Allocation Pending';
+                                
+
+                                if($subject->tma_received == common\models\StudentSubject::TMA_UPLOADED_ONLINE || $subject->tma_received == common\models\StudentSubject::TMA_UPLOADED_ONLINE_WITH_LATE_FEE){
+                                    echo $status;
+                                }elseif($subject->subjectCode->is_vocational == \common\models\Subject::IS_VOCATIONAL_YES){
+                                      echo "Not Applicable";
+                                    }else{
+                                    echo "-";
+                                }
+                                ?>
+                            </td>
+                            
+                            <td>
+                                <?php
+                                
+                                $status = $subject->tma_evaluation_status  == StudentSubject::TMA_EVALUATION_STATUS_COMPLETED ? 'Tma Evaluated' : 'TMA Evaluation Pending';
                                 if($subject->tma_received == common\models\StudentSubject::TMA_UPLOADED_ONLINE || $subject->tma_received == common\models\StudentSubject::TMA_UPLOADED_ONLINE_WITH_LATE_FEE){
                                     echo $status;
                                 }elseif($subject->subjectCode->is_vocational == \common\models\Subject::IS_VOCATIONAL_YES){

@@ -31,6 +31,12 @@ if($studentModel->is_special_category == Student::SPECIAL_CATEGORY_ITI){
     $courseList = \common\models\Subject::getSubjectDropdown($studentModel->course_code, $itiSubjectParams);
 }
 
+if($studentModel->is_special_category == Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY){
+    $itiLabel = 'ARMY';
+    unset($yesNo[1]);
+   
+}
+
 ?>
 <?php
 $form = ActiveForm::begin([

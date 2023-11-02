@@ -110,7 +110,15 @@
 
     }
     $this->registerJs('CommonStudentController.listing();');
+    $searchUrl = Yii::$app->controller->id . '/' . Yii::$app->controller->action->id;
    ?>
+    <?php
+        $selectPages = Yii::$app->params['paginationLimit'];
+        if(Yii::$app->session->has("_pageSize")) {
+        $selectPages =  Yii::$app->session->get("_pageSize");
+        }
+        $pages = [100,500];
+    ?>
 <div class="adm-c-mainContainer">
     <section class="adm-c-tableGrid  adm-c-tableGrid-xs design2">
         <div class="adm-c-tableGrid__wrapper">
@@ -130,6 +138,17 @@
         </div>
     </div>
     <?php endif;?>
+    <div class="adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col2 col2--withButton p-2">
+        <div class="form-grider cop-form design1">
+            <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+                <select class="chzn-select js-pageSelect" name="StudentSearch[page_size]">
+                    <?php foreach ($pages as $page): ?>
+                        <option value="<?= $page ?>" <?= ($selectPages == $page)? "selected='selected'": ""?>><?= $page ?></option>
+                    <?php endforeach; ?>
+                </select>
+            </div>  
+        </div>
+    </div>
     <div class="adm-c-tableGrid__container adm-c-tableGrid__container--scrolling">
         <div class="table__structure table__structure-scrollable">
             <div class="table__structure__head"></div>
@@ -284,6 +303,15 @@
                                     }
                                 ],
                                 [
+                                    'attribute' => 'father_name',
+                                    'label' => 'Father Name',
+                                    'filter' => false,
+                                    'sortLinkOptions' => ['class' => 'sort'],
+                                    'value' => function ($model) {
+                                        return (isset($model->father_name)) ? $model->father_name: '';
+                                    }
+                                ],
+                                [
                                     'attribute' => 'stream_code',
                                     'label' => 'Stream',
                                     'filter' => false,
@@ -426,7 +454,7 @@
                                         'print' => Yii::$app->user->hasSuperAdminRole() || Yii::$app->user->hasAdminRole() ||
                                                     Yii::$app->user->hasOnDemandMakerRole() || Yii::$app->user->hasNepiaMakerRole() || Yii::$app->user->hasOnDemandCheckerRole(),
                                         'transaction' => Yii::$app->user->hasAccountantRole(),
-                                        'login' => (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasProjectManagerRole() || Yii::$app->user->hasStudyCenterRole()),
+                                        'login' => (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasProjectManagerRole() || Yii::$app->user->hasStudyCenterRole() || Yii::$app->user->hasProjectManagerJEURole()),
                                         'processPayment' => (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() ||Yii::$app->user->hasMakerRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasStudyCenterRole()),
                                         'processReference' => (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasMakerRole() ||  Yii::$app->user->hasOnDemandMakerRole()),
                                             'result_entry' => (Yii::$app->user->hasAdminRole() ||Yii::$app->user->hasStudyCenterRole()) ,

@@ -138,7 +138,7 @@ $ip_address = \components\Helper::GetUserIp();
                         <table style="width:100%;" cellspacing="0" cellpadding="0">
                             <tr>
                                 <td style="width:25%; padding:12px; text-align:center; color:#fff; font-size:11pt; font-weight:bold; border-top: 1px solid #3e3e3e; border-bottom: 1px solid #3e3e3e; border-left: 1px solid #3e3e3e; background:#3e3e3e none repeat scroll 0 0 !important;" valign="middle"><span class="exam--type">Hall Ticket - Theory</span></td>
-                                <td style="width:50%; padding:12px; text-align:center; color:#fff; font-size:11pt; font-weight:bold; border-top: 1px solid #3e3e3e; border-bottom: 1px solid #3e3e3e; border-left: 1px solid #3e3e3e; background:#3e3e3e none repeat scroll 0 0 !important;" valign="middle"><span class="exam--info"> <?= $student['examBlock'] == 12 ? 'Oct/Nov' : 'April/May' ?> <?= $student['examYear'] ?> Examination</span></td>
+                                <td style="width:50%; padding:12px; text-align:center; color:#fff; font-size:11pt; font-weight:bold; border-top: 1px solid #3e3e3e; border-bottom: 1px solid #3e3e3e; border-left: 1px solid #3e3e3e; background:#3e3e3e none repeat scroll 0 0 !important;" valign="middle"><span class="exam--info"> <?= \Yii::$app->params['public.exam.label'] ?> Examination</span></td>
                                 <td style="width:25%; padding:12px; text-align:center; color:#fff; font-size:11pt; font-weight:bold; border-top: 1px solid #3e3e3e; border-bottom: 1px solid #3e3e3e; border-left: 1px solid #3e3e3e; border-right: 1px solid #3e3e3e; background:#3e3e3e none repeat scroll 0 0 !important;" valign="middle"><span class="exam--course"><?= $student['course']; ?></span></td>
                             </tr>
 <!--                            <tr> 
@@ -229,8 +229,8 @@ $ip_address = \components\Helper::GetUserIp();
                             <table  cellspacing="0" style="width:100%;  border: solid 0.264583333mm #000000;">
                                 <tr>
                                     <td align="center"  style="width:14%; font-size:9pt; font-weight:bold; padding:2mm; text-align:center;">Subject Code</td>
-                                    <td align="center" style="width:40%; text-align: left; border-left: solid 0.264583333mm #000000; font-size:9pt;  font-weight:bold; padding:2mm; font-weight:bold;">Subject Name</td>
-                                    <td align="center" style="width:22%; text-align: left; border-left: solid 0.264583333mm #000000; font-size:9pt;  font-weight:bold; padding:2mm; font-weight:bold;">Date/Time of Exam</td>
+                                    <td align="center" style="width:39%; text-align: left; border-left: solid 0.264583333mm #000000; font-size:9pt;  font-weight:bold; padding:2mm; font-weight:bold;">Subject Name</td>
+                                    <td align="center" style="width:23%; text-align: left; border-left: solid 0.264583333mm #000000; font-size:9pt;  font-weight:bold; padding:2mm; font-weight:bold;">Date/Time of Exam</td>
                                 </tr> 
                                 <?php foreach ($student['subjects'] as $key => $value): ?>
                                      <?php 
@@ -257,7 +257,7 @@ $ip_address = \components\Helper::GetUserIp();
                     <td style="padding-top:3mm; padding-bottom:4mm"><table  cellspacing="0" style="width:100%;  border: solid 0.264583333mm #000000;">
                             <tr>
                                 <td align="center"  style="width:14%; font-size:9pt; font-weight:bold; padding:2mm; text-align:center;">Subject Code</td>
-                                <td align="center" style="width:40%; text-align: left; border-left: solid 0.264583333mm #000000; font-size:9pt;  font-weight:bold; padding:2mm; font-weight:bold;">Subject Name</td>
+                                <td align="center" style="width:39%; text-align: left; border-left: solid 0.264583333mm #000000; font-size:9pt;  font-weight:bold; padding:2mm; font-weight:bold;">Subject Name</td>
                                 <td align="center" style="width:22%; text-align: left; border-left: solid 0.264583333mm #000000; font-size:9pt;  font-weight:bold; padding:2mm; font-weight:bold;">Restricted Category</td>
                             </tr>
                                 <?php foreach ($restrictedSubjects as $key => $val): ?>
@@ -294,7 +294,7 @@ $ip_address = \components\Helper::GetUserIp();
                             </tr>
                             <tr> 
                                 <td valign="top" align="left" style="width:15px; font-size:9pt; padding:1mm; line-height:150%;">3.</td>
-                                <td valign="top" align="left" style="font-size:9pt; padding:1mm; line-height:150%;">Theory Examination in India and Abroad will be as per the Time Schedule given in the table above. The candidate must reach atleast one hour before the commencement of the exam.</td>
+                                <td valign="top" align="left" style="font-size:9pt; padding:1mm; line-height:150%;">eory Examination in India and Abroad will be as per the Indian Time Schedule given in the table above. The candidate must reach atleast one hour before the commencement of the exam.</td>
                             </tr>
                             <tr> 
                                 <td valign="top" align="left" style="width:15px; font-size:9pt; padding:1mm; line-height:150%;">4.</td>

@@ -720,6 +720,50 @@ $form = ActiveForm::begin([
                                                 <?= $form->field($model, 'isXCertiUpload')->hiddenInput()->label(false); ?>
                                             </div>
                                         <?php } ?>
+                                         <?php if (in_array(Yii::$app->student->identity->is_special_category, [Student::SPECIAL_CATEGORY_AGNIVEER_ID_AIRFORCE, Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY, Student::SPECIAL_CATEGORY_AGNIVEER_ID_NAVY])): ?>
+                                   
+                                         <div class="col-12 document__withdata">
+                                            <?php if(in_array($docStatus[\common\models\StudentDocument::APPROVAL_LETTER_FROM_FORCE], $studentDocStatus)){ 
+                                                $forceDocGuidlines = MessageTemplate::SERVICE_APPROVAL_LETTER_FROM_FORCE_GUIDLINES;
+                                                $guideLineTag = "<a data-service={$forceDocGuidlines} href='javascript:;' class='guidlines'>Guidelines</a>";
+                                                ?>
+                                            <?=
+                                                    $form->field($model, 'approval_letter_from_force', [
+                                                    'template' => "{label}\n <div class='custom-upload'><input id='approvalLetterFromForceUpload' type='text' class='form-control is__form__field inputUpload' placeholder='Upload your file' /><label><span class='custom-upload--button'><i class='fa fa-upload'></i> Browse…{input}</span></label></div> <span class='upload-info'>(Type: JPG/JPEG/PNG/GIF, Max Size : 1MB)</span> {$guideLineTag} \n{hint}\n{error}",
+                                                    'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']]
+                                                    )
+                                                    ->fileInput(['class' => 'd-none upload',])
+                                                    ->label('<span class="is__form__label--title">Approval Letter from Force</span>')
+                                            ?>
+                                            <?php  }else{
+                                                echo '<span class="is__form__label--title">Approval Letter from Force</span>';
+                                            } ?>
+                                            <?php if(!empty($studentDocuments[\common\models\StudentDocument::APPROVAL_LETTER_FROM_FORCE])){ ?>
+                                                <div class="document__data">
+                                                    <div class="document__data--image">
+                                                        <h4>Document</h4>
+                                                        <figure data-fancybox="gallery" href="<?= Yii::$app->amazons3->getPrivateMediaUrl($studentDocuments[\common\models\StudentDocument::APPROVAL_LETTER_FROM_FORCE]) ?>">
+                                                            <img src="<?= Yii::$app->amazons3->getPrivateMediaUrl($studentDocuments[\common\models\StudentDocument::APPROVAL_LETTER_FROM_FORCE]) ?>">
+                                                        </figure>
+                                                    </div>
+                                                    <div class="document__data--content">
+                                                        <h4>Comment</h4>
+                                                        <?= !empty($documentComments[\common\models\StudentDocument::APPROVAL_LETTER_FROM_FORCE]) && $docStatus[\common\models\StudentDocument::APPROVAL_LETTER_FROM_FORCE] == 13 ? $documentComments[\common\models\StudentDocument::APPROVAL_LETTER_FROM_FORCE] : '' ?>
+                                                    </div>
+                                                </div>
+                                            <?php }else{ ?>
+                                                <div class="document__data">
+                                                    <div class="document__data--image">
+                                                        <h4>Preview</h4>
+                                                        <figure>
+                                                            <img id="approval-letter-from-force-document-image" src="<?= Yii::$app->params['staticHttpPath'].'/dist/images/avatar.png'?>">
+                                                        </figure>
+                                                    </div>
+                                                </div>
+                                            <?php } ?>
+                                            <?= $form->field($model, 'isApprovalLetterFromForce')->hiddenInput()->label(false); ?>
+                                        </div>
+                                        <?php endif; ?>
                                     </div>
                                 </div>
                             </div>

@@ -27,6 +27,7 @@ class RegistrationForm extends \yii\base\Model
     public $block_code;
     public $state_code;
     public $identity_type;
+    public $associated_program;
     public $identity_no;
     public $course_code;
     public $existing_learner;
@@ -85,6 +86,7 @@ class RegistrationForm extends \yii\base\Model
     public $x_roll_number;
     public $x_board;
     public $x_certificate;
+    public $approval_letter_from_force;
     //Step 3
     public $disadvanteged_group;
     public $mother_tongue;
@@ -174,6 +176,7 @@ class RegistrationForm extends \yii\base\Model
     public $isOtherCertiUpload;
     public $isXCertiUpload;
     public $isPrevMarksheetUpload;
+    public $isApprovalLetterFromForce;
     public $reference_no;
     public $is_nepia;
     public $is_jail;
@@ -219,6 +222,7 @@ class RegistrationForm extends \yii\base\Model
     const PROJECT_PASSWORD_TEJASWINI = 'Tej@sw1ni@1978#';
     const PROJECT_JEU_PASSWORD = 'JEU@123';
     const PROJECT_CH_PASSWORD = 'CH@2023';
+    const PROJECT_PASSWORD_KARNATAKA = 'P@ssword#Gram123';
     
     
     public function rules()
@@ -423,7 +427,18 @@ class RegistrationForm extends \yii\base\Model
                 }, 'whenClient' => "function (attribute, value) {
                 return $('#registrationform-isprevmarksheetupload').val() === '0';
                 }", 'on' => self::SCENARIO_DOCUMENT_UPLOAD
-            ],
+            ], 
+                        
+            [
+                'approval_letter_from_force', 'required', 'when' => function ($model) {
+                    return $model->isApprovalLetterFromForce === 0 && 
+                            ($model->is_special_category == Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY || $model->is_special_category == Student::SPECIAL_CATEGORY_AGNIVEER_ID_NAVY
+                            || $model->is_special_category == Student::SPECIAL_CATEGORY_AGNIVEER_ID_AIRFORCE);
+                }, 'whenClient' => "function (attribute, value) {
+                return $('#registrationform-isapprovalletterfromforce').val() === '0';
+                }", 'on' => self::SCENARIO_DOCUMENT_UPLOAD
+            ],  
+                        
             [
                 'guardian_name', 'required', 'when' => function ($model) {
                     return $model->orphan != 117;
@@ -562,17 +577,17 @@ class RegistrationForm extends \yii\base\Model
     public function scenarios()
     {
         $scenarios = parent::scenarios();
-        $scenarios[self::SCENARIO_FIRST_STEP] = ['state_code', 'course_code', 'identity_type', 'identity_no', 'stream_code', 'block_code', 'existing_learner', 'enrolment_no', 'is_nepia', 'command_id', 'other_identity_name', 'is_jail', 'is_special_category'];
+        $scenarios[self::SCENARIO_FIRST_STEP] = ['state_code', 'course_code', 'identity_type','associated_program', 'identity_no', 'stream_code', 'block_code', 'existing_learner', 'enrolment_no', 'is_nepia', 'command_id', 'other_identity_name', 'is_jail', 'is_special_category'];
 
         $scenarios[self::SCENARIO_SECOND_STEP] = [
-            'state_code', 'course_code', 'identity_type', 'identity_no', 'stream_code', 'block_code', 'existing_learner', 'enrolment_no', 'name', 'father_name', 'mother_name', 'date_of_birth', 'email',
+            'state_code', 'course_code', 'identity_type','associated_program', 'identity_no', 'stream_code', 'block_code', 'existing_learner', 'enrolment_no', 'name', 'father_name', 'mother_name', 'date_of_birth', 'email',
             'mobile_no', 'gender', 'aadhaar_no', 'permanent_house_no', 'permanent_street', 'permanent_village', 'permanent_state', 'permanent_district', 'permanent_pin_code', 'permanent_telephone_code', 'permanent_telephone_no',
             'correspondence_house_no', 'correspondence_street', 'correspondence_village', 'correspondence_state', 'correspondence_district', 'correspondence_pin_code', 'correspondence_telephone_code', 'correspondence_telephone_no',
             'category', 'disability', 'ex_serviceman', 'orphan', 'study_medium', 'previous_qualification', 'previous_qualification_status', 'part_admission', 'email_verified', 'mobile_verified', 'same_as_permanent_address',
             'x_passing_year', 'x_passing_month', 'x_roll_number', 'x_board', 'pursuing_pilot_licence', 'is_army_ward', 'guardian_name', 'is_self_certificate', 'declaration', 'form_step', 'enrolment_no', 'trade_id', 'parent_child_id','is_special_category'
         ];
         $scenarios[self::SCENARIO_EXISTING_LEARNER] = [
-            'state_code', 'course_code', 'identity_type', 'identity_no', 'stream_code', 'block_code', 'existing_learner', 'enrolment_no', 'name', 'father_name', 'mother_name', 'date_of_birth', 'email',
+            'state_code', 'course_code', 'identity_type', 'associated_program', 'identity_no', 'stream_code', 'block_code', 'existing_learner', 'enrolment_no', 'name', 'father_name', 'mother_name', 'date_of_birth', 'email',
             'mobile_no', 'gender', 'aadhaar_no', 'permanent_house_no', 'permanent_street', 'permanent_village', 'permanent_state', 'permanent_district', 'permanent_pin_code', 'permanent_telephone_code', 'permanent_telephone_no',
             'correspondence_house_no', 'correspondence_street', 'correspondence_village', 'correspondence_state', 'correspondence_district', 'correspondence_pin_code', 'correspondence_telephone_code', 'correspondence_telephone_no',
             'category', 'disability', 'ex_serviceman', 'orphan', 'study_medium', 'previous_qualification', 'previous_qualification_status', 'part_admission', 'email_verified', 'mobile_verified', 'same_as_permanent_address',
@@ -601,10 +616,10 @@ class RegistrationForm extends \yii\base\Model
 
         $scenarios[self::SCENARIO_DOCUMENT_UPLOAD] = [
             'category_certificate', 'isCategoryUpload', 'disability_certificate', 'ex_serviceman_certificate', 'photo', 'identity_document',
-            'signature', 'birth_certificate', 'previous_qualification_certificate', 'correspondence_certificate', 'other_certificate', 'x_certificate', 'previous_marksheet',
+            'signature', 'birth_certificate', 'previous_qualification_certificate', 'correspondence_certificate', 'other_certificate', 'x_certificate', 'previous_marksheet','approval_letter_from_force',
             'isCategoryUpload', 'isDisabilityUpload', 'isExServicemanUpload', 'isPhotoUpload', 'isIdentityUpload',
             'isSignatureUpload', 'isBirthCertificateUpload', 'isPreviousQualUpload', 'isCorrespondenceCertiUpload',
-            'isOtherCertiUpload', 'isXCertiUpload', 'isPrevMarksheetUpload'
+            'isOtherCertiUpload', 'isXCertiUpload', 'isPrevMarksheetUpload','isApprovalLetterFromForce'
         ];
 
         $scenarios[self::SCENARIO_EXAM_REGISTRATION] = ['enrolment_no'];
@@ -625,6 +640,22 @@ class RegistrationForm extends \yii\base\Model
 
     public static function getIdentityType()
     {
+        if(isset($_GET['special_category']) && ($_GET['special_category'] == Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY)){
+            return [
+                Student::AGNIVEER_ID_ARMY => 'Agniveer Id - Army',
+            ];
+        }  
+        elseif(isset($_GET['special_category']) && ($_GET['special_category'] == Student::SPECIAL_CATEGORY_AGNIVEER_ID_NAVY)){
+            return [
+                Student::AGNIVEER_ID_NAVY => 'Agniveer Id - Navy',
+            ];
+        }  
+        elseif(isset($_GET['special_category']) && ($_GET['special_category'] == Student::SPECIAL_CATEGORY_AGNIVEER_ID_AIRFORCE)){
+            return [
+                Student::AGNIVEER_ID_AIRFORCE => 'Agniveer Id - Airforce',
+            ];
+        }  
+        else{
         return [
             'aadhar' => 'Aadhaar',
             'aadhar_enrollment' => 'Aadhaar Enrollment',
@@ -637,8 +668,12 @@ class RegistrationForm extends \yii\base\Model
             'iti_registration_no' => 'ITI Registration No',
             // 'iti_enrollment_no' => 'ITI Enrollment No',
             Student::IDENTITY_TYPE_TEJASVANI => 'Tejasvani Enrollment No',
-            Student::IDENTITY_TYPE_CCI => 'CCI Tracking ID'
+            Student::IDENTITY_TYPE_CCI => 'CCI Tracking ID',
+//            Student::AGNIVEER_ID_ARMY => 'Agniveer Id - Army',
+//            Student::AGNIVEER_ID_NAVY => 'Agniveer Id - Navy',
+//            Student::AGNIVEER_ID_AIRFORCE => 'Agniveer Id - Air Force'
         ];
+        }
     }
     
     public static function getTejaswiniIdentityType()
@@ -652,6 +687,26 @@ class RegistrationForm extends \yii\base\Model
     {
         return [
             Student::IDENTITY_TYPE_CCI => 'CCI Tracking ID'
+        ];
+    }
+    public static function getAgniveerIdAirForceType()
+    {
+        return [
+            Student::AGNIVEER_ID_AIRFORCE => 'Agniveer Id Airforce'
+        ];
+    }
+    
+    public static function getAgniveerIdArmyType()
+    {
+        return [
+            Student::AGNIVEER_ID_ARMY => 'Agniveer Id Army'
+        ];
+    }
+    
+    public static function getAgniveerIdNavyType()
+    {
+        return [
+            Student::AGNIVEER_ID_NAVY => 'Agniveer Id Navy'
         ];
     }
     
@@ -738,6 +793,17 @@ class RegistrationForm extends \yii\base\Model
         if ($this->identity_type == Student::IDENTITY_TYPE_TEJASVANI) {
             $this->is_special_category = Student::SPECIAL_CATEGORY_TEJASVINI;
         }
+        if ($this->identity_type == Student::AGNIVEER_ID_ARMY) {
+            $this->is_special_category = Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY;
+        }
+        
+        if ($this->identity_type == Student::AGNIVEER_ID_NAVY) {
+            $this->is_special_category = Student::SPECIAL_CATEGORY_AGNIVEER_ID_NAVY;
+        }
+        
+        if ($this->identity_type == Student::AGNIVEER_ID_AIRFORCE) {
+            $this->is_special_category = Student::SPECIAL_CATEGORY_AGNIVEER_ID_AIRFORCE;
+        }
         
         if ($stateList['stream_code'] == Stream::STREAM_3CODE && $this->course_code == \common\models\Course::SENIOR_SECONDARY) {
             $indexList['stream_code'] = Stream::STREAM_4CODE;
@@ -754,6 +820,7 @@ class RegistrationForm extends \yii\base\Model
         }
         $indexList['state_code'] = $this->state_code;
         $indexList['identity_type'] = $this->identity_type;
+        $indexList['trade_id'] = $this->trade_id;
         $indexList['identity_no'] = $this->identity_no;
         $indexList['course_code'] = $this->course_code;
         $indexList['existing_learner'] = $this->existing_learner;
@@ -771,6 +838,7 @@ class RegistrationForm extends \yii\base\Model
         $this->block_code = $list['block_code'];
         $this->state_code = $list['state_code'];
         $this->identity_type = $list['identity_type'];
+        $this->trade_id = $list['trade_id'];
         $this->identity_no = $list['identity_no'];
         $this->course_code = $list['course_code'];
         $this->existing_learner = $list['existing_learner'];
@@ -2483,6 +2551,9 @@ class RegistrationForm extends \yii\base\Model
             if (!empty($this->previous_marksheet)) {
                 $this->upload($this->previous_marksheet, \common\models\StudentDocument::PREV_CERTIFICATE, $studentId);
             }
+            if (!empty($this->approval_letter_from_force)) {
+                $this->upload($this->approval_letter_from_force, \common\models\StudentDocument::APPROVAL_LETTER_FROM_FORCE, $studentId);
+            }
         }
 
         return true;
@@ -2574,6 +2645,11 @@ class RegistrationForm extends \yii\base\Model
         } else {
             $this->isIdentityUpload = 0;
         }
+        if (in_array(\common\models\StudentDocument::APPROVAL_LETTER_FROM_FORCE, $docs)) {
+            $this->isApprovalLetterFromForce = 1;
+        } else {
+            $this->isApprovalLetterFromForce = 0;
+        }
 
         if (in_array(\common\models\StudentDocument::SIGNATURE, $docs)) {
             $this->isSignatureUpload = 1;
@@ -2632,6 +2708,9 @@ class RegistrationForm extends \yii\base\Model
         }
         if (!empty($this->identity_document)) {
             $uploadedDocs[] = \common\models\StudentDocument::IDENTITY_DOCUMENT;
+        }
+        if (!empty($this->approval_letter_from_force)) {
+            $uploadedDocs[] = \common\models\StudentDocument::APPROVAL_LETTER_FROM_FORCE;
         }
         if (!empty($this->signature)) {
             $uploadedDocs[] = \common\models\StudentDocument::SIGNATURE;

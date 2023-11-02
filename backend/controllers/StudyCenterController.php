@@ -24,12 +24,14 @@ class StudyCenterController extends AdminController
     protected $regionalCode = NULL;
     public function beforeAction($action)
     {
-        if (Yii::$app->user->hasMakerRole()){
+        if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasMakerRole() && !Yii::$app->user->hasRegionalCenterRole() && !Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasStudyCenterAccrediationRole()){
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        if (Yii::$app->user->hasMakerRole() || Yii::$app->user->hasRegionalCenterRole()){
             $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
             if ($userConnectionModel == NULL || empty($userConnectionModel['regional_code'])) {
                 throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
             }
-
             $this->regionalCode = $userConnectionModel['regional_code'];
         }
        
@@ -87,7 +89,7 @@ class StudyCenterController extends AdminController
             $model->modified_by = Yii::$app->user->id;
            
         }
-
+        $model->accreditation_date = date('d-m-Y', strtotime($model->accreditation_date));
         if (Yii::$app->request->isPost) {
             $model->school = $model->name;
             $postData = Yii::$app->request->post();
@@ -157,9 +159,24 @@ class StudyCenterController extends AdminController
         if ($model === NULL) {
             throw new \components\exceptions\AppException("Sorry, You are trying to access Study center doesn't exists or deleted.");
         }
+        $this->__validateAccess($model);
         return $model;
     }
-    
+
+    private function __validateAccess($model)
+    {
+        if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasStudyCenterAccrediationRole()) {
+            return true;
+        }
+
+        if (Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole()) {
+            $userConnection = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
+            if ($userConnection == NULL || empty($userConnection['regional_code']) || $model->regional_code != $userConnection['regional_code']) {
+                throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+            }
+        }
+
+    }
     
     private function __validateStudyCenterModel($params = [], $isObject = FALSE)
     {
@@ -252,6 +269,8 @@ class StudyCenterController extends AdminController
         if ($model === NULL) {
             throw new  \components\exceptions\AppException("Invalid Study Center!");
         }
+
+        $this->__validateAccess($model);
          
         $result1 = \common\models\StudyCenterSeat::checkStudyCenterDeleteEligibility($model->id, \common\models\Stream::STREAM_1CODE);
         $result2 = \common\models\StudyCenterSeat::checkStudyCenterDeleteEligibility($model->id, \common\models\Stream::STREAM_2CODE);
@@ -300,6 +319,7 @@ class StudyCenterController extends AdminController
             if ($model === NULL) {
                 throw new  \components\exceptions\AppException("Invalid Study Center!");
             }
+            $this->__validateAccess($model);
             $result1 = \common\models\StudyCenterSeat::changeStatus($model->id, \common\models\Stream::STREAM_1CODE, $model->is_active, $status);
             $result2 = \common\models\StudyCenterSeat::changeStatus($model->id, \common\models\Stream::STREAM_2CODE, $model->is_active, $status);
             
@@ -350,6 +370,7 @@ class StudyCenterController extends AdminController
             if ($model === NULL) {
                 throw new  \components\exceptions\AppException("Invalid Study Center!");
             }
+            $this->__validateAccess($model);
             $status = ($model->is_active == ModelCache::IS_ACTIVE_YES) ? ModelCache::IS_ACTIVE_NO : ModelCache::IS_ACTIVE_YES;
             $activeBlock = \common\models\Block::getActiveBlock(\common\models\Stream::STREAM_1CODE);
             $activeAcademicYear = \common\models\AcademicYear::getActiveAcademicYearCode(\common\models\Stream::STREAM_1CODE);
@@ -472,6 +493,7 @@ class StudyCenterController extends AdminController
     public function actionView($guid)
     {
         $model = StudyCenter::findByGuid($guid);
+        $this->__validateAccess($model);
         $searchModel = new \common\models\search\StudyCenterStatusActivitySearch;
         $searchModel->study_center_id = $model['id'];
         $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);

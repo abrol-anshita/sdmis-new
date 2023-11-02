@@ -557,12 +557,13 @@ trait StudentTmaTrait
         //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         // }
         
-        $studentModel = \common\models\Student::findByGuid($guid);
-        $studentId = $studentModel['id'];
-
-        if(empty($studentId)){
+        // $studentModel = \common\models\Student::findByGuid($guid);
+        $studentModel = \common\models\Student::findByGuid($guid, ['resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT]);
+        
+        if(empty($studentModel)){
             throw new \components\exceptions\AppException("Oops! Student Doesn'\t exist.");
         }
+        $studentId = $studentModel->id;
 
         $model = $this->findByStudentSubjectModel($studentId, $subjectCode);
         $mediaId = $model->tma_media_id;
@@ -577,25 +578,32 @@ trait StudentTmaTrait
             if(empty($subjectExpertId)){
                 throw new \components\exceptions\AppException("Oops! Subject Expert doesn'\t exist.");
             }
+
+            if ($subjectExpertId != $model->subject_expert_id) {
+                throw new \components\exceptions\AppException("Oops! You are not assigned this Subject.");
+            }
+        } else {
+            $this->__validateAccess($studentModel);
         }
 
         if (Yii::$app->request->isPost) {
             $postData = Yii::$app->request->post();
             $model->created_by = Yii::$app->user->id;
             $model->modified_by = Yii::$app->user->id;
-            if ($model->load($postData) && $model->validate()) {
-                $model->tma_q1_mark = empty($model->tma_q1_mark) ? Null : $model->tma_q1_mark;
-                $model->tma_q2_mark = empty($model->tma_q2_mark) ? Null : $model->tma_q2_mark;
-                $model->tma_q3_mark = empty($model->tma_q3_mark) ? Null : $model->tma_q3_mark;
-                $model->tma_q4_mark = empty($model->tma_q4_mark) ? Null : $model->tma_q4_mark;
-                $model->tma_q5_mark = empty($model->tma_q5_mark) ? Null : $model->tma_q5_mark;
-                $model->tma_q6_mark = empty($model->tma_q6_mark) ? Null : $model->tma_q6_mark;
-                $model->tma_marks = empty($model->tma_marks) ? Null : $model->tma_marks;
+            if ($model->load($postData) && $model->validate() && $model->validateMarks($model)) {
+                
+                $model->tma_q1_mark =  $model->tma_q1_mark;
+                $model->tma_q2_mark =  $model->tma_q2_mark;
+                $model->tma_q3_mark =  $model->tma_q3_mark;
+                $model->tma_q4_mark =  $model->tma_q4_mark;
+                $model->tma_q5_mark =  $model->tma_q5_mark;
+                $model->tma_q6_mark =   $model->tma_q6_mark;
+                $model->tma_marks =     $model->tma_marks;
                 $model->tma_comments = $model->tma_comments;
                 $model->tma_evaluation_date = date('Y-m-d');
-                if(empty($model->tma_comments)){
-                    throw new \components\exceptions\AppException('TMA Comments Required');
-                }
+//                if(empty($model->tma_comments)){
+//                    throw new \components\exceptions\AppException('TMA Comments Required');
+//                }
                 $model->tma_evaluation_status = \common\models\StudentSubject::IS_TMA_EVALUATED_YES;
                 if($model->save()){
                     $loggingParams = [
@@ -609,12 +617,11 @@ trait StudentTmaTrait
                         
                     ];
                     //print_r($loggingParams);die;
-                    \common\models\StudentSubjectTmaLog::saveLog($loggingParams);
+                    // \common\models\StudentSubjectTmaLog::saveLog($loggingParams);
+                    (new \common\models\StudentSubjectTmaLog())->saveLog($loggingParams);
 
                     $this->setSuccessMessage('Tma Marks Saved Successfully.');
                 }
-            }else{
-                $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
             }
             
         }

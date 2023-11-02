@@ -189,9 +189,12 @@ trait MigrateStudentTrait
         $studentModel->previous_board = \common\models\Board::NIOS_BOARD_CODE;
         $studentModel->previous_year_of_passing = NULL; //(string)$studentExistingData->academic_year_code;
         $studentModel->previous_roll_number = $studentExistingData->enrollment_no;
-        $studentModel->x_passing_year = NULL; //(string)$studentExistingData->academic_year_code;
-        $studentModel->x_roll_number = $studentExistingData->enrollment_no;
-        $studentModel->x_board = \common\models\Board::NIOS_BOARD_CODE;
+        if($studentExistingData->course_code == Course::SECONDARY){
+            $studentModel->x_passing_year = NULL; //(string)$studentExistingData->academic_year_code;
+            $studentModel->x_roll_number = $studentExistingData->enrollment_no;
+            $studentModel->x_board = \common\models\Board::NIOS_BOARD_CODE;
+        }
+        
         $studentModel->is_enrolled_in_science = $studentExistingData->is_enrolled_in_science;
         $studentModel->is_email_verified = $studentExistingData->is_email_verified;
         $studentModel->is_mobile_verified = $studentExistingData->is_mobile_verified;

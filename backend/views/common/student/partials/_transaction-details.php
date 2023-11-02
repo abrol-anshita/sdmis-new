@@ -38,7 +38,8 @@ $studentTransaction = Transaction::getAllSuccessfulTransaction($model->id);
         </thead>
         <tbody>
           <?php if (!empty($studentTransaction)): ?>
-          <?php foreach ($studentTransaction as $key => $value): ?>
+          <?php foreach ($studentTransaction as $key => $value): 
+             ?>
           <tr class="<?= $value['status'] == common\models\Transaction::TYPE_STATUS_PAID ? 'bg-success' : '' ?>">
             <td><?= ++$key; ?></td>
             <td><?= $value['transaction_id']; ?></td>
@@ -52,7 +53,7 @@ $studentTransaction = Transaction::getAllSuccessfulTransaction($model->id);
             <td><?= !empty(Transaction::getIsconsumedStatus()[$value['is_consumed']]) ? Transaction::getIsconsumedStatus()[$value['is_consumed']] : ''; ?></td>
             <td><?= !empty($value['created_on']) ? date('d-m-Y H:i:s', $value['created_on']) : '' ?></td>
             <td><?=
-                                    $value['status'] == Transaction::TYPE_STATUS_FAILED ?
+                                    $value['status'] == Transaction::TYPE_STATUS_FAILED || $value['status'] == Transaction::TYPE_STATUS_PENDING  ?
                                             Html::a('<i class="fa fa-reply"></i>', ['student/schedule', 
                                                 'transactionId' => $value['transaction_id']], [
                                                 'title' => Yii::t('yii', 'Update Transaction'),

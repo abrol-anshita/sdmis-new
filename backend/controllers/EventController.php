@@ -4,6 +4,7 @@ namespace backend\controllers;
 
 use Yii;
 use common\models\MstEvent;
+use common\models\Permission;
 use common\models\caching\ModelCache;
 use common\models\search\EventSearch;
 use common\models\AuthItem;

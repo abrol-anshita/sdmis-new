@@ -94,7 +94,7 @@ class FileuploadBehavior extends Behavior
     //https://hotexamples.com/examples/yii.imagine/Image/getImagine/php-image-getimagine-method-examples.html
     public function uploadFile(\yii\web\UploadedFile $attribute, $options = array())
     {
-
+        
         if (!empty($options['studentId']) && !empty($options['folder'])) {
             $student  = Student::findById($options['studentId']);
             if (!empty($student) && !empty($student['enrollment_no'])) {
@@ -115,12 +115,15 @@ class FileuploadBehavior extends Behavior
                 //lets create the directory structure
                 $this->_createDirectoryByLimiter();
             }
+        } elseif (!empty($options['resultFile']) && $options['resultFile'] && !empty($options['folder'])) {
+            $this->appendedDir = $options['folder'] . '/' . date('Y/M/d');
+            $this->dirPath = $this->uploadDir. "/". $this->appendedDir;
+            $this->createDirectory($this->dirPath);
         } else {
             //lets create the directory structure
             $this->_createDirectoryByLimiter();
         }
-
-
+        
         if (isset($options['appendedDir']) && !empty($options['appendedDir'])) {
             $this->appendedDir = $options['appendedDir'];
         }
@@ -133,9 +136,7 @@ class FileuploadBehavior extends Behavior
         }
   
         $renamePrefix = '';
-        
         if (!isset($options['ProcessLocalFile']) && !isset($options['ProcessRemoteFile'])) {
-           
             $uniqueFileName = $this->generateRandomFileName($this->dirPath, $attribute->extension);
             $origLocalAbsFilePath = $this->dirPath . DIRECTORY_SEPARATOR . $uniqueFileName;
             $origFileName = $attribute->name;
@@ -146,7 +147,6 @@ class FileuploadBehavior extends Behavior
             }
         }
         else if (isset($options['ProcessLocalFile']) && is_file($options['LocalFilePath'])) {
-            
             $filePathInfo = pathinfo($options['LocalFilePath']);
 
             $renamePrefix = (isset($options['RenamePrefix'])) ? $options['RenamePrefix'] . '_' : '';
@@ -269,7 +269,7 @@ class FileuploadBehavior extends Behavior
      */
     public function uploadFiletoS3($localFilePath, $s3PathUniqueKey)
     {
-        // echo $localFilePath;die;
+        // echo $s3PathUniqueKey;die;
         $s3Result = \Yii::$app->amazons3->uploadFile($s3PathUniqueKey, $localFilePath);
         if ($s3Result === false) {
             throw new AppException("Oops! While saving file to remote CDN occur error. error:" . \Yii::$app->amazons3->error);

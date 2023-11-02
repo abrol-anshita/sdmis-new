@@ -23,6 +23,7 @@ class BulkTransactionSearch extends BulkTransaction
     public $from_date;
     public $to_date;
     public $is_consumed;
+    public $createdBy;
     
     public function rules()
     {
@@ -68,8 +69,8 @@ class BulkTransactionSearch extends BulkTransaction
             $query->andFilterWhere(['<=', 'bulk_transaction.created_on', strtotime(date('Y-m-d H:i:s', strtotime($this->to_date)))]);
         }
 
-        if (Yii::$app->user->hasProjectManagerRole() || Yii::$app->user->hasOoscManagerRole() || Yii::$app->user->hasProjectManagerJEURole()) {
-            $query->andFilterWhere(['bulk_transaction.created_by' => Yii::$app->user->id]);
+        if ($this->createdBy) {
+            $query->andFilterWhere(['bulk_transaction.created_by' => $this->createdBy]);
         }
         
         $query->andFilterWhere(['like', 'bulk_transaction.amount', $this->amount]);

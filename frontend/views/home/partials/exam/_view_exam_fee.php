@@ -18,8 +18,8 @@ if (!empty($activeExamBlock)) {
 }
 
 //$activeExamBlock['academicYearCode'] = 2023;
-//$activeExamBlock['blockCode'] = 11;
-//$title = '(RW cases)';
+//$activeExamBlock['blockCode'] = 12;
+//$title = '(RL cases)';
 $this->registerJs('RegistrationController.createUpdate();');
 $action = ['/payment/payu/public-exam'];
 ?>

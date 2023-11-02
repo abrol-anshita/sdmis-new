@@ -3,8 +3,7 @@
 namespace backend\controllers;
 
 use Yii;
-use common\models\Permission;
-use common\models\AcademicYear;
+use common\models\StudyCenter;
 use common\models\caching\ModelCache;
 
 /**
@@ -14,6 +13,22 @@ use common\models\caching\ModelCache;
  */
 class StudyCenterSeatController extends AdminController
 {
+    protected $regionalCode = NULL;
+    public function beforeAction($action)
+    {
+        if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasMakerRole() && !Yii::$app->user->hasRegionalCenterRole() && !Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasStudyCenterAccrediationRole()){
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        if (Yii::$app->user->hasMakerRole() || Yii::$app->user->hasRegionalCenterRole()){
+            $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
+            if ($userConnectionModel == NULL || empty($userConnectionModel['regional_code'])) {
+                throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+            }
+            $this->regionalCode = $userConnectionModel['regional_code'];
+        }
+       
+        return parent::beforeAction($action);
+    }
 
     public function beforeAction($action)
     {
@@ -26,6 +41,7 @@ class StudyCenterSeatController extends AdminController
 
     public function actionIndex($studyCenterId)
     {
+        $studyCenterModel = $this->findByModel($studyCenterId);
         $searchModel = new \common\models\search\StudyCenterSeatSearch;
         $searchModel->study_center_id = $studyCenterId;
         $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
@@ -65,5 +81,36 @@ class StudyCenterSeatController extends AdminController
         }
         
         return $this->render('save', ['model' => $model, 'studyCenterId' => $studyCenterId]);
+    }
+
+    public function findByModel($id, $guid)
+    {
+        $model = null;
+        if (!empty($guid)) {
+            $model = StudyCenter::findByGuid($guid, ['resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
+        } elseif(!empty($id)) {
+            $model = StudyCenter::findById($id, ['resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
+        }
+
+        if ($model === NULL) {
+            throw new \components\exceptions\AppException("Sorry, You are trying to access Study center doesn't exists or deleted.");
+        }
+        $this->__validateAccess($model);
+        return $model;
+    }
+
+    private function __validateAccess($model)
+    {
+        if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasStudyCenterAccrediationRole()) {
+            return true;
+        }
+
+        if (Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole()) {
+            $userConnection = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
+            if ($userConnection == NULL || empty($userConnection['regional_code']) || $model->regional_code != $userConnection['regional_code']) {
+                throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+            }
+        }
+
     }
 }

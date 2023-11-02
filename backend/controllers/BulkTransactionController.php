@@ -22,10 +22,14 @@ use common\models\caching\ModelCache;
  */
 class BulkTransactionController extends AdminController
 {
+    public $createdBy;
     public function beforeAction($action)
     {
         if(!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasProjectManagerRole() && !Yii::$app->user->hasOoscManagerRole() && !Yii::$app->user->hasStudyCenterRole() &&!Yii::$app->user->hasProjectManagerJEURole()){
                 throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        if(Yii::$app->user->hasProjectManagerRole() || Yii::$app->user->hasOoscManagerRole() || Yii::$app->user->hasStudyCenterRole() ||Yii::$app->user->hasProjectManagerJEURole()) {
+            $this->createdBy = Yii::$app->user->id;
         }
         return parent::beforeAction($action);
     }
@@ -33,6 +37,7 @@ class BulkTransactionController extends AdminController
     public function actionIndex()
     {
         $searchModel = new BulkTransactionSearch;
+        $searchModel->createdBy = $this->createdBy;
         $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
         return $this->render('index', [
                     'searchModel' => $searchModel,
@@ -62,7 +67,9 @@ class BulkTransactionController extends AdminController
     
     public function findByModel($id)
     {
-        $model = BulkTransaction::findById($id, ['resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
+        $params = ['resultFormat' => ModelCache::RETURN_TYPE_OBJECT];
+        $params['createdBy'] = $this->createdBy;
+        $model = BulkTransaction::findById($id, $params);
         if ($model === null) {
             throw new \components\exceptions\AppException("Oops! You trying to access Bulk transaction doesn't exist or deleted.");
         }

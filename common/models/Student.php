@@ -79,6 +79,10 @@ class Student extends BaseStudent implements IdentityInterface
     const SPECIAL_CATEGORY_JAMAAT_E_ULEMA= 14;
     const SPECIAL_CATEGORY_PLAN_INDIA = 15;
     const SPECIAL_CATEGORY_CORRECTION_HOME = 16;
+    const SPECIAL_CATEGORY_KARNATAKA_GRAM_PANCHAYAT_PROJECT = 17;
+    const SPECIAL_CATEGORY_AGNIVEER_ID_ARMY = 18;
+    const SPECIAL_CATEGORY_AGNIVEER_ID_NAVY = 19;
+    const SPECIAL_CATEGORY_AGNIVEER_ID_AIRFORCE = 20;
     const IS_TOC_YES = 1;
     const IS_TOC_NO = 0;
     const PREVIOS_QUAL_STATUS_PASS = 1;
@@ -111,6 +115,7 @@ class Student extends BaseStudent implements IdentityInterface
     const EXAM_FEE_ELIGIBLE = 0;
     const EXAM_FEE_WO_LATE = 2;
     const EXAM_FEE_BLOCKED = 1;
+    const EXAM_FEE_RW = 3;
     
     const FORM_STEP_FINAL_SUBMITTED = 7;
     const IS_AI_REGISTER_YES = 1;
@@ -128,6 +133,9 @@ class Student extends BaseStudent implements IdentityInterface
     const IDENTITY_TYPE_TEJASVANI = 'tejasvani_no';
     
     const IDENTITY_TYPE_CCI = 'cci_tracking_id';
+    const AGNIVEER_ID_ARMY = 'angiveer_id_army';
+    const AGNIVEER_ID_NAVY = 'angiveer_id_navy';
+    const AGNIVEER_ID_AIRFORCE = 'angiveer_id_airforce';
     
     public $jobError;
     public $data = '';
@@ -160,7 +168,7 @@ class Student extends BaseStudent implements IdentityInterface
             ],
             [
                 'class' => \components\behaviors\PurifyStringBehavior::className(),
-                'attributes' => ['gender', 'publishers_comments', 'reference_no', 'identity_type', 'identity_no', 'enrollment_no', 'dispatch_date', 'api_auth_token', 'password_hash', 'password_reset_token', 'name', 'father_name', 'mother_name', 'email', 'guardian_name', 'other_docname', 'alternate_email', 'aadhaar_number', 'previous_roll_number', 'x_roll_number', 'device_type', 'mobile_no', 'otp_token', 'ip_address', 'master_name']
+                'attributes' => ['gender', 'publishers_comments', 'reference_no', 'identity_type','identity_no', 'enrollment_no', 'dispatch_date', 'api_auth_token', 'password_hash', 'password_reset_token', 'name', 'father_name', 'mother_name', 'email', 'guardian_name', 'other_docname', 'alternate_email', 'aadhaar_number', 'previous_roll_number', 'x_roll_number', 'device_type', 'mobile_no', 'otp_token', 'ip_address', 'master_name']
             ],
             [
                 'class' => \components\behaviors\PurifyValidateBehavior::className(),
@@ -929,7 +937,11 @@ class Student extends BaseStudent implements IdentityInterface
         }
 
         if (isset($params['isSpecialCategory'])) {
-            $modelAQ->andWhere($tableName . '.is_special_category =:isSpecialCategory', [':isSpecialCategory' => $params['isSpecialCategory']]);
+            if (is_array($params['isSpecialCategory'])) {
+                $modelAQ->andWhere(['IN', $tableName . '.is_special_category', $params['isSpecialCategory']]);
+            } else {
+                $modelAQ->andWhere($tableName . '.is_special_category =:isSpecialCategory', [':isSpecialCategory' => $params['isSpecialCategory']]);
+            }
         }
         
         if (isset($params['isreligionId'])) {
@@ -2662,8 +2674,8 @@ class Student extends BaseStudent implements IdentityInterface
                 $query->andWhere('reference_no IS NULL');
                 $query ->andWhere(['application_status' => 0]);
                // $query ->andWhere(['is_processed' => self::IS_NOT_PROCESS]);
-                $query->andWhere(new \yii\db\Expression("from_unixtime(created_on) < (now() - INTERVAL 1300 DAY)")) ;
-                $query->limit(5000);
+                $query->andWhere(new \yii\db\Expression("from_unixtime(created_on) < (now() - INTERVAL 500 DAY)")) ;
+                $query->limit(500);
                 $students =  $query ->asArray()->all();
                 if (empty($students)) {
                     return FALSE;
@@ -3395,7 +3407,7 @@ class Student extends BaseStudent implements IdentityInterface
             'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
         ]);
         
-        if(empty($studentParentChild)){
+        if(empty($studentParentChild) && empty($data['message'])){
             $data['status'] = true;
         }
         
@@ -3849,6 +3861,9 @@ class Student extends BaseStudent implements IdentityInterface
             self::SPECIAL_CATEGORY_JAMAAT_E_ULEMA => 'JAMAAT-E-ULEMA',
             self::SPECIAL_CATEGORY_PLAN_INDIA => 'PLAN INDIA',
             self::SPECIAL_CATEGORY_CORRECTION_HOME => 'CCI',
+            self::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY => 'AGNIVEER - ARMY',
+            self::SPECIAL_CATEGORY_AGNIVEER_ID_NAVY => 'AGNIVEER - NAVY',
+            self::SPECIAL_CATEGORY_AGNIVEER_ID_AIRFORCE => 'AGNIVEER - AIRFORCE'
         ];
     }
 
@@ -4083,7 +4098,7 @@ class Student extends BaseStudent implements IdentityInterface
                 return false;
             }
 //            $activeExamBlock['academicYearCode'] = 2023;
-//            $activeExamBlock['blockCode'] = 11;
+//            $activeExamBlock['blockCode'] = 12;
             $yearfrom = substr($blockDateModel['exam_valid_from'], 0, 4);
             $dateMonthfrom = substr($blockDateModel['exam_valid_from'], -5);
             $yearUpto = substr($blockDateModel['exam_valid_upto'], 0, 4);

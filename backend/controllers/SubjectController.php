@@ -6,6 +6,7 @@ use Yii;
 use common\models\Subject;
 use common\models\caching\ModelCache;
 use common\models\AuthItem;
+use common\models\Permission;
 
 /**
  * Description of SubjectController

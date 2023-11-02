@@ -42,6 +42,7 @@ class LoginForm extends Model
             // username and password are both required
             [['username'], 'required','message' => 'Username or email cannot be blank.'],
             [[ 'password'], 'required'],
+            [['google_recapcha_response'], 'string'],
             // [[ 'captcha'], 'required'],
             // [['captcha'], 'captcha', 
             //     'captchaAction' => \yii\helpers\Url::toRoute('auth/captcha'),
@@ -97,13 +98,23 @@ class LoginForm extends Model
             $params = [
                 'roleId' => [
                     \common\models\Role::ROLE_SUPERADMIN,
-                    \common\models\Role::ROLE_SUBADMIN
+                    \common\models\Role::ROLE_SUBADMIN,
+                    \common\models\Role::ROLE_RESULT_MANAGER,
                 ]
             ];
             $searchColumn = (!filter_var($this->username, FILTER_VALIDATE_EMAIL) === false) ? User::SEARCH_BY_EMAIL : User::SEARCH_BY_USERNAME;
             $this->_user = User::getUserByEmailOrUsername($this->username, $searchColumn, $params);
         }
         return $this->_user;
+    }
+
+    public function validateGoogleReCaptcha($token)
+    {
+        $response =  Yii::$app->googleReCaptcha->verify($token);
+        if(!$response){
+            $this->addError('googleReCaptcha', 'Google Re-Captcha Verfication Failed.');
+        }
+        return $response;
     }
 
 }

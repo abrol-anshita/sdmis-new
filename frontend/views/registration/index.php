@@ -51,6 +51,15 @@ $form = ActiveForm::begin([
              if(!empty($model->is_special_category) && $model->is_special_category == Student::SPECIAL_CATEGORY_CORRECTION_HOME):
                 $identityTypes = \frontend\models\RegistrationForm::getCCIIdentityType();
             endif;
+            if(!empty($model->is_special_category) && $model->is_special_category == Student::SPECIAL_CATEGORY_AGNIVEER_ID_AIRFORCE):
+                $identityTypes = \frontend\models\RegistrationForm::getAgniveerIdAirForceType();
+            endif;
+            if(!empty($model->is_special_category) && $model->is_special_category == Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY):
+                $identityTypes = \frontend\models\RegistrationForm::getAgniveerIdArmyType();
+            endif;
+            if(!empty($model->is_special_category) && $model->is_special_category == Student::SPECIAL_CATEGORY_AGNIVEER_ID_NAVY):
+                $identityTypes = \frontend\models\RegistrationForm::getAgniveerIdNavyType();
+            endif;
             ?>
             <div id="consentMessage" class="is__section-head">
                 You are registering for  <?= $model->stream_code <= Stream::STREAM_2CODE ? "Stream {$model->stream_code}" : '' ?>
@@ -63,6 +72,9 @@ $form = ActiveForm::begin([
                 <?= !empty($model->is_special_category) && $model->is_special_category == Student::SPECIAL_CATEGORY_ITI ? ' under ITI registration programme' : '' ?>
                 <?= !empty($model->is_special_category) && $model->is_special_category == Student::SPECIAL_CATEGORY_SSSLSG ? ' under SSSLSG registration programme' : '' ?>
                 <?= !empty($model->is_special_category) && $model->is_special_category == Student::SPECIAL_CATEGORY_TEJASVINI ? ' under Tejaswini Registration Program' : '' ?>
+                <?= !empty($model->is_special_category) && $model->is_special_category == Student::SPECIAL_CATEGORY_AGNIVEER_ID_AIRFORCE ? ' under Airforce Registration Program' : '' ?>
+                <?= !empty($model->is_special_category) && $model->is_special_category == Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY ? ' under Army Registration Program' : '' ?>
+                <?= !empty($model->is_special_category) && $model->is_special_category == Student::SPECIAL_CATEGORY_AGNIVEER_ID_NAVY ? ' under Navy Registration Program' : '' ?>
             </div>
             <div class="is__accordion">
                 <div id="accordion">
@@ -110,6 +122,28 @@ $form = ActiveForm::begin([
                                                     )->label('<span class="is__form__label--title">Identity Type</span>');
                                             ?>
                                         </div>
+                                        <?php  if(isset($getParams['special_category']) && ($getParams['special_category'] == Student::SPECIAL_CATEGORY_AGNIVEER_ID_NAVY)){ ?>
+                                        <div class="col-12 col-md-4">
+                                            <?=
+                                                    $form->field($model, 'trade_id', [
+                                                        'template' => "{label}\n <div>{input} </div> \n{hint}\n{error}",
+                                                        'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
+                                                    ->dropDownList(\common\models\ListType::getListTypeDropdown(\common\models\ListType::AGNIVEER_NAVY), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Stream/Trade']
+                                                    )->label('<span class="is__form__label--title">Stream/Trade</span>');
+                                            ?>
+                                        </div>
+                                         <?php   }  ?>
+                                         <?php  if(isset($getParams['special_category']) && ($getParams['special_category'] == Student::SPECIAL_CATEGORY_AGNIVEER_ID_AIRFORCE)){ ?>
+                                        <div class="col-12 col-md-4">
+                                            <?=
+                                                    $form->field($model, 'trade_id', [
+                                                        'template' => "{label}\n <div>{input} </div> \n{hint}\n{error}",
+                                                        'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
+                                                    ->dropDownList(\common\models\ListType::getListTypeDropdown(\common\models\ListType::AGNIVEER_AIRFORCE), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Stream/Trade']
+                                                    )->label('<span class="is__form__label--title">Stream/Trade</span>');
+                                            ?>
+                                        </div>
+                                   <?php   }  ?>
                                         <div id="other-identity-name" class="col-12 col-md-4">
                                             <?=
                                                     $form->field($model, 'other_identity_name', [
