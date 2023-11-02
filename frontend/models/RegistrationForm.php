@@ -820,7 +820,7 @@ class RegistrationForm extends \yii\base\Model
         }
         $indexList['state_code'] = $this->state_code;
         $indexList['identity_type'] = $this->identity_type;
-        $indexList['associated_program'] = $this->associated_program;
+        $indexList['trade_id'] = $this->trade_id;
         $indexList['identity_no'] = $this->identity_no;
         $indexList['course_code'] = $this->course_code;
         $indexList['existing_learner'] = $this->existing_learner;
@@ -838,7 +838,7 @@ class RegistrationForm extends \yii\base\Model
         $this->block_code = $list['block_code'];
         $this->state_code = $list['state_code'];
         $this->identity_type = $list['identity_type'];
-        $this->associated_program = $list['associated_program'];
+        $this->trade_id = $list['trade_id'];
         $this->identity_no = $list['identity_no'];
         $this->course_code = $list['course_code'];
         $this->existing_learner = $list['existing_learner'];

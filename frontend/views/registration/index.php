@@ -125,22 +125,22 @@ $form = ActiveForm::begin([
                                         <?php  if(isset($getParams['special_category']) && ($getParams['special_category'] == Student::SPECIAL_CATEGORY_AGNIVEER_ID_NAVY)){ ?>
                                         <div class="col-12 col-md-4">
                                             <?=
-                                                    $form->field($model, 'associated_program', [
+                                                    $form->field($model, 'trade_id', [
                                                         'template' => "{label}\n <div>{input} </div> \n{hint}\n{error}",
                                                         'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                                                    ->dropDownList(\common\models\ListType::getListTypeDropdown(\common\models\ListType::AGNIVEER_NAVY), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Associated  Program']
-                                                    )->label('<span class="is__form__label--title">Associated Program</span>');
+                                                    ->dropDownList(\common\models\ListType::getListTypeDropdown(\common\models\ListType::AGNIVEER_NAVY), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Stream/Trade']
+                                                    )->label('<span class="is__form__label--title">Stream/Trade</span>');
                                             ?>
                                         </div>
                                          <?php   }  ?>
                                          <?php  if(isset($getParams['special_category']) && ($getParams['special_category'] == Student::SPECIAL_CATEGORY_AGNIVEER_ID_AIRFORCE)){ ?>
                                         <div class="col-12 col-md-4">
                                             <?=
-                                                    $form->field($model, 'associated_program', [
+                                                    $form->field($model, 'trade_id', [
                                                         'template' => "{label}\n <div>{input} </div> \n{hint}\n{error}",
                                                         'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                                                    ->dropDownList(\common\models\ListType::getListTypeDropdown(\common\models\ListType::AGNIVEER_AIRFORCE), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Associated  Program']
-                                                    )->label('<span class="is__form__label--title">Associated Program</span>');
+                                                    ->dropDownList(\common\models\ListType::getListTypeDropdown(\common\models\ListType::AGNIVEER_AIRFORCE), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Stream/Trade']
+                                                    )->label('<span class="is__form__label--title">Stream/Trade</span>');
                                             ?>
                                         </div>
                                    <?php   }  ?>
