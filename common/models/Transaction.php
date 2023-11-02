@@ -131,14 +131,13 @@ class Transaction extends BaseTransaction
                     $logTransaction->status = $changedAttributes['status'] ?? $this->status;
                     $logTransaction->response = $changedAttributes['response'] ?? $this->response;
                     if(!$logTransaction->save()){
-                        echo "hi";
                         print_r($logTransaction->errors);exit;
                     }
                 }
             }
         }
         catch (\Exception $ex) {
-            print_r($ex->getMessage());exit;
+            print_r($ex->getMessage());
         }
 
         return parent::afterSave($insert, $changedAttributes);
