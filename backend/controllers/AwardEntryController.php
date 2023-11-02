@@ -12,6 +12,7 @@ use common\models\search\OndemandAwardSearch;
 use common\models\search\OndemandAwardMediaSearch;
 use common\models\OndemandAward;
 use common\models\Regional;
+use common\models\AuthItem;
 
 class AwardEntryController extends AdminController
 {
@@ -19,7 +20,11 @@ class AwardEntryController extends AdminController
     
     public function beforeAction($action)
     {
-        if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasMakerRole() && !Yii::$app->user->hasVerifierRole()) {
+        // if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasMakerRole() && !Yii::$app->user->hasVerifierRole()) {
+        //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        // }
+
+        if (!Yii::$app->user->can(AuthItem::AWARD_ENTRY)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         
@@ -63,6 +68,9 @@ class AwardEntryController extends AdminController
     
     public function actionImport()
     {
+        if (!Yii::$app->user->can(AuthItem::IMPORT_AWARD_ENTRY)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         ini_set("memory_limit", "-1");
         set_time_limit(0);
         
@@ -84,9 +92,13 @@ class AwardEntryController extends AdminController
 
     public function actionSave($guid = NULL)
     {
-        if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole()) {
+        if (!Yii::$app->user->can(AuthItem::AWARD_ENTRY_EDIT)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
+
+        // if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole()) {
+        //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        // }
         
         if($guid !== NULL) {
             $model = OndemandAward::findByGuid($guid, [
@@ -119,7 +131,10 @@ class AwardEntryController extends AdminController
 
     public function actionDelete($guid)
     {
-        if (!Yii::$app->user->hasModulePermission(Permission::ACADEMIC_YEAR)) {
+        // if (!Yii::$app->user->hasModulePermission(Permission::ACADEMIC_YEAR)) {
+        //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        // }
+        if (!Yii::$app->user->can(AuthItem::AWARD_ENTRY_DELETE)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         $model = AcademicYear::findByGuid($guid, [
@@ -145,10 +160,12 @@ class AwardEntryController extends AdminController
 
     public function actionStatus($guid)
     {
-        if (!Yii::$app->user->hasModulePermission(Permission::ACADEMIC_YEAR)) {
+        // if (!Yii::$app->user->hasModulePermission(Permission::ACADEMIC_YEAR)) {
+        //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        // }
+        if (!Yii::$app->user->can(AuthItem::AWARD_ENTRY_STATUS)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
-        
         try {
             $model = AcademicYear::findByGuid($guid, [
                 'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
@@ -299,6 +316,9 @@ class AwardEntryController extends AdminController
     
     public function actionAwardEntryPrint()
     {
+        if (!Yii::$app->user->can(AuthItem::AWARD_ENTRY_STATUS)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $model = new OndemandAwardSearch;
         $regionalArr = [];
         $OndemandData = $model->search(\Yii::$app->request->queryParams, true);

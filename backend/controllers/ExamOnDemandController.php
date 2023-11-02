@@ -3,11 +3,16 @@
 namespace backend\controllers;
 
 use Yii;
+use common\models\AuthItem;
+
 class ExamOnDemandController extends AdminController
 {
     public function beforeAction($action)
     {
-        if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole()) {
+        // if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole()) {
+        //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        // }
+        if (!Yii::$app->user->hasModulePermission(AuthItem::EXAM_ON_DEMAND)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         return parent::beforeAction($action);
@@ -15,6 +20,9 @@ class ExamOnDemandController extends AdminController
     
     public function actionCreate()
     {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::EXAM_ON_DEMAND_ADD)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $model = new \backend\models\ExamOnDemandForm;
         if (Yii::$app->request->isPost) {           
             if ($model->load(Yii::$app->request->post()) && $model->validate() && $model->save()) {

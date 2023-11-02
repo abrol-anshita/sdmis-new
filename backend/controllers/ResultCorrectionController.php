@@ -6,6 +6,7 @@ use Yii;
 use common\models\ResultCorrection;
 use common\models\caching\ModelCache;
 use common\models\search\ResultCorrectionSearch;
+use common\models\AuthItem;
 
 /**
  * Description of ResultCorrectionmController
@@ -23,7 +24,10 @@ class ResultCorrectionController extends AdminController
      */
     public function beforeAction($action)
     {
-        if (!Yii::$app->user->hasAdminRole()) {
+        // if (!Yii::$app->user->hasAdminRole()) {
+        //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        // }
+        if (!Yii::$app->user->hasModulePermission(AuthItem::RESULT_CORRECTION_VIEW)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         return parent::beforeAction($action);
@@ -50,6 +54,9 @@ class ResultCorrectionController extends AdminController
      */
     public function actionSave($guid = NULL)
     {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::RESULT_CORRECTION_EDIT)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         if ($guid !== NULL) {
             $model = $this->findByModel($guid);
             $model->modified_by = Yii::$app->user->id;
@@ -79,6 +86,9 @@ class ResultCorrectionController extends AdminController
      */
     public function actionDelete($guid)
     {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::RESULT_CORRECTION_DELETE)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $model = $this->findByModel($guid);
             
         try {
@@ -99,6 +109,9 @@ class ResultCorrectionController extends AdminController
      */
     public function actionStatus($guid)
     {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::RESULT_CORRECTION_EDIT)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         try {
             $model = $this->findByModel($guid);
             $status = ($model->is_active == ModelCache::IS_ACTIVE_YES) ? ModelCache::IS_ACTIVE_NO : ModelCache::IS_ACTIVE_YES;

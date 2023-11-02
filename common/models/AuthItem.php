@@ -207,10 +207,33 @@ class AuthItem extends BaseAuthItem
     const UNPAID_STUDENT = 'UNPAID_STUDENT';
     const APPROVED_STUDENT = 'APPROVED_STUDENT';
     const ADDRESS_EXPORT = 'ADDRESS_EXPORT';
+    const STUDENT_ACTIVITY_VIEW = 'STUDENT_ACTIVITY_VIEW';
+
+    const LOG_STUDENT_DELETE_VIEW = 'LOG_STUDENT_DELETE_VIEW';
+    const LOG_STUDENT_EXPORT = 'LOG_STUDENT_EXPORT';
+
+    const LOG_STUDENT_RESULT_CORRECTION_VIEW = 'LOG_STUDENT_RESULT_CORRECTION_VIEW';
+
+    const OTHER_TRANSACTION_VIEW = 'OTHER_TRANSACTION_VIEW';
+
+    const OTP_LOG_VIEW = 'OTP_LOG_VIEW';
     
     const EXAM_CENTER = 'EXAM_CENTR';
     const ADD_EDIT_EXAM_CENTER = 'ADD_EDIT_EXAM_CENTER';
     const DELETE_EXAM_CENTER = 'DELETE_EXAM_CENTER';
+    const VIEW_DETAIL_EXAM_CENTER = 'VIEW_DETAIL_EXAM_CENTER';
+    const VIEW_CALENDER_EXAM_CENTER = 'VIEW_CALENDER_EXAM_CENTER';
+    const CREATE_CALENDER_EXAM_CENTER = 'CREATE_CALENDER_EXAM_CENTER';
+    const TODAY_EXAM = 'TODAY_EXAM';
+    const EXAM_SEATS = 'EXAM_SEATS';
+
+    const EXAM_CENTER_PRACTICAL = 'EXAM_CENTER_PRACTICAL';
+    const EXAM_CENTER_PRACTICAL_CREATE_EDIT = 'EXAM_CENTER_PRACTICAL_CREATE_EDIT';
+    const EXAM_CENTER_PRACTICAL_VIEW = 'EXAM_CENTER_PRACTICAL_VIEW';
+    const EXAM_CENTER_PRACTICAL_DELETE = 'EXAM_CENTER_PRACTICAL_DELETE';
+    const EXAM_CENTER_PRACTICAL_EXAM_SEATS = 'EXAM_CENTER_PRACTICAL_EXAM_SEATS';
+    const EXAM_CENTER_PRACTICAL_CREATE_CALENDER = 'EXAM_CENTER_PRACTICAL_CREATE_CALENDER';
+    const EXAM_CENTER_PRACTICAL_VIEW_CALENDER = 'EXAM_CENTER_PRACTICAL_VIEW_CALENDER';
     
     CONST REGIONAL_CENTER = 'REGIONAL_CENTER';
     CONST ADD_EDIT_REGIONAL_CENTER = 'ADD_EDIT_REGIONAL_CENTER';
@@ -220,9 +243,6 @@ class AuthItem extends BaseAuthItem
     const ADD_EDIT_STUDY_CENTER = 'ADD_EDIT_STUDY_CENTER';
     const IMPORT_STUDY_CENTER = 'IMPORT_STUDY_CENTER';
     
-    const AWARD_ENTRY = 'AWARD_ENTRY';
-    const IMPORT_AWARD_ENTRY = 'IMPORT_AWARD_ENTRY';
-
     const SUBJECT_EXPERT = 'SUBJECT_EXPERT';
     const ADD_EDIT_SUBJECT_EXPERT = 'ADD_EDIT_SUBJECT_EXPERT';
     const DELETE_SUBJECT_EXPERT = 'DELETE_SUBJECT_EXPERT';
@@ -262,6 +282,60 @@ class AuthItem extends BaseAuthItem
     const EVENT_ADD = 'EVENT_ADD';
     const EVENT_EDIT = 'EVENT_EDIT';
     const EVENT_DELETE = 'EVENT_DELETE';
+
+    const AWARD_ENTRY = 'AWARD_ENTRY';
+    const IMPORT_AWARD_ENTRY = 'IMPORT_AWARD_ENTRY';
+    const AWARD_ENTRY_EDIT = 'AWARD_ENTRY_EDIT';
+    const AWARD_ENTRY_DELETE = 'AWARD_ENTRY_DELETE';
+    const AWARD_ENTRY_STATUS = 'AWARD_ENTRY_STATUS';
+    const AWARD_ENTRY_PRINT = 'AWARD_ENTRY_PRINT';
+
+    const DASHBOARD_NOTIFICATION_VIEW = 'DASHBOARD_NOTIFICATION_VIEW';
+    const DASHBOARD_NOTIFICATION_ADD = 'DASHBOARD_NOTIFICATION_ADD';
+    const DASHBOARD_NOTIFICATION_DELETE = 'DASHBOARD_NOTIFICATION_DELETE';
+    const DASHBOARD_NOTIFICATION_EDIT = 'DASHBOARD_NOTIFICATION_EDIT';
+
+    const EXAM_ON_DEMAND = 'EXAM_ON_DEMAND';
+    const EXAM_ON_DEMAND_ADD = 'EXAM_ON_DEMAND_ADD';
+
+    const LAB_PRACTICAL = 'LAB_PRACTICAL';
+    const LAB_PRACTICAL_VIEW = 'LAB_PRACTICAL_VIEW';
+    const LAB_PRACTICAL_EDIT = 'LAB_PRACTICAL_EDIT';
+    const LAB_PRACTICAL_DELETE = 'LAB_PRACTICAL_DELETE';
+
+    const REFUND_VIEW = 'REFUND_VIEW';
+    const EXPORT_REFUND_TRANSACTIONS = 'EXPORT_REFUND_TRANSACTIONS';
+    const INITIATE_REFUND = 'INITIATE_REFUND';
+    const REFUND_SUMMARY = 'REFUND_SUMMARY';
+    const SCHEDULE_TRANSACTIONS = 'SCHEDULE_TRANSACTIONS';
+
+    const RESULT_CORRECTION_VIEW = 'RESULT_CORRECTION_VIEW';
+    const RESULT_CORRECTION_EDIT = 'RESULT_CORRECTION_EDIT';
+    const RESULT_CORRECTION_DELETE = 'RESULT_CORRECTION_DELETE';
+
+    const STUDENT_RESULT_VIEW = 'STUDENT_RESULT_VIEW';
+    const STUDENT_RESULT_EXPORT = 'STUDENT_RESULT_EXPORT';
+
+    const STUDENT_RESULT_CORRECTION_VIEW = 'STUDENT_RESULT_CORRECTION_VIEW';
+    const STUDENT_RESULT_CORRECTION_EDIT = 'STUDENT_RESULT_CORRECTION_EDIT';
+    const STUDENT_RESULT_CORRECTION_SEND_MESSAGE = 'STUDENT_RESULT_CORRECTION_SEND_MESSAGE';
+    const STUDENT_RESULT_CORRECTION_CALL_STUDENT = 'STUDENT_RESULT_CORRECTION_CALL_STUDENT';
+    const STUDENT_RESULT_CORRECTION_SEND_EMAIL = 'STUDENT_RESULT_CORRECTION_SEND_EMAIL';
+    const STUDENT_RESULT_CORRECTION_VERIFY = 'STUDENT_RESULT_CORRECTION_VERIFY';
+    const STUDENT_RESULT_CORRECTION_ASSIGN_TO_USER = 'STUDENT_RESULT_CORRECTION_ASSIGN_TO_USER';
+    const STUDENT_RESULT_CORRECTION_BULK_ASSIGN_TO_USER = 'STUDENT_RESULT_CORRECTION_BULK_ASSIGN_TO_USER';
+    const STUDENT_RESULT_CORRECTION_REJECT = 'STUDENT_RESULT_CORRECTION_REJECT';
+    const STUDENT_RESULT_CORRECTION_FORWARD_TO_SPOT_EVALUATION = 'STUDENT_RESULT_CORRECTION_FORWARD_TO_SPOT_EVALUATION';
+    const STUDENT_RESULT_CORRECTION_FINAL_COMMENTS = 'STUDENT_RESULT_CORRECTION_FINAL_COMMENTS';
+    const STUDENT_RESULT_CORRECTION_PRINT = 'STUDENT_RESULT_CORRECTION_PRINT';
+    const STUDENT_RESULT_CORRECTION_HISTORY = 'STUDENT_RESULT_CORRECTION_HISTORY';
+    const LOG_STUDENT_RESULT_CORRECTION = 'LOG_STUDENT_RESULT_CORRECTION';
+
+    const STUDENT_SUBJECT_TMA_LOG = 'STUDENT_SUBJECT_TMA_LOG';
+
+    const VIDEO_GALLERY_VIEW = 'VIDEO_GALLERY_VIEW';
+    const VIDEO_GALLERY_EDIT = 'VIDEO_GALLERY_EDIT';
+    const VIDEO_GALLERY_DELETE = 'VIDEO_GALLERY_DELETE';
 
     public function behaviors()
     {
@@ -462,6 +536,12 @@ class AuthItem extends BaseAuthItem
                 self::COURSE_GROUP_SUBJECT_EDIT => ucwords(strtolower(str_replace('_', ' ', self::COURSE_GROUP_SUBJECT_EDIT))),
                 self::COURSE_GROUP_SUBJECT_DELETE => ucwords(strtolower(str_replace('_', ' ', self::COURSE_GROUP_SUBJECT_DELETE))),
             ],
+            self::COURSE_MEDIUM => [
+                self::COURSE_MEDIUM_VIEW => ucwords(strtolower(str_replace('_', ' ', self::COURSE_MEDIUM_VIEW))),
+                self::COURSE_MEDIUM_ADD => ucwords(strtolower(str_replace('_', ' ', self::COURSE_MEDIUM_ADD))),
+                self::COURSE_MEDIUM_EDIT => ucwords(strtolower(str_replace('_', ' ', self::COURSE_MEDIUM_EDIT))),
+                self::COURSE_MEDIUM_DELETE => ucwords(strtolower(str_replace('_', ' ', self::COURSE_MEDIUM_DELETE))),
+            ],
             self::EVENT => [
                 self::EVENT_VIEW => ucwords(strtolower(str_replace('_', ' ', self::EVENT_VIEW))),
                 self::EVENT_ADD => ucwords(strtolower(str_replace('_', ' ', self::EVENT_ADD))),
@@ -539,6 +619,11 @@ class AuthItem extends BaseAuthItem
                 self::ACCOUNT_HEAD_ADD => ucwords(strtolower(str_replace('_', ' ', self::ACCOUNT_HEAD_ADD))),
                 self::ACCOUNT_HEAD_EDIT => ucwords(strtolower(str_replace('_', ' ', self::ACCOUNT_HEAD_EDIT))),
                 self::ACCOUNT_HEAD_DELETE => ucwords(strtolower(str_replace('_', ' ', self::ACCOUNT_HEAD_DELETE))),
+            ],
+            self::LAB_PRACTICAL => [
+                self::LAB_PRACTICAL_VIEW => ucwords(strtolower(str_replace('_', ' ', self::LAB_PRACTICAL_VIEW))),
+                self::LAB_PRACTICAL_EDIT => ucwords(strtolower(str_replace('_', ' ', self::LAB_PRACTICAL_EDIT))),
+                self::LAB_PRACTICAL_DELETE => ucwords(strtolower(str_replace('_', ' ', self::LAB_PRACTICAL_DELETE))),
             ],
         ];
 
@@ -628,7 +713,8 @@ class AuthItem extends BaseAuthItem
             self::RESTORE_STUDENT => 'RestoreS tudent',
             self::CHANGE_PASSWORD_STUDENT => 'Change Password Student',
             self::TRANSACTION => 'Access Transaction Module',
-            self::ADDRESS_EXPORT => 'Address Export'
+            self::ADDRESS_EXPORT => 'Address Export',
+            self::STUDENT_ACTIVITY_VIEW => 'Student Activity View',
         ];
 
         return !empty($key) ? $permission[$key] : $permission;
@@ -649,6 +735,186 @@ class AuthItem extends BaseAuthItem
             self::BULK_REJECT_ESERVICE => 'Bulk Reject Eservice',
             self::BULK_SMS_ESERVICE => 'Bulk SMS Student Eservice',
             self::BULK_EMAIL_ESERVICE => 'Bulk Email Student Eservice'
+        ];
+
+        return !empty($key) ? $permission[$key] : $permission;
+    }
+
+    public static function getAwardEntryPermissionArr($key = null)
+    {
+        $permission = [
+            self::AWARD_ENTRY => 'AWARD ENTRY',
+            self::AWARD_ENTRY_EDIT => 'AWARD ENTRY EDIT',
+            self::AWARD_ENTRY_DELETE => 'AWARD ENTRY DELETE',
+            self::AWARD_ENTRY_STATUS => 'AWARD ENTRY STATUS',
+            self::AWARD_ENTRY_PRINT => 'AWARD ENTRY PRINT',
+            self::IMPORT_AWARD_ENTRY => 'IMPORT AWARD ENTRY',
+        ];
+
+        return !empty($key) ? $permission[$key] : $permission;
+    }
+
+    public static function getDashboardNotificationPermissionArr($key = null)
+    {
+        $permission = [
+            self::DASHBOARD_NOTIFICATION_VIEW => 'DASHBOARD NOTIFICATION VIEW',
+            self::DASHBOARD_NOTIFICATION_ADD => 'DASHBOARD NOTIFICATION ADD',
+            self::DASHBOARD_NOTIFICATION_DELETE => 'DASHBOARD NOTIFICATION DELETE',
+            self::DASHBOARD_NOTIFICATION_EDIT => 'DASHBOARD NOTIFICATION EDIT',
+        ];
+
+        return !empty($key) ? $permission[$key] : $permission;
+    }
+
+    public static function getExamCentrePermissionArr($key = null)
+    {
+        $permission = [
+            self::EXAM_CENTER => 'EXAM CENTR',
+            self::ADD_EDIT_EXAM_CENTER => 'ADD EDIT EXAM CENTER',
+            self::DELETE_EXAM_CENTER => 'DELETe EXAM CENTER',
+            self::VIEW_DETAIL_EXAM_CENTER => 'VIEW DETAIL EXAM CENTER',
+            self::VIEW_CALENDER_EXAM_CENTER => 'VIEW CALENDER EXAM CENTER',
+            self::CREATE_CALENDER_EXAM_CENTER => 'CREATe CALENDER EXAM CENTER',
+            self::TODAY_EXAM => 'TODAY EXAM',
+            self::EXAM_SEATS => 'EXAM SEATS',
+        ];
+
+        return !empty($key) ? $permission[$key] : $permission;
+    }
+
+    public static function getExamCentrePracticalPermissionArr($key = null)
+    {
+        $permission = [
+            self::EXAM_CENTER_PRACTICAL => 'EXAM CENTER PRACTICAL',
+            self::EXAM_CENTER_PRACTICAL_CREATE_EDIT => 'EXAM CENTER PRACTICAL CREATE',
+            self::EXAM_CENTER_PRACTICAL_VIEW => 'EXAM CENTER PRACTICAL VIEW',
+            self::EXAM_CENTER_PRACTICAL_DELETE => 'EXAM CENTER PRACTICAL DELETE',
+            self::EXAM_CENTER_PRACTICAL_EXAM_SEATS => 'EXAM CENTER PRACTICAL EXAM SEATS',
+            self::EXAM_CENTER_PRACTICAL_CREATE_CALENDER => 'EXAM CENTER PRACTICAL CREATE CALENDER',
+            self::EXAM_CENTER_PRACTICAL_VIEW_CALENDER => 'EXAM CENTER PRACTICAL VIEW CALENDER',
+        ];
+
+        return !empty($key) ? $permission[$key] : $permission;
+    }
+
+    public static function getExamOnDemandPermissionArr($key = null)
+    {
+        $permission = [
+            self::EXAM_ON_DEMAND => 'EXAM ON DEMAND',
+            self::EXAM_ON_DEMAND_ADD => 'EXAM ON DEMAND ADD',
+        ];
+
+        return !empty($key) ? $permission[$key] : $permission;
+    }
+
+    public static function getLogStudentDeletePermissionArr($key = null)
+    {
+        $permission = [
+            self::LOG_STUDENT_DELETE_VIEW => 'LOG STUDENT DELETE VIEW',
+            self::LOG_STUDENT_EXPORT => 'LOG STUDENT EXPORT',
+        ];
+
+        return !empty($key) ? $permission[$key] : $permission;
+    }
+
+    public static function getLogStudentResultCorrectionPermissionArr($key = null)
+    {
+        $permission = [
+            self::LOG_STUDENT_RESULT_CORRECTION_VIEW => 'LOG STUDENT RESULT CORRECTION VIEW',
+        ];
+
+        return !empty($key) ? $permission[$key] : $permission;
+    }
+
+    public static function getOtherTransactionsPermissionArr($key = null)
+    {
+        $permission = [
+            self::OTHER_TRANSACTION_VIEW => 'OTHER TRANSACTION VIEW',
+        ];
+
+        return !empty($key) ? $permission[$key] : $permission;
+    }
+
+    public static function getLogOtpPermissionArr($key = null)
+    {
+        $permission = [
+            self::OTP_LOG_VIEW => 'OTP LOG VIEW',
+        ];
+
+        return !empty($key) ? $permission[$key] : $permission;
+    }
+
+    public static function getRefundPermissionArr($key = null)
+    {
+        $permission = [
+            self::REFUND_VIEW => 'REFUND VIEW',
+            self::EXPORT_REFUND_TRANSACTIONS => 'EXPORT REFUND TRANSACTIONS',
+            self::INITIATE_REFUND => 'INITIATE REFUND',
+            self::REFUND_SUMMARY => 'REFUND SUMMARY',
+            self::SCHEDULE_TRANSACTIONS => 'SCHEDULE TRANSACTIONS',
+        ];
+
+        return !empty($key) ? $permission[$key] : $permission;
+    }
+
+    public static function getResultCorrectionPermissionArr($key = null)
+    {
+        $permission = [
+            self::RESULT_CORRECTION_VIEW => 'RESULT CORRECTION VIEW',
+            self::RESULT_CORRECTION_EDIT => 'RESULT CORRECTION EDIT',
+            self::RESULT_CORRECTION_DELETE => 'RESULT CORRECTION DELETE',
+        ];
+
+        return !empty($key) ? $permission[$key] : $permission;
+    }
+
+    public static function getStudentResultPermissionArr($key = null)
+    {
+        $permission = [
+            self::STUDENT_RESULT_VIEW => 'STUDENT RESULT VIEW',
+            self::STUDENT_RESULT_EXPORT => 'STUDENT RESULT EXPORT',
+        ];
+
+        return !empty($key) ? $permission[$key] : $permission;
+    }
+
+    public static function getStudentResultCorrectionPermissionArr($key = null)
+    {
+        $permission = [
+            self::STUDENT_RESULT_CORRECTION_VIEW => 'STUDENT RESULT CORRECTION VIEW',
+            self::STUDENT_RESULT_CORRECTION_EDIT => 'STUDENT RESULT CORRECTION EDIT',
+            self::STUDENT_RESULT_CORRECTION_SEND_MESSAGE => 'SEND MESSAGE',
+            self::STUDENT_RESULT_CORRECTION_CALL_STUDENT => 'CALL STUDENT',
+            self::STUDENT_RESULT_CORRECTION_SEND_EMAIL => 'SEND EMAIL',
+            self::STUDENT_RESULT_CORRECTION_VERIFY => 'VERIFY',
+            self::STUDENT_RESULT_CORRECTION_ASSIGN_TO_USER => 'ASSIGN TO USER',
+            self::STUDENT_RESULT_CORRECTION_BULK_ASSIGN_TO_USER => 'BULK ASSIGN TO USER',
+            self::STUDENT_RESULT_CORRECTION_REJECT => 'REJECT',
+            self::STUDENT_RESULT_CORRECTION_FORWARD_TO_SPOT_EVALUATION => 'FORWARD TO SPOT EVALUATION',
+            self::STUDENT_RESULT_CORRECTION_FINAL_COMMENTS => 'FINAL COMMENTS',
+            self::STUDENT_RESULT_CORRECTION_PRINT => 'PRINT',
+            self::STUDENT_RESULT_CORRECTION_HISTORY => 'HISTORY VIEW',
+            self::LOG_STUDENT_RESULT_CORRECTION => 'LOG STUDENT RESULT CORRECTION',
+        ];
+
+        return !empty($key) ? $permission[$key] : $permission;
+    }
+
+    public static function getStudentSubjectTmaLogPermissionArr($key = null)
+    {
+        $permission = [
+            self::STUDENT_SUBJECT_TMA_LOG => 'STUDENT SUBJECT TMA LOG',
+        ];
+
+        return !empty($key) ? $permission[$key] : $permission;
+    }
+
+    public static function getVideoGalleryPermissionArr($key = null)
+    {
+        $permission = [
+            self::VIDEO_GALLERY_VIEW => 'VIDEO GALLERY VIEW',
+            self::VIDEO_GALLERY_EDIT => 'VIDEO GALLERY EDIT',
+            self::VIDEO_GALLERY_DELETE => 'VIDEO GALLERY DELETE',
         ];
 
         return !empty($key) ? $permission[$key] : $permission;

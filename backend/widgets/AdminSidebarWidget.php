@@ -592,28 +592,30 @@ class AdminSidebarWidget extends Widget
             'url' => Url::toRoute(['/transaction/index']),
             'name' => 'Transaction Status',
         ];
-        $this->menu['award-entry'] = [
-            'icon' => 'fa fa-trophy',
-            'url' => 'javascript:void()',
-            'name' => 'Award Entry',
-            'children' => [
-                [
-                    'icon' => 'fa fa-angle-double-right',
-                    'url' => Url::toRoute(['/award-entry/import']),
-                    'name' => 'Import',
+        if (Yii::$app->user->hasModulePermission(AuthItem::AWARD_ENTRY)) {
+            $this->menu['award-entry'] = [
+                'icon' => 'fa fa-trophy',
+                'url' => 'javascript:void()',
+                'name' => 'Award Entry',
+                'children' => [
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/award-entry/import']),
+                        'name' => 'Import',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/award-entry/index']),
+                        'name' => 'Summary',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/award-entry/media-index']),
+                        'name' => 'Uploaded File Summary',
+                    ],
                 ],
-                [
-                    'icon' => 'fa fa-angle-double-right',
-                    'url' => Url::toRoute(['/award-entry/index']),
-                    'name' => 'Summary',
-                ],
-                [
-                    'icon' => 'fa fa-angle-double-right',
-                    'url' => Url::toRoute(['/award-entry/media-index']),
-                    'name' => 'Uploaded File Summary',
-                ],
-            ],
-        ];
+            ];
+        }
 
         $this->menu['report'] = [
             'icon' => 'fa fa-list-alt',

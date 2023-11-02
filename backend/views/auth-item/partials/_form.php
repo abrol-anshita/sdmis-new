@@ -124,6 +124,22 @@ $this->registerJs('UserController.permission();');
             <?= $this->render('_regional-centre-permission.php', ['selectedPermission' => $selectedPermission]) ?>
             <?= $this->render('_sub-permission.php', ['selectedPermission' =>  $selectedPermission]) ?>
             <?= $this->render('_student-eservice-permission.php', ['selectedPermission' =>  $selectedPermission]) ?>
+            <?= $this->render('_award-entry-permission.php', ['selectedPermission' =>  $selectedPermission]) ?>
+            <?= $this->render('_dashboard-notification-permission.php', ['selectedPermission' =>  $selectedPermission]) ?>
+            <?= $this->render('_exam-centre-permission.php', ['selectedPermission' =>  $selectedPermission]) ?>
+            <?= $this->render('_exam-centre-practical-permission.php', ['selectedPermission' =>  $selectedPermission]) ?>
+            <?= $this->render('_exam-on-demand-permission.php', ['selectedPermission' =>  $selectedPermission]) ?>
+            <?= $this->render('_log-student-delete-permission.php', ['selectedPermission' =>  $selectedPermission]) ?>
+            <?= $this->render('_result-correction-permission.php', ['selectedPermission' =>  $selectedPermission]) ?>
+            <?= $this->render('_log-student-result-correction-permission.php', ['selectedPermission' =>  $selectedPermission]) ?>
+            <?= $this->render('_student-result-permission.php', ['selectedPermission' =>  $selectedPermission]) ?>
+            <?= $this->render('_student-result-correction-permission.php', ['selectedPermission' =>  $selectedPermission]) ?>
+            <?= $this->render('_other-transaction-permission.php', ['selectedPermission' =>  $selectedPermission]) ?>
+            <?= $this->render('_otp-log-permission.php', ['selectedPermission' =>  $selectedPermission]) ?>
+            <?= $this->render('_refund-permission.php', ['selectedPermission' =>  $selectedPermission]) ?>
+            <?= $this->render('_student-subject-tma-log-permission.php', ['selectedPermission' =>  $selectedPermission]) ?>
+            <?= $this->render('_video-gallery-permission.php', ['selectedPermission' =>  $selectedPermission]) ?>
+
         </div>
     <?php endif; ?>
 

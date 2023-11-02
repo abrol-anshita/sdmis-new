@@ -5,6 +5,7 @@ namespace backend\controllers;
 use Yii;
 use common\models\StudentResul;
 use common\models\caching\ModelCache;
+use common\models\AuthItem;
 
 /**
  * Description of StudentResultController
@@ -14,6 +15,14 @@ use common\models\caching\ModelCache;
 class StudentResultController extends AdminController
 {
     protected $studyCenterId = NULL;
+
+    public function beforeAction($action)
+    {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::STUDENT_RESULT_VIEW)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        return parent::beforeAction($action);
+    }
 
     public function actionStudentResult()
     {
@@ -31,6 +40,9 @@ class StudentResultController extends AdminController
 
     public function actionExport()
     {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::STUDENT_RESULT_EXPORT)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         try {
             $model = new \common\models\search\StudentResultGradesSearch;
             $model->study_center_id = $this->studyCenterId;
@@ -90,6 +102,9 @@ class StudentResultController extends AdminController
     
     public function actionPdfExport()
     {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::STUDENT_RESULT_EXPORT)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $this->layout = false;
         $model = new \common\models\search\StudentResultGradesSearch;
             $model->study_center_id = $this->studyCenterId;

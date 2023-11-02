@@ -5,6 +5,7 @@ namespace backend\controllers;
 use Yii;
 use common\models\LogStudentDelete;
 use common\models\search\LogStudentDeleteSearch;
+use common\models\AuthItem;
 
 
 /**
@@ -16,7 +17,10 @@ class LogStudentDeleteController extends AdminController
 {
     public function beforeAction($action)
     {
-        if (!Yii::$app->user->hasAdminRole()) {
+        // if (!Yii::$app->user->hasAdminRole()) {
+        //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        // }
+        if (!Yii::$app->user->hasModulePermission(AuthItem::LOG_STUDENT_DELETE_VIEW)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         
@@ -36,6 +40,9 @@ class LogStudentDeleteController extends AdminController
     
     public function actionExport()
     {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::LOG_STUDENT_EXPORT)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         try {
             $model = new \common\models\search\LogStudentDeleteSearch;
             $searchParams = \Yii::$app->request->queryParams;

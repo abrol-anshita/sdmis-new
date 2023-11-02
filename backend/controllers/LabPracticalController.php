@@ -6,12 +6,16 @@ use common\models\LabPractical;
 use common\models\caching\ModelCache;
 use common\models\search\LabPracticalSearch;
 use yii\web\UploadedFile;
+use common\models\AuthItem;
 
 class LabPracticalController extends AdminController
 {
     public function beforeAction($action)
     {
-        if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole()&& !Yii::$app->user->hasOnDemandMakerRole()) {
+        // if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole()&& !Yii::$app->user->hasOnDemandMakerRole()) {
+        //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        // }
+        if (!Yii::$app->user->hasModulePermission(AuthItem::LAB_PRACTICAL_VIEW)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         return parent::beforeAction($action);
@@ -29,7 +33,9 @@ class LabPracticalController extends AdminController
     
     public function actionSave($guid = NULL)
     {
-        
+        if (!Yii::$app->user->hasModulePermission(AuthItem::LAB_PRACTICAL_EDIT)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        } 
         if($guid !== NULL) {
             $model = LabPractical::findByGuid($guid, [
                 'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
@@ -68,6 +74,9 @@ class LabPracticalController extends AdminController
     
     public function actionDelete($guid)
     {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::LAB_PRACTICAL_DELETE)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        } 
         $model = LabPractical::findByGuid($guid, [
             'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
         ]);

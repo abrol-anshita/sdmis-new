@@ -5,7 +5,7 @@ namespace backend\controllers;
 use Yii;
 use common\models\OtherTransaction;
 use common\models\caching\ModelCache;
-
+use common\models\AuthItem;
 
 /**
  * Description of OtherTransactionController
@@ -16,8 +16,8 @@ class OtherTransactionController extends AdminController
 {
     public function beforeAction($action)
     {
-        if (!Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasAdminRole()) {
-            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
+        if (!Yii::$app->user->hasModulePermission(AuthItem::OTHER_TRANSACTION_VIEW)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         return parent::beforeAction($action);
     }

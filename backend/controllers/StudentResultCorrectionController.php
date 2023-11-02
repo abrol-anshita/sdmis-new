@@ -11,6 +11,7 @@ use common\models\StudentResultCorrection;
 use common\models\StudentResultCorrectionDocument;
 use yii\web\UploadedFile;
 use yii\helpers\ArrayHelper;
+use common\models\AuthItem;
 
 /**
  * Description of StudentResultCorrectionController
@@ -23,6 +24,14 @@ class StudentResultCorrectionController extends AdminController
     protected $regionalCode = NULL;
     protected $mappedCode = NULL;
     
+    public function beforeAction($action)
+    {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::STUDENT_RESULT_CORRECTION_VIEW)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        return parent::beforeAction($action);
+    }
+
     public function actionIndex()
     {
         $searchModel = new \common\models\search\StudentResultCorrectionSearch();
@@ -45,6 +54,9 @@ class StudentResultCorrectionController extends AdminController
      */
     public function actionStatus($guid)
     {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::STUDENT_RESULT_CORRECTION_EDIT)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         try {
             $model = StudentResultCorrection::findByGuid($guid, [
                 'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
@@ -91,6 +103,9 @@ class StudentResultCorrectionController extends AdminController
      */
     public function actionSendMessage()
     {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::STUDENT_RESULT_CORRECTION_SEND_MESSAGE)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $postParams = Yii::$app->request->post();
         if (empty($postParams['students']) || empty($postParams['message'])) {
             throw new \components\exceptions\AppException("Sorry student(s) or message can not be empty.");
@@ -147,6 +162,9 @@ class StudentResultCorrectionController extends AdminController
      */
     public function actionCallStudent()
     {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::STUDENT_RESULT_CORRECTION_CALL_STUDENT)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $guid = Yii::$app->request->post('guid');
         if (empty($guid)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
@@ -174,6 +192,9 @@ class StudentResultCorrectionController extends AdminController
       */
     public function actionSendEmail()
     {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::STUDENT_RESULT_CORRECTION_SEND_EMAIL)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $postParams = Yii::$app->request->post();
         
         if (empty($postParams['students'])) {
@@ -227,6 +248,9 @@ class StudentResultCorrectionController extends AdminController
      */
     public function actionView($guid)
     {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::STUDENT_RESULT_CORRECTION_VIEW)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $model = $this->findByModel($guid);
         $actionUrl = "student/view-details";
         $historyUrl = 'history'; 
@@ -249,6 +273,9 @@ class StudentResultCorrectionController extends AdminController
      */
     public function actionVerifyStudentResultCorrection($guid)
     {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::STUDENT_RESULT_CORRECTION_VERIFY)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $title = "Verify Student Result Correction Request";
         
         $model = new \backend\models\VerifyStudentResultCorrectionForm;
@@ -353,6 +380,9 @@ class StudentResultCorrectionController extends AdminController
      */
     public function actionAssignToUser()
     {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::STUDENT_RESULT_CORRECTION_ASSIGN_TO_USER)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $postParams = Yii::$app->request->post();
         if(empty($postParams['userid'])){
             throw new \components\exceptions\AppException("Invalid User or No User selected");
@@ -388,6 +418,9 @@ class StudentResultCorrectionController extends AdminController
 
     public function actionBulkAssignToUser()
     {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::STUDENT_RESULT_CORRECTION_BULK_ASSIGN_TO_USER)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $postParams = Yii::$app->request->post();
     
         if (!isset($postParams['students']) || empty($postParams['students'])) {
@@ -467,6 +500,9 @@ class StudentResultCorrectionController extends AdminController
      */
     public function actionPrintForm($guid)
     {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::STUDENT_RESULT_CORRECTION_PRINT)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $paymentDetails = \common\models\StudentResultCorrection::getTransactionDetails($guid);
         $studentresultcorrectionmodel = StudentResultCorrection::findByGuid($guid);
         
@@ -476,6 +512,9 @@ class StudentResultCorrectionController extends AdminController
     
     public function actionHistory($guid)
     {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::STUDENT_RESULT_CORRECTION_HISTORY)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $params['selectCols'] = array('id', 'enrollment_no', 'reference_no', 'name', 'course_code', 'block_code', 'academic_year_code', 'stream_code', 'regional_code', 'pay_status');
         $studentModel = \common\models\Student::findByGuid($guid, $params);
         $searchModel = new \common\models\search\StudentResultCorrectionSearch();
@@ -496,6 +535,9 @@ class StudentResultCorrectionController extends AdminController
      */
     public function actionLogStudentResultCorrection($guid)
     {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::LOG_STUDENT_RESULT_CORRECTION)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $model = $this->findByModel($guid);
         $searchModel = new \common\models\search\LogStudentResultCorrectionSearch;
         $searchModel->student_result_correction_id = $model->id;
@@ -514,6 +556,9 @@ class StudentResultCorrectionController extends AdminController
      */
     public function actionRejectRequest()
     {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::STUDENT_RESULT_CORRECTION_REJECT)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $postParams = Yii::$app->request->post();
         if (empty($postParams['requestGuid'])) {
             throw new \components\exceptions\AppException("Oops! You trying to update request doesn't exist.");
@@ -569,7 +614,9 @@ class StudentResultCorrectionController extends AdminController
      */
     public function actionForwardToSpotEvaluation()
     {        
-        
+        if (!Yii::$app->user->hasModulePermission(AuthItem::STUDENT_RESULT_CORRECTION_FORWARD_TO_SPOT_EVALUATION)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $postParams = Yii::$app->request->post();
         //echo "<pre>";print_r($postParams);exit;
         if ((!isset($postParams['requestGuid']) || empty($postParams['requestGuid']))) {
@@ -658,7 +705,9 @@ class StudentResultCorrectionController extends AdminController
 //    }  
     
     public function actionGiveFinalComments($guid){
-        
+        if (!Yii::$app->user->hasModulePermission(AuthItem::STUDENT_RESULT_CORRECTION_FINAL_COMMENTS)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $title = "Give Final Comments";
         $model = new \backend\models\GiveFinalCommentForm();
         
