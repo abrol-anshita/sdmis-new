@@ -103,7 +103,7 @@ class StudentController extends \backend\controllers\AdminController
         }
 
         if ( Yii::$app->user->hasStudyCenterRole()) {
-            array_push($allowActions, 'allocated-and-un-evaluated-tma', 'bulk-un-allocate-student-tma', 'payment-history', 'study-material-dispatch', 'study-center-list', 'pcp-schedule-student-count', 'batch', 'calendar', 'edit-profile', 'renewal', 'accreditation-save', 'tma-student-subject-list', 'tma-mapped-student-subject-list');
+            array_push($allowActions, 'allocated-and-un-evaluated-tma', 'bulk-un-allocate-student-tma', 'payment-history', 'study-material-dispatch', 'study-center-list', 'pcp-schedule-student-count', 'batch', 'calendar', 'edit-profile', 'renewal', 'accreditation-save', 'tma-student-subject-list', 'tma-mapped-student-subject-list', 'bulk-payment', 'bulk-payment-select-student-subjects', 'bulk-payment-exam-fee');
         }
 
         if (Yii::$app->user->hasNodalCenterRole() || Yii::$app->user->hasStudyCenterRole()) {
@@ -128,7 +128,7 @@ class StudentController extends \backend\controllers\AdminController
         }
 
         if(Yii::$app->user->hasProjectManagerJEURole() || Yii::$app->user->hasProjectManagerRole()){
-            array_push($allowActions, 'index', 'approved', 'unpaid', 'paid', 'view-details','bulk-payment', 'bulk-payment-select-student-subjects', 'bulk-payment-exam-fee');
+            array_push($allowActions, 'index', 'approved', 'unpaid', 'paid', 'view-details', 'bulk-payment', 'bulk-payment-select-student-subjects', 'bulk-payment-exam-fee');
         }
 
         // print_r($allowActions);die;
