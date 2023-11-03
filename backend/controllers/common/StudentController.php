@@ -128,8 +128,10 @@ class StudentController extends \backend\controllers\AdminController
         }
 
         if(Yii::$app->user->hasProjectManagerJEURole() || Yii::$app->user->hasProjectManagerRole()){
-            $allowActions = ['index', 'approved', 'unpaid', 'paid', 'view-details'];
+            array_push($allowActions, 'index', 'approved', 'unpaid', 'paid', 'view-details','bulk-payment', 'bulk-payment-select-student-subjects', 'bulk-payment-exam-fee');
         }
+
+        // print_r($allowActions);die;
 
         if (Yii::$app->user->hasTocManagerRole()){
             $allowActions = ['index', 'view-details'];
