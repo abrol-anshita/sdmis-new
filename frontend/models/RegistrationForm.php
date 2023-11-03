@@ -409,8 +409,9 @@ class RegistrationForm extends \yii\base\Model
             ],
             [
                 'signature', 'required', 'when' => function ($model) {
-                    return $model->isSignatureUpload === 0;
-                }, 'whenClient' => "function (attribute, value) {
+                    return $model->isSignatureUpload === 0 && 
+                            !in_array(Yii::$app->student->identity->is_special_category, [Student::SPECIAL_CATEGORY_AGNIVEER_ID_AIRFORCE,Student::SPECIAL_CATEGORY_AGNIVEER_ID_NAVY,Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY]);
+                    }, 'whenClient' => "function (attribute, value) {
                 return $('#registrationform-issignatureupload').val() === '0';
                 }", 'on' => self::SCENARIO_DOCUMENT_UPLOAD
             ],

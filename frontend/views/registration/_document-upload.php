@@ -132,6 +132,7 @@ $form = ActiveForm::begin([
                                             <?php } ?>
                                             <?= $form->field($model, 'isPhotoUpload')->hiddenInput()->label(false); ?>
                                         </div>
+                                         <?php if (!in_array(Yii::$app->student->identity->is_special_category, [Student::SPECIAL_CATEGORY_AGNIVEER_ID_AIRFORCE,Student::SPECIAL_CATEGORY_AGNIVEER_ID_NAVY,Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY])): ?>
                                         <div class="col-12 document__withdata">
                                             <?php
                                             if ($isEligible && !in_array(Yii::$app->student->identity->application_status, $studentAppStatus) &&
@@ -185,6 +186,7 @@ $form = ActiveForm::begin([
                                             <?php } ?>
                                             <?= $form->field($model, 'isSignatureUpload')->hiddenInput()->label(false); ?>
                                         </div>
+                                                <?php endif; ?>
                                         <div class="col-12 document__withdata">
                                             <?php
                                             if ($isEligible && !in_array(Yii::$app->student->identity->application_status, $studentAppStatus) &&
@@ -235,6 +237,8 @@ $form = ActiveForm::begin([
                                             <?php } ?>
                                             <?= $form->field($model, 'isIdentityUpload')->hiddenInput()->label(false); ?>
                                         </div>
+                                         <?php if (!in_array(Yii::$app->student->identity->is_special_category, [Student::SPECIAL_CATEGORY_AGNIVEER_ID_AIRFORCE,Student::SPECIAL_CATEGORY_AGNIVEER_ID_NAVY,Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY])): ?>
+
                                         <div class="col-12 document__withdata">
                                             <?php
                                                 if (Yii::$app->student->identity->course_code == \common\models\Course::SECONDARY) {
@@ -296,7 +300,8 @@ $form = ActiveForm::begin([
                                             <?php } ?>
                                             <?= $form->field($model, 'isBirthCertificateUpload')->hiddenInput()->label(false); ?>
                                         </div>
-                                        <?php if (!in_array(Yii::$app->student->identity->is_special_category, [Student::SPECIAL_CATEGORY_ITI, Student::SPECIAL_CATEGORY_OOSC])): ?>
+                                        <?php endif; ?>
+                                        <?php if (!in_array(Yii::$app->student->identity->is_special_category, [Student::SPECIAL_CATEGORY_ITI, Student::SPECIAL_CATEGORY_OOSC,Student::SPECIAL_CATEGORY_AGNIVEER_ID_AIRFORCE,Student::SPECIAL_CATEGORY_AGNIVEER_ID_NAVY,Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY])): ?>
                                             <div class="col-12 document__withdata">
                                                 <?php
                                                 if ($isEligible && !in_array(Yii::$app->student->identity->application_status, $studentAppStatus) &&
@@ -457,6 +462,7 @@ $form = ActiveForm::begin([
                                                     </div>
                                                 </div>
                                             <?php } ?>
+                                           <?php if (!in_array(Yii::$app->student->identity->is_special_category, [Student::SPECIAL_CATEGORY_AGNIVEER_ID_AIRFORCE,Student::SPECIAL_CATEGORY_AGNIVEER_ID_NAVY,Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY])): ?>
                                             <?= $form->field($model, 'isCorrespondenceCertiUpload')->hiddenInput()->label(false); ?>
                                         </div>
                                         <div class="col-12 document__withdata">
@@ -507,7 +513,9 @@ $form = ActiveForm::begin([
                                                         </figure>
                                                     </div>
                                                 </div>
-                                            <?php } ?>
+                                          <?php } 
+                                          endif;
+                                          ?>
                                             <?= $form->field($model, 'isCategoryUpload')->hiddenInput()->label(false); ?>
                                         </div>
                                         <div class="col-12 document__withdata">
