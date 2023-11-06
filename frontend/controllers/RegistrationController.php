@@ -280,7 +280,8 @@ class RegistrationController extends AppController
                     return $this->redirect(['exam-center']);
                 } 
                 if($model->is_special_category == Student::SPECIAL_CATEGORY_AGNIVEER_ID_NAVY){
-                   return $this->redirect(\components\Helper::buildUrl('subject', ['token' => $token]));
+                    
+                   return $this->redirect(\components\Helper::buildUrl('subject'));
                 }else
                 return $this->redirect(\components\Helper::buildUrl('optional-detail', ['token' => $token]));
             }
@@ -303,7 +304,7 @@ class RegistrationController extends AppController
         if ($this->_studentModel->existing_learner == 1) {
             return $this->redirect(['basic-detail']);
         }
-
+        
         $StudentGuid = $this->_studentModel->guid;
         if (empty($StudentGuid)) {
             return $this->redirect(['/auth/login']);

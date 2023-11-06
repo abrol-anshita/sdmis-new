@@ -353,12 +353,12 @@ class RegistrationForm extends \yii\base\Model
             [['permanent_pin_code', 'correspondence_pin_code',], 'match', 'pattern' => '/^[1-9][0-9]*$/'],
             [['permanent_telephone_no', 'correspondence_telephone_no'], 'match', 'pattern' => '/^\d{5,8}$/'],
             [[
-                'category', 'disability', 'ex_serviceman', 'orphan', 'study_medium', 'previous_qualification', 'previous_qualification_status', 'part_admission',
+               // 'category', 'disability', 'ex_serviceman', 'orphan', 'study_medium', 'previous_qualification', 'previous_qualification_status', 'part_admission',
                 'email_verified', 'mobile_verified', 'declaration'
             ], 'required', 'on' => self::SCENARIO_SECOND_STEP],
 
             [['category', 'previous_qualification', 'email_verified', 'mobile_verified', 'declaration', 'study_medium'], 'required', 'on' => self::SCENARIO_OBE_REGISTRATION],
-            //            [['photo', 'identity_document', 'signature', 'x_certificate'], 'required', 'on' => self::SCENARIO_DOCUMENT_UPLOAD],
+                        [['photo', 'identity_document', 'signature', 'x_certificate'], 'required', 'on' => self::SCENARIO_DOCUMENT_UPLOAD],
             [['category', 'disability', 'ex_serviceman', 'orphan', 'study_medium', 'previous_qualification', 'part_admission', 'previous_qualification_status'], 'integer'],
             [
                 [
@@ -440,13 +440,13 @@ class RegistrationForm extends \yii\base\Model
                 }", 'on' => self::SCENARIO_DOCUMENT_UPLOAD
             ],  
                         
-            [
-                'guardian_name', 'required', 'when' => function ($model) {
-                    return $model->orphan != 117;
-                }, 'whenClient' => "function (attribute, value) {
-                return $('#registrationform-orphan').val() != '117';
-                }", 'on' => self::SCENARIO_SECOND_STEP
-            ],
+//            [
+//                'guardian_name', 'required', 'when' => function ($model) {
+//                    return $model->orphan != 117;
+//                }, 'whenClient' => "function (attribute, value) {
+//                return $('#registrationform-orphan').val() != '117';
+//                }", 'on' => self::SCENARIO_SECOND_STEP
+//            ],
             [['x_roll_number'], 'string'],
             [['pursuing_pilot_licence', 'x_board', 'x_passing_year', 'x_passing_month'], 'integer'],
             [
