@@ -316,12 +316,11 @@ use common\models\Student;
                                                     </a>
                                                    
                                                 </li>
-                                                <li>
-                                                    <a href="<?= Url::toRoute(['/home/spqem']); ?>" target="_blank"> 
-                                                    SPQEM
+                                               <li>
+                                                    <a href="<?= Url::toRoute(['registration/index', 'stream_code' => Stream::STREAM_1CODE, 'block_code' => $blockCode, 'is_special_category' => Student::SPECIAL_CATEGORY_SPQEM]) ?>"> 
+                                                        SPQEM - (<?= !empty($blockCode) && $blockCode == Block::BLOCK_1CODE ? 'APRIL' : 'OCT.' ?> <?= $academicYearCode + 1; ?>)
                                                     </a>
-                                                   
-                                                </li>
+                                                </li> 
                                                 <li class="dropdown">
                                                     <a href="javascript:;"> 
                                                     ORMAS Project (Odisha)
