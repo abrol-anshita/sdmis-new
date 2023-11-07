@@ -38,6 +38,10 @@ $isExistingLearner = !Yii::$app->student->isGuest && Yii::$app->student->identit
             $optionalClass = 'completed';
         }
         ?>
+        <?php 
+        if((!Yii::$app->student->isGuest) && (Yii::$app->student->identity->is_special_category == Student::AGNIVEER_ID_NAVY || 
+            Yii::$app->student->identity->is_special_category == Student::AGNIVEER_ID_AIRFORCE ||
+                Yii::$app->student->identity->is_special_category == Student::AGNIVEER_ID_ARMY)): ?>
         <li class="<?= $optionalClass; ?> <?= $isExistingLearner == true ? 'd-none' : ''?>">
             <a>
                 <span class="is__steps--icon"><i class="fa fa-columns"></i></span>
@@ -45,6 +49,9 @@ $isExistingLearner = !Yii::$app->student->isGuest && Yii::$app->student->identit
                 <span class="is__steps--abbr">OD</span>
             </a>
         </li>
+        <?php 
+            endif; 
+            ?>
         <?php
         $subjectClass = '';
         if (!empty($subject)) {
