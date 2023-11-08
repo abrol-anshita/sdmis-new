@@ -52,6 +52,18 @@ $isExistingLearner = !Yii::$app->student->isGuest && Yii::$app->student->identit
         <?php 
             endif; 
             ?>
+        <?php 
+        if(Yii::$app->student->isGuest): ?>
+        <li class="<?= $optionalClass; ?> <?= $isExistingLearner == true ? 'd-none' : ''?>">
+            <a>
+                <span class="is__steps--icon"><i class="fa fa-columns"></i></span>
+                <span class="is__steps--title">Optional Details</span>
+                <span class="is__steps--abbr">OD</span>
+            </a>
+        </li>
+        <?php 
+            endif; 
+            ?>
         <?php
         $subjectClass = '';
         if (!empty($subject)) {
