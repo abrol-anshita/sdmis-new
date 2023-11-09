@@ -27,7 +27,7 @@ class RegistrationForm extends \yii\base\Model
     public $block_code;
     public $state_code;
     public $identity_type;
-    public $associated_program;
+    public $trade_id;
     public $identity_no;
     public $course_code;
     public $existing_learner;
@@ -192,7 +192,7 @@ class RegistrationForm extends \yii\base\Model
     public $is_special_category;
     public $declaration;
     public $form_step;
-    public $trade_id;
+    //public $trade_id;
     public $parent_child_id;
     public $project_password;
     public $nearest_post_office;
@@ -352,13 +352,35 @@ class RegistrationForm extends \yii\base\Model
             [['permanent_pin_code', 'correspondence_pin_code',], 'string', 'length' => [6, 6]],
             [['permanent_pin_code', 'correspondence_pin_code',], 'match', 'pattern' => '/^[1-9][0-9]*$/'],
             [['permanent_telephone_no', 'correspondence_telephone_no'], 'match', 'pattern' => '/^\d{5,8}$/'],
-            [[
-                'category', 'disability', 'ex_serviceman', 'orphan', 'study_medium', 'previous_qualification', 'previous_qualification_status', 'part_admission',
+            [[ 
                 'email_verified', 'mobile_verified', 'declaration'
             ], 'required', 'on' => self::SCENARIO_SECOND_STEP],
-
+            
+            [['category','disability', 'ex_serviceman', 'orphan', 'study_medium', 'previous_qualification', 'previous_qualification_status', 'part_admission'], 'required', 'when' => function ($model) {
+                    return $model->is_special_category != Student::SPECIAL_CATEGORY_AGNIVEER_ID_NAVY;
+                }, 'whenClient' => "function (attribute, value) {
+                return $('#registrationform-is_special_category').val() != '19';
+                }"
+                , 'on' => self::SCENARIO_SECOND_STEP,
+            ],
+            
+            [['category','disability', 'ex_serviceman', 'orphan', 'study_medium', 'previous_qualification', 'previous_qualification_status', 'part_admission'], 'required', 'when' => function ($model) {
+                    return $model->is_special_category != Student::SPECIAL_CATEGORY_AGNIVEER_ID_AIRFORCE;
+                }, 'whenClient' => "function (attribute, value) {
+                return $('#registrationform-is_special_category').val() != '20';
+                }"
+                , 'on' => self::SCENARIO_SECOND_STEP,
+            ],
+                        
+            [['category','disability', 'ex_serviceman', 'orphan', 'study_medium', 'previous_qualification', 'previous_qualification_status', 'part_admission'], 'required', 'when' => function ($model) {
+                    return $model->is_special_category != Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY;
+                }, 'whenClient' => "function (attribute, value) {
+                return $('#registrationform-is_special_category').val() != '18';
+                }"
+                , 'on' => self::SCENARIO_SECOND_STEP,
+            ],            
             [['category', 'previous_qualification', 'email_verified', 'mobile_verified', 'declaration', 'study_medium'], 'required', 'on' => self::SCENARIO_OBE_REGISTRATION],
-            //            [['photo', 'identity_document', 'signature', 'x_certificate'], 'required', 'on' => self::SCENARIO_DOCUMENT_UPLOAD],
+                        [['photo', 'identity_document', 'signature', 'x_certificate'], 'required', 'on' => self::SCENARIO_DOCUMENT_UPLOAD],
             [['category', 'disability', 'ex_serviceman', 'orphan', 'study_medium', 'previous_qualification', 'part_admission', 'previous_qualification_status'], 'integer'],
             [
                 [
@@ -409,8 +431,9 @@ class RegistrationForm extends \yii\base\Model
             ],
             [
                 'signature', 'required', 'when' => function ($model) {
-                    return $model->isSignatureUpload === 0;
-                }, 'whenClient' => "function (attribute, value) {
+                    return $model->isSignatureUpload === 0 && 
+                            !in_array(Yii::$app->student->identity->is_special_category, [Student::SPECIAL_CATEGORY_AGNIVEER_ID_AIRFORCE,Student::SPECIAL_CATEGORY_AGNIVEER_ID_NAVY,Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY]);
+                    }, 'whenClient' => "function (attribute, value) {
                 return $('#registrationform-issignatureupload').val() === '0';
                 }", 'on' => self::SCENARIO_DOCUMENT_UPLOAD
             ],
@@ -439,13 +462,13 @@ class RegistrationForm extends \yii\base\Model
                 }", 'on' => self::SCENARIO_DOCUMENT_UPLOAD
             ],  
                         
-            [
-                'guardian_name', 'required', 'when' => function ($model) {
-                    return $model->orphan != 117;
-                }, 'whenClient' => "function (attribute, value) {
-                return $('#registrationform-orphan').val() != '117';
-                }", 'on' => self::SCENARIO_SECOND_STEP
-            ],
+//            [
+//                'guardian_name', 'required', 'when' => function ($model) {
+//                    return $model->orphan != 117;
+//                }, 'whenClient' => "function (attribute, value) {
+//                return $('#registrationform-orphan').val() != '117';
+//                }", 'on' => self::SCENARIO_SECOND_STEP
+//            ],
             [['x_roll_number'], 'string'],
             [['pursuing_pilot_licence', 'x_board', 'x_passing_year', 'x_passing_month'], 'integer'],
             [
@@ -577,17 +600,17 @@ class RegistrationForm extends \yii\base\Model
     public function scenarios()
     {
         $scenarios = parent::scenarios();
-        $scenarios[self::SCENARIO_FIRST_STEP] = ['state_code', 'course_code', 'identity_type','associated_program', 'identity_no', 'stream_code', 'block_code', 'existing_learner', 'enrolment_no', 'is_nepia', 'command_id', 'other_identity_name', 'is_jail', 'is_special_category'];
+        $scenarios[self::SCENARIO_FIRST_STEP] = ['state_code', 'course_code', 'identity_type','trade_id', 'identity_no', 'stream_code', 'block_code', 'existing_learner', 'enrolment_no', 'is_nepia', 'command_id', 'other_identity_name', 'is_jail', 'is_special_category'];
 
         $scenarios[self::SCENARIO_SECOND_STEP] = [
-            'state_code', 'course_code', 'identity_type','associated_program', 'identity_no', 'stream_code', 'block_code', 'existing_learner', 'enrolment_no', 'name', 'father_name', 'mother_name', 'date_of_birth', 'email',
+            'state_code', 'course_code', 'identity_type','trade_id', 'identity_no', 'stream_code', 'block_code', 'existing_learner', 'enrolment_no', 'name', 'father_name', 'mother_name', 'date_of_birth', 'email',
             'mobile_no', 'gender', 'aadhaar_no', 'permanent_house_no', 'permanent_street', 'permanent_village', 'permanent_state', 'permanent_district', 'permanent_pin_code', 'permanent_telephone_code', 'permanent_telephone_no',
             'correspondence_house_no', 'correspondence_street', 'correspondence_village', 'correspondence_state', 'correspondence_district', 'correspondence_pin_code', 'correspondence_telephone_code', 'correspondence_telephone_no',
             'category', 'disability', 'ex_serviceman', 'orphan', 'study_medium', 'previous_qualification', 'previous_qualification_status', 'part_admission', 'email_verified', 'mobile_verified', 'same_as_permanent_address',
             'x_passing_year', 'x_passing_month', 'x_roll_number', 'x_board', 'pursuing_pilot_licence', 'is_army_ward', 'guardian_name', 'is_self_certificate', 'declaration', 'form_step', 'enrolment_no', 'trade_id', 'parent_child_id','is_special_category'
         ];
         $scenarios[self::SCENARIO_EXISTING_LEARNER] = [
-            'state_code', 'course_code', 'identity_type', 'associated_program', 'identity_no', 'stream_code', 'block_code', 'existing_learner', 'enrolment_no', 'name', 'father_name', 'mother_name', 'date_of_birth', 'email',
+            'state_code', 'course_code', 'identity_type', 'identity_no', 'stream_code', 'block_code', 'existing_learner', 'enrolment_no', 'name', 'father_name', 'mother_name', 'date_of_birth', 'email',
             'mobile_no', 'gender', 'aadhaar_no', 'permanent_house_no', 'permanent_street', 'permanent_village', 'permanent_state', 'permanent_district', 'permanent_pin_code', 'permanent_telephone_code', 'permanent_telephone_no',
             'correspondence_house_no', 'correspondence_street', 'correspondence_village', 'correspondence_state', 'correspondence_district', 'correspondence_pin_code', 'correspondence_telephone_code', 'correspondence_telephone_no',
             'category', 'disability', 'ex_serviceman', 'orphan', 'study_medium', 'previous_qualification', 'previous_qualification_status', 'part_admission', 'email_verified', 'mobile_verified', 'same_as_permanent_address',
@@ -1229,6 +1252,7 @@ class RegistrationForm extends \yii\base\Model
         $student->guardian_name = $this->guardian_name;
         $student->identity_type = $this->identity_type;
         $student->identity_no = $this->identity_no;
+        $student->trade_id = $this->trade_id;
         $student->existing_learner = $this->existing_learner;
         $student->enrollment_no = $this->enrolment_no;
         $student->medium_code = $this->study_medium;

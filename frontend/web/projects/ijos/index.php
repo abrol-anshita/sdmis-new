@@ -51,7 +51,165 @@ include("includes/core/_global-header.php");
             <div class="row">
                 <div class="col-12">
                     <h2 class="head">Current Issue</h2>
-                    
+                    <div class="oosctext">
+                
+                <div class="oosctext__section">
+                    <div class="c-issuelist">
+                        <div class="row mt-4">
+                     <div class="col-md-6">
+                         <div class="c-issuelist__listitem">
+                            <div class="c-issuelist__listitem-contentname">
+                                <h2 class="issuehead">1. Pre Pages</h2>
+                                
+                            </div>
+                            <div class="c-issuelist__listitem-viewdata">
+                                <a href="dist/images/pdf/Pre Pages.pdf" target="_blank" class="linkview">
+                                    <div class="imageswrap">
+                                        <img class="u-img" src="../dist/images/pdf-icon.png"/>
+                                    </div>
+                                    <div class="view">View</div>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="c-issuelist__listitem">
+                            <div class="c-issuelist__listitem-contentname">
+                                <h2 class="issuehead">2. Paradigm Shift in Open Schooling-Open and Distance Learning (ODL)-Bringing Learning to People</h2>
+                               
+                            </div>
+                            <div class="c-issuelist__listitem-viewdata">
+                                <a href="dist/images/pdf/1. Paradigm Shift in Open Schooling-Open and Distance Learning (ODL)-Bringing Learning to People.pdf" target="_blank" class="linkview">
+                                    <div class="imageswrap">
+                                        <img class="u-img" src="../dist/images/pdf-icon.png"/>
+                                    </div>
+                                    <div class="view">View</div>
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="c-issuelist__listitem">
+                            <div class="c-issuelist__listitem-contentname">
+                                <h2 class="issuehead">3. Open Schooling for Systemic Resilience</h2>
+                                
+                            </div>
+                            <div class="c-issuelist__listitem-viewdata">
+                                <a href="dist/images/pdf/2. Open Schooling for Systemic Resilience.pdf" target="_blank" class="linkview">
+                                    <div class="imageswrap">
+                                        <img class="u-img" src="../dist/images/pdf-icon.png"/>
+                                    </div>
+                                    <div class="view">View</div>
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="c-issuelist__listitem">
+                            <div class="c-issuelist__listitem-contentname">
+                                <h2 class="issuehead">4. Learners Perceptions about Teaching Methods and Technological status in Bangladesh, India and Nepal - Policy Recommendations for Bangladesh Open University</h2>
+                                
+                            </div>
+                            <div class="c-issuelist__listitem-viewdata">
+                                <a href="dist/images/pdf/3. Learners Perceptions about Teaching Methods and Technological status in Bangladesh, India and Nepal - Policy Recommendations for Bangladesh Open University.pdf" target="_blank" class="linkview">
+                                    <div class="imageswrap">
+                                        <img class="u-img" src="../dist/images/pdf-icon.png"/>
+                                    </div>
+                                    <div class="view">View</div>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="c-issuelist__listitem">
+                            <div class="c-issuelist__listitem-contentname">
+                                <h2 class="issuehead">5. Handling Student Grievances in Distance Education - A Challenge or Opportunity</h2>
+                               
+                            </div>
+                            <div class="c-issuelist__listitem-viewdata">
+                                <a href="dist/images/pdf/4. Handling Student Grievances in Distance Education - A Challenge or Opportunity.pdf" target="_blank" class="linkview">
+                                    <div class="imageswrap">
+                                        <img class="u-img" src="../dist/images/pdf-icon.png"/>
+                                    </div>
+                                    <div class="view">View</div>
+                                </a>
+                            </div>
+                        </div>
+                        
+                         </div>
+                       
+                     <div class="col-md-6">
+                         <div class="c-issuelist__listitem">
+                            <div class="c-issuelist__listitem-contentname">
+                                <h2 class="issuehead">6. Teachers Perceptions of the Effectiveness of Remote Learning Materials on Causing Self-Learning during the Covid 19 Lockdown in Uganda</h2>
+                                
+                            </div>
+                            <div class="c-issuelist__listitem-viewdata">
+                                <a href="dist/images/pdf/5. Teachers Perceptions of the Effectiveness of Remote Learning Materials on Causing Self-Learning during the Covid 19 Lockdown in Uganda.pdf" target="_blank" class="linkview">
+                                    <div class="imageswrap">
+                                        <img class="u-img" src="../dist/images/pdf-icon.png"/>
+                                    </div>
+                                    <div class="view">View</div>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="c-issuelist__listitem">
+                            <div class="c-issuelist__listitem-contentname">
+                                <h2 class="issuehead">7. The Catalytic Role of Digital and Online Learning in the ODL institutions of Assam -The Case of GRC IGNOU and KKHSOU</h2>
+                                
+                            </div>
+                            <div class="c-issuelist__listitem-viewdata">
+                                <a href="dist/images/pdf/6. The Catalytic Role of Digital and Online Learning in the ODL institutions of Assam -The Case of GRC IGNOU and KKHSOU.pdf" target="_blank" class="linkview">
+                                    <div class="imageswrap">
+                                        <img class="u-img" src="../dist/images/pdf-icon.png"/>
+                                    </div>
+                                    <div class="view">View</div>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="c-issuelist__listitem">
+                            <div class="c-issuelist__listitem-contentname">
+                                <h2 class="issuehead">8. The Transition from Face-to-Face (f2f) to RemoteProctoring Examination - Evidence from Bangladesh Open University (BOU)</h2>
+                                
+                            </div>
+                            <div class="c-issuelist__listitem-viewdata">
+                                <a href="dist/images/pdf/7. The Transition from Face-to-Face (f2f) to RemoteProctoring Examination - Evidence from Bangladesh Open University (BOU).pdf" target="_blank" class="linkview">
+                                    <div class="imageswrap">
+                                        <img class="u-img" src="../dist/images/pdf-icon.png"/>
+                                    </div>
+                                    <div class="view">View</div>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="c-issuelist__listitem">
+                            <div class="c-issuelist__listitem-contentname">
+                                <h2 class="issuehead">9. From Emergency Remote Teaching to HyFlex Teaching - Are Openness and Flexibility the New Normal</h2>
+                                
+                            </div>
+                            <div class="c-issuelist__listitem-viewdata">
+                                <a href="dist/images/pdf/8. From Emergency Remote Teaching to HyFlex Teaching - Are Openness and Flexibility the New Normal.pdf" target="_blank" class="linkview">
+                                    <div class="imageswrap">
+                                        <img class="u-img" src="../dist/images/pdf-icon.png"/>
+                                    </div>
+                                    <div class="view">View</div>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="c-issuelist__listitem">
+                            <div class="c-issuelist__listitem-contentname">
+                                <h2 class="issuehead">10. Transforming Education with a Blended Learning Model to Overcome the Digital Divide</h2>
+                                
+                            </div>
+                            <div class="c-issuelist__listitem-viewdata">
+                                <a href="dist/images/pdf/9. Transforming Education with a Blended Learning Model to Overcome the Digital Divide.pdf" target="_blank" class="linkview">
+                                    <div class="imageswrap">
+                                        <img class="u-img" src="../dist/images/pdf-icon.png"/>
+                                    </div>
+                                    <div class="view">View</div>
+                                </a>
+                            </div>
+                        </div>
+                        
+                     </div>
+                    </div>
+                    </div>
+
+                </div>
+           
                 </div>
             </div>
         </div>

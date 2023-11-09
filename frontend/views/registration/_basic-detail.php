@@ -491,6 +491,12 @@ $form = ActiveForm::begin([
                                 </div>
                             </div>
                         </div>
+                    <?php
+                     if ($model->is_special_category != Student::SPECIAL_CATEGORY_AGNIVEER_ID_NAVY &&
+                            $model->is_special_category != Student::SPECIAL_CATEGORY_AGNIVEER_ID_AIRFORCE &&
+                            $model->is_special_category != Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY
+                             ): 
+                      ?>
                         <div class="card">
                             <div class="card-header is__accordion__header" id="headingThree">
                                 <h5 class="mb-0">
@@ -638,6 +644,7 @@ $form = ActiveForm::begin([
                                 </div>
                             </div>
                         </div>
+                    <?php endif; ?>
                         <?php if ($model->course_code == \common\models\Course::SENIOR_SECONDARY) { ?>
                             <div class="card">
                                 <div class="card-header is__accordion__header" id="headingFour">
