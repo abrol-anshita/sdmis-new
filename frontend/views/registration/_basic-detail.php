@@ -637,8 +637,7 @@ $form = ActiveForm::begin([
                                     </div>
                                 </div>
                             </div>
-                        </div>
-                    <?php endif; ?>
+                        </div>                   
                         <?php if ($model->course_code == \common\models\Course::SENIOR_SECONDARY) { ?>
                             <div class="card">
                                 <div class="card-header is__accordion__header" id="headingFour">

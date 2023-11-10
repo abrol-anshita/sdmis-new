@@ -330,7 +330,7 @@ class RegistrationController extends AppController
             $token = $aiUserInfo['token'];
         }
         
-        if ($this->_studentModel->form_step < 2 && $this->_studentModel->is_special_category != Student::SPECIAL_CATEGORY_AGNIVEER_ID_NAVY) {
+        if ($this->_studentModel->form_step < 2 ) {
             //return $this->redirect(['optional-detail']);            
             return $this->redirect(\components\Helper::buildUrl('optional-detail', ['token' => $token]));     
         }       
