@@ -4,12 +4,7 @@ $listTypeModel = common\models\ListType::find()->asArray()->all();
 $list = yii\helpers\ArrayHelper::map($listTypeModel, 'id', 'name');
 
 ?>
- <?php
-    if ($model->is_special_category != Student::SPECIAL_CATEGORY_AGNIVEER_ID_NAVY &&
-           $model->is_special_category != Student::SPECIAL_CATEGORY_AGNIVEER_ID_AIRFORCE &&
-           $model->is_special_category != Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY
-            ): 
-                      ?>
+
 <div class="u-generic__box design2">
   <div class="adm-c-readOnly__screen design1">
     <div class="adm-c-sectionHeader design4">

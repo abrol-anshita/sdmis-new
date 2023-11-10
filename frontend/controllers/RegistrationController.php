@@ -278,15 +278,8 @@ class RegistrationController extends AppController
 //                }
                 if ($model->existing_learner == Student::IS_EXISTING_LEARNER_YES) {
                     return $this->redirect(['exam-center']);
-                } 
-                
-                if(isset($model->is_special_category) != in_array($model->is_special_category,[Student::AGNIVEER_ID_NAVY,Student::AGNIVEER_ID_AIRFORCE, Student::AGNIVEER_ID_ARMY])){ 
-   
-                   return $this->redirect(\components\Helper::buildUrl('subject', ['token' => $token]));
-                }else{
-                   
+                }               
                 return $this->redirect(\components\Helper::buildUrl('optional-detail', ['token' => $token]));
-                }
             }
             $this->setErrorMessage(\components\Helper::convertModelErrorsToString($model->getErrors()));
         }
