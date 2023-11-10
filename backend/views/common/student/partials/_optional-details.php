@@ -116,4 +116,3 @@ $list = yii\helpers\ArrayHelper::map($listTypeModel, 'id', 'name');
     </div>
   </div>
 </div>
-<?php endif; ?>
