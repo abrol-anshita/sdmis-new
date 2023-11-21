@@ -496,14 +496,14 @@ class HomeController extends AppController
 
     public function actionPayExamFee($guid)
     {
-//        $activeExamBlock = \common\models\BlockDate::getActiveExamBlock(\common\models\Stream::STREAM_1CODE);
-//
-//        if (empty($activeExamBlock)) {
-//            throw new \components\exceptions\AppException('Oops!! No active exam block found');
-//        }
+        $activeExamBlock = \common\models\BlockDate::getActiveExamBlock(\common\models\Stream::STREAM_1CODE);
 
-        $activeExamBlock['academicYearCode'] = 2023;
-        $activeExamBlock['blockCode'] = 12;
+        if (empty($activeExamBlock)) {
+            throw new \components\exceptions\AppException('Oops!! No active exam block found');
+        }
+
+//        $activeExamBlock['academicYearCode'] = 2023;
+//        $activeExamBlock['blockCode'] = 12;
         $studentModel = Student::findByGuid($guid, [
             'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
         ]);
@@ -512,13 +512,13 @@ class HomeController extends AppController
             throw new \components\exceptions\AppException('No student found!!');
         }
 
-//        if ($studentModel->is_exam_fee == Student::EXAM_FEE_BLOCKED) {
-//            throw new \components\exceptions\AppException('You are not eligible to pay exam fee');
-//        }
-
-        if ($studentModel->is_exam_fee != Student::EXAM_FEE_RW) {
+        if ($studentModel->is_exam_fee == Student::EXAM_FEE_BLOCKED) {
             throw new \components\exceptions\AppException('You are not eligible to pay exam fee');
         }
+
+//        if ($studentModel->is_exam_fee != Student::EXAM_FEE_RW) {
+//            throw new \components\exceptions\AppException('You are not eligible to pay exam fee');
+//        }
         
         $studentId = $studentModel->id;
 
