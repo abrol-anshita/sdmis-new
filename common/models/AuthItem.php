@@ -337,6 +337,82 @@ class AuthItem extends BaseAuthItem
     const VIDEO_GALLERY_EDIT = 'VIDEO_GALLERY_EDIT';
     const VIDEO_GALLERY_DELETE = 'VIDEO_GALLERY_DELETE';
 
+    const STUDY_CENTRE_VIEW = 'STUDY_CENTRE_VIEW';
+    const IMPORT = 'IMPORT';
+    const STUDY_CENTRE_EDIT = 'STUDY_CENTRE_EDIT';
+    const STUDY_CENTRE_DELETE = 'STUDY_CENTRE_DELETE';
+    const FUTURE_STATUS = 'FUTURE_STATUS';
+    const SHIFT_STUDENTS = 'SHIFT_STUDENTS';
+    const UPDATE_STUDY_CENTRE = 'UPDATE_STUDY_CENTRE';
+    const CHANGE_PASSWORD_STUDY_CENTRE = 'CHANGE_PASSWORD_STUDY_CENTRE';
+    const CREATE_USER = 'CREATE_USER';
+    const SHORT_FEE = 'SHORT_FEE';
+    const UPDATE_TRANSACTION = 'UPDATE_TRANSACTION';
+    const PRINT_RECEIPT = 'PRINT_RECEIPT';
+    const OTHER_LOGIN = 'OTHER_LOGIN';
+    const ADD_REMARK = 'ADD_REMARK';
+    const INACTIVE_STUDY_CENTRE = 'INACTIVE_STUDY_CENTRE';
+
+    const STUDY_CENTRE_REFUND = 'STUDY_CENTRE_REFUND';
+    const STUDY_CENTRE_REFUND_VIEW = 'STUDY_CENTRE_REFUND_VIEW';
+    const STUDY_CENTRE_REFUND_SCHEDULE = 'STUDY_CENTRE_REFUND_SCHEDULE';
+    const STUDY_CENTRE_REFUND_INITIATE = 'STUDY_CENTRE_REFUND_INITIATE';
+    const STUDY_CENTRE_REFUND_SUMMARY = 'STUDY_CENTRE_REFUND_SUMMARY';
+    const STUDY_CENTRE_VIEW_REFUND = 'STUDY_CENTRE_VIEW_REFUND';
+    const STUDY_CENTRE_REFUND_PROCESS = 'STUDY_CENTRE_REFUND_PROCESS';
+
+    const STUDY_CENTRE_SUBJECT = 'STUDY_CENTRE_SUBJECT';
+    const STUDY_CENTRE_SUBJECT_UPDATE = 'STUDY_CENTRE_SUBJECT_UPDATE'; 
+
+    const SUBJECT_EXPERT_VIEW = 'SUBJECT_EXPERT_VIEW';
+    const SUBJECT_EXPERT_ADD = 'SUBJECT_EXPERT_ADD';
+    const SUBJECT_EXPERT_BASIC_DETAIL = 'SUBJECT_EXPERT_BASIC_DETAIL';
+    const SUBJECT_EXPERT_OTHER_DETAIL = 'SUBJECT_EXPERT_OTHER_DETAIL';   
+    const SUBJECT_EXPERT_UPLOAD_DOCUMENTS = 'SUBJECT_EXPERT_UPLOAD_DOCUMENTS';
+    const SUBJECT_EXPERT_REVIEW = 'SUBJECT_EXPERT_REVIEW'; 
+    const SUBJECT_EXPERT_STATUS = 'SUBJECT_EXPERT_STATUS';
+    const SUBJECT_EXPERT_DELETE = 'SUBJECT_EXPERT_DELETE';
+    const SUBJECT_EXPERT_AUTO_LOGIN = 'SUBJECT_EXPERT_AUTO_LOGIN';
+    const SUBJECT_EXPERT_VIEW_DETAIL = 'SUBJECT_EXPERT_VIEW_DETAIL';
+
+    const SUMMATIVE_ASSESSMENT_VIEW = 'SUMMATIVE_ASSESSMENT_VIEW';
+    const SUMMATIVE_ASSESSMENT_UPDATE = 'SUMMATIVE_ASSESSMENT_UPDATE';
+
+    const TEJASVINI_VIEW = 'TEJASVINI_VIEW';
+    const TEJAVINI_EXPORT = 'TEJAVINI_EXPORT';
+    const TEJASVINI_SYNC_DATA = 'TEJASVINI_SYNC_DATA';
+
+    const TEMPLATE_VIEW = 'TEMPLATE_VIEW';
+    const TEMPLATE_ADD = 'TEMPLATE_ADD';
+    const TEMPLATE_UPDATE = 'TEMPLATE_UPDATE';
+    const TEMPLATE_DELETE = 'TEMPLATE_DELETE';
+    const TEMPLATE_STATUS = 'TEMPLATE_STATUS';
+
+    const TMA_VIEW = 'TMA_VIEW';
+    const TMA_VERIFY = 'TMA_VERIFY';
+    const ACTIVE_TMA = 'ACTIVE_TMA';
+    const UPLOAD_TMA = 'UPLOAD_TMA';
+
+    const TOC_MANAGER_VIEW = 'TOC_MANAGER_VIEW';
+    const TOC_EXPORT_LIST = 'TOC_EXPORT_LIST';
+    const TOC_UPLOAD_FILE = 'TOC_UPLOAD_FILE';
+    const MARKSHEET_STATUS = 'MARKSHEET_STATUS';
+    const ADD_COMMENTS = 'ADD_COMMENTS';
+    const ADD_MARKS = 'ADD_MARKS';
+    const UPDATE_STATUS = 'UPDATE_STATUS';
+    const TOC_UPDATE_DETAILS = 'TOC_UPDATE_DETAILS';
+    const TOC_IMPORT =  'TOC_IMPORT';
+    const TOC_DOWNLOAD_TEMPLATE = 'TOC_DOWNLOAD_TEMPLATE';
+    const TOC_EXPORT_TXT = 'TOC_EXPORT_TXT';
+    const TOC_EXPORT_RAW = 'TOC_EXPORT_RAW';
+
+    const TRANSACTION_VIEW = 'TRANSACTION_VIEW';
+    const TRANSACTION_UPDATE = 'TRANSACTION_UPDATE';
+    const TRANSACTION_UPDATE_ICICI = 'TRANSACTION_UPDATE_ICICI';
+    const TRANSACTION_UPDATE_BOI = 'TRANSACTION_UPDATE_BOI';
+
+    const USER_ACTIVITY_VIEW = 'USER_ACTIVITY_VIEW';
+
     public function behaviors()
     {
         return [
@@ -646,23 +722,21 @@ class AuthItem extends BaseAuthItem
     public static function getStudyCentrePremissionArr($key = null)
     {
         $permission = [
-            self::STUDY_CENTRE => 'Access Study Centre',
-            self::CREATE_UPDATE_STUDY_CENTRE => 'Create / Update Study Centre',
-            self::DELETE_STUDY_CENTRE => 'Delete Study Centre',
-            self::STUDY_CENTRE_SEAT_VIEW => 'View Study Centre Seats',
-            self::STUDY_CENTRE_SEAT_UPDATE => 'Update Study Centre Seats',
-            self::STUDY_CENTRE_SEAT_DELETE => 'Delate Study Centre Seats'
-        ];
-
-        return !empty($key) ? $permission[$key] : $permission;
-    }
-   
-    public static function getStudyCentrePermissionArr($key = null)
-    {
-        $permission = [
-            self::STUDY_CENTRE => 'Access Study Centre',
-            self::CREATE_UPDATE_STUDY_CENTRE => 'Create / Update Study Centre',
-            self::DELETE_STUDY_CENTRE => 'Delete Study Centre',
+            self::STUDY_CENTRE_VIEW => 'STUDY CENTRE VIEW',
+            self::IMPORT => 'IMPORT',
+            self::STUDY_CENTRE_EDIT => 'STUDY CENTRE EDIT',
+            self::STUDY_CENTRE_DELETE => 'STUDY CENTRE DELETE',
+            self::FUTURE_STATUS => 'FUTURE STATUS',
+            self::SHIFT_STUDENTS => 'SHIFT STUDENTS',
+            self::UPDATE_STUDY_CENTRE => 'Upate STUDY CENTRE',
+            self::CHANGE_PASSWORD_STUDY_CENTRE => 'CHANGE PASSWORD STUDY CENTRE',
+            self::CREATE_USER => 'Create USER',
+            self::SHORT_FEE => 'SHORT FEE',
+            self::UPDATE_TRANSACTION => 'Update Ttransaction',
+            self::PRINT_RECEIPT => 'PRINT RECEIPT',
+            self::OTHER_LOGIN => 'OTHER LOGIN',
+            self::ADD_REMARK => 'ADD REMARK',
+            self::INACTIVE_STUDY_CENTRE => 'INACTIVE STUDY CENTRE',
         ];
 
         return !empty($key) ? $permission[$key] : $permission;
@@ -671,9 +745,9 @@ class AuthItem extends BaseAuthItem
     public static function getRegionalCentrePermissionArr($key = null)
     {
         $permission = [
-            self::STUDY_CENTRE => 'Access Regional Centre',
-            self::CREATE_UPDATE_STUDY_CENTRE => 'Create / Update Regional Centre',
-            self::DELETE_STUDY_CENTRE => 'Delete Regional Centre',
+            self::REGIONAL_CENTER => 'REGIONAL CENTER',
+            self::ADD_EDIT_REGIONAL_CENTER => 'ADD EDIT REGIONAL CENTER',
+            self::DELETE_REGIONAL_CENTER => 'Delete REGIONAL CENTER',
         ];
 
         return !empty($key) ? $permission[$key] : $permission;
@@ -915,6 +989,147 @@ class AuthItem extends BaseAuthItem
             self::VIDEO_GALLERY_VIEW => 'VIDEO GALLERY VIEW',
             self::VIDEO_GALLERY_EDIT => 'VIDEO GALLERY EDIT',
             self::VIDEO_GALLERY_DELETE => 'VIDEO GALLERY DELETE',
+        ];
+
+        return !empty($key) ? $permission[$key] : $permission;
+    }
+
+    public static function getStudyCentreSeatPermissionArr($key = null)
+    {
+        $permission = [
+            self::STUDY_CENTRE_SEAT_VIEW => 'STUDY CENTRE SEAT VIEW',
+            self::STUDY_CENTRE_SEAT_UPDATE => 'STUDY CENTRE SEAT UPDATE',
+        ];
+
+        return !empty($key) ? $permission[$key] : $permission;
+    }
+
+    public static function getStudyCentreRefundPermissionArr($key = null)
+    {
+        $permission = [
+            self::STUDY_CENTRE_REFUND => 'STUDY CENTRE REFUND',
+            self::STUDY_CENTRE_REFUND_VIEW => 'STUDY CENTRE REFUND VIEW',
+            self::STUDY_CENTRE_REFUND_SCHEDULE => 'STUDY CENTRE REFUND SCHEDULE',
+            self::STUDY_CENTRE_REFUND_INITIATE => 'STUDY CENTRE REFUND INITIATE',
+            self::STUDY_CENTRE_REFUND_SUMMARY => 'STUDY CENTRE REFUND SUMMARY',
+            self::STUDY_CENTRE_VIEW_REFUND => 'STUDY CENTRE VIEW REFUND',
+            self::STUDY_CENTRE_REFUND_PROCESS => 'STUDY CENTRE REFUND PROCESS',
+        ];
+
+        return !empty($key) ? $permission[$key] : $permission;
+    }
+
+    public static function getStudyCentreSubjectPermissionArr($key = null)
+    {
+        $permission = [
+            self::STUDY_CENTRE_SUBJECT => 'STUDY CENTRE SUBJECT',
+            self::STUDY_CENTRE_SUBJECT_UPDATE => 'STUDY CENTRE SUBJECT UPDATE',
+        ];
+
+        return !empty($key) ? $permission[$key] : $permission;
+    }
+
+    public static function getSubjectExpertPermissionArr($key = null)
+    {
+        $permission = [
+            self::SUBJECT_EXPERT_VIEW => 'SUBJECT EXPERT VIEW',
+            self::SUBJECT_EXPERT_ADD => 'SUBJECT EXPERT ADD',
+            self::SUBJECT_EXPERT_BASIC_DETAIL => 'SUBJECT EXPERT BASIC DETAIL',
+            self::SUBJECT_EXPERT_OTHER_DETAIL => 'SUBJECT EXPERT OTHER DETAIL',   
+            self::SUBJECT_EXPERT_UPLOAD_DOCUMENTS => 'SUBJECT EXPERT UPLOAD DOCUMENTS',
+            self::SUBJECT_EXPERT_REVIEW => 'SUBJECT EXPERT REVIEW', 
+            self::SUBJECT_EXPERT_STATUS => 'SUBJECT EXPERT STATUS',
+            self::SUBJECT_EXPERT_DELETE => 'SUBJECT EXPERT DELETE',
+            self::SUBJECT_EXPERT_AUTO_LOGIN => 'SUBJECT EXPERT AUTO LOGIN',
+            self::SUBJECT_EXPERT_VIEW_DETAIL => 'SUBJECT EXPERT VIEW DETAIL',
+
+        ];
+
+        return !empty($key) ? $permission[$key] : $permission;
+    }
+
+    public static function getSummativeAssessmentPermissionArr($key = null)
+    {
+        $permission = [
+            self::SUMMATIVE_ASSESSMENT_VIEW => 'SUMMATIVE ASSESSMENT VIEW',
+            self::SUMMATIVE_ASSESSMENT_UPDATE => 'SUMMATIVE ASSESSMENT UPDATE',
+        ];
+
+        return !empty($key) ? $permission[$key] : $permission;
+    }
+
+    public static function getTejasviniPermissionArr($key = null)
+    {
+        $permission = [
+            self::TEJASVINI_VIEW => 'TEJASVINI VIEW',
+            self::TEJAVINI_EXPORT => 'TEJAVINI EXPORT',
+            self::TEJASVINI_SYNC_DATA => 'TEJASVINI SYNC DATA',
+        ];
+
+        return !empty($key) ? $permission[$key] : $permission;
+    }
+
+    public static function getTemplatePermissionArr($key = null)
+    {
+        $permission = [
+            self::TEMPLATE_VIEW => 'TEMPLATE VIEW',
+            self::TEMPLATE_ADD => 'TEMPLATE ADD',
+            self::TEMPLATE_UPDATE => 'TEMPLATE UPDATE',
+            self::TEMPLATE_DELETE => 'TEMPLATE DELETE',
+            self::TEMPLATE_STATUS => 'TEMPLATE STATUS',
+        ];
+
+        return !empty($key) ? $permission[$key] : $permission;
+    }
+
+    public static function getTmaPermissionArr($key = null)
+    {
+        $permission = [
+            self::TMA_VIEW => 'TMA VIEW',
+            self::TMA_VERIFY => 'TMA VERIFY',
+            self::ACTIVE_TMA => 'ACTIVE TMA',
+            self::UPLOAD_TMA => 'UPLOAD TMA',
+        ];
+
+        return !empty($key) ? $permission[$key] : $permission;
+    }
+
+    public static function getTocManagerPermissionArr($key = null)
+    {
+        $permission = [
+            self::TOC_MANAGER_VIEW => 'TOC MANAGER VIEW',
+            self::TOC_EXPORT_LIST => 'TOC EXPORT LIST',
+            self::TOC_UPLOAD_FILE => 'TOC UPLOAD FILE',
+            self::MARKSHEET_STATUS => 'MARKSHEET STATUS',
+            self::ADD_COMMENTS => 'ADD COMMENTS',
+            self::ADD_MARKS => 'ADD MARKS',
+            self::UPDATE_STATUS => 'Update STATUS',
+            self::TOC_UPDATE_DETAILS => 'TOC UPDATE DETAILS',
+            self::TOC_IMPORT =>  'TOC IMPORT',
+            self::TOC_DOWNLOAD_TEMPLATE => 'TOC DOWNLOAD TEMPLATE',
+            self::TOC_EXPORT_TXT => 'TOC EXPORT TXT',
+            self::TOC_EXPORT_RAW => 'TOC EXPORT RAW',
+        ];
+
+        return !empty($key) ? $permission[$key] : $permission;
+    }
+
+    public static function getTransactionPermissionArr($key = null)
+    {
+        $permission = [
+            self::TRANSACTION_VIEW => 'TRANSACTION VIEW',
+            self::TRANSACTION_UPDATE => 'TRANSACTION UPDATE',
+            self::TRANSACTION_UPDATE_ICICI => 'TRANSACTION UPDATE ICICI',
+            self::TRANSACTION_UPDATE_BOI => 'TRANSACTION UPDATE BOI',
+        ];
+
+        return !empty($key) ? $permission[$key] : $permission;
+    }
+
+    public static function getUserActivityPermissionArr($key = null)
+    {
+        $permission = [
+            self::USER_ACTIVITY_VIEW => 'USER ACTIVITY VIEW',
         ];
 
         return !empty($key) ? $permission[$key] : $permission;

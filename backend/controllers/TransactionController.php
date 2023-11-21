@@ -12,6 +12,7 @@ use Yii;
 use common\models\Transaction;
 use common\models\StudentFee;
 use components\exceptions\AppException;
+use common\models\AuthItem;
 
 /**
  * Description of TransactionController
@@ -23,11 +24,15 @@ class TransactionController extends AdminController
 
     public function beforeAction($action)
     {
-        if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasAccountantRole() 
-                && !Yii::$app->user->hasSubAdminRole()
-                && !Yii::$app->user->hasMakerRole()
-                && !Yii::$app->user->hasNepiaMakerRole()
-                && !Yii::$app->user->hasOnDemandMakerRole()) {
+        // if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasAccountantRole() 
+        //         && !Yii::$app->user->hasSubAdminRole()
+        //         && !Yii::$app->user->hasMakerRole()
+        //         && !Yii::$app->user->hasNepiaMakerRole()
+        //         && !Yii::$app->user->hasOnDemandMakerRole()) {
+        //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        // }
+
+        if (!Yii::$app->user->hasModulePermission(AuthItem::TRANSACTION_VIEW)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         return parent::beforeAction($action);
@@ -83,6 +88,9 @@ class TransactionController extends AdminController
     
     private function updateTransaction($gatewayResponse)
     {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::TRANSACTION_UPDATE)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         if($gatewayResponse['status'] == Transaction::PAYMENT_SUCCESS){
             $transaction = \Yii::$app->db->beginTransaction();
             try{
@@ -118,6 +126,9 @@ class TransactionController extends AdminController
     
     private function updateIciciTransaction($gatewayResponse)
     {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::TRANSACTION_UPDATE_ICICI)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         if (isset($gatewayResponse['status']) && in_array($gatewayResponse['status'], [Transaction::ICICI_SUCCESS_1, Transaction::ICICI_SUCCESS_2, Transaction::ICICI_SUCCESS_3])){
             $transaction = \Yii::$app->db->beginTransaction();
             try{
@@ -156,6 +167,9 @@ class TransactionController extends AdminController
 
     private function updateBoiTransaction($gatewayResponse)
     {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::TRANSACTION_UPDATE_BOI)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         if (isset($gatewayResponse['statusCode']) && $gatewayResponse['statusCode'] == Transaction::BOI_STATUS_SUCCESS_CODE && isset($gatewayResponse['status']) && $gatewayResponse['status'] == Transaction::BOI_STATUS_SUCCESS){
             $transaction = \Yii::$app->db->beginTransaction();
             try{

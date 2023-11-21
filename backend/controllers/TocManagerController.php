@@ -15,6 +15,7 @@ use backend\models\toc\CommentModelForm;
 use common\models\Board;
 use frontend\models\RegistrationForm;
 use common\models\Subject;
+use common\models\AuthItem;
 
 /**
  * Description of TocaManager
@@ -27,8 +28,12 @@ class TocManagerController extends AdminController
     
     public function beforeAction($action)
     {
-        if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasMakerRole() 
-                && !Yii::$app->user->hasJDSSSRole() && !Yii::$app->user->hasOnDemandMakerRole()) {
+        // if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasMakerRole() 
+        //         && !Yii::$app->user->hasJDSSSRole() && !Yii::$app->user->hasOnDemandMakerRole()) {
+        //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        // }
+
+        if (!Yii::$app->user->hasModulePermission(AuthItem::TOC_MANAGER_VIEW)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         
@@ -70,6 +75,9 @@ class TocManagerController extends AdminController
     
     public function actionExportList()
     {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::TOC_EXPORT_LIST)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $postData = Yii::$app->request->post();
         
         if(empty($postData['studentIds'])){
@@ -147,6 +155,9 @@ class TocManagerController extends AdminController
 
     public function actionUploadFile()
     {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::TOC_UPLOAD_FILE)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $model = new UploadMarkshhetForm;
         if (Yii::$app->request->isPost) {
             if ($model->load(Yii::$app->request->post()) && $model->save()) {
@@ -158,6 +169,9 @@ class TocManagerController extends AdminController
     
     public function actionMarksheetStatus($studentId = NULL)
     {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::MARKSHEET_STATUS)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         try{
             $studentModel = Student::findById($studentId, [
                 'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
@@ -178,6 +192,9 @@ class TocManagerController extends AdminController
     
     public function actionAddComment()
     {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::ADD_COMMENTS)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $model = new CommentModelForm;
         if (Yii::$app->request->isPost) {
             if ($model->load(Yii::$app->request->post()) && $model->save()) {
@@ -190,6 +207,9 @@ class TocManagerController extends AdminController
 
     private function addMarks($studentId, $params = [])
     {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::ADD_MARKS)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         try{
             if (empty($params['marks'])) {
                 throw new \components\exceptions\AppException('Marks cannot be empty');
@@ -230,6 +250,9 @@ class TocManagerController extends AdminController
     
     private function updateStatus($studentId, $params = [])
     {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::UPDATE_STATUS)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         try{ 
             $studentSubject = StudentSubject::findByStudentId($studentId, [
                 'subjectCode' => $params['subjectCode'],
@@ -266,6 +289,9 @@ class TocManagerController extends AdminController
     
     public function actionUpdateDetails()
     {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::TOC_UPDATE_DETAILS)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $postData = Yii::$app->request->post();
 //        pr($postData);
         try{
@@ -318,6 +344,9 @@ class TocManagerController extends AdminController
     
     public function actionImport()
     {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::TOC_IMPORT)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $model = new TocForm;
         
         if(Yii::$app->request->isPost){
@@ -335,6 +364,9 @@ class TocManagerController extends AdminController
     
     public function actionDownloadTemplate()
     {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::TOC_IMPORT)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $output = '';
         $filename = "student_toc_template_".time().'.csv';
         $headerFields = ['ENROLLMENT NO','SUBJECT CODE','STATUS(1- Approved, 2- Rejected)','COMMENT'];
@@ -351,6 +383,9 @@ class TocManagerController extends AdminController
 
     public function actionExport()
     {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::TOC_EXPORT_LIST)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $model = new TocForm();
         if(!empty($this->regionalCode)){
             $model->regional_code = $this->regionalCode;
@@ -399,6 +434,9 @@ class TocManagerController extends AdminController
     
     private function exportTxt($records)
     {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::TOC_EXPORT_TXT)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         if(!empty($records)){
             $list = [];
             foreach ($records as $record) {
@@ -451,8 +489,11 @@ class TocManagerController extends AdminController
 
     public function actionExportRaw()
     {
-        if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole() 
-                && !Yii::$app->user->hasOnDemandMakerRole() && !Yii:: $app->user->hasMakerRole()) {
+        // if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole() 
+        //         && !Yii::$app->user->hasOnDemandMakerRole() && !Yii:: $app->user->hasMakerRole()) {
+        //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        // }
+        if (!Yii::$app->user->hasModulePermission(AuthItem::TOC_EXPORT_RAW)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
 

@@ -8,6 +8,7 @@ use common\models\StudyCenter;
 use backend\models\StudyCentreSubjectForm;
 use common\models\caching\ModelCache;
 use common\models\Permission;
+use common\models\AuthItem;
 
 /**
  * Description of StudyCentreSubjectController
@@ -19,7 +20,10 @@ class StudyCentreSubjectController extends AdminController
     protected $studyCenterId = NULL;
     public function beforeAction($action)
     {
-        if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasStudyCenterRole()) {
+        // if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasStudyCenterRole()) {
+        //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        // }
+        if (!Yii::$app->user->hasModulePermission(AuthItem::STUDY_CENTRE_SUBJECT)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
 
@@ -30,8 +34,6 @@ class StudyCentreSubjectController extends AdminController
             }
             $this->studyCenterId = $userConnectionModel['study_center_id'];
         }
-
-       
 
         return parent::beforeAction($action);
     }
@@ -44,6 +46,9 @@ class StudyCentreSubjectController extends AdminController
     
     public function actionStudyCentreSubjectSave($guid = null)
     {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::STUDY_CENTRE_SUBJECT_UPDATE)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         if (!Yii::$app->user->hasStudyCenterRole()) {
             $studyCenterModel = StudyCenter::findByGuid($guid);
             $this->studyCenterId = $studyCenterModel['id'];

@@ -12,6 +12,7 @@ use Yii;
 use common\models\caching\ModelCache;
 use \common\models\Tma;
 use yii\web\UploadedFile;
+use common\models\AuthItem;
 
 /**
  * Description of TmaController
@@ -23,7 +24,11 @@ class TmaController extends AdminController
     
     public function beforeAction($action)
     {
-        if (!Yii::$app->user->hasAdminRole()) {
+        // if (!Yii::$app->user->hasAdminRole()) {
+        //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        // }
+
+        if (!Yii::$app->user->hasModulePermission(AuthItem::TMA_VIEW)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
 
@@ -43,6 +48,9 @@ class TmaController extends AdminController
 
     public function actionVerifyTma($guid)
     {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::TMA_VERIFY)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         try {
             /*if (!Yii::$app->user->hasAdminRole()) {
                 throw new \components\exceptions\AppException("Forbidden Access.");
@@ -62,6 +70,9 @@ class TmaController extends AdminController
 
     public function actionActiveTma($guid)
     {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::ACTIVE_TMA)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         try {
             
             $model = $this->__TmaModel($guid);
@@ -95,6 +106,9 @@ class TmaController extends AdminController
 
     public function actionUploadTma($course = null)
     {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::UPLOAD_TMA)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $searchParam = \Yii::$app->request->queryParams;
         if(!empty($searchParam['TmaSearch']['course_code'])){
             $course = $searchParam['TmaSearch']['course_code'];

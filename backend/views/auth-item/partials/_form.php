@@ -121,6 +121,9 @@ $this->registerJs('UserController.permission();');
             <?= $this->render('_master-permission.php', ['selectedPermission' => $selectedPermission]) ?>
             <?= $this->render('_user-permission.php', ['selectedPermission' => $selectedPermission]) ?>
             <?= $this->render('_study-centre-permission.php', ['selectedPermission' => $selectedPermission]) ?>
+            <?= $this->render('_study-centre-seat-permission.php', ['selectedPermission' => $selectedPermission]) ?>
+            <?= $this->render('_study-centre-refund-permission.php', ['selectedPermission' =>  $selectedPermission]) ?>
+            <?= $this->render('_study-centre-subject-permission.php', ['selectedPermission' =>  $selectedPermission]) ?>
             <?= $this->render('_regional-centre-permission.php', ['selectedPermission' => $selectedPermission]) ?>
             <?= $this->render('_sub-permission.php', ['selectedPermission' =>  $selectedPermission]) ?>
             <?= $this->render('_student-eservice-permission.php', ['selectedPermission' =>  $selectedPermission]) ?>
@@ -139,6 +142,13 @@ $this->registerJs('UserController.permission();');
             <?= $this->render('_refund-permission.php', ['selectedPermission' =>  $selectedPermission]) ?>
             <?= $this->render('_student-subject-tma-log-permission.php', ['selectedPermission' =>  $selectedPermission]) ?>
             <?= $this->render('_video-gallery-permission.php', ['selectedPermission' =>  $selectedPermission]) ?>
+            <?= $this->render('_subject-expert-permission.php', ['selectedPermission' =>  $selectedPermission]) ?>
+            <?= $this->render('_summative-assessment-permission.php', ['selectedPermission' =>  $selectedPermission]) ?>
+            <?= $this->render('_tejasvini-permission.php', ['selectedPermission' =>  $selectedPermission]) ?>
+            <?= $this->render('_template-permission.php', ['selectedPermission' =>  $selectedPermission]) ?>
+            <?= $this->render('_tma-permission.php', ['selectedPermission' =>  $selectedPermission]) ?>
+            <?= $this->render('_toc-manager-permission.php', ['selectedPermission' =>  $selectedPermission]) ?>
+            <?= $this->render('_transaction-permission.php', ['selectedPermission' =>  $selectedPermission]) ?>
 
         </div>
     <?php endif; ?>

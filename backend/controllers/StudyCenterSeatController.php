@@ -5,6 +5,7 @@ namespace backend\controllers;
 use Yii;
 use common\models\StudyCenter;
 use common\models\caching\ModelCache;
+use common\models\AuthItem;
 
 /**
  * Description of StudyCenterSeatController
@@ -16,7 +17,10 @@ class StudyCenterSeatController extends AdminController
     protected $regionalCode = NULL;
     public function beforeAction($action)
     {
-        if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasMakerRole() && !Yii::$app->user->hasRegionalCenterRole() && !Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasStudyCenterAccrediationRole()){
+        // if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasMakerRole() && !Yii::$app->user->hasRegionalCenterRole() && !Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasStudyCenterAccrediationRole()){
+        //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        // }
+        if (!Yii::$app->user->hasModulePermission(AuthItem::STUDY_CENTRE_SEAT_VIEW)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         if (Yii::$app->user->hasMakerRole() || Yii::$app->user->hasRegionalCenterRole()){
@@ -30,14 +34,14 @@ class StudyCenterSeatController extends AdminController
         return parent::beforeAction($action);
     }
 
-    public function beforeAction($action)
-    {
-        if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasMakerRole()) {
-            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
-        }
+    // public function beforeAction($action)
+    // {
+    //     if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasMakerRole()) {
+    //         throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+    //     }
 
-        return parent::beforeAction($action);
-    }
+    //     return parent::beforeAction($action);
+    // }
 
     public function actionIndex($studyCenterId)
     {
@@ -54,6 +58,9 @@ class StudyCenterSeatController extends AdminController
 
     public function actionSave($studyCenterId, $streamCode, $blockCode, $academicYearCode)
     {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::STUDY_CENTRE_SEAT_UPDATE)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         if(empty($studyCenterId) || empty($streamCode) || empty($blockCode) || empty($academicYearCode) ) {
             throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
         }  

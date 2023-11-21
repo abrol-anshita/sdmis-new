@@ -5,6 +5,7 @@ namespace backend\controllers;
 use Yii;
 use common\models\MessageTemplate;
 use common\models\caching\ModelCache;
+use common\models\AuthItem;
 
 /**
  * Description of MessageTemplateController
@@ -15,21 +16,24 @@ class TemplateController extends AdminController
 {
     public function beforeAction($action)
     {
-        if (!Yii::$app->user->hasAdminRole()) {
+        // if (!Yii::$app->user->hasAdminRole()) {
+        //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        // }
+        if (!Yii::$app->user->hasModulePermission(AuthItem::TEMPLATE_VIEW)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
 
         return parent::beforeAction($action);
     }
 
-    public function beforeAction($action)
-    {
-        if (!Yii::$app->user->hasAdminRole()) {
-            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
-        }
+    // public function beforeAction($action)
+    // {
+    //     if (!Yii::$app->user->hasAdminRole()) {
+    //         throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+    //     }
 
-        return parent::beforeAction($action);
-    }
+    //     return parent::beforeAction($action);
+    // }
 
     /**
      * Listing message templates
@@ -52,6 +56,9 @@ class TemplateController extends AdminController
      */
     public function actionAdd()
     {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::TEMPLATE_ADD)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $model = new MessageTemplate;
         if (\Yii::$app->request->isPost) {
             $model->created_by = \Yii::$app->user->id;
@@ -72,6 +79,9 @@ class TemplateController extends AdminController
      */
     public function actionUpdate($guid)
     {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::TEMPLATE_UPDATE)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $params['isDeleted'] = \common\models\caching\ModelCache::IS_DELETED_NO;
         $params['resultFormat'] = \common\models\caching\ModelCache::RETURN_TYPE_OBJECT;
         $model = $this->findModel($guid, $params);
@@ -96,6 +106,9 @@ class TemplateController extends AdminController
      */
     public function actionDelete($guid)
     {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::TEMPLATE_DELETE)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         try {
             $params['resultFormat'] = \common\models\caching\ModelCache::RETURN_TYPE_OBJECT;
             $model = $this->findModel($guid,$params);
@@ -117,6 +130,9 @@ class TemplateController extends AdminController
      */
     public function actionStatus($guid)
     {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::TEMPLATE_STATUS)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         try {
             $params['resultFormat'] = \common\models\caching\ModelCache::RETURN_TYPE_OBJECT;
             $model = $this->findModel($guid,$params);
