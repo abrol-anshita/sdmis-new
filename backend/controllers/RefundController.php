@@ -22,7 +22,7 @@ class RefundController extends AdminController
         // if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasAccountantRole() && !Yii::$app->user->hasAccountsMakerRole()) {
         //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         // }
-        if (!Yii::$app->user->hasModulePermission(AuthItem::REFUND_VIEW)) {
+        if (!Yii::$app->user->can(AuthItem::REFUND_VIEW)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         return parent::beforeAction($action);
@@ -46,7 +46,7 @@ class RefundController extends AdminController
     
     public function actionExportTransaction()
     {
-        if (!Yii::$app->user->hasModulePermission(AuthItem::EXPORT_REFUND_TRANSACTIONS)) {
+        if (!Yii::$app->user->can(AuthItem::EXPORT_REFUND_TRANSACTIONS)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         $searchModel = new TransactionSearch;
@@ -96,7 +96,7 @@ class RefundController extends AdminController
 
     public function actionInitiate()
     {
-        if (!Yii::$app->user->hasModulePermission(AuthItem::INITIATE_REFUND)) {
+        if (!Yii::$app->user->can(AuthItem::INITIATE_REFUND)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         $model = new ProcessRefundForm;
@@ -115,7 +115,7 @@ class RefundController extends AdminController
 
     public function actionView($guid)
     {
-        if (!Yii::$app->user->hasModulePermission(AuthItem::REFUND_VIEW)) {
+        if (!Yii::$app->user->can(AuthItem::REFUND_VIEW)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         $id = Yii::$app->security->validateData($guid, Yii::$app->params['hashKey']);
@@ -141,7 +141,7 @@ class RefundController extends AdminController
         // if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasAccountsMakerRole()) {
         //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         // }
-        if (!Yii::$app->user->hasModulePermission(AuthItem::REFUND_SUMMARY)) {
+        if (!Yii::$app->user->can(AuthItem::REFUND_SUMMARY)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
 
@@ -160,7 +160,7 @@ class RefundController extends AdminController
     
     public function actionRefundExport()
     {
-        if (!Yii::$app->user->hasModulePermission(AuthItem::EXPORT_REFUND_TRANSACTIONS)) {
+        if (!Yii::$app->user->can(AuthItem::EXPORT_REFUND_TRANSACTIONS)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         $searchModel = new TransactionSearch;
@@ -230,7 +230,7 @@ class RefundController extends AdminController
     
     public function actionViewRefund($guid)
     {
-        if (!Yii::$app->user->hasModulePermission(AuthItem::REFUND_VIEW)) {
+        if (!Yii::$app->user->can(AuthItem::REFUND_VIEW)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         $transactionRefundModel = TransactionRefund::findByGuid($guid, [
@@ -247,7 +247,7 @@ class RefundController extends AdminController
     
     public function actionSchedule($guid)
     {
-        if (!Yii::$app->user->hasModulePermission(AuthItem::SCHEDULE_TRANSACTIONS)) {
+        if (!Yii::$app->user->can(AuthItem::SCHEDULE_TRANSACTIONS)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         $id = Yii::$app->security->validateData($guid, Yii::$app->params['hashKey']);

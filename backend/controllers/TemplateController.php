@@ -19,7 +19,7 @@ class TemplateController extends AdminController
         // if (!Yii::$app->user->hasAdminRole()) {
         //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         // }
-        if (!Yii::$app->user->hasModulePermission(AuthItem::TEMPLATE_VIEW)) {
+        if (!Yii::$app->user->can(AuthItem::TEMPLATE_VIEW)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
 
@@ -56,7 +56,7 @@ class TemplateController extends AdminController
      */
     public function actionAdd()
     {
-        if (!Yii::$app->user->hasModulePermission(AuthItem::TEMPLATE_ADD)) {
+        if (!Yii::$app->user->can(AuthItem::TEMPLATE_ADD)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         $model = new MessageTemplate;
@@ -79,7 +79,7 @@ class TemplateController extends AdminController
      */
     public function actionUpdate($guid)
     {
-        if (!Yii::$app->user->hasModulePermission(AuthItem::TEMPLATE_UPDATE)) {
+        if (!Yii::$app->user->can(AuthItem::TEMPLATE_UPDATE)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         $params['isDeleted'] = \common\models\caching\ModelCache::IS_DELETED_NO;
@@ -106,7 +106,7 @@ class TemplateController extends AdminController
      */
     public function actionDelete($guid)
     {
-        if (!Yii::$app->user->hasModulePermission(AuthItem::TEMPLATE_DELETE)) {
+        if (!Yii::$app->user->can(AuthItem::TEMPLATE_DELETE)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         try {
@@ -130,7 +130,7 @@ class TemplateController extends AdminController
      */
     public function actionStatus($guid)
     {
-        if (!Yii::$app->user->hasModulePermission(AuthItem::TEMPLATE_STATUS)) {
+        if (!Yii::$app->user->can(AuthItem::TEMPLATE_STATUS)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         try {

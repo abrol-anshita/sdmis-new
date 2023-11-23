@@ -18,7 +18,7 @@ class BlockController extends AdminController
 {
     public function beforeAction($action)
     {
-        if (!Yii::$app->user->hasModulePermission(AuthItem::BLOCK_VIEW)) {
+        if (!Yii::$app->user->can(AuthItem::BLOCK_VIEW)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
 
@@ -31,7 +31,7 @@ class BlockController extends AdminController
      */
     public function actionIndex()
     {
-        if (!Yii::$app->user->hasModulePermission(AuthItem::BLOCK_VIEW)) {
+        if (!Yii::$app->user->can(AuthItem::BLOCK_VIEW)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         $searchModel = new BlockSearch();
@@ -45,7 +45,7 @@ class BlockController extends AdminController
     
     public function actionSave($guid = NULL)
     {
-        if (!Yii::$app->user->hasModulePermission(AuthItem::BLOCK_ADD)) {
+        if (!Yii::$app->user->can(AuthItem::BLOCK_ADD)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         if($guid !== NULL) {
@@ -71,7 +71,7 @@ class BlockController extends AdminController
 
     public function actionDelete($guid)
     {
-        if (!Yii::$app->user->hasModulePermission(AuthItem::BLOCK_DELETE)) {
+        if (!Yii::$app->user->can(AuthItem::BLOCK_DELETE)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         try {
@@ -90,7 +90,7 @@ class BlockController extends AdminController
 
     public function actionStatus($guid)
     {
-        if (!Yii::$app->user->hasModulePermission(AuthItem::BLOCK_EDIT)) {
+        if (!Yii::$app->user->can(AuthItem::BLOCK_EDIT)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         try {

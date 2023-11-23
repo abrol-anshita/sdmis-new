@@ -16,7 +16,7 @@ class EserviceController extends AdminController
 {
     public function beforeAction($action)
     {
-        if (!Yii::$app->user->hasModulePermission(AuthItem::ESERVICE)) {
+        if (!Yii::$app->user->can(AuthItem::ESERVICE)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         return parent::beforeAction($action);
@@ -34,7 +34,7 @@ class EserviceController extends AdminController
     
     public function actionSave($guid = NULL)
     {
-        if (!Yii::$app->user->hasModulePermission(AuthItem::ESERVICE_CREATE_UPDATE)) {
+        if (!Yii::$app->user->can(AuthItem::ESERVICE_CREATE_UPDATE)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         if (!empty($guid)) {
@@ -58,7 +58,7 @@ class EserviceController extends AdminController
 
     public function actionDelete($guid)
     {
-        if (!Yii::$app->user->hasModulePermission(AuthItem::ESERVICE_DELETE)) {
+        if (!Yii::$app->user->can(AuthItem::ESERVICE_DELETE)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         $model = $this->findByModel($guid);
@@ -79,7 +79,7 @@ class EserviceController extends AdminController
 
     public function actionStatus($guid)
     {
-        if (!Yii::$app->user->hasModulePermission(AuthItem::ESERVICE_CREATE_UPDATE)) {
+        if (!Yii::$app->user->can(AuthItem::ESERVICE_CREATE_UPDATE)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         $model = $this->findByModel($guid);

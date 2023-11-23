@@ -16,7 +16,7 @@ class OtherTransactionController extends AdminController
 {
     public function beforeAction($action)
     {
-        if (!Yii::$app->user->hasModulePermission(AuthItem::OTHER_TRANSACTION_VIEW)) {
+        if (!Yii::$app->user->can(AuthItem::OTHER_TRANSACTION_VIEW)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         return parent::beforeAction($action);

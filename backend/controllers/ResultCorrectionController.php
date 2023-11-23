@@ -27,7 +27,7 @@ class ResultCorrectionController extends AdminController
         // if (!Yii::$app->user->hasAdminRole()) {
         //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         // }
-        if (!Yii::$app->user->hasModulePermission(AuthItem::RESULT_CORRECTION_VIEW)) {
+        if (!Yii::$app->user->can(AuthItem::RESULT_CORRECTION_VIEW)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         return parent::beforeAction($action);
@@ -54,7 +54,7 @@ class ResultCorrectionController extends AdminController
      */
     public function actionSave($guid = NULL)
     {
-        if (!Yii::$app->user->hasModulePermission(AuthItem::RESULT_CORRECTION_EDIT)) {
+        if (!Yii::$app->user->can(AuthItem::RESULT_CORRECTION_EDIT)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         if ($guid !== NULL) {
@@ -86,7 +86,7 @@ class ResultCorrectionController extends AdminController
      */
     public function actionDelete($guid)
     {
-        if (!Yii::$app->user->hasModulePermission(AuthItem::RESULT_CORRECTION_DELETE)) {
+        if (!Yii::$app->user->can(AuthItem::RESULT_CORRECTION_DELETE)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         $model = $this->findByModel($guid);
@@ -109,7 +109,7 @@ class ResultCorrectionController extends AdminController
      */
     public function actionStatus($guid)
     {
-        if (!Yii::$app->user->hasModulePermission(AuthItem::RESULT_CORRECTION_EDIT)) {
+        if (!Yii::$app->user->can(AuthItem::RESULT_CORRECTION_EDIT)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         try {

@@ -16,7 +16,7 @@ class RegionalController extends AdminController
 {
     public function beforeAction($action)
     {
-        if (!Yii::$app->user->hasModulePermission(AuthItem::REGIONAL_CENTER)) {
+        if (!Yii::$app->user->can(AuthItem::REGIONAL_CENTER)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         return parent::beforeAction($action);
@@ -34,7 +34,7 @@ class RegionalController extends AdminController
 
     public function actionCreate()
     {
-        if (!Yii::$app->user->hasModulePermission(AuthItem::ADD_EDIT_REGIONAL_CENTER)) {
+        if (!Yii::$app->user->can(AuthItem::ADD_EDIT_REGIONAL_CENTER)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         $model = new \backend\models\RegionalForm;
@@ -50,7 +50,7 @@ class RegionalController extends AdminController
 
     public function actionEdit($guid)
     {
-        if (!Yii::$app->user->hasModulePermission(AuthItem::ADD_EDIT_REGIONAL_CENTER)) {
+        if (!Yii::$app->user->can(AuthItem::ADD_EDIT_REGIONAL_CENTER)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         $regionalModel = $this->findByModel($guid);
@@ -67,7 +67,7 @@ class RegionalController extends AdminController
 
     public function actionDelete($guid)
     {
-        if (!Yii::$app->user->hasModulePermission(AuthItem::DELETE_REGIONAL_CENTER)) {
+        if (!Yii::$app->user->can(AuthItem::DELETE_REGIONAL_CENTER)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         try {
@@ -85,7 +85,7 @@ class RegionalController extends AdminController
 
     public function actionStatus($guid)
     {
-        if (!Yii::$app->user->hasModulePermission(AuthItem::ADD_EDIT_REGIONAL_CENTER)) {
+        if (!Yii::$app->user->can(AuthItem::ADD_EDIT_REGIONAL_CENTER)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         try {

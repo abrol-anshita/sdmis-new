@@ -21,7 +21,7 @@ class TejasviniController extends AdminController
         // if (!Yii::$app->user->hasAdminRole()) {
         //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         // }
-        if (!Yii::$app->user->hasModulePermission(AuthItem::TEJASVINI_VIEW)) {
+        if (!Yii::$app->user->can(AuthItem::TEJASVINI_VIEW)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
 
@@ -41,7 +41,7 @@ class TejasviniController extends AdminController
 
     public function actionExport()
     {       
-        if (!Yii::$app->user->hasModulePermission(AuthItem::TEJAVINI_EXPORT)) {
+        if (!Yii::$app->user->can(AuthItem::TEJAVINI_EXPORT)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         ini_set('memory_limit', '-1');
@@ -87,7 +87,7 @@ class TejasviniController extends AdminController
 
     public function actionSyncData()
     {
-        if (!Yii::$app->user->hasModulePermission(AuthItem::TEJASVINI_SYNC_DATA)) {
+        if (!Yii::$app->user->can(AuthItem::TEJASVINI_SYNC_DATA)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         try {

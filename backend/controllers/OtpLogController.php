@@ -24,7 +24,7 @@ class OtpLogController extends AdminController
         // if(!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole()){
         //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         // }
-        if (!Yii::$app->user->hasModulePermission(AuthItem::OTP_LOG_VIEW)) {
+        if (!Yii::$app->user->can(AuthItem::OTP_LOG_VIEW)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         return parent::beforeAction($action);

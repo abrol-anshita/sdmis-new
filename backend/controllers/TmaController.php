@@ -28,7 +28,7 @@ class TmaController extends AdminController
         //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         // }
 
-        if (!Yii::$app->user->hasModulePermission(AuthItem::TMA_VIEW)) {
+        if (!Yii::$app->user->can(AuthItem::TMA_VIEW)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
 
@@ -48,7 +48,7 @@ class TmaController extends AdminController
 
     public function actionVerifyTma($guid)
     {
-        if (!Yii::$app->user->hasModulePermission(AuthItem::TMA_VERIFY)) {
+        if (!Yii::$app->user->can(AuthItem::TMA_VERIFY)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         try {
@@ -70,7 +70,7 @@ class TmaController extends AdminController
 
     public function actionActiveTma($guid)
     {
-        if (!Yii::$app->user->hasModulePermission(AuthItem::ACTIVE_TMA)) {
+        if (!Yii::$app->user->can(AuthItem::ACTIVE_TMA)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         try {
@@ -106,7 +106,7 @@ class TmaController extends AdminController
 
     public function actionUploadTma($course = null)
     {
-        if (!Yii::$app->user->hasModulePermission(AuthItem::UPLOAD_TMA)) {
+        if (!Yii::$app->user->can(AuthItem::UPLOAD_TMA)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         $searchParam = \Yii::$app->request->queryParams;

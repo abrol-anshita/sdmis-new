@@ -15,7 +15,7 @@ class LabPracticalController extends AdminController
         // if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole()&& !Yii::$app->user->hasOnDemandMakerRole()) {
         //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         // }
-        if (!Yii::$app->user->hasModulePermission(AuthItem::LAB_PRACTICAL_VIEW)) {
+        if (!Yii::$app->user->can(AuthItem::LAB_PRACTICAL_VIEW)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         return parent::beforeAction($action);
@@ -33,7 +33,7 @@ class LabPracticalController extends AdminController
     
     public function actionSave($guid = NULL)
     {
-        if (!Yii::$app->user->hasModulePermission(AuthItem::LAB_PRACTICAL_EDIT)) {
+        if (!Yii::$app->user->can(AuthItem::LAB_PRACTICAL_EDIT)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         } 
         if($guid !== NULL) {
@@ -74,7 +74,7 @@ class LabPracticalController extends AdminController
     
     public function actionDelete($guid)
     {
-        if (!Yii::$app->user->hasModulePermission(AuthItem::LAB_PRACTICAL_DELETE)) {
+        if (!Yii::$app->user->can(AuthItem::LAB_PRACTICAL_DELETE)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         } 
         $model = LabPractical::findByGuid($guid, [

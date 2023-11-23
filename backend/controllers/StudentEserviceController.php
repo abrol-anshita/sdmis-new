@@ -24,8 +24,8 @@ class StudentEserviceController extends AdminController
     {
         //This is use in ajax calls
         $allowActions = [];
-        if (!Yii::$app->user->hasModulePermission(AuthItem::STUDENT_ESERVICE)) {
-            //throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        if (!Yii::$app->user->can(AuthItem::STUDENT_ESERVICE)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         if (!Yii::$app->user->hasStudentEserviceViewerRole(AuthItem::STUDENT_ESERVICE)) {
             $allowActions = ['call-student'];
@@ -48,7 +48,7 @@ class StudentEserviceController extends AdminController
 
     public function actionStatus($guid)
     {
-        if (!Yii::$app->user->hasModulePermission(AuthItem::STUDENT_ESERVICE)) {
+        if (!Yii::$app->user->can(AuthItem::STUDENT_ESERVICE)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
 

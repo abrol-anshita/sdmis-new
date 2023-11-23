@@ -17,7 +17,7 @@ class MediumController extends AdminController
 
     public function beforeAction($action)
     {
-        if (!Yii::$app->user->hasModulePermission(AuthItem::MEDIUM_VIEW)) {
+        if (!Yii::$app->user->can(AuthItem::MEDIUM_VIEW)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         return parent::beforeAction($action);
@@ -36,7 +36,7 @@ class MediumController extends AdminController
 
     public function actionSave($guid = NULL)
     {
-        if (!Yii::$app->user->hasModulePermission(AuthItem::MEDIUM_ADD)) {
+        if (!Yii::$app->user->can(AuthItem::MEDIUM_ADD)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         if ($guid !== NULL) {
@@ -62,7 +62,7 @@ class MediumController extends AdminController
 
     public function actionDelete($guid)
     {
-        if (!Yii::$app->user->hasModulePermission(AuthItem::MEDIUM_DELETE)) {
+        if (!Yii::$app->user->can(AuthItem::MEDIUM_DELETE)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
 
@@ -83,7 +83,7 @@ class MediumController extends AdminController
 
     public function actionStatus($guid)
     {
-        if (!Yii::$app->user->hasModulePermission(AuthItem::MEDIUM_EDIT)) {
+        if (!Yii::$app->user->can(AuthItem::MEDIUM_EDIT)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         try {

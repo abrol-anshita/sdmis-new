@@ -15,7 +15,7 @@ use common\models\AuthItem;
 class CourseGroupController extends AdminController {
 
     public function beforeAction($action) {
-        if (!Yii::$app->user->hasModulePermission(AuthItem::COURSE_GROUP_VIEW)) {
+        if (!Yii::$app->user->can(AuthItem::COURSE_GROUP_VIEW)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         return parent::beforeAction($action);
@@ -32,7 +32,7 @@ class CourseGroupController extends AdminController {
     }
 
     public function actionSave($guid = NULL) {
-        if (!Yii::$app->user->hasModulePermission(AuthItem::COURSE_GROUP_ADD)) {
+        if (!Yii::$app->user->can(AuthItem::COURSE_GROUP_ADD)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         if ($guid !== NULL) {
@@ -62,7 +62,7 @@ class CourseGroupController extends AdminController {
     }
 
     public function actionDelete($guid) {
-        if (!Yii::$app->user->hasModulePermission(AuthItem::COURSE_GROUP_DELETE)) {
+        if (!Yii::$app->user->can(AuthItem::COURSE_GROUP_DELETE)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         $model = CourseGroup::findByGuid($guid, [
@@ -86,7 +86,7 @@ class CourseGroupController extends AdminController {
     }
 
     public function actionStatus($guid) {
-        if (!Yii::$app->user->hasModulePermission(AuthItem::COURSE_GROUP_EDIT)) {
+        if (!Yii::$app->user->can(AuthItem::COURSE_GROUP_EDIT)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         try {

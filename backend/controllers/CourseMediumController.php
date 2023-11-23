@@ -17,7 +17,7 @@ class CourseMediumController extends AdminController
 {
     public function beforeAction($action)
     {
-        if (!Yii::$app->user->hasModulePermission(AuthItem::COURSE_MEDIUM_VIEW)) {
+        if (!Yii::$app->user->can(AuthItem::COURSE_MEDIUM_VIEW)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         return parent::beforeAction($action);
@@ -39,7 +39,7 @@ class CourseMediumController extends AdminController
     
     public function actionSave($courseCode = NULL, $mediumCode = NULL)
     {
-        if (!Yii::$app->user->hasModulePermission(AuthItem::COURSE_MEDIUM_ADD)) {
+        if (!Yii::$app->user->can(AuthItem::COURSE_MEDIUM_ADD)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         if($courseCode !== NULL && $mediumCode !== NULL) {
@@ -65,7 +65,7 @@ class CourseMediumController extends AdminController
 
     public function actionDelete($courseCode, $mediumCode)
     {
-        if (!Yii::$app->user->hasModulePermission(AuthItem::COURSE_MEDIUM_DELETE)) {
+        if (!Yii::$app->user->can(AuthItem::COURSE_MEDIUM_DELETE)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         try {
@@ -85,7 +85,7 @@ class CourseMediumController extends AdminController
 
     public function actionStatus($courseCode = NULL, $mediumCode = NULL)
     {
-        if (!Yii::$app->user->hasModulePermission(AuthItem::COURSE_MEDIUM_EDIT)) {
+        if (!Yii::$app->user->can(AuthItem::COURSE_MEDIUM_EDIT)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         try {

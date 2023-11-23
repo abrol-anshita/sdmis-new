@@ -20,7 +20,7 @@ class ExistingStudentController extends AdminController
 {
     public function beforeAction($action)
     {
-        if (!Yii::$app->user->hasModulePermission(AuthItem::EXISTING_STUDENT)) {
+        if (!Yii::$app->user->can(AuthItem::EXISTING_STUDENT)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
 
@@ -39,7 +39,7 @@ class ExistingStudentController extends AdminController
 
     public function actionView($enrollment)
     {
-        if (!Yii::$app->user->hasModulePermission(AuthItem::EXISTING_STUDENT_VIEW)) {
+        if (!Yii::$app->user->can(AuthItem::EXISTING_STUDENT_VIEW)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         $model = $this->findByModel($enrollment);
@@ -50,7 +50,7 @@ class ExistingStudentController extends AdminController
 
     public function actionUpdate($enrollment)
     {
-        if (!Yii::$app->user->hasModulePermission(AuthItem::EXISTING_STUDENT_EDIT)) {
+        if (!Yii::$app->user->can(AuthItem::EXISTING_STUDENT_EDIT)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         $model = $this->findByModel($enrollment, ['resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT]);

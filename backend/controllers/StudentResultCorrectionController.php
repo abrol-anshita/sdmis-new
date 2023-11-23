@@ -27,8 +27,12 @@ class StudentResultCorrectionController extends AdminController
     public function beforeAction($action)
     {
         
-        if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasRegionalCenterRole() && !Yii::$app->user->hasRCellStaffRole()
-        && !Yii::$app->user->hasDdEvaluationRole() && !Yii::$app->user->hasSpotEvaluationCentreRole() && !Yii::$app->user->hasResultCorrectionVeRole()) {
+        // if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasRegionalCenterRole() && !Yii::$app->user->hasRCellStaffRole()
+        // && !Yii::$app->user->hasDdEvaluationRole() && !Yii::$app->user->hasSpotEvaluationCentreRole() && !Yii::$app->user->hasResultCorrectionVeRole()) {
+        //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        // }
+
+        if (!Yii::$app->user->can(AuthItem::STUDENT_RESULT_CORRECTION_VIEW)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         
@@ -45,13 +49,6 @@ class StudentResultCorrectionController extends AdminController
         return parent::beforeAction($action);
     }
     
-    public function beforeAction($action)
-    {
-        if (!Yii::$app->user->hasModulePermission(AuthItem::STUDENT_RESULT_CORRECTION_VIEW)) {
-            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
-        }
-        return parent::beforeAction($action);
-    }
 
     public function actionIndex()
     {
@@ -84,7 +81,7 @@ class StudentResultCorrectionController extends AdminController
      */
     public function actionStatus($guid)
     {
-        if (!Yii::$app->user->hasModulePermission(AuthItem::STUDENT_RESULT_CORRECTION_EDIT)) {
+        if (!Yii::$app->user->can(AuthItem::STUDENT_RESULT_CORRECTION_EDIT)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         try {
@@ -133,7 +130,7 @@ class StudentResultCorrectionController extends AdminController
      */
     public function actionSendMessage()
     {
-        if (!Yii::$app->user->hasModulePermission(AuthItem::STUDENT_RESULT_CORRECTION_SEND_MESSAGE)) {
+        if (!Yii::$app->user->can(AuthItem::STUDENT_RESULT_CORRECTION_SEND_MESSAGE)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         $postParams = Yii::$app->request->post();
@@ -192,7 +189,7 @@ class StudentResultCorrectionController extends AdminController
      */
     public function actionCallStudent()
     {
-        if (!Yii::$app->user->hasModulePermission(AuthItem::STUDENT_RESULT_CORRECTION_CALL_STUDENT)) {
+        if (!Yii::$app->user->can(AuthItem::STUDENT_RESULT_CORRECTION_CALL_STUDENT)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         $guid = Yii::$app->request->post('guid');
@@ -222,7 +219,7 @@ class StudentResultCorrectionController extends AdminController
       */
     public function actionSendEmail()
     {
-        if (!Yii::$app->user->hasModulePermission(AuthItem::STUDENT_RESULT_CORRECTION_SEND_EMAIL)) {
+        if (!Yii::$app->user->can(AuthItem::STUDENT_RESULT_CORRECTION_SEND_EMAIL)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         $postParams = Yii::$app->request->post();
@@ -278,7 +275,7 @@ class StudentResultCorrectionController extends AdminController
      */
     public function actionView($guid)
     {
-        if (!Yii::$app->user->hasModulePermission(AuthItem::STUDENT_RESULT_CORRECTION_VIEW)) {
+        if (!Yii::$app->user->can(AuthItem::STUDENT_RESULT_CORRECTION_VIEW)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         $model = $this->findByModel($guid);
@@ -303,7 +300,7 @@ class StudentResultCorrectionController extends AdminController
      */
     public function actionVerifyStudentResultCorrection($guid)
     {
-        if (!Yii::$app->user->hasModulePermission(AuthItem::STUDENT_RESULT_CORRECTION_VERIFY)) {
+        if (!Yii::$app->user->can(AuthItem::STUDENT_RESULT_CORRECTION_VERIFY)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         $title = "Verify Student Result Correction Request";
@@ -410,7 +407,7 @@ class StudentResultCorrectionController extends AdminController
      */
     public function actionAssignToUser()
     {
-        if (!Yii::$app->user->hasModulePermission(AuthItem::STUDENT_RESULT_CORRECTION_ASSIGN_TO_USER)) {
+        if (!Yii::$app->user->can(AuthItem::STUDENT_RESULT_CORRECTION_ASSIGN_TO_USER)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         $postParams = Yii::$app->request->post();

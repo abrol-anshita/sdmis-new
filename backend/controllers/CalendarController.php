@@ -23,7 +23,7 @@ class CalendarController extends AdminController
 
     public function beforeAction($action)
     {
-        if (!Yii::$app->user->hasModulePermission(AuthItem::CALENDAR_VIEW)) {
+        if (!Yii::$app->user->can(AuthItem::CALENDAR_VIEW)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         return parent::beforeAction($action);

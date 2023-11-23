@@ -17,7 +17,7 @@ class ListTypeController extends AdminController
     
     public function beforeAction($action)
     {
-        if (!Yii::$app->user->hasModulePermission(AuthItem::LISTTYPE_VIEW)) {
+        if (!Yii::$app->user->can(AuthItem::LISTTYPE_VIEW)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         
@@ -36,7 +36,7 @@ class ListTypeController extends AdminController
 
     public function actionCreate()
     {
-        if (!Yii::$app->user->hasModulePermission(AuthItem::LISTTYPE_ADD)) {
+        if (!Yii::$app->user->can(AuthItem::LISTTYPE_ADD)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         $model = new \backend\models\ListTypeForm;
@@ -52,7 +52,7 @@ class ListTypeController extends AdminController
 
     public function actionEdit($guid)
     {
-        if (!Yii::$app->user->hasModulePermission(AuthItem::LISTTYPE_EDIT)) {
+        if (!Yii::$app->user->can(AuthItem::LISTTYPE_EDIT)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         $listModel = $this->findByModel($guid);
@@ -69,7 +69,7 @@ class ListTypeController extends AdminController
 
     public function actionDelete($guid)
     {
-        if (!Yii::$app->user->hasModulePermission(AuthItem::LISTTYPE_DELETE)) {
+        if (!Yii::$app->user->can(AuthItem::LISTTYPE_DELETE)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         try {
@@ -88,7 +88,7 @@ class ListTypeController extends AdminController
 
     public function actionStatus($guid)
     {
-        if (!Yii::$app->user->hasModulePermission(AuthItem::LISTTYPE_EDIT)) {
+        if (!Yii::$app->user->can(AuthItem::LISTTYPE_EDIT)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         try {

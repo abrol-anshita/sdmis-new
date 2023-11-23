@@ -22,7 +22,7 @@ class StudentSubjectTmaLogController extends AdminController
 {
     public function beforeAction($action)
     {
-        if (!Yii::$app->user->hasModulePermission(AuthItem::STUDENT_SUBJECT_TMA_LOG)) {
+        if (!Yii::$app->user->can(AuthItem::STUDENT_SUBJECT_TMA_LOG)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         return parent::beforeAction($action);

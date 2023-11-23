@@ -18,7 +18,7 @@ class StudentResultController extends AdminController
 
     public function beforeAction($action)
     {
-        if (!Yii::$app->user->hasModulePermission(AuthItem::STUDENT_RESULT_VIEW)) {
+        if (!Yii::$app->user->can(AuthItem::STUDENT_RESULT_VIEW)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         return parent::beforeAction($action);
@@ -40,7 +40,7 @@ class StudentResultController extends AdminController
 
     public function actionExport()
     {
-        if (!Yii::$app->user->hasModulePermission(AuthItem::STUDENT_RESULT_EXPORT)) {
+        if (!Yii::$app->user->can(AuthItem::STUDENT_RESULT_EXPORT)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         try {
@@ -102,7 +102,7 @@ class StudentResultController extends AdminController
     
     public function actionPdfExport()
     {
-        if (!Yii::$app->user->hasModulePermission(AuthItem::STUDENT_RESULT_EXPORT)) {
+        if (!Yii::$app->user->can(AuthItem::STUDENT_RESULT_EXPORT)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         $this->layout = false;

@@ -17,7 +17,7 @@ class SubjectController extends AdminController
 {
     public function beforeAction($action)
     {
-        if (!Yii::$app->user->hasModulePermission(AuthItem::SUBJECT_VIEW)) {
+        if (!Yii::$app->user->can(AuthItem::SUBJECT_VIEW)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         return parent::beforeAction($action);
@@ -36,7 +36,7 @@ class SubjectController extends AdminController
 
     public function actionSave($guid = NULL)
     {
-        if (!Yii::$app->user->hasModulePermission(AuthItem::SUBJECT_ADD)) {
+        if (!Yii::$app->user->can(AuthItem::SUBJECT_ADD)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         if($guid !== NULL) {
@@ -62,7 +62,7 @@ class SubjectController extends AdminController
 
     public function actionDelete($guid)
     {
-        if (!Yii::$app->user->hasModulePermission(AuthItem::SUBJECT_DELETE)) {
+        if (!Yii::$app->user->can(AuthItem::SUBJECT_DELETE)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }  
         try {
@@ -82,7 +82,7 @@ class SubjectController extends AdminController
     
     public function actionStatus($guid)
     {
-        if (!Yii::$app->user->hasModulePermission(AuthItem::SUBJECT_EDIT)) {
+        if (!Yii::$app->user->can(AuthItem::SUBJECT_EDIT)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         try {

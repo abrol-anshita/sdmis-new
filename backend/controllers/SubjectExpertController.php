@@ -22,7 +22,7 @@ class SubjectExpertController extends AdminController
         // if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasRegionalCenterRole() && !Yii::$app->user->hasStudyCenterRole() && !Yii::$app->user->hasVerifierRole() && !Yii::$app->user->hasMakerRole()) {
         //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         // }
-        if (!Yii::$app->user->hasModulePermission(AuthItem::SUBJECT_EXPERT_VIEW)) {
+        if (!Yii::$app->user->can(AuthItem::SUBJECT_EXPERT_VIEW)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
 
@@ -61,7 +61,7 @@ class SubjectExpertController extends AdminController
 
     public function actionCreate($guid = null)
     {        
-        if (!Yii::$app->user->hasModulePermission(AuthItem::SUBJECT_EXPERT_ADD)) {
+        if (!Yii::$app->user->can(AuthItem::SUBJECT_EXPERT_ADD)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         $model = new \backend\models\SubjectExpertForm;
@@ -112,7 +112,7 @@ class SubjectExpertController extends AdminController
 
     public function actionBasicDetails($guid = '')
     {
-        if (!Yii::$app->user->hasModulePermission(AuthItem::SUBJECT_EXPERT_BASIC_DETAIL)) {
+        if (!Yii::$app->user->can(AuthItem::SUBJECT_EXPERT_BASIC_DETAIL)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         $model = new SubjectExpertForm;
@@ -144,7 +144,7 @@ class SubjectExpertController extends AdminController
 
     public function actionOtherDetails($guid)
     {
-        if (!Yii::$app->user->hasModulePermission(AuthItem::SUBJECT_EXPERT_OTHER_DETAIL)) {
+        if (!Yii::$app->user->can(AuthItem::SUBJECT_EXPERT_OTHER_DETAIL)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         $subjectExpertModel = $this->findByModel($guid);
@@ -178,7 +178,7 @@ class SubjectExpertController extends AdminController
 
     public function actionUploadDocument($guid)
     {
-        if (!Yii::$app->user->hasModulePermission(AuthItem::SUBJECT_EXPERT_UPLOAD_DOCUMENTS)) {
+        if (!Yii::$app->user->can(AuthItem::SUBJECT_EXPERT_UPLOAD_DOCUMENTS)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         $model = new SubjectExpertForm();
@@ -212,7 +212,7 @@ class SubjectExpertController extends AdminController
 
     public function actionReview($guid)
     {
-        if (!Yii::$app->user->hasModulePermission(AuthItem::SUBJECT_EXPERT_REVIEW)) {
+        if (!Yii::$app->user->can(AuthItem::SUBJECT_EXPERT_REVIEW)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         $model = new SubjectExpertForm();
@@ -258,7 +258,7 @@ class SubjectExpertController extends AdminController
 
     public function actionStatus($guid)
     {
-        if (!Yii::$app->user->hasModulePermission(AuthItem::SUBJECT_EXPERT_STATUS)) {
+        if (!Yii::$app->user->can(AuthItem::SUBJECT_EXPERT_STATUS)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         $model = $this->findByModel($guid);
@@ -288,7 +288,7 @@ class SubjectExpertController extends AdminController
     
     public function actionDelete($guid)
     {
-        if (!Yii::$app->user->hasModulePermission(AuthItem::SUBJECT_EXPERT_DELETE)) {
+        if (!Yii::$app->user->can(AuthItem::SUBJECT_EXPERT_DELETE)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         try {
@@ -341,7 +341,7 @@ class SubjectExpertController extends AdminController
     
     public function actionAutoLogin($guid)
     {
-        if (!Yii::$app->user->hasModulePermission(AuthItem::SUBJECT_EXPERT_AUTO_LOGIN)) {
+        if (!Yii::$app->user->can(AuthItem::SUBJECT_EXPERT_AUTO_LOGIN)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         $subjectExpert = $this->findByModel($guid);
@@ -354,7 +354,7 @@ class SubjectExpertController extends AdminController
 
     public function actionViewDetails($guid)
     {
-        if (!Yii::$app->user->hasModulePermission(AuthItem::SUBJECT_EXPERT_VIEW_DETAIL)) {
+        if (!Yii::$app->user->can(AuthItem::SUBJECT_EXPERT_VIEW_DETAIL)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         $model = $this->findByModel($guid);

@@ -23,7 +23,7 @@ class StudyCentreSubjectController extends AdminController
         // if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasStudyCenterRole()) {
         //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         // }
-        if (!Yii::$app->user->hasModulePermission(AuthItem::STUDY_CENTRE_SUBJECT)) {
+        if (!Yii::$app->user->can(AuthItem::STUDY_CENTRE_SUBJECT)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
 
@@ -46,7 +46,7 @@ class StudyCentreSubjectController extends AdminController
     
     public function actionStudyCentreSubjectSave($guid = null)
     {
-        if (!Yii::$app->user->hasModulePermission(AuthItem::STUDY_CENTRE_SUBJECT_UPDATE)) {
+        if (!Yii::$app->user->can(AuthItem::STUDY_CENTRE_SUBJECT_UPDATE)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         if (!Yii::$app->user->hasStudyCenterRole()) {

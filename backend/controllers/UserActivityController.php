@@ -25,7 +25,7 @@ class UserActivityController extends AdminController
         // if (!Yii::$app->user->hasAdminRole()) {
         //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         // }
-        if (!Yii::$app->user->hasModulePermission(AuthItem::USER_ACTIVITY_VIEW)) {
+        if (!Yii::$app->user->can(AuthItem::USER_ACTIVITY_VIEW)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         return parent::beforeAction($action);

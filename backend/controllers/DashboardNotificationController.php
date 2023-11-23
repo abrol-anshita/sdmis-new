@@ -24,7 +24,7 @@ class DashboardNotificationController extends \backend\controllers\AdminControll
     private $regionalCenterCode;
     public function beforeAction($action)
     {
-        if (!Yii::$app->user->hasModulePermission(AuthItem::DASHBOARD_NOTIFICATION_VIEW)) {
+        if (!Yii::$app->user->can(AuthItem::DASHBOARD_NOTIFICATION_VIEW)) {
         //if (Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasMakerRole()) {
             $userConnection = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
             if (($userConnection == NULL || empty($userConnection['regional_code']))) {
@@ -51,7 +51,7 @@ class DashboardNotificationController extends \backend\controllers\AdminControll
 
     public function actionView($guid)
     {
-        if (!Yii::$app->user->hasModulePermission(AuthItem::DASHBOARD_NOTIFICATION_VIEW)) {
+        if (!Yii::$app->user->can(AuthItem::DASHBOARD_NOTIFICATION_VIEW)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         $model = DashboardNotification::findByGuid($guid, [
@@ -77,7 +77,7 @@ class DashboardNotificationController extends \backend\controllers\AdminControll
 
     public function actionSave($guid = NULL)
     {
-        if (!Yii::$app->user->hasModulePermission(AuthItem::DASHBOARD_NOTIFICATION_ADD)) {
+        if (!Yii::$app->user->can(AuthItem::DASHBOARD_NOTIFICATION_ADD)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         } 
         if($guid !== NULL) {
@@ -130,7 +130,7 @@ class DashboardNotificationController extends \backend\controllers\AdminControll
 
     public function actionDelete($guid)
     {
-        if (!Yii::$app->user->hasModulePermission(AuthItem::DASHBOARD_NOTIFICATION_DELETE)) {
+        if (!Yii::$app->user->can(AuthItem::DASHBOARD_NOTIFICATION_DELETE)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         } 
         $model = DashboardNotification::findByGuid($guid, [
@@ -153,7 +153,7 @@ class DashboardNotificationController extends \backend\controllers\AdminControll
 
     public function actionStatus($guid)
     {
-        if (!Yii::$app->user->hasModulePermission(AuthItem::DASHBOARD_NOTIFICATION_EDIT)) {
+        if (!Yii::$app->user->can(AuthItem::DASHBOARD_NOTIFICATION_EDIT)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         } 
         try {

@@ -18,7 +18,7 @@ class ExamCenterController extends AdminController
 {
     public function beforeAction($action)
     {
-        if (!Yii::$app->user->hasModulePermission(AuthItem::EXAM_CENTER)) {
+        if (!Yii::$app->user->can(AuthItem::EXAM_CENTER)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         return parent::beforeAction($action);
@@ -40,7 +40,7 @@ class ExamCenterController extends AdminController
 
     public function actionCreate()
     {
-        if (!Yii::$app->user->hasModulePermission(AuthItem::ADD_EDIT_EXAM_CENTER)) {
+        if (!Yii::$app->user->can(AuthItem::ADD_EDIT_EXAM_CENTER)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         // if (!Yii::$app->user->hasAdminRole()) {
@@ -62,7 +62,7 @@ class ExamCenterController extends AdminController
     
     public function actionEdit($guid)
     {
-        if (!Yii::$app->user->hasModulePermission(AuthItem::ADD_EDIT_EXAM_CENTER)) {
+        if (!Yii::$app->user->can(AuthItem::ADD_EDIT_EXAM_CENTER)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         $examCenterModel = $this->__validateExamCenterModel(['guid' => $guid], TRUE);
@@ -82,7 +82,7 @@ class ExamCenterController extends AdminController
     
     public function actionView($guid) 
     {
-        if (!Yii::$app->user->hasModulePermission(AuthItem::VIEW_DETAIL_EXAM_CENTER)) {
+        if (!Yii::$app->user->can(AuthItem::VIEW_DETAIL_EXAM_CENTER)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         $examCenterModel = $this->__validateExamCenterModel(['guid' => $guid], TRUE);
@@ -94,7 +94,7 @@ class ExamCenterController extends AdminController
         // if (!Yii::$app->user->hasAdminRole()) {
         //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         // }
-        if (!Yii::$app->user->hasModulePermission(AuthItem::DELETE_EXAM_CENTER)) {
+        if (!Yii::$app->user->can(AuthItem::DELETE_EXAM_CENTER)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
 
@@ -111,7 +111,7 @@ class ExamCenterController extends AdminController
     
     public function actionCalendar($guid)
     {
-        if (!Yii::$app->user->hasModulePermission(AuthItem::VIEW_CALENDER_EXAM_CENTER)) {
+        if (!Yii::$app->user->can(AuthItem::VIEW_CALENDER_EXAM_CENTER)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         $examCenterModel = $this->__validateExamCenterModel(['guid' => $guid]);
@@ -167,7 +167,7 @@ class ExamCenterController extends AdminController
 
     public function actionCreateCalendar($guid)
     {
-        if (!Yii::$app->user->hasModulePermission(AuthItem::CREATE_CALENDER_EXAM_CENTER)) {
+        if (!Yii::$app->user->can(AuthItem::CREATE_CALENDER_EXAM_CENTER)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         $examCenterModel = $this->__validateExamCenterModel(['guid' => $guid]);
@@ -208,7 +208,7 @@ class ExamCenterController extends AdminController
         // if (!Yii::$app->user->hasAdminRole()) {
         //     throw new \components\exceptions\AppException("Forbidden Access.");
         // }
-        if (!Yii::$app->user->hasModulePermission(AuthItem::TODAY_EXAM)) {
+        if (!Yii::$app->user->can(AuthItem::TODAY_EXAM)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
 
@@ -252,7 +252,7 @@ class ExamCenterController extends AdminController
         // if (!Yii::$app->user->hasAdminRole()) {
         //     throw new \components\exceptions\AppException("Forbidden Access.");
         // }
-        if (!Yii::$app->user->hasModulePermission(AuthItem::EXAM_SEATS)) {
+        if (!Yii::$app->user->can(AuthItem::EXAM_SEATS)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         

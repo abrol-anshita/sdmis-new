@@ -16,7 +16,7 @@ class BlockDateController extends AdminController
 {
     public function beforeAction($action)
     {
-        if (!Yii::$app->user->hasModulePermission(AuthItem::BLOCK_DATE_VIEW)) {
+        if (!Yii::$app->user->can(AuthItem::BLOCK_DATE_VIEW)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         return parent::beforeAction($action);
@@ -24,7 +24,7 @@ class BlockDateController extends AdminController
 
     public function actionIndex()
     {
-        if (!Yii::$app->user->hasModulePermission(AuthItem::BLOCK_DATE_VIEW)) {
+        if (!Yii::$app->user->can(AuthItem::BLOCK_DATE_VIEW)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         $searchModel = new \common\models\search\BlockDateSearch();
@@ -38,7 +38,7 @@ class BlockDateController extends AdminController
 
     public function actionSave($streamCode = NULL, $blockCode = NULL, $academicYearCode = NULL)
     {
-        if (!Yii::$app->user->hasModulePermission(AuthItem::BLOCK_DATE_ADD)) {
+        if (!Yii::$app->user->can(AuthItem::BLOCK_DATE_ADD)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         
@@ -66,7 +66,7 @@ class BlockDateController extends AdminController
 
     public function actionDelete($streamCode = NULL, $blockCode = NULL, $academicYearCode = NULL)
     {
-        if (!Yii::$app->user->hasModulePermission(AuthItem::BLOCK_DATE_DELETE)) {
+        if (!Yii::$app->user->can(AuthItem::BLOCK_DATE_DELETE)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
 
@@ -86,7 +86,7 @@ class BlockDateController extends AdminController
 
     public function actionStatus($streamCode = NULL, $blockCode = NULL, $academicYearCode = NULL)
     {
-        if (!Yii::$app->user->hasModulePermission(AuthItem::BLOCK_DATE_EDIT)) {
+        if (!Yii::$app->user->can(AuthItem::BLOCK_DATE_EDIT)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         try {

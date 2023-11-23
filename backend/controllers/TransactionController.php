@@ -32,7 +32,7 @@ class TransactionController extends AdminController
         //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         // }
 
-        if (!Yii::$app->user->hasModulePermission(AuthItem::TRANSACTION_VIEW)) {
+        if (!Yii::$app->user->can(AuthItem::TRANSACTION_VIEW)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         return parent::beforeAction($action);
@@ -88,7 +88,7 @@ class TransactionController extends AdminController
     
     private function updateTransaction($gatewayResponse)
     {
-        if (!Yii::$app->user->hasModulePermission(AuthItem::TRANSACTION_UPDATE)) {
+        if (!Yii::$app->user->can(AuthItem::TRANSACTION_UPDATE)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         if($gatewayResponse['status'] == Transaction::PAYMENT_SUCCESS){
@@ -126,7 +126,7 @@ class TransactionController extends AdminController
     
     private function updateIciciTransaction($gatewayResponse)
     {
-        if (!Yii::$app->user->hasModulePermission(AuthItem::TRANSACTION_UPDATE_ICICI)) {
+        if (!Yii::$app->user->can(AuthItem::TRANSACTION_UPDATE_ICICI)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         if (isset($gatewayResponse['status']) && in_array($gatewayResponse['status'], [Transaction::ICICI_SUCCESS_1, Transaction::ICICI_SUCCESS_2, Transaction::ICICI_SUCCESS_3])){
@@ -167,7 +167,7 @@ class TransactionController extends AdminController
 
     private function updateBoiTransaction($gatewayResponse)
     {
-        if (!Yii::$app->user->hasModulePermission(AuthItem::TRANSACTION_UPDATE_BOI)) {
+        if (!Yii::$app->user->can(AuthItem::TRANSACTION_UPDATE_BOI)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         if (isset($gatewayResponse['statusCode']) && $gatewayResponse['statusCode'] == Transaction::BOI_STATUS_SUCCESS_CODE && isset($gatewayResponse['status']) && $gatewayResponse['status'] == Transaction::BOI_STATUS_SUCCESS){

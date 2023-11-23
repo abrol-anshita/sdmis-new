@@ -15,7 +15,7 @@ class LocationController extends AdminController
 {
     public function beforeAction($action)
     {
-        if (!Yii::$app->user->hasModulePermission(AuthItem::LOCATION_VIEW)) {
+        if (!Yii::$app->user->can(AuthItem::LOCATION_VIEW)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         
@@ -44,7 +44,7 @@ class LocationController extends AdminController
      */
     public function actionAddCountry()
     {
-        if (!Yii::$app->user->hasModulePermission(AuthItem::LOCATION_ADD)) {
+        if (!Yii::$app->user->can(AuthItem::LOCATION_ADD)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         $model = new \common\models\location\Country;
@@ -69,7 +69,7 @@ class LocationController extends AdminController
      */
     public function actionUpdateCountry($guid)
     {
-        if (!Yii::$app->user->hasModulePermission(AuthItem::LOCATION_EDIT)) {
+        if (!Yii::$app->user->can(AuthItem::LOCATION_EDIT)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         $params['isDeleted'] = \common\models\caching\ModelCache::IS_DELETED_NO;
@@ -112,7 +112,7 @@ class LocationController extends AdminController
      */
     public function actionAddState()
     {
-        if (!Yii::$app->user->hasModulePermission(AuthItem::LOCATION_ADD)) {
+        if (!Yii::$app->user->can(AuthItem::LOCATION_ADD)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         $model = new \common\models\location\State;
@@ -137,7 +137,7 @@ class LocationController extends AdminController
      */
     public function actionUpdateState($guid)
     {
-        if (!Yii::$app->user->hasModulePermission(AuthItem::LOCATION_EDIT)) {
+        if (!Yii::$app->user->can(AuthItem::LOCATION_EDIT)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         $params['isDeleted'] = \common\models\caching\ModelCache::IS_DELETED_NO;
@@ -179,7 +179,7 @@ class LocationController extends AdminController
      */
     public function actionAddDistrict()
     {
-        if (!Yii::$app->user->hasModulePermission(AuthItem::LOCATION_ADD)) {
+        if (!Yii::$app->user->can(AuthItem::LOCATION_ADD)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         $model = new \common\models\location\District;
@@ -204,7 +204,7 @@ class LocationController extends AdminController
      */
     public function actionUpdateDistrict($guid)
     {
-        if (!Yii::$app->user->hasModulePermission(AuthItem::LOCATION_DELETE)) {
+        if (!Yii::$app->user->can(AuthItem::LOCATION_DELETE)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         $params['isDeleted'] = \common\models\caching\ModelCache::IS_DELETED_NO;
@@ -231,7 +231,7 @@ class LocationController extends AdminController
      */
     function actionDelete($guid, $type)
     {
-        if (!Yii::$app->user->hasModulePermission(AuthItem::LOCATION_DELETE)) {
+        if (!Yii::$app->user->can(AuthItem::LOCATION_DELETE)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         try {
@@ -254,7 +254,7 @@ class LocationController extends AdminController
      */
     public function actionStatus($guid, $type)
     {
-        if (!Yii::$app->user->hasModulePermission(AuthItem::LOCATION_EDIT)) {
+        if (!Yii::$app->user->can(AuthItem::LOCATION_EDIT)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         try {

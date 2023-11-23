@@ -24,7 +24,7 @@ class SummativeAssessmentController extends AdminController
         // if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasRegionalCenterRole() && !Yii::$app->user->hasStudyCenterRole()) {
         //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         // }
-        if (!Yii::$app->user->hasModulePermission(AuthItem::SUMMATIVE_ASSESSMENT_VIEW)) {
+        if (!Yii::$app->user->can(AuthItem::SUMMATIVE_ASSESSMENT_VIEW)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         // $blockData= \common\models\BlockDate::getActiveBlockDateData();
@@ -108,7 +108,7 @@ class SummativeAssessmentController extends AdminController
 
     public function actionUpdate()
     {
-        if (!Yii::$app->user->hasModulePermission(AuthItem::SUMMATIVE_ASSESSMENT_UPDATE)) {
+        if (!Yii::$app->user->can(AuthItem::SUMMATIVE_ASSESSMENT_UPDATE)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         try {

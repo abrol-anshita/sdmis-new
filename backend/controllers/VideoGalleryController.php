@@ -21,7 +21,7 @@ class VideoGalleryController extends AdminController
         // if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole()&& !Yii::$app->user->hasOnDemandMakerRole()) {
         //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         // }
-        if (!Yii::$app->user->hasModulePermission(AuthItem::VIDEO_GALLERY_VIEW)) {
+        if (!Yii::$app->user->can(AuthItem::VIDEO_GALLERY_VIEW)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         return parent::beforeAction($action);
@@ -40,7 +40,7 @@ class VideoGalleryController extends AdminController
     
     public function actionSave($guid = NULL)
     {
-        if (!Yii::$app->user->hasModulePermission(AuthItem::VIDEO_GALLERY_EDIT)) {
+        if (!Yii::$app->user->can(AuthItem::VIDEO_GALLERY_EDIT)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         if($guid !== NULL) {
@@ -81,7 +81,7 @@ class VideoGalleryController extends AdminController
 
     public function actionDelete($guid)
     {
-        if (!Yii::$app->user->hasModulePermission(AuthItem::VIDEO_GALLERY_DELETE)) {
+        if (!Yii::$app->user->can(AuthItem::VIDEO_GALLERY_DELETE)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         $model = VideoGallery::findByGuid($guid, [
@@ -104,7 +104,7 @@ class VideoGalleryController extends AdminController
 
     public function actionStatus($guid)
     {
-        if (!Yii::$app->user->hasModulePermission(AuthItem::VIDEO_GALLERY_EDIT)) {
+        if (!Yii::$app->user->can(AuthItem::VIDEO_GALLERY_EDIT)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         try {

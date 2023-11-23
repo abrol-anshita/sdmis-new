@@ -20,7 +20,7 @@ class StudyCenterSeatController extends AdminController
         // if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasMakerRole() && !Yii::$app->user->hasRegionalCenterRole() && !Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasStudyCenterAccrediationRole()){
         //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         // }
-        if (!Yii::$app->user->hasModulePermission(AuthItem::STUDY_CENTRE_SEAT_VIEW)) {
+        if (!Yii::$app->user->can(AuthItem::STUDY_CENTRE_SEAT_VIEW)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         if (Yii::$app->user->hasMakerRole() || Yii::$app->user->hasRegionalCenterRole()){
@@ -58,7 +58,7 @@ class StudyCenterSeatController extends AdminController
 
     public function actionSave($studyCenterId, $streamCode, $blockCode, $academicYearCode)
     {
-        if (!Yii::$app->user->hasModulePermission(AuthItem::STUDY_CENTRE_SEAT_UPDATE)) {
+        if (!Yii::$app->user->can(AuthItem::STUDY_CENTRE_SEAT_UPDATE)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         if(empty($studyCenterId) || empty($streamCode) || empty($blockCode) || empty($academicYearCode) ) {
