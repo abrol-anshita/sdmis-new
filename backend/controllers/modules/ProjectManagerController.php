@@ -5,6 +5,7 @@ namespace backend\controllers\modules;
 use Yii;
 use backend\controllers\common\StudentController;
 use common\models\caching\ModelCache;
+use common\models\AuthItem;
 /**
  * Description of TocManagerController
  *
@@ -34,16 +35,25 @@ class ProjectManagerController extends StudentController
     }
 
     public function actionUnpaid() {
+        if (!Yii::$app->user->can(AuthItem::VIEW_PM_UNPAID_STUDENT)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $this->unpaid = true;
         return parent::actionIndex();
     }
 
     public function actionPaid() {
+        if (!Yii::$app->user->can(AuthItem::VIEW_PM_PAID_STUDENT)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $this->paid = true;
         return parent::actionIndex();
     }
 
     public function actionApproved() {
+        if (!Yii::$app->user->can(AuthItem::VIEW_PM_APPROVED_STUDENT)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $this->approved = true;
         return parent::actionIndex();
     }

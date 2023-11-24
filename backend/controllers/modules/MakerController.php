@@ -4,6 +4,7 @@ namespace backend\controllers\modules;
 
 use Yii;
 use backend\controllers\common\StudentController;
+use common\models\AuthItem;
 /**
  * Description of MakerController
  *
@@ -30,12 +31,18 @@ class MakerController extends StudentController
     
     public function actionApproved()
     {
+        if (!Yii::$app->user->can(AuthItem::APPROVED_STUDENTS)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $this->approved = TRUE;
         return parent::actionIndex();
     }
     
     public function actionUnpaid()
     {
+        if (!Yii::$app->user->can(AuthItem::UNPAID_STUDENTS)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $this->unpaid = TRUE;
         return parent::actionIndex();
     }

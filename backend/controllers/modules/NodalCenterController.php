@@ -7,6 +7,7 @@ use backend\controllers\common\StudentController;
 use common\models\caching\ModelCache;
 use common\models\OtpLogs;
 use common\models\StudyCenter;
+use common\models\AuthItem;
 
 /**
  * Description of NodalCenterController
@@ -33,6 +34,9 @@ class NodalCenterController extends StudentController
     
     public function actionApproved()
     {
+        if (!Yii::$app->user->can(AuthItem::VIEW_NODAL_APPROVED_STUDENTS)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $studyCenterModel = StudyCenter::findById($this->studyCenterId);
         if ((!isset($studyCenterModel['is_nodal']) || empty($studyCenterModel['is_nodal']))) {
             throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));

@@ -7,6 +7,7 @@ use backend\controllers\common\StudentController;
 use common\models\caching\ModelCache;
 use common\models\OtpLogs;
 use common\models\StudyCenter;
+use common\models\AuthItem;
 
 /**
  * Description of ObeController
@@ -34,6 +35,9 @@ class ObeController extends \backend\controllers\AdminController
 
     public function actionIndex()
     {
+        if (!Yii::$app->user->can(AuthItem::VIEW_OBE_STUDENTS)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $model = new \common\models\search\ObeStudentSearch();
         if (!empty($this->studyCenterId)) {
             $model->study_center_id = $this->studyCenterId;
@@ -49,6 +53,9 @@ class ObeController extends \backend\controllers\AdminController
 
     public function actionBasicDetails()
     {
+        if (!Yii::$app->user->can(AuthItem::VIEW_OBE_BASIC_DETAILS)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $model = new \backend\models\ObeBasicDetail;
         if (Yii::$app->request->isPost) {
             $postData = Yii::$app->request->post();

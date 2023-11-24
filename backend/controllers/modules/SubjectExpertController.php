@@ -4,6 +4,7 @@ namespace backend\controllers\modules;
 
 use Yii;
 use backend\controllers\common\StudentController;
+use common\models\AuthItem;
 
 /**
  * Description of VerifierController
@@ -30,6 +31,9 @@ class SubjectExpertController extends StudentController
     
     public function actionTmaListing()
     {
+        if (!Yii::$app->user->can(AuthItem::VIEW_TMA_LISTING)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         if ($this->subjectExpertModel['status'] == 0) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
@@ -45,6 +49,9 @@ class SubjectExpertController extends StudentController
 
     public function actionUnAllocateStudentTma()
     {
+        if (!Yii::$app->user->can(AuthItem::UN_ALLOCATE_STUDENT_TMA)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         if (!Yii::$app->user->hasSubjectExpertRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }

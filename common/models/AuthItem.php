@@ -200,14 +200,34 @@ class AuthItem extends BaseAuthItem
     const STUDY_CENTRE_SEAT_DELETE = 'STUDY_CENTRE_SEAT_DELETE';
     
     const STUDENT = 'STUDENT';
+    const VIEW_STUDENT_DETAILS = 'VIEW_STUDENT_DETAILS';
+    const VIEW_STUDENT_DOCUMENTS = 'VIEW_STUDENT_DOCUMENTS';
+    const VIEW_DOCUMENT_ARCHIVE = 'VIEW_DOCUMENT_ARCHIVE';
     const ADD_EDIT_STUDENT = 'ADD_EDIT_STUDENT';
     const DELETE_STUDENT = 'DELETE_STUDENT';
+    const VIEW_DELETE_STUDENT = 'VIEW_DELETE_STUDENT';
     const RESTORE_STUDENT = 'RESTORE_STUDENT';
     const PAID_STUDENT = 'PAID_STUDENT';
     const UNPAID_STUDENT = 'UNPAID_STUDENT';
+    const OOSC_UNPAID = 'OOSC_UNPAID';
+    const EXAM_FEE_PAID = 'EXAM_FEE_PAID';
+    const RECHECK_FEE_PAID = 'RECHECK_FEE_PAID';
+    const EXPORT_DATA = 'EXPORT_DATA';
     const APPROVED_STUDENT = 'APPROVED_STUDENT';
     const ADDRESS_EXPORT = 'ADDRESS_EXPORT';
     const STUDENT_ACTIVITY_VIEW = 'STUDENT_ACTIVITY_VIEW';
+    const ADD_SHORT_FEE = 'ADD_SHORT_FEE';
+    const DELETE_SHORT_FEE = 'DELETE_SHORT_FEE';
+    const VIEW_HALL_TICKET = 'VIEW_HALL_TICKET';
+    const VIEW_ID_CARD = 'VIEW_ID_CARD';
+    const PRINT_FORM = 'PRINT_FORM';
+    const DELETE_SUBJECTS = 'DELETE_SUBJECTS';
+    const ASSIGN_USER = 'ASSIGN_USER';
+    const CALL_STUDENT = 'CALL_STUDENT';
+    const VERIFY_STUDENT_FROM_DIGILOCKER = 'VERIFY_STUDENT_FROM_DIGILOCKER';
+    const VIEW_STUDENT_VIDEO_SCREEN = 'VIEW_STUDENT_VIDEO_SCREEN';
+    const APPROVE_REJECT_VIDEO = 'APPROVE_REJECT_VIDEO';
+    const RE_REGISTER_STUDENT = 'RE_REGISTER_STUDENT';
 
     const LOG_STUDENT_DELETE_VIEW = 'LOG_STUDENT_DELETE_VIEW';
     const LOG_STUDENT_EXPORT = 'LOG_STUDENT_EXPORT';
@@ -250,16 +270,24 @@ class AuthItem extends BaseAuthItem
     const VERIFY_ADM = 'VERIFY_ADM';
     const CONFIRM_ADM = 'CONFIRM_ADM';
     const REJECT_ADM = 'REJECT_ADM';
+    const UNREJECT_ADM = 'UNREJECT_ADM';
     const SEND_EMAIL = 'SEND_EMAIL';
     const SEND_MESSAGE = 'SEND_MESSAGE';
     const UPDATE_STUDENT = 'UPDATE_STUDENT';
+    const UPDATE_STUDENT_BASIC_DETAIL = 'UPDATE_STUDENT_BASIC_DETAIL';
     const EXPORT_STUDENT = 'EXPORT_STUDENT';
-    const BULK_CONFIRMATION = 'BULK_CONFIRMATION';
+    const BULK_CONFIRMATION_ADMISSION = 'BULK_CONFIRMATION_ADMISSION';
     const BULK_ID_CARD = 'BULK_ID_CARD';
     const BULK_SEND_EMAIL = 'BULK_SEND_EMAIL';
     const BULK_SEND_SMS = 'BULK_SEND_SMS';
     const ALLOW_UPDATE_PAYMENT = 'ALLOW_UPDATE_PAYMENT';
     const AUTO_LOGIN_STUDENT = 'AUTO_LOGIN_STUDENT';
+    const ALLOCATE_CENTRE = 'ALLOCATE_CENTRE';
+    const VIEW_TRANSACTION_DETAIL = 'VIEW_TRANSACTION_DETAIL';
+    const COMMENT_STUDENT = 'COMMENT_STUDENT';
+    const CANCEL_VERIFICATION = 'CANCEL_VERIFICATION';
+    const BULK_PAYMENT = 'BULK_PAYMENT';
+    const BULK_PAYMENT_EXAM_FEE = 'BULK_PAYMENT_EXAM_FEE';
     
     const CHANGE_PASSWORD_STUDENT = 'CHANGE_PASSWORD_STUDENT';
     const TRANSACTION = 'TRANSACTION';
@@ -412,6 +440,59 @@ class AuthItem extends BaseAuthItem
     const TRANSACTION_UPDATE_BOI = 'TRANSACTION_UPDATE_BOI';
 
     const USER_ACTIVITY_VIEW = 'USER_ACTIVITY_VIEW';
+
+    const MODULE_ACCOUNTANT = 'MODULE_ACCOUNTANT';
+    const ACCOUNTANT_VIEW_TRANSACTION = 'ACCOUNTANT_VIEW_TRANSACTION';
+
+    const MODULE_ADMISSION_APPROVER = 'MODULE_ADMISSION_APPROVER';
+    const VIEW_ADMISSION_APPROVER_APPROVED_STUDENT = 'VIEW_ADMISSION_APPROVER_APPROVED_STUDENT';
+
+    const MODULE_ADMISSION_VERIFIER = 'MODULE_ADMISSION_VERIFIER';
+    const VIEW_ADMISSION_VERIFIER_APPROVED_STUDENT = 'VIEW_ADMISSION_VERIFIER_APPROVED_STUDENT';
+
+    const MODULE_CSC_WALLET = 'MODULE_CSC_WALLET';
+    const VIEW_CSC_WALLET = 'VIEW_CSC_WALLET';
+    const PROCESS_REFUND = 'PROCESS_REFUND';
+    const VIEW_REFUND = 'VIEW_REFUND';
+    const VIEW_OTHER_REFUND ='VIEW_OTHER_REFUND';
+
+    const MODULE_EXAMINER = 'MODULE_EXAMINER';
+    const VIEW_DATA = 'VIEW_DATA';
+    const LOAD_EXAM = 'LOAD_EXAM';
+    const VIEW_SUMMARY = 'VIEW_SUMMARY';
+    const VERIFY_PAPER = 'VERIFY_PAPER';
+    const DELETE_PAPER = 'DELETE_PAPER';
+    const UPLOAD_SECONDARY_EXAM = 'UPLOAD_SECONDARY_EXAM';
+    const UPLOAD_SENIOR_SECONDARY_EXAM = 'UPLOAD_SENIOR_SECONDARY_EXAM';
+    const DOWNLOAD_PAPER = 'DOWNLOAD_PAPER';
+    const DOWNLOAD_ALL_PAPER = 'DOWNLOAD_ALL_PAPER';
+    const VERIFY_ALL_PAPER = 'VERIFY_ALL_PAPER';
+    const DELETE_ALL_PAPER = 'DELETE_ALL_PAPER';
+
+    const MODULE_MAKER = 'MODULE_MAKER';
+    const APPROVED_STUDENTS = 'APPROVED_STUDENTS';
+    const UNPAID_STUDENTS = 'UNPAID_STUDENTS';
+
+    const MODULE_MPDD = 'MODULE_MPDD';
+    const EXPORT_CSV = 'EXPORT_CSV';
+    const UPDATE_BOOK_STATUS = 'UPDATE_BOOK_STATUS';
+    const UPLOAD_BOOK_STATUS = 'UPLOAD_BOOK_STATUS';
+
+    const MODULE_NODAL_CENTRE = 'MODULE_NODAL_CENTRE';
+    const VIEW_NODAL_APPROVED_STUDENTS = 'VIEW_NODAL_APPROVED_STUDENTS';
+
+    const MODULE_OBE = 'MODULE_OBE';
+    const VIEW_OBE_STUDENTS = 'VIEW_OBE_STUDENTS';
+    const VIEW_OBE_BASIC_DETAILS = 'VIEW_OBE_BASIC_DETAILS';
+
+    const MODULE_PROJECT_MANAGER = 'MODULE_PROJECT_MANAGER';
+    const VIEW_PM_UNPAID_STUDENT = 'VIEW_PM_UNPAID_STUDENT';
+    const VIEW_PM_PAID_STUDENT = 'VIEW_PM_PAID_STUDENT';
+    const VIEW_PM_APPROVED_STUDENT = 'VIEW_PM_APPROVED_STUDENT';
+    
+    const MODULE_SUBJECT_EXPERT = 'MODULE_SUBJECT_EXPERT';
+    const VIEW_TMA_LISTING = 'VIEW_TMA_LISTING';
+    const UN_ALLOCATE_STUDENT_TMA = 'UN_ALLOCATE_STUDENT_TMA';
 
     public function behaviors()
     {
@@ -767,28 +848,56 @@ class AuthItem extends BaseAuthItem
     {
         $permission = [
             self::STUDENT => 'Module Student',
+            self::VIEW_STUDENT_DETAILS => 'View Student Details',
+            self::VIEW_STUDENT_DOCUMENTS => 'View Documents',
+            self::VIEW_DOCUMENT_ARCHIVE => 'View Document Archive',
+            self::VIEW_HALL_TICKET => 'View Hall Ticket',
+            self::VIEW_ID_CARD => 'View ID-Card',
+            self::PRINT_FORM => 'Print Form',
+            self::CALL_STUDENT => 'Call Student',
+            self::VIEW_TRANSACTION_DETAIL => 'View Transaction',
             self::PAID_STUDENT => 'Paid Student',
             self::UNPAID_STUDENT => 'Unpaid Student',
+            self::OOSC_UNPAID => 'OOSC Unpaid Student',
+            self::EXAM_FEE_PAID => 'Exam Fee Paid Student',
+            self::RECHECK_FEE_PAID => 'Recheck Fee Paid Student',
+            self::EXPORT_DATA => 'Export Data',
             self::APPROVED_STUDENT => 'Approved Student',
-            self::VERIFY_ADM => 'Verify Adm',
-            self::CONFIRM_ADM => 'Confirm Adm',
-            self::REJECT_ADM => 'Reject Adm',
+            self::VERIFY_ADM => 'Verify Admission',
+            self::CONFIRM_ADM => 'Confirm Admission',
+            self::REJECT_ADM => 'Reject Admission',
+            self::UNREJECT_ADM => 'Un-Reject Admission',
+            self::CANCEL_VERIFICATION => 'Cancel Verification',
+            self::ALLOCATE_CENTRE => 'Allocate Centre',
             self::SEND_EMAIL => 'Send Email',
+            self::ADD_SHORT_FEE => 'Add Short Fee',
+            self::DELETE_SHORT_FEE => 'Delete Short Fee',
+            self::VERIFY_STUDENT_FROM_DIGILOCKER => 'Verify Student From Digilocker',
+            self::RE_REGISTER_STUDENT => 'Re-Register Student',
             self::SEND_MESSAGE => 'Send Message',
+            self::COMMENT_STUDENT => 'Comment Student',
             self::UPDATE_STUDENT => 'Update Student',
+            self::UPDATE_STUDENT_BASIC_DETAIL => 'Update Basic Detail',
             self::EXPORT_STUDENT => 'Export Student',            
-            self::BULK_CONFIRMATION => 'Bulk Confirm',
+            self::BULK_CONFIRMATION_ADMISSION => 'Bulk Confirm Admission',
             self::BULK_ID_CARD => 'Bulk Id Card',
             self::BULK_SEND_EMAIL => 'Bulk Send Email',
             self::BULK_SEND_SMS => 'Bulk Send SMS',
+            self::BULK_PAYMENT => 'Bulk Payment',
+            self::BULK_PAYMENT_EXAM_FEE => 'Bulk Payment Exam Fee',
             self::ALLOW_UPDATE_PAYMENT => 'Update Payment',
             self::AUTO_LOGIN_STUDENT => 'Auto Login Student',
             self::DELETE_STUDENT => 'Delete Student',
-            self::RESTORE_STUDENT => 'RestoreS tudent',
+            self::VIEW_DELETE_STUDENT => 'View Deleted Student',
+            self::RESTORE_STUDENT => 'Restore Deleted Student',
             self::CHANGE_PASSWORD_STUDENT => 'Change Password Student',
             self::TRANSACTION => 'Access Transaction Module',
             self::ADDRESS_EXPORT => 'Address Export',
             self::STUDENT_ACTIVITY_VIEW => 'Student Activity View',
+            self::DELETE_SUBJECTS => 'Delete Subjects',
+            self::ASSIGN_USER => 'Assign User',
+            self::VIEW_STUDENT_VIDEO_SCREEN => 'View Video Screen',
+            self::APPROVE_REJECT_VIDEO => 'Approve Reject Video',
         ];
 
         return !empty($key) ? $permission[$key] : $permission;
@@ -1130,6 +1239,105 @@ class AuthItem extends BaseAuthItem
     {
         $permission = [
             self::USER_ACTIVITY_VIEW => 'USER ACTIVITY VIEW',
+        ];
+
+        return !empty($key) ? $permission[$key] : $permission;
+    }
+
+    public static function getModulePermissionArr($key = null)
+    {
+        $permission = [
+            self::MODULE_ACCOUNTANT => [
+                self::ACCOUNTANT_VIEW_TRANSACTION => ucwords(strtolower(str_replace('_', ' ', self::ACCOUNTANT_VIEW_TRANSACTION))),
+            ],
+            self::MODULE_ADMISSION_APPROVER => [
+                self::VIEW_ADMISSION_APPROVER_APPROVED_STUDENT => ucwords(strtolower(str_replace('_', ' ', self::VIEW_ADMISSION_APPROVER_APPROVED_STUDENT))),
+            ],
+            self::MODULE_ADMISSION_VERIFIER => [
+                self::VIEW_ADMISSION_VERIFIER_APPROVED_STUDENT => ucwords(strtolower(str_replace('_', ' ', self::VIEW_ADMISSION_VERIFIER_APPROVED_STUDENT))),
+            ],
+            self::MODULE_CSC_WALLET => [
+                self::VIEW_CSC_WALLET => ucwords(strtolower(str_replace('_', ' ', self::VIEW_CSC_WALLET))),
+                self::PROCESS_REFUND => ucwords(strtolower(str_replace('_', ' ', self::PROCESS_REFUND))),
+                self::VIEW_REFUND => ucwords(strtolower(str_replace('_', ' ', self::VIEW_REFUND))),
+                self::VIEW_OTHER_REFUND => ucwords(strtolower(str_replace('_', ' ', self::VIEW_OTHER_REFUND))),
+
+            ],
+            self::MODULE_CSC_WALLET => [
+                self::VIEW_CSC_WALLET => ucwords(strtolower(str_replace('_', ' ', self::VIEW_CSC_WALLET))),
+                self::PROCESS_REFUND => ucwords(strtolower(str_replace('_', ' ', self::PROCESS_REFUND))),
+                self::VIEW_REFUND => ucwords(strtolower(str_replace('_', ' ', self::VIEW_REFUND))),
+                self::VIEW_OTHER_REFUND => ucwords(strtolower(str_replace('_', ' ', self::VIEW_OTHER_REFUND))),
+
+            ],
+            self::MODULE_CSC_WALLET => [
+                self::VIEW_CSC_WALLET => ucwords(strtolower(str_replace('_', ' ', self::VIEW_CSC_WALLET))),
+                self::PROCESS_REFUND => ucwords(strtolower(str_replace('_', ' ', self::PROCESS_REFUND))),
+                self::VIEW_REFUND => ucwords(strtolower(str_replace('_', ' ', self::VIEW_REFUND))),
+                self::VIEW_OTHER_REFUND => ucwords(strtolower(str_replace('_', ' ', self::VIEW_OTHER_REFUND))),
+
+            ],
+            self::MODULE_CSC_WALLET => [
+                self::VIEW_CSC_WALLET => ucwords(strtolower(str_replace('_', ' ', self::VIEW_CSC_WALLET))),
+                self::PROCESS_REFUND => ucwords(strtolower(str_replace('_', ' ', self::PROCESS_REFUND))),
+                self::VIEW_REFUND => ucwords(strtolower(str_replace('_', ' ', self::VIEW_REFUND))),
+                self::VIEW_OTHER_REFUND => ucwords(strtolower(str_replace('_', ' ', self::VIEW_OTHER_REFUND))),
+
+            ],
+            self::MODULE_CSC_WALLET => [
+                self::VIEW_CSC_WALLET => ucwords(strtolower(str_replace('_', ' ', self::VIEW_CSC_WALLET))),
+                self::PROCESS_REFUND => ucwords(strtolower(str_replace('_', ' ', self::PROCESS_REFUND))),
+                self::VIEW_REFUND => ucwords(strtolower(str_replace('_', ' ', self::VIEW_REFUND))),
+                self::VIEW_OTHER_REFUND => ucwords(strtolower(str_replace('_', ' ', self::VIEW_OTHER_REFUND))),
+
+            ],
+            self::MODULE_CSC_WALLET => [
+                self::VIEW_CSC_WALLET => ucwords(strtolower(str_replace('_', ' ', self::VIEW_CSC_WALLET))),
+                self::PROCESS_REFUND => ucwords(strtolower(str_replace('_', ' ', self::PROCESS_REFUND))),
+                self::VIEW_REFUND => ucwords(strtolower(str_replace('_', ' ', self::VIEW_REFUND))),
+                self::VIEW_OTHER_REFUND => ucwords(strtolower(str_replace('_', ' ', self::VIEW_OTHER_REFUND))),
+
+            ],
+            self::MODULE_EXAMINER => [
+                self::VIEW_DATA => ucwords(strtolower(str_replace('_', ' ', self::VIEW_DATA))),
+                self::LOAD_EXAM => ucwords(strtolower(str_replace('_', ' ', self::LOAD_EXAM))),
+                self::VIEW_SUMMARY => ucwords(strtolower(str_replace('_', ' ', self::VIEW_SUMMARY))),
+                self::VERIFY_PAPER => ucwords(strtolower(str_replace('_', ' ', self::VERIFY_PAPER))),
+                self::DELETE_PAPER => ucwords(strtolower(str_replace('_', ' ', self::DELETE_PAPER))),
+                self::UPLOAD_SECONDARY_EXAM => ucwords(strtolower(str_replace('_', ' ', self::UPLOAD_SECONDARY_EXAM))),
+                self::UPLOAD_SENIOR_SECONDARY_EXAM => ucwords(strtolower(str_replace('_', ' ', self::UPLOAD_SENIOR_SECONDARY_EXAM))),
+                self::DOWNLOAD_PAPER => ucwords(strtolower(str_replace('_', ' ', self::DOWNLOAD_PAPER))),
+                self::DOWNLOAD_ALL_PAPER => ucwords(strtolower(str_replace('_', ' ', self::DOWNLOAD_ALL_PAPER))),
+                self::VERIFY_ALL_PAPER => ucwords(strtolower(str_replace('_', ' ', self::VERIFY_ALL_PAPER))),
+                self::DELETE_ALL_PAPER => ucwords(strtolower(str_replace('_', ' ', self::DELETE_ALL_PAPER))),
+
+            ],
+            self::MODULE_MAKER => [
+                self::APPROVED_STUDENTS => ucwords(strtolower(str_replace('_', ' ', self::APPROVED_STUDENTS))),
+                self::UNPAID_STUDENTS => ucwords(strtolower(str_replace('_', ' ', self::UNPAID_STUDENTS))),
+            ],
+            self::MODULE_MPDD => [
+                self::EXPORT_CSV => ucwords(strtolower(str_replace('_', ' ', self::EXPORT_CSV))),
+                self::UPDATE_BOOK_STATUS => ucwords(strtolower(str_replace('_', ' ', self::UPDATE_BOOK_STATUS))),
+                self::UPLOAD_BOOK_STATUS => ucwords(strtolower(str_replace('_', ' ', self::UPLOAD_BOOK_STATUS))),
+            ],
+            self::MODULE_NODAL_CENTRE => [
+                self::VIEW_NODAL_APPROVED_STUDENTS => ucwords(strtolower(str_replace('_', ' ', self::VIEW_NODAL_APPROVED_STUDENTS))),
+            ],
+            self::MODULE_OBE => [
+                self::VIEW_OBE_STUDENTS => ucwords(strtolower(str_replace('_', ' ', self::VIEW_OBE_STUDENTS))),
+                self::VIEW_OBE_BASIC_DETAILS => ucwords(strtolower(str_replace('_', ' ', self::VIEW_OBE_BASIC_DETAILS))),
+            ],
+            self::MODULE_PROJECT_MANAGER => [
+                self::VIEW_PM_UNPAID_STUDENT => ucwords(strtolower(str_replace('_', ' ', self::VIEW_PM_UNPAID_STUDENT))),
+                self::VIEW_PM_PAID_STUDENT => ucwords(strtolower(str_replace('_', ' ', self::VIEW_PM_PAID_STUDENT))),
+                self::VIEW_PM_APPROVED_STUDENT => ucwords(strtolower(str_replace('_', ' ', self::VIEW_PM_APPROVED_STUDENT))),
+            ],
+            self::MODULE_SUBJECT_EXPERT => [
+                self::VIEW_TMA_LISTING => ucwords(strtolower(str_replace('_', ' ', self::VIEW_TMA_LISTING))),
+                self::UN_ALLOCATE_STUDENT_TMA => ucwords(strtolower(str_replace('_', ' ', self::UN_ALLOCATE_STUDENT_TMA))),
+            ],
+            
         ];
 
         return !empty($key) ? $permission[$key] : $permission;

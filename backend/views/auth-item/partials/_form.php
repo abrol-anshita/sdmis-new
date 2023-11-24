@@ -149,6 +149,7 @@ $this->registerJs('UserController.permission();');
             <?= $this->render('_tma-permission.php', ['selectedPermission' =>  $selectedPermission]) ?>
             <?= $this->render('_toc-manager-permission.php', ['selectedPermission' =>  $selectedPermission]) ?>
             <?= $this->render('_transaction-permission.php', ['selectedPermission' =>  $selectedPermission]) ?>
+            <?= $this->render('_module-permission.php', ['selectedPermission' =>  $selectedPermission]) ?>
 
         </div>
     <?php endif; ?>
