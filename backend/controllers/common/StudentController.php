@@ -1976,6 +1976,9 @@ class StudentController extends \backend\controllers\AdminController
                 $activeStudentIds[] = $student['id'];
             }
         }
+        if (count($activeStudentIds) == 0) {
+            throw new \components\exceptions\AppException('You have not selected active block students for bulk payment');
+        }
         // echo '<pre>';
         // print_r($students);
         // print_r($streamActiveData);
