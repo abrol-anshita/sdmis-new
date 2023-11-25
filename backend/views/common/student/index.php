@@ -80,11 +80,11 @@
         
         // && Yii::$app->user->isForeignStudyCenter() - This conditon removed on Sep 28,2022
         if(!empty($searchModel->unpaid)){
-            // $actionDropdown .= "<option value='bulkPayment' data-user='studycent'>Bulk Payment</option>";
+            $actionDropdown .= "<option value='bulkPayment' data-user='studycent'>Bulk Payment</option>";
         }
 
         if(!empty($searchModel->ooscUnpaid)){
-            // $actionDropdown .= "<option value='bulkPayment' data-user='studycent'>Bulk Payment</option>";
+            $actionDropdown .= "<option value='bulkPayment' data-user='studycent'>Bulk Payment</option>";
         }
         
         $actionDropdown .= "</select>"
@@ -99,10 +99,10 @@
                 . "<select class='chzn-select selectAction' >";
 
         if (Yii::$app->controller->action->id == 'approved') {
-            // $actionDropdown .= "<option value='pmBulkPaymentExamFee'>Bulk Payment Exam Fee</option>";
+            $actionDropdown .= "<option value='pmBulkPaymentExamFee'>Bulk Payment Exam Fee</option>";
         }
         if (Yii::$app->controller->action->id == 'unpaid') {
-            // $actionDropdown .= "<option value='pmBulkPayment'>Bulk Payment Admission</option>";
+            $actionDropdown .= "<option value='pmBulkPayment'>Bulk Payment Admission</option>";
         }    
         $actionDropdown .= "</select>"
             . "</div></div></div>"
