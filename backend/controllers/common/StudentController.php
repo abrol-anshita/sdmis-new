@@ -1956,9 +1956,31 @@ class StudentController extends \backend\controllers\AdminController
         if(empty($postParams['students'])){
             throw new \components\exceptions\AppException('You have not selected any students for bulk payment');
         }
-        $students = explode(',', $postParams['students']);
-      // print_r($students);exit;
-        return $this->render('bulk-payment', ['students' => $students]);
+        $studentIds = explode(',', $postParams['students']);
+        $students = Student::findByKeys(['selectCols' => ['id', 'academic_year_code', 'stream_code', 'block_code'], 'inIds' => $studentIds, 'resultCount' => ModelCache::RETURN_ALL]);
+        
+        if (!$students) {
+            throw new \components\exceptions\AppException('You have not selected invalid students for bulk payment');
+        }
+        $activeStudentIds = [];
+        $streamActiveData = [];
+        
+        foreach($students as $student) {
+            if (!isset($streamActiveData[$student['stream_code']])) {
+                $streamActiveData[$student['stream_code']] = [
+                'block_code' => \common\models\Block::getActiveBlock($student['stream_code']),
+                'academic_year_code' => \common\models\AcademicYear::getActiveAcademicYearCode($student['stream_code'])
+                ];
+            }
+            if ($student['academic_year_code'] == $streamActiveData[$student['stream_code']]['academic_year_code'] && $student['block_code'] == $streamActiveData[$student['stream_code']]['block_code']) {
+                $activeStudentIds[] = $student['id'];
+            }
+        }
+        // echo '<pre>';
+        // print_r($students);
+        // print_r($streamActiveData);
+        // print_r($activeStudentIds);exit;
+        return $this->render('bulk-payment', ['students' => $activeStudentIds]);
     }
 
     public function actionBulkPaymentSelectStudentSubjects()
