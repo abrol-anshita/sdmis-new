@@ -109,7 +109,7 @@
                                              if(empty($model->user->mobile)){
                                                  return '-';
                                              }
-                                             return $model->user->mobile;
+                                             return  \components\Helper::mask($model->user->mobile, 0, 7) ;
                                          }
                                      ],
                                      [
