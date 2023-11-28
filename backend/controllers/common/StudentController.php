@@ -112,7 +112,7 @@ class StudentController extends \backend\controllers\AdminController
         }
        
         if ( Yii::$app->user->hasStudyCenterRole()) {
-            array_push($allowActions, 'allocated-and-un-evaluated-tma', 'bulk-un-allocate-student-tma', 'payment-history', 'study-material-dispatch', 'study-center-list', 'pcp-schedule-student-count', 'batch', 'calendar', 'edit-profile', 'renewal', 'accreditation-save', 'tma-student-subject-list', 'tma-mapped-student-subject-list', 'bulk-payment', 'bulk-payment-select-student-subjects', 'bulk-payment-exam-fee');
+            array_push($allowActions, 'allocated-and-un-evaluated-tma', 'bulk-un-allocate-student-tma', 'payment-history', 'study-material-dispatch', 'study-center-list', 'pcp-schedule-student-count', 'batch', 'calendar', 'edit-profile', 'renewal', 'accreditation-save', 'tma-student-subject-list', 'tma-mapped-student-subject-list', 'bulk-payment', 'bulk-payment-select-student-subjects', 'bulk-payment-exam-fee', 'view-details');
         }
 
         if (Yii::$app->user->hasNodalCenterRole() || Yii::$app->user->hasStudyCenterRole()) {
@@ -372,6 +372,7 @@ class StudentController extends \backend\controllers\AdminController
     public function actionViewDetails($guid)
     {
         $model = $this->findByModel($guid);
+        $this->__validateAccess($model);
         
         return $this->render('view_details', [
                     'model' => $model
@@ -1336,6 +1337,8 @@ class StudentController extends \backend\controllers\AdminController
                 if (empty($studentStudyCenter)) {
                     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
                 }
+            } else {
+                throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
             }
         } else {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
