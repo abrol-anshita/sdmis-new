@@ -2687,6 +2687,7 @@ class RegistrationForm extends \yii\base\Model
             'rejectedOnly' => \common\models\StudentDocument::IS_REJECTED_YES
         ]);
 
+        //print_r($studentRejectedDocument);exit;
         if (empty($studentRejectedDocument)) {
             return true;
         }
@@ -2733,12 +2734,21 @@ class RegistrationForm extends \yii\base\Model
         if (!empty($this->previous_marksheet)) {
             $uploadedDocs[] = \common\models\StudentDocument::PREV_CERTIFICATE;
         }
-
+         
         foreach ($rejectedType as $value) {
             if (!in_array($value, $uploadedDocs)) {
                 throw new \components\exceptions\AppException('Please upload all the rejected documents !!');
             }
         }
+       
+        if(Yii::$app->student->identity->application_status == Student::APPLICATION_STATUS_DOC_REQUIRED){
+            foreach ($uploadedDocs as $value) {
+                if (!in_array($value, $rejectedType)) {
+                    throw new \components\exceptions\AppException('You can up!oad only rejected document!');
+                }
+            }
+        }
+        
         return true;
     }
 
