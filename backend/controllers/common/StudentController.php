@@ -1340,9 +1340,11 @@ class StudentController extends \backend\controllers\AdminController
             } else {
                 throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
             }
-        } else {
-            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
+        return true;
+        //  else {
+        //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        // }
        
     }
     
