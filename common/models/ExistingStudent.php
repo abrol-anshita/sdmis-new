@@ -262,6 +262,29 @@ class ExistingStudent extends BaseExistingStudent
         return self::checkValidityExamFee($params['enrollmentNo']);
     }
 
+    public static function checkValidityExamFa($params = [])
+    {
+        $studentModel = \common\models\Student::findByKeys([
+                    'enrolmentNo' => $params['enrollmentNo']
+        ]);
+        if (!empty($studentModel)) {
+            $result = StudentExamSubject::hasExamFaPaymentAccess($studentModel['id']);
+            
+            if (!$result) {
+                return [
+                    'status' => 0,
+                    'message' => 'You are not allowed to pay public examination fee.'
+                ];
+            }
+            return [
+                'status' => 0,
+                'studentGuid' => $studentModel['guid']
+            ];
+        }
+
+        return self::checkValidityExamFee($params['enrollmentNo']);
+    }
+
     public static function checkValidityExamFee($enrollmentNo)
     {
         $student = self::findByEnrollmentNo($enrollmentNo);

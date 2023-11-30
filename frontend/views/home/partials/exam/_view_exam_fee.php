@@ -79,7 +79,7 @@ $form = ActiveForm::begin([
                                                         </tr>
                                                     <?php endif; ?>
                                                     <tr>
-                                                        <td colspan="2" valign="middle" style="background: #efefef; line-height: 2.6;"><strong>The Subjects for which you have applied for Examination are. </strong><span><a id="edit-subject" class="button button--right-res-full button--small button--radius blue" name="button" href="<?= Url::toRoute(['/home/pay-exam-fee', 'guid' => $studentModel->guid]) ?>"><span class="fa fa-pencil mr-1"></span>Edit Subjects</a></span></td>   
+                                                        <td colspan="2" valign="middle" style="background: #efefef; line-height: 2.6;"><strong>The Subjects for which you have applied for Examination are. </strong><span><a id="edit-subject" class="button button--right-res-full button--small button--radius blue" name="button" href="<?= Url::toRoute(['/home/pay-exam-fee', 'guid' => $studentModel->guid, 'isFaExam' => $isFaExam]) ?>"><span class="fa fa-pencil mr-1"></span>Edit Subjects</a></span></td>   
                                                     </tr> 
                                                     <tr>
                                                         <td><strong>Selected Subjects</strong></td>
@@ -180,7 +180,7 @@ $form = ActiveForm::begin([
                                                     <li class="is__form is__form__check-inc">
                                                         <div class="radio pull-left">
                                                             <label>
-                                                                <input name="paymentMethod" id="exampleRadios4" value="<?= \common\models\StudentFee::PAYMENT_MODE_BOI ?>" type="radio" checked>
+                                                                <input name="paymentMethod" id="exampleRadios4" value="<?= \common\models\StudentFee::PAYMENT_MODE_BOI ?>" type="radio">
                                                                 <span for="exampleRadios4">BOI</span>
                                                             </label>
                                                         </div>

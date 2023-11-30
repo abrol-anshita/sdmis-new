@@ -362,7 +362,10 @@ class StudentSubject extends BaseStudentSubject
         }
         if(!empty($params) && !empty($params['notResultBlocked'])){
             $query->andWhere('student_subject.result!=:notResultBlocked', [':notResultBlocked' => self::IS_BLOCKED]);
-        }      
+        }
+        if(!empty($params) && !empty($params['isPractical'])){
+            $query->andWhere('subject.is_practical=:isPractical', [':isPractical' => Subject::IS_PRACTICAL_YES]);
+        }   
         //print_r($query->createCommand()->getRawSql());exit;
         $studentSubject =  $query->asArray()
                 ->all();

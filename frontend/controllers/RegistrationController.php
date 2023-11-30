@@ -2043,6 +2043,39 @@ class RegistrationController extends AppController
         ]);
     }
 
+    public function actionExamFa()
+    {
+        $activeExamBlock = BlockDate::getActiveExamBlock(Stream::STREAM_1CODE);
+        if (empty($activeExamBlock)) {
+            throw new \components\exceptions\AppException('Oops!! Exam Fee is closed');
+        }
+
+        $model = new \frontend\models\RegistrationForm;
+        $model->scenario = RegistrationForm::SCENARIO_EXAM_REGISTRATION;
+        Yii::$app->session->remove('enrollmentNo');
+        if (Yii::$app->request->isPost) {
+            $model->load(Yii::$app->request->post());
+
+            $result = \common\models\ExistingStudent::checkValidityExamFa([
+                        'enrollmentNo' => $model->enrolment_no
+            ]);
+
+            if ($result['status'] == 0 && !empty($result['studentGuid'])) {
+                return $this->redirect(['/home/pay-exam-fee', 'guid' => $result['studentGuid'], 'isFaExam' => 1]);
+            }
+            if ($result['status'] == 1) {
+                Yii::$app->session->set('enrollmentNo', $model->enrolment_no);
+                return $this->redirect(['exam-registration', 'type' => Student::EXAM_REGISRTATION]);
+            }
+            $this->setErrorMessage($result['message']);
+        }
+        return $this->render('exam/_registration', [
+                    'model' => $model,
+                    'type' => Student::EXAM_REGISRTATION_FA,
+                    'activeExamBlock' => $activeExamBlock
+        ]);
+    }
+
     
     public function actionExamRegistration($type)
     {
