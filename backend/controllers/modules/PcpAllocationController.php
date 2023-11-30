@@ -13,6 +13,7 @@ use common\models\StudyCenter;
 use common\models\Block;
 use common\models\caching\ModelCache;
 use common\models\PcpCalendar;
+use common\models\AuthItem;
 use Yii;
 
 class PcpAllocationController extends AdminController {
@@ -33,6 +34,9 @@ class PcpAllocationController extends AdminController {
     }
 
     public function actionIndex() {
+        if (!Yii::$app->user->can(AuthItem::PCP_ALLOCATION_VIEW)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         Yii::$app->db->createCommand("SET SESSION sql_mode=(SELECT REPLACE(@@sql_mode,'ONLY_FULL_GROUP_BY',''))")->execute();
         //if(!Yii::$app->user->hasAdminRole()){
         $blockDateData = \common\models\Block::getActiveBlockDate(Stream::STREAM_1CODE);
@@ -54,7 +58,12 @@ class PcpAllocationController extends AdminController {
         // }
     }
 
-    public function actionBulkAssign($guid, $course) {
+    public function actionBulkAssign($guid, $course) 
+    {
+        if (!Yii::$app->user->can(AuthItem::PCP_BULK_ASSIGN)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+
         $model = new PcpCentreAllocation();
 
         $studyCentre = StudyCenter::findByGuid($guid);
@@ -130,6 +139,9 @@ class PcpAllocationController extends AdminController {
     }
 
     public function actionAutoAllocate() {
+        if (!Yii::$app->user->can(AuthItem::PCP_AUTO_ALLOCATE)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         ini_set("memory_limit", "-1");
         set_time_limit(0);
         $transaction = \Yii::$app->db->beginTransaction();
@@ -210,7 +222,11 @@ class PcpAllocationController extends AdminController {
     }
     
     
-     public function actionUpdateStudent() {
+     public function actionUpdateStudent() 
+     {
+        if (!Yii::$app->user->can(AuthItem::PCP_UPDATE_STUDENT)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         ini_set("memory_limit", "-1");
         set_time_limit(0);
         $transaction = \Yii::$app->db->beginTransaction();
@@ -257,6 +273,9 @@ class PcpAllocationController extends AdminController {
     
     public function actionHallTicket($guid)
     {
+        if (!Yii::$app->user->can(AuthItem::PCP_HALL_TICKET)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $model = \common\models\Student::findByGuid($guid,[
             'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT,
         ]);

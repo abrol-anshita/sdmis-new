@@ -494,6 +494,17 @@ class AuthItem extends BaseAuthItem
     const VIEW_TMA_LISTING = 'VIEW_TMA_LISTING';
     const UN_ALLOCATE_STUDENT_TMA = 'UN_ALLOCATE_STUDENT_TMA';
 
+    const MODULE_PCP = 'MODULE_PCP';
+    const PCP_ALLOCATION_VIEW = 'PCP_ALLOCATION_VIEW';
+    const PCP_BULK_ASSIGN = 'PCP_BULK_ASSIGN';
+    const PCP_AUTO_ALLOCATE = 'PCP_AUTO_ALLOCATE';
+    const PCP_UPDATE_STUDENT = 'PCP_UPDATE_STUDENT';
+    const PCP_HALL_TICKET = 'PCP_HALL_TICKET';
+
+    const TMA = 'TMA';
+    const TOC_MANAGER = 'TOC_MANAGER';
+    const USER_ACTIVITY = 'USER_ACTIVITY';
+
     public function behaviors()
     {
         return [
@@ -1336,6 +1347,13 @@ class AuthItem extends BaseAuthItem
             self::MODULE_SUBJECT_EXPERT => [
                 self::VIEW_TMA_LISTING => ucwords(strtolower(str_replace('_', ' ', self::VIEW_TMA_LISTING))),
                 self::UN_ALLOCATE_STUDENT_TMA => ucwords(strtolower(str_replace('_', ' ', self::UN_ALLOCATE_STUDENT_TMA))),
+            ],
+            self::MODULE_PCP => [
+                self::PCP_ALLOCATION_VIEW => ucwords(strtolower(str_replace('_', ' ', self::PCP_ALLOCATION_VIEW))),
+                self::PCP_BULK_ASSIGN => ucwords(strtolower(str_replace('_', ' ', self::PCP_BULK_ASSIGN))),
+                self::PCP_AUTO_ALLOCATE => ucwords(strtolower(str_replace('_', ' ', self::PCP_AUTO_ALLOCATE))),
+                self::PCP_UPDATE_STUDENT => ucwords(strtolower(str_replace('_', ' ', self::PCP_UPDATE_STUDENT))),
+                self::PCP_HALL_TICKET => ucwords(strtolower(str_replace('_', ' ', self::PCP_HALL_TICKET))),
             ],
             
         ];

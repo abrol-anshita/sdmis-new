@@ -28,7 +28,7 @@ class TmaController extends AdminController
         //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         // }
 
-        if (!Yii::$app->user->can(AuthItem::TMA_VIEW)) {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::TMA)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
 
@@ -37,6 +37,9 @@ class TmaController extends AdminController
 
     public function actionIndex()
     {
+        if (!Yii::$app->user->can(AuthItem::TMA_VIEW)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $searchModel = new \backend\models\search\TmaSearch;
         $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
 

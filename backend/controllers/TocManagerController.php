@@ -33,7 +33,7 @@ class TocManagerController extends AdminController
         //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         // }
 
-        if (!Yii::$app->user->can(AuthItem::TOC_MANAGER_VIEW)) {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::TOC_MANAGER)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         
@@ -50,6 +50,9 @@ class TocManagerController extends AdminController
     
     public function actionIndex()
     {
+        if (!Yii::$app->user->can(AuthItem::TOC_MANAGER_VIEW)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $searchModel = new TocSearch;
         $model = new UploadMarkshhetForm;
         $commentModel = new CommentModelForm;

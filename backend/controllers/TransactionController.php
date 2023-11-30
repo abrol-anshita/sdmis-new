@@ -32,7 +32,7 @@ class TransactionController extends AdminController
         //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         // }
 
-        if (!Yii::$app->user->can(AuthItem::TRANSACTION_VIEW)) {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::TRANSACTION)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         return parent::beforeAction($action);
@@ -40,6 +40,9 @@ class TransactionController extends AdminController
 
     public function actionIndex()
     {
+        if (!Yii::$app->user->can(AuthItem::TRANSACTION_VIEW)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $response = [];
         $method = NULL;
         if (Yii::$app->request->isPost) {
