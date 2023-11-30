@@ -16,7 +16,7 @@ class CourseGroupSubjectController extends AdminController
 {
     public function beforeAction($action)
     {
-        if (!Yii::$app->user->can(AuthItem::COURSE_GROUP_SUBJECT_VIEW)) {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::COURSE_GROUP_SUBJECT)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         return parent::beforeAction($action);
@@ -24,6 +24,9 @@ class CourseGroupSubjectController extends AdminController
     
     public function actionIndex()
     {
+        if (!Yii::$app->user->can(AuthItem::COURSE_GROUP_SUBJECT_VIEW)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $searchModel = new \common\models\search\CourseGroupSubjectSearch;
         $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
 

@@ -20,7 +20,7 @@ class ExistingStudentController extends AdminController
 {
     public function beforeAction($action)
     {
-        if (!Yii::$app->user->can(AuthItem::EXISTING_STUDENT)) {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::EXISTING_STUDENT)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
 
@@ -29,6 +29,9 @@ class ExistingStudentController extends AdminController
 
     public function actionIndex()
     {
+        if (!Yii::$app->user->can(AuthItem::EXISTING_STUDENT_VIEW)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $searchModel = new \common\models\search\ExistingStudentSearch;
         $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
         return $this->render('index', [

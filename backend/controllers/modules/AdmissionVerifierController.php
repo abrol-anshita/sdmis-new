@@ -15,7 +15,7 @@ class AdmissionVerifierController extends StudentController
 {
     public function beforeAction($action)
     {
-        if (!Yii::$app->user->hasAdmissionVerifierRole() && !Yii::$app->user->can(AuthItem::VIEW_ADMISSION_VERIFIER_APPROVED_STUDENT)) {
+        if (!Yii::$app->user->hasAdmissionVerifierRole() && !Yii::$app->user->hasModulePermission(AuthItem::MODULE_ADMISSION_VERIFIER)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         $this->verifierId = Yii::$app->user->id;
@@ -25,6 +25,9 @@ class AdmissionVerifierController extends StudentController
     
     public function actionApproved()
     {
+        if (!Yii::$app->user->can(AuthItem::VIEW_ADMISSION_VERIFIER_APPROVED_STUDENT)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $this->approved = TRUE;
         return parent::actionIndex();
     }

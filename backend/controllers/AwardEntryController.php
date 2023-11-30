@@ -24,7 +24,7 @@ class AwardEntryController extends AdminController
         //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         // }
 
-        if (!Yii::$app->user->can(AuthItem::AWARD_ENTRY)) {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::AWARD_ENTRY)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         
@@ -44,6 +44,9 @@ class AwardEntryController extends AdminController
 
     public function actionIndex()
     {
+        if (!Yii::$app->user->can(AuthItem::AWARD_ENTRY_VIEW)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $searchModel = new OndemandAwardSearch;
 //        if (!empty($this->regionalCode) && $this->regionalCode == Regional::REGION_CODE_GANDHINAGAR) {
 //            $searchModel->regional_code = Regional::REGION_CODE_RANCHI;

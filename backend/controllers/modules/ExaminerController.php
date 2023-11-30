@@ -17,11 +17,14 @@ class ExaminerController extends \backend\controllers\AdminController
     public function beforeAction($action)
     {
         if (!Yii::$app->user->hasExaminerRole())
-
+        {    
             if(!\yii\helpers\ArrayHelper::isIn($action->id, ['verify-paper', 'verified-all', 'summary', 'download', 'download-all']) && Yii::$app->user->hasAdminRole()) {
-            throw new \components\exceptions\AppException("Forbidden Access.");
+                throw new \components\exceptions\AppException("Forbidden Access.");
+            }
         }
-
+        if (!Yii::$app->user->hasModulePermission(AuthItem::MODULE_EXAMINER)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         return parent::beforeAction($action);
     }
 

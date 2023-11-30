@@ -18,7 +18,7 @@ class BlockController extends AdminController
 {
     public function beforeAction($action)
     {
-        if (!Yii::$app->user->can(AuthItem::BLOCK_VIEW)) {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::BLOCK)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
 

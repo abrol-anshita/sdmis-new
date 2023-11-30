@@ -15,7 +15,7 @@ class EserviceDetailController extends AdminController
 {
     public function beforeAction($action)
     {
-        if (!Yii::$app->user->can(AuthItem::ESERVICE_DETAIL)) {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::ESERVICE_DETAIL)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         return parent::beforeAction($action);
@@ -27,6 +27,9 @@ class EserviceDetailController extends AdminController
      */
     public function actionIndex($eserviceId)
     {
+        if (!Yii::$app->user->can(AuthItem::ESERVICE_DETAIL_VIEW)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $searchModel = new EserviceDetailSearch();
         $searchModel->eservice_id = $eserviceId;
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);

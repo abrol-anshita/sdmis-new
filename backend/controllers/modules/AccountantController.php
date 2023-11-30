@@ -16,7 +16,7 @@ class AccountantController extends StudentController
 
     public function beforeAction($action)
     {
-        if (!Yii::$app->user->hasAccountantRole() && !Yii::$app->user->can(AuthItem::ACCOUNTANT_VIEW_TRANSACTION)) {
+        if (!Yii::$app->user->hasAccountantRole() && !Yii::$app->user->hasModulePermission(AuthItem::MODULE_ACCOUNTANT)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         return parent::beforeAction($action);
@@ -24,6 +24,9 @@ class AccountantController extends StudentController
 
     public function actionTransaction()
     {
+    if (!Yii::$app->user->can(AuthItem::ACCOUNTANT_VIEW_TRANSACTION)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $searchModel = new \common\models\search\TransactionSearch();
         $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
         return $this->render('transaction', [

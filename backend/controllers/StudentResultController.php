@@ -18,7 +18,7 @@ class StudentResultController extends AdminController
 
     public function beforeAction($action)
     {
-        if (!Yii::$app->user->can(AuthItem::STUDENT_RESULT_VIEW)) {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::STUDENT_RESULT)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         return parent::beforeAction($action);
@@ -26,7 +26,9 @@ class StudentResultController extends AdminController
 
     public function actionStudentResult()
     {
-        
+        if (!Yii::$app->user->can(AuthItem::STUDENT_RESULT_VIEW)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         //print_r($this->studyCenterId);die;
         $model = new \common\models\search\StudentResultGradesSearch;
         $model->study_center_id = $this->studyCenterId;

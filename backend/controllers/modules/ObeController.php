@@ -21,7 +21,7 @@ class ObeController extends \backend\controllers\AdminController
 
     public function beforeAction($action)
     {
-        if (!Yii::$app->user->hasStudyCenterRole()) {
+        if (!Yii::$app->user->hasStudyCenterRole() && !Yii::$app->user->hasModulePermission(AuthItem::MODULE_OBE)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
 

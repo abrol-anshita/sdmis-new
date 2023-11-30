@@ -19,7 +19,7 @@ class EventController extends AdminController
 {
     public function beforeAction($action)
     {
-        if (!Yii::$app->user->can(AuthItem::EVENT_VIEW)) {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::EVENT)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         return parent::beforeAction($action);
@@ -27,6 +27,9 @@ class EventController extends AdminController
     
     public function actionIndex()
     {
+        if (!Yii::$app->user->can(AuthItem::EVENT_VIEW)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $searchModel = new EventSearch;
         $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
 

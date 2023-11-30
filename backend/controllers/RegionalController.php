@@ -16,7 +16,7 @@ class RegionalController extends AdminController
 {
     public function beforeAction($action)
     {
-        if (!Yii::$app->user->can(AuthItem::REGIONAL_CENTER)) {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::REGIONAL_CENTER)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         return parent::beforeAction($action);
@@ -24,6 +24,9 @@ class RegionalController extends AdminController
     
     public function actionIndex()
     {
+        if (!Yii::$app->user->can(AuthItem::REGIONAL_CENTER_VIEW)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $searchModel = new \common\models\search\RegionalSearch;
         $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
         return $this->render('index', [

@@ -21,7 +21,7 @@ class TejasviniController extends AdminController
         // if (!Yii::$app->user->hasAdminRole()) {
         //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         // }
-        if (!Yii::$app->user->can(AuthItem::TEJASVINI_VIEW)) {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::TEJASVINI)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
 
@@ -30,6 +30,9 @@ class TejasviniController extends AdminController
 
     public function actionIndex()
     {
+        if (!Yii::$app->user->can(AuthItem::TEJASVINI_VIEW)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $searchModel = new \common\models\search\LogStudentProfileSearch();
         $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
 

@@ -31,6 +31,10 @@ class ProjectManagerController extends StudentController
             }
         }
 
+        if (!Yii::$app->user->hasModulePermission(AuthItem::MODULE_PROJECT_MANAGER)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        
         return parent::beforeAction($action);
     }
 

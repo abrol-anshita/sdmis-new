@@ -22,7 +22,7 @@ class SubjectExpertController extends AdminController
         // if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasRegionalCenterRole() && !Yii::$app->user->hasStudyCenterRole() && !Yii::$app->user->hasVerifierRole() && !Yii::$app->user->hasMakerRole()) {
         //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         // }
-        if (!Yii::$app->user->can(AuthItem::SUBJECT_EXPERT_VIEW)) {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::SUBJECT_EXPERT)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
 
@@ -47,6 +47,9 @@ class SubjectExpertController extends AdminController
 
     public function actionIndex()
     {
+        if (!Yii::$app->user->can(AuthItem::SUBJECT_EXPERT_VIEW)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $searchModel = new \common\models\search\SubjectExpertSearch;
         $searchModel->groupBySubjectExpertId = true; // turning option to group by
 

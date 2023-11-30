@@ -15,7 +15,7 @@ class FeesController extends AdminController
 {
     public function beforeAction($action)
     {
-        if (!Yii::$app->user->can(AuthItem::FEES_VIEW)) {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::FEES)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         return parent::beforeAction($action);
@@ -27,6 +27,9 @@ class FeesController extends AdminController
      */
     public function actionIndex()
     {
+        if (!Yii::$app->user->can(AuthItem::FEES_VIEW)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $searchModel = new FeesSearch();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
 

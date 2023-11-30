@@ -15,7 +15,7 @@ class LocationController extends AdminController
 {
     public function beforeAction($action)
     {
-        if (!Yii::$app->user->can(AuthItem::LOCATION_VIEW)) {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::LOCATION)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         
@@ -27,6 +27,9 @@ class LocationController extends AdminController
      */
     public function actionCountry()
     {
+        if (!Yii::$app->user->can(AuthItem::LOCATION_VIEW)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $model = new \common\models\location\Country;
         $searchModel = new \common\models\location\CountrySearch();
         $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);

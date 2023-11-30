@@ -32,7 +32,7 @@ class StudentResultCorrectionController extends AdminController
         //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         // }
 
-        if (!Yii::$app->user->can(AuthItem::STUDENT_RESULT_CORRECTION_VIEW)) {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::STUDENT_RESULT_CORRECTION)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         
@@ -52,6 +52,9 @@ class StudentResultCorrectionController extends AdminController
 
     public function actionIndex()
     {
+        if (!Yii::$app->user->can(AuthItem::STUDENT_RESULT_CORRECTION_VIEW)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $searchModel = new \common\models\search\StudentResultCorrectionSearch();
         $searchParams = \Yii::$app->request->queryParams;
         $searchModel->regional_code = $this->regionalCode;

@@ -17,7 +17,7 @@ class StudyCentreRefundController extends AdminController
         // if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasAccountantRole() && !Yii::$app->user->hasAccountsMakerRole()) {
         //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         // }
-        if (!Yii::$app->user->can(AuthItem::STUDY_CENTRE_REFUND)) {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::STUDY_CENTRE_REFUND)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         return parent::beforeAction($action);
@@ -25,6 +25,9 @@ class StudyCentreRefundController extends AdminController
 
     public function actionIndex()
     {
+        if (!Yii::$app->user->can(AuthItem::STUDY_CENTRE_REFUND_VIEW)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $searchModel = new OtherTransactionSearch;    
         $searchModel->status = OtherTransaction::TYPE_STATUS_PAID;
         $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);

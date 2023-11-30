@@ -20,7 +20,7 @@ class LogStudentDeleteController extends AdminController
         // if (!Yii::$app->user->hasAdminRole()) {
         //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         // }
-        if (!Yii::$app->user->can(AuthItem::LOG_STUDENT_DELETE_VIEW)) {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::LOG_STUDENT_DELETE)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         
@@ -29,6 +29,9 @@ class LogStudentDeleteController extends AdminController
     
     public function actionIndex()
     {
+        if (!Yii::$app->user->can(AuthItem::LOG_STUDENT_DELETE_VIEW)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $searchModel = new LogStudentDeleteSearch;
         $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
 

@@ -27,7 +27,7 @@ class ResultCorrectionController extends AdminController
         // if (!Yii::$app->user->hasAdminRole()) {
         //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         // }
-        if (!Yii::$app->user->can(AuthItem::RESULT_CORRECTION_VIEW)) {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::RESULT_CORRECTION)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         return parent::beforeAction($action);
@@ -39,6 +39,9 @@ class ResultCorrectionController extends AdminController
      */
     public function actionIndex()
     {
+        if (!Yii::$app->user->can(AuthItem::RESULT_CORRECTION_VIEW)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
        $searchModel = new ResultCorrectionSearch;
         $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
         return $this->render('index', [

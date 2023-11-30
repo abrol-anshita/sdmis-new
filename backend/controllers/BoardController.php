@@ -16,14 +16,17 @@ class BoardController extends AdminController
 {
     public function beforeAction($action)
     {
-        if(!Yii::$app->user->can(AuthItem::BOARD_VIEW)) {
-            throw new \components\exceptions\AppException("Forbidden Access.");
+        if(!Yii::$app->user->hasModulePermission(AuthItem::BOARD)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         return parent::beforeAction($action);
     }
 
     public function actionIndex()
     {
+        if(!Yii::$app->user->can(AuthItem::BOARD_VIEW)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $searchModel = new \common\models\search\BoardSearch();
         $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
 
@@ -36,7 +39,7 @@ class BoardController extends AdminController
     public function actionSave($guid = NULL)
     {
         if(!Yii::$app->user->can(AuthItem::BOARD_ADD)) {
-            throw new \components\exceptions\AppException("Forbidden Access.");
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         if($guid !== NULL) {
             $model = $this->findByModel($guid);
@@ -62,7 +65,7 @@ class BoardController extends AdminController
     public function actionDelete($guid)
     {
         if(!Yii::$app->user->can(AuthItem::BOARD_DELETE)) {
-            throw new \components\exceptions\AppException("Forbidden Access.");
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
             
         try {
@@ -82,7 +85,7 @@ class BoardController extends AdminController
     public function actionStatus($guid)
     {
         if(!Yii::$app->user->can(AuthItem::BOARD_EDIT)) {
-            throw new \components\exceptions\AppException("Forbidden Access.");
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         try {
             $model = $this->findByModel($guid);

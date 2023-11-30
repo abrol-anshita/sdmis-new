@@ -28,7 +28,7 @@ class StudyCenterController extends AdminController
         // if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasMakerRole() && !Yii::$app->user->hasRegionalCenterRole() && !Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasStudyCenterAccrediationRole()){
         //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         // }
-        if (!Yii::$app->user->can(AuthItem::STUDY_CENTRE_VIEW)) {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::STUDY_CENTRE)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         if (Yii::$app->user->hasMakerRole() || Yii::$app->user->hasRegionalCenterRole()){
@@ -44,6 +44,9 @@ class StudyCenterController extends AdminController
     
     public function actionIndex()
     {
+        if (!Yii::$app->user->can(AuthItem::STUDY_CENTRE_VIEW)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $searchModel = new \common\models\StudyCenterSearch;
         $searchModel->regional_center_code = $this->regionalCode;
         $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);

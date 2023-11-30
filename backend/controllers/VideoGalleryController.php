@@ -21,7 +21,7 @@ class VideoGalleryController extends AdminController
         // if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole()&& !Yii::$app->user->hasOnDemandMakerRole()) {
         //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         // }
-        if (!Yii::$app->user->can(AuthItem::VIDEO_GALLERY_VIEW)) {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::VIDEO_GALLERY)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         return parent::beforeAction($action);
@@ -29,6 +29,9 @@ class VideoGalleryController extends AdminController
 
     public function actionIndex()
     {
+        if (!Yii::$app->user->can(AuthItem::VIDEO_GALLERY_VIEW)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $searchModel = new VideoGallerySearch;
         $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
 

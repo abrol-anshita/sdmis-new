@@ -21,7 +21,7 @@ class AccountHeadDetailController extends AdminController
 {
     public function beforeAction($action)
     {
-        if (!Yii::$app->user->can(AuthItem::ACCOUNT_HEAD_VIEW)) {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::ACCOUNT_HEAD)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
 

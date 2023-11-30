@@ -16,7 +16,7 @@ class BlockDateController extends AdminController
 {
     public function beforeAction($action)
     {
-        if (!Yii::$app->user->can(AuthItem::BLOCK_DATE_VIEW)) {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::BLOCK_DATE)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         return parent::beforeAction($action);

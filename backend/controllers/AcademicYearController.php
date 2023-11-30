@@ -17,7 +17,7 @@ class AcademicYearController extends AdminController
 {
     public function beforeAction($action)
     {
-        if (!Yii::$app->user->can(AuthItem::ACADEMIC_YEAR_VIEW)) {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::ACADEMIC_YEAR)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
 
@@ -26,6 +26,9 @@ class AcademicYearController extends AdminController
 
     public function actionIndex()
     {
+        if (!Yii::$app->user->can(AuthItem::ACADEMIC_YEAR_VIEW)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $searchModel = new \common\models\search\AcademicYearSearch;
         $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
 

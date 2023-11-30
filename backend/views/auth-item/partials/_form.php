@@ -120,6 +120,7 @@ $this->registerJs('UserController.permission();');
         <div class="row">
             <?= $this->render('_master-permission.php', ['selectedPermission' => $selectedPermission]) ?>
             <?= $this->render('_user-permission.php', ['selectedPermission' => $selectedPermission]) ?>
+            <?= $this->render('_user-activity-permission.php', ['selectedPermission' => $selectedPermission]) ?>
             <?= $this->render('_study-centre-permission.php', ['selectedPermission' => $selectedPermission]) ?>
             <?= $this->render('_study-centre-seat-permission.php', ['selectedPermission' => $selectedPermission]) ?>
             <?= $this->render('_study-centre-refund-permission.php', ['selectedPermission' =>  $selectedPermission]) ?>

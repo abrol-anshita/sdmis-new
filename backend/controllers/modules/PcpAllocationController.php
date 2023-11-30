@@ -29,6 +29,10 @@ class PcpAllocationController extends AdminController {
 
             $this->regionalCenterCode = $userConnection['regional_code'];
         }
+        
+        if (!Yii::$app->user->hasModulePermission(AuthItem::MODULE_PCP)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
 
         return parent::beforeAction($action);
     }

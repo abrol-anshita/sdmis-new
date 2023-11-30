@@ -20,7 +20,7 @@ class BannerController extends AdminController
 {
     public function beforeAction($action)
     {
-        if(!Yii::$app->user->can(AuthItem::BANNER_VIEW)) {
+        if(!Yii::$app->user->hasModulePermission(AuthItem::BANNER)) {
             throw new AppException(Yii::t('app', 'forbidden.access'));
         }
         return parent::beforeAction($action);

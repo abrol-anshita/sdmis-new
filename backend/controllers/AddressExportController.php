@@ -15,7 +15,7 @@ class AddressExportController extends AdminController
 {
     public function beforeAction($action)
     {
-        if (!Yii::$app->user->can(AuthItem::ADDRESS_EXPORT)) {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::ADDRESS_EXPORT)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
 
@@ -24,7 +24,7 @@ class AddressExportController extends AdminController
 
     public function actionIndex()
     {
-        if (!Yii::$app->user->can(AuthItem::ADDRESS_EXPORT)) {
+        if (!Yii::$app->user->can(AuthItem::ADDRESS_EXPORT_VIEW)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         $searchModel = new AddressExportSearch;
@@ -37,7 +37,7 @@ class AddressExportController extends AdminController
 
     public function actionUploadCsv()
     {
-        if (!Yii::$app->user->can(AuthItem::ADDRESS_EXPORT)) {
+        if (!Yii::$app->user->can(AuthItem::ADDRESS_EXPORT_VIEW)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         $searchModel = new AddressExportSearch;
@@ -50,7 +50,7 @@ class AddressExportController extends AdminController
 
     public function actionExport()
     {
-        if (!Yii::$app->user->can(AuthItem::ADDRESS_EXPORT)) {
+        if (!Yii::$app->user->can(AuthItem::ADDRESS_EXPORT_VIEW)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         ini_set("memory_limit", "-1");
@@ -112,7 +112,7 @@ class AddressExportController extends AdminController
 
     public function actionExportFromCsv()
     {
-        if (!Yii::$app->user->can(AuthItem::ADDRESS_EXPORT)) {
+        if (!Yii::$app->user->can(AuthItem::ADDRESS_EXPORT_VIEW)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         ini_set("memory_limit", "-1");

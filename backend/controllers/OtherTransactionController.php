@@ -16,7 +16,7 @@ class OtherTransactionController extends AdminController
 {
     public function beforeAction($action)
     {
-        if (!Yii::$app->user->can(AuthItem::OTHER_TRANSACTION_VIEW)) {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::OTHER_TRANSACTION)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         return parent::beforeAction($action);
@@ -24,6 +24,9 @@ class OtherTransactionController extends AdminController
 
     public function actionIndex()
     {
+        if (!Yii::$app->user->can(AuthItem::OTHER_TRANSACTION_VIEW)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $searchModel = new \common\models\search\OtherTransactionSearch();
         $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
         return $this->render('index', [

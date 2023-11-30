@@ -17,7 +17,7 @@ class SubjectController extends AdminController
 {
     public function beforeAction($action)
     {
-        if (!Yii::$app->user->can(AuthItem::SUBJECT_VIEW)) {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::SUBJECT)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         return parent::beforeAction($action);
@@ -25,6 +25,9 @@ class SubjectController extends AdminController
 
     public function actionIndex()
     {
+        if (!Yii::$app->user->can(AuthItem::SUBJECT_VIEW)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $searchModel = new \common\models\search\SubjectSearch();
         $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
 

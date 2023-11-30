@@ -24,7 +24,7 @@ class StudentEserviceController extends AdminController
     {
         //This is use in ajax calls
         $allowActions = [];
-        if (!Yii::$app->user->can(AuthItem::STUDENT_ESERVICE)) {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::STUDENT_ESERVICE)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         if (!Yii::$app->user->hasStudentEserviceViewerRole(AuthItem::STUDENT_ESERVICE)) {
@@ -35,6 +35,9 @@ class StudentEserviceController extends AdminController
       
     public function actionIndex()
     {
+        if (!Yii::$app->user->can(AuthItem::STUDENT_ESERVICE_VIEW)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $searchModel = new \common\models\search\StudentEserviceSearch();
         $searchModel->regional_code = $this->regionalCode;
         $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);

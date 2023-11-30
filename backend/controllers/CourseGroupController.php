@@ -15,13 +15,16 @@ use common\models\AuthItem;
 class CourseGroupController extends AdminController {
 
     public function beforeAction($action) {
-        if (!Yii::$app->user->can(AuthItem::COURSE_GROUP_VIEW)) {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::COURSE_GROUP)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         return parent::beforeAction($action);
     }
 
     public function actionIndex() {
+        if (!Yii::$app->user->can(AuthItem::COURSE_GROUP_VIEW)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $searchModel = new \common\models\search\CourseGroupSearch();
         $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
 

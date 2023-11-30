@@ -22,7 +22,7 @@ class RefundController extends AdminController
         // if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasAccountantRole() && !Yii::$app->user->hasAccountsMakerRole()) {
         //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         // }
-        if (!Yii::$app->user->can(AuthItem::REFUND_VIEW)) {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::REFUND)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         return parent::beforeAction($action);
@@ -30,6 +30,9 @@ class RefundController extends AdminController
 
     public function actionIndex()
     {
+        if (!Yii::$app->user->can(AuthItem::REFUND_VIEW)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $searchModel = new TransactionSearch;
         $searchModel->status = Transaction::TYPE_STATUS_PAID;
         $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);

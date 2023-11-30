@@ -19,7 +19,7 @@ class TemplateController extends AdminController
         // if (!Yii::$app->user->hasAdminRole()) {
         //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         // }
-        if (!Yii::$app->user->can(AuthItem::TEMPLATE_VIEW)) {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::TEMPLATE)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
 
@@ -41,6 +41,9 @@ class TemplateController extends AdminController
      */
     public function actionIndex()
     {
+        if (!Yii::$app->user->can(AuthItem::TEMPLATE_VIEW)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $searchModel = new \common\models\MessageTemplateSearch();
         $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
 

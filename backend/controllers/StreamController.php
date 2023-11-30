@@ -16,7 +16,7 @@ class StreamController extends AdminController
 {
     public function beforeAction($action)
     {
-        if (!Yii::$app->user->can(AuthItem::STREAM_VIEW)) {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::STREAM)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
 
@@ -25,6 +25,9 @@ class StreamController extends AdminController
     
     public function actionIndex()
     {
+        if (!Yii::$app->user->can(AuthItem::STREAM_VIEW)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $searchModel = new \common\models\search\StreamSearch();
         $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
 

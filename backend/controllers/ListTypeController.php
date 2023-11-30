@@ -17,7 +17,7 @@ class ListTypeController extends AdminController
     
     public function beforeAction($action)
     {
-        if (!Yii::$app->user->can(AuthItem::LISTTYPE_VIEW)) {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::LISTTYPE)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         
@@ -26,6 +26,9 @@ class ListTypeController extends AdminController
 
     public function actionIndex()
     {
+        if (!Yii::$app->user->can(AuthItem::LISTTYPE_VIEW)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $searchModel = new \common\models\search\ListTypeSearch;
         $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
         return $this->render('index', [

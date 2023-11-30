@@ -18,7 +18,7 @@ class ExamCenterController extends AdminController
 {
     public function beforeAction($action)
     {
-        if (!Yii::$app->user->can(AuthItem::EXAM_CENTER)) {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::EXAM_CENTER)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         return parent::beforeAction($action);
@@ -29,7 +29,9 @@ class ExamCenterController extends AdminController
         // if (!Yii::$app->user->hasAdminRole() ) {
         //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         // }
-        
+        if (!Yii::$app->user->can(AuthItem::EXAM_CENTER_VIEW)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $searchModel = new ExamCenterSearch();
         $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
         return $this->render('index', [

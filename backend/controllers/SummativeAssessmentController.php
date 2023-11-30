@@ -24,7 +24,7 @@ class SummativeAssessmentController extends AdminController
         // if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasRegionalCenterRole() && !Yii::$app->user->hasStudyCenterRole()) {
         //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         // }
-        if (!Yii::$app->user->can(AuthItem::SUMMATIVE_ASSESSMENT_VIEW)) {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::SUMMATIVE_ASSESSMENT)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         // $blockData= \common\models\BlockDate::getActiveBlockDateData();
@@ -44,6 +44,9 @@ class SummativeAssessmentController extends AdminController
 
     public function actionIndex()
     {
+        if (!Yii::$app->user->can(AuthItem::SUMMATIVE_ASSESSMENT_VIEW)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $searchModel = new \common\models\search\SummativeAssessmentSearch;
         $studentData = $searchModel->search(\Yii::$app->request->queryParams);
         if($studentData['isDownloadFormat'] == 1){
