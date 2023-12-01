@@ -125,7 +125,7 @@ use common\models\Student;
     <?php $odeblockCode = Block::getActiveBlock(Stream::STREAM_3CODE); ?>
                                                 <li>
                                                     <a href="<?= Url::toRoute(['registration/index', 'stream_code' => Stream::STREAM_3CODE, 'block_code' => $odeblockCode]) ?>"> 
-                                                        June 2023 to Sep 2023
+                                                        Jan 2024 to Mar 2024
                                                     </a>
                                                 </li> 
                                                 <li>
@@ -590,7 +590,7 @@ use common\models\Student;
                                     </li>
                                     <li class="">
                                         <a href="<?= Url::toRoute(['/registration/tma-receipt']); ?>"> 
-                                            TMA Fee Recipt
+                                            TMA Fee Receipt
                                         </a> 
                                     </li>
                                 </ul>
