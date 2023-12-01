@@ -206,6 +206,7 @@ class StudentExamSubject extends BaseStudentExamSubject
                 $studentExamSubjectModel->subject_code = $selectedSubject;
                 $studentExamSubjectModel->academic_year_code = $params['activeExamBlock'][0];
                 $studentExamSubjectModel->block_code = $params['activeExamBlock'][1];
+                $studentExamSubjectModel->is_fa = ((isset($params['isFaExam']) && $params['isFaExam'] == 1) ? $params['isFaExam'] : 0);
                 if ($studentExamSubjectModel->save()) {
                     StudentSubject::updateOnExamFee($studentExamSubjectModel->student_id, $selectedSubject);
                 }

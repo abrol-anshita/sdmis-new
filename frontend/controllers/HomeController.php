@@ -657,6 +657,7 @@ class HomeController extends AppController
             $studentFeeId = StudentFee::calculateExamFee($studentId, [
                 'selectedSubjects' => $selectedSubjects,
                 'activeExamBlock' => $activeExamBlock,
+                'isFaExam' => $isFaExam
             ]);
 
             return $this->redirect(['view-exam-fee', 'guid' => $guid, 'feeId' => Yii::$app->security->hashData($studentFeeId, Yii::$app->params['hashKey']), 'isFaExam' => $isFaExam]);
