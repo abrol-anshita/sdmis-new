@@ -63,6 +63,7 @@ class Student extends BaseStudent implements IdentityInterface
     const RECHECK_REGISRTATION = 2;
     const TMA_REGISRTATION = 3;
     const PE_RECHECK_REGISRTATION = 4;
+    const EXAM_REGISRTATION_FA = 5;
     const TMA_END_DATE = '2019-12-31';
     const SPECIAL_CATEGORY_GENERAL = 0;
     const SPECIAL_CATEGORY_JAIL = 1;
@@ -4092,6 +4093,7 @@ class Student extends BaseStudent implements IdentityInterface
         if (empty($blockDateModel)) {
             return false;
         }
+        // echo '<pre>'; print_r($blockDateModel);die('ssd');
         if(!empty($params) && $params['publicExam'] == true){
             $activeExamBlock = \common\models\BlockDate::getActiveExamBlock(\common\models\Stream::STREAM_1CODE);
             if(empty($activeExamBlock)){
@@ -4147,6 +4149,100 @@ class Student extends BaseStudent implements IdentityInterface
         if ($currentDate >= $OnDemandValidFrom && $currentDate <= $OnDemandValidUpto) {
             return true;
         }
+        return false;
+    }
+
+    public static function isEligibleForExamFa($studentId, $params = [])
+    {
+        $studentYearBlockStatus = false;
+        $studentModel = self::findById($studentId);
+        $activeYearCode = (int) AcademicYear::getActiveAcademicYearCode($studentModel['stream_code']);
+        $activeBlockCode = Block::getActiveBlock($studentModel['stream_code']);
+        $studentYearCode = $studentModel['academic_year_code'];
+        $studentBlockCode = $studentModel['block_code'];
+        if ($studentYearCode == ($activeYearCode - 1)) {
+            if ($activeBlockCode == Block::BLOCK_2CODE || $studentBlockCode == Block::BLOCK_1CODE) {
+                $studentYearBlockStatus = true;
+            }
+            return false;
+        }
+        
+        if ($studentYearCode == ($activeYearCode - 5)) {
+            if ($activeBlockCode == Block::BLOCK_1CODE || $studentBlockCode == Block::BLOCK_2CODE) {
+                $studentYearBlockStatus = true;
+            }
+            return false;
+        }
+        if ($studentYearCode > ($activeYearCode - 5) && $studentYearCode <= ($activeYearCode - 2)) {
+            $studentYearBlockStatus = true;
+        }
+        if (!$studentYearBlockStatus) {
+            return false;
+        }
+        
+        $blockDateModel = BlockDate::findByStreamCode($studentModel['stream_code'], [
+                    'blockCode' => (($activeBlockCode == Block::BLOCK_2CODE) ? Block::BLOCK_1CODE : Block::BLOCK_2CODE),
+                    'academicYearCode' => $activeYearCode,
+        ]);
+        
+        $currentDate = date('Y-m-d');
+        if (empty($blockDateModel)) {
+            return false;
+        }
+        
+        $activePublicExam = false;
+        if(!empty($params) && $params['publicExam'] == true){
+            $activeExamBlock = \common\models\BlockDate::getActiveExamBlock(\common\models\Stream::STREAM_1CODE);
+            if(empty($activeExamBlock)){
+                return false;
+            }
+            
+            $yearfrom = substr($blockDateModel['exam_valid_from'], 0, 4);
+            $dateMonthfrom = substr($blockDateModel['exam_valid_from'], -5);
+            $yearUpto = substr($blockDateModel['exam_valid_upto'], 0, 4);
+            $dateMonthUpto = substr($blockDateModel['exam_valid_upto'], -5);
+            if($activeExamBlock['academicYearCode'] == $yearUpto){
+                if($activeExamBlock['blockCode'] == \common\models\Block::STREAM_1BLOCK_1_CODE 
+                        && $dateMonthUpto == self::APRIL_EXAM_END_DATE){
+                    return false;
+                }
+                if($activeExamBlock['blockCode'] == \common\models\Block::STREAM_1BLOCK_2_CODE 
+                        && $dateMonthUpto == self::OCTOBER_EXAM_END_DATE){
+                    return false;
+                }
+            }
+            if($activeExamBlock['academicYearCode'] == $yearfrom){
+                if($activeExamBlock['blockCode'] == \common\models\Block::STREAM_1BLOCK_1_CODE 
+                        && $dateMonthfrom == self::APRIL_EXAM_START_DATE){
+                        $activePublicExam = true;
+                }
+                if($activeExamBlock['blockCode'] == \common\models\Block::STREAM_1BLOCK_2_CODE 
+                        && $dateMonthfrom == self::OCTOBER_EXAM_START_DATE){
+                        $activePublicExam = true;
+                }
+            }
+            // $activeAcademicYear = AcademicYear::getActiveAcademicYearCode(Stream::STREAM_1CODE);
+            
+            // if($studentModel['stream_code'] == Stream::STREAM_1CODE && $studentModel['academic_year_code'] == $activeAcademicYear && $studentModel['block_code'] == Stream::STREAM1_BLOCK1_CODE){
+            //     return false;
+            // }
+            $examValidFrom = date('Y-m-d', strtotime($blockDateModel['exam_valid_from']));
+            $examValidUpto = date('Y-m-d', strtotime($blockDateModel['exam_valid_upto']));
+            if ($currentDate >= $examValidFrom && $currentDate <= $examValidUpto) {
+                $activePublicExam = true;
+            }
+        }
+        
+        $OnDemandValidFrom = date('Y-m-d', strtotime($blockDateModel['ondemand_start_date']));
+        $OnDemandValidUpto = date('Y-m-d', strtotime($blockDateModel['ondemand_end_date']));
+        if ($currentDate >= $OnDemandValidFrom && $currentDate <= $OnDemandValidUpto) {
+            $activePublicExam = true;
+        }
+
+        if ($activePublicExam && $studentYearBlockStatus) {
+            return true;
+        }
+
         return false;
     }
 

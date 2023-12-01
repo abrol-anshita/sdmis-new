@@ -13,6 +13,8 @@ use Yii;
  * @property int $block_code
  * @property int $subject_code
  * @property string|null $exam_date
+ * @property int|null $is_appear
+ * @property int $is_fa
  * @property int|null $created_on
  * @property int|null $modified_on
  *
@@ -38,7 +40,7 @@ class StudentExamSubject extends \yii\db\ActiveRecord
     {
         return [
             [['student_id', 'academic_year_code', 'block_code', 'subject_code'], 'required'],
-            [['student_id', 'academic_year_code', 'block_code', 'subject_code', 'created_on', 'modified_on'], 'integer'],
+            [['student_id', 'academic_year_code', 'block_code', 'subject_code', 'is_appear', 'is_fa', 'created_on', 'modified_on'], 'integer'],
             [['exam_date'], 'safe'],
             [['academic_year_code', 'block_code', 'student_id', 'subject_code'], 'unique', 'targetAttribute' => ['academic_year_code', 'block_code', 'student_id', 'subject_code']],
             [['student_id', 'academic_year_code', 'block_code', 'subject_code'], 'unique', 'targetAttribute' => ['student_id', 'academic_year_code', 'block_code', 'subject_code']],
@@ -61,6 +63,8 @@ class StudentExamSubject extends \yii\db\ActiveRecord
             'block_code' => 'Block Code',
             'subject_code' => 'Subject Code',
             'exam_date' => 'Exam Date',
+            'is_appear' => 'Is Appear',
+            'is_fa' => 'Is Fa',
             'created_on' => 'Created On',
             'modified_on' => 'Modified On',
         ];

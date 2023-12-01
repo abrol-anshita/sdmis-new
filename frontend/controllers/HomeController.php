@@ -444,7 +444,7 @@ class HomeController extends AppController
             'corrections' => $corrections,
         ]);
     }
-    public function actionViewExamFee($guid, $feeId)
+    public function actionViewExamFee($guid, $feeId, $isFaExam = '')
     {
         $feeId = Yii::$app->security->validateData($feeId, Yii::$app->params['hashKey']);
         $studentModel = Student::findByGuid($guid, [
@@ -464,8 +464,14 @@ class HomeController extends AppController
 //        if (empty($result['data']) && empty($studentModel->test_enrollment_no)) {
 //            throw new \components\exceptions\AppException("No Public Exam Result with RW Case found with enrollment no {$studentModel->enrollment_no}!!");
 //        }
-        if (!StudentExamSubject::hasPaymentAccess($studentId)) {
-            throw new \components\exceptions\AppException('Oops!! You are not authorised to perform this action');
+        if ($isFaExam == 1) {
+            if (!StudentExamSubject::hasExamFaPaymentAccess($studentId)) {
+                throw new \components\exceptions\AppException('Oops!! You are not authorised to perform this action');
+            }
+        } else {
+            if (!StudentExamSubject::hasPaymentAccess($studentId)) {
+                throw new \components\exceptions\AppException('Oops!! You are not authorised to perform this action');
+            }
         }
         $activeExamBlock = \common\models\BlockDate::getActiveExamBlock(\common\models\Stream::STREAM_1CODE);
 
@@ -483,7 +489,7 @@ class HomeController extends AppController
         $otherDetails = \yii\helpers\Json::decode($studentFeeModel['other_details']);
         $examSubjects = $otherDetails['selectedSubjects'];
         if (empty($examSubjects)) {
-            return $this->redirect(['pay-exam-fee', 'guid' => $guid]);
+            return $this->redirect(['pay-exam-fee', 'guid' => $guid, 'isFaExam' => $isFaExam]);
         }
         $fee = StudentFee::getStudentExamFee($feeId);
         return $this->render('partials/exam/_view_exam_fee', [
@@ -491,10 +497,11 @@ class HomeController extends AppController
             'studentModel' => $studentModel,
             'fee' => $fee,
             'studentFeeModel' => $studentFeeModel,
+            'isFaExam' => $isFaExam
         ]);
     }
 
-    public function actionPayExamFee($guid)
+    public function actionPayExamFee($guid, $isFaExam = '')
     {
         $activeExamBlock = \common\models\BlockDate::getActiveExamBlock(\common\models\Stream::STREAM_1CODE);
 
@@ -526,24 +533,39 @@ class HomeController extends AppController
 //        if (empty($result['data']) && empty($studentModel->test_enrollment_no)) {
 //            throw new \components\exceptions\AppException("No Public Exam Result with RW Case found with enrollment no {$studentModel->enrollment_no}!!");
 //        }
-
-        if (!StudentExamSubject::hasPaymentAccess($studentId)) {
-            throw new \components\exceptions\AppException('Oops!! You are not authorised to perform this action');
+        if ($isFaExam == 1) {
+            if (!StudentExamSubject::hasExamFaPaymentAccess($studentId)) {
+                throw new \components\exceptions\AppException('Oops!! You are not authorised to perform this action');
+            }
+        } else {
+            if (!StudentExamSubject::hasPaymentAccess($studentId)) {
+                throw new \components\exceptions\AppException('Oops!! You are not authorised to perform this action');
+            }
         }
 
-        $examSubjects = StudentExamSubject::findByStudentId($studentId, [
+        $examSubjectParams = [
             'academicYearCode' => $activeExamBlock['academicYearCode'],
             'blockCode' => $activeExamBlock['blockCode'],
             'resultCount' => ModelCache::RETURN_ALL,
-        ]);
+        ];
+
+        if ($isFaExam) {
+            $examSubjectParams['isFa'] = 1;
+        }
+
+        $examSubjects = StudentExamSubject::findByStudentId($studentId, $examSubjectParams);
         $existingLearnerSubjects = [];
         if ($studentModel->existing_learner == Student::IS_EXISTING_LEARNER_YES) {
             $existingLearnerSubjects = ExistingStudent::getValidSubjects($studentModel->enrollment_no);
         }
-        $studentSubjects = StudentSubject::getStudentSubject($studentId, [
+        $studentSubjectParams = [
             'notResultBlocked' => true,
             'notToc' => true,
-        ]);
+        ];
+        if ($isFaExam) {
+            $studentSubjectParams['isPractical'] = 1;
+        }
+        $studentSubjects = StudentSubject::getStudentSubject($studentId, $studentSubjectParams);
         $alreadyPassed = [];
         $studentSubjectsResult = StudentSubject::getSubjectResult($studentId, [
             'notResultBlocked' => true,
@@ -579,6 +601,9 @@ class HomeController extends AppController
             $selectedSubjects = [];
             foreach ($submittedSubjects as $key => $value) {
                 if (!empty($value)) {
+                    if (!isset($studentSubjects[$value])) {
+                        throw new \components\exceptions\AppException('Please select from registred subjects.');
+                    }
                     $selectedSubjects[] = $value;
                 }
             }
@@ -634,7 +659,7 @@ class HomeController extends AppController
                 'activeExamBlock' => $activeExamBlock,
             ]);
 
-            return $this->redirect(['view-exam-fee', 'guid' => $guid, 'feeId' => Yii::$app->security->hashData($studentFeeId, Yii::$app->params['hashKey'])]);
+            return $this->redirect(['view-exam-fee', 'guid' => $guid, 'feeId' => Yii::$app->security->hashData($studentFeeId, Yii::$app->params['hashKey']), 'isFaExam' => $isFaExam]);
         }
         return $this->render('partials/exam/_exam_fee_form', [
             'model' => $model,
@@ -645,6 +670,7 @@ class HomeController extends AppController
             'examFeeStatusPaid' => $examFeeStatusPaid,
             'paidSubjects' => $paidSubjects,
             'studentSubjectsResult' => $studentSubjectsResult,
+            'isFaExam' => $isFaExam
         ]);
     }
 

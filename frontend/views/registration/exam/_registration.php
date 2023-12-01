@@ -65,7 +65,7 @@ $form = ActiveForm::begin([
                                                     ->label('<span class="is__form__label--title">Enrollment No</span>
                                                 <span class="is__form__label--info" data-toggle="tooltip" title=""><i class="fa fa-question-circle-o"></i></span>');
                                             ?> 
-                                             <?php if ($type != Student::EXAM_REGISRTATION && $type!=  Student::TMA_REGISRTATION && $type != Student::PE_RECHECK_REGISRTATION && !$onDemand): ?>
+                                             <?php if ($type != Student::EXAM_REGISRTATION && $type != Student::EXAM_REGISRTATION_FA && $type!=  Student::TMA_REGISRTATION && $type != Student::PE_RECHECK_REGISRTATION && !$onDemand): ?>
                                             <?= 
                                                 $form->field($model, 'academic_year', [
                                                     'template' => "{label}\n {input}\n {hint}\n{error}",

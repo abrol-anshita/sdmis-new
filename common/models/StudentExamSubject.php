@@ -70,6 +70,14 @@ class StudentExamSubject extends BaseStudentExamSubject
             $modelAQ->andWhere($tableName . '.block_code =:blockCode', [':blockCode' => $params['blockCode']]);
         }
 
+        if (isset($params['isAppear'])) {
+            $modelAQ->andWhere($tableName . '.is_appear =:isAppear', [':isAppear' => $params['isAppear']]);
+        }
+
+        if (isset($params['isFa'])) {
+            $modelAQ->andWhere($tableName . '.is_fa =:isFa', [':isFa' => $params['isFa']]);
+        }
+
         if (isset($params['academicYearCode'])) {
             $modelAQ->andWhere($tableName . '.academic_year_code =:academicYearCode', [':academicYearCode' => $params['academicYearCode']]);
         }
@@ -122,6 +130,35 @@ class StudentExamSubject extends BaseStudentExamSubject
             return false;
         }
         $isEligibleForExam = Student::isEligibleForExam($studentId, [
+            'publicExam' => true
+        ]);
+        
+        if ($isEligibleForExam) {
+            return true;
+        }
+
+        return false;
+    }
+
+    public static function hasExamFaPaymentAccess($studentId)
+    {
+        $studentModel = Student::findById($studentId);
+        if (!in_array($studentModel['stream_code'], [
+                    Stream::STREAM_1CODE])) {
+            return false;
+        }
+        
+        if ($studentModel['is_result'] == Student::IS_RESULT_BLOCKED_YES) {
+            return false;
+        }
+       
+        if (!in_array($studentModel['application_status'], [
+                    Student::APPLICATION_STATUS_APPROVED,
+                    Student::APPLICATION_STATUS_PROVISIONAL_APPROVED])) {
+            return false;
+        }
+        
+        $isEligibleForExam = Student::isEligibleForExamFa($studentId, [
             'publicExam' => true
         ]);
         
