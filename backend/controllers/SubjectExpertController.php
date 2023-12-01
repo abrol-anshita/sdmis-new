@@ -317,6 +317,9 @@ class SubjectExpertController extends AdminController
     
     public function actionAutoLogin($guid)
     {
+         if (!Yii::$app->user->hasAdminRole()) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $subjectExpert = $this->findByModel($guid);
         if(empty($user)){
             throw new \components\exceptions\AppException("Sorry, You are trying to access user doesn't exists or deleted.");
