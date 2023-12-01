@@ -496,6 +496,11 @@ use common\models\Student;
 <!--                                                         Pay Exam Fee - Oct/Nov 2023 (RL Cases)-->
                                                     </a>
                                                 </li>
+                                                <!-- <li class="">
+                                                    <a href="<?= Url::toRoute(['/registration/exam-fa']); ?>"> 
+                                                        Pay Exam Fee FA- <?= \Yii::$app->params['public.exam.label'] ?>
+                                                    </a>
+                                                </li> -->
                                                 <li class="">
                                                     <a href="<?= Url::toRoute(['/registration/exam-fee-receipt']); ?>"> 
                                                         Download Receipt

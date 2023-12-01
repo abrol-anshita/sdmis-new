@@ -1269,6 +1269,7 @@ class StudentFee extends BaseStudentFee
                 $params['activeExamBlock']['academicYearCode'],
                 $params['activeExamBlock']['blockCode'],
             ],
+            'isFaExam' => (isset($params['isFaExam']) ? $params['isFaExam'] : '')
         ]);
 
         $accountHeadArr = AccountHead::getPublicExamAccountHeadData($studentModel);
