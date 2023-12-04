@@ -446,6 +446,13 @@ var RegistrationController = (function ($) {
                 }
             });
         },
+        validatePayExamFeeForm: function() { 
+            if ($('input:radio[name=paymentMethod]:checked').val() == undefined) { 
+                $('#paymentMethodError').text('Please select a Payment Gateway'); $('#paymentMethodError')[0].scrollIntoView();
+                return false;
+            } 
+            return true; 
+        }
     };
 }(jQuery));
 RegistrationController.CreateUpdate = (function ($) {
