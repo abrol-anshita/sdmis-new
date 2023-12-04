@@ -29,7 +29,8 @@ $form = ActiveForm::begin([
             'id' => 'PayExamFeeForm',
             'options' => [
                 'class' => 'widget__wrapper-searchFilter',
-                'autocomplete' => 'off'
+                'autocomplete' => 'off',
+                'onsubmit' => 'return RegistrationController.validatePayExamFeeForm()'
             ],
         ]);
 ?>
@@ -176,19 +177,27 @@ $form = ActiveForm::begin([
                                         <?php else: ?>
                                             <div class="is__review-section">
                                                 <div class="is__review-section--title"><span class="text">Payment Gateways</span></div> 
+                                                <?php 
+                                                $shuffledPGArr = [\common\models\StudentFee::PAYMENT_MODE_BOI,\common\models\StudentFee::PAYMENT_MODE_UBI,\common\models\StudentFee::PAYMENT_MODE_IDBI, \common\models\StudentFee::PAYMENT_MODE_HDFC];
+                                                shuffle($shuffledPGArr);
+                                                 ?>
+                                                <p id="paymentMethodError" class="help-block help-block-error" style="color:red"></p>
                                                 <ul class="is__review-section__payment-mode">
+                                                    <?php foreach($shuffledPGArr as $sk=>$shuffledPG): ?>
                                                     <li class="is__form is__form__check-inc">
                                                         <div class="radio pull-left">
                                                             <label>
-                                                                <input name="paymentMethod" id="exampleRadios4" value="<?= \common\models\StudentFee::PAYMENT_MODE_BOI ?>" type="radio" checked>
-                                                                <span for="exampleRadios4">BOI</span>
+                                                                <input name="paymentMethod" id="exampleRadios<?=$sk?>" value="<?=$shuffledPG?>" type="radio">
+                                                                <span for="exampleRadios<?=$sk?>"><?=$shuffledPG?></span>
                                                             </label>
+                                                            
                                                         </div>
                                                     </li>
-                                                    <li class="is__form is__form__check-inc">
+                                                    <?php endforeach; ?>
+                                                    <!--<li class="is__form is__form__check-inc">
                                                         <div class="radio pull-left">
                                                             <label>
-                                                                <input name="paymentMethod" id="exampleRadios1" value="<?= \common\models\StudentFee::PAYMENT_MODE_UBI ?>" type="radio">
+                                                                <input name="paymentMethod" id="exampleRadios1" value="" type="radio">
                                                                 <span for="exampleRadios1">UBI</span>
                                                             </label>
                                                         </div>
@@ -196,7 +205,7 @@ $form = ActiveForm::begin([
                                                     <li class="is__form is__form__check-inc">
                                                         <div class="radio pull-left">
                                                             <label>
-                                                                <input name="paymentMethod" id="exampleRadios2" value="<?= \common\models\StudentFee::PAYMENT_MODE_IDBI ?>" type="radio">
+                                                                <input name="paymentMethod" id="exampleRadios2" value="" type="radio">
                                                                 <span for="exampleRadios2">IDBI</span>
                                                             </label>
                                                         </div>
@@ -204,19 +213,19 @@ $form = ActiveForm::begin([
                                                     <li class="is__form is__form__check-inc">
                                                         <div class="radio pull-left">
                                                             <label>
-                                                                <input name="paymentMethod" id="exampleRadios3" value="<?= \common\models\StudentFee::PAYMENT_MODE_HDFC ?>" type="radio">
+                                                                <input name="paymentMethod" id="exampleRadios3" value="" type="radio">
                                                                 <span for="exampleRadios2">HDFC</span>
                                                             </label>
                                                         </div>
                                                     </li>
-<!--                                                    <li class="is__form is__form__check-inc">
+                                                    <li class="is__form is__form__check-inc">
                                                         <div class="radio pull-left">
                                                             <label>
                                                                 <input name="paymentMethod" id="exampleRadios5" value="<?= \common\models\StudentFee::PAYMENT_MODE_ICICI ?>" type="radio">
                                                                 <span for="exampleRadios5">ICICI</span>
                                                             </label>
                                                         </div>
-                                                    </li>-->
+                                                    </li>
                                                     <li class="is__form is__form__check-inc">
                                                         <div class="radio pull-left">
                                                             <label>
@@ -225,7 +234,7 @@ $form = ActiveForm::begin([
                                                             </label>
                                                         </div>
                                                         <input class="payu" name="appModule" value="<?= \common\models\StudentFee::MODULE_EXAM_FEE; ?>" type="hidden">
-                                                    </li>
+                                                    </li>-->
                                                 </ul>
                                                 <p class="info-csc-wallet-exam hide">NOTE: Rs. 30 would be paid by citizen as facilitation charge to VLE.</p>
                                             </div>
@@ -262,10 +271,13 @@ $form = ActiveForm::begin([
 </div>
 <?php ActiveForm::end(); ?>
 
-<?= $this->render('_inr_payment_exam_modal.php', [
-    'action' => $action,
-    'feeDetails' => $fee,
-    'studentFeeModel' => $studentFeeModel,
-    'studentModel' => $studentModel
-]);
+<?php
+if ($studentModel->admission_type == Student::ADMISSION_TYPE_FOREIGN) {
+    echo $this->render('_inr_payment_exam_modal.php', [
+        'action' => $action,
+        'feeDetails' => $fee,
+        'studentFeeModel' => $studentFeeModel,
+        'studentModel' => $studentModel
+    ]);
+}
 ?>
