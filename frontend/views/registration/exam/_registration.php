@@ -95,6 +95,19 @@ $form = ActiveForm::begin([
                                             <div class="form-group section__inline mt-4"> 
                                                 <a href="/registration/check-admission-status">Click here to check Enrollment No</a>        </div>
                                         </div>
+                                        <?php if ($type == Student::EXAM_REGISRTATION_FA): ?>
+                                        <div class="page__head m-0 mb-4"> 
+                                                <div class="page__head-detail">
+                                                    <span>Eligibility and important points:</span></br></br>
+                                                    <ul class="list__card">
+                                                        <li class="news-item"><a href="counters__wrapper__main--tile__action--item">1. Formative Assessment is applicable only for the leaners of Stream 1.</a></li>
+                                                        <li class="news-item"><a href="counters__wrapper__main--tile__action--item">2. The fee per subject having practical component shall be submitted only by the learners of Stream 1 if the leaner was not able to appear in the 5 mandatory PCP for getting the Formative Assessment (FA) marks.</a></li>
+                                                        <li class="news-item"><a href="counters__wrapper__main--tile__action--item">3. The Formative Assessment (FA) is applicable only in the practical subjects opted by the learner to study in NIOS.</a></li>
+                                                        <li class="news-item"><a href="counters__wrapper__main--tile__action--item">4. The learner shall pay the exam fee for FA only if they have not been awarded the FA marks. Improvement in FA marks is not allowed hence if the FA marks are already awarded, the learner will not be awarded the FA marks again.</a></li>
+                                                    </ul>
+                                                </div>
+                                        </div>
+                                        <?php endif; ?>
                                         <?php if ($type == Student::EXAM_REGISRTATION): ?>
                                         <div class="page__head m-0 mb-4"> 
                                                 <div class="page__head-detail">
