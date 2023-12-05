@@ -575,23 +575,25 @@ class AdminSidebarWidget extends Widget
                 'name' => 'Exam Center',
             ];
         }
-        //if (Yii::$app->user->hasModulePermission(AuthItem::STUDENT_ESERVICE)) {
-        $this->menu['student-eservice'] = [
-            'icon' => 'fa fa-universal-access',
-            'url' => Url::toRoute(['/student-eservice/index']),
-            'name' => 'Student E-Services',
-        ];
-        //}
-        $this->menu['public-exam-attendance'] = [
-            'icon' => 'fa fa-list',
-            'url' => Url::toRoute(['/modules/regional/public-exam-center']),
-            'name' => 'Public Exam Attendance',
-        ];
-        $this->menu['transaction'] = [
-            'icon' => 'fa fa-money',
-            'url' => Url::toRoute(['/transaction/index']),
-            'name' => 'Transaction Status',
-        ];
+        if (Yii::$app->user->hasModulePermission(AuthItem::STUDENT_ESERVICE)) {
+            $this->menu['student-eservice'] = [
+                'icon' => 'fa fa-universal-access',
+                'url' => Url::toRoute(['/student-eservice/index']),
+                'name' => 'Student E-Services',
+            ];
+        }
+            $this->menu['public-exam-attendance'] = [
+                'icon' => 'fa fa-list',
+                'url' => Url::toRoute(['/modules/regional/public-exam-center']),
+                'name' => 'Public Exam Attendance',
+            ];
+        if (Yii::$app->user->hasModulePermission(AuthItem::TRANSACTION)) {
+            $this->menu['transaction'] = [
+                'icon' => 'fa fa-money',
+                'url' => Url::toRoute(['/transaction/index']),
+                'name' => 'Transaction Status',
+            ];
+        }
         if (Yii::$app->user->hasModulePermission(AuthItem::AWARD_ENTRY)) {
             $this->menu['award-entry'] = [
                 'icon' => 'fa fa-trophy',
@@ -616,56 +618,57 @@ class AdminSidebarWidget extends Widget
                 ],
             ];
         }
-
-        $this->menu['report'] = [
-            'icon' => 'fa fa-list-alt',
-            'url' => 'javascript:void()',
-            'name' => 'Report Manager',
-            'children' => [
-                [
-                    'icon' => 'fa fa-angle-double-right',
-                    'url' => Url::toRoute(['/report/account']),
-                    'name' => 'Accounts',
+        if (Yii::$app->user->hasModulePermission(AuthItem::REPORT)) {
+            $this->menu['report'] = [
+                'icon' => 'fa fa-list-alt',
+                'url' => 'javascript:void()',
+                'name' => 'Report Manager',
+                'children' => [
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/report/account']),
+                        'name' => 'Accounts',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/auth/rc-wise-report']),
+                        'name' => 'Regional Center Wise',
+                        'target' => '_blank',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/auth/study-center-wise-report']),
+                        'name' => 'Study Center Wise',
+                        'target' => '_blank',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/report/recheck-reval/recheck-report-public-exam']),
+                        'name' => 'Recheck/Re-eval Report Public Exam',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/report/recheck-reval/recheck-report-on-demand']),
+                        'name' => 'Recheck/Re-eval Report On-Demand',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/report/public-exam/tma']),
+                        'name' => 'TMA Report',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/report/public-exam/exam-fee-report']),
+                        'name' => 'Exam Fee Report',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/report/public-exam/admission-course-wise']),
+                        'name' => 'Admission Report',
+                    ],
                 ],
-                [
-                    'icon' => 'fa fa-angle-double-right',
-                    'url' => Url::toRoute(['/auth/rc-wise-report']),
-                    'name' => 'Regional Center Wise',
-                    'target' => '_blank',
-                ],
-                [
-                    'icon' => 'fa fa-angle-double-right',
-                    'url' => Url::toRoute(['/auth/study-center-wise-report']),
-                    'name' => 'Study Center Wise',
-                    'target' => '_blank',
-                ],
-                [
-                    'icon' => 'fa fa-angle-double-right',
-                    'url' => Url::toRoute(['/report/recheck-reval/recheck-report-public-exam']),
-                    'name' => 'Recheck/Re-eval Report Public Exam',
-                ],
-                [
-                    'icon' => 'fa fa-angle-double-right',
-                    'url' => Url::toRoute(['/report/recheck-reval/recheck-report-on-demand']),
-                    'name' => 'Recheck/Re-eval Report On-Demand',
-                ],
-                [
-                    'icon' => 'fa fa-angle-double-right',
-                    'url' => Url::toRoute(['/report/public-exam/tma']),
-                    'name' => 'TMA Report',
-                ],
-                [
-                    'icon' => 'fa fa-angle-double-right',
-                    'url' => Url::toRoute(['/report/public-exam/exam-fee-report']),
-                    'name' => 'Exam Fee Report',
-                ],
-                [
-                    'icon' => 'fa fa-angle-double-right',
-                    'url' => Url::toRoute(['/report/public-exam/admission-course-wise']),
-                    'name' => 'Admission Report',
-                ],
-            ],
-        ];
+            ];
+        }
 
     }
 
