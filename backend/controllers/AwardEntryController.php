@@ -191,6 +191,9 @@ class AwardEntryController extends AdminController
     
     public function actionMediaIndex()
     {
+        if (!Yii::$app->user->can(AuthItem::AWARD_ENTRY_VIEW)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $searchModel = new OndemandAwardMediaSearch;
         $dataProvider  = $searchModel->search(\Yii::$app->request->queryParams);
         

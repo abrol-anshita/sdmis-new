@@ -98,6 +98,9 @@ class LocationController extends AdminController
      */
     public function actionState()
     {
+        if (!Yii::$app->user->can(AuthItem::LOCATION_VIEW)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $model = new \common\models\location\State;
         $searchModel = new \common\models\location\StateSearch();
         $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
@@ -165,6 +168,9 @@ class LocationController extends AdminController
      */
     public function actionDistrict()
     {
+        if (!Yii::$app->user->can(AuthItem::LOCATION_VIEW)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $model = new \common\models\location\District;
         $searchModel = new \common\models\location\DistrictSearch();
         $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);

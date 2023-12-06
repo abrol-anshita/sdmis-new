@@ -680,138 +680,161 @@ class AuthItem extends BaseAuthItem
     {
         $permission = [
             self::ACADEMIC_YEAR => [
+                self::ACADEMIC_YEAR => ucwords(strtolower(str_replace('_', ' ', self::ACADEMIC_YEAR))),
                 self::ACADEMIC_YEAR_VIEW => ucwords(strtolower(str_replace('_', ' ', self::ACADEMIC_YEAR_VIEW))),
                 self::ACADEMIC_YEAR_ADD => ucwords(strtolower(str_replace('_', ' ', self::ACADEMIC_YEAR_ADD))),
                 self::ACADEMIC_YEAR_EDIT => ucwords(strtolower(str_replace('_', ' ', self::ACADEMIC_YEAR_EDIT))),
                 self::ACADEMIC_YEAR_DELETE => ucwords(strtolower(str_replace('_', ' ', self::ACADEMIC_YEAR_DELETE))),
             ],
             self::BLOCK => [
+                self::BLOCK => ucwords(strtolower(str_replace('_', ' ', self::BLOCK))),
                 self::BLOCK_VIEW => ucwords(strtolower(str_replace('_', ' ', self::BLOCK_VIEW))),
                 self::BLOCK_ADD => ucwords(strtolower(str_replace('_', ' ', self::BLOCK_ADD))),
                 self::BLOCK_EDIT => ucwords(strtolower(str_replace('_', ' ', self::BLOCK_EDIT))),
                 self::BLOCK_DELETE => ucwords(strtolower(str_replace('_', ' ', self::BLOCK_DELETE))),
             ],
             self::STREAM => [
+                self::STREAM => ucwords(strtolower(str_replace('_', ' ', self::STREAM))),
                 self::STREAM_VIEW => ucwords(strtolower(str_replace('_', ' ', self::STREAM_VIEW))),
                 self::STREAM_ADD => ucwords(strtolower(str_replace('_', ' ', self::STREAM_ADD))),
                 self::STREAM_EDIT => ucwords(strtolower(str_replace('_', ' ', self::STREAM_EDIT))),
                 self::STREAM_DELETE => ucwords(strtolower(str_replace('_', ' ', self::STREAM_DELETE))),
             ],
             self::BLOCK_DATE => [
+                self::BLOCK_DATE => ucwords(strtolower(str_replace('_', ' ', self::BLOCK_DATE))),
                 self::BLOCK_DATE_VIEW => ucwords(strtolower(str_replace('_', ' ', self::BLOCK_DATE_VIEW))),
                 self::BLOCK_DATE_ADD => ucwords(strtolower(str_replace('_', ' ', self::BLOCK_DATE_ADD))),
                 self::BLOCK_DATE_EDIT => ucwords(strtolower(str_replace('_', ' ', self::BLOCK_DATE_EDIT))),
                 self::BLOCK_DATE_DELETE => ucwords(strtolower(str_replace('_', ' ', self::BLOCK_DATE_DELETE))),
             ],
             self::BOARD => [
+                self::BOARD => ucwords(strtolower(str_replace('_', ' ', self::BOARD))),
                 self::BOARD_VIEW => ucwords(strtolower(str_replace('_', ' ', self::BOARD_VIEW))),
                 self::BOARD_ADD => ucwords(strtolower(str_replace('_', ' ', self::BOARD_ADD))),
                 self::BOARD_EDIT => ucwords(strtolower(str_replace('_', ' ', self::BOARD_EDIT))),
                 self::BOARD_DELETE => ucwords(strtolower(str_replace('_', ' ', self::BOARD_DELETE))),
             ],
             self::COURSE => [
+                self::COURSE => ucwords(strtolower(str_replace('_', ' ', self::COURSE))),
                 self::COURSE_VIEW => ucwords(strtolower(str_replace('_', ' ', self::COURSE_VIEW))),
                 self::COURSE_ADD => ucwords(strtolower(str_replace('_', ' ', self::COURSE_ADD))),
                 self::COURSE_EDIT => ucwords(strtolower(str_replace('_', ' ', self::COURSE_EDIT))),
                 self::COURSE_DELETE => ucwords(strtolower(str_replace('_', ' ', self::COURSE_DELETE))),
             ],
             self::COURSE_GROUP => [
+                self::COURSE_GROUP => ucwords(strtolower(str_replace('_', ' ', self::COURSE_GROUP))),
                 self::COURSE_GROUP_VIEW => ucwords(strtolower(str_replace('_', ' ', self::COURSE_GROUP_VIEW))),
                 self::COURSE_GROUP_ADD => ucwords(strtolower(str_replace('_', ' ', self::COURSE_GROUP_ADD))),
                 self::COURSE_GROUP_EDIT => ucwords(strtolower(str_replace('_', ' ', self::COURSE_GROUP_EDIT))),
                 self::COURSE_GROUP_DELETE => ucwords(strtolower(str_replace('_', ' ', self::COURSE_GROUP_DELETE))),
             ],
             self::COURSE_GROUP_SUBJECT => [
+                self::COURSE_GROUP_SUBJECT => ucwords(strtolower(str_replace('_', ' ', self::COURSE_GROUP_SUBJECT))),
                 self::COURSE_GROUP_SUBJECT_VIEW => ucwords(strtolower(str_replace('_', ' ', self::COURSE_GROUP_SUBJECT_VIEW))),
                 self::COURSE_GROUP_SUBJECT_ADD => ucwords(strtolower(str_replace('_', ' ', self::COURSE_GROUP_SUBJECT_ADD))),
                 self::COURSE_GROUP_SUBJECT_EDIT => ucwords(strtolower(str_replace('_', ' ', self::COURSE_GROUP_SUBJECT_EDIT))),
                 self::COURSE_GROUP_SUBJECT_DELETE => ucwords(strtolower(str_replace('_', ' ', self::COURSE_GROUP_SUBJECT_DELETE))),
             ],
             self::COURSE_MEDIUM => [
+                self::COURSE_MEDIUM => ucwords(strtolower(str_replace('_', ' ', self::COURSE_MEDIUM))),
                 self::COURSE_MEDIUM_VIEW => ucwords(strtolower(str_replace('_', ' ', self::COURSE_MEDIUM_VIEW))),
                 self::COURSE_MEDIUM_ADD => ucwords(strtolower(str_replace('_', ' ', self::COURSE_MEDIUM_ADD))),
                 self::COURSE_MEDIUM_EDIT => ucwords(strtolower(str_replace('_', ' ', self::COURSE_MEDIUM_EDIT))),
                 self::COURSE_MEDIUM_DELETE => ucwords(strtolower(str_replace('_', ' ', self::COURSE_MEDIUM_DELETE))),
             ],
             self::EVENT => [
+                self::EVENT => ucwords(strtolower(str_replace('_', ' ', self::EVENT))),
                 self::EVENT_VIEW => ucwords(strtolower(str_replace('_', ' ', self::EVENT_VIEW))),
                 self::EVENT_ADD => ucwords(strtolower(str_replace('_', ' ', self::EVENT_ADD))),
                 self::EVENT_EDIT => ucwords(strtolower(str_replace('_', ' ', self::EVENT_EDIT))),
                 self::EVENT_DELETE => ucwords(strtolower(str_replace('_', ' ', self::EVENT_DELETE))),
             ],
             self::FEES => [
+                self::FEES => ucwords(strtolower(str_replace('_', ' ', self::FEES))),
                 self::FEES_VIEW => ucwords(strtolower(str_replace('_', ' ', self::FEES_VIEW))),
                 self::FEES_ADD => ucwords(strtolower(str_replace('_', ' ', self::FEES_ADD))),
                 self::FEES_EDIT => ucwords(strtolower(str_replace('_', ' ', self::FEES_EDIT))),
                 self::FEES_DELETE => ucwords(strtolower(str_replace('_', ' ', self::FEES_DELETE))),
             ],
             self::FEE_DETAIL => [
+                self::FEE_DETAIL => ucwords(strtolower(str_replace('_', ' ', self::FEE_DETAIL))),
                 self::FEE_DETAIL_VIEW => ucwords(strtolower(str_replace('_', ' ', self::FEE_DETAIL_VIEW))),
                 self::FEE_DETAIL_ADD => ucwords(strtolower(str_replace('_', ' ', self::FEE_DETAIL_ADD))),
                 self::FEE_DETAIL_EDIT => ucwords(strtolower(str_replace('_', ' ', self::FEE_DETAIL_EDIT))),
                 self::FEE_DETAIL_DELETE => ucwords(strtolower(str_replace('_', ' ', self::FEE_DETAIL_DELETE))),
             ],
             self::LOCATION => [
+                self::LOCATION => ucwords(strtolower(str_replace('_', ' ', self::LOCATION))),
                 self::LOCATION_VIEW => ucwords(strtolower(str_replace('_', ' ', self::LOCATION_VIEW))),
                 self::LOCATION_ADD => ucwords(strtolower(str_replace('_', ' ', self::LOCATION_ADD))),
                 self::LOCATION_EDIT => ucwords(strtolower(str_replace('_', ' ', self::LOCATION_EDIT))),
                 self::LOCATION_DELETE => ucwords(strtolower(str_replace('_', ' ', self::LOCATION_DELETE))),
             ],
             self::ROLE => [
+                self::ROLE => ucwords(strtolower(str_replace('_', ' ', self::ROLE))),
                 self::ROLE_VIEW => ucwords(strtolower(str_replace('_', ' ', self::ROLE_VIEW))),
                 self::ROLE_ADD => ucwords(strtolower(str_replace('_', ' ', self::ROLE_ADD))),
                 self::ROLE_EDIT => ucwords(strtolower(str_replace('_', ' ', self::ROLE_EDIT))),
                 self::ROLE_DELETE => ucwords(strtolower(str_replace('_', ' ', self::ROLE_DELETE))),
             ],
             self::MEDIUM => [
+                self::MEDIUM => ucwords(strtolower(str_replace('_', ' ', self::MEDIUM))),
                 self::MEDIUM_VIEW => ucwords(strtolower(str_replace('_', ' ', self::MEDIUM_VIEW))),
                 self::MEDIUM_ADD => ucwords(strtolower(str_replace('_', ' ', self::MEDIUM_ADD))),
                 self::MEDIUM_EDIT => ucwords(strtolower(str_replace('_', ' ', self::MEDIUM_EDIT))),
                 self::MEDIUM_DELETE => ucwords(strtolower(str_replace('_', ' ', self::MEDIUM_DELETE))),
             ],
             self::SUBJECT => [
+                self::SUBJECT => ucwords(strtolower(str_replace('_', ' ', self::SUBJECT))),
                 self::SUBJECT_VIEW => ucwords(strtolower(str_replace('_', ' ', self::SUBJECT_VIEW))),
                 self::SUBJECT_ADD => ucwords(strtolower(str_replace('_', ' ', self::SUBJECT_ADD))),
                 self::SUBJECT_EDIT => ucwords(strtolower(str_replace('_', ' ', self::SUBJECT_EDIT))),
                 self::SUBJECT_DELETE => ucwords(strtolower(str_replace('_', ' ', self::SUBJECT_DELETE))),
             ],
             self::PERMISSION => [
+                self::PERMISSION => ucwords(strtolower(str_replace('_', ' ', self::PERMISSION))),
                 self::PERMISSION_VIEW => ucwords(strtolower(str_replace('_', ' ', self::PERMISSION_VIEW))),
                 self::PERMISSION_ADD => ucwords(strtolower(str_replace('_', ' ', self::PERMISSION_ADD))),
                 self::PERMISSION_EDIT => ucwords(strtolower(str_replace('_', ' ', self::PERMISSION_EDIT))),
                 self::PERMISSION_DELETE => ucwords(strtolower(str_replace('_', ' ', self::PERMISSION_DELETE))),
             ],
             self::LISTTYPE => [
+                self::LISTTYPE => ucwords(strtolower(str_replace('_', ' ', self::LISTTYPE))),
                 self::LISTTYPE_VIEW => ucwords(strtolower(str_replace('_', ' ', self::LISTTYPE_VIEW))),
                 self::LISTTYPE_ADD => ucwords(strtolower(str_replace('_', ' ', self::LISTTYPE_ADD))),
                 self::LISTTYPE_EDIT => ucwords(strtolower(str_replace('_', ' ', self::LISTTYPE_EDIT))),
                 self::LISTTYPE_DELETE => ucwords(strtolower(str_replace('_', ' ', self::LISTTYPE_DELETE))),
             ],
             self::EXISTING_STUDENT => [
+                self::EXISTING_STUDENT => ucwords(strtolower(str_replace('_', ' ', self::EXISTING_STUDENT))),
                 self::EXISTING_STUDENT_VIEW => ucwords(strtolower(str_replace('_', ' ', self::EXISTING_STUDENT_VIEW))),
                 self::EXISTING_STUDENT_ADD => ucwords(strtolower(str_replace('_', ' ', self::EXISTING_STUDENT_ADD))),
                 self::EXISTING_STUDENT_EDIT => ucwords(strtolower(str_replace('_', ' ', self::EXISTING_STUDENT_EDIT))),
                 self::EXISTING_STUDENT_DELETE => ucwords(strtolower(str_replace('_', ' ', self::EXISTING_STUDENT_DELETE))),
             ],
             self::MEDIA => [
+                self::MEDIA => ucwords(strtolower(str_replace('_', ' ', self::MEDIA))),
                 self::MEDIA_VIEW => ucwords(strtolower(str_replace('_', ' ', self::MEDIA_VIEW))),
                 self::MEDIA_ADD => ucwords(strtolower(str_replace('_', ' ', self::MEDIA_ADD))),
                 self::MEDIA_EDIT => ucwords(strtolower(str_replace('_', ' ', self::MEDIA_EDIT))),
                 self::MEDIA_DELETE => ucwords(strtolower(str_replace('_', ' ', self::MEDIA_DELETE))),
             ],
             self::REPORT => [
+                self::REPORT => ucwords(strtolower(str_replace('_', ' ', self::REPORT))),
                 self::REPORT_VIEW => ucwords(strtolower(str_replace('_', ' ', self::REPORT_VIEW))),
                 self::REPORT_ADD => ucwords(strtolower(str_replace('_', ' ', self::REPORT_ADD))),
                 self::REPORT_EDIT => ucwords(strtolower(str_replace('_', ' ', self::REPORT_EDIT))),
                 self::REPORT_DELETE => ucwords(strtolower(str_replace('_', ' ', self::REPORT_DELETE))),
             ],
             self::ACCOUNT_HEAD => [
+                self::ACCOUNT_HEAD => ucwords(strtolower(str_replace('_', ' ', self::ACCOUNT_HEAD))),
                 self::ACCOUNT_HEAD_VIEW => ucwords(strtolower(str_replace('_', ' ', self::ACCOUNT_HEAD_VIEW))),
                 self::ACCOUNT_HEAD_ADD => ucwords(strtolower(str_replace('_', ' ', self::ACCOUNT_HEAD_ADD))),
                 self::ACCOUNT_HEAD_EDIT => ucwords(strtolower(str_replace('_', ' ', self::ACCOUNT_HEAD_EDIT))),
                 self::ACCOUNT_HEAD_DELETE => ucwords(strtolower(str_replace('_', ' ', self::ACCOUNT_HEAD_DELETE))),
             ],
             self::LAB_PRACTICAL => [
+                self::LAB_PRACTICAL => ucwords(strtolower(str_replace('_', ' ', self::LAB_PRACTICAL))),
                 self::LAB_PRACTICAL_VIEW => ucwords(strtolower(str_replace('_', ' ', self::LAB_PRACTICAL_VIEW))),
                 self::LAB_PRACTICAL_EDIT => ucwords(strtolower(str_replace('_', ' ', self::LAB_PRACTICAL_EDIT))),
                 self::LAB_PRACTICAL_DELETE => ucwords(strtolower(str_replace('_', ' ', self::LAB_PRACTICAL_DELETE))),
@@ -837,6 +860,7 @@ class AuthItem extends BaseAuthItem
     public static function getStudyCentrePremissionArr($key = null)
     {
         $permission = [
+            self::STUDY_CENTRE => 'STUDY CENTRE',
             self::STUDY_CENTRE_VIEW => 'STUDY CENTRE VIEW',
             self::IMPORT => 'IMPORT',
             self::STUDY_CENTRE_EDIT => 'STUDY CENTRE EDIT',
@@ -974,6 +998,7 @@ class AuthItem extends BaseAuthItem
     public static function getDashboardNotificationPermissionArr($key = null)
     {
         $permission = [
+            self::DASHBOARD_NOTIFICATION => 'DASHBOARD NOTIFICATION',
             self::DASHBOARD_NOTIFICATION_VIEW => 'DASHBOARD NOTIFICATION VIEW',
             self::DASHBOARD_NOTIFICATION_ADD => 'DASHBOARD NOTIFICATION ADD',
             self::DASHBOARD_NOTIFICATION_DELETE => 'DASHBOARD NOTIFICATION DELETE',
@@ -1002,6 +1027,8 @@ class AuthItem extends BaseAuthItem
     public static function getExamCentrePracticalPermissionArr($key = null)
     {
         $permission = [
+            self::EXAM_CENTER => 'EXAM CENTER',
+            self::EXAM_CENTER_VIEW => 'EXAM CENTER VIEW',
             self::EXAM_CENTER_PRACTICAL => 'EXAM CENTER PRACTICAL',
             self::EXAM_CENTER_PRACTICAL_CREATE_EDIT => 'EXAM CENTER PRACTICAL CREATE',
             self::EXAM_CENTER_PRACTICAL_VIEW => 'EXAM CENTER PRACTICAL VIEW',
@@ -1027,6 +1054,7 @@ class AuthItem extends BaseAuthItem
     public static function getLogStudentDeletePermissionArr($key = null)
     {
         $permission = [
+            self::LOG_STUDENT_DELETE => 'LOG STUDENT DELETE',
             self::LOG_STUDENT_DELETE_VIEW => 'LOG STUDENT DELETE VIEW',
             self::LOG_STUDENT_EXPORT => 'LOG STUDENT EXPORT',
         ];
@@ -1037,6 +1065,7 @@ class AuthItem extends BaseAuthItem
     public static function getLogStudentResultCorrectionPermissionArr($key = null)
     {
         $permission = [
+            self::LOG_STUDENT_RESULT_CORRECTION => 'LOG STUDENT RESULT CORRECTION',
             self::LOG_STUDENT_RESULT_CORRECTION_VIEW => 'LOG STUDENT RESULT CORRECTION VIEW',
         ];
 
@@ -1046,6 +1075,7 @@ class AuthItem extends BaseAuthItem
     public static function getOtherTransactionsPermissionArr($key = null)
     {
         $permission = [
+            self::OTHER_TRANSACTION => 'OTHER TRANSACTION',
             self::OTHER_TRANSACTION_VIEW => 'OTHER TRANSACTION VIEW',
         ];
 
@@ -1055,6 +1085,7 @@ class AuthItem extends BaseAuthItem
     public static function getLogOtpPermissionArr($key = null)
     {
         $permission = [
+            self::OTP_LOG => 'OTP LOG',
             self::OTP_LOG_VIEW => 'OTP LOG VIEW',
         ];
 
@@ -1064,6 +1095,7 @@ class AuthItem extends BaseAuthItem
     public static function getRefundPermissionArr($key = null)
     {
         $permission = [
+            self::REFUND => 'REFUND',
             self::REFUND_VIEW => 'REFUND VIEW',
             self::EXPORT_REFUND_TRANSACTIONS => 'EXPORT REFUND TRANSACTIONS',
             self::INITIATE_REFUND => 'INITIATE REFUND',
@@ -1077,6 +1109,7 @@ class AuthItem extends BaseAuthItem
     public static function getResultCorrectionPermissionArr($key = null)
     {
         $permission = [
+            self::RESULT_CORRECTION => 'RESULT CORRECTION',
             self::RESULT_CORRECTION_VIEW => 'RESULT CORRECTION VIEW',
             self::RESULT_CORRECTION_EDIT => 'RESULT CORRECTION EDIT',
             self::RESULT_CORRECTION_DELETE => 'RESULT CORRECTION DELETE',
@@ -1088,6 +1121,7 @@ class AuthItem extends BaseAuthItem
     public static function getStudentResultPermissionArr($key = null)
     {
         $permission = [
+            self::STUDENT_RESULT => 'STUDENT RESULT',
             self::STUDENT_RESULT_VIEW => 'STUDENT RESULT VIEW',
             self::STUDENT_RESULT_EXPORT => 'STUDENT RESULT EXPORT',
         ];
@@ -1098,6 +1132,7 @@ class AuthItem extends BaseAuthItem
     public static function getStudentResultCorrectionPermissionArr($key = null)
     {
         $permission = [
+            self::STUDENT_RESULT_CORRECTION => 'STUDENT RESULT CORRECTION',
             self::STUDENT_RESULT_CORRECTION_VIEW => 'STUDENT RESULT CORRECTION VIEW',
             self::STUDENT_RESULT_CORRECTION_EDIT => 'STUDENT RESULT CORRECTION EDIT',
             self::STUDENT_RESULT_CORRECTION_SEND_MESSAGE => 'SEND MESSAGE',
@@ -1121,6 +1156,7 @@ class AuthItem extends BaseAuthItem
     {
         $permission = [
             self::STUDENT_SUBJECT_TMA_LOG => 'STUDENT SUBJECT TMA LOG',
+            self::STUDENT_SUBJECT_TMA_LOG_VIEW => 'STUDENT SUBJECT TMA LOG VIEW',
         ];
 
         return !empty($key) ? $permission[$key] : $permission;
@@ -1129,6 +1165,7 @@ class AuthItem extends BaseAuthItem
     public static function getVideoGalleryPermissionArr($key = null)
     {
         $permission = [
+            self::VIDEO_GALLERY => 'VIDEO GALLERY',
             self::VIDEO_GALLERY_VIEW => 'VIDEO GALLERY VIEW',
             self::VIDEO_GALLERY_EDIT => 'VIDEO GALLERY EDIT',
             self::VIDEO_GALLERY_DELETE => 'VIDEO GALLERY DELETE',
@@ -1140,6 +1177,7 @@ class AuthItem extends BaseAuthItem
     public static function getStudyCentreSeatPermissionArr($key = null)
     {
         $permission = [
+            self::STUDY_CENTRE_SEAT => 'STUDY CENTRE SEAT',
             self::STUDY_CENTRE_SEAT_VIEW => 'STUDY CENTRE SEAT VIEW',
             self::STUDY_CENTRE_SEAT_UPDATE => 'STUDY CENTRE SEAT UPDATE',
         ];
@@ -1175,6 +1213,7 @@ class AuthItem extends BaseAuthItem
     public static function getSubjectExpertPermissionArr($key = null)
     {
         $permission = [
+            self::SUBJECT_EXPERT => 'SUBJECT EXPERT',
             self::SUBJECT_EXPERT_VIEW => 'SUBJECT EXPERT VIEW',
             self::SUBJECT_EXPERT_ADD => 'SUBJECT EXPERT ADD',
             self::SUBJECT_EXPERT_BASIC_DETAIL => 'SUBJECT EXPERT BASIC DETAIL',
@@ -1185,7 +1224,7 @@ class AuthItem extends BaseAuthItem
             self::SUBJECT_EXPERT_DELETE => 'SUBJECT EXPERT DELETE',
             self::SUBJECT_EXPERT_AUTO_LOGIN => 'SUBJECT EXPERT AUTO LOGIN',
             self::SUBJECT_EXPERT_VIEW_DETAIL => 'SUBJECT EXPERT VIEW DETAIL',
-
+            
         ];
 
         return !empty($key) ? $permission[$key] : $permission;
@@ -1194,6 +1233,7 @@ class AuthItem extends BaseAuthItem
     public static function getSummativeAssessmentPermissionArr($key = null)
     {
         $permission = [
+            self::SUMMATIVE_ASSESSMENT => 'SUMMATIVE ASSESSMENT',
             self::SUMMATIVE_ASSESSMENT_VIEW => 'SUMMATIVE ASSESSMENT VIEW',
             self::SUMMATIVE_ASSESSMENT_UPDATE => 'SUMMATIVE ASSESSMENT UPDATE',
         ];
@@ -1204,6 +1244,7 @@ class AuthItem extends BaseAuthItem
     public static function getTejasviniPermissionArr($key = null)
     {
         $permission = [
+            self::TEJASVINI => 'TEJASVINI',
             self::TEJASVINI_VIEW => 'TEJASVINI VIEW',
             self::TEJAVINI_EXPORT => 'TEJAVINI EXPORT',
             self::TEJASVINI_SYNC_DATA => 'TEJASVINI SYNC DATA',
@@ -1215,6 +1256,7 @@ class AuthItem extends BaseAuthItem
     public static function getTemplatePermissionArr($key = null)
     {
         $permission = [
+            self::TEMPLATE => 'TEMPLATE',
             self::TEMPLATE_VIEW => 'TEMPLATE VIEW',
             self::TEMPLATE_ADD => 'TEMPLATE ADD',
             self::TEMPLATE_UPDATE => 'TEMPLATE UPDATE',
@@ -1228,6 +1270,7 @@ class AuthItem extends BaseAuthItem
     public static function getTmaPermissionArr($key = null)
     {
         $permission = [
+            self::TMA => 'TMA',
             self::TMA_VIEW => 'TMA VIEW',
             self::TMA_VERIFY => 'TMA VERIFY',
             self::ACTIVE_TMA => 'ACTIVE TMA',
@@ -1240,6 +1283,7 @@ class AuthItem extends BaseAuthItem
     public static function getTocManagerPermissionArr($key = null)
     {
         $permission = [
+            self::TOC_MANAGER => 'TOC MANAGER',
             self::TOC_MANAGER_VIEW => 'TOC MANAGER VIEW',
             self::TOC_EXPORT_LIST => 'TOC EXPORT LIST',
             self::TOC_UPLOAD_FILE => 'TOC UPLOAD FILE',
@@ -1260,6 +1304,7 @@ class AuthItem extends BaseAuthItem
     public static function getTransactionPermissionArr($key = null)
     {
         $permission = [
+            self::TRANSACTION => 'TRANSACTION',
             self::TRANSACTION_VIEW => 'TRANSACTION VIEW',
             self::TRANSACTION_UPDATE => 'TRANSACTION UPDATE',
             self::TRANSACTION_UPDATE_ICICI => 'TRANSACTION UPDATE ICICI',
@@ -1272,6 +1317,7 @@ class AuthItem extends BaseAuthItem
     public static function getUserActivityPermissionArr($key = null)
     {
         $permission = [
+            self::USER_ACTIVITY => 'USER ACTIVITY',
             self::USER_ACTIVITY_VIEW => 'USER ACTIVITY VIEW',
         ];
 
@@ -1282,15 +1328,19 @@ class AuthItem extends BaseAuthItem
     {
         $permission = [
             self::MODULE_ACCOUNTANT => [
+                self::MODULE_ACCOUNTANT => ucwords(strtolower(str_replace('_', ' ', self::MODULE_ACCOUNTANT))),
                 self::ACCOUNTANT_VIEW_TRANSACTION => ucwords(strtolower(str_replace('_', ' ', self::ACCOUNTANT_VIEW_TRANSACTION))),
             ],
             self::MODULE_ADMISSION_APPROVER => [
+                self::MODULE_ADMISSION_APPROVER => ucwords(strtolower(str_replace('_', ' ', self::MODULE_ADMISSION_APPROVER))),
                 self::VIEW_ADMISSION_APPROVER_APPROVED_STUDENT => ucwords(strtolower(str_replace('_', ' ', self::VIEW_ADMISSION_APPROVER_APPROVED_STUDENT))),
             ],
             self::MODULE_ADMISSION_VERIFIER => [
+                self::MODULE_ADMISSION_VERIFIER => ucwords(strtolower(str_replace('_', ' ', self::MODULE_ADMISSION_VERIFIER))),
                 self::VIEW_ADMISSION_VERIFIER_APPROVED_STUDENT => ucwords(strtolower(str_replace('_', ' ', self::VIEW_ADMISSION_VERIFIER_APPROVED_STUDENT))),
             ],
             self::MODULE_CSC_WALLET => [
+                self::MODULE_CSC_WALLET => ucwords(strtolower(str_replace('_', ' ', self::MODULE_CSC_WALLET))),
                 self::VIEW_CSC_WALLET => ucwords(strtolower(str_replace('_', ' ', self::VIEW_CSC_WALLET))),
                 self::PROCESS_REFUND => ucwords(strtolower(str_replace('_', ' ', self::PROCESS_REFUND))),
                 self::VIEW_REFUND => ucwords(strtolower(str_replace('_', ' ', self::VIEW_REFUND))),
@@ -1298,6 +1348,7 @@ class AuthItem extends BaseAuthItem
 
             ],
             self::MODULE_CSC_WALLET => [
+                self::MODULE_CSC_WALLET => ucwords(strtolower(str_replace('_', ' ', self::MODULE_CSC_WALLET))),
                 self::VIEW_CSC_WALLET => ucwords(strtolower(str_replace('_', ' ', self::VIEW_CSC_WALLET))),
                 self::PROCESS_REFUND => ucwords(strtolower(str_replace('_', ' ', self::PROCESS_REFUND))),
                 self::VIEW_REFUND => ucwords(strtolower(str_replace('_', ' ', self::VIEW_REFUND))),
@@ -1305,6 +1356,7 @@ class AuthItem extends BaseAuthItem
 
             ],
             self::MODULE_CSC_WALLET => [
+                self::MODULE_CSC_WALLET => ucwords(strtolower(str_replace('_', ' ', self::MODULE_CSC_WALLET))),
                 self::VIEW_CSC_WALLET => ucwords(strtolower(str_replace('_', ' ', self::VIEW_CSC_WALLET))),
                 self::PROCESS_REFUND => ucwords(strtolower(str_replace('_', ' ', self::PROCESS_REFUND))),
                 self::VIEW_REFUND => ucwords(strtolower(str_replace('_', ' ', self::VIEW_REFUND))),
@@ -1312,6 +1364,7 @@ class AuthItem extends BaseAuthItem
 
             ],
             self::MODULE_CSC_WALLET => [
+                self::MODULE_CSC_WALLET => ucwords(strtolower(str_replace('_', ' ', self::MODULE_CSC_WALLET))),
                 self::VIEW_CSC_WALLET => ucwords(strtolower(str_replace('_', ' ', self::VIEW_CSC_WALLET))),
                 self::PROCESS_REFUND => ucwords(strtolower(str_replace('_', ' ', self::PROCESS_REFUND))),
                 self::VIEW_REFUND => ucwords(strtolower(str_replace('_', ' ', self::VIEW_REFUND))),
@@ -1319,6 +1372,7 @@ class AuthItem extends BaseAuthItem
 
             ],
             self::MODULE_CSC_WALLET => [
+                self::MODULE_CSC_WALLET => ucwords(strtolower(str_replace('_', ' ', self::MODULE_CSC_WALLET))),
                 self::VIEW_CSC_WALLET => ucwords(strtolower(str_replace('_', ' ', self::VIEW_CSC_WALLET))),
                 self::PROCESS_REFUND => ucwords(strtolower(str_replace('_', ' ', self::PROCESS_REFUND))),
                 self::VIEW_REFUND => ucwords(strtolower(str_replace('_', ' ', self::VIEW_REFUND))),
@@ -1326,6 +1380,7 @@ class AuthItem extends BaseAuthItem
 
             ],
             self::MODULE_CSC_WALLET => [
+                self::MODULE_CSC_WALLET => ucwords(strtolower(str_replace('_', ' ', self::MODULE_CSC_WALLET))),
                 self::VIEW_CSC_WALLET => ucwords(strtolower(str_replace('_', ' ', self::VIEW_CSC_WALLET))),
                 self::PROCESS_REFUND => ucwords(strtolower(str_replace('_', ' ', self::PROCESS_REFUND))),
                 self::VIEW_REFUND => ucwords(strtolower(str_replace('_', ' ', self::VIEW_REFUND))),
@@ -1333,6 +1388,7 @@ class AuthItem extends BaseAuthItem
 
             ],
             self::MODULE_EXAMINER => [
+                self::MODULE_EXAMINER => ucwords(strtolower(str_replace('_', ' ', self::MODULE_EXAMINER))),
                 self::VIEW_DATA => ucwords(strtolower(str_replace('_', ' ', self::VIEW_DATA))),
                 self::LOAD_EXAM => ucwords(strtolower(str_replace('_', ' ', self::LOAD_EXAM))),
                 self::VIEW_SUMMARY => ucwords(strtolower(str_replace('_', ' ', self::VIEW_SUMMARY))),
@@ -1347,31 +1403,38 @@ class AuthItem extends BaseAuthItem
 
             ],
             self::MODULE_MAKER => [
+                self::MODULE_MAKER => ucwords(strtolower(str_replace('_', ' ', self::MODULE_MAKER))),
                 self::APPROVED_STUDENTS => ucwords(strtolower(str_replace('_', ' ', self::APPROVED_STUDENTS))),
                 self::UNPAID_STUDENTS => ucwords(strtolower(str_replace('_', ' ', self::UNPAID_STUDENTS))),
             ],
             self::MODULE_MPDD => [
+                self::MODULE_MPDD => ucwords(strtolower(str_replace('_', ' ', self::MODULE_MPDD))),
                 self::EXPORT_CSV => ucwords(strtolower(str_replace('_', ' ', self::EXPORT_CSV))),
                 self::UPDATE_BOOK_STATUS => ucwords(strtolower(str_replace('_', ' ', self::UPDATE_BOOK_STATUS))),
                 self::UPLOAD_BOOK_STATUS => ucwords(strtolower(str_replace('_', ' ', self::UPLOAD_BOOK_STATUS))),
             ],
-            self::MODULE_NODAL_CENTRE => [
+            self::MODULE_NODAL_CENTRE => [               
+                self::MODULE_NODAL_CENTRE => ucwords(strtolower(str_replace('_', ' ', self::MODULE_NODAL_CENTRE))),
                 self::VIEW_NODAL_APPROVED_STUDENTS => ucwords(strtolower(str_replace('_', ' ', self::VIEW_NODAL_APPROVED_STUDENTS))),
             ],
             self::MODULE_OBE => [
+                self::MODULE_OBE => ucwords(strtolower(str_replace('_', ' ', self::MODULE_OBE))),
                 self::VIEW_OBE_STUDENTS => ucwords(strtolower(str_replace('_', ' ', self::VIEW_OBE_STUDENTS))),
                 self::VIEW_OBE_BASIC_DETAILS => ucwords(strtolower(str_replace('_', ' ', self::VIEW_OBE_BASIC_DETAILS))),
             ],
             self::MODULE_PROJECT_MANAGER => [
+                self::MODULE_PROJECT_MANAGER => ucwords(strtolower(str_replace('_', ' ', self::MODULE_PROJECT_MANAGER))),
                 self::VIEW_PM_UNPAID_STUDENT => ucwords(strtolower(str_replace('_', ' ', self::VIEW_PM_UNPAID_STUDENT))),
                 self::VIEW_PM_PAID_STUDENT => ucwords(strtolower(str_replace('_', ' ', self::VIEW_PM_PAID_STUDENT))),
                 self::VIEW_PM_APPROVED_STUDENT => ucwords(strtolower(str_replace('_', ' ', self::VIEW_PM_APPROVED_STUDENT))),
             ],
             self::MODULE_SUBJECT_EXPERT => [
+                self::MODULE_SUBJECT_EXPERT => ucwords(strtolower(str_replace('_', ' ', self::MODULE_SUBJECT_EXPERT))),
                 self::VIEW_TMA_LISTING => ucwords(strtolower(str_replace('_', ' ', self::VIEW_TMA_LISTING))),
                 self::UN_ALLOCATE_STUDENT_TMA => ucwords(strtolower(str_replace('_', ' ', self::UN_ALLOCATE_STUDENT_TMA))),
             ],
             self::MODULE_PCP => [
+                self::MODULE_PCP => ucwords(strtolower(str_replace('_', ' ', self::MODULE_PCP))),
                 self::PCP_ALLOCATION_VIEW => ucwords(strtolower(str_replace('_', ' ', self::PCP_ALLOCATION_VIEW))),
                 self::PCP_BULK_ASSIGN => ucwords(strtolower(str_replace('_', ' ', self::PCP_BULK_ASSIGN))),
                 self::PCP_AUTO_ALLOCATE => ucwords(strtolower(str_replace('_', ' ', self::PCP_AUTO_ALLOCATE))),
