@@ -527,7 +527,19 @@ class AuthItem extends BaseAuthItem
     const TMA = 'TMA';
     const TOC_MANAGER = 'TOC_MANAGER';
     const USER_ACTIVITY = 'USER_ACTIVITY';
-
+    
+    const MODULE_NEPIA_CHECKER = 'MODULE_NEPIA_CHECKER';
+    const NEPIA_CHECKER_APPROVED_STUDENTS = 'NEPIA_CHECKER_APPROVED_STUDENTS';
+    
+    const MODULE_NEPIA_MAKER = 'MODULE_NEPIA_MAKER';
+    const NEPIA_MAKER_APPROVED_STUDENTS = 'NEPIA_MAKER_APPROVED_STUDENTS';
+       
+    const MODULE_ONDEMAND_MAKER = 'MODULE_ONDEMAND_MAKER';
+    const ONDEMAND_MAKER_APPROVED_STUDENTS = 'ONDEMAND_MAKER_APPROVED_STUDENTS';
+    
+    const MODULE_ONDEMAND_CHECKER = 'MODULE_ONDEMAND_CHECKER';
+    const ONDEMAND_CHECKER_APPROVED_STUDENTS = 'ONDEMAND_CHECKER_APPROVED_STUDENTS';
+    
     public function behaviors()
     {
         return [
@@ -1441,7 +1453,22 @@ class AuthItem extends BaseAuthItem
                 self::PCP_UPDATE_STUDENT => ucwords(strtolower(str_replace('_', ' ', self::PCP_UPDATE_STUDENT))),
                 self::PCP_HALL_TICKET => ucwords(strtolower(str_replace('_', ' ', self::PCP_HALL_TICKET))),
             ],
-            
+            self::MODULE_ONDEMAND_CHECKER => [
+                self::MODULE_ONDEMAND_CHECKER => ucwords(strtolower(str_replace('_', ' ', self::MODULE_ONDEMAND_CHECKER))),
+                self::ONDEMAND_CHECKER_APPROVED_STUDENTS => ucwords(strtolower(str_replace('_', ' ', self::ONDEMAND_CHECKER_APPROVED_STUDENTS))),
+            ],
+            self::MODULE_ONDEMAND_MAKER => [
+                self::MODULE_ONDEMAND_MAKER => ucwords(strtolower(str_replace('_', ' ', self::MODULE_ONDEMAND_MAKER))),
+                self::ONDEMAND_MAKER_APPROVED_STUDENTS => ucwords(strtolower(str_replace('_', ' ', self::ONDEMAND_MAKER_APPROVED_STUDENTS))),
+            ],
+            self::MODULE_NEPIA_CHECKER => [
+                self::MODULE_NEPIA_CHECKER => ucwords(strtolower(str_replace('_', ' ', self::MODULE_NEPIA_CHECKER))),
+                self::NEPIA_CHECKER_APPROVED_STUDENTS => ucwords(strtolower(str_replace('_', ' ', self::NEPIA_CHECKER_APPROVED_STUDENTS))),
+            ],
+            self::MODULE_NEPIA_MAKER => [
+                self::MODULE_NEPIA_MAKER => ucwords(strtolower(str_replace('_', ' ', self::MODULE_NEPIA_MAKER))),
+                self::NEPIA_MAKER_APPROVED_STUDENTS => ucwords(strtolower(str_replace('_', ' ', self::NEPIA_MAKER_APPROVED_STUDENTS))),
+            ],
         ];
 
         return !empty($key) ? $permission[$key] : $permission;
