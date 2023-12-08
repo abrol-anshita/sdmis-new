@@ -23,6 +23,8 @@ class EserviceController extends AppController
 
     private $studentId = NULL;
     private $_studentModel = NULL;
+    public $attempts = 5; // allowed 5 attempts
+    public $counter;
 
     public function beforeAction($action)
     {
@@ -2445,7 +2447,7 @@ class EserviceController extends AppController
                 $emailOtpId = Security::cryptoAesDecrypt($postData['emailOtpId'],Yii::$app->params['hashKey']);
                 $params = [
                     'id' => base64_decode($emailOtpId),
-                    'otp' => $postData['emailOtp'],
+                    'otp' => Security::cryptoAesDecrypt($postData['emailOtp'],Yii::$app->params['hashKey']),
                     'type' => \common\models\OtpLogs::EMAIL_OTP,
                     'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
                     'isVerified' => \common\models\OtpLogs::NOT_VERIFIED
@@ -2464,7 +2466,7 @@ class EserviceController extends AppController
                 $mobileOtpId = Security::cryptoAesDecrypt($postData['mobileOtpId'],Yii::$app->params['hashKey']);
                 $params = [
                     'id' => base64_decode($mobileOtpId),
-                    'otp' => $postData['mobileOtp'],
+                    'otp' => Security::cryptoAesDecrypt($postData['mobileOtp'],Yii::$app->params['hashKey']),
                     'type' => \common\models\OtpLogs::MOBILE_OTP,
                     'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
                     'isVerified' => \common\models\OtpLogs::NOT_VERIFIED
@@ -2832,6 +2834,11 @@ class EserviceController extends AppController
             return \components\Helper::outputJsonResponse($response);
         }
         
+    }
+
+    private function bruteForceCheck()
+    {           
+        return Yii::$app->session->get('bruteForce') >= $this->attempts;
     }
 
 }
