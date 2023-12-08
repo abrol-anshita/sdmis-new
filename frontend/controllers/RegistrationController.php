@@ -22,6 +22,7 @@ use common\models\StudyCenter;
 use common\models\Transaction;
 use yii\helpers\Url;
 use components\Helper;
+use components\Security;
 
 
 /**
@@ -34,6 +35,8 @@ class RegistrationController extends AppController
 
     private $studentId = 0;
     private $_studentModel = NULL;
+    public $attempts = 5; // allowed 5 attempts
+    public $counter;
 
     use \frontend\controllers\traits\EserviceTrait;
 
@@ -677,7 +680,7 @@ class RegistrationController extends AppController
                     'modal' => $this->renderAjax('partials/_otp_modal'),
                     'emailOtpId' => $sendOtp['emailOtpId'],
                     'mobileOtpId' => $sendOtp['mobileOtpId'],
-                    'mobileOtp' => $sendOtp['mobileOtp'],
+                    //'mobileOtp' => $sendOtp['mobileOtp'],
                     'message' => 'Otp Send successfully to Email: ' . $postData['email'] . ' and Mobile: ' . $postData['mobile']
         ]);
     }
@@ -688,26 +691,33 @@ class RegistrationController extends AppController
         if (!empty($params['email'])) {
             $otpLogModel = OtpLogs::generateOtp(OtpLogs::EMAIL_OTP, $params['email']);
             Yii::$app->email->sendRegistrationOtpEmail($params['email'], $params['name'], $otpLogModel->otp);
+            \Yii::$app->session->remove('bruteForce');
         }
 
         // Send OTP in mobile
         if (!empty($params['mobile'])) {
             $mobileOtpModel = OtpLogs::generateOtp(\common\models\OtpLogs::MOBILE_OTP, $params['mobile']);
             \Yii::$app->sms->send($params['mobile'], ['otp' => $mobileOtpModel->otp]);
+            \Yii::$app->session->remove('bruteForce');
         }
 
         return [
             'status' => 1,
-            'emailOtpId' => !empty($otpLogModel->id) ? $otpLogModel->id : 0,
-            'mobileOtpId' => !empty($mobileOtpModel->id) ? $mobileOtpModel->id : 0,
-            'mobileOtp' => $mobileOtpModel->otp
+            'emailOtpId' => !empty($otpLogModel->id) ? base64_encode($otpLogModel->id) : 0,
+            'mobileOtpId' => !empty($mobileOtpModel->id) ? base64_encode($mobileOtpModel->id) : 0,
+            //'mobileOtp' => $mobileOtpModel->otp
         ];
     }
 
     public function actionValidateOtp()
     {
         if (Yii::$app->request->isAjax) {
+
+            if($this->bruteForceCheck()) {
+                throw new \components\exceptions\AppException('Oops! You have exceeded the limit to perform this action.');
+            }
             $postData = Yii::$app->request->post();
+            // print_r($postData);die;
             if (empty($postData)) {
                 throw new \components\exceptions\AppException('Invalid Args supplied !!');
             }
@@ -715,15 +725,17 @@ class RegistrationController extends AppController
             Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             $data = [];
             if (!empty($postData['emailOtp'])) {
+                $emailOtpId = Security::cryptoAesDecrypt($postData['emailOtpId'],Yii::$app->params['hashKey']);
                 $params = [
-                    'id' => $postData['emailOtpId'],
-                    'otp' => $postData['emailOtp'],
+                    'id' => base64_decode($emailOtpId),
+                    'otp' => Security::cryptoAesDecrypt($postData['emailOtp'],Yii::$app->params['hashKey']),
                     'type' => \common\models\OtpLogs::EMAIL_OTP,
                     'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
                     'isVerified' => \common\models\OtpLogs::NOT_VERIFIED
                 ];
                 $validateOtp = \common\models\OtpLogs::validateOtp($params);
                 if ($validateOtp) {
+                    Yii::$app->session->set('email_otp_validate', base64_decode($emailOtpId));
                     $data['emailValidated'] = 1;
                 }
                 else {
@@ -732,15 +744,17 @@ class RegistrationController extends AppController
             }
 
             if (!empty($postData['mobileOtp'])) {
+                $mobileOtpId = Security::cryptoAesDecrypt($postData['mobileOtpId'],Yii::$app->params['hashKey']);
                 $params = [
-                    'id' => $postData['mobileOtpId'],
-                    'otp' => $postData['mobileOtp'],
+                    'id' => base64_decode($mobileOtpId),
+                    'otp' => Security::cryptoAesDecrypt($postData['mobileOtp'],Yii::$app->params['hashKey']),
                     'type' => \common\models\OtpLogs::MOBILE_OTP,
                     'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
                     'isVerified' => \common\models\OtpLogs::NOT_VERIFIED
                 ];
                 $validateOtp = \common\models\OtpLogs::validateOtp($params);
                 if ($validateOtp) {
+                    Yii::$app->session->set('mobile_otp_validate', base64_decode($mobileOtpId));
                     $data['mobileValidated'] = 1;
                 }
                 else {
@@ -1948,6 +1962,41 @@ class RegistrationController extends AppController
             if (empty($postData)) {
                 throw new \components\exceptions\AppException('Invalid Args !!');
             }
+
+            //process to check for email/Mobile OTP Bypass start
+            if(!Yii::$app->session->get('email_otp_validate')) {
+                throw new \components\exceptions\AppException("Sorry, Email OTP not validate.");
+            }
+            
+            if(!Yii::$app->session->get('mobile_otp_validate')) {
+                throw new \components\exceptions\AppException("Sorry, Mobile OTP not validate.");
+            }
+            
+            $logOtpEmail = OtpLogs::findById(Yii::$app->session->get('email_otp_validate'), ['sentTo' => $postData['email'], 'isVerified' => OtpLogs::VERIFIED]);
+            $logOtpMobile = OtpLogs::findById(Yii::$app->session->get('mobile_otp_validate'), ['sentTo' => $postData['mobile'], 'isVerified' => OtpLogs::VERIFIED]);
+            
+            if($logOtpEmail == null || $logOtpMobile == null) {
+                throw new \components\exceptions\AppException("Sorry, OTP not validate.");
+            }
+    
+            if($logOtpEmail != null) {
+                $to_time = time();
+                $from_time = $logOtpEmail['modified_on'];
+                if(round(abs($to_time - $from_time) / 60,2) > 1) {
+                    throw new \components\exceptions\AppException("Sorry, Email OTP timestamp missmatch.");
+                }
+            }
+            if($logOtpMobile != null) {
+                $to_time = time();
+                $from_time = $logOtpMobile['modified_on'];
+                if(round(abs($to_time - $from_time) / 60,2) > 1) {
+                    throw new \components\exceptions\AppException("Sorry, Mobile OTP timestamp missmatch.");
+                }
+            }
+            Yii::$app->session->remove('email_otp_validate');
+            Yii::$app->session->remove('mobile_otp_validate');
+            //process to check for email/Mobile OTP Bypass ends
+
             Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             $result = Student::registerStudent($postData);
             if ($result == 0) {
@@ -2496,6 +2545,11 @@ class RegistrationController extends AppController
         return \components\Helper::outputJsonResponse([
             'success' => $resp
         ]);
+    }
+
+    private function bruteForceCheck()
+    {           
+        return Yii::$app->session->get('bruteForce') >= $this->attempts;
     }
 
 }

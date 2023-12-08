@@ -11,6 +11,7 @@ use common\models\StudentEservice;
 use common\models\Student;
 use common\models\OtpLogs;
 use common\models\Course;
+use components\Security;
 
 /**
  * Description of EServiceControoler
@@ -2409,18 +2410,20 @@ class EserviceController extends AppController
         if (!empty($params['email'])) {
             $otpLogModel = \common\models\OtpLogs::generateOtp(OtpLogs::EMAIL_OTP, $params['email']);
             Yii::$app->email->sendRegistrationOtpEmail($params['email'], $params['name'], $otpLogModel->otp);
+            \Yii::$app->session->remove('bruteForce');
         }
 
         // Send OTP in mobile
         if (!empty($params['mobile'])) {
             $mobileOtpModel = \common\models\OtpLogs::generateOtp(\common\models\OtpLogs::MOBILE_OTP, $params['mobile']);
             \Yii::$app->sms->send($params['mobile'], ['otp' => $mobileOtpModel->otp]);
+            \Yii::$app->session->remove('bruteForce');
         }
 
         return [
             'status' => 1,
-            'emailOtpId' => !empty($otpLogModel->id) ? $otpLogModel->id : 0,
-            'mobileOtpId' => !empty($mobileOtpModel->id) ? $mobileOtpModel->id : 0
+            'emailOtpId' => !empty($otpLogModel->id) ? base64_encode($otpLogModel->id) : 0,
+            'mobileOtpId' => !empty($mobileOtpModel->id) ? base64_encode($mobileOtpModel->id) : 0
         ];
     }
 
@@ -2428,6 +2431,9 @@ class EserviceController extends AppController
     public function actionValidateOtp()
     {
         if (Yii::$app->request->isAjax) {
+            if($this->bruteForceCheck()) {
+                throw new \components\exceptions\AppException('Oops! You have exceeded the limit to perform this action.');
+            }
             $postData = Yii::$app->request->post();
             if (empty($postData)) {
                 throw new \components\exceptions\AppException('Invalid Args supplied !!');
@@ -2436,8 +2442,9 @@ class EserviceController extends AppController
             Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             $data = [];
             if (!empty($postData['emailOtp'])) {
+                $emailOtpId = Security::cryptoAesDecrypt($postData['emailOtpId'],Yii::$app->params['hashKey']);
                 $params = [
-                    'id' => $postData['emailOtpId'],
+                    'id' => base64_decode($emailOtpId),
                     'otp' => $postData['emailOtp'],
                     'type' => \common\models\OtpLogs::EMAIL_OTP,
                     'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
@@ -2445,6 +2452,7 @@ class EserviceController extends AppController
                 ];
                 $validateOtp = \common\models\OtpLogs::validateOtp($params);
                 if ($validateOtp) {
+                    Yii::$app->session->set('email_otp_validate', base64_decode($emailOtpId));
                     $data['emailValidated'] = 1;
                 }
                 else {
@@ -2453,8 +2461,9 @@ class EserviceController extends AppController
             }
 
             if (!empty($postData['mobileOtp'])) {
+                $mobileOtpId = Security::cryptoAesDecrypt($postData['mobileOtpId'],Yii::$app->params['hashKey']);
                 $params = [
-                    'id' => $postData['mobileOtpId'],
+                    'id' => base64_decode($mobileOtpId),
                     'otp' => $postData['mobileOtp'],
                     'type' => \common\models\OtpLogs::MOBILE_OTP,
                     'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
@@ -2462,6 +2471,7 @@ class EserviceController extends AppController
                 ];
                 $validateOtp = \common\models\OtpLogs::validateOtp($params);
                 if ($validateOtp) {
+                    Yii::$app->session->set('mobile_otp_validate', base64_decode($mobileOtpId));
                     $data['mobileValidated'] = 1;
                 }
                 else {
