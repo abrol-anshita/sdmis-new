@@ -512,7 +512,6 @@ class EserviceController extends AppController
             
             $otpValidation = self::checkForOtpBypass();
             if($otpValidation == true){
-
                 $postParams = Yii::$app->request->post();
                 $model->load(Yii::$app->request->post());
                 $model->supporting_document = UploadedFile::getInstance($model, 'supporting_document');
