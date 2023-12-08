@@ -1,4 +1,5 @@
-
+var genrerateOTPCounter = 0;
+var validateOTPCounter = 0;
 var RegistrationController = (function ($) {
     return {
         createUpdate: function () {
@@ -1354,6 +1355,11 @@ RegistrationController.CreateUpdate = (function ($) {
     
     function getSendOtp() {
         $('#GenerateOTP').on('click', function () {
+            var elem = $(this);
+            if(genrerateOTPCounter >= 5) {
+                $.fn.General_ShowNotification({message: 'Please try again after sometime.'});
+                return;
+            }
             var name = $('#registrationform-name').val();
             var fname = $('#registrationform-father_name').val();
             var mname = $('#registrationform-mother_name').val();
@@ -1449,6 +1455,7 @@ RegistrationController.CreateUpdate = (function ($) {
                 data: {name: name, email: email, mobile: mobile},
                 success: function (data) {
                     if (data.status == 1) {
+                        genrerateOTPCounter = genrerateOTPCounter + 1;
                         $('#globalLoader').addClass('hide');
                         $('#ShowModal').html(data.modal);
                         $('#ShowModal').data('email', data.emailOtpId);
@@ -1466,10 +1473,17 @@ RegistrationController.CreateUpdate = (function ($) {
                         }, time_in_miliseconds);
                         RegistrationController.otpClock();
                     }
-
-                    if (data.status == 0) {
-                        alert(data.message);
-                    }
+                },
+                error: function (jqXHR, textStatus, errorThrown) {
+                    $().General_ShowErrorMessage({message: jqXHR.responseText});
+                },
+                beforeSend: function (jqXHR, settings) {
+                    elem.prop('disabled', true).html('Please Wait...');
+                    $().showScreenLoader();
+                },
+                complete: function (jqXHR, textStatus) {
+                    elem.prop('disabled', true).html('Generate OTP');
+                    $().hideScreenLoader();
                 }
             });
 
@@ -1483,10 +1497,19 @@ RegistrationController.CreateUpdate = (function ($) {
             if (!emailOtp && !mobileOtp) {
                 return false;
             }
+            if(validateOTPCounter >= 5) {
+                $.fn.General_ShowNotification({message: 'Please try again after sometime.'});
+                return;
+            }
             $.ajax({
                 url: 'validate-otp',
                 method: 'post',
-                data: {emailOtp: emailOtp, emailOtpId: emailOtpId, mobileOtp: mobileOtp, mobileOtpId: mobileOtpId},
+                data: {
+                    emailOtp: CryptoJS.AES.encrypt(emailOtp, encriptionKey).toString(), 
+                    emailOtpId: CryptoJS.AES.encrypt(emailOtpId, encriptionKey).toString(),
+                    mobileOtp: CryptoJS.AES.encrypt(mobileOtp, encriptionKey).toString(),
+                    mobileOtpId: CryptoJS.AES.encrypt(mobileOtpId, encriptionKey).toString()
+                },
                 success: function (data) {
                     if (data.emailValidated == 1) {
                         $('#emailOtp').closest('div.form-group').addClass('disabled');

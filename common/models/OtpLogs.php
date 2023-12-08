@@ -4,6 +4,7 @@ namespace common\models;
 
 use Yii;
 use common\models\base\OtpLogs as BaseOtpLogs;
+use common\models\caching\ModelCache;
 
 /**
  * This is the model class for table "otp_logs".
@@ -81,6 +82,10 @@ class OtpLogs extends BaseOtpLogs {
             $modelAQ->andWhere($tableName . '.is_verified =:isVerified', [':isVerified' => $params['isVerified']]);
         }
 
+        if (isset($params['sentTo'])) {
+            $modelAQ->andWhere($tableName . '.sent_to =:sentTo', [':sentTo' => $params['sentTo']]);
+        }
+
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
 
@@ -89,20 +94,57 @@ class OtpLogs extends BaseOtpLogs {
         return self::findByParams($params);
     }
 
+    public static function findByType($type, $params = [])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['type' => $type], $params));
+    }
+
+    public static function findById($id, $params = [])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['id' => $id], $params));
+    }
+
 
     public static function generateOtp($type = NULL, $sentTo)
     {
         if (empty($type)) {
             throw new \components\exceptions\AppException('Type can\'t be empty or Invalid Type');
         }
+        try {
+            $model = OtpLogs::findByType($type, [
+                'sentTo' => $sentTo,
+                'isVerified' => OtpLogs::NOT_VERIFIED,
+                'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+            ]);
 
-        $model = new \common\models\OtpLogs();
-        $model->otp_type = $type;
-        $model->sent_to = $sentTo;
-        $model->otp = (string) mt_rand(100000, 1000000);
-        if ($model->save()) {
-            return $model;
+            if ($model !== null) {
+                
+                $otpTime = self::VALIDATION_TIME;
+                $currentTime = time();
+                $createdTime = $model->created_on;
+                $diff = round(abs($currentTime - $createdTime) / 60, 2);
+                if ($diff < $otpTime) {
+                    throw new \components\exceptions\AppException("Please wait for " . ($otpTime - $diff) . ' minutes.');
+                }
+            }
+
+            if ($model === null) {
+                $model = new \common\models\OtpLogs();
+                $model->otp_type = $type;
+                $model->sent_to = $sentTo;
+                $model->otp = (string) mt_rand(100000, 1000000);
+            }
+            $model->created_on = time();
+            $model->modified_on = time();
+
+            if (!$model->save()) {
+                throw new \components\exceptions\AppException(\components\Helper::convertModelErrorsToString($model->errors));
+            }
+        } catch (\Exception $ex) {
+
+            throw $ex;
         }
+        return $model;
     }
 
     public static function validateOtp($params = []) {

@@ -1,4 +1,5 @@
-
+var genrerateOTPCounter = 0;
+var validateOTPCounter = 0;
 var EserviceController = (function ($) {
     return {
         createUpdate: function () {
@@ -492,6 +493,11 @@ EserviceController.CreateUpdate = (function ($) {
     
     function getSendOtp() {
          $('#sendOTP').on('click', function () {
+            var elem = $(this);
+            if(genrerateOTPCounter >= 5) {
+                $.fn.General_ShowNotification({message: 'Please try again after sometime.'});
+                return;
+            }
             var mobile = $(".new-mobile").val();
             $.ajax({
                 url: 'send-otp',
@@ -499,6 +505,7 @@ EserviceController.CreateUpdate = (function ($) {
                 data: {'mobile' : mobile},
                 success: function (data) {
                     if (data.status == 1) {
+                        genrerateOTPCounter = genrerateOTPCounter + 1;
                         $('#globalLoader').addClass('hide');
                         $('#ShowModal').html(data.modal);
                         $('#ShowModal').data('email', data.emailOtpId);
@@ -512,9 +519,17 @@ EserviceController.CreateUpdate = (function ($) {
                         EserviceController.otpClock();
                     }
 
-                    if (data.status == 0) {
-                        alert(data.message);
-                    }
+                },
+                error: function (jqXHR, textStatus, errorThrown) {
+                    $().General_ShowErrorMessage({message: jqXHR.responseText});
+                },
+                beforeSend: function (jqXHR, settings) {
+                    elem.prop('disabled', true).html('Please Wait...');
+                    $().showScreenLoader();
+                },
+                complete: function (jqXHR, textStatus) {
+                    elem.prop('disabled', true).html('Generate OTP');
+                    $().hideScreenLoader();
                 }
             });
 
@@ -522,6 +537,10 @@ EserviceController.CreateUpdate = (function ($) {
 
         window.lockOtpRequest = false;
         $('#GenerateOTP').on('click', function () {
+            if(genrerateOTPCounter >= 5) {
+                $.fn.General_ShowNotification({message: 'Please try again after sometime.'});
+                return;
+            }
             if (window.lockOtpRequest) {
                 return;
             }
@@ -531,6 +550,7 @@ EserviceController.CreateUpdate = (function ($) {
                 data: {},
                 success: function (data) {
                     if (data.status == 1) {
+                        genrerateOTPCounter = genrerateOTPCounter + 1;
                         $('#globalLoader').addClass('hide');
                         $('#ShowModal').html(data.modal);
                         $('#ShowModal').data('email', data.emailOtpId);
@@ -567,10 +587,19 @@ EserviceController.CreateUpdate = (function ($) {
             if (!mobileOtp && !emailOtp) {
                 return false;
             }
+            if(validateOTPCounter >= 5) {
+                $.fn.General_ShowNotification({message: 'Please try again after sometime.'});
+                return;
+            }
             $.ajax({
                 url: 'validate-otp',
                 method: 'post',
-                data: {mobileOtp: mobileOtp, mobileOtpId: mobileOtpId, emailOtp: emailOtp, emailOtpId: emailOtpId},
+                data: {
+                    mobileOtp: CryptoJS.AES.encrypt(mobileOtp, encriptionKey).toString(),
+                    mobileOtpId: CryptoJS.AES.encrypt(mobileOtpId, encriptionKey).toString(),
+                    emailOtp: CryptoJS.AES.encrypt(emailOtp, encriptionKey).toString(),
+                    emailOtpId: CryptoJS.AES.encrypt(emailOtpId, encriptionKey).toString()
+                },
                 success: function (data) {
                     if (data.mobileValidated == 1) {
                         $('#mobileOtp').closest('div.form-group').addClass('disabled');
