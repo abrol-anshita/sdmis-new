@@ -5,6 +5,7 @@ namespace backend\controllers\modules;
 use Yii;
 use backend\controllers\common\StudentController;
 use common\models\caching\ModelCache;
+use common\models\AuthItem;
 /**
  * Description of TocManagerController
  *
@@ -30,11 +31,18 @@ class TocManagerController extends StudentController
             }
         }
 
+        if (!Yii::$app->user->hasModulePermission(AuthItem::MODULE_TOC_MANAGER)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        
         return parent::beforeAction($action);
     }
     
     public function actionApproved()
     {
+        if (!Yii::$app->user->can(AuthItem::TOC_MANAGER_APPROVED_STUDENTS)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $this->approved = TRUE;
         return parent::actionIndex();
     }

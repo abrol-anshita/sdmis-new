@@ -540,6 +540,12 @@ class AuthItem extends BaseAuthItem
     const MODULE_ONDEMAND_CHECKER = 'MODULE_ONDEMAND_CHECKER';
     const ONDEMAND_CHECKER_APPROVED_STUDENTS = 'ONDEMAND_CHECKER_APPROVED_STUDENTS';
     
+    const MODULE_TOC_MANAGER = 'MODULE_TOC_MANAGER';
+    const TOC_MANAGER_APPROVED_STUDENTS = 'TOC_MANAGER_APPROVED_STUDENTS';
+    
+    const MODULE_VERIFIER = 'MODULE_VERIFIER';
+    const VERIFIER_APPROVED_STUDENTS = 'VERIFIER_APPROVED_STUDENTS';
+    const VERIFIER_UNPAID_STUDENTS = 'VERIFIER_UNPAID_STUDENTS';
     public function behaviors()
     {
         return [
@@ -997,6 +1003,7 @@ class AuthItem extends BaseAuthItem
     {
         $permission = [
             self::AWARD_ENTRY => 'AWARD ENTRY',
+            self::AWARD_ENTRY_VIEW => 'AWARD ENTRY VIEW',
             self::AWARD_ENTRY_EDIT => 'AWARD ENTRY EDIT',
             self::AWARD_ENTRY_DELETE => 'AWARD ENTRY DELETE',
             self::AWARD_ENTRY_STATUS => 'AWARD ENTRY STATUS',
@@ -1469,6 +1476,15 @@ class AuthItem extends BaseAuthItem
                 self::MODULE_NEPIA_MAKER => ucwords(strtolower(str_replace('_', ' ', self::MODULE_NEPIA_MAKER))),
                 self::NEPIA_MAKER_APPROVED_STUDENTS => ucwords(strtolower(str_replace('_', ' ', self::NEPIA_MAKER_APPROVED_STUDENTS))),
             ],
+            self::MODULE_TOC_MANAGER => [
+                self::MODULE_TOC_MANAGER => ucwords(strtolower(str_replace('_', ' ', self::MODULE_TOC_MANAGER))),
+                self::TOC_MANAGER_APPROVED_STUDENTS => ucwords(strtolower(str_replace('_', ' ', self::TOC_MANAGER_APPROVED_STUDENTS))),
+            ],
+            self::MODULE_VERIFIER => [
+                self::MODULE_VERIFIER => ucwords(strtolower(str_replace('_', ' ', self::MODULE_VERIFIER))),
+                self::VERIFIER_APPROVED_STUDENTS => ucwords(strtolower(str_replace('_', ' ', self::VERIFIER_APPROVED_STUDENTS))),
+                self::VERIFIER_UNPAID_STUDENTS => ucwords(strtolower(str_replace('_', ' ', self::VERIFIER_UNPAID_STUDENTS))),
+                ],
         ];
 
         return !empty($key) ? $permission[$key] : $permission;
