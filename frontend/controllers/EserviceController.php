@@ -94,90 +94,94 @@ class EserviceController extends AppController
         $temp = array();
         if (Yii::$app->request->isPost) {
             
-            $postParams = Yii::$app->request->post();
-            $subject_code = $postParams['subject'];
-            $eserviceId = Eservice::ADD_SUBJECT;
-            if (empty($postParams['paymentMethod'])) {
-                $this->setErrorMessage('Before payment please select a payment method.');
-                return $this->redirect(\yii\helpers\Url::toRoute(['eservice/add-subject?guid='.$guid]));
-            }
+            $otpValidation = self::checkForOtpBypass();
+            if($otpValidation == true){
             
-            if (empty($postParams['subject'])) {
-                $this->setErrorMessage('Please Subject atleast one subject');
-                return $this->redirect(\yii\helpers\Url::toRoute(['eservice/add-subject?guid='.$guid]));
-            }
-            
-            if( Yii::$app->student->identity->stream_code == \common\models\Stream::STREAM_1CODE){
-               $courseGroupCode = \common\models\CourseGroupSubject::getCode($subject_code);
-               $maxLimit = $courseGroups[$courseGroupCode];
-                // Checking Maximum Limit of the Group
-                if($maxLimit = 0){
-                    $this->setErrorMessage("Already taken maximum subjects of the Course Group");
+                $postParams = Yii::$app->request->post();
+                $subject_code = $postParams['subject'];
+                $eserviceId = Eservice::ADD_SUBJECT;
+                if (empty($postParams['paymentMethod'])) {
+                    $this->setErrorMessage('Before payment please select a payment method.');
                     return $this->redirect(\yii\helpers\Url::toRoute(['eservice/add-subject?guid='.$guid]));
                 }
-            }
                 
-            
-            if(isset($alreadyRegisteredSubjects[$subject_code])){
-                $this->setErrorMessage('You have aleady registered for this subject');
-                return $this->redirect(\yii\helpers\Url::toRoute(['eservice/add-subject?guid='.$guid]));
-            }
-            
-//            if(isset($previousSubjects[$subject_code])){
-//                $this->setErrorMessage('You have aleady taken TOC for this subject');
-//                return $this->redirect(\yii\helpers\Url::toRoute(['eservice/add-subject?guid='.$guid]));
-//            }
-            
-            $noOfUnits = 1;
+                if (empty($postParams['subject'])) {
+                    $this->setErrorMessage('Please Subject atleast one subject');
+                    return $this->redirect(\yii\helpers\Url::toRoute(['eservice/add-subject?guid='.$guid]));
+                }
+                
+                if( Yii::$app->student->identity->stream_code == \common\models\Stream::STREAM_1CODE){
+                $courseGroupCode = \common\models\CourseGroupSubject::getCode($subject_code);
+                $maxLimit = $courseGroups[$courseGroupCode];
+                    // Checking Maximum Limit of the Group
+                    if($maxLimit = 0){
+                        $this->setErrorMessage("Already taken maximum subjects of the Course Group");
+                        return $this->redirect(\yii\helpers\Url::toRoute(['eservice/add-subject?guid='.$guid]));
+                    }
+                }
+                    
+                
+                if(isset($alreadyRegisteredSubjects[$subject_code])){
+                    $this->setErrorMessage('You have aleady registered for this subject');
+                    return $this->redirect(\yii\helpers\Url::toRoute(['eservice/add-subject?guid='.$guid]));
+                }
+                
+    //            if(isset($previousSubjects[$subject_code])){
+    //                $this->setErrorMessage('You have aleady taken TOC for this subject');
+    //                return $this->redirect(\yii\helpers\Url::toRoute(['eservice/add-subject?guid='.$guid]));
+    //            }
+                
+                $noOfUnits = 1;
 
-            $eserviceFees = Eservice::calculateEserviceFees($eserviceId, $noOfUnits, NULL, [
-                        'studentModel' => $this->_studentModel
-                    ]);
-            $subjects = \common\models\StudentSubject::getStudentSubject(Yii::$app->student->identity->id, [
-                        'notToc' => 1
-            ]);
-            // Extra fees in case of Part Admission or Stream 2
-//            if(!empty($subjects) && count($subjects) <= \common\models\StudentSubject::PART_ADMISSION_SUBJACT
-//                    && in_array(Yii::$app->student->identity->stream_code, [\common\models\Stream::STREAM_1CODE, \common\models\Stream::STREAM_2CODE])){
-//                $total_fees = 0;
-//                foreach($eserviceFees as $key => $val){
-//                    if($key == 'eservice_fee'){
-//                        $eserviceFees[$key]['unitRate'] = $eserviceFees[$key]['unitRate'] + 400;
-//                        $eserviceFees[$key]['totalFee'] = $eserviceFees[$key]['unitRate'] * $eserviceFees[$key]['noOfUnits'];
-//                    }
-//                    $total_fees = $total_fees + $eserviceFees[$key]['totalFee'];
-//                    $eserviceFees['totalFees'] = $total_fees;
-//                }
-//            }
+                $eserviceFees = Eservice::calculateEserviceFees($eserviceId, $noOfUnits, NULL, [
+                            'studentModel' => $this->_studentModel
+                        ]);
+                $subjects = \common\models\StudentSubject::getStudentSubject(Yii::$app->student->identity->id, [
+                            'notToc' => 1
+                ]);
+                // Extra fees in case of Part Admission or Stream 2
+    //            if(!empty($subjects) && count($subjects) <= \common\models\StudentSubject::PART_ADMISSION_SUBJACT
+    //                    && in_array(Yii::$app->student->identity->stream_code, [\common\models\Stream::STREAM_1CODE, \common\models\Stream::STREAM_2CODE])){
+    //                $total_fees = 0;
+    //                foreach($eserviceFees as $key => $val){
+    //                    if($key == 'eservice_fee'){
+    //                        $eserviceFees[$key]['unitRate'] = $eserviceFees[$key]['unitRate'] + 400;
+    //                        $eserviceFees[$key]['totalFee'] = $eserviceFees[$key]['unitRate'] * $eserviceFees[$key]['noOfUnits'];
+    //                    }
+    //                    $total_fees = $total_fees + $eserviceFees[$key]['totalFee'];
+    //                    $eserviceFees['totalFees'] = $total_fees;
+    //                }
+    //            }
 
-            // Save Student Fee & Student Fee Detail
-            $feesData = array();
-            $feesData['totalFees'] = $eserviceFees['totalFees'];
-            $feesData[\common\models\FeeDetail::ADD_SUBJECT] = $eserviceFees['eservice_fee'];
-            // Saving in EserviceDetails in Session
-            $temp = array();
-            $temp['eservice_id'] = $eserviceId;
-            $temp['student_id'] = Yii::$app->student->identity->id;
-            $temp['updated_details'] = $subject_code;
-            $studentEservices[] = $temp;
-            $feesData['otherDetails'] = json_encode($studentEservices);
-            $feesData['eserviceId'] = $eserviceId;
-            $studentFeeId = \common\models\StudentFee::addEserviceFees($feesData);
-            $params['student_fee_id'] = $studentFeeId;
-            $params['no_of_units'] = $noOfUnits;
-            $params['payment_method'] = $postParams['paymentMethod'];
-            $params['fees'] = $eserviceFees['totalFees'];
-            if (!Yii::$app->session->getIsActive()) {
-                Yii::$app->session->open();
-            }
-            Yii::$app->session['eserviceParams'] = $params;
-            Yii::$app->session->close();
-            if ($postParams['paymentMethod'] == \common\models\StudentFee::PAYMENT_MODE_ICICI){
-                $this->redirect('/payment/icici/eservice');
-            } elseif ($postParams['paymentMethod'] == \common\models\StudentFee::PAYMENT_MODE_BOI){
-                $this->redirect('/payment/sab-paisa/eservice');
-            } else {
-                $this->redirect('/payment/payu/eservice');
+                // Save Student Fee & Student Fee Detail
+                $feesData = array();
+                $feesData['totalFees'] = $eserviceFees['totalFees'];
+                $feesData[\common\models\FeeDetail::ADD_SUBJECT] = $eserviceFees['eservice_fee'];
+                // Saving in EserviceDetails in Session
+                $temp = array();
+                $temp['eservice_id'] = $eserviceId;
+                $temp['student_id'] = Yii::$app->student->identity->id;
+                $temp['updated_details'] = $subject_code;
+                $studentEservices[] = $temp;
+                $feesData['otherDetails'] = json_encode($studentEservices);
+                $feesData['eserviceId'] = $eserviceId;
+                $studentFeeId = \common\models\StudentFee::addEserviceFees($feesData);
+                $params['student_fee_id'] = $studentFeeId;
+                $params['no_of_units'] = $noOfUnits;
+                $params['payment_method'] = $postParams['paymentMethod'];
+                $params['fees'] = $eserviceFees['totalFees'];
+                if (!Yii::$app->session->getIsActive()) {
+                    Yii::$app->session->open();
+                }
+                Yii::$app->session['eserviceParams'] = $params;
+                Yii::$app->session->close();
+                if ($postParams['paymentMethod'] == \common\models\StudentFee::PAYMENT_MODE_ICICI){
+                    $this->redirect('/payment/icici/eservice');
+                } elseif ($postParams['paymentMethod'] == \common\models\StudentFee::PAYMENT_MODE_BOI){
+                    $this->redirect('/payment/sab-paisa/eservice');
+                } else {
+                    $this->redirect('/payment/payu/eservice');
+                }
             }
         }
         return $this->render('add-subject', [
@@ -505,79 +509,84 @@ class EserviceController extends AppController
         }
         $model = new \frontend\models\eservices\CorrectionForm;
         if (Yii::$app->request->isPost && $model->load(Yii::$app->request->post()) && $model->validate() && $model->validateCorrection()) {
-            $postParams = Yii::$app->request->post();
-            $model->load(Yii::$app->request->post());
-            $model->supporting_document = UploadedFile::getInstance($model, 'supporting_document');
             
-            
-            if ($model->validate()) {
-                $media_id = $model->uploadFile();
+            $otpValidation = self::checkForOtpBypass();
+            if($otpValidation == true){
+
+                $postParams = Yii::$app->request->post();
+                $model->load(Yii::$app->request->post());
+                $model->supporting_document = UploadedFile::getInstance($model, 'supporting_document');
                 
-                // Newspaper Cutting & Photo identity for Name Change
-                if($eserviceModel['id'] == Eservice::NAME_CHANGE){
-                    $model->supporting_document_2 = UploadedFile::getInstance($model, 'supporting_document_2');
-                    $document2 = $model->uploadNewspaper();
-                    $model->supporting_document_3 = UploadedFile::getInstance($model, 'supporting_document_3');
-                    $document3  = $model->uploadPhotoIdentity();
-                }
                 
-               if(in_array($eserviceModel['id'], [Eservice::NAME_CORRECTION, Eservice::FATHER_NAME_CORRECTION, Eservice::MOTHER_NAME_CORRECTION])){
-                    $model->supporting_document_2 = UploadedFile::getInstance($model, 'supporting_document_2');
-                    $document2 = $model->uploadNewspaper();
-                }
-                
-            
-                if($media_id > 0){
-                    $eserviceId = $model->correction_type;
-                    $noOfUnits = 1;
-                    $params = [];
-                    $comments = '';
-                    if($eserviceId == Eservice::NAME_CHANGE){
-                        $postParams['CorrectionForm']['supporting_document_2'] = $document2;
-                        $postParams['CorrectionForm']['supporting_document_3'] = $document3;
-                        $comments = json_encode($postParams['CorrectionForm']);
+                if ($model->validate()) {
+                    $media_id = $model->uploadFile();
+                    
+                    // Newspaper Cutting & Photo identity for Name Change
+                    if($eserviceModel['id'] == Eservice::NAME_CHANGE){
+                        $model->supporting_document_2 = UploadedFile::getInstance($model, 'supporting_document_2');
+                        $document2 = $model->uploadNewspaper();
+                        $model->supporting_document_3 = UploadedFile::getInstance($model, 'supporting_document_3');
+                        $document3  = $model->uploadPhotoIdentity();
                     }
                     
-                    if(in_array($eserviceModel['id'], [Eservice::NAME_CORRECTION, Eservice::FATHER_NAME_CORRECTION, Eservice::MOTHER_NAME_CORRECTION])){
-                        $postParams['CorrectionForm']['supporting_document_2'] = $document2;
-                        $comments = json_encode($postParams['CorrectionForm']);
+                if(in_array($eserviceModel['id'], [Eservice::NAME_CORRECTION, Eservice::FATHER_NAME_CORRECTION, Eservice::MOTHER_NAME_CORRECTION])){
+                        $model->supporting_document_2 = UploadedFile::getInstance($model, 'supporting_document_2');
+                        $document2 = $model->uploadNewspaper();
                     }
-                    $eserviceFees = Eservice::calculateEserviceFees($eserviceId, $noOfUnits, NULL, [
-                        'studentModel' => $this->_studentModel
-                    ]);
-     
-                    // Save Student Fee & Student Fee Detail
-                    $feesData = $eserviceFees;
-                    $feesData[\common\models\FeeDetail::CORRECTION_FEE] = $eserviceFees['eservice_fee'];
-                    unset($feesData['eservice_fee']);
-                    $temp = array();
-                    $temp['eservice_id'] = $eserviceModel['id'];
-                    $temp['comments'] = $comments;
-                    $temp['student_id'] = Yii::$app->student->identity->id;
-                    $temp['media_id'] = $media_id;
-                    $temp['previous_details'] = $postParams['CorrectionForm']['previous_details'];
-                    $temp['updated_details'] = $postParams['CorrectionForm']['new_details'];
-                    $studentEservices[] = $temp;
                     
-                    $feesData['otherDetails'] = json_encode($studentEservices);
-                    $feesData['eserviceId'] = $eserviceId;
-                    $studentFeeId = \common\models\StudentFee::addEserviceFees($feesData);
-                    
-                    // Set Fee Data in Session
-                    $params['student_fee_id'] = $studentFeeId;
-                    $params['no_of_units'] = $noOfUnits;
-                    $params['payment_method'] = $postParams['paymentMethod'];
-                    $params['fees'] = $eserviceFees['totalFees'];
-                    $this->setSession($params);
-                    if($postParams['paymentMethod'] == \common\models\StudentFee::PAYMENT_MODE_ICICI){
-                        $this->redirect('/payment/icici/eservice');
-                    } elseif ($postParams['paymentMethod'] == \common\models\StudentFee::PAYMENT_MODE_BOI){
-                        $this->redirect('/payment/sab-paisa/eservice');
-                    } else{
-                        $this->redirect('/payment/payu/eservice');
+                
+                    if($media_id > 0){
+                        $eserviceId = $model->correction_type;
+                        $noOfUnits = 1;
+                        $params = [];
+                        $comments = '';
+                        if($eserviceId == Eservice::NAME_CHANGE){
+                            $postParams['CorrectionForm']['supporting_document_2'] = $document2;
+                            $postParams['CorrectionForm']['supporting_document_3'] = $document3;
+                            $comments = json_encode($postParams['CorrectionForm']);
+                        }
+                        
+                        if(in_array($eserviceModel['id'], [Eservice::NAME_CORRECTION, Eservice::FATHER_NAME_CORRECTION, Eservice::MOTHER_NAME_CORRECTION])){
+                            $postParams['CorrectionForm']['supporting_document_2'] = $document2;
+                            $comments = json_encode($postParams['CorrectionForm']);
+                        }
+                        $eserviceFees = Eservice::calculateEserviceFees($eserviceId, $noOfUnits, NULL, [
+                            'studentModel' => $this->_studentModel
+                        ]);
+        
+                        // Save Student Fee & Student Fee Detail
+                        $feesData = $eserviceFees;
+                        $feesData[\common\models\FeeDetail::CORRECTION_FEE] = $eserviceFees['eservice_fee'];
+                        unset($feesData['eservice_fee']);
+                        $temp = array();
+                        $temp['eservice_id'] = $eserviceModel['id'];
+                        $temp['comments'] = $comments;
+                        $temp['student_id'] = Yii::$app->student->identity->id;
+                        $temp['media_id'] = $media_id;
+                        $temp['previous_details'] = $postParams['CorrectionForm']['previous_details'];
+                        $temp['updated_details'] = $postParams['CorrectionForm']['new_details'];
+                        $studentEservices[] = $temp;
+                        
+                        $feesData['otherDetails'] = json_encode($studentEservices);
+                        $feesData['eserviceId'] = $eserviceId;
+                        $studentFeeId = \common\models\StudentFee::addEserviceFees($feesData);
+                        
+                        // Set Fee Data in Session
+                        $params['student_fee_id'] = $studentFeeId;
+                        $params['no_of_units'] = $noOfUnits;
+                        $params['payment_method'] = $postParams['paymentMethod'];
+                        $params['fees'] = $eserviceFees['totalFees'];
+                        $this->setSession($params);
+                        if($postParams['paymentMethod'] == \common\models\StudentFee::PAYMENT_MODE_ICICI){
+                            $this->redirect('/payment/icici/eservice');
+                        } elseif ($postParams['paymentMethod'] == \common\models\StudentFee::PAYMENT_MODE_BOI){
+                            $this->redirect('/payment/sab-paisa/eservice');
+                        } else{
+                            $this->redirect('/payment/payu/eservice');
+                        }
+                    }else{
+                        $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
                     }
-                }else{
-                    $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
                 }
             }
             
@@ -1104,60 +1113,63 @@ class EserviceController extends AppController
         
         $model = new \frontend\models\eservices\DobCorrectionForm;
         if (Yii::$app->request->isPost && $model->load(Yii::$app->request->post()) && $model->validate() && $model->validateCorrection()) {
-            $postParams = Yii::$app->request->post();
-            $model->load(Yii::$app->request->post());
-            $model->supporting_document = UploadedFile::getInstance($model, 'supporting_document');
-            
-            if ($model->validate()) {
-                $media_id = $model->uploadFile();
+            $otpValidation = self::checkForOtpBypass();
+            if($otpValidation == true){
+                $postParams = Yii::$app->request->post();
+                $model->load(Yii::$app->request->post());
+                $model->supporting_document = UploadedFile::getInstance($model, 'supporting_document');
                 
-                $model->supporting_document_2 = UploadedFile::getInstance($model, 'supporting_document_2');
-                $document2 = $model->uploadSecondDocument();
-                
-                if($media_id > 0){
-                    $postParams['CorrectionForm']['supporting_document_2'] = $document2;
-                    $comments = json_encode($postParams['CorrectionForm']);
-                    $eserviceId = $model->correction_type;
-                    $noOfUnits = 1;
-                    $params = [];
-                    $studentData = [];
-
-                    $eserviceFees = Eservice::calculateEserviceFees($eserviceId, $noOfUnits, NULL, [
-                        'studentModel' => $this->_studentModel
-                    ]);
-                    // Save Student Fee & Student Fee Detail
-                    $feesData = array();
-                    $feesData = $eserviceFees;
-                    $feesData[\common\models\FeeDetail::CORRECTION_FEE] = $eserviceFees['eservice_fee'];
-                    unset($feesData['eservice_fee']);
-                    $temp = array();
-                    $temp['eservice_id'] = $eserviceId;
-                    $temp['student_id'] = Yii::$app->student->identity->id;
-                    $temp['media_id'] = $media_id;
-                    $temp['comments'] = $comments;
-                    $temp['previous_details'] = $postParams['DobCorrectionForm']['previous_details'];
-                    $temp['updated_details'] = $postParams['DobCorrectionForm']['new_details'];
-                    $studentEservices[] = $temp;
+                if ($model->validate()) {
+                    $media_id = $model->uploadFile();
                     
-                    $feesData['otherDetails'] = json_encode($studentEservices);
-                    $feesData['eserviceId'] = $eserviceId;
-                    $studentFeeId = \common\models\StudentFee::addEserviceFees($feesData);
-                    $params['student_fee_id'] = $studentFeeId;
-                    $params['no_of_units'] = $noOfUnits;
-                    $params['payment_method'] = $postParams['paymentMethod'];
-                    $params['fees'] = $eserviceFees['totalFees'];
-                    $this->setSession($params);
-                    if($postParams['paymentMethod'] == \common\models\StudentFee::PAYMENT_MODE_ICICI){
-                        $this->redirect('/payment/icici/eservice');
-                    } elseif ($postParams['paymentMethod'] == \common\models\StudentFee::PAYMENT_MODE_BOI){
-                        $this->redirect('/payment/sab-paisa/eservice');
-                    } else{
-                        $this->redirect('/payment/payu/eservice');
+                    $model->supporting_document_2 = UploadedFile::getInstance($model, 'supporting_document_2');
+                    $document2 = $model->uploadSecondDocument();
+                    
+                    if($media_id > 0){
+                        $postParams['CorrectionForm']['supporting_document_2'] = $document2;
+                        $comments = json_encode($postParams['CorrectionForm']);
+                        $eserviceId = $model->correction_type;
+                        $noOfUnits = 1;
+                        $params = [];
+                        $studentData = [];
+
+                        $eserviceFees = Eservice::calculateEserviceFees($eserviceId, $noOfUnits, NULL, [
+                            'studentModel' => $this->_studentModel
+                        ]);
+                        // Save Student Fee & Student Fee Detail
+                        $feesData = array();
+                        $feesData = $eserviceFees;
+                        $feesData[\common\models\FeeDetail::CORRECTION_FEE] = $eserviceFees['eservice_fee'];
+                        unset($feesData['eservice_fee']);
+                        $temp = array();
+                        $temp['eservice_id'] = $eserviceId;
+                        $temp['student_id'] = Yii::$app->student->identity->id;
+                        $temp['media_id'] = $media_id;
+                        $temp['comments'] = $comments;
+                        $temp['previous_details'] = $postParams['DobCorrectionForm']['previous_details'];
+                        $temp['updated_details'] = $postParams['DobCorrectionForm']['new_details'];
+                        $studentEservices[] = $temp;
+                        
+                        $feesData['otherDetails'] = json_encode($studentEservices);
+                        $feesData['eserviceId'] = $eserviceId;
+                        $studentFeeId = \common\models\StudentFee::addEserviceFees($feesData);
+                        $params['student_fee_id'] = $studentFeeId;
+                        $params['no_of_units'] = $noOfUnits;
+                        $params['payment_method'] = $postParams['paymentMethod'];
+                        $params['fees'] = $eserviceFees['totalFees'];
+                        $this->setSession($params);
+                        if($postParams['paymentMethod'] == \common\models\StudentFee::PAYMENT_MODE_ICICI){
+                            $this->redirect('/payment/icici/eservice');
+                        } elseif ($postParams['paymentMethod'] == \common\models\StudentFee::PAYMENT_MODE_BOI){
+                            $this->redirect('/payment/sab-paisa/eservice');
+                        } else{
+                            $this->redirect('/payment/payu/eservice');
+                        }
+                    }else{
+                        $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
                     }
-                }else{
-                    $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
+                    
                 }
-                
             }
             $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
         }
@@ -1448,10 +1460,13 @@ class EserviceController extends AppController
             $model->study_center_country = $this->_studentModel->study_center_country;
         }
         if (Yii::$app->request->isPost && $model->load(Yii::$app->request->post()) && $model->validate()) {
-            $postParams = Yii::$app->request->post();
-            $model->load(Yii::$app->request->post());
-            $model->supporting_document = UploadedFile::getInstance($model, 'supporting_document');
-            if ($model->validate()) {
+            $otpValidation = self::checkForOtpBypass();
+            if($otpValidation == true){
+
+                $postParams = Yii::$app->request->post();
+                $model->load(Yii::$app->request->post());
+                $model->supporting_document = UploadedFile::getInstance($model, 'supporting_document');
+                if ($model->validate()) {
                     $media_id = $model->uploadFile();
                     if(!isset($postParams['study_center_id'])){
                         throw new \components\exceptions\AppException('Need to choose one study center', 403);
@@ -1497,9 +1512,10 @@ class EserviceController extends AppController
                     } else{
                         $this->redirect('/payment/payu/eservice');
                     }
-                 }else{
-                     $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
+                }else{
+                    $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
                 }
+            }
             $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
         }
         return $this->render('change_study_center', [
@@ -1832,77 +1848,82 @@ class EserviceController extends AppController
         $tocSubjectsCount = count($previousSubjects);
         $existingSubjectsCount = count($alreadyRegisteredSubjects);
         if (Yii::$app->request->isPost) {
-            $postParams = Yii::$app->request->post();
-            $newSubjectCode = $postParams['new_subject'];
-            $previousSubjectCode = $postParams['previous_subject'];
+
+            $otpValidation = self::checkForOtpBypass();
+            if($otpValidation == true){
+
+                $postParams = Yii::$app->request->post();
+                $newSubjectCode = $postParams['new_subject'];
+                $previousSubjectCode = $postParams['previous_subject'];
+                
+                if ($streamCode == \common\models\Stream::STREAM_1CODE){
+                    $this->_checkCourseGroupValidation($newSubjectCode, $previousSubjectCode);
+                }
+                $eserviceId = Eservice::CHANGE_SUBJECT;
+                if (empty($postParams['paymentMethod'])) {
+                    $this->setErrorMessage('Before payment please select a payment method.');
+                    return $this->redirect(\yii\helpers\Url::toRoute(['eservice/change-subject?guid='.$guid]));
+                }
             
-            if ($streamCode == \common\models\Stream::STREAM_1CODE){
-                $this->_checkCourseGroupValidation($newSubjectCode, $previousSubjectCode);
-            }
-            $eserviceId = Eservice::CHANGE_SUBJECT;
-            if (empty($postParams['paymentMethod'])) {
-                $this->setErrorMessage('Before payment please select a payment method.');
-                return $this->redirect(\yii\helpers\Url::toRoute(['eservice/change-subject?guid='.$guid]));
-            }
-           
-            $registeredSubjectCodes = array_keys($alreadyRegisteredSubjects);
-            $tocSubjectCodes = ArrayHelper::getColumn($previousSubjects, 'subject_code');
-            
-            if(in_array($newSubjectCode, $registeredSubjectCodes)){
-                $this->setErrorMessage('You have aleady registered for this subject');
-                return $this->redirect(\yii\helpers\Url::toRoute(['eservice/change-subject?guid='.$guid]));
-            }
-            
-            if(in_array($newSubjectCode, $tocSubjectCodes)){
-                $this->setErrorMessage('You have aleady taken TOC of this subject');
-                return $this->redirect(\yii\helpers\Url::toRoute(['eservice/change-subject?guid='.$guid]));
-            }
-            if(in_array($newSubjectCode, $eligibleSubjects)){
-                $this->setErrorMessage('You have aleady registered for this subject');
-                return $this->redirect(\yii\helpers\Url::toRoute(['eservice/change-subject?guid='.$guid]));
-            }
-            
-            $noOfUnits = 1;
-            $eserviceFees = Eservice::calculateEserviceFees($eserviceId, $noOfUnits, NULL, [
-                        'studentModel' => $this->_studentModel
-                    ]);
-            
-            // Save Student Fee & Student Fee Detail
-            $feesData = array();
-            $feesData['totalFees'] = $eserviceFees['totalFees'];
-            $feesData[\common\models\FeeDetail::CHANGE_SUBJECT] = $eserviceFees['eservice_fee'];
-            // Saving in EserviceDetails in Session
-            $previousSubject = \common\models\StudentSubject::findByStudentId($this->studentId, array('subjectCode' => $previousSubjectCode));
-            if(isset($perviousSubject['result']) && !in_array($previousSubject['result'],[\common\models\StudentSubject::IS_FAILED, \common\models\StudentSubject::IS_ELIGIBLE_FOR_CHANGE]) ){
-                $this->setErrorMessage('Not Eligible for Change');
-                return $this->redirect(\yii\helpers\Url::toRoute(['eservice/change-subject?guid='.$guid]));
-            }
-            $arr = array();
-            $arr['eservice_id'] = $eserviceId;
-            $arr['student_id'] = $this->studentId;
-            $arr['updated_details'] = $newSubjectCode;
-            $arr['previous_details'] = $previousSubjectCode;
-            $arr['comments'] = $previousSubject['result'];
-            $studentEservices[] = $arr;
-            
-            $feesData['otherDetails'] = json_encode($studentEservices);
-            $feesData['eserviceId'] = $eserviceId;
-            $studentFeeId = \common\models\StudentFee::addEserviceFees($feesData);
-            $params['student_fee_id'] = $studentFeeId;
-            $params['no_of_units'] = $noOfUnits;
-            $params['payment_method'] = $postParams['paymentMethod'];
-            $params['fees'] = $eserviceFees['totalFees'];
-            if (!Yii::$app->session->getIsActive()) {
-                Yii::$app->session->open();
-            }
-            Yii::$app->session['eserviceParams'] = $params;
-            Yii::$app->session->close();
-            if($postParams['paymentMethod'] == \common\models\StudentFee::PAYMENT_MODE_ICICI){
-                $this->redirect('/payment/icici/eservice');
-            } elseif ($postParams['paymentMethod'] == \common\models\StudentFee::PAYMENT_MODE_BOI){
-                $this->redirect('/payment/sab-paisa/eservice');
-            } else{
-                $this->redirect('/payment/payu/eservice');
+                $registeredSubjectCodes = array_keys($alreadyRegisteredSubjects);
+                $tocSubjectCodes = ArrayHelper::getColumn($previousSubjects, 'subject_code');
+                
+                if(in_array($newSubjectCode, $registeredSubjectCodes)){
+                    $this->setErrorMessage('You have aleady registered for this subject');
+                    return $this->redirect(\yii\helpers\Url::toRoute(['eservice/change-subject?guid='.$guid]));
+                }
+                
+                if(in_array($newSubjectCode, $tocSubjectCodes)){
+                    $this->setErrorMessage('You have aleady taken TOC of this subject');
+                    return $this->redirect(\yii\helpers\Url::toRoute(['eservice/change-subject?guid='.$guid]));
+                }
+                if(in_array($newSubjectCode, $eligibleSubjects)){
+                    $this->setErrorMessage('You have aleady registered for this subject');
+                    return $this->redirect(\yii\helpers\Url::toRoute(['eservice/change-subject?guid='.$guid]));
+                }
+                
+                $noOfUnits = 1;
+                $eserviceFees = Eservice::calculateEserviceFees($eserviceId, $noOfUnits, NULL, [
+                            'studentModel' => $this->_studentModel
+                        ]);
+                
+                // Save Student Fee & Student Fee Detail
+                $feesData = array();
+                $feesData['totalFees'] = $eserviceFees['totalFees'];
+                $feesData[\common\models\FeeDetail::CHANGE_SUBJECT] = $eserviceFees['eservice_fee'];
+                // Saving in EserviceDetails in Session
+                $previousSubject = \common\models\StudentSubject::findByStudentId($this->studentId, array('subjectCode' => $previousSubjectCode));
+                if(isset($perviousSubject['result']) && !in_array($previousSubject['result'],[\common\models\StudentSubject::IS_FAILED, \common\models\StudentSubject::IS_ELIGIBLE_FOR_CHANGE]) ){
+                    $this->setErrorMessage('Not Eligible for Change');
+                    return $this->redirect(\yii\helpers\Url::toRoute(['eservice/change-subject?guid='.$guid]));
+                }
+                $arr = array();
+                $arr['eservice_id'] = $eserviceId;
+                $arr['student_id'] = $this->studentId;
+                $arr['updated_details'] = $newSubjectCode;
+                $arr['previous_details'] = $previousSubjectCode;
+                $arr['comments'] = $previousSubject['result'];
+                $studentEservices[] = $arr;
+                
+                $feesData['otherDetails'] = json_encode($studentEservices);
+                $feesData['eserviceId'] = $eserviceId;
+                $studentFeeId = \common\models\StudentFee::addEserviceFees($feesData);
+                $params['student_fee_id'] = $studentFeeId;
+                $params['no_of_units'] = $noOfUnits;
+                $params['payment_method'] = $postParams['paymentMethod'];
+                $params['fees'] = $eserviceFees['totalFees'];
+                if (!Yii::$app->session->getIsActive()) {
+                    Yii::$app->session->open();
+                }
+                Yii::$app->session['eserviceParams'] = $params;
+                Yii::$app->session->close();
+                if($postParams['paymentMethod'] == \common\models\StudentFee::PAYMENT_MODE_ICICI){
+                    $this->redirect('/payment/icici/eservice');
+                } elseif ($postParams['paymentMethod'] == \common\models\StudentFee::PAYMENT_MODE_BOI){
+                    $this->redirect('/payment/sab-paisa/eservice');
+                } else{
+                    $this->redirect('/payment/payu/eservice');
+                }
             }
         }
         return $this->render('change-subject', [
@@ -2002,72 +2023,76 @@ class EserviceController extends AppController
             $postParams = Yii::$app->request->post();
             $model->supporting_document = UploadedFile::getInstance($model, 'supporting_document');
             if ($model->validate() && $model->validateTOCSubject()) {
-                $media_id = Eservice::uploadFile($model);
-                if($media_id > 0){
-                    $comments = json_encode($postParams['AddToc']);
-                    $previousSubjectCode = $postParams['AddToc']['previous_subject'];
+                
+                $otpValidation = self::checkForOtpBypass();
+                if($otpValidation == true){
+                    $media_id = Eservice::uploadFile($model);
+                    if($media_id > 0){
+                        $comments = json_encode($postParams['AddToc']);
+                        $previousSubjectCode = $postParams['AddToc']['previous_subject'];
 
-                    $eserviceId = Eservice::ADD_TOC;
-                    if (empty($postParams['paymentMethod'])) {
-                        $this->setErrorMessage('Before payment please select a payment method.');
-                        return $this->redirect(\yii\helpers\Url::toRoute(['eservice/add-toc?guid='.$guid]));
-                    }
+                        $eserviceId = Eservice::ADD_TOC;
+                        if (empty($postParams['paymentMethod'])) {
+                            $this->setErrorMessage('Before payment please select a payment method.');
+                            return $this->redirect(\yii\helpers\Url::toRoute(['eservice/add-toc?guid='.$guid]));
+                        }
 
-                    if (empty($previousSubjectCode) || $previousSubjectCode == '') {
-                        $this->setErrorMessage('Please choose TOC Subject');
-                        return $this->redirect(\yii\helpers\Url::toRoute(['eservice/add-toc?guid='.$guid]));
-                    }
-                    $registeredSubjectCodes = array_keys($alreadyRegisteredSubjects);
-                    $tocSubjectCodes = ArrayHelper::getColumn($previousSubjects, 'subject_code');
+                        if (empty($previousSubjectCode) || $previousSubjectCode == '') {
+                            $this->setErrorMessage('Please choose TOC Subject');
+                            return $this->redirect(\yii\helpers\Url::toRoute(['eservice/add-toc?guid='.$guid]));
+                        }
+                        $registeredSubjectCodes = array_keys($alreadyRegisteredSubjects);
+                        $tocSubjectCodes = ArrayHelper::getColumn($previousSubjects, 'subject_code');
 
-                    if(in_array($previousSubjectCode, $registeredSubjectCodes)){
-                        $this->setErrorMessage('You have aleady registered for this subject');
-                        return $this->redirect(\yii\helpers\Url::toRoute(['eservice/add-toc?guid='.$guid]));
-                    }
+                        if(in_array($previousSubjectCode, $registeredSubjectCodes)){
+                            $this->setErrorMessage('You have aleady registered for this subject');
+                            return $this->redirect(\yii\helpers\Url::toRoute(['eservice/add-toc?guid='.$guid]));
+                        }
 
-                    if(in_array($previousSubjectCode, $tocSubjectCodes)){
-                        $this->setErrorMessage('You have aleady taken TOC of this subject');
-                        return $this->redirect(\yii\helpers\Url::toRoute(['eservice/add-toc?guid='.$guid]));
-                    }
+                        if(in_array($previousSubjectCode, $tocSubjectCodes)){
+                            $this->setErrorMessage('You have aleady taken TOC of this subject');
+                            return $this->redirect(\yii\helpers\Url::toRoute(['eservice/add-toc?guid='.$guid]));
+                        }
 
-                    $noOfUnits = 1;
-                    $eserviceFees = Eservice::calculateEserviceFees($eserviceId, $noOfUnits, NULL, [
-                        'studentModel' => $this->_studentModel
-                    ]);
+                        $noOfUnits = 1;
+                        $eserviceFees = Eservice::calculateEserviceFees($eserviceId, $noOfUnits, NULL, [
+                            'studentModel' => $this->_studentModel
+                        ]);
 
-                    // Save Student Fee & Student Fee Detail
-                    $feesData = array();
-                    $feesData['totalFees'] = $eserviceFees['totalFees'];
-                    $feesData[\common\models\FeeDetail::ADD_TOC] = $eserviceFees['eservice_fee'];
-                    // Saving in EserviceDetails in Session
+                        // Save Student Fee & Student Fee Detail
+                        $feesData = array();
+                        $feesData['totalFees'] = $eserviceFees['totalFees'];
+                        $feesData[\common\models\FeeDetail::ADD_TOC] = $eserviceFees['eservice_fee'];
+                        // Saving in EserviceDetails in Session
 
-                    $arr = array();
-                    $arr['eservice_id'] = $eserviceId;
-                    $arr['student_id'] = $this->studentId;
-                    $arr['updated_details'] = $previousSubjectCode;
-                    $arr['comments'] = $comments;
-                    $arr['media_id'] = $media_id;
-                    $studentEservices[] = $arr;
+                        $arr = array();
+                        $arr['eservice_id'] = $eserviceId;
+                        $arr['student_id'] = $this->studentId;
+                        $arr['updated_details'] = $previousSubjectCode;
+                        $arr['comments'] = $comments;
+                        $arr['media_id'] = $media_id;
+                        $studentEservices[] = $arr;
 
 
-                    $feesData['otherDetails'] = json_encode($studentEservices);
-                    $feesData['eserviceId'] = $eserviceId;
-                    $studentFeeId = \common\models\StudentFee::addEserviceFees($feesData);
-                    $params['student_fee_id'] = $studentFeeId;
-                    $params['no_of_units'] = $noOfUnits;
-                    $params['payment_method'] = $postParams['paymentMethod'];
-                    $params['fees'] = $eserviceFees['totalFees'];
-                    if (!Yii::$app->session->getIsActive()) {
-                        Yii::$app->session->open();
-                    }
-                    Yii::$app->session['eserviceParams'] = $params;
-                    Yii::$app->session->close();
-                    if($postParams['paymentMethod'] == \common\models\StudentFee::PAYMENT_MODE_ICICI){
-                        $this->redirect('/payment/icici/eservice');
-                    } elseif ($postParams['paymentMethod'] == \common\models\StudentFee::PAYMENT_MODE_BOI){
-                        $this->redirect('/payment/sab-paisa/eservice');
-                    } else{
-                        $this->redirect('/payment/payu/eservice');
+                        $feesData['otherDetails'] = json_encode($studentEservices);
+                        $feesData['eserviceId'] = $eserviceId;
+                        $studentFeeId = \common\models\StudentFee::addEserviceFees($feesData);
+                        $params['student_fee_id'] = $studentFeeId;
+                        $params['no_of_units'] = $noOfUnits;
+                        $params['payment_method'] = $postParams['paymentMethod'];
+                        $params['fees'] = $eserviceFees['totalFees'];
+                        if (!Yii::$app->session->getIsActive()) {
+                            Yii::$app->session->open();
+                        }
+                        Yii::$app->session['eserviceParams'] = $params;
+                        Yii::$app->session->close();
+                        if($postParams['paymentMethod'] == \common\models\StudentFee::PAYMENT_MODE_ICICI){
+                            $this->redirect('/payment/icici/eservice');
+                        } elseif ($postParams['paymentMethod'] == \common\models\StudentFee::PAYMENT_MODE_BOI){
+                            $this->redirect('/payment/sab-paisa/eservice');
+                        } else{
+                            $this->redirect('/payment/payu/eservice');
+                        }
                     }
                 }
             }else{
@@ -2839,6 +2864,28 @@ class EserviceController extends AppController
     private function bruteForceCheck()
     {           
         return Yii::$app->session->get('bruteForce') >= $this->attempts;
+    }
+
+    private function checkForOtpBypass(){
+        
+        if(!Yii::$app->session->get('mobile_otp_validate') && !Yii::$app->session->get('email_otp_validate')) {
+            throw new \components\exceptions\AppException("Sorry, OTP not validated.");
+        }
+
+        if(Yii::$app->student->identity->admission_type == Student::ADMISSION_TYPE_DOMESTIC){
+            $logOtpMobile = OtpLogs::findById(Yii::$app->session->get('mobile_otp_validate'), ['sentTo' => Yii::$app->student->identity->mobile_no, 'isVerified' => OtpLogs::VERIFIED]);
+            if($logOtpMobile == null) {
+                throw new \components\exceptions\AppException("Sorry, OTP not validated.");
+            }
+            return true;
+        }else{
+            $logOtpEmail = OtpLogs::findById(Yii::$app->session->get('email_otp_validate'), ['sentTo' => Yii::$app->student->identity->email, 'isVerified' => OtpLogs::VERIFIED]);
+            if($logOtpEmail == null) {
+                throw new \components\exceptions\AppException("Sorry, OTP not validated.");
+            }
+            return true;
+        }
+        return false;
     }
 
 }
