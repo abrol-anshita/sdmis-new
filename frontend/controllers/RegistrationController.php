@@ -130,9 +130,6 @@ class RegistrationController extends AppController
 
     public function actionIndex()
     {        
-        if(Yii::$app->request->get('stream_code') == Stream::STREAM_3CODE){
-            // throw new \components\exceptions\AppException('New Registrations for ON Demand is not open yet.');
-        }
        // print_r(Yii::$app->request->get());exit;
         if (empty(Yii::$app->request->get('stream_code')) || empty(Yii::$app->request->get('block_code'))) {
             return $this->redirect(['home']);
@@ -192,6 +189,13 @@ class RegistrationController extends AppController
         if ((Yii::$app->student->isGuest && empty($indexList['course_code'])) || (Yii::$app->student->isGuest && empty($indexList['state_code']))) {
             return $this->redirect(['index']);
         }
+        
+        $blockCode = \common\models\Block::getActiveBlock($indexList['stream_code']);
+        
+        if (empty($blockCode) || $blockCode != $indexList['block_code']) {
+            throw new \components\exceptions\AppException('Registration for Stream ' . $indexList['stream_code'] . ' Block ' . substr($indexList['block_code'], -1) . ' is closed now!!');
+        }
+        
         if (!Yii::$app->student->isGuest && $this->_studentModel->pay_status == Student::PAY_STATUS_PAID && !Student::isAppliedForChange($this->_studentModel->id)) {
             throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
         }        

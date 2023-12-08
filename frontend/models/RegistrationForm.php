@@ -779,9 +779,15 @@ class RegistrationForm extends \yii\base\Model
 
         $indexList = [];
 
+        $blockCode = \common\models\Block::getActiveBlock($stateList['stream_code']);
+        
+        if (empty($blockCode) || $blockCode != $stateList['block_code']) {
+            throw new \components\exceptions\AppException('Registration for Stream ' . $stateList['stream_code'] . ' Block ' . substr($stateList['block_code'], -1) . ' is closed now!!');
+        }
+        
         $indexList['stream_code'] = $stateList['stream_code'];
         $indexList['block_code'] = $stateList['block_code'];
-
+        
         if ($stateList['stream_code'] < Stream::STREAM_3CODE) {
             $this->existing_learner = 0;
             $this->enrolment_no = NULL;
