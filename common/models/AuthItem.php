@@ -857,6 +857,10 @@ class AuthItem extends BaseAuthItem
                 self::LAB_PRACTICAL_EDIT => ucwords(strtolower(str_replace('_', ' ', self::LAB_PRACTICAL_EDIT))),
                 self::LAB_PRACTICAL_DELETE => ucwords(strtolower(str_replace('_', ' ', self::LAB_PRACTICAL_DELETE))),
             ],
+            self::CALENDAR => [
+                self::CALENDAR => ucwords(strtolower(str_replace('_', ' ', self::CALENDAR))),
+                self::CALENDAR_VIEW => ucwords(strtolower(str_replace('_', ' ', self::CALENDAR_VIEW))),
+            ],
         ];
 
         return !empty($key) ? $permission[$key] : $permission;
