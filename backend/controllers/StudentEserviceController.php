@@ -90,6 +90,9 @@ class StudentEserviceController extends AdminController
 
     public function actionView($guid)
     {
+        if (!Yii::$app->user->can(AuthItem::STUDENT_ESERVICE_VIEW)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $model = $this->findByModel($guid);
         $this->__validateAccess($model);
         $data = \common\models\StudentDocument::getDocuments($model->student_id);
@@ -1248,6 +1251,9 @@ class StudentEserviceController extends AdminController
 
     public function actionComment($guid)
     {
+        if (!Yii::$app->user->can(AuthItem::STUDENT_ESERVICE_COMMENT)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $model = $this->findByModel($guid);
         $comments = \common\models\Notification::getStudentEserviceComments($model->id);
 
@@ -1258,6 +1264,9 @@ class StudentEserviceController extends AdminController
 
     public function actionActivity($guid)
     {
+        if (!Yii::$app->user->can(AuthItem::STUDENT_ESERVICE_ACTIVITY)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $model = $this->findByModel($guid);
 
         $searchModel = new \common\models\search\StudentActivitySearch;
@@ -1273,6 +1282,9 @@ class StudentEserviceController extends AdminController
 
     public function actionHistory($guid)
     {
+        if (!Yii::$app->user->can(AuthItem::STUDENT_ESERVICE_HISTORY)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $params['selectCols'] = array('id', 'enrollment_no', 'reference_no', 'name', 'course_code', 'block_code', 'academic_year_code', 'stream_code', 'regional_code', 'pay_status');
         $studentModel = \common\models\Student::findByGuid($guid, $params);
         //Validate Access

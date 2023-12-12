@@ -232,6 +232,9 @@ class AuthItem extends BaseAuthItem
     const APPROVE_REJECT_VIDEO = 'APPROVE_REJECT_VIDEO';
     const RE_REGISTER_STUDENT = 'RE_REGISTER_STUDENT';
 
+    const STUDENT_CONNECTION = 'STUDENT_CONNECTION';
+    const STUDENT_CONNECTION_VIEW = 'STUDENT_CONNECTION_VIEW';
+    
     const LOG_STUDENT_DELETE = 'LOG_STUDENT_DELETE';
     const LOG_STUDENT_DELETE_VIEW = 'LOG_STUDENT_DELETE_VIEW';
     const LOG_STUDENT_EXPORT = 'LOG_STUDENT_EXPORT';
@@ -316,7 +319,11 @@ class AuthItem extends BaseAuthItem
     const BULK_REJECT_ESERVICE = 'BULK_REJECT_ESERVICE';
     const BULK_SMS_ESERVICE = 'BULK_SMS_ESERVICE';
     const BULK_EMAIL_ESERVICE = 'BULK_EMAIL_ESERVICE';
-
+    const STUDENT_ESERVICE_COMMENT = 'STUDENT_ESERVICE_COMMENT';
+    const STUDENT_ESERVICE_ACTIVITY = 'STUDENT_ESERVICE_ACTIVITY';
+    const STUDENT_ESERVICE_HISTORY = 'STUDENT_ESERVICE_HISTORY';
+    
+    
     const EVENT = 'EVENT';
     const EVENT_VIEW = 'EVENT_VIEW';
     const EVENT_ADD = 'EVENT_ADD';
@@ -861,6 +868,10 @@ class AuthItem extends BaseAuthItem
                 self::CALENDAR => ucwords(strtolower(str_replace('_', ' ', self::CALENDAR))),
                 self::CALENDAR_VIEW => ucwords(strtolower(str_replace('_', ' ', self::CALENDAR_VIEW))),
             ],
+            self::STUDENT_CONNECTION => [
+                self::STUDENT_CONNECTION => ucwords(strtolower(str_replace('_', ' ', self::STUDENT_CONNECTION))),
+                self::STUDENT_CONNECTION_VIEW => ucwords(strtolower(str_replace('_', ' ', self::STUDENT_CONNECTION_VIEW))),
+            ],
         ];
 
         return !empty($key) ? $permission[$key] : $permission;
@@ -997,7 +1008,11 @@ class AuthItem extends BaseAuthItem
             self::BULK_CONFIRM_ESERVICE => 'Bulk Confirm Eservice',
             self::BULK_REJECT_ESERVICE => 'Bulk Reject Eservice',
             self::BULK_SMS_ESERVICE => 'Bulk SMS Student Eservice',
-            self::BULK_EMAIL_ESERVICE => 'Bulk Email Student Eservice'
+            self::BULK_EMAIL_ESERVICE => 'Bulk Email Student Eservice',
+            self::STUDENT_ESERVICE_COMMENT => 'Student Eservice Comment',
+            self::STUDENT_ESERVICE_ACTIVITY => 'Student Eservice Activity',
+            self::STUDENT_ESERVICE_HISTORY => 'Student Eservice History',
+            self::STUDENT_ESERVICE_VIEW => 'Student Eservice View'
         ];
 
         return !empty($key) ? $permission[$key] : $permission;

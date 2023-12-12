@@ -100,6 +100,9 @@ class LabPracticalController extends AdminController
     
     public function actionStatus($guid)
     {
+        if (!Yii::$app->user->can(AuthItem::LAB_PRACTICAL_EDIT)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        } 
         try {
             $model = LabPractical::findByGuid($guid, [
                 'resultFormat' => ModelCache::RETURN_TYPE_OBJECT

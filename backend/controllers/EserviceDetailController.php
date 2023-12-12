@@ -109,6 +109,10 @@ class EserviceDetailController extends AdminController
 
     public function actionStatus($guid)
     {
+        if (!Yii::$app->user->can(AuthItem::ESERVICE_CREATE_UPDATE)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        
         $model = $this->findByModel($guid);
         try {
             $status = ($model->is_active == ModelCache::IS_ACTIVE_YES) ? ModelCache::IS_ACTIVE_NO : ModelCache::IS_ACTIVE_YES;
