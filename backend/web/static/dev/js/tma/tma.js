@@ -653,7 +653,17 @@ var TmaController = (function ($) {
                     success: function (data, textStatus, jqXHR) {
                         if (data.success == "1") {
                             $('.dropdownSubject').html(data.template);
-                            $('.chzn-select').trigger("chosen:updated");
+                            $('.dropdownSubject').SumoSelect({
+                                placeholder: 'Select Subjects',
+                                csvDispCount: 3,
+                                selectAll: true,
+                                search: true,
+                                searchText: 'Search Subjects...',
+                                noMatch: 'No Subjects found.',
+                                okCancelInMulti : true
+                            });
+                            $('.dropdownSubject')[0].sumo.reload();
+                            //$('.chzn-select').trigger("chosen:updated");
                         }
                     },
                     error: function (jqXHR, textStatus, errorThrown) {

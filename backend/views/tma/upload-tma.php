@@ -9,6 +9,7 @@ use yii\bootstrap\ActiveForm;
 
 $this->title = 'Tma Upload';
 $this->registerJs('ExaminerController.summary()');
+$this->registerJs('TmaController.createUpdate()');
 
 $this->params['breadcrumb'][] = ['label' => 'Dashboard / TMA Upload', 'url' => Url::toRoute(['tma/upload-tma'])];
 $this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];

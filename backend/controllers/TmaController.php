@@ -93,15 +93,17 @@ class TmaController extends AdminController
         return $model;
     }
 
-    public function actionUploadTma($course = null)
+    public function actionUploadTma($course = null, $subject = null)
     {
         $searchParam = \Yii::$app->request->queryParams;
-        if(!empty($searchParam['TmaSearch']['course_code'])){
+        if(!empty($searchParam['TmaSearch']['course_code']) && !empty($searchParam['TmaSearch']['subject_code'])){
             $course = $searchParam['TmaSearch']['course_code'];
+            $subject = $searchParam['TmaSearch']['subject_code'];
         }
         $params = [
             // 'isPractical' => \common\models\Subject::IS_PRACTICAL_NO,
-            'courseCode' => $course
+            'courseCode' => $course,
+            'code' => $subject
         ];
 
         $academicYear = \common\models\AcademicYear::getAcademicYears([
@@ -111,13 +113,11 @@ class TmaController extends AdminController
         if(empty($academicYear)){
             throw new \components\exceptions\AppException('No Academic Year currently active.');
         }
-     
         //$languageSubjects = \common\models\Subject::getSubjectDropdown($course, $params);
         
         $languageSubjects = \common\models\Subject::getLanguageSubject($params);
         $mediumSubjects = \common\models\Subject::getMediumSubject($params);
         $mediums = $this->getCourseMediums($course);
-        
         $model = new \backend\models\UploadTmaForm;
         
         if (Yii::$app->request->isPost) {
@@ -142,18 +142,21 @@ class TmaController extends AdminController
         ]);
     }
 
-    private function getCourseMediums($course){
+    private function getCourseMediums($course)
+    {
+        if($course && $course == null){
+            throw new \components\exceptions\AppException('Please Select Course and Subject');
+        }
         $params = [
             'resultCount' => 'all',  
         ];
         $courseModel = \common\models\CourseMedium::findByCourseCode($course, $params);
-        // echo '<pre>';print_r([$course]);die;
         
-         foreach($courseModel as $key => $var){
-             $name = \common\models\Medium::getName($var['medium_code']);
-             $mediumList[$var['medium_code']] = $name;
-         }
-         return $mediumList;
+        foreach($courseModel as $key => $var){
+            $name = \common\models\Medium::getName($var['medium_code']);
+            $mediumList[$var['medium_code']] = $name;
+        }
+        return $mediumList;
     }
 
 }

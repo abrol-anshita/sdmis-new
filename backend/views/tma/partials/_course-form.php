@@ -11,12 +11,27 @@ $form = \yii\bootstrap\ActiveForm::begin([
         <div class="form-grider design1">
             <div class="cop-form--container">
                 <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">                
-                    <select class="chzn-select" name="TmaSearch[course_code]" >
+                    <select class="chzn-select course-code" name="TmaSearch[course_code]" >
                         <option> Select Course</option>
                     <?php 
                     $courses = \common\models\Course::getCourseDropdown();
                     // print_r($courses);die;
                     foreach( $courses as $code => $name):
+                    ?>
+                        <option value="<?=$code?>"><?=$name?></option>
+                    <?php endforeach;?>
+                    </select>
+                </div>
+            </div>
+        </div>
+        <div class="form-grider design1">
+            <div class="cop-form--container SumoSelect">
+                <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">                
+                    <select class="sumo-select dropdownSubject" name="TmaSearch[subject_code][]" multiple="multiple" placeholder="Select Subject">
+                        
+                    <?php 
+                    $subject = [];
+                    foreach( $subject as $code => $name):
                     ?>
                         <option value="<?=$code?>"><?=$name?></option>
                     <?php endforeach;?>
