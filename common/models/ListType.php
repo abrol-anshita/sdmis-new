@@ -324,7 +324,8 @@ class ListType extends BaseListType
             self::DISADVANTAGE_GROUP_STREET_CHILDREN,
         ];
     }
-        public static function getReligionDropdown($params = [])
+    
+    public static function getReligionDropdown($params = [])
     {
         $queryParams = [
             'selectCols' => [

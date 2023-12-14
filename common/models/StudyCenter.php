@@ -42,6 +42,7 @@ class StudyCenter extends BaseStudyCenter {
     const TYPE_IS_SAIED = 5;
     const TYPE_IS_CORRECTIONHOME = 10;
     const TYPE_OOSC = 8;
+    const TYPE_AGNIVEER = 12;
 
     
     const IS_DISABLED_YES = 1;
@@ -889,7 +890,7 @@ class StudyCenter extends BaseStudyCenter {
             'orderBy' => ['study_center.name' => SORT_ASC],
         ];
 
-        if($studentModel->disability_id !== ListType::DISABILITY_NOT_APPLICABLE || in_array($studentModel->disadvantage_group_id , ListType::getDisadvantageGroupForSAIED())){
+        if($studentModel->disability_id == ListType::DISABILITY_NOT_APPLICABLE || in_array($studentModel->disadvantage_group_id , ListType::getDisadvantageGroupForSAIED())){
             unset($params['isDisabled']);
         }
         
@@ -919,6 +920,11 @@ class StudyCenter extends BaseStudyCenter {
         
         if($studentModel->is_special_category == Student::SPECIAL_CATEGORY_OOSC){
             $params['studyCenterType'] = self::TYPE_OOSC;
+        }
+        
+        if($studentModel->is_special_category == in_array([Student::SPECIAL_CATEGORY_AGNIVEER_ID_AIRFORCE,
+                                                    STUDENT::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY, Student::SPECIAL_CATEGORY_AGNIVEER_ID_NAVY])){
+            $params['studyCenterType'] = self::TYPE_AGNIVEER;
         }
         
         if($studentModel->stream_code == Stream::STREAM_5CODE){
