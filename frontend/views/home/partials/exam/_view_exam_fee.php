@@ -192,6 +192,7 @@ $form = ActiveForm::begin([
                                                             </label>
                                                             
                                                         </div>
+                                                        <input class="payu" name="appModule" value="<?= \common\models\StudentFee::MODULE_EXAM_FEE; ?>" type="hidden">
                                                     </li>
                                                     <?php endforeach; ?>
                                                     <!--<li class="is__form is__form__check-inc">
