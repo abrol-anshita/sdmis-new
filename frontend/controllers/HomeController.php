@@ -6,6 +6,7 @@ use common\models\AcademicYear;
 use common\models\base\DashboardNotificationLog;
 use common\models\Block;
 use common\models\caching\ModelCache;
+use common\models\Course;
 use common\models\ExistingStudent;
 use common\models\search\VideoGallerySearch;
 use common\models\search\LabPracticalSearch;
@@ -564,6 +565,7 @@ class HomeController extends AppController
         ];
         if ($isFaExam) {
             $studentSubjectParams['isPractical'] = 1;
+            $studentSubjectParams['notPractical'] = true;
         }
         $studentSubjects = StudentSubject::getStudentSubject($studentId, $studentSubjectParams);
         $alreadyPassed = [];
@@ -572,6 +574,7 @@ class HomeController extends AppController
             'notToc' => true,
             'resultStatus' => StudentSubject::IS_RESULT_PASS,
             'resultCount' => ModelCache::RETURN_ALL,
+            'courseCode' => [Course::SECONDARY, Course::SENIOR_SECONDARY]
         ]);
         if(!empty($studentSubjectsResult)){
              $alreadyPassed = array_keys($studentSubjectsResult);
