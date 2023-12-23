@@ -990,90 +990,97 @@ class AdminSidebarWidget extends Widget
 
     public function examCenterMenu()
     {
-        $this->menu = [
-            'dashboard' => [
-                'icon' => 'fas fa-tv',
-                'url' => Url::toRoute(['/modules/exam-center/index']),
-                'name' => 'Dashboard',
-            ],
-            'summary' => [
-                'icon' => 'fas fa-tv',
-                'url' => Url::toRoute(['/modules/exam-center/summary']),
-                'name' => 'Summary',
-            ],
-            'attendance' => [
-                'icon' => 'fa fa-file-pdf-o',
-                'url' => Url::toRoute(['/modules/exam-center/ode-attendance']),
-                'name' => 'Attendance (pdf)',
-                'target' => '_blank',
-            ],
-            'map-practical-center' => [
-                'icon' => 'fa fa-users',
-                'url' => Url::toRoute(['/modules/exam-center/map-practical-centre']),
-                'name' => 'Map Practical Centre',
-                'target' => '_blank',
-            ],
-            'ode-practical-list' => [
-                'icon' => 'fa fa-users',
-                'url' => Url::toRoute(['/modules/exam-center/ode-practical-list']),
-                'name' => 'ODE Practical List',
-                'target' => '_blank',
-            ],
-            'attendance-unsorted' => [
-                'icon' => 'fa fa-file-pdf-o',
-                'url' => Url::toRoute(['/modules/exam-center/unsorted-attendance']),
-                'name' => 'Unsorted Attendance (pdf)',
-                'target' => '_blank',
-            ],
-            'attendance-csv' => [
-                'icon' => 'fa fa-file-excel-o',
-                'url' => Url::toRoute(['/modules/exam-center/csv-attendance']),
-                'name' => 'Attendance (csv)',
-            ],
-            'attendance-unsorted-csv' => [
-                'icon' => 'fa fa-file-excel-o',
-                'url' => Url::toRoute(['/modules/exam-center/csv-unsorted-attendance']),
-                'name' => 'Unsorted Attendance (csv)',
-            ],
-            'practical-attendance' => [
-                'icon' => 'fa fa-file',
-                'url' => Url::toRoute(['/modules/exam-center/practical-attendance']),
-                'name' => 'Practical Attendance',
-                'target' => '_blank',
-            ],
-            'mark-attendance' => [
-                'icon' => 'fa fa-users',
-                'url' => Url::toRoute(['/modules/exam-center/mark-attendance']),
-                'name' => 'Mark Attendance',
-            ],
-            'practical-award-entry' => [
-                'icon' => 'fa fa-file',
-                'url' => Url::toRoute(['/summative-assessment/index']),
-                'name' => 'Practical Award Entry',
-            ],
-            'ode-attendance' => [
-                'icon' => 'fa fa-file',
-                'url' => Url::toRoute(['/report/ode/attendance']),
-                'name' => 'ODE Attendance Report',
-                'target' => '_blank',
-            ],
+        $this->menu['dashboard'] = [
+            'icon' => 'fas fa-tv',
+            'url' => Url::toRoute(['/modules/exam-center/index']),
+            'name' => 'Dashboard',
         ];
+        
+        $this->menu['summary'] = [
+            'icon' => 'fas fa-tv',
+            'url' => Url::toRoute(['/modules/exam-center/summary']),
+            'name' => 'Summary',
+        ];
+        
+        $this->menu['attendance'] = [
+            'icon' => 'fa fa-file-pdf-o',
+            'url' => Url::toRoute(['/modules/exam-center/ode-attendance']),
+            'name' => 'Attendance (pdf)',
+            'target' => '_blank',
+        ];
+        $this->menu['map-practical-center'] = [
+            'icon' => 'fa fa-users',
+            'url' => Url::toRoute(['/modules/exam-center/map-practical-centre']),
+            'name' => 'Map Practical Centre',
+            'target' => '_blank',
+        ];
+        $this->menu['ode-practical-list'] = [
+            'icon' => 'fa fa-users',
+            'url' => Url::toRoute(['/modules/exam-center/ode-practical-list']),
+            'name' => 'ODE Practical List',
+            'target' => '_blank',
+        ];
+        $this->menu['attendance-unsorted'] = [
+            'icon' => 'fa fa-file-pdf-o',
+            'url' => Url::toRoute(['/modules/exam-center/unsorted-attendance']),
+            'name' => 'Unsorted Attendance (pdf)',
+            'target' => '_blank',
+        ];
+        $this->menu['attendance-unsorted'] = [
+            'icon' => 'fa fa-file-pdf-o',
+            'url' => Url::toRoute(['/modules/exam-center/unsorted-attendance']),
+            'name' => 'Unsorted Attendance (pdf)',
+            'target' => '_blank',
+        ];
+        $this->menu['attendance-csv'] = [
+            'icon' => 'fa fa-file-excel-o',
+            'url' => Url::toRoute(['/modules/exam-center/csv-attendance']),
+            'name' => 'Attendance (csv)',
+        ];
+        $this->menu['attendance-unsorted-csv'] = [
+            'icon' => 'fa fa-file-excel-o',
+            'url' => Url::toRoute(['/modules/exam-center/csv-unsorted-attendance']),
+            'name' => 'Unsorted Attendance (csv)',
+        ];
+        $this->menu['practical-attendance'] = [
+            'icon' => 'fa fa-file',
+            'url' => Url::toRoute(['/modules/exam-center/practical-attendance']),
+            'name' => 'Practical Attendance',
+            'target' => '_blank',
+        ];
+        $this->menu['mark-attendance'] = [
+            'icon' => 'fa fa-users',
+            'url' => Url::toRoute(['/modules/exam-center/mark-attendance']),
+            'name' => 'Mark Attendance',
+        ];
+        $this->menu['practical-award-entry'] = [
+            'icon' => 'fa fa-file',
+            'url' => Url::toRoute(['/summative-assessment/index']),
+            'name' => 'Practical Award Entry',
+        ];
+        $this->menu['ode-attendance'] = [
+            'icon' => 'fa fa-file',
+            'url' => Url::toRoute(['/report/ode/attendance']),
+            'name' => 'ODE Attendance Report',
+            'target' => '_blank',
+        ];
+        return $this->menu;
     }
 
     public function examinerMenu()
     {
-        $this->menu = [
-            'dashboard' => [
-                'icon' => 'fas fa-tv',
-                'url' => Url::toRoute(['/modules/examiner/index']),
-                'name' => 'Dashboard',
-            ],
-            'summary' => [
+        $this->menu['dashboard'] = [
+            'icon' => 'fas fa-tv',
+            'url' => Url::toRoute(['/modules/examiner/index']),
+            'name' => 'Dashboard',
+        ];
+        if (Yii::$app->user->hasModulePermission(AuthItem::MODULE_EXAMINER)) {
+            $this->menu['summary'] = [
                 'icon' => 'fas fa-tv',
                 'url' => Url::toRoute(['/modules/examiner/summary']),
                 'name' => 'Summary',
-            ],
-        ];
+            ];
+        }
     }
 
     public function adminMenu()
@@ -2418,13 +2425,13 @@ class AdminSidebarWidget extends Widget
 
     private function verifierMenu()
     {
-        $this->menu = [
-            'home' => [
-                'icon' => 'fas fa-tv',
-                'url' => Url::toRoute(['/home/index']),
-                'name' => 'Dashboard',
-            ],
-            'student' => [
+        $this->menu['home'] = [
+            'icon' => 'fas fa-tv',
+            'url' => Url::toRoute(['/home/index']),
+            'name' => 'Dashboard',
+        ];
+        if (Yii::$app->user->hasModulePermission(AuthItem::MODULE_VERIFIER)) {
+            $this->menu['student'] = [
                 'icon' => 'fa fa-location-arrow',
                 'url' => 'javascript:void()',
                 'name' => 'Student Manager',
@@ -2444,21 +2451,24 @@ class AdminSidebarWidget extends Widget
                         'url' => Url::toRoute(['/modules/verifier/approved']),
                         'name' => 'Approved',
                     ],
-//                    [
+                    //      [
                     //                        'icon' => 'fa fa-angle-double-right',
                     //                        'url' => Url::toRoute(['/modules/verifier/tma-list']),
                     //                        'name' => 'TMA Marking',
                     //                    ],
 
                 ],
-            ],
-           
-            'student-eservices' => [
+            ];
+        }
+        if (Yii::$app->user->hasModulePermission(AuthItem::STUDENT_ESERVICE)) {
+            $this->menu['student-eservices'] = [
                 'icon' => 'fa fa-graduation-cap',
                 'url' => Url::toRoute(['/modules/eservice-verifier']),
                 'name' => 'Student E-Services',
-            ],
-            'report' => [
+            ];
+        }
+        if (Yii::$app->user->hasModulePermission(AuthItem::REPORT)) {
+            $this->menu['report'] = [
                 'icon' => 'fa fa-bar-chart',
                 'url' => 'javascript:void()',
                 'name' => 'Reports',
@@ -2480,80 +2490,73 @@ class AdminSidebarWidget extends Widget
                         'target' => '_blank',
                     ],
                     [
-						'icon' => 'fa fa-angle-double-right',
+                        'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/auth/student-and-subject-expert-report']),
                         'name' => 'Tma Uploaded And Subject Expert Report',
                         'target' => '_blank',
                     ],
                     [
-						'icon' => 'fa fa-angle-double-right',
+                        'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/auth/aggregate-tma-upload-report-ai-wise']),
                         'name' => 'Aggregate TMA upload report AI Wise',
                         'target' => '_blank',
                     ],
                     [
-						'icon' => 'fa fa-angle-double-right',
+                        'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/auth/subject-expert-and-student-name-tma-report']),
                         'name' => 'Subject Expert & Student Name Tma Report',
                         'target' => '_blank',
                     ],
                     [
-						'icon' => 'fa fa-angle-double-right',
+                        'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/auth/subject-and-subject-expert-name-report-student-wise']),
                         'name' => 'TMA Monitoring Report',
                         'target' => '_blank',
                     ],
                     [
-						'icon' => 'fa fa-angle-double-right',
+                        'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/auth/tma-allocation-and-evaluation-status-report']),
                         'name' => 'TMA Allocation and Evaluation Status',
                         'target' => '_blank',
                     ],
                     [
-			            'icon' => 'fa fa-angle-double-right',
+                        'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/auth/subject-wise-number-of-students-report']),
                         'name' => 'Subject Wise Number Of Students Report',
                         'target' => '_blank',
                     ],
                 ],
-            ],
-
-            'tma_reallocation' => [
+            ];
+        }
+        if (Yii::$app->user->hasModulePermission(AuthItem::REPORT)) {
+            $this->menu['tma_reallocation'] = [
                 'icon' => 'fa fa-list',
                 'url' => Url::toRoute(['/student/rc-and-ai-wise-re-allocate-tma']),
                 'name' => 'TMA Re-Allocation Process',
-            ],
-
-            'ode-attendance' => [
-                'icon' => 'fa fa-file',
-                'url' => Url::toRoute(['/report/ode/attendance']),
-                'name' => 'ODE Attendance Report',
-                'target' => '_blank',
-            ],
-
-            
-            'subject-expert' => [
-                'icon' => 'fa fa-user',
-                'url' => 'javascript:void(0)',
-                'name' => 'Subject Expert',
-                'children' => [
-                    [
-                        'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/subject-expert/index']),
-                        'name' => 'Summary',
-                    ],
-                    [
-                        'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/subject-expert/basic-details']),
-                        'name' => 'Add',
-                    ]
+            ];
+        }
+        $this->menu['ode-attendance'] = [
+            'icon' => 'fa fa-file',
+            'url' => Url::toRoute(['/report/ode/attendance']),
+            'name' => 'ODE Attendance Report',
+            'target' => '_blank',
+        ];
+        $this->menu['subject-expert'] = [
+            'icon' => 'fa fa-user',
+            'url' => 'javascript:void(0)',
+            'name' => 'Subject Expert',
+            'children' => [
+                [
+                    'icon' => 'fa fa-angle-double-right',
+                    'url' => Url::toRoute(['/subject-expert/index']),
+                    'name' => 'Summary',
                 ],
-            ]
-//            'public-exam-attendance' => [
-            //                'icon' => 'fa fa-list',
-            //                'url' => Url::toRoute(['/modules/regional/public-exam-center']),
-            //                'name' => 'Public Exam Attendance'
-            //            ],
+                [
+                    'icon' => 'fa fa-angle-double-right',
+                    'url' => Url::toRoute(['/subject-expert/basic-details']),
+                    'name' => 'Add',
+                ]
+            ],
         ];
 
 //        $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
