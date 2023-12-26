@@ -31,7 +31,7 @@
                         </div>
                         <div class="col-12">
                             <div class="otp-highlight">
-                                You Email / Mobile OTP will be valid for 10 minutes.
+                                You Email / Mobile OTP will be valid for <?php echo common\models\OtpLogs::VALIDATION_TIME ?> minutes.
                             </div>
                         </div>
                     </div>
