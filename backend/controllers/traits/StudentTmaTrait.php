@@ -14,6 +14,7 @@ use common\models\StudentSubject;
 use common\models\StudentSubjectTmaLog;
 use common\models\search\StudentActivitySearch;
 use common\models\caching\ModelCache;
+use common\models\AuthItem;
 
 /**
  *
@@ -24,6 +25,9 @@ trait StudentTmaTrait
     
     public function actionTmaList()
     {
+        if (!Yii::$app->user->can(AuthItem::TMA_LIST)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
        // $this->_checkTMAEntry();
        $entryOpen = $this->_checkEntryOpen();
        //throw new \components\exceptions\AppException(Yii::t('app', 'TMA Marks Entry have been stopped'));

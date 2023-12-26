@@ -386,6 +386,7 @@ class AuthItem extends BaseAuthItem
 
     const STUDENT_SUBJECT_TMA_LOG = 'STUDENT_SUBJECT_TMA_LOG';
     const STUDENT_SUBJECT_TMA_LOG_VIEW = 'STUDENT_SUBJECT_TMA_LOG_VIEW';
+    const TMA_LIST = 'TMA_LIST';
 
     const VIDEO_GALLERY = 'VIDEO_GALLERY';
     const VIDEO_GALLERY_VIEW = 'VIDEO_GALLERY_VIEW';
@@ -1313,6 +1314,7 @@ class AuthItem extends BaseAuthItem
             self::TMA_VERIFY => 'TMA VERIFY',
             self::ACTIVE_TMA => 'ACTIVE TMA',
             self::UPLOAD_TMA => 'UPLOAD TMA',
+            self::TMA_LIST => 'TMA LIST',
         ];
 
         return !empty($key) ? $permission[$key] : $permission;
