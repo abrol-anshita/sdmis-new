@@ -23,4 +23,7 @@ return [
     'app.undermaintenance' => 0,
     //'app.message' => 'We are performing some maintenance at the moment. we will back online shortly!',
     'app.message' => null,
+    'security-iv-iti-odisha' => 'bBRudE4jtPqAQ4K6',
+    'security-key-iti-odisha' => '271rUmfyuCWnaK6T2lN983p3bs3D6h8g',
+    'auth-token-iti-odisha' => 'L2Z4VbGxD96Xyv75C6zuw3gr8JpU3RNl',
 ];

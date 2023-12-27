@@ -30,6 +30,7 @@ class RegistrationController extends BaseApiController
         if (!Yii::$app->request->isPost) {
             return $this->failedResponse('ERR001', 'Invalid Request Method');
         }
+        $this->setPostData();
         $transaction = Yii::$app->db->beginTransaction();
         try {
             $postParams = \Yii::$app->request->post();
@@ -66,6 +67,7 @@ class RegistrationController extends BaseApiController
                 "regional_code" => $postParams['regional_code'] ?? null,
                 "academic_year" => \common\models\AcademicYear::ACADEMIC_YEAR_2022,
                 "course_code" => $postParams['course_code'],
+                'trade_id' => (isset($postParams['trade_id']) ? $postParams['trade_id']: null),
                 "existing_learner" => 0,
                 "enrolment_no" => null,
                 "reference_no" => null,
@@ -77,7 +79,9 @@ class RegistrationController extends BaseApiController
                 "state_code" => $postParams['state_code'] ?? null,
                 "email_verified" => 1,
                 "mobile_verified" => 1,
-                "is_api" => 1
+                "is_api" => 1,
+                "permanent_telephone_code" => $postParams['permanent_telephone_code'],
+                "correspondence_telephone_code" => $postParams['correspondence_telephone_code'],
             ];
             $model->setBasicDetailAttributes($basicParams);
             if (Yii::$app->request->isPost) {
