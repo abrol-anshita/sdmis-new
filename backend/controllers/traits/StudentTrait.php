@@ -3,7 +3,7 @@
 namespace backend\controllers\traits;
 
 use Yii;
-
+use common\models\AuthItem;
 /**
  *
  * @author Pawan
