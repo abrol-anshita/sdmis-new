@@ -12,7 +12,7 @@ trait StudentTrait
 {
     public function actionSecrecy()
     {
-        if (!Yii::$app->user->can(AuthItem::STUDENT_TRAIT_SECRECY)) {
+        if (!Yii::$app->user->can(AuthItem::STUDENT_SECRECY)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         } 
         
@@ -70,7 +70,7 @@ trait StudentTrait
 
     public function actionToc()
     {
-        if (!Yii::$app->user->can(AuthItem::STUDENT_TRAIT_TOC)) {
+        if (!Yii::$app->user->can(AuthItem::STUDENT_TOC)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         } 
         
@@ -130,7 +130,7 @@ trait StudentTrait
     
     public function actionAdmissionExport()
     {
-        if (!Yii::$app->user->can(AuthItem::STUDENT_TRAIT_ADMISSION_EXPORT)) {
+        if (!Yii::$app->user->can(AuthItem::STUDENT_ADMISSION_EXPORT)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         } 
         

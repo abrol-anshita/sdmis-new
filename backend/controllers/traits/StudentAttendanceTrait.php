@@ -15,7 +15,7 @@ trait StudentAttendanceTrait
 {
     public function actionAttendance()
     {
-        if (!Yii::$app->user->can(AuthItem::STUDENT_TRAIT_ATTENDANCE)) {
+        if (!Yii::$app->user->can(AuthItem::STUDENT_ATTENDANCE)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         

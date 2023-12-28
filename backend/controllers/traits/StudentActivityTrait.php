@@ -13,7 +13,7 @@ trait StudentActivityTrait
 
     public function actionActivity($guid)
     {
-        if (!Yii::$app->user->can(AuthItem::STUDENT_TRAIT_ACTIVITY)) {
+        if (!Yii::$app->user->can(AuthItem::STUDENT_ACTIVITY)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         
@@ -33,7 +33,7 @@ trait StudentActivityTrait
     
     public function actionAllActivity()
     {
-        if (!Yii::$app->user->can(AuthItem::STUDENT_TRAIT_ALL_ACTIVITY)) {
+        if (!Yii::$app->user->can(AuthItem::STUDENT_ALL_ACTIVITY)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         
@@ -49,7 +49,7 @@ trait StudentActivityTrait
     
     public function actionActivityReport()
     {
-        if (!Yii::$app->user->can(AuthItem::STUDENT_TRAIT_ACTIVITY_REPORT)) {
+        if (!Yii::$app->user->can(AuthItem::STUDENT_ACTIVITY_REPORT)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         

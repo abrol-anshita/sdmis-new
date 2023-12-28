@@ -11,7 +11,7 @@ use common\models\AuthItem;
 trait StudentExportTrait {
 
     public function actionExportStudent() {
-        if (!Yii::$app->user->can(AuthItem::STUDENT_EXPORT_TRAIT)) {
+        if (!Yii::$app->user->can(AuthItem::STUDENT_EXPORT)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         
