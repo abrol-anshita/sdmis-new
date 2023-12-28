@@ -48,6 +48,10 @@ trait StudentTmaTrait
     
     public function actionTmaArchivedList()
     {
+        if (!Yii::$app->user->can(AuthItem::STUDENT_TMA_ARCHIEVED_LIST)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        
        // $this->_checkTMAEntry();
         $entryOpen = $this->_checkEntryOpen();
        //throw new \components\exceptions\AppException(Yii::t('app', 'TMA Marks Entry have been stopped'));
@@ -68,6 +72,9 @@ trait StudentTmaTrait
     
     public function actionTmaLateFeeList()
     {
+        if (!Yii::$app->user->can(AuthItem::STUDENT_TMA_LATE_FEE_LIST)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
       //  $this->_checkTMAEntry();
         $entryOpen = $this->_checkEntryOpen();
        //throw new \components\exceptions\AppException(Yii::t('app', 'TMA Marks Entry have been stopped'));
@@ -86,6 +93,9 @@ trait StudentTmaTrait
 
     public function actionTmaReceivedList()
     {
+        if (!Yii::$app->user->can(AuthItem::STUDENT_TMA_RECIEVED_LIST)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         //throw new \components\exceptions\AppException(Yii::t('app', 'TMA Receiving Entry have been stopped'));
       // $this->_checkTMAEntry();
 //        $entryOpen['academic_year_code'] = 2021;
@@ -112,6 +122,9 @@ trait StudentTmaTrait
     
     public function actionTmaArchivedReceivedList()
     {
+        if (!Yii::$app->user->can(AuthItem::STUDENT_TMA_ARCHIVED_RECIEVED_LIST)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
        // $this->_checkTMAEntry();
         //throw new \components\exceptions\AppException(Yii::t('app', 'TMA Receiving Entry have been stopped'));
 
@@ -135,6 +148,9 @@ trait StudentTmaTrait
     
     public function actionTmaLateFeeReceivedList()
     {
+        if (!Yii::$app->user->can(AuthItem::STUDENT_TMA_LATE_FEE_RECIEVED_LIST)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
       //  $this->_checkTMAEntry();
         //throw new \components\exceptions\AppException(Yii::t('app', 'TMA Receiving Entry have been stopped'));
 
@@ -460,6 +476,10 @@ trait StudentTmaTrait
     */
     public function actionTmaReport()
     {
+        if (!Yii::$app->user->can(AuthItem::STUDENT_TMA_REPORT)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        
         $data = $this->_tmaReport(Student::TMA_CURRENT_SESSION);
         return $this->render('/student/tma_report', [
                     'data' => $data,
@@ -468,6 +488,10 @@ trait StudentTmaTrait
     
      public function actionTmaPreviousReport()
     {
+        if (!Yii::$app->user->can(AuthItem::STUDENT_TMA_PREVIOUS_REPORT)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        
         $data = $this->_tmaReport(Student::TMA_PREVIOUS_YEAR);
         return $this->render('/student/tma_report', [
                     'data' => $data,
@@ -476,6 +500,10 @@ trait StudentTmaTrait
     
      public function actionTmaLateReport()
     {
+        if (!Yii::$app->user->can(AuthItem::STUDENT_TMA_LATE_FEE_REPORT)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        
         $data = $this->_tmaReport(Student::TMA_LATE_FEE);
         return $this->render('/student/tma_report', [
                     'data' => $data,
@@ -562,6 +590,9 @@ trait StudentTmaTrait
         // }
         
         // $studentModel = \common\models\Student::findByGuid($guid);
+        if (!Yii::$app->user->can(AuthItem::STUDENT_TRAIT_TMA_MARKS)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $studentModel = \common\models\Student::findByGuid($guid, ['resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT]);
         
         if(empty($studentModel)){
@@ -654,6 +685,10 @@ trait StudentTmaTrait
      */
     public function actionTmaStudentSubjectList()
     {
+        if (!Yii::$app->user->can(AuthItem::STUDENT_TMA_SUBJECT_LIST)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        
          try {
             $model = new \common\models\search\TmaAllocationSearch;
             $model->regional_code = $this->regionalCode;
@@ -677,6 +712,9 @@ trait StudentTmaTrait
      */
     public function actionTmaMappedStudentSubjectList()
     {
+        if (!Yii::$app->user->can(AuthItem::STUDENT_TMA_MAPPED_SUBJECT_LIST)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
          try {
             $model = new \common\models\search\TmaAllocationSearch;
             $model->regional_code = $this->regionalCode;
@@ -701,11 +739,19 @@ trait StudentTmaTrait
      */
     public function actionRcAndAiWiseReAllocateTma()
     {
+        if (!Yii::$app->user->can(AuthItem::RC_AND_AI_WISE_RE_ALLOCATE_TMA)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        
         return $this->render('tma_reallocation_level_ai_and_rc_wise');
     }
 
     public function actionTmaStudentReAllocationSubjectList()
     {
+        if (!Yii::$app->user->can(AuthItem::TMA_STUDENT_RE_ALLOCATION_SUBJECT_LIST)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        
         try {
             $regionalCenterCode = null;
             $model = new \common\models\search\TmaReAllocationSearch;

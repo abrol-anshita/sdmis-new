@@ -4,7 +4,7 @@ namespace backend\controllers\traits;
 
 use common\models\MessageTemplate;
 use Yii;
-
+use common\models\AuthItem;
 /**
  * Description of StudentMessageTrait
  *
@@ -15,6 +15,9 @@ trait StudentMessageTrait
 
     public function actionSendMessage()
     {
+        if (!Yii::$app->user->can(AuthItem::STUDENT_SEND_MESSAGE_TRAIT)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $postParams = Yii::$app->request->post();
         if (empty($postParams['students']) || empty($postParams['message'])) {
             throw new \components\exceptions\AppException("Sorry student(s) or message can not be empty.");
@@ -64,6 +67,10 @@ trait StudentMessageTrait
 
     public function actionSendEmail()
     {
+        if (!Yii::$app->user->can(AuthItem::STUDENT_SEND_EMAIL_TRAIT)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        
         $postParams = Yii::$app->request->post();
         if (empty($postParams['students'])) {
             throw new \components\exceptions\AppException("Sorry student(s) can not be empty.");
