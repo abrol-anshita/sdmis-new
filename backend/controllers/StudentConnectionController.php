@@ -11,6 +11,7 @@ namespace backend\controllers;
 use Yii;
 use common\models\caching\ModelCache;
 use common\models\search\StudentConnectionSearch;
+use common\models\AuthItem;
 
 /**
  * Description of UserActivityController
