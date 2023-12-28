@@ -15,7 +15,7 @@ trait StudentMessageTrait
 
     public function actionSendMessage()
     {
-        if (!Yii::$app->user->can(AuthItem::STUDENT_SEND_MESSAGE_TRAIT)) {
+        if (!Yii::$app->user->can(AuthItem::STUDENT_SEND_MESSAGE)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         $postParams = Yii::$app->request->post();
@@ -67,7 +67,7 @@ trait StudentMessageTrait
 
     public function actionSendEmail()
     {
-        if (!Yii::$app->user->can(AuthItem::STUDENT_SEND_EMAIL_TRAIT)) {
+        if (!Yii::$app->user->can(AuthItem::STUDENT_SEND_EMAIL)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         

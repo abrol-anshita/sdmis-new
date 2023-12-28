@@ -18,7 +18,7 @@ trait StudentPhotoTrait
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         
-        if (!Yii::$app->user->can(AuthItem::STUDENT_PHOTO_TRAIT)) {
+        if (!Yii::$app->user->can(AuthItem::STUDENT_PHOTO)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         ini_set("memory_limit", "-1");
