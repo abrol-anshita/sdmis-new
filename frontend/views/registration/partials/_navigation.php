@@ -455,7 +455,7 @@ use common\models\Student;
                                                        Agniveer - Army (<?= !empty($blockCode) && $blockCode == Block::BLOCK_1CODE ? 'APRIL' : 'OCT.' ?> <?= $academicYearCode + 1; ?>)
                                                     </a>
                                                 </li>
-                                                <li>
+<!--                                                <li>
                                                     <a href="<?=  Url::toRoute(['registration/index', 'stream_code' => Stream::STREAM_1CODE, 'block_code' => $blockCode, 'special_category' => Student::SPECIAL_CATEGORY_AGNIVEER_ID_NAVY]) ?>"> 
                                                        Agniveer - Navy (<?= !empty($blockCode) && $blockCode == Block::BLOCK_1CODE ? 'APRIL' : 'OCT.' ?> <?= $academicYearCode + 1; ?>)
                                                     </a>
@@ -464,7 +464,7 @@ use common\models\Student;
                                                     <a href="<?=  Url::toRoute(['registration/index', 'stream_code' => Stream::STREAM_1CODE, 'block_code' => $blockCode, 'special_category' => Student::SPECIAL_CATEGORY_AGNIVEER_ID_AIRFORCE]) ?>"> 
                                                        Agniveer - Airforce (<?= !empty($blockCode) && $blockCode == Block::BLOCK_1CODE ? 'APRIL' : 'OCT.' ?> <?= $academicYearCode + 1; ?>)
                                                     </a>
-                                                
+                                                 </li>-->
                                                     </ul> 
                                                 </li>
                                                
@@ -536,7 +536,7 @@ use common\models\Student;
                                         <ul class="sub-sub-menu"> 
                                             <li class="">
                                                 <a href="https://results.nios.ac.in/" target="_blank"> 
-                                                    Check Result (April /May - 2023)
+                                                    Check Result (Oct /Nov - 2023)
                                                 </a> 
                                             </li>
                                             <li class="">

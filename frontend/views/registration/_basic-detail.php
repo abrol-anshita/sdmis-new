@@ -19,6 +19,7 @@ $disableClassEl = $model->existing_learner == Student::IS_EXISTING_LEARNER_YES ?
 if ($model->is_special_category != Student::SPECIAL_CATEGORY_NEPIA && $model->is_special_category != Student::SPECIAL_CATEGORY_JAIL && !empty(Yii::$app->student->identity->guid)) {
     $disableClass = !empty($model->email_verified) && !empty($model->mobile_verified) ? ' disabled' : '';
 }
+
 $disableClassAddr = !empty($model->same_as_permanent_address) ? ' disabled' : '';
 $courseCode = Yii::$app->student->isGuest ? $model->course_code : Yii::$app->student->identity->course_code;
 $streamCode = Yii::$app->student->isGuest ? $model->stream_code : Yii::$app->student->identity->stream_code;
@@ -491,6 +492,7 @@ $form = ActiveForm::begin([
                                 </div>
                             </div>
                         </div>
+                    <?php if ($model->is_special_category != Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY) { ?>
                         <div class="card">
                             <div class="card-header is__accordion__header" id="headingThree">
                                 <h5 class="mb-0">
@@ -637,7 +639,8 @@ $form = ActiveForm::begin([
                                     </div>
                                 </div>
                             </div>
-                        </div>                   
+                        </div>  
+                    <?php } ?>
                         <?php if ($model->course_code == \common\models\Course::SENIOR_SECONDARY) { ?>
                             <div class="card">
                                 <div class="card-header is__accordion__header" id="headingFour">

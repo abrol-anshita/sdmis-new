@@ -263,7 +263,18 @@ class RegistrationController extends AppController
             $params['is_special_category'] = $indexList['is_special_category'];
             $model->validate_otp = 0;
         }
-       
+        
+       if($model->is_special_category == Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY){
+            $model->category = \common\models\ListType::GENERAL_CATEGORY;
+            $model->ex_serviceman = 0;
+            $model->disability = \common\models\ListType::DISABILITY_NOT_APPLICABLE;
+            $model->orphan = \common\models\ListType::ORPHAN_NOT_APPLICABLE;;
+            $model->guardian_name = 'na';
+            $model->study_medium = \common\models\Medium::ENGLISH;
+            $model->part_admission = \common\models\ListType::PART_ADMISSION_NO;
+            $model->previous_qualification = \common\models\ListType::PREV_QUAL_X;
+        }
+        
         $model->form_step = !Yii::$app->student->isGuest ? $this->_studentModel->form_step : 0;
         if (Yii::$app->request->isPost) {
             $model->load(Yii::$app->request->post());
@@ -274,6 +285,10 @@ class RegistrationController extends AppController
                     // $model->email = $model->mobile_no.'@nios.ac.in';
                 }
             }
+            $agniveerCategories = [
+                     Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY,
+                     Student::SPECIAL_CATEGORY_AGNIVEER_ID_NAVY,
+                     Student:: SPECIAL_CATEGORY_AGNIVEER_ID_AIRFORCE];
             if ($model->validate() && $model->validateBasicDetail()) {
                 $model->postBasicDetails();               
 //                if (!Yii::$app->student->isGuest && $this->_studentModel->pay_status == Student::PAY_STATUS_PAID && Student::isAppliedForChange($this->_studentModel->id)) {
@@ -281,9 +296,15 @@ class RegistrationController extends AppController
 //                }
                 if ($model->existing_learner == Student::IS_EXISTING_LEARNER_YES) {
                     return $this->redirect(['exam-center']);
-                }               
+                } 
+                
+                if(in_array($model->is_special_category, $agniveerCategories)){
+                    return $this->redirect(\components\Helper::buildUrl('subject', ['token' => $token]));
+                }
+
                 return $this->redirect(\components\Helper::buildUrl('optional-detail', ['token' => $token]));
             }
+            
             $this->setErrorMessage(\components\Helper::convertModelErrorsToString($model->getErrors()));
         }
         // var_dump($token);die;

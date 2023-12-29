@@ -1309,7 +1309,7 @@ class RegistrationForm extends \yii\base\Model
         if (empty($student->trade_id)) {
             $student->trade_id = NULL;
         }
-
+        
         if (!empty($this->state_code)) {
             $stateModel = State::findByCode($this->state_code);
             if ($stateModel['country_code'] != Country::INDIA_COUNTRY) {
@@ -1335,11 +1335,16 @@ class RegistrationForm extends \yii\base\Model
         if ($student->form_step < 1) {
             if ($student->existing_learner == Student::IS_EXISTING_LEARNER_YES) {
                 $student->form_step = 3;
-            } else {
+            } else if($student->is_special_category == Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY){
+                 $student->form_step = 2;
+            }else {
                 $student->form_step = 1;
             }
         }
 
+        if($student->is_special_category == Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY){
+           $student->form_step = 2;
+        }
         if (date('Y-m-d H:i:s') < Stream::STREAM1_BLOCK1_ENDTIME_KERALA && $student->state_code == State::KERALA_STATE && $student->cros_state_code == State::KERALA_STATE && $student->stream_code == Stream::STREAM_1CODE && $student->block_code == 2) {
             $student->block_code = 1;
         }
@@ -1359,6 +1364,7 @@ class RegistrationForm extends \yii\base\Model
             }
             \common\models\Student::UpdateOnCourseChange($student->id);
         }
+        
         $result = $student->save();
         if ($result) {
             $this->postAddressDetails($student->id);
@@ -2012,18 +2018,20 @@ class RegistrationForm extends \yii\base\Model
                 \common\models\StudentPreviousSubject::saveData($student->id, [
                     'previousSubjects' => $previousSubjects
                 ]);
-
+               
                 if (!empty($this->subjects)) {
-                    foreach ($this->subjects as $subjects) {
+                    foreach ($this->subjects as $key => $subjects) {
                         if (empty($subjects)) {
                             continue;
                         }
                         if (!is_array($subjects)) {
                             $mainSubjects[$subjects]['code'] = $subjects;
+                             $mainSubjects[$subjects]['coursegroup'] = $key;
                         } else {
-                            foreach ($subjects as $subjectCode) {
+                            foreach ($subjects as  $subjectCode) {
                                 if (!empty($subjectCode)) {
                                     $mainSubjects[$subjectCode]['code'] = $subjectCode;
+                                    $mainSubjects[$subjectCode]['coursegroup'] = $key;
                                 }
                             }
                         }
@@ -2059,6 +2067,7 @@ class RegistrationForm extends \yii\base\Model
                         }
                     }
                 }
+                //print_r($mainSubjects);exit;
                 \common\models\StudentSubject::saveData($student->id, [
                     'subjects' => $mainSubjects,
                     'courseCode' => $student->course_code,
@@ -2197,7 +2206,6 @@ class RegistrationForm extends \yii\base\Model
                 }
             }
         }
-
         if (!empty($this->subjects)) {
             foreach ($this->subjects as $courseGroupId => $subjects) {
                 // if (empty($subjects)) {
@@ -2254,6 +2262,7 @@ class RegistrationForm extends \yii\base\Model
                         }
                     }
                 }
+                
             }
         }
         
@@ -2364,6 +2373,10 @@ class RegistrationForm extends \yii\base\Model
         ){
             throw new \components\exceptions\AppException('You can not apply in more than 4 subjects');
         }
+        
+        if($studentModel->is_special_category == Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY && count($mainSubjectCount) < 5){
+                throw new \components\exceptions\AppException('Need to choose minimum 5 subjects');
+            }
         return true;
     }
 

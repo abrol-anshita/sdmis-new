@@ -74,6 +74,7 @@ class ListType extends BaseListType
     const FINAL_RESULT_PASSED_APPREARED = 'RES_PASSED_APPEARED';
     const FINAL_RESULT_ADD_EXAM = 'RES_ADDITIONAL_EXAM';
 
+    const ORPHAN_NOT_APPLICABLE = 117;
     /**
      * @inheritdoc
      */

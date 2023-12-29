@@ -42,6 +42,7 @@ class StudyCenter extends BaseStudyCenter {
     const TYPE_IS_SAIED = 5;
     const TYPE_IS_CORRECTIONHOME = 10;
     const TYPE_OOSC = 8;
+    const TYPE_AGNIVEER_ARMY = 12;
 
     
     const IS_DISABLED_YES = 1;
@@ -921,6 +922,10 @@ class StudyCenter extends BaseStudyCenter {
             $params['studyCenterType'] = self::TYPE_OOSC;
         }
         
+        if($studentModel->is_special_category == Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY){
+            $params['studyCenterType'] = self::TYPE_AGNIVEER_ARMY;
+        }
+        
         if($studentModel->stream_code == Stream::STREAM_5CODE){
             $params['studyCenterCategory'] = self::CATEGORY_OBE;
         }
@@ -999,6 +1004,7 @@ class StudyCenter extends BaseStudyCenter {
             self::TYPE_IS_ITI => 'ITI',
             self::TYPE_IS_SAIED => 'SAIED',
             self::TYPE_IS_CORRECTIONHOME => 'Correction Home',
+            self:: TYPE_AGNIVEER_ARMY => 'Agniveer Army'
         ];
     }
     

@@ -46,6 +46,9 @@ class CourseGroup extends BaseCourseGroup
     const LEVEL_C_LANGUAGE = 21;
     const LEVEL_C_PRE_VOCATIONAL = 22;
 
+    const SR_SECONDARY_ARMY_GROUP1 = 30;
+    const SR_SECONDARY_ARMY_GROUP2 = 31;
+    
     public function rules()
     {
         $baseRules = parent::rules();
@@ -139,6 +142,10 @@ class CourseGroup extends BaseCourseGroup
             $modelAQ->andWhere($tableName . '.course_code =:courseCode', [':courseCode' => $params['courseCode']]);
         }
 
+        if (isset($params['isActive'])) {
+            $modelAQ->andWhere($tableName . '.is_active =:isActive', [':isActive' => $params['isActive']]);
+        }
+        
         if (isset($params['joinWithCourse'])) {
             $modelAQ->{$params['joinWithCourse']}('course', 'course.code = course_group.course_code');
 
