@@ -187,7 +187,7 @@ $form = ActiveForm::begin([
                                 <span class="is__review-section__list--field">Gender</span>
                                 <span class="is__review-section__list--detail"><?= $studentModel->gender; ?></span>
                             </li> 
-                             <?php if($studentModel->is_special_category != Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY):c ?>
+                             <?php if($studentModel->is_special_category != Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY): ?>
                             <li class="third">
                                 <span class="is__review-section__list--field">Social Category / Caste</span>
                                 <span class="is__review-section__list--detail"><?= \common\models\ListType::getListTypeName($studentModel->social_class_id); ?></span>
