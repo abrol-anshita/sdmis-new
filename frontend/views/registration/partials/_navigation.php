@@ -551,12 +551,12 @@ use common\models\Student;
                                                 </a> 
                                             </li>
                                             <?php if (Yii::$app->student->isGuest): ?>
-                                             <li class="">
+<!--                                             <li class="">
                                                     <a href="<?= Url::toRoute(['/registration/recheck-reval']); ?>"> 
                                                         Recheck/Re-evaluation (On Demand Only)
                                                     </a> 
                                                 </li>
-                                            <!-- <li class="">
+                                             <li class="">
                                                 <a href="<?= Url::toRoute(['/registration/public-exam-recheck-reval']); ?>"> 
                                                     Recheck/Re-evaluation (Public Exam Oct-Nov 2019)
                                                 </a> 
