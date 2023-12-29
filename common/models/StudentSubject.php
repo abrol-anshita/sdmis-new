@@ -619,7 +619,7 @@ class StudentSubject extends BaseStudentSubject
             $studentSubject = new \common\models\StudentSubject;
             $studentSubject->student_id = $studentId;
             $studentSubject->subject_code = $subject['code'];
-            $studentSubject->course_group_id = $subject['coursegroup'];
+            $studentSubject->course_group_id = isset($subject['coursegroup']) && !empty($subject['coursegroup'])? $subject['coursegroup'] : \common\models\CourseGroupSubject::getCode($subject['code']);
             if(!empty($subject['isOndemand']) 
                     && $subject['isOndemand'] == \common\models\Subject::IS_ON_DEMAND_YES){
                 $courseGroupId = $params['courseCode'] == Course::SECONDARY ? CourseGroup::SEC_ODE_GROUP : CourseGroup::SR_SEC_ODE_GROUP;
