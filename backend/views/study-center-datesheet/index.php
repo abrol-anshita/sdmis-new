@@ -18,7 +18,6 @@
 
    // echo '<pre>'; print_r($dataProvider);die;
    
-   $this->registerJs("SubjectExpertController.createUpdate()");
    ?>
 <!-- Main container -->
 <?= \backend\widgets\breadcrumb\BreadcrumbWidget::widget() ?>

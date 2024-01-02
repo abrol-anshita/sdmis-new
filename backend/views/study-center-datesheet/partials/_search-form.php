@@ -2,11 +2,11 @@
 $searchParams = Yii::$app->request->queryParams;
 $form = \yii\bootstrap\ActiveForm::begin([
             'id' => 'userSearchForm',
-            'action' => \yii\helpers\Url::toRoute(['subject-expert/index']),
+            'action' => \yii\helpers\Url::toRoute(['study-center-datesheet/index']),
             'method' => 'GET',
         ]);
 
-$showSearchCls = (isset($searchParams['SubjectExpertSearch']) && array_filter($searchParams['SubjectExpertSearch'])) ? "" : "hide";
+$showSearchCls = (isset($searchParams['StudyCenterDatesheetSearch']) && array_filter($searchParams['StudyCenterDatesheetSearch'])) ? "" : "hide";
 $studyCenterParams = [];
 if (Yii::$app->user->hasRegionalCenterRole()) {
     $studyCenterParams['regionalCenterCode'] = $regionalCenterCode;
@@ -86,7 +86,7 @@ $studyCenterList = common\models\StudyCenter::getStudyCenterDropdown($studyCente
         <div class="action-button">
             <div class="adm-c-button cml-10">
                <?= \yii\helpers\Html::submitButton('Search', ['class' => 'btn theme-button adm-u-pad15_22 text-light mb-1', 'type' => 'submit']) ?>
-               <a href="<?= yii\helpers\Url::toRoute(['subject-expert/index']) ?>" class="btn btn-dark  adm-u-pad15_22 mb-1">Reset</a>
+               <a href="<?= yii\helpers\Url::toRoute(['study-center-datesheet/index']) ?>" class="btn btn-dark  adm-u-pad15_22 mb-1">Reset</a>
             </div>
         </diV>
      </div>
