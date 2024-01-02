@@ -981,6 +981,18 @@ class AdminSidebarWidget extends Widget
                 'name' => 'ODE Attendance Report',
                 'target' => '_blank',
             ],
+            'study_center_datesheet' => [
+                'icon' => 'fa fa-graduation-cap',
+                'url' => 'javascript:void()',
+                'name' => 'Study Center Datesheet',
+                'children' => [
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/study-center-datesheet/index']),
+                        'name' => 'Summary',
+                    ],
+                ],
+            ],
         ];
     }
 
@@ -1895,6 +1907,18 @@ class AdminSidebarWidget extends Widget
                         'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/dashboard-notification/index']),
                         'name' => 'Notification',
+                    ],
+                ],
+            ],
+            'study_center_datesheet' => [
+                'icon' => 'fa fa-graduation-cap',
+                'url' => 'javascript:void()',
+                'name' => 'Study Center Datesheet',
+                'children' => [
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/study-center-datesheet/index']),
+                        'name' => 'Summary',
                     ],
                 ],
             ],
@@ -2921,6 +2945,23 @@ class AdminSidebarWidget extends Widget
                         'url' => Url::toRoute(['/study-centre-subject/study-centre-subject-save']),
                         'name' => 'Vocational Subjects',
                     ],
+                ],
+            ];
+            $this->menu['study_center_datesheet'] = [
+                'icon' => 'fa fa-graduation-cap',
+                'url' => 'javascript:void()',
+                'name' => 'Study Center Datesheet',
+                'children' => [
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/study-center-datesheet/index']),
+                        'name' => 'Summary',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/study-center-datesheet/upload']),
+                        'name' => 'Upload Datesheet',
+                    ]
                 ],
             ];
         }

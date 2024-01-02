@@ -44,6 +44,8 @@ use Yii;
  * @property string|null $tma_receiving_end_date
  * @property string|null $tma_receiving_start_date_rc
  * @property string|null $tma_receiving_end_date_rc
+ * @property string|null $datesheet_upload_start_date
+ * @property string|null $datesheet_upload_end_date
  *
  * @property AcademicYear $academicYearCode
  * @property Block $blockCode
@@ -68,12 +70,12 @@ class BlockDate extends \yii\db\ActiveRecord
         return [
             [['stream_code', 'block_code', 'academic_year_code', 'start_date', 'end_date', 'extension_date', 'last_confirm_date', 'last_payment_date', 'exam_fee_start_date', 'exam_fee_end_date', 'exam_fee_extended_date', 'exam_data_download_date', 'exam_year', 'exam_month', 'exam_valid_from', 'exam_valid_upto'], 'required'],
             [['stream_code', 'block_code', 'academic_year_code', 'exam_year', 'exam_month', 'is_active', 'is_deleted', 'created_on', 'created_by', 'modified_on', 'modified_by'], 'integer'],
-            [['start_date', 'end_date', 'extension_date', 'last_confirm_date', 'last_payment_date', 'last_verification_date', 'ondemand_start_date', 'ondemand_end_date', 'exam_fee_start_date', 'exam_fee_end_date', 'exam_fee_extended_date', 'exam_data_download_date', 'last_document_upload_date', 'tma_fee_start_date', 'tma_fee_end_date', 'tma_fee_extended_date', 'exam_valid_from', 'exam_valid_upto', 'tma_start_date_ai', 'tma_end_date_ai', 'tma_start_date_rc', 'tma_end_date_rc', 'tma_receiving_start_date', 'tma_receiving_end_date', 'tma_receiving_start_date_rc', 'tma_receiving_end_date_rc'], 'safe'],
+            [['start_date', 'end_date', 'extension_date', 'last_confirm_date', 'last_payment_date', 'last_verification_date', 'ondemand_start_date', 'ondemand_end_date', 'exam_fee_start_date', 'exam_fee_end_date', 'exam_fee_extended_date', 'exam_data_download_date', 'last_document_upload_date', 'tma_fee_start_date', 'tma_fee_end_date', 'tma_fee_extended_date', 'exam_valid_from', 'exam_valid_upto', 'tma_start_date_ai', 'tma_end_date_ai', 'tma_start_date_rc', 'tma_end_date_rc', 'tma_receiving_start_date', 'tma_receiving_end_date', 'tma_receiving_start_date_rc', 'tma_receiving_end_date_rc', 'datesheet_upload_start_date', 'datesheet_upload_end_date'], 'safe'],
             [['block_code', 'academic_year_code'], 'unique', 'targetAttribute' => ['block_code', 'academic_year_code']],
-            [['academic_year_code'], 'exist', 'skipOnError' => true, 'targetClass' => AcademicYear::className(), 'targetAttribute' => ['academic_year_code' => 'code']],
-            [['block_code', 'stream_code'], 'exist', 'skipOnError' => true, 'targetClass' => Block::className(), 'targetAttribute' => ['block_code' => 'code', 'stream_code' => 'stream_code']],
-            [['created_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['created_by' => 'id']],
-            [['modified_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['modified_by' => 'id']],
+            [['academic_year_code'], 'exist', 'skipOnError' => true, 'targetClass' => AcademicYear::class, 'targetAttribute' => ['academic_year_code' => 'code']],
+            [['block_code', 'stream_code'], 'exist', 'skipOnError' => true, 'targetClass' => Block::class, 'targetAttribute' => ['block_code' => 'code', 'stream_code' => 'stream_code']],
+            [['created_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::class, 'targetAttribute' => ['created_by' => 'id']],
+            [['modified_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::class, 'targetAttribute' => ['modified_by' => 'id']],
         ];
     }
 
@@ -120,6 +122,8 @@ class BlockDate extends \yii\db\ActiveRecord
             'tma_receiving_end_date' => 'Tma Receiving End Date',
             'tma_receiving_start_date_rc' => 'Tma Receiving Start Date Rc',
             'tma_receiving_end_date_rc' => 'Tma Receiving End Date Rc',
+            'datesheet_upload_start_date' => 'Datesheet Upload Start Date',
+            'datesheet_upload_end_date' => 'Datesheet Upload End Date',
         ];
     }
 
@@ -130,7 +134,7 @@ class BlockDate extends \yii\db\ActiveRecord
      */
     public function getAcademicYearCode()
     {
-        return $this->hasOne(AcademicYear::className(), ['code' => 'academic_year_code']);
+        return $this->hasOne(AcademicYear::class, ['code' => 'academic_year_code']);
     }
 
     /**
@@ -140,7 +144,7 @@ class BlockDate extends \yii\db\ActiveRecord
      */
     public function getBlockCode()
     {
-        return $this->hasOne(Block::className(), ['code' => 'block_code', 'stream_code' => 'stream_code']);
+        return $this->hasOne(Block::class, ['code' => 'block_code', 'stream_code' => 'stream_code']);
     }
 
     /**
@@ -150,7 +154,7 @@ class BlockDate extends \yii\db\ActiveRecord
      */
     public function getCreatedBy()
     {
-        return $this->hasOne(User::className(), ['id' => 'created_by']);
+        return $this->hasOne(User::class, ['id' => 'created_by']);
     }
 
     /**
@@ -160,6 +164,6 @@ class BlockDate extends \yii\db\ActiveRecord
      */
     public function getModifiedBy()
     {
-        return $this->hasOne(User::className(), ['id' => 'modified_by']);
+        return $this->hasOne(User::class, ['id' => 'modified_by']);
     }
 }
