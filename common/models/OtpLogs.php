@@ -111,31 +111,31 @@ class OtpLogs extends BaseOtpLogs {
             throw new \components\exceptions\AppException('Type can\'t be empty or Invalid Type');
         }
         try {
-            $model = OtpLogs::findByType($type, [
-                'sentTo' => $sentTo,
-                'isVerified' => OtpLogs::NOT_VERIFIED,
-                'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
-            ]);
+            // $model = OtpLogs::findByType($type, [
+            //     'sentTo' => $sentTo,
+            //     'isVerified' => OtpLogs::NOT_VERIFIED,
+            //     'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+            // ]);
 
-            if ($model !== null) {
+            // if ($model !== null) {
                 
-                $otpTime = self::VALIDATION_TIME;
-                $currentTime = time();
-                $createdTime = $model->created_on;
-                $diff = round(abs($currentTime - $createdTime) / 60, 2);
-                if ($diff < $otpTime) {
-                    throw new \components\exceptions\AppException("Please wait for " . ($otpTime - $diff) . ' minutes.');
-                }
-            }
+            //     $otpTime = self::VALIDATION_TIME;
+            //     $currentTime = time();
+            //     $createdTime = $model->created_on;
+            //     $diff = round(abs($currentTime - $createdTime) / 60, 2);
+            //     if ($diff < $otpTime) {
+            //         throw new \components\exceptions\AppException("Please wait for " . ($otpTime - $diff) . ' minutes.');
+            //     }
+            // }
 
-            if ($model === null) {
+            // if ($model === null) {
                 $model = new \common\models\OtpLogs();
                 $model->otp_type = $type;
                 $model->sent_to = $sentTo;
                 $model->otp = (string) mt_rand(100000, 1000000);
-            }
-            $model->created_on = time();
-            $model->modified_on = time();
+            // }
+            // $model->created_on = time();
+            // $model->modified_on = time();
 
             if (!$model->save()) {
                 throw new \components\exceptions\AppException(\components\Helper::convertModelErrorsToString($model->errors));
