@@ -128,8 +128,11 @@ class StudyCenterDatesheet extends BaseStudyCenterDatesheet
         if ($file->saveAs($filePath)) {
 
             $options = [
+                'studyCenterDatesheetFile' => true,
+                'folder' =>  \Yii::$app->params['amazons3.bucket.datesheet.dir']. '/' . date('Y/') . $this->block_code,
                 'ProcessLocalFile' => true,
                 'RenameFile' => true,
+                'RenamePrefix' => StudyCenter::getCode($this->study_center_id)
             ];
             $filePath = \Yii::getAlias('@webroot') . \Yii::$app->params['upload.baseHttpPath.relative'] . '/' . \Yii::$app->params['upload.dir.tempFolderName'] . '/' . $fileName;
 
