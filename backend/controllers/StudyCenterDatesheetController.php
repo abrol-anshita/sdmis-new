@@ -88,7 +88,7 @@ class StudyCenterDatesheetController extends AdminController
         if (Yii::$app->request->isPost) {
             // $postData = Yii::$app->request->post();
             $model->study_center_id = $this->studyCenterId;
-            $model->academic_year_code = AcademicYear::getActiveAcademicYearCode(Stream::STREAM_5CODE);
+            $model->academic_year_code = $academic_year_code;
             $model->stream_code = Stream::STREAM_5CODE;
             $model->block_code = Block::STREAM_5BLOCK_1_CODE;
             $model->datesheet_media = UploadedFile::getInstance($model, 'datesheet_media');

@@ -8,7 +8,7 @@ $form = \yii\bootstrap\ActiveForm::begin([
 
 $showSearchCls = (isset($searchParams['SubjectExpertSearch']) && array_filter($searchParams['SubjectExpertSearch'])) ? "" : "hide";
 $studyCenterParams = [];
-if (Yii::$app->user->regionalCenterRole()) {
+if (Yii::$app->user->hasRegionalCenterRole()) {
     $studyCenterParams['regionalCenterCode'] = $regionalCenterCode;
 }
 $studyCenterList = common\models\StudyCenter::getStudyCenterDropdown($studyCenterParams);

@@ -68,7 +68,7 @@ class StudyCenterDatesheetSearch extends StudyCenter
 
         $this->load($params);
 
-        if (Yii::$app->user->regionalCenterRole()) {
+        if (Yii::$app->user->hasRegionalCenterRole()) {
             $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
             if (empty($userConnectionModel) || empty($userConnectionModel['regional_code'])) {
                 throw new AppException('Not a valid user');
