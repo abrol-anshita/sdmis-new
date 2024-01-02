@@ -11,6 +11,7 @@ use common\models\Eservice;
 use common\models\StudentEservice;
 use common\models\MstEvent;
 use common\models\AcademicYear;
+use common\models\Course;
 use \common\models\StudentSubject;
 use yii\helpers\Html;
 
@@ -666,6 +667,21 @@ $this->title = 'Dashboard';
                                             </ul> 
                                         </div>
                                     </div>
+                                    <?php if ($studentModel->application_status === \common\models\Student::APPLICATION_STATUS_APPROVED && $studentModel->course_code == Course::CATEGORY_OBE): 
+                                        echo $this->render('./partials/_view_datesheet_modal.php', ['studentModel' => $studentModel]);
+                                    ?>
+                                    <div class="counters__wrapper__main--tile clr4"> 
+                                        <div class="counters__wrapper__main--tile--icon"><span class="fa fa-print"></span></div>
+                                        <div class="counters__wrapper__main--tile--title">
+                                           Datesheet
+                                        </div>
+                                        <div class="counters__wrapper__main--tile__action">
+                                            <ul>
+                                                <li><a class="counters__wrapper__main--tile__action--item" href="javascript:void(0)" onclick="$('#viewPdfModal').modal('show');"><span class="fa fa-eye"></span> View</a></li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    <?php endif; ?>
                                     <!-- The Modal for AKAM Mobile App -->
                                     <div class="modal__wrapper">
                                         <!-- The Modal -->
