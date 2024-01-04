@@ -217,6 +217,7 @@ class RegistrationForm extends \yii\base\Model
     const SCENARIO_PASSWORD_VERIFICATION = 'passwordVerification';
     const SCENARIO_SELECT_AI_TYPE = 'selectAiType';
     const IDENTITY_TYPE_ITI_REG_NO = 'iti_registration_no';
+    const IDENTITY_TYPE_ODISHA_ITI = 'odisha-iti';
 
     const PROJECT_PASSWORD = 'Project@123';
     const PROJECT_PASSWORD_TEJASWINI = 'Tej@sw1ni@1978#';

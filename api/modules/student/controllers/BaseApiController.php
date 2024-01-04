@@ -99,6 +99,23 @@ class BaseApiController extends \yii\rest\Controller
         return \yii\helpers\ArrayHelper::merge(['code' => $code], $errorMsg);
     }
 
+    protected function setPostData() 
+    {
+        if ($this->encryption && Yii::$app->request->isPost && Yii::$app->controller->action->id != 'upload') {
+            $string = Yii::$app->request->post('data');
+            if (!isset($string) || empty($string)) {
+                $this->asJson([
+                    'code' => 'ERR001',
+                ]);
+
+                return false;
+            }
+            $postdata = $this->decryption($string);
+            Yii::$app->request->setBodyParams($postdata);
+        }
+        return true;
+    }
+
     protected function encryption($data = [])
     {
         return (!empty($data) && $this->encryption) ? \Yii::$app->webserviceSecure->encrypt(json_encode($data)) : $data;
