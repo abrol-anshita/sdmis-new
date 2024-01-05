@@ -243,7 +243,7 @@ class StudentResultCorrection extends BaseStudentResultCorrection
                     $model->created_by = $studentId;
                     $model->status = $status;
                     $model->exam_year = \common\models\AcademicYear::getActiveAcademicYearCode(\common\models\Stream::STREAM_1CODE);
-                    $model->exam_block = \common\models\Block::BLOCK_1CODE;
+                    $model->exam_block = \common\models\Block::BLOCK_2CODE;
                     $existSameEntry = self::findByStudentId($studentId, [
                                 'resultCorrectionId' => $val->result_correction_id,
                                 'studentFeeId' => $studentFeeId,
@@ -266,7 +266,7 @@ class StudentResultCorrection extends BaseStudentResultCorrection
         }
     }
     
-     public static function generateRequestId($resultCorrectionId, $id)
+    public static function generateRequestId($resultCorrectionId, $id)
     {
         $transaction = \Yii::$app->db->beginTransaction();
         $year = date("y");
@@ -288,7 +288,6 @@ class StudentResultCorrection extends BaseStudentResultCorrection
         return true;
     }
     
-    
     private static function sendReceiptEmail($studentResultCorrectionId, $resultCorrectionId)
     {
         if (\Yii::$app->id == "app-frontend") {
@@ -298,6 +297,7 @@ class StudentResultCorrection extends BaseStudentResultCorrection
             (new \components\EmailComponent)->sendResultCorrectionChangeSuccessEmail($studentResultCorrectionId);
         }
     }
+    
     public static function getStudentResultCorrection($studentId)
     {
         $params = [
@@ -316,6 +316,7 @@ class StudentResultCorrection extends BaseStudentResultCorrection
         
         return $studentResultCorrectionModel;
     }
+    
     public static function getTransactionDetails($guid)
     {
         $params = [
@@ -334,6 +335,7 @@ class StudentResultCorrection extends BaseStudentResultCorrection
         $result = self::findByParams($params);
         return $result;
     }
+    
     public function saveNotification($data)
     {
         try {

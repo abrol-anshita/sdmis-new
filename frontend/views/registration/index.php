@@ -25,7 +25,7 @@ $courseDropdown =   \common\models\Course::getCourseDropdown();
 //echo components\Helper::buildUrl("registration/index", ['token' => $token]);exit;
 $getParams = Yii::$app->request->get();
 $getParams['token'] = $token;
-if(!empty($getParams) && $getParams['special_category'] == Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY ){
+if(!empty($getParams) && isset($getParams['special_category']) && $getParams['special_category'] == Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY ){
     $courseDropdown =  array(common\models\Course::SENIOR_SECONDARY => 'Senior Secondary');
 } 
 ?>
