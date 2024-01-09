@@ -387,7 +387,34 @@ class AuthItem extends BaseAuthItem
     const STUDENT_SUBJECT_TMA_LOG = 'STUDENT_SUBJECT_TMA_LOG';
     const STUDENT_SUBJECT_TMA_LOG_VIEW = 'STUDENT_SUBJECT_TMA_LOG_VIEW';
     const TMA_LIST = 'TMA_LIST';
-
+   
+    const STUDENT_ALL_ACTIVITY = 'STUDENT_ALL_ACTIVITY';
+    const STUDENT_ATTENDANCE = 'STUDENT_ATTENDANCE';
+    const STUDENT_EXPORT = 'STUDENT_EXPORT';
+    const STUDENT_PHOTO = 'STUDENT_PHOTO';
+    const STUDENT_RESULT_ENTRY = 'STUDENT_RESULT_ENTRY';
+    const STUDENT_RESULT_SUMMARY = 'STUDENT_RESULT_SUMMARY';
+    const STUDENT_ACTIVITY_REPORT = 'STUDENT_ACTIVITY_REPORT';
+    const STUDENT_SEND_MESSAGE = 'STUDENT_SEND_MESSAGE';
+    const STUDENT_SEND_EMAIL = 'STUDENT_SEND_EMAIL';
+    const STUDENT_SECRECY = 'STUDENT_SECRECY';
+    const STUDENT_TOC = 'STUDENT_TOC';
+    const STUDENT_ADMISSION_EXPORT = 'STUDENT_ADMISSION_EXPORT';
+    const STUDENT_TMA_ARCHIEVED_LIST = 'STUDENT_TMA_ARCHIEVED_LIST';
+    const STUDENT_TRAIT_TMA_MARKS = 'STUDENT_TRAIT_TMA_MARKS';
+    const STUDENT_TMA_MARKS = 'STUDENT_TRAIT_TMA_MARKS';
+    const STUDENT_TMA_LATE_FEE_LIST = 'STUDENT_TMA_LATE_FEE_LIST';
+    const STUDENT_TMA_RECIEVED_LIST = 'STUDENT_TMA_RECIEVED_LIST';
+    const STUDENT_TMA_ARCHIVED_RECIEVED_LIST = 'STUDENT_TMA_ARCHIVED_RECIEVED_LIST';
+    const STUDENT_TMA_REPORT = 'STUDENT_TMA_REPORT';
+    const STUDENT_TMA_PREVIOUS_REPORT = 'STUDENT_TMA_PREVIOUS_REPORT';
+    const STUDENT_TMA_LATE_FEE_REPORT = 'STUDENT_TMA_LATE_FEE_REPORT';
+    const STUDENT_TMA_SUBJECT_LIST = 'STUDENT_TMA_SUBJECT_LIST';
+    const STUDENT_TMA_MAPPED_SUBJECT_LIST = 'STUDENT_TMA_MAPPED_SUBJECT_LIST';
+    const RC_AND_AI_WISE_RE_ALLOCATE_TMA = 'RC_AND_AI_WISE_RE_ALLOCATE_TMA';
+    const TMA_STUDENT_RE_ALLOCATION_SUBJECT_LIST = 'TMA_STUDENT_RE_ALLOCATION_SUBJECT_LIST';
+    const STUDENT_TMA_LATE_FEE_RECIEVED_LIST = 'STUDENT_TMA_LATE_FEE_RECIEVED_LIST';
+    
     const VIDEO_GALLERY = 'VIDEO_GALLERY';
     const VIDEO_GALLERY_VIEW = 'VIDEO_GALLERY_VIEW';
     const VIDEO_GALLERY_EDIT = 'VIDEO_GALLERY_EDIT';
@@ -990,6 +1017,32 @@ class AuthItem extends BaseAuthItem
             self::ASSIGN_USER => 'Assign User',
             self::VIEW_STUDENT_VIDEO_SCREEN => 'View Video Screen',
             self::APPROVE_REJECT_VIDEO => 'Approve Reject Video',
+            self::STUDENT_ACTIVITY => 'Student Activity',
+            self::STUDENT_ALL_ACTIVITY => 'Student All Activity',
+            self::STUDENT_ATTENDANCE => 'Student Attendance',
+            self::STUDENT_EXPORT => 'Student Export',
+            self::STUDENT_PHOTO => 'Student Photo',
+            self::STUDENT_RESULT_ENTRY => 'Student Result Entry',
+            self::STUDENT_RESULT_SUMMARY => 'Student Result Summary',
+            self::STUDENT_ACTIVITY_REPORT => 'Student Activity Report',
+            self::STUDENT_SEND_MESSAGE => 'Student Send Message',
+            self::STUDENT_SEND_EMAIL => 'Student Send Email',
+            self::STUDENT_SECRECY => 'StudentSecrecy',
+            self::STUDENT_TOC => 'Student Toc',
+            self::STUDENT_ADMISSION_EXPORT => 'Student Admission Export',
+            self::STUDENT_TMA_MARKS => 'Student Tma Marks',
+            self::STUDENT_TMA_ARCHIEVED_LIST => 'Student Tma Archieved List',
+            self::STUDENT_TMA_LATE_FEE_LIST => 'Student Tma Late Fee List',
+            self::STUDENT_TMA_RECIEVED_LIST => 'Student Tma Recieved List',
+            self::STUDENT_TMA_ARCHIVED_RECIEVED_LIST => 'Student Tma Archieved Recieved List',
+            self::STUDENT_TMA_LATE_FEE_RECIEVED_LIST => 'Student Tma Late Fee Recieved List',
+            self::STUDENT_TMA_REPORT => 'Student Tma Report',
+            self::STUDENT_TMA_PREVIOUS_REPORT => 'Student Tma Previous Report',
+            self::STUDENT_TMA_LATE_FEE_REPORT => 'Student Tma Late Fee Report',
+            self::STUDENT_TMA_SUBJECT_LIST => 'Student Tma Subject List',
+            self::STUDENT_TMA_MAPPED_SUBJECT_LIST => 'Student Tma Mapped Subject List',
+            self::RC_AND_AI_WISE_RE_ALLOCATE_TMA => 'Rc and Ai Wise Reallocate Tma',
+            self::TMA_STUDENT_RE_ALLOCATION_SUBJECT_LIST => 'Tma Student Reallocation Subject List'
         ];
 
         return !empty($key) ? $permission[$key] : $permission;
