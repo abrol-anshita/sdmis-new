@@ -45,7 +45,7 @@ $form = ActiveForm::begin([
                                                     'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
                                                     'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
 
-                                                ->dropDownList(\common\models\StudentSubject::getStudentSubject(Yii::$app->student->identity->id,['isAppear'=>TRUE]), ['class' => 'chzn-search chznSearchSingle', 'prompt' => "Choose Subject"])
+                                                ->dropDownList(\common\models\StudentSubject::getStudentSubject(Yii::$app->student->identity->id,['isAppear'=>TRUE]), ['class' => 'chzn-search chznSearchSingle subject', 'prompt' => "Choose Subject"])
                                                 ->label('<span class="is__form__label--title">Select Subject</span>');
                                             ?>
                                         </div>
@@ -54,7 +54,7 @@ $form = ActiveForm::begin([
                                                 $form->field($model, 'result_correction', [
                                                     'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
                                                     'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                                                ->dropDownList(\common\models\ResultCorrection::getList(), ['class' => 'chzn-search chznSearchSingle','prompt' => "Choose Correction Type"])
+                                                ->dropDownList(\common\models\ResultCorrection::getList(), ['class' => 'chzn-search chznSearchSingle correction','prompt' => "Choose Correction Type"])
                                                 ->label('<span class="is__form__label--title">Select Correction Type</span>');
                                             ?>
                                         </div>

@@ -257,4 +257,14 @@ class ResultCorrectionController extends AppController
         ]);
     }
     
+    function actionCorrectionType(){
+        $subject = Yii::$app->request->post('subject');
+        $params = [                
+                'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,                
+            ];
+        $subject = \common\models\Subject::findByCode($subject,$params);
+        $practical =  $subject->is_practical;
+        $template = $this->renderPartial('/result-correction/partials/_dropdown.php', ['status' => $practical, 'prompt' => 'Choose Correction Type']);
+                return \components\Helper::outputJsonResponse(['success' => 1, 'template' => $template]);             
+                    }   
 }

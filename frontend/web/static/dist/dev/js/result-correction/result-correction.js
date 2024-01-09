@@ -39,7 +39,7 @@ ResultCorrectionController.CreateUpdate = (function ($) {
     
     var attachEvents = function () {
         getSendOtp();
-       
+        getCorrection();
     };
     
     
@@ -242,6 +242,31 @@ ResultCorrectionController.CreateUpdate = (function ($) {
         });
     }
     
+    function getCorrection() { 
+            $('.subject').on('change', function (e) {
+                e.preventDefault();
+                var elem = $(this);
+                var subject = elem.val();
+                if (subject === "") {
+                    $(".correction").val('');
+                    $(".correction").trigger("chosen:updated");
+                    return;
+                }
+
+                $.ajax({type: 'post',
+                    url: baseHttpPath + '/result-correction/correction-type',
+                    dataType: 'json',
+                    data: {subject: subject, _csrf: yii.getCsrfToken()},
+                    success: function (data, textStatus, jqXHR) {
+                        if (data.success == "1") {
+                            $(".correction").html(data.template);
+                            $(".correction").trigger("chosen:updated");
+                        }
+                    }
+                    
+                });
+            });
+        }
     return {
         init: function () {
             attachEvents();
