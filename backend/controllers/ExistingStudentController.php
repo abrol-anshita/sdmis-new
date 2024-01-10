@@ -20,15 +20,18 @@ class ExistingStudentController extends AdminController
 {
     public function beforeAction($action)
     {
-        if (!Yii::$app->user->hasAdminRole()) {
-            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
-        }
+//        if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole()) {
+//            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+//        }
 
         return parent::beforeAction($action);
     }
 
     public function actionIndex()
     {
+        if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole()) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $searchModel = new \common\models\search\ExistingStudentSearch;
         $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
         return $this->render('index', [
@@ -39,6 +42,9 @@ class ExistingStudentController extends AdminController
 
     public function actionView($enrollment)
     {
+        if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole()) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $model = $this->findByModel($enrollment);
         return $this->render('view', [
                     'student' => $model,
@@ -47,6 +53,9 @@ class ExistingStudentController extends AdminController
 
     public function actionUpdate($enrollment)
     {
+        if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole()) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $model = $this->findByModel($enrollment, ['resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT]);
         if (Yii::$app->request->isPost) {
             $postData = Yii::$app->request->post();
@@ -92,6 +101,12 @@ class ExistingStudentController extends AdminController
     
     public function actionTmaList()
     {
+        if (!Yii::$app->user->hasAdminRole()
+                && !Yii::$app->user->hasSubAdminRole()
+                && !Yii::$app->user->hasStudyCenterRole()
+                && !Yii::$app->user->hasRcExaminationRole()) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
+        }
         $this->_checkTMAEntry();
         $searchModel = new \common\models\search\ExistingStudentTmaSearch();
         $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
@@ -105,6 +120,12 @@ class ExistingStudentController extends AdminController
     
     private function _checkTMAEntry()
     {
+        if (!Yii::$app->user->hasAdminRole()
+                && !Yii::$app->user->hasSubAdminRole()
+                && !Yii::$app->user->hasStudyCenterRole()
+                && !Yii::$app->user->hasRcExaminationRole()) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
+        }
         return $entryOpen = true;
         if (Yii::$app->user->hasStudyCenterRole())
         {       
@@ -122,6 +143,12 @@ class ExistingStudentController extends AdminController
     
     public function actionUpdateTmaMarks()
     {
+        if (!Yii::$app->user->hasAdminRole()
+                && !Yii::$app->user->hasSubAdminRole()
+                && !Yii::$app->user->hasStudyCenterRole()
+                && !Yii::$app->user->hasRcExaminationRole()) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
+        }
         // Stopping TMA Entry for AIs for the time being
         $this->_checkTMAEntry();
         $postParams = Yii::$app->request->post();
