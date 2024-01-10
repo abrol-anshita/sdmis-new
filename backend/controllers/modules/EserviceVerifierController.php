@@ -4,6 +4,7 @@ namespace backend\controllers\modules;
 
 use Yii;
 use backend\controllers\StudentEserviceController;
+use common\models\AuthItem;
 /**
  * Description of EserviceVerifierController
  *
@@ -13,7 +14,7 @@ class EserviceVerifierController extends StudentEserviceController
 {
     public function beforeAction($action)
     {
-        if (!Yii::$app->user->hasVerifierRole() && !Yii::$app->user->hasStudentEserviceVerifierRole() && !Yii::$app->user->hasStudentEserviceViewerRole()) {
+        if (!Yii::$app->user->hasVerifierRole() && !Yii::$app->user->hasStudentEserviceVerifierRole() && !Yii::$app->user->hasStudentEserviceViewerRole() && !Yii::$app->user->hasModulePermission(AuthItem::ESERVICE_VERIFIER)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
 
