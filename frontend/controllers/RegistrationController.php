@@ -204,16 +204,7 @@ class RegistrationController extends AppController
         $model->validate_otp = 1;
         
         $courseCode = null;
-        if (!empty($this->_studentModel->guid)) {
-            $courseCode = $this->_studentModel->course_code;
-            $model->loadBasicDetails();
-            $model->loadAddressDetails($this->studentId);
-        } else {
-            $courseCode = $indexList['course_code'];
-            $model->setBasicDetailAttributes($indexList);
-        }
-        
-         // Basic Check for AI registration
+           // Basic Check for AI registration
         $token = null;
         $aiUserInfo = $this->_validateAiRegistration();
         $model->is_ai_register = Student::IS_AI_REGISTER_NO;
@@ -254,6 +245,20 @@ class RegistrationController extends AppController
             }
         }
         
+        if (!empty($this->_studentModel->guid)) {
+            $courseCode = $this->_studentModel->course_code;
+            $model->loadBasicDetails();
+            $model->loadAddressDetails($this->studentId);
+        } else {
+            $courseCode = $indexList['course_code'];
+            if(!empty($token)){
+                $indexList['token'] = $token;
+            }
+            $model->setBasicDetailAttributes($indexList);
+        }
+        
+      
+        
         if ($model->existing_learner == Student::IS_EXISTING_LEARNER_YES) {
             $model->scenario = RegistrationForm::SCENARIO_EXISTING_LEARNER;
         }else {
@@ -264,16 +269,16 @@ class RegistrationController extends AppController
             $model->validate_otp = 0;
         }
         
-       if($model->is_special_category == Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY){
-            $model->category = \common\models\ListType::GENERAL_CATEGORY;
-            $model->ex_serviceman = 0;
-            $model->disability = \common\models\ListType::DISABILITY_NOT_APPLICABLE;
-            $model->orphan = \common\models\ListType::ORPHAN_NOT_APPLICABLE;;
-            $model->guardian_name = 'na';
-            $model->study_medium = \common\models\Medium::ENGLISH;
-            $model->part_admission = \common\models\ListType::PART_ADMISSION_NO;
-            $model->previous_qualification = \common\models\ListType::PREV_QUAL_X;
-        }
+//       if($model->is_special_category == Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY){
+//            $model->category = \common\models\ListType::GENERAL_CATEGORY;
+//            $model->ex_serviceman = 0;
+//            $model->disability = \common\models\ListType::DISABILITY_NOT_APPLICABLE;
+//            $model->orphan = \common\models\ListType::ORPHAN_NOT_APPLICABLE;;
+//            $model->guardian_name = 'na';
+//            $model->study_medium = \common\models\Medium::ENGLISH;
+//            $model->part_admission = \common\models\ListType::PART_ADMISSION_NO;
+//            $model->previous_qualification = \common\models\ListType::PREV_QUAL_X;
+//        }
         
         $model->form_step = !Yii::$app->student->isGuest ? $this->_studentModel->form_step : 0;
         if (Yii::$app->request->isPost) {

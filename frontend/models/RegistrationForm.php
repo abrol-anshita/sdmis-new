@@ -867,8 +867,34 @@ class RegistrationForm extends \yii\base\Model
         if ($this->identity_type == self::IDENTITY_TYPE_ITI_REG_NO) {
             $this->setDetailsFromITIApi();
         }
+        
+        if ($this->is_special_category == Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY) {
+            if(isset($list['token']) && !empty($list['token'])){
+                $aiRegister = 1;
+            }else{
+                $aiRegister = 0;
+            }
+            $this->_setAgniveerData($aiRegister);
+        }
     }
 
+    private function _setAgniveerData($aiRegister){
+        if($aiRegister == 1){
+            $this->mobile_no = Student::generateMobileNumber($this->is_special_category);
+            $this->email = $this->mobile_no.'@nios.ac.in';
+        }
+        
+        $this->category = \common\models\ListType::GENERAL_CATEGORY;
+        $this->ex_serviceman = 0;
+        $this->disability = \common\models\ListType::DISABILITY_NOT_APPLICABLE;
+        $this->orphan = \common\models\ListType::ORPHAN_NOT_APPLICABLE;;
+        $this->guardian_name = 'na';
+        $this->study_medium = \common\models\Medium::ENGLISH;
+        $this->part_admission = \common\models\ListType::PART_ADMISSION_NO;
+        $this->previous_qualification = \common\models\ListType::PREV_QUAL_X;
+        $this->previous_qualification_status = 1;
+    }
+    
     public function setDetailsFromITIApi()
     {
         $itiStudentApiObj = new \components\ITIStudentApi();
@@ -1194,7 +1220,7 @@ class RegistrationForm extends \yii\base\Model
         $student->course_code = $this->course_code;
         if (empty($student->guid)) {
             //            if($this->validate_otp == 0){
-            //                //$this->mobile_no = Student::generateMobileNumber($this->is_special_category);
+                            //$this->mobile_no = Student::generateMobileNumber($this->is_special_category);
             //                $this->mobile_no = '1111111111';
             //                $this->email = $this->mobile_no.'@nios.ac.in';
             //            }

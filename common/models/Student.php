@@ -971,6 +971,10 @@ class Student extends BaseStudent implements IdentityInterface
             $modelAQ->andWhere($tableName . '.admission_type =:admissionType', [':admissionType' => $params['admissionType']]);
         }
         
+        if (isset($params['isAiRegister'])) {
+            $modelAQ->andWhere($tableName . '.is_ai_register =:isAiRegister', [':isAiRegister' => $params['isAiRegister']]);
+        }
+        
         $rawSql = $modelAQ->createCommand()->getRawSql();
         if($rawSql == 'SELECT `student`.* FROM `student`'){
             throw new \components\exceptions\AppException('Student Model parameter empty case.');
@@ -2066,6 +2070,7 @@ class Student extends BaseStudent implements IdentityInterface
             $buildStr = $series[$specialCategory];
             $queryParams = [
                 'isSpecialCategory' => $specialCategory,
+                'isAiRegister' => 1
             ];
             $queryParams['selectCols'] = [
                     new \yii\db\Expression("CONCAT(IFNULL(max(mobile_no), '$buildStr')+1)  AS newMobileNo"),
@@ -2100,7 +2105,8 @@ class Student extends BaseStudent implements IdentityInterface
     
     public static function getMobileNoSeries(){
         return[
-            self::SPECIAL_CATEGORY_OOSC => 1111111110
+            self::SPECIAL_CATEGORY_OOSC => 1111111110,
+            self::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY => 8888888880
         ];
     }
     
