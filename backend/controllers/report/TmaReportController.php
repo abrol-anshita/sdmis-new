@@ -21,6 +21,9 @@ class TmaReportController extends AdminController
 
     public function actionTmaRecievedRcAi()
     {
+        if (!Yii::$app->user->can(AuthItem::TMA_RECIEVED_RC_AI)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $queryParams = Yii::$app->request->queryParams;
         $model = new TmaReports;
         $dataProvider = $model->searchTmaAiReport($queryParams);
@@ -32,6 +35,9 @@ class TmaReportController extends AdminController
 
     public function actionRegionWiseTmaReport()
     {
+        if (!Yii::$app->user->can(AuthItem::REGION_WISE_TMA_REPORT)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $queryParams = Yii::$app->request->queryParams;
         $model = new TmaReports;
         $dataProvider = $model->searchTmaTotalReport($queryParams);

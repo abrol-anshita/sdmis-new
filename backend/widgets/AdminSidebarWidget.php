@@ -3008,13 +3008,16 @@ class AdminSidebarWidget extends Widget
 
     private function studentEserviceEvalApproverMenu()
     {
-        return $this->menu = [
-            'student-eservices' => [
-                'icon' => 'fa fa-graduation-cap',
-                'url' => Url::toRoute(['/modules/eservice-maker']),
-                'name' => 'Student E-Services',
-            ],
-        ];
+        if (Yii::$app->user->hasModulePermission(AuthItem::MODULE_ESERVICE_MAKER)) {
+            $this->menu = [
+                'student-eservices' => [
+                    'icon' => 'fa fa-graduation-cap',
+                    'url' => Url::toRoute(['/modules/eservice-maker']),
+                    'name' => 'Student E-Services',
+                ],
+            ];
+        }
+        return $this->menu;
     }
 
     private function studentEserviceMakerMenu()

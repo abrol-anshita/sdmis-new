@@ -600,8 +600,28 @@ class AuthItem extends BaseAuthItem
     const PUBLIC_EXAM_ADMISSION_SUBJECT_WISE = 'PUBLIC_EXAM_ADMISSION_SUBJECT_WISE';
 
     const RECHECK_REVAL_REPORT = 'RECHECK_REVAL_REPORT';
+    const RECHECK_REPORT_PUBLIC_EXAM = 'RECHECK_REPORT_PUBLIC_EXAM';
+    const REEVAL_REPORT_PUBLIC_EXAM = 'REEVAL_REPORT_PUBLIC_EXAM';
+    const RECHECK_REPORT_ONDEMAND = 'RECHECK_REPORT_ONDEMAND';
+    const REEVAL_REPORT_ONDEMAND = 'REEVAL_REPORT_ONDEMAND';
+    const RECHECK_FEE_EXPORT = 'RECHECK_FEE_EXPORT';
+    const RECHECK_FEE_EXPORT_ONDEMAND = 'RECHECK_FEE_EXPORT_ONDEMAND';
+    const REEVAL_FEE_EXPORT_ONDEMAND = 'REEVAL_FEE_EXPORT_ONDEMAND';
+
     const STUDENT_REPORT = 'STUDENT_REPORT';
+    const REGIONAL_CENTER_WISE = 'REGIONAL_CENTER_WISE';
+    const REGIONAL_CENTER_WISE_EXPORT = 'REGIONAL_CENTER_WISE_EXPORT';
+    const RC_WISE_STUDENTS = 'RC_WISE_STUDENTS';
+    const RC_WISE_STUDENTS_EXPORT = 'RC_WISE_STUDENTS_EXPORT';
+    const SUBJECT_WISE_EXAM_FEE = 'SUBJECT_WISE_EXAM_FEE';
+    const SUBJECT_WISE_EXAM_FEE_EXPORT = 'SUBJECT_WISE_EXAM_FEE_EXPORT';
+    const ADMISSION = 'ADMISSION';
+    const EXPORT_ADMISSION = 'EXPORT_ADMISSION';
+    const PRINT_ADMISSION = 'PRINT_ADMISSION';
+    
     const TMA_REPORT = 'TMA_REPORT';
+    const TMA_RECIEVED_RC_AI = 'TMA_RECIEVED_RC_AI';
+    const REGION_WISE_TMA_REPORT = 'REGION_WISE_TMA_REPORT';
     
     const MODULE_NEPIA_MAKER = 'MODULE_NEPIA_MAKER';
     const NEPIA_MAKER_APPROVED_STUDENTS = 'NEPIA_MAKER_APPROVED_STUDENTS';
@@ -1628,8 +1648,30 @@ class AuthItem extends BaseAuthItem
                 self::PUBLIC_EXAM_ADMISSION_SUBJECT_WISE => ucwords(strtolower(str_replace('_', ' ', self::PUBLIC_EXAM_ADMISSION_SUBJECT_WISE))),
             ],
             self::RECHECK_REVAL_REPORT => [
-                
+                self::RECHECK_REPORT_PUBLIC_EXAM => ucwords(strtolower(str_replace('_', ' ', self::RECHECK_REPORT_PUBLIC_EXAM))),
+                self::REEVAL_REPORT_PUBLIC_EXAM => ucwords(strtolower(str_replace('_', ' ', self::REEVAL_REPORT_PUBLIC_EXAM))),
+                self::RECHECK_REPORT_ONDEMAND => ucwords(strtolower(str_replace('_', ' ', self::RECHECK_REPORT_ONDEMAND))),
+                self::REEVAL_REPORT_ONDEMAND => ucwords(strtolower(str_replace('_', ' ', self::REEVAL_REPORT_ONDEMAND))),
+                self::RECHECK_FEE_EXPORT => ucwords(strtolower(str_replace('_', ' ', self::RECHECK_FEE_EXPORT))),
+                self::RECHECK_FEE_EXPORT_ONDEMAND => ucwords(strtolower(str_replace('_', ' ', self::RECHECK_FEE_EXPORT_ONDEMAND))),
+                self::REEVAL_FEE_EXPORT_ONDEMAND => ucwords(strtolower(str_replace('_', ' ', self::REEVAL_FEE_EXPORT_ONDEMAND))),
             ],
+            self::STUDENT_REPORT => [
+                self::REGIONAL_CENTER_WISE => ucwords(strtolower(str_replace('_', ' ', self::REGIONAL_CENTER_WISE))),
+                self::REGIONAL_CENTER_WISE => ucwords(strtolower(str_replace('_', ' ', self::REGIONAL_CENTER_WISE))),
+                self::REGIONAL_CENTER_WISE_EXPORT => ucwords(strtolower(str_replace('_', ' ', self::REGIONAL_CENTER_WISE_EXPORT))),
+                self::RC_WISE_STUDENTS => ucwords(strtolower(str_replace('_', ' ', self::RC_WISE_STUDENTS))),
+                self::RC_WISE_STUDENTS_EXPORT => ucwords(strtolower(str_replace('_', ' ', self::RC_WISE_STUDENTS_EXPORT))),
+                self::SUBJECT_WISE_EXAM_FEE => ucwords(strtolower(str_replace('_', ' ', self::SUBJECT_WISE_EXAM_FEE))),
+                self::SUBJECT_WISE_EXAM_FEE_EXPORT => ucwords(strtolower(str_replace('_', ' ', self::SUBJECT_WISE_EXAM_FEE_EXPORT))),
+                self::ADMISSION => ucwords(strtolower(str_replace('_', ' ', self::ADMISSION))),
+                self::EXPORT_ADMISSION => ucwords(strtolower(str_replace('_', ' ', self::EXPORT_ADMISSION))),
+                self::PRINT_ADMISSION => ucwords(strtolower(str_replace('_', ' ', self::PRINT_ADMISSION))),
+            ],
+            self::TMA_REPORT => [
+                self::TMA_RECIEVED_RC_AI => ucwords(strtolower(str_replace('_', ' ', self::TMA_RECIEVED_RC_AI))),
+                self::REGION_WISE_TMA_REPORT => ucwords(strtolower(str_replace('_', ' ', self::REGION_WISE_TMA_REPORT))),
+            ]                
         ];
 
         return !empty($key) ? $permission[$key] : $permission;

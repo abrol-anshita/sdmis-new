@@ -39,6 +39,9 @@ class StudentReportsController extends \backend\controllers\AdminController
     
    public function actionRegionalCenterWise()
    {
+       if (!Yii::$app->user->can(AuthItem::REGIONAL_CENTER_WISE)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         ini_set("memory_limit", "-1");
         set_time_limit(0);
         $model = new \common\models\report\StudentReports;
@@ -56,6 +59,9 @@ class StudentReportsController extends \backend\controllers\AdminController
 
     public function actionRegionalCenterWiseExport()
     {
+        if (!Yii::$app->user->can(AuthItem::REGIONAL_CENTER_WISE_EXPORT)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         try {
             $model = new \common\models\report\StudentReports;
 
@@ -103,6 +109,9 @@ class StudentReportsController extends \backend\controllers\AdminController
 
     public function actionRcWiseStudents()
     {
+        if (!Yii::$app->user->can(AuthItem::RC_WISE_STUDENTS)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         ini_set("memory_limit", "-1");
         set_time_limit(0);
         $model = new \common\models\report\StudentReports;
@@ -120,6 +129,9 @@ class StudentReportsController extends \backend\controllers\AdminController
 
     public function actionRcWiseStudentsExport()
     {
+        if (!Yii::$app->user->can(AuthItem::RC_WISE_STUDENTS_EXPORT)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         try {
             $model = new \common\models\report\StudentReports;
 
@@ -165,6 +177,9 @@ class StudentReportsController extends \backend\controllers\AdminController
 
     public function actionSubjectWiseExamfee()
     {
+        if (!Yii::$app->user->can(AuthItem::SUBJECT_WISE_EXAM_FEE)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
          $model = new \common\models\report\StudentReports;
         if (!empty($this->regionalCode)) {
             $model->regional_code = $this->regionalCode;
@@ -182,6 +197,9 @@ class StudentReportsController extends \backend\controllers\AdminController
     
     public function actionSubjectWiseExamfeeExport() 
     {
+        if (!Yii::$app->user->can(AuthItem::SUBJECT_WISE_EXAM_FEE_EXPORT)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         try 
         {
              $model = new \common\models\report\StudentReports;
@@ -230,6 +248,9 @@ class StudentReportsController extends \backend\controllers\AdminController
     
     public function actionAdmission()
     {
+        if (!Yii::$app->user->can(AuthItem::ADMISSION)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $model = new StudentReports;
         $reports = [];
         $renderFile = '';
@@ -320,6 +341,9 @@ class StudentReportsController extends \backend\controllers\AdminController
 
     public function actionExportAdmission()
     {
+        if (!Yii::$app->user->can(AuthItem::EXPORT_ADMISSION)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         try {
             $model = new StudentReports;
             $reports = [];
@@ -761,6 +785,9 @@ $headerFields = [
     
     public function actionPrintAdmission()
     {
+        if (!Yii::$app->user->can(AuthItem::PRINT_ADMISSION)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         try {
             $model = new StudentReports;
             $reports = [];
