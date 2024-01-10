@@ -3,6 +3,7 @@
 namespace backend\controllers\report;
 
 use Yii;
+use common\models\AuthItem;
 
 /**
  * Description of AccountController
@@ -16,7 +17,7 @@ class AccountController extends \backend\controllers\AdminController
 
     public function beforeAction($action)
     {
-        if (!Yii::$app->user->hasMakerRole() && !Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasAccountantRole()) {
+        if (!Yii::$app->user->hasMakerRole() && !Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasAccountantRole() && !Yii::$app->user->hasModulePermission(AuthItem::ACCOUNT_REPORT)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
 
@@ -34,6 +35,9 @@ class AccountController extends \backend\controllers\AdminController
 
     public function actionIndex()
     {
+        if (!Yii::$app->user->can(AuthItem::ACCOUNT_VIEW)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $model = new \common\models\report\AccountSearchForm;
         if ($this->regionalCode !== NULL) {
             $model->regional_code = $this->regionalCode;
@@ -47,7 +51,9 @@ class AccountController extends \backend\controllers\AdminController
 
     public function actionRegistration()
     {
-        
+        if (!Yii::$app->user->can(AuthItem::ACCOUNT_REGISTRATION)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $model = new \common\models\report\RegistrationSearchForm;
         $dataProvider = $model->search(Yii::$app->request->queryParams);
 
@@ -58,7 +64,9 @@ class AccountController extends \backend\controllers\AdminController
 
     public function actionExamFee()
     {
-        
+        if (!Yii::$app->user->can(AuthItem::ACCOUNT_EXAM_FEE)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $model = new \common\models\report\ExamFeeSearchForm;
         $dataProvider = $model->search(Yii::$app->request->queryParams);
 
@@ -69,7 +77,9 @@ class AccountController extends \backend\controllers\AdminController
 
     public function actionEservice()
     {
-        
+        if (!Yii::$app->user->can(AuthItem::ACCOUNT_ESERVICE)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $model = new \common\models\report\EserviceSearchForm;
         $dataProvider = $model->search(Yii::$app->request->queryParams);
 
@@ -80,6 +90,9 @@ class AccountController extends \backend\controllers\AdminController
 
     public function actionRecheck()
     {
+        if (!Yii::$app->user->can(AuthItem::ACCOUNT_RECHECK)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $model = new \common\models\report\RecheckSearchForm;
         $dataProvider = $model->search(Yii::$app->request->queryParams);
 
@@ -91,6 +104,9 @@ class AccountController extends \backend\controllers\AdminController
     
     public function actionTmaFee()
     {
+        if (!Yii::$app->user->can(AuthItem::ACCOUNT_TMA_FEE)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $model = new \common\models\report\TmaFeeSearchForm;
         $dataProvider = $model->search(Yii::$app->request->queryParams);
 

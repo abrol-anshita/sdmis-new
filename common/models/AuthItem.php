@@ -565,6 +565,41 @@ class AuthItem extends BaseAuthItem
     
     const MODULE_NEPIA_CHECKER = 'MODULE_NEPIA_CHECKER';
     const NEPIA_CHECKER_APPROVED_STUDENTS = 'NEPIA_CHECKER_APPROVED_STUDENTS';
+
+    const ACCOUNT_REPORT = 'ACCOUNT_REPORT';
+    const ACCOUNT_VIEW = 'ACCOUNT_VIEW';
+    const ACCOUNT_REGISTRATION = 'ACCOUNT_REGISTRATION';
+    const ACCOUNT_EXAM_FEE = 'ACCOUNT_EXAM_FEE';
+    const ACCOUNT_ESERVICE = 'ACCOUNT_ESERVICE';
+    const ACCOUNT_RECHECK = 'ACCOUNT_RECHECK';
+    const ACCOUNT_TMA_FEE = 'ACCOUNT_TMA_FEE';
+
+    const NOTIFACTION_REPORT = 'NOTIFACTION_REPORT';
+    const NOTIFICATION_PCP_CENTRE = 'NOTIFICATION_PCP_CENTRE';
+    const NOTIFICATION_PCP_CENTRE_PRINT = 'NOTIFICATION_PCP_CENTRE_PRINT';
+
+    const PUBLIC_EXAM_REPORT = 'PUBLIC_EXAM_REPORT';
+    const PUBLIC_EXAM_EXAM_FEE_REPORT = 'PUBLIC_EXAM_EXAM_FEE_REPORT';
+    const PUBLIC_EXAM_EXAM_FEE_EXPORT_REPORT = 'PUBLIC_EXAM_EXAM_FEE_EXPORT_REPORT';
+    const PUBLIC_EXAM_EXAM_FEE_SUBJECT_WISE_REPORT = 'PUBLIC_EXAM_EXAM_FEE_SUBJECT_WISE_REPORT';
+    const PUBLIC_EXAM_EXAM_FEE_SUBJECT_WISE_EXPORT_REPORT = 'PUBLIC_EXAM_EXAM_FEE_SUBJECT_WISE_EXPORT_REPORT';
+    const PUBLIC_EXAM_RECHECK_REPORT = 'PUBLIC_EXAM_RECHECK_REPORT';
+    const PUBLIC_EXAM_RE_EVAL_REPORT = 'PUBLIC_EXAM_RE_EVAL_REPORT';
+    const PUBLIC_EXAM_RECHECK_REPORT_ON_DEMAND = 'PUBLIC_EXAM_RECHECK_REPORT_ON_DEMAND';
+    const PUBLIC_EXAM_RE_EVAL_REPORT_ON_DEMAND = 'PUBLIC_EXAM_RE_EVAL_REPORT_ON_DEMAND';
+    const PUBLIC_EXAM_RECHECK_FEE_EXPORT = 'PUBLIC_EXAM_RECHECK_FEE_EXPORT';
+    const PUBLIC_EXAM_RE_EVAL_FEE_EXPORT = 'PUBLIC_EXAM_RE_EVAL_FEE_EXPORT';
+    const PUBLIC_EXAM_RECHECK_FEE_EXPORT_ON_DEMOND_REPORT = 'PUBLIC_EXAM_RECHECK_FEE_EXPORT_ON_DEMOND_REPORT';
+    const PUBLIC_EXAM_RE_EVAL_FEE_EXPORT_ON_DEMOND_REPORT = 'PUBLIC_EXAM_RE_EVAL_FEE_EXPORT_ON_DEMOND_REPORT';
+    const PUBLIC_EXAM_TMA = 'PUBLIC_EXAM_TMA';
+    const PUBLIC_EXAM_TMA_EXPORT = 'PUBLIC_EXAM_TMA_EXPORT';
+    const PUBLIC_EXAM_TMA_FEE_RECEIPT = 'PUBLIC_EXAM_TMA_FEE_RECEIPT';
+    const PUBLIC_EXAM_ADMISSION_COURSE_WISE = 'PUBLIC_EXAM_ADMISSION_COURSE_WISE';
+    const PUBLIC_EXAM_ADMISSION_SUBJECT_WISE = 'PUBLIC_EXAM_ADMISSION_SUBJECT_WISE';
+
+    const RECHECK_REVAL_REPORT = 'RECHECK_REVAL_REPORT';
+    const STUDENT_REPORT = 'STUDENT_REPORT';
+    const TMA_REPORT = 'TMA_REPORT';
     
     const MODULE_NEPIA_MAKER = 'MODULE_NEPIA_MAKER';
     const NEPIA_MAKER_APPROVED_STUDENTS = 'NEPIA_MAKER_APPROVED_STUDENTS';
@@ -1558,7 +1593,41 @@ class AuthItem extends BaseAuthItem
                 self::MODULE_VERIFIER => ucwords(strtolower(str_replace('_', ' ', self::MODULE_VERIFIER))),
                 self::VERIFIER_APPROVED_STUDENTS => ucwords(strtolower(str_replace('_', ' ', self::VERIFIER_APPROVED_STUDENTS))),
                 self::VERIFIER_UNPAID_STUDENTS => ucwords(strtolower(str_replace('_', ' ', self::VERIFIER_UNPAID_STUDENTS))),
-                ],
+            ],
+            self::ACCOUNT_REPORT => [
+                self::ACCOUNT_VIEW => ucwords(strtolower(str_replace('_', ' ', self::ACCOUNT_VIEW))),
+                self::ACCOUNT_REGISTRATION => ucwords(strtolower(str_replace('_', ' ', self::ACCOUNT_REGISTRATION))),
+                self::ACCOUNT_EXAM_FEE => ucwords(strtolower(str_replace('_', ' ', self::ACCOUNT_EXAM_FEE))),
+                self::ACCOUNT_ESERVICE => ucwords(strtolower(str_replace('_', ' ', self::ACCOUNT_ESERVICE))),
+                self::ACCOUNT_RECHECK => ucwords(strtolower(str_replace('_', ' ', self::ACCOUNT_RECHECK))),
+                self::ACCOUNT_TMA_FEE => ucwords(strtolower(str_replace('_', ' ', self::ACCOUNT_TMA_FEE))),
+            ],
+            self::NOTIFACTION_REPORT => [
+                self::NOTIFICATION_PCP_CENTRE => ucwords(strtolower(str_replace('_', ' ', self::NOTIFICATION_PCP_CENTRE))),
+                self::NOTIFICATION_PCP_CENTRE_PRINT => ucwords(strtolower(str_replace('_', ' ', self::NOTIFICATION_PCP_CENTRE_PRINT))),
+            ],
+            self::PUBLIC_EXAM_REPORT => [
+                self::PUBLIC_EXAM_EXAM_FEE_REPORT => ucwords(strtolower(str_replace('_', ' ', self::PUBLIC_EXAM_EXAM_FEE_REPORT))),
+                self::PUBLIC_EXAM_EXAM_FEE_EXPORT_REPORT => ucwords(strtolower(str_replace('_', ' ', self::PUBLIC_EXAM_EXAM_FEE_EXPORT_REPORT))),
+                self::PUBLIC_EXAM_EXAM_FEE_SUBJECT_WISE_REPORT => ucwords(strtolower(str_replace('_', ' ', self::PUBLIC_EXAM_EXAM_FEE_SUBJECT_WISE_REPORT))),
+                self::PUBLIC_EXAM_EXAM_FEE_SUBJECT_WISE_EXPORT_REPORT => ucwords(strtolower(str_replace('_', ' ', self::PUBLIC_EXAM_EXAM_FEE_SUBJECT_WISE_EXPORT_REPORT))),
+                self::PUBLIC_EXAM_RECHECK_REPORT => ucwords(strtolower(str_replace('_', ' ', self::PUBLIC_EXAM_RECHECK_REPORT))),
+                self::PUBLIC_EXAM_RE_EVAL_REPORT => ucwords(strtolower(str_replace('_', ' ', self::PUBLIC_EXAM_RE_EVAL_REPORT))),
+                self::PUBLIC_EXAM_RECHECK_REPORT_ON_DEMAND => ucwords(strtolower(str_replace('_', ' ', self::PUBLIC_EXAM_RECHECK_REPORT_ON_DEMAND))),
+                self::PUBLIC_EXAM_RE_EVAL_REPORT_ON_DEMAND => ucwords(strtolower(str_replace('_', ' ', self::PUBLIC_EXAM_RE_EVAL_REPORT_ON_DEMAND))),
+                self::PUBLIC_EXAM_RECHECK_FEE_EXPORT => ucwords(strtolower(str_replace('_', ' ', self::PUBLIC_EXAM_RECHECK_FEE_EXPORT))),
+                self::PUBLIC_EXAM_RE_EVAL_FEE_EXPORT => ucwords(strtolower(str_replace('_', ' ', self::PUBLIC_EXAM_RE_EVAL_FEE_EXPORT))),
+                self::PUBLIC_EXAM_RECHECK_FEE_EXPORT_ON_DEMOND_REPORT => ucwords(strtolower(str_replace('_', ' ', self::PUBLIC_EXAM_RECHECK_FEE_EXPORT_ON_DEMOND_REPORT))),
+                self::PUBLIC_EXAM_RE_EVAL_FEE_EXPORT_ON_DEMOND_REPORT => ucwords(strtolower(str_replace('_', ' ', self::PUBLIC_EXAM_RE_EVAL_FEE_EXPORT_ON_DEMOND_REPORT))),
+                self::PUBLIC_EXAM_TMA => ucwords(strtolower(str_replace('_', ' ', self::PUBLIC_EXAM_TMA))),
+                self::PUBLIC_EXAM_TMA_EXPORT => ucwords(strtolower(str_replace('_', ' ', self::PUBLIC_EXAM_TMA_EXPORT))),
+                self::PUBLIC_EXAM_TMA_FEE_RECEIPT => ucwords(strtolower(str_replace('_', ' ', self::PUBLIC_EXAM_TMA_FEE_RECEIPT))),
+                self::PUBLIC_EXAM_ADMISSION_COURSE_WISE => ucwords(strtolower(str_replace('_', ' ', self::PUBLIC_EXAM_ADMISSION_COURSE_WISE))),
+                self::PUBLIC_EXAM_ADMISSION_SUBJECT_WISE => ucwords(strtolower(str_replace('_', ' ', self::PUBLIC_EXAM_ADMISSION_SUBJECT_WISE))),
+            ],
+            self::RECHECK_REVAL_REPORT => [
+                
+            ],
         ];
 
         return !empty($key) ? $permission[$key] : $permission;

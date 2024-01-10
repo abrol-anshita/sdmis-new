@@ -8,6 +8,7 @@ use common\models\Student;
 use common\models\StudentSubjectRecheck;
 use common\models\StudentSubject;
 use common\models\StudentFee;
+use common\models\AuthItem;
 
 /**
  * Description of PublicExamController
@@ -21,7 +22,7 @@ class RecheckRevalController extends \backend\controllers\AdminController
 
     public function beforeAction($action)
     {
-        if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasRcExaminationRole() && !Yii::$app->user->hasMakerRole() && !Yii::$app->user->hasAllRcExaminationRole() && !Yii::$app->user->hasDevRole()) {
+        if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasRcExaminationRole() && !Yii::$app->user->hasMakerRole() && !Yii::$app->user->hasAllRcExaminationRole() && !Yii::$app->user->hasDevRole() && !Yii::$app->user->hasModulePermission(AuthItem::RECHECK_REVAL_REPORT)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
 

@@ -10,6 +10,7 @@ use common\models\StudentSubject;
 use common\models\StudentFee;
 use common\models\report\StudentReports;
 use yii\data\Pagination;
+use common\models\AuthItem;
 
 /*
  * To change this license header, choose License Headers in Project Properties.
@@ -29,7 +30,7 @@ class StudentReportsController extends \backend\controllers\AdminController
 
 	public function beforeAction($action)
 	{
-	    if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole()) {
+	    if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasModulePermission(AuthItem::STUDENT_REPORT)) {
 	        throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
 	    }
 

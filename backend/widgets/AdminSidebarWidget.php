@@ -108,13 +108,13 @@ class AdminSidebarWidget extends Widget
 
     private function allRcExaminationMenu()
     {
-        return $this->menu = [
-            'home' => [
-                'icon' => 'fas fa-tv',
-                'url' => Url::toRoute(['/home/index']),
-                'name' => 'Dashboard',
-            ],
-            'report' => [
+        $this->menu['home'] = [
+            'icon' => 'fas fa-tv',
+            'url' => Url::toRoute(['/home/index']),
+            'name' => 'Dashboard',
+        ];
+        if (Yii::$app->user->hasModulePermission(AuthItem::REPORT)) {
+            $this->menu['report'] = [
                 'icon' => 'fa fa-bar-chart',
                 'url' => 'javascript:void()',
                 'name' => 'Reports',
@@ -140,8 +140,10 @@ class AdminSidebarWidget extends Widget
                         'name' => 'Exam Fee Report',
                     ],
                 ],
-            ],
-            'TMA Receiving' => [
+            ];
+        }
+        if (Yii::$app->user->hasModulePermission(AuthItem::MODULE_MAKER)) {
+            $this->menu['TMA Receiving'] = [
                 'icon' => 'fa fa-graduation-cap',
                 'url' => 'javascript:void()',
                 'name' => 'TMA Receiving Manager',
@@ -163,8 +165,10 @@ class AdminSidebarWidget extends Widget
                     ],
 
                 ],
-            ],
-            'TMA Marking' => [
+            ];
+        }
+        if (Yii::$app->user->hasModulePermission(AuthItem::MODULE_MAKER)) {
+            $this->menu['TMA Marking'] = [
                 'icon' => 'fa fa-graduation-cap',
                 'url' => 'javascript:void()',
                 'name' => 'TMA Manager',
@@ -186,29 +190,32 @@ class AdminSidebarWidget extends Widget
                     ],
 
                 ],
-            ],
-            'result-summary' => [
+            ];
+        }
+        if (Yii::$app->user->hasModulePermission(AuthItem::MODULE_MAKER)) {
+            $this->menu['result-summary'] = [
                 'icon' => 'fas fa-tv',
                 'url' => Url::toRoute(['/modules/maker/result-summary']),
                 'name' => 'Result Summary',
-            ],
-            'public-exam-attendance' => [
-                'icon' => 'fa fa-list',
-                'url' => Url::toRoute(['/modules/regional/public-exam-center']),
-                'name' => 'Public Exam Attendance',
-            ],
+            ];
+        }
+        $this->menu['public-exam-attendance'] = [
+            'icon' => 'fa fa-list',
+            'url' => Url::toRoute(['/modules/regional/public-exam-center']),
+            'name' => 'Public Exam Attendance',
         ];
+        return $this->menu;
     }
 
     private function rcExaminationMenu()
     {
-        return $this->menu = [
-            'home' => [
-                'icon' => 'fas fa-tv',
-                'url' => Url::toRoute(['/home/index']),
-                'name' => 'Dashboard',
-            ],
-            'report' => [
+        $this->menu['home'] = [
+            'icon' => 'fas fa-tv',
+            'url' => Url::toRoute(['/home/index']),
+            'name' => 'Dashboard',
+        ];
+        if (Yii::$app->user->hasModulePermission(AuthItem::REPORT)) {
+            $this->menu['report'] = [
                 'icon' => 'fa fa-bar-chart',
                 'url' => 'javascript:void()',
                 'name' => 'Reports',
@@ -235,8 +242,10 @@ class AdminSidebarWidget extends Widget
                     ],
 
                 ],
-            ],
-            'TMA Receivng' => [
+            ];
+        }
+        if (Yii::$app->user->hasModulePermission(AuthItem::MODULE_MAKER)) {
+            $this->menu['TMA Receivng'] = [
                 'icon' => 'fa fa-graduation-cap',
                 'url' => 'javascript:void()',
                 'name' => 'TMA Receiving Manager',
@@ -263,8 +272,10 @@ class AdminSidebarWidget extends Widget
                     ],
 
                 ],
-            ],
-            'TMA Marking' => [
+            ];
+        }
+        if (Yii::$app->user->hasModulePermission(AuthItem::MODULE_MAKER)) {
+            $this->menu['TMA Marking'] = [
                 'icon' => 'fa fa-graduation-cap',
                 'url' => 'javascript:void()',
                 'name' => 'TMA Manager',
@@ -286,73 +297,73 @@ class AdminSidebarWidget extends Widget
                     ],
 
                 ],
-            ],
-            'result-summary' => [
+            ];
+        }
+        if (Yii::$app->user->hasModulePermission(AuthItem::MODULE_MAKER)) {
+            $this->menu['result-summary'] = [
                 'icon' => 'fas fa-tv',
                 'url' => Url::toRoute(['/modules/maker/result-summary']),
                 'name' => 'Result Summary',
-            ],
-            'public-exam-attendance' => [
-                'icon' => 'fa fa-list',
-                'url' => Url::toRoute(['/modules/regional/public-exam-center']),
-                'name' => 'Public Exam Attendance',
-            ],
+            ];
+        }
+        $this->menu['public-exam-attendance'] = [
+            'icon' => 'fa fa-list',
+            'url' => Url::toRoute(['/modules/regional/public-exam-center']),
+            'name' => 'Public Exam Attendance',
         ];
+        return $this->menu;
     }
 
     public function publicExamCenterMenu()
     {
-        $this->menu = [
-            'home' => [
-                'icon' => 'fas fa-tv',
-                'url' => Url::toRoute(['/home/exam-center']),
-                'name' => 'Dashboard',
-            ],
-            'attendance' => [
-                'icon' => 'fa fa-graduation-cap',
-                'url' => Url::toRoute(['/exam/attendance']),
-                'name' => 'Mark Attendance',
-            ],
-            'attendance' => [
-                'icon' => 'fa fa-window-restore"',
-                'url' => 'javascript:void()',
-                'name' => 'Attendance Sheet',
-                'children' => [
-                    [
-                        'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/exam/attendance/download']),
-                        'name' => 'Download Sheet',
-                    ],
-                    [
-                        'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/exam/attendance']),
-                        'name' => 'Mark Attendance',
-                    ],
-                    [
-                        'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/exam/public-exam-center/attendance']),
-                        'name' => 'View Attendance',
-                    ],
-                    [
-                        'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/exam/public-exam-center/calendar']),
-                        'name' => 'View Calendar',
-                    ],
+        $this->menu['home'] = [
+            'icon' => 'fas fa-tv',
+            'url' => Url::toRoute(['/home/exam-center']),
+            'name' => 'Dashboard',
+        ];
+        $this->menu['attendance'] = [
+            'icon' => 'fa fa-graduation-cap',
+            'url' => Url::toRoute(['/exam/attendance']),
+            'name' => 'Mark Attendance',
+        ];
+        $this->menu['attendance-sheet'] = [
+            'icon' => 'fa fa-window-restore"',
+            'url' => 'javascript:void()',
+            'name' => 'Attendance Sheet',
+            'children' => [
+                [
+                    'icon' => 'fa fa-angle-double-right',
+                    'url' => Url::toRoute(['/exam/attendance/download']),
+                    'name' => 'Download Sheet',
+                ],
+                [
+                    'icon' => 'fa fa-angle-double-right',
+                    'url' => Url::toRoute(['/exam/attendance']),
+                    'name' => 'Mark Attendance',
+                ],
+                [
+                    'icon' => 'fa fa-angle-double-right',
+                    'url' => Url::toRoute(['/exam/public-exam-center/attendance']),
+                    'name' => 'View Attendance',
+                ],
+                [
+                    'icon' => 'fa fa-angle-double-right',
+                    'url' => Url::toRoute(['/exam/public-exam-center/calendar']),
+                    'name' => 'View Calendar',
                 ],
             ],
         ];
+        return $this->menu;
     }
 
     public function studyCenterAccrediationMenu()
     {
-        $this->menu = [
-            'study-center' => [
-                'icon' => 'fa fa-book',
-                'url' => Url::toRoute(['/study-center/index']),
-                'name' => 'Study Center',
-            ],
-
+        $this->menu['study-center'] = [
+            'icon' => 'fa fa-book',
+            'url' => Url::toRoute(['/study-center/index']),
+            'name' => 'Study Center',
         ];
+        return $this->menu;
     }
 
     public function subAdminMenu()
@@ -710,13 +721,13 @@ class AdminSidebarWidget extends Widget
 
     public function nepiaCheckerMenu()
     {
-        $this->menu = [
-            'dashboard' => [
-                'icon' => 'fas fa-tv',
-                'url' => Url::toRoute(['/home/index']),
-                'name' => 'Dashboard',
-            ],
-            'student' => [
+        $this->menu['dashboard'] = [
+            'icon' => 'fas fa-tv',
+            'url' => Url::toRoute(['/home/index']),
+            'name' => 'Dashboard',
+        ];
+        if (Yii::$app->user->hasModulePermission(AuthItem::MODULE_NEPIA_CHECKER)) {
+            $this->menu['student'] = [
                 'icon' => 'fa fa-graduation-cap',
                 'url' => 'javascript:void()',
                 'name' => 'Student Manager',
@@ -732,8 +743,9 @@ class AdminSidebarWidget extends Widget
                         'name' => 'Approved',
                     ],
                 ],
-            ],
-        ];
+            ];
+        }
+        return $this->menu;
     }
 
     public function onDemandMenu()
@@ -853,67 +865,63 @@ class AdminSidebarWidget extends Widget
 
     public function regionalCenterMenu()
     {
-        $this->menu = [
-            'dashboard' => [
-                'icon' => 'fas fa-tv',
-                'url' => Url::toRoute(['/home/index']),
-                'name' => 'Dashboard',
-            ],
-            'registraion-dashboard' => [
-                'icon' => 'fas fa-tv',
-                'url' => Url::toRoute(['/home/registration-dashboard']),
-                'name' => 'Stream Wise Counters',
-            ],
-            'summary' => [
-                'icon' => 'fas fa-tv',
-                'url' => Url::toRoute(['/modules/regional/index']),
-                'name' => 'Summary',
-            ],
-            'public-exam-attendance' => [
-                'icon' => 'fa fa-list',
-                'url' => Url::toRoute(['/modules/regional/public-exam-center']),
-                'name' => 'Public Exam Attendance',
-            ],
-            'tma-received-not-marked' => [
-                'icon' => 'fa fa-angle-double-right',
-                'url' => Url::toRoute(['/report/tma-report/tma-recieved-rc-ai']),
-                'name' => 'TMA Recievced And not Mark Report',
-            ],
-            'rc-wise-tma-received-not-marked' => [
-                'icon' => 'fa fa-angle-double-right',
-                'url' => Url::toRoute(['/report/tma-report/region-wise-tma-report']),
-                'name' => 'RC wise TMA Recievced And not Mark Report',
-            ],
-
-            // 'rc-wise-unpaid-student' => [
-            //     'icon' => 'fa fa-angle-double-right',
-            //     'url' => Url::toRoute(['/student/unpaid']),
-            //     'name' => 'RC wise Unpaid Student',
-            //  ],   
-            'pcp-allocation' => [
+        $this->menu['dashboard'] = [
+            'icon' => 'fas fa-tv',
+            'url' => Url::toRoute(['/home/index']),
+            'name' => 'Dashboard',
+        ];
+        $this->menu['registraion-dashboard'] = [
+            'icon' => 'fas fa-tv',
+            'url' => Url::toRoute(['/home/registration-dashboard']),
+            'name' => 'Stream Wise Counters',
+        ];
+        $this->menu['summary'] = [
+            'icon' => 'fas fa-tv',
+            'url' => Url::toRoute(['/modules/regional/index']),
+            'name' => 'Summary',
+        ];
+        $this->menu['public-exam-attendance'] = [
+            'icon' => 'fa fa-list',
+            'url' => Url::toRoute(['/modules/regional/public-exam-center']),
+            'name' => 'Public Exam Attendance',
+        ];
+        $this->menu['tma-received-not-marked'] = [
+            'icon' => 'fa fa-angle-double-right',
+            'url' => Url::toRoute(['/report/tma-report/tma-recieved-rc-ai']),
+            'name' => 'TMA Recievced And not Mark Report',
+        ];
+        $this->menu['rc-wise-tma-received-not-marked'] = [
+            'icon' => 'fa fa-angle-double-right',
+            'url' => Url::toRoute(['/report/tma-report/region-wise-tma-report']),
+            'name' => 'RC wise TMA Recievced And not Mark Report',
+        ];
+        if (Yii::$app->user->hasModulePermission(AuthItem::MODULE_PCP)) {
+            $this->menu['pcp-allocation'] = [
                 'icon' => 'fa fa-list',
                 'url' => 'javascript:void()',
                 'name' => 'PCP Centre Allocation',
                 'children' => [
                     [
                         'icon' => 'fa fa-angle-double-right',
-                         'url' => Url::toRoute(['/modules/pcp-allocation/index']),
+                        'url' => Url::toRoute(['/modules/pcp-allocation/index']),
                         'name' => 'Allocation Process',
                     ],
                     [
                         'icon' => 'fa fa-angle-double-right',
-                         'url' => Url::toRoute(['/report/notification/pcp-centre']),
+                        'url' => Url::toRoute(['/report/notification/pcp-centre']),
                         'name' => 'Allocation Report',
                     ],
-                  
+                
                 ],
-            ],
-            'tma_reallocation' => [
-                'icon' => 'fa fa-list',
-                'url' => Url::toRoute(['/student/rc-and-ai-wise-re-allocate-tma']),
-                'name' => 'TMA Re-Allocation Process',
-            ],
-            'subject-expert' => [
+            ];
+        }
+        $this->menu['tma_reallocation'] = [
+            'icon' => 'fa fa-list',
+            'url' => Url::toRoute(['/student/rc-and-ai-wise-re-allocate-tma']),
+            'name' => 'TMA Re-Allocation Process',
+        ];
+        if (Yii::$app->user->hasModulePermission(AuthItem::SUBJECT_EXPERT)) {
+            $this->menu['subject-expert'] = [
                 'icon' => 'fa fa-user',
                 'url' => 'javascript:void(0)',
                 'name' => 'Subject Expert',
@@ -929,8 +937,10 @@ class AdminSidebarWidget extends Widget
                         'name' => 'Add',
                     ]
                 ],
-            ],
-            'report' => [
+            ];
+        }
+        if (Yii::$app->user->hasModulePermission(AuthItem::REPORT)) {
+            $this->menu['report'] = [
                 'icon' => 'fa fa-graduation-cap',
                 'url' => 'javascript:void()',
                 'name' => 'Report Manager',
@@ -954,50 +964,46 @@ class AdminSidebarWidget extends Widget
                         'target' => '_blank',
                     ],
                     [
-			            'icon' => 'fa fa-angle-double-right',
+                        'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/auth/student-and-subject-expert-report']),
                         'name' => 'Tma Uploaded And Subject Expert Report',
                         'target' => '_blank',
                     ],
                     [
-						'icon' => 'fa fa-angle-double-right',
+                        'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/auth/aggregate-tma-upload-report-ai-wise']),
                         'name' => 'Aggregate TMA upload report AI Wise',
                         'target' => '_blank',
                     ],
                     [
-						'icon' => 'fa fa-angle-double-right',
+                        'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/auth/subject-expert-and-student-name-tma-report']),
                         'name' => 'Subject Expert & Student Name Tma Report',
                         'target' => '_blank',
                     ],
                     [
-						'icon' => 'fa fa-angle-double-right',
+                        'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/auth/subject-and-subject-expert-name-report-student-wise']),
                         'name' => 'TMA Monitoring Report',
                         'target' => '_blank',
                     ],
                     [
-			            'icon' => 'fa fa-angle-double-right',
+                        'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/auth/subject-wise-number-of-students-report']),
                         'name' => 'Subject Wise Number Of Students Report',
                         'target' => '_blank',
                     ],
-//                    [
-//						'icon' => 'fa fa-angle-double-right',
-//                        'url' => Url::toRoute(['/auth/tma-allocation-and-evaluation-status-report']),
-//                        'name' => 'TMA Allocation and Evaluation Status',
-//                        'target' => '_blank',
-//                    ],
+
                 ],
-            ],
-            'ode-attendance' => [
-                'icon' => 'fa fa-file',
-                'url' => Url::toRoute(['/report/ode/attendance']),
-                'name' => 'ODE Attendance Report',
-                'target' => '_blank',
-            ],
+            ];
+        }
+        $this->menu['ode-attendance'] = [
+            'icon' => 'fa fa-file',
+            'url' => Url::toRoute(['/report/ode/attendance']),
+            'name' => 'ODE Attendance Report',
+            'target' => '_blank',
         ];
+        return $this->menu;
     }
 
     public function examCenterMenu()
@@ -2039,16 +2045,20 @@ class AdminSidebarWidget extends Widget
 
     private function mpddMenu()
     {
-        $this->menu['studymaterial'] = [
-            'icon' => 'fas fa-tv',
-            'url' => Url::toRoute(['/modules/mpdd/index']),
-            'name' => 'Study Material Dispatch',
-        ];
-        $this->menu['uploadBookStatus'] = [
-            'icon' => 'fas fa-upload',
-            'url' => Url::toRoute(['/modules/mpdd/upload-book-status']),
-            'name' => 'Upload Book Status',
-        ];
+        if (Yii::$app->user->hasModulePermission(AuthItem::MODULE_MPDD)) {
+            $this->menu['studymaterial'] = [
+                'icon' => 'fas fa-tv',
+                'url' => Url::toRoute(['/modules/mpdd/index']),
+                'name' => 'Study Material Dispatch',
+            ];
+        }
+        if (Yii::$app->user->hasModulePermission(AuthItem::UPLOAD_BOOK_STATUS)) {
+            $this->menu['uploadBookStatus'] = [
+                'icon' => 'fas fa-upload',
+                'url' => Url::toRoute(['/modules/mpdd/upload-book-status']),
+                'name' => 'Upload Book Status',
+            ];
+        }
         return $this->menu;
     }
 
@@ -2888,13 +2898,13 @@ class AdminSidebarWidget extends Widget
 
     public function nodalCenterMenu()
     {
-        $this->menu = [
-            'dashboard' => [
-                'icon' => 'fas fa-tv',
-                'url' => Url::toRoute(['/home/index']),
-                'name' => 'Dashboard',
-            ],
-            'student' => [
+        $this->menu['dashboard'] = [
+            'icon' => 'fas fa-tv',
+            'url' => Url::toRoute(['/home/index']),
+            'name' => 'Dashboard',
+        ];
+        if (Yii::$app->user->hasModulePermission(AuthItem::MODULE_NODAL_CENTRE)) {
+            $this->menu['student'] = [
                 'icon' => 'fa fa-graduation-cap',
                 'url' => 'javascript:void()',
                 'name' => 'Student Manager',
@@ -2905,74 +2915,70 @@ class AdminSidebarWidget extends Widget
                         'name' => 'Approved',
                     ],
                 ],
-            ],
-        ];
+            ];
+        }
+        return $this->menu;
     }
 
     private function studentEserviceVerifierMenu()
     {
-        return $this->menu = [
-            'student-eservices' => [
-                'icon' => 'fa fa-graduation-cap',
-                'url' => Url::toRoute(['/modules/eservice-verifier']),
-                'name' => 'Student E-Services',
-            ],
+        $this->menu['student-eservices'] = [
+            'icon' => 'fa fa-graduation-cap',
+            'url' => Url::toRoute(['/modules/eservice-verifier']),
+            'name' => 'Student E-Services',
         ];
+        return $this->menu;
     }
 
     private function studentEserviceViewerMenu()
     {
-        return $this->menu = [
-            'student-eservices' => [
-                'icon' => 'fa fa-graduation-cap',
-                'url' => Url::toRoute(['/modules/eservice-verifier']),
-                'name' => 'Student E-Services',
-            ],
+        $this->menu['student-eservices'] = [
+            'icon' => 'fa fa-graduation-cap',
+            'url' => Url::toRoute(['/modules/eservice-verifier']),
+            'name' => 'Student E-Services',
         ];
+        return $this->menu;
     }
 
     private function studentEserviceApproverMenu()
     {
-        return $this->menu = [
-            'student-eservices' => [
-                'icon' => 'fa fa-graduation-cap',
-                'url' => Url::toRoute(['/modules/eservice-maker']),
-                'name' => 'Student E-Services',
-            ],
+        $this->menu['student-eservices'] = [
+            'icon' => 'fa fa-graduation-cap',
+            'url' => Url::toRoute(['/modules/eservice-maker']),
+            'name' => 'Student E-Services',
         ];
+        return $this->menu;
     }
 
     private function studentEserviceAsstSSSMenu()
     {
-        return $this->menu = [
-            'student-eservices' => [
-                'icon' => 'fa fa-graduation-cap',
-                'url' => Url::toRoute(['/modules/eservice-maker']),
-                'name' => 'Student E-Services',
-            ],
+        $this->menu['student-eservices'] = [
+            'icon' => 'fa fa-graduation-cap',
+            'url' => Url::toRoute(['/modules/eservice-maker']),
+            'name' => 'Student E-Services',
         ];
+        return $this->menu;
     }
 
     private function studentEserviceSOSSSMenu()
     {
-        return $this->menu = [
-            'student-eservices' => [
-                'icon' => 'fa fa-graduation-cap',
-                'url' => Url::toRoute(['/modules/eservice-maker']),
-                'name' => 'Student E-Services',
-            ],
+        $this->menu['student-eservices'] = [
+            'icon' => 'fa fa-graduation-cap',
+            'url' => Url::toRoute(['/modules/eservice-maker']),
+            'name' => 'Student E-Services',
         ];
+        return $this->menu;
     }
 
     private function studentEserviceJDSSSMenu()
     {
-        return $this->menu = [
-            'student-eservices' => [
-                'icon' => 'fa fa-graduation-cap',
-                'url' => Url::toRoute(['/modules/eservice-maker']),
-                'name' => 'Student E-Services',
-            ],
-            'toc-manager' => [
+        $this->menu['student-eservices'] = [
+            'icon' => 'fa fa-graduation-cap',
+            'url' => Url::toRoute(['/modules/eservice-maker']),
+            'name' => 'Student E-Services',
+        ];
+        if (Yii::$app->user->hasModulePermission(AuthItem::TOC_MANAGER)) {
+            $this->menu['toc-manager'] = [
                 'icon' => 'fa fa-list',
                 'url' => 'javascript:void()',
                 'name' => 'TOC Manager',
@@ -2983,19 +2989,19 @@ class AdminSidebarWidget extends Widget
                         'name' => 'Summary',
                     ],
                 ],
-            ],
-        ];
+            ];
+        }
+        return $this->menu;
     }
 
     private function studentEserviceEvalVerifierMenu()
     {
-        return $this->menu = [
-            'student-eservices' => [
-                'icon' => 'fa fa-graduation-cap',
-                'url' => Url::toRoute(['/modules/eservice-maker']),
-                'name' => 'Student E-Services',
-            ],
+        $this->menu['student-eservices'] = [
+            'icon' => 'fa fa-graduation-cap',
+            'url' => Url::toRoute(['/modules/eservice-maker']),
+            'name' => 'Student E-Services',
         ];
+        return $this->menu;
     }
 
     private function studentEserviceEvalApproverMenu()
@@ -3011,24 +3017,23 @@ class AdminSidebarWidget extends Widget
 
     private function studentEserviceMakerMenu()
     {
-        return $this->menu = [
-            'student-eservices' => [
-                'icon' => 'fa fa-graduation-cap',
-                'url' => Url::toRoute(['/modules/eservice-maker']),
-                'name' => 'Student E-Services',
-            ],
+        $this->menu['student-eservices'] = [
+            'icon' => 'fa fa-graduation-cap',
+            'url' => Url::toRoute(['/modules/eservice-maker']),
+            'name' => 'Student E-Services',
         ];
+        return $this->menu;
     }
 
     public function tocManagerMenu()
     {
-        $this->menu = [
-            'dashboard' => [
-                'icon' => 'fas fa-tv',
-                'url' => Url::toRoute(['/home/index']),
-                'name' => 'Dashboard',
-            ],
-            'student' => [
+        $this->menu['dashboard'] = [
+            'icon' => 'fas fa-tv',
+            'url' => Url::toRoute(['/home/index']),
+            'name' => 'Dashboard',
+        ];
+        if (Yii::$app->user->hasModulePermission(AuthItem::MODULE_TOC_MANAGER)) {
+            $this->menu['student'] = [
                 'icon' => 'fa fa-graduation-cap',
                 'url' => 'javascript:void()',
                 'name' => 'Student Manager',
@@ -3039,20 +3044,20 @@ class AdminSidebarWidget extends Widget
                         'name' => 'Summary',
                     ],
                 ],
-            ],
-
-        ];
+            ];
+        }
+        return $this->menu;
     }
 
     public function projectManagerMenu()
     {
-        $this->menu = [
-            'dashboard' => [
-                'icon' => 'fas fa-tv',
-                'url' => Url::toRoute(['/home/index']),
-                'name' => 'Dashboard',
-            ],
-            'student' => [
+        $this->menu['dashboard'] = [
+            'icon' => 'fas fa-tv',
+            'url' => Url::toRoute(['/home/index']),
+            'name' => 'Dashboard',
+        ];
+        if (Yii::$app->user->hasModulePermission(AuthItem::MODULE_PROJECT_MANAGER)) {
+            $this->menu['student'] = [
                 'icon' => 'fa fa-graduation-cap',
                 'url' => 'javascript:void()',
                 'name' => 'Student Manager',
@@ -3078,78 +3083,32 @@ class AdminSidebarWidget extends Widget
                         'name' => 'Paid',
                     ],
                 ],
-            ],
-//            'TMA Receiving' => [
-//                'icon' => 'fa fa-graduation-cap',
-//                'url' => 'javascript:void()',
-//                'name' => 'TMA Receiving',
-//                'children' => [
-//                    [
-//                        'icon' => 'fa fa-angle-double-right',
-//                        'url' => Url::toRoute(['/modules/project-manager/tma-received-list']),
-//                        'name' => 'Current Session Students',
-//                    ],
-//                    [
-//                        'icon' => 'fa fa-angle-double-right',
-//                        'url' => Url::toRoute(['/modules/project-manager/tma-archived-received-list']),
-//                        'name' => 'Previous Year Students',
-//                    ],
-//                    [
-//                        'icon' => 'fa fa-angle-double-right',
-//                        'url' => Url::toRoute(['/modules/project-manager/tma-late-fee-received-list']),
-//                        'name' => 'Late Fee Students',
-//                    ],
-//
-//                ],
-//            ],
-//            'TMA Marking' => [
-//                'icon' => 'fa fa-graduation-cap',
-//                'url' => 'javascript:void()',
-//                'name' => 'TMA Marking',
-//                'children' => [
-//                    [
-//                        'icon' => 'fa fa-angle-double-right',
-//                        'url' => Url::toRoute(['/modules/project-manager/tma-list']),
-//                        'name' => 'Current Session Students',
-//                    ],
-//                    [
-//                        'icon' => 'fa fa-angle-double-right',
-//                        'url' => Url::toRoute(['/modules/project-manager/tma-archived-list']),
-//                        'name' => 'Previous Year Students',
-//                    ],
-//                    [
-//                        'icon' => 'fa fa-angle-double-right',
-//                        'url' => Url::toRoute(['/modules/project-manager/tma-late-fee-list']),
-//                        'name' => 'Late Fee Students',
-//                    ],
-//
-//                ],
-//            ],
-            'bulk_transaction' => [
-                'icon' => 'fa fa-graduation-cap',
-                'url' => 'javascript:void()',
-                'name' => 'Bulk Transactions',
-                'children' => [
-                    [
-                        'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/bulk-transaction/index']),
-                        'name' => 'Summary',
-                    ],
+            ];
+        }
+        $this->menu['bulk_transaction'] = [
+            'icon' => 'fa fa-graduation-cap',
+            'url' => 'javascript:void()',
+            'name' => 'Bulk Transactions',
+            'children' => [
+                [
+                    'icon' => 'fa fa-angle-double-right',
+                    'url' => Url::toRoute(['/bulk-transaction/index']),
+                    'name' => 'Summary',
                 ],
             ],
         ];
+        return $this->menu;
     }
 
     public function subjectExpertMenu()
     {
-        $this->menu = [
-            'dashboard' => [
-                'icon' => 'fas fa-tv',
-                'url' => Url::toRoute(['/home/index']),
-                'name' => 'Dashboard',
-            ],
-            
-            'TMA Marking' => [
+        $this->menu['dashboard'] = [
+            'icon' => 'fas fa-tv',
+            'url' => Url::toRoute(['/home/index']),
+            'name' => 'Dashboard',
+        ];
+        if (Yii::$app->user->hasModulePermission(AuthItem::MODULE_SUBJECT_EXPERT)) {
+            $this->menu['TMA Marking'] = [
                 'icon' => 'fa fa-graduation-cap',
                 'url' => 'javascript:void()',
                 'name' => 'TMA Marking',
@@ -3161,20 +3120,19 @@ class AdminSidebarWidget extends Widget
                     ],
 
                 ],
-            ]
-        ];
+            ];
+        }
+        return $this->menu;
     }
     
     public function mediaUserMenu()
     {
-        $this->menu = [
-            'Student Videos' =>
-            [
-                'icon' => 'fa fa-angle-double-right',
-                'url' => Url::toRoute(['/student/student-video-screen']),
-                'name' => 'Student Video Screen',
-            ]
+        $this->menu['Student Videos'] = [
+            'icon' => 'fa fa-angle-double-right',
+            'url' => Url::toRoute(['/student/student-video-screen']),
+            'name' => 'Student Video Screen',
         ];
+        return $this->menu;
     }
 
     public function run()
@@ -3185,52 +3143,50 @@ class AdminSidebarWidget extends Widget
     }
     
     public function RCellStaffMenu(){
-        $this->menu = [
-          'student-result-correction' => [
+        if (Yii::$app->user->hasModulePermission(AuthItem::MODULE_SUBJECT_EXPERT)) {
+            $this->menu['student-result-correction'] = [
                 'icon' => 'fa fa-universal-access',
                 'url' => Url::toRoute(['/modules/result-correction/index']),
                 'name' => 'Student Result Correction',
-            ],  
-        ]; 
+            ];
+        }
+        return $this->menu;
     }
     
     public function ResultCorrectionVeMenu(){
-        $this->menu = [
-          'student-result-correction' => [
-                'icon' => 'fa fa-universal-access',
-                'url' => Url::toRoute(['/modules/result-correction/index']),
-                'name' => 'Student Result Correction',
-            ],  
-        ]; 
+        $this->menu['student-result-correction'] = [
+            'icon' => 'fa fa-universal-access',
+            'url' => Url::toRoute(['/modules/result-correction/index']),
+            'name' => 'Student Result Correction',
+        ];
+        return $this->menu;
     }
     
     public function DdEvaluationMenu(){
-        $this->menu = [
-          'student-result-correction' => [
-                'icon' => 'fa fa-universal-access',
-                'url' => Url::toRoute(['/modules/result-correction/index']),
-                'name' => 'Student Result Correction',
-            ],  
-        ]; 
+        $this->menu['student-result-correction'] = [
+            'icon' => 'fa fa-universal-access',
+            'url' => Url::toRoute(['/modules/result-correction/index']),
+            'name' => 'Student Result Correction',
+        ];
+        return $this->menu;
     }
     
     public function SpotEvaluationCentreRoleMenu(){
-        $this->menu = [
-          'student-result-correction' => [
-                'icon' => 'fa fa-universal-access',
-                'url' => Url::toRoute(['/modules/result-correction/index']),
-                'name' => 'Student Result Correction',
-            ],  
-        ]; 
+        $this->menu['student-result-correction'] = [
+            'icon' => 'fa fa-universal-access',
+            'url' => Url::toRoute(['/modules/result-correction/index']),
+            'name' => 'Student Result Correction',
+        ];
+        return $this->menu;
     }
     public function DevRoleMenu(){
-        $this->menu = [
-            'dashboard' => [
-                'icon' => 'fas fa-tv',
-                'url' => Url::toRoute(['/home/index']),
-                'name' => 'Dashboard',
-            ],
-            'report' => [
+        $this->menu['dashboard'] = [
+            'icon' => 'fas fa-tv',
+            'url' => Url::toRoute(['/home/index']),
+            'name' => 'Dashboard',
+        ];
+        if (Yii::$app->user->hasModulePermission(AuthItem::REPORT)) {
+            $this->menu['report'] = [
                 'icon' => 'fa fa-bar-chart',
                 'url' => 'javascript:void()',
                 'name' => 'Reports',
@@ -3247,7 +3203,8 @@ class AdminSidebarWidget extends Widget
                     ],
                     
                 ],
-            ],
-        ]; 
+            ];
+        }
+        return $this->menu;
     }
 }

@@ -8,6 +8,7 @@ use common\models\Student;
 use common\models\StudentRecheckSubject;
 use common\models\StudentSubject;
 use common\models\StudentFee;
+use common\models\AuthItem;
 
 /**
  * Description of PublicExamController
@@ -21,7 +22,7 @@ class PublicExamController extends \backend\controllers\AdminController
 
     public function beforeAction($action)
     {
-        if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasRcExaminationRole() && !Yii::$app->user->hasMakerRole() && !Yii::$app->user->hasAllRcExaminationRole() && !Yii::$app->user->hasDevRole()) {
+        if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasRcExaminationRole() && !Yii::$app->user->hasMakerRole() && !Yii::$app->user->hasAllRcExaminationRole() && !Yii::$app->user->hasDevRole() && !Yii::$app->user->hasModulePermission(AuthItem::PUBLIC_EXAM_REPORT)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
 
@@ -38,6 +39,9 @@ class PublicExamController extends \backend\controllers\AdminController
 
     public function actionExamFeeReport()
     {
+        if (!Yii::$app->user->can(AuthItem::PUBLIC_EXAM_EXAM_FEE_REPORT)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         ini_set("memory_limit", "-1");
         set_time_limit(0);
         $model = new PublicExamSearch;
@@ -54,6 +58,9 @@ class PublicExamController extends \backend\controllers\AdminController
 
     public function actionExamFeeExport()
     {
+        if (!Yii::$app->user->can(AuthItem::PUBLIC_EXAM_EXAM_FEE_EXPORT_REPORT)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         try {
             $model = new PublicExamSearch;
             if (!empty($model->regionalCode)) {
@@ -91,6 +98,9 @@ class PublicExamController extends \backend\controllers\AdminController
     
     public function actionExamFeeSubjectWise()
     {
+        if (!Yii::$app->user->can(AuthItem::PUBLIC_EXAM_EXAM_FEE_SUBJECT_WISE_REPORT)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         ini_set("memory_limit", "-1");
         set_time_limit(0);
         $model = new PublicExamSearch;
@@ -108,6 +118,9 @@ class PublicExamController extends \backend\controllers\AdminController
     
     public function actionExamFeeSubjectWiseExport()
     {
+        if (!Yii::$app->user->can(AuthItem::PUBLIC_EXAM_EXAM_FEE_SUBJECT_WISE_EXPORT_REPORT)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         ini_set("memory_limit", "-1");
         set_time_limit(0);
         try {
@@ -160,6 +173,9 @@ class PublicExamController extends \backend\controllers\AdminController
 
     public function actionRecheckReportPublicExam()
     {
+        if (!Yii::$app->user->can(AuthItem::PUBLIC_EXAM_RECHECK_REPORT)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $params = [];
         $model = new PublicExamSearch;
        if (!empty($this->regionalCode)) {
@@ -189,6 +205,9 @@ class PublicExamController extends \backend\controllers\AdminController
 
     public function actionReEvalReportPublicExam()
     {
+        if (!Yii::$app->user->can(AuthItem::PUBLIC_EXAM_RE_EVAL_REPORT)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $params = [];
         $model = new PublicExamSearch;
         if (!empty($this->regionalCode)) {
@@ -218,6 +237,9 @@ class PublicExamController extends \backend\controllers\AdminController
 
     public function actionRecheckReportOnDemand()
     {
+        if (!Yii::$app->user->can(AuthItem::PUBLIC_EXAM_RECHECK_REPORT_ON_DEMAND)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $params = [];
         $model = new PublicExamSearch;
         if (!empty($this->regionalCode)) {
@@ -248,6 +270,9 @@ class PublicExamController extends \backend\controllers\AdminController
 
     public function actionReEvalReportOnDemand()
     {
+        if (!Yii::$app->user->can(AuthItem::PUBLIC_EXAM_RE_EVAL_REPORT_ON_DEMAND)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $params = [];
         $model = new PublicExamSearch;
         if (!empty($this->regionalCode)) {
@@ -275,6 +300,9 @@ class PublicExamController extends \backend\controllers\AdminController
     
     public function actionRecheckFeeExport()
     {
+        if (!Yii::$app->user->can(AuthItem::PUBLIC_EXAM_RECHECK_FEE_EXPORT)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         try {
             $model = new PublicExamSearch;
             if (!empty($model->regionalCode)) {
@@ -316,6 +344,9 @@ class PublicExamController extends \backend\controllers\AdminController
     
     public function actionReEvalFeeExport()
     {
+        if (!Yii::$app->user->can(AuthItem::PUBLIC_EXAM_RE_EVAL_FEE_EXPORT)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         try {
             $model = new PublicExamSearch;
             if (!empty($model->regionalCode)) {
@@ -357,6 +388,9 @@ class PublicExamController extends \backend\controllers\AdminController
 
     public function actionRecheckFeeExportOnDemand()
     {
+        if (!Yii::$app->user->can(AuthItem::PUBLIC_EXAM_RECHECK_FEE_EXPORT_ON_DEMOND_REPORT)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         // try {
             $model = new PublicExamSearch;
             if (!empty($model->regionalCode)) {
@@ -429,6 +463,9 @@ class PublicExamController extends \backend\controllers\AdminController
     
     public function actionReEvalFeeExportOnDemand()
     {
+        if (!Yii::$app->user->can(AuthItem::PUBLIC_EXAM_RE_EVAL_FEE_EXPORT_ON_DEMOND_REPORT)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         try {
             $model = new PublicExamSearch;
             if (!empty($model->regionalCode)) {
@@ -502,6 +539,9 @@ class PublicExamController extends \backend\controllers\AdminController
 
     public function actionTma()
     {
+        if (!Yii::$app->user->can(AuthItem::PUBLIC_EXAM_TMA)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $model = new PublicExamSearch;
         if (!empty($this->regionalCode)) {
             $model->regional_code = $this->regionalCode;
@@ -515,6 +555,9 @@ class PublicExamController extends \backend\controllers\AdminController
 
     public function actionTmaExport()
     {
+        if (!Yii::$app->user->can(AuthItem::PUBLIC_EXAM_TMA_EXPORT)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         try {
             $model = new PublicExamSearch;
             if (!empty($model->regionalCode)) {
@@ -553,6 +596,9 @@ class PublicExamController extends \backend\controllers\AdminController
 
     public function actionTmaFeeReceipt($enrollmentNo)
     {
+        if (!Yii::$app->user->can(AuthItem::PUBLIC_EXAM_TMA_FEE_RECEIPT)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $studentModel = Student::findByKeys([
                     'enrollmentNumber' => $enrollmentNo
         ]);
@@ -592,6 +638,9 @@ class PublicExamController extends \backend\controllers\AdminController
     
     public function actionAdmissionCourseWise()
     {
+        if (!Yii::$app->user->can(AuthItem::PUBLIC_EXAM_ADMISSION_COURSE_WISE)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
 
         ini_set("memory_limit", "-1");
         set_time_limit(0);       
@@ -612,6 +661,9 @@ class PublicExamController extends \backend\controllers\AdminController
     
     public function actionAdmissionSubjectWise()
     {
+        if (!Yii::$app->user->can(AuthItem::PUBLIC_EXAM_ADMISSION_SUBJECT_WISE)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         ini_set("memory_limit", "-1");
         set_time_limit(0);
         $model = new PublicExamSearch;
