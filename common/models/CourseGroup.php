@@ -157,7 +157,7 @@ class CourseGroup extends BaseCourseGroup
                 $modelAQ->andWhere(['IN','course.code',$params['courseCodeInCourseTbl']]);
             }
         }
-            
+          //  echo $modelAQ->createCommand()->rawSql; die; 
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
 
@@ -241,7 +241,7 @@ class CourseGroup extends BaseCourseGroup
         foreach ($courseGroupModels as $key => $courseGroupModel) {
             $list[$courseGroupModel['id']]['name'] = $courseGroupModel['name'];
             $list[$courseGroupModel['id']]['maxLimit'] = $courseGroupModel['max_limit'];
-
+            $list[$courseGroupModel['id']]['is_trade'] = $courseGroupModel['is_trade'];
             if(isset($courseGroupModel['courseName'])){
                 $list[$courseGroupModel['id']]['courseName'] = $courseGroupModel['courseName'];
             }

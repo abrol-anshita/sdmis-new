@@ -13,6 +13,9 @@ use common\models\base\Trade as BaseTrade;
 class Trade extends BaseTrade
 {
 
+    const TRADE_GROUP_ITI = 1;
+    const TRADE_GROUP_ARMY = 2;
+    
     private static function findByParams($params = [])
     {
         $modelAQ = self::find();
@@ -35,6 +38,10 @@ class Trade extends BaseTrade
         
         if (isset($params['courseCode'])) {
             $modelAQ->andWhere($tableName . '.course_code =:courseCode', [':courseCode' => $params['courseCode']]);
+        }
+        
+        if (isset($params['tradeGroup'])) {
+            $modelAQ->andWhere($tableName . '.trade_group =:tradeGroup', [':tradeGroup' => $params['tradeGroup']]);
         }
 
         // echo $modelAQ->createCommand()->rawSql; die;

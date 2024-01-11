@@ -11,7 +11,7 @@ use common\models\CourseGroup;
 $this->title = 'Online Admission-NIOS';
 $this->registerJs('RegistrationController.createUpdate();');
 $studentModel = Yii::$app->student->identity;
-$courseGroups = CourseGroup::getCourseGroupDropDown($studentModel->course_code);
+//$courseGroups = CourseGroup::getCourseGroupDropDown($studentModel->course_code);
 $yesNo = frontend\models\RegistrationForm::getYesNO();
 $specialCategories = [Student::SPECIAL_CATEGORY_ITI,
                      Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY,
@@ -44,7 +44,14 @@ if($studentModel->is_special_category == Student::SPECIAL_CATEGORY_ITI){
 if($studentModel->is_special_category == Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY){
     $itiLabel = 'ARMY';
     unset($yesNo[1]);
-    $courseGroups = CourseGroup::getCourseGroupDropDown(Course::ARMY_SENIOR_SECONDARY, ['isActive' => 1]);
+    $cgparams['specialCategory'] = $studentModel->is_special_category;
+    $cgparams['isActive'] = 1;
+    if($studentModel->trade_id == 0 || $studentModel->trade_id == null){
+       // $cgparams['is_trade'] = 0;
+        
+    }
+   // print_r($cgparams);exit;
+    $courseGroups = CourseGroup::getCourseGroupDropDown($studentModel->course_code, $cgparams);
 }
 
 ?>
@@ -600,6 +607,7 @@ $form = ActiveForm::begin([
                                     <?php } elseif($studentModel->is_special_category == Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY){ 
                                     ?><div class ="row"> 
                                    <?php  if (!empty($courseGroups)) {
+                                    //   print_r($courseGroups);exit;
                                                 foreach ($courseGroups as $CourseGroupId => $courseGroup) {
                                                     $required = '';
                                                     $labelRequiredClass = '';
@@ -612,7 +620,7 @@ $form = ActiveForm::begin([
                                                         $htmlParams = [
                                                             'class' => 'main__subject_single chzn-search',
                                                             'data-maxLimit' => $courseGroup['maxLimit'],
-                                                            'prompt' => 'Select Subject',
+                                                            //'prompt' => 'Select Subject',
                                                            // 'required'=>'required'
                                                             
                                                         ];
@@ -624,13 +632,17 @@ $form = ActiveForm::begin([
                                                                // 'required'  => 'required'
                                                             ];
                                                         }
+                                                        $cgSubject = [];
+                                                        if($courseGroup['is_trade'] == 1){
+                                                            $cgSubject['tradeId'] = $studentModel->trade_id;
+                                                        }
                                                         ?>
                                                         <div class="col-12 col-md-4 ">
                                                             <?=
                                                                     $form->field($model, "subjects[$CourseGroupId]", [
                                                                         'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
                                                                         'labelOptions' => ['class' => "is__form__label $labelRequiredClass"]])
-                                                                    ->dropDownList(\common\models\CourseGroupSubject::getCourseGroupSubjectDropdown($CourseGroupId), $htmlParams)
+                                                                    ->dropDownList(\common\models\CourseGroupSubject::getCourseGroupSubjectDropdown($CourseGroupId, $cgSubject), $htmlParams)
                                                                     ->label('<span class="is__form__label--title required">Course ' . $courseGroup['name'] . ' - Maximum Subjects ' . $courseGroup['maxLimit'] . '</span>');
                                                             ?>
                                                         </div>

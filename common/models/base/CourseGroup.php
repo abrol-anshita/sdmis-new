@@ -9,27 +9,29 @@ use Yii;
  *
  * @property int $id
  * @property string $guid
- * @property int $course_code
- * @property int $parent_id
+ * @property int|null $course_code
+ * @property int|null $parent_id
  * @property string $name
- * @property int $max_limit
+ * @property int|null $max_limit
+ * @property int $special_category_id
+ * @property int|null $is_trade
  * @property int $is_active
  * @property int $is_deleted
- * @property int $created_on
- * @property int $created_by
- * @property int $modified_on
- * @property int $modified_by
+ * @property int|null $created_on
+ * @property int|null $created_by
+ * @property int|null $modified_on
+ * @property int|null $modified_by
  *
- * @property CourseExamGroup[] $courseExamGroups
- * @property CourseExamGroupSubject[] $courseExamGroupSubjects
- * @property Subject[] $subjectCodes
  * @property Course $courseCode
+ * @property CourseExamGroupSubject[] $courseExamGroupSubjects
+ * @property CourseExamGroup[] $courseExamGroups
+ * @property CourseGroupSubject[] $courseGroupSubjects
+ * @property CourseGroup[] $courseGroups
+ * @property ExistingStudentSubject[] $existingStudentSubjects
  * @property User $modifiedBy
  * @property CourseGroup $parent
- * @property CourseGroup[] $courseGroups
- * @property CourseGroupSubject[] $courseGroupSubjects
- * @property Subject[] $subjectCodes0
  * @property StudentSubject[] $studentSubjects
+ * @property Subject[] $subjectCodes
  */
 class CourseGroup extends \yii\db\ActiveRecord
 {
@@ -48,7 +50,7 @@ class CourseGroup extends \yii\db\ActiveRecord
     {
         return [
             [['guid', 'name'], 'required'],
-            [['course_code', 'parent_id', 'max_limit', 'is_active', 'is_deleted', 'created_on', 'created_by', 'modified_on', 'modified_by'], 'integer'],
+            [['course_code', 'parent_id', 'max_limit', 'special_category_id', 'is_trade', 'is_active', 'is_deleted', 'created_on', 'created_by', 'modified_on', 'modified_by'], 'integer'],
             [['guid'], 'string', 'max' => 36],
             [['name'], 'string', 'max' => 100],
             [['guid'], 'unique'],
@@ -64,46 +66,26 @@ class CourseGroup extends \yii\db\ActiveRecord
     public function attributeLabels()
     {
         return [
-            'id' => Yii::t('app', 'ID'),
-            'guid' => Yii::t('app', 'Guid'),
-            'course_code' => Yii::t('app', 'Course Code'),
-            'parent_id' => Yii::t('app', 'Parent ID'),
-            'name' => Yii::t('app', 'Name'),
-            'max_limit' => Yii::t('app', 'Max Limit'),
-            'is_active' => Yii::t('app', 'Is Active'),
-            'is_deleted' => Yii::t('app', 'Is Deleted'),
-            'created_on' => Yii::t('app', 'Created On'),
-            'created_by' => Yii::t('app', 'Created By'),
-            'modified_on' => Yii::t('app', 'Modified On'),
-            'modified_by' => Yii::t('app', 'Modified By'),
+            'id' => 'ID',
+            'guid' => 'Guid',
+            'course_code' => 'Course Code',
+            'parent_id' => 'Parent ID',
+            'name' => 'Name',
+            'max_limit' => 'Max Limit',
+            'special_category_id' => 'Special Category ID',
+            'is_trade' => 'Is Trade',
+            'is_active' => 'Is Active',
+            'is_deleted' => 'Is Deleted',
+            'created_on' => 'Created On',
+            'created_by' => 'Created By',
+            'modified_on' => 'Modified On',
+            'modified_by' => 'Modified By',
         ];
     }
 
     /**
-     * @return \yii\db\ActiveQuery
-     */
-    public function getCourseExamGroups()
-    {
-        return $this->hasMany(CourseExamGroup::className(), ['parent_id' => 'id']);
-    }
-
-    /**
-     * @return \yii\db\ActiveQuery
-     */
-    public function getCourseExamGroupSubjects()
-    {
-        return $this->hasMany(CourseExamGroupSubject::className(), ['course_group_id' => 'id']);
-    }
-
-    /**
-     * @return \yii\db\ActiveQuery
-     */
-    public function getSubjectCodes()
-    {
-        return $this->hasMany(Subject::className(), ['code' => 'subject_code'])->viaTable('course_exam_group_subject', ['course_group_id' => 'id']);
-    }
-
-    /**
+     * Gets query for [[CourseCode]].
+     *
      * @return \yii\db\ActiveQuery
      */
     public function getCourseCode()
@@ -112,30 +94,28 @@ class CourseGroup extends \yii\db\ActiveRecord
     }
 
     /**
+     * Gets query for [[CourseExamGroupSubjects]].
+     *
      * @return \yii\db\ActiveQuery
      */
-    public function getModifiedBy()
+    public function getCourseExamGroupSubjects()
     {
-        return $this->hasOne(User::className(), ['id' => 'modified_by']);
+        return $this->hasMany(CourseExamGroupSubject::className(), ['course_group_id' => 'id']);
     }
 
     /**
+     * Gets query for [[CourseExamGroups]].
+     *
      * @return \yii\db\ActiveQuery
      */
-    public function getParent()
+    public function getCourseExamGroups()
     {
-        return $this->hasOne(CourseGroup::className(), ['id' => 'parent_id']);
+        return $this->hasMany(CourseExamGroup::className(), ['parent_id' => 'id']);
     }
 
     /**
-     * @return \yii\db\ActiveQuery
-     */
-    public function getCourseGroups()
-    {
-        return $this->hasMany(CourseGroup::className(), ['parent_id' => 'id']);
-    }
-
-    /**
+     * Gets query for [[CourseGroupSubjects]].
+     *
      * @return \yii\db\ActiveQuery
      */
     public function getCourseGroupSubjects()
@@ -144,18 +124,62 @@ class CourseGroup extends \yii\db\ActiveRecord
     }
 
     /**
+     * Gets query for [[CourseGroups]].
+     *
      * @return \yii\db\ActiveQuery
      */
-    public function getSubjectCodes0()
+    public function getCourseGroups()
     {
-        return $this->hasMany(Subject::className(), ['code' => 'subject_code'])->viaTable('course_group_subject', ['course_group_id' => 'id']);
+        return $this->hasMany(CourseGroup::className(), ['parent_id' => 'id']);
     }
 
     /**
+     * Gets query for [[ExistingStudentSubjects]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getExistingStudentSubjects()
+    {
+        return $this->hasMany(ExistingStudentSubject::className(), ['course_group_id' => 'id']);
+    }
+
+    /**
+     * Gets query for [[ModifiedBy]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getModifiedBy()
+    {
+        return $this->hasOne(User::className(), ['id' => 'modified_by']);
+    }
+
+    /**
+     * Gets query for [[Parent]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getParent()
+    {
+        return $this->hasOne(CourseGroup::className(), ['id' => 'parent_id']);
+    }
+
+    /**
+     * Gets query for [[StudentSubjects]].
+     *
      * @return \yii\db\ActiveQuery
      */
     public function getStudentSubjects()
     {
         return $this->hasMany(StudentSubject::className(), ['course_group_id' => 'id']);
+    }
+
+    /**
+     * Gets query for [[SubjectCodes]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getSubjectCodes()
+    {
+        return $this->hasMany(Subject::className(), ['code' => 'subject_code'])->viaTable('course_exam_group_subject', ['course_group_id' => 'id']);
     }
 }
