@@ -250,6 +250,7 @@ class RegistrationController extends AppController
             $model->loadBasicDetails();
             $model->loadAddressDetails($this->studentId);
         } else {
+            //echo "kkk";exit;
             $courseCode = $indexList['course_code'];
             if(!empty($token)){
                 $indexList['token'] = $token;
@@ -269,16 +270,25 @@ class RegistrationController extends AppController
             $model->validate_otp = 0;
         }
         
-//       if($model->is_special_category == Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY){
-//            $model->category = \common\models\ListType::GENERAL_CATEGORY;
-//            $model->ex_serviceman = 0;
-//            $model->disability = \common\models\ListType::DISABILITY_NOT_APPLICABLE;
-//            $model->orphan = \common\models\ListType::ORPHAN_NOT_APPLICABLE;;
-//            $model->guardian_name = 'na';
-//            $model->study_medium = \common\models\Medium::ENGLISH;
-//            $model->part_admission = \common\models\ListType::PART_ADMISSION_NO;
-//            $model->previous_qualification = \common\models\ListType::PREV_QUAL_X;
-//        }
+       if($model->is_special_category == Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY){
+            if(isset($indexList['token']) && !empty($indexList['token'])){
+                $model->mobile_no = Student::generateMobileNumber($model->is_special_category);
+                $model->email = $model->mobile_no.'@nios.ac.in';
+            }
+
+            $model->category = \common\models\ListType::GENERAL_CATEGORY;
+            $model->ex_serviceman = 0;
+            $model->disability = \common\models\ListType::DISABILITY_NOT_APPLICABLE;
+            $model->orphan = \common\models\ListType::ORPHAN_NOT_APPLICABLE;;
+            $model->guardian_name = 'na';
+            $model->study_medium = \common\models\Medium::ENGLISH;
+            $model->part_admission = \common\models\ListType::PART_ADMISSION_NO;
+            $model->previous_qualification = \common\models\ListType::PREV_QUAL_X;
+            if($model->course_code == Course::SECONDARY){
+                $model->previous_qualification = \common\models\ListType::PREV_QUAL_IX;
+            }
+            $model->previous_qualification_status = 1;
+        }
         
         $model->form_step = !Yii::$app->student->isGuest ? $this->_studentModel->form_step : 0;
         if (Yii::$app->request->isPost) {

@@ -835,6 +835,7 @@ class RegistrationForm extends \yii\base\Model
 
     public function setBasicDetailAttributes($list)
     {
+      //  echo "kk";exit;
         $this->stream_code = $list['stream_code'];
         $this->block_code = $list['block_code'];
         $this->state_code = $list['state_code'];
@@ -874,7 +875,8 @@ class RegistrationForm extends \yii\base\Model
             }else{
                 $aiRegister = 0;
             }
-            $this->_setAgniveerData($aiRegister);
+           // echo "hello";exit;
+            //$this->_setAgniveerData($aiRegister);
         }
     }
 
@@ -893,6 +895,7 @@ class RegistrationForm extends \yii\base\Model
         $this->part_admission = \common\models\ListType::PART_ADMISSION_NO;
         $this->previous_qualification = \common\models\ListType::PREV_QUAL_X;
         $this->previous_qualification_status = 1;
+       // echo "hh";exit;
     }
     
     public function setDetailsFromITIApi()
