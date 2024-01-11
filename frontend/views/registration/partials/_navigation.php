@@ -271,7 +271,7 @@ use common\models\Student;
                                       
                                     </ul>
                                 </li>
-<?php endif; ?> 
+
 <!--                              <li class="dropdown">
                                             <a href="javascript:;"> 
                                                 Projects
@@ -470,7 +470,7 @@ use common\models\Student;
                                                
                                             </ul>
                                         </li> 
-                                            
+                                <?php endif; ?>             
                             <li class="dropdown">
                                 <a href="javascript:;">Exams &amp; Results</a>
                                 <ul class="sub-menu">  
