@@ -2471,6 +2471,19 @@ class RegistrationForm extends \yii\base\Model
             $this->study_center_district = $studyCenterData['district_code'];
         }
     }
+    
+    public function loadAgniveerData()
+    {
+        $studyCenterData = \common\models\StudyCenter::find()->where([
+            'study_center_type' => \common\models\StudyCenter::TYPE_AGNIVEER_ARMY,
+           // 'command_id' => Yii::$app->student->identity->command_id
+        ])->andWhere('study_center.district_code is not NULL')->asArray()->one();
+        if (!empty($studyCenterData)) {
+            $this->study_center_country = $studyCenterData['country_code'];;
+            $this->study_center_state = $studyCenterData['state_code'];
+            $this->study_center_district = $studyCenterData['district_code'];
+        }
+    }
 
     public function loadExamCenter($studentId)
     {

@@ -433,7 +433,7 @@ class StudyCenter extends BaseStudyCenter {
 
         }
         
-        //var_dump($modelAQ->createCommand()->getRawSql());die;
+       // var_dump($modelAQ->createCommand()->getRawSql());die;
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
 
@@ -596,6 +596,7 @@ class StudyCenter extends BaseStudyCenter {
         
         $data = self::findByParams($params);
         */
+       // echo "hh";exit;
         $data = self::getRelatedStudyCenters($districtCode, Yii::$app->student->identity->guid);
         foreach ($data as $key => $value) {
             $studentStudyCenter = \common\models\StudentStudyCenter::findByStudentId(Yii::$app->student->identity->id, [
@@ -620,6 +621,39 @@ class StudyCenter extends BaseStudyCenter {
             'studyCenterType' => self::TYPE_IS_ARMY,
             'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
             'commandId' => $commandId,
+            'streamCode' => Yii::$app->student->identity->stream_code,
+            'blockCode' => Yii::$app->student->identity->block_code,
+            'academicYearCode' => Yii::$app->student->identity->academic_year_code,
+            'orderBy' => ['study_center.name' => SORT_ASC],
+            'forceCache' => true
+        ];
+
+        $data = self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
+
+        foreach ($data as $key => $value) {
+            $studentStudyCenter = \common\models\StudentStudyCenter::findByStudentId(Yii::$app->student->identity->id, [
+                        'studyCenterId' => $value['id'],
+            ]);
+            if (!empty($studentStudyCenter)) {
+                $data[$key]['perference'] = $studentStudyCenter['perference'];
+            }
+            else {
+                $data[$key]['perference'] = NULL;
+            }
+        }
+        return $data;
+    }
+    
+    public static function findBySpecialCategory($specialCategory, $params = [])
+    {
+        $queryParams = [
+            'selectCols' => 'study_center.*, study_center_seat.seats_available, study_center_seat.seats_consumed, study_center_seat.preference1',
+            'joinWithStudyCenterSeat' => 'leftJoin',
+//            'isActive' => 1,
+            'isJail' => 0,
+            'studyCenterType' => self::TYPE_AGNIVEER_ARMY,
+            'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
+           // 'commandId' => $commandId,
             'streamCode' => Yii::$app->student->identity->stream_code,
             'blockCode' => Yii::$app->student->identity->block_code,
             'academicYearCode' => Yii::$app->student->identity->academic_year_code,
@@ -924,6 +958,7 @@ class StudyCenter extends BaseStudyCenter {
         
         if($studentModel->is_special_category == Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY){
             $params['studyCenterType'] = self::TYPE_AGNIVEER_ARMY;
+            unset($params['districtCode']);
         }
         
         if($studentModel->stream_code == Stream::STREAM_5CODE){

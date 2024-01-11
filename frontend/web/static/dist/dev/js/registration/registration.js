@@ -2371,6 +2371,27 @@ RegistrationController.CreateUpdate = (function ($) {
         if(commandId != 'undefined' && commandId !== '' && commandId){
             getNepiaStudyCenter()
         }
+        
+         function getAgniveerStudyCenter() {
+            $.ajax({
+                url: 'get-agniveer-study-center',
+                method: 'post',
+                data: {},
+                success: function (data) {
+                    if (data.status == "1") {
+                        $('#studyCenterList').html(data.studyCenterlist);
+                    }
+                    if (data.status == "0") {
+                        $('#studyCenterList').html('');
+                        alert(data.message);
+                    }
+                }
+            });
+        }
+        var specialCategory = $('#studyCenterList').data('specialcategory');
+        if(specialCategory != 'undefined' && specialCategory !== '' && specialCategory == 18){
+            getAgniveerStudyCenter()
+        }
         $('#registrationform-study_center_district').on('change', function () {
             var district = $(this).val();
             if (!district) {

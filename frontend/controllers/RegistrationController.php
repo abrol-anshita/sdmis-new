@@ -490,14 +490,21 @@ class RegistrationController extends AppController
             if ($this->_studentModel->is_special_category == Student::SPECIAL_CATEGORY_NEPIA) {
                 $model->loadNepiaData();
             }
+            if ($this->_studentModel->is_special_category == Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY) {
+                   $model->loadAgniveerData();
+            }
             if ($model->validate()) {
                 $model->postStudyCenter();
                 if ($this->_studentModel->is_special_category != Student::SPECIAL_CATEGORY_NEPIA) {
                     \common\models\StudentStudyCenter::checkStudyCenterData();
                 }
+                
                // return $this->redirect(['document-upload']);
                 return $this->redirect(\components\Helper::buildUrl('document-upload', ['token' => $token]));
+            }else{
+                print_r($model->errors);exit;
             }
+                
             $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
         }
         return $this->render('_study-center', ['model' => $model, 'token' => $token]);
@@ -511,6 +518,7 @@ class RegistrationController extends AppController
             $token = $aiUserInfo['token'];
         }
         if ($this->_studentModel->form_step < 4) {
+            echo "kk";exit;
             //return $this->redirect(['resolve']);
             return $this->redirect(\components\Helper::buildUrl('resolve', ['token' => $token]));
         }
@@ -1170,6 +1178,24 @@ class RegistrationController extends AppController
             return [
                 'status' => 0,
                 'message' => 'No study centers found for this district'
+            ];
+        }
+    }
+    
+    public function actionGetAgniveerStudyCenter()
+    {
+        if (Yii::$app->request->isAjax) {
+            Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+            $studyCenters = \common\models\StudyCenter::findBySpecialCategory($this->_studentModel->is_special_category);
+            if (!empty($studyCenters)) {
+                return [
+                    'status' => 1,
+                    'studyCenterlist' => $this->renderPartial('partials/_study_center_list', ['studyCenters' => $studyCenters])
+                ];
+            }
+            return [
+                'status' => 0,
+                'message' => 'No study centers found for this category'
             ];
         }
     }
