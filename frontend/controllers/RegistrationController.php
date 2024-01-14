@@ -518,7 +518,6 @@ class RegistrationController extends AppController
             $token = $aiUserInfo['token'];
         }
         if ($this->_studentModel->form_step < 4) {
-            echo "kk";exit;
             //return $this->redirect(['resolve']);
             return $this->redirect(\components\Helper::buildUrl('resolve', ['token' => $token]));
         }
