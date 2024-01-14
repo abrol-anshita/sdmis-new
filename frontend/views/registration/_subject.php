@@ -506,7 +506,6 @@ $form = ActiveForm::begin([
                                         <div class="row">
                                             <?php
                                             if (!empty($courseGroups)) {
-                                                print_r($courseGroups);exit;
                                                 $courseGroupSubjectParams = [
                                                     'courseCode' => $studentModel->course_code,
                                                     'isPilot' => $studentModel->persuing_pilot_licence
