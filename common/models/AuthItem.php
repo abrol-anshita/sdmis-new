@@ -247,7 +247,7 @@ class AuthItem extends BaseAuthItem
     const OTP_LOG = 'OTP_LOG';
     const OTP_LOG_VIEW = 'OTP_LOG_VIEW';
     
-    const EXAM_CENTER = 'EXAM_CENTR';
+    const EXAM_CENTER = 'EXAM_CENTER';
     const EXAM_CENTER_VIEW = 'EXAM_CENTR_VIEW';
     const ADD_EDIT_EXAM_CENTER = 'ADD_EDIT_EXAM_CENTER';
     const DELETE_EXAM_CENTER = 'DELETE_EXAM_CENTER';
@@ -256,6 +256,17 @@ class AuthItem extends BaseAuthItem
     const CREATE_CALENDER_EXAM_CENTER = 'CREATE_CALENDER_EXAM_CENTER';
     const TODAY_EXAM = 'TODAY_EXAM';
     const EXAM_SEATS = 'EXAM_SEATS';
+    const ODE_ATTENDANCE = 'ODE_ATTENDANCE';
+    const EXAM_CENTER_SUMMARY = 'EXAM_CENTER_SUMMARY';
+    const EXAM_CENTER_ATTENDANCE = 'EXAM_CENTER_ATTENDANCE';
+    const EXAM_CENTER_ODE_SUMMARY = 'EXAM_CENTER_ODE_SUMMARY';
+    const EXAM_CENTER_UNSORTED_ATTENDANCE = 'EXAM_CENTER_UNSORTED_ATTENDANCE';
+    const EXAM_CENTER_PRACTICAL_ATTENDANCE = 'EXAM_CENTER_PRACTICAL_ATTENDANCE';
+    const EXAM_CENTER_CSV_ATTENDANCE = 'EXAM_CENTER_CSV_ATTENDANCE';
+    const EXAM_CENTER_CSV_UNSORTED_ATTENDANCE = 'EXAM_CENTER_CSV_UNSORTED_ATTENDANCE';
+    const EXAM_CENTER_MARKED_ATTENDANCE = 'EXAM_CENTER_MARKED_ATTENDANCE';
+    const EXAM_CENTER_MARKED = 'EXAM_CENTER_MARKED';
+    const EXAM_CENTER_MAP_PRACTICAL_CENTRE = 'EXAM_CENTER_MAP_PRACTICAL_CENTRE';
 
     const EXAM_CENTER_PRACTICAL = 'EXAM_CENTER_PRACTICAL';
     const EXAM_CENTER_PRACTICAL_CREATE_EDIT = 'EXAM_CENTER_PRACTICAL_CREATE_EDIT';
@@ -272,7 +283,26 @@ class AuthItem extends BaseAuthItem
     
     const STUDY_CENTER = 'STUDY_CENTER';
     const ADD_EDIT_STUDY_CENTER = 'ADD_EDIT_STUDY_CENTER';
+    
+    const MODULE_STUDY_CENTER = 'MODULE_STUDY_CENTER';
     const IMPORT_STUDY_CENTER = 'IMPORT_STUDY_CENTER';
+    const STUDY_CENTER_APPROVED = 'STUDY_CENTER_APPROVED';
+    const STUDY_MATERIAL_DISPATCH = 'STUDY_MATERIAL_DISPATCH';
+    const STUDY_CENTER_LIST = 'STUDY_CENTER_LIST';
+    const STUDY_CENTER_PCP_SCHEDULE_STUDENT_COUNT = 'STUDY_CENTER_PCP_SCHEDULE_STUDENT_COUNT';
+    const STUDY_CENTER_EDIT_PROFILE = 'STUDY_CENTER_EDIT_PROFILE';
+    const STUDY_CENTER_BATCH = 'STUDY_CENTER_BATCH';
+    const STUDY_CENTER_CALENDAR = 'STUDY_CENTER_CALENDAR';
+    const STUDY_CENTER_CALENDAR_EXPORT = 'STUDY_CENTER_CALENDAR_EXPORT';
+    const STUDY_CENTER_CALENDAR_PRINT = 'STUDY_CENTER_CALENDAR_PRINT';
+    const STUDY_CENTER_PAYMENT_HISTORY = 'STUDY_CENTER_PAYMENT_HISTORY';
+    const STUDY_CENTER_PAYMENT_RECEIPT = 'STUDY_CENTER_PAYMENT_RECEIPT';
+    const STUDY_CENTER_VIEW_PAYMENT_HISTORY_DETAILS = 'STUDY_CENTER_VIEW_PAYMENT_HISTORY_DETAILS';
+    const STUDY_CENTER_PCP_BATCH_DELETE = 'STUDY_CENTER_PCP_BATCH_DELETE';
+    const STUDY_CENTER_PCP_CALENDAR_DELETE = 'STUDY_CENTER_PCP_CALENDAR_DELETE';
+    const STUDY_CENTER_RENEWAL = 'STUDY_CENTER_RENEWAL';
+    const STUDY_CENTER_SHORT_FEE = 'STUDY_CENTER_SHORT_FEE';
+    const STUDY_CENTER_ACCREDITATION_SAVE = 'STUDY_CENTER_ACCREDITATION_SAVE';
     
     const SUBJECT_EXPERT = 'SUBJECT_EXPERT';
     const ADD_EDIT_SUBJECT_EXPERT = 'ADD_EDIT_SUBJECT_EXPERT';
@@ -550,6 +580,12 @@ class AuthItem extends BaseAuthItem
     const VIEW_PM_PAID_STUDENT = 'VIEW_PM_PAID_STUDENT';
     const VIEW_PM_APPROVED_STUDENT = 'VIEW_PM_APPROVED_STUDENT';
     
+    const MODULE_REGIONAL = 'MODULE_REGIONAL';
+    const REGIONAL_STUDY_CENTER = 'REGIONAL_STUDY_CENTER';
+    const PUBLIC_EXAM_CENTER = 'PUBLIC_EXAM_CENTER';
+    const SUB_EXAM_CENTER = 'SUB_EXAM_CENTER';
+    const REGIONAL_VIEW = 'REGIONAL_VIEW';
+    
     const MODULE_SUBJECT_EXPERT = 'MODULE_SUBJECT_EXPERT';
     const VIEW_TMA_LISTING = 'VIEW_TMA_LISTING';
     const UN_ALLOCATE_STUDENT_TMA = 'UN_ALLOCATE_STUDENT_TMA';
@@ -638,6 +674,18 @@ class AuthItem extends BaseAuthItem
     const MODULE_VERIFIER = 'MODULE_VERIFIER';
     const VERIFIER_APPROVED_STUDENTS = 'VERIFIER_APPROVED_STUDENTS';
     const VERIFIER_UNPAID_STUDENTS = 'VERIFIER_UNPAID_STUDENTS';
+    
+    const MODULE_ATTENDANCE = 'MODULE_ATTENDANCE';
+    const ATTENDANCE_VIEW = 'ATTENDANCE_VIEW';
+    const ATTENDANCE_MARKED = 'ATTENDANCE_MARKED';
+    const ATTENDANCE_DOWNLOAD = 'ATTENDANCE_DOWNLOAD';
+    const DOWNLOAD_ATTENDANCE = 'DOWNLOAD_ATTENDANCE';
+    const ATTENDANCE_EXPORT = 'ATTENDANCE_EXPORT';
+    
+    const MODULE_ATTENDANCE_SHEET = 'MODULE_ATTENDANCE_SHEET';
+    const ATTENDANCE_SHEET_PRACTICAL = 'ATTENDANCE_SHEET_PRACTICAL';
+    const ATTENDANCE_SHEET_PRINT_PRACTICAL = 'ATTENDANCE_SHEET_PRINT_PRACTICAL';
+ 
     public function behaviors()
     {
         return [
@@ -1168,6 +1216,17 @@ class AuthItem extends BaseAuthItem
             self::CREATE_CALENDER_EXAM_CENTER => 'CREATe CALENDER EXAM CENTER',
             self::TODAY_EXAM => 'TODAY EXAM',
             self::EXAM_SEATS => 'EXAM SEATS',
+            self::ODE_ATTENDANCE => 'ODE ATTENDANCE',
+            self::EXAM_CENTER_SUMMARY => 'EXAM_CENTER_SUMMARY',
+            self::EXAM_CENTER_ATTENDANCE => 'EXAM_CENTER_ATTENDANCE',
+            self::EXAM_CENTER_ODE_SUMMARY => 'EXAM_CENTER_ODE_SUMMARY',
+            self::EXAM_CENTER_UNSORTED_ATTENDANCE => 'EXAM_CENTER_UNSORTED_ATTENDANCE',
+            self::EXAM_CENTER_PRACTICAL_ATTENDANCE => 'EXAM_CENTER_PRACTICAL_ATTENDANCE',
+            self::EXAM_CENTER_CSV_ATTENDANCE => 'EXAM_CENTER_CSV_ATTENDANCE',
+            self::EXAM_CENTER_CSV_UNSORTED_ATTENDANCE => 'EXAM_CENTER_CSV_UNSORTED_ATTENDANCE',
+            self::EXAM_CENTER_MARKED_ATTENDANCE => 'EXAM_CENTER_MARKED_ATTENDANCE',
+            self::EXAM_CENTER_MARKED => 'EXAM_CENTER_MARKED',
+            self::EXAM_CENTER_MAP_PRACTICAL_CENTRE => 'EXAM_CENTER_MAP_PRACTICAL_CENTRE',
         ];
 
         return !empty($key) ? $permission[$key] : $permission;
@@ -1497,46 +1556,6 @@ class AuthItem extends BaseAuthItem
                 self::VIEW_OTHER_REFUND => ucwords(strtolower(str_replace('_', ' ', self::VIEW_OTHER_REFUND))),
 
             ],
-            self::MODULE_CSC_WALLET => [
-                self::MODULE_CSC_WALLET => ucwords(strtolower(str_replace('_', ' ', self::MODULE_CSC_WALLET))),
-                self::VIEW_CSC_WALLET => ucwords(strtolower(str_replace('_', ' ', self::VIEW_CSC_WALLET))),
-                self::PROCESS_REFUND => ucwords(strtolower(str_replace('_', ' ', self::PROCESS_REFUND))),
-                self::VIEW_REFUND => ucwords(strtolower(str_replace('_', ' ', self::VIEW_REFUND))),
-                self::VIEW_OTHER_REFUND => ucwords(strtolower(str_replace('_', ' ', self::VIEW_OTHER_REFUND))),
-
-            ],
-            self::MODULE_CSC_WALLET => [
-                self::MODULE_CSC_WALLET => ucwords(strtolower(str_replace('_', ' ', self::MODULE_CSC_WALLET))),
-                self::VIEW_CSC_WALLET => ucwords(strtolower(str_replace('_', ' ', self::VIEW_CSC_WALLET))),
-                self::PROCESS_REFUND => ucwords(strtolower(str_replace('_', ' ', self::PROCESS_REFUND))),
-                self::VIEW_REFUND => ucwords(strtolower(str_replace('_', ' ', self::VIEW_REFUND))),
-                self::VIEW_OTHER_REFUND => ucwords(strtolower(str_replace('_', ' ', self::VIEW_OTHER_REFUND))),
-
-            ],
-            self::MODULE_CSC_WALLET => [
-                self::MODULE_CSC_WALLET => ucwords(strtolower(str_replace('_', ' ', self::MODULE_CSC_WALLET))),
-                self::VIEW_CSC_WALLET => ucwords(strtolower(str_replace('_', ' ', self::VIEW_CSC_WALLET))),
-                self::PROCESS_REFUND => ucwords(strtolower(str_replace('_', ' ', self::PROCESS_REFUND))),
-                self::VIEW_REFUND => ucwords(strtolower(str_replace('_', ' ', self::VIEW_REFUND))),
-                self::VIEW_OTHER_REFUND => ucwords(strtolower(str_replace('_', ' ', self::VIEW_OTHER_REFUND))),
-
-            ],
-            self::MODULE_CSC_WALLET => [
-                self::MODULE_CSC_WALLET => ucwords(strtolower(str_replace('_', ' ', self::MODULE_CSC_WALLET))),
-                self::VIEW_CSC_WALLET => ucwords(strtolower(str_replace('_', ' ', self::VIEW_CSC_WALLET))),
-                self::PROCESS_REFUND => ucwords(strtolower(str_replace('_', ' ', self::PROCESS_REFUND))),
-                self::VIEW_REFUND => ucwords(strtolower(str_replace('_', ' ', self::VIEW_REFUND))),
-                self::VIEW_OTHER_REFUND => ucwords(strtolower(str_replace('_', ' ', self::VIEW_OTHER_REFUND))),
-
-            ],
-            self::MODULE_CSC_WALLET => [
-                self::MODULE_CSC_WALLET => ucwords(strtolower(str_replace('_', ' ', self::MODULE_CSC_WALLET))),
-                self::VIEW_CSC_WALLET => ucwords(strtolower(str_replace('_', ' ', self::VIEW_CSC_WALLET))),
-                self::PROCESS_REFUND => ucwords(strtolower(str_replace('_', ' ', self::PROCESS_REFUND))),
-                self::VIEW_REFUND => ucwords(strtolower(str_replace('_', ' ', self::VIEW_REFUND))),
-                self::VIEW_OTHER_REFUND => ucwords(strtolower(str_replace('_', ' ', self::VIEW_OTHER_REFUND))),
-
-            ],
             self::MODULE_EXAMINER => [
                 self::MODULE_EXAMINER => ucwords(strtolower(str_replace('_', ' ', self::MODULE_EXAMINER))),
                 self::VIEW_DATA => ucwords(strtolower(str_replace('_', ' ', self::VIEW_DATA))),
@@ -1578,6 +1597,14 @@ class AuthItem extends BaseAuthItem
                 self::VIEW_PM_PAID_STUDENT => ucwords(strtolower(str_replace('_', ' ', self::VIEW_PM_PAID_STUDENT))),
                 self::VIEW_PM_APPROVED_STUDENT => ucwords(strtolower(str_replace('_', ' ', self::VIEW_PM_APPROVED_STUDENT))),
             ],
+            self::MODULE_REGIONAL => [
+                self::MODULE_REGIONAL => ucwords(strtolower(str_replace('_', ' ', self::MODULE_REGIONAL))),
+                self::REGIONAL_VIEW => ucwords(strtolower(str_replace('_', ' ', self::REGIONAL_VIEW))),
+                self::REGIONAL_STUDY_CENTER => ucwords(strtolower(str_replace('_', ' ', self::REGIONAL_STUDY_CENTER))),
+                self::PUBLIC_EXAM_CENTER => ucwords(strtolower(str_replace('_', ' ', self::PUBLIC_EXAM_CENTER))),
+                self::SUB_EXAM_CENTER => ucwords(strtolower(str_replace('_', ' ', self::SUB_EXAM_CENTER))),
+            ],
+            
             self::MODULE_SUBJECT_EXPERT => [
                 self::MODULE_SUBJECT_EXPERT => ucwords(strtolower(str_replace('_', ' ', self::MODULE_SUBJECT_EXPERT))),
                 self::VIEW_TMA_LISTING => ucwords(strtolower(str_replace('_', ' ', self::VIEW_TMA_LISTING))),
@@ -1671,7 +1698,41 @@ class AuthItem extends BaseAuthItem
             self::TMA_REPORT => [
                 self::TMA_RECIEVED_RC_AI => ucwords(strtolower(str_replace('_', ' ', self::TMA_RECIEVED_RC_AI))),
                 self::REGION_WISE_TMA_REPORT => ucwords(strtolower(str_replace('_', ' ', self::REGION_WISE_TMA_REPORT))),
-            ]                
+            ],
+            self::MODULE_ATTENDANCE => [
+                self::MODULE_ATTENDANCE => ucwords(strtolower(str_replace('_', ' ', self::MODULE_ATTENDANCE))),
+                self::ATTENDANCE_VIEW => ucwords(strtolower(str_replace('_', ' ', self::ATTENDANCE_VIEW))),
+                self::ATTENDANCE_MARKED => ucwords(strtolower(str_replace('_', ' ', self::ATTENDANCE_MARKED))),
+                self::ATTENDANCE_DOWNLOAD => ucwords(strtolower(str_replace('_', ' ', self::ATTENDANCE_DOWNLOAD))),
+                self::DOWNLOAD_ATTENDANCE => ucwords(strtolower(str_replace('_', ' ', self::ATTENDANCE_VIEW))),
+                self::ATTENDANCE_EXPORT => ucwords(strtolower(str_replace('_', ' ', self::ATTENDANCE_EXPORT))),
+            ],
+            self::MODULE_ATTENDANCE_SHEET => [
+                self::MODULE_ATTENDANCE_SHEET => ucwords(strtolower(str_replace('_', ' ', self::MODULE_ATTENDANCE_SHEET))),
+                self::ATTENDANCE_SHEET_PRACTICAL => ucwords(strtolower(str_replace('_', ' ', self::ATTENDANCE_SHEET_PRACTICAL))),
+                self::ATTENDANCE_SHEET_PRINT_PRACTICAL => ucwords(strtolower(str_replace('_', ' ', self::ATTENDANCE_SHEET_PRINT_PRACTICAL))),
+
+            ],
+            self::MODULE_STUDY_CENTER => [
+                self::MODULE_STUDY_CENTER => ucwords(strtolower(str_replace('_', ' ', self::MODULE_STUDY_CENTER))),
+                self::STUDY_CENTER_APPROVED => ucwords(strtolower(str_replace('_', ' ', self::STUDY_CENTER_APPROVED))),
+                self::STUDY_MATERIAL_DISPATCH => ucwords(strtolower(str_replace('_', ' ', self::STUDY_MATERIAL_DISPATCH))),
+                self::STUDY_CENTER_LIST => ucwords(strtolower(str_replace('_', ' ', self::STUDY_CENTER_LIST))),
+                self::STUDY_CENTER_PCP_SCHEDULE_STUDENT_COUNT => ucwords(strtolower(str_replace('_', ' ', self::STUDY_CENTER_PCP_SCHEDULE_STUDENT_COUNT))),
+                self::STUDY_CENTER_EDIT_PROFILE => ucwords(strtolower(str_replace('_', ' ', self::STUDY_CENTER_EDIT_PROFILE))),
+                self::STUDY_CENTER_BATCH => ucwords(strtolower(str_replace('_', ' ', self::STUDY_CENTER_BATCH))),
+                self::STUDY_CENTER_CALENDAR => ucwords(strtolower(str_replace('_', ' ', self::STUDY_CENTER_CALENDAR))),
+                self::STUDY_CENTER_CALENDAR_EXPORT => ucwords(strtolower(str_replace('_', ' ', self::STUDY_CENTER_CALENDAR_EXPORT))),
+                self::STUDY_CENTER_CALENDAR_PRINT => ucwords(strtolower(str_replace('_', ' ', self::STUDY_CENTER_CALENDAR_PRINT))),
+                self::STUDY_CENTER_PAYMENT_HISTORY => ucwords(strtolower(str_replace('_', ' ', self::STUDY_CENTER_PAYMENT_HISTORY))),
+                self::STUDY_CENTER_PAYMENT_RECEIPT => ucwords(strtolower(str_replace('_', ' ', self::STUDY_CENTER_PAYMENT_RECEIPT))),
+                self::STUDY_CENTER_VIEW_PAYMENT_HISTORY_DETAILS => ucwords(strtolower(str_replace('_', ' ', self::STUDY_CENTER_VIEW_PAYMENT_HISTORY_DETAILS))),
+                self::STUDY_CENTER_PCP_CALENDAR_DELETE => ucwords(strtolower(str_replace('_', ' ', self::STUDY_CENTER_PCP_CALENDAR_DELETE))),
+                self::STUDY_CENTER_RENEWAL => ucwords(strtolower(str_replace('_', ' ', self::STUDY_CENTER_RENEWAL))),
+                self::STUDY_CENTER_SHORT_FEE => ucwords(strtolower(str_replace('_', ' ', self::STUDY_CENTER_SHORT_FEE))),
+                self::STUDY_CENTER_ACCREDITATION_SAVE => ucwords(strtolower(str_replace('_', ' ', self::STUDY_CENTER_ACCREDITATION_SAVE))),
+            ],
+
         ];
 
         return !empty($key) ? $permission[$key] : $permission;

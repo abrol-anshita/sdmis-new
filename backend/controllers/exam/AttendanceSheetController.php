@@ -17,6 +17,9 @@ class AttendanceSheetController extends \backend\controllers\AdminController
 
     public function beforeAction($action)
     {
+        if(!Yii::$app->user->hasModulePermission(AuthItem::MODULE_ATTENDANCE_SHEET)){
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access')); 
+        }
         if (!Yii::$app->user->hasMakerRole() && !Yii::$app->user->hasStudyCenterRole() && !Yii::$app->user->hasAdminRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
@@ -45,6 +48,9 @@ class AttendanceSheetController extends \backend\controllers\AdminController
 
     public function actionPractical()
     {
+        if (!Yii::$app->user->can(AuthItem::ATTENDANCE_SHEET_PRACTICAL)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         ini_set("memory_limit", "-1");
         set_time_limit(0);
         $model = new \common\models\search\AttendanceSheetSearch;
@@ -58,6 +64,9 @@ class AttendanceSheetController extends \backend\controllers\AdminController
 
     public function actionPrintPractical()
     {
+        if (!Yii::$app->user->can(AuthItem::ATTENDANCE_SHEET_PRINT_PRACTICAL)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         ini_set("memory_limit", "-1");
         set_time_limit(0);
         $model = new \common\models\search\AttendanceSheetSearch;

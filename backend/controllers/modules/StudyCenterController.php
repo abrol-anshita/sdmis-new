@@ -10,7 +10,7 @@ use common\models\OtpLogs;
 use common\models\StudyCenter;
 use common\models\OtherFee;
 use yii\web\UploadedFile;
-
+use common\models\AuthItem;
 /**
  * Description of StudyCenterController
  *
@@ -21,7 +21,7 @@ class StudyCenterController extends StudentController
     
     public function beforeAction($action)
     {
-        if (!Yii::$app->user->hasStudyCenterRole()) {
+        if (!Yii::$app->user->hasStudyCenterRole() && !Yii::$app->user->hasModulePermission(AuthItem::MODULE_STUDY_CENTER)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
 
@@ -38,6 +38,9 @@ class StudyCenterController extends StudentController
     
     public function actionApproved()
     {
+        if (!Yii::$app->user->can(AuthItem::STUDY_CENTER_APPROVED)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $studyCenterModel = StudyCenter::findById($this->studyCenterId);
         
         if(!empty($studyCenterModel['is_nodal']))
@@ -56,6 +59,10 @@ class StudyCenterController extends StudentController
      */
     public function actionStudyMaterialDispatch()
     {
+        if (!Yii::$app->user->can(AuthItem::STUDY_MATERIAL_DISPATCH)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        
         $studyCenterModel = StudyCenter::findById($this->studyCenterId);
         if ((!isset($studyCenterModel['is_nodal']) || empty($studyCenterModel['is_nodal']))) {
             throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
@@ -67,6 +74,9 @@ class StudyCenterController extends StudentController
     
     public function actionStudyCenterList()
     {
+        if (!Yii::$app->user->can(AuthItem::STUDY_CENTER_LIST)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         try {
             
             $studyCenterModel = StudyCenter::findById($this->studyCenterId);
@@ -95,6 +105,10 @@ class StudyCenterController extends StudentController
      */
     public function actionPcpScheduleStudentCount()
     {
+        if (!Yii::$app->user->can(AuthItem::STUDY_CENTER_PCP_SCHEDULE_STUDENT_COUNT)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        
         Yii::$app->db->createCommand("SET SESSION sql_mode=(SELECT REPLACE(@@sql_mode,'ONLY_FULL_GROUP_BY',''))")->execute();
 
         $studyCenterModel = StudyCenter::findById($this->studyCenterId);
@@ -147,7 +161,11 @@ class StudyCenterController extends StudentController
      * Edit profile
      * @return type
      */
-    public function actionEditProfile() {
+    public function actionEditProfile() 
+    {
+        if (!Yii::$app->user->can(AuthItem::STUDY_CENTER_EDIT_PROFILE)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         
         $userConnection = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
         
@@ -329,6 +347,10 @@ class StudyCenterController extends StudentController
      */
     public function actionBatch()
     {
+        if (!Yii::$app->user->can(AuthItem::STUDY_CENTER_BATCH)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        
         try {
             $model = new \common\models\search\PcpBatchSearch;
             $model->study_center_id = $this->studyCenterId;
@@ -351,6 +373,10 @@ class StudyCenterController extends StudentController
      */
     public function actionCalendar()
     {
+        if (!Yii::$app->user->can(AuthItem::STUDY_CENTER_CALENDAR)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        
         try {
             $model = new \common\models\search\PcpCalendarSearch;
             $model->study_center_id = $this->studyCenterId;
@@ -373,6 +399,10 @@ class StudyCenterController extends StudentController
      */
     public function actionCalendarExport()
     {
+        if (!Yii::$app->user->can(AuthItem::STUDY_CENTER_CALENDAR_EXPORT)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        
         try {
             $model = new \common\models\search\PcpCalendarSearch;
             $model->study_center_id = $this->studyCenterId;
@@ -444,6 +474,10 @@ class StudyCenterController extends StudentController
      */
     public function actionCalendarPrint()
     {
+        if (!Yii::$app->user->can(AuthItem::STUDY_CENTER_CALENDAR_PRINT)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        
         $this->layout = 'public-report';
         
         try {
@@ -497,6 +531,10 @@ class StudyCenterController extends StudentController
 
     public function actionPaymentHistory()
     {
+        if (!Yii::$app->user->can(AuthItem::STUDY_CENTER_PAYMENT_HISTORY)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        
         $model = new \common\models\search\OtherTransactionSearch;
         $model->reference_id = $this->studyCenterId;
         $dataProvider = $model->aiSearch(\Yii::$app->request->queryParams);
@@ -509,6 +547,9 @@ class StudyCenterController extends StudentController
 
     public function actionPaymentReceipt($transactionId)
     {
+        if (!Yii::$app->user->can(AuthItem::STUDY_CENTER_PAYMENT_RECEIPT)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         
         $paymentDetails = \common\models\OtherTransaction::findById($transactionId, [
             'selectCols' => ['other_transaction.*', 'other_fee.module'],
@@ -534,6 +575,10 @@ class StudyCenterController extends StudentController
 
     public function actionViewPaymentHistoryDetails($transactionId)
     {
+        if (!Yii::$app->user->can(AuthItem::STUDY_CENTER_VIEW_PAYMENT_HISTORY_DETAILS)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        
         $model = \common\models\OtherTransaction::getTransactionsById($transactionId);
         return $this->render('view-payment-history-details.php', ['model' => $model]);
     }
@@ -626,6 +671,9 @@ class StudyCenterController extends StudentController
      */
     public function actionPcpBatchDelete($guid)
     {
+        if (!Yii::$app->user->can(AuthItem::STUDY_CENTER_PCP_BATCH_DELETE)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         try {
             $model = $this->__validatePcpBatchModel(['guid' => $guid], TRUE);
             
@@ -770,6 +818,9 @@ class StudyCenterController extends StudentController
      */
     public function actionPcpCalendarDelete($guid)
     {
+        if (!Yii::$app->user->can(AuthItem::STUDY_CENTER_PCP_CALENDAR_DELETE)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         try {
             $model = $this->__validatePcpCalendarModel(['guid' => $guid], TRUE);
             
@@ -808,6 +859,10 @@ class StudyCenterController extends StudentController
     }
     
     public function actionRenewal(){
+        if (!Yii::$app->user->can(AuthItem::STUDY_CENTER_RENEWAL)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        
         $scParams['resultFormat'] = ModelCache::RETURN_TYPE_OBJECT;
         $studyCenterModel = StudyCenter::findById($this->studyCenterId, $scParams);
         $isRequired = $studyCenterModel->renewal_required;
@@ -856,6 +911,10 @@ class StudyCenterController extends StudentController
     
     public function actionShortFee()
     {
+        if (!Yii::$app->user->can(AuthItem::STUDY_CENTER_SHORT_FEE)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        
         $otherFeeModel = OtherFee::findByReferenceId($this->studyCenterId, [
                     'payStatus' => OtherFee::STATUS_UNPAID,
                     'module' => OtherFee::MODULE_SHORT_FEE
@@ -882,6 +941,9 @@ class StudyCenterController extends StudentController
     
     public function actionAccreditationSave()
     {
+        if (!Yii::$app->user->can(AuthItem::STUDY_CENTER_ACCREDITATION_SAVE)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         
         $model = StudyCenter::findById($this->studyCenterId,[
             'resultFormat' => ModelCache::RETURN_TYPE_OBJECT

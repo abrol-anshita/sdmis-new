@@ -4,6 +4,7 @@ namespace backend\controllers\modules;
 
 use Yii;
 use backend\controllers\StudentResultCorrectionController;
+use common\models\AuthItem;
 /**
  * Description of EserviceVerifierController
  *
@@ -13,6 +14,9 @@ class ResultCorrectionController extends StudentResultCorrectionController
 {
     public function beforeAction($action)
     {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::STUDENT_RESULT_CORRECTION)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         if (!Yii::$app->user->hasResultCorrectionVeRole() && !Yii::$app->user->hasRCellStaffRole()
                 && !Yii::$app->user->hasDdEvaluationRole() && !Yii::$app->user->hasSpotEvaluationCentreRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
