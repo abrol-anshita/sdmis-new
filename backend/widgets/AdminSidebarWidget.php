@@ -1003,12 +1003,14 @@ class AdminSidebarWidget extends Widget
                 ],
             ];
         }
-        $this->menu['ode-attendance'] = [
-            'icon' => 'fa fa-file',
-            'url' => Url::toRoute(['/report/ode/attendance']),
-            'name' => 'ODE Attendance Report',
-            'target' => '_blank',
-        ];
+        if (Yii::$app->user->can(AuthItem::ODE_ATTENDANCE)) {        
+            $this->menu['ode-attendance'] = [
+                'icon' => 'fa fa-file',
+                'url' => Url::toRoute(['/report/ode/attendance']),
+                'name' => 'ODE Attendance Report',
+                'target' => '_blank',
+            ];
+        }
         return $this->menu;
     }
 
