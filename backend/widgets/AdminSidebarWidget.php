@@ -877,7 +877,7 @@ class AdminSidebarWidget extends Widget
             'url' => Url::toRoute(['/home/registration-dashboard']),
             'name' => 'Stream Wise Counters',
         ];
-        if (!Yii::$app->user->hasModulePermission(AuthItem::MODULE_REGIONAL)) {
+        if (Yii::$app->user->hasModulePermission(AuthItem::MODULE_REGIONAL)) {
         $this->menu['summary'] = [
             'icon' => 'fas fa-tv',
             'url' => Url::toRoute(['/modules/regional/index']),
