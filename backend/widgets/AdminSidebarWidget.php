@@ -877,29 +877,29 @@ class AdminSidebarWidget extends Widget
             'url' => Url::toRoute(['/home/registration-dashboard']),
             'name' => 'Stream Wise Counters',
         ];
-        if (!Yii::$app->user->hasModulePermission(AuthItem::MODULE_REGIONAL)) {
-        $this->menu['summary'] = [
-            'icon' => 'fas fa-tv',
-            'url' => Url::toRoute(['/modules/regional/index']),
-            'name' => 'Summary',
-        ];
-        $this->menu['public-exam-attendance'] = [
-            'icon' => 'fa fa-list',
-            'url' => Url::toRoute(['/modules/regional/public-exam-center']),
-            'name' => 'Public Exam Attendance',
-        ];
+        if (Yii::$app->user->hasModulePermission(AuthItem::MODULE_REGIONAL)) {
+            $this->menu['summary'] = [
+                'icon' => 'fas fa-tv',
+                'url' => Url::toRoute(['/modules/regional/index']),
+                'name' => 'Summary',
+            ];
+            $this->menu['public-exam-attendance'] = [
+                'icon' => 'fa fa-list',
+                'url' => Url::toRoute(['/modules/regional/public-exam-center']),
+                'name' => 'Public Exam Attendance',
+            ];
         }
         if (Yii::$app->user->hasModulePermission(AuthItem::TMA_REPORT)) {
-        $this->menu['tma-received-not-marked'] = [
-            'icon' => 'fa fa-angle-double-right',
-            'url' => Url::toRoute(['/report/tma-report/tma-recieved-rc-ai']),
-            'name' => 'TMA Recievced And not Mark Report',
-        ];
-        $this->menu['rc-wise-tma-received-not-marked'] = [
-            'icon' => 'fa fa-angle-double-right',
-            'url' => Url::toRoute(['/report/tma-report/region-wise-tma-report']),
-            'name' => 'RC wise TMA Recievced And not Mark Report',
-        ];
+            $this->menu['tma-received-not-marked'] = [
+                'icon' => 'fa fa-angle-double-right',
+                'url' => Url::toRoute(['/report/tma-report/tma-recieved-rc-ai']),
+                'name' => 'TMA Recievced And not Mark Report',
+            ];
+            $this->menu['rc-wise-tma-received-not-marked'] = [
+                'icon' => 'fa fa-angle-double-right',
+                'url' => Url::toRoute(['/report/tma-report/region-wise-tma-report']),
+                'name' => 'RC wise TMA Recievced And not Mark Report',
+            ];
         }
         if (Yii::$app->user->hasModulePermission(AuthItem::MODULE_PCP)) {
             $this->menu['pcp-allocation'] = [
@@ -921,11 +921,13 @@ class AdminSidebarWidget extends Widget
                 ],
             ];
         }
-        $this->menu['tma_reallocation'] = [
-            'icon' => 'fa fa-list',
-            'url' => Url::toRoute(['/student/rc-and-ai-wise-re-allocate-tma']),
-            'name' => 'TMA Re-Allocation Process',
-        ];
+        if (Yii::$app->user->hasModulePermission(AuthItem::TMA)) {
+            $this->menu['tma_reallocation'] = [
+                'icon' => 'fa fa-list',
+                'url' => Url::toRoute(['/student/rc-and-ai-wise-re-allocate-tma']),
+                'name' => 'TMA Re-Allocation Process',
+            ];
+        }
         if (Yii::$app->user->hasModulePermission(AuthItem::SUBJECT_EXPERT)) {
             $this->menu['subject-expert'] = [
                 'icon' => 'fa fa-user',
@@ -1003,12 +1005,14 @@ class AdminSidebarWidget extends Widget
                 ],
             ];
         }
-        $this->menu['ode-attendance'] = [
-            'icon' => 'fa fa-file',
-            'url' => Url::toRoute(['/report/ode/attendance']),
-            'name' => 'ODE Attendance Report',
-            'target' => '_blank',
-        ];
+        if (Yii::$app->user->hasModulePermission(AuthItem::REPORT)) {
+            $this->menu['ode-attendance'] = [
+                'icon' => 'fa fa-file',
+                'url' => Url::toRoute(['/report/ode/attendance']),
+                'name' => 'ODE Attendance Report',
+                'target' => '_blank',
+            ];
+        }
         return $this->menu;
     }
 
