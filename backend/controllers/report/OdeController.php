@@ -5,7 +5,7 @@ namespace backend\controllers\report;
 use Yii;
 use common\models\report\OdeReport;
 use common\models\ExamOnDemand;
-
+use common\models\AuthItem;
 
 class OdeController extends \backend\controllers\AdminController
 {
