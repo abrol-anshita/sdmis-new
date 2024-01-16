@@ -1644,6 +1644,7 @@ class AuthItem extends BaseAuthItem
                 self::VERIFIER_UNPAID_STUDENTS => ucwords(strtolower(str_replace('_', ' ', self::VERIFIER_UNPAID_STUDENTS))),
             ],
             self::ACCOUNT_REPORT => [
+                self::ACCOUNT_REPORT => ucwords(strtolower(str_replace('_', ' ', self::ACCOUNT_REPORT))),
                 self::ACCOUNT_VIEW => ucwords(strtolower(str_replace('_', ' ', self::ACCOUNT_VIEW))),
                 self::ACCOUNT_REGISTRATION => ucwords(strtolower(str_replace('_', ' ', self::ACCOUNT_REGISTRATION))),
                 self::ACCOUNT_EXAM_FEE => ucwords(strtolower(str_replace('_', ' ', self::ACCOUNT_EXAM_FEE))),
@@ -1652,10 +1653,12 @@ class AuthItem extends BaseAuthItem
                 self::ACCOUNT_TMA_FEE => ucwords(strtolower(str_replace('_', ' ', self::ACCOUNT_TMA_FEE))),
             ],
             self::NOTIFACTION_REPORT => [
+                self::NOTIFACTION_REPORT => ucwords(strtolower(str_replace('_', ' ', self::NOTIFACTION_REPORT))),
                 self::NOTIFICATION_PCP_CENTRE => ucwords(strtolower(str_replace('_', ' ', self::NOTIFICATION_PCP_CENTRE))),
                 self::NOTIFICATION_PCP_CENTRE_PRINT => ucwords(strtolower(str_replace('_', ' ', self::NOTIFICATION_PCP_CENTRE_PRINT))),
             ],
             self::PUBLIC_EXAM_REPORT => [
+                self::PUBLIC_EXAM_REPORT => ucwords(strtolower(str_replace('_', ' ', self::PUBLIC_EXAM_REPORT))),
                 self::PUBLIC_EXAM_EXAM_FEE_REPORT => ucwords(strtolower(str_replace('_', ' ', self::PUBLIC_EXAM_EXAM_FEE_REPORT))),
                 self::PUBLIC_EXAM_EXAM_FEE_EXPORT_REPORT => ucwords(strtolower(str_replace('_', ' ', self::PUBLIC_EXAM_EXAM_FEE_EXPORT_REPORT))),
                 self::PUBLIC_EXAM_EXAM_FEE_SUBJECT_WISE_REPORT => ucwords(strtolower(str_replace('_', ' ', self::PUBLIC_EXAM_EXAM_FEE_SUBJECT_WISE_REPORT))),
@@ -1675,6 +1678,7 @@ class AuthItem extends BaseAuthItem
                 self::PUBLIC_EXAM_ADMISSION_SUBJECT_WISE => ucwords(strtolower(str_replace('_', ' ', self::PUBLIC_EXAM_ADMISSION_SUBJECT_WISE))),
             ],
             self::RECHECK_REVAL_REPORT => [
+                self::RECHECK_REVAL_REPORT => ucwords(strtolower(str_replace('_', ' ', self::RECHECK_REVAL_REPORT))),
                 self::RECHECK_REPORT_PUBLIC_EXAM => ucwords(strtolower(str_replace('_', ' ', self::RECHECK_REPORT_PUBLIC_EXAM))),
                 self::REEVAL_REPORT_PUBLIC_EXAM => ucwords(strtolower(str_replace('_', ' ', self::REEVAL_REPORT_PUBLIC_EXAM))),
                 self::RECHECK_REPORT_ONDEMAND => ucwords(strtolower(str_replace('_', ' ', self::RECHECK_REPORT_ONDEMAND))),
@@ -1684,7 +1688,7 @@ class AuthItem extends BaseAuthItem
                 self::REEVAL_FEE_EXPORT_ONDEMAND => ucwords(strtolower(str_replace('_', ' ', self::REEVAL_FEE_EXPORT_ONDEMAND))),
             ],
             self::STUDENT_REPORT => [
-                self::REGIONAL_CENTER_WISE => ucwords(strtolower(str_replace('_', ' ', self::REGIONAL_CENTER_WISE))),
+                self::STUDENT_REPORT => ucwords(strtolower(str_replace('_', ' ', self::STUDENT_REPORT))),
                 self::REGIONAL_CENTER_WISE => ucwords(strtolower(str_replace('_', ' ', self::REGIONAL_CENTER_WISE))),
                 self::REGIONAL_CENTER_WISE_EXPORT => ucwords(strtolower(str_replace('_', ' ', self::REGIONAL_CENTER_WISE_EXPORT))),
                 self::RC_WISE_STUDENTS => ucwords(strtolower(str_replace('_', ' ', self::RC_WISE_STUDENTS))),
@@ -1696,6 +1700,7 @@ class AuthItem extends BaseAuthItem
                 self::PRINT_ADMISSION => ucwords(strtolower(str_replace('_', ' ', self::PRINT_ADMISSION))),
             ],
             self::TMA_REPORT => [
+                self::TMA_REPORT => ucwords(strtolower(str_replace('_', ' ', self::TMA_REPORT))),
                 self::TMA_RECIEVED_RC_AI => ucwords(strtolower(str_replace('_', ' ', self::TMA_RECIEVED_RC_AI))),
                 self::REGION_WISE_TMA_REPORT => ucwords(strtolower(str_replace('_', ' ', self::REGION_WISE_TMA_REPORT))),
             ],
