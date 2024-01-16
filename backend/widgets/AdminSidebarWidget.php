@@ -1005,7 +1005,7 @@ class AdminSidebarWidget extends Widget
                 ],
             ];
         }
-        if (Yii::$app->user->hasModulePermission(AuthItem::REPORT)) {
+        if (Yii::$app->user->can(AuthItem::ODE_ATTENDANCE)) {
             $this->menu['ode-attendance'] = [
                 'icon' => 'fa fa-file',
                 'url' => Url::toRoute(['/report/ode/attendance']),
@@ -1083,7 +1083,7 @@ class AdminSidebarWidget extends Widget
                 'name' => 'Mark Attendance',
             ];
         }
-        if (!Yii::$app->user->hasModulePermission(AuthItem::SUMMATIVE_ASSESSMENT)) {     
+        if (Yii::$app->user->hasModulePermission(AuthItem::SUMMATIVE_ASSESSMENT)) {     
             $this->menu['practical-award-entry'] = [
                 'icon' => 'fa fa-file',
                 'url' => Url::toRoute(['/summative-assessment/index']),
@@ -2149,7 +2149,7 @@ class AdminSidebarWidget extends Widget
                 ],
             ];
         }
-        if (!Yii::$app->user->can(AuthItem::PUBLIC_EXAM_CENTER)) { 
+        if (Yii::$app->user->can(AuthItem::PUBLIC_EXAM_CENTER)) { 
             $this->menu['public-exam-attendance'] = [
                 'icon' => 'fa fa-list',
                 'url' => Url::toRoute(['/modules/regional/public-exam-center']),
@@ -2783,7 +2783,7 @@ class AdminSidebarWidget extends Widget
                 ],
             ];
         // }
-        if (!Yii::$app->user->isObeStudyCenter()) {
+        if (Yii::$app->user->isObeStudyCenter()) {
 
             $this->menu['report'] = [
                 'icon' => 'fa fa-graduation-cap',
@@ -3161,7 +3161,7 @@ class AdminSidebarWidget extends Widget
     
     public function mediaUserMenu()
     {
-        if (!Yii::$app->user->can(AuthItem::VIEW_STUDENT_VIDEO_SCREEN)) {
+        if (Yii::$app->user->can(AuthItem::VIEW_STUDENT_VIDEO_SCREEN)) {
         $this->menu['Student Videos'] = [
             'icon' => 'fa fa-angle-double-right',
             'url' => Url::toRoute(['/student/student-video-screen']),
