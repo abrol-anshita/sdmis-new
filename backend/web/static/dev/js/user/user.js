@@ -40,7 +40,36 @@ var UserController = (function ($) {
                     $('.co-ordinator').removeClass('hide');
                 }
             });
-        }
+        },
+        individualPermission: function() {
+            $('.permission-checkbox').on('change', function (e) {
+                e.preventDefault();
+                var guid = $("#authitem-guid").val();
+                if(typeof guid === "undefined" || guid === "") {
+                    return;
+                }
+                
+                $.ajax({type: 'post',
+                    url: baseHttpPath + '/api/user-permission/add-permission',
+                    dataType: 'json',
+                    data: {permission: $(this).val(), guid: guid, type: "user",_csrf: yii.getCsrfToken()},
+                    success: function (data, textStatus, jqXHR) {
+                        if (data.success == "1") {
+    
+                        }
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        $.fn.ShowFlashMessages({type: 'error', message: jqXHR.responseText});
+                    },
+                    beforeSend: function (jqXHR, settings) {
+                        $.fn.showScreenLoader();
+                    },
+                    complete: function (jqXHR, textStatus) {
+                        $.fn.hideScreenLoader();
+                    }
+                });
+            });
+        },
     };
 }(jQuery));
 
@@ -58,6 +87,30 @@ UserController.Permission = (function ($) {
                     elem.closest('tr').find('.view').prop("checked", true);
                 }
             }
+        });
+        $('.permission-checkbox').on('change', function (e) {
+            e.preventDefault();
+            var guid = $("#authitem-guid").val();
+
+            $.ajax({type: 'post',
+                url: baseHttpPath + '/common/user-permission/add-permission',
+                dataType: 'json',
+                data: {permission: $(this).val(), guid: guid, _csrf: yii.getCsrfToken()},
+                success: function (data, textStatus, jqXHR) {
+                    if (data.success == "1") {
+
+                    }
+                },
+                error: function (jqXHR, textStatus, errorThrown) {
+                    $.fn.ShowFlashMessages({type: 'error', message: jqXHR.responseText});
+                },
+                beforeSend: function (jqXHR, settings) {
+                    $.fn.showScreenLoader();
+                },
+                complete: function (jqXHR, textStatus) {
+                    $.fn.hideScreenLoader();
+                }
+            });
         });
     };
     return {

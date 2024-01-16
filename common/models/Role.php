@@ -53,6 +53,7 @@ class Role extends BaseRole
     const ROLE_PROJECT_MANAGER = 38;
     const ROLE_SUBJECT_EXPERT = 39;
     const ROLE_MEDIA_USER = 40;
+    const ROLE_OOSC_PROJECT_MANAGER = 41;
     const ROLE_PROJECT_MANAGER_JEU = 42;
     const ROLE_RESULT_CORRECTION_VE = 43;
     const ROLE_DD_EVALUATION = 44;
