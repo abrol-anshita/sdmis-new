@@ -167,6 +167,11 @@ return [
         ],
         'googleReCaptcha' => [
             'class' => '\common\components\googleReCaptcha\GoogleReCaptcha'
+        ],
+        'authManager' => [
+            'class' => 'common\components\rbac\DbManager',
+            // uncomment if you want to cache RBAC items hierarchy
+            // 'cache' => 'cache',
         ]
     ]
 ];

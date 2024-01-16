@@ -1,0 +1,164 @@
+<?php
+
+use common\models\User;
+use yii\helpers\Url;
+use yii\helpers\Html;
+use yii\bootstrap\ActiveForm;
+
+$requiredClass = (!empty($model->guiid)) ? "label-required" : "";
+
+$roles = [];
+$params = [];
+
+
+$this->registerJs('UserController.permission();');
+?>
+<div class="adm-basicBlock white adm-u-pad20_25">
+    <?php
+    $form = ActiveForm::begin([
+        'id' => 'roleForm',
+        'options' => [
+            'autocomplete' => 'off',
+            'data-type' => 'normal',
+        ],
+    ]);
+    ?>
+    <?= Html::activeHiddenInput($model, 'guid') ?>
+    <?= Html::activeHiddenInput($model, 'type') ?>
+    <div class="adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col2">
+        <?=
+        $form->field($model, 'name', [
+            'options' => ['class' => 'form-grider cop-form design1 col-fullwidth'],
+            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+            'errorOptions' => ['class' => ' cop-form--help-block'],
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title  label-required'>{label}</div></div><div class='cop-form--container'>{input}</div>{hint}\n{error}"
+        ])->textInput([
+            'autofocus' => true,
+            'maxlength' => true,
+            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+            'autocomplete' => 'off',
+            'placeholder' => Yii::t('app', 'common.name')
+        ])->label(Yii::t('app', 'common.name'));
+        ?>
+        <?=
+        $form->field($model, 'description', [
+            'options' => ['class' => 'form-grider cop-form design1 col-fullwidth'],
+            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+            'errorOptions' => ['class' => ' cop-form--help-block'],
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title'>{label}</div></div><div class='cop-form--container'>{input}</div>{hint}\n{error}"
+        ])->textarea([
+            'autofocus' => true,
+            'maxlength' => true,
+            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+            'autocomplete' => 'off',
+            'placeholder' => Yii::t('app', 'common.description')
+        ])->label(Yii::t('app', 'common.description'));
+        ?>
+    </div>
+
+    <?php if (!empty($model->name)) : ?>
+    <?php
+        $roleUsers = User::find()
+        ->innerJoin("auth_assignment", 'auth_assignment.user_id = user.id')
+        ->where('auth_assignment.item_name =:itemName', [':itemName' => $model->name])
+        ->asArray()
+        ->all();
+    ?>
+
+    <div class="adm-basicBlock white">
+        <div class="adm-c-sectionHeader design1 adm-u-link greyBg adm-u-pad15_22 cmb-20 cmt-35">
+            <div class="adm-c-sectionHeader__container p-0 no-border">
+                <div class="adm-c-sectionHeader__label">
+                    <div class="adm-c-sectionHeader__label__title fs16__medium">Role User(s)</div>
+                </div>
+            </div>
+        </div>
+        <section class="adm-c-tableGrid  adm-c-tableGrid-xs design2">
+            <div class="adm-c-tableGrid__wrapper">
+                <div class="adm-c-tableGrid__container">
+                    <div class="adm-c-tableGrid__box table-responsive withScroll" style="min-height: auto;">
+                        <table class="table">
+                            <thead>
+                                <tr class="">
+                                    <th>User</th>
+                                    <th>Email</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <?php if (!empty($roleUsers)) : ?>
+                                    <?php foreach ($roleUsers as $user) : ?>
+                                        <tr>
+                                            <td><?= $user['firstname']." ". $user['lastname'];?></td>
+                                            <td><?= $user['email'];?></td>
+                                            <td><?= $user['status']  == "10"? "<span class='badge badge-success'>Active</span>" : "<span class='badge badge-danger'>Inactive</span>"?> </td>
+                                        </tr>
+                                    <?php endforeach; ?>
+                                <?php else:?>
+                                    <tr><td colspan="3"><p class="empty text-center">No users attached in this role.</p></td></tr>
+                                <?php endif; ?>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+    <?php
+        $selectedPermission = [];
+      
+        $auth = Yii::$app->authManager;
+        //echo "<pre>";
+        
+        $permissions = $auth->getPermissionsByRole($model->name);
+         //print_r($permissions);exit;
+        if (!empty($permissions)) {
+            $selectedPermission = array_keys($permissions);
+        }
+    ?>
+
+        <div class="row">
+            <?= $this->render('_master-permission.php', ['selectedPermission' => $selectedPermission]) ?>
+            <?= $this->render('_user-permission.php', ['selectedPermission' => $selectedPermission]) ?>
+            <?= $this->render('_user-activity-permission.php', ['selectedPermission' => $selectedPermission]) ?>
+            <?= $this->render('_study-centre-permission.php', ['selectedPermission' => $selectedPermission]) ?>
+            <?= $this->render('_study-centre-seat-permission.php', ['selectedPermission' => $selectedPermission]) ?>
+            <?= $this->render('_study-centre-refund-permission.php', ['selectedPermission' =>  $selectedPermission]) ?>
+            <?= $this->render('_study-centre-subject-permission.php', ['selectedPermission' =>  $selectedPermission]) ?>
+            <?= $this->render('_regional-centre-permission.php', ['selectedPermission' => $selectedPermission]) ?>
+            <?= $this->render('_sub-permission.php', ['selectedPermission' =>  $selectedPermission]) ?>
+            <?= $this->render('_student-eservice-permission.php', ['selectedPermission' =>  $selectedPermission]) ?>
+            <?= $this->render('_award-entry-permission.php', ['selectedPermission' =>  $selectedPermission]) ?>
+            <?= $this->render('_dashboard-notification-permission.php', ['selectedPermission' =>  $selectedPermission]) ?>
+            <?= $this->render('_exam-centre-permission.php', ['selectedPermission' =>  $selectedPermission]) ?>
+            <?= $this->render('_exam-centre-practical-permission.php', ['selectedPermission' =>  $selectedPermission]) ?>
+            <?= $this->render('_exam-on-demand-permission.php', ['selectedPermission' =>  $selectedPermission]) ?>
+            <?= $this->render('_log-student-delete-permission.php', ['selectedPermission' =>  $selectedPermission]) ?>
+            <?= $this->render('_result-correction-permission.php', ['selectedPermission' =>  $selectedPermission]) ?>
+            <?= $this->render('_log-student-result-correction-permission.php', ['selectedPermission' =>  $selectedPermission]) ?>
+            <?= $this->render('_student-result-permission.php', ['selectedPermission' =>  $selectedPermission]) ?>
+            <?= $this->render('_student-result-correction-permission.php', ['selectedPermission' =>  $selectedPermission]) ?>
+            <?= $this->render('_other-transaction-permission.php', ['selectedPermission' =>  $selectedPermission]) ?>
+            <?= $this->render('_otp-log-permission.php', ['selectedPermission' =>  $selectedPermission]) ?>
+            <?= $this->render('_refund-permission.php', ['selectedPermission' =>  $selectedPermission]) ?>
+            <?= $this->render('_student-subject-tma-log-permission.php', ['selectedPermission' =>  $selectedPermission]) ?>
+            <?= $this->render('_video-gallery-permission.php', ['selectedPermission' =>  $selectedPermission]) ?>
+            <?= $this->render('_subject-expert-permission.php', ['selectedPermission' =>  $selectedPermission]) ?>
+            <?= $this->render('_summative-assessment-permission.php', ['selectedPermission' =>  $selectedPermission]) ?>
+            <?= $this->render('_tejasvini-permission.php', ['selectedPermission' =>  $selectedPermission]) ?>
+            <?= $this->render('_template-permission.php', ['selectedPermission' =>  $selectedPermission]) ?>
+            <?= $this->render('_tma-permission.php', ['selectedPermission' =>  $selectedPermission]) ?>
+            <?= $this->render('_toc-manager-permission.php', ['selectedPermission' =>  $selectedPermission]) ?>
+            <?= $this->render('_transaction-permission.php', ['selectedPermission' =>  $selectedPermission]) ?>
+            <?= $this->render('_module-permission.php', ['selectedPermission' =>  $selectedPermission]) ?>
+
+        </div>
+    <?php endif; ?>
+
+
+    <div class="adm-u-flexed adm-u-justify-start cmt-20">
+        <?= Html::submitButton(empty($model->guid) ? 'Create' : 'Update', ['class' => 'btn btn-primary adm-u-pad10_30 theme-button mb-3', 'name' => 'user-button']) ?>
+        <a href="<?= Url::toRoute(['/auth-item/index']) ?>" class="btn  adm-u-pad10_30 ml-3 mb-3 btn-secondary ">Cancel</a>
+    </div>
+    <?php ActiveForm::end(); ?>
+</div>
