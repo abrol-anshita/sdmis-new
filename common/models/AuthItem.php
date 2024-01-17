@@ -1432,7 +1432,7 @@ class AuthItem extends BaseAuthItem
             self::SUBJECT_EXPERT_DELETE => 'SUBJECT EXPERT DELETE',
             self::SUBJECT_EXPERT_AUTO_LOGIN => 'SUBJECT EXPERT AUTO LOGIN',
             self::SUBJECT_EXPERT_VIEW_DETAIL => 'SUBJECT EXPERT VIEW DETAIL',
-            self::RESET_SUBJECT_EXPERT_PASSWORD => 'RESET_SUBJECT_EXPERT_PASSWORD';
+            self::RESET_SUBJECT_EXPERT_PASSWORD => 'RESET_SUBJECT_EXPERT_PASSWORD'
         ];
 
         return !empty($key) ? $permission[$key] : $permission;
