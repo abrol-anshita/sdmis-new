@@ -5,6 +5,7 @@ namespace backend\controllers;
 use Yii;
 use common\models\Subject;
 use common\models\caching\ModelCache;
+use common\models\AuthItem;
 use common\models\Permission;
 
 /**
@@ -16,7 +17,7 @@ class SubjectController extends AdminController
 {
     public function beforeAction($action)
     {
-        if (!Yii::$app->user->hasAdminRole()) {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::SUBJECT)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         return parent::beforeAction($action);
@@ -24,6 +25,9 @@ class SubjectController extends AdminController
 
     public function actionIndex()
     {
+        if (!Yii::$app->user->can(AuthItem::SUBJECT_VIEW)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $searchModel = new \common\models\search\SubjectSearch();
         $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
 
@@ -35,7 +39,7 @@ class SubjectController extends AdminController
 
     public function actionSave($guid = NULL)
     {
-        if (!Yii::$app->user->hasModulePermission(Permission::SUBJECT)) {
+        if (!Yii::$app->user->can(AuthItem::SUBJECT_ADD)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         if($guid !== NULL) {
@@ -61,7 +65,7 @@ class SubjectController extends AdminController
 
     public function actionDelete($guid)
     {
-        if (!Yii::$app->user->hasModulePermission(Permission::SUBJECT)) {
+        if (!Yii::$app->user->can(AuthItem::SUBJECT_DELETE)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }  
         try {
@@ -81,7 +85,7 @@ class SubjectController extends AdminController
     
     public function actionStatus($guid)
     {
-        if (!Yii::$app->user->hasModulePermission(Permission::SUBJECT)) {
+        if (!Yii::$app->user->can(AuthItem::SUBJECT_EDIT)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         try {
