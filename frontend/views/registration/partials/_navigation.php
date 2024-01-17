@@ -25,6 +25,11 @@ use common\models\Student;
                                         <a href="javascript:;">Academic Prospectus</a>
                                         <ul class="sub-sub-menu"> 
                                             <li class="">
+                                                <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/academic_prospectus/Acad_Prospectus_2023-24_17Nov2023.pdf" target="_blank"> 
+                                                    2023-24
+                                                </a> 
+                                            </li>
+                                            <li class="">
                                                 <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/academic_prospectus/Academic_Prospectus_2021_22.pdf" target="_blank"> 
                                                     2021-22
                                                 </a> 
