@@ -238,6 +238,10 @@ class UserController extends AdminController
 
     public function actionResetSubjectExpertPassword($guid)
     {
+        if (!Yii::$app->user->can(AuthItem::RESET_SUBJECT_EXPERT_PASSWORD)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        
         $user = $this->findByModel($guid);
         if(empty($user)){
             throw new \components\exceptions\AppException("Sorry, You are trying to access Subject Expert doesn't exists or deleted.");
