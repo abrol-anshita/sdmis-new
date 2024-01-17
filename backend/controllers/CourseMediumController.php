@@ -6,7 +6,7 @@ use Yii;
 use common\models\CourseMedium;
 use common\models\search\CourseMediumSearch;
 use common\models\caching\ModelCache;
-use common\models\Permission;
+use common\models\AuthItem;
 
 /**
  * Description of CourseMediumController
@@ -17,7 +17,7 @@ class CourseMediumController extends AdminController
 {
     public function beforeAction($action)
     {
-        if (!Yii::$app->user->hasAdminRole()) {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::COURSE_MEDIUM)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         return parent::beforeAction($action);
@@ -28,6 +28,9 @@ class CourseMediumController extends AdminController
      */
     public function actionIndex()
     {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::COURSE_MEDIUM_VIEW)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $searchModel = new CourseMediumSearch();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
 
@@ -39,6 +42,9 @@ class CourseMediumController extends AdminController
     
     public function actionSave($courseCode = NULL, $mediumCode = NULL)
     {
+        if (!Yii::$app->user->can(AuthItem::COURSE_MEDIUM_ADD)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         if($courseCode !== NULL && $mediumCode !== NULL) {
             $model = $this->findByModel($courseCode, $mediumCode);
             $model->modified_by = Yii::$app->user->id;
@@ -62,6 +68,9 @@ class CourseMediumController extends AdminController
 
     public function actionDelete($courseCode, $mediumCode)
     {
+        if (!Yii::$app->user->can(AuthItem::COURSE_MEDIUM_DELETE)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         try {
             
             $model = $this->findByModel($courseCode, $mediumCode);
@@ -79,6 +88,9 @@ class CourseMediumController extends AdminController
 
     public function actionStatus($courseCode = NULL, $mediumCode = NULL)
     {
+        if (!Yii::$app->user->can(AuthItem::COURSE_MEDIUM_EDIT)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         try {
             
             $model = $this->findByModel($courseCode, $mediumCode);
