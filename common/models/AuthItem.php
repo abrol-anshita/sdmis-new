@@ -170,11 +170,24 @@ class AuthItem extends BaseAuthItem
     const MEDIA_ADD = 'MEDIA_ADD';
     const MEDIA_EDIT = 'MEDIA_EDIT';
     const MEDIA_DELETE = 'MEDIA_DELETE';
+    
     const REPORT = 'REPORT';
     const REPORT_VIEW = 'REPORT_VIEW';
     const REPORT_ADD = 'REPORT_ADD';
     const REPORT_EDIT = 'REPORT_EDIT';
     const REPORT_DELETE = 'REPORT_DELETE';
+    const RC_WISE_REPORT = 'RC_WISE_REPORT';
+    const SC_WISE_DRIL_DOWN_REPORT = 'SC_WISE_DRIL_DOWN_REPORT';
+    const RC_WISE_EXAMINATION_FEE_REPORT = 'RC_WISE_EXAMINATION_FEE_REPORT';
+    const RC_WISE_TMA_REPORT = 'RC_WISE_TMA_REPORT';
+    const MERGED_PCP_CENTRE_REPORT = 'MERGED_PCP_CENTRE_REPORT';
+    const TMA_ALLOCATION_AND_EVALUATION_STATUS_REPORT = 'TMA_ALLOCATION_AND_EVALUATION_STATUS_REPORT';
+    const SUBJECT_EXPERT_SUBJECT_AND_MEDIUM_WISE = 'SUBJECT_EXPERT_SUBJECT_AND_MEDIUM_WISE';
+    const SUBJECT_EXPERT_AND_STUDENT_NAME_TMA_REPORT = 'SUBJECT_EXPERT_AND_STUDENT_NAME_TMA_REPORT';
+    const SUBJECT_EXPERT_NAME_REPORT = 'SUBJECT_EXPERT_NAME_REPORT';
+    const STUDY_CENTER_WISE_REPORT = 'STUDY_CENTER_WISE_REPORT';
+    const SUBJECT_AND_SUBJECT_EXPERT_NAME_REPORT_STUDENT_WISE = 'SUBJECT_AND_SUBJECT_EXPERT_NAME_REPORT_STUDENT_WISE';
+    
     const FEES = 'FEES';
     const FEES_VIEW = 'FEES_VIEW';
     const FEES_ADD = 'FEES_ADD';
@@ -303,6 +316,7 @@ class AuthItem extends BaseAuthItem
     const STUDY_CENTER_RENEWAL = 'STUDY_CENTER_RENEWAL';
     const STUDY_CENTER_SHORT_FEE = 'STUDY_CENTER_SHORT_FEE';
     const STUDY_CENTER_ACCREDITATION_SAVE = 'STUDY_CENTER_ACCREDITATION_SAVE';
+    const RESET_STUDY_CENTER_PASSWORD = 'RESET_STUDY_CENTER_PASSWORD';
     
     const SUBJECT_EXPERT = 'SUBJECT_EXPERT';
     const ADD_EDIT_SUBJECT_EXPERT = 'ADD_EDIT_SUBJECT_EXPERT';
@@ -487,11 +501,11 @@ class AuthItem extends BaseAuthItem
     const SUBJECT_EXPERT_DELETE = 'SUBJECT_EXPERT_DELETE';
     const SUBJECT_EXPERT_AUTO_LOGIN = 'SUBJECT_EXPERT_AUTO_LOGIN';
     const SUBJECT_EXPERT_VIEW_DETAIL = 'SUBJECT_EXPERT_VIEW_DETAIL';
-
+    const RESET_SUBJECT_EXPERT_PASSWORD = 'RESET_SUBJECT_EXPERT_PASSWORD';
     const SUMMATIVE_ASSESSMENT = 'SUMMATIVE_ASSESSMENT';
     const SUMMATIVE_ASSESSMENT_VIEW = 'SUMMATIVE_ASSESSMENT_VIEW';
     const SUMMATIVE_ASSESSMENT_UPDATE = 'SUMMATIVE_ASSESSMENT_UPDATE';
-
+           
     const TEJASVINI = 'TEJASVINI';
     const TEJASVINI_VIEW = 'TEJASVINI_VIEW';
     const TEJAVINI_EXPORT = 'TEJAVINI_EXPORT';
@@ -983,6 +997,18 @@ class AuthItem extends BaseAuthItem
                 self::REPORT_ADD => ucwords(strtolower(str_replace('_', ' ', self::REPORT_ADD))),
                 self::REPORT_EDIT => ucwords(strtolower(str_replace('_', ' ', self::REPORT_EDIT))),
                 self::REPORT_DELETE => ucwords(strtolower(str_replace('_', ' ', self::REPORT_DELETE))),
+                self::RC_WISE_REPORT => ucwords(strtolower(str_replace('_', ' ', self::RC_WISE_REPORT))),
+                self::SC_WISE_DRIL_DOWN_REPORT => ucwords(strtolower(str_replace('_', ' ', self::SC_WISE_DRIL_DOWN_REPORT))),
+                self::RC_WISE_EXAMINATION_FEE_REPORT => ucwords(strtolower(str_replace('_', ' ', self::RC_WISE_EXAMINATION_FEE_REPORT))),
+                self::RC_WISE_TMA_REPORT => ucwords(strtolower(str_replace('_', ' ', self::RC_WISE_TMA_REPORT))),
+                self::MERGED_PCP_CENTRE_REPORT => ucwords(strtolower(str_replace('_', ' ', self::MERGED_PCP_CENTRE_REPORT))),
+                self::TMA_ALLOCATION_AND_EVALUATION_STATUS_REPORT => ucwords(strtolower(str_replace('_', ' ', self::TMA_ALLOCATION_AND_EVALUATION_STATUS_REPORT))),
+                self::SUBJECT_EXPERT_SUBJECT_AND_MEDIUM_WISE => ucwords(strtolower(str_replace('_', ' ', self::SUBJECT_EXPERT_SUBJECT_AND_MEDIUM_WISE))),
+                self::SUBJECT_EXPERT_AND_STUDENT_NAME_TMA_REPORT => ucwords(strtolower(str_replace('_', ' ', self::SUBJECT_EXPERT_AND_STUDENT_NAME_TMA_REPORT))),
+                self::SUBJECT_EXPERT_NAME_REPORT => ucwords(strtolower(str_replace('_', ' ', self::SUBJECT_EXPERT_NAME_REPORT))),
+                self::STUDY_CENTER_WISE_REPORT => ucwords(strtolower(str_replace('_', ' ', self::STUDY_CENTER_WISE_REPORT))),
+                self::SUBJECT_AND_SUBJECT_EXPERT_NAME_REPORT_STUDENT_WISE => ucwords(strtolower(str_replace('_', ' ', self::SUBJECT_AND_SUBJECT_EXPERT_NAME_REPORT_STUDENT_WISE))),
+
             ],
             self::ACCOUNT_HEAD => [
                 self::ACCOUNT_HEAD => ucwords(strtolower(str_replace('_', ' ', self::ACCOUNT_HEAD))),
@@ -1432,6 +1458,7 @@ class AuthItem extends BaseAuthItem
             self::SUBJECT_EXPERT_DELETE => 'SUBJECT EXPERT DELETE',
             self::SUBJECT_EXPERT_AUTO_LOGIN => 'SUBJECT EXPERT AUTO LOGIN',
             self::SUBJECT_EXPERT_VIEW_DETAIL => 'SUBJECT EXPERT VIEW DETAIL',
+            self::RESET_SUBJECT_EXPERT_PASSWORD => 'RESET_SUBJECT_EXPERT_PASSWORD',
             
         ];
 
@@ -1736,6 +1763,8 @@ class AuthItem extends BaseAuthItem
                 self::STUDY_CENTER_RENEWAL => ucwords(strtolower(str_replace('_', ' ', self::STUDY_CENTER_RENEWAL))),
                 self::STUDY_CENTER_SHORT_FEE => ucwords(strtolower(str_replace('_', ' ', self::STUDY_CENTER_SHORT_FEE))),
                 self::STUDY_CENTER_ACCREDITATION_SAVE => ucwords(strtolower(str_replace('_', ' ', self::STUDY_CENTER_ACCREDITATION_SAVE))),
+                self::RESET_STUDY_CENTER_PASSWORD => ucwords(strtolower(str_replace('_', ' ', self::RESET_STUDY_CENTER_PASSWORD))),
+                
             ],
 
         ];
