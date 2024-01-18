@@ -5,6 +5,7 @@ use Yii;
 use common\models\User;
 use common\models\caching\ModelCache;
 use common\models\Permission;
+use common\models\AuthItem;
 /**
  * Description of UserController
  *
@@ -211,6 +212,9 @@ class UserController extends AdminController
     
     public function actionResetStudyCenterPassword()
     {
+        if (!Yii::$app->user->can(AuthItem::RESET_STUDY_CENTER_PASSWORD)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $model = new \backend\models\ResetStudyCenterPassword();
         if (Yii::$app->request->isPost) {
             if ($model->load(Yii::$app->request->post()) && $model->validate() && $model->save()) {

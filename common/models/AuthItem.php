@@ -303,6 +303,7 @@ class AuthItem extends BaseAuthItem
     const STUDY_CENTER_RENEWAL = 'STUDY_CENTER_RENEWAL';
     const STUDY_CENTER_SHORT_FEE = 'STUDY_CENTER_SHORT_FEE';
     const STUDY_CENTER_ACCREDITATION_SAVE = 'STUDY_CENTER_ACCREDITATION_SAVE';
+    const RESET_STUDY_CENTER_PASSWORD = 'RESET_STUDY_CENTER_PASSWORD';
     
     const SUBJECT_EXPERT = 'SUBJECT_EXPERT';
     const ADD_EDIT_SUBJECT_EXPERT = 'ADD_EDIT_SUBJECT_EXPERT';
@@ -1755,6 +1756,8 @@ class AuthItem extends BaseAuthItem
                 self::STUDY_CENTER_RENEWAL => ucwords(strtolower(str_replace('_', ' ', self::STUDY_CENTER_RENEWAL))),
                 self::STUDY_CENTER_SHORT_FEE => ucwords(strtolower(str_replace('_', ' ', self::STUDY_CENTER_SHORT_FEE))),
                 self::STUDY_CENTER_ACCREDITATION_SAVE => ucwords(strtolower(str_replace('_', ' ', self::STUDY_CENTER_ACCREDITATION_SAVE))),
+                self::RESET_STUDY_CENTER_PASSWORD => ucwords(strtolower(str_replace('_', ' ', self::RESET_STUDY_CENTER_PASSWORD))),
+                
             ],
 
         ];
