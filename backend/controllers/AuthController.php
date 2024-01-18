@@ -1276,7 +1276,10 @@ class AuthController extends AdminController
 
     public function actionSubjectExpertSubjectAndMediumWise()
     {
-
+        if (!Yii::$app->user->can(AuthItem::SUBJECT_EXPERT_SUBJECT_AND_MEDIUM_WISE)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        
         $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
 
         $studyCenterCode = null;
@@ -1345,6 +1348,10 @@ class AuthController extends AdminController
 
     public function actionSubjectExpertNameReport($studyCenterCode = null)
     {
+        if (!Yii::$app->user->can(AuthItem::SUBJECT_EXPERT_NAME_REPORT)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        
         $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
 
         $studyCenterCode = null;
@@ -1520,7 +1527,10 @@ class AuthController extends AdminController
 
     public function actionStudentAndSubjectExpertReportRegionalWise($regionalCenterCode = null)
     {
-
+        if (!Yii::$app->user->can(AuthItem::STUDENT_AND_SUBJECT_EXPERT_REPORT_REGIONAL_WISE)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        
         if (!Yii::$app->user->hasAdminRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
@@ -1573,9 +1583,11 @@ class AuthController extends AdminController
 
     public function actionStudentAndSubjectExpertReport($regionalCenterCode = null)
     {
+        if (!Yii::$app->user->can(AuthItem::STUDENT_AND_SUBJECT_EXPERT_REPORT)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        
         $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
-
-
         //$regionalCenterCode = null;
         $studyCenterCode = null;
 
@@ -1727,6 +1739,10 @@ class AuthController extends AdminController
 
     public function actionSubjectExpertAndStudentNameTmaReport()
     {
+        if (!Yii::$app->user->can(AuthItem::SUBJECT_EXPERT_AND_STUDENT_NAME_TMA_REPORT)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        
         $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
 
         $regionalCenterCode = null;
@@ -1799,6 +1815,10 @@ class AuthController extends AdminController
 
     public function actionSubjectAndSubjectExpertNameReportStudentWise()
     {
+        if (!Yii::$app->user->can(AuthItem::SUBJECT_AND_SUBJECT_EXPERT_NAME_REPORT_STUDENT_WISE)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        
         $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
 
         $regionalCenterCode = null;
@@ -1990,7 +2010,10 @@ class AuthController extends AdminController
 
     public function actionSubjectExpertWiseTmaAllocationReport()
     {
-
+        if (!Yii::$app->user->can(AuthItem::SUBJECT_EXPERT_WISE_TMA_ALLOCATION_REPORT)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        
         $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
 
         $regionalCenterCode = null;
@@ -2327,6 +2350,9 @@ class AuthController extends AdminController
 
     public function actionSubjectExpertWiseAndSubjectWiseNumberOfTmaAllocatedAndEvaluated()
     {
+        if (!Yii::$app->user->can(AuthItem::SUBJECT_EXPERT_WISE_AND_SUBJECT_WISE_NUMBER_OF_ALLOCATED_AND_EVALUATED)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         ini_set("memory_limit", "-1");
         set_time_limit(0);
         
@@ -2376,6 +2402,10 @@ class AuthController extends AdminController
 
     public function actionSubjectExpertEvaluatedTmaOfOtherAi()
     {
+        if (!Yii::$app->user->can(AuthItem::SUBJECT_EXPERT_EVALUATED_TMA_OF_OTHER_AI)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        
         ini_set("memory_limit", "-1");
         set_time_limit(0);
 
