@@ -1167,6 +1167,7 @@ class AuthItem extends BaseAuthItem
             self::CHANGE_PASSWORD_STUDENT => 'Change Password Student',
             self::TRANSACTION => 'Access Transaction Module',
             self::ADDRESS_EXPORT => 'Address Export',
+            self::ADDRESS_EXPORT_VIEW => 'Address Export View',
             self::STUDENT_ACTIVITY_VIEW => 'Student Activity View',
             self::DELETE_SUBJECTS => 'Delete Subjects',
             self::ASSIGN_USER => 'Assign User',
