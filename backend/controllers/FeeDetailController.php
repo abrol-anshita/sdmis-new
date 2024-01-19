@@ -6,7 +6,7 @@ use Yii;
 use common\models\FeeDetail;
 use common\models\search\FeeDetailSearch;
 use common\models\caching\ModelCache;
-use common\models\Permission;
+use common\models\AuthItem;
 
 /**
  * FeeDetailController implements the CRUD actions for FeeDetail model.
@@ -15,7 +15,7 @@ class FeeDetailController extends AdminController
 {
     public function beforeAction($action)
     {
-        if (!Yii::$app->user->hasAdminRole()) {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::FEE_DETAIL)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         return parent::beforeAction($action);
@@ -27,6 +27,9 @@ class FeeDetailController extends AdminController
      */
     public function actionIndex($feeId)
     {
+        if (!Yii::$app->user->can(AuthItem::FEE_DETAIL_VIEW)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $searchModel = new FeeDetailSearch();
         $searchModel->fee_id = $feeId;
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
@@ -43,7 +46,7 @@ class FeeDetailController extends AdminController
     
     public function actionSave($feeId = NULL)
     {
-        if (!Yii::$app->user->hasModulePermission(Permission::FEE_DETAIL)) {
+        if (!Yii::$app->user->can(AuthItem::FEE_DETAIL_ADD)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         if($feeId == NULL) {
@@ -67,7 +70,7 @@ class FeeDetailController extends AdminController
     
     public function actionUpdate($id = NULL)
     {
-        if (!Yii::$app->user->hasModulePermission(Permission::FEE_DETAIL)) {
+        if (!Yii::$app->user->can(AuthItem::FEE_DETAIL_EDIT)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         if($id == NULL) {
@@ -98,7 +101,7 @@ class FeeDetailController extends AdminController
 
     public function actionDelete($id)
     {
-        if (!Yii::$app->user->hasModulePermission(Permission::FEE_DETAIL)) {
+        if (!Yii::$app->user->can(AuthItem::FEE_DETAIL_DELETE)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         $model = FeeDetail::findById($id, [
@@ -124,7 +127,7 @@ class FeeDetailController extends AdminController
 
     public function actionStatus($id)
     {
-        if (!Yii::$app->user->hasModulePermission(Permission::FEE_DETAIL)) {
+        if (!Yii::$app->user->can(AuthItem::FEE_DETAIL_EDIT)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         try {
