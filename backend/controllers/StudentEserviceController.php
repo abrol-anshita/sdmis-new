@@ -81,6 +81,10 @@ class StudentEserviceController extends AdminController
 
     public function actionPrintForm($guid)
     {
+        if (!Yii::$app->user->can(AuthItem::PRINT_FORM_STUDENT_ESERVICE)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        
         $paymentDetails = \common\models\StudentEservice::getTransactionDetails($guid);
         $eservicemodel = StudentEservice::findByGuid($guid);
         
@@ -117,6 +121,10 @@ class StudentEserviceController extends AdminController
 
     public function actionRejectEservice()
     {
+        if (!Yii::$app->user->can(AuthItem::REJECT_ESERVICE_REQUEST)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        
         $postParams = Yii::$app->request->post();
         if (empty($postParams['requestGuid'])) {
             throw new \components\exceptions\AppException("Oops! You trying to update eservice request doesn't exist.");
@@ -176,6 +184,10 @@ class StudentEserviceController extends AdminController
     
     public function actionMoveToPending()
     {
+        if (!Yii::$app->user->can(AuthItem::MOVE_TO_PENDING_REQUEST)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        
         $postParams = Yii::$app->request->post();
         
         if (empty($postParams['requestGuid'])) {
@@ -316,6 +328,9 @@ class StudentEserviceController extends AdminController
 
      public function actionApproveEservice()
     {
+        if (!Yii::$app->user->can(AuthItem::APPROVE_ESERVICE_REQUEST)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         
         $postParams = Yii::$app->request->post();
         if (!isset($postParams['requestGuid']) || empty($postParams['requestGuid'])) {
@@ -395,6 +410,10 @@ class StudentEserviceController extends AdminController
     
     public function actionVerifyEservice()
     {
+        if (!Yii::$app->user->can(AuthItem::VERIFY_ESERVICE_REQUEST)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        
         $postParams = Yii::$app->request->post();        
 
         if (!isset($postParams['requestGuid']) || empty($postParams['requestGuid'])) {
@@ -501,6 +520,9 @@ class StudentEserviceController extends AdminController
 
     public function actionReVerifyEservice()
     {
+        if (!Yii::$app->user->can(AuthItem::REVERIFY_ESERVICE_REQUEST)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $postParams = Yii::$app->request->post();
 
         if (!isset($postParams['requestGuid']) || empty($postParams['requestGuid'])) {
@@ -540,6 +562,10 @@ class StudentEserviceController extends AdminController
 
     public function actionFinalVerifyEservice()
     {
+        if (!Yii::$app->user->can(AuthItem::FINAL_VERIFY_ESERVICE_REQUEST)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        
         $postParams = Yii::$app->request->post();
 
         if (!isset($postParams['requestGuid']) || empty($postParams['requestGuid'])) {
@@ -577,6 +603,10 @@ class StudentEserviceController extends AdminController
 
     public function actionForwardEservice()
     {
+        if (!Yii::$app->user->can(AuthItem::FORWARD_ESERVICE_REQUEST)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        
         $postParams = Yii::$app->request->post();
 
         if (!isset($postParams['requestGuid']) || empty($postParams['requestGuid'])) {
@@ -1316,6 +1346,10 @@ class StudentEserviceController extends AdminController
      */
     public function actionExportEservice()
     {
+        if (!Yii::$app->user->can(AuthItem::EXPORT_ESERVICE)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        
        if (!Yii::$app->user->hasAdminRole()
                && !Yii::$app->user->hasSubAdminRole()) {
            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
@@ -1410,6 +1444,9 @@ class StudentEserviceController extends AdminController
     
     public function actionBulkApprove()
     {
+        if (!Yii::$app->user->can(AuthItem::BULK_APPROVE_ESERVICE)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $postParams = Yii::$app->request->post();
 
         if (!Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasStudentEserviceApproverRole()
@@ -1495,6 +1532,10 @@ class StudentEserviceController extends AdminController
 
     public function actionBulkReject()
     {
+        if (!Yii::$app->user->can(AuthItem::BULK_REJECT_ESERVICE)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        
         if (!Yii::$app->user->hasMakerRole() && !Yii::$app->user->hasOnDemandMakerRole() && !Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasVerifierRole() && !Yii::$app->user->hasOnDemandCheckerRole() && !Yii::$app->user->hasStudentEserviceMakerRole() && !Yii::$app->user->hasStudentEserviceVerifierRole() && !Yii::$app->user->hasStudentEserviceApproverRole() && !Yii::$app->user->hasAsstSSSRole() && !Yii::$app->user->hasSOSSSRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
         }
@@ -1559,6 +1600,10 @@ class StudentEserviceController extends AdminController
 
     public function actionSendMessage()
     {
+        if (!Yii::$app->user->can(AuthItem::SEND_MESSAGE_ESERVICE)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        
         $postParams = Yii::$app->request->post();
         if (empty($postParams['students']) || empty($postParams['message'])) {
             throw new \components\exceptions\AppException("Sorry student(s) or message can not be empty.");
@@ -1669,6 +1714,10 @@ class StudentEserviceController extends AdminController
     
     public function actionSendEmail()
     {
+        if (!Yii::$app->user->can(AuthItem::SEND_EMAIL_ESERVICE)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        
         $postParams = Yii::$app->request->post();
         if (empty($postParams['students'])) {
             throw new \components\exceptions\AppException("Sorry student(s) can not be empty.");
@@ -1715,6 +1764,10 @@ class StudentEserviceController extends AdminController
     
      public function actionCallStudent()
     {
+         if (!Yii::$app->user->can(AuthItem::CALL_STUDENT_ESERVICEC)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        
         $guid = Yii::$app->request->post('guid');
         if (empty($guid)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
@@ -1746,6 +1799,10 @@ class StudentEserviceController extends AdminController
        
     public function actionForwardToComputerUnitEservice()
     {
+        if (!Yii::$app->user->can(AuthItem::FORWARD_TO_COMPUTER_UNIT_ESERVICE_REQUEST)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        
         $postParams = Yii::$app->request->post();
         if (empty($postParams['requestGuid'])) {
             throw new \components\exceptions\AppException("Oops! You trying to update eservice request doesn't exist.");

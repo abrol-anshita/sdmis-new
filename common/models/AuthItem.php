@@ -370,6 +370,20 @@ class AuthItem extends BaseAuthItem
     const STUDENT_ESERVICE_COMMENT = 'STUDENT_ESERVICE_COMMENT';
     const STUDENT_ESERVICE_ACTIVITY = 'STUDENT_ESERVICE_ACTIVITY';
     const STUDENT_ESERVICE_HISTORY = 'STUDENT_ESERVICE_HISTORY';
+    const VERIFY_ESERVICE_REQUEST = 'VERIFY_ESERVICE_REQUEST';
+    const REVERIFY_ESERVICE_REQUEST = 'REVERIFY_ESERVICE_REQUEST';
+    const FINAL_VERIFY_ESERVICE_REQUEST = 'FINAL_VERIFY_ESERVICE_REQUEST';
+    const FORWARD_ESERVICE_REQUEST = 'FORWARD_ESERVICE_REQUEST';
+    const REJECT_ESERVICE_REQUEST = 'REJECT_ESERVICE_REQUEST';
+    const MOVE_TO_PENDING_REQUEST = 'MOVE_TO_PENDING_REQUEST';
+    const APPROVE_ESERVICE_REQUEST = 'APPROVE_ESERVICE_REQUEST';
+    const EXPORT_ESERVICE = 'EXPORT_ESERVICE';
+    const FORWARD_TO_COMPUTER_UNIT_ESERVICE_REQUEST = 'FORWARD_TO_COMPUTER_UNIT_ESERVICE_REQUEST';
+    const CALL_STUDENT_ESERVICEC = 'CALL_STUDENT_ESERVICEC';
+    const BULK_APPROVE_ESERVICE = 'BULK_APPROVE_ESERVICE';
+    const SEND_MESSAGE_ESERVICE = 'SEND_MESSAGE_ESERVICE';
+    const SEND_EMAIL_ESERVICE = 'SEND_EMAIL_ESERVICE';
+    const PRINT_FORM_STUDENT_ESERVICE = 'PRINT_FORM_STUDENT_ESERVICE';
     
     
     const EVENT = 'EVENT';
@@ -1016,7 +1030,8 @@ class AuthItem extends BaseAuthItem
                 self::STUDENT_TMA_SUBJECT_WISE => ucwords(strtolower(str_replace('_', ' ', self::STUDENT_TMA_SUBJECT_WISE))),
                 self::SUBJECT_WISE_NUMBER_OF_STUDENTS_REPORT => ucwords(strtolower(str_replace('_', ' ', self::SUBJECT_WISE_NUMBER_OF_STUDENTS_REPORT))),
                 self::TMA_STATUS_REPORT => ucwords(strtolower(str_replace('_', ' ', self::TMA_STATUS_REPORT))),
-                                ],
+                
+                ],
             self::ACCOUNT_HEAD => [
                 self::ACCOUNT_HEAD => ucwords(strtolower(str_replace('_', ' ', self::ACCOUNT_HEAD))),
                 self::ACCOUNT_HEAD_VIEW => ucwords(strtolower(str_replace('_', ' ', self::ACCOUNT_HEAD_VIEW))),
@@ -1204,7 +1219,21 @@ class AuthItem extends BaseAuthItem
             self::STUDENT_ESERVICE_COMMENT => 'Student Eservice Comment',
             self::STUDENT_ESERVICE_ACTIVITY => 'Student Eservice Activity',
             self::STUDENT_ESERVICE_HISTORY => 'Student Eservice History',
-            self::STUDENT_ESERVICE_VIEW => 'Student Eservice View'
+            self::STUDENT_ESERVICE_VIEW => 'Student Eservice View',
+            self::VERIFY_ESERVICE_REQUEST => 'VERIFY_ESERVICE_REQUEST',
+            self::REVERIFY_ESERVICE_REQUEST => 'REVERIFY_ESERVICE_REQUEST',
+            self::FINAL_VERIFY_ESERVICE_REQUEST => 'FINAL_VERIFY_ESERVICE_REQUEST',
+            self::FORWARD_ESERVICE_REQUEST => 'FORWARD_ESERVICE_REQUEST',
+            self::REJECT_ESERVICE_REQUEST => 'REJECT_ESERVICE_REQUEST',
+            self::MOVE_TO_PENDING_REQUEST => 'MOVE_TO_PENDING_REQUEST',
+            self::APPROVE_ESERVICE_REQUEST => 'APPROVE_ESERVICE_REQUEST',
+            self::EXPORT_ESERVICE => 'EXPORT_ESERVICE',
+            self::FORWARD_TO_COMPUTER_UNIT_ESERVICE_REQUEST => 'FORWARD_TO_COMPUTER_UNIT_ESERVICE_REQUEST',
+            self::CALL_STUDENT_ESERVICEC => 'CALL_STUDENT_ESERVICEC',
+            self::BULK_APPROVE_ESERVICE => 'BULK_APPROVE_ESERVICE',
+            self::SEND_MESSAGE_ESERVICE => 'SEND_MESSAGE_ESERVICE',
+            self::SEND_EMAIL_ESERVICE => 'SEND_EMAIL_ESERVICE',
+            self::PRINT_FORM_STUDENT_ESERVICE => 'PRINT_FORM_STUDENT_ESERVICE',
         ];
 
         return !empty($key) ? $permission[$key] : $permission;
