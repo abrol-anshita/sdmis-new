@@ -320,6 +320,8 @@ class AuthItem extends BaseAuthItem
     const STUDY_CENTER_RENEWAL = 'STUDY_CENTER_RENEWAL';
     const STUDY_CENTER_SHORT_FEE = 'STUDY_CENTER_SHORT_FEE';
     const STUDY_CENTER_ACCREDITATION_SAVE = 'STUDY_CENTER_ACCREDITATION_SAVE';
+    const STUDY_CENTER_ADD_PCP_CALANDER = 'STUDY_CENTER_ADD_PCP_CALANDER';
+    const STUDY_CENTER_ADD_PCP_STUDENT = 'STUDY_CENTER_ADD_PCP_STUDENT';
     const RESET_STUDY_CENTER_PASSWORD = 'RESET_STUDY_CENTER_PASSWORD';
     
     const SUBJECT_EXPERT = 'SUBJECT_EXPERT';
@@ -1796,6 +1798,8 @@ class AuthItem extends BaseAuthItem
                 self::STUDY_CENTER_PAYMENT_RECEIPT => ucwords(strtolower(str_replace('_', ' ', self::STUDY_CENTER_PAYMENT_RECEIPT))),
                 self::STUDY_CENTER_VIEW_PAYMENT_HISTORY_DETAILS => ucwords(strtolower(str_replace('_', ' ', self::STUDY_CENTER_VIEW_PAYMENT_HISTORY_DETAILS))),
                 self::STUDY_CENTER_PCP_CALENDAR_DELETE => ucwords(strtolower(str_replace('_', ' ', self::STUDY_CENTER_PCP_CALENDAR_DELETE))),
+                self::STUDY_CENTER_ADD_PCP_CALANDER => ucwords(strtolower(str_replace('_', ' ', self::STUDY_CENTER_ADD_PCP_CALANDER))),
+                self::STUDY_CENTER_ADD_PCP_STUDENT => ucwords(strtolower(str_replace('_', ' ', self::STUDY_CENTER_ADD_PCP_STUDENT))),
                 self::STUDY_CENTER_RENEWAL => ucwords(strtolower(str_replace('_', ' ', self::STUDY_CENTER_RENEWAL))),
                 self::STUDY_CENTER_SHORT_FEE => ucwords(strtolower(str_replace('_', ' ', self::STUDY_CENTER_SHORT_FEE))),
                 self::STUDY_CENTER_ACCREDITATION_SAVE => ucwords(strtolower(str_replace('_', ' ', self::STUDY_CENTER_ACCREDITATION_SAVE))),

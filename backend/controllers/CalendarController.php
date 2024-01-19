@@ -48,6 +48,9 @@ class CalendarController extends AdminController
 
     public function actionDone()
     {
+        if (!Yii::$app->user->can(AuthItem::CALENDAR_VIEW)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $model = new \backend\models\CalenderForm();
         if (Yii::$app->user->hasExamCenterUser()) {
             $examCenterModel = ExamCenter::findByUserId(Yii::$app->user->id);

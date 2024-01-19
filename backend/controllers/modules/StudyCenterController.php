@@ -697,8 +697,11 @@ class StudyCenterController extends StudentController
      * 
      * @return type
      */
-    public function actionAddPcpCalendar($guid) {
-
+    public function actionAddPcpCalendar($guid) 
+    {
+        if (!Yii::$app->user->can(AuthItem::STUDY_CENTER_ADD_PCP_CALANDER)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $pcpBatchModel = $this->__validatePcpBatchModel(['guid' => $guid], TRUE);
         
         $model = new \backend\models\PcpCalendarForm;
@@ -724,7 +727,11 @@ class StudyCenterController extends StudentController
      * 
      * @return type
      */
-    public function actionAddPcpStudent($guid) {
+    public function actionAddPcpStudent($guid) 
+    {
+        if (!Yii::$app->user->can(AuthItem::STUDY_CENTER_ADD_PCP_STUDENT)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $pcpBatchModel = $this->__validatePcpBatchModel(['guid' => $guid], TRUE);
         $studyCenterModel = StudyCenter::findById($this->studyCenterId);
         
