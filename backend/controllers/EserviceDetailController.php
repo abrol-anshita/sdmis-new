@@ -6,7 +6,7 @@ use Yii;
 use common\models\EserviceDetail;
 use common\models\search\EserviceDetailSearch;
 use common\models\caching\ModelCache;
-use common\models\Permission;
+use common\models\AuthItem;
 
 /**
  * EserviceDetailController implements the CRUD actions for EserviceDetail model.
@@ -15,7 +15,7 @@ class EserviceDetailController extends AdminController
 {
     public function beforeAction($action)
     {
-        if (!Yii::$app->user->hasAdminRole()) {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::ESERVICE_DETAIL)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         return parent::beforeAction($action);
@@ -27,6 +27,9 @@ class EserviceDetailController extends AdminController
      */
     public function actionIndex($eserviceId)
     {
+        if (!Yii::$app->user->can(AuthItem::ESERVICE_DETAIL_VIEW)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $searchModel = new EserviceDetailSearch();
         $searchModel->eservice_id = $eserviceId;
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
@@ -43,6 +46,9 @@ class EserviceDetailController extends AdminController
     
     public function actionSave($eserviceId = NULL)
     {
+        if (!Yii::$app->user->can(AuthItem::ESERVICE_CREATE_UPDATE)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         if($eserviceId == NULL) {
             throw new \yii\web\HttpException("Invalid E-Service ID!");
         }        
@@ -64,6 +70,9 @@ class EserviceDetailController extends AdminController
     
     public function actionUpdate($guid)
     {
+        if (!Yii::$app->user->can(AuthItem::ESERVICE_CREATE_UPDATE)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $model = $this->findByModel($guid);
         if (Yii::$app->request->isPost) {
             $model->modified_by = Yii::$app->user->id;
@@ -79,6 +88,9 @@ class EserviceDetailController extends AdminController
 
     public function actionDelete($guid)
     {
+        if (!Yii::$app->user->can(AuthItem::ESERVICE_DELETE)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $model = $this->findByModel($guid);
 
         try {
@@ -97,6 +109,10 @@ class EserviceDetailController extends AdminController
 
     public function actionStatus($guid)
     {
+        if (!Yii::$app->user->can(AuthItem::ESERVICE_CREATE_UPDATE)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        
         $model = $this->findByModel($guid);
         try {
             $status = ($model->is_active == ModelCache::IS_ACTIVE_YES) ? ModelCache::IS_ACTIVE_NO : ModelCache::IS_ACTIVE_YES;

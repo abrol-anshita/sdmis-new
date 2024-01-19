@@ -5,6 +5,7 @@ use Yii;
 use common\models\User;
 use common\models\caching\ModelCache;
 use common\models\Permission;
+use common\models\AuthItem;
 /**
  * Description of UserController
  *
@@ -209,6 +210,9 @@ class UserController extends AdminController
     
     public function actionResetStudyCenterPassword()
     {
+        if (!Yii::$app->user->can(AuthItem::RESET_STUDY_CENTER_PASSWORD)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $model = new \backend\models\ResetStudyCenterPassword();
         if (Yii::$app->request->isPost) {
             if ($model->load(Yii::$app->request->post()) && $model->validate() && $model->save()) {
@@ -236,6 +240,10 @@ class UserController extends AdminController
 
     public function actionResetSubjectExpertPassword($guid)
     {
+        if (!Yii::$app->user->can(AuthItem::RESET_SUBJECT_EXPERT_PASSWORD)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        
         $user = $this->findByModel($guid);
         if(empty($user)){
             throw new \components\exceptions\AppException("Sorry, You are trying to access Subject Expert doesn't exists or deleted.");
