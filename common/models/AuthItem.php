@@ -187,7 +187,11 @@ class AuthItem extends BaseAuthItem
     const SUBJECT_EXPERT_NAME_REPORT = 'SUBJECT_EXPERT_NAME_REPORT';
     const STUDY_CENTER_WISE_REPORT = 'STUDY_CENTER_WISE_REPORT';
     const SUBJECT_AND_SUBJECT_EXPERT_NAME_REPORT_STUDENT_WISE = 'SUBJECT_AND_SUBJECT_EXPERT_NAME_REPORT_STUDENT_WISE';
-    
+    const TMA_REPORT_SUBJECT_WISE = 'TMA_REPORT_SUBJECT_WISE';
+    const STUDENT_TMA_SUBJECT_WISE = 'STUDENT_TMA_SUBJECT_WISE';
+    const SUBJECT_WISE_NUMBER_OF_STUDENTS_REPORT = 'SUBJECT_WISE_NUMBER_OF_STUDENTS_REPORT';
+    const TMA_STATUS_REPORT = 'TMA_STATUS_REPORT';
+        
     const FEES = 'FEES';
     const FEES_VIEW = 'FEES_VIEW';
     const FEES_ADD = 'FEES_ADD';
@@ -1008,8 +1012,11 @@ class AuthItem extends BaseAuthItem
                 self::SUBJECT_EXPERT_NAME_REPORT => ucwords(strtolower(str_replace('_', ' ', self::SUBJECT_EXPERT_NAME_REPORT))),
                 self::STUDY_CENTER_WISE_REPORT => ucwords(strtolower(str_replace('_', ' ', self::STUDY_CENTER_WISE_REPORT))),
                 self::SUBJECT_AND_SUBJECT_EXPERT_NAME_REPORT_STUDENT_WISE => ucwords(strtolower(str_replace('_', ' ', self::SUBJECT_AND_SUBJECT_EXPERT_NAME_REPORT_STUDENT_WISE))),
-
-            ],
+                self::TMA_REPORT_SUBJECT_WISE => ucwords(strtolower(str_replace('_', ' ', self::TMA_REPORT_SUBJECT_WISE))),
+                self::STUDENT_TMA_SUBJECT_WISE => ucwords(strtolower(str_replace('_', ' ', self::STUDENT_TMA_SUBJECT_WISE))),
+                self::SUBJECT_WISE_NUMBER_OF_STUDENTS_REPORT => ucwords(strtolower(str_replace('_', ' ', self::SUBJECT_WISE_NUMBER_OF_STUDENTS_REPORT))),
+                self::TMA_STATUS_REPORT => ucwords(strtolower(str_replace('_', ' ', self::TMA_STATUS_REPORT))),
+                                ],
             self::ACCOUNT_HEAD => [
                 self::ACCOUNT_HEAD => ucwords(strtolower(str_replace('_', ' ', self::ACCOUNT_HEAD))),
                 self::ACCOUNT_HEAD_VIEW => ucwords(strtolower(str_replace('_', ' ', self::ACCOUNT_HEAD_VIEW))),

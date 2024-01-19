@@ -1166,7 +1166,10 @@ class AuthController extends AdminController
 
     public function actionTmaReportSubjectWise()
     {
-
+        if (!Yii::$app->user->can(AuthItem::TMA_REPORT_SUBJECT_WISE)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        
         $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
 
         $studyCenterCode = null;
@@ -1243,7 +1246,10 @@ class AuthController extends AdminController
 
     public function actionStudentTmaSubjectWise($subjectCode, $regionalCode = null, $studyCenterCode = null)
     {
-
+        if (!Yii::$app->user->can(AuthItem::STUDENT_TMA_SUBJECT_WISE)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        
         $queryParams = Yii::$app->request->queryParams;
         $params = [];
 
@@ -1426,6 +1432,10 @@ class AuthController extends AdminController
 
     public function actionTmaStatusReport()
     {
+        if (!Yii::$app->user->can(AuthItem::TMA_STATUS_REPORT)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        
         $this->layout = 'public-report';
         $queryParams = Yii::$app->request->queryParams;
         $params = [];
@@ -2025,7 +2035,10 @@ class AuthController extends AdminController
 
     public function actionSubjectExpertWiseTmaAllocationReport()
     {
-
+        if (!Yii::$app->user->can(AuthItem::SUBJECT_EXPERT_WISE_TMA_ALLOCATION_REPORT)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        
         $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
 
         $regionalCenterCode = null;
