@@ -1055,6 +1055,12 @@ class AuthItem extends BaseAuthItem
                 self::STUDENT_CONNECTION => ucwords(strtolower(str_replace('_', ' ', self::STUDENT_CONNECTION))),
                 self::STUDENT_CONNECTION_VIEW => ucwords(strtolower(str_replace('_', ' ', self::STUDENT_CONNECTION_VIEW))),
             ],
+            self::ESERVICE => [
+                self::ESERVICE => ucwords(strtolower(str_replace('_', ' ', self::ESERVICE))),
+                self::ESERVICE_CREATE_UPDATE => ucwords(strtolower(str_replace('_', ' ', self::ESERVICE_CREATE_UPDATE))),
+                self::ESERVICE_DELETE => ucwords(strtolower(str_replace('_', ' ', self::ESERVICE_DELETE))),
+                self::ESERVICE_DETAIL => ucwords(strtolower(str_replace('_', ' ', self::ESERVICE_DETAIL))),
+            ],
         ];
 
         return !empty($key) ? $permission[$key] : $permission;
@@ -1207,10 +1213,6 @@ class AuthItem extends BaseAuthItem
     public static function getStudentEservicePermissionArr($key = null)
     {
         $permission = [
-            self::ESERVICE => 'Access Eservice',
-            self::ESERVICE_CREATE_UPDATE => 'Eservice Create/Update',
-            self::ESERVICE_DELETE => 'Eservice Delete',
-            self::ESERVICE_DETAIL => 'Eservice Detail',
             self::STUDENT_ESERVICE => 'Access Student Eservice',
             self::VERIFY_ESERVICE => 'Verify Eservice',
             self::CONFIRM_ESERVICE => 'Confirm eservice',
