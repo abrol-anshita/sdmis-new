@@ -35,7 +35,7 @@ class StudentEserviceController extends AdminController
       
     public function actionIndex()
     {
-        if (!Yii::$app->user->can(AuthItem::STUDENT_ESERVICE_VIEW)) {
+        if (!Yii::$app->user->can(AuthItem::STUDENT_ESERVICE)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         $searchModel = new \common\models\search\StudentEserviceSearch();
@@ -275,6 +275,9 @@ class StudentEserviceController extends AdminController
         $postParams = Yii::$app->request->post();
         if (!isset($postParams['requestGuid']) || empty($postParams['requestGuid'])) {
             throw new \components\exceptions\AppException("Oops! You trying to update eservice request doesn't exist.");
+        }
+        if (!Yii::$app->user->can(AuthItem::MARK_MASTERNAME)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
 
        if (!Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasOnDemandMakerRole() && !Yii::$app->user->hasStudentEserviceMakerRole() && !Yii::$app->user->hasStudentEserviceApproverRole()
@@ -1394,6 +1397,9 @@ class StudentEserviceController extends AdminController
      */
     public function actionExportAddressEservice()
     {
+        if (!Yii::$app->user->can(AuthItem::EXPORT_ADDRESS_ESERVICE)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         if (!Yii::$app->user->hasAdminRole()
                 && !Yii::$app->user->hasSubAdminRole() &&  !Yii::$app->user->hasStudentEserviceViewerRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
