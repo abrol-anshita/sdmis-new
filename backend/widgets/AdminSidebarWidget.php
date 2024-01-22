@@ -555,13 +555,13 @@ class AdminSidebarWidget extends Widget
                 'name' => 'Study Center',
             ];
         
-        
+            if (Yii::$app->user->hasModulePermission(Permission::REGIONAL_CENTER)) {
             $this->menu['regional'] = [
                 'icon' => 'fas fa-tv',
                 'url' => Url::toRoute(['/regional/index']),
                 'name' => 'Regional Center',
             ];
-        
+            }
         
             $this->menu['existing-student'] = [
                 'icon' => 'fas fa-tv',
