@@ -27,8 +27,11 @@ class StudentEserviceController extends AdminController
         if (!Yii::$app->user->hasModulePermission(AuthItem::STUDENT_ESERVICE)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
-        if (!Yii::$app->user->hasStudentEserviceViewerRole(AuthItem::STUDENT_ESERVICE)) {
-            $allowActions = ['call-student'];
+        if (Yii::$app->user->hasStudentEserviceViewerRole()) {
+            $allowActions = ['call-student', 'index', 'view', 'history', 'export-eservice', 'print-form', 'export-address-eservice','send-message'];
+        }
+        if (count($allowActions) > 0 && !\yii\helpers\ArrayHelper::isIn($action->id, $allowActions)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         return parent::beforeAction($action);
     }
