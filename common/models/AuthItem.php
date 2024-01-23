@@ -399,11 +399,18 @@ class AuthItem extends BaseAuthItem
     const AWARD_ENTRY = 'AWARD_ENTRY';
     const AWARD_ENTRY_VIEW = 'AWARD_ENTRY_VIEW';
     const IMPORT_AWARD_ENTRY = 'IMPORT_AWARD_ENTRY';
-    const AWARD_ENTRY_EDIT = 'AWARD_ENTRY_EDIT';
+    const AWARD_ENTRY_SAVE = 'AWARD_ENTRY_SAVE';
     const AWARD_ENTRY_DELETE = 'AWARD_ENTRY_DELETE';
     const AWARD_ENTRY_STATUS = 'AWARD_ENTRY_STATUS';
     const AWARD_ENTRY_PRINT = 'AWARD_ENTRY_PRINT';
     const AWARD_ENTRY_EXPORT = 'AWARD_ENTRY_EXPORT';
+    const AWARD_ENTRY_ADD_MARKS ='AWARD_ENTRY_ADD_MARKS';
+
+    const BULK_TRANSACTION = 'BULK_TRANSACTION';
+    const BULK_TRANSACTION_VIEW = 'BULK_TRANSACTION_VIEW';
+    const BULK_TRANSACTION_SCHEDULAR = 'BULK_TRANSACTION_SCHEDULAR';
+    const BULK_TRANSACTION_VIEW_DETAILS = 'BULK_TRANSACTION_VIEW_DETAILS';
+    const BULK_TRANSACTION_CHECK_STATUS = 'BULK_TRANSACTION_CHECK_STATUS';
 
     const DASHBOARD_NOTIFICATION = 'DASHBOARD_NOTIFICATION';
     const DASHBOARD_NOTIFICATION_VIEW = 'DASHBOARD_NOTIFICATION_VIEW';
@@ -1252,12 +1259,25 @@ class AuthItem extends BaseAuthItem
         $permission = [
             self::AWARD_ENTRY => 'AWARD ENTRY',
             self::AWARD_ENTRY_VIEW => 'AWARD ENTRY VIEW',
-            self::AWARD_ENTRY_EDIT => 'AWARD ENTRY EDIT',
+            self::AWARD_ENTRY_SAVE => 'AWARD ENTRY SAVE',
             self::AWARD_ENTRY_DELETE => 'AWARD ENTRY DELETE',
             self::AWARD_ENTRY_STATUS => 'AWARD ENTRY STATUS',
             self::AWARD_ENTRY_PRINT => 'AWARD ENTRY PRINT',
             self::IMPORT_AWARD_ENTRY => 'IMPORT AWARD ENTRY',
             self::AWARD_ENTRY_EXPORT => 'AWARD ENTRY EXPORT',
+        ];
+
+        return !empty($key) ? $permission[$key] : $permission;
+    }
+
+    public static function getBulkTransactionPermissionArr($key = null)
+    {
+        $permission = [
+            self::BULK_TRANSACTION => 'BULK TRANSACTION',
+            self::BULK_TRANSACTION_VIEW => 'BULK TRANSACTION VIEW',
+            self::BULK_TRANSACTION_SCHEDULAR => 'BULK TRANSACTION SCHEDULAR',
+            self::BULK_TRANSACTION_VIEW_DETAILS => 'BULK TRANSACTION VIEW DETAILS',
+            self::BULK_TRANSACTION_CHECK_STATUS => 'BULK TRANSACTION CHECK STATUS',
         ];
 
         return !empty($key) ? $permission[$key] : $permission;

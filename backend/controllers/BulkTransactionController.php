@@ -25,6 +25,9 @@ class BulkTransactionController extends AdminController
     public $createdBy;
     public function beforeAction($action)
     {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::BULK_TRANSACTION)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         if(!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasProjectManagerRole() && !Yii::$app->user->hasOoscManagerRole() && !Yii::$app->user->hasStudyCenterRole() &&!Yii::$app->user->hasProjectManagerJEURole()){
                 throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
@@ -36,6 +39,9 @@ class BulkTransactionController extends AdminController
     
     public function actionIndex()
     {
+        if(!Yii::$app->user->can(AuthItem::BULK_TRANSACTION_VIEW)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $searchModel = new BulkTransactionSearch;
         $searchModel->createdBy = $this->createdBy;
         $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
@@ -47,6 +53,9 @@ class BulkTransactionController extends AdminController
     
     public function actionScheduler()
     {
+        if(!Yii::$app->user->can(AuthItem::BULK_TRANSACTION_SCHEDULAR)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $postParams = Yii::$app->request->post();
         if (empty($postParams['id'])) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
@@ -61,6 +70,9 @@ class BulkTransactionController extends AdminController
 
     public function actionViewDetails($id)
     {
+        if(!Yii::$app->user->can(AuthItem::BULK_TRANSACTION_VIEW_DETAILS)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $model = $this->findByModel($id);
         return $this->render('view-details', ['model' => $model]);
     }
@@ -78,6 +90,9 @@ class BulkTransactionController extends AdminController
 
     public function actionCheckStatus()
     {
+        if(!Yii::$app->user->can(AuthItem::BULK_TRANSACTION_CHECK_STATUS)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $postParams = Yii::$app->request->post();
         if (empty($postParams['id'])) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));

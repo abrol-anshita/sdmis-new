@@ -129,6 +129,7 @@ $this->registerJs('UserController.permission();');
             <?= $this->render('_sub-permission.php', ['selectedPermission' =>  $selectedPermission]) ?>
             <?= $this->render('_student-eservice-permission.php', ['selectedPermission' =>  $selectedPermission]) ?>
             <?= $this->render('_award-entry-permission.php', ['selectedPermission' =>  $selectedPermission]) ?>
+            <?= $this->render('_bulk-transaction-permission.php', ['selectedPermission' =>  $selectedPermission]) ?>
             <?= $this->render('_dashboard-notification-permission.php', ['selectedPermission' =>  $selectedPermission]) ?>
             <?= $this->render('_exam-centre-permission.php', ['selectedPermission' =>  $selectedPermission]) ?>
             <?= $this->render('_exam-centre-practical-permission.php', ['selectedPermission' =>  $selectedPermission]) ?>

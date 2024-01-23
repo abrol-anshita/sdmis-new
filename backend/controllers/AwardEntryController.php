@@ -95,7 +95,7 @@ class AwardEntryController extends AdminController
 
     public function actionSave($guid = NULL)
     {
-        if (!Yii::$app->user->can(AuthItem::AWARD_ENTRY_EDIT)) {
+        if (!Yii::$app->user->can(AuthItem::AWARD_ENTRY_SAVE)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
 
@@ -205,7 +205,7 @@ class AwardEntryController extends AdminController
     
     public function actionAddMarks()
     {
-        if (!Yii::$app->user->can(AuthItem::AWARD_ENTRY_VIEW)) {
+        if (!Yii::$app->user->can(AuthItem::AWARD_ENTRY_ADD_MARKS)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         if (Yii::$app->request->isAjax) {
