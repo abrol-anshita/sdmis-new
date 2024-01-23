@@ -205,6 +205,9 @@ class AwardEntryController extends AdminController
     
     public function actionAddMarks()
     {
+        if (!Yii::$app->user->can(AuthItem::AWARD_ENTRY_VIEW)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         if (Yii::$app->request->isAjax) {
             $postData = Yii::$app->request->post();
         
@@ -265,6 +268,9 @@ class AwardEntryController extends AdminController
     
     public function actionGetAwardEntryExport()
     {
+        if (!Yii::$app->user->can(AuthItem::AWARD_ENTRY_EXPORT)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         try {
             $model = new OndemandAwardSearch;
             
@@ -322,7 +328,7 @@ class AwardEntryController extends AdminController
     
     public function actionAwardEntryPrint()
     {
-        if (!Yii::$app->user->can(AuthItem::AWARD_ENTRY_STATUS)) {
+        if (!Yii::$app->user->can(AuthItem::AWARD_ENTRY_PRINT)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         $model = new OndemandAwardSearch;

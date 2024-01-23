@@ -403,6 +403,7 @@ class AuthItem extends BaseAuthItem
     const AWARD_ENTRY_DELETE = 'AWARD_ENTRY_DELETE';
     const AWARD_ENTRY_STATUS = 'AWARD_ENTRY_STATUS';
     const AWARD_ENTRY_PRINT = 'AWARD_ENTRY_PRINT';
+    const AWARD_ENTRY_EXPORT = 'AWARD_ENTRY_EXPORT';
 
     const DASHBOARD_NOTIFICATION = 'DASHBOARD_NOTIFICATION';
     const DASHBOARD_NOTIFICATION_VIEW = 'DASHBOARD_NOTIFICATION_VIEW';
@@ -1256,6 +1257,7 @@ class AuthItem extends BaseAuthItem
             self::AWARD_ENTRY_STATUS => 'AWARD ENTRY STATUS',
             self::AWARD_ENTRY_PRINT => 'AWARD ENTRY PRINT',
             self::IMPORT_AWARD_ENTRY => 'IMPORT AWARD ENTRY',
+            self::AWARD_ENTRY_EXPORT => 'AWARD ENTRY EXPORT',
         ];
 
         return !empty($key) ? $permission[$key] : $permission;
