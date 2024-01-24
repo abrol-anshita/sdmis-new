@@ -40,8 +40,10 @@ class StudyCenter extends BaseStudyCenter {
     const TYPE_IS_ITI = 6;
     const TYPE_SSSLSG = 7;
     const TYPE_IS_SAIED = 5;
-    const TYPE_IS_CORRECTIONHOME = 10;
+    
     const TYPE_OOSC = 8;
+    const TYPE_IS_CORRECTIONHOME = 10;
+    const IKT = 11;
     const TYPE_AGNIVEER_ARMY = 12;
 
     
@@ -1036,10 +1038,15 @@ class StudyCenter extends BaseStudyCenter {
             self::TYPE_IS_JAIL => 'JAIL',
             self::TYPE_IS_SPQEM => 'Madarsa',
             self::TYPE_IS_ARMY => 'NEPIA',
+            self::TYPE_IS_DISABLED => 'JSS',
             self::TYPE_IS_ITI => 'ITI',
             self::TYPE_IS_SAIED => 'SAIED',
+            self::TYPE_SSSLSG => 'Sri Sathya Sai Loka Seva Gurukulam',
+            self:: TYPE_OOSC => 'Govt Model School for OOSC',
             self::TYPE_IS_CORRECTIONHOME => 'Correction Home',
-            self:: TYPE_AGNIVEER_ARMY => 'Agniveer Army'
+            self:: TYPE_IKT => 'Indian Knowledge Tradition (IKT)',
+            self:: TYPE_AGNIVEER_ARMY => 'Agniveer Army',
+            
         ];
     }
     
