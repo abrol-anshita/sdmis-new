@@ -43,7 +43,7 @@ class StudyCenter extends BaseStudyCenter {
     
     const TYPE_OOSC = 8;
     const TYPE_IS_CORRECTIONHOME = 10;
-    const IKT = 11;
+    const TYPE_IKT = 11;
     const TYPE_AGNIVEER_ARMY = 12;
 
     
