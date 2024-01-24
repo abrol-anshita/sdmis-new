@@ -2421,4 +2421,51 @@ class AuthController extends AdminController
                     'pages' =>  $pages
         ]);
     }
+
+    public function actionObeCentresUploadedDatesheetReport()
+    {
+        $this->layout = "public-report";
+        $regionalCenterCode = null;
+
+        $queryParams = Yii::$app->request->queryParams;
+
+        //  if (!empty($queryParams)) {
+        $params = [];
+
+        if (isset($queryParams['academicYearCode']) && !empty($queryParams['academicYearCode'])) {
+            $params['academicYearCode'] = $queryParams['academicYearCode'];
+        }
+
+        if (isset($queryParams['regionalCenterCode']) && !empty($queryParams['regionalCenterCode'])) {
+            $regionalCenterCode = $queryParams['regionalCenterCode'];
+        }
+
+        if (isset($queryParams['code']) && !empty($queryParams['code'])) {
+            $params['code'] = $queryParams['code'];
+        }
+
+        $records = [];
+
+        $recordCountParams = $params;
+        $recordCountParams['countOnly'] = true;
+        $recordCountAll = \common\models\StudyCenter::getOBEStudyCenterDatesheetUploadedList($regionalCenterCode, $recordCountParams);
+
+        $pages = new \yii\data\Pagination(['totalCount' => $recordCountAll, 'pageSize' => \Yii::$app->params['paginationLimit']]);
+
+        $params['offset'] = $pages->offset;
+        $params['limit'] = $pages->limit;
+
+        $params['forceCache'] = true;
+        $params['cacheTime'] = \common\components\caching\base\Cache::CACHE_FOR_1HR;
+        
+        $records = \common\models\StudyCenter::getOBEStudyCenterDatesheetUploadedList($regionalCenterCode, $params);
+        //    }
+
+        return $this->render('obe-study-centre-upload-datesheet.php', [
+            'records' =>  $records,
+            'regionalCenterCode' => $regionalCenterCode,
+            'pages' =>  $pages,
+            'queryParam' => $queryParams
+        ]);
+    }
 }
