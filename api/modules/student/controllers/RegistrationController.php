@@ -80,9 +80,21 @@ class RegistrationController extends BaseApiController
                 "email_verified" => 1,
                 "mobile_verified" => 1,
                 "is_api" => 1,
-                "permanent_telephone_code" => $postParams['permanent_telephone_code'],
-                "correspondence_telephone_code" => $postParams['correspondence_telephone_code'],
+                // "permanent_telephone_code" => 011,
+                // "correspondence_telephone_code" => 011,
             ];
+            if (!isset($postParams['permanent_telephone_code']) ||!is_numeric($postParams['permanent_telephone_code'])) {
+                $postParams['permanent_telephone_code'] = null;
+            }
+            if (!isset($postParams['permanent_telephone_no']) ||!is_numeric($postParams['permanent_telephone_no'])) {
+                $postParams['permanent_telephone_no'] = null;
+            }
+            if (!isset($postParams['correspondence_telephone_code']) || !is_numeric($postParams['correspondence_telephone_code'])) {
+                $postParams['correspondence_telephone_code'] = null;
+            }
+            if (!isset($postParams['correspondence_telephone_no']) || !is_numeric($postParams['correspondence_telephone_no'])) {
+                $postParams['correspondence_telephone_no'] = null;
+            }
             $model->setBasicDetailAttributes($basicParams);
             if (Yii::$app->request->isPost) {
                 $regFormParams = [
