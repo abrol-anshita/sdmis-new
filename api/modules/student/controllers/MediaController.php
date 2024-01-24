@@ -111,7 +111,7 @@ class MediaController extends BaseApiController
                 return $this->failedResponse('ERR015', "Id is not valid");
             }
         } else {
-            $studentModel = \common\models\Student::findById($student_id);
+            $studentModel = \common\models\Student::findByIdOrGuid($student_id);
             if (!$studentModel) {
                 return $this->failedResponse('ERR015', "Id is not valid");
             }
@@ -132,7 +132,7 @@ class MediaController extends BaseApiController
                 $media_id = $media['media_id'] ?? '';
                 $doc_type = $media['doc_type'] ?? '';
                 $docTypes = StudentDocument::getType();
-                print_r($docTypes);die;
+                
                 if (!isset($docTypes[$doc_type])) {
                     return $this->failedResponse('ERR016', "Document type not valid");
                 }
@@ -144,7 +144,7 @@ class MediaController extends BaseApiController
                     return $this->failedResponse('ERR016', "Id is not valid");
                 }
 
-                StudentDocument::SaveDocument($student_id, $doc_type, $media_id);
+                StudentDocument::SaveDocument($studentModel['id'], $doc_type, $media_id);
             }
             $transaction->commit();
             return $this->successReponse(
@@ -153,7 +153,7 @@ class MediaController extends BaseApiController
             );
         } catch (\Exception $e) {
             $transaction->rollBack();
-            return $this->failedResponse('ERR041', "Media not updated");
+            return $this->failedResponse('ERR041', "Media not updated". $e->getMessage());
         }
     }
 

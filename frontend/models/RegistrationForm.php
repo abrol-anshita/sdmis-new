@@ -349,7 +349,7 @@ class RegistrationForm extends \yii\base\Model
             [['name', 'father_name', 'mother_name'], 'match', 'pattern' => '/^[^-\s][a-zA-Z_\s-]+$/'],
             [['permanent_house_no', 'permanent_street', 'permanent_village', 'correspondence_house_no', 'correspondence_street', 'correspondence_village'], 'string', 'max' => 255],
             [['permanent_state', 'permanent_district', 'correspondence_state', 'correspondence_district', 'permanent_telephone_code', 'permanent_telephone_no', 'correspondence_telephone_code', 'correspondence_telephone_no'], 'integer'],
-            [['permanent_telephone_code', 'correspondence_telephone_code'], 'match', 'pattern' => '/^\d{3,6}$/'],
+            [['permanent_telephone_code', 'correspondence_telephone_code'], 'match', 'pattern' => '/^\d{0,6}$/'],
             [['permanent_pin_code', 'correspondence_pin_code',], 'string', 'length' => [6, 6]],
             [['permanent_pin_code', 'correspondence_pin_code',], 'match', 'pattern' => '/^[1-9][0-9]*$/'],
             [['permanent_telephone_no', 'correspondence_telephone_no'], 'match', 'pattern' => '/^\d{5,8}$/'],
