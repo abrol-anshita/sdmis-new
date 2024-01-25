@@ -18,6 +18,7 @@ if (!empty($token)) {
         $connection = \common\models\UserConnection::findByUserId($user['id'], ['notNullstudyCenterId' => true]);
         if (!empty($connection)) {
             $studyCenter = common\models\StudyCenter::findById($connection['study_center_id']);
+            $model->study_center_state = $studyCenter['state_code'];
             $model->study_center_district = $studyCenter['district_code'];
             $studyCenterGuid = $studyCenter['guid'];
         }

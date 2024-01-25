@@ -248,7 +248,7 @@ class RegistrationController extends AppController
                 $model->created_by = $userConnection['user_id'];
             }
         }
-        
+        $indexList['is_special_category'] = $model->is_special_category;
         if (!empty($this->_studentModel->guid)) {
             $courseCode = $this->_studentModel->course_code;
             $model->loadBasicDetails();
