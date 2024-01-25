@@ -323,6 +323,10 @@ class StudyCenter extends BaseStudyCenter {
             if (isset($params['SCDBlockCode'])) {
                 $modelAQ->andWhere('study_center_datesheet.block_code =:SCDBlockCode', [':SCDBlockCode' => $params['SCDBlockCode']]);
             }
+
+            if (isset($params['joinWithMedia']) && in_array($params['joinWithMedia'], ['innerJoin', 'leftJoin', 'rightJoin'])) {
+                $modelAQ->{$params['joinWithMedia']}('media', 'media.id = study_center_datesheet.media_id');
+            }
         }
         
         if (isset($params['medium'])) {
@@ -1398,6 +1402,8 @@ class StudyCenter extends BaseStudyCenter {
                 study_center.name AAName, 
                 district.name DistName, 
                 state.name StateName,
+                study_center_datesheet.media_id Media,
+                media.cdn_path CdnPath, 
                 DATE(FROM_UNIXTIME(study_center_datesheet.created_on)) UploadingDate,
                 TIME(FROM_UNIXTIME(study_center_datesheet.created_on)) UploadingTime"
             )],
@@ -1405,6 +1411,7 @@ class StudyCenter extends BaseStudyCenter {
             'joinWithStudyCentreDistrict' => 'innerJoin',
             'joinWithStudyCentreState' => 'innerJoin',
             'joinWithStudyCentreDateSheet' => 'innerJoin',
+            'joinWithMedia' => 'innerJoin',
             'SCDAcademicYear' => \common\models\AcademicYear::getActiveAcademicYearCode(\common\models\Stream::STREAM_1CODE),
             'SCDStreamCode' => '5',
             'SCDBlockCode' => '51',

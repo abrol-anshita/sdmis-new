@@ -56,6 +56,10 @@ class PcpBatch extends BasePcpBatch
         if (isset($params['joinSubject'])) {
             $modelAQ->{$params['joinSubject']}('subject', 'pcp_batch.subject_code = subject.code');
         }
+
+        if (isset($params['joinCourse'])) {
+            $modelAQ->{$params['joinCourse']}('course', 'course.code = pcp_batch.course_code');
+        }
         
         if (isset($params['joinStudyCenter'])) {
             $modelAQ->{$params['joinStudyCenter']}('study_center', 'study_center.id = pcp_batch.study_center_id');
@@ -66,6 +70,14 @@ class PcpBatch extends BasePcpBatch
             
             if (isset($params['regionalCenterCode'])) {
                 $modelAQ->andWhere('study_center.regional_center_code =:regionalCenterCode', [':regionalCenterCode' => $params['regionalCenterCode']]);
+            }
+
+            if (isset($params['studyCenterType'])) {
+                $modelAQ->andWhere('study_center.study_center_type =:studyCenterType', [':studyCenterType' => $params['studyCenterType']]);
+            }
+
+            if (isset($params['studyCenterCode'])) {
+                $modelAQ->andWhere('study_center.code =:studyCenterCode', [':studyCenterCode' => $params['studyCenterCode']]);
             }
         }
 
@@ -90,7 +102,11 @@ class PcpBatch extends BasePcpBatch
         }
         
         if (isset($params['courseCode'])) {
-            $modelAQ->andWhere($tableName.'.course_code =:courseCode', [':courseCode' => $params['courseCode']]);
+            if (is_array($params['courseCode'])) {
+                $modelAQ->andWhere(['IN', $tableName . '.course_code', $params['courseCode']]);
+            }else{
+                $modelAQ->andWhere($tableName.'.course_code =:courseCode', [':courseCode' => $params['courseCode']]);
+            }
         }
         
         if (isset($params['mediumCode'])) {
@@ -192,5 +208,67 @@ class PcpBatch extends BasePcpBatch
         }
         
         return $list;
+    }
+
+    public static function getAiUploadedPcpScheduleRcWiseReport($regionalCenterCode,$params = [])
+    {
+        $queryParams = [
+            'selectCols' => [
+                new \yii\db\Expression("DISTINCT study_center.regional_center_code RCCode,
+                regional.name RCName," 
+                ."(CASE WHEN pcp_batch.course_code = 2 THEN 'Secondary' WHEN pcp_batch.course_code = 3 THEN 'Senior Secondary' END) Course," 
+                ."COUNT(DISTINCT study_center.code) TotalAI,"
+                ."COUNT(DISTINCT pcp_batch_student.student_id) Totalstudents")
+            ],
+            'joinPcpCalendar' => 'innerJoin',
+            'joinPcpBatchStudent' => 'innerJoin',
+            'joinStudyCenter' => 'innerJoin',
+            'joinRegional' => 'innerJoin',
+            'joinCourse' => 'innerJoin',
+            'regionalCenterCode' => $regionalCenterCode,
+            'blockCode' => '11',
+            'academicYearCode' => \common\models\AcademicYear::getActiveAcademicYearCode(\common\models\Stream::STREAM_1CODE),
+            'studyCenterType' => '0',
+            'courseCode' => ['2','3'],
+            'groupBy' => "study_center.regional_center_code",
+            'resultCount' => caching\ModelCache::RETURN_ALL,
+            'orderBy' => [
+                'study_center.regional_center_code' => SORT_ASC,
+                'pcp_batch.course_code' => SORT_ASC,
+            ],
+        ];
+
+        return self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
+    }
+
+    public static function getAiUploadedPcpScheduleReport($regionalCenterCode, $studyCenterCode, $params = [])
+    {
+        $queryParams = [
+            'selectCols' => [
+                new \yii\db\Expression("DISTINCT study_center.regional_center_code RCCode,
+                regional.name RCName," 
+                ."CONCAT(study_center.code, '-', study_center.name) AS study_centre,"
+                ."(CASE WHEN study_center.is_active = 1 THEN 'Active' WHEN study_center.is_active = 0 THEN 'In-active' WHEN study_center.is_active IN (2,3) THEN 'Disacc' END) isActive," 
+                ."COUNT(DISTINCT pcp_batch_student.student_id) Totalstudents")
+            ],
+            'joinPcpCalendar' => 'innerJoin',
+            'joinPcpBatchStudent' => 'innerJoin',
+            'joinStudyCenter' => 'innerJoin',
+            'joinRegional' => 'innerJoin',
+            'joinCourse' => 'innerJoin',
+            'regionalCenterCode' => $regionalCenterCode,
+            'studyCenterCode' => $studyCenterCode,
+            'blockCode' => '11',
+            'academicYearCode' => \common\models\AcademicYear::getActiveAcademicYearCode(\common\models\Stream::STREAM_1CODE),
+            'studyCenterType' => '0',
+            'groupBy' => "study_center.regional_center_code, study_center.code",
+            'resultCount' => caching\ModelCache::RETURN_ALL,
+            'orderBy' => [
+                'study_center.regional_center_code' => SORT_ASC,
+                'study_center.code' => SORT_ASC,
+            ],
+        ];
+
+        return self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
     }
 }

@@ -2468,4 +2468,91 @@ class AuthController extends AdminController
             'queryParam' => $queryParams
         ]);
     }
+
+    public function actionAiUploadedPcpScheduleRcWiseReport()
+    {
+        $this->layout = "public-report";
+        $regionalCenterCode = null;
+        if (!Yii::$app->user->isGuest && !empty(Yii::$app->user->id)) {
+            $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
+
+            if (Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole()) {
+                if ($userConnectionModel == NULL || empty($userConnectionModel['regional_code'])) {
+                    throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+                }
+                $regionalCenterCode = $userConnectionModel['regional_code'];
+            }
+        }
+        
+        $records = [];
+        $pages = new \yii\data\Pagination(['totalCount' => 0, 'pageSize' => \Yii::$app->params['paginationLimit']]);
+        $queryParams = Yii::$app->request->queryParams;
+        
+        $params = [];
+
+        if (isset($queryParams['regionalCenterCode']) && !empty($queryParams['regionalCenterCode'])) {
+            $regionalCenterCode = $queryParams['regionalCenterCode'];
+        }
+
+        $params['offset'] = $pages->offset;
+        $params['limit'] = $pages->limit;
+        $params['forceCache'] = true;
+        $params['cacheTime'] = \common\components\caching\base\Cache::CACHE_FOR_1HR;
+
+        $records = \common\models\PcpBatch::getAiUploadedPcpScheduleRcWiseReport($regionalCenterCode, $params);
+        $recordCountAll = count($records);
+        $pages = new \yii\data\Pagination(['totalCount' => $recordCountAll, 'pageSize' => \Yii::$app->params['paginationLimit']]);
+        
+        return $this->render('ai-uploaded-pcp-schedule-rc-wise-report.php', [
+            'records' =>  $records,
+            'regionalCenterCode' => $regionalCenterCode,
+            'pages' =>  $pages,
+            'queryParam' => $queryParams
+        ]);
+    }
+
+    public function actionAiUploadedPcpScheduleReport($regionalCenterCode = null)
+    {
+        $this->layout = "public-report";
+        ini_set("memory_limit", "-1");
+        set_time_limit(0);
+
+        $studyCenterCode = null;
+
+        $queryParams = Yii::$app->request->queryParams;
+        
+        $params = [];
+
+        if (isset($queryParams['regionalCenterCode']) && !empty($queryParams['regionalCenterCode'])) {
+            $regionalCenterCode = $queryParams['regionalCenterCode'];
+        }
+
+        if (isset($queryParams['studyCenterCode']) && !empty($queryParams['studyCenterCode'])) {
+            $studyCenterCode = $queryParams['studyCenterCode'];
+        }
+
+        if (!empty($queryParams) && (empty($queryParams['regionalCenterCode']))) {
+            throw new \components\exceptions\AppException("Regional Code can't be empty.");
+        }
+
+        $records = [];
+
+        $recordCountParams = $params;
+        $recordCountParams['countOnly'] = true;
+        $recordCountAll = \common\models\PcpBatch::getAiUploadedPcpScheduleReport($regionalCenterCode, $studyCenterCode, $recordCountParams);
+        $pages = new \yii\data\Pagination(['totalCount' => $recordCountAll, 'pageSize' => \Yii::$app->params['paginationLimit']]);
+
+        $params['offset'] = $pages->offset; 
+        $params['limit'] = $pages->limit;
+
+        $records = \common\models\PcpBatch::getAiUploadedPcpScheduleReport($regionalCenterCode, $studyCenterCode, $params);
+
+        return $this->render('ai-uploaded-pcp-schedule-report.php', [
+            'records' =>  $records,
+            'regionalCenterCode' => $regionalCenterCode,
+            'studyCenterCode' => $studyCenterCode,
+            'pages' =>  $pages,
+            
+        ]);
+    }
 }
