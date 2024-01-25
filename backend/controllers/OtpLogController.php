@@ -11,7 +11,7 @@ namespace backend\controllers;
 use Yii;
 use common\models\OtpLogs;
 use common\models\search\OtpLogSearch;
-use common\models\Permission;
+use common\models\AuthItem;
 /**
  * Description of OtpLogController
  *
@@ -21,7 +21,10 @@ class OtpLogController extends AdminController
 {
     public function beforeAction($action)
     {
-        if(!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole()){
+        // if(!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole()){
+        //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        // }
+        if (!Yii::$app->user->hasModulePermission(AuthItem::OTP_LOG)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         return parent::beforeAction($action);
@@ -29,6 +32,9 @@ class OtpLogController extends AdminController
     
     public function actionIndex()
     {
+        if (!Yii::$app->user->can(AuthItem::OTP_LOG_VIEW)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $searchModel = new OtpLogSearch;
         $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
         return $this->render('index',[
