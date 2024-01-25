@@ -242,7 +242,7 @@ class RegistrationController extends AppController
             else if($aiUserInfo['aiType'] == StudyCenter::TYPE_IS_JAIL){
                 $model->is_special_category = Student::SPECIAL_CATEGORY_JAIL;
             }
-            
+           // print_r($model->is_special_category);exit;
             $userConnection = \common\models\UserConnection::findByStudyCenterId($aiUserInfo['studyCenterId']);
             if(!empty($userConnection)) {
                 $model->created_by = $userConnection['user_id'];
