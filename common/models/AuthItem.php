@@ -647,7 +647,7 @@ class AuthItem extends BaseAuthItem
     const PCP_HALL_TICKET = 'PCP_HALL_TICKET';
 
     const TMA = 'TMA';
-    const TOC_MANAGER = 'TOC_MANAGER';
+    const TOC_MANAGER = 'TOC_MANAGER_PERMISSION';
     const USER_ACTIVITY = 'USER_ACTIVITY';
     
     const MODULE_NEPIA_CHECKER = 'MODULE_NEPIA_CHECKER';
