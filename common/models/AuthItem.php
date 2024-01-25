@@ -730,6 +730,7 @@ class AuthItem extends BaseAuthItem
     const ATTENDANCE_DOWNLOAD = 'ATTENDANCE_DOWNLOAD';
     const DOWNLOAD_ATTENDANCE = 'DOWNLOAD_ATTENDANCE';
     const ATTENDANCE_EXPORT = 'ATTENDANCE_EXPORT';
+    const ATTENDANCE_FREEZE = 'ATTENDANCE_FREEZE';
     
     const MODULE_ATTENDANCE_SHEET = 'MODULE_ATTENDANCE_SHEET';
     const ATTENDANCE_SHEET_PRACTICAL = 'ATTENDANCE_SHEET_PRACTICAL';
@@ -1835,8 +1836,9 @@ class AuthItem extends BaseAuthItem
                 self::ATTENDANCE_VIEW => ucwords(strtolower(str_replace('_', ' ', self::ATTENDANCE_VIEW))),
                 self::ATTENDANCE_MARKED => ucwords(strtolower(str_replace('_', ' ', self::ATTENDANCE_MARKED))),
                 self::ATTENDANCE_DOWNLOAD => ucwords(strtolower(str_replace('_', ' ', self::ATTENDANCE_DOWNLOAD))),
-                self::DOWNLOAD_ATTENDANCE => ucwords(strtolower(str_replace('_', ' ', self::ATTENDANCE_VIEW))),
+                self::DOWNLOAD_ATTENDANCE => ucwords(strtolower(str_replace('_', ' ', self::DOWNLOAD_ATTENDANCE))),
                 self::ATTENDANCE_EXPORT => ucwords(strtolower(str_replace('_', ' ', self::ATTENDANCE_EXPORT))),
+                self::ATTENDANCE_FREEZE => ucwords(strtolower(str_replace('_', ' ', self::ATTENDANCE_FREEZE))),
             ],
             self::MODULE_ATTENDANCE_SHEET => [
                 self::MODULE_ATTENDANCE_SHEET => ucwords(strtolower(str_replace('_', ' ', self::MODULE_ATTENDANCE_SHEET))),

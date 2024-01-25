@@ -287,6 +287,9 @@ class AttendanceController extends \backend\controllers\AdminController
     
     public function actionFreezeAttendance()
     {
+        if (!Yii::$app->user->can(AuthItem::ATTENDANCE_FREEZE)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
 //        if (!Yii::$app->user->hasPublicExamCenterRole() && !Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasExamCenterRole()) {
 //            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
 //        }
