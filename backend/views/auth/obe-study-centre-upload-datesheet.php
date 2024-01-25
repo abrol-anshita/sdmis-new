@@ -79,7 +79,8 @@ $scList = \common\models\StudyCenter::getStudyCenterDropdown($studyCenterDropdow
                                         <th>District Name</th>
                                         <th>State Name</th>
                                         <th>Uploading Date</th>
-                                        <th>Uploading Time</th>          
+                                        <th>Uploading Time</th>       
+                                        <th>View Datesheet</th>   
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -100,6 +101,7 @@ $scList = \common\models\StudyCenter::getStudyCenterDropdown($studyCenterDropdow
                                             <td><?= $record['StateName']; ?></td>
                                             <td><?= $record['UploadingDate']; ?></td>
                                             <td><?= $record['UploadingTime']; ?></td>
+                                            <td><?= Html::a("<span class='fa fa-image'><span class='title'></span>", Yii::$app->amazons3->getPrivateMediaUrl($record['CdnPath']), ['class' => 'media', 'data-fancybox' => '']); ?></td>
                                         </tr>
                                         <?php
                                     endforeach;
