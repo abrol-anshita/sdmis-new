@@ -11,6 +11,7 @@ namespace backend\controllers;
 use Yii;
 use common\models\caching\ModelCache;
 use common\models\search\LogUserActivitySearch;
+use common\models\AuthItem;
 
 /**
  * Description of UserActivityController
@@ -21,7 +22,10 @@ class UserActivityController extends AdminController
 {
     public function beforeAction($action)
     {
-        if (!Yii::$app->user->hasAdminRole()) {
+        // if (!Yii::$app->user->hasAdminRole()) {
+        //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        // }
+        if (!Yii::$app->user->hasModulePermission(AuthItem::USER_ACTIVITY)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         return parent::beforeAction($action);
@@ -29,6 +33,9 @@ class UserActivityController extends AdminController
     
     public function actionIndex()
     {
+        if (!Yii::$app->user->can(AuthItem::USER_ACTIVITY_VIEW)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $searchModel = new LogUserActivitySearch;
         $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
         

@@ -165,6 +165,11 @@ class AuthItem extends BaseAuthItem
     const EXISTING_STUDENT_ADD = 'EXISTING_STUDENT_ADD';
     const EXISTING_STUDENT_EDIT = 'EXISTING_STUDENT_EDIT';
     const EXISTING_STUDENT_DELETE = 'EXISTING_STUDENT_DELETE';
+    const EXISTING_STUDENT_TMA_LIST = 'EXISTING_STUDENT_TMA_LIST';
+    const EXISTING_STUDENT_UPDATE_TMA_MARKS = 'EXISTING_STUDENT_UPDATE_TMA_MARKS';
+    const EXISTING_STUDENT_BULK_FREEZE_TMA = 'EXISTING_STUDENT_BULK_FREEZE_TMA';
+    const EXISTING_STUDENT_EXPORT_TMA = 'EXISTING_STUDENT_EXPORT_TMA';
+    const EXISTING_STUDENT_PRINT_TMA = 'EXISTING_STUDENT_PRINT_TMA';
     const MEDIA = 'MEDIA';
     const MEDIA_VIEW = 'MEDIA_VIEW';
     const MEDIA_ADD = 'MEDIA_ADD';
@@ -642,7 +647,7 @@ class AuthItem extends BaseAuthItem
     const PCP_HALL_TICKET = 'PCP_HALL_TICKET';
 
     const TMA = 'TMA';
-    const TOC_MANAGER = 'TOC_MANAGER';
+    const TOC_MANAGER = 'TOC_MANAGER_PERMISSION';
     const USER_ACTIVITY = 'USER_ACTIVITY';
     
     const MODULE_NEPIA_CHECKER = 'MODULE_NEPIA_CHECKER';
@@ -725,10 +730,19 @@ class AuthItem extends BaseAuthItem
     const ATTENDANCE_DOWNLOAD = 'ATTENDANCE_DOWNLOAD';
     const DOWNLOAD_ATTENDANCE = 'DOWNLOAD_ATTENDANCE';
     const ATTENDANCE_EXPORT = 'ATTENDANCE_EXPORT';
+    const ATTENDANCE_FREEZE = 'ATTENDANCE_FREEZE';
     
     const MODULE_ATTENDANCE_SHEET = 'MODULE_ATTENDANCE_SHEET';
     const ATTENDANCE_SHEET_PRACTICAL = 'ATTENDANCE_SHEET_PRACTICAL';
     const ATTENDANCE_SHEET_PRINT_PRACTICAL = 'ATTENDANCE_SHEET_PRINT_PRACTICAL';
+
+    const CENTRE_REGISTRATION ='CENTRE_REGISTRATION';
+    const CENTRE_REGISTRATION_VIEW = 'CENTRE_REGISTRATION_VIEW';
+    const CENTRE_REGISTRATION_PRINT_FORM = 'CENTRE_REGISTRATION_PRINT_FORM';
+    const CENTRE_REGISTRATION_DELETE = 'CENTRE_REGISTRATION_DELETE';
+    const CENTRE_REGISTRATION_BULK_STATUS_UPDATE = 'CENTRE_REGISTRATION_BULK_STATUS_UPDATE';
+    const CENTRE_REGISTRATION_CHANGE_PASSWORD ='CENTRE_REGISTRATION_CHANGE_PASSWORD';
+    const CENTRE_REGISTRATION_AUTO_LOGIN = 'CENTRE_REGISTRATION_AUTO_LOGIN';
  
     public function behaviors()
     {
@@ -1013,6 +1027,11 @@ class AuthItem extends BaseAuthItem
                 self::EXISTING_STUDENT_ADD => ucwords(strtolower(str_replace('_', ' ', self::EXISTING_STUDENT_ADD))),
                 self::EXISTING_STUDENT_EDIT => ucwords(strtolower(str_replace('_', ' ', self::EXISTING_STUDENT_EDIT))),
                 self::EXISTING_STUDENT_DELETE => ucwords(strtolower(str_replace('_', ' ', self::EXISTING_STUDENT_DELETE))),
+                self::EXISTING_STUDENT_TMA_LIST => ucwords(strtolower(str_replace('_', ' ', self::EXISTING_STUDENT_TMA_LIST))),
+                self::EXISTING_STUDENT_UPDATE_TMA_MARKS => ucwords(strtolower(str_replace('_', ' ', self::EXISTING_STUDENT_UPDATE_TMA_MARKS))),
+                self::EXISTING_STUDENT_BULK_FREEZE_TMA => ucwords(strtolower(str_replace('_', ' ', self::EXISTING_STUDENT_BULK_FREEZE_TMA))),
+                self::EXISTING_STUDENT_EXPORT_TMA => ucwords(strtolower(str_replace('_', ' ', self::EXISTING_STUDENT_EXPORT_TMA))),
+                self::EXISTING_STUDENT_PRINT_TMA => ucwords(strtolower(str_replace('_', ' ', self::EXISTING_STUDENT_PRINT_TMA))),
             ],
             self::MEDIA => [
                 self::MEDIA => ucwords(strtolower(str_replace('_', ' ', self::MEDIA))),
@@ -1626,6 +1645,21 @@ class AuthItem extends BaseAuthItem
         return !empty($key) ? $permission[$key] : $permission;
     }
 
+    public static function getCentreRegistrationPermissionArr($key = null)
+    {
+        $permission = [
+            self::CENTRE_REGISTRATION => 'CENTRE REGISTRATION',
+            self::CENTRE_REGISTRATION_VIEW => 'CENTRE REGISTRATION VIEW',
+            self::CENTRE_REGISTRATION_PRINT_FORM => 'CENTRE REGISTRATION PRINT FORM',
+            self::CENTRE_REGISTRATION_DELETE => 'CENTRE REGISTRATION DELETE',
+            self::CENTRE_REGISTRATION_BULK_STATUS_UPDATE => 'CENTRE REGISTRATION BULK STATUS UPDATE',
+            self::CENTRE_REGISTRATION_CHANGE_PASSWORD => 'CENTRE REGISTRATION CHANGE PASSWORD',
+            self::CENTRE_REGISTRATION_AUTO_LOGIN => 'CENTRE REGISTRATION AUTO LOGIN',
+        ];
+
+        return !empty($key) ? $permission[$key] : $permission;
+    }
+
     public static function getModulePermissionArr($key = null)
     {
         $permission = [
@@ -1802,8 +1836,9 @@ class AuthItem extends BaseAuthItem
                 self::ATTENDANCE_VIEW => ucwords(strtolower(str_replace('_', ' ', self::ATTENDANCE_VIEW))),
                 self::ATTENDANCE_MARKED => ucwords(strtolower(str_replace('_', ' ', self::ATTENDANCE_MARKED))),
                 self::ATTENDANCE_DOWNLOAD => ucwords(strtolower(str_replace('_', ' ', self::ATTENDANCE_DOWNLOAD))),
-                self::DOWNLOAD_ATTENDANCE => ucwords(strtolower(str_replace('_', ' ', self::ATTENDANCE_VIEW))),
+                self::DOWNLOAD_ATTENDANCE => ucwords(strtolower(str_replace('_', ' ', self::DOWNLOAD_ATTENDANCE))),
                 self::ATTENDANCE_EXPORT => ucwords(strtolower(str_replace('_', ' ', self::ATTENDANCE_EXPORT))),
+                self::ATTENDANCE_FREEZE => ucwords(strtolower(str_replace('_', ' ', self::ATTENDANCE_FREEZE))),
             ],
             self::MODULE_ATTENDANCE_SHEET => [
                 self::MODULE_ATTENDANCE_SHEET => ucwords(strtolower(str_replace('_', ' ', self::MODULE_ATTENDANCE_SHEET))),

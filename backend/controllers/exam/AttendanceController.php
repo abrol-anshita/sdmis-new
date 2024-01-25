@@ -5,6 +5,7 @@ namespace backend\controllers\exam;
 use Yii;
 use common\models\PublicExamAttendance;
 use common\models\caching\ModelCache;
+use common\models\AuthItem;
 
 /**
  * Description of AttendanceController
@@ -19,6 +20,9 @@ class AttendanceController extends \backend\controllers\AdminController
     
     public function beforeAction($action)
     {
+        if(!Yii::$app->user->hasModulePermission(AuthItem::MODULE_ATTENDANCE)){
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access')); 
+        }
        if (!Yii::$app->user->hasPublicExamCenterRole() && !Yii::$app->user->hasAdminRole()) {
            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
        }
@@ -44,6 +48,9 @@ class AttendanceController extends \backend\controllers\AdminController
 
     public function actionIndex()
     {
+        if (!Yii::$app->user->can(AuthItem::ATTENDANCE_VIEW)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         if (!Yii::$app->user->hasPublicExamCenterRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
@@ -61,6 +68,9 @@ class AttendanceController extends \backend\controllers\AdminController
 
     public function actionMarked()
     {
+        if (!Yii::$app->user->can(AuthItem::ATTENDANCE_MARKED)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         if (!Yii::$app->user->hasPublicExamCenterRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
@@ -109,6 +119,9 @@ class AttendanceController extends \backend\controllers\AdminController
      */
     public function actionDownload()
     {
+        if (!Yii::$app->user->can(AuthItem::ATTENDANCE_DOWNLOAD)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         if (!Yii::$app->user->hasPublicExamCenterRole() && !Yii::$app->user->hasAdminRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
@@ -148,6 +161,9 @@ class AttendanceController extends \backend\controllers\AdminController
      */
     public function actionDownloadAttendance()
     {
+        if (!Yii::$app->user->can(AuthItem::DOWNLOAD_ATTENDANCE)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         if (!Yii::$app->user->hasAdminRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
@@ -250,6 +266,9 @@ class AttendanceController extends \backend\controllers\AdminController
 
     public function actionExport()
     {
+        if (!Yii::$app->user->can(AuthItem::ATTENDANCE_EXPORT)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         if (!Yii::$app->user->hasPublicExamCenterRole() && !Yii::$app->user->hasAdminRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
@@ -268,6 +287,9 @@ class AttendanceController extends \backend\controllers\AdminController
     
     public function actionFreezeAttendance()
     {
+        if (!Yii::$app->user->can(AuthItem::ATTENDANCE_FREEZE)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
 //        if (!Yii::$app->user->hasPublicExamCenterRole() && !Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasExamCenterRole()) {
 //            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
 //        }
