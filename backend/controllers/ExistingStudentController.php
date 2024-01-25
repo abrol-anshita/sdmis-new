@@ -101,6 +101,9 @@ class ExistingStudentController extends AdminController
     
     public function actionTmaList()
     {
+        if (!Yii::$app->user->can(AuthItem::EXISTING_STUDENT_TMA_LIST)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $this->_checkTMAEntry();
         $searchModel = new \common\models\search\ExistingStudentTmaSearch();
         $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
@@ -131,6 +134,9 @@ class ExistingStudentController extends AdminController
     
     public function actionUpdateTmaMarks()
     {
+        if (!Yii::$app->user->can(AuthItem::EXISTING_STUDENT_UPDATE_TMA_MARKS)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         // Stopping TMA Entry for AIs for the time being
         $this->_checkTMAEntry();
         $postParams = Yii::$app->request->post();
@@ -176,6 +182,9 @@ class ExistingStudentController extends AdminController
     
     public function actionBulkFreezeTma()
     {
+        if (!Yii::$app->user->can(AuthItem::EXISTING_STUDENT_BULK_FREEZE_TMA)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         if (!Yii::$app->user->hasAdminRole()
                 && !Yii::$app->user->hasSubAdminRole()
                 && !Yii::$app->user->hasStudyCenterRole()
@@ -272,6 +281,9 @@ class ExistingStudentController extends AdminController
     */
     public function actionExportTma()
     {
+        if (!Yii::$app->user->can(AuthItem::EXISTING_STUDENT_EXPORT_TMA)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
        $this->exportTma(Student::TMA_CURRENT_SESSION);
     }
     
@@ -328,6 +340,9 @@ class ExistingStudentController extends AdminController
     
     public function actionPrintTma()
     {
+        if (!Yii::$app->user->can(AuthItem::EXISTING_STUDENT_PRINT_TMA)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         ini_set('memory_limit', '-1');
         set_time_limit(-1);
         $searchModel = new \common\models\search\ExistingStudentTmaSearch();

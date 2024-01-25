@@ -165,6 +165,11 @@ class AuthItem extends BaseAuthItem
     const EXISTING_STUDENT_ADD = 'EXISTING_STUDENT_ADD';
     const EXISTING_STUDENT_EDIT = 'EXISTING_STUDENT_EDIT';
     const EXISTING_STUDENT_DELETE = 'EXISTING_STUDENT_DELETE';
+    const EXISTING_STUDENT_TMA_LIST = 'EXISTING_STUDENT_TMA_LIST';
+    const EXISTING_STUDENT_UPDATE_TMA_MARKS = 'EXISTING_STUDENT_UPDATE_TMA_MARKS';
+    const EXISTING_STUDENT_BULK_FREEZE_TMA = 'EXISTING_STUDENT_BULK_FREEZE_TMA';
+    const EXISTING_STUDENT_EXPORT_TMA = 'EXISTING_STUDENT_EXPORT_TMA';
+    const EXISTING_STUDENT_PRINT_TMA = 'EXISTING_STUDENT_PRINT_TMA';
     const MEDIA = 'MEDIA';
     const MEDIA_VIEW = 'MEDIA_VIEW';
     const MEDIA_ADD = 'MEDIA_ADD';
@@ -1013,6 +1018,11 @@ class AuthItem extends BaseAuthItem
                 self::EXISTING_STUDENT_ADD => ucwords(strtolower(str_replace('_', ' ', self::EXISTING_STUDENT_ADD))),
                 self::EXISTING_STUDENT_EDIT => ucwords(strtolower(str_replace('_', ' ', self::EXISTING_STUDENT_EDIT))),
                 self::EXISTING_STUDENT_DELETE => ucwords(strtolower(str_replace('_', ' ', self::EXISTING_STUDENT_DELETE))),
+                self::EXISTING_STUDENT_TMA_LIST => ucwords(strtolower(str_replace('_', ' ', self::EXISTING_STUDENT_TMA_LIST))),
+                self::EXISTING_STUDENT_UPDATE_TMA_MARKS => ucwords(strtolower(str_replace('_', ' ', self::EXISTING_STUDENT_UPDATE_TMA_MARKS))),
+                self::EXISTING_STUDENT_BULK_FREEZE_TMA => ucwords(strtolower(str_replace('_', ' ', self::EXISTING_STUDENT_BULK_FREEZE_TMA))),
+                self::EXISTING_STUDENT_EXPORT_TMA => ucwords(strtolower(str_replace('_', ' ', self::EXISTING_STUDENT_EXPORT_TMA))),
+                self::EXISTING_STUDENT_PRINT_TMA => ucwords(strtolower(str_replace('_', ' ', self::EXISTING_STUDENT_PRINT_TMA))),
             ],
             self::MEDIA => [
                 self::MEDIA => ucwords(strtolower(str_replace('_', ' ', self::MEDIA))),
@@ -1265,6 +1275,7 @@ class AuthItem extends BaseAuthItem
             self::AWARD_ENTRY_PRINT => 'AWARD ENTRY PRINT',
             self::IMPORT_AWARD_ENTRY => 'IMPORT AWARD ENTRY',
             self::AWARD_ENTRY_EXPORT => 'AWARD ENTRY EXPORT',
+            self::AWARD_ENTRY_ADD_MARKS => 'AWARD ENTRY ADD MARKS',
         ];
 
         return !empty($key) ? $permission[$key] : $permission;
