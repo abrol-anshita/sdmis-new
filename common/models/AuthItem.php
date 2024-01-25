@@ -1265,6 +1265,7 @@ class AuthItem extends BaseAuthItem
             self::AWARD_ENTRY_PRINT => 'AWARD ENTRY PRINT',
             self::IMPORT_AWARD_ENTRY => 'IMPORT AWARD ENTRY',
             self::AWARD_ENTRY_EXPORT => 'AWARD ENTRY EXPORT',
+            self::AWARD_ENTRY_ADD_MARKS => 'AWARD ENTRY ADD MARKS',
         ];
 
         return !empty($key) ? $permission[$key] : $permission;
