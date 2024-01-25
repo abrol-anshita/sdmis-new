@@ -5,6 +5,7 @@ namespace backend\controllers\exam;
 use Yii;
 use common\models\PublicExamAttendance;
 use common\models\caching\ModelCache;
+use common\models\AuthItem;
 
 /**
  * Description of AttendanceController

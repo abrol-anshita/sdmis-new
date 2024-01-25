@@ -1,6 +1,7 @@
 <?php
 
 namespace backend\controllers\exam;
+use common\models\AuthItem;
 
 use Yii;
 

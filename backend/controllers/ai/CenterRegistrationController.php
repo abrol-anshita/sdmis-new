@@ -4,6 +4,7 @@ namespace backend\controllers\ai;
 
 use Yii;
 use common\models\caching\ModelCache;
+use common\models\AuthItem;
 
 /**
  * Description of CenterRegistrationController
@@ -21,9 +22,12 @@ class CenterRegistrationController extends \backend\controllers\AdminController
      */
     public function beforeAction($action)
     {
-        if (!Yii::$app->user->hasAdminRole()) {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::CENTRE_REGISTRATION)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
+        // if (!Yii::$app->user->hasAdminRole()) {
+        //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        // }
         return parent::beforeAction($action);
     }
 
@@ -33,6 +37,9 @@ class CenterRegistrationController extends \backend\controllers\AdminController
      */
     public function actionIndex()
     {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::CENTRE_REGISTRATION)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $model = new \common\models\search\CenterRegistrationSearch;
         $dataProvider = $model->search(Yii::$app->request->queryParams);
 
@@ -49,6 +56,9 @@ class CenterRegistrationController extends \backend\controllers\AdminController
      */
     public function actionView($guid)
     {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::CENTRE_REGISTRATION_VIEW)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $model = $this->__validateModel(['guid' => $guid], TRUE);
         return $this->render('view', ['model' => $model]);
     }
@@ -60,6 +70,9 @@ class CenterRegistrationController extends \backend\controllers\AdminController
      */
     public function actionPrintForm($guid)
     {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::CENTRE_REGISTRATION_PRINT_FORM)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $model = $this->__validateModel(['guid' => $guid], TRUE);
         return $this->renderAjax('@common/views/ai/receipt/_print-form', ['model' => $model]);
     }
@@ -72,7 +85,9 @@ class CenterRegistrationController extends \backend\controllers\AdminController
      */
     public function actionDelete($guid)
     {
-        
+        if (!Yii::$app->user->hasModulePermission(AuthItem::CENTRE_REGISTRATION_DELETE)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $model = $this->__validateModel(['guid' => $guid], TRUE);
         if ($model->pay_status == \common\models\CenterRegistration::PAY_STATUS_UNPAID) {
             $transaction = \Yii::$app->db->beginTransaction();
@@ -82,7 +97,7 @@ class CenterRegistrationController extends \backend\controllers\AdminController
                 $this->setSuccessMessage('Center deleted successfully.');
                 $transaction->commit();
                 
-            } catch (Exception $ex) {
+            } catch (\Exception $ex) {
                 $transaction->rollBack();
                 throw new \components\exceptions\AppException($ex->getMessage());
             }
@@ -131,6 +146,9 @@ class CenterRegistrationController extends \backend\controllers\AdminController
      */
     public function actionBulkStatusUpdate()
     {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::CENTRE_REGISTRATION_BULK_STATUS_UPDATE)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $postParams = Yii::$app->request->post();
         if (!isset($postParams['centers']) || empty($postParams['centers'])) {
             throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
@@ -192,6 +210,9 @@ class CenterRegistrationController extends \backend\controllers\AdminController
      */
     public function actionChangePassword($guid)
     {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::CENTRE_REGISTRATION_CHANGE_PASSWORD)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
@@ -221,6 +242,9 @@ class CenterRegistrationController extends \backend\controllers\AdminController
      */
     public function actionAutoLogin($guid)
     {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::CENTRE_REGISTRATION_AUTO_LOGIN)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         if (!Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasAdminRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
