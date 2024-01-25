@@ -7,6 +7,7 @@ use common\models\Permission;
 use common\models\LogStudentProfile;
 use common\models\caching\ModelCache;
 use Exception;
+use common\models\AuthItem;
 
 /**
  * Description of TejasviniController
@@ -17,7 +18,10 @@ class TejasviniController extends AdminController
 {
     public function beforeAction($action)
     {
-        if (!Yii::$app->user->hasAdminRole()) {
+        // if (!Yii::$app->user->hasAdminRole()) {
+        //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        // }
+        if (!Yii::$app->user->hasModulePermission(AuthItem::TEJASVINI)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
 
@@ -26,6 +30,9 @@ class TejasviniController extends AdminController
 
     public function actionIndex()
     {
+        if (!Yii::$app->user->can(AuthItem::TEJASVINI_VIEW)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $searchModel = new \common\models\search\LogStudentProfileSearch();
         $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
 
@@ -37,7 +44,9 @@ class TejasviniController extends AdminController
 
     public function actionExport()
     {       
-
+        if (!Yii::$app->user->can(AuthItem::TEJAVINI_EXPORT)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         ini_set('memory_limit', '-1');
         set_time_limit(-1);
         $searchModel = new \common\models\search\LogStudentProfileSearch();
@@ -81,6 +90,9 @@ class TejasviniController extends AdminController
 
     public function actionSyncData()
     {
+        if (!Yii::$app->user->can(AuthItem::TEJASVINI_SYNC_DATA)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         try {
             $resp = LogStudentProfile::syncData();
             if (!$resp) {
