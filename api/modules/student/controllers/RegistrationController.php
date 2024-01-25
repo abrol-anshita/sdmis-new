@@ -95,6 +95,12 @@ class RegistrationController extends BaseApiController
             if (!isset($postParams['correspondence_telephone_no']) || !is_numeric($postParams['correspondence_telephone_no'])) {
                 $postParams['correspondence_telephone_no'] = null;
             }
+            if (!isset($postParams['permanent_pin_code']) || !is_numeric($postParams['permanent_pin_code'])) {
+                $postParams['permanent_pin_code'] = null;
+            }
+            if (!isset($postParams['correspondence_pin_code']) || !is_numeric($postParams['correspondence_pin_code'])) {
+                $postParams['correspondence_pin_code'] = null;
+            }
             $model->setBasicDetailAttributes($basicParams);
             if (Yii::$app->request->isPost) {
                 $regFormParams = [
