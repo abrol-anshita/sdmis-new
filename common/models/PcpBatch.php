@@ -230,7 +230,8 @@ class PcpBatch extends BasePcpBatch
             'academicYearCode' => \common\models\AcademicYear::getActiveAcademicYearCode(\common\models\Stream::STREAM_1CODE),
             'studyCenterType' => '0',
             'courseCode' => ['2','3'],
-            'groupBy' => "study_center.regional_center_code",
+            'groupBy' => "study_center.regional_center_code, pcp_batch.course_code 
+            ",
             'resultCount' => caching\ModelCache::RETURN_ALL,
             'orderBy' => [
                 'study_center.regional_center_code' => SORT_ASC,
