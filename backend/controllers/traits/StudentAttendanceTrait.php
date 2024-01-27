@@ -40,7 +40,7 @@ trait StudentAttendanceTrait
                     'examYear' => Yii::$app->params['examYear']
                 ]);
                 if(empty($publicExamCenterModel)){
-                    throw new components\exceptions\AppException('Invalid Public exam center code');
+                    throw new \components\exceptions\AppException('Invalid Public exam center code');
                 }
                 $model->public_exam_center_id = $publicExamCenterModel['id'];   
             }

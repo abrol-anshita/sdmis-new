@@ -14,6 +14,7 @@ use common\models\StudentSubject;
 use common\models\search\StudentActivitySearch;
 use common\models\caching\ModelCache;
 use common\models\StudentResult;
+use common\models\AuthItem;
 
 /**
  *

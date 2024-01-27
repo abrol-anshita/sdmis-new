@@ -473,6 +473,8 @@ class AuthItem extends BaseAuthItem
     const STUDENT_PHOTO = 'STUDENT_PHOTO';
     const STUDENT_RESULT_ENTRY = 'STUDENT_RESULT_ENTRY';
     const STUDENT_RESULT_SUMMARY = 'STUDENT_RESULT_SUMMARY';
+    const STUDENT_RESULT_DETAILS = 'STUDENT_RESULT_DETAILS';
+    const OBE_RESULT_REPORT = 'OBE_RESULT_REPORT';
     const STUDENT_ACTIVITY_REPORT = 'STUDENT_ACTIVITY_REPORT';
     const STUDENT_SEND_MESSAGE = 'STUDENT_SEND_MESSAGE';
     const STUDENT_SEND_EMAIL = 'STUDENT_SEND_EMAIL';
@@ -493,6 +495,23 @@ class AuthItem extends BaseAuthItem
     const RC_AND_AI_WISE_RE_ALLOCATE_TMA = 'RC_AND_AI_WISE_RE_ALLOCATE_TMA';
     const TMA_STUDENT_RE_ALLOCATION_SUBJECT_LIST = 'TMA_STUDENT_RE_ALLOCATION_SUBJECT_LIST';
     const STUDENT_TMA_LATE_FEE_RECIEVED_LIST = 'STUDENT_TMA_LATE_FEE_RECIEVED_LIST';
+    const STUDENT_IS_TMA_CHECKED = 'STUDENT_IS_TMA_CHECKED';
+    const STUDENT_UPDATE_TMA_MARKS = 'STUDENT_UPDATE_TMA_MARKS';
+    const STUDENT_BULK_TMA_FREEZE = 'STUDENT_BULK_TMA_FREEZE';
+    const STUDENT_BULK_RECEIVE_TMA = 'STUDENT_BULK_RECEIVE_TMA';
+    const STUDENT_EXPORT_TMA = 'STUDENT_EXPORT_TMA';
+    const STUDENT_EXPORT_PREVIOUS_TMA = 'STUDENT_EXPORT_PREVIOUS_TMA';
+    const STUDENT_EXPORT_LATE_TMA = 'STUDENT_EXPORT_LATE_TMA';
+    const STUDENT_REALLOCATE_TMA = 'STUDENT_REALLOCATE_TMA';
+    const STUDENT_ALLOCATE_TMA = 'STUDENT_ALLOCATE_TMA';
+    const BULK_UNALLOCATE_STUDENT_TMA = 'BULK_UNALLOCATE_STUDENT_TMA';
+    const STUDENT_EXPORT_ALLOCATED_AND_UNEVALUATED_TMA = 'STUDENT_EXPORT_ALLOCATED_AND_UNEVALUATED_TMA';
+    const STUDENT_ALLOCATED_AND_UNEVALUATED_TMA = 'STUDENT_ALLOCATED_AND_UNEVALUATED_TMA';
+    const LOAD_STUDY_CENTRE_MODAL = 'LOAD_STUDY_CENTRE_MODAL';
+    const FIND_STUDY_CENTRE = 'FIND_STUDY_CENTRE';
+    const SAVE_STUDY_CENTRE = 'SAVE_STUDY_CENTRE';
+    const STUDENT_DELETE_STUDY_CENTRE = 'STUDENT_DELETE_STUDY_CENTRE';
+    const STUDENT_UNPAID_DELETE = 'STUDENT_UNPAID_DELETE';
     
     const VIDEO_GALLERY = 'VIDEO_GALLERY';
     const VIDEO_GALLERY_VIEW = 'VIDEO_GALLERY_VIEW';
@@ -1209,6 +1228,8 @@ class AuthItem extends BaseAuthItem
             self::STUDENT_PHOTO => 'Student Photo',
             self::STUDENT_RESULT_ENTRY => 'Student Result Entry',
             self::STUDENT_RESULT_SUMMARY => 'Student Result Summary',
+            self::STUDENT_RESULT_DETAILS => 'Student Result Details',
+            self::OBE_RESULT_REPORT => 'OBE Result Report',
             self::STUDENT_ACTIVITY_REPORT => 'Student Activity Report',
             self::STUDENT_SEND_MESSAGE => 'Student Send Message',
             self::STUDENT_SEND_EMAIL => 'Student Send Email',
@@ -1218,16 +1239,33 @@ class AuthItem extends BaseAuthItem
             self::STUDENT_TMA_MARKS => 'Student Tma Marks',
             self::STUDENT_TMA_ARCHIEVED_LIST => 'Student Tma Archieved List',
             self::STUDENT_TMA_LATE_FEE_LIST => 'Student Tma Late Fee List',
-            self::STUDENT_TMA_RECIEVED_LIST => 'Student Tma Recieved List',
-            self::STUDENT_TMA_ARCHIVED_RECIEVED_LIST => 'Student Tma Archieved Recieved List',
-            self::STUDENT_TMA_LATE_FEE_RECIEVED_LIST => 'Student Tma Late Fee Recieved List',
+            self::STUDENT_TMA_RECIEVED_LIST => 'Student Tma received List',
+            self::STUDENT_TMA_ARCHIVED_RECIEVED_LIST => 'Student Tma Archieved received List',
+            self::STUDENT_TMA_LATE_FEE_RECIEVED_LIST => 'Student Tma Late Fee received List',
+            self::STUDENT_IS_TMA_CHECKED => 'Student Is TMA Checked',
+            self::STUDENT_UPDATE_TMA_MARKS => 'Student Update TMA Marks',
+            self::STUDENT_BULK_TMA_FREEZE => 'Student Bulk TMA Freeze',
+            self::STUDENT_BULK_RECEIVE_TMA => 'Student Bulk receive TMA',
+            self::STUDENT_EXPORT_TMA => 'Student Export TMA',
+            self::STUDENT_EXPORT_PREVIOUS_TMA => 'Student Export Previous TMA',
+            self::STUDENT_REALLOCATE_TMA => 'Student ReAllocate TMA',
+            self::STUDENT_ALLOCATE_TMA => 'Student Allocate TMA',
+            self::STUDENT_ALLOCATED_AND_UNEVALUATED_TMA => 'Student Allocated And Unevaluated TMA',
+            self::STUDENT_EXPORT_ALLOCATED_AND_UNEVALUATED_TMA => 'Student Export Allocated And Unevaluated TMA',
+            self::BULK_UNALLOCATE_STUDENT_TMA => 'Bulk Unallocate Student TMA',
+            self::STUDENT_EXPORT_LATE_TMA => 'Student Export Late TMA',
             self::STUDENT_TMA_REPORT => 'Student Tma Report',
             self::STUDENT_TMA_PREVIOUS_REPORT => 'Student Tma Previous Report',
             self::STUDENT_TMA_LATE_FEE_REPORT => 'Student Tma Late Fee Report',
             self::STUDENT_TMA_SUBJECT_LIST => 'Student Tma Subject List',
             self::STUDENT_TMA_MAPPED_SUBJECT_LIST => 'Student Tma Mapped Subject List',
             self::RC_AND_AI_WISE_RE_ALLOCATE_TMA => 'Rc and Ai Wise Reallocate Tma',
-            self::TMA_STUDENT_RE_ALLOCATION_SUBJECT_LIST => 'Tma Student Reallocation Subject List'
+            self::TMA_STUDENT_RE_ALLOCATION_SUBJECT_LIST => 'Tma Student Reallocation Subject List',
+            self::LOAD_STUDY_CENTRE_MODAL => 'Load Study Centre Modal',
+            self::FIND_STUDY_CENTRE => 'Find Study Centre',
+            self::SAVE_STUDY_CENTRE => 'Save Study Centre',
+            self::STUDENT_DELETE_STUDY_CENTRE => 'Delete Study Centre',
+            self::STUDENT_UNPAID_DELETE => 'Student Unpaid Delete',
         ];
 
         return !empty($key) ? $permission[$key] : $permission;

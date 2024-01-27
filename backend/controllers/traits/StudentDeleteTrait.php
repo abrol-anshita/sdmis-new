@@ -3,6 +3,7 @@
 namespace backend\controllers\traits;
 use common\models\Student;
 use ModelCache;
+use common\models\AuthItem;
 
 use Yii;
 
@@ -15,6 +16,9 @@ trait StudentDeleteTrait {
     public function actionUnpaidDelete(){
         ini_set("memory_limit", "-1");
         set_time_limit(0);
+        if (!Yii::$app->user->can(AuthItem::STUDENT_UNPAID_DELETE)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
        if (!Yii::$app->user->hasAdminRole() ){
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
