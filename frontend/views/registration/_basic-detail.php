@@ -19,7 +19,6 @@ $disableClassEl = $model->existing_learner == Student::IS_EXISTING_LEARNER_YES ?
 if ($model->is_special_category != Student::SPECIAL_CATEGORY_NEPIA && $model->is_special_category != Student::SPECIAL_CATEGORY_JAIL && !empty(Yii::$app->student->identity->guid)) {
     $disableClass = !empty($model->email_verified) && !empty($model->mobile_verified) ? ' disabled' : '';
 }
-
 $disableClassAddr = !empty($model->same_as_permanent_address) ? ' disabled' : '';
 $courseCode = Yii::$app->student->isGuest ? $model->course_code : Yii::$app->student->identity->course_code;
 $streamCode = Yii::$app->student->isGuest ? $model->stream_code : Yii::$app->student->identity->stream_code;
@@ -195,7 +194,7 @@ $form = ActiveForm::begin([
                                         <?php endif; ?>
                                         
                                         <?php 
-                                            if($model->is_ai_register == 1){
+                                            if($model->is_ai_register == 1 || $validateOtp == 0){
                                                 $model->email_verified = 1; 
                                                 $model->mobile_verified = 1;
                                             }
