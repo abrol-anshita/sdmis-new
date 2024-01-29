@@ -11,6 +11,7 @@ namespace backend\controllers;
 use Yii;
 use common\models\caching\ModelCache;
 use common\models\search\StudentConnectionSearch;
+use common\models\AuthItem;
 
 /**
  * Description of UserActivityController
@@ -21,6 +22,9 @@ class StudentConnectionController extends AdminController
 {
     public function beforeAction($action)
     {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::STUDENT_CONNECTION)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         if (!Yii::$app->user->hasAdminRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
@@ -29,6 +33,9 @@ class StudentConnectionController extends AdminController
     
     public function actionIndex()
     {
+        if (!Yii::$app->user->can(AuthItem::STUDENT_CONNECTION_VIEW)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $searchModel = new StudentConnectionSearch;
         $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
         

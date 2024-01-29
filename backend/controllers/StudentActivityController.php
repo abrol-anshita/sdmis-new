@@ -6,6 +6,7 @@ use Yii;
 use common\models\Student;
 use common\models\search\StudentActivitySearch;
 use common\models\caching\ModelCache;
+use common\models\AuthItem;
 
 /**
  * Description of StudentActivityController
@@ -17,7 +18,10 @@ class StudentActivityController extends AdminController
 
     public function beforeAction($action)
     {
-        if (!Yii::$app->user->hasAdminRole()) {
+        // if (!Yii::$app->user->hasAdminRole()) {
+        //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        // }
+        if (!Yii::$app->user->hasModulePermission(AuthItem::STUDENT_ACTIVITY)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         return parent::beforeAction($action);
@@ -25,6 +29,9 @@ class StudentActivityController extends AdminController
 
     public function actionIndex($guid)
     {
+        if (!Yii::$app->user->can(AuthItem::STUDENT_ACTIVITY_VIEW)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $model = $this->findByModel($guid);
         
         $searchModel = new StudentActivitySearch;

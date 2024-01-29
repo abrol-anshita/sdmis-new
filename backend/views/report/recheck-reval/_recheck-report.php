@@ -101,7 +101,13 @@ if($examType == \common\models\StudentSubjectRecheck::EXAM_TYPE_ONDEMAND){
                                 </table>
                         
                             </div>
+                            
                             <div class="summary adm-u-flexed adm-u-align-center adm-u-justify-btw cmb-15 cmt-15">
+                                <div class="grid__results-summary">
+                                    <div class="summary">
+                                        <div class="">Total Count <strong><?= $pages->totalCount ?></strong> items.</div>
+                                    </div>
+                                </div>
                                 <div class="summary-actions">
                                     <?= LinkPager::widget(['pagination' => $pages, 'linkContainerOptions' => ['class' => 'page-item'], 'linkOptions' => ['class' => 'page-link'], 'prevPageLabel' => 'Previous', 'nextPageLabel' => 'Next']) ?>
                                 </div>

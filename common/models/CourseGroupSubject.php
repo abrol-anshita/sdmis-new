@@ -123,6 +123,11 @@ class CourseGroupSubject extends BaseCourseGroupSubject
                 $courseGroupSubjectModel->andWhere('subject.code !=:subjectCodeNotIn', [':subjectCodeNotIn' => $params['subjectCodeNotIn']]);
             }
         }
+        
+         if(!empty($params['tradeId'])){
+            $courseGroupSubjectModel->andWhere('course_group_subject.trade_id=:tradeId', [':tradeId' => $params['tradeId']]);
+        }
+
 
         $courseGroupSubjectModel = $courseGroupSubjectModel->orderBy(['subject.name' => SORT_ASC])
             ->asArray()

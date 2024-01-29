@@ -19,7 +19,6 @@ $disableClassEl = $model->existing_learner == Student::IS_EXISTING_LEARNER_YES ?
 if ($model->is_special_category != Student::SPECIAL_CATEGORY_NEPIA && $model->is_special_category != Student::SPECIAL_CATEGORY_JAIL && !empty(Yii::$app->student->identity->guid)) {
     $disableClass = !empty($model->email_verified) && !empty($model->mobile_verified) ? ' disabled' : '';
 }
-
 $disableClassAddr = !empty($model->same_as_permanent_address) ? ' disabled' : '';
 $courseCode = Yii::$app->student->isGuest ? $model->course_code : Yii::$app->student->identity->course_code;
 $streamCode = Yii::$app->student->isGuest ? $model->stream_code : Yii::$app->student->identity->stream_code;
@@ -195,7 +194,7 @@ $form = ActiveForm::begin([
                                         <?php endif; ?>
                                         
                                         <?php 
-                                            if($model->is_ai_register == 1){
+                                            if($model->is_ai_register == 1 || $validateOtp == 0){
                                                 $model->email_verified = 1; 
                                                 $model->mobile_verified = 1;
                                             }
@@ -589,12 +588,13 @@ $form = ActiveForm::begin([
                                                             $form->field($model, 'trade_id', [
                                                                 'template' => "{label}\n <div class=''>{input} </div> \n{hint}\n{error}",
                                                                 'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                                                            ->dropDownList(Trade::getTradeDropdown($model->course_code), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Trade'])
+                                                            ->dropDownList(Trade::getTradeDropdown($model->course_code, ['tradeGroup' => Trade::TRADE_GROUP_ITI]), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Trade'])
                                                             ->label('<span class="is__form__label--title">Trade</span>');
                                                     ?>
                                                 </div>
                                             <?php $previousQualStatus = RegistrationForm::getPreviousQualificationStatusITI(); ?>
                                             <?php } ?>
+                                            
                                             <div class="col-12 col-md-6">
                                                 <?=
                                                         $form->field($model, 'previous_qualification_status', [
@@ -635,6 +635,35 @@ $form = ActiveForm::begin([
                                                     ?>
                                                 </div>
                                             <?php } ?>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>  
+                    <?php } ?>
+                    <?php if ($model->is_special_category == Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY && $model->course_code == Course::SENIOR_SECONDARY) { ?>
+                        <div class="card">
+                            <div class="card-header is__accordion__header" id="headingThree">
+                                <h5 class="mb-0">
+                                    <button id="otherBlock" class="btn btn-link collapsed" data-toggle="collapse" data-target="#collapseThree" aria-expanded="true" aria-controls="collapseThree">
+                                        <span class="is__accordion__header--icon"><i class="fa fa-info-circle"></i></span>
+                                        <span class="is__accordion__header--title">Other Information</span>
+                                    </button>
+                                </h5>
+                            </div>
+                            <div id="collapseThree" class="collapse" aria-labelledby="headingTwo" data-parent="#accordion">
+                                <div class="card-body">
+                                    <div class="is__form white--bg">
+                                        <div class="row">
+                                            <div class="col-12 col-md-6">
+                                                <?=
+                                                        $form->field($model, 'trade_id', [
+                                                            'template' => "{label}\n <div class=''>{input} </div> \n{hint}\n{error}",
+                                                            'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
+                                                        ->dropDownList(Trade::getTradeDropdown($model->course_code, ['tradeGroup'=> Trade::TRADE_GROUP_ARMY]), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Trade'])
+                                                        ->label('<span class="is__form__label--title">Trade</span>');
+                                                ?>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>

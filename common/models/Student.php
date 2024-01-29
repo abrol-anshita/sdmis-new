@@ -958,6 +958,10 @@ class Student extends BaseStudent implements IdentityInterface
             $modelAQ->andWhere(''.$tableName . '.enrollment_no =:enrollmentNo OR '.$tableName . '.reference_no =:referenceNo', [':enrollmentNo' => $params['EnrollORRef'],':referenceNo' => $params['EnrollORRef']]);
             // $modelAQ->orWhere($tableName . '.reference_no =:referenceNo', [':referenceNo' => $params['EnrollORRef']]);
         }
+
+        if (isset($params['IdOrGuid'])) {
+            $modelAQ->andWhere(''.$tableName . '.id =:id OR '.$tableName . '.guid =:guid', [':id' => $params['IdOrGuid'],':guid' => $params['IdOrGuid']]);
+        }
         
         if (isset($params['authKey'])) {
             $modelAQ->andWhere($tableName.'.auth_key =:authKey', [':authKey' => $params['authKey']]);
@@ -969,6 +973,10 @@ class Student extends BaseStudent implements IdentityInterface
 
         if (isset($params['admissionType'])) {
             $modelAQ->andWhere($tableName . '.admission_type =:admissionType', [':admissionType' => $params['admissionType']]);
+        }
+        
+        if (isset($params['isAiRegister'])) {
+            $modelAQ->andWhere($tableName . '.is_ai_register =:isAiRegister', [':isAiRegister' => $params['isAiRegister']]);
         }
         
         $rawSql = $modelAQ->createCommand()->getRawSql();
@@ -1068,6 +1076,11 @@ class Student extends BaseStudent implements IdentityInterface
     public static function findByEnrollOrRef($keyValue, $params = [])
     {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['EnrollORRef' => $keyValue], $params));
+    }
+
+    public static function findByIdOrGuid($keyValue, $params = [])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['IdOrGuid' => $keyValue], $params));
     }
     
     public function assignEnrollment($status, $preview = FALSE)
@@ -2066,6 +2079,7 @@ class Student extends BaseStudent implements IdentityInterface
             $buildStr = $series[$specialCategory];
             $queryParams = [
                 'isSpecialCategory' => $specialCategory,
+                'isAiRegister' => 1
             ];
             $queryParams['selectCols'] = [
                     new \yii\db\Expression("CONCAT(IFNULL(max(mobile_no), '$buildStr')+1)  AS newMobileNo"),
@@ -2100,7 +2114,8 @@ class Student extends BaseStudent implements IdentityInterface
     
     public static function getMobileNoSeries(){
         return[
-            self::SPECIAL_CATEGORY_OOSC => 1111111110
+            self::SPECIAL_CATEGORY_OOSC => 1111111110,
+            self::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY => 8888888880
         ];
     }
     

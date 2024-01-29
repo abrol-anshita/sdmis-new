@@ -13,9 +13,13 @@ use Yii;
  * @property int $course_code
  * @property int $created_by
  * @property int $created_on
+ * @property int|null $trade_group
  *
  * @property Course $courseCode
+ * @property CourseGroupSubject[] $courseGroupSubjects
  * @property User $createdBy
+ * @property Student[] $students
+ * @property Subject[] $subjects
  */
 class Trade extends \yii\db\ActiveRecord
 {
@@ -34,7 +38,7 @@ class Trade extends \yii\db\ActiveRecord
     {
         return [
             [['guid', 'name', 'course_code', 'created_by', 'created_on'], 'required'],
-            [['course_code', 'created_by', 'created_on'], 'integer'],
+            [['course_code', 'created_by', 'created_on', 'trade_group'], 'integer'],
             [['guid'], 'string', 'max' => 36],
             [['name'], 'string', 'max' => 100],
             [['guid'], 'unique'],
@@ -50,16 +54,19 @@ class Trade extends \yii\db\ActiveRecord
     public function attributeLabels()
     {
         return [
-            'id' => Yii::t('app', 'ID'),
-            'guid' => Yii::t('app', 'Guid'),
-            'name' => Yii::t('app', 'Name'),
-            'course_code' => Yii::t('app', 'Course Code'),
-            'created_by' => Yii::t('app', 'Created By'),
-            'created_on' => Yii::t('app', 'Created On'),
+            'id' => 'ID',
+            'guid' => 'Guid',
+            'name' => 'Name',
+            'course_code' => 'Course Code',
+            'created_by' => 'Created By',
+            'created_on' => 'Created On',
+            'trade_group' => 'Trade Group',
         ];
     }
 
     /**
+     * Gets query for [[CourseCode]].
+     *
      * @return \yii\db\ActiveQuery
      */
     public function getCourseCode()
@@ -68,10 +75,42 @@ class Trade extends \yii\db\ActiveRecord
     }
 
     /**
+     * Gets query for [[CourseGroupSubjects]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getCourseGroupSubjects()
+    {
+        return $this->hasMany(CourseGroupSubject::className(), ['trade_id' => 'id']);
+    }
+
+    /**
+     * Gets query for [[CreatedBy]].
+     *
      * @return \yii\db\ActiveQuery
      */
     public function getCreatedBy()
     {
         return $this->hasOne(User::className(), ['id' => 'created_by']);
+    }
+
+    /**
+     * Gets query for [[Students]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getStudents()
+    {
+        return $this->hasMany(Student::className(), ['trade_id' => 'id']);
+    }
+
+    /**
+     * Gets query for [[Subjects]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getSubjects()
+    {
+        return $this->hasMany(Subject::className(), ['trade_id' => 'id']);
     }
 }

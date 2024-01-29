@@ -49,6 +49,7 @@ class ListType extends BaseListType
     const DISADVANTAGE_GROUP_RURAL_WOMEN = 28;
     const DISADVANTAGE_GROUP_SLUM_DWELLERS = 29;
     
+    const PREV_QUAL_IX = 127;
     const PREV_QUAL_X = 132;
     const PREV_QUAL_XII = 134;
     const PREV_QUAL_MORE_XII = 135;

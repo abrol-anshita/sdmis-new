@@ -25,6 +25,11 @@ use common\models\Student;
                                         <a href="javascript:;">Academic Prospectus</a>
                                         <ul class="sub-sub-menu"> 
                                             <li class="">
+                                                <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/academic_prospectus/Acad_Prospectus_2023-24_17Nov2023.pdf" target="_blank"> 
+                                                    2023-24
+                                                </a> 
+                                            </li>
+                                            <li class="">
                                                 <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/academic_prospectus/Academic_Prospectus_2021_22.pdf" target="_blank"> 
                                                     2021-22
                                                 </a> 
@@ -271,7 +276,7 @@ use common\models\Student;
                                       
                                     </ul>
                                 </li>
-<?php endif; ?> 
+
 <!--                              <li class="dropdown">
                                             <a href="javascript:;"> 
                                                 Projects
@@ -470,7 +475,7 @@ use common\models\Student;
                                                
                                             </ul>
                                         </li> 
-                                            
+                                <?php endif; ?>             
                             <li class="dropdown">
                                 <a href="javascript:;">Exams &amp; Results</a>
                                 <ul class="sub-menu">  
@@ -733,6 +738,18 @@ use common\models\Student;
                                     <li class="">
                                         <a href="<?= \Yii::$app->params['adminDomain'] ?>/auth/sc-wise-dril-down-report" target="_blank" > 
                                             AI Wise Students
+                                        </a> 
+                                    </li>
+                                    <li class="">
+
+                                        <a href="<?= \Yii::$app->params['adminDomain'] ?>/auth/obe-centres-uploaded-datesheet-report" target="_blank" > 
+                                            List For OBE Study Centres Datesheet Uploaded 
+
+                                        </a> 
+                                    </li>
+                                    <li class="">
+                                        <a href="<?= \Yii::$app->params['adminDomain'] ?>/auth/ai-uploaded-pcp-schedule-rc-wise-report" target="_blank" > 
+                                            Study Centres Uploaded PCP Schedule
                                         </a> 
                                     </li>
                                     <li class="">

@@ -349,7 +349,7 @@ class RegistrationForm extends \yii\base\Model
             [['name', 'father_name', 'mother_name'], 'match', 'pattern' => '/^[^-\s][a-zA-Z_\s-]+$/'],
             [['permanent_house_no', 'permanent_street', 'permanent_village', 'correspondence_house_no', 'correspondence_street', 'correspondence_village'], 'string', 'max' => 255],
             [['permanent_state', 'permanent_district', 'correspondence_state', 'correspondence_district', 'permanent_telephone_code', 'permanent_telephone_no', 'correspondence_telephone_code', 'correspondence_telephone_no'], 'integer'],
-            [['permanent_telephone_code', 'correspondence_telephone_code'], 'match', 'pattern' => '/^\d{3,6}$/'],
+            [['permanent_telephone_code', 'correspondence_telephone_code'], 'match', 'pattern' => '/^\d{0,6}$/'],
             [['permanent_pin_code', 'correspondence_pin_code',], 'string', 'length' => [6, 6]],
             [['permanent_pin_code', 'correspondence_pin_code',], 'match', 'pattern' => '/^[1-9][0-9]*$/'],
             [['permanent_telephone_no', 'correspondence_telephone_no'], 'match', 'pattern' => '/^\d{5,8}$/'],
@@ -787,6 +787,10 @@ class RegistrationForm extends \yii\base\Model
             $this->existing_learner = 0;
             $this->enrolment_no = NULL;
         }
+        if (!empty($stateList['is_special_category'])) {
+             $indexList['is_special_category'] = $stateList['is_special_category'];
+        }
+        
         if (!empty($stateList['is_special_category']) && $stateList['is_special_category'] != Student::SPECIAL_CATEGORY_NEPIA) {
             $this->command_id = NULL;
         }
@@ -835,6 +839,7 @@ class RegistrationForm extends \yii\base\Model
 
     public function setBasicDetailAttributes($list)
     {
+      //  echo "kk";exit;
         $this->stream_code = $list['stream_code'];
         $this->block_code = $list['block_code'];
         $this->state_code = $list['state_code'];
@@ -867,8 +872,36 @@ class RegistrationForm extends \yii\base\Model
         if ($this->identity_type == self::IDENTITY_TYPE_ITI_REG_NO) {
             $this->setDetailsFromITIApi();
         }
+        
+        if ($this->is_special_category == Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY) {
+            if(isset($list['token']) && !empty($list['token'])){
+                $aiRegister = 1;
+            }else{
+                $aiRegister = 0;
+            }
+           // echo "hello";exit;
+            //$this->_setAgniveerData($aiRegister);
+        }
     }
 
+    private function _setAgniveerData($aiRegister){
+        if($aiRegister == 1){
+            $this->mobile_no = Student::generateMobileNumber($this->is_special_category);
+            $this->email = $this->mobile_no.'@nios.ac.in';
+        }
+        
+        $this->category = \common\models\ListType::GENERAL_CATEGORY;
+        $this->ex_serviceman = 0;
+        $this->disability = \common\models\ListType::DISABILITY_NOT_APPLICABLE;
+        $this->orphan = \common\models\ListType::ORPHAN_NOT_APPLICABLE;;
+        $this->guardian_name = 'na';
+        $this->study_medium = \common\models\Medium::ENGLISH;
+        $this->part_admission = \common\models\ListType::PART_ADMISSION_NO;
+        $this->previous_qualification = \common\models\ListType::PREV_QUAL_X;
+        $this->previous_qualification_status = 1;
+       // echo "hh";exit;
+    }
+    
     public function setDetailsFromITIApi()
     {
         $itiStudentApiObj = new \components\ITIStudentApi();
@@ -1194,7 +1227,7 @@ class RegistrationForm extends \yii\base\Model
         $student->course_code = $this->course_code;
         if (empty($student->guid)) {
             //            if($this->validate_otp == 0){
-            //                //$this->mobile_no = Student::generateMobileNumber($this->is_special_category);
+                            //$this->mobile_no = Student::generateMobileNumber($this->is_special_category);
             //                $this->mobile_no = '1111111111';
             //                $this->email = $this->mobile_no.'@nios.ac.in';
             //            }
@@ -2435,6 +2468,19 @@ class RegistrationForm extends \yii\base\Model
         $studyCenterData = \common\models\StudyCenter::find()->where([
             'is_army' => 1,
             'command_id' => Yii::$app->student->identity->command_id
+        ])->andWhere('study_center.district_code is not NULL')->asArray()->one();
+        if (!empty($studyCenterData)) {
+            $this->study_center_country = $studyCenterData['country_code'];;
+            $this->study_center_state = $studyCenterData['state_code'];
+            $this->study_center_district = $studyCenterData['district_code'];
+        }
+    }
+    
+    public function loadAgniveerData()
+    {
+        $studyCenterData = \common\models\StudyCenter::find()->where([
+            'study_center_type' => \common\models\StudyCenter::TYPE_AGNIVEER_ARMY,
+           // 'command_id' => Yii::$app->student->identity->command_id
         ])->andWhere('study_center.district_code is not NULL')->asArray()->one();
         if (!empty($studyCenterData)) {
             $this->study_center_country = $studyCenterData['country_code'];;

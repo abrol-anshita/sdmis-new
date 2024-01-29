@@ -6,7 +6,9 @@ use Yii;
 use common\models\MstBanner;
 use common\models\caching\ModelCache;
 use common\models\search\BannerSearch;
-use common\models\Permission;
+use common\models\AuthItem;
+use components\exceptions\AppException;
+
 use yii\web\UploadedFile;
 
 /**
@@ -18,15 +20,17 @@ class BannerController extends AdminController
 {
     public function beforeAction($action)
     {
-        if (!Yii::$app->user->hasAdminRole()) {
-            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        if(!Yii::$app->user->hasModulePermission(AuthItem::BANNER)) {
+            throw new AppException(Yii::t('app', 'forbidden.access'));
         }
-
         return parent::beforeAction($action);
     }
-    
+
     public function actionIndex()
     {
+        if(!Yii::$app->user->can(AuthItem::BANNER_VIEW)) {
+            throw new AppException(Yii::t('app', 'forbidden.access'));
+        }
         $searchModel = new BannerSearch;
         $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
         return $this->render('index', [
@@ -37,6 +41,9 @@ class BannerController extends AdminController
     
     public function actionSave($guid = NULL)
     {
+        if(!Yii::$app->user->can(AuthItem::BANNER_ADD)) {
+            throw new AppException(Yii::t('app', 'forbidden.access'));
+        }
         if($guid !== NULL) {
             $model = MstBanner::findByGuid($guid, [
                 'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
@@ -75,6 +82,9 @@ class BannerController extends AdminController
 
     public function actionDelete($guid)
     {
+        if(!Yii::$app->user->can(AuthItem::BANNER_DELETE)) {
+            throw new AppException(Yii::t('app', 'forbidden.access'));
+        }
         $model = MstBanner::findByGuid($guid, [
             'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
         ]);
@@ -95,6 +105,9 @@ class BannerController extends AdminController
 
     public function actionStatus($guid)
     {
+        if(!Yii::$app->user->can(AuthItem::BANNER_EDIT)) {
+            throw new AppException(Yii::t('app', 'forbidden.access'));
+        }
         try {
             $model = MstBanner::findByGuid($guid, [
                 'resultFormat' => ModelCache::RETURN_TYPE_OBJECT

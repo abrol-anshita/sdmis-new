@@ -9,7 +9,7 @@ use common\models\TransactionRefund;
 use common\models\TransactionRefundActivity;
 use common\models\search\TransactionSearch;
 use backend\models\refund\ProcessRefundForm;
-
+use common\models\AuthItem;
 /**
  * Description of RefundController
  *
@@ -19,7 +19,10 @@ class RefundController extends AdminController
 {
     public function beforeAction($action)
     {
-        if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasAccountantRole() && !Yii::$app->user->hasAccountsMakerRole()) {
+        // if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasAccountantRole() && !Yii::$app->user->hasAccountsMakerRole()) {
+        //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        // }
+        if (!Yii::$app->user->hasModulePermission(AuthItem::REFUND)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         return parent::beforeAction($action);
@@ -27,6 +30,9 @@ class RefundController extends AdminController
 
     public function actionIndex()
     {
+        if (!Yii::$app->user->can(AuthItem::REFUND_VIEW)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $searchModel = new TransactionSearch;
         $searchModel->status = Transaction::TYPE_STATUS_PAID;
         $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
@@ -43,6 +49,9 @@ class RefundController extends AdminController
     
     public function actionExportTransaction()
     {
+        if (!Yii::$app->user->can(AuthItem::EXPORT_REFUND_TRANSACTIONS)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $searchModel = new TransactionSearch;
         $searchModel->status = Transaction::TYPE_STATUS_PAID;
         $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
@@ -90,6 +99,9 @@ class RefundController extends AdminController
 
     public function actionInitiate()
     {
+        if (!Yii::$app->user->can(AuthItem::INITIATE_REFUND)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $model = new ProcessRefundForm;
         $model->scenario = ProcessRefundForm::SCENARIO_INITIATE_REFUND;
 
@@ -106,6 +118,9 @@ class RefundController extends AdminController
 
     public function actionView($guid)
     {
+        if (!Yii::$app->user->can(AuthItem::REFUND_VIEW)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $id = Yii::$app->security->validateData($guid, Yii::$app->params['hashKey']);
         $transactionModel = Transaction::findById($id, [
             'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
@@ -126,7 +141,10 @@ class RefundController extends AdminController
 
     public function actionSummary()
     {
-        if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasAccountsMakerRole()) {
+        // if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasAccountsMakerRole()) {
+        //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        // }
+        if (!Yii::$app->user->can(AuthItem::REFUND_SUMMARY)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
 
@@ -145,6 +163,9 @@ class RefundController extends AdminController
     
     public function actionRefundExport()
     {
+        if (!Yii::$app->user->can(AuthItem::EXPORT_REFUND_TRANSACTIONS)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $searchModel = new TransactionSearch;
         $dataProvider = $searchModel->refundSearch(\Yii::$app->request->queryParams);
         $refundModel = $dataProvider->getModels();
@@ -212,6 +233,9 @@ class RefundController extends AdminController
     
     public function actionViewRefund($guid)
     {
+        if (!Yii::$app->user->can(AuthItem::REFUND_VIEW)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $transactionRefundModel = TransactionRefund::findByGuid($guid, [
             'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
         ]);
@@ -226,6 +250,9 @@ class RefundController extends AdminController
     
     public function actionSchedule($guid)
     {
+        if (!Yii::$app->user->can(AuthItem::SCHEDULE_TRANSACTIONS)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $id = Yii::$app->security->validateData($guid, Yii::$app->params['hashKey']);
         $transactionModel = Transaction::findById($id, [
             'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
