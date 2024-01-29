@@ -3,6 +3,7 @@ use yii\helpers\Html;
 use yii\widgets\LinkPager;
 use yii\helpers\Url;
 use common\models\Course;
+use common\models\Stream;
 
 $queryParams = Yii::$app->request->queryParams;
 $queryString = "";
@@ -14,6 +15,8 @@ $queryString =  substr($queryString, 0, -1);
 
 $this->title = 'List For Study Centres Uploaded PCP Schedule Report';
 $rcList = \common\models\Regional::getRegionalCenterDropdown();
+$academicList = common\models\AcademicYear::getAcademicYearsForFilter();
+$blockCodeList = common\models\Block::getBlockStreamDropdown(['streamCode' => Stream::STREAM_1CODE]);
 $studyCenterDropdownParams = [];
 if(!empty($regionalCenterCode)){
     $studyCenterDropdownParams = [
@@ -39,6 +42,32 @@ $scList = \common\models\StudyCenter::getStudyCenterDropdown($studyCenterDropdow
                                                 <option value="" >Select Study Centre</option>
                                                 <?php foreach ($scList as $code => $scName): ?>
                                                     <option value="<?= $code ?>" <?= (isset($queryParams['studyCenterCode']) && $queryParams['studyCenterCode'] == $code) ? 'selected' : '' ?>><?= $code.'-'.$scName ?></option>
+                                                <?php endforeach; ?>
+                                            </select>                
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-grider design1">
+                                    <div class="form-group dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+                                        <div class="form-group ">
+
+                                            <select class="chzn-select" name="academicYearCode">
+                                            <option value="">Academic Year</option>
+                                            <?php foreach ($academicList as $year => $text): ?>
+                                                <option value="<?= $year ?>" <?= (isset($queryParam['academicYearCode']) && $queryParam['academicYearCode'] == $year) ? 'selected' : '' ?>><?= $text ?></option>
+                                            <?php endforeach; ?>
+                                            </select>
+                                            
+                                        </div>            
+                                    </div>
+                                </div>
+                                <div class="form-grider design1">
+                                    <div class="form-group dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+                                        <div class="form-group">
+                                            <select name="blockCode" class="chzn-select">
+                                                <option value="">Block</option>
+                                                <?php foreach ($blockCodeList as $key => $val): ?>
+                                                    <option value="<?= $key ?>" <?= (isset($queryParam['blockCode']) && $queryParam['blockCode'] == $key) ? 'selected' : '' ?>><?= $val ?></option>
                                                 <?php endforeach; ?>
                                             </select>                
                                         </div>
@@ -72,8 +101,11 @@ $scList = \common\models\StudyCenter::getStudyCenterDropdown($studyCenterDropdow
 
                                   <?php
                                 if (!empty($records)):
-                                     $i=1;     
+                                     $i=1;    
+                                    $count = 1;
+                                    $grandTotal = []; 
                                     foreach ($records as $key => $record):
+                                        $grandTotal['Totalstudents'] = (isset($grandTotal['Totalstudents'])) ? $grandTotal['Totalstudents'] + $record['Totalstudents'] : $record['Totalstudents'];
                                         
                                         ?>
                                         <tr>
@@ -87,9 +119,13 @@ $scList = \common\models\StudyCenter::getStudyCenterDropdown($studyCenterDropdow
                                         <?php
                                     endforeach;
                                     ?>
+                                    <tr>
+                                        <td colspan="4" align="center" class="total-highlight"><strong>TOTAL</strong></td>
+                                        <td align="left" class="total-highlight"><?= $grandTotal['Totalstudents'] ?></td>
+                                    </tr>
                                     <?php else: ?>
                                         <tr>
-                                            <td colspan="10" align="center" class="total-highlight"><strong>No Record Found!</strong></td>
+                                            <td colspan="5" align="center" class="total-highlight"><strong>No Record Found!</strong></td>
                                         </tr>
                                     <?php endif; ?>
                                 </tbody>

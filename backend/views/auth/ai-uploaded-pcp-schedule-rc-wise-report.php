@@ -3,6 +3,7 @@ use yii\helpers\Html;
 use yii\widgets\LinkPager;
 use yii\helpers\Url;
 use common\models\Course;
+use common\models\Stream;
 
 $queryParams = Yii::$app->request->queryParams;
 $queryString = "";
@@ -15,6 +16,8 @@ $queryString =  substr($queryString, 0, -1);
 $this->title = 'List For Study Centres Uploaded PCP Schedule Region Wise Report';
 
 $rcList = \common\models\Regional::getRegionalCenterDropdown();
+$academicList = common\models\AcademicYear::getAcademicYearsForFilter();
+$blockCodeList = common\models\Block::getBlockStreamDropdown(['streamCode' => Stream::STREAM_1CODE]);
 
 ?>
 <div class="adm-c-mainContainer">
@@ -37,6 +40,33 @@ $rcList = \common\models\Regional::getRegionalCenterDropdown();
                                             </div>
                                         </div>
                                     </div>
+                                    <div class="form-grider design1">
+                                        <div class="form-group dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+                                            <div class="form-group ">
+
+                                                <select class="chzn-select" name="academicYearCode">
+                                                <option value="">Academic Year</option>
+                                                <?php foreach ($academicList as $year => $text): ?>
+                                                    <option value="<?= $year ?>" <?= (isset($queryParam['academicYearCode']) && $queryParam['academicYearCode'] == $year) ? 'selected' : '' ?>><?= $text ?></option>
+                                                <?php endforeach; ?>
+                                                </select>
+                                                
+                                            </div>            
+                                        </div>
+                                    </div>
+                                    <div class="form-grider design1">
+                                        <div class="form-group dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+                                            <div class="form-group">
+                                                <select name="blockCode" class="chzn-select">
+                                                    <option value="">Block</option>
+                                                    <?php foreach ($blockCodeList as $key => $val): ?>
+                                                        <option value="<?= $key ?>" <?= (isset($queryParam['blockCode']) && $queryParam['blockCode'] == $key) ? 'selected' : '' ?>><?= $val ?></option>
+                                                    <?php endforeach; ?>
+                                                </select>                
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
                                     <?php
                                         $route = ['/auth/ai-uploaded-pcp-schedule-rc-wise-report'];
                                     ?> 
@@ -66,7 +96,11 @@ $rcList = \common\models\Regional::getRegionalCenterDropdown();
                                   <?php
                                 if (!empty($records)):
                                      $i=1;
+                                    $count = 1;
+                                    $grandTotal = [];
                                     foreach ($records as $key => $record):
+                                        $grandTotal['TotalAI'] = (isset($grandTotal['TotalAI'])) ? $grandTotal['TotalAI'] + $record['TotalAI'] : $record['TotalAI'];
+                                        $grandTotal['Totalstudents'] = (isset($grandTotal['Totalstudents'])) ? $grandTotal['Totalstudents'] + $record['Totalstudents'] : $record['Totalstudents'];
                                         
                                         ?>
                                         <tr>
@@ -80,9 +114,15 @@ $rcList = \common\models\Regional::getRegionalCenterDropdown();
                                         <?php
                                     endforeach;
                                     ?>
+                                    <tr>
+                                        <td colspan="3" align="center" class="total-highlight"><strong>TOTAL</strong></td>
+
+                                        <td align="left" class="total-highlight"><?= $grandTotal['TotalAI'] ?></td>
+                                        <td align="left" class="total-highlight"><?= $grandTotal['Totalstudents'] ?></td>
+                                    </tr>
                                     <?php else: ?>
                                         <tr>
-                                            <td colspan="10" align="center" class="total-highlight"><strong>No Record Found!</strong></td>
+                                            <td colspan="5" align="center" class="total-highlight"><strong>No Record Found!</strong></td>
                                         </tr>
                                     <?php endif; ?>
                                 </tbody>

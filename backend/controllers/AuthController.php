@@ -2494,6 +2494,18 @@ class AuthController extends AdminController
             $regionalCenterCode = $queryParams['regionalCenterCode'];
         }
 
+        if (isset($queryParams['blockCode']) && !empty($queryParams['blockCode'])) {
+            $params['blockCode'] = $queryParams['blockCode'];
+        }else{
+            $params['blockCode'] = \common\models\Block::STREAM_1BLOCK_1_CODE;
+        }
+
+        if (isset($queryParams['academicYearCode']) && !empty($queryParams['academicYearCode'])) {
+            $params['academicYearCode'] = $queryParams['academicYearCode'];
+        }else{
+            $params['academicYearCode'] = \common\models\AcademicYear::getActiveAcademicYearCode(\common\models\Stream::STREAM_1CODE);
+        }
+
         $params['offset'] = $pages->offset;
         $params['limit'] = $pages->limit;
         $params['forceCache'] = true;
@@ -2529,6 +2541,18 @@ class AuthController extends AdminController
 
         if (isset($queryParams['studyCenterCode']) && !empty($queryParams['studyCenterCode'])) {
             $studyCenterCode = $queryParams['studyCenterCode'];
+        }
+
+        if (isset($queryParams['blockCode']) && !empty($queryParams['blockCode'])) {
+            $params['blockCode'] = $queryParams['blockCode'];
+        }else{
+            $params['blockCode'] = \common\models\Block::STREAM_1BLOCK_1_CODE;
+        }
+
+        if (isset($queryParams['academicYearCode']) && !empty($queryParams['academicYearCode'])) {
+            $params['academicYearCode'] = $queryParams['academicYearCode'];
+        }else{
+            $params['academicYearCode'] = \common\models\AcademicYear::getActiveAcademicYearCode(\common\models\Stream::STREAM_1CODE);
         }
 
         if (!empty($queryParams) && (empty($queryParams['regionalCenterCode']))) {
