@@ -11,6 +11,7 @@ use common\models\ExamOnDemandPractical;
 use common\models\Stream;
 use common\models\Subject;
 use Yii;
+use common\models\AuthItem;
 
 
 
@@ -20,7 +21,10 @@ class SummativeAssessmentController extends AdminController
     
     public function beforeAction($action)
     {
-        if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasRegionalCenterRole() && !Yii::$app->user->hasStudyCenterRole()) {
+        // if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasRegionalCenterRole() && !Yii::$app->user->hasStudyCenterRole()) {
+        //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        // }
+        if (!Yii::$app->user->hasModulePermission(AuthItem::SUMMATIVE_ASSESSMENT)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         // $blockData= \common\models\BlockDate::getActiveBlockDateData();
@@ -40,6 +44,9 @@ class SummativeAssessmentController extends AdminController
 
     public function actionIndex()
     {
+        if (!Yii::$app->user->can(AuthItem::SUMMATIVE_ASSESSMENT_VIEW)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $searchModel = new \common\models\search\SummativeAssessmentSearch;
         $studentData = $searchModel->search(\Yii::$app->request->queryParams);
         if($studentData['isDownloadFormat'] == 1){
@@ -104,6 +111,9 @@ class SummativeAssessmentController extends AdminController
 
     public function actionUpdate()
     {
+        if (!Yii::$app->user->can(AuthItem::SUMMATIVE_ASSESSMENT_UPDATE)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         try {
             if (Yii::$app->request->isPost) {
                 $postData = Yii::$app->request->post();
