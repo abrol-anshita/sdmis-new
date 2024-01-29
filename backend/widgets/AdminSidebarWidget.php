@@ -2959,7 +2959,7 @@ class AdminSidebarWidget extends Widget
                     ],
                     [
                         'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/study-center-datesheet/upload']),
+                        'url' => Url::toRoute(['/study-center-datesheet/save']),
                         'name' => 'Upload Datesheet',
                     ]
                 ],

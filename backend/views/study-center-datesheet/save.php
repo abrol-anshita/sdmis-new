@@ -1,6 +1,5 @@
 <?php
-$this->title = (isset($model->id) && $model->id > 0) ? "Edit Subject Expert" : "Create Subject Expert";
-$this->registerJs("SubjectExpertController.createUpdate()");
+$this->title = "Upload Datesheet";
 ?>
 <?= $this->render('/layouts/partials/_breadcrumb.php') ?>
 <div class="adm-c-mainContainer">
