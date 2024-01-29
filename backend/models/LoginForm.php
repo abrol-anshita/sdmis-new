@@ -41,12 +41,12 @@ class LoginForm extends Model
         }
 
         //Verify Re-Captcha only for Production Environments
-        if (!\components\Helper::isDevlopmentApplication()) {
-            $googleValidation = $this->validateGoogleReCaptcha($this->google_recapcha_response);
-            if(!$googleValidation){
-                return false;
-            }
-        }
+        // if (!\components\Helper::isDevlopmentApplication()) {
+        //     $googleValidation = $this->validateGoogleReCaptcha($this->google_recapcha_response);
+        //     if(!$googleValidation){
+        //         return false;
+        //     }
+        // }
 
         return parent::beforeValidate();
     }
@@ -61,7 +61,8 @@ class LoginForm extends Model
             [['username'], 'required','message' => 'Username or email cannot be blank.'],
             [[ 'password'], 'required'],
             // [[ 'captcha'], 'required'],
-            [['ip_address','google_recapcha_response'], 'string'],
+            [['ip_address'], 'string'],
+            // [['ip_address','google_recapcha_response'], 'string'],
             // [['captcha'], 'captcha', 
             //     'captchaAction' => \yii\helpers\Url::toRoute('auth/captcha'),
             //     'message' => 'The captcha code is incorrect.', 'caseSensitive' => true],
@@ -107,14 +108,14 @@ class LoginForm extends Model
         }
     }
 
-    public function validateGoogleReCaptcha($token)
-    {
-        $response =  Yii::$app->googleReCaptcha->verify($token);
-        if(!$response){
-            $this->addError('googleReCaptcha', 'Google Re-Captcha Verfication Failed.');
-        }
-        return $response;
-    }
+    // public function validateGoogleReCaptcha($token)
+    // {
+    //     $response =  Yii::$app->googleReCaptcha->verify($token);
+    //     if(!$response){
+    //         $this->addError('googleReCaptcha', 'Google Re-Captcha Verfication Failed.');
+    //     }
+    //     return $response;
+    // }
 
     /**
      * Logs in a user using the provided username and password.

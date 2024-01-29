@@ -25,6 +25,11 @@ use common\models\Student;
                                         <a href="javascript:;">Academic Prospectus</a>
                                         <ul class="sub-sub-menu"> 
                                             <li class="">
+                                                <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/academic_prospectus/Acad_Prospectus_2023-24_17Nov2023.pdf" target="_blank"> 
+                                                    2023-24
+                                                </a> 
+                                            </li>
+                                            <li class="">
                                                 <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/academic_prospectus/Academic_Prospectus_2021_22.pdf" target="_blank"> 
                                                     2021-22
                                                 </a> 
@@ -271,7 +276,7 @@ use common\models\Student;
                                       
                                     </ul>
                                 </li>
-<?php endif; ?> 
+
 <!--                              <li class="dropdown">
                                             <a href="javascript:;"> 
                                                 Projects
@@ -455,7 +460,7 @@ use common\models\Student;
                                                        Agniveer - Army (<?= !empty($blockCode) && $blockCode == Block::BLOCK_1CODE ? 'APRIL' : 'OCT.' ?> <?= $academicYearCode + 1; ?>)
                                                     </a>
                                                 </li>
-                                                <li>
+<!--                                                <li>
                                                     <a href="<?=  Url::toRoute(['registration/index', 'stream_code' => Stream::STREAM_1CODE, 'block_code' => $blockCode, 'special_category' => Student::SPECIAL_CATEGORY_AGNIVEER_ID_NAVY]) ?>"> 
                                                        Agniveer - Navy (<?= !empty($blockCode) && $blockCode == Block::BLOCK_1CODE ? 'APRIL' : 'OCT.' ?> <?= $academicYearCode + 1; ?>)
                                                     </a>
@@ -464,13 +469,13 @@ use common\models\Student;
                                                     <a href="<?=  Url::toRoute(['registration/index', 'stream_code' => Stream::STREAM_1CODE, 'block_code' => $blockCode, 'special_category' => Student::SPECIAL_CATEGORY_AGNIVEER_ID_AIRFORCE]) ?>"> 
                                                        Agniveer - Airforce (<?= !empty($blockCode) && $blockCode == Block::BLOCK_1CODE ? 'APRIL' : 'OCT.' ?> <?= $academicYearCode + 1; ?>)
                                                     </a>
-                                                
+                                                 </li>-->
                                                     </ul> 
                                                 </li>
                                                
                                             </ul>
                                         </li> 
-                                            
+                                <?php endif; ?>             
                             <li class="dropdown">
                                 <a href="javascript:;">Exams &amp; Results</a>
                                 <ul class="sub-menu">  
@@ -536,7 +541,7 @@ use common\models\Student;
                                         <ul class="sub-sub-menu"> 
                                             <li class="">
                                                 <a href="https://results.nios.ac.in/" target="_blank"> 
-                                                    Check Result (April /May - 2023)
+                                                    Check Result (Oct /Nov - 2023)
                                                 </a> 
                                             </li>
                                             <li class="">
@@ -551,16 +556,16 @@ use common\models\Student;
                                                 </a> 
                                             </li>
                                             <?php if (Yii::$app->student->isGuest): ?>
-                                            <!--  <li class="">
+<!--                                             <li class="">
                                                     <a href="<?= Url::toRoute(['/registration/recheck-reval']); ?>"> 
                                                         Recheck/Re-evaluation (On Demand Only)
                                                     </a> 
                                                 </li>
-                                                                                                <li class="">
-                                                                                                    <a href="<?= Url::toRoute(['/registration/public-exam-recheck-reval']); ?>"> 
-                                                                                                        Recheck/Re-evaluation (Public Exam Oct-Nov 2019)
-                                                                                                    </a> 
-                                                                                                </li>-->
+                                             <li class="">
+                                                <a href="<?= Url::toRoute(['/registration/public-exam-recheck-reval']); ?>"> 
+                                                    Recheck/Re-evaluation (Public Exam Oct-Nov 2019)
+                                                </a> 
+                                            </li> -->
 
 <?php endif; ?>
                                         </ul>
@@ -733,6 +738,18 @@ use common\models\Student;
                                     <li class="">
                                         <a href="<?= \Yii::$app->params['adminDomain'] ?>/auth/sc-wise-dril-down-report" target="_blank" > 
                                             AI Wise Students
+                                        </a> 
+                                    </li>
+                                    <li class="">
+
+                                        <a href="<?= \Yii::$app->params['adminDomain'] ?>/auth/obe-centres-uploaded-datesheet-report" target="_blank" > 
+                                            List For OBE Study Centres Datesheet Uploaded 
+
+                                        </a> 
+                                    </li>
+                                    <li class="">
+                                        <a href="<?= \Yii::$app->params['adminDomain'] ?>/auth/ai-uploaded-pcp-schedule-rc-wise-report" target="_blank" > 
+                                            Study Centres Uploaded PCP Schedule
                                         </a> 
                                     </li>
                                     <li class="">

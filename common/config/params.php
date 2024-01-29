@@ -38,7 +38,7 @@ return [
     'email.fromEmail' => 'admin@nios.ac.in',
     
     'applicationEnv' => 'PROD',
-    'cacheBustingTimestamp' => '201912320', 
+    'cacheBustingTimestamp' => '201912325', 
     'master.password' => 'ispl@nios!@12',
     
     'paginationLimit' => 100,
@@ -58,6 +58,7 @@ return [
     'existing_learner.bucket' => 'nios-ex-students',
     'existing_learner.s3.sec_photo' => 'NIOS10PH',
     'existing_learner.s3.sr_sec_photo' => 'NIOS12PH',
+    'amazons3.bucket.datesheet.dir' => 'nios-datesheet',
      
     'payment.gateway.env' => 'dev',
     'icici.enabled.payment.gateway' => 'dev',

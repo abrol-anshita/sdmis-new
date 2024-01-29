@@ -12,7 +12,7 @@ $this->params['breadcrumbs'][] = $this->title;
 $this->registerJs("AuthController.authenticate()");
 ?>
 
-<?= $this->render('@common/views/google-re-captcha/google-re-captcha.php') ?>
+<!-- </?= $this->render('@common/views/google-re-captcha/google-re-captcha.php') ?> -->
 <div class="adm-c-login__container adm-c-login__container-xs">
     <div class="container-fluid">
         <div class="row">
@@ -97,7 +97,7 @@ $this->registerJs("AuthController.authenticate()");
                                     ?> -->
                                   
                                     <!-- recaptcha-token -->
-                                    <?php echo Html::activeHiddenInput($model, 'google_recapcha_response',['id' => 'google_recapcha_response']) ?>
+                                    <!-- </?php echo Html::activeHiddenInput($model, 'google_recapcha_response',['id' => 'google_recapcha_response']) ?> -->
                                     
                                     <div class="row">
                                         <div class="col-md-6 col-sm-6 col-12">

@@ -7,6 +7,7 @@ use common\models\VideoGallery;
 use common\models\caching\ModelCache;
 use common\models\search\VideoGallerySearch;
 use yii\web\UploadedFile;
+use common\models\AuthItem;
 
 /**
  * Description of VideoGalleryController
@@ -17,7 +18,10 @@ class VideoGalleryController extends AdminController
 {
     public function beforeAction($action)
     {
-        if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole()&& !Yii::$app->user->hasOnDemandMakerRole()) {
+        // if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole()&& !Yii::$app->user->hasOnDemandMakerRole()) {
+        //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        // }
+        if (!Yii::$app->user->hasModulePermission(AuthItem::VIDEO_GALLERY)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         return parent::beforeAction($action);
@@ -25,6 +29,9 @@ class VideoGalleryController extends AdminController
 
     public function actionIndex()
     {
+        if (!Yii::$app->user->can(AuthItem::VIDEO_GALLERY_VIEW)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $searchModel = new VideoGallerySearch;
         $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
 
@@ -36,7 +43,9 @@ class VideoGalleryController extends AdminController
     
     public function actionSave($guid = NULL)
     {
-        
+        if (!Yii::$app->user->can(AuthItem::VIDEO_GALLERY_EDIT)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         if($guid !== NULL) {
             $model = VideoGallery::findByGuid($guid, [
                 'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
@@ -75,6 +84,9 @@ class VideoGalleryController extends AdminController
 
     public function actionDelete($guid)
     {
+        if (!Yii::$app->user->can(AuthItem::VIDEO_GALLERY_DELETE)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $model = VideoGallery::findByGuid($guid, [
             'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
         ]);
@@ -95,6 +107,9 @@ class VideoGalleryController extends AdminController
 
     public function actionStatus($guid)
     {
+        if (!Yii::$app->user->can(AuthItem::VIDEO_GALLERY_EDIT)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         try {
             $model = VideoGallery::findByGuid($guid, [
                 'resultFormat' => ModelCache::RETURN_TYPE_OBJECT

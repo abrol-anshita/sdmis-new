@@ -119,6 +119,10 @@ class FileuploadBehavior extends Behavior
             $this->appendedDir = $options['folder'] . '/' . date('Y/M/d');
             $this->dirPath = $this->uploadDir. "/". $this->appendedDir;
             $this->createDirectory($this->dirPath);
+        } elseif (!empty($options['studyCenterDatesheetFile']) && $options['studyCenterDatesheetFile'] && !empty($options['folder'])) {
+            $this->appendedDir = $options['folder'];
+            $this->dirPath = $this->uploadDir. "/". $this->appendedDir;
+            $this->createDirectory($this->dirPath);
         } else {
             //lets create the directory structure
             $this->_createDirectoryByLimiter();

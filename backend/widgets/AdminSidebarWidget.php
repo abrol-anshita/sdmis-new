@@ -548,34 +548,34 @@ class AdminSidebarWidget extends Widget
                 'name' => 'User Manager',
             ];
         }
-        if (Yii::$app->user->hasModulePermission(Permission::STUDY_CENTER)) {
+        
             $this->menu['study-center'] = [
                 'icon' => 'fas fa-tv',
                 'url' => Url::toRoute(['/study-center/index']),
                 'name' => 'Study Center',
             ];
-        }
-        if (Yii::$app->user->hasModulePermission(Permission::REGIONAL_CENTER)) {
+        
+            if (Yii::$app->user->hasModulePermission(Permission::REGIONAL_CENTER)) {
             $this->menu['regional'] = [
                 'icon' => 'fas fa-tv',
                 'url' => Url::toRoute(['/regional/index']),
                 'name' => 'Regional Center',
             ];
-        }
-        if (Yii::$app->user->hasModulePermission(Permission::EXISTING_STUDENT)) {
+            }
+        
             $this->menu['existing-student'] = [
                 'icon' => 'fas fa-tv',
                 'url' => Url::toRoute(['/existing-student/index']),
                 'name' => 'Existing Student',
             ];
-        }
-        if (Yii::$app->user->hasModulePermission(Permission::EXAM_CENTER)) {
+        
+        
             $this->menu['exam-center'] = [
                 'icon' => 'fas fa-tv',
                 'url' => Url::toRoute(['/exam-center/index']),
                 'name' => 'Exam Center',
             ];
-        }
+        
         //if (Yii::$app->user->hasModulePermission(Permission::STUDENT_ESERVICE)) {
         $this->menu['student-eservice'] = [
             'icon' => 'fa fa-universal-access',
@@ -980,6 +980,18 @@ class AdminSidebarWidget extends Widget
                 'url' => Url::toRoute(['/report/ode/attendance']),
                 'name' => 'ODE Attendance Report',
                 'target' => '_blank',
+            ],
+            'study_center_datesheet' => [
+                'icon' => 'fa fa-graduation-cap',
+                'url' => 'javascript:void()',
+                'name' => 'Study Center Datesheet',
+                'children' => [
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/study-center-datesheet/index']),
+                        'name' => 'Summary',
+                    ],
+                ],
             ],
         ];
     }
@@ -1703,16 +1715,16 @@ class AdminSidebarWidget extends Widget
                         'name' => 'Study Centre Wise',
                         'target' => '_blank',
                     ],
-                    [
-                        'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/report/public-exam/recheck-report-public-exam']),
-                        'name' => 'Recheck/Re-eval Report Public Exam',
-                    ],
-                    [
-                        'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/report/public-exam/recheck-report-on-demand']),
-                        'name' => 'Recheck/Re-eval Report On-Demand',
-                    ],
+                    // [
+                    //     'icon' => 'fa fa-angle-double-right',
+                    //     'url' => Url::toRoute(['/report/public-exam/recheck-report-public-exam']),
+                    //     'name' => 'Recheck/Re-eval Report Public Exam',
+                    // ],
+                    // [
+                    //     'icon' => 'fa fa-angle-double-right',
+                    //     'url' => Url::toRoute(['/report/public-exam/recheck-report-on-demand']),
+                    //     'name' => 'Recheck/Re-eval Report On-Demand',
+                    // ],
                     [
                         'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/report/recheck-reval/recheck-report-public-exam']),
@@ -1895,6 +1907,18 @@ class AdminSidebarWidget extends Widget
                         'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/dashboard-notification/index']),
                         'name' => 'Notification',
+                    ],
+                ],
+            ],
+            'study_center_datesheet' => [
+                'icon' => 'fa fa-graduation-cap',
+                'url' => 'javascript:void()',
+                'name' => 'Study Center Datesheet',
+                'children' => [
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/study-center-datesheet/index']),
+                        'name' => 'Summary',
                     ],
                 ],
             ],
@@ -2921,6 +2945,23 @@ class AdminSidebarWidget extends Widget
                         'url' => Url::toRoute(['/study-centre-subject/study-centre-subject-save']),
                         'name' => 'Vocational Subjects',
                     ],
+                ],
+            ];
+            $this->menu['study_center_datesheet'] = [
+                'icon' => 'fa fa-graduation-cap',
+                'url' => 'javascript:void()',
+                'name' => 'Study Center Datesheet',
+                'children' => [
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/study-center-datesheet/index']),
+                        'name' => 'Summary',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/study-center-datesheet/upload']),
+                        'name' => 'Upload Datesheet',
+                    ]
                 ],
             ];
         }

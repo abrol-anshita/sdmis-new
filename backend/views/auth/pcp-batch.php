@@ -5,7 +5,7 @@
 use common\models\Block;
 $queryParams = Yii::$app->request->queryParams;
 $rcList = \common\models\PcpBatch::getRegionalCenterDropdown();
-$academicList = [2018 => '2018-19', 2019 => '2019-20', 2020 => '2020-21', 2021 => '2021-22', 2022 => '2022-23'];
+$academicList = [2023 => '2023-24', 2022 => '2022-23', 2021 => '2021-22', 2020 => '2020-21',2019 => '2019-20', 2018 => '2018-19'];
 
 $scList = [];
 if (isset($queryParams['regionalCenterCode']) && !empty($queryParams['regionalCenterCode'])) {

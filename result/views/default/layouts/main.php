@@ -40,14 +40,7 @@ use yii\helpers\Html;
     <?php endif; ?>
 
         <?php $this->head() ?>
-        <script src="https://www.google.com/recaptcha/api.js?render=6Lc07T4iAAAAADsnW1ZXbEz0GUissRcasTnSS4Nj"></script>
-        <script>
-            grecaptcha.ready(function() {
-                grecaptcha.execute("6Lc07T4iAAAAADsnW1ZXbEz0GUissRcasTnSS4Nj").then(function(token) {
-                document.getElementById("google_recapcha_response").value= token; 
-                });
-        });
-        </script> 
+        
     </head>
     <body class="<?= isset($this->params['bodyClass']) ? $this->params['bodyClass'] : '' ?>">
         <?php $this->beginBody() ?>

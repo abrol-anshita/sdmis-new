@@ -85,7 +85,7 @@ $this->registerJs('RegistrationController.createUpdate();');
                                             ?>
           
                                         </div>
-                                        <div class="col-12 col-md-4">
+<!--                                        <div class="col-12 col-md-4">
                                             <?=
                                                     $form->field($model, 'stream_code', [
                                                         'template' => "{label}\n <div>{input} </div> \n{hint}\n{error}",
@@ -99,7 +99,7 @@ $this->registerJs('RegistrationController.createUpdate();');
                                                     ->label('<span class="is__form__label--title">Stream</span>');
                                             ?>
           
-                                        </div>
+                                        </div>-->
                                         <div class="col-12 col-md-4">
                                             <?=
                                                     $form->field($model, 'code', [

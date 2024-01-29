@@ -1538,6 +1538,7 @@ class HomeController extends AppController
     }
     public function actionCheckStudent()
     {
+        throw new \components\exceptions\AppException('Oops!! URL IS CLOSED');
         $model = new \frontend\models\CheckStudent();
 
         if ($model->load(Yii::$app->request->queryParams) && $model->validateForm() && $model->validate()) {

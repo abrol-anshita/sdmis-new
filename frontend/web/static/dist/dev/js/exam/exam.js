@@ -1,3 +1,5 @@
+var genrerateOTPCounter = 0;
+var validateOTPCounter = 0;
 var ExamFeeController = (function ($) {
     return {
         resetRecheckSubject: function(){
@@ -73,6 +75,10 @@ var ExamFeeController = (function ($) {
         },
         getSendOtp: function() {
             $('#GenerateOTP').on('click', function () {
+                if(genrerateOTPCounter >= 5) {
+                    $.fn.General_ShowNotification({message: 'Please try again after sometime.'});
+                    return;
+                }
                 var name = $('#registrationform-name').val();
                 var fname = $('#registrationform-father_name').val();
                 var mname = $('#registrationform-mother_name').val();
@@ -142,6 +148,7 @@ var ExamFeeController = (function ($) {
                     data: {name: name, email: email, mobile: mobile},
                     success: function (data) {
                         if (data.status == 1) {
+                            genrerateOTPCounter = genrerateOTPCounter + 1;
                             $('#globalLoader').addClass('hide');
                             $('#ShowModal').html(data.modal);
                             $('#ShowModal').data('email', data.emailOtpId);
@@ -173,10 +180,19 @@ var ExamFeeController = (function ($) {
                 if (!emailOtp && !mobileOtp) {
                     return false;
                 }
+                if(validateOTPCounter >= 5) {
+                    $.fn.General_ShowNotification({message: 'Please try again after sometime.'});
+                    return;
+                }
                 $.ajax({
                     url: 'validate-otp',
                     method: 'post',
-                    data: {emailOtp: emailOtp, emailOtpId: emailOtpId, mobileOtp: mobileOtp, mobileOtpId: mobileOtpId},
+                    data: {
+                        emailOtp: CryptoJS.AES.encrypt(emailOtp, encriptionKey).toString(), 
+                        emailOtpId: CryptoJS.AES.encrypt(emailOtpId, encriptionKey).toString(),
+                        mobileOtp: CryptoJS.AES.encrypt(mobileOtp, encriptionKey).toString(),
+                        mobileOtpId: CryptoJS.AES.encrypt(mobileOtpId, encriptionKey).toString()
+                    },
                     success: function (data) {
                         if (data.emailValidated == 1) {
                             $('#emailOtp').closest('div.form-group').addClass('disabled');

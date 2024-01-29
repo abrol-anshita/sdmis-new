@@ -461,7 +461,7 @@ class PublicExamSearch extends \yii\base\Model {
         if (isset($params['countOnly']) && $params['countOnly']) {
             return $query->count();
         }
-        //print_r($query->createCommand()->getRawSql());exit;
+        print_r($query->createCommand()->getRawSql());exit;
         return $report = $query->asArray()->all();
     }
 
@@ -890,8 +890,8 @@ class PublicExamSearch extends \yii\base\Model {
                 3 => 'Course',
                 4 => 'Enrollment No',
                 5 => 'Subject',
-                6 => 'Applied Date',
-                7 => 'Exam Date',
+                6 => 'Exam Date',
+                7 => 'Applied Date'
                 ];
     }
         

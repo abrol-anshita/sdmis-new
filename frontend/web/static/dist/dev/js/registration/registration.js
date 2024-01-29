@@ -1355,7 +1355,7 @@ RegistrationController.CreateUpdate = (function ($) {
     
     function getSendOtp() {
         $('#GenerateOTP').on('click', function () {
-            var elem = $(this);
+            
             if(genrerateOTPCounter >= 5) {
                 $.fn.General_ShowNotification({message: 'Please try again after sometime.'});
                 return;
@@ -1473,18 +1473,21 @@ RegistrationController.CreateUpdate = (function ($) {
                         }, time_in_miliseconds);
                         RegistrationController.otpClock();
                     }
+                    if (data.status == 0) {
+                        alert(data.message);
+                    }
                 },
-                error: function (jqXHR, textStatus, errorThrown) {
-                    $().General_ShowErrorMessage({message: jqXHR.responseText});
-                },
-                beforeSend: function (jqXHR, settings) {
-                    elem.prop('disabled', true).html('Please Wait...');
-                    $().showScreenLoader();
-                },
-                complete: function (jqXHR, textStatus) {
-                    elem.prop('disabled', true).html('Generate OTP');
-                    $().hideScreenLoader();
-                }
+                // error: function (jqXHR, textStatus, errorThrown) {
+                //     $().General_ShowErrorMessage({message: jqXHR.responseText});
+                // },
+                // beforeSend: function (jqXHR, settings) {
+                //     elem.prop('disabled', true).html('Please Wait...');
+                //     $().showScreenLoader();
+                // },
+                // complete: function (jqXHR, textStatus) {
+                //     elem.prop('disabled', true).html('Generate OTP');
+                //     $().hideScreenLoader();
+                // }
             });
 
         });
@@ -1510,6 +1513,12 @@ RegistrationController.CreateUpdate = (function ($) {
                     mobileOtp: CryptoJS.AES.encrypt(mobileOtp, encriptionKey).toString(),
                     mobileOtpId: CryptoJS.AES.encrypt(mobileOtpId, encriptionKey).toString()
                 },
+                // data: {
+                //     emailOtp: emailOtp, 
+                //     emailOtpId: emailOtpId,
+                //     mobileOtp: mobileOtp,
+                //     mobileOtpId: mobileOtpId
+                // },
                 success: function (data) {
                     if (data.emailValidated == 1) {
                         $('#emailOtp').closest('div.form-group').addClass('disabled');
@@ -2361,6 +2370,27 @@ RegistrationController.CreateUpdate = (function ($) {
         var commandId = $('#studyCenterList').data('commandid');
         if(commandId != 'undefined' && commandId !== '' && commandId){
             getNepiaStudyCenter()
+        }
+        
+         function getAgniveerStudyCenter() {
+            $.ajax({
+                url: 'get-agniveer-study-center',
+                method: 'post',
+                data: {},
+                success: function (data) {
+                    if (data.status == "1") {
+                        $('#studyCenterList').html(data.studyCenterlist);
+                    }
+                    if (data.status == "0") {
+                        $('#studyCenterList').html('');
+                        alert(data.message);
+                    }
+                }
+            });
+        }
+        var specialCategory = $('#studyCenterList').data('specialcategory');
+        if(specialCategory != 'undefined' && specialCategory !== '' && specialCategory == 18){
+            getAgniveerStudyCenter()
         }
         $('#registrationform-study_center_district').on('change', function () {
             var district = $(this).val();

@@ -22,6 +22,7 @@ class Course extends BaseCourse
 
     const BLEAP_SECONDARY = 'Secondary';
     const BLEAP_SENIOR_SECONDARY = 'Sr.Secondary';
+    const ARMY_SENIOR_SECONDARY = '6';
 
     /**
      * @inheritdoc

@@ -13,6 +13,16 @@ $this->registerJs('RegistrationController.createUpdate();');
 $studentModel = Yii::$app->student->identity;
 $courseGroups = CourseGroup::getCourseGroupDropDown($studentModel->course_code);
 $yesNo = frontend\models\RegistrationForm::getYesNO();
+$specialCategories = [Student::SPECIAL_CATEGORY_ITI,
+                     Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY,
+                     Student::SPECIAL_CATEGORY_AGNIVEER_ID_NAVY,
+                     Student:: SPECIAL_CATEGORY_AGNIVEER_ID_AIRFORCE];
+
+$agniveerCategories = [
+                     Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY,
+                     Student::SPECIAL_CATEGORY_AGNIVEER_ID_NAVY,
+                     Student:: SPECIAL_CATEGORY_AGNIVEER_ID_AIRFORCE];
+
 $courseList = \common\models\Subject::getSubjectDropdown($studentModel->course_code, [
     'tradeIsNull' => 1,
     'isToc' => \common\models\Subject::IS_TOC_YES
@@ -34,7 +44,14 @@ if($studentModel->is_special_category == Student::SPECIAL_CATEGORY_ITI){
 if($studentModel->is_special_category == Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY){
     $itiLabel = 'ARMY';
     unset($yesNo[1]);
-   
+    $cgparams['specialCategory'] = $studentModel->is_special_category;
+    $cgparams['isActive'] = 1;
+    if($studentModel->trade_id == 0 || $studentModel->trade_id == null){
+       // $cgparams['is_trade'] = 0;
+        
+    }
+   // print_r($cgparams);exit;
+    $courseGroups = CourseGroup::getCourseGroupDropDown($studentModel->course_code, $cgparams);
 }
 
 ?>
@@ -485,7 +502,7 @@ $form = ActiveForm::begin([
                                     <div id="iti-admission" data-itiadmission="<?= $studentModel->is_special_category == Student::SPECIAL_CATEGORY_ITI ? 1 : 0 ?>"> 
                                     </div>
                                   
-                                    <?php if ($studentModel->stream_code < Stream::STREAM_3CODE && $studentModel->is_special_category !== Student::SPECIAL_CATEGORY_ITI) { ?>
+                                    <?php if ($studentModel->stream_code < Stream::STREAM_3CODE && !in_array($studentModel->is_special_category, $specialCategories)) {  ?>
                                         <div class="row">
                                             <?php
                                             if (!empty($courseGroups)) {
@@ -537,7 +554,7 @@ $form = ActiveForm::begin([
                                         </div>
                                         <?php
                                     }
-                                    elseif($studentModel->stream_code >= Stream::STREAM_3CODE && $studentModel->is_special_category !== Student::SPECIAL_CATEGORY_ITI) {
+                                    elseif($studentModel->stream_code >= Stream::STREAM_3CODE && !in_array($studentModel->is_special_category, $specialCategories)) {
                                         ?>
                                         <?php
                                         if ($studentModel->existing_learner == Student::IS_EXISTING_LEARNER_YES) {
@@ -564,7 +581,7 @@ $form = ActiveForm::begin([
                                                 ?>
                                             </div>
                                         </div>
-                                    <?php }else{ ?>
+                                    <?php }elseif($studentModel->is_special_category == Student::SPECIAL_CATEGORY_ITI){ ?>
                                         <div class="row">
                                             <div class="col-12 col-md-4">
                                                 <?=
@@ -587,14 +604,67 @@ $form = ActiveForm::begin([
                                                 ?>
                                             </div>
                                         </div>
-                                    <?php } ?>
+                                    <?php } elseif($studentModel->is_special_category == Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY){ 
+                                    ?><div class ="row"> 
+                                   <?php  if (!empty($courseGroups)) {
+                                    //   print_r($courseGroups);exit;
+                                                foreach ($courseGroups as $CourseGroupId => $courseGroup) {
+                                                    $required = '';
+                                                    $labelRequiredClass = '';
+                                                    if (!in_array($CourseGroupId, [CourseGroup::SECONDARY_PARENT_GROUP, CourseGroup::SR_SECONDARY_PARENT_GROUP, CourseGroup::SEC_ITI_GROUP, CourseGroup::SR_SEC_ITI_GROUP, CourseGroup::SEC_ODE_GROUP, CourseGroup::SR_SEC_ODE_GROUP])) {
+                                                        
+                                                        // $labelRequiredClass = ($CourseGroupId == \common\models\CourseGroup::SEC_VOCATIONAL_GROUP || $CourseGroupId == \common\models\CourseGroup::SR_SEC_VOCATIONAL_GROUP) && ($studentModel->part_admission == Student::IS_PART_ADMISSION_NO) && ($courseModel['maximum_subjects'] > 5)? 'is__form__label__required' : '';
+
+                                                        // $vocationalInputDivClass =  $labelRequiredClass ? 'js-vocationalSection' : '';
+
+                                                        $htmlParams = [
+                                                            'class' => 'main__subject_single chzn-search',
+                                                            'data-maxLimit' => $courseGroup['maxLimit'],
+                                                            //'prompt' => 'Select Subject',
+                                                           // 'required'=>'required'
+                                                            
+                                                        ];
+                                                        if ($courseGroup['maxLimit'] > 1) {
+                                                            $htmlParams = [
+                                                                'class' => 'main__subject chzn-search',
+                                                                'data-maxLimit' => $courseGroup['maxLimit'],
+                                                                'multiple' => 'multiple',
+                                                               // 'required'  => 'required'
+                                                            ];
+                                                        }
+                                                        $cgSubject = [];
+                                                        if($courseGroup['is_trade'] == 1){
+                                                            $cgSubject['tradeId'] = $studentModel->trade_id;
+                                                        }
+                                                        ?>
+                                                        <div class="col-12 col-md-4 ">
+                                                            <?=
+                                                                    $form->field($model, "subjects[$CourseGroupId]", [
+                                                                        'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
+                                                                        'labelOptions' => ['class' => "is__form__label $labelRequiredClass"]])
+                                                                    ->dropDownList(\common\models\CourseGroupSubject::getCourseGroupSubjectDropdown($CourseGroupId, $cgSubject), $htmlParams)
+                                                                    ->label('<span class="is__form__label--title required">Course ' . $courseGroup['name'] . ' - Maximum Subjects ' . $courseGroup['maxLimit'] . '</span>');
+                                                            ?>
+                                                        </div>
+                                                        <?php
+                                                    }
+                                                }
+                                            }?>
+                                    </div>
+                      
+                                    <?php }
+?>
                                 </div>	 
                             </div>
                         </div>
                     </div>
 
                     <div class="is__accordion__paging white--bg">
+                        <?php if(!in_array($studentModel->is_special_category, $agniveerCategories)): ?>
                         <?= Html::a('Previous', ['optional-detail'], ['class' => 'is__accordion__paging--prev', 'name' => 'button']) ?>
+                        <?php else: ?>
+                        <?= Html::a('Previous', ['basic-detail'], ['class' => 'is__accordion__paging--prev', 'name' => 'button']) ?>
+                        <?php endif ?>
                         <?= Html::submitButton('Next', ['class' => 'is__accordion__paging--next active', 'name' => 'button']) ?>
                     </div>
                 </div>

@@ -2,6 +2,7 @@
 
 namespace common\components;
 
+use common\models\AuthItem;
 use Yii;
 use common\models\Role;
 use yii\helpers\ArrayHelper;
@@ -18,6 +19,7 @@ class User extends \yii\web\User
     private $_examCenter;
     private $_regionalCenter;
     private $_studyCentre;
+    private $_userRoles;
 
     
     public function beforeLogin( $identity, $cookieBased, $duration )
@@ -47,6 +49,8 @@ class User extends \yii\web\User
             return TRUE;
         }
 
+        return $this->can($module);
+
         if ($this->_userModules === NULL) {
             $params = [
                 'resultCount' => \common\models\caching\ModelCache::RETURN_ALL
@@ -65,233 +69,238 @@ class User extends \yii\web\User
         if ($this->hasSuperAdminRole()) {
             return TRUE;
         }
+
+        return $this->hasRole(AuthItem::ROLE_ADMIN);
+
         return ($this->getIdentity()->role_id === Role::ROLE_ADMIN) ? TRUE : FALSE;
     }
 
     public function hasExamCenterRole()
     {
-        return ($this->getIdentity()->role_id == Role::ROLE_EXAMCENTER) ? TRUE : FALSE;
+        return $this->hasRole(AuthItem::ROLE_EXAMCENTER);
     }
 
     public function hasSuperAdminRole()
     {
-        return ($this->getIdentity()->role_id == Role::ROLE_SUPERADMIN) ? TRUE : FALSE;
+        return $this->hasRole(AuthItem::ROLE_SUPERADMIN);
     }
 
     public function hasExaminerRole()
     {
-        return ($this->getIdentity()->role_id == Role::ROLE_EXAMINER) ? TRUE : FALSE;
+        return $this->hasRole(AuthItem::ROLE_EXAMINER);
     }
 
     public function hasRegionalCenterRole()
     {
-        return ($this->getIdentity()->role_id == Role::ROLE_REGIONALCENTER) ? TRUE : FALSE;
+        return $this->hasRole(AuthItem::ROLE_REGIONALCENTER);
     }
 
     public function hasMPDDRole()
     {
-        return ($this->getIdentity()->role_id == Role::ROLE_MPDD) ? TRUE : FALSE;
+        return $this->hasRole(AuthItem::ROLE_MPDD);
     }
 
     public function hasAccountantRole()
     {
-        return ($this->getIdentity()->role_id == Role::ROLE_ACCOUNTANT) ? TRUE : FALSE;
+        return $this->hasRole(AuthItem::ROLE_ACCOUNTANT);
     }
 
     public function hasSubAdminRole()
     {
-        return ($this->getIdentity()->role_id == Role::ROLE_SUBADMIN) ? TRUE : FALSE;
+        return $this->hasRole(AuthItem::ROLE_SUBADMIN);
     }
     
     public function hasVerifierRole()
     {
-        return ($this->getIdentity()->role_id == Role::ROLE_VERIFIER) ? TRUE : FALSE;
+        return $this->hasRole(AuthItem::ROLE_VERIFIER);
     }
     
     public function hasMakerRole()
     {
-        return ($this->getIdentity()->role_id == Role::ROLE_MAKER) ? TRUE : FALSE;
+        return $this->hasRole(AuthItem::ROLE_MAKER);
     }
     public function hasStudyCenterRole()
     {
-        return ($this->getIdentity()->role_id == Role::ROLE_STUDYCENTER) ? TRUE : FALSE;
+        return $this->hasRole(AuthItem::ROLE_STUDYCENTER);
     }
     
     public function hasOnDemandCheckerRole()
     {
-        return ($this->getIdentity()->role_id == Role::ROLE_ONDEMAND_CHECKER) ? TRUE : FALSE;
+        return $this->hasRole(AuthItem::ROLE_ONDEMAND_CHECKER);
     }
     
     public function hasOnDemandMakerRole()
     {
-        return ($this->getIdentity()->role_id == Role::ROLE_ONDEMAND_MAKER) ? TRUE : FALSE;
+        return $this->hasRole(AuthItem::ROLE_ONDEMAND_MAKER);
     }
 
     public function hasCSCWalletMisRole()
     {
-        return ($this->getIdentity()->role_id == Role::ROLE_CSCWALLETMIS) ? TRUE : FALSE;
+        return $this->hasRole(AuthItem::ROLE_CSCWALLETMIS);
     }
     
     public function hasNepiaCheckerRole()
     {
-        return ($this->getIdentity()->role_id == Role::ROLE_NEPIA_CHECKER) ? TRUE : FALSE;
+        return $this->hasRole(AuthItem::ROLE_NEPIA_CHECKER);
     }
     
     public function hasNepiaMakerRole()
     {
-        return ($this->getIdentity()->role_id == Role::ROLE_NEPIA_MAKER) ? TRUE : FALSE;
+        return $this->hasRole(AuthItem::ROLE_NEPIA_MAKER);
     }
     
     public function hasPublicExamCenterRole()
     {
-        return ($this->getIdentity()->role_id == Role::ROLE_PUBLIC_EXAM_CENTER) ? TRUE : FALSE;
+        return $this->hasRole(AuthItem::ROLE_PUBLIC_EXAM_CENTER);
     }
-    
 
     public function hasRcExamCenterRole()
     {
-        return ($this->getIdentity()->role_id == Role::ROLE_RC_EXAM_CENTER) ? TRUE : FALSE;
+        return $this->hasRole(AuthItem::ROLE_RC_EXAM_CENTER);
     }
 
     public function hasEdpViewRole()
     {
-        return ($this->getIdentity()->role_id == Role::ROLE_EDP_VIEW) ? TRUE : FALSE;
+        return $this->hasRole(AuthItem::ROLE_EDP_VIEW);
     }
 
     public function hasStudyCenterAccrediationRole()
     {
-        return ($this->getIdentity()->role_id == Role::ROLE_STUDY_CENTER_ACCREDIATION) ? TRUE : FALSE;
+        return $this->hasRole(AuthItem::ROLE_STUDY_CENTER_ACCREDIATION);
     }
     
     public function hasStudentEserviceMakerRole()
     {
-        return ($this->getIdentity()->role_id == Role::ROLE_STUDENT_ESERVICE_MAKER) ? TRUE : FALSE;
+        return $this->hasRole(AuthItem::ROLE_STUDENT_ESERVICE_MAKER);
     }
     
     public function hasStudentEserviceVerifierRole()
     {
-        return ($this->getIdentity()->role_id == Role::ROLE_STUDENT_ESERVICE_VERIFIER) ? TRUE : FALSE;
+        return $this->hasRole(AuthItem::ROLE_STUDENT_ESERVICE_VERIFIER);
     }
 
     public function hasRcExaminationRole()
     {
-        return ($this->getIdentity()->role_id == Role::ROLE_RC_EXAMINATION) ? TRUE : FALSE;
+        return $this->hasRole(AuthItem::ROLE_RC_EXAMINATION);
     }
     
     public function hasNodalCenterRole()
     {
-        return ($this->getIdentity()->role_id == Role::ROLE_NODAL_CENTER) ? TRUE : FALSE;
-
+        return $this->hasRole(AuthItem::ROLE_NODAL_CENTER);
     }
 
     public function hasTocManagerRole()
     {
-        return ($this->getIdentity()->role_id == Role::ROLE_TOC_MANAGER) ? TRUE : FALSE;
+        return $this->hasRole(AuthItem::ROLE_TOC_MANAGER);
     }
     
     public function hasStudentEserviceViewerRole()
     {
-        return ($this->getIdentity()->role_id == Role::ROLE_STUDENT_ESERVICE_VIEWER) ? TRUE : FALSE;
+        return $this->hasRole(AuthItem::ROLE_STUDENT_ESERVICE_VIEWER);
+        // return ($this->getIdentity()->role_id == Role::ROLE_STUDENT_ESERVICE_VIEWER) ? TRUE : FALSE;
     }
     
     public function hasStudentEserviceApproverRole()
     {
-        return ($this->getIdentity()->role_id == Role::ROLE_STUDENT_ESERVICE_APPROVER) ? TRUE : FALSE;
+        return $this->hasRole(AuthItem::ROLE_STUDENT_ESERVICE_APPROVER);
     }
     
     public function hasAllRcExaminationRole()
     {
-        return ($this->getIdentity()->role_id == Role::ROLE_ALL_RC_EXAMINATION) ? TRUE : FALSE;
+        return $this->hasRole(AuthItem::ROLE_ALL_RC_EXAMINATION);
     }
     
     public function hasAsstSSSRole()
     {
-        return ($this->getIdentity()->role_id == Role::ROLE_ASST_SSS) ? TRUE : FALSE;
+        return $this->hasRole(AuthItem::ROLE_ASST_SSS);
     }
     
     public function hasSOSSSRole()
     {
-        return ($this->getIdentity()->role_id == Role::ROLE_SO_SSS) ? TRUE : FALSE;
+        return $this->hasRole(AuthItem::ROLE_SO_SSS);
     }
     
     public function hasJDSSSRole()
     {
-        return ($this->getIdentity()->role_id == Role::ROLE_JD_SSS) ? TRUE : FALSE;
+        return $this->hasRole(AuthItem::ROLE_JD_SSS);
     }
     
     public function hasEvalVerifierRole()
     {
-        return ($this->getIdentity()->role_id == Role::ROLE_ESVerifier_Eval) ? TRUE : FALSE;
+        return $this->hasRole(AuthItem::ROLE_ESVerifier_Eval);
     }
     
     public function hasEvalApproverRole()
     {
-        return ($this->getIdentity()->role_id == Role::ROLE_ESApprover_Eval) ? TRUE : FALSE;
+        return $this->hasRole(AuthItem::ROLE_ESApprover_Eval);
     }
     
     public function hasAdmissionVerifierRole()
     {
-        return !empty($this->getIdentity()) && ($this->getIdentity()->role_id == Role::ROLE_ADMISSION_VERIFIER) ? TRUE : FALSE;
+        return $this->hasRole(AuthItem::ROLE_ADMISSION_VERIFIER);
     }
     
     public function hasAdmissionApproverRole()
     {
-        return !empty($this->getIdentity()) &&($this->getIdentity()->role_id == Role::ROLE_ACCOUNTS_MAKER) ? TRUE : FALSE;
+        return $this->hasRole(AuthItem::ROLE_ADMISSION_APPROVER);
     }
     
     public function hasAccountsMakerRole()
     {
-        return !empty($this->getIdentity()) &&($this->getIdentity()->role_id == Role::ROLE_ACCOUNTS_MAKER) ? TRUE : FALSE;
+        return $this->hasRole(AuthItem::ROLE_ACCOUNTS_MAKER);
+        // return !empty($this->getIdentity()) &&($this->getIdentity()->role_id == Role::ROLE_ACCOUNTS_MAKER) ? TRUE : FALSE;
     }
 
     public function hasProjectManagerRole()
     {
-        return !empty($this->getIdentity()) &&($this->getIdentity()->role_id == Role::ROLE_PROJECT_MANAGER) ? TRUE : FALSE;
+        return $this->hasRole(AuthItem::ROLE_PROJECT_MANAGER);
     }
 
     public function hasProjectManagerJEURole()
     {
-        return !empty($this->getIdentity()) &&($this->getIdentity()->role_id == Role::ROLE_PROJECT_MANAGER_JEU) ? TRUE : FALSE;
+        return $this->hasRole(AuthItem::ROLE_PROJECT_MANAGER_JEU);
     }
 
     public function hasSubjectExpertRole()
     {
-        return !empty($this->getIdentity()) &&($this->getIdentity()->role_id == Role::ROLE_SUBJECT_EXPERT) ? TRUE : FALSE;
+        return $this->hasRole(AuthItem::ROLE_SUBJECT_EXPERT);
     }
     
     public function hasMediaUserRole()
     {
-        return !empty($this->getIdentity()) &&($this->getIdentity()->role_id == Role::ROLE_MEDIA_USER) ? TRUE : FALSE;
+        return $this->hasRole(AuthItem::ROLE_MEDIA_USER);
     }
     
-     public function hasRCellStaffRole()
+    public function hasRCellStaffRole()
     {
-        return ($this->getIdentity()->role_id == Role::ROLE_RCELL_STAFF) ? TRUE : FALSE;
+        return $this->hasRole(AuthItem::ROLE_RCELL_STAFF);
     }
     
     public function hasDdEvaluationRole()
     {
-        return ($this->getIdentity()->role_id == Role::ROLE_DD_EVALUATION) ? TRUE : FALSE;
+        return $this->hasRole(AuthItem::ROLE_DD_EVALUATION);
     }
     
     public function hasResultCorrectionVeRole()
     {
-        return ($this->getIdentity()->role_id == Role::ROLE_RESULT_CORRECTION_VE) ? TRUE : FALSE;
+        return $this->hasRole(AuthItem::ROLE_RESULT_CORRECTION_VE);
     }
     
     public function hasSpotEvaluationCentreRole()
     {
-        return ($this->getIdentity()->role_id == Role::ROLE_SPOT_EVALUATION_CENTRE) ? TRUE : FALSE;
+        return $this->hasRole(AuthItem::ROLE_SPOT_EVALUATION_CENTRE);
+        
     }
 
     public function hasDevRole()
     {
-        return ($this->getIdentity()->role_id == Role::ROLE_DEV) ? TRUE : FALSE;
+        return $this->hasRole(AuthItem::ROLE_DEV);
     }
 
     public function hasOoscManagerRole()
     {
-        $studyCenterRole = (!empty($this->getIdentity()) &&($this->getIdentity()->role_id == Role::ROLE_STUDYCENTER) ? TRUE : FALSE);
+        // $studyCenterRole = (!empty($this->getIdentity()) &&($this->getIdentity()->role_id == Role::ROLE_STUDYCENTER) ? TRUE : FALSE);
+        $studyCenterRole = $this->hasRole(AuthItem::ROLE_STUDYCENTER);
 
         if ($studyCenterRole) {
             $userConnection = \common\models\UserConnection::findByUserId($this->getId());
@@ -404,6 +413,41 @@ class User extends \yii\web\User
     public function hasResultManagerRole()
     {
         return ($this->getIdentity()->role_id == Role::ROLE_RESULT_MANAGER) ? TRUE : FALSE;
+    }
+    
+    public function hasRole($role)
+    {
+        if ($this->_userRoles === null) {
+            $roles = Yii::$app->authManager->getRolesByUser(Yii::$app->user->id);
+            if ($roles !== null) {
+                $this->_userRoles = array_keys($roles);
+            }
+        }
+
+        // check if superadmin
+        if (ArrayHelper::isIn(AuthItem::ROLE_SUPERADMIN, $this->_userRoles)) {
+            // return true;
+        }
+
+        return ArrayHelper::isIn($role, $this->_userRoles);
+    }
+
+    public function can($permissionName, $params = [], $allowCaching = true)
+    {
+        if (Yii::$app->user->isGuest) {
+            return false;
+        }
+
+        $currentUserRole = Yii::$app->authManager->getRolesByUser(Yii::$app->user->id);
+        if (empty($currentUserRole)) {
+            return false;
+        }
+        $role = array_shift($currentUserRole);
+        if ($role->is_system && !$role->is_end_user_role) {
+            return true;
+        }
+
+        return parent::can($permissionName, $params, $allowCaching);
     }
     
    

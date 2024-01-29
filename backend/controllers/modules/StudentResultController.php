@@ -5,7 +5,7 @@ namespace backend\controllers\modules;
 use Yii;
 use common\models\caching\ModelCache;
 use \backend\controllers\StudentResultController as BaseStudentResultController;
-
+use common\models\AuthItem;
 /**
  * Description of StudentResultController
  *
@@ -15,7 +15,7 @@ class StudentResultController extends BaseStudentResultController
 {
     public function beforeAction($action)
     {
-        if (!Yii::$app->user->hasStudyCenterRole()) {
+        if (!Yii::$app->user->hasStudyCenterRole() && !Yii::$app->user->hasModulePermission(AuthItem::STUDENT_RESULT)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
 

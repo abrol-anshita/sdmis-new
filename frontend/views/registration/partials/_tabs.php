@@ -3,6 +3,10 @@ use common\models\Student;
 use common\models\Stream;
 
 $isExistingLearner = !Yii::$app->student->isGuest && Yii::$app->student->identity->existing_learner == Student::IS_EXISTING_LEARNER_YES ? true : false;
+$agniveerCategories = [
+                     Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY,
+                     Student::SPECIAL_CATEGORY_AGNIVEER_ID_NAVY,
+                     Student:: SPECIAL_CATEGORY_AGNIVEER_ID_AIRFORCE];
 ?>
 <div class="is__steps">
     <ul>
@@ -31,6 +35,8 @@ $isExistingLearner = !Yii::$app->student->isGuest && Yii::$app->student->identit
             </a>
         </li>
         <?php
+        if(!Yii::$app->student->isGuest &&
+               !in_array(Yii::$app->student->identity->is_special_category,$agniveerCategories ) ):
         $optionalClass = '';
         if (!empty($optionalDetail)) {
             $optionalClass = 'selected';
@@ -45,6 +51,7 @@ $isExistingLearner = !Yii::$app->student->isGuest && Yii::$app->student->identit
                 <span class="is__steps--abbr">OD</span>
             </a>
         </li>
+        <?php endif ?>
         <?php
         $subjectClass = '';
         if (!empty($subject)) {

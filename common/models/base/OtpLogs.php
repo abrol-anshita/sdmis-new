@@ -10,10 +10,10 @@ use Yii;
  * @property int $id
  * @property int $otp_type
  * @property string $otp
- * @property string $sent_to
- * @property int $is_verified
- * @property int $created_on
- * @property int $modified_on
+ * @property string|null $sent_to
+ * @property int|null $is_verified
+ * @property int|null $created_on
+ * @property int|null $modified_on
  */
 class OtpLogs extends \yii\db\ActiveRecord
 {

@@ -91,7 +91,7 @@ class CourseGroupSubject extends BaseCourseGroupSubject
             }
             
         }
-
+       // print_r($modelAQ->createCommand()->getRawSql());exit;
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
 
@@ -123,6 +123,11 @@ class CourseGroupSubject extends BaseCourseGroupSubject
                 $courseGroupSubjectModel->andWhere('subject.code !=:subjectCodeNotIn', [':subjectCodeNotIn' => $params['subjectCodeNotIn']]);
             }
         }
+        
+         if(!empty($params['tradeId'])){
+            $courseGroupSubjectModel->andWhere('course_group_subject.trade_id=:tradeId', [':tradeId' => $params['tradeId']]);
+        }
+
 
         $courseGroupSubjectModel = $courseGroupSubjectModel->orderBy(['subject.name' => SORT_ASC])
             ->asArray()
@@ -159,6 +164,32 @@ class CourseGroupSubject extends BaseCourseGroupSubject
         if ($courseCode == Course::SENIOR_SECONDARY) {
             $queryParams['courseGroupId'] = [CourseGroup::SR_SECONDARY_LANGUAGE_GROUP1, CourseGroup::SR_SECONDARY_LANGUAGE_GROUP2];
         }
+        $subjects = self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
+        $list = [];
+        if (empty($subjects)) {
+            return $list;
+        }
+
+        if ($subjects !== NULL) {
+            foreach ($subjects as $subject) {
+                $list[$subject['subject_code']] = $subject['subject_code'] . '-' . $subject['name'];
+            }
+        }
+        return $list;
+    }
+    
+    
+    public static function getArmySubjects($params = [])
+    {
+        $queryParams = [
+            'selectCols' => ['course_group_subject.*', 'subject.name'],
+            'joinWithSubject' => 'leftJoin',
+            'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
+           // 'courseCode' => Course::ARMY_SENIOR_SECONDARY,
+        ];
+
+        $queryParams['courseGroupId'] = [CourseGroup::SR_SECONDARY_ARMY_GROUP1, CourseGroup::SR_SECONDARY_ARMY_GROUP2];
+        
         $subjects = self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
         $list = [];
         if (empty($subjects)) {

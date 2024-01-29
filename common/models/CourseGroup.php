@@ -46,6 +46,9 @@ class CourseGroup extends BaseCourseGroup
     const LEVEL_C_LANGUAGE = 21;
     const LEVEL_C_PRE_VOCATIONAL = 22;
 
+    const SR_SECONDARY_ARMY_GROUP1 = 30;
+    const SR_SECONDARY_ARMY_GROUP2 = 31;
+    
     public function rules()
     {
         $baseRules = parent::rules();
@@ -139,6 +142,14 @@ class CourseGroup extends BaseCourseGroup
             $modelAQ->andWhere($tableName . '.course_code =:courseCode', [':courseCode' => $params['courseCode']]);
         }
 
+        if (isset($params['specialCategory'])) {
+            $modelAQ->andWhere($tableName . '.special_category_id =:specialCategory', [':specialCategory' => $params['specialCategory']]);
+        }
+
+        if (isset($params['isActive'])) {
+            $modelAQ->andWhere($tableName . '.is_active =:isActive', [':isActive' => $params['isActive']]);
+        }
+        
         if (isset($params['joinWithCourse'])) {
             $modelAQ->{$params['joinWithCourse']}('course', 'course.code = course_group.course_code');
 
@@ -146,7 +157,7 @@ class CourseGroup extends BaseCourseGroup
                 $modelAQ->andWhere(['IN','course.code',$params['courseCodeInCourseTbl']]);
             }
         }
-            
+          //  echo $modelAQ->createCommand()->rawSql; die; 
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
 
@@ -184,7 +195,7 @@ class CourseGroup extends BaseCourseGroup
                 ->innerJoin('course_group_subject', 'course_group.id = course_group_subject.course_group_id')
                 ->innerJoin('subject', 'subject.code = course_group_subject.subject_code')
                 ->where('course_group.course_code =:courseCode', [':courseCode' => $courseCode])
-                ->andWhere(['course_group.is_deleted' => caching\ModelCache::IS_DELETED_NO, 'course_group.is_active' => caching\ModelCache::IS_ACTIVE_YES])
+                ->andWhere(['course_group.is_deleted' => caching\ModelCache::IS_DELETED_NO, 'course_group.is_active' => caching\ModelCache::IS_ACTIVE_YES,'course_group.special_category_id' => 0])
                 ->groupBy('course_group.id')
                 ->orderBy(['course_group.name' => SORT_ASC])
                 ->asArray()
@@ -215,6 +226,11 @@ class CourseGroup extends BaseCourseGroup
         if(!empty($courseCode)){
             $queryParams['courseCode'] = $courseCode;
         }
+        if(isset($params['specialCategory']) && !empty($params['specialCategory'])){
+            $queryParams['specialCategory'] = $params['specialCategory'];
+        }else{
+            $queryParams['specialCategory'] = 0;
+        }
         $queryParams = \yii\helpers\ArrayHelper::merge($queryParams,$params);
         $list = [];
         $courseGroupModels = self::findByParams($queryParams);
@@ -225,7 +241,7 @@ class CourseGroup extends BaseCourseGroup
         foreach ($courseGroupModels as $key => $courseGroupModel) {
             $list[$courseGroupModel['id']]['name'] = $courseGroupModel['name'];
             $list[$courseGroupModel['id']]['maxLimit'] = $courseGroupModel['max_limit'];
-
+            $list[$courseGroupModel['id']]['is_trade'] = $courseGroupModel['is_trade'];
             if(isset($courseGroupModel['courseName'])){
                 $list[$courseGroupModel['id']]['courseName'] = $courseGroupModel['courseName'];
             }

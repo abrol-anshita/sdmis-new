@@ -18,11 +18,17 @@ if (!empty($token)) {
         $connection = \common\models\UserConnection::findByUserId($user['id'], ['notNullstudyCenterId' => true]);
         if (!empty($connection)) {
             $studyCenter = common\models\StudyCenter::findById($connection['study_center_id']);
+            $model->study_center_state = $studyCenter['state_code'];
             $model->study_center_district = $studyCenter['district_code'];
             $studyCenterGuid = $studyCenter['guid'];
         }
     }
 }
+
+$specialCategories = [\common\models\Student::SPECIAL_CATEGORY_NEPIA,
+                       \common\models\Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY,
+                       \common\models\Student::SPECIAL_CATEGORY_AGNIVEER_ID_NAVY,
+                        \common\models\Student::SPECIAL_CATEGORY_AGNIVEER_ID_AIRFORCE]
 ?>
 <?php
 $form = ActiveForm::begin([
@@ -54,7 +60,7 @@ $form = ActiveForm::begin([
                         <div id="collapseOne" class="collapse show" aria-labelledby="headingOne" data-parent="#accordion">
                             <div class="card-body">
                                 <div class="is__form white--bg">
-                                    <?php if($studentModel->is_special_category != \common\models\Student::SPECIAL_CATEGORY_NEPIA){ ?>
+                                    <?php if(!in_array($studentModel->is_special_category, $specialCategories)){ ?>
                                         <div class="row">
                                             <div class="col-12">
                                                 <div class="is__form__sub-head">
@@ -111,7 +117,7 @@ $form = ActiveForm::begin([
                                                 <div class="is__form__sub-head--title">Please Choose your Study Center(s)</div>
                                             </div>
                                             <div class="clearfix"></div>
-                                            <div id="studyCenterList" data-commandid="<?= $studentModel->command_id ?>">
+                                            <div id="studyCenterList" data-specialCategory="<?= $studentModel->is_special_category ?>" data-commandid="<?= $studentModel->command_id ?>">
 
                                             </div>
                                         </div>

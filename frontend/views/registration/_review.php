@@ -187,6 +187,7 @@ $form = ActiveForm::begin([
                                 <span class="is__review-section__list--field">Gender</span>
                                 <span class="is__review-section__list--detail"><?= $studentModel->gender; ?></span>
                             </li> 
+                             <?php if($studentModel->is_special_category != Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY): ?>
                             <li class="third">
                                 <span class="is__review-section__list--field">Social Category / Caste</span>
                                 <span class="is__review-section__list--detail"><?= \common\models\ListType::getListTypeName($studentModel->social_class_id); ?></span>
@@ -240,6 +241,7 @@ $form = ActiveForm::begin([
                                 <?php } ?>
 
                             <?php } ?>
+                                    <?php endif; ?>
                         </ul>    
                     </div>
                     <?php if ($studentModel->course_code == \common\models\Course::SENIOR_SECONDARY) { ?>
@@ -268,6 +270,7 @@ $form = ActiveForm::begin([
                             </ul>    
                         </div>
                     <?php } ?>
+                    <?php if($studentModel->is_special_category != Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY):?>
                     <div class="is__review-section">
                         <div class="is__review-section--title"><span class="text">Optional Details</span> <a class="icon" href="<?= Url::toRoute(['optional-detail']) ?>"><span class="fa fa-pencil"></span></a></div>
                         <ul class="is__review-section__list">
@@ -321,6 +324,7 @@ $form = ActiveForm::begin([
                             </li>
                         </ul>    
                     </div>
+                    <?php endif; ?>
                     <?php } ?>
                     <?php if(!empty($studentModel->is_toc)): ?>
                         <div class="is__review-section">

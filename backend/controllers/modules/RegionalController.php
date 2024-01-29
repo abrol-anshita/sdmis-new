@@ -1,7 +1,7 @@
 <?php
 
 namespace backend\controllers\modules;
-
+use common\models\AuthItem;
 use Yii;
 /**
  * Description of RegionalController
@@ -23,12 +23,17 @@ class RegionalController extends \backend\controllers\AdminController
 
             $this->regionalCenterCode = $userConnection['regional_code'];
         }
-        
+        if (!Yii::$app->user->hasModulePermission(AuthItem::MODULE_REGIONAL)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         return parent::beforeAction($action);
     }
 
     public function actionIndex()
     {
+        if (!Yii::$app->user->can(AuthItem::REGIONAL_VIEW)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         if (!Yii::$app->user->hasRegionalCenterRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
@@ -59,6 +64,10 @@ class RegionalController extends \backend\controllers\AdminController
 
     public function actionStudyCenter($code)
     {
+        if (!Yii::$app->user->can(AuthItem::REGIONAL_STUDY_CENTER)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        
         if (!Yii::$app->user->hasRegionalCenterRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
@@ -91,7 +100,9 @@ class RegionalController extends \backend\controllers\AdminController
     }
     
     public function actionPublicExamCenter() {
-        
+        if (!Yii::$app->user->can(AuthItem::PUBLIC_EXAM_CENTER)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         if (!Yii::$app->user->hasRegionalCenterRole() && !Yii::$app->user->hasAdminRole() 
                 && !Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasRcExaminationRole() && !Yii::$app->user->hasMakerRole()
                 && !Yii::$app->user->hasAllRcExaminationRole()) {
@@ -121,6 +132,9 @@ class RegionalController extends \backend\controllers\AdminController
      */
     public function actionSubExamCenter($guid)
     {
+        if (!Yii::$app->user->can(AuthItem::SUB_EXAM_CENTER)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         if (!Yii::$app->user->hasRegionalCenterRole() && !Yii::$app->user->hasAdminRole() 
                 && !Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasRcExaminationRole() && !Yii::$app->user->hasMakerRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
