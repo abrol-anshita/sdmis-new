@@ -667,7 +667,7 @@ $this->title = 'Dashboard';
                                             </ul> 
                                         </div>
                                     </div>
-                                    <?php if ($studentModel->application_status === \common\models\Student::APPLICATION_STATUS_APPROVED && $studentModel->course_code == Course::CATEGORY_OBE): 
+                                    <?php if ($studentModel->application_status === \common\models\Student::APPLICATION_STATUS_APPROVED && in_array($studentModel->course_code, [Course::OBE_LEVEL_A, Course::OBE_LEVEL_B, Course::OBE_LEVEL_C])): 
                                         echo $this->render('./partials/_view_datesheet_modal.php', ['studentModel' => $studentModel]);
                                     ?>
                                     <div class="counters__wrapper__main--tile clr4"> 
