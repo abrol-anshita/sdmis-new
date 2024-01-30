@@ -48,7 +48,11 @@ class BaseApiController extends \yii\rest\Controller
     public function beforeAction($action)
     {
         \Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
-
+        $authTokenITIOdisha = Yii::$app->request->getHeaders()->get('auth-token-iti-odisha');
+        if (!empty($authTokenITIOdisha)) {
+            \Yii::$app->webserviceSecure->setIV(Yii::$app->params['security-iv-iti-odisha']);
+            \Yii::$app->webserviceSecure->setKey(Yii::$app->params['security-key-iti-odisha']);
+        }
         // check request methods for all webservices
         if (!in_array(Yii::$app->request->method, ['GET', 'POST'])) {
             throw new \components\exceptions\AppException('Request Method is Invalid');
