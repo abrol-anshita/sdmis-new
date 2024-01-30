@@ -355,6 +355,8 @@ class AuthItem extends BaseAuthItem
     const CANCEL_VERIFICATION = 'CANCEL_VERIFICATION';
     const BULK_PAYMENT = 'BULK_PAYMENT';
     const BULK_PAYMENT_EXAM_FEE = 'BULK_PAYMENT_EXAM_FEE';
+    const QUEUE_TRANSACTION = 'QUEUE_TRANSACTION';
+    const QUEUE_REFERANCE = 'QUEUE_REFERANCE';
     
     const CHANGE_PASSWORD_STUDENT = 'CHANGE_PASSWORD_STUDENT';
     const TRANSACTION = 'TRANSACTION';
@@ -1207,6 +1209,8 @@ class AuthItem extends BaseAuthItem
             self::BULK_SEND_SMS => 'Bulk Send SMS',
             self::BULK_PAYMENT => 'Bulk Payment',
             self::BULK_PAYMENT_EXAM_FEE => 'Bulk Payment Exam Fee',
+            self::QUEUE_TRANSACTION => 'Queue Transaction',
+            self::QUEUE_REFERANCE => 'Queue Referance',
             self::ALLOW_UPDATE_PAYMENT => 'Update Payment',
             self::AUTO_LOGIN_STUDENT => 'Auto Login Student',
             self::DELETE_STUDENT => 'Delete Student',

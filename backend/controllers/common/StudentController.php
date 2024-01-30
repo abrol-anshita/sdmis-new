@@ -1643,6 +1643,9 @@ class StudentController extends \backend\controllers\AdminController
         // if (!Yii::$app->user->hasSubAdminRole() || !Yii::$app->user->hasAdminRole() || !Yii::$app->user->hasMakerRole() || !Yii::$app->user->hasVerifierRole() || !Yii::$app->user->hasStudyCenterRole()) {
         //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         // }
+        if (!Yii::$app->user->can(AuthItem::QUEUE_TRANSACTION)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $guid = Yii::$app->request->post('guid');
         if (empty($guid)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
@@ -1683,6 +1686,9 @@ class StudentController extends \backend\controllers\AdminController
     
     public function actionQueueReference()
     {
+        if (!Yii::$app->user->can(AuthItem::QUEUE_REFERANCE)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         if (!Yii::$app->user->hasMakerRole() 
                 && !Yii::$app->user->hasOnDemandMakerRole() 
                 && !Yii::$app->user->hasSubAdminRole() 
