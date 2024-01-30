@@ -4,19 +4,18 @@ use common\models\AuthItem;
 
 $masterPermissions = AuthItem::getMasterPermissionArr();
 ?>
-<?php
-$i = 1;
-foreach($masterPermissions as $master => $permissions): ?>
-
 
 <div class="col-12">
     <div class="adm-basicBlock white">
         <div class="adm-c-accordion withIcon withArrow IconSize20 infoBg colorLight">
-        <div id="accordion8" class="according">
-            <div class="card">
+            <div id="accordion8" class="according">
+                <?php
+                $i = 1;
+                foreach($masterPermissions as $master => $permissions): ?>
+                <div class="card">
                     <div class="card-header">
                     <a class="card-link" data-toggle="collapse" href="#accordionV81<?=$i?>"><strong><?=ucwords(strtolower(str_replace('_', ' ', $master)))?>(s)</strong>
-                     </a>
+                        </a>
                     </div>                        
                     <div id="accordionV81<?=$i?>" class="collapse" data-parent="#accordion8<?=$i?>">
                         <div class="card-body">
@@ -35,10 +34,10 @@ foreach($masterPermissions as $master => $permissions): ?>
                         </div>
                     </div>
                 </div>
+                <?php 
+                $i++;
+                endforeach; ?>
             </div>                     
         </div>
     </div>
 </div>
-<?php 
-$i++;
-endforeach; ?>
