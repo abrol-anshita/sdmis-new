@@ -117,6 +117,16 @@ $this->registerJs('UserController.permission();');
         }
     ?>
 
+
+    <div class="row">
+        <div class="col-12 mb-3"><h2>Permission<h2></div>
+        
+    </div>
+
+    
+
+
+
         <div class="row">
             <?= $this->render('_master-permission.php', ['selectedPermission' => $selectedPermission]) ?>
             <?= $this->render('_user-permission.php', ['selectedPermission' => $selectedPermission]) ?>
