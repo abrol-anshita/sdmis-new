@@ -55,7 +55,7 @@ class RegistrationController extends BaseApiController
             $model->stream_code = \common\models\Stream::STREAM_1CODE;
             $model->enrollment_no = null;
             $streamCode = \common\models\Stream::STREAM_1CODE;
-            $blockCode = \common\models\Block::BLOCK_1CODE;
+            $blockCode = \common\models\Block::BLOCK_2CODE;
             if ($postParams['course_code'] == 5) {
                 $streamCode = \common\models\Stream::STREAM_5CODE;
                 $blockCode = \common\models\Block::STREAM_5BLOCK_1_CODE;
@@ -64,7 +64,7 @@ class RegistrationController extends BaseApiController
                 "stream_code" => $streamCode,
                 "block_code" => $blockCode,
                 "regional_code" => $postParams['regional_code'] ?? null,
-                "academic_year" => \common\models\AcademicYear::ACADEMIC_YEAR_2022,
+                "academic_year" => \common\models\AcademicYear::ACADEMIC_YEAR_2023,
                 "course_code" => $postParams['course_code'],
                 'trade_id' => (isset($postParams['trade_id']) ? $postParams['trade_id']: null),
                 "existing_learner" => 0,
@@ -72,7 +72,7 @@ class RegistrationController extends BaseApiController
                 "reference_no" => null,
                 "command_id" => null,
                 "other_identity_name" => null,
-                "is_special_category" => Student::SPECIAL_CATEGORY_ITI,
+                "is_special_category" => Student::SPECIAL_CATEGORY_ITI_ODISHA,
                 "identity_type" => $postParams['identity_type'],
                 "identity_no" => $postParams['identity_no'],
                 "state_code" => $postParams['state_code'] ?? null,

@@ -84,6 +84,7 @@ class Student extends BaseStudent implements IdentityInterface
     const SPECIAL_CATEGORY_AGNIVEER_ID_ARMY = 18;
     const SPECIAL_CATEGORY_AGNIVEER_ID_NAVY = 19;
     const SPECIAL_CATEGORY_AGNIVEER_ID_AIRFORCE = 20;
+    const SPECIAL_CATEGORY_ITI_ODISHA = 21;
     const IS_TOC_YES = 1;
     const IS_TOC_NO = 0;
     const PREVIOS_QUAL_STATUS_PASS = 1;
