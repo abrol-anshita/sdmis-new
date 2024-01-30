@@ -30,7 +30,6 @@ class RegistrationController extends BaseApiController
         if (!Yii::$app->request->isPost) {
             return $this->failedResponse('ERR001', 'Invalid Request Method');
         }
-        $this->setPostData();
         $transaction = Yii::$app->db->beginTransaction();
         try {
             $postParams = \Yii::$app->request->post();
