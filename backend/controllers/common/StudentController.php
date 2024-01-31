@@ -1594,6 +1594,9 @@ class StudentController extends \backend\controllers\AdminController
     
     public function actionQrcode($params)
     {
+        if (!Yii::$app->user->can(AuthItem::QR_CODE)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         if(empty($params)){
             return;
         }
@@ -2122,6 +2125,9 @@ class StudentController extends \backend\controllers\AdminController
     
     public function actionSchedule($transactionId)
     {
+        if (!Yii::$app->user->can(AuthItem::SCHEDULE)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $transactionModel = Transaction::findByTransactionId($transactionId, [
             'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
         ]);
