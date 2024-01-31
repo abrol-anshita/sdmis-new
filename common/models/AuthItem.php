@@ -1982,7 +1982,7 @@ class AuthItem extends BaseAuthItem
         ->innerJoin("auth_assignment", 'auth_assignment.user_id = user.id')
         ->where('auth_assignment.item_name =:itemName', [':itemName' => $model->name])                
         ->asArray();  
-        $query->limit(5);
+
         
         if (!empty($params['username'])) {
             $query = User::find();
@@ -1998,9 +1998,9 @@ class AuthItem extends BaseAuthItem
             $query->offset($params['offset']);
         }
 
-//        if (isset($params['limit']) && $params['limit'] > 0) {
-//            $query->limit($params['limit']);
-//        }
+        if (isset($params['limit']) && $params['limit'] > 0) {
+            $query->limit($params['limit']);
+        }
 
         if (isset($params['countOnly']) && $params['countOnly']) {
             return $query->count();

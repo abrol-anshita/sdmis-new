@@ -75,7 +75,7 @@ class AuthItemController extends AdminController
         $recordCountParams['countOnly'] = true;
         $recordCountAll = \common\models\AuthItem::getUsers($recordCountParams,$model);
         
-         $pages = new \yii\data\Pagination(['totalCount' => $recordCountAll, 'pageSize' => \Yii::$app->params['paginationLimit']]);
+         $pages = new \yii\data\Pagination(['totalCount' => $recordCountAll, 'pageSize' => 10]);
          //echo "<pre>";print_r($pages);exit;
         $params['offset'] = $pages->offset;
         $params['limit'] = $pages->limit;
