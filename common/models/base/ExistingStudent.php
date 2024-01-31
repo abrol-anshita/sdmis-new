@@ -109,11 +109,12 @@ use Yii;
  * @property string|null $OLRES4
  * @property string|null $TOT_RES
  * @property string|null $STRM
- * @property string|null $YEAR
+ * @property int|null $YEAR
  * @property string|null $ExamValidUpto
  * @property string|null $ODESValidUpto
  * @property string|null $PREX
  * @property int|null $is_tma_student
+ * @property int|null $is_register
  *
  * @property ListType $disability
  * @property ListType $disadvantagedGroup
@@ -138,7 +139,7 @@ class ExistingStudent extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [['DTCODE', 'STCODE', 'social_class_id', 'disability_id', 'disadvantaged_group_id', 'is_exserviceman', 'is_tma_student'], 'integer'],
+            [['DTCODE', 'STCODE', 'social_class_id', 'disability_id', 'disadvantaged_group_id', 'is_exserviceman', 'YEAR', 'is_tma_student', 'is_register'], 'integer'],
             [['PIN', 'SEX', 'ORPHAN', 'BACK_CLASS', 'COURSE', 'MEDIUM', 'M_TONGUE', 'NATIONAL', 'RELIGION', 'EDU_QUA', 'EDU_QUA_F', 'EDU_QUA_M', 'CTY_VILL', 'GEO_GRA', 'EMP', 'EXTRA_CU', 'INCOME', 'YR_PASS_X', 'ADM_FEE', 'LATE_FEE', 'TOC_FEE', 'TOT_FEE'], 'number'],
             [['BDATE', 'DRAFT_DATE', 'CONF_DATE'], 'safe'],
             [['REGION', 'BOARD_TOC'], 'string', 'max' => 5],
@@ -153,7 +154,7 @@ class ExistingStudent extends \yii\db\ActiveRecord
             [['MOBILE', 'MODE_PAY'], 'string', 'max' => 15],
             [['SUBJECT1', 'SUBJECT2', 'SUBJECT3', 'SUBJECT4', 'SUBJECT5', 'ADDSUB1', 'ADDSUB2', 'OLSUB1', 'OLMR11', 'OLMR31', 'OLTOT1', 'OLSUB2', 'OLMR12', 'OLMR32', 'OLTOT2', 'OLSUB3', 'OLMR13', 'OLMR33', 'OLTOT3', 'OLSUB4', 'OLMR14', 'OLMR34', 'OLTOT4'], 'string', 'max' => 3],
             [['EXT_STAT_1', 'EXT_STAT_2', 'EXT_STAT_3', 'EXT_STAT_4', 'EXT_STAT_5', 'EXT_STAT_6', 'EXT_STAT_7', 'TOT_RES'], 'string', 'max' => 2],
-            [['BOARD_CODE', 'YR_EXAM', 'STRM', 'YEAR'], 'string', 'max' => 4],
+            [['BOARD_CODE', 'YR_EXAM', 'STRM'], 'string', 'max' => 4],
             [['BOARD', 'DRAFT_NO'], 'string', 'max' => 20],
             [['BNK_NAME'], 'string', 'max' => 60],
             [['RE_ADM', 'OLRES1', 'OLRES2', 'OLRES3', 'OLRES4'], 'string', 'max' => 1],
@@ -277,6 +278,7 @@ class ExistingStudent extends \yii\db\ActiveRecord
             'ODESValidUpto' => 'Odes Valid Upto',
             'PREX' => 'Prex',
             'is_tma_student' => 'Is Tma Student',
+            'is_register' => 'Is Register',
         ];
     }
 

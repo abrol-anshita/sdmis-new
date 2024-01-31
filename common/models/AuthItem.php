@@ -165,6 +165,11 @@ class AuthItem extends BaseAuthItem
     const EXISTING_STUDENT_ADD = 'EXISTING_STUDENT_ADD';
     const EXISTING_STUDENT_EDIT = 'EXISTING_STUDENT_EDIT';
     const EXISTING_STUDENT_DELETE = 'EXISTING_STUDENT_DELETE';
+    const EXISTING_STUDENT_TMA_LIST = 'EXISTING_STUDENT_TMA_LIST';
+    const EXISTING_STUDENT_UPDATE_TMA_MARKS = 'EXISTING_STUDENT_UPDATE_TMA_MARKS';
+    const EXISTING_STUDENT_BULK_FREEZE_TMA = 'EXISTING_STUDENT_BULK_FREEZE_TMA';
+    const EXISTING_STUDENT_EXPORT_TMA = 'EXISTING_STUDENT_EXPORT_TMA';
+    const EXISTING_STUDENT_PRINT_TMA = 'EXISTING_STUDENT_PRINT_TMA';
     const MEDIA = 'MEDIA';
     const MEDIA_VIEW = 'MEDIA_VIEW';
     const MEDIA_ADD = 'MEDIA_ADD';
@@ -187,7 +192,11 @@ class AuthItem extends BaseAuthItem
     const SUBJECT_EXPERT_NAME_REPORT = 'SUBJECT_EXPERT_NAME_REPORT';
     const STUDY_CENTER_WISE_REPORT = 'STUDY_CENTER_WISE_REPORT';
     const SUBJECT_AND_SUBJECT_EXPERT_NAME_REPORT_STUDENT_WISE = 'SUBJECT_AND_SUBJECT_EXPERT_NAME_REPORT_STUDENT_WISE';
-    
+    const TMA_REPORT_SUBJECT_WISE = 'TMA_REPORT_SUBJECT_WISE';
+    const STUDENT_TMA_SUBJECT_WISE = 'STUDENT_TMA_SUBJECT_WISE';
+    const SUBJECT_WISE_NUMBER_OF_STUDENTS_REPORT = 'SUBJECT_WISE_NUMBER_OF_STUDENTS_REPORT';
+    const TMA_STATUS_REPORT = 'TMA_STATUS_REPORT';
+        
     const FEES = 'FEES';
     const FEES_VIEW = 'FEES_VIEW';
     const FEES_ADD = 'FEES_ADD';
@@ -316,6 +325,8 @@ class AuthItem extends BaseAuthItem
     const STUDY_CENTER_RENEWAL = 'STUDY_CENTER_RENEWAL';
     const STUDY_CENTER_SHORT_FEE = 'STUDY_CENTER_SHORT_FEE';
     const STUDY_CENTER_ACCREDITATION_SAVE = 'STUDY_CENTER_ACCREDITATION_SAVE';
+    const STUDY_CENTER_ADD_PCP_CALANDER = 'STUDY_CENTER_ADD_PCP_CALANDER';
+    const STUDY_CENTER_ADD_PCP_STUDENT = 'STUDY_CENTER_ADD_PCP_STUDENT';
     const RESET_STUDY_CENTER_PASSWORD = 'RESET_STUDY_CENTER_PASSWORD';
     
     const SUBJECT_EXPERT = 'SUBJECT_EXPERT_PERMISSION';
@@ -366,6 +377,22 @@ class AuthItem extends BaseAuthItem
     const STUDENT_ESERVICE_COMMENT = 'STUDENT_ESERVICE_COMMENT';
     const STUDENT_ESERVICE_ACTIVITY = 'STUDENT_ESERVICE_ACTIVITY';
     const STUDENT_ESERVICE_HISTORY = 'STUDENT_ESERVICE_HISTORY';
+    const VERIFY_ESERVICE_REQUEST = 'VERIFY_ESERVICE_REQUEST';
+    const REVERIFY_ESERVICE_REQUEST = 'REVERIFY_ESERVICE_REQUEST';
+    const FINAL_VERIFY_ESERVICE_REQUEST = 'FINAL_VERIFY_ESERVICE_REQUEST';
+    const FORWARD_ESERVICE_REQUEST = 'FORWARD_ESERVICE_REQUEST';
+    const REJECT_ESERVICE_REQUEST = 'REJECT_ESERVICE_REQUEST';
+    const MOVE_TO_PENDING_REQUEST = 'MOVE_TO_PENDING_REQUEST';
+    const APPROVE_ESERVICE_REQUEST = 'APPROVE_ESERVICE_REQUEST';
+    const MARK_MASTERNAME = 'MARK_MASTERNAME';
+    const EXPORT_ADDRESS_ESERVICE = 'EXPORT_ADDRESS_ESERVICE';
+    const EXPORT_ESERVICE = 'EXPORT_ESERVICE';
+    const FORWARD_TO_COMPUTER_UNIT_ESERVICE_REQUEST = 'FORWARD_TO_COMPUTER_UNIT_ESERVICE_REQUEST';
+    const CALL_STUDENT_ESERVICEC = 'CALL_STUDENT_ESERVICEC';
+    const BULK_APPROVE_ESERVICE = 'BULK_APPROVE_ESERVICE';
+    const SEND_MESSAGE_ESERVICE = 'SEND_MESSAGE_ESERVICE';
+    const SEND_EMAIL_ESERVICE = 'SEND_EMAIL_ESERVICE';
+    const PRINT_FORM_STUDENT_ESERVICE = 'PRINT_FORM_STUDENT_ESERVICE';
     
     
     const EVENT = 'EVENT';
@@ -377,10 +404,18 @@ class AuthItem extends BaseAuthItem
     const AWARD_ENTRY = 'AWARD_ENTRY';
     const AWARD_ENTRY_VIEW = 'AWARD_ENTRY_VIEW';
     const IMPORT_AWARD_ENTRY = 'IMPORT_AWARD_ENTRY';
-    const AWARD_ENTRY_EDIT = 'AWARD_ENTRY_EDIT';
+    const AWARD_ENTRY_SAVE = 'AWARD_ENTRY_SAVE';
     const AWARD_ENTRY_DELETE = 'AWARD_ENTRY_DELETE';
     const AWARD_ENTRY_STATUS = 'AWARD_ENTRY_STATUS';
     const AWARD_ENTRY_PRINT = 'AWARD_ENTRY_PRINT';
+    const AWARD_ENTRY_EXPORT = 'AWARD_ENTRY_EXPORT';
+    const AWARD_ENTRY_ADD_MARKS ='AWARD_ENTRY_ADD_MARKS';
+
+    const BULK_TRANSACTION = 'BULK_TRANSACTION';
+    const BULK_TRANSACTION_VIEW = 'BULK_TRANSACTION_VIEW';
+    const BULK_TRANSACTION_SCHEDULAR = 'BULK_TRANSACTION_SCHEDULAR';
+    const BULK_TRANSACTION_VIEW_DETAILS = 'BULK_TRANSACTION_VIEW_DETAILS';
+    const BULK_TRANSACTION_CHECK_STATUS = 'BULK_TRANSACTION_CHECK_STATUS';
 
     const DASHBOARD_NOTIFICATION = 'DASHBOARD_NOTIFICATION';
     const DASHBOARD_NOTIFICATION_VIEW = 'DASHBOARD_NOTIFICATION_VIEW';
@@ -438,6 +473,8 @@ class AuthItem extends BaseAuthItem
     const STUDENT_PHOTO = 'STUDENT_PHOTO';
     const STUDENT_RESULT_ENTRY = 'STUDENT_RESULT_ENTRY';
     const STUDENT_RESULT_SUMMARY = 'STUDENT_RESULT_SUMMARY';
+    const STUDENT_RESULT_DETAILS = 'STUDENT_RESULT_DETAILS';
+    const OBE_RESULT_REPORT = 'OBE_RESULT_REPORT';
     const STUDENT_ACTIVITY_REPORT = 'STUDENT_ACTIVITY_REPORT';
     const STUDENT_SEND_MESSAGE = 'STUDENT_SEND_MESSAGE';
     const STUDENT_SEND_EMAIL = 'STUDENT_SEND_EMAIL';
@@ -458,6 +495,23 @@ class AuthItem extends BaseAuthItem
     const RC_AND_AI_WISE_RE_ALLOCATE_TMA = 'RC_AND_AI_WISE_RE_ALLOCATE_TMA';
     const TMA_STUDENT_RE_ALLOCATION_SUBJECT_LIST = 'TMA_STUDENT_RE_ALLOCATION_SUBJECT_LIST';
     const STUDENT_TMA_LATE_FEE_RECIEVED_LIST = 'STUDENT_TMA_LATE_FEE_RECIEVED_LIST';
+    const STUDENT_IS_TMA_CHECKED = 'STUDENT_IS_TMA_CHECKED';
+    const STUDENT_UPDATE_TMA_MARKS = 'STUDENT_UPDATE_TMA_MARKS';
+    const STUDENT_BULK_TMA_FREEZE = 'STUDENT_BULK_TMA_FREEZE';
+    const STUDENT_BULK_RECEIVE_TMA = 'STUDENT_BULK_RECEIVE_TMA';
+    const STUDENT_EXPORT_TMA = 'STUDENT_EXPORT_TMA';
+    const STUDENT_EXPORT_PREVIOUS_TMA = 'STUDENT_EXPORT_PREVIOUS_TMA';
+    const STUDENT_EXPORT_LATE_TMA = 'STUDENT_EXPORT_LATE_TMA';
+    const STUDENT_REALLOCATE_TMA = 'STUDENT_REALLOCATE_TMA';
+    const STUDENT_ALLOCATE_TMA = 'STUDENT_ALLOCATE_TMA';
+    const BULK_UNALLOCATE_STUDENT_TMA = 'BULK_UNALLOCATE_STUDENT_TMA';
+    const STUDENT_EXPORT_ALLOCATED_AND_UNEVALUATED_TMA = 'STUDENT_EXPORT_ALLOCATED_AND_UNEVALUATED_TMA';
+    const STUDENT_ALLOCATED_AND_UNEVALUATED_TMA = 'STUDENT_ALLOCATED_AND_UNEVALUATED_TMA';
+    const LOAD_STUDY_CENTRE_MODAL = 'LOAD_STUDY_CENTRE_MODAL';
+    const FIND_STUDY_CENTRE = 'FIND_STUDY_CENTRE';
+    const SAVE_STUDY_CENTRE = 'SAVE_STUDY_CENTRE';
+    const STUDENT_DELETE_STUDY_CENTRE = 'STUDENT_DELETE_STUDY_CENTRE';
+    const STUDENT_UNPAID_DELETE = 'STUDENT_UNPAID_DELETE';
     
     const VIDEO_GALLERY = 'VIDEO_GALLERY';
     const VIDEO_GALLERY_VIEW = 'VIDEO_GALLERY_VIEW';
@@ -596,7 +650,7 @@ class AuthItem extends BaseAuthItem
     
     const MODULE_REGIONAL = 'MODULE_REGIONAL';
     const REGIONAL_STUDY_CENTER = 'REGIONAL_STUDY_CENTER';
-    const PUBLIC_EXAM_CENTER = 'PUBLIC_EXAM_CENTER';
+    const PUBLIC_EXAM_CENTER = 'PUBLIC_EXAM_CENTER_PERMISSION';
     const SUB_EXAM_CENTER = 'SUB_EXAM_CENTER';
     const REGIONAL_VIEW = 'REGIONAL_VIEW';
     
@@ -612,7 +666,7 @@ class AuthItem extends BaseAuthItem
     const PCP_HALL_TICKET = 'PCP_HALL_TICKET';
 
     const TMA = 'TMA';
-    const TOC_MANAGER = 'TOC_MANAGER';
+    const TOC_MANAGER = 'TOC_MANAGER_PERMISSION';
     const USER_ACTIVITY = 'USER_ACTIVITY';
     
     const MODULE_NEPIA_CHECKER = 'MODULE_NEPIA_CHECKER';
@@ -695,10 +749,19 @@ class AuthItem extends BaseAuthItem
     const ATTENDANCE_DOWNLOAD = 'ATTENDANCE_DOWNLOAD';
     const DOWNLOAD_ATTENDANCE = 'DOWNLOAD_ATTENDANCE';
     const ATTENDANCE_EXPORT = 'ATTENDANCE_EXPORT';
+    const ATTENDANCE_FREEZE = 'ATTENDANCE_FREEZE';
     
     const MODULE_ATTENDANCE_SHEET = 'MODULE_ATTENDANCE_SHEET';
     const ATTENDANCE_SHEET_PRACTICAL = 'ATTENDANCE_SHEET_PRACTICAL';
     const ATTENDANCE_SHEET_PRINT_PRACTICAL = 'ATTENDANCE_SHEET_PRINT_PRACTICAL';
+
+    const CENTRE_REGISTRATION ='CENTRE_REGISTRATION';
+    const CENTRE_REGISTRATION_VIEW = 'CENTRE_REGISTRATION_VIEW';
+    const CENTRE_REGISTRATION_PRINT_FORM = 'CENTRE_REGISTRATION_PRINT_FORM';
+    const CENTRE_REGISTRATION_DELETE = 'CENTRE_REGISTRATION_DELETE';
+    const CENTRE_REGISTRATION_BULK_STATUS_UPDATE = 'CENTRE_REGISTRATION_BULK_STATUS_UPDATE';
+    const CENTRE_REGISTRATION_CHANGE_PASSWORD ='CENTRE_REGISTRATION_CHANGE_PASSWORD';
+    const CENTRE_REGISTRATION_AUTO_LOGIN = 'CENTRE_REGISTRATION_AUTO_LOGIN';
  
     public function behaviors()
     {
@@ -983,6 +1046,11 @@ class AuthItem extends BaseAuthItem
                 self::EXISTING_STUDENT_ADD => ucwords(strtolower(str_replace('_', ' ', self::EXISTING_STUDENT_ADD))),
                 self::EXISTING_STUDENT_EDIT => ucwords(strtolower(str_replace('_', ' ', self::EXISTING_STUDENT_EDIT))),
                 self::EXISTING_STUDENT_DELETE => ucwords(strtolower(str_replace('_', ' ', self::EXISTING_STUDENT_DELETE))),
+                self::EXISTING_STUDENT_TMA_LIST => ucwords(strtolower(str_replace('_', ' ', self::EXISTING_STUDENT_TMA_LIST))),
+                self::EXISTING_STUDENT_UPDATE_TMA_MARKS => ucwords(strtolower(str_replace('_', ' ', self::EXISTING_STUDENT_UPDATE_TMA_MARKS))),
+                self::EXISTING_STUDENT_BULK_FREEZE_TMA => ucwords(strtolower(str_replace('_', ' ', self::EXISTING_STUDENT_BULK_FREEZE_TMA))),
+                self::EXISTING_STUDENT_EXPORT_TMA => ucwords(strtolower(str_replace('_', ' ', self::EXISTING_STUDENT_EXPORT_TMA))),
+                self::EXISTING_STUDENT_PRINT_TMA => ucwords(strtolower(str_replace('_', ' ', self::EXISTING_STUDENT_PRINT_TMA))),
             ],
             self::MEDIA => [
                 self::MEDIA => ucwords(strtolower(str_replace('_', ' ', self::MEDIA))),
@@ -1008,8 +1076,12 @@ class AuthItem extends BaseAuthItem
                 self::SUBJECT_EXPERT_NAME_REPORT => ucwords(strtolower(str_replace('_', ' ', self::SUBJECT_EXPERT_NAME_REPORT))),
                 self::STUDY_CENTER_WISE_REPORT => ucwords(strtolower(str_replace('_', ' ', self::STUDY_CENTER_WISE_REPORT))),
                 self::SUBJECT_AND_SUBJECT_EXPERT_NAME_REPORT_STUDENT_WISE => ucwords(strtolower(str_replace('_', ' ', self::SUBJECT_AND_SUBJECT_EXPERT_NAME_REPORT_STUDENT_WISE))),
-
-            ],
+                self::TMA_REPORT_SUBJECT_WISE => ucwords(strtolower(str_replace('_', ' ', self::TMA_REPORT_SUBJECT_WISE))),
+                self::STUDENT_TMA_SUBJECT_WISE => ucwords(strtolower(str_replace('_', ' ', self::STUDENT_TMA_SUBJECT_WISE))),
+                self::SUBJECT_WISE_NUMBER_OF_STUDENTS_REPORT => ucwords(strtolower(str_replace('_', ' ', self::SUBJECT_WISE_NUMBER_OF_STUDENTS_REPORT))),
+                self::TMA_STATUS_REPORT => ucwords(strtolower(str_replace('_', ' ', self::TMA_STATUS_REPORT))),
+                
+                ],
             self::ACCOUNT_HEAD => [
                 self::ACCOUNT_HEAD => ucwords(strtolower(str_replace('_', ' ', self::ACCOUNT_HEAD))),
                 self::ACCOUNT_HEAD_VIEW => ucwords(strtolower(str_replace('_', ' ', self::ACCOUNT_HEAD_VIEW))),
@@ -1143,6 +1215,7 @@ class AuthItem extends BaseAuthItem
             self::CHANGE_PASSWORD_STUDENT => 'Change Password Student',
             self::TRANSACTION => 'Access Transaction Module',
             self::ADDRESS_EXPORT => 'Address Export',
+            self::ADDRESS_EXPORT_VIEW => 'Address Export View',
             self::STUDENT_ACTIVITY_VIEW => 'Student Activity View',
             self::DELETE_SUBJECTS => 'Delete Subjects',
             self::ASSIGN_USER => 'Assign User',
@@ -1155,6 +1228,8 @@ class AuthItem extends BaseAuthItem
             self::STUDENT_PHOTO => 'Student Photo',
             self::STUDENT_RESULT_ENTRY => 'Student Result Entry',
             self::STUDENT_RESULT_SUMMARY => 'Student Result Summary',
+            self::STUDENT_RESULT_DETAILS => 'Student Result Details',
+            self::OBE_RESULT_REPORT => 'OBE Result Report',
             self::STUDENT_ACTIVITY_REPORT => 'Student Activity Report',
             self::STUDENT_SEND_MESSAGE => 'Student Send Message',
             self::STUDENT_SEND_EMAIL => 'Student Send Email',
@@ -1164,16 +1239,33 @@ class AuthItem extends BaseAuthItem
             self::STUDENT_TMA_MARKS => 'Student Tma Marks',
             self::STUDENT_TMA_ARCHIEVED_LIST => 'Student Tma Archieved List',
             self::STUDENT_TMA_LATE_FEE_LIST => 'Student Tma Late Fee List',
-            self::STUDENT_TMA_RECIEVED_LIST => 'Student Tma Recieved List',
-            self::STUDENT_TMA_ARCHIVED_RECIEVED_LIST => 'Student Tma Archieved Recieved List',
-            self::STUDENT_TMA_LATE_FEE_RECIEVED_LIST => 'Student Tma Late Fee Recieved List',
+            self::STUDENT_TMA_RECIEVED_LIST => 'Student Tma received List',
+            self::STUDENT_TMA_ARCHIVED_RECIEVED_LIST => 'Student Tma Archieved received List',
+            self::STUDENT_TMA_LATE_FEE_RECIEVED_LIST => 'Student Tma Late Fee received List',
+            self::STUDENT_IS_TMA_CHECKED => 'Student Is TMA Checked',
+            self::STUDENT_UPDATE_TMA_MARKS => 'Student Update TMA Marks',
+            self::STUDENT_BULK_TMA_FREEZE => 'Student Bulk TMA Freeze',
+            self::STUDENT_BULK_RECEIVE_TMA => 'Student Bulk receive TMA',
+            self::STUDENT_EXPORT_TMA => 'Student Export TMA',
+            self::STUDENT_EXPORT_PREVIOUS_TMA => 'Student Export Previous TMA',
+            self::STUDENT_REALLOCATE_TMA => 'Student ReAllocate TMA',
+            self::STUDENT_ALLOCATE_TMA => 'Student Allocate TMA',
+            self::STUDENT_ALLOCATED_AND_UNEVALUATED_TMA => 'Student Allocated And Unevaluated TMA',
+            self::STUDENT_EXPORT_ALLOCATED_AND_UNEVALUATED_TMA => 'Student Export Allocated And Unevaluated TMA',
+            self::BULK_UNALLOCATE_STUDENT_TMA => 'Bulk Unallocate Student TMA',
+            self::STUDENT_EXPORT_LATE_TMA => 'Student Export Late TMA',
             self::STUDENT_TMA_REPORT => 'Student Tma Report',
             self::STUDENT_TMA_PREVIOUS_REPORT => 'Student Tma Previous Report',
             self::STUDENT_TMA_LATE_FEE_REPORT => 'Student Tma Late Fee Report',
             self::STUDENT_TMA_SUBJECT_LIST => 'Student Tma Subject List',
             self::STUDENT_TMA_MAPPED_SUBJECT_LIST => 'Student Tma Mapped Subject List',
             self::RC_AND_AI_WISE_RE_ALLOCATE_TMA => 'Rc and Ai Wise Reallocate Tma',
-            self::TMA_STUDENT_RE_ALLOCATION_SUBJECT_LIST => 'Tma Student Reallocation Subject List'
+            self::TMA_STUDENT_RE_ALLOCATION_SUBJECT_LIST => 'Tma Student Reallocation Subject List',
+            self::LOAD_STUDY_CENTRE_MODAL => 'Load Study Centre Modal',
+            self::FIND_STUDY_CENTRE => 'Find Study Centre',
+            self::SAVE_STUDY_CENTRE => 'Save Study Centre',
+            self::STUDENT_DELETE_STUDY_CENTRE => 'Delete Study Centre',
+            self::STUDENT_UNPAID_DELETE => 'Student Unpaid Delete',
         ];
 
         return !empty($key) ? $permission[$key] : $permission;
@@ -1197,7 +1289,23 @@ class AuthItem extends BaseAuthItem
             self::STUDENT_ESERVICE_COMMENT => 'Student Eservice Comment',
             self::STUDENT_ESERVICE_ACTIVITY => 'Student Eservice Activity',
             self::STUDENT_ESERVICE_HISTORY => 'Student Eservice History',
-            self::STUDENT_ESERVICE_VIEW => 'Student Eservice View'
+            self::STUDENT_ESERVICE_VIEW => 'Student Eservice View',
+            self::VERIFY_ESERVICE_REQUEST => 'VERIFY ESERVICE REQUEST',
+            self::REVERIFY_ESERVICE_REQUEST => 'REVERIFY ESERVICE REQUEST',
+            self::FINAL_VERIFY_ESERVICE_REQUEST => 'FINAL VERIFY ESERVICE REQUEST',
+            self::FORWARD_ESERVICE_REQUEST => 'FORWARD ESERVICE REQUEST',
+            self::REJECT_ESERVICE_REQUEST => 'REJECT ESERVICE REQUEST',
+            self::MOVE_TO_PENDING_REQUEST => 'MOVE TO PENDING REQUEST',
+            self::APPROVE_ESERVICE_REQUEST => 'APPROVE ESERVICE REQUEST',
+            self::EXPORT_ESERVICE => 'EXPORT ESERVICE',
+            self::FORWARD_TO_COMPUTER_UNIT_ESERVICE_REQUEST => 'FORWARD TO COMPUTER UNIT ESERVICE REQUEST',
+            self::CALL_STUDENT_ESERVICEC => 'CALL STUDENT ESERVICEC',
+            self::BULK_APPROVE_ESERVICE => 'BULK APPROVE ESERVICE',
+            self::SEND_MESSAGE_ESERVICE => 'SEND MESSAGE ESERVICE',
+            self::SEND_EMAIL_ESERVICE => 'SEND EMAIL ESERVICE',
+            self::PRINT_FORM_STUDENT_ESERVICE => 'PRINT FORM STUDENT ESERVICE',
+            self::MARK_MASTERNAME => 'MARK MASTERNAME',
+            self::EXPORT_ADDRESS_ESERVICE => 'EXPORT ADDRESS ESERVICE',
         ];
 
         return !empty($key) ? $permission[$key] : $permission;
@@ -1208,11 +1316,26 @@ class AuthItem extends BaseAuthItem
         $permission = [
             self::AWARD_ENTRY => 'AWARD ENTRY',
             self::AWARD_ENTRY_VIEW => 'AWARD ENTRY VIEW',
-            self::AWARD_ENTRY_EDIT => 'AWARD ENTRY EDIT',
+            self::AWARD_ENTRY_SAVE => 'AWARD ENTRY SAVE',
             self::AWARD_ENTRY_DELETE => 'AWARD ENTRY DELETE',
             self::AWARD_ENTRY_STATUS => 'AWARD ENTRY STATUS',
             self::AWARD_ENTRY_PRINT => 'AWARD ENTRY PRINT',
             self::IMPORT_AWARD_ENTRY => 'IMPORT AWARD ENTRY',
+            self::AWARD_ENTRY_EXPORT => 'AWARD ENTRY EXPORT',
+            self::AWARD_ENTRY_ADD_MARKS => 'AWARD ENTRY ADD MARKS',
+        ];
+
+        return !empty($key) ? $permission[$key] : $permission;
+    }
+
+    public static function getBulkTransactionPermissionArr($key = null)
+    {
+        $permission = [
+            self::BULK_TRANSACTION => 'BULK TRANSACTION',
+            self::BULK_TRANSACTION_VIEW => 'BULK TRANSACTION VIEW',
+            self::BULK_TRANSACTION_SCHEDULAR => 'BULK TRANSACTION SCHEDULAR',
+            self::BULK_TRANSACTION_VIEW_DETAILS => 'BULK TRANSACTION VIEW DETAILS',
+            self::BULK_TRANSACTION_CHECK_STATUS => 'BULK TRANSACTION CHECK STATUS',
         ];
 
         return !empty($key) ? $permission[$key] : $permission;
@@ -1560,6 +1683,21 @@ class AuthItem extends BaseAuthItem
         return !empty($key) ? $permission[$key] : $permission;
     }
 
+    public static function getCentreRegistrationPermissionArr($key = null)
+    {
+        $permission = [
+            self::CENTRE_REGISTRATION => 'CENTRE REGISTRATION',
+            self::CENTRE_REGISTRATION_VIEW => 'CENTRE REGISTRATION VIEW',
+            self::CENTRE_REGISTRATION_PRINT_FORM => 'CENTRE REGISTRATION PRINT FORM',
+            self::CENTRE_REGISTRATION_DELETE => 'CENTRE REGISTRATION DELETE',
+            self::CENTRE_REGISTRATION_BULK_STATUS_UPDATE => 'CENTRE REGISTRATION BULK STATUS UPDATE',
+            self::CENTRE_REGISTRATION_CHANGE_PASSWORD => 'CENTRE REGISTRATION CHANGE PASSWORD',
+            self::CENTRE_REGISTRATION_AUTO_LOGIN => 'CENTRE REGISTRATION AUTO LOGIN',
+        ];
+
+        return !empty($key) ? $permission[$key] : $permission;
+    }
+
     public static function getModulePermissionArr($key = null)
     {
         $permission = [
@@ -1736,8 +1874,9 @@ class AuthItem extends BaseAuthItem
                 self::ATTENDANCE_VIEW => ucwords(strtolower(str_replace('_', ' ', self::ATTENDANCE_VIEW))),
                 self::ATTENDANCE_MARKED => ucwords(strtolower(str_replace('_', ' ', self::ATTENDANCE_MARKED))),
                 self::ATTENDANCE_DOWNLOAD => ucwords(strtolower(str_replace('_', ' ', self::ATTENDANCE_DOWNLOAD))),
-                self::DOWNLOAD_ATTENDANCE => ucwords(strtolower(str_replace('_', ' ', self::ATTENDANCE_VIEW))),
+                self::DOWNLOAD_ATTENDANCE => ucwords(strtolower(str_replace('_', ' ', self::DOWNLOAD_ATTENDANCE))),
                 self::ATTENDANCE_EXPORT => ucwords(strtolower(str_replace('_', ' ', self::ATTENDANCE_EXPORT))),
+                self::ATTENDANCE_FREEZE => ucwords(strtolower(str_replace('_', ' ', self::ATTENDANCE_FREEZE))),
             ],
             self::MODULE_ATTENDANCE_SHEET => [
                 self::MODULE_ATTENDANCE_SHEET => ucwords(strtolower(str_replace('_', ' ', self::MODULE_ATTENDANCE_SHEET))),
@@ -1760,6 +1899,8 @@ class AuthItem extends BaseAuthItem
                 self::STUDY_CENTER_PAYMENT_RECEIPT => ucwords(strtolower(str_replace('_', ' ', self::STUDY_CENTER_PAYMENT_RECEIPT))),
                 self::STUDY_CENTER_VIEW_PAYMENT_HISTORY_DETAILS => ucwords(strtolower(str_replace('_', ' ', self::STUDY_CENTER_VIEW_PAYMENT_HISTORY_DETAILS))),
                 self::STUDY_CENTER_PCP_CALENDAR_DELETE => ucwords(strtolower(str_replace('_', ' ', self::STUDY_CENTER_PCP_CALENDAR_DELETE))),
+                self::STUDY_CENTER_ADD_PCP_CALANDER => ucwords(strtolower(str_replace('_', ' ', self::STUDY_CENTER_ADD_PCP_CALANDER))),
+                self::STUDY_CENTER_ADD_PCP_STUDENT => ucwords(strtolower(str_replace('_', ' ', self::STUDY_CENTER_ADD_PCP_STUDENT))),
                 self::STUDY_CENTER_RENEWAL => ucwords(strtolower(str_replace('_', ' ', self::STUDY_CENTER_RENEWAL))),
                 self::STUDY_CENTER_SHORT_FEE => ucwords(strtolower(str_replace('_', ' ', self::STUDY_CENTER_SHORT_FEE))),
                 self::STUDY_CENTER_ACCREDITATION_SAVE => ucwords(strtolower(str_replace('_', ' ', self::STUDY_CENTER_ACCREDITATION_SAVE))),

@@ -40,8 +40,10 @@ class StudyCenter extends BaseStudyCenter {
     const TYPE_IS_ITI = 6;
     const TYPE_SSSLSG = 7;
     const TYPE_IS_SAIED = 5;
-    const TYPE_IS_CORRECTIONHOME = 10;
+    
     const TYPE_OOSC = 8;
+    const TYPE_IS_CORRECTIONHOME = 10;
+    const TYPE_IKT = 11;
     const TYPE_AGNIVEER_ARMY = 12;
 
     
@@ -297,6 +299,34 @@ class StudyCenter extends BaseStudyCenter {
         
         if (isset($params['joinWithRegional']) && in_array($params['joinWithRegional'], ['innerJoin', 'leftJoin', 'rightJoin'])) {
             $modelAQ->{$params['joinWithRegional']}('regional', 'regional.code = study_center.regional_center_code');
+        }
+
+        if (isset($params['joinWithStudyCentreDistrict']) && in_array($params['joinWithStudyCentreDistrict'], ['innerJoin', 'leftJoin', 'rightJoin'])) {
+            $modelAQ->{$params['joinWithStudyCentreDistrict']}('district', 'district.code = study_center.district_code');
+        }
+
+        if (isset($params['joinWithStudyCentreState']) && in_array($params['joinWithStudyCentreState'], ['innerJoin', 'leftJoin', 'rightJoin'])) {
+            $modelAQ->{$params['joinWithStudyCentreState']}('state', 'state.code = study_center.state_code');
+        }
+
+        if (isset($params['joinWithStudyCentreDateSheet']) && in_array($params['joinWithStudyCentreDateSheet'], ['innerJoin', 'leftJoin', 'rightJoin'])) {
+            $modelAQ->{$params['joinWithStudyCentreDateSheet']}('study_center_datesheet', 'study_center_datesheet.study_center_id = study_center.id');
+
+            if (isset($params['SCDAcademicYear'])) {
+                $modelAQ->andWhere('study_center_datesheet.academic_year_code =:SCDAcademicYear', [':SCDAcademicYear' => $params['SCDAcademicYear']]);
+            }
+
+            if (isset($params['SCDStreamCode'])) {
+                $modelAQ->andWhere('study_center_datesheet.stream_code =:SCDStreamCode', [':SCDStreamCode' => $params['SCDStreamCode']]);
+            }
+
+            if (isset($params['SCDBlockCode'])) {
+                $modelAQ->andWhere('study_center_datesheet.block_code =:SCDBlockCode', [':SCDBlockCode' => $params['SCDBlockCode']]);
+            }
+
+            if (isset($params['joinWithMedia']) && in_array($params['joinWithMedia'], ['innerJoin', 'leftJoin', 'rightJoin'])) {
+                $modelAQ->{$params['joinWithMedia']}('media', 'media.id = study_center_datesheet.media_id');
+            }
         }
         
         if (isset($params['medium'])) {
@@ -1036,10 +1066,15 @@ class StudyCenter extends BaseStudyCenter {
             self::TYPE_IS_JAIL => 'JAIL',
             self::TYPE_IS_SPQEM => 'Madarsa',
             self::TYPE_IS_ARMY => 'NEPIA',
+            self::TYPE_IS_DISABLED => 'JSS',
             self::TYPE_IS_ITI => 'ITI',
             self::TYPE_IS_SAIED => 'SAIED',
+            self::TYPE_SSSLSG => 'Sri Sathya Sai Loka Seva Gurukulam',
+            self:: TYPE_OOSC => 'Govt Model School for OOSC',
             self::TYPE_IS_CORRECTIONHOME => 'Correction Home',
-            self:: TYPE_AGNIVEER_ARMY => 'Agniveer Army'
+            self:: TYPE_IKT => 'Indian Knowledge Tradition (IKT)',
+            self:: TYPE_AGNIVEER_ARMY => 'Agniveer Army',
+            
         ];
     }
     
@@ -1355,6 +1390,40 @@ class StudyCenter extends BaseStudyCenter {
         $awsResponse = $model->processLocalFileAndCreateNewMedia($filePath, $options);
         
         return $response = ['success' => 1, 'extension' => $extension, 'fileName' => $fileName, 'media' => $awsResponse];
+    }
+
+    public static function getOBEStudyCenterDatesheetUploadedList($regionalCenterCode, $params = [])
+    {
+        $queryParams = [
+            'selectCols' => [new \yii\db\Expression(
+                "study_center.regional_center_code RCCode, 
+                regional.name RCName,
+                study_center.code AACode, 
+                study_center.name AAName, 
+                district.name DistName, 
+                state.name StateName,
+                study_center_datesheet.media_id Media,
+                media.cdn_path CdnPath, 
+                DATE(FROM_UNIXTIME(study_center_datesheet.created_on)) UploadingDate,
+                TIME(FROM_UNIXTIME(study_center_datesheet.created_on)) UploadingTime"
+            )],
+            'joinWithRegional' => 'innerJoin',
+            'joinWithStudyCentreDistrict' => 'innerJoin',
+            'joinWithStudyCentreState' => 'innerJoin',
+            'joinWithStudyCentreDateSheet' => 'innerJoin',
+            'joinWithMedia' => 'innerJoin',
+            'SCDAcademicYear' => \common\models\AcademicYear::getActiveAcademicYearCode(\common\models\Stream::STREAM_1CODE),
+            'SCDStreamCode' => '5',
+            'SCDBlockCode' => '51',
+            'regionalCenterCode' => $regionalCenterCode,
+            'orderBy' => [
+                'study_center.regional_center_code' => SORT_ASC,
+                'study_center.code' => SORT_ASC
+            ],
+            'resultCount' => caching\ModelCache::RETURN_ALL
+        ];
+
+        return self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
     }
     
 }

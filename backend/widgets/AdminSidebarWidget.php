@@ -555,13 +555,13 @@ class AdminSidebarWidget extends Widget
                 'name' => 'Study Center',
             ];
         
-        
+            if (Yii::$app->user->hasModulePermission(Permission::REGIONAL_CENTER)) {
             $this->menu['regional'] = [
                 'icon' => 'fas fa-tv',
                 'url' => Url::toRoute(['/regional/index']),
                 'name' => 'Regional Center',
             ];
-        
+            }
         
             $this->menu['existing-student'] = [
                 'icon' => 'fas fa-tv',
@@ -1715,16 +1715,16 @@ class AdminSidebarWidget extends Widget
                         'name' => 'Study Centre Wise',
                         'target' => '_blank',
                     ],
-                    [
-                        'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/report/public-exam/recheck-report-public-exam']),
-                        'name' => 'Recheck/Re-eval Report Public Exam',
-                    ],
-                    [
-                        'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/report/public-exam/recheck-report-on-demand']),
-                        'name' => 'Recheck/Re-eval Report On-Demand',
-                    ],
+                    // [
+                    //     'icon' => 'fa fa-angle-double-right',
+                    //     'url' => Url::toRoute(['/report/public-exam/recheck-report-public-exam']),
+                    //     'name' => 'Recheck/Re-eval Report Public Exam',
+                    // ],
+                    // [
+                    //     'icon' => 'fa fa-angle-double-right',
+                    //     'url' => Url::toRoute(['/report/public-exam/recheck-report-on-demand']),
+                    //     'name' => 'Recheck/Re-eval Report On-Demand',
+                    // ],
                     [
                         'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/report/recheck-reval/recheck-report-public-exam']),
@@ -2959,7 +2959,7 @@ class AdminSidebarWidget extends Widget
                     ],
                     [
                         'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/study-center-datesheet/upload']),
+                        'url' => Url::toRoute(['/study-center-datesheet/save']),
                         'name' => 'Upload Datesheet',
                     ]
                 ],

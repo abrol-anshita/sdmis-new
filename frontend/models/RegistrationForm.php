@@ -787,6 +787,10 @@ class RegistrationForm extends \yii\base\Model
             $this->existing_learner = 0;
             $this->enrolment_no = NULL;
         }
+        if (!empty($stateList['is_special_category'])) {
+             $indexList['is_special_category'] = $stateList['is_special_category'];
+        }
+        
         if (!empty($stateList['is_special_category']) && $stateList['is_special_category'] != Student::SPECIAL_CATEGORY_NEPIA) {
             $this->command_id = NULL;
         }

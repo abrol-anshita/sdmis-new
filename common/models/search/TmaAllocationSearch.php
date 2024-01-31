@@ -67,7 +67,7 @@ class TmaAllocationSearch extends \common\models\StudentSubject
                  ->andWhere('student_subject_tma_log.student_id = student.id')
                 ->innerJoin('student', 'student.id = student_subject.student_id')
                 // ->innerJoin('study_center', 'student.study_center_id = study_center.id')
-                ->innerJoin('student_subject_tma_log', 'student_subject.subject_code = student_subject_tma_log.subject_code')
+                ->innerJoin('student_subject_tma_log', 'student_subject.subject_code = student_subject_tma_log.subject_code and student_subject.student_id = student_subject_tma_log.student_id')
                 ->innerJoin('regional', 'student.regional_code = regional.code');
                  
             if($mapped){

@@ -6,6 +6,7 @@ use common\models\AcademicYear;
 use common\models\base\DashboardNotificationLog;
 use common\models\Block;
 use common\models\caching\ModelCache;
+use common\models\Course;
 use common\models\ExistingStudent;
 use common\models\search\VideoGallerySearch;
 use common\models\search\LabPracticalSearch;
@@ -519,7 +520,7 @@ class HomeController extends AppController
             throw new \components\exceptions\AppException('No student found!!');
         }
 
-        if ($studentModel->is_exam_fee == Student::EXAM_FEE_BLOCKED) {
+        if ($isFaExam != 1 && $studentModel->is_exam_fee == Student::EXAM_FEE_BLOCKED) {
             throw new \components\exceptions\AppException('You are not eligible to pay exam fee');
         }
 
@@ -564,6 +565,7 @@ class HomeController extends AppController
         ];
         if ($isFaExam) {
             $studentSubjectParams['isPractical'] = 1;
+            $studentSubjectParams['notVocational'] = true;
         }
         $studentSubjects = StudentSubject::getStudentSubject($studentId, $studentSubjectParams);
         $alreadyPassed = [];
@@ -572,6 +574,7 @@ class HomeController extends AppController
             'notToc' => true,
             'resultStatus' => StudentSubject::IS_RESULT_PASS,
             'resultCount' => ModelCache::RETURN_ALL,
+            'courseCode' => [Course::SECONDARY, Course::SENIOR_SECONDARY]
         ]);
         if(!empty($studentSubjectsResult)){
              $alreadyPassed = array_keys($studentSubjectsResult);
@@ -657,7 +660,8 @@ class HomeController extends AppController
             $studentFeeId = StudentFee::calculateExamFee($studentId, [
                 'selectedSubjects' => $selectedSubjects,
                 'activeExamBlock' => $activeExamBlock,
-                'isFaExam' => $isFaExam
+                'isFaExam' => $isFaExam,
+                'excludeLateFee' => ($isFaExam == 1 ? true: false)
             ]);
 
             return $this->redirect(['view-exam-fee', 'guid' => $guid, 'feeId' => Yii::$app->security->hashData($studentFeeId, Yii::$app->params['hashKey']), 'isFaExam' => $isFaExam]);
@@ -1535,6 +1539,7 @@ class HomeController extends AppController
     }
     public function actionCheckStudent()
     {
+        throw new \components\exceptions\AppException('Oops!! URL IS CLOSED');
         $model = new \frontend\models\CheckStudent();
 
         if ($model->load(Yii::$app->request->queryParams) && $model->validateForm() && $model->validate()) {

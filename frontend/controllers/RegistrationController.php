@@ -208,6 +208,7 @@ class RegistrationController extends AppController
         $token = null;
         $aiUserInfo = $this->_validateAiRegistration();
         $model->is_ai_register = Student::IS_AI_REGISTER_NO;
+        $model->is_special_category = $indexList['is_special_category'];
         if (!empty($aiUserInfo)) {
             $token = $aiUserInfo['token'];
             $model->is_ai_register = Student::IS_AI_REGISTER_YES;
@@ -239,12 +240,16 @@ class RegistrationController extends AppController
                 }
             }
             
+            else if($aiUserInfo['aiType'] == StudyCenter::TYPE_IS_JAIL){
+                $model->is_special_category = Student::SPECIAL_CATEGORY_JAIL;
+            }
+           // print_r($model->is_special_category);exit;
             $userConnection = \common\models\UserConnection::findByStudyCenterId($aiUserInfo['studyCenterId']);
             if(!empty($userConnection)) {
                 $model->created_by = $userConnection['user_id'];
             }
         }
-        
+        $indexList['is_special_category'] = $model->is_special_category;
         if (!empty($this->_studentModel->guid)) {
             $courseCode = $this->_studentModel->course_code;
             $model->loadBasicDetails();
