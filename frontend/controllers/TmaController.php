@@ -309,8 +309,7 @@ class TmaController extends AppController
         $current_tma_block = $blockData['blockCode'];
         $currentDateTime = date('Y-m-d H:i:s');
         $tmaEndDate = date('Y-m-d 00:00:00', strtotime($blockData['tmaEndDate']));
-        $tmaEndDateWithLateFee = date('Y-m-d 00:00:00', strtotime($blockData['tmaWithLateFeeEndDate']));
-        
+        $tmaEndDateWithLateFee = date('Y-m-d 24:00:00', strtotime($blockData['tmaWithLateFeeEndDate']));
       
         if($currentDateTime > $tmaEndDateWithLateFee){
              $eligible = false;
