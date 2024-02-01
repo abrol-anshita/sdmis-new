@@ -249,6 +249,7 @@ class AuthItem extends BaseAuthItem
     const DELETE_SUBJECTS = 'DELETE_SUBJECTS';
     const ASSIGN_USER = 'ASSIGN_USER';
     const CALL_STUDENT = 'CALL_STUDENT';
+    const SCHEDULE = 'SCHEDULE';
     const VERIFY_STUDENT_FROM_DIGILOCKER = 'VERIFY_STUDENT_FROM_DIGILOCKER';
     const VIEW_STUDENT_VIDEO_SCREEN = 'VIEW_STUDENT_VIDEO_SCREEN';
     const APPROVE_REJECT_VIDEO = 'APPROVE_REJECT_VIDEO';
@@ -354,7 +355,10 @@ class AuthItem extends BaseAuthItem
     const COMMENT_STUDENT = 'COMMENT_STUDENT';
     const CANCEL_VERIFICATION = 'CANCEL_VERIFICATION';
     const BULK_PAYMENT = 'BULK_PAYMENT';
+    const QR_CODE = 'QR_CODE';
     const BULK_PAYMENT_EXAM_FEE = 'BULK_PAYMENT_EXAM_FEE';
+    const QUEUE_TRANSACTION = 'QUEUE_TRANSACTION';
+    const QUEUE_REFERANCE = 'QUEUE_REFERANCE';
     
     const CHANGE_PASSWORD_STUDENT = 'CHANGE_PASSWORD_STUDENT';
     const TRANSACTION = 'TRANSACTION';
@@ -483,7 +487,7 @@ class AuthItem extends BaseAuthItem
     const STUDENT_ADMISSION_EXPORT = 'STUDENT_ADMISSION_EXPORT';
     const STUDENT_TMA_ARCHIEVED_LIST = 'STUDENT_TMA_ARCHIEVED_LIST';
     const STUDENT_TRAIT_TMA_MARKS = 'STUDENT_TRAIT_TMA_MARKS';
-    const STUDENT_TMA_MARKS = 'STUDENT_TRAIT_TMA_MARKS';
+    const STUDENT_TMA_MARKS = 'STUDENT_TMA_MARKS';
     const STUDENT_TMA_LATE_FEE_LIST = 'STUDENT_TMA_LATE_FEE_LIST';
     const STUDENT_TMA_RECIEVED_LIST = 'STUDENT_TMA_RECIEVED_LIST';
     const STUDENT_TMA_ARCHIVED_RECIEVED_LIST = 'STUDENT_TMA_ARCHIVED_RECIEVED_LIST';
@@ -1103,6 +1107,12 @@ class AuthItem extends BaseAuthItem
                 self::STUDENT_CONNECTION => ucwords(strtolower(str_replace('_', ' ', self::STUDENT_CONNECTION))),
                 self::STUDENT_CONNECTION_VIEW => ucwords(strtolower(str_replace('_', ' ', self::STUDENT_CONNECTION_VIEW))),
             ],
+            self::ESERVICE => [
+                self::ESERVICE => ucwords(strtolower(str_replace('_', ' ', self::STUDENT_CONNECTION))),
+                self::ESERVICE_CREATE_UPDATE => ucwords(strtolower(str_replace('_', ' ', self::ESERVICE_CREATE_UPDATE))),
+                self::ESERVICE_DELETE => ucwords(strtolower(str_replace('_', ' ', self::ESERVICE_DELETE))),
+                self::ESERVICE_DETAIL => ucwords(strtolower(str_replace('_', ' ', self::ESERVICE_DETAIL))),
+            ],
         ];
 
         return !empty($key) ? $permission[$key] : $permission;
@@ -1177,6 +1187,7 @@ class AuthItem extends BaseAuthItem
             self::VIEW_ID_CARD => 'View ID-Card',
             self::PRINT_FORM => 'Print Form',
             self::CALL_STUDENT => 'Call Student',
+            self::SCHEDULE => 'Schedule',
             self::VIEW_TRANSACTION_DETAIL => 'View Transaction',
             self::PAID_STUDENT => 'Paid Student',
             self::UNPAID_STUDENT => 'Unpaid Student',
@@ -1203,10 +1214,13 @@ class AuthItem extends BaseAuthItem
             self::EXPORT_STUDENT => 'Export Student',            
             self::BULK_CONFIRMATION_ADMISSION => 'Bulk Confirm Admission',
             self::BULK_ID_CARD => 'Bulk Id Card',
+            self::QR_CODE => 'QR Code',
             self::BULK_SEND_EMAIL => 'Bulk Send Email',
             self::BULK_SEND_SMS => 'Bulk Send SMS',
             self::BULK_PAYMENT => 'Bulk Payment',
             self::BULK_PAYMENT_EXAM_FEE => 'Bulk Payment Exam Fee',
+            self::QUEUE_TRANSACTION => 'Queue Transaction',
+            self::QUEUE_REFERANCE => 'Queue Referance',
             self::ALLOW_UPDATE_PAYMENT => 'Update Payment',
             self::AUTO_LOGIN_STUDENT => 'Auto Login Student',
             self::DELETE_STUDENT => 'Delete Student',
@@ -1237,6 +1251,7 @@ class AuthItem extends BaseAuthItem
             self::STUDENT_TOC => 'Student Toc',
             self::STUDENT_ADMISSION_EXPORT => 'Student Admission Export',
             self::STUDENT_TMA_MARKS => 'Student Tma Marks',
+            self::TMA_LIST => 'TMA LIST',
             self::STUDENT_TMA_ARCHIEVED_LIST => 'Student Tma Archieved List',
             self::STUDENT_TMA_LATE_FEE_LIST => 'Student Tma Late Fee List',
             self::STUDENT_TMA_RECIEVED_LIST => 'Student Tma received List',
@@ -1274,10 +1289,6 @@ class AuthItem extends BaseAuthItem
     public static function getStudentEservicePermissionArr($key = null)
     {
         $permission = [
-            self::ESERVICE => 'Access Eservice',
-            self::ESERVICE_CREATE_UPDATE => 'Eservice Create/Update',
-            self::ESERVICE_DELETE => 'Eservice Delete',
-            self::ESERVICE_DETAIL => 'Eservice Detail',
             self::STUDENT_ESERVICE => 'Access Student Eservice',
             self::VERIFY_ESERVICE => 'Verify Eservice',
             self::CONFIRM_ESERVICE => 'Confirm eservice',
@@ -1633,7 +1644,6 @@ class AuthItem extends BaseAuthItem
             self::TMA_VERIFY => 'TMA VERIFY',
             self::ACTIVE_TMA => 'ACTIVE TMA',
             self::UPLOAD_TMA => 'UPLOAD TMA',
-            self::TMA_LIST => 'TMA LIST',
         ];
 
         return !empty($key) ? $permission[$key] : $permission;
@@ -1774,6 +1784,7 @@ class AuthItem extends BaseAuthItem
                 self::MODULE_SUBJECT_EXPERT => ucwords(strtolower(str_replace('_', ' ', self::MODULE_SUBJECT_EXPERT))),
                 self::VIEW_TMA_LISTING => ucwords(strtolower(str_replace('_', ' ', self::VIEW_TMA_LISTING))),
                 self::UN_ALLOCATE_STUDENT_TMA => ucwords(strtolower(str_replace('_', ' ', self::UN_ALLOCATE_STUDENT_TMA))),
+                self::STUDENT_TRAIT_TMA_MARKS => ucwords(strtolower(str_replace('_', ' ', self::STUDENT_TRAIT_TMA_MARKS))),
             ],
             self::MODULE_PCP => [
                 self::MODULE_PCP => ucwords(strtolower(str_replace('_', ' ', self::MODULE_PCP))),
@@ -1808,6 +1819,14 @@ class AuthItem extends BaseAuthItem
                 self::VERIFIER_APPROVED_STUDENTS => ucwords(strtolower(str_replace('_', ' ', self::VERIFIER_APPROVED_STUDENTS))),
                 self::VERIFIER_UNPAID_STUDENTS => ucwords(strtolower(str_replace('_', ' ', self::VERIFIER_UNPAID_STUDENTS))),
             ],
+            self::MODULE_ESERVICE_MAKER => [
+                self::MODULE_ESERVICE_MAKER => ucwords(strtolower(str_replace('_', ' ', self::MODULE_ESERVICE_MAKER))),
+            ],
+            self::ESERVICE_VERIFIER => [
+                self::ESERVICE_VERIFIER => ucwords(strtolower(str_replace('_', ' ', self::ESERVICE_VERIFIER))),
+            ],
+            
+            
             self::ACCOUNT_REPORT => [
                 self::ACCOUNT_REPORT => ucwords(strtolower(str_replace('_', ' ', self::ACCOUNT_REPORT))),
                 self::ACCOUNT_VIEW => ucwords(strtolower(str_replace('_', ' ', self::ACCOUNT_VIEW))),

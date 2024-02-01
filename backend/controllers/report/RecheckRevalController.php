@@ -8,6 +8,7 @@ use common\models\Student;
 use common\models\StudentSubjectRecheck;
 use common\models\StudentSubject;
 use common\models\StudentFee;
+use common\models\AuthItem;
 
 /**
  * Description of PublicExamController
@@ -21,7 +22,7 @@ class RecheckRevalController extends \backend\controllers\AdminController
 
     public function beforeAction($action)
     {
-        if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasRcExaminationRole() && !Yii::$app->user->hasMakerRole() && !Yii::$app->user->hasAllRcExaminationRole() && !Yii::$app->user->hasDevRole()) {
+        if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasRcExaminationRole() && !Yii::$app->user->hasMakerRole() && !Yii::$app->user->hasAllRcExaminationRole() && !Yii::$app->user->hasDevRole() && !Yii::$app->user->hasModulePermission(AuthItem::RECHECK_REVAL_REPORT)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
 
@@ -39,6 +40,9 @@ class RecheckRevalController extends \backend\controllers\AdminController
     
     public function actionRecheckReportPublicExam()
     {
+        if (!Yii::$app->user->can(AuthItem::RECHECK_REPORT_PUBLIC_EXAM)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $params = [];
         $model = new PublicExamSearch;
         if (!empty($this->regionalCode)) {
@@ -71,7 +75,9 @@ class RecheckRevalController extends \backend\controllers\AdminController
 
     public function actionReEvalReportPublicExam()
     {
-        
+        if (!Yii::$app->user->can(AuthItem::REEVAL_REPORT_PUBLIC_EXAM)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $params = [];
         $model = new PublicExamSearch;
         if (!empty($this->regionalCode)) {
@@ -103,6 +109,9 @@ class RecheckRevalController extends \backend\controllers\AdminController
 
     public function actionRecheckReportOnDemand()
     {
+        if (!Yii::$app->user->can(AuthItem::RECHECK_REPORT_ONDEMAND)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $params = [];
         $model = new PublicExamSearch;
         if (!empty($this->regionalCode)) {
@@ -135,6 +144,9 @@ class RecheckRevalController extends \backend\controllers\AdminController
 
     public function actionReEvalReportOnDemand()
     {
+        if (!Yii::$app->user->can(AuthItem::REEVAL_REPORT_ONDEMAND)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $params = [];
         $model = new PublicExamSearch;
         if (!empty($this->regionalCode)) {
@@ -166,6 +178,9 @@ class RecheckRevalController extends \backend\controllers\AdminController
     
     public function actionRecheckFeeExport()
     {
+        if (!Yii::$app->user->can(AuthItem::RECHECK_FEE_EXPORT)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         try {
            $queryParams = Yii::$app->request->queryParams[1]['PublicExamSearch'];
            $exam_type = $queryParams['exam_type'];
@@ -222,6 +237,9 @@ class RecheckRevalController extends \backend\controllers\AdminController
   
     public function actionRecheckFeeExportOnDemand()
     {
+        if (!Yii::$app->user->can(AuthItem::RECHECK_FEE_EXPORT_ONDEMAND)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         // try {
             $model = new PublicExamSearch;
             if (!empty($model->regionalCode)) {
@@ -294,6 +312,9 @@ class RecheckRevalController extends \backend\controllers\AdminController
     
     public function actionReEvalFeeExportOnDemand()
     {
+        if (!Yii::$app->user->can(AuthItem::REEVAL_FEE_EXPORT_ONDEMAND)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         try {
             $model = new PublicExamSearch;
             if (!empty($model->regionalCode)) {

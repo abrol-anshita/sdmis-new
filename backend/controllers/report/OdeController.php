@@ -5,12 +5,15 @@ namespace backend\controllers\report;
 use Yii;
 use common\models\report\OdeReport;
 use common\models\ExamOnDemand;
-
+use common\models\AuthItem;
 
 class OdeController extends \backend\controllers\AdminController
 {
     public function actionAttendance()
     {
+        if (!Yii::$app->user->can(AuthItem::ODE_ATTENDANCE)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $searchModel = new OdeReport;
 
         $queryParams = Yii::$app->request->queryParams;
