@@ -270,7 +270,7 @@ class AuthItem extends BaseAuthItem
     const OTP_LOG = 'OTP_LOG';
     const OTP_LOG_VIEW = 'OTP_LOG_VIEW';
     
-    const EXAM_CENTER = 'EXAM_CENTER';
+    const EXAM_CENTER = 'EXAM_CENTER_PERMISSION';
     const EXAM_CENTER_VIEW = 'EXAM_CENTR_VIEW';
     const ADD_EDIT_EXAM_CENTER = 'ADD_EDIT_EXAM_CENTER';
     const DELETE_EXAM_CENTER = 'DELETE_EXAM_CENTER';
