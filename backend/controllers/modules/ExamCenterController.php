@@ -22,7 +22,11 @@ class ExamCenterController extends \backend\controllers\AdminController
 
     public function beforeAction($action)
     {
-        if (!Yii::$app->user->hasExamCenterRole() && !Yii::$app->user->hasModulePermission(AuthItem::EXAM_CENTER)) {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::EXAM_CENTER)) {
+            throw new \components\exceptions\AppException("Forbidden Access.");
+        }
+
+        if (!Yii::$app->user->hasExamCenterRole()) {
             throw new \components\exceptions\AppException("Forbidden Access.");
         }
 
