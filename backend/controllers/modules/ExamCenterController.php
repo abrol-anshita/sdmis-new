@@ -746,6 +746,9 @@ class ExamCenterController extends \backend\controllers\AdminController
 
     public function actionOdePracticalList()
     {
+        if (!Yii::$app->user->can(AuthItem::EXAM_CENTER_ODE_PRACTICAL_LIST)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $model = new ExamOnDemand;
         $model->exam_center_code = $this->examCenterCode;
         if(Yii::$app->request->isPost){
