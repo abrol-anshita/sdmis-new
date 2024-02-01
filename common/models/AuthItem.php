@@ -1819,6 +1819,14 @@ class AuthItem extends BaseAuthItem
                 self::VERIFIER_APPROVED_STUDENTS => ucwords(strtolower(str_replace('_', ' ', self::VERIFIER_APPROVED_STUDENTS))),
                 self::VERIFIER_UNPAID_STUDENTS => ucwords(strtolower(str_replace('_', ' ', self::VERIFIER_UNPAID_STUDENTS))),
             ],
+            self::MODULE_ESERVICE_MAKER => [
+                self::MODULE_ESERVICE_MAKER => ucwords(strtolower(str_replace('_', ' ', self::MODULE_ESERVICE_MAKER))),
+            ],
+            self::ESERVICE_VERIFIER => [
+                self::ESERVICE_VERIFIER => ucwords(strtolower(str_replace('_', ' ', self::ESERVICE_VERIFIER))),
+            ],
+            
+            
             self::ACCOUNT_REPORT => [
                 self::ACCOUNT_REPORT => ucwords(strtolower(str_replace('_', ' ', self::ACCOUNT_REPORT))),
                 self::ACCOUNT_VIEW => ucwords(strtolower(str_replace('_', ' ', self::ACCOUNT_VIEW))),
