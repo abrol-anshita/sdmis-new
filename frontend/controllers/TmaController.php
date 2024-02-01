@@ -164,12 +164,13 @@ class TmaController extends AppController
             throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
         }
        
-        $currentDateTime = date('Y-m-d H:i:s');
+        $currentDateTime = date('Y-m-d');
 
         //to show tma end date only in AppException
         $tmaReceivingEndDate = date('d-m-Y', strtotime($blockData['tmaEndDate']));
         //to show tma end date only in AppException
         
+       // print_r($blockData);exit;
         if ($currentDateTime < $blockData['tmaStartDate']|| $currentDateTime > $blockData['tmaEndDate'] && $subjectModel['tma_received'] != StudentSubject::TMA_FEE_RECEIVED) {
             throw new \components\exceptions\AppException("Sorry, Currently we are not allowing you to upload Tma. \n As due date to upload tma was - [".$tmaReceivingEndDate."]\n To upload tma pay tma late fee",0,0,null,true);
         }
