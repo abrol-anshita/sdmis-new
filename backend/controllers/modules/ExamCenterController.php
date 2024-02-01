@@ -22,7 +22,11 @@ class ExamCenterController extends \backend\controllers\AdminController
 
     public function beforeAction($action)
     {
-        if (!Yii::$app->user->hasExamCenterRole() && !Yii::$app->user->hasModulePermission(AuthItem::EXAM_CENTER)) {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::EXAM_CENTER)) {
+            throw new \components\exceptions\AppException("Forbidden Access.");
+        }
+
+        if (!Yii::$app->user->hasExamCenterRole()) {
             throw new \components\exceptions\AppException("Forbidden Access.");
         }
 
@@ -746,6 +750,9 @@ class ExamCenterController extends \backend\controllers\AdminController
 
     public function actionOdePracticalList()
     {
+        if (!Yii::$app->user->can(AuthItem::EXAM_CENTER_ODE_PRACTICAL_LIST)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $model = new ExamOnDemand;
         $model->exam_center_code = $this->examCenterCode;
         if(Yii::$app->request->isPost){
