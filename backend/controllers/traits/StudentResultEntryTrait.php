@@ -14,6 +14,7 @@ use common\models\StudentSubject;
 use common\models\search\StudentActivitySearch;
 use common\models\caching\ModelCache;
 use common\models\StudentResult;
+use common\models\AuthItem;
 
 /**
  *
@@ -24,6 +25,9 @@ trait StudentResultEntryTrait
 
     public function actionResultEntry($guid)
     {
+        if (!Yii::$app->user->can(AuthItem::STUDENT_RESULT_ENTRY)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $activeAcademicYear = \common\models\AcademicYear::getActiveAcademicYearCode(\common\models\Stream::STREAM_1CODE);
         $this->_checkResultEntryOpen();
         $model = new \backend\models\StudentResultForm();
@@ -103,6 +107,10 @@ trait StudentResultEntryTrait
     }
 
     public function actionResultSummary(){
+        if (!Yii::$app->user->can(AuthItem::STUDENT_RESULT_SUMMARY)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        
           try {
             $model = new \common\models\search\StudentResultSearch;
             $model->regional_code = $this->regionalCode;
@@ -122,6 +130,10 @@ trait StudentResultEntryTrait
     
     public function actionResultDetails($guid)
     {
+        if (!Yii::$app->user->can(AuthItem::STUDENT_RESULT_DETAILS)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        
         $model = $this->findByModel($guid);
         return $this->render('result-details', [
                     'model' => $model
@@ -129,6 +141,10 @@ trait StudentResultEntryTrait
     }
     
     public function actionObeResultReport(){
+        if (!Yii::$app->user->can(AuthItem::OBE_RESULT_REPORT)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        
         if (!Yii::$app->user->hasAdminRole()
                 && !Yii::$app->user->hasStudyCenterRole()
                 && !Yii::$app->user->hasRcExaminationRole()

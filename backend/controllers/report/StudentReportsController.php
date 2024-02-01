@@ -10,6 +10,7 @@ use common\models\StudentSubject;
 use common\models\StudentFee;
 use common\models\report\StudentReports;
 use yii\data\Pagination;
+use common\models\AuthItem;
 
 /*
  * To change this license header, choose License Headers in Project Properties.
@@ -29,7 +30,7 @@ class StudentReportsController extends \backend\controllers\AdminController
 
 	public function beforeAction($action)
 	{
-	    if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole()) {
+	    if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasModulePermission(AuthItem::STUDENT_REPORT)) {
 	        throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
 	    }
 
@@ -38,6 +39,9 @@ class StudentReportsController extends \backend\controllers\AdminController
     
    public function actionRegionalCenterWise()
    {
+       if (!Yii::$app->user->can(AuthItem::REGIONAL_CENTER_WISE)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         ini_set("memory_limit", "-1");
         set_time_limit(0);
         $model = new \common\models\report\StudentReports;
@@ -55,6 +59,9 @@ class StudentReportsController extends \backend\controllers\AdminController
 
     public function actionRegionalCenterWiseExport()
     {
+        if (!Yii::$app->user->can(AuthItem::REGIONAL_CENTER_WISE_EXPORT)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         try {
             $model = new \common\models\report\StudentReports;
 
@@ -95,13 +102,16 @@ class StudentReportsController extends \backend\controllers\AdminController
             $response->setDownloadHeaders($filename);
             $response->content = $output;
         }
-        catch (Exception $ex) {
+        catch (\Exception $ex) {
             throw new \components\exceptions\AppException($ex->getMessage());
         }
     }
 
     public function actionRcWiseStudents()
     {
+        if (!Yii::$app->user->can(AuthItem::RC_WISE_STUDENTS)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         ini_set("memory_limit", "-1");
         set_time_limit(0);
         $model = new \common\models\report\StudentReports;
@@ -119,6 +129,9 @@ class StudentReportsController extends \backend\controllers\AdminController
 
     public function actionRcWiseStudentsExport()
     {
+        if (!Yii::$app->user->can(AuthItem::RC_WISE_STUDENTS_EXPORT)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         try {
             $model = new \common\models\report\StudentReports;
 
@@ -157,13 +170,16 @@ class StudentReportsController extends \backend\controllers\AdminController
             $response->setDownloadHeaders($filename);
             $response->content = $output;
         }
-        catch (Exception $ex) {
+        catch (\Exception $ex) {
             throw new \components\exceptions\AppException($ex->getMessage());
         }
     }
 
     public function actionSubjectWiseExamfee()
     {
+        if (!Yii::$app->user->can(AuthItem::SUBJECT_WISE_EXAM_FEE)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
          $model = new \common\models\report\StudentReports;
         if (!empty($this->regionalCode)) {
             $model->regional_code = $this->regionalCode;
@@ -181,6 +197,9 @@ class StudentReportsController extends \backend\controllers\AdminController
     
     public function actionSubjectWiseExamfeeExport() 
     {
+        if (!Yii::$app->user->can(AuthItem::SUBJECT_WISE_EXAM_FEE_EXPORT)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         try 
         {
              $model = new \common\models\report\StudentReports;
@@ -221,7 +240,7 @@ class StudentReportsController extends \backend\controllers\AdminController
             $response->setDownloadHeaders($filename);
             $response->content = $output;
         }
-        catch (Exception $ex) 
+        catch (\Exception $ex) 
         {
             throw new \components\exceptions\AppException($ex->getMessage());
         }
@@ -229,6 +248,9 @@ class StudentReportsController extends \backend\controllers\AdminController
     
     public function actionAdmission()
     {
+        if (!Yii::$app->user->can(AuthItem::ADMISSION)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $model = new StudentReports;
         $reports = [];
         $renderFile = '';
@@ -303,7 +325,7 @@ class StudentReportsController extends \backend\controllers\AdminController
         $model = new StudentReports;
         $reports = [];
         $reports = $model->getStudyCenterListCount($postParams = 0);
-            print_($reports);
+            //print_($reports);
         if(Yii::$app->request->post()){
             $postParams = Yii::$app->request->post();
             $reports = $model->getStudyCenterListCount($postParams);
@@ -319,6 +341,9 @@ class StudentReportsController extends \backend\controllers\AdminController
 
     public function actionExportAdmission()
     {
+        if (!Yii::$app->user->can(AuthItem::EXPORT_ADMISSION)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         try {
             $model = new StudentReports;
             $reports = [];
@@ -753,13 +778,16 @@ $headerFields = [
             $response->setDownloadHeaders($filename);
             $response->content = $output;
         }
-        catch (Exception $ex) {
+        catch (\Exception $ex) {
             throw new \components\exceptions\AppException($ex->getMessage());
         }
     }
     
     public function actionPrintAdmission()
     {
+        if (!Yii::$app->user->can(AuthItem::PRINT_ADMISSION)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         try {
             $model = new StudentReports;
             $reports = [];
@@ -820,7 +848,7 @@ $headerFields = [
                 }
             }
         }
-        catch (Exception $ex) {
+        catch (\Exception $ex) {
             throw new \components\exceptions\AppException($ex->getMessage());
         }
     }

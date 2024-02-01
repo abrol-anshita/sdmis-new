@@ -7,6 +7,7 @@ use common\models\ExamCenter;
 use common\models\caching\ModelCache;
 use backend\models\RefundForm;
 use common\models\search\RefundSummarySearch;
+use common\models\AuthItem;
 
 /**
  * Description of CscWalletController
@@ -19,7 +20,7 @@ class CscWalletController extends \backend\controllers\AdminController
 
     public function beforeAction($action)
     {
-        if (!Yii::$app->user->hasCSCWalletMisRole()) {
+        if (!Yii::$app->user->hasCSCWalletMisRole() && !Yii::$app->user->hasModulePermission(AuthItem::MODULE_CSC_WALLET)) {
             throw new \components\exceptions\AppException("Forbidden Access.");
         }
 
@@ -28,7 +29,7 @@ class CscWalletController extends \backend\controllers\AdminController
 
     public function actionIndex($csv = NULL, $start = NULL, $end = NULL)
     {
-        if (!Yii::$app->user->hasCSCWalletMisRole()) {
+        if (!Yii::$app->user->hasCSCWalletMisRole() && !Yii::$app->user->can(AuthItem::VIEW_CSC_WALLET)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
 
@@ -98,6 +99,9 @@ class CscWalletController extends \backend\controllers\AdminController
     
     public function actionProcessRefund()
     {
+        if (!Yii::$app->user->can(AuthItem::PROCESS_REFUND)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $model = new RefundForm;
         
         if($model->load(Yii::$app->request->post()) && $model->validate()){
@@ -119,6 +123,9 @@ class CscWalletController extends \backend\controllers\AdminController
     
     public function actionRefundSummary()
     {
+        if (!Yii::$app->user->can(AuthItem::VIEW_REFUND)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $searchModel = new RefundSummarySearch;
         $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
 
@@ -130,6 +137,9 @@ class CscWalletController extends \backend\controllers\AdminController
     
     public function actionOtherRefundSummary()
     {
+        if (!Yii::$app->user->can(AuthItem::VIEW_OTHER_REFUND)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $searchModel = new RefundSummarySearch;
         $dataProvider = $searchModel->searchOtherTransaction(\Yii::$app->request->queryParams);
 

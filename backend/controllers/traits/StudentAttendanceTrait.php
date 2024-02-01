@@ -5,6 +5,7 @@ namespace backend\controllers\traits;
 use Yii;
 use common\models\search\AttendanceViewSearch;
 use common\models\AttendanceView;
+use common\models\AuthItem;
 
 /**
  * Description of Student Attendance Trait
@@ -14,6 +15,10 @@ trait StudentAttendanceTrait
 {
     public function actionAttendance()
     {
+        if (!Yii::$app->user->can(AuthItem::STUDENT_ATTENDANCE)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        
         try {
             $model = new AttendanceViewSearch;
             $model->is_freezed = AttendanceView::ATTENDANCE_FREEZED_YES;
@@ -35,7 +40,7 @@ trait StudentAttendanceTrait
                     'examYear' => Yii::$app->params['examYear']
                 ]);
                 if(empty($publicExamCenterModel)){
-                    throw new components\exceptions\AppException('Invalid Public exam center code');
+                    throw new \components\exceptions\AppException('Invalid Public exam center code');
                 }
                 $model->public_exam_center_id = $publicExamCenterModel['id'];   
             }

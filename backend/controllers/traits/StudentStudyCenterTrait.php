@@ -12,6 +12,7 @@ use Yii;
 use common\models\StudentStudyCenter;
 use common\models\StudyCenterSeat;
 use common\models\caching\ModelCache;
+use common\models\AuthItem;
 
 /**
  *
@@ -22,6 +23,9 @@ trait StudentStudyCenterTrait
 
     public function actionLoadStudyCenterModal()
     {
+        if (!Yii::$app->user->can(AuthItem::LOAD_STUDY_CENTRE_MODAL)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         if (!Yii::$app->user->hasAdminRole() 
                 && !Yii::$app->user->hasSubAdminRole()
                 && !Yii::$app->user->hasMakerRole()
@@ -73,6 +77,9 @@ trait StudentStudyCenterTrait
     
     public function actionFindStudyCenter()
     {
+        if (!Yii::$app->user->can(AuthItem::FIND_STUDY_CENTRE)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
           if (!Yii::$app->user->hasAdminRole() 
                 && !Yii::$app->user->hasSubAdminRole()
                 && !Yii::$app->user->hasMakerRole()
@@ -110,6 +117,9 @@ trait StudentStudyCenterTrait
 
     public function actionSaveStudyCenter()
     {
+        if (!Yii::$app->user->can(AuthItem::SAVE_STUDY_CENTRE)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         if (!Yii::$app->user->hasAdminRole() 
                 && !Yii::$app->user->hasSubAdminRole()
                 && !Yii::$app->user->hasMakerRole()
@@ -181,6 +191,9 @@ trait StudentStudyCenterTrait
 
     public function actionDeleteStudyCenter()
     {
+        if (!Yii::$app->user->can(AuthItem::STUDENT_DELETE_STUDY_CENTRE)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         if (!Yii::$app->user->hasAdminRole() 
                 && !Yii::$app->user->hasSubAdminRole()
                 && !Yii::$app->user->hasMakerRole()

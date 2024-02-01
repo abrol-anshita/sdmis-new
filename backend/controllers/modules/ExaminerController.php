@@ -5,6 +5,7 @@ namespace backend\controllers\modules;
 use Yii;
 use common\models\ExaminationPaper;
 use common\models\caching\ModelCache;
+use common\models\AuthItem;
 /**
  * Description of ExaminerController
  *
@@ -15,17 +16,24 @@ class ExaminerController extends \backend\controllers\AdminController
 
     public function beforeAction($action)
     {
-        if (!Yii::$app->user->hasExaminerRole())
-
-            if(!\yii\helpers\ArrayHelper::isIn($action->id, ['verify-paper', 'verified-all', 'summary', 'download', 'download-all']) && Yii::$app->user->hasAdminRole()) {
-            throw new \components\exceptions\AppException("Forbidden Access.");
+        if (!Yii::$app->user->hasModulePermission(AuthItem::MODULE_EXAMINER)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
-
+        
+        if (!Yii::$app->user->hasExaminerRole())
+        {    
+            if(!\yii\helpers\ArrayHelper::isIn($action->id, ['verify-paper', 'verified-all', 'summary', 'download', 'download-all']) && Yii::$app->user->hasAdminRole()) {
+                throw new \components\exceptions\AppException("Forbidden Access.");
+            }
+        }
         return parent::beforeAction($action);
     }
 
     public function actionIndex()
     {
+        if (!Yii::$app->user->can(AuthItem::VIEW_DATA)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $currentMonth = date('m-Y');
         $nextMonth = date('m-Y', strtotime('+1 month', time()));
         if (Yii::$app->request->isAjax) {
@@ -84,6 +92,9 @@ class ExaminerController extends \backend\controllers\AdminController
     
     public function actionLoadExam()
     {
+        if (!Yii::$app->user->can(AuthItem::LOAD_EXAM)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $postDate = Yii::$app->request->post('date');
         if (empty($postDate)) {
             throw new \components\exceptions\AppException("Invalid Request.");
@@ -118,6 +129,9 @@ class ExaminerController extends \backend\controllers\AdminController
 
     public function actionSummary()
     {
+        if (!Yii::$app->user->can(AuthItem::VIEW_SUMMARY)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $searchModel = new \common\models\search\ExaminationPaperSearch;
         $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
 
@@ -129,6 +143,9 @@ class ExaminerController extends \backend\controllers\AdminController
 
     public function actionVerifyPaper($guid)
     {
+        if (!Yii::$app->user->can(AuthItem::VERIFY_PAPER)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         try {
             /*if (!Yii::$app->user->hasAdminRole()) {
                 throw new \components\exceptions\AppException("Forbidden Access.");
@@ -147,6 +164,9 @@ class ExaminerController extends \backend\controllers\AdminController
 
     public function actionDelete($guid)
     {
+        if (!Yii::$app->user->can(AuthItem::DELETE_PAPER)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         try {
             $model = $this->__ExamPaperModel($guid);
             $model->delete();
@@ -160,6 +180,9 @@ class ExaminerController extends \backend\controllers\AdminController
 
     public function actionUploadSecondaryExam()
     {
+        if (!Yii::$app->user->can(AuthItem::UPLOAD_SECONDARY_EXAM)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         if(!\common\models\ExamCenterCalendar::findByExamDate(date('Y-m-d'), ['existOnly' => TRUE])) {
             $this->setErrorMessage("Sorry, You can not upload exam paper(s) because today has no exam on any exam center(s).");
             return $this->redirect(\yii\helpers\Url::toRoute(['modules/examiner/summary']));
@@ -199,6 +222,9 @@ class ExaminerController extends \backend\controllers\AdminController
 
     public function actionUploadSeniorSecondaryExam()
     {
+        if (!Yii::$app->user->can(AuthItem::UPLOAD_SENIOR_SECONDARY_EXAM)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         if(!\common\models\ExamCenterCalendar::findByExamDate(date('Y-m-d'), ['existOnly' => TRUE])) {
             $this->setErrorMessage("Sorry, You can not upload exam paper(s) because today has no exam on any exam center(s).");
             return $this->redirect(\yii\helpers\Url::toRoute(['modules/examiner/summary']));
@@ -238,6 +264,9 @@ class ExaminerController extends \backend\controllers\AdminController
 
     public function actionDownload($guid)
     {
+        if (!Yii::$app->user->can(AuthItem::DOWNLOAD_PAPER)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $model = ExaminationPaper::findByGuid($guid, ['resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
         if ($model == NULL) {
             throw new \components\exceptions\AppException("Invalid Request.");
@@ -251,6 +280,9 @@ class ExaminerController extends \backend\controllers\AdminController
 
     public function actionDownloadAll()
     {
+        if (!Yii::$app->user->can(AuthItem::DOWNLOAD_ALL_PAPER)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $examPaperIds = Yii::$app->request->post('ids');
         if (!isset($examPaperIds) || empty($examPaperIds)) {
             throw new \components\exceptions\AppException("Invalid Request.");
@@ -275,6 +307,9 @@ class ExaminerController extends \backend\controllers\AdminController
 
     public function actionVerifiedAll()
     {
+        if (!Yii::$app->user->can(AuthItem::VERIFY_ALL_PAPER)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         /*if (!Yii::$app->user->hasAdminRole()) {
             throw new \components\exceptions\AppException("Forbidden Access.");
         }*/
@@ -301,6 +336,9 @@ class ExaminerController extends \backend\controllers\AdminController
 
     public function actionDeleteAll()
     {
+        if (!Yii::$app->user->can(AuthItem::DELETE_ALL_PAPER)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $examPaperIds = Yii::$app->request->post('ids');
         if (!isset($examPaperIds) || empty($examPaperIds)) {
             throw new \components\exceptions\AppException("Invalid Request.");
@@ -329,7 +367,7 @@ class ExaminerController extends \backend\controllers\AdminController
                 throw new \components\exceptions\AppException("Invalid Request.");
             }
         }
-        catch (Exception $ex) {
+        catch (\Exception $ex) {
             throw new \components\exceptions\AppException($ex->getMessage());
         }
         return $model;
