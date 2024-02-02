@@ -1975,38 +1975,5 @@ class AuthItem extends BaseAuthItem
 
         return $roleAuthMapping;
     }
-    
-    public static function getUsers($params = [],$model){
-        
-        $query = User::find()
-        ->innerJoin("auth_assignment", 'auth_assignment.user_id = user.id')
-        ->where('auth_assignment.item_name =:itemName', [':itemName' => $model->name])                
-        ->asArray();  
-
-        
-        if (!empty($params['username'])) {
-            $query = User::find();
-           $query->andWhere('user.username =:username', [':username' => $params['username']]);
-        }
-        
-        if (!empty($params['email'])) {
-            $query = User::find();
-           $query->andWhere('user.email =:email', [':email' => $params['email']]);
-        }
-    
-        if (isset($params['offset']) && $params['offset'] >= 0) {
-            $query->offset($params['offset']);
-        }
-
-        if (isset($params['limit']) && $params['limit'] > 0) {
-            $query->limit($params['limit']);
-        }
-
-        if (isset($params['countOnly']) && $params['countOnly']) {
-            return $query->count();
-        }  
-       //echo $query->createCommand()->rawSql;exit;
-        return $query->all();       
-    }
    
 }

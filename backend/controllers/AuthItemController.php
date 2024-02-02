@@ -58,10 +58,16 @@ class AuthItemController extends AdminController
     {
         if(!Yii::$app->user->can(AuthItem::ROLE_EDIT)) {
             throw new AppException(Yii::t('app', 'forbidden.access'));
-        } 
-        
+        }
+
+        $model = $this->findByModel($guid);
+
         $queryParams = Yii::$app->request->queryParams;       
         $params = [];
+        $records = [];
+        $recordCountParams = $params;
+        $recordCountParams['countOnly'] = true;
+        
         if (isset($queryParams['username']) && !empty($queryParams['username'])) {
             $params['username'] = $queryParams['username'];
         }
@@ -69,22 +75,15 @@ class AuthItemController extends AdminController
         if (isset($queryParams['email']) && !empty($queryParams['email'])) {
             $params['email'] = $queryParams['email'];
         }
-        $records = [];
-        $model = $this->findByModel($guid);  
-        $recordCountParams = $params;
-        $recordCountParams['countOnly'] = true;
-        $recordCountAll = \common\models\AuthItem::getUsers($recordCountParams,$model);
-        
-         $pages = new \yii\data\Pagination(['totalCount' => $recordCountAll, 'pageSize' => 10]);
-         //echo "<pre>";print_r($pages);exit;
+
+        $recordCountAll = \common\models\User::getRoleUsers($recordCountParams, $model);
+
+        $pages = new \yii\data\Pagination(['totalCount' => $recordCountAll, 'pageSize' => 10]);
         $params['offset'] = $pages->offset;
         $params['limit'] = $pages->limit;
+        
+        $records = \common\models\User::getRoleUsers($params, $model);
 
-        $params['forceCache'] = true;
-        $params['cacheTime'] = \common\components\caching\base\Cache::CACHE_FOR_1HR;
-        
-        $records = \common\models\AuthItem::getUsers($params,$model);
-        
         if (Yii::$app->request->isPost) {
             if ($model->load(Yii::$app->request->post()) && $model->validate() && $model->save()) {
                 $this->setSuccessMessage('Auth Item has been updated successfully.');
