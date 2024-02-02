@@ -186,6 +186,7 @@ if(empty($GET['guid'])){
         <?= $this->render('_user-permission.php', ['selectedPermission' => $selectedPermission]) ?>
         <?= $this->render('_user-activity-permission.php', ['selectedPermission' => $selectedPermission]) ?>
         <?= $this->render('_study-centre-permission.php', ['selectedPermission' => $selectedPermission]) ?>
+        <?= $this->render('_study-centre-datesheet-permission.php', ['selectedPermission' => $selectedPermission]) ?>
         <?= $this->render('_study-centre-seat-permission.php', ['selectedPermission' => $selectedPermission]) ?>
         <?= $this->render('_study-centre-refund-permission.php', ['selectedPermission' =>  $selectedPermission]) ?>
         <?= $this->render('_study-centre-subject-permission.php', ['selectedPermission' =>  $selectedPermission]) ?>
