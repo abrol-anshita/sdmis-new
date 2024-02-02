@@ -604,6 +604,14 @@ class User extends BaseUser implements IdentityInterface
         if (isset($params['apiAuthToken'])) {
             $modelAQ->andWhere('user.api_auth_token =:apiAuthToken', [':apiAuthToken' => $params['apiAuthToken']]);
         }
+
+        if (isset($params['joinAuthAssignment'])) {
+            $modelAQ->{$params['joinAuthAssignment']}('auth_assignment', 'auth_assignment.user_id = user.id');
+
+            if (isset($params['itemName'])) {
+                $modelAQ->andWhere('auth_assignment.item_name = :itemName', [':itemName' => $params['itemName']]);
+            }
+        }
         
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
@@ -894,6 +902,36 @@ class User extends BaseUser implements IdentityInterface
              'password' => $password
             ];
         }
+    }
+
+    public static function getRoleUsers($params = [], $model)
+    {
+        $query = User::find()
+        ->innerJoin("auth_assignment", 'auth_assignment.user_id = user.id')
+        ->where('auth_assignment.item_name =:itemName', [':itemName' => $model->name])                
+        ->asArray(); 
+
+        if (isset($params['username']) && !empty($params['username'])) {
+           $query->andWhere('user.username =:username', [':username' => $params['username']]);
+        }
+
+        if (isset($params['email']) && !empty($params['email'])) {
+            $query->andWhere('user.email =:email', [':email' => $params['email']]);
+        }
+        
+        if (isset($params['offset']) && $params['offset'] >= 0) {
+            $query->offset($params['offset']);
+        }
+
+        if (isset($params['limit']) && $params['limit'] > 0) {
+            $query->limit($params['limit']);
+        }
+
+        if (isset($params['countOnly']) && $params['countOnly']) {
+            return $query->count();
+        }
+        
+        return $query->all();       
     }
     
 }
