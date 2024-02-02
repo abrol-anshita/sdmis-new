@@ -7,14 +7,14 @@ $permissions = AuthItem::getTejasviniPermissionArr();
 <div class="col-12">
     <div class="adm-basicBlock white">
         <div class="adm-c-accordion withIcon withArrow IconSize20 infoBg colorLight">
-            <div id="accordion8" class="according">
+            <div id="accordion9" class="according">
                 
                 <div class="card">
                     <div class="card-header">
-                    <a class="card-link" data-toggle="collapse" href="#accordionV81"><strong>Tejasvini(s)</strong>
+                    <a class="card-link" data-toggle="collapse" href="#accordionV9"><strong>Tejasvini(s)</strong>
                         </a>
                     </div>                        
-                    <div id="accordionV81" class="collapse" data-parent="#accordion8">
+                    <div id="accordionV9" class="collapse" data-parent="#accordion9">
                         <div class="card-body">
                             <div class="adm-c-form adm-c-form-xs">
                                 <div class="adm-u-flexed adm-u-justify-btw cmb-20">

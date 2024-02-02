@@ -7,14 +7,14 @@ $permissions = AuthItem::getLogStudentResultCorrectionPermissionArr();
 <div class="col-12">
     <div class="adm-basicBlock white">
         <div class="adm-c-accordion withIcon withArrow IconSize20 infoBg colorLight">
-            <div id="accordion8" class="according">
+            <div id="accordion30" class="according">
                 
                 <div class="card">
                     <div class="card-header">
-                    <a class="card-link" data-toggle="collapse" href="#accordionV81"><strong>Log Student Result Correction(s)</strong>
+                    <a class="card-link" data-toggle="collapse" href="#accordionV30"><strong>Log Student Result Correction(s)</strong>
                         </a>
                     </div>                        
-                    <div id="accordionV81" class="collapse" data-parent="#accordion8">
+                    <div id="accordionV30" class="collapse" data-parent="#accordion30">
                         <div class="card-body">
                             <div class="adm-c-form adm-c-form-xs">
                                 <div class="adm-u-flexed adm-u-justify-btw cmb-20">
