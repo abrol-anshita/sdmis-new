@@ -11,7 +11,7 @@ $permissions = AuthItem::getStudyCentreSeatPermissionArr();
                 
                 <div class="card">
                     <div class="card-header">
-                    <a class="card-link" data-toggle="collapse" href="#accordionV14"><strong>Student Center Seat(s)</strong>
+                    <a class="card-link" data-toggle="collapse" href="#accordionV14"><strong>Study Center Seat(s)</strong>
                         </a>
                     </div>                        
                     <div id="accordionV14" class="collapse" data-parent="#accordion14">
