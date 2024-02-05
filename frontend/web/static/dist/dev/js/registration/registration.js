@@ -2389,9 +2389,11 @@ RegistrationController.CreateUpdate = (function ($) {
             });
         }
         var specialCategory = $('#studyCenterList').data('specialcategory');
-        if(specialCategory != 'undefined' && specialCategory !== '' && specialCategory == 18){
+        if(specialCategory != 'undefined' && specialCategory !== '' && (specialCategory == 18 || specialCategory == 19 || specialCategory == 20)){
+            //alert(specialCategory);
             getAgniveerStudyCenter()
         }
+       
         $('#registrationform-study_center_district').on('change', function () {
             var district = $(this).val();
             if (!district) {

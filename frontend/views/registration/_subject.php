@@ -11,7 +11,7 @@ use common\models\CourseGroup;
 $this->title = 'Online Admission-NIOS';
 $this->registerJs('RegistrationController.createUpdate();');
 $studentModel = Yii::$app->student->identity;
-$courseGroups = CourseGroup::getCourseGroupDropDown($studentModel->course_code);
+//$courseGroups = CourseGroup::getCourseGroupDropDown($studentModel->course_code);
 $yesNo = frontend\models\RegistrationForm::getYesNO();
 $specialCategories = [Student::SPECIAL_CATEGORY_ITI,
                      Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY,
@@ -41,7 +41,7 @@ if($studentModel->is_special_category == Student::SPECIAL_CATEGORY_ITI){
     $courseList = \common\models\Subject::getSubjectDropdown($studentModel->course_code, $itiSubjectParams);
 }
 
-if($studentModel->is_special_category == Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY){
+if(in_array($studentModel->is_special_category,$agniveerCategories)){
     $itiLabel = 'ARMY';
     unset($yesNo[1]);
     $cgparams['specialCategory'] = $studentModel->is_special_category;
@@ -604,7 +604,7 @@ $form = ActiveForm::begin([
                                                 ?>
                                             </div>
                                         </div>
-                                    <?php } elseif($studentModel->is_special_category == Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY){ 
+                                    <?php } elseif(in_array($studentModel->is_special_category, $agniveerCategories)){ 
                                     ?><div class ="row"> 
                                    <?php  if (!empty($courseGroups)) {
                                     //   print_r($courseGroups);exit;
