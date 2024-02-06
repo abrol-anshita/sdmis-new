@@ -281,8 +281,8 @@ $regionalList = \common\models\Regional::getRegionalCenterDropdown();
                                                                 <strong> District:</strong> <?= !empty($record['district']) ? $record['district'] : '' ?><br/>
                                                                 <strong> PinCode:</strong> <?= !empty($record['pincode']) ? $record['pincode'] : '' ?><br/>
                                                                 <strong> Std Code:</strong> <?= !empty($record['std_code']) ? $record['std_code'] : '' ?><br/>
-                                                                <strong> Phone:</strong> <?= !empty($record['phone_no']) ? $record['phone_no'] : '' ?><br/>
-                                                                <strong> Mobile:</strong> <?= !empty($record['mobile_no']) ? $record['mobile_no'] : '' ?><br/>
+                                                                <strong> Phone:</strong> <?= !empty($record['phone_no']) ? \components\Helper::mask($record['phone_no'], 0, 7) : '' ?><br/>
+                                                                <strong> Mobile:</strong> <?= !empty($record['mobile_no']) ? \components\Helper::mask($record['mobile_no'],0, 7) : '' ?><br/>
                                                             </td>
                                                             <td width="38%">
                                                                 <table class="numberofstudent" style="width:100%" cellpadding="0" cellspacing="0" border="0">

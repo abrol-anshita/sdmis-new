@@ -163,7 +163,7 @@ $examSubjectsArchive = common\models\StudentExamSubjectArchieve::findByStudentId
                                             && !empty($studentModel['parent_child_id'])): ?>
                                             <?php $mobile = $studentModel['alternate_mobile']; ?>
                                     <?php else: ?>
-                                        <?php $mobile = $studentModel['mobile_no']; ?>
+                                        <?php $mobile = \components\Helper::mask($studentModel['mobile_no'], 0, 7); ?>
                                     <?php endif;?>
                                     
                                     <?= !empty($mobile)?  \components\Helper::mask($mobile, 0, 7) : '' ?>

@@ -101,7 +101,7 @@ $this->registerJs('StudentEserviceController.confirmEservice();');
                 <?php if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()): ?>
                     <li>
                         <span class="is__review-section__list--field">Mobile</span>
-                        <span class="is__review-section__list--detail"><?= $model->student->mobile_no ?></span>
+                        <span class="is__review-section__list--detail"><?= \components\Helper::mask($model->student->mobile_no, 0, 7) ?></span>
                     </li>
                 <?php else: ?>
                     <li>
