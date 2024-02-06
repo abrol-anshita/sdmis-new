@@ -149,9 +149,9 @@ $form = ActiveForm::begin([
                                 <span class="is__review-section__list--detail">
                                     <?php if($studentModel->course_code == \common\models\Course::SENIOR_SECONDARY 
                                             && !empty($studentModel->parent_child_id)): ?>
-                                            <?= $studentModel->alternate_mobile; ?> 
+                                            <?= \components\Helper::mask($studentModel->alternate_mobile, 0, 7); ?> 
                                     <?php else: ?>
-                                        <?= $studentModel->mobile_no; ?> 
+                                        <?= \components\Helper::mask($studentModel->mobile_no, 0, 7); ?> 
                                     <?php endif;?>
                                     
                                 </span>

@@ -115,7 +115,7 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
                                                 'filter' => false,
                                                 'sortLinkOptions' => ['class' => 'sort'],
                                                 'value' => function ($model) {                                                    
-                                                    return $model->mobile_no;
+                                                    return \components\Helper::mask($model->mobile_no, 0, 7);
                                                 }
                                             ],
                                             [

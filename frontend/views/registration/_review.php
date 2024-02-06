@@ -162,7 +162,7 @@ $form = ActiveForm::begin([
                                             && !empty($studentModel->parent_child_id)): ?>
                                             <?= $studentModel->alternate_mobile; ?> 
                                     <?php else: ?>
-                                        <?= $studentModel->mobile_no; ?> 
+                                        <?= \components\Helper::mask($studentModel->mobile_no, 0, 7); ?> 
                                     <?php endif;?>
                                     
                                 </span>

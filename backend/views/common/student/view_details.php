@@ -306,7 +306,7 @@ $this->registerJs('CropController.crop();');
             <li class="adm-c-readOnly__screen__container__list">
                 <div class="field-label">Mobile</div>
                 <div class="field-value">
-                <?= $model->mobile_no ?>
+               <?= \components\Helper::mask($model->mobile_no, 0, 7) ?>
                 </div>
             </li>
             <?php else: ?>
