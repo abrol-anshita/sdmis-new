@@ -187,6 +187,7 @@ class AuthItem extends BaseAuthItem
     const RC_WISE_TMA_REPORT = 'RC_WISE_TMA_REPORT';
     const MERGED_PCP_CENTRE_REPORT = 'MERGED_PCP_CENTRE_REPORT';
     const TMA_ALLOCATION_AND_EVALUATION_STATUS_REPORT = 'TMA_ALLOCATION_AND_EVALUATION_STATUS_REPORT';
+    const SUBJECT_EXPERT_WISE_TMA_ALLOCATION_REPORT = 'SUBJECT_EXPERT_WISE_TMA_ALLOCATION_REPORT';
     const SUBJECT_EXPERT_SUBJECT_AND_MEDIUM_WISE = 'SUBJECT_EXPERT_SUBJECT_AND_MEDIUM_WISE';
     const SUBJECT_EXPERT_AND_STUDENT_NAME_TMA_REPORT = 'SUBJECT_EXPERT_AND_STUDENT_NAME_TMA_REPORT';
     const SUBJECT_EXPERT_NAME_REPORT = 'SUBJECT_EXPERT_NAME_REPORT';
@@ -1076,6 +1077,7 @@ class AuthItem extends BaseAuthItem
                 self::RC_WISE_TMA_REPORT => ucwords(strtolower(str_replace('_', ' ', self::RC_WISE_TMA_REPORT))),
                 self::MERGED_PCP_CENTRE_REPORT => ucwords(strtolower(str_replace('_', ' ', self::MERGED_PCP_CENTRE_REPORT))),
                 self::TMA_ALLOCATION_AND_EVALUATION_STATUS_REPORT => ucwords(strtolower(str_replace('_', ' ', self::TMA_ALLOCATION_AND_EVALUATION_STATUS_REPORT))),
+                self::SUBJECT_EXPERT_WISE_TMA_ALLOCATION_REPORT => ucwords(strtolower(str_replace('_', ' ', self::SUBJECT_EXPERT_WISE_TMA_ALLOCATION_REPORT))),
                 self::SUBJECT_EXPERT_SUBJECT_AND_MEDIUM_WISE => ucwords(strtolower(str_replace('_', ' ', self::SUBJECT_EXPERT_SUBJECT_AND_MEDIUM_WISE))),
                 self::SUBJECT_EXPERT_AND_STUDENT_NAME_TMA_REPORT => ucwords(strtolower(str_replace('_', ' ', self::SUBJECT_EXPERT_AND_STUDENT_NAME_TMA_REPORT))),
                 self::SUBJECT_EXPERT_NAME_REPORT => ucwords(strtolower(str_replace('_', ' ', self::SUBJECT_EXPERT_NAME_REPORT))),
