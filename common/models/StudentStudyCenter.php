@@ -171,7 +171,14 @@ class StudentStudyCenter extends BaseStudentStudyCenter
             'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
             'orderBy' => ['student_study_center.perference' => SORT_ASC]
         ]);
-        $studyCenter = \common\models\StudyCenter::findByDistrictCode(Yii::$app->student->identity->study_center_district);
+        
+        if(in_array(Yii::$app->student->identity->is_special_category, [Student::SPECIAL_CATEGORY_AGNIVEER_ID_AIRFORCE, Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY, Student::SPECIAL_CATEGORY_AGNIVEER_ID_NAVY])){
+            $studyCenter = \common\models\StudyCenter::findBySpecialCategory(Yii::$app->student->identity->is_special_category);
+        }
+        else{
+            $studyCenter = \common\models\StudyCenter::findByDistrictCode(Yii::$app->student->identity->study_center_district);
+        }
+        
         $studyCenterIds = \yii\helpers\ArrayHelper::getColumn($studyCenter, 'id');
         foreach ($studentData as $key => $value) {
             if(!in_array($value['study_center_id'], $studyCenterIds)){
