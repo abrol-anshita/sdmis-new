@@ -157,7 +157,7 @@ class TmaController extends AppController
                     StudentSubject::TMA_UPLOADED_ONLINE_WITH_LATE_FEE, 
                 ]
             ],
-            'isTmaReUploadDateNull' => true
+            //'isTmaReUploadDateNull' => true
         ]); 
        
         if(empty($subjectModel)){
@@ -407,7 +407,7 @@ class TmaController extends AppController
                 ]
            ],
            'joinWithStudentSubject' => 'innerJoin' ,
-           'isTmaReUploadDateNull' => true
+           //'isTmaReUploadDateNull' => true
         ];
 
        $tmaPapers = \common\models\Tma::getAllTmaPapers($params);
