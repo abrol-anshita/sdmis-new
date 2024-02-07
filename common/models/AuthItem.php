@@ -540,6 +540,10 @@ class AuthItem extends BaseAuthItem
     const ADD_REMARK = 'ADD_REMARK';
     const INACTIVE_STUDY_CENTRE = 'INACTIVE_STUDY_CENTRE';
 
+    const STUDY_CENTRE_DATESHEET = 'STUDY_CENTRE_DATESHEET';
+    const STUDY_CENTRE_DATESHEET_VIEW = 'STUDY_CENTRE_DATESHEET_VIEW';
+    const STUDY_CENTRE_DATESHEET_EDIT = 'STUDY_CENTRE_DATESHEET_EDIT';
+    
     const STUDY_CENTRE_REFUND = 'STUDY_CENTRE_REFUND';
     const STUDY_CENTRE_REFUND_VIEW = 'STUDY_CENTRE_REFUND_VIEW';
     const STUDY_CENTRE_REFUND_SCHEDULE = 'STUDY_CENTRE_REFUND_SCHEDULE';
@@ -1157,6 +1161,17 @@ class AuthItem extends BaseAuthItem
 
         return !empty($key) ? $permission[$key] : $permission;
     } 
+    
+    public static function getStudyCentreDatesheetPremissionArr($key = null)
+    {
+        $permission = [
+            self::STUDY_CENTRE_DATESHEET => 'STUDY_CENTRE_DATESHEET',
+            self::STUDY_CENTRE_DATESHEET_VIEW => 'STUDY_CENTRE_DATESHEET_VIEW',
+            self::STUDY_CENTRE_DATESHEET_EDIT => 'STUDY_CENTRE_DATESHEET_EDIT'
+        ];
+
+        return !empty($key) ? $permission[$key] : $permission;
+    }         
     
     public static function getRegionalCentrePermissionArr($key = null)
     {
