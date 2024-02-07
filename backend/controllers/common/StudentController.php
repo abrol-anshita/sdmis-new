@@ -113,7 +113,7 @@ class StudentController extends \backend\controllers\AdminController
         }
        
         if ( Yii::$app->user->hasStudyCenterRole()) {
-            array_push($allowActions, 'allocated-and-un-evaluated-tma', 'bulk-un-allocate-student-tma', 'payment-history', 'study-material-dispatch', 'study-center-list', 'pcp-schedule-student-count', 'batch', 'calendar', 'edit-profile', 'renewal', 'accreditation-save', 'tma-student-subject-list', 'tma-mapped-student-subject-list', 'bulk-payment', 'bulk-payment-select-student-subjects', 'bulk-payment-exam-fee', 'view-details','result-entry','result-summary','result-details','obe-result-report');
+            array_push($allowActions, 'allocated-and-un-evaluated-tma', 'bulk-un-allocate-student-tma', 'payment-history', 'study-material-dispatch', 'study-center-list', 'pcp-schedule-student-count', 'batch', 'calendar', 'edit-profile', 'renewal', 'accreditation-save', 'tma-student-subject-list', 'tma-mapped-student-subject-list', 'bulk-payment', 'bulk-payment-select-student-subjects', 'bulk-payment-exam-fee', 'view-details','result-entry','result-summary','result-details','obe-result-report','index');
         }
 
         if (Yii::$app->user->hasNodalCenterRole() || Yii::$app->user->hasStudyCenterRole()) {
