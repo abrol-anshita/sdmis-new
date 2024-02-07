@@ -1402,7 +1402,18 @@ class StudentController extends \backend\controllers\AdminController
                     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
                 }
             }
-        } else {
+        } elseif(Yii::$app->user->hasSpotEvaluationCentreRole() 
+            || Yii::$app->user->hasRCellStaffRole() 
+            || Yii::$app->user->hasDdEvaluationRole()
+            || Yii::$app->user->hasResultCorrectionVeRole()
+            || Yii::$app->user->hasProjectManagerJEURole()
+            || Yii::$app->user->hasProjectManagerRole()
+            || Yii::$app->user->hasJDSSSRole()
+            || Yii::$app->user->hasSOSSSRole()
+            || Yii::$app->user->hasTocManagerRole()
+        ) {
+            return true;
+        }else {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
        
