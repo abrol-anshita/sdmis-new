@@ -1416,6 +1416,7 @@ class StudentController extends \backend\controllers\AdminController
             || Yii::$app->user->hasStudentEserviceVerifierRole()
             || Yii::$app->user->hasAccountantRole()
             || Yii::$app->user->hasMPDDRole()
+            || Yii::$app->user->hasAsstSSSRole()
         ) {
             return true;
         }else {
