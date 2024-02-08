@@ -12,6 +12,7 @@ use common\models\Trade;
 $this->title = 'Online Admission-NIOS';
 $this->registerJs('RegistrationController.createUpdate();');
 $filled_state = Yii::$app->session->get('filled_state');
+$agniveerCategories = [Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY, Student::SPECIAL_CATEGORY_AGNIVEER_ID_AIRFORCE, Student::SPECIAL_CATEGORY_AGNIVEER_ID_NAVY];
 $disableClassEl = '';
 $disableClass = '';
 $disableClassAddr = '';
