@@ -491,7 +491,7 @@ $form = ActiveForm::begin([
                                 </div>
                             </div>
                         </div>
-                    <?php if ($model->is_special_category != Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY) { ?>
+                    <?php if (!in_array($model->is_special_category, $agniveerCategories)) { ?>
                         <div class="card">
                             <div class="card-header is__accordion__header" id="headingThree">
                                 <h5 class="mb-0">
@@ -641,7 +641,7 @@ $form = ActiveForm::begin([
                             </div>
                         </div>  
                     <?php } ?>
-                    <?php if ($model->is_special_category == Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY && $model->course_code == Course::SENIOR_SECONDARY) { ?>
+                    <?php if (in_array($model->is_special_category, $agniveerCategories) && $model->course_code == Course::SENIOR_SECONDARY) { ?>
                         <div class="card">
                             <div class="card-header is__accordion__header" id="headingThree">
                                 <h5 class="mb-0">
