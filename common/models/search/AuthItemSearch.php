@@ -55,7 +55,6 @@ class AuthItemSearch extends AuthItem
             print_r($this->errors);die;
             // return $dataProvider;
         }
-        // die('ss');
 
         $query->andFilterWhere([
             'auth_item.type' => AuthItem::TYPE_ROLE
