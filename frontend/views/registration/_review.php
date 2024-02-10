@@ -149,9 +149,9 @@ $form = ActiveForm::begin([
                                 <span class="is__review-section__list--detail">
                                     <?php if($studentModel->course_code == \common\models\Course::SENIOR_SECONDARY 
                                             && !empty($studentModel->parent_child_id)): ?>
-                                            <?= \components\Helper::emailMasking($studentModel->alternate_email); ?>
+                                            <?= $studentModel->alternate_email; ?>
                                     <?php else: ?>
-                                        <?= \components\Helper::emailMasking($studentModel->email); ?>
+                                        <?= $studentModel->email; ?>
                                     <?php endif;?>
                                 </span>
                             </li> 
@@ -160,9 +160,9 @@ $form = ActiveForm::begin([
                                 <span class="is__review-section__list--detail">
                                     <?php if($studentModel->course_code == \common\models\Course::SENIOR_SECONDARY 
                                             && !empty($studentModel->parent_child_id)): ?>
-                                            <?= \components\Helper::mask($studentModel->alternate_mobile, 0, 7); ?> 
+                                            <?= $studentModel->alternate_mobile; ?> 
                                     <?php else: ?>
-                                        <?= \components\Helper::mask($studentModel->mobile_no, 0, 7); ?> 
+                                        <?= $studentModel->mobile_no; ?> 
                                     <?php endif;?>
                                     
                                 </span>

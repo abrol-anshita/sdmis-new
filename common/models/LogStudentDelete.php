@@ -43,6 +43,21 @@ class LogStudentDelete extends BaseLogStudentDelete
             \components\behaviors\GuidBehavior::className()
         ];
     }
+
+    public function afterFind()
+    {
+        parent::afterFind();
+        if ($this->hasAttribute("mobile_no")) {
+            if(!empty($this->mobile_no)){
+                $this->mobile_no = \components\Helper::mobileMasking($this->mobile_no);
+            }
+        } 
+        if ($this->hasAttribute("email")) {
+            if(!empty($this->email)){
+                $this->email = \components\Helper::emailMasking($this->email);
+            }
+        } 
+    }
     
     
     private static function findByParams($params = [])

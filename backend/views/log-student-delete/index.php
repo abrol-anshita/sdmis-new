@@ -86,7 +86,7 @@
                                         'filter' => false,
                                         'sortLinkOptions' => ['class' => 'sort'],
                                         'value' => function ($model) {
-                                            return \components\Helper::emailMasking($model->email);
+                                            return $model->email;
                                         },
                                     ],
                                     [
@@ -94,7 +94,7 @@
                                         'filter' => false,
                                         'sortLinkOptions' => ['class' => 'sort'],
                                         'value' => function ($model) {
-                                            return \components\Helper::mobileMasking($model->mobile_no);
+                                            return $model->mobile_no;
                                         },
                                     ],
                                     [

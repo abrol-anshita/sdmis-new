@@ -155,6 +155,21 @@ class CenterRegistration extends BaseCenterRegistration implements IdentityInter
         return \yii\helpers\ArrayHelper::merge($baseRules, $myRules);
     }
 
+    public function afterFind()
+    {
+        parent::afterFind();
+        if ($this->hasAttribute("mobile_no")) {
+            if(!empty($this->mobile_no)){
+                $this->mobile_no = \components\Helper::mobileMasking($this->mobile_no);
+            }
+        } 
+        if ($this->hasAttribute("email")) {
+            if(!empty($this->email)){
+                $this->email = \components\Helper::emailMasking($this->email);
+            }
+        } 
+    }
+
     /**
      * after save
      * @param type $insert

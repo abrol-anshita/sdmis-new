@@ -285,7 +285,7 @@ $this->registerJs('CropController.crop();');
             <li class="adm-c-readOnly__screen__container__list">
                 <div class="field-label">Email</div>
                 <div class="field-value">
-                    <?= \components\Helper::emailMasking($model->email); ?>
+                    <?= $model->email; ?>
                 </div>
             </li>
             <?php else: ?>
@@ -306,14 +306,14 @@ $this->registerJs('CropController.crop();');
             <li class="adm-c-readOnly__screen__container__list">
                 <div class="field-label">Mobile</div>
                 <div class="field-value">
-               <?= \components\Helper::mask($model->mobile_no, 0, 7) ?>
+               <?= $model->mobile_no ?>
                 </div>
             </li>
             <?php else: ?>
             <li class="adm-c-readOnly__screen__container__list">
                 <div class="field-label">Mobile</div>
                 <div class="field-value">
-                <?= \components\Helper::mask($model->mobile_no, 0, 7) ?>
+                <?= $model->mobile_no ?>
                 </div>
             </li>
             <?php endif; ?>

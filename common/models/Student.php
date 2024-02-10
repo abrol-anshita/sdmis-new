@@ -175,6 +175,8 @@ class Student extends BaseStudent implements IdentityInterface
             [
                 'class' => \components\behaviors\PurifyValidateBehavior::className(),
                 'attributes' => [
+                    //\yii\db\ActiveRecord::EVENT_AFTER_FIND => 'afterFind',
+
                     \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => [
                         'gender' => 'cleanEncodeUTF8',
                         'publishers_comments' => 'cleanEncodeUTF8',
@@ -233,6 +235,27 @@ class Student extends BaseStudent implements IdentityInterface
             ],
             \components\behaviors\GuidBehavior::className()
         ];
+    }
+
+    public function afterFind()
+    {
+        parent::afterFind();
+        if ($this->hasAttribute("mobile_no") || $this->hasAttribute("alternate_mobile")) {
+            if(!empty($this->mobile_no)){
+                $this->mobile_no = \components\Helper::mobileMasking($this->mobile_no);
+            }
+            if(!empty($this->alternate_mobile)){
+                $this->alternate_mobile = \components\Helper::mobileMasking($this->alternate_mobile);
+            }
+        } 
+        if ($this->hasAttribute("email") || $this->hasAttribute("alternate_email")) {
+            if(!empty($this->email)){
+                $this->email = \components\Helper::emailMasking($this->email);
+            }
+            if(!empty($this->alternate_email)){
+                $this->alternate_email = \components\Helper::emailMasking($this->alternate_email);
+            }
+        } 
     }
     
     public function afterSave($insert, $changedAttributes)

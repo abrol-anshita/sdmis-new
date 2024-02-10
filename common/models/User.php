@@ -95,6 +95,22 @@ class User extends BaseUser implements IdentityInterface
             \components\behaviors\GuidBehavior::className()
         ];
     }
+
+    public function afterFind()
+    {
+        parent::afterFind();
+        if ($this->hasAttribute("mobile")) {
+            if(!empty($this->mobile)){
+                $this->mobile = \components\Helper::mobileMasking($this->mobile);
+                $mobile = $this->mobile;
+            }
+        } 
+        if ($this->hasAttribute("email")) {
+            if(!empty($this->email)){
+                $this->email = \components\Helper::emailMasking($this->email);
+            }
+        } 
+    }
     
     /**
      * {@inheritdoc}

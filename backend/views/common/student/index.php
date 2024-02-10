@@ -380,7 +380,7 @@
                                     'visible' => (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()),
                                     'sortLinkOptions' => ['class' => 'sort'],
                                     'value' => function ($model) {
-                                        return \components\Helper::mask($model->mobile_no, 0, 7);
+                                        return $model->mobile_no;
                                     },
                                 ],
                                 [

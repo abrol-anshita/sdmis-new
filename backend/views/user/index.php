@@ -64,7 +64,7 @@ $this->params['breadcrumbMenu'][] = ['label' => 'New', 'icon' => 'fa fa-plus', '
                                                 'filter' => false,
                                                 'sortLinkOptions' => ['class' => 'sort'],
                                                 'value' => function ($model) {
-                                                    return \components\Helper::emailMasking($model->email);
+                                                    return $model->email;
                                                 }
                                             ],
                                             [
