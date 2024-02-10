@@ -98,7 +98,7 @@
                                          'filter' => false,
                                          'sortLinkOptions' => ['class' => 'sort'],
                                          'value' => function ($model) {
-                                             return \components\Helper::emailMasking($model->user->email);
+                                             return $model->user->email;
                                          }
                                      ],
                                      [
@@ -109,7 +109,7 @@
                                              if(empty($model->user->mobile)){
                                                  return '-';
                                              }
-                                             return  \components\Helper::mask($model->user->mobile, 0, 7) ;
+                                             return $model->user->mobile ;
                                          }
                                      ],
                                      [

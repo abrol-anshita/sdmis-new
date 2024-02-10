@@ -78,11 +78,11 @@
             </li>
             <li class="adm-c-readOnly__screen__container__list">
                <div class="field-label">Mobile</div>
-               <div class="field-value"><?= \components\Helper::mask($model->user->mobile, 0, 7) ?>  </div>
+               <div class="field-value"><?= $model->user->mobile?>  </div>
             </li>
             <li class="adm-c-readOnly__screen__container__list">
                <div class="field-label">Email</div>
-               <div class="field-value"> <?= \components\Helper::emailMasking($model->user->email); ?>    </div>
+               <div class="field-value"> <?= $model->user->email; ?>    </div>
             </li>
             <li class="adm-c-readOnly__screen__container__list">
                <div class="field-label">Designation</div>

@@ -66,16 +66,14 @@ class SubjectExpert extends BaseSubjectExpert implements IdentityInterface
     public function afterFind()
     {
         parent::afterFind();
-        if ($this->hasAttribute("mobile")) {
-            if(!empty($this->mobile)){
-                $this->mobile = \components\Helper::mobileMasking($this->mobile);
-            }
-        } 
-        if ($this->hasAttribute("email")) {
-            if(!empty($this->email)){
-                $this->email = \components\Helper::emailMasking($this->email);
-            }
-        }
+        
+        $user = User::findOne($this->user_id);
+        $mobile = $user->mobile;
+        $email = $user->email;
+
+        $this->user->mobile = $mobile;
+        $this->user->email = $email;
+    
     }
 
     public function afterSave($insert, $changedAttributes)

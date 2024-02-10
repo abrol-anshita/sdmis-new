@@ -56,6 +56,16 @@ class StudentAddress extends BaseStudentAddress
             ],
         ];
     }
+
+    public function afterFind()
+    {
+        parent::afterFind();
+        if ($this->hasAttribute("telephone") ) {
+            if(!empty($this->telephone)){
+                $this->telephone = \components\Helper::mobileMasking($this->telephone);
+            }
+        }
+    }
     
     private static function findByParams($params = [])
     {

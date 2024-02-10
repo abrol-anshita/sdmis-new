@@ -129,11 +129,14 @@ class StudyCenter extends BaseStudyCenter {
     public function afterFind()
     {
         parent::afterFind();
-        if ($this->hasAttribute("phone_no")) {
+        if ($this->hasAttribute("phone_no") || $this->hasAttribute("mobile_no")) {
             if(!empty($this->phone_no)){
                 $this->phone_no = \components\Helper::mobileMasking($this->phone_no);
             }
-        } 
+            if(!empty($this->mobile_no)){
+                $this->mobile_no = \components\Helper::mobileMasking($this->mobile_no);
+            }
+        }
         if ($this->hasAttribute("email")) {
             if(!empty($this->email)){
                 $this->email = \components\Helper::emailMasking($this->email);
