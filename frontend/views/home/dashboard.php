@@ -137,6 +137,10 @@ $this->title = 'Dashboard';
                                         </span>
                                         <span class="course-for"><?= common\models\Course::getNameByCode($studentModel->course_code) ?></span>
                                     </div>
+                                    <div>
+                                        <a href="https://sdmis.nios.ac.in/registration/home-notifications" target="_blank"><strong><span class="new--highlighterV2">Notifications</span></strong></a>
+                                    </div>&emsp;&emsp;&emsp;&emsp;
+                                    
                                     <div class="page__head-details">
                                         <?php if(!empty($studentModel->reference_no)): ?>
                                             <span class="ref-no">Ref No: <?= $studentModel->reference_no ?></span>
