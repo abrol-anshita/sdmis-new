@@ -244,6 +244,10 @@ class EserviceController extends AppController
 
     public function actionDuplicateDocument($guid)
     {
+//                        \common\models\StudentEservice::processAfterEServicePayment([
+//                    'studentId' => 1814193,
+//                    'studentFeeId' => 8849416
+//                ]);exit;
         $eserviceModel = $this->_validateEservice($guid, [Eservice::IDENTITY_CARD,
             Eservice::PASS_CERTIFICATE,
             Eservice::MIGRATION_CERTIFICATE,

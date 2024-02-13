@@ -122,7 +122,7 @@ $form = ActiveForm::begin([
                                             $form->field($model, 'delivery_type', [
                                                 'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
                                                 'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                                            ->dropDownList(\common\models\Eservice::getDeliveryByHand(), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Delivery Type'])
+                                            ->dropDownList(\common\models\Eservice::getDeliveryByPost(), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Delivery Type'])
                                             ->label('<span class="is__form__label--title">Delivery Type</span>');
                                             
                                         

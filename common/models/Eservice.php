@@ -286,7 +286,7 @@ class Eservice extends BaseEservice {
     
     public static function getDeliveryType() {
         return [
-            self::DELIVERY_BY_HAND => 'By Hand',
+           // self::DELIVERY_BY_HAND => 'By Hand',
             self::DELIVERY_BY_POST => 'By Post',
         ];
     }
