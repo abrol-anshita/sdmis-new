@@ -280,7 +280,7 @@ class AuthController extends AdminController
 
     public function actionScWiseDrilDownReport($regionalCode)
     {
-        if (!Yii::$app->user->can(AuthItem::SC_WISE_DRIL_DOWN_REPORT)) {
+        if ((!Yii::$app->user->isGuest) && (!Yii::$app->user->can(AuthItem::SC_WISE_DRIL_DOWN_REPORT))) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         
@@ -2304,7 +2304,7 @@ class AuthController extends AdminController
 
     public function actionSubjectWiseNumberOfStudentsReport()
     {
-        if (!Yii::$app->user->can(AuthItem::SUBJECT_WISE_NUMBER_OF_STUDENTS_REPORT)) {
+        if ((!Yii::$app->user->isGuest) && (!Yii::$app->user->can(AuthItem::SUBJECT_WISE_NUMBER_OF_STUDENTS_REPORT))) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         $this->layout = "public-report";
