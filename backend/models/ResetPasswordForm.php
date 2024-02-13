@@ -5,7 +5,7 @@ use yii\base\Model;
 use yii\base\InvalidParamException;
 use common\models\User;
 use components\Helper;
-
+use Yii;
 /**
  * Password reset form
  */
