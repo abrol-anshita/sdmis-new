@@ -2844,7 +2844,7 @@ class AdminSidebarWidget extends Widget
             ];
         // }
     }
-        if (Yii::$app->user->isObeStudyCenter()) {
+        if (!Yii::$app->user->isObeStudyCenter()) {
         if (Yii::$app->user->hasModulePermission(AuthItem::REPORT)) {
             $this->menu['report'] = [
                 'icon' => 'fa fa-graduation-cap',
