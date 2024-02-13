@@ -234,6 +234,9 @@ class UserController extends AdminController
         if(empty($user)){
             throw new \components\exceptions\AppException("Sorry, You are trying to access user doesn't exists or deleted.");
         }
+        if(Yii::$app->user->hasSubAdminRole() && $user->role_id == \common\models\Role::ROLE_SUBADMIN){
+            throw new \components\exceptions\AppException("Sorry, you are not allowed to auto login into other Sub Sdmin.");
+        }
         Yii::$app->user->login($user, 3600 * 24 * 30);
         return $this->redirect(\Yii::$app->homeUrl);
     }
