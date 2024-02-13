@@ -211,7 +211,7 @@ class AuthController extends AdminController
 
     public function actionRcWiseReport()
     {
-        if (!Yii::$app->user->can(AuthItem::RC_WISE_REPORT)) {
+        if ((!Yii::$app->user->isGuest) && !Yii::$app->user->can(AuthItem::RC_WISE_REPORT)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         
@@ -1917,7 +1917,7 @@ class AuthController extends AdminController
 
     public function actionTmaAllocationAndEvaluationStatusReport()
     {
-        if (!Yii::$app->user->can(AuthItem::TMA_ALLOCATION_AND_EVALUATION_STATUS_REPORT)) {
+        if ((!Yii::$app->user->isGuest) && (!Yii::$app->user->can(AuthItem::TMA_ALLOCATION_AND_EVALUATION_STATUS_REPORT))) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         $this->layout = "public-report";
