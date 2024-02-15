@@ -180,9 +180,9 @@ class StudentController extends \backend\controllers\AdminController
             $model->approved_by = $this->approverId;
             
             $requestParams = \Yii::$app->request->queryParams;
-            $requestParams['selectCols'] = array('student.id','guid','name','father_name','reference_no','enrollment_no',
-                                                'email','mobile_no','block_code','course_code','is_books_sent','created_on','is_special_category',
-                                                'stream_code','application_status','religion_id','medium_code','is_books_received','books_received_response_date','tracking_no');
+            $requestParams['selectCols'] = array('student.id','student.guid','student.name','student.father_name','student.reference_no','enrollment_no',
+                                                'student.email','student.mobile_no','student.block_code','student.course_code','student.is_books_sent','student.created_on','student.is_special_category',
+                                                'student.stream_code','student.application_status','student.religion_id','student.medium_code','student.is_books_received','student.books_received_response_date','student.tracking_no');
             if (empty($requestParams['StudentSearch'])) {
                 $academicYearModel = \common\models\AcademicYear::findOngoingAcademicYear();
                 if (!empty($academicYearModel)) {
