@@ -279,7 +279,10 @@ $this->params['breadcrumbMenu'][] = ['label' => 'New', 'icon' => 'fa fa-plus', '
                                                 },
                                             ],
                                             [
-                                                'attribute' => 'phone_no'
+                                                'attribute' => 'phone_no',
+                                                'value' => function ($model) {
+                                                    return \components\Helper::mask($model->phone_no, 0, 7);
+                                                },
                                             ],            
                                             [
                                                 'header' => 'ACTION',
