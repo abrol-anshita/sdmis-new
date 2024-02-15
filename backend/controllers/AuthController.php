@@ -2566,7 +2566,7 @@ class AuthController extends AdminController
         ]);
     }
 
-    public function actionAiUploadedPcpScheduleReport($regionalCenterCode = null)
+    public function actionAiUploadedPcpScheduleReport($regionalCenterCode = null, $courseCode = null)
     {
         $this->layout = "public-report";
         ini_set("memory_limit", "-1");
@@ -2588,6 +2588,10 @@ class AuthController extends AdminController
 
         if (!empty($queryParams) && (empty($queryParams['regionalCenterCode']))) {
             throw new \components\exceptions\AppException("Regional Code can't be empty.");
+        }
+
+        if (isset($courseCode) && !empty($courseCode)) {
+            $params['courseCode'] = $courseCode;
         }
 
         $records = [];
