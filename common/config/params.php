@@ -42,6 +42,7 @@ return [
     'master.password' => 'ispl@nios!@12',
     
     'paginationLimit' => 100,
+    'paginationLimitStudent' => 20,
     
     'enabled.email.api' => 'awsSes', //sendGrid
     'aws.url.validity.minutes' => 10,

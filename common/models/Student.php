@@ -996,7 +996,7 @@ class Student extends BaseStudent implements IdentityInterface
         if (strpos($rawSql, $string) !== false) {
              throw new \components\exceptions\AppException('Student dob parameter empty case.');
         }
-         //print_R($rawSql);die;
+        // print_R($rawSql);die;
         // if (isset($params['printQ'])) {
         //     print_R($rawSql);die;
         // }
