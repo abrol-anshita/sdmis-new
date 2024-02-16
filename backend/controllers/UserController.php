@@ -24,6 +24,9 @@ class UserController extends AdminController
 
     public function actionIndex()
     {
+        if (!Yii::$app->user->hasModulePermission(Permission::USER)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $searchModel = new \common\models\search\UserSearch;
         $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
         return $this->render('index', [

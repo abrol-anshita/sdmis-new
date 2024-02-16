@@ -1560,9 +1560,12 @@ class AuthController extends AdminController
     public function actionStudentAndSubjectExpertReportRegionalWise($regionalCenterCode = null)
     {
         
-        if (!Yii::$app->user->hasAdminRole()) {
+        if (!Yii::$app->user->can(AuthItem::STUDENT_AND_SUBJECT_EXPERT_REPORT_REGIONAL_WISE)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
+        // if (!Yii::$app->user->hasAdminRole()) {
+        //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        // }
 
         $queryParams = Yii::$app->request->queryParams;
         $params = [];
@@ -1611,10 +1614,12 @@ class AuthController extends AdminController
     }
 
     public function actionStudentAndSubjectExpertReport($regionalCenterCode = null)
-    {        
+    {   
+        if (!Yii::$app->user->can(AuthItem::STUDENT_AND_SUBJECT_EXPERT_REPORT)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+
         $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
-
-
         //$regionalCenterCode = null;
         $studyCenterCode = null;
 
@@ -1699,7 +1704,11 @@ class AuthController extends AdminController
     public function actionAggregateTmaUploadReport()
     {
 
-        if (!Yii::$app->user->hasAdminRole()) {
+        // if (!Yii::$app->user->hasAdminRole()) {
+        //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        // }
+
+        if (!Yii::$app->user->can(AuthItem::AGGREGATE_TMA_UPLOAD_REPORT)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
 
@@ -1728,6 +1737,9 @@ class AuthController extends AdminController
 
     public function actionAggregateTmaUploadReportAiWise($regionalCenterCode = null)
     {
+        if (!Yii::$app->user->can(AuthItem::AGGREGATE_TMA_UPLOAD_REPORT_AI_WISE)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
         if (Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole()) {
             if ($userConnectionModel == NULL || empty($userConnectionModel['regional_code'])) {
@@ -2432,6 +2444,10 @@ class AuthController extends AdminController
     {
         ini_set("memory_limit", "-1");
         set_time_limit(0);
+
+        if (!Yii::$app->user->can(AuthItem::SUBJECT_EXPERT_EVALUATED_TMA_FOR_OTHER_AI)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
 
         $queryParams = Yii::$app->request->queryParams;
         $params = [];

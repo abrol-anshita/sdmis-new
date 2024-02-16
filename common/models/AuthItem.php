@@ -190,6 +190,11 @@ class AuthItem extends BaseAuthItem
     const SUBJECT_EXPERT_WISE_TMA_ALLOCATION_REPORT = 'SUBJECT_EXPERT_WISE_TMA_ALLOCATION_REPORT';
     const SUBJECT_EXPERT_SUBJECT_AND_MEDIUM_WISE = 'SUBJECT_EXPERT_SUBJECT_AND_MEDIUM_WISE';
     const SUBJECT_EXPERT_AND_STUDENT_NAME_TMA_REPORT = 'SUBJECT_EXPERT_AND_STUDENT_NAME_TMA_REPORT';
+    const STUDENT_AND_SUBJECT_EXPERT_REPORT_REGIONAL_WISE = 'STUDENT_AND_SUBJECT_EXPERT_REPORT_REGIONAL_WISE';
+    const STUDENT_AND_SUBJECT_EXPERT_REPORT = 'STUDENT_AND_SUBJECT_EXPERT_REPORT';
+    CONST AGGREGATE_TMA_UPLOAD_REPORT = 'AGGREGATE_TMA_UPLOAD_REPORT';
+    const AGGREGATE_TMA_UPLOAD_REPORT_AI_WISE = 'AGGREGATE_TMA_UPLOAD_REPORT_AI_WISE';
+    const SUBJECT_EXPERT_EVALUATED_TMA_FOR_OTHER_AI = 'SUBJECT_EXPERT_EVALUATED_TMA_FOR_OTHER_AI';
     const SUBJECT_EXPERT_NAME_REPORT = 'SUBJECT_EXPERT_NAME_REPORT';
     const STUDY_CENTER_WISE_REPORT = 'STUDY_CENTER_WISE_REPORT';
     const SUBJECT_AND_SUBJECT_EXPERT_NAME_REPORT_STUDENT_WISE = 'SUBJECT_AND_SUBJECT_EXPERT_NAME_REPORT_STUDENT_WISE';
@@ -1091,7 +1096,11 @@ class AuthItem extends BaseAuthItem
                 self::STUDENT_TMA_SUBJECT_WISE => ucwords(strtolower(str_replace('_', ' ', self::STUDENT_TMA_SUBJECT_WISE))),
                 self::SUBJECT_WISE_NUMBER_OF_STUDENTS_REPORT => ucwords(strtolower(str_replace('_', ' ', self::SUBJECT_WISE_NUMBER_OF_STUDENTS_REPORT))),
                 self::TMA_STATUS_REPORT => ucwords(strtolower(str_replace('_', ' ', self::TMA_STATUS_REPORT))),
-                
+                self::STUDENT_AND_SUBJECT_EXPERT_REPORT_REGIONAL_WISE => ucwords(strtolower(str_replace('_', ' ', self::STUDENT_AND_SUBJECT_EXPERT_REPORT_REGIONAL_WISE))),
+                self::STUDENT_AND_SUBJECT_EXPERT_REPORT => ucwords(strtolower(str_replace('_', ' ', self::STUDENT_AND_SUBJECT_EXPERT_REPORT))),
+                self::AGGREGATE_TMA_UPLOAD_REPORT => ucwords(strtolower(str_replace('_', ' ', self::AGGREGATE_TMA_UPLOAD_REPORT))),
+                self::AGGREGATE_TMA_UPLOAD_REPORT_AI_WISE => ucwords(strtolower(str_replace('_', ' ', self::AGGREGATE_TMA_UPLOAD_REPORT_AI_WISE))),
+                self::SUBJECT_EXPERT_EVALUATED_TMA_FOR_OTHER_AI => ucwords(strtolower(str_replace('_', ' ', self::SUBJECT_EXPERT_EVALUATED_TMA_FOR_OTHER_AI))),
                 ],
             self::ACCOUNT_HEAD => [
                 self::ACCOUNT_HEAD => ucwords(strtolower(str_replace('_', ' ', self::ACCOUNT_HEAD))),
