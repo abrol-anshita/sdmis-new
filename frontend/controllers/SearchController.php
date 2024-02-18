@@ -118,7 +118,7 @@ class SearchController extends AppController
 
         //check for PCP Hall Ticket dates
         if(empty($data['list'])){
-            throw new \components\exceptions\AppException('Dear learner, your PCP-Batch is not generated. Please contact your study centre immediately');
+           // throw new \components\exceptions\AppException('Dear learner, your PCP-Batch is not generated. Please contact your study centre immediately');
         }
         
         $this->layout = false;

@@ -117,7 +117,7 @@
         if(Yii::$app->session->has("_pageSize")) {
         $selectPages =  Yii::$app->session->get("_pageSize");
         }
-        $pages = [20,50];
+        $pages = [20,50,100,200,500];
     ?>
 <div class="adm-c-mainContainer">
     <section class="adm-c-tableGrid  adm-c-tableGrid-xs design2">

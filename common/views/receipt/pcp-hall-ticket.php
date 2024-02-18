@@ -266,6 +266,7 @@ table.dataview th.dataview-head span.edit-bt {
                   </table></td>
               </tr>
             </table>
+            <?php if(!empty($list)): ?>
             <table>
               <tr>
                 <td style="height:5mm">&nbsp;</td>
@@ -296,6 +297,16 @@ table.dataview th.dataview-head span.edit-bt {
               </tr>
               <?php endforeach; ?>
             </table>
+              <?php else: ?>
+                <table>
+                    <tr>
+                        <td>&nbsp;</td>
+                    </tr>
+              <tr>
+                <td style="height:5mm">Please contact your PCP Centre for further details</td>
+              </tr>
+            </table>
+              <?php endif; ?>
             <table>
               <tr>
                 <td style="height:5mm">&nbsp;</td>
