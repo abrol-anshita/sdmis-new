@@ -527,7 +527,7 @@ class AdminSidebarWidget extends Widget
             'children' => [
                 [
                     'icon' => 'fa fa-angle-double-right',
-                    'url' => Url::toRoute([$tmaAllocationUrl['1']]),
+                    'url' => Url::toRoute([isset($tmaAllocationUrl['1']) ? $tmaAllocationUrl['1'] : 'javascript:void()']),
                     'name' => 'TMA Allocation',
                     'visibility' => (Yii::$app->user->can(AuthItem::STUDENT_TMA_SUBJECT_LIST)) ? true : false,
                 ],
@@ -814,7 +814,7 @@ class AdminSidebarWidget extends Widget
         ];
         $this->menu['result-summary'] = [
             'icon' => 'fas fa-tv',
-            'url' => Url::toRoute([$resultSummaryUrl['1']]),
+            'url' => Url::toRoute([isset($resultSummaryUrl['1']) ? $resultSummaryUrl['1'] : 'javascript:void(0);']),
             'name' => 'Result Summary',
             'visibility' => (Yii::$app->user->can(AuthItem::STUDENT_RESULT_VIEW) || Yii::$app->user->can(AuthItem::STUDENT_RESULT_SUMMARY)) ? true : false,
         ];
@@ -890,7 +890,7 @@ class AdminSidebarWidget extends Widget
         ];
         $this->menu['practical-Attendances'] = [
             'icon' => 'fa fa-book',
-            'url' => isset($practAttendUrl) ? $practAttendUrl : 'javascript:void()',
+            'url' => isset($practAttendUrl['1']) ? $practAttendUrl['1'] : 'javascript:void()',
             'name' => 'Practical Attendance',
             'target' => '_blank',
             'visibility' => (Yii::$app->user->hasAdminRole() 
