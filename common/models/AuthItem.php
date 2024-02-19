@@ -690,7 +690,7 @@ class AuthItem extends BaseAuthItem
     const ACCOUNT_RECHECK = 'ACCOUNT_RECHECK';
     const ACCOUNT_TMA_FEE = 'ACCOUNT_TMA_FEE';
 
-    const NOTIFACTION_REPORT = 'NOTIFACTION_REPORT';
+    const NOTIFACTION_REPORT = 'NOTIFICTION_REPORT';
     const NOTIFICATION_PCP_CENTRE = 'NOTIFICATION_PCP_CENTRE';
     const NOTIFICATION_PCP_CENTRE_PRINT = 'NOTIFICATION_PCP_CENTRE_PRINT';
 
@@ -931,19 +931,19 @@ class AuthItem extends BaseAuthItem
                 self::ACADEMIC_YEAR_EDIT => ucwords(strtolower(str_replace('_', ' ', self::ACADEMIC_YEAR_EDIT))),
                 self::ACADEMIC_YEAR_DELETE => ucwords(strtolower(str_replace('_', ' ', self::ACADEMIC_YEAR_DELETE))),
             ],
+            self::ACCOUNT_HEAD => [
+                self::ACCOUNT_HEAD => ucwords(strtolower(str_replace('_', ' ', self::ACCOUNT_HEAD))),
+                self::ACCOUNT_HEAD_VIEW => ucwords(strtolower(str_replace('_', ' ', self::ACCOUNT_HEAD_VIEW))),
+                self::ACCOUNT_HEAD_ADD => ucwords(strtolower(str_replace('_', ' ', self::ACCOUNT_HEAD_ADD))),
+                self::ACCOUNT_HEAD_EDIT => ucwords(strtolower(str_replace('_', ' ', self::ACCOUNT_HEAD_EDIT))),
+                self::ACCOUNT_HEAD_DELETE => ucwords(strtolower(str_replace('_', ' ', self::ACCOUNT_HEAD_DELETE))),
+            ],
             self::BLOCK => [
                 self::BLOCK => ucwords(strtolower(str_replace('_', ' ', self::BLOCK))),
                 self::BLOCK_VIEW => ucwords(strtolower(str_replace('_', ' ', self::BLOCK_VIEW))),
                 self::BLOCK_ADD => ucwords(strtolower(str_replace('_', ' ', self::BLOCK_ADD))),
                 self::BLOCK_EDIT => ucwords(strtolower(str_replace('_', ' ', self::BLOCK_EDIT))),
                 self::BLOCK_DELETE => ucwords(strtolower(str_replace('_', ' ', self::BLOCK_DELETE))),
-            ],
-            self::STREAM => [
-                self::STREAM => ucwords(strtolower(str_replace('_', ' ', self::STREAM))),
-                self::STREAM_VIEW => ucwords(strtolower(str_replace('_', ' ', self::STREAM_VIEW))),
-                self::STREAM_ADD => ucwords(strtolower(str_replace('_', ' ', self::STREAM_ADD))),
-                self::STREAM_EDIT => ucwords(strtolower(str_replace('_', ' ', self::STREAM_EDIT))),
-                self::STREAM_DELETE => ucwords(strtolower(str_replace('_', ' ', self::STREAM_DELETE))),
             ],
             self::BLOCK_DATE => [
                 self::BLOCK_DATE => ucwords(strtolower(str_replace('_', ' ', self::BLOCK_DATE))),
@@ -958,6 +958,10 @@ class AuthItem extends BaseAuthItem
                 self::BOARD_ADD => ucwords(strtolower(str_replace('_', ' ', self::BOARD_ADD))),
                 self::BOARD_EDIT => ucwords(strtolower(str_replace('_', ' ', self::BOARD_EDIT))),
                 self::BOARD_DELETE => ucwords(strtolower(str_replace('_', ' ', self::BOARD_DELETE))),
+            ],
+            self::CALENDAR => [
+                self::CALENDAR => ucwords(strtolower(str_replace('_', ' ', self::CALENDAR))),
+                self::CALENDAR_VIEW => ucwords(strtolower(str_replace('_', ' ', self::CALENDAR_VIEW))),
             ],
             self::COURSE => [
                 self::COURSE => ucwords(strtolower(str_replace('_', ' ', self::COURSE))),
@@ -987,12 +991,30 @@ class AuthItem extends BaseAuthItem
                 self::COURSE_MEDIUM_EDIT => ucwords(strtolower(str_replace('_', ' ', self::COURSE_MEDIUM_EDIT))),
                 self::COURSE_MEDIUM_DELETE => ucwords(strtolower(str_replace('_', ' ', self::COURSE_MEDIUM_DELETE))),
             ],
+            self::ESERVICE => [
+                self::ESERVICE => ucwords(strtolower(str_replace('_', ' ', self::STUDENT_CONNECTION))),
+                self::ESERVICE_CREATE_UPDATE => ucwords(strtolower(str_replace('_', ' ', self::ESERVICE_CREATE_UPDATE))),
+                self::ESERVICE_DELETE => ucwords(strtolower(str_replace('_', ' ', self::ESERVICE_DELETE))),
+                self::ESERVICE_DETAIL => ucwords(strtolower(str_replace('_', ' ', self::ESERVICE_DETAIL))),
+            ],
             self::EVENT => [
                 self::EVENT => ucwords(strtolower(str_replace('_', ' ', self::EVENT))),
                 self::EVENT_VIEW => ucwords(strtolower(str_replace('_', ' ', self::EVENT_VIEW))),
                 self::EVENT_ADD => ucwords(strtolower(str_replace('_', ' ', self::EVENT_ADD))),
                 self::EVENT_EDIT => ucwords(strtolower(str_replace('_', ' ', self::EVENT_EDIT))),
                 self::EVENT_DELETE => ucwords(strtolower(str_replace('_', ' ', self::EVENT_DELETE))),
+            ],
+            self::EXISTING_STUDENT => [
+                self::EXISTING_STUDENT => ucwords(strtolower(str_replace('_', ' ', self::EXISTING_STUDENT))),
+                self::EXISTING_STUDENT_VIEW => ucwords(strtolower(str_replace('_', ' ', self::EXISTING_STUDENT_VIEW))),
+                self::EXISTING_STUDENT_ADD => ucwords(strtolower(str_replace('_', ' ', self::EXISTING_STUDENT_ADD))),
+                self::EXISTING_STUDENT_EDIT => ucwords(strtolower(str_replace('_', ' ', self::EXISTING_STUDENT_EDIT))),
+                self::EXISTING_STUDENT_DELETE => ucwords(strtolower(str_replace('_', ' ', self::EXISTING_STUDENT_DELETE))),
+                self::EXISTING_STUDENT_TMA_LIST => ucwords(strtolower(str_replace('_', ' ', self::EXISTING_STUDENT_TMA_LIST))),
+                self::EXISTING_STUDENT_UPDATE_TMA_MARKS => ucwords(strtolower(str_replace('_', ' ', self::EXISTING_STUDENT_UPDATE_TMA_MARKS))),
+                self::EXISTING_STUDENT_BULK_FREEZE_TMA => ucwords(strtolower(str_replace('_', ' ', self::EXISTING_STUDENT_BULK_FREEZE_TMA))),
+                self::EXISTING_STUDENT_EXPORT_TMA => ucwords(strtolower(str_replace('_', ' ', self::EXISTING_STUDENT_EXPORT_TMA))),
+                self::EXISTING_STUDENT_PRINT_TMA => ucwords(strtolower(str_replace('_', ' ', self::EXISTING_STUDENT_PRINT_TMA))),
             ],
             self::FEES => [
                 self::FEES => ucwords(strtolower(str_replace('_', ' ', self::FEES))),
@@ -1008,40 +1030,11 @@ class AuthItem extends BaseAuthItem
                 self::FEE_DETAIL_EDIT => ucwords(strtolower(str_replace('_', ' ', self::FEE_DETAIL_EDIT))),
                 self::FEE_DETAIL_DELETE => ucwords(strtolower(str_replace('_', ' ', self::FEE_DETAIL_DELETE))),
             ],
-            self::LOCATION => [
-                self::LOCATION => ucwords(strtolower(str_replace('_', ' ', self::LOCATION))),
-                self::LOCATION_VIEW => ucwords(strtolower(str_replace('_', ' ', self::LOCATION_VIEW))),
-                self::LOCATION_ADD => ucwords(strtolower(str_replace('_', ' ', self::LOCATION_ADD))),
-                self::LOCATION_EDIT => ucwords(strtolower(str_replace('_', ' ', self::LOCATION_EDIT))),
-                self::LOCATION_DELETE => ucwords(strtolower(str_replace('_', ' ', self::LOCATION_DELETE))),
-            ],
-            self::ROLE => [
-                self::ROLE => ucwords(strtolower(str_replace('_', ' ', self::ROLE))),
-                self::ROLE_VIEW => ucwords(strtolower(str_replace('_', ' ', self::ROLE_VIEW))),
-                self::ROLE_ADD => ucwords(strtolower(str_replace('_', ' ', self::ROLE_ADD))),
-                self::ROLE_EDIT => ucwords(strtolower(str_replace('_', ' ', self::ROLE_EDIT))),
-                self::ROLE_DELETE => ucwords(strtolower(str_replace('_', ' ', self::ROLE_DELETE))),
-            ],
-            self::MEDIUM => [
-                self::MEDIUM => ucwords(strtolower(str_replace('_', ' ', self::MEDIUM))),
-                self::MEDIUM_VIEW => ucwords(strtolower(str_replace('_', ' ', self::MEDIUM_VIEW))),
-                self::MEDIUM_ADD => ucwords(strtolower(str_replace('_', ' ', self::MEDIUM_ADD))),
-                self::MEDIUM_EDIT => ucwords(strtolower(str_replace('_', ' ', self::MEDIUM_EDIT))),
-                self::MEDIUM_DELETE => ucwords(strtolower(str_replace('_', ' ', self::MEDIUM_DELETE))),
-            ],
-            self::SUBJECT => [
-                self::SUBJECT => ucwords(strtolower(str_replace('_', ' ', self::SUBJECT))),
-                self::SUBJECT_VIEW => ucwords(strtolower(str_replace('_', ' ', self::SUBJECT_VIEW))),
-                self::SUBJECT_ADD => ucwords(strtolower(str_replace('_', ' ', self::SUBJECT_ADD))),
-                self::SUBJECT_EDIT => ucwords(strtolower(str_replace('_', ' ', self::SUBJECT_EDIT))),
-                self::SUBJECT_DELETE => ucwords(strtolower(str_replace('_', ' ', self::SUBJECT_DELETE))),
-            ],
-            self::PERMISSION => [
-                self::PERMISSION => ucwords(strtolower(str_replace('_', ' ', self::PERMISSION))),
-                self::PERMISSION_VIEW => ucwords(strtolower(str_replace('_', ' ', self::PERMISSION_VIEW))),
-                self::PERMISSION_ADD => ucwords(strtolower(str_replace('_', ' ', self::PERMISSION_ADD))),
-                self::PERMISSION_EDIT => ucwords(strtolower(str_replace('_', ' ', self::PERMISSION_EDIT))),
-                self::PERMISSION_DELETE => ucwords(strtolower(str_replace('_', ' ', self::PERMISSION_DELETE))),
+            self::LAB_PRACTICAL => [
+                self::LAB_PRACTICAL => ucwords(strtolower(str_replace('_', ' ', self::LAB_PRACTICAL))),
+                self::LAB_PRACTICAL_VIEW => ucwords(strtolower(str_replace('_', ' ', self::LAB_PRACTICAL_VIEW))),
+                self::LAB_PRACTICAL_EDIT => ucwords(strtolower(str_replace('_', ' ', self::LAB_PRACTICAL_EDIT))),
+                self::LAB_PRACTICAL_DELETE => ucwords(strtolower(str_replace('_', ' ', self::LAB_PRACTICAL_DELETE))),
             ],
             self::LISTTYPE => [
                 self::LISTTYPE => ucwords(strtolower(str_replace('_', ' ', self::LISTTYPE))),
@@ -1049,18 +1042,13 @@ class AuthItem extends BaseAuthItem
                 self::LISTTYPE_ADD => ucwords(strtolower(str_replace('_', ' ', self::LISTTYPE_ADD))),
                 self::LISTTYPE_EDIT => ucwords(strtolower(str_replace('_', ' ', self::LISTTYPE_EDIT))),
                 self::LISTTYPE_DELETE => ucwords(strtolower(str_replace('_', ' ', self::LISTTYPE_DELETE))),
-            ],
-            self::EXISTING_STUDENT => [
-                self::EXISTING_STUDENT => ucwords(strtolower(str_replace('_', ' ', self::EXISTING_STUDENT))),
-                self::EXISTING_STUDENT_VIEW => ucwords(strtolower(str_replace('_', ' ', self::EXISTING_STUDENT_VIEW))),
-                self::EXISTING_STUDENT_ADD => ucwords(strtolower(str_replace('_', ' ', self::EXISTING_STUDENT_ADD))),
-                self::EXISTING_STUDENT_EDIT => ucwords(strtolower(str_replace('_', ' ', self::EXISTING_STUDENT_EDIT))),
-                self::EXISTING_STUDENT_DELETE => ucwords(strtolower(str_replace('_', ' ', self::EXISTING_STUDENT_DELETE))),
-                self::EXISTING_STUDENT_TMA_LIST => ucwords(strtolower(str_replace('_', ' ', self::EXISTING_STUDENT_TMA_LIST))),
-                self::EXISTING_STUDENT_UPDATE_TMA_MARKS => ucwords(strtolower(str_replace('_', ' ', self::EXISTING_STUDENT_UPDATE_TMA_MARKS))),
-                self::EXISTING_STUDENT_BULK_FREEZE_TMA => ucwords(strtolower(str_replace('_', ' ', self::EXISTING_STUDENT_BULK_FREEZE_TMA))),
-                self::EXISTING_STUDENT_EXPORT_TMA => ucwords(strtolower(str_replace('_', ' ', self::EXISTING_STUDENT_EXPORT_TMA))),
-                self::EXISTING_STUDENT_PRINT_TMA => ucwords(strtolower(str_replace('_', ' ', self::EXISTING_STUDENT_PRINT_TMA))),
+            ],            
+            self::LOCATION => [
+                self::LOCATION => ucwords(strtolower(str_replace('_', ' ', self::LOCATION))),
+                self::LOCATION_VIEW => ucwords(strtolower(str_replace('_', ' ', self::LOCATION_VIEW))),
+                self::LOCATION_ADD => ucwords(strtolower(str_replace('_', ' ', self::LOCATION_ADD))),
+                self::LOCATION_EDIT => ucwords(strtolower(str_replace('_', ' ', self::LOCATION_EDIT))),
+                self::LOCATION_DELETE => ucwords(strtolower(str_replace('_', ' ', self::LOCATION_DELETE))),
             ],
             self::MEDIA => [
                 self::MEDIA => ucwords(strtolower(str_replace('_', ' ', self::MEDIA))),
@@ -1069,6 +1057,20 @@ class AuthItem extends BaseAuthItem
                 self::MEDIA_EDIT => ucwords(strtolower(str_replace('_', ' ', self::MEDIA_EDIT))),
                 self::MEDIA_DELETE => ucwords(strtolower(str_replace('_', ' ', self::MEDIA_DELETE))),
             ],
+            self::MEDIUM => [
+                self::MEDIUM => ucwords(strtolower(str_replace('_', ' ', self::MEDIUM))),
+                self::MEDIUM_VIEW => ucwords(strtolower(str_replace('_', ' ', self::MEDIUM_VIEW))),
+                self::MEDIUM_ADD => ucwords(strtolower(str_replace('_', ' ', self::MEDIUM_ADD))),
+                self::MEDIUM_EDIT => ucwords(strtolower(str_replace('_', ' ', self::MEDIUM_EDIT))),
+                self::MEDIUM_DELETE => ucwords(strtolower(str_replace('_', ' ', self::MEDIUM_DELETE))),
+            ],
+            self::PERMISSION => [
+                self::PERMISSION => ucwords(strtolower(str_replace('_', ' ', self::PERMISSION))),
+                self::PERMISSION_VIEW => ucwords(strtolower(str_replace('_', ' ', self::PERMISSION_VIEW))),
+                self::PERMISSION_ADD => ucwords(strtolower(str_replace('_', ' ', self::PERMISSION_ADD))),
+                self::PERMISSION_EDIT => ucwords(strtolower(str_replace('_', ' ', self::PERMISSION_EDIT))),
+                self::PERMISSION_DELETE => ucwords(strtolower(str_replace('_', ' ', self::PERMISSION_DELETE))),
+            ],   
             self::REPORT => [
                 self::REPORT => ucwords(strtolower(str_replace('_', ' ', self::REPORT))),
                 self::REPORT_VIEW => ucwords(strtolower(str_replace('_', ' ', self::REPORT_VIEW))),
@@ -1090,36 +1092,34 @@ class AuthItem extends BaseAuthItem
                 self::TMA_REPORT_SUBJECT_WISE => ucwords(strtolower(str_replace('_', ' ', self::TMA_REPORT_SUBJECT_WISE))),
                 self::STUDENT_TMA_SUBJECT_WISE => ucwords(strtolower(str_replace('_', ' ', self::STUDENT_TMA_SUBJECT_WISE))),
                 self::SUBJECT_WISE_NUMBER_OF_STUDENTS_REPORT => ucwords(strtolower(str_replace('_', ' ', self::SUBJECT_WISE_NUMBER_OF_STUDENTS_REPORT))),
-                self::TMA_STATUS_REPORT => ucwords(strtolower(str_replace('_', ' ', self::TMA_STATUS_REPORT))),
-                
+                self::TMA_STATUS_REPORT => ucwords(strtolower(str_replace('_', ' ', self::TMA_STATUS_REPORT))),               
                 ],
-            self::ACCOUNT_HEAD => [
-                self::ACCOUNT_HEAD => ucwords(strtolower(str_replace('_', ' ', self::ACCOUNT_HEAD))),
-                self::ACCOUNT_HEAD_VIEW => ucwords(strtolower(str_replace('_', ' ', self::ACCOUNT_HEAD_VIEW))),
-                self::ACCOUNT_HEAD_ADD => ucwords(strtolower(str_replace('_', ' ', self::ACCOUNT_HEAD_ADD))),
-                self::ACCOUNT_HEAD_EDIT => ucwords(strtolower(str_replace('_', ' ', self::ACCOUNT_HEAD_EDIT))),
-                self::ACCOUNT_HEAD_DELETE => ucwords(strtolower(str_replace('_', ' ', self::ACCOUNT_HEAD_DELETE))),
-            ],
-            self::LAB_PRACTICAL => [
-                self::LAB_PRACTICAL => ucwords(strtolower(str_replace('_', ' ', self::LAB_PRACTICAL))),
-                self::LAB_PRACTICAL_VIEW => ucwords(strtolower(str_replace('_', ' ', self::LAB_PRACTICAL_VIEW))),
-                self::LAB_PRACTICAL_EDIT => ucwords(strtolower(str_replace('_', ' ', self::LAB_PRACTICAL_EDIT))),
-                self::LAB_PRACTICAL_DELETE => ucwords(strtolower(str_replace('_', ' ', self::LAB_PRACTICAL_DELETE))),
-            ],
-            self::CALENDAR => [
-                self::CALENDAR => ucwords(strtolower(str_replace('_', ' ', self::CALENDAR))),
-                self::CALENDAR_VIEW => ucwords(strtolower(str_replace('_', ' ', self::CALENDAR_VIEW))),
+            self::ROLE => [
+                self::ROLE => ucwords(strtolower(str_replace('_', ' ', self::ROLE))),
+                self::ROLE_VIEW => ucwords(strtolower(str_replace('_', ' ', self::ROLE_VIEW))),
+                self::ROLE_ADD => ucwords(strtolower(str_replace('_', ' ', self::ROLE_ADD))),
+                self::ROLE_EDIT => ucwords(strtolower(str_replace('_', ' ', self::ROLE_EDIT))),
+                self::ROLE_DELETE => ucwords(strtolower(str_replace('_', ' ', self::ROLE_DELETE))),
             ],
             self::STUDENT_CONNECTION => [
                 self::STUDENT_CONNECTION => ucwords(strtolower(str_replace('_', ' ', self::STUDENT_CONNECTION))),
                 self::STUDENT_CONNECTION_VIEW => ucwords(strtolower(str_replace('_', ' ', self::STUDENT_CONNECTION_VIEW))),
             ],
-            self::ESERVICE => [
-                self::ESERVICE => ucwords(strtolower(str_replace('_', ' ', self::STUDENT_CONNECTION))),
-                self::ESERVICE_CREATE_UPDATE => ucwords(strtolower(str_replace('_', ' ', self::ESERVICE_CREATE_UPDATE))),
-                self::ESERVICE_DELETE => ucwords(strtolower(str_replace('_', ' ', self::ESERVICE_DELETE))),
-                self::ESERVICE_DETAIL => ucwords(strtolower(str_replace('_', ' ', self::ESERVICE_DETAIL))),
+            self::STREAM => [
+                self::STREAM => ucwords(strtolower(str_replace('_', ' ', self::STREAM))),
+                self::STREAM_VIEW => ucwords(strtolower(str_replace('_', ' ', self::STREAM_VIEW))),
+                self::STREAM_ADD => ucwords(strtolower(str_replace('_', ' ', self::STREAM_ADD))),
+                self::STREAM_EDIT => ucwords(strtolower(str_replace('_', ' ', self::STREAM_EDIT))),
+                self::STREAM_DELETE => ucwords(strtolower(str_replace('_', ' ', self::STREAM_DELETE))),
             ],
+            self::SUBJECT => [
+                self::SUBJECT => ucwords(strtolower(str_replace('_', ' ', self::SUBJECT))),
+                self::SUBJECT_VIEW => ucwords(strtolower(str_replace('_', ' ', self::SUBJECT_VIEW))),
+                self::SUBJECT_ADD => ucwords(strtolower(str_replace('_', ' ', self::SUBJECT_ADD))),
+                self::SUBJECT_EDIT => ucwords(strtolower(str_replace('_', ' ', self::SUBJECT_EDIT))),
+                self::SUBJECT_DELETE => ucwords(strtolower(str_replace('_', ' ', self::SUBJECT_DELETE))),
+            ],           
+                      
         ];
 
         return !empty($key) ? $permission[$key] : $permission;
@@ -1187,8 +1187,67 @@ class AuthItem extends BaseAuthItem
     public static function getReportPermissionArr($key = null)
     {
         $permission = [
-            self::REPORT => 'Report',
-           
+            self::ACCOUNT_REPORT => [
+                self::ACCOUNT_REPORT => ucwords(strtolower(str_replace('_', ' ', self::ACCOUNT_REPORT))),
+                self::ACCOUNT_VIEW => ucwords(strtolower(str_replace('_', ' ', self::ACCOUNT_VIEW))),
+                self::ACCOUNT_REGISTRATION => ucwords(strtolower(str_replace('_', ' ', self::ACCOUNT_REGISTRATION))),
+                self::ACCOUNT_EXAM_FEE => ucwords(strtolower(str_replace('_', ' ', self::ACCOUNT_EXAM_FEE))),
+                self::ACCOUNT_ESERVICE => ucwords(strtolower(str_replace('_', ' ', self::ACCOUNT_ESERVICE))),
+                self::ACCOUNT_RECHECK => ucwords(strtolower(str_replace('_', ' ', self::ACCOUNT_RECHECK))),
+                self::ACCOUNT_TMA_FEE => ucwords(strtolower(str_replace('_', ' ', self::ACCOUNT_TMA_FEE))),
+            ],
+            self::NOTIFACTION_REPORT => [
+                self::NOTIFACTION_REPORT => ucwords(strtolower(str_replace('_', ' ', self::NOTIFACTION_REPORT))),
+                self::NOTIFICATION_PCP_CENTRE => ucwords(strtolower(str_replace('_', ' ', self::NOTIFICATION_PCP_CENTRE))),
+                self::NOTIFICATION_PCP_CENTRE_PRINT => ucwords(strtolower(str_replace('_', ' ', self::NOTIFICATION_PCP_CENTRE_PRINT))),
+            ],
+            self::PUBLIC_EXAM_REPORT => [
+                self::PUBLIC_EXAM_REPORT => ucwords(strtolower(str_replace('_', ' ', self::PUBLIC_EXAM_REPORT))),
+                self::PUBLIC_EXAM_EXAM_FEE_REPORT => ucwords(strtolower(str_replace('_', ' ', self::PUBLIC_EXAM_EXAM_FEE_REPORT))),
+                self::PUBLIC_EXAM_EXAM_FEE_EXPORT_REPORT => ucwords(strtolower(str_replace('_', ' ', self::PUBLIC_EXAM_EXAM_FEE_EXPORT_REPORT))),
+                self::PUBLIC_EXAM_EXAM_FEE_SUBJECT_WISE_REPORT => ucwords(strtolower(str_replace('_', ' ', self::PUBLIC_EXAM_EXAM_FEE_SUBJECT_WISE_REPORT))),
+                self::PUBLIC_EXAM_EXAM_FEE_SUBJECT_WISE_EXPORT_REPORT => ucwords(strtolower(str_replace('_', ' ', self::PUBLIC_EXAM_EXAM_FEE_SUBJECT_WISE_EXPORT_REPORT))),
+                self::PUBLIC_EXAM_RECHECK_REPORT => ucwords(strtolower(str_replace('_', ' ', self::PUBLIC_EXAM_RECHECK_REPORT))),
+                self::PUBLIC_EXAM_RE_EVAL_REPORT => ucwords(strtolower(str_replace('_', ' ', self::PUBLIC_EXAM_RE_EVAL_REPORT))),
+                self::PUBLIC_EXAM_RECHECK_REPORT_ON_DEMAND => ucwords(strtolower(str_replace('_', ' ', self::PUBLIC_EXAM_RECHECK_REPORT_ON_DEMAND))),
+                self::PUBLIC_EXAM_RE_EVAL_REPORT_ON_DEMAND => ucwords(strtolower(str_replace('_', ' ', self::PUBLIC_EXAM_RE_EVAL_REPORT_ON_DEMAND))),
+                self::PUBLIC_EXAM_RECHECK_FEE_EXPORT => ucwords(strtolower(str_replace('_', ' ', self::PUBLIC_EXAM_RECHECK_FEE_EXPORT))),
+                self::PUBLIC_EXAM_RE_EVAL_FEE_EXPORT => ucwords(strtolower(str_replace('_', ' ', self::PUBLIC_EXAM_RE_EVAL_FEE_EXPORT))),
+                self::PUBLIC_EXAM_RECHECK_FEE_EXPORT_ON_DEMOND_REPORT => ucwords(strtolower(str_replace('_', ' ', self::PUBLIC_EXAM_RECHECK_FEE_EXPORT_ON_DEMOND_REPORT))),
+                self::PUBLIC_EXAM_RE_EVAL_FEE_EXPORT_ON_DEMOND_REPORT => ucwords(strtolower(str_replace('_', ' ', self::PUBLIC_EXAM_RE_EVAL_FEE_EXPORT_ON_DEMOND_REPORT))),
+                self::PUBLIC_EXAM_TMA => ucwords(strtolower(str_replace('_', ' ', self::PUBLIC_EXAM_TMA))),
+                self::PUBLIC_EXAM_TMA_EXPORT => ucwords(strtolower(str_replace('_', ' ', self::PUBLIC_EXAM_TMA_EXPORT))),
+                self::PUBLIC_EXAM_TMA_FEE_RECEIPT => ucwords(strtolower(str_replace('_', ' ', self::PUBLIC_EXAM_TMA_FEE_RECEIPT))),
+                self::PUBLIC_EXAM_ADMISSION_COURSE_WISE => ucwords(strtolower(str_replace('_', ' ', self::PUBLIC_EXAM_ADMISSION_COURSE_WISE))),
+                self::PUBLIC_EXAM_ADMISSION_SUBJECT_WISE => ucwords(strtolower(str_replace('_', ' ', self::PUBLIC_EXAM_ADMISSION_SUBJECT_WISE))),
+            ],
+            self::RECHECK_REVAL_REPORT => [
+                self::RECHECK_REVAL_REPORT => ucwords(strtolower(str_replace('_', ' ', self::RECHECK_REVAL_REPORT))),
+                self::RECHECK_REPORT_PUBLIC_EXAM => ucwords(strtolower(str_replace('_', ' ', self::RECHECK_REPORT_PUBLIC_EXAM))),
+                self::REEVAL_REPORT_PUBLIC_EXAM => ucwords(strtolower(str_replace('_', ' ', self::REEVAL_REPORT_PUBLIC_EXAM))),
+                self::RECHECK_REPORT_ONDEMAND => ucwords(strtolower(str_replace('_', ' ', self::RECHECK_REPORT_ONDEMAND))),
+                self::REEVAL_REPORT_ONDEMAND => ucwords(strtolower(str_replace('_', ' ', self::REEVAL_REPORT_ONDEMAND))),
+                self::RECHECK_FEE_EXPORT => ucwords(strtolower(str_replace('_', ' ', self::RECHECK_FEE_EXPORT))),
+                self::RECHECK_FEE_EXPORT_ONDEMAND => ucwords(strtolower(str_replace('_', ' ', self::RECHECK_FEE_EXPORT_ONDEMAND))),
+                self::REEVAL_FEE_EXPORT_ONDEMAND => ucwords(strtolower(str_replace('_', ' ', self::REEVAL_FEE_EXPORT_ONDEMAND))),
+            ],
+            self::STUDENT_REPORT => [
+                self::STUDENT_REPORT => ucwords(strtolower(str_replace('_', ' ', self::STUDENT_REPORT))),
+                self::REGIONAL_CENTER_WISE => ucwords(strtolower(str_replace('_', ' ', self::REGIONAL_CENTER_WISE))),
+                self::REGIONAL_CENTER_WISE_EXPORT => ucwords(strtolower(str_replace('_', ' ', self::REGIONAL_CENTER_WISE_EXPORT))),
+                self::RC_WISE_STUDENTS => ucwords(strtolower(str_replace('_', ' ', self::RC_WISE_STUDENTS))),
+                self::RC_WISE_STUDENTS_EXPORT => ucwords(strtolower(str_replace('_', ' ', self::RC_WISE_STUDENTS_EXPORT))),
+                self::SUBJECT_WISE_EXAM_FEE => ucwords(strtolower(str_replace('_', ' ', self::SUBJECT_WISE_EXAM_FEE))),
+                self::SUBJECT_WISE_EXAM_FEE_EXPORT => ucwords(strtolower(str_replace('_', ' ', self::SUBJECT_WISE_EXAM_FEE_EXPORT))),
+                self::ADMISSION => ucwords(strtolower(str_replace('_', ' ', self::ADMISSION))),
+                self::EXPORT_ADMISSION => ucwords(strtolower(str_replace('_', ' ', self::EXPORT_ADMISSION))),
+                self::PRINT_ADMISSION => ucwords(strtolower(str_replace('_', ' ', self::PRINT_ADMISSION))),
+            ],
+            self::TMA_REPORT => [
+                self::TMA_REPORT => ucwords(strtolower(str_replace('_', ' ', self::TMA_REPORT))),
+                self::TMA_RECIEVED_RC_AI => ucwords(strtolower(str_replace('_', ' ', self::TMA_RECIEVED_RC_AI))),
+                self::REGION_WISE_TMA_REPORT => ucwords(strtolower(str_replace('_', ' ', self::REGION_WISE_TMA_REPORT))),
+            ],
         ];
 
         return !empty($key) ? $permission[$key] : $permission;
@@ -1726,10 +1785,11 @@ class AuthItem extends BaseAuthItem
 
         return !empty($key) ? $permission[$key] : $permission;
     }
-
+    
     public static function getModulePermissionArr($key = null)
     {
         $permission = [
+                       
             self::MODULE_ACCOUNTANT => [
                 self::MODULE_ACCOUNTANT => ucwords(strtolower(str_replace('_', ' ', self::MODULE_ACCOUNTANT))),
                 self::ACCOUNTANT_VIEW_TRANSACTION => ucwords(strtolower(str_replace('_', ' ', self::ACCOUNTANT_VIEW_TRANSACTION))),
@@ -1742,6 +1802,21 @@ class AuthItem extends BaseAuthItem
                 self::MODULE_ADMISSION_VERIFIER => ucwords(strtolower(str_replace('_', ' ', self::MODULE_ADMISSION_VERIFIER))),
                 self::VIEW_ADMISSION_VERIFIER_APPROVED_STUDENT => ucwords(strtolower(str_replace('_', ' ', self::VIEW_ADMISSION_VERIFIER_APPROVED_STUDENT))),
             ],
+            self::MODULE_ATTENDANCE => [
+                self::MODULE_ATTENDANCE => ucwords(strtolower(str_replace('_', ' ', self::MODULE_ATTENDANCE))),
+                self::ATTENDANCE_VIEW => ucwords(strtolower(str_replace('_', ' ', self::ATTENDANCE_VIEW))),
+                self::ATTENDANCE_MARKED => ucwords(strtolower(str_replace('_', ' ', self::ATTENDANCE_MARKED))),
+                self::ATTENDANCE_DOWNLOAD => ucwords(strtolower(str_replace('_', ' ', self::ATTENDANCE_DOWNLOAD))),
+                self::DOWNLOAD_ATTENDANCE => ucwords(strtolower(str_replace('_', ' ', self::DOWNLOAD_ATTENDANCE))),
+                self::ATTENDANCE_EXPORT => ucwords(strtolower(str_replace('_', ' ', self::ATTENDANCE_EXPORT))),
+                self::ATTENDANCE_FREEZE => ucwords(strtolower(str_replace('_', ' ', self::ATTENDANCE_FREEZE))),
+            ],
+            self::MODULE_ATTENDANCE_SHEET => [
+                self::MODULE_ATTENDANCE_SHEET => ucwords(strtolower(str_replace('_', ' ', self::MODULE_ATTENDANCE_SHEET))),
+                self::ATTENDANCE_SHEET_PRACTICAL => ucwords(strtolower(str_replace('_', ' ', self::ATTENDANCE_SHEET_PRACTICAL))),
+                self::ATTENDANCE_SHEET_PRINT_PRACTICAL => ucwords(strtolower(str_replace('_', ' ', self::ATTENDANCE_SHEET_PRINT_PRACTICAL))),
+
+            ],
             self::MODULE_CSC_WALLET => [
                 self::MODULE_CSC_WALLET => ucwords(strtolower(str_replace('_', ' ', self::MODULE_CSC_WALLET))),
                 self::VIEW_CSC_WALLET => ucwords(strtolower(str_replace('_', ' ', self::VIEW_CSC_WALLET))),
@@ -1749,6 +1824,12 @@ class AuthItem extends BaseAuthItem
                 self::VIEW_REFUND => ucwords(strtolower(str_replace('_', ' ', self::VIEW_REFUND))),
                 self::VIEW_OTHER_REFUND => ucwords(strtolower(str_replace('_', ' ', self::VIEW_OTHER_REFUND))),
 
+            ],
+            self::MODULE_ESERVICE_MAKER => [
+                self::MODULE_ESERVICE_MAKER => ucwords(strtolower(str_replace('_', ' ', self::MODULE_ESERVICE_MAKER))),
+            ],
+            self::ESERVICE_VERIFIER => [
+                self::ESERVICE_VERIFIER => ucwords(strtolower(str_replace('_', ' ', self::ESERVICE_VERIFIER))),
             ],
             self::MODULE_EXAMINER => [
                 self::MODULE_EXAMINER => ucwords(strtolower(str_replace('_', ' ', self::MODULE_EXAMINER))),
@@ -1776,6 +1857,14 @@ class AuthItem extends BaseAuthItem
                 self::UPDATE_BOOK_STATUS => ucwords(strtolower(str_replace('_', ' ', self::UPDATE_BOOK_STATUS))),
                 self::UPLOAD_BOOK_STATUS => ucwords(strtolower(str_replace('_', ' ', self::UPLOAD_BOOK_STATUS))),
             ],
+            self::MODULE_NEPIA_CHECKER => [
+                self::MODULE_NEPIA_CHECKER => ucwords(strtolower(str_replace('_', ' ', self::MODULE_NEPIA_CHECKER))),
+                self::NEPIA_CHECKER_APPROVED_STUDENTS => ucwords(strtolower(str_replace('_', ' ', self::NEPIA_CHECKER_APPROVED_STUDENTS))),
+            ],
+            self::MODULE_NEPIA_MAKER => [
+                self::MODULE_NEPIA_MAKER => ucwords(strtolower(str_replace('_', ' ', self::MODULE_NEPIA_MAKER))),
+                self::NEPIA_MAKER_APPROVED_STUDENTS => ucwords(strtolower(str_replace('_', ' ', self::NEPIA_MAKER_APPROVED_STUDENTS))),
+            ],
             self::MODULE_NODAL_CENTRE => [               
                 self::MODULE_NODAL_CENTRE => ucwords(strtolower(str_replace('_', ' ', self::MODULE_NODAL_CENTRE))),
                 self::VIEW_NODAL_APPROVED_STUDENTS => ucwords(strtolower(str_replace('_', ' ', self::VIEW_NODAL_APPROVED_STUDENTS))),
@@ -1784,6 +1873,22 @@ class AuthItem extends BaseAuthItem
                 self::MODULE_OBE => ucwords(strtolower(str_replace('_', ' ', self::MODULE_OBE))),
                 self::VIEW_OBE_STUDENTS => ucwords(strtolower(str_replace('_', ' ', self::VIEW_OBE_STUDENTS))),
                 self::VIEW_OBE_BASIC_DETAILS => ucwords(strtolower(str_replace('_', ' ', self::VIEW_OBE_BASIC_DETAILS))),
+            ],
+            self::MODULE_ONDEMAND_CHECKER => [
+                self::MODULE_ONDEMAND_CHECKER => ucwords(strtolower(str_replace('_', ' ', self::MODULE_ONDEMAND_CHECKER))),
+                self::ONDEMAND_CHECKER_APPROVED_STUDENTS => ucwords(strtolower(str_replace('_', ' ', self::ONDEMAND_CHECKER_APPROVED_STUDENTS))),
+            ],
+            self::MODULE_ONDEMAND_MAKER => [
+                self::MODULE_ONDEMAND_MAKER => ucwords(strtolower(str_replace('_', ' ', self::MODULE_ONDEMAND_MAKER))),
+                self::ONDEMAND_MAKER_APPROVED_STUDENTS => ucwords(strtolower(str_replace('_', ' ', self::ONDEMAND_MAKER_APPROVED_STUDENTS))),
+            ],
+            self::MODULE_PCP => [
+                self::MODULE_PCP => ucwords(strtolower(str_replace('_', ' ', self::MODULE_PCP))),
+                self::PCP_ALLOCATION_VIEW => ucwords(strtolower(str_replace('_', ' ', self::PCP_ALLOCATION_VIEW))),
+                self::PCP_BULK_ASSIGN => ucwords(strtolower(str_replace('_', ' ', self::PCP_BULK_ASSIGN))),
+                self::PCP_AUTO_ALLOCATE => ucwords(strtolower(str_replace('_', ' ', self::PCP_AUTO_ALLOCATE))),
+                self::PCP_UPDATE_STUDENT => ucwords(strtolower(str_replace('_', ' ', self::PCP_UPDATE_STUDENT))),
+                self::PCP_HALL_TICKET => ucwords(strtolower(str_replace('_', ' ', self::PCP_HALL_TICKET))),
             ],
             self::MODULE_PROJECT_MANAGER => [
                 self::MODULE_PROJECT_MANAGER => ucwords(strtolower(str_replace('_', ' ', self::MODULE_PROJECT_MANAGER))),
@@ -1797,130 +1902,6 @@ class AuthItem extends BaseAuthItem
                 self::REGIONAL_STUDY_CENTER => ucwords(strtolower(str_replace('_', ' ', self::REGIONAL_STUDY_CENTER))),
                 self::PUBLIC_EXAM_CENTER => ucwords(strtolower(str_replace('_', ' ', self::PUBLIC_EXAM_CENTER))),
                 self::SUB_EXAM_CENTER => ucwords(strtolower(str_replace('_', ' ', self::SUB_EXAM_CENTER))),
-            ],
-            
-            self::MODULE_SUBJECT_EXPERT => [
-                self::MODULE_SUBJECT_EXPERT => ucwords(strtolower(str_replace('_', ' ', self::MODULE_SUBJECT_EXPERT))),
-                self::VIEW_TMA_LISTING => ucwords(strtolower(str_replace('_', ' ', self::VIEW_TMA_LISTING))),
-                self::UN_ALLOCATE_STUDENT_TMA => ucwords(strtolower(str_replace('_', ' ', self::UN_ALLOCATE_STUDENT_TMA))),
-                self::STUDENT_TRAIT_TMA_MARKS => ucwords(strtolower(str_replace('_', ' ', self::STUDENT_TRAIT_TMA_MARKS))),
-            ],
-            self::MODULE_PCP => [
-                self::MODULE_PCP => ucwords(strtolower(str_replace('_', ' ', self::MODULE_PCP))),
-                self::PCP_ALLOCATION_VIEW => ucwords(strtolower(str_replace('_', ' ', self::PCP_ALLOCATION_VIEW))),
-                self::PCP_BULK_ASSIGN => ucwords(strtolower(str_replace('_', ' ', self::PCP_BULK_ASSIGN))),
-                self::PCP_AUTO_ALLOCATE => ucwords(strtolower(str_replace('_', ' ', self::PCP_AUTO_ALLOCATE))),
-                self::PCP_UPDATE_STUDENT => ucwords(strtolower(str_replace('_', ' ', self::PCP_UPDATE_STUDENT))),
-                self::PCP_HALL_TICKET => ucwords(strtolower(str_replace('_', ' ', self::PCP_HALL_TICKET))),
-            ],
-            self::MODULE_ONDEMAND_CHECKER => [
-                self::MODULE_ONDEMAND_CHECKER => ucwords(strtolower(str_replace('_', ' ', self::MODULE_ONDEMAND_CHECKER))),
-                self::ONDEMAND_CHECKER_APPROVED_STUDENTS => ucwords(strtolower(str_replace('_', ' ', self::ONDEMAND_CHECKER_APPROVED_STUDENTS))),
-            ],
-            self::MODULE_ONDEMAND_MAKER => [
-                self::MODULE_ONDEMAND_MAKER => ucwords(strtolower(str_replace('_', ' ', self::MODULE_ONDEMAND_MAKER))),
-                self::ONDEMAND_MAKER_APPROVED_STUDENTS => ucwords(strtolower(str_replace('_', ' ', self::ONDEMAND_MAKER_APPROVED_STUDENTS))),
-            ],
-            self::MODULE_NEPIA_CHECKER => [
-                self::MODULE_NEPIA_CHECKER => ucwords(strtolower(str_replace('_', ' ', self::MODULE_NEPIA_CHECKER))),
-                self::NEPIA_CHECKER_APPROVED_STUDENTS => ucwords(strtolower(str_replace('_', ' ', self::NEPIA_CHECKER_APPROVED_STUDENTS))),
-            ],
-            self::MODULE_NEPIA_MAKER => [
-                self::MODULE_NEPIA_MAKER => ucwords(strtolower(str_replace('_', ' ', self::MODULE_NEPIA_MAKER))),
-                self::NEPIA_MAKER_APPROVED_STUDENTS => ucwords(strtolower(str_replace('_', ' ', self::NEPIA_MAKER_APPROVED_STUDENTS))),
-            ],
-            self::MODULE_TOC_MANAGER => [
-                self::MODULE_TOC_MANAGER => ucwords(strtolower(str_replace('_', ' ', self::MODULE_TOC_MANAGER))),
-                self::TOC_MANAGER_APPROVED_STUDENTS => ucwords(strtolower(str_replace('_', ' ', self::TOC_MANAGER_APPROVED_STUDENTS))),
-            ],
-            self::MODULE_VERIFIER => [
-                self::MODULE_VERIFIER => ucwords(strtolower(str_replace('_', ' ', self::MODULE_VERIFIER))),
-                self::VERIFIER_APPROVED_STUDENTS => ucwords(strtolower(str_replace('_', ' ', self::VERIFIER_APPROVED_STUDENTS))),
-                self::VERIFIER_UNPAID_STUDENTS => ucwords(strtolower(str_replace('_', ' ', self::VERIFIER_UNPAID_STUDENTS))),
-            ],
-            self::MODULE_ESERVICE_MAKER => [
-                self::MODULE_ESERVICE_MAKER => ucwords(strtolower(str_replace('_', ' ', self::MODULE_ESERVICE_MAKER))),
-            ],
-            self::ESERVICE_VERIFIER => [
-                self::ESERVICE_VERIFIER => ucwords(strtolower(str_replace('_', ' ', self::ESERVICE_VERIFIER))),
-            ],
-            
-            
-            self::ACCOUNT_REPORT => [
-                self::ACCOUNT_REPORT => ucwords(strtolower(str_replace('_', ' ', self::ACCOUNT_REPORT))),
-                self::ACCOUNT_VIEW => ucwords(strtolower(str_replace('_', ' ', self::ACCOUNT_VIEW))),
-                self::ACCOUNT_REGISTRATION => ucwords(strtolower(str_replace('_', ' ', self::ACCOUNT_REGISTRATION))),
-                self::ACCOUNT_EXAM_FEE => ucwords(strtolower(str_replace('_', ' ', self::ACCOUNT_EXAM_FEE))),
-                self::ACCOUNT_ESERVICE => ucwords(strtolower(str_replace('_', ' ', self::ACCOUNT_ESERVICE))),
-                self::ACCOUNT_RECHECK => ucwords(strtolower(str_replace('_', ' ', self::ACCOUNT_RECHECK))),
-                self::ACCOUNT_TMA_FEE => ucwords(strtolower(str_replace('_', ' ', self::ACCOUNT_TMA_FEE))),
-            ],
-            self::NOTIFACTION_REPORT => [
-                self::NOTIFACTION_REPORT => ucwords(strtolower(str_replace('_', ' ', self::NOTIFACTION_REPORT))),
-                self::NOTIFICATION_PCP_CENTRE => ucwords(strtolower(str_replace('_', ' ', self::NOTIFICATION_PCP_CENTRE))),
-                self::NOTIFICATION_PCP_CENTRE_PRINT => ucwords(strtolower(str_replace('_', ' ', self::NOTIFICATION_PCP_CENTRE_PRINT))),
-            ],
-            self::PUBLIC_EXAM_REPORT => [
-                self::PUBLIC_EXAM_REPORT => ucwords(strtolower(str_replace('_', ' ', self::PUBLIC_EXAM_REPORT))),
-                self::PUBLIC_EXAM_EXAM_FEE_REPORT => ucwords(strtolower(str_replace('_', ' ', self::PUBLIC_EXAM_EXAM_FEE_REPORT))),
-                self::PUBLIC_EXAM_EXAM_FEE_EXPORT_REPORT => ucwords(strtolower(str_replace('_', ' ', self::PUBLIC_EXAM_EXAM_FEE_EXPORT_REPORT))),
-                self::PUBLIC_EXAM_EXAM_FEE_SUBJECT_WISE_REPORT => ucwords(strtolower(str_replace('_', ' ', self::PUBLIC_EXAM_EXAM_FEE_SUBJECT_WISE_REPORT))),
-                self::PUBLIC_EXAM_EXAM_FEE_SUBJECT_WISE_EXPORT_REPORT => ucwords(strtolower(str_replace('_', ' ', self::PUBLIC_EXAM_EXAM_FEE_SUBJECT_WISE_EXPORT_REPORT))),
-                self::PUBLIC_EXAM_RECHECK_REPORT => ucwords(strtolower(str_replace('_', ' ', self::PUBLIC_EXAM_RECHECK_REPORT))),
-                self::PUBLIC_EXAM_RE_EVAL_REPORT => ucwords(strtolower(str_replace('_', ' ', self::PUBLIC_EXAM_RE_EVAL_REPORT))),
-                self::PUBLIC_EXAM_RECHECK_REPORT_ON_DEMAND => ucwords(strtolower(str_replace('_', ' ', self::PUBLIC_EXAM_RECHECK_REPORT_ON_DEMAND))),
-                self::PUBLIC_EXAM_RE_EVAL_REPORT_ON_DEMAND => ucwords(strtolower(str_replace('_', ' ', self::PUBLIC_EXAM_RE_EVAL_REPORT_ON_DEMAND))),
-                self::PUBLIC_EXAM_RECHECK_FEE_EXPORT => ucwords(strtolower(str_replace('_', ' ', self::PUBLIC_EXAM_RECHECK_FEE_EXPORT))),
-                self::PUBLIC_EXAM_RE_EVAL_FEE_EXPORT => ucwords(strtolower(str_replace('_', ' ', self::PUBLIC_EXAM_RE_EVAL_FEE_EXPORT))),
-                self::PUBLIC_EXAM_RECHECK_FEE_EXPORT_ON_DEMOND_REPORT => ucwords(strtolower(str_replace('_', ' ', self::PUBLIC_EXAM_RECHECK_FEE_EXPORT_ON_DEMOND_REPORT))),
-                self::PUBLIC_EXAM_RE_EVAL_FEE_EXPORT_ON_DEMOND_REPORT => ucwords(strtolower(str_replace('_', ' ', self::PUBLIC_EXAM_RE_EVAL_FEE_EXPORT_ON_DEMOND_REPORT))),
-                self::PUBLIC_EXAM_TMA => ucwords(strtolower(str_replace('_', ' ', self::PUBLIC_EXAM_TMA))),
-                self::PUBLIC_EXAM_TMA_EXPORT => ucwords(strtolower(str_replace('_', ' ', self::PUBLIC_EXAM_TMA_EXPORT))),
-                self::PUBLIC_EXAM_TMA_FEE_RECEIPT => ucwords(strtolower(str_replace('_', ' ', self::PUBLIC_EXAM_TMA_FEE_RECEIPT))),
-                self::PUBLIC_EXAM_ADMISSION_COURSE_WISE => ucwords(strtolower(str_replace('_', ' ', self::PUBLIC_EXAM_ADMISSION_COURSE_WISE))),
-                self::PUBLIC_EXAM_ADMISSION_SUBJECT_WISE => ucwords(strtolower(str_replace('_', ' ', self::PUBLIC_EXAM_ADMISSION_SUBJECT_WISE))),
-            ],
-            self::RECHECK_REVAL_REPORT => [
-                self::RECHECK_REVAL_REPORT => ucwords(strtolower(str_replace('_', ' ', self::RECHECK_REVAL_REPORT))),
-                self::RECHECK_REPORT_PUBLIC_EXAM => ucwords(strtolower(str_replace('_', ' ', self::RECHECK_REPORT_PUBLIC_EXAM))),
-                self::REEVAL_REPORT_PUBLIC_EXAM => ucwords(strtolower(str_replace('_', ' ', self::REEVAL_REPORT_PUBLIC_EXAM))),
-                self::RECHECK_REPORT_ONDEMAND => ucwords(strtolower(str_replace('_', ' ', self::RECHECK_REPORT_ONDEMAND))),
-                self::REEVAL_REPORT_ONDEMAND => ucwords(strtolower(str_replace('_', ' ', self::REEVAL_REPORT_ONDEMAND))),
-                self::RECHECK_FEE_EXPORT => ucwords(strtolower(str_replace('_', ' ', self::RECHECK_FEE_EXPORT))),
-                self::RECHECK_FEE_EXPORT_ONDEMAND => ucwords(strtolower(str_replace('_', ' ', self::RECHECK_FEE_EXPORT_ONDEMAND))),
-                self::REEVAL_FEE_EXPORT_ONDEMAND => ucwords(strtolower(str_replace('_', ' ', self::REEVAL_FEE_EXPORT_ONDEMAND))),
-            ],
-            self::STUDENT_REPORT => [
-                self::STUDENT_REPORT => ucwords(strtolower(str_replace('_', ' ', self::STUDENT_REPORT))),
-                self::REGIONAL_CENTER_WISE => ucwords(strtolower(str_replace('_', ' ', self::REGIONAL_CENTER_WISE))),
-                self::REGIONAL_CENTER_WISE_EXPORT => ucwords(strtolower(str_replace('_', ' ', self::REGIONAL_CENTER_WISE_EXPORT))),
-                self::RC_WISE_STUDENTS => ucwords(strtolower(str_replace('_', ' ', self::RC_WISE_STUDENTS))),
-                self::RC_WISE_STUDENTS_EXPORT => ucwords(strtolower(str_replace('_', ' ', self::RC_WISE_STUDENTS_EXPORT))),
-                self::SUBJECT_WISE_EXAM_FEE => ucwords(strtolower(str_replace('_', ' ', self::SUBJECT_WISE_EXAM_FEE))),
-                self::SUBJECT_WISE_EXAM_FEE_EXPORT => ucwords(strtolower(str_replace('_', ' ', self::SUBJECT_WISE_EXAM_FEE_EXPORT))),
-                self::ADMISSION => ucwords(strtolower(str_replace('_', ' ', self::ADMISSION))),
-                self::EXPORT_ADMISSION => ucwords(strtolower(str_replace('_', ' ', self::EXPORT_ADMISSION))),
-                self::PRINT_ADMISSION => ucwords(strtolower(str_replace('_', ' ', self::PRINT_ADMISSION))),
-            ],
-            self::TMA_REPORT => [
-                self::TMA_REPORT => ucwords(strtolower(str_replace('_', ' ', self::TMA_REPORT))),
-                self::TMA_RECIEVED_RC_AI => ucwords(strtolower(str_replace('_', ' ', self::TMA_RECIEVED_RC_AI))),
-                self::REGION_WISE_TMA_REPORT => ucwords(strtolower(str_replace('_', ' ', self::REGION_WISE_TMA_REPORT))),
-            ],
-            self::MODULE_ATTENDANCE => [
-                self::MODULE_ATTENDANCE => ucwords(strtolower(str_replace('_', ' ', self::MODULE_ATTENDANCE))),
-                self::ATTENDANCE_VIEW => ucwords(strtolower(str_replace('_', ' ', self::ATTENDANCE_VIEW))),
-                self::ATTENDANCE_MARKED => ucwords(strtolower(str_replace('_', ' ', self::ATTENDANCE_MARKED))),
-                self::ATTENDANCE_DOWNLOAD => ucwords(strtolower(str_replace('_', ' ', self::ATTENDANCE_DOWNLOAD))),
-                self::DOWNLOAD_ATTENDANCE => ucwords(strtolower(str_replace('_', ' ', self::DOWNLOAD_ATTENDANCE))),
-                self::ATTENDANCE_EXPORT => ucwords(strtolower(str_replace('_', ' ', self::ATTENDANCE_EXPORT))),
-                self::ATTENDANCE_FREEZE => ucwords(strtolower(str_replace('_', ' ', self::ATTENDANCE_FREEZE))),
-            ],
-            self::MODULE_ATTENDANCE_SHEET => [
-                self::MODULE_ATTENDANCE_SHEET => ucwords(strtolower(str_replace('_', ' ', self::MODULE_ATTENDANCE_SHEET))),
-                self::ATTENDANCE_SHEET_PRACTICAL => ucwords(strtolower(str_replace('_', ' ', self::ATTENDANCE_SHEET_PRACTICAL))),
-                self::ATTENDANCE_SHEET_PRINT_PRACTICAL => ucwords(strtolower(str_replace('_', ' ', self::ATTENDANCE_SHEET_PRINT_PRACTICAL))),
-
             ],
             self::MODULE_STUDY_CENTER => [
                 self::MODULE_STUDY_CENTER => ucwords(strtolower(str_replace('_', ' ', self::MODULE_STUDY_CENTER))),
@@ -1945,7 +1926,22 @@ class AuthItem extends BaseAuthItem
                 self::RESET_STUDY_CENTER_PASSWORD => ucwords(strtolower(str_replace('_', ' ', self::RESET_STUDY_CENTER_PASSWORD))),
                 
             ],
-
+            self::MODULE_SUBJECT_EXPERT => [
+                self::MODULE_SUBJECT_EXPERT => ucwords(strtolower(str_replace('_', ' ', self::MODULE_SUBJECT_EXPERT))),
+                self::VIEW_TMA_LISTING => ucwords(strtolower(str_replace('_', ' ', self::VIEW_TMA_LISTING))),
+                self::UN_ALLOCATE_STUDENT_TMA => ucwords(strtolower(str_replace('_', ' ', self::UN_ALLOCATE_STUDENT_TMA))),
+                self::STUDENT_TRAIT_TMA_MARKS => ucwords(strtolower(str_replace('_', ' ', self::STUDENT_TRAIT_TMA_MARKS))),
+            ],           
+            self::MODULE_TOC_MANAGER => [
+                self::MODULE_TOC_MANAGER => ucwords(strtolower(str_replace('_', ' ', self::MODULE_TOC_MANAGER))),
+                self::TOC_MANAGER_APPROVED_STUDENTS => ucwords(strtolower(str_replace('_', ' ', self::TOC_MANAGER_APPROVED_STUDENTS))),
+            ],
+            self::MODULE_VERIFIER => [
+                self::MODULE_VERIFIER => ucwords(strtolower(str_replace('_', ' ', self::MODULE_VERIFIER))),
+                self::VERIFIER_APPROVED_STUDENTS => ucwords(strtolower(str_replace('_', ' ', self::VERIFIER_APPROVED_STUDENTS))),
+                self::VERIFIER_UNPAID_STUDENTS => ucwords(strtolower(str_replace('_', ' ', self::VERIFIER_UNPAID_STUDENTS))),
+            ],           
+                       
         ];
 
         return !empty($key) ? $permission[$key] : $permission;

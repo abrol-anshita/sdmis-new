@@ -181,18 +181,23 @@ if(empty($GET['guid'])){
             </div>
         </div>
     </div>
+            
     <div class="filters-wrapper  adm-u-pad7_10">
+        <div class="adm-c-sectionHeader design1 adm-u-link greyBg adm-u-pad15_22 cmb-10 cmt-10">
+        <div class="adm-c-sectionHeader__container p-0 no-border">
+            <div class="adm-c-sectionHeader__label">
+                <div class="adm-c-sectionHeader__label__title fs16__medium">Master(s)</div>
+            </div>
+        </div>
+        </div>
         <?= $this->render('_master-permission.php', ['selectedPermission' => $selectedPermission]) ?>
-        <?= $this->render('_user-permission.php', ['selectedPermission' => $selectedPermission]) ?>
-        <?= $this->render('_user-activity-permission.php', ['selectedPermission' => $selectedPermission]) ?>
-        <?= $this->render('_study-centre-permission.php', ['selectedPermission' => $selectedPermission]) ?>
-        <?= $this->render('_study-centre-datesheet-permission.php', ['selectedPermission' => $selectedPermission]) ?>
-        <?= $this->render('_study-centre-seat-permission.php', ['selectedPermission' => $selectedPermission]) ?>
-        <?= $this->render('_study-centre-refund-permission.php', ['selectedPermission' =>  $selectedPermission]) ?>
-        <?= $this->render('_study-centre-subject-permission.php', ['selectedPermission' =>  $selectedPermission]) ?>
-        <?= $this->render('_regional-centre-permission.php', ['selectedPermission' => $selectedPermission]) ?>
-        <?= $this->render('_sub-permission.php', ['selectedPermission' =>  $selectedPermission]) ?>
-        <?= $this->render('_student-eservice-permission.php', ['selectedPermission' =>  $selectedPermission]) ?>
+        <div class="adm-c-sectionHeader design1 adm-u-link greyBg adm-u-pad15_22 cmb-10 cmt-10">
+        <div class="adm-c-sectionHeader__container p-0 no-border">
+            <div class="adm-c-sectionHeader__label">
+                <div class="adm-c-sectionHeader__label__title fs16__medium">Managers(s)</div>
+            </div>
+        </div>
+        </div>
         <?= $this->render('_award-entry-permission.php', ['selectedPermission' =>  $selectedPermission]) ?>
         <?= $this->render('_bulk-transaction-permission.php', ['selectedPermission' =>  $selectedPermission]) ?>
         <?= $this->render('_centre-registration-permission.php', ['selectedPermission' =>  $selectedPermission]) ?>
@@ -201,15 +206,22 @@ if(empty($GET['guid'])){
         <?= $this->render('_exam-centre-practical-permission.php', ['selectedPermission' =>  $selectedPermission]) ?>
         <?= $this->render('_exam-on-demand-permission.php', ['selectedPermission' =>  $selectedPermission]) ?>
         <?= $this->render('_log-student-delete-permission.php', ['selectedPermission' =>  $selectedPermission]) ?>
-        <?= $this->render('_result-correction-permission.php', ['selectedPermission' =>  $selectedPermission]) ?>
         <?= $this->render('_log-student-result-correction-permission.php', ['selectedPermission' =>  $selectedPermission]) ?>
+        <?= $this->render('_otp-log-permission.php', ['selectedPermission' =>  $selectedPermission]) ?>
+        <?= $this->render('_other-transaction-permission.php', ['selectedPermission' =>  $selectedPermission]) ?>
+        <?= $this->render('_refund-permission.php', ['selectedPermission' =>  $selectedPermission]) ?>
+        <?= $this->render('_result-correction-permission.php', ['selectedPermission' =>  $selectedPermission]) ?>
+        <?= $this->render('_regional-centre-permission.php', ['selectedPermission' => $selectedPermission]) ?>
+        <?= $this->render('_sub-permission.php', ['selectedPermission' =>  $selectedPermission]) ?>
+        <?= $this->render('_student-eservice-permission.php', ['selectedPermission' =>  $selectedPermission]) ?>
         <?= $this->render('_student-result-permission.php', ['selectedPermission' =>  $selectedPermission]) ?>
         <?= $this->render('_student-result-correction-permission.php', ['selectedPermission' =>  $selectedPermission]) ?>
-        <?= $this->render('_other-transaction-permission.php', ['selectedPermission' =>  $selectedPermission]) ?>
-        <?= $this->render('_otp-log-permission.php', ['selectedPermission' =>  $selectedPermission]) ?>
-        <?= $this->render('_refund-permission.php', ['selectedPermission' =>  $selectedPermission]) ?>
         <?= $this->render('_student-subject-tma-log-permission.php', ['selectedPermission' =>  $selectedPermission]) ?>
-        <?= $this->render('_video-gallery-permission.php', ['selectedPermission' =>  $selectedPermission]) ?>
+        <?= $this->render('_study-centre-permission.php', ['selectedPermission' => $selectedPermission]) ?>
+        <?= $this->render('_study-centre-datesheet-permission.php', ['selectedPermission' => $selectedPermission]) ?>
+        <?= $this->render('_study-centre-seat-permission.php', ['selectedPermission' => $selectedPermission]) ?>
+        <?= $this->render('_study-centre-refund-permission.php', ['selectedPermission' =>  $selectedPermission]) ?>
+        <?= $this->render('_study-centre-subject-permission.php', ['selectedPermission' =>  $selectedPermission]) ?>        
         <?= $this->render('_subject-expert-permission.php', ['selectedPermission' =>  $selectedPermission]) ?>
         <?= $this->render('_summative-assessment-permission.php', ['selectedPermission' =>  $selectedPermission]) ?>
         <?= $this->render('_tejasvini-permission.php', ['selectedPermission' =>  $selectedPermission]) ?>
@@ -217,6 +229,24 @@ if(empty($GET['guid'])){
         <?= $this->render('_tma-permission.php', ['selectedPermission' =>  $selectedPermission]) ?>
         <?= $this->render('_toc-manager-permission.php', ['selectedPermission' =>  $selectedPermission]) ?>
         <?= $this->render('_transaction-permission.php', ['selectedPermission' =>  $selectedPermission]) ?>
+        <?= $this->render('_user-permission.php', ['selectedPermission' => $selectedPermission]) ?>
+        <?= $this->render('_user-activity-permission.php', ['selectedPermission' => $selectedPermission]) ?>
+        <?= $this->render('_video-gallery-permission.php', ['selectedPermission' =>  $selectedPermission]) ?>
+        <div class="adm-c-sectionHeader design1 adm-u-link greyBg adm-u-pad15_22 cmb-10 cmt-10">
+        <div class="adm-c-sectionHeader__container p-0 no-border">
+            <div class="adm-c-sectionHeader__label">
+                <div class="adm-c-sectionHeader__label__title fs16__medium">Report(s)</div>
+            </div>
+        </div>
+        </div>
+            <?= $this->render('_report-permission.php', ['selectedPermission' => $selectedPermission]) ?>
+        <div class="adm-c-sectionHeader design1 adm-u-link greyBg adm-u-pad15_22 cmb-10 cmt-10">
+        <div class="adm-c-sectionHeader__container p-0 no-border">
+            <div class="adm-c-sectionHeader__label">
+                <div class="adm-c-sectionHeader__label__title fs16__medium">Other(s)</div>
+            </div>
+        </div>
+        </div>
         <?= $this->render('_module-permission.php', ['selectedPermission' =>  $selectedPermission]) ?>
     </div>
     <?php endif; ?>

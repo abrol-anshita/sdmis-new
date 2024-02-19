@@ -152,7 +152,9 @@ $form = ActiveForm::begin([
                                                     ->label('<span class="is__form__label--title">Gender</span>');
                                             ?>
                                         </div>
+                                        <?php $model->aadhaar_no = \components\Helper::mask($model->aadhaar_no, 0, 7); ?>
                                         <div class="col-12 col-md-4">
+                                            
                                             <?=
                                                     $form->field($model, 'aadhaar_no', [
                                                         'options' => ['class' => 'form-group ' . $disableClassEl . $disableClass],
@@ -161,7 +163,9 @@ $form = ActiveForm::begin([
                                                     ->label('<span class="is__form__label--title">Aadhar Number</span>');
                                             ?>
                                         </div>
+                                        <?php $model->mobile_no = \components\Helper::mask($model->mobile_no, 0, 7); ?>
                                         <div class="col-12 col-md-4">
+                                            
                                             <?=
                                                     $form->field($model, 'mobile_no', [
                                                         'options' => ['class' => 'form-group ' . $disableClass],
@@ -171,6 +175,7 @@ $form = ActiveForm::begin([
                                                 <span class="is__form__label--info" data-toggle="tooltip" title="You can register only three times with a single mobile no."><i class="fa fa-question-circle-o"></i></span>');
                                             ?>
                                         </div>
+                                        <?php $model->email = \components\Helper::emailMasking($model->email); ?>
                                         <div class="col-12 col-md-4">
                                             <?=
                                                     $form->field($model, 'email', [
