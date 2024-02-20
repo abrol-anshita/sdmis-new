@@ -104,6 +104,61 @@ class SearchController extends AppController
         ]);
     }
 
+    public function actionFaHallTicket()
+    {
+        $studentPhoto = '';
+        $model = new \frontend\models\HallTicketForm;
+        if (!\Yii::$app->student->isGuest) {
+            $model->roll_number = \Yii::$app->student->identity->enrollment_no;
+            $model->type = \frontend\models\HallTicketForm::TYPE_FA;
+        }
+      
+        if (Yii::$app->request->isPost) {
+            if ($model->load(Yii::$app->request->post()) && $model->validate()) {
+                $studentFaHallTicket = $model->faSearch();
+                
+                if (empty($studentFaHallTicket)) {
+                    $this->setErrorMessage("Dear learner, your FA hall ticket is not generated, kindly contact your Regional Centre immediately.");
+                    return $this->refresh();
+                }
+                $studentModel = Student::findByEnrollment($model->roll_number);
+                
+                if (!empty($studentModel)) {
+                    $studentPhoto = StudentDocument::getStudentPhotoForAttendance($studentModel['id'], [
+                                'type' => StudentDocument::PHOTO
+                    ]);
+
+                    $otherStudentData = [];
+                    $otherStudentData = [
+                        'motherName' => $studentModel['mother_name'],
+                        'XpassingYear' => $studentModel['x_passing_year'],
+                    ];
+                }
+                if (!\components\Helper::isUrlExist($studentPhoto)) {
+                    $this->setErrorMessage("Dear learner, your photograph is not available with NIOS, hence your FA Hall Ticket will not be generated. kindly contact your Regional Centre immediately.");
+                    return $this->refresh();
+                }
+                
+                if (!empty($studentFaHallTicket)) {
+                    if ($model->type == \frontend\models\HallTicketForm::TYPE_FA) {
+                        $this->layout = FALSE;
+                        return $this->render('hall-ticket-fa', [
+                            'student' => $studentFaHallTicket,
+                            'studentPhoto' => $studentPhoto,
+                            'otherStudentData' => $otherStudentData
+                        ]);
+                    }
+                }
+                else {
+                    $this->setErrorMessage("Sorry, This enrollment number record doesn't exist.");
+                }
+            }
+        }
+        return $this->render('_hall-ticket-search-fa', [
+                    'model' => $model
+        ]);
+    }
+
     public function actionPcpHallTicket()
     {
         $model = \common\models\Student::findByGuid(\Yii::$app->student->identity->guid,[
