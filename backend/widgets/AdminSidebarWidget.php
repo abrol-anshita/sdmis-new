@@ -136,7 +136,7 @@ class AdminSidebarWidget extends Widget
                     'icon' => 'fa fa-angle-double-right',
                     'url' => Url::toRoute(['/modules/study-center/oosc-unpaid']),
                     'name' => 'OOSC Unpaid',
-                    'visibility' => Yii::$app->user->can(AuthItem::OOSC_UNPAID)
+                    'visibility' => Yii::$app->user->can(AuthItem::OOSC_UNPAID) && !Yii::$app->user->hasAdminRole()
                 ],
                 [
                     'icon' => 'fa fa-angle-double-right',
@@ -297,7 +297,7 @@ class AdminSidebarWidget extends Widget
                     'name' => 'Lab Practical',
                     'visibility' => Yii::$app->user->hasModulePermission(AuthItem::LAB_PRACTICAL)
                 ],
-                'otp-log' => [
+                [
                     'icon' => 'fa fa-list',
                     'url' => Url::toRoute(['/otp-log/index']),
                     'name' => 'OTP Log Summary',
@@ -311,12 +311,7 @@ class AdminSidebarWidget extends Widget
                 ]
             ],
         ];
-        $this->menu['eservice'] = [
-            'icon' => 'fa fa-universal-access',
-            'url' => Url::toRoute(['/eservice/index']),
-            'name' => 'E-Service',
-            'visibility' => Yii::$app->user->hasModulePermission(AuthItem::ESERVICE) ? true : false,
-        ];
+        
         $this->menu['log-student-delete'] = [
             'icon' => 'fa fa-list',
             'url' => Url::toRoute(['/log-student-delete/index']),
@@ -380,9 +375,9 @@ class AdminSidebarWidget extends Widget
             'icon' => 'fas fa-tv',
             'url' => Url::toRoute([isset($summaryUrl['1']) ? $summaryUrl['1'] : 'javascript:void()']),
             'name' => 'Summary',
-            'visibility' => ((Yii::$app->user->can(AuthItem::REGIONAL_VIEW)
+            'visibility' => (((Yii::$app->user->can(AuthItem::REGIONAL_VIEW)
                 || Yii::$app->user->can(AuthItem::EXAM_CENTER_SUMMARY)
-                || Yii::$app->user->can(AuthItem::VIEW_SUMMARY)) ? true : false),
+                || Yii::$app->user->can(AuthItem::VIEW_SUMMARY)) && !Yii::$app->user->hasAdminRole() ) ? true : false),
         ];
         $tmaReceivedListUrl = [
             Yii::$app->user->hasRcExaminationRole() => '/modules/maker/tma-received-list',
@@ -544,6 +539,12 @@ class AdminSidebarWidget extends Widget
                     'visibility' => (Yii::$app->user->can(AuthItem::VIEW_TMA_LISTING)) ? true : false,
                 ],
             ],
+        ];
+        $this->menu['eservice'] = [
+            'icon' => 'fa fa-universal-access',
+            'url' => Url::toRoute(['/eservice/index']),
+            'name' => 'E-Service',
+            'visibility' => Yii::$app->user->hasModulePermission(AuthItem::ESERVICE) ? true : false,
         ];
         $studentEserviceUrl = [
             Yii::$app->user->hasAdminRole() => '/student-eservice/index',
@@ -816,60 +817,60 @@ class AdminSidebarWidget extends Widget
             'icon' => 'fas fa-tv',
             'url' => Url::toRoute([isset($resultSummaryUrl['1']) ? $resultSummaryUrl['1'] : 'javascript:void(0);']),
             'name' => 'Result Summary',
-            'visibility' => (Yii::$app->user->can(AuthItem::STUDENT_RESULT_VIEW) || Yii::$app->user->can(AuthItem::STUDENT_RESULT_SUMMARY)) ? true : false,
+            'visibility' => ((Yii::$app->user->can(AuthItem::STUDENT_RESULT_VIEW) || Yii::$app->user->can(AuthItem::STUDENT_RESULT_SUMMARY)) && !Yii::$app->user->hasAdminRole()) ? true : false,
         ];
-        $this->menu['attendance'] = [
-            'icon' => 'fa fa-file-pdf-o',
+        $this->menu['attendance-pdf'] = [
+            'icon' => 'fa fa-users',
             'url' => Url::toRoute(['/modules/exam-center/ode-attendance']),
             'name' => 'Attendance (pdf)',
             'target' => '_blank',
-            'visibility' => (Yii::$app->user->can(AuthItem::EXAM_CENTER_ODE_SUMMARY)) ? true : false,
+            'visibility' => (Yii::$app->user->can(AuthItem::EXAM_CENTER_ODE_SUMMARY) && !Yii::$app->user->hasAdminRole()) ? true : false,
         ];
         $this->menu['map-practical-center'] = [
             'icon' => 'fa fa-users',
             'url' => Url::toRoute(['/modules/exam-center/map-practical-centre']),
             'name' => 'Map Practical Centre',
             'target' => '_blank',
-            'visibility' => (Yii::$app->user->can(AuthItem::EXAM_CENTER_MAP_PRACTICAL_CENTRE)) ? true : false,
+            'visibility' => (Yii::$app->user->can(AuthItem::EXAM_CENTER_MAP_PRACTICAL_CENTRE) && !Yii::$app->user->hasAdminRole()) ? true : false,
         ];
         $this->menu['ode-practical-list'] = [
             'icon' => 'fa fa-users',
             'url' => Url::toRoute(['/modules/exam-center/ode-practical-list']),
             'name' => 'ODE Practical List',
             'target' => '_blank',
-            'visibility' => (Yii::$app->user->can(AuthItem::EXAM_CENTER_ODE_PRACTICAL_LIST)) ? true : false,
+            'visibility' => (Yii::$app->user->can(AuthItem::EXAM_CENTER_ODE_PRACTICAL_LIST) && !Yii::$app->user->hasAdminRole()) ? true : false,
         ];
         $this->menu['attendance-unsorted'] = [
             'icon' => 'fa fa-file-pdf-o',
             'url' => Url::toRoute(['/modules/exam-center/unsorted-attendance']),
             'name' => 'Unsorted Attendance (pdf)',
             'target' => '_blank',
-            'visibility' => (Yii::$app->user->can(AuthItem::EXAM_CENTER_UNSORTED_ATTENDANCE)) ? true : false,
+            'visibility' => (Yii::$app->user->can(AuthItem::EXAM_CENTER_UNSORTED_ATTENDANCE) && !Yii::$app->user->hasAdminRole()) ? true : false,
         ];
         $this->menu['attendance-csv'] = [
             'icon' => 'fa fa-file-excel-o',
             'url' => Url::toRoute(['/modules/exam-center/csv-attendance']),
             'name' => 'Attendance (csv)',
-            'visibility' => (Yii::$app->user->can(AuthItem::EXAM_CENTER_CSV_ATTENDANCE)) ? true : false,
+            'visibility' => (Yii::$app->user->can(AuthItem::EXAM_CENTER_CSV_ATTENDANCE) && !Yii::$app->user->hasAdminRole()) ? true : false,
         ];
         $this->menu['attendance-unsorted-csv'] = [
             'icon' => 'fa fa-file-excel-o',
             'url' => Url::toRoute(['/modules/exam-center/csv-unsorted-attendance']),
             'name' => 'Unsorted Attendance (csv)',
-            'visibility' => (Yii::$app->user->can(AuthItem::EXAM_CENTER_CSV_UNSORTED_ATTENDANCE)) ? true : false,
+            'visibility' => (Yii::$app->user->can(AuthItem::EXAM_CENTER_CSV_UNSORTED_ATTENDANCE) && !Yii::$app->user->hasAdminRole()) ? true : false,
         ];
         $this->menu['attendance'] = [
             'icon' => 'fa fa-graduation-cap',
             'url' => Url::toRoute(['/exam/attendance']),
             'name' => 'Mark Attendance',
-            'visibility' => (Yii::$app->user->can(AuthItem::MODULE_ATTENDANCE)) ? true : false,
+            'visibility' => (Yii::$app->user->can(AuthItem::MODULE_ATTENDANCE) && !Yii::$app->user->hasAdminRole()) ? true : false,
         ];
         $this->menu['practical-attendance'] = [
             'icon' => 'fa fa-file',
             'url' => Url::toRoute(['/modules/exam-center/practical-attendance']),
             'name' => 'Practical Attendance',
             'target' => '_blank',
-            'visibility' => (Yii::$app->user->can(AuthItem::EXAM_CENTER_PRACTICAL_ATTENDANCE)) ? true : false,
+            'visibility' => (Yii::$app->user->can(AuthItem::EXAM_CENTER_PRACTICAL_ATTENDANCE) && !Yii::$app->user->hasAdminRole()) ? true : false,
         ];
 
         $urlAdd = 'https://examsadmin.nios.ac.in';
@@ -914,7 +915,7 @@ class AdminSidebarWidget extends Widget
             'icon' => 'fa fa-list',
             'url' => 'javascript:void()',
             'name' => 'PCP',
-            'visibility' => Yii::$app->user->hasModulePermission(AuthItem::MODULE_STUDY_CENTER) ? true : false,
+            'visibility' => Yii::$app->user->hasModulePermission(AuthItem::MODULE_STUDY_CENTER) && !Yii::$app->user->hasAdminRole() ? true : false,
             'children' => [
                 [
                     'icon' => 'fa fa-angle-double-right',
@@ -940,31 +941,31 @@ class AdminSidebarWidget extends Widget
             'icon' => 'fa fa-edit',
             'url' => Url::toRoute(['/modules/study-center/edit-profile']),
             'name' => 'Edit Profile',
-            'visibility' => (Yii::$app->user->can(AuthItem::STUDY_CENTER_EDIT_PROFILE)) ? true : false,
+            'visibility' => (Yii::$app->user->can(AuthItem::STUDY_CENTER_EDIT_PROFILE) && !Yii::$app->user->hasAdminRole()) ? true : false,
         ];
         $this->menu['renew-fees'] = [
             'icon' => 'fa fa-edit',
             'url' => Url::toRoute(['/modules/study-center/renewal']),
             'name' => 'Renew Fees',
-            'visibility' => (Yii::$app->user->can(AuthItem::STUDY_CENTER_RENEWAL)) ? true : false,
+            'visibility' => (Yii::$app->user->can(AuthItem::STUDY_CENTER_RENEWAL) && !Yii::$app->user->hasAdminRole()) ? true : false,
         ];
         $this->menu['accreditation'] = [
             'icon' => 'fa fa-list',
             'url' => Url::toRoute(['/modules/study-center/accreditation-save']),
             'name' => 'Accreditation Form',
-            'visibility' => (Yii::$app->user->can(AuthItem::STUDY_CENTER_ACCREDITATION_SAVE)) ? true : false,
+            'visibility' => (Yii::$app->user->can(AuthItem::STUDY_CENTER_ACCREDITATION_SAVE) && !Yii::$app->user->hasAdminRole()) ? true : false,
         ];
         $this->menu['mark-attendance'] = [
             'icon' => 'fa fa-users',
             'url' => Url::toRoute(['/modules/exam-center/mark-attendance']),
             'name' => 'Mark Attendance',
-            'visibility' => (Yii::$app->user->can(AuthItem::EXAM_CENTER_MARKED_ATTENDANCE)) ? true : false,
+            'visibility' => (Yii::$app->user->can(AuthItem::EXAM_CENTER_MARKED_ATTENDANCE) && !Yii::$app->user->hasAdminRole()) ? true : false,
         ];
         $this->menu['attendance-sheet'] = [
             'icon' => 'fa fa-window-restore"',
             'url' => 'javascript:void()',
             'name' => 'Attendance Sheet',
-            'visibility' => Yii::$app->user->hasModulePermission(AuthItem::MODULE_ATTENDANCE) ? true : false,
+            'visibility' => Yii::$app->user->hasModulePermission(AuthItem::MODULE_ATTENDANCE) && !Yii::$app->user->hasAdminRole() ? true : false,
             'children' => [
                 [
                     'icon' => 'fa fa-angle-double-right',
@@ -1060,7 +1061,7 @@ class AdminSidebarWidget extends Widget
             'icon' => 'fas fa-tv',
             'url' => Url::toRoute(['/exam-center/index']),
             'name' => 'Exam Center',
-            'visibility' => Yii::$app->user->hasModulePermission(AuthItem::EXAM_CENTER) ? true : false,
+            'visibility' => Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() ? true : false,
         ];
         
         $this->menu['eaccr'] = [
@@ -1099,7 +1100,7 @@ class AdminSidebarWidget extends Widget
             'icon' => 'fa fa-history',
             'url' => Url::toRoute(['/modules/study-center/payment-history']),
             'name' => 'Payment History',
-            'visibility' => Yii::$app->user->hasModulePermission(AuthItem::MODULE_STUDY_CENTER) ? true : false,
+            'visibility' => Yii::$app->user->hasModulePermission(AuthItem::MODULE_STUDY_CENTER) && !Yii::$app->user->hasAdminRole() ? true : false,
         ];
 
         $this->menu['location'] = [
@@ -1195,8 +1196,8 @@ class AdminSidebarWidget extends Widget
         ];
 
         $studyMaterialDispatchUrl = [
-            Yii::$app->user->hasAdminRole() => '/modules/mpdd/index',
-            Yii::$app->user->hasSubAdminRole() => '/modules/study-center/study-material-dispatch',
+            Yii::$app->user->hasMPDDRole() => '/modules/mpdd/index',
+            Yii::$app->user->hasStudyCenterRole() => '/modules/study-center/study-material-dispatch',
         ];
         $this->menu['studymaterial'] = [
             'icon' => 'fas fa-tv',
@@ -1208,7 +1209,7 @@ class AdminSidebarWidget extends Widget
             'icon' => 'fas fa-upload',
             'url' => Url::toRoute(['/modules/mpdd/upload-book-status']),
             'name' => 'Upload Book Status',
-            'visibility' => (Yii::$app->user->can(AuthItem::UPDATE_BOOK_STATUS)) ? true : false,
+            'visibility' => (Yii::$app->user->can(AuthItem::UPDATE_BOOK_STATUS) && !Yii::$app->user->hasAdminRole()) ? true : false,
         ];
         $this->menu['reports'] = [
             'icon' => 'fa fa-bar-chart',
