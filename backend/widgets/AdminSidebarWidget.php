@@ -127,7 +127,11 @@ class AdminSidebarWidget extends Widget
                 && !Yii::$app->user->hasStudentEserviceApproverRole()
                 && !Yii::$app->user->hasAsstSSSRole()
                 && !Yii::$app->user->hasSOSSSRole()
-                && !Yii::$app->user->hasJDSSSRole()) ? true : false,
+                && !Yii::$app->user->hasJDSSSRole()
+                && !Yii::$app->user->hasResultCorrectionVeRole()
+                && !Yii::$app->user->hasDdEvaluationRole()
+                && !Yii::$app->user->hasRCellStaffRole()
+                && !Yii::$app->user->hasSpotEvaluationCentreRole()) ? true : false,
             'children' => [
                 [
                     'icon' => 'fa fa-angle-double-right',
