@@ -72,9 +72,35 @@ class AdminSidebarWidget extends Widget
             Yii::$app->user->hasProjectManagerJEURole() => '/modules/project-manager/approved',
         ];
 
+        $dashboardUrl = [
+            Yii::$app->user->hasAdminRole() => '/home/index',
+            Yii::$app->user->hasExaminerRole() => '/modules/examiner/index',
+            Yii::$app->user->hasAccountantRole() => '/home/index',
+            Yii::$app->user->hasAccountsMakerRole() => '/home/index',
+            Yii::$app->user->hasMakerRole() => '/home/index',
+            Yii::$app->user->hasAdmissionApproverRole() => '/home/index',
+            Yii::$app->user->hasVerifierRole() => '/home/index',
+            Yii::$app->user->hasAdmissionVerifierRole() => '/home/index',
+            Yii::$app->user->hasStudyCenterRole() => '/home/index',
+            Yii::$app->user->hasNodalCenterRole() => '/home/index',
+            Yii::$app->user->hasTocManagerRole() => '/home/index',
+            Yii::$app->user->hasProjectManagerRole() => '/home/index',
+            Yii::$app->user->hasProjectManagerJEURole() => '/home/index',
+            Yii::$app->user->hasSubjectExpertRole() => '/home/index',
+            Yii::$app->user->hasAllRcExaminationRole() => '/home/index',
+            Yii::$app->user->hasRcExaminationRole() => '/home/index',
+            Yii::$app->user->hasPublicExamCenterRole() => '/home/exam-center',
+            Yii::$app->user->hasSubAdminRole() => '/home/index',
+            Yii::$app->user->hasOnDemandCheckerRole() => '/home/index',
+            Yii::$app->user->hasNepiaCheckerRole() => '/home/index',
+            Yii::$app->user->hasOnDemandMakerRole() => '/home/index',
+            Yii::$app->user->hasNepiaMakerRole() => '/home/index',
+            Yii::$app->user->hasRegionalCenterRole() => '/home/index',
+            Yii::$app->user->hasExamCenterRole() => '/modules/exam-center/index',
+        ];
         $this->menu['home'] = [
             'icon' => 'fas fa-tv',
-            'url' => Url::toRoute(['/home/index']),
+            'url' => Url::toRoute([isset($dashboardUrl['1']) ? $dashboardUrl['1'] : 'javascript:void()']),
             'name' => 'Dashboard',
             'visibility' => true,
         ];
@@ -148,32 +174,32 @@ class AdminSidebarWidget extends Widget
                     'icon' => 'fa fa-angle-double-right',
                     'url' => Url::toRoute(['/existing-student/index']),
                     'name' => 'Existing Student',
-                    'visibility' => Yii::$app->user->can(AuthItem::PAID_STUDENT)
+                    'visibility' => Yii::$app->user->can(AuthItem::EXISTING_STUDENT_VIEW)
                 ],
                 [
                     'icon' => 'fa fa-angle-double-right',
                     'url' => Url::toRoute(['/student/deleted-index']),
                     'name' => 'Deleted Student',
-                    'visibility' => Yii::$app->user->can(AuthItem::PAID_STUDENT)
+                    'visibility' => Yii::$app->user->can(AuthItem::VIEW_DELETE_STUDENT)
                 ],
                 [
                     'icon' => 'fa fa-angle-double-right',
                     'url' => Url::toRoute(['/student/secrecy']),
                     'name' => 'Export',
-                    'visibility' => Yii::$app->user->can(AuthItem::PAID_STUDENT)
+                    'visibility' => Yii::$app->user->can(AuthItem::STUDENT_SECRECY)
                 ],
 
                 [
                     'icon' => 'fa fa-angle-double-right',
                     'url' => Url::toRoute(['/student/all-activity']),
                     'name' => 'Student Activity',
-                    'visibility' => Yii::$app->user->can(AuthItem::PAID_STUDENT)
+                    'visibility' => Yii::$app->user->can(AuthItem::STUDENT_ALL_ACTIVITY)
                 ],
                 [
                     'icon' => 'fa fa-angle-double-right',
                     'url' => Url::toRoute(['/student/activity-report']),
                     'name' => 'User Activity',
-                    'visibility' => Yii::$app->user->can(AuthItem::PAID_STUDENT)
+                    'visibility' => Yii::$app->user->can(AuthItem::STUDENT_ACTIVITY_REPORT)
                 ],
                 [
                     'icon' => 'fa fa-angle-double-right',
@@ -366,6 +392,12 @@ class AdminSidebarWidget extends Widget
                 ],
             ],
         ];
+        $this->menu['reset-password'] = [
+            'icon' => 'fa fa-key',
+            'url' => Url::toRoute(['/user/reset-study-center-password']),
+            'name' => 'Reset AI Password',
+            'visibility' => Yii::$app->user->can(AuthItem::RESET_STUDY_CENTER_PASSWORD),
+        ];
         $summaryUrl = [
             Yii::$app->user->hasRegionalCenterRole() => '/modules/regional/index',
             Yii::$app->user->hasExamCenterRole() => '/modules/exam-center/summary',
@@ -391,7 +423,7 @@ class AdminSidebarWidget extends Widget
         ];
         $tmaLateFeeReceivedListUrl = [
             Yii::$app->user->hasRcExaminationRole() => '/modules/maker/tma-late-fee-received-list',
-            Yii::$app->user->hasSubAdminRole() => '/student/tma-archived-received-list',
+            Yii::$app->user->hasSubAdminRole() => '/student/tma-late-fee-received-list',
             Yii::$app->user->hasAllRcExaminationRole() => '/modules/maker/tma-late-fee-received-list',
         ];
         $this->menu['TMA Receivng'] = [
@@ -618,19 +650,19 @@ class AdminSidebarWidget extends Widget
             'icon' => 'fa fa-list',
             'url' => 'javascript:void()',
             'name' => 'PCP Centre Allocation',
-            'visibility' => Yii::$app->user->hasModulePermission(AuthItem::MODULE_PCP) ? true : false,
+            'visibility' => Yii::$app->user->can(AuthItem::PCP_ALLOCATION_VIEW) || Yii::$app->user->can(AuthItem::NOTIFICATION_PCP_CENTRE) ? true : false,
             'children' => [
                 [
                     'icon' => 'fa fa-angle-double-right',
                     'url' => Url::toRoute(['/modules/pcp-allocation/index']),
                     'name' => 'Allocation Process',
-                    'visibility' => Yii::$app->user->hasModulePermission(AuthItem::PCP_ALLOCATION_VIEW) ? true : false,
+                    'visibility' => Yii::$app->user->can(AuthItem::PCP_ALLOCATION_VIEW) ? true : false,
                 ],
                 [
                     'icon' => 'fa fa-angle-double-right',
                     'url' => Url::toRoute(['/report/notification/pcp-centre']),
                     'name' => 'Allocation Report',
-                    'visibility' => Yii::$app->user->hasModulePermission(AuthItem::NOTIFICATION_PCP_CENTRE) ? true : false,
+                    'visibility' => Yii::$app->user->can(AuthItem::NOTIFICATION_PCP_CENTRE) ? true : false,
                 ],
             
             ],
@@ -915,7 +947,10 @@ class AdminSidebarWidget extends Widget
             'icon' => 'fa fa-list',
             'url' => 'javascript:void()',
             'name' => 'PCP',
-            'visibility' => Yii::$app->user->hasModulePermission(AuthItem::MODULE_STUDY_CENTER) && !Yii::$app->user->hasAdminRole() ? true : false,
+            'visibility' => ((Yii::$app->user->can(AuthItem::STUDY_CENTER_PCP_SCHEDULE_STUDENT_COUNT)
+                || Yii::$app->user->can(AuthItem::STUDY_CENTER_BATCH)
+                || Yii::$app->user->can(AuthItem::STUDY_CENTER_CALENDAR)) 
+                && !Yii::$app->user->hasAdminRole()) ? true : false,
             'children' => [
                 [
                     'icon' => 'fa fa-angle-double-right',
@@ -965,7 +1000,10 @@ class AdminSidebarWidget extends Widget
             'icon' => 'fa fa-window-restore"',
             'url' => 'javascript:void()',
             'name' => 'Attendance Sheet',
-            'visibility' => Yii::$app->user->hasModulePermission(AuthItem::MODULE_ATTENDANCE) && !Yii::$app->user->hasAdminRole() ? true : false,
+            'visibility' => ((Yii::$app->user->can(AuthItem::ATTENDANCE_DOWNLOAD)
+                || Yii::$app->user->can(AuthItem::ATTENDANCE_VIEW)
+                || Yii::$app->user->hasPublicExamCenterRole()) 
+            && !Yii::$app->user->hasAdminRole()) ? true : false,
             'children' => [
                 [
                     'icon' => 'fa fa-angle-double-right',
@@ -983,13 +1021,13 @@ class AdminSidebarWidget extends Widget
                     'icon' => 'fa fa-angle-double-right',
                     'url' => Url::toRoute(['/exam/public-exam-center/attendance']),
                     'name' => 'View Attendance',
-                    'visibility' => (Yii::$app->user->can(AuthItem::STUDENT_ATTENDANCE)) ? true : false,
+                    'visibility' => (Yii::$app->user->hasPublicExamCenterRole()) ? true : false,
                 ],
                 [
                     'icon' => 'fa fa-angle-double-right',
                     'url' => Url::toRoute(['/exam/public-exam-center/calendar']),
                     'name' => 'View Calendar',
-                    'visibility' => (Yii::$app->user->can(AuthItem::STUDENT_ATTENDANCE)) ? true : false,
+                    'visibility' => (Yii::$app->user->hasPublicExamCenterRole()) ? true : false,
                 ],
             ],
         ];
@@ -1100,7 +1138,7 @@ class AdminSidebarWidget extends Widget
             'icon' => 'fa fa-history',
             'url' => Url::toRoute(['/modules/study-center/payment-history']),
             'name' => 'Payment History',
-            'visibility' => Yii::$app->user->hasModulePermission(AuthItem::MODULE_STUDY_CENTER) && !Yii::$app->user->hasAdminRole() ? true : false,
+            'visibility' => Yii::$app->user->can(AuthItem::STUDY_CENTER_PAYMENT_HISTORY) && !Yii::$app->user->hasAdminRole() ? true : false,
         ];
 
         $this->menu['location'] = [
