@@ -120,7 +120,14 @@ class AdminSidebarWidget extends Widget
             'icon' => 'fa fa-graduation-cap',
             'url' => 'javascript:void()',
             'name' => 'Student Manager',
-            'visibility' => Yii::$app->user->hasModulePermission(AuthItem::STUDENT) && !Yii::$app->user->hasMPDDRole() ? true : false,
+            'visibility' => Yii::$app->user->hasModulePermission(AuthItem::STUDENT) 
+                && (!Yii::$app->user->hasMPDDRole() && !Yii::$app->user->hasStudentEserviceMakerRole() 
+                && !Yii::$app->user->hasStudentEserviceVerifierRole()
+                && !Yii::$app->user->hasStudentEserviceViewerRole()
+                && !Yii::$app->user->hasStudentEserviceApproverRole()
+                && !Yii::$app->user->hasAsstSSSRole()
+                && !Yii::$app->user->hasSOSSSRole()
+                && !Yii::$app->user->hasJDSSSRole()) ? true : false,
             'children' => [
                 [
                     'icon' => 'fa fa-angle-double-right',
@@ -778,7 +785,7 @@ class AdminSidebarWidget extends Widget
                 ],
             ],
         ];
-        $this->menu['studymaterial'] = [
+        $this->menu['mis- csc-wallet'] = [
             'icon' => 'fas fa-tv',
             'url' => Url::toRoute(['/modules/csc-wallet/index']),
             'name' => 'MIS CSC Wallet',
@@ -949,7 +956,7 @@ class AdminSidebarWidget extends Widget
             'target' => '_blank',
             'visibility' => (Yii::$app->user->hasStudyCenterRole() && !Yii::$app->user->isObeStudyCenter()) ? true : false,
         ];
-        $this->menu['study-center'] = [
+        $this->menu['study-center-list'] = [
             'icon' => 'fa fa-list',
             'url' => Url::toRoute(['/modules/study-center/study-center-list']),
             'name' => 'Study Center List',
@@ -1052,7 +1059,9 @@ class AdminSidebarWidget extends Widget
             'icon' => 'fa fa-list',
             'url' => 'javascript:void()',
             'name' => 'Public Exam',
-            'visibility' => Yii::$app->user->hasModulePermission(AuthItem::MODULE_ATTENDANCE) ? true : false,
+            'visibility' => Yii::$app->user->can(AuthItem::DOWNLOAD_ATTENDANCE) 
+                || Yii::$app->user->can(AuthItem::STUDENT_ATTENDANCE)
+                || Yii::$app->user->can(AuthItem::PUBLIC_EXAM_CENTER)  ? true : false,
             'children' => [
                 [
                     'icon' => 'fa fa-download',
@@ -1346,6 +1355,13 @@ class AdminSidebarWidget extends Widget
                     'name' => 'Subject Expert Report',
                     'target' => '_blank',
                     'visibility' => Yii::$app->user->can(AuthItem::SUBJECT_EXPERT_SUBJECT_AND_MEDIUM_WISE) ? true : false,
+                ],
+                [
+                    'icon' => 'fa fa-angle-double-right',
+                    'url' => Url::toRoute(['/auth/subject-expert-name-report']),
+                    'name' => 'Subject Expert Report',
+                    'target' => '_blank',
+                    'visibility' => Yii::$app->user->can(AuthItem::SUBJECT_EXPERT_NAME_REPORT) ? true : false,
                 ],
                 [
                     'icon' => 'fa fa-angle-double-right',
