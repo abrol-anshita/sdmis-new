@@ -414,6 +414,7 @@ class AuthItem extends BaseAuthItem
 
     const AWARD_ENTRY = 'AWARD_ENTRY';
     const AWARD_ENTRY_VIEW = 'AWARD_ENTRY_VIEW';
+    const AWARD_ENTRY_VIEW_MEDIA = 'AWARD_ENTRY_VIEW_MEDIA';
     const IMPORT_AWARD_ENTRY = 'IMPORT_AWARD_ENTRY';
     const AWARD_ENTRY_SAVE = 'AWARD_ENTRY_SAVE';
     const AWARD_ENTRY_DELETE = 'AWARD_ENTRY_DELETE';
@@ -1354,6 +1355,7 @@ class AuthItem extends BaseAuthItem
         $permission = [
             self::AWARD_ENTRY => 'AWARD ENTRY',
             self::AWARD_ENTRY_VIEW => 'AWARD ENTRY VIEW',
+            self::AWARD_ENTRY_VIEW_MEDIA => 'AWARD ENTRY VIEW MEDIA',
             self::AWARD_ENTRY_SAVE => 'AWARD ENTRY SAVE',
             self::AWARD_ENTRY_DELETE => 'AWARD ENTRY DELETE',
             self::AWARD_ENTRY_STATUS => 'AWARD ENTRY STATUS',

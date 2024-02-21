@@ -98,6 +98,11 @@ class AdminSidebarWidget extends Widget
             Yii::$app->user->hasRegionalCenterRole() => '/home/index',
             Yii::$app->user->hasExamCenterRole() => '/modules/exam-center/index',
         ];
+        $exportUrl = [
+            Yii::$app->user->hasAdminRole() => '/student/secrecy',
+            Yii::$app->user->hasMakerRole() => '/modules/maker/admission-export',
+            Yii::$app->user->hasOnDemandMakerRole() => '/ondemand/maker/toc',
+        ];
         $this->menu['home'] = [
             'icon' => 'fas fa-tv',
             'url' => Url::toRoute([isset($dashboardUrl['1']) ? $dashboardUrl['1'] : 'javascript:void()']),
@@ -115,7 +120,7 @@ class AdminSidebarWidget extends Widget
             'icon' => 'fa fa-graduation-cap',
             'url' => 'javascript:void()',
             'name' => 'Student Manager',
-            'visibility' => Yii::$app->user->hasModulePermission(AuthItem::STUDENT) ? true : false,
+            'visibility' => Yii::$app->user->hasModulePermission(AuthItem::STUDENT) && !Yii::$app->user->hasMPDDRole() ? true : false,
             'children' => [
                 [
                     'icon' => 'fa fa-angle-double-right',
@@ -184,7 +189,7 @@ class AdminSidebarWidget extends Widget
                 ],
                 [
                     'icon' => 'fa fa-angle-double-right',
-                    'url' => Url::toRoute(['/student/secrecy']),
+                    'url' => Url::toRoute([isset($exportUrl['1']) ? $exportUrl['1'] : 'javascript:void()']),
                     'name' => 'Export',
                     'visibility' => Yii::$app->user->can(AuthItem::STUDENT_SECRECY)
                 ],
@@ -313,12 +318,6 @@ class AdminSidebarWidget extends Widget
                 ],
                 [
                     'icon' => 'fa fa-angle-double-right',
-                    'url' => Url::toRoute(['/video-gallery/index']),
-                    'name' => 'Video Gallery',
-                    'visibility' => Yii::$app->user->hasModulePermission(AuthItem::VIDEO_GALLERY)
-                ],
-                [
-                    'icon' => 'fa fa-angle-double-right',
                     'url' => Url::toRoute(['/lab-practical/index']),
                     'name' => 'Lab Practical',
                     'visibility' => Yii::$app->user->hasModulePermission(AuthItem::LAB_PRACTICAL)
@@ -337,7 +336,12 @@ class AdminSidebarWidget extends Widget
                 ]
             ],
         ];
-        
+        $this->menu['video-gallery'] = [
+            'icon' => 'fa fa-angle-double-right',
+            'url' => Url::toRoute(['/video-gallery/index']),
+            'name' => 'Video Gallery',
+            'visibility' => Yii::$app->user->hasModulePermission(AuthItem::VIDEO_GALLERY)
+        ];
         $this->menu['log-student-delete'] = [
             'icon' => 'fa fa-list',
             'url' => Url::toRoute(['/log-student-delete/index']),
@@ -430,7 +434,11 @@ class AdminSidebarWidget extends Widget
             'icon' => 'fa fa-graduation-cap',
             'url' => 'javascript:void()',
             'name' => 'TMA Receiving Manager',
-            'visibility' => (!Yii::$app->user->hasAdminRole()) && (Yii::$app->user->hasModulePermission(AuthItem::MODULE_MAKER) || Yii::$app->user->hasSubAdminRole()) ? true : false,
+            'visibility' => (!Yii::$app->user->hasAdminRole()) && 
+            (Yii::$app->user->can(AuthItem::STUDENT_TMA_RECIEVED_LIST) 
+            || Yii::$app->user->can(AuthItem::STUDENT_TMA_ARCHIVED_RECIEVED_LIST)
+            || Yii::$app->user->can(AuthItem::STUDENT_TMA_LATE_FEE_RECIEVED_LIST)
+            || Yii::$app->user->hasSubAdminRole()) ? true : false,
             'children' => [
                 [
                     'icon' => 'fa fa-angle-double-right',
@@ -471,7 +479,11 @@ class AdminSidebarWidget extends Widget
             'icon' => 'fa fa-graduation-cap',
             'url' => 'javascript:void()',
             'name' => 'TMA Manager',
-            'visibility' => (!Yii::$app->user->hasAdminRole()) && (Yii::$app->user->hasModulePermission(AuthItem::MODULE_MAKER) || Yii::$app->user->hasSubAdminRole()) ? true : false,
+            'visibility' => (!Yii::$app->user->hasAdminRole()) && 
+            (Yii::$app->user->can(AuthItem::TMA_LIST) 
+            || Yii::$app->user->can(AuthItem::STUDENT_TMA_ARCHIEVED_LIST)
+            || Yii::$app->user->can(AuthItem::STUDENT_TMA_LATE_FEE_LIST)
+            || Yii::$app->user->hasSubAdminRole()) ? true : false,
             'children' => [
                 [
                     'icon' => 'fa fa-angle-double-right',
@@ -635,7 +647,7 @@ class AdminSidebarWidget extends Widget
                     'icon' => 'fa fa-angle-double-right',
                     'url' => Url::toRoute(['/award-entry/media-index']),
                     'name' => 'Uploaded File Summary',
-                    'visibility' => (Yii::$app->user->can(AuthItem::AWARD_ENTRY_VIEW)) ? true : false,
+                    'visibility' => (Yii::$app->user->can(AuthItem::AWARD_ENTRY_VIEW_MEDIA)) ? true : false,
                 ],
             ],
         ];
@@ -895,7 +907,7 @@ class AdminSidebarWidget extends Widget
             'icon' => 'fa fa-graduation-cap',
             'url' => Url::toRoute(['/exam/attendance']),
             'name' => 'Mark Attendance',
-            'visibility' => (Yii::$app->user->can(AuthItem::MODULE_ATTENDANCE) && !Yii::$app->user->hasAdminRole()) ? true : false,
+            'visibility' => (Yii::$app->user->can(AuthItem::ATTENDANCE_VIEW) && !Yii::$app->user->hasAdminRole()) ? true : false,
         ];
         $this->menu['practical-attendance'] = [
             'icon' => 'fa fa-file',
