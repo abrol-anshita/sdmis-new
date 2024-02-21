@@ -504,9 +504,14 @@ use common\models\Student;
                                                 <li class="">
                                                     <a href="<?= Url::toRoute(['/registration/exam-fa']); ?>"> Submit Exam Fee for Formative Assessment (FA)</a>
                                                 </li>
+                                                <li>
+                                                    <a href="<?= Url::toRoute(['/search/fa-hall-ticket']) ?>" target="_blank">
+                                                    Download Formative Assessment Hall Ticket
+                                                    </a>
+                                                </li> 
                                                 <li class="">
                                                     <a href="<?= Url::toRoute(['/registration/exam-fee-receipt']); ?>"> 
-                                                        Download Receipt
+                                                        Download Exam Fee Receipt
                                                     </a> 
                                                 </li>
                                                <li>

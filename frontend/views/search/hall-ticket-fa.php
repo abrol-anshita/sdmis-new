@@ -162,6 +162,37 @@ $ip_address = \components\Helper::GetUserIp();
                                             <td valign="top"  align="left" style="width:4%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt;"> :</td>
                                             <td valign="top"  style="width:71%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt; text-transform:uppercase;"><?= $otherStudentData['XpassingYear'] ?></td>
                                         </tr>
+                                        <tr>
+                                            <td valign="top" colspan="3"><div style="height:3mm"></div></td>
+                                        </tr>
+                                        <tr>
+                                            <td valign="top" style="width:25%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt;">Student Admission Year</td>
+                                            <td valign="top"  align="left" style="width:4%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt;"> :</td>
+                                            <td valign="top"  style="width:71%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt; text-transform:uppercase;"><?= $otherStudentData['admissionYear'] ?></td>
+                                        </tr>
+                                        <tr>
+                                            <td valign="top" colspan="3"><div style="height:3mm"></div></td>
+                                        </tr>
+                                        <?php
+                                        $stream = common\models\Stream::getStreamDropdown(); 
+                                        $streamName = array_key_exists($student['stream'], $stream) ? $stream[$student['stream']] : NULL;
+
+                                        $block = common\models\Block::getBlockStreamDropdown(); 
+                                        $blockName = array_key_exists($student['block'], $block) ? $block[$student['block']] : NULL;
+                                        ?>
+                                        <tr>
+                                            <td valign="top" style="width:25%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt;">Stream</td>
+                                            <td valign="top"  align="left" style="width:4%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt;"> :</td>
+                                            <td valign="top"  style="width:71%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt; text-transform:uppercase;"><?= $streamName ?></td>
+                                        </tr>
+                                        <tr>
+                                            <td valign="top" colspan="3"><div style="height:3mm"></div></td>
+                                        </tr>
+                                        <tr>
+                                            <td valign="top" style="width:25%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt;">Block </td>
+                                            <td valign="top"  align="left" style="width:4%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt;"> :</td>
+                                            <td valign="top"  style="width:71%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt; text-transform:uppercase;"><?= $blockName ?></td>
+                                        </tr>
                                     </table>
                                 </td>
                                 <td style="width: 18%; background:#fff; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm;" valign="top" align="left">
@@ -256,7 +287,7 @@ $ip_address = \components\Helper::GetUserIp();
                             </tr> 
                             <tr> 
                                 <td valign="top" align="left" style="width:15px; font-size:9pt; padding:1mm; line-height:150%;">2.</td>
-                                <td valign="top" align="left" style="font-size:9pt; padding:1mm; line-height:150%;">Attending five (5) PCPs is mandatory for the learners. Learners must visit the Practical Centre (as mentioned above) to know the schedule of five (5) PCPs of Practical Subjects. </td>
+                                <td valign="top" align="left" style="font-size:9pt; padding:1mm; line-height:150%;">Attending five (5) Practical PCPs is mandatory for the learners. Learners must visit the FA Centre (as mentioned above) to know the schedule of five (5) PCPs of Practical Subjects. </td>
                             </tr>
                             
                             <tr>

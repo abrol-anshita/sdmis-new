@@ -132,6 +132,7 @@ class SearchController extends AppController
                     $otherStudentData = [
                         'motherName' => $studentModel['mother_name'],
                         'XpassingYear' => $studentModel['x_passing_year'],
+                        'admissionYear' => $studentModel['academic_year_code'],
                     ];
                 }
                 if (!\components\Helper::isUrlExist($studentPhoto)) {
