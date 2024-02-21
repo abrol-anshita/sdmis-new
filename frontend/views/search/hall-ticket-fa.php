@@ -178,6 +178,20 @@ $ip_address = \components\Helper::GetUserIp();
                         </table>
                     </td>
                 </tr>
+                <?php if (!empty($student['studyCenter'])): ?>
+                <tr>
+                    <td>
+                        <table  cellspacing="0" style="width:100%; margin-top: 20px;  border: solid 0.264583333mm #000000;">
+                            <tr>
+                                <td align="center"  style="width:130px; border-right: 1px solid #000000;  font-size:9pt; font-weight:bold; padding:1mm; text-align:center;">Student’s Study Centre<br>Address</td>
+                                <td align="center"  style="width:81.5%; font-size:9pt; line-height:1.5;  padding:1mm; text-align:left;">
+                                    <span class="center-number"><strong><?=  $student['studyCenter']['code'] ?></strong></span><br><span class="address" style="font-weight: bold;"><?= $student['studyCenter']['name'] ?> <?= $student['studyCenter']['address1'].', ' ?> <?= (!empty($student['studyCenter']['address2'])) ? $student['studyCenter']['address2'].', ' : '' ?><?= (!empty($student['studyCenter']['address3'])) ? $student['studyCenter']['address3'].', ' : '' ?><?= (!empty($student['studyCenter']['districtName'])) ? $student['studyCenter']['districtName'].', ' : '' ?><?= (!empty($student['studyCenter']['stateName'])) ? $student['studyCenter']['stateName'].', ' : '' ?><?= (!empty($student['studyCenter']['pincode'])) ? '  ' . $student['studyCenter']['pincode'] : '' ?></span>
+                                </td>
+                            </tr> 
+                        </table>
+                    </td>
+                </tr>
+                <?php endif;?>
                 <tr>
                     <td>
                         <table  cellspacing="0" style="width:100%; margin-top: 20px;  border: solid 0.264583333mm #000000;">
@@ -189,14 +203,14 @@ $ip_address = \components\Helper::GetUserIp();
                         </table>
                     </td>
                 </tr>
-                <?php if (!empty($student['studyCenter'])): ?>
+                <?php if (!empty($student['examCenter'])): ?>
                 <tr>
                     <td>
                         <table  cellspacing="0" style="width:100%; margin-top: 20px;  border: solid 0.264583333mm #000000;">
                             <tr>
-                                <td align="center"  style="width:130px; border-right: 1px solid #000000;  font-size:9pt; font-weight:bold; padding:1mm; text-align:center;">Student’s Study Centre<br>Address</td>
+                                <td align="center"  style="width:130px; border-right: 1px solid #000000;  font-size:9pt; font-weight:bold; padding:1mm; text-align:center;">Student’s FA Centre<br>Address</td>
                                 <td align="center"  style="width:81.5%; font-size:9pt; line-height:1.5;  padding:1mm; text-align:left;">
-                                    <span class="center-number"><strong><?=  $student['studyCenter']['code'] ?></strong></span><br><span class="address" style="font-weight: bold;"><?= $student['studyCenter']['name'] ?> <?= $student['studyCenter']['address1'].', ' ?> <?= (!empty($student['studyCenter']['address2'])) ? $student['studyCenter']['address2'].', ' : '' ?><?= (!empty($student['studyCenter']['address3'])) ? $student['studyCenter']['address3'].', ' : '' ?><?= (!empty($student['studyCenter']['districtName'])) ? $student['studyCenter']['districtName'].', ' : '' ?><?= (!empty($student['studyCenter']['stateName'])) ? $student['studyCenter']['stateName'].', ' : '' ?><?= (!empty($student['studyCenter']['pincode'])) ? '  ' . $student['studyCenter']['pincode'] : '' ?></span>
+                                    <span class="center-number"><strong><?=  $student['examCenter']['code'] ?></strong></span><br><span class="address" style="font-weight: bold;"><?= $student['examCenter']['name'] ?> <?= $student['examCenter']['address1'].', ' ?> <?= (!empty($student['examCenter']['address2'])) ? $student['examCenter']['address2'].', ' : '' ?><?= (!empty($student['examCenter']['address3'])) ? $student['examCenter']['address3'].', ' : '' ?><?= (!empty($student['examCenter']['districtName'])) ? $student['examCenter']['districtName'].', ' : '' ?><?= (!empty($student['examCenter']['stateName'])) ? $student['examCenter']['stateName'].', ' : '' ?><?= (!empty($student['examCenter']['pincode'])) ? '  ' . $student['examCenter']['pincode'] : '' ?></span>
                                 </td>
                             </tr> 
                         </table>
