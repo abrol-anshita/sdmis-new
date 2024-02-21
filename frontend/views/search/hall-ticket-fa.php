@@ -287,7 +287,7 @@ $ip_address = \components\Helper::GetUserIp();
                             </tr> 
                             <tr> 
                                 <td valign="top" align="left" style="width:15px; font-size:9pt; padding:1mm; line-height:150%;">2.</td>
-                                <td valign="top" align="left" style="font-size:9pt; padding:1mm; line-height:150%;">Attending five (5) PCPs is mandatory for the learners. Learners must visit the Practical Centre (as mentioned above) to know the schedule of five (5) PCPs of Practical Subjects. </td>
+                                <td valign="top" align="left" style="font-size:9pt; padding:1mm; line-height:150%;">Attending five (5) Practical PCPs is mandatory for the learners. Learners must visit the FA Centre (as mentioned above) to know the schedule of five (5) PCPs of Practical Subjects. </td>
                             </tr>
                             
                             <tr>
