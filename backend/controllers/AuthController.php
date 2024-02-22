@@ -1839,81 +1839,81 @@ class AuthController extends AdminController
         ]);
     }
 
-    public function actionSubjectAndSubjectExpertNameReportStudentWise()
-    {
-        if (!Yii::$app->user->can(AuthItem::SUBJECT_AND_SUBJECT_EXPERT_NAME_REPORT_STUDENT_WISE)) {
-            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
-        }
-        $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
+    // public function actionSubjectAndSubjectExpertNameReportStudentWise()
+    // {
+    //     if (!Yii::$app->user->can(AuthItem::SUBJECT_AND_SUBJECT_EXPERT_NAME_REPORT_STUDENT_WISE)) {
+    //         throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+    //     }
+    //     $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
 
-        $regionalCenterCode = null;
-        $studyCenterCode = null;
+    //     $regionalCenterCode = null;
+    //     $studyCenterCode = null;
 
-        if (Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole()) {
-            if ($userConnectionModel == NULL || empty($userConnectionModel['regional_code'])) {
-                throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
-            }
+    //     if (Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole()) {
+    //         if ($userConnectionModel == NULL || empty($userConnectionModel['regional_code'])) {
+    //             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+    //         }
 
-            $regionalCenterCode = $userConnectionModel['regional_code'];
-        }
+    //         $regionalCenterCode = $userConnectionModel['regional_code'];
+    //     }
 
-        if (Yii::$app->user->hasStudyCenterRole()) {
-            if ($userConnectionModel == NULL || empty($userConnectionModel['study_center_id'])) {
-                throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
-            }
+    //     if (Yii::$app->user->hasStudyCenterRole()) {
+    //         if ($userConnectionModel == NULL || empty($userConnectionModel['study_center_id'])) {
+    //             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+    //         }
 
-            $studyCenterId = $userConnectionModel['study_center_id'];
-            $studyCenterModel = \common\models\StudyCenter::findById($studyCenterId);
-            //print_r($studyCenterModel);die;
-            $studyCenterCode = $studyCenterId;
-            $regionalCenterCode = $studyCenterModel['regional_center_code'];
-        }
+    //         $studyCenterId = $userConnectionModel['study_center_id'];
+    //         $studyCenterModel = \common\models\StudyCenter::findById($studyCenterId);
+    //         //print_r($studyCenterModel);die;
+    //         $studyCenterCode = $studyCenterId;
+    //         $regionalCenterCode = $studyCenterModel['regional_center_code'];
+    //     }
 
-        $queryParams = Yii::$app->request->queryParams;
-        $params = [];
+    //     $queryParams = Yii::$app->request->queryParams;
+    //     $params = [];
 
 
-        if (isset($queryParams['regionalCode']) && !empty($queryParams['regionalCode'])) {
-            $regionalCenterCode = $queryParams['regionalCode'];
-        }
+    //     if (isset($queryParams['regionalCode']) && !empty($queryParams['regionalCode'])) {
+    //         $regionalCenterCode = $queryParams['regionalCode'];
+    //     }
 
-        if (isset($queryParams['studyCenterCode']) && !empty($queryParams['studyCenterCode'])) {
-            $studyCenterCode = $queryParams['studyCenterCode'];
-        }
+    //     if (isset($queryParams['studyCenterCode']) && !empty($queryParams['studyCenterCode'])) {
+    //         $studyCenterCode = $queryParams['studyCenterCode'];
+    //     }
 
-        if (isset($queryParams['subjectCode']) && !empty($queryParams['subjectCode'])) {
-            $params['subjectCode'] = $queryParams['subjectCode'];
-        }
+    //     if (isset($queryParams['subjectCode']) && !empty($queryParams['subjectCode'])) {
+    //         $params['subjectCode'] = $queryParams['subjectCode'];
+    //     }
 
-        if (isset($queryParams['SubjectExpertName']) && !empty($queryParams['SubjectExpertName'])) {
-            $params['SubjectExpertName'] = $queryParams['SubjectExpertName'];
-        }
+    //     if (isset($queryParams['SubjectExpertName']) && !empty($queryParams['SubjectExpertName'])) {
+    //         $params['SubjectExpertName'] = $queryParams['SubjectExpertName'];
+    //     }
 
-        if (isset($queryParams['enrollmentNumber']) && !empty($queryParams['enrollmentNumber'])) {
-            $params['enrollmentNumber'] = $queryParams['enrollmentNumber'];
-        }
+    //     if (isset($queryParams['enrollmentNumber']) && !empty($queryParams['enrollmentNumber'])) {
+    //         $params['enrollmentNumber'] = $queryParams['enrollmentNumber'];
+    //     }
 
-        $records = [];
+    //     $records = [];
 
-        $recordCountParams = $params;
-        $recordCountParams['countOnly'] = true;
-        $recordCountAll = \common\models\Student::getSubjectAndSubjectExpertNameStudentWise($regionalCenterCode, $studyCenterCode, $recordCountParams);
-        $pages = new \yii\data\Pagination(['totalCount' => $recordCountAll, 'pageSize' => \Yii::$app->params['paginationLimit']]);
+    //     $recordCountParams = $params;
+    //     $recordCountParams['countOnly'] = true;
+    //     $recordCountAll = \common\models\Student::getSubjectAndSubjectExpertNameStudentWise($regionalCenterCode, $studyCenterCode, $recordCountParams);
+    //     $pages = new \yii\data\Pagination(['totalCount' => $recordCountAll, 'pageSize' => \Yii::$app->params['paginationLimit']]);
 
-        $params['offset'] = $pages->offset;
-        $params['limit'] = $pages->limit;
+    //     $params['offset'] = $pages->offset;
+    //     $params['limit'] = $pages->limit;
 
-        $records = \common\models\Student::getSubjectAndSubjectExpertNameStudentWise($regionalCenterCode, $studyCenterCode, $params);
+    //     $records = \common\models\Student::getSubjectAndSubjectExpertNameStudentWise($regionalCenterCode, $studyCenterCode, $params);
 
-        // echo "<pre>";
-        // print_r($records);die;
-        return $this->render('subject-and-subject-expert-name-student-wise.php', [
-            'records' =>  $records,
-            'regionalCenterCode' => $regionalCenterCode,
-            'studyCenterCode' => $studyCenterCode,
-            'pages' =>  $pages
-        ]);
-    }
+    //     // echo "<pre>";
+    //     // print_r($records);die;
+    //     return $this->render('subject-and-subject-expert-name-student-wise.php', [
+    //         'records' =>  $records,
+    //         'regionalCenterCode' => $regionalCenterCode,
+    //         'studyCenterCode' => $studyCenterCode,
+    //         'pages' =>  $pages
+    //     ]);
+    // }
 
     public function actionTmaAllocationAndEvaluationStatusReport()
     {

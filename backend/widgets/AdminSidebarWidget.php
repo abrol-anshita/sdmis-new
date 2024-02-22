@@ -1010,12 +1010,12 @@ class AdminSidebarWidget extends Widget
                         'name' => 'Subject Expert & Student Name Tma Report',
                         'target' => '_blank',
                     ],
-                    [
-                        'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/auth/subject-and-subject-expert-name-report-student-wise']),
-                        'name' => 'TMA Monitoring Report',
-                        'target' => '_blank',
-                    ],
+                    // [
+                    //     'icon' => 'fa fa-angle-double-right',
+                    //     'url' => Url::toRoute(['/auth/subject-and-subject-expert-name-report-student-wise']),
+                    //     'name' => 'TMA Monitoring Report',
+                    //     'target' => '_blank',
+                    // ],
                     [
                         'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/auth/subject-wise-number-of-students-report']),
@@ -1873,12 +1873,12 @@ class AdminSidebarWidget extends Widget
                         'name' => 'Subject Expert & Student Name Tma Report',
                         'target' => '_blank',
                     ],
-                    [
-			            'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/auth/subject-and-subject-expert-name-report-student-wise']),
-                        'name' => 'TMA Monitoring Report',
-                        'target' => '_blank',
-                    ],
+                    // [
+			        //     'icon' => 'fa fa-angle-double-right',
+                    //     'url' => Url::toRoute(['/auth/subject-and-subject-expert-name-report-student-wise']),
+                    //     'name' => 'TMA Monitoring Report',
+                    //     'target' => '_blank',
+                    // ],
                     [
 			            'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/auth/tma-allocation-and-evaluation-status-report']),
@@ -2336,12 +2336,12 @@ class AdminSidebarWidget extends Widget
                         'name' => 'Subject Expert & Student Name Tma Report',
                         'target' => '_blank',
                     ],
-                    [
-                        'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/auth/subject-and-subject-expert-name-report-student-wise']),
-                        'name' => 'TMA Monitoring Report',
-                        'target' => '_blank',
-                    ],
+                    // [
+                    //     'icon' => 'fa fa-angle-double-right',
+                    //     'url' => Url::toRoute(['/auth/subject-and-subject-expert-name-report-student-wise']),
+                    //     'name' => 'TMA Monitoring Report',
+                    //     'target' => '_blank',
+                    // ],
                     [
                         'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/auth/tma-allocation-and-evaluation-status-report']),
@@ -2549,12 +2549,12 @@ class AdminSidebarWidget extends Widget
                         'name' => 'Subject Expert & Student Name Tma Report',
                         'target' => '_blank',
                     ],
-                    [
-                        'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/auth/subject-and-subject-expert-name-report-student-wise']),
-                        'name' => 'TMA Monitoring Report',
-                        'target' => '_blank',
-                    ],
+                    // [
+                    //     'icon' => 'fa fa-angle-double-right',
+                    //     'url' => Url::toRoute(['/auth/subject-and-subject-expert-name-report-student-wise']),
+                    //     'name' => 'TMA Monitoring Report',
+                    //     'target' => '_blank',
+                    // ],
                     [
                         'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/auth/tma-allocation-and-evaluation-status-report']),
@@ -2875,12 +2875,12 @@ class AdminSidebarWidget extends Widget
                         'name' => 'Subject Expert & Student Name Tma Report',
                         'target' => '_blank',
                     ],
-                    [
-						'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/auth/subject-and-subject-expert-name-report-student-wise']),
-                        'name' => 'TMA Monitoring Report',
-                        'target' => '_blank',
-                    ],
+                    // [
+					// 	'icon' => 'fa fa-angle-double-right',
+                    //     'url' => Url::toRoute(['/auth/subject-and-subject-expert-name-report-student-wise']),
+                    //     'name' => 'TMA Monitoring Report',
+                    //     'target' => '_blank',
+                    // ],
                     [
 						'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/auth/tma-allocation-and-evaluation-status-report-ai-wise']),
