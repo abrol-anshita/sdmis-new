@@ -344,6 +344,7 @@ $form = ActiveForm::begin([
                                                             </div> 
                                                         </div>
                                                     </div>
+                                                    <?php if(!in_array($model->is_special_category, $agniveerCategories)):?>
                                                     <?php if ($postOfficeSelected) :
                                                      ?>
                                                     <div class="col-12 col-md-12">                                                        
@@ -359,6 +360,7 @@ $form = ActiveForm::begin([
                                                                 <button type="button" class="button button--small button--radius blue" name="button" onclick="$('#registrationform-permanent_pin_code').trigger('keyup')">Choose</button>
                                                             </span>
                                                         </label>
+                                                    <?php endif; ?>
                                                     <?php endif; ?>
                                                 </div>
                                             </div>
