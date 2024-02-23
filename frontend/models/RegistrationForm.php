@@ -645,7 +645,7 @@ class RegistrationForm extends \yii\base\Model
     {
         if(isset($_GET['special_category']) && ($_GET['special_category'] == Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY)){
             return [
-                Student::AGNIVEER_ID_ARMY => 'Agniveer Id - Army',
+               'aadhar' => 'Aadhaar',
             ];
         }  
         elseif(isset($_GET['special_category']) && ($_GET['special_category'] == Student::SPECIAL_CATEGORY_AGNIVEER_ID_NAVY)){
@@ -702,7 +702,7 @@ class RegistrationForm extends \yii\base\Model
     public static function getAgniveerIdArmyType()
     {
         return [
-            Student::AGNIVEER_ID_ARMY => 'Agniveer Id Army'
+           'aadhar' => 'Aadhaar'
         ];
     }
     
