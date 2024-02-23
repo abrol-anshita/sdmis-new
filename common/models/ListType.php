@@ -215,10 +215,23 @@ class ListType extends BaseListType
         $listModel = self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
         $list = \yii\helpers\ArrayHelper::map($listModel, 'id', 'name');
         if($type == \common\models\ListType::PREVIOUS_QUAL && isset($params['courseCode']) && !empty($params['courseCode'])){
-            if($params['courseCode'] != \common\models\Course::SENIOR_SECONDARY){
+            if($params['courseCode'] == \common\models\Course::SECONDARY){
 //                unset($list[132]);
                 unset($list[133]);
                 unset($list[134]);
+                unset($list[135]);
+            }else if($params['courseCode'] == \common\models\Course::SENIOR_SECONDARY){
+                unset($list[122]);
+                unset($list[181]);
+                unset($list[182]);
+                unset($list[183]);
+                unset($list[184]);
+                unset($list[123]);
+                unset($list[124]);
+                unset($list[125]);
+                unset($list[126]);
+                unset($list[127]);
+                unset($list[135]);
             }
         }
         return $list;

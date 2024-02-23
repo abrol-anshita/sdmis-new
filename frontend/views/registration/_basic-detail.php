@@ -623,7 +623,7 @@ $form = ActiveForm::begin([
                                                         $form->field($model, 'part_admission', [
                                                             'template' => "{label}\n <div class=''>{input} </div> \n{hint}\n{error}",
                                                             'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                                                        ->dropDownList(RegistrationForm::getYesNO(), ['class' => 'chzn-search chznSearchSingle'])
+                                                        ->dropDownList(RegistrationForm::getYesNO(), ['class' => 'chzn-search chznSearchSingle js-partAdmission'])
                                                         ->label('<span class="is__form__label--title">Part Admission or Dual Enrollment</span>');
                                                 ?>
                                             </div>
