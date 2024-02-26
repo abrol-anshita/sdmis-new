@@ -292,6 +292,9 @@ class ResultBasket extends BaseResultBasket
                 if (!empty($resultBasket['ODE_MONTH'])) {
                     $odeMonth = preg_replace('/\\s/', '', trim($resultBasket['ODE_MONTH']));
                     $resultExamMonth = isset($mappingOnDemandMonthList[$odeMonth]) ? $mappingOnDemandMonthList[$odeMonth] : null;
+                    if (empty($resultExamMonth)) {
+                        throw new \components\exceptions\AppException("Invalid ODE_MONTH: " . $resultBasket['ODE_MONTH']);
+                    }
                 }
                 else {
                     $resultExamMonth = isset($mappingPublicExamMonthList[$mappingExamMonth]) ? (int) $mappingPublicExamMonthList[$mappingExamMonth] : null;
