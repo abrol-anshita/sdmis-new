@@ -9,6 +9,7 @@ namespace backend\controllers\report;
 
 Use Yii;
 use common\models\Permission;
+use common\models\AuthItem;
 /**
  * Description of NotificationController
  *
@@ -19,7 +20,10 @@ class NotificationController extends \backend\controllers\AdminController
     private $regionalCenterCode;
     public function beforeAction($action)
     {
-       if (Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasMakerRole()) {
+        if(!Yii::$app->user->hasModulePermission(AuthItem::NOTIFACTION_REPORT)){
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        if (Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasMakerRole()) {
             $userConnection = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
             if (!Yii::$app->user->hasAdminRole() && ($userConnection == NULL || empty($userConnection['regional_code']))) {
                 throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
@@ -32,6 +36,9 @@ class NotificationController extends \backend\controllers\AdminController
 
     public function actionPcpCentre()
     {
+        if (!Yii::$app->user->can(AuthItem::NOTIFICATION_PCP_CENTRE)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $searchModel = new \backend\models\NotificationForm;
         $params = [];
         if (Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasMakerRole()) {
@@ -51,6 +58,9 @@ class NotificationController extends \backend\controllers\AdminController
 
     public function actionPcpCentrePrint()
     {
+        if (!Yii::$app->user->can(AuthItem::NOTIFICATION_PCP_CENTRE_PRINT)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         ini_set("memory_limit", "-1");
         set_time_limit(0);
         

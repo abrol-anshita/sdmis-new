@@ -3,7 +3,7 @@
 namespace backend\controllers\traits;
 
 use Yii;
-
+use common\models\AuthItem;
 /**
  *
  * @author Pawan
@@ -12,6 +12,10 @@ trait StudentTrait
 {
     public function actionSecrecy()
     {
+        if (!Yii::$app->user->can(AuthItem::STUDENT_SECRECY)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        } 
+        
         if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
@@ -66,6 +70,10 @@ trait StudentTrait
 
     public function actionToc()
     {
+        if (!Yii::$app->user->can(AuthItem::STUDENT_TOC)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        } 
+        
         if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole() 
                 && !Yii::$app->user->hasOnDemandMakerRole() && !Yii:: $app->user->hasMakerRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
@@ -122,6 +130,10 @@ trait StudentTrait
     
     public function actionAdmissionExport()
     {
+        if (!Yii::$app->user->can(AuthItem::STUDENT_ADMISSION_EXPORT)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        } 
+        
         if (!Yii::$app->user->hasAdminRole() 
                 && !Yii::$app->user->hasSubAdminRole()
                 && !Yii::$app->user->hasMakerRole()

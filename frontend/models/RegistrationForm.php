@@ -346,7 +346,9 @@ class RegistrationForm extends \yii\base\Model
                 }", 'message' => 'Mobile No is invalid', 'on' => self::SCENARIO_SECOND_STEP
             ],
             [['aadhaar_no'], 'match', 'pattern' => '/^[2-9]\d{11}$/'],
-            [['name', 'father_name', 'mother_name'], 'match', 'pattern' => '/^[^-\s][a-zA-Z_\s-]+$/'],
+            [['name', 'father_name', 'mother_name'], 'match', 'pattern' => '/^[^-\s][a-zA-Z_\s-]+$/', 'when' => function($model) {
+                return $model->is_api != 1;
+            }],
             [['permanent_house_no', 'permanent_street', 'permanent_village', 'correspondence_house_no', 'correspondence_street', 'correspondence_village'], 'string', 'max' => 255],
             [['permanent_state', 'permanent_district', 'correspondence_state', 'correspondence_district', 'permanent_telephone_code', 'permanent_telephone_no', 'correspondence_telephone_code', 'correspondence_telephone_no'], 'integer'],
             [['permanent_telephone_code', 'correspondence_telephone_code'], 'match', 'pattern' => '/^\d{0,6}$/'],
@@ -853,6 +855,9 @@ class RegistrationForm extends \yii\base\Model
         $this->command_id = $list['command_id'];
         $this->other_identity_name = $list['other_identity_name'];
         $this->permanent_state = $list['state_code'];
+        if (isset($list['is_api'])) {
+            $this->is_api = $list['is_api'];
+        }
         $this->academic_year = \common\models\AcademicYear::getActiveAcademicYearCode($this->stream_code);
 
         $stateModel = State::findByCode($list['state_code']);
@@ -1376,7 +1381,7 @@ class RegistrationForm extends \yii\base\Model
             }
         }
 
-        if($student->is_special_category == Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY){
+        if(in_array($student->is_special_category, [Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY, Student::SPECIAL_CATEGORY_AGNIVEER_ID_NAVY, Student::SPECIAL_CATEGORY_AGNIVEER_ID_AIRFORCE])){
            $student->form_step = 2;
         }
         if (date('Y-m-d H:i:s') < Stream::STREAM1_BLOCK1_ENDTIME_KERALA && $student->state_code == State::KERALA_STATE && $student->cros_state_code == State::KERALA_STATE && $student->stream_code == Stream::STREAM_1CODE && $student->block_code == 2) {
@@ -1398,7 +1403,7 @@ class RegistrationForm extends \yii\base\Model
             }
             \common\models\Student::UpdateOnCourseChange($student->id);
         }
-        
+       
         $result = $student->save();
         if ($result) {
             $this->postAddressDetails($student->id);
@@ -1411,7 +1416,10 @@ class RegistrationForm extends \yii\base\Model
                 self::AddExamSubject($student);
             }
             Yii::$app->email->sendRegistrationSuccessEmail($student->id, $password);
-            return Yii::$app->student->login($student, 3600 * 60 * 60);
+            if (!$this->is_api) {
+                return Yii::$app->student->login($student, 3600 * 60 * 60);
+            }
+            return $student;
         }
         return true;
     }
@@ -2476,10 +2484,10 @@ class RegistrationForm extends \yii\base\Model
         }
     }
     
-    public function loadAgniveerData()
+    public function loadAgniveerData($type)
     {
         $studyCenterData = \common\models\StudyCenter::find()->where([
-            'study_center_type' => \common\models\StudyCenter::TYPE_AGNIVEER_ARMY,
+            'study_center_type' => $type,
            // 'command_id' => Yii::$app->student->identity->command_id
         ])->andWhere('study_center.district_code is not NULL')->asArray()->one();
         if (!empty($studyCenterData)) {

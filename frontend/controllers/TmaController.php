@@ -141,8 +141,8 @@ class TmaController extends AppController
             'subjectCode' => $subjectCode, 
             'isToc' => StudentSubject::IS_TOC_NO,
             'resultFormat' => ModelCache::RETURN_TYPE_OBJECT, 
-            'inTmaAllocated' => [
-                StudentSubject::TMA_ALLOCATION_STATUS_PENDING,
+            'inTmaEvaluated' => [
+                StudentSubject::TMA_EVALUATION_STATUS_PENDING,
                 null
             ],
             'tmaReuploadCheckCondition' => [
@@ -157,19 +157,20 @@ class TmaController extends AppController
                     StudentSubject::TMA_UPLOADED_ONLINE_WITH_LATE_FEE, 
                 ]
             ],
-            'isTmaReUploadDateNull' => true
+            //'isTmaReUploadDateNull' => true
         ]); 
        
         if(empty($subjectModel)){
             throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
         }
        
-        $currentDateTime = date('Y-m-d H:i:s');
+        $currentDateTime = date('Y-m-d');
 
         //to show tma end date only in AppException
         $tmaReceivingEndDate = date('d-m-Y', strtotime($blockData['tmaEndDate']));
         //to show tma end date only in AppException
         
+       // print_r($blockData);exit;
         if ($currentDateTime < $blockData['tmaStartDate']|| $currentDateTime > $blockData['tmaEndDate'] && $subjectModel['tma_received'] != StudentSubject::TMA_FEE_RECEIVED) {
             throw new \components\exceptions\AppException("Sorry, Currently we are not allowing you to upload Tma. \n As due date to upload tma was - [".$tmaReceivingEndDate."]\n To upload tma pay tma late fee",0,0,null,true);
         }
@@ -219,7 +220,8 @@ class TmaController extends AppController
         return $this->render('view-and-upload-tma',[
             'tmaPapers' => $tmaPapers,
             'model' => $model,
-            'tmaDueDate' => $blockData['tmaEndDate']
+            'tmaDueDate' => $blockData['tmaEndDate'],
+            'subjectModel' => $subjectModel
         ]);
         
     }
@@ -308,9 +310,8 @@ class TmaController extends AppController
         $eligible_year = $current_tma_academic_year - 5;
         $current_tma_block = $blockData['blockCode'];
         $currentDateTime = date('Y-m-d H:i:s');
-        $tmaEndDate = date('Y-m-d 00:00:00', strtotime($blockData['tmaEndDate']));
-        $tmaEndDateWithLateFee = date('Y-m-d 00:00:00', strtotime($blockData['tmaWithLateFeeEndDate']));
-        
+        $tmaEndDate = date('Y-m-d 23:59:59', strtotime($blockData['tmaEndDate']));
+        $tmaEndDateWithLateFee = date('Y-m-d 23:59:59', strtotime($blockData['tmaWithLateFeeEndDate']));
       
         if($currentDateTime > $tmaEndDateWithLateFee){
              $eligible = false;
@@ -406,7 +407,7 @@ class TmaController extends AppController
                 ]
            ],
            'joinWithStudentSubject' => 'innerJoin' ,
-           'isTmaReUploadDateNull' => true
+           //'isTmaReUploadDateNull' => true
         ];
 
        $tmaPapers = \common\models\Tma::getAllTmaPapers($params);

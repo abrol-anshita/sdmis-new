@@ -3,7 +3,7 @@
 namespace backend\controllers\traits;
 
 use Yii;
-
+use common\models\AuthItem;
 /**
  *
  * @author Anshita
@@ -11,7 +11,10 @@ use Yii;
 trait StudentExportTrait {
 
     public function actionExportStudent() {
-
+        if (!Yii::$app->user->can(AuthItem::STUDENT_EXPORT)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        
         if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }

@@ -9,6 +9,7 @@ use common\models\Student;
 use components\Security;
 use common\models\User;
 use common\models\Regional;
+use common\models\AuthItem;
 
 /**
  * Description of AuthController
@@ -210,6 +211,10 @@ class AuthController extends AdminController
 
     public function actionRcWiseReport()
     {
+        if ((!Yii::$app->user->isGuest) && !Yii::$app->user->can(AuthItem::RC_WISE_REPORT)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        
         //        throw new \components\exceptions\AppException('this report is closed for now');
         $this->layout = "public-report";
 
@@ -275,6 +280,10 @@ class AuthController extends AdminController
 
     public function actionScWiseDrilDownReport($regionalCode)
     {
+        if ((!Yii::$app->user->isGuest) && (!Yii::$app->user->can(AuthItem::SC_WISE_DRIL_DOWN_REPORT))) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        
         //        throw new \components\exceptions\AppException('this report is closed for now');
         $this->layout = "public-report";
 
@@ -341,6 +350,10 @@ class AuthController extends AdminController
      */
     public function actionStudyCenterWiseReport()
     {
+        if (!Yii::$app->user->can(AuthItem::STUDY_CENTER_WISE_REPORT)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        
         //        throw new \components\exceptions\AppException('this report is closed for now');
         $this->layout = 'public-report';
 
@@ -378,6 +391,10 @@ class AuthController extends AdminController
 
     public function actionRcWiseExaminationFeeReport()
     {
+        if (!Yii::$app->user->can(AuthItem::RC_WISE_EXAMINATION_FEE_REPORT)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        
         //        throw new \components\exceptions\AppException('this report is closed for now');
         $this->layout = false;
         $queryParams = Yii::$app->request->queryParams;
@@ -397,7 +414,7 @@ class AuthController extends AdminController
     }
 
     public function actionRcWiseExaminationReport()
-    {
+    {      
         //        if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole()) {
         //            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         //        }
@@ -983,6 +1000,10 @@ class AuthController extends AdminController
 
     public function actionRcWiseTmaReport()
     {
+        if (!Yii::$app->user->can(AuthItem::RC_WISE_TMA_REPORT)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        
         // throw new \components\exceptions\AppException('this report is closed for now');
         $this->layout = "tma-report";
 
@@ -1146,7 +1167,10 @@ class AuthController extends AdminController
 
     public function actionTmaReportSubjectWise()
     {
-
+        if (!Yii::$app->user->can(AuthItem::TMA_REPORT_SUBJECT_WISE)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        
         $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
 
         $studyCenterCode = null;
@@ -1223,7 +1247,10 @@ class AuthController extends AdminController
 
     public function actionStudentTmaSubjectWise($subjectCode, $regionalCode = null, $studyCenterCode = null)
     {
-
+        if (!Yii::$app->user->can(AuthItem::STUDENT_TMA_SUBJECT_WISE)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        
         $queryParams = Yii::$app->request->queryParams;
         $params = [];
 
@@ -1275,7 +1302,10 @@ class AuthController extends AdminController
 
     public function actionSubjectExpertSubjectAndMediumWise()
     {
-
+        if (!Yii::$app->user->can(AuthItem::SUBJECT_EXPERT_SUBJECT_AND_MEDIUM_WISE)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        
         $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
 
         $studyCenterCode = null;
@@ -1344,6 +1374,9 @@ class AuthController extends AdminController
 
     public function actionSubjectExpertNameReport($studyCenterCode = null)
     {
+        if (!Yii::$app->user->can(AuthItem::SUBJECT_EXPERT_NAME_REPORT)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
 
         $studyCenterCode = null;
@@ -1400,6 +1433,10 @@ class AuthController extends AdminController
 
     public function actionTmaStatusReport()
     {
+        if (!Yii::$app->user->can(AuthItem::TMA_STATUS_REPORT)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        
         $this->layout = 'public-report';
         $queryParams = Yii::$app->request->queryParams;
         $params = [];
@@ -1441,7 +1478,10 @@ class AuthController extends AdminController
 
     public function actionMergedPcpCentreReport()
     {
-
+        if (!Yii::$app->user->can(AuthItem::MERGED_PCP_CENTRE_REPORT)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        
         $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
 
 
@@ -1519,7 +1559,7 @@ class AuthController extends AdminController
 
     public function actionStudentAndSubjectExpertReportRegionalWise($regionalCenterCode = null)
     {
-
+        
         if (!Yii::$app->user->hasAdminRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
@@ -1571,7 +1611,7 @@ class AuthController extends AdminController
     }
 
     public function actionStudentAndSubjectExpertReport($regionalCenterCode = null)
-    {
+    {        
         $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
 
 
@@ -1726,6 +1766,9 @@ class AuthController extends AdminController
 
     public function actionSubjectExpertAndStudentNameTmaReport()
     {
+        if (!Yii::$app->user->can(AuthItem::SUBJECT_EXPERT_AND_STUDENT_NAME_TMA_REPORT)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
 
         $regionalCenterCode = null;
@@ -1798,6 +1841,9 @@ class AuthController extends AdminController
 
     public function actionSubjectAndSubjectExpertNameReportStudentWise()
     {
+        if (!Yii::$app->user->can(AuthItem::SUBJECT_AND_SUBJECT_EXPERT_NAME_REPORT_STUDENT_WISE)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
 
         $regionalCenterCode = null;
@@ -1871,6 +1917,9 @@ class AuthController extends AdminController
 
     public function actionTmaAllocationAndEvaluationStatusReport()
     {
+        if ((!Yii::$app->user->isGuest) && (!Yii::$app->user->can(AuthItem::TMA_ALLOCATION_AND_EVALUATION_STATUS_REPORT))) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $this->layout = "public-report";
         ini_set("memory_limit", "-1");
         set_time_limit(0);
@@ -1989,7 +2038,10 @@ class AuthController extends AdminController
 
     public function actionSubjectExpertWiseTmaAllocationReport()
     {
-
+        if (!Yii::$app->user->can(AuthItem::SUBJECT_EXPERT_WISE_TMA_ALLOCATION_REPORT)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        
         $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
 
         $regionalCenterCode = null;
@@ -2252,6 +2304,9 @@ class AuthController extends AdminController
 
     public function actionSubjectWiseNumberOfStudentsReport()
     {
+        if ((!Yii::$app->user->isGuest) && (!Yii::$app->user->can(AuthItem::SUBJECT_WISE_NUMBER_OF_STUDENTS_REPORT))) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $this->layout = "public-report";
         $regionalCenterCode = null;
         
@@ -2511,7 +2566,7 @@ class AuthController extends AdminController
         ]);
     }
 
-    public function actionAiUploadedPcpScheduleReport($regionalCenterCode = null)
+    public function actionAiUploadedPcpScheduleReport($regionalCenterCode = null, $courseCode = null)
     {
         $this->layout = "public-report";
         ini_set("memory_limit", "-1");
@@ -2535,6 +2590,10 @@ class AuthController extends AdminController
             throw new \components\exceptions\AppException("Regional Code can't be empty.");
         }
 
+        if (isset($courseCode) && !empty($courseCode)) {
+            $params['courseCode'] = $courseCode;
+        }
+
         $records = [];
 
         $recordCountParams = $params;
@@ -2554,5 +2613,27 @@ class AuthController extends AdminController
             'pages' =>  $pages,
             
         ]);
+    }
+
+    public function actionGenerateAuthItemSql()
+    {
+        ini_set('memory_limit', '-1');
+        ini_set('set_time_limit', 0);
+        $rows = (new \yii\db\Query())
+            ->select(['id', 'role_id'])
+            ->from('user')
+            ->limit(50000)
+            ->all();
+        $time = time();
+        $notFound = [];
+        $insertSQL = "insert into auth_assignment (item_name,user_id,created_on) values";
+        foreach ($rows as $row) {
+            $authItem = AuthItem::getAuthItemRoleMapping($row['role_id']);
+            if (empty($authItem)) {
+                $notFound[] = $row;
+            }
+            $insertSQL .= "('".$authItem."',".$row['id'].",$time),";
+        }
+        // echo '<pre>';print_r($notFound); die;
     }
 }

@@ -215,7 +215,7 @@ class PcpBatch extends BasePcpBatch
         $queryParams = [
             'selectCols' => [
                 new \yii\db\Expression("DISTINCT study_center.regional_center_code RCCode,
-                regional.name RCName," 
+                regional.name RCName, pcp_batch.course_code CourseCode," 
                 ."(CASE WHEN pcp_batch.course_code = 2 THEN 'Secondary' WHEN pcp_batch.course_code = 3 THEN 'Senior Secondary' END) Course," 
                 ."COUNT(DISTINCT study_center.code) TotalAI,"
                 ."COUNT(DISTINCT pcp_batch_student.student_id) Totalstudents")
@@ -262,7 +262,7 @@ class PcpBatch extends BasePcpBatch
             'blockCode' => '11',
             'academicYearCode' => \common\models\AcademicYear::getActiveAcademicYearCode(\common\models\Stream::STREAM_1CODE),
             'studyCenterType' => '0',
-            'groupBy' => "study_center.regional_center_code, study_center.code",
+            'groupBy' => "study_center.regional_center_code, study_center.code, pcp_batch.course_code",
             'resultCount' => caching\ModelCache::RETURN_ALL,
             'orderBy' => [
                 'study_center.regional_center_code' => SORT_ASC,

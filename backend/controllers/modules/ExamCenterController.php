@@ -10,7 +10,7 @@ use common\models\caching\ModelCache;
 use common\models\ExamCentrePractical;
 use common\models\ExamCentrePracticalSubject;
 use common\models\ExamOnDemand;
-
+use common\models\AuthItem;
 /**
  * Description of ExamCenterController
  *
@@ -22,6 +22,10 @@ class ExamCenterController extends \backend\controllers\AdminController
 
     public function beforeAction($action)
     {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::EXAM_CENTER)) {
+            throw new \components\exceptions\AppException("Forbidden Access.");
+        }
+
         if (!Yii::$app->user->hasExamCenterRole()) {
             throw new \components\exceptions\AppException("Forbidden Access.");
         }
@@ -37,7 +41,10 @@ class ExamCenterController extends \backend\controllers\AdminController
     }
 
     public function actionIndex()
-    {
+    { 
+        if (!Yii::$app->user->can(AuthItem::EXAM_CENTER_VIEW)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $currentMonth = date('m-Y');
         $nextMonth = date('m-Y', strtotime('+1 month', time()));
         if (Yii::$app->request->isAjax) {
@@ -123,6 +130,10 @@ class ExamCenterController extends \backend\controllers\AdminController
 
     public function actionSummary()
     {
+        if (!Yii::$app->user->can(AuthItem::EXAM_CENTER_SUMMARY)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        
         $searchModel = new \common\models\search\ExamOnDemandSearch;
         $searchModel->exam_center_code = $this->examCenterCode;
         $searchModel->confirm_date = date('Y-m-d');
@@ -245,6 +256,9 @@ class ExamCenterController extends \backend\controllers\AdminController
 
     public function actionAttendance()
     {
+        if (!Yii::$app->user->can(AuthItem::EXAM_CENTER_ATTENDANCE)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
        $this->layout = false;
        $result = $this->_attendance();
        $unsorted = false;
@@ -266,6 +280,9 @@ class ExamCenterController extends \backend\controllers\AdminController
 
     public function actionOdeAttendance()
     {
+        if (!Yii::$app->user->can(AuthItem::EXAM_CENTER_ODE_SUMMARY)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         return $this->render("exam-centre-attendance");
     }
 
@@ -276,6 +293,9 @@ class ExamCenterController extends \backend\controllers\AdminController
      */
     public function actionUnsortedAttendance()
     {
+        if (!Yii::$app->user->can(AuthItem::EXAM_CENTER_UNSORTED_ATTENDANCE)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
        $this->layout = false;
        $result = $this->_attendance();
        $unsorted = true;
@@ -332,6 +352,9 @@ class ExamCenterController extends \backend\controllers\AdminController
      */
     public function actionPracticalAttendance($pdf = NULL, $start = NULL, $end = NULL, $course = NULL)
     {
+        if (!Yii::$app->user->can(AuthItem::EXAM_CENTER_PRACTICAL_ATTENDANCE)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         if (!Yii::$app->user->hasExamCenterRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
@@ -468,6 +491,9 @@ class ExamCenterController extends \backend\controllers\AdminController
      */
     public function actionCsvAttendance($pdf = NULL, $start = NULL, $end = NULL)
     {
+        if (!Yii::$app->user->can(AuthItem::EXAM_CENTER_CSV_ATTENDANCE)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         if (!Yii::$app->user->hasExamCenterRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
@@ -500,6 +526,9 @@ class ExamCenterController extends \backend\controllers\AdminController
     */
     public function actionCsvUnsortedAttendance()
     {
+        if (!Yii::$app->user->can(AuthItem::EXAM_CENTER_CSV_UNSORTED_ATTENDANCE)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         if (!Yii::$app->user->hasExamCenterRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
@@ -583,6 +612,10 @@ class ExamCenterController extends \backend\controllers\AdminController
     
     public function actionMarkAttendance()
     {
+        if (!Yii::$app->user->can(AuthItem::EXAM_CENTER_MARKED_ATTENDANCE)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        
         $searchModel = new \common\models\search\ExamOnDemandSearch;
         $searchModel->exam_center_code = $this->examCenterCode;
         $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
@@ -595,6 +628,9 @@ class ExamCenterController extends \backend\controllers\AdminController
     
     public function actionMarked()
     {
+        if (!Yii::$app->user->can(AuthItem::EXAM_CENTER_MARKED)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         if (!Yii::$app->request->isPost) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
@@ -696,6 +732,9 @@ class ExamCenterController extends \backend\controllers\AdminController
 
     public function actionMapPracticalCentre()
     {
+        if (!Yii::$app->user->can(AuthItem::EXAM_CENTER_MAP_PRACTICAL_CENTRE)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $model = new MapPracticalCentreForm;
         $model->examCentreCode = $this->examCenterCode;
 
@@ -711,6 +750,9 @@ class ExamCenterController extends \backend\controllers\AdminController
 
     public function actionOdePracticalList()
     {
+        if (!Yii::$app->user->can(AuthItem::EXAM_CENTER_ODE_PRACTICAL_LIST)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $model = new ExamOnDemand;
         $model->exam_center_code = $this->examCenterCode;
         if(Yii::$app->request->isPost){

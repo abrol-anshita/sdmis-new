@@ -45,6 +45,8 @@ class StudyCenter extends BaseStudyCenter {
     const TYPE_IS_CORRECTIONHOME = 10;
     const TYPE_IKT = 11;
     const TYPE_AGNIVEER_ARMY = 12;
+    const TYPE_AGNIVEER_AIRFORCE = 13;
+    const TYPE_AGNIVEER_NAVY = 14;
 
     
     const IS_DISABLED_YES = 1;
@@ -463,7 +465,7 @@ class StudyCenter extends BaseStudyCenter {
 
         }
         
-       // var_dump($modelAQ->createCommand()->getRawSql());die;
+       //var_dump($modelAQ->createCommand()->getRawSql());die;
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
 
@@ -674,14 +676,25 @@ class StudyCenter extends BaseStudyCenter {
         return $data;
     }
     
+    public static function getAgniveerType(){
+        $types =[
+            Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY => self::TYPE_AGNIVEER_ARMY,
+            Student::SPECIAL_CATEGORY_AGNIVEER_ID_AIRFORCE => self::TYPE_AGNIVEER_AIRFORCE,
+            Student::SPECIAL_CATEGORY_AGNIVEER_ID_NAVY => self::TYPE_AGNIVEER_NAVY
+        ];
+        return $types;
+    }
+    
     public static function findBySpecialCategory($specialCategory, $params = [])
     {
+        $type = self::getAgniveerType()[$specialCategory];
+        
         $queryParams = [
             'selectCols' => 'study_center.*, study_center_seat.seats_available, study_center_seat.seats_consumed, study_center_seat.preference1',
             'joinWithStudyCenterSeat' => 'leftJoin',
 //            'isActive' => 1,
             'isJail' => 0,
-            'studyCenterType' => self::TYPE_AGNIVEER_ARMY,
+            'studyCenterType' => $type,
             'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
            // 'commandId' => $commandId,
             'streamCode' => Yii::$app->student->identity->stream_code,
@@ -690,7 +703,6 @@ class StudyCenter extends BaseStudyCenter {
             'orderBy' => ['study_center.name' => SORT_ASC],
             'forceCache' => true
         ];
-
         $data = self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
 
         foreach ($data as $key => $value) {
@@ -988,6 +1000,16 @@ class StudyCenter extends BaseStudyCenter {
         
         if($studentModel->is_special_category == Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY){
             $params['studyCenterType'] = self::TYPE_AGNIVEER_ARMY;
+            unset($params['districtCode']);
+        }
+        
+        if($studentModel->is_special_category == Student::SPECIAL_CATEGORY_AGNIVEER_ID_AIRFORCE){
+            $params['studyCenterType'] = self::TYPE_AGNIVEER_AIRFORCE;
+            unset($params['districtCode']);
+        }
+        
+         if($studentModel->is_special_category == Student::SPECIAL_CATEGORY_AGNIVEER_ID_NAVY){
+            $params['studyCenterType'] = self::TYPE_AGNIVEER_NAVY;
             unset($params['districtCode']);
         }
         

@@ -45,7 +45,7 @@ $form = ActiveForm::begin([
                                                 $form->field($model, 'mobile_no', [
                                                     'template' => "{label}\n <div class='input-icon'>{input} </div> \n{hint}\n{error}",
                                                     'labelOptions' => ['class' => 'is__form__label is__form__label__required',]])
-                                                ->textInput(['autofocus' => true, 'placeholder' => 'Enter Mobile No', 'class' => 'form-control is__form__field entry-field', 'value' => $mobile_no, 'readOnly' => true])
+                                                ->textInput(['autofocus' => true, 'placeholder' => 'Enter Mobile No', 'class' => 'form-control is__form__field entry-field', 'value' => \components\Helper::mask($mobile_no, 0, 7), 'readOnly' => true])
                                                 ->label('<label class="is__form__label">Registered Mobile No</label>');
                                             ?>
                                              <?= $form->field($model, 'otp_verified')->hiddenInput(['class' => 'otp-verified'])->label(false); ?>

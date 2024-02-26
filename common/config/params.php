@@ -38,10 +38,11 @@ return [
     'email.fromEmail' => 'admin@nios.ac.in',
     
     'applicationEnv' => 'PROD',
-    'cacheBustingTimestamp' => '201912325', 
+    'cacheBustingTimestamp' => '201912326', 
     'master.password' => 'ispl@nios!@12',
     
     'paginationLimit' => 100,
+    'paginationLimitStudent' => 20,
     
     'enabled.email.api' => 'awsSes', //sendGrid
     'aws.url.validity.minutes' => 10,

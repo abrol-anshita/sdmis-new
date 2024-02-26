@@ -13,6 +13,7 @@ use common\models\Stream;
 use common\models\StudyCenterDatesheet;
 use yii\web\UploadedFile;
 use Exception;
+use common\models\AuthItem;
 
 /**
  * Description of StudyCenterDatesheetController
@@ -29,6 +30,11 @@ class StudyCenterDatesheetController extends AdminController
         if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasRegionalCenterRole() && !Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasStudyCenterRole()){
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
+        
+        if (!Yii::$app->user->hasModulePermission(AuthItem::STUDY_CENTRE_DATESHEET)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        
         $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
         if (Yii::$app->user->hasRegionalCenterRole()){
             if ($userConnectionModel == NULL || empty($userConnectionModel['regional_code'])) {
@@ -48,6 +54,10 @@ class StudyCenterDatesheetController extends AdminController
     
     public function actionIndex()
     {
+        if (!Yii::$app->user->can(AuthItem::STUDY_CENTRE_DATESHEET_VIEW)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        
         $searchModel = new \common\models\StudyCenterDatesheetSearch();
         $searchModel->regionalCenterCode = $this->regionalCenterCode;
         $searchModel->study_center_id = $this->studyCenterId;
@@ -62,6 +72,10 @@ class StudyCenterDatesheetController extends AdminController
 
     public function actionSave($guid = NULL)
     {
+        if (!Yii::$app->user->can(AuthItem::STUDY_CENTRE_DATESHEET_EDIT)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        
         if (!Yii::$app->user->isObeStudyCenter()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
         }

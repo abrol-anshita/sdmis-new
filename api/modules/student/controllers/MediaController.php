@@ -16,7 +16,7 @@ use common\models\caching\ModelCache;
 class MediaController extends BaseApiController
 {
 
-    public $extensions = ['mp4', 'avi', 'jpg', 'png'];
+    public $extensions = ['mp4', 'avi', 'jpg', 'jpeg', 'png'];
 
     public function beforeAction($action)
     {
@@ -55,9 +55,9 @@ class MediaController extends BaseApiController
         // $studentId = $requestedParams['student_id'];
         $filePath = \Yii::getAlias('@api/web') . \Yii::$app->params['upload.baseHttpPath.relative'] . '/' . \Yii::$app->params['upload.dir.tempFolderName'] . '/' . $fileName;
 
-        $extension = $file->extension;
+        $extension = strtolower($file->extension);
         if (!\yii\helpers\ArrayHelper::isIn($extension, $this->extensions)) {
-            return $this->failedResponse('ERR016', "Only MP4 or AVI is valid");
+            return $this->failedResponse('ERR016', "Only JPG, JPEG, PNG, MP4 or AVI is valid");
         }
 
         //saving the file to temporary folder

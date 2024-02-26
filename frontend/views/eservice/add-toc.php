@@ -70,7 +70,7 @@ if($model->is_toc == 1){
                                                 <div class="form-group">
                                                 <?= Html::label('Registered Mobile No', 'mobile_no') ?>
                                                 <?=
-                                                    Html::textInput('mobile_no', $mobile_no,[
+                                                    Html::textInput('mobile_no', \components\Helper::mask($mobile_no, 0, 7),[
                                                         'autofocus' => true, 'placeholder' => 'Enter Mobile No', 'class' => 'form-control is__form__field entry-field',  'readOnly' => true])
                                                     ;
                                                 ?>

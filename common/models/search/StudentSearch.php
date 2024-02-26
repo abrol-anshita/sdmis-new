@@ -139,7 +139,7 @@ class StudentSearch extends \common\models\Student
            $query->select($params['selectCols']);
         }
         $this->load($params);
-        $pageLimit = Yii::$app->params['paginationLimit'];
+        $pageLimit = Yii::$app->params['paginationLimitStudent'];
         if (!empty($this->page_size)) {
             $pageLimit = $this->page_size;
             Yii::$app->session->set("_pageSize", $pageLimit);
@@ -590,7 +590,7 @@ class StudentSearch extends \common\models\Student
             $query->andWhere('student.is_deleted = :isDeleted', [':isDeleted' => $this->is_deleted ]); 
         }
 
-        // echo $query->createCommand()->getRawSql();die;
+       // echo $query->createCommand()->getRawSql();die;
 
         if(isset($isArray) && !empty($isArray)) {
             return $query->asArray()->all();

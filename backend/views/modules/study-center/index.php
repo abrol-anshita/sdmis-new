@@ -1,7 +1,6 @@
 <?php
 
 use yii\helpers\Url;
-use Yii;
 
 $this->title = 'Student Manager';
 $this->registerJs('MpddController.summary();');

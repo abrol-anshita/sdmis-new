@@ -236,7 +236,7 @@ $form = ActiveForm::begin([
                                             <?php } ?>
                                             <?= $form->field($model, 'isIdentityUpload')->hiddenInput()->label(false); ?>
                                         </div>
-                                      <?php if(Yii::$app->student->identity->is_special_category !== Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY): ?> 
+                                      <?php if(in_array(Yii::$app->student->identity->is_special_category,[Student::SPECIAL_CATEGORY_AGNIVEER_ID_AIRFORCE,Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY,Student::SPECIAL_CATEGORY_AGNIVEER_ID_NAVY])): ?> 
                                         <div class="col-12 document__withdata">
                                             <?php
                                                 if (Yii::$app->student->identity->course_code == \common\models\Course::SECONDARY) {
@@ -462,7 +462,7 @@ $form = ActiveForm::begin([
                                             <?php } ?>
                                             <?= $form->field($model, 'isCorrespondenceCertiUpload')->hiddenInput()->label(false); ?>
                                         </div>
-                                        <?php if(Yii::$app->student->identity->is_special_category != Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY):?>
+                                        <?php if(!in_array(Yii::$app->student->identity->is_special_category, [Student::SPECIAL_CATEGORY_ITI, Student::SPECIAL_CATEGORY_OOSC,Student::SPECIAL_CATEGORY_AGNIVEER_ID_AIRFORCE,Student::SPECIAL_CATEGORY_AGNIVEER_ID_NAVY,Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY])):?>
                                         <div class="col-12 document__withdata">
                                             <?php
                                             if ($isEligible && !in_array(Yii::$app->student->identity->application_status, $studentAppStatus) &&
@@ -568,7 +568,7 @@ $form = ActiveForm::begin([
                                             <?= $form->field($model, 'isDisabilityUpload')->hiddenInput()->label(false); ?>
                                         </div>
                                         <?php endif; ?>
-                                        <?php if (Yii::$app->student->identity->is_special_category !== Student::SPECIAL_CATEGORY_OOSC && Yii::$app->student->identity->is_special_category !== Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY ): ?>
+                                        <?php if (Yii::$app->student->identity->is_special_category !== Student::SPECIAL_CATEGORY_OOSC && (!in_array(Yii::$app->student->identity->is_special_category, [Student::SPECIAL_CATEGORY_ITI, Student::SPECIAL_CATEGORY_OOSC,Student::SPECIAL_CATEGORY_AGNIVEER_ID_AIRFORCE,Student::SPECIAL_CATEGORY_AGNIVEER_ID_NAVY,Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY])) ): ?>
                                         <div class="col-12 document__withdata">
                                             <?php
                                             if ($isEligible && !in_array(Yii::$app->student->identity->application_status, $studentAppStatus) &&

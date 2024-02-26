@@ -14,6 +14,7 @@ use common\models\StudentSubject;
 use common\models\StudentSubjectTmaLog;
 use common\models\search\StudentActivitySearch;
 use common\models\caching\ModelCache;
+use common\models\AuthItem;
 
 /**
  *
@@ -24,6 +25,9 @@ trait StudentTmaTrait
     
     public function actionTmaList()
     {
+        if (!Yii::$app->user->can(AuthItem::TMA_LIST)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
        // $this->_checkTMAEntry();
        $entryOpen = $this->_checkEntryOpen();
        //throw new \components\exceptions\AppException(Yii::t('app', 'TMA Marks Entry have been stopped'));
@@ -44,6 +48,10 @@ trait StudentTmaTrait
     
     public function actionTmaArchivedList()
     {
+        if (!Yii::$app->user->can(AuthItem::STUDENT_TMA_ARCHIEVED_LIST)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        
        // $this->_checkTMAEntry();
         $entryOpen = $this->_checkEntryOpen();
        //throw new \components\exceptions\AppException(Yii::t('app', 'TMA Marks Entry have been stopped'));
@@ -64,6 +72,9 @@ trait StudentTmaTrait
     
     public function actionTmaLateFeeList()
     {
+        if (!Yii::$app->user->can(AuthItem::STUDENT_TMA_LATE_FEE_LIST)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
       //  $this->_checkTMAEntry();
         $entryOpen = $this->_checkEntryOpen();
        //throw new \components\exceptions\AppException(Yii::t('app', 'TMA Marks Entry have been stopped'));
@@ -82,6 +93,9 @@ trait StudentTmaTrait
 
     public function actionTmaReceivedList()
     {
+        if (!Yii::$app->user->can(AuthItem::STUDENT_TMA_RECIEVED_LIST)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         //throw new \components\exceptions\AppException(Yii::t('app', 'TMA Receiving Entry have been stopped'));
       // $this->_checkTMAEntry();
 //        $entryOpen['academic_year_code'] = 2021;
@@ -108,6 +122,9 @@ trait StudentTmaTrait
     
     public function actionTmaArchivedReceivedList()
     {
+        if (!Yii::$app->user->can(AuthItem::STUDENT_TMA_ARCHIVED_RECIEVED_LIST)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
        // $this->_checkTMAEntry();
         //throw new \components\exceptions\AppException(Yii::t('app', 'TMA Receiving Entry have been stopped'));
 
@@ -131,6 +148,9 @@ trait StudentTmaTrait
     
     public function actionTmaLateFeeReceivedList()
     {
+        if (!Yii::$app->user->can(AuthItem::STUDENT_TMA_LATE_FEE_RECIEVED_LIST)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
       //  $this->_checkTMAEntry();
         //throw new \components\exceptions\AppException(Yii::t('app', 'TMA Receiving Entry have been stopped'));
 
@@ -151,6 +171,9 @@ trait StudentTmaTrait
 
     public function actionIsTmaChecked()
     {
+        if (!Yii::$app->user->can(AuthItem::STUDENT_IS_TMA_CHECKED)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $this->_checkTMAEntry();
         try {
             $postParams = Yii::$app->request->post();
@@ -185,7 +208,11 @@ trait StudentTmaTrait
         }
     }
 
-    public function actionUpdateTmaMarks(){
+    public function actionUpdateTmaMarks()
+    {
+        if (!Yii::$app->user->can(AuthItem::STUDENT_UPDATE_TMA_MARKS)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         // Stopping TMA Entry for AIs for the time being
         $this->_checkTMAEntry();
         $postParams = Yii::$app->request->post();
@@ -231,6 +258,9 @@ trait StudentTmaTrait
     
     public function actionBulkFreezeTma()
     {
+        if (!Yii::$app->user->can(AuthItem::STUDENT_BULK_TMA_FREEZE)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         if (!Yii::$app->user->hasAdminRole()
                 && !Yii::$app->user->hasStudyCenterRole()
                 && !Yii::$app->user->hasRcExaminationRole()
@@ -324,6 +354,9 @@ trait StudentTmaTrait
     
     public function actionBulkReceiveTma()
     {
+        if (!Yii::$app->user->can(AuthItem::STUDENT_BULK_RECEIVE_TMA)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         if (!Yii::$app->user->hasAdminRole()
                 && !Yii::$app->user->hasStudyCenterRole()
                 && !Yii::$app->user->hasRcExaminationRole()
@@ -395,16 +428,25 @@ trait StudentTmaTrait
     */
     public function actionExportTma()
     {
+        if (!Yii::$app->user->can(AuthItem::STUDENT_EXPORT_TMA)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
        $this->exportTma(Student::TMA_CURRENT_SESSION);
     }
     
     public function actionExportPreviousTma()
     {
+        if (!Yii::$app->user->can(AuthItem::STUDENT_EXPORT_PREVIOUS_TMA)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
        $this->exportTma(Student::TMA_PREVIOUS_YEAR);
     }
     
     public function actionExportLateTma()
     {
+        if (!Yii::$app->user->can(AuthItem::STUDENT_EXPORT_LATE_TMA)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
        $this->exportTma(Student::TMA_LATE_FEE);
     }
     
@@ -456,6 +498,10 @@ trait StudentTmaTrait
     */
     public function actionTmaReport()
     {
+        if (!Yii::$app->user->can(AuthItem::STUDENT_TMA_REPORT)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        
         $data = $this->_tmaReport(Student::TMA_CURRENT_SESSION);
         return $this->render('/student/tma_report', [
                     'data' => $data,
@@ -464,6 +510,10 @@ trait StudentTmaTrait
     
      public function actionTmaPreviousReport()
     {
+        if (!Yii::$app->user->can(AuthItem::STUDENT_TMA_PREVIOUS_REPORT)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        
         $data = $this->_tmaReport(Student::TMA_PREVIOUS_YEAR);
         return $this->render('/student/tma_report', [
                     'data' => $data,
@@ -472,6 +522,10 @@ trait StudentTmaTrait
     
      public function actionTmaLateReport()
     {
+        if (!Yii::$app->user->can(AuthItem::STUDENT_TMA_LATE_FEE_REPORT)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        
         $data = $this->_tmaReport(Student::TMA_LATE_FEE);
         return $this->render('/student/tma_report', [
                     'data' => $data,
@@ -558,6 +612,9 @@ trait StudentTmaTrait
         // }
         
         // $studentModel = \common\models\Student::findByGuid($guid);
+        if (!Yii::$app->user->can(AuthItem::STUDENT_TRAIT_TMA_MARKS)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $studentModel = \common\models\Student::findByGuid($guid, ['resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT]);
         
         if(empty($studentModel)){
@@ -650,6 +707,10 @@ trait StudentTmaTrait
      */
     public function actionTmaStudentSubjectList()
     {
+        if (!Yii::$app->user->can(AuthItem::STUDENT_TMA_SUBJECT_LIST)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        
          try {
             $model = new \common\models\search\TmaAllocationSearch;
             $model->regional_code = $this->regionalCode;
@@ -673,6 +734,9 @@ trait StudentTmaTrait
      */
     public function actionTmaMappedStudentSubjectList()
     {
+        if (!Yii::$app->user->can(AuthItem::STUDENT_TMA_MAPPED_SUBJECT_LIST)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
          try {
             $model = new \common\models\search\TmaAllocationSearch;
             $model->regional_code = $this->regionalCode;
@@ -697,11 +761,19 @@ trait StudentTmaTrait
      */
     public function actionRcAndAiWiseReAllocateTma()
     {
+        if (!Yii::$app->user->can(AuthItem::RC_AND_AI_WISE_RE_ALLOCATE_TMA)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        
         return $this->render('tma_reallocation_level_ai_and_rc_wise');
     }
 
     public function actionTmaStudentReAllocationSubjectList()
     {
+        if (!Yii::$app->user->can(AuthItem::TMA_STUDENT_RE_ALLOCATION_SUBJECT_LIST)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        
         try {
             $regionalCenterCode = null;
             $model = new \common\models\search\TmaReAllocationSearch;
@@ -730,7 +802,9 @@ trait StudentTmaTrait
 
     public function actionReAllocation($subjectCode, $mediumCode,  $regionalCode, $studyCentre = null, $unAllocatedStudents = null)
     {
-
+        if (!Yii::$app->user->can(AuthItem::STUDENT_REALLOCATE_TMA)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $model = new \common\models\search\TmaReAllocationSearch;
         $params=[
             'subjectCode' => $subjectCode,
@@ -773,6 +847,9 @@ trait StudentTmaTrait
     */
     public function actionAllocateTma($subjectCode, $mediumCode, $studyCentre, $mapped)
     {
+        if (!Yii::$app->user->can(AuthItem::STUDENT_ALLOCATE_TMA)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         try {
             $params['subjectCode'] = $subjectCode;
             $params['mediumCode'] = $mediumCode;
@@ -823,7 +900,8 @@ trait StudentTmaTrait
                             
                         ];
                         //print_r($loggingParams);die;
-                        \common\models\StudentSubjectTmaLog::saveLog($loggingParams);
+                        (new \common\models\StudentSubjectTmaLog)->saveLog($loggingParams);
+                        //\common\models\StudentSubjectTmaLog::saveLog($loggingParams);
                     }
                 }
             }
@@ -842,6 +920,9 @@ trait StudentTmaTrait
      */
     public function actionReAllocateTma()
     {
+        if (!Yii::$app->user->can(AuthItem::STUDENT_REALLOCATE_TMA)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         ini_set("memory_limit", "-1");
         set_time_limit(0);
         $subjectCode = Yii::$app->request->post('subjectCode');
@@ -913,7 +994,8 @@ trait StudentTmaTrait
                             
                         ];
                         //print_r($loggingParams);die;
-                        \common\models\StudentSubjectTmaLog::saveLog($loggingParams);
+                        (new \common\models\StudentSubjectTmaLog)->saveLog($loggingParams);
+                        //\common\models\StudentSubjectTmaLog::saveLog($loggingParams);
                     }
                 }
             }
@@ -1070,6 +1152,9 @@ trait StudentTmaTrait
 
     public function actionAllocatedAndUnEvaluatedTma()
     {
+        if (!Yii::$app->user->can(AuthItem::STUDENT_ALLOCATED_AND_UNEVALUATED_TMA)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
 
         $regionalCode = null;
@@ -1109,8 +1194,11 @@ trait StudentTmaTrait
        
     }
 
-    public function actionExportAllocatedAndUnevaluatedTma() {
-
+    public function actionExportAllocatedAndUnevaluatedTma() 
+    {
+        if (!Yii::$app->user->can(AuthItem::STUDENT_EXPORT_ALLOCATED_AND_UNEVALUATED_TMA)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasRegionalCenterRole() && !Yii::$app->user->hasVerifierRole() && !Yii::$app->user->hasMakerRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
@@ -1159,6 +1247,9 @@ trait StudentTmaTrait
 
     public function actionBulkUnAllocateStudentTma()
     {
+        if (!Yii::$app->user->can(AuthItem::BULK_UNALLOCATE_STUDENT_TMA)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $postParams = Yii::$app->request->post();
         
         if (!isset($postParams['students']) || empty($postParams['students'])) {
@@ -1210,7 +1301,8 @@ trait StudentTmaTrait
                         
                     ];
                     //print_r($loggingParams);die;
-                    \common\models\StudentSubjectTmaLog::saveLog($loggingParams);
+                    (new \common\models\StudentSubjectTmaLog)->saveLog($loggingParams);
+                    //\common\models\StudentSubjectTmaLog::saveLog($loggingParams);
                 }
 
                 $transaction->commit();

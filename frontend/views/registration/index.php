@@ -25,10 +25,12 @@ $courseDropdown =   \common\models\Course::getCourseDropdown();
 //echo components\Helper::buildUrl("registration/index", ['token' => $token]);exit;
 $getParams = Yii::$app->request->get();
 $getParams['token'] = $token;
-if(!empty($getParams) && isset($getParams['special_category']) && $getParams['special_category'] == Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY ){
+if(!empty($getParams) && isset($getParams['special_category']) && $getParams['special_category'] == Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY){
     $courseDropdown =  array(common\models\Course::SECONDARY => 'Secondary', common\models\Course::SENIOR_SECONDARY => 'Senior Secondary');
-    // $courseDropdown =  array(common\models\Course::SENIOR_SECONDARY => 'Senior Secondary');
 } 
+if(!empty($getParams) && isset($getParams['special_category']) && in_array($getParams['special_category'],[ Student::SPECIAL_CATEGORY_AGNIVEER_ID_NAVY, Student::SPECIAL_CATEGORY_AGNIVEER_ID_AIRFORCE])){
+     $courseDropdown =  array(common\models\Course::SENIOR_SECONDARY => 'Senior Secondary');
+}
 ?>
 <?php
 $form = ActiveForm::begin([
@@ -127,17 +129,7 @@ $form = ActiveForm::begin([
                                                     )->label('<span class="is__form__label--title">Identity Type</span>');
                                             ?>
                                         </div>
-                                        <?php  if(isset($getParams['special_category']) && ($getParams['special_category'] == Student::SPECIAL_CATEGORY_AGNIVEER_ID_NAVY)){ ?>
-                                        <div class="col-12 col-md-4">
-                                            <?=
-                                                    $form->field($model, 'trade_id', [
-                                                        'template' => "{label}\n <div>{input} </div> \n{hint}\n{error}",
-                                                        'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                                                    ->dropDownList(\common\models\ListType::getListTypeDropdown(\common\models\ListType::AGNIVEER_NAVY), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Stream/Trade']
-                                                    )->label('<span class="is__form__label--title">Stream/Trade</span>');
-                                            ?>
-                                        </div>
-                                         <?php   }  ?>
+                                     
                                         <div id="other-identity-name" class="col-12 col-md-4">
                                             <?=
                                                     $form->field($model, 'other_identity_name', [

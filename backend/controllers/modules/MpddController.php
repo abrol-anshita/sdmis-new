@@ -7,6 +7,7 @@ use yii\web\UploadedFile;
 use common\models\caching\ModelCache;
 use backend\controllers\common\StudentController;
 use Exception;
+use common\models\AuthItem;
 
 /* Description of MpddController
  *
@@ -17,15 +18,18 @@ class MpddController extends StudentController
 {
     public function beforeAction($action)
     {
-        if (!Yii::$app->user->hasMPDDRole()) {
+        if (!Yii::$app->user->hasMPDDRole() && !Yii::$app->user->hasModulePermission(AuthItem::MODULE_MPDD)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
-
+        
         return parent::beforeAction($action);
     }
 
     public function actionExportCsv()
     {
+        if (!Yii::$app->user->can(AuthItem::EXPORT_CSV)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         try {
             $filename = "book_status" . time() . '.csv';
             $headerFields = [
@@ -51,8 +55,11 @@ class MpddController extends StudentController
         }
     }
 
-    public function actionUpdateBookStatus($guid) {
-
+    public function actionUpdateBookStatus($guid) 
+    {
+        if (!Yii::$app->user->can(AuthItem::UPDATE_BOOK_STATUS)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $studentModel = \backend\models\StudentBooksForm::getStudent($guid);
 
         $success = 1;
@@ -73,6 +80,9 @@ class MpddController extends StudentController
 
     public function actionUploadBookStatus()
     {
+        if (!Yii::$app->user->can(AuthItem::UPLOAD_BOOK_STATUS)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $model = new \backend\models\StudentBooksForm;
         if (\Yii::$app->request->isPost) {
             try {

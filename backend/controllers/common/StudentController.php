@@ -17,6 +17,7 @@ use common\models\StudentPreviousSubject;
 use common\models\StudentSubject;
 use common\models\Transaction;
 use yii\data\ActiveDataProvider;
+use common\models\AuthItem;
 
 /**
  * Description of StudentController
@@ -61,7 +62,7 @@ class StudentController extends \backend\controllers\AdminController
         // $authorizedActions = ['posc-unpaid', 'notification', 'add-short-fee', 'update', 'update-student-basic-details', 'delete', 'document', 'reject-admission', 'un-reject-admission', 'reject-application', 'bulk-confirm-admission', 'verify-admission', 'allocate-center', 'hall-ticket', 'id-card', 'print-form', 'view-transaction', 'change-password', 'cancel-verification', 'qrcode', 'auto-login', 'queue-transaction', 'queue-reference', 'update-book-status', 'document-archive', 'change-block', 'bulk-id-card', 'delete-subject', 'get-user', 'assign-user', 'marksheet-status-update', 'delete-short-fee', 'approve-reject-video', 'secrecy', 'toc', 'admission-export', 'photo-export', 'export-student', 'load-study-center-modal', 'find-study-center', 'save-study-center', 'delete-study-center', 'preference', 'tma-list', 'tma-archived-list', 'tma-received-list', 'tma-archived-received-list', 'tma-late-ree-received-list', 'is-tma-checked', 'update-tma-marks', 'bulk-freeze-tma', 'bulk-receive-tma', 'export-previous-tma', 'export-late-tma', 'tma-report', 'tma-previous-report', 'tma-late-report', 'gma-marks', 'tma-student-re-allocation-subject-list', 'get-subject-expert-data', 'export-allocated-and-unevaluated-tma', 'result-details', 'obe-result-report', 'obe-result-export'];
         $allowActions = [];
         if (Yii::$app->user->hasMakerRole() || Yii::$app->user->hasVerifierRole()) {
-            $allowActions = ['approved', 'unpaid', 'paid', 'export', 'view-details', 'load-study-center-modal', 'find-study-center', 'save-study-center', 'delete-study-center', 'update-tma-marks','call-student','verify-student-digi-locker','rc-and-ai-wise-re-allocate-tma','tma-student-re-allocation-subject-list','re-allocation','re-allocate-tma','get-subject-expert-data','get-study-center','allocated-and-un-evaluated-tma','bulk-un-allocate-student-tma','queue-transaction','schedule', 'verify-admission', 'reject-application', 'allocate-center', 'attendance'];
+            $allowActions = ['approved', 'unpaid', 'paid', 'export', 'view-details', 'load-study-center-modal', 'find-study-center', 'save-study-center', 'delete-study-center', 'update-tma-marks','call-student','verify-student-digi-locker','rc-and-ai-wise-re-allocate-tma','tma-student-re-allocation-subject-list','re-allocation','re-allocate-tma','get-subject-expert-data','get-study-center','allocated-and-un-evaluated-tma','bulk-un-allocate-student-tma','queue-transaction','schedule', 'verify-admission', 'reject-application', 'allocate-center', 'attendance','add-short-fee','delete-short-fee'];
         }
 
         if (Yii::$app->user->hasRegionalCenterRole() ) {
@@ -112,7 +113,7 @@ class StudentController extends \backend\controllers\AdminController
         }
        
         if ( Yii::$app->user->hasStudyCenterRole()) {
-            array_push($allowActions, 'allocated-and-un-evaluated-tma', 'bulk-un-allocate-student-tma', 'payment-history', 'study-material-dispatch', 'study-center-list', 'pcp-schedule-student-count', 'batch', 'calendar', 'edit-profile', 'renewal', 'accreditation-save', 'tma-student-subject-list', 'tma-mapped-student-subject-list', 'bulk-payment', 'bulk-payment-select-student-subjects', 'bulk-payment-exam-fee', 'view-details');
+            array_push($allowActions, 'allocated-and-un-evaluated-tma', 'bulk-un-allocate-student-tma', 'payment-history', 'study-material-dispatch', 'study-center-list', 'pcp-schedule-student-count', 'batch', 'calendar', 'edit-profile', 'renewal', 'accreditation-save', 'tma-student-subject-list', 'tma-mapped-student-subject-list', 'bulk-payment', 'bulk-payment-select-student-subjects', 'bulk-payment-exam-fee', 'view-details','result-entry','result-summary','result-details','obe-result-report','index');
         }
 
         if (Yii::$app->user->hasNodalCenterRole() || Yii::$app->user->hasStudyCenterRole()) {
@@ -179,6 +180,9 @@ class StudentController extends \backend\controllers\AdminController
             $model->approved_by = $this->approverId;
             
             $requestParams = \Yii::$app->request->queryParams;
+            $requestParams['selectCols'] = array('student.id','student.guid','student.name','student.father_name','student.reference_no','enrollment_no',
+                                                'student.email','student.mobile_no','student.block_code','student.course_code','student.is_books_sent','student.created_on','student.is_special_category',
+                                                'student.stream_code','student.application_status','student.religion_id','student.medium_code','student.is_books_received','student.books_received_response_date','student.tracking_no');
             if (empty($requestParams['StudentSearch'])) {
                 $academicYearModel = \common\models\AcademicYear::findOngoingAcademicYear();
                 if (!empty($academicYearModel)) {
@@ -193,7 +197,7 @@ class StudentController extends \backend\controllers\AdminController
                     $requestParams['StudentSearch']['regional_code'] =  $model->regional_code;
                 }
             }
-               //print_r($requestParams);die;
+            //print_r($requestParams);die;
             $dataProvider = $model->search($requestParams); 
             
             return $this->render((!$this->approved ? 'index' : 'approved'), [
@@ -207,19 +211,25 @@ class StudentController extends \backend\controllers\AdminController
     }
     public function actionPaid()
     {
+        if (!Yii::$app->user->can(AuthItem::PAID_STUDENT)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $this->paid = TRUE;
         return $this->actionIndex();
     }
 
     public function actionUnpaid()
     {
+        if (!Yii::$app->user->can(AuthItem::UNPAID_STUDENT)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $this->unpaid = TRUE;
         return $this->actionIndex();
     }
 
     public function actionOoscUnpaid()
     {
-        if (!Yii::$app->user->hasOoscManagerRole()) {            
+        if (!Yii::$app->user->hasOoscManagerRole() && !Yii::$app->user->can(AuthItem::OOSC_UNPAID)) {            
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         $this->ooscUnpaid = TRUE;
@@ -229,18 +239,27 @@ class StudentController extends \backend\controllers\AdminController
     
     public function actionExamFeePaid()
     {
+        if (!Yii::$app->user->can(AuthItem::EXAM_FEE_PAID)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $this->examFeePaid = TRUE;
         return $this->actionIndex();
     }
     
     public function actionRecheckFeePaid()
     {
+        if (!Yii::$app->user->can(AuthItem::RECHECK_FEE_PAID)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $this->recheckFeePaid = TRUE;
         return $this->actionIndex();
     }
 
     public function actionDownload()
     {
+        if (!Yii::$app->user->can(AuthItem::EXPORT_DATA)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         try {
             $model = new \common\models\search\StudentSearch;
             $model->regional_code = $this->regionalCode;
@@ -288,6 +307,9 @@ class StudentController extends \backend\controllers\AdminController
     
     public function actionExport()
     {
+        if (!Yii::$app->user->can(AuthItem::EXPORT_DATA)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         try {
             $model = new \common\models\search\StudentSearch;
             $model->regional_code = $this->regionalCode;
@@ -371,6 +393,9 @@ class StudentController extends \backend\controllers\AdminController
 
     public function actionViewDetails($guid)
     {
+        if (!Yii::$app->user->can(AuthItem::VIEW_STUDENT_DETAILS)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $model = $this->findByModel($guid);
         $this->__validateAccess($model);
         
@@ -381,6 +406,9 @@ class StudentController extends \backend\controllers\AdminController
     
     public function actionNotification()
     {
+        if (!Yii::$app->user->can(AuthItem::SEND_MESSAGE)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $postParams = Yii::$app->request->post();
         if ((!isset($postParams['studentGuid']) || empty($postParams['studentGuid']))) {
             throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
@@ -435,6 +463,9 @@ class StudentController extends \backend\controllers\AdminController
 
     public function actionAddShortFee($guid)
     {
+        if (!Yii::$app->user->can(AuthItem::ADD_SHORT_FEE)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $model = $this->findByModel($guid);
         $this->__validateAccess($model);
 
@@ -478,6 +509,9 @@ class StudentController extends \backend\controllers\AdminController
     
     public function actionUpdate($guid)
     {
+        if (!Yii::$app->user->can(AuthItem::UPDATE_STUDENT)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         if (!\Yii::$app->user->hasAdminRole() 
                 && !\Yii::$app->user->hasSubAdminRole() 
                 && !\Yii::$app->user->hasOnDemandMakerRole()
@@ -520,7 +554,7 @@ class StudentController extends \backend\controllers\AdminController
 
     public function actionUpdateStudentBasicDetails($guid)
     {
-        if (!\Yii::$app->user->hasProjectManagerRole()) {
+        if (!Yii::$app->user->can(AuthItem::UPDATE_STUDENT_BASIC_DETAIL) && !\Yii::$app->user->hasProjectManagerRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
         }
 
@@ -546,7 +580,7 @@ class StudentController extends \backend\controllers\AdminController
                     }
                     $this->setErrorMessage($error);
                 } 
-            } catch (Exception $ex) {
+            } catch (\Exception $ex) {
                 throw new \components\exceptions\AppException($ex->getMessage());
             }
         }
@@ -555,7 +589,7 @@ class StudentController extends \backend\controllers\AdminController
 
     public function actionDelete($guid)
     {
-        if (!Yii::$app->user->hasModulePermission(Permission::STUDENT)) {
+        if (!Yii::$app->user->can(AuthItem::DELETE_STUDENT)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         
@@ -575,7 +609,7 @@ class StudentController extends \backend\controllers\AdminController
                 $this->setSuccessMessage('Student deleted successfully.');
                 $transaction->commit();
                 
-            } catch (Exception $ex) {
+            } catch (\Exception $ex) {
                 $transaction->rollBack();
                 throw new \components\exceptions\AppException($ex->getMessage());
             }
@@ -606,6 +640,9 @@ class StudentController extends \backend\controllers\AdminController
 
     public function actionDeletedIndex()
     {
+        if (!Yii::$app->user->can(AuthItem::VIEW_DELETE_STUDENT)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         try {
             $model = new \common\models\search\StudentSearch;            
             $dataProvider = $model->searchDeleted(\Yii::$app->request->queryParams);
@@ -621,6 +658,9 @@ class StudentController extends \backend\controllers\AdminController
 
     public function actionRestoreDeletedStudent($id)
     {
+        if (!Yii::$app->user->can(AuthItem::RESTORE_STUDENT)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         if (Yii::$app->request->isPost) {
             $transaction = \Yii::$app->db->beginTransaction();
             try{
@@ -677,6 +717,9 @@ class StudentController extends \backend\controllers\AdminController
     
     public function actionDocument()
     {
+        if (!Yii::$app->user->can(AuthItem::VIEW_STUDENT_DOCUMENTS)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $postParams = Yii::$app->request->post();
         if ((!isset($postParams['studentGuid']) || empty($postParams['studentGuid'])) || (!isset($postParams['mediaId']) || empty($postParams['mediaId']))) {
             throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
@@ -752,6 +795,9 @@ class StudentController extends \backend\controllers\AdminController
      */
     public function actionRejectAdmission()
     {
+        if (!Yii::$app->user->can(AuthItem::REJECT_ADM)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $postParams = Yii::$app->request->post();
         if (!isset($postParams['guid']) || empty($postParams['guid'])) {
             throw new \components\exceptions\AppException("Oops! You trying to update student doesn't exist.");
@@ -800,6 +846,9 @@ class StudentController extends \backend\controllers\AdminController
      */
     public function actionUnRejectAdmission()
     {
+        if (!Yii::$app->user->can(AuthItem::UNREJECT_ADM)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $postParams = Yii::$app->request->post();
         if (!isset($postParams['studentGuid']) || empty($postParams['studentGuid'])) {
             throw new \components\exceptions\AppException("Oops! You trying to update student doesn't exist.");
@@ -848,6 +897,9 @@ class StudentController extends \backend\controllers\AdminController
      */
     public function actionRejectApplication()
     {
+        if (!Yii::$app->user->can(AuthItem::REJECT_ADM)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $postParams = Yii::$app->request->post();
         if (!isset($postParams['studentGuid']) || empty($postParams['studentGuid'])) {
             throw new \components\exceptions\AppException("Oops! You trying to update student doesn't exist.");
@@ -909,6 +961,9 @@ class StudentController extends \backend\controllers\AdminController
     
     public function actionBulkConfirmAdmission()
     {
+        if (!Yii::$app->user->can(AuthItem::BULK_CONFIRMATION_ADMISSION)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $postParams = Yii::$app->request->post();
         if (!isset($postParams['students']) || empty($postParams['students'])) {
             throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
@@ -982,6 +1037,9 @@ class StudentController extends \backend\controllers\AdminController
 
     public function actionVerifyAdmission()
     {
+        if (!Yii::$app->user->can(AuthItem::VERIFY_ADM)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $postParams = Yii::$app->request->post();
         if (!isset($postParams['studentGuid']) || empty($postParams['studentGuid'])) {
             throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
@@ -1156,6 +1214,9 @@ class StudentController extends \backend\controllers\AdminController
     
     public function actionAllocateCenter()
     {
+        if (!Yii::$app->user->can(AuthItem::ALLOCATE_CENTRE)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $postParams = Yii::$app->request->post();
         if (!isset($postParams['studentGuid']) || empty($postParams['studentGuid'])) {
             throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
@@ -1259,6 +1320,9 @@ class StudentController extends \backend\controllers\AdminController
 
     public function actionHallTicket($guid)
     {
+        if (!Yii::$app->user->can(AuthItem::VIEW_HALL_TICKET)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $model = $this->findByModel($guid);
         $this->__validateAccess($model);
         
@@ -1273,6 +1337,9 @@ class StudentController extends \backend\controllers\AdminController
 
     public function actionIdCard($guid)
     {
+        if (!Yii::$app->user->can(AuthItem::VIEW_ID_CARD)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $model = $this->findByModel($guid);
         $this->__validateAccess($model);
 
@@ -1337,19 +1404,35 @@ class StudentController extends \backend\controllers\AdminController
                 if (empty($studentStudyCenter)) {
                     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
                 }
-            } else {
-                throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
             }
+        } elseif(Yii::$app->user->hasSpotEvaluationCentreRole() 
+            || Yii::$app->user->hasRCellStaffRole() 
+            || Yii::$app->user->hasDdEvaluationRole()
+            || Yii::$app->user->hasResultCorrectionVeRole()
+            || Yii::$app->user->hasProjectManagerJEURole()
+            || Yii::$app->user->hasProjectManagerRole()
+            || Yii::$app->user->hasJDSSSRole()
+            || Yii::$app->user->hasSOSSSRole()
+            || Yii::$app->user->hasTocManagerRole()
+            || Yii::$app->user->hasStudentEserviceApproverRole()
+            || Yii::$app->user->hasStudentEserviceMakerRole()
+            || Yii::$app->user->hasStudentEserviceVerifierRole()
+            || Yii::$app->user->hasAccountantRole()
+            || Yii::$app->user->hasMPDDRole()
+            || Yii::$app->user->hasAsstSSSRole()
+        ) {
+            return true;
+        }else {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
-        return true;
-        //  else {
-        //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
-        // }
        
     }
     
     public function actionPrintForm($guid)
     {
+        if (!Yii::$app->user->can(AuthItem::PRINT_FORM)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $model = $this->findByModel($guid);
         $this->__validateAccess($model);
 
@@ -1381,6 +1464,9 @@ class StudentController extends \backend\controllers\AdminController
 
     public function actionViewTransaction($guid)
     {
+        if (!Yii::$app->user->can(AuthItem::VIEW_TRANSACTION_DETAIL)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $model = $this->findByModel($guid);
         $this->__validateAccess($model);
         
@@ -1412,6 +1498,9 @@ class StudentController extends \backend\controllers\AdminController
     
     public function actionComment($guid)
     {
+        if (!Yii::$app->user->can(AuthItem::COMMENT_STUDENT)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $model = $this->findByModel($guid);
         $comments = \common\models\Notification::getStudentOtherComments($model->id);
 
@@ -1422,6 +1511,9 @@ class StudentController extends \backend\controllers\AdminController
     
     public function actionChangePassword($guid)
     {
+        if (!Yii::$app->user->can(AuthItem::CHANGE_PASSWORD_STUDENT)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
@@ -1445,6 +1537,9 @@ class StudentController extends \backend\controllers\AdminController
     
     public function actionCancelVerification()
     {
+        if (!Yii::$app->user->can(AuthItem::CANCEL_VERIFICATION)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $postParams = Yii::$app->request->post();
         if (!isset($postParams['studentGuid']) || empty($postParams['studentGuid'])) {
             throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
@@ -1522,6 +1617,9 @@ class StudentController extends \backend\controllers\AdminController
     
     public function actionQrcode($params)
     {
+        if (!Yii::$app->user->can(AuthItem::QR_CODE)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         if(empty($params)){
             return;
         }
@@ -1548,6 +1646,9 @@ class StudentController extends \backend\controllers\AdminController
     
     public function actionAutoLogin($guid)
     {
+        if (!Yii::$app->user->can(AuthItem::AUTO_LOGIN_STUDENT)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         if (!Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasProjectManagerRole() && !Yii::$app->user->hasStudyCenterRole() && !Yii::$app->user->hasProjectManagerJEURole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
@@ -1568,6 +1669,9 @@ class StudentController extends \backend\controllers\AdminController
         // if (!Yii::$app->user->hasSubAdminRole() || !Yii::$app->user->hasAdminRole() || !Yii::$app->user->hasMakerRole() || !Yii::$app->user->hasVerifierRole() || !Yii::$app->user->hasStudyCenterRole()) {
         //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         // }
+        if (!Yii::$app->user->can(AuthItem::QUEUE_TRANSACTION)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $guid = Yii::$app->request->post('guid');
         if (empty($guid)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
@@ -1608,6 +1712,9 @@ class StudentController extends \backend\controllers\AdminController
     
     public function actionQueueReference()
     {
+        if (!Yii::$app->user->can(AuthItem::QUEUE_REFERANCE)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         if (!Yii::$app->user->hasMakerRole() 
                 && !Yii::$app->user->hasOnDemandMakerRole() 
                 && !Yii::$app->user->hasSubAdminRole() 
@@ -1687,6 +1794,9 @@ class StudentController extends \backend\controllers\AdminController
     
     public function actionDocumentArchive($guid)
     {
+        if (!Yii::$app->user->can(AuthItem::VIEW_DOCUMENT_ARCHIVE)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         if (!\Yii::$app->user->hasAdminRole() 
                 && !\Yii::$app->user->hasSubAdminRole() && !\Yii::$app->user->hasOnDemandMakerRole()
                 && !\Yii::$app->user->hasMakerRole()) {
@@ -1741,6 +1851,9 @@ class StudentController extends \backend\controllers\AdminController
     
     public function actionBulkIdCard()
     {
+        if (!Yii::$app->user->can(AuthItem::BULK_ID_CARD)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $postParams = Yii::$app->request->post();
         
         if (!isset($postParams['students']) || empty($postParams['students'])) {
@@ -1833,6 +1946,9 @@ class StudentController extends \backend\controllers\AdminController
     
     public function actionDeleteSubject()
     {
+        if (!Yii::$app->user->can(AuthItem::DELETE_SUBJECTS)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
@@ -1896,6 +2012,9 @@ class StudentController extends \backend\controllers\AdminController
     
     public function actionAssignUser()
     {
+        if (!Yii::$app->user->can(AuthItem::ASSIGN_USER)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         if (!Yii::$app->user->hasAdminRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
@@ -1956,39 +2075,17 @@ class StudentController extends \backend\controllers\AdminController
     
     public function actionBulkPayment()
     {
+        if (!Yii::$app->user->can(AuthItem::BULK_PAYMENT)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $postParams = Yii::$app->request->post();
         
         if(empty($postParams['students'])){
             throw new \components\exceptions\AppException('You have not selected any students for bulk payment');
         }
-        $studentIds = explode(',', $postParams['students']);
-        $students = Student::findByKeys(['selectCols' => ['id', 'academic_year_code', 'stream_code', 'block_code'], 'inIds' => $studentIds, 'resultCount' => ModelCache::RETURN_ALL]);
-        
-        if (!$students) {
-            throw new \components\exceptions\AppException('You have not selected invalid students for bulk payment');
-        }
-        $activeStudentIds = [];
-        $streamActiveData = [];
-        
-        foreach($students as $student) {
-            if (!isset($streamActiveData[$student['stream_code']])) {
-                $streamActiveData[$student['stream_code']] = [
-                'block_code' => \common\models\Block::getActiveBlock($student['stream_code']),
-                'academic_year_code' => \common\models\AcademicYear::getActiveAcademicYearCode($student['stream_code'])
-                ];
-            }
-            if ($student['academic_year_code'] == $streamActiveData[$student['stream_code']]['academic_year_code'] && $student['block_code'] == $streamActiveData[$student['stream_code']]['block_code']) {
-                $activeStudentIds[] = $student['id'];
-            }
-        }
-        if (count($activeStudentIds) == 0) {
-            throw new \components\exceptions\AppException('You have not selected active block students for bulk payment');
-        }
-        // echo '<pre>';
-        // print_r($students);
-        // print_r($streamActiveData);
-        // print_r($activeStudentIds);exit;
-        return $this->render('bulk-payment', ['students' => $activeStudentIds]);
+        $students = explode(',', $postParams['students']);
+      // print_r($students);exit;
+        return $this->render('bulk-payment', ['students' => $students]);
     }
 
     public function actionBulkPaymentSelectStudentSubjects()
@@ -2020,6 +2117,9 @@ class StudentController extends \backend\controllers\AdminController
 
     public function actionBulkPaymentExamFee()
     {
+        if (!Yii::$app->user->can(AuthItem::BULK_PAYMENT_EXAM_FEE)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         // throw new \components\exceptions\AppException('Temporarily closed');
         $postParams = Yii::$app->request->post();
         
@@ -2048,6 +2148,9 @@ class StudentController extends \backend\controllers\AdminController
     
     public function actionSchedule($transactionId)
     {
+        if (!Yii::$app->user->can(AuthItem::SCHEDULE)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $transactionModel = Transaction::findByTransactionId($transactionId, [
             'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
         ]);
@@ -2073,6 +2176,9 @@ class StudentController extends \backend\controllers\AdminController
 
     public function actionCallStudent()
     {
+        if (!Yii::$app->user->can(AuthItem::CALL_STUDENT)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $guid = Yii::$app->request->post('guid');
         if (empty($guid)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
@@ -2102,6 +2208,9 @@ class StudentController extends \backend\controllers\AdminController
 
     public function actionDeleteShortFee($guid, $feeId)
     {
+        if (!Yii::$app->user->can(AuthItem::DELETE_SHORT_FEE)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $feeId = Yii::$app->security->validateData($feeId, Yii::$app->params['hashKey']);
         if(!$feeId){
             throw new \components\exceptions\AppException('Invalid fee details');
@@ -2123,7 +2232,12 @@ class StudentController extends \backend\controllers\AdminController
 
     }
 
-    public function actionVerifyStudentDigiLocker() {
+    public function actionVerifyStudentDigiLocker() 
+    {
+        if (!Yii::$app->user->can(AuthItem::VERIFY_STUDENT_FROM_DIGILOCKER)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+
         $guid = Yii::$app->request->post('guid');
         $model = $this->findByModel($guid);
        // $this->__validateAccess($model);
@@ -2258,6 +2372,9 @@ class StudentController extends \backend\controllers\AdminController
 
     public function actionStudentVideoScreen()
     {
+        if (!Yii::$app->user->can(AuthItem::VIEW_STUDENT_VIDEO_SCREEN)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $model = new \common\models\search\StudentDocumentSearch;
         $model->type = \common\models\StudentDocument::APP_VIDEO;
         $dataProvider = $model->search(\Yii::$app->request->queryParams);
@@ -2282,6 +2399,9 @@ class StudentController extends \backend\controllers\AdminController
 
     public function actionApproveRejectVideo()
     {
+        if (!Yii::$app->user->can(AuthItem::APPROVE_REJECT_VIDEO)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $postParams = Yii::$app->request->post();
         if ((!isset($postParams['studentGuid']) || empty($postParams['studentGuid'])) || (!isset($postParams['mediaId']) || empty($postParams['mediaId']))) {
             throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
@@ -2358,6 +2478,9 @@ class StudentController extends \backend\controllers\AdminController
 
     public function actionReRegisterStudent()
     {
+        if (!Yii::$app->user->can(AuthItem::RE_REGISTER_STUDENT)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         if (Yii::$app->request->isAjax) {
             $postData = Yii::$app->request->post();
             $studentGuid = $postData['guid'];

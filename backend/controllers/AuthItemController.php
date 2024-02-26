@@ -54,12 +54,36 @@ class AuthItemController extends AdminController
         ]);
     }
 
-    public function actionUpdate($guid)
+    public function actionUpdate($guid= null)
     {
         if(!Yii::$app->user->can(AuthItem::ROLE_EDIT)) {
             throw new AppException(Yii::t('app', 'forbidden.access'));
         }
+
         $model = $this->findByModel($guid);
+
+        $queryParams = Yii::$app->request->queryParams;       
+        $params = [];
+        $records = [];
+        $recordCountParams = $params;
+        $recordCountParams['countOnly'] = true;
+        
+        if (isset($queryParams['username']) && !empty($queryParams['username'])) {
+            $params['username'] = $queryParams['username'];
+        }
+        
+        if (isset($queryParams['email']) && !empty($queryParams['email'])) {
+            $params['email'] = $queryParams['email'];
+        }
+
+        $recordCountAll = \common\models\User::getRoleUsers($recordCountParams, $model);
+
+        $pages = new \yii\data\Pagination(['totalCount' => $recordCountAll, 'pageSize' => 10]);
+        $params['offset'] = $pages->offset;
+        $params['limit'] = $pages->limit;
+        
+        $records = \common\models\User::getRoleUsers($params, $model);
+
         if (Yii::$app->request->isPost) {
             if ($model->load(Yii::$app->request->post()) && $model->validate() && $model->save()) {
                 $this->setSuccessMessage('Auth Item has been updated successfully.');
@@ -69,10 +93,12 @@ class AuthItemController extends AdminController
             }
         }
         return $this->render('create', [
-            'model' => $model
+            'model' => $model,
+            'records' => $records,
+            'pages' => $pages
         ]);
     }
-
+            
     public function actionPermission($guid)
     {
         $model = $this->findByModel($guid);

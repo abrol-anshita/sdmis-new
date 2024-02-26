@@ -6,6 +6,7 @@ use Yii;
 use yii\helpers\ArrayHelper;
 use common\models\base\ResultBasket as BaseResultBasket;
 use common\models\Student;
+use Exception;
 
 /**
  * Description of ResultBasket
@@ -112,79 +113,87 @@ class ResultBasket extends BaseResultBasket
 
     public function downloadAndProcessResultFile($resultStatsId)
     {
-
-        $resultStats = ResultStats::findById($resultStatsId);
-        if (empty($resultStats)) {
-            return false;
-        }
-
-        $media = ResultMedia::findById($resultStats['media_id']);
-        if (empty($media)) {
-            return false;
-        }
-
-        $uploadDir = @Yii::getAlias('@result') . "/web/uploads/temp";
-        $imgAbsoluteLocalPath = $uploadDir . "/" . $media['filename'];
-
-        //Download File Locally
-        $cdnPath = Yii::$app->amazons3->getDownloadMediaUrl($media['cdn_path'], $media['filename']);
-        \components\Helper::DownloadRemoteFile($cdnPath, $imgAbsoluteLocalPath);
-
-        $table = new \common\components\xbase\Table($imgAbsoluteLocalPath);
-        $columns = [];
-        $resultBasketColumns = array_keys($this->attributes);
-        $tableColumns = $table->getColumns();
-        foreach (array_keys($tableColumns) as $column) {
-            $columns[] = strtolower($column);
-        }
-        $i = 0;
-        $list = [];
-        while ($record = $table->nextRecord()) {
-
-            //build prebuid array
-            foreach ($resultBasketColumns as $cols) {
-                $list[$i][$cols] = NULL;
+        try {
+            $resultStats = ResultStats::findById($resultStatsId);
+            if (empty($resultStats)) {
+                return false;
             }
 
-            $list[$i]['result_stats_id'] = $resultStatsId;
-            foreach ($columns as $column) {
-                $columUpperCase = trim(strtoupper($column));
-                //Avoid extra column in uploaded file
-                if (\yii\helpers\ArrayHelper::isIn($columUpperCase, $resultBasketColumns)) {
-                    // $list[$i][$column] = (string) $record->{strtolower($column)};
-                    $list[$i][$columUpperCase] = (string) $record->{strtolower($column)};
-                }
-            }
-            $i++;
-        }
-        // print_r($list[0]); die;
-
-        $records = array_chunk($list, 100);
-        if (count($records) > 0) {
-            $transaction = \Yii::$app->db->beginTransaction();
-            foreach ($records as $record) {
-                try {
-                    Yii::$app->db->createCommand()->batchInsert(self::tableName(), $resultBasketColumns, $record)->execute();
-                }
-                catch (\Exception $ex) {
-                    Yii::error('PROCESS RESULT BASKET ERROR - ' . $ex->getMessage());
-                }
+            $media = ResultMedia::findById($resultStats['media_id']);
+            if (empty($media)) {
+                return false;
             }
 
-            $transaction->commit();
+            $uploadDir = @Yii::getAlias('@result') . "/web/uploads/temp";
+            $imgAbsoluteLocalPath = $uploadDir . "/" . $media['filename'];
+            
+            //Download File Locally
+            $cdnPath = Yii::$app->amazons3->getDownloadMediaUrl($media['cdn_path'], $media['filename']);
+            \components\Helper::DownloadRemoteFile($cdnPath, $imgAbsoluteLocalPath);
 
-            //Find total Record Against this file
-            $totalRecord = ResultBasket::findByParams([
-                        'resultStatsId' => $resultStatsId,
-                        'countOnly' => true
-            ]);
+            $table = new \common\components\xbase\Table($imgAbsoluteLocalPath);
+            $columns = [];
+            $resultBasketColumns = array_keys($this->attributes);
+            $tableColumns = $table->getColumns();
+            foreach (array_keys($tableColumns) as $column) {
+                $columns[] = strtolower($column);
+            }
+            $i = 0;
+            $list = [];
+            // delete all records from ResultBasket table
+            ResultBasket::deleteAll();
+            while ($record = $table->nextRecord()) {
 
-            ResultStats::updateAll(['total' => $totalRecord], 'id=:id', [':id' => $resultStatsId]);
+                //build prebuid array
+                foreach ($resultBasketColumns as $cols) {
+                    $list[$i][$cols] = NULL;
+                }
+
+                $list[$i]['result_stats_id'] = $resultStatsId;
+                foreach ($columns as $column) {
+                    $columUpperCase = trim(strtoupper($column));
+                    //Avoid extra column in uploaded file
+                    if (\yii\helpers\ArrayHelper::isIn($columUpperCase, $resultBasketColumns)) {
+                        // $list[$i][$column] = (string) $record->{strtolower($column)};
+                        $list[$i][$columUpperCase] = (string) $record->{strtolower($column)};
+                    }
+                }
+                $i++;
+            }
+            // print_r($list[0]); die;
+
+            $records = array_chunk($list, 100);
+            // print_r($records);die;
+            if (count($records) > 0) {
+                $transaction = \Yii::$app->db->beginTransaction();
+                foreach ($records as $record) {
+                    try {
+                        Yii::$app->db->createCommand()->batchInsert(self::tableName(), $resultBasketColumns, $record)->execute();
+                    }
+                    catch (\Exception $ex) {
+                        // echo $ex->getMessage();
+                        Yii::error('PROCESS RESULT BASKET ERROR - ' . $ex->getMessage());
+                    }
+                }
+
+                $transaction->commit();
+
+                //Find total Record Against this file
+                $totalRecord = ResultBasket::findByParams([
+                            'resultStatsId' => $resultStatsId,
+                            'countOnly' => true
+                ]);
+
+                ResultStats::updateAll(['total' => $totalRecord], 'id=:id', [':id' => $resultStatsId]);
+            }
+
+            @unlink($imgAbsoluteLocalPath); // remove file
+
+            return true;
+        } catch (Exception $e) {
+            echo $e->getMessage();
         }
-
-        @unlink($imgAbsoluteLocalPath); // remove file
-
-        return true;
+        
     }
 
     public function processResultBasketToLive($resultData = [])

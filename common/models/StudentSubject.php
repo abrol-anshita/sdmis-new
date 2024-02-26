@@ -137,6 +137,10 @@ class StudentSubject extends BaseStudentSubject
         if (isset($params['isTmaEvaluated'])) {
             $modelAQ->andWhere($tableName . '.tma_evaluation_status =:isTmaEvaluated', [':isTmaEvaluated' => $params['isTmaEvaluated']]);
         }
+
+        if (isset($params['inTmaEvaluated'])) {
+            $modelAQ->andWhere(['IN', $tableName. '.tma_evaluation_status', $params['inTmaEvaluated']]);
+        }
         
         if (isset($params['isTmaAllocated'])) {
             $modelAQ->andWhere($tableName . '.tma_allocation_status =:isTmaAllocated', [':isTmaAllocated' => $params['isTmaAllocated']]);
@@ -365,7 +369,17 @@ class StudentSubject extends BaseStudentSubject
         }
         if(!empty($params) && !empty($params['isPractical'])){
             $query->andWhere('subject.is_practical=:isPractical', [':isPractical' => Subject::IS_PRACTICAL_YES]);
-        }   
+        }
+        if(!empty($params) && isset($params['notVocational'])){
+            $query->andWhere('subject.is_vocational=:notVocational', [':notVocational' => Subject::IS_VOCATIONAL_NO]);
+        }
+        if (isset($params['courseCode'])) {
+            if (is_array($params['courseCode'])) {
+                $query->andWhere(['in', 'subject.course_code', $params['courseCode']]);
+            } else {
+                $query->andWhere('subject.course_code =:courseCode', [':courseCode' => $params['courseCode']]);
+            }
+        }
         //print_r($query->createCommand()->getRawSql());exit;
         $studentSubject =  $query->asArray()
                 ->all();

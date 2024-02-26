@@ -93,13 +93,16 @@ class ResultStats extends BaseResultStats
 
     public function saveResult($data)
     {
+        $transaction = \Yii::$app->db->beginTransaction();
         try {
             $model = new ResultStats;
             $model->isNewRecord = TRUE;
             $model->setAttributes($data);
             $model->save();
+            $transaction->commit();
         }
         catch (\Exception $ex) {
+            $transaction->rollBack();
             throw $ex;
         }
         return true;
