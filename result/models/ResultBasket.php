@@ -309,6 +309,10 @@ class ResultBasket extends BaseResultBasket
                     $resultExamMonth = isset($mappingPublicExamMonthList[$mappingExamMonth]) ? (int) $mappingPublicExamMonthList[$mappingExamMonth] : null;
                 }
 
+                if ($resultExamMonth != $resultStats['exam_block']) {
+                    throw new \components\exceptions\AppException("Invalid result exam month");
+                }
+
                 $finalResult = null;
                 if (!empty($resultBasket['OLTRES']) && !empty($finalResultMappingConst)) {
                     foreach ($finalResultMappingConst as $mapping) {
