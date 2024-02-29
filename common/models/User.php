@@ -210,9 +210,9 @@ class User extends BaseUser implements IdentityInterface
     public function afterSave($insert, $changedAttributes) 
     {
         if(!$insert) {
-            if(in_array($this->role_id, [Role::ROLE_STUDYCENTER, Role::ROLE_NODAL_CENTER]) && array_key_exists('password_hash', $changedAttributes)){
-                $this->updateExamCentrePassword($this->username, $changedAttributes['password_hash']);
-            }
+//            if(in_array($this->role_id, [Role::ROLE_STUDYCENTER, Role::ROLE_NODAL_CENTER]) && array_key_exists('password_hash', $changedAttributes)){
+//                $this->updateExamCentrePassword($this->username, $changedAttributes['password_hash']);
+//            }
             if (!empty($this->password)) {
                 $this->old_password3 = $this->old_password2;
                 $this->old_password2 = $this->old_password1;
@@ -655,9 +655,7 @@ class User extends BaseUser implements IdentityInterface
                 $this->setAttribute('status', (int)$attributes['status']);
             }
             
-            if(isset($attributes['role_id'])) {
-                $this->setAttribute('role_id', (int)$attributes['role_id']);
-            }
+            
             if(isset($attributes['mobile'])) {
                 $this->setAttribute('mobile', $attributes['mobile']);
             }

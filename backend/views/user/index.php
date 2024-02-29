@@ -78,15 +78,15 @@ $this->params['breadcrumbMenu'][] = ['label' => 'New', 'icon' => 'fa fa-plus', '
                                                     return $model->mobile;
                                                 }
                                             ],
-                                            [
-                                                'attribute' => 'role_id',
-                                                'label' => 'Role',
-                                                'filter' => false,
-                                                'sortLinkOptions' => ['class' => 'sort'],
-                                                'value' => function ($model) {
-                                                   return $model->role->name;
-                                                },
-                                            ],
+//                                            [
+//                                                'attribute' => 'role_id',
+//                                                'label' => 'Role',
+//                                                'filter' => false,
+//                                                'sortLinkOptions' => ['class' => 'sort'],
+//                                                'value' => function ($model) {
+//                                                   return $model->role->name;
+//                                                },
+//                                            ],
                                             [
                                                 'attribute' => 'status',
                                                 'label' => 'Status',

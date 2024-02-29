@@ -1,5 +1,9 @@
-<?php
+
+
+ <?php
+
 use \yii\helpers\Url;
+use yii\widgets\LinkPager;
 
 $title = (isset($model->id) && $model->id > 0) ? 'Update' : 'Create';
 $this->title = $title;
@@ -13,6 +17,12 @@ $this->params['breadcrumb'][] = ['label' => $title, 'class' => 'active'];
 <div class="adm-c-mainContainer">
  <?= \backend\widgets\alert\AlertWidget::widget() ?>
  <div class="col-md-12 col-sm-12 col-xs12 cmt-20">
- <?= $this->render('partials/_form.php', ['model' => $model]); ?>
+     
+ <?php if(!empty($records)): ?>   
+ <?= $this->render('partials/_form.php', ['model' => $model,'records' => $records,
+            'pages' => $pages]); ?>
+<?php else: ?>
+      <?= $this->render('partials/_form.php', ['model' => $model]); ?>
+<?php endif; ?>    
  </div>
 </div>

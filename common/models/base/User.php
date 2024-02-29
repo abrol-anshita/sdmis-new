@@ -10,7 +10,6 @@ use Yii;
  * @property int $id
  * @property string $guid
  * @property int|null $ref_id
- * @property int $role_id
  * @property string $username
  * @property string $auth_key
  * @property string|null $access_token
@@ -154,8 +153,8 @@ class User extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [['guid', 'role_id', 'username', 'auth_key', 'password_hash', 'firstname', 'email'], 'required'],
-            [['ref_id', 'role_id', 'mobile', 'status', 'student_capacity', 'student_count', 'verifier_clock', 'approver_clock', 'is_overflow', 'is_deleted', 'last_login', 'failed_attempt', 'failed_timestamp', 'created_by', 'modified_by', 'modified_on', 'created_on'], 'integer'],
+            [['guid',  'username', 'auth_key', 'password_hash', 'firstname', 'email'], 'required'],
+            [['ref_id',  'mobile', 'status', 'student_capacity', 'student_count', 'verifier_clock', 'approver_clock', 'is_overflow', 'is_deleted', 'last_login', 'failed_attempt', 'failed_timestamp', 'created_by', 'modified_by', 'modified_on', 'created_on'], 'integer'],
             [['guid'], 'string', 'max' => 36],
             [['username', 'password_hash', 'old_password1', 'old_password2', 'old_password3', 'password_reset_token', 'api_auth_token', 'api_auth_token_expiry', 'sso_token', 'firstname', 'lastname', 'email'], 'string', 'max' => 255],
             [['auth_key', 'access_token'], 'string', 'max' => 32],
@@ -163,7 +162,7 @@ class User extends \yii\db\ActiveRecord
             [['email'], 'unique'],
             [['guid'], 'unique'],
             [['password_reset_token'], 'unique'],
-            [['role_id'], 'exist', 'skipOnError' => true, 'targetClass' => Role::className(), 'targetAttribute' => ['role_id' => 'id']],
+            //[['role_id'], 'exist', 'skipOnError' => true, 'targetClass' => Role::className(), 'targetAttribute' => ['role_id' => 'id']],
         ];
     }
 
@@ -176,7 +175,7 @@ class User extends \yii\db\ActiveRecord
             'id' => 'ID',
             'guid' => 'Guid',
             'ref_id' => 'Ref ID',
-            'role_id' => 'Role ID',
+           // 'role_id' => 'Role ID',
             'username' => 'Username',
             'auth_key' => 'Auth Key',
             'access_token' => 'Access Token',
@@ -924,10 +923,10 @@ class User extends \yii\db\ActiveRecord
      *
      * @return \yii\db\ActiveQuery
      */
-    public function getRole()
-    {
-        return $this->hasOne(Role::className(), ['id' => 'role_id']);
-    }
+//    public function getRole()
+//    {
+//        return $this->hasOne(Role::className(), ['id' => 'role_id']);
+//    }
 
     /**
      * Gets query for [[States]].
