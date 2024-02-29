@@ -312,6 +312,11 @@ class RegistrationForm extends \yii\base\Model
                     return $model->is_special_category == Student::SPECIAL_CATEGORY_ITI;
                 }, 'message' => 'Please select one trade', 'on' => self::SCENARIO_SECOND_STEP
             ],
+             [
+                'trade_id', 'required', 'when' => function ($model) {
+                    return (in_array($model->is_special_category,[ Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY, Student::SPECIAL_CATEGORY_AGNIVEER_ID_AIRFORCE, Student::SPECIAL_CATEGORY_AGNIVEER_ID_NAVY]) && $model->course_code == \common\models\Course::SENIOR_SECONDARY);
+                }, 'message' => 'Please select one trade', 'on' => self::SCENARIO_SECOND_STEP
+            ],
             [
                 'email', 'required', 'when' => function ($model) {
                     return $model->validate_otp == 1;

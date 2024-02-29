@@ -49,6 +49,14 @@ if (!empty($model->nearest_post_office)) {
     }
 }
 
+$courseList = \common\models\Course::getCourseDropdown();
+
+if($model->is_special_category == Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY){
+    $courseList =  array(common\models\Course::SECONDARY => 'Secondary', common\models\Course::SENIOR_SECONDARY => 'Senior Secondary');
+} 
+if(in_array($model->is_special_category,[ Student::SPECIAL_CATEGORY_AGNIVEER_ID_NAVY, Student::SPECIAL_CATEGORY_AGNIVEER_ID_AIRFORCE])){
+     $courseList =  array(common\models\Course::SENIOR_SECONDARY => 'Senior Secondary');
+}
 
 ?>
 <?php
@@ -188,7 +196,7 @@ $form = ActiveForm::begin([
                                                         'template' => "{label}\n <div class=''>{input} </div> \n{hint}\n{error}",
                                                         'options' => ['class' => 'form-group'],
                                                         'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                                                    ->dropDownList(\common\models\Course::getCourseDropdown(), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Course'])
+                                                    ->dropDownList($courseList, ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Course'])
                                                     ->label('<span class="is__form__label--title">Course</span>');
                                                 ?>
                                             </div>
@@ -663,7 +671,7 @@ $form = ActiveForm::begin([
                                                         $form->field($model, 'trade_id', [
                                                             'template' => "{label}\n <div class=''>{input} </div> \n{hint}\n{error}",
                                                             'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                                                        ->dropDownList(Trade::getTradeDropdown($model->course_code, ['tradeGroup'=> Trade::TRADE_GROUP_ARMY]), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Trade'])
+                                                        ->dropDownList(Trade::getTradeDropdown($model->course_code, ['tradeGroup'=> Trade::tradeMapping()[$model->is_special_category]]), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Trade'])
                                                         ->label('<span class="is__form__label--title">Trade</span>');
                                                 ?>
                                             </div>

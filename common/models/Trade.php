@@ -15,6 +15,8 @@ class Trade extends BaseTrade
 
     const TRADE_GROUP_ITI = 1;
     const TRADE_GROUP_ARMY = 2;
+    const TRADE_GROUP_AIRFORCE = 3;
+    const TRADE_GROUP_NAVY = 4;
     
     private static function findByParams($params = [])
     {
@@ -67,6 +69,14 @@ class Trade extends BaseTrade
             return [];
         }
         return \yii\helpers\ArrayHelper::map($tradeModels, 'id', 'name');
+    }
+    
+    public static function tradeMapping(){
+        return[
+        Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY => self::TRADE_GROUP_ARMY,
+        Student::SPECIAL_CATEGORY_AGNIVEER_ID_AIRFORCE => self::TRADE_GROUP_AIRFORCE,
+        Student::SPECIAL_CATEGORY_AGNIVEER_ID_NAVY => self::TRADE_GROUP_NAVY
+        ];
     }
 
 }

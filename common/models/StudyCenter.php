@@ -86,6 +86,8 @@ class StudyCenter extends BaseStudyCenter {
     const AI_INCREASE_TRADE_SEATS = 29;
     const AI_ADD_SCIENCE = 30;
     
+    const AIRFORCE_STUDY_CENTER = 60188;
+    
     public function rules() {
         $baseRules = parent::rules();
         $myRules = [
