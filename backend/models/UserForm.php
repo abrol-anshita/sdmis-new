@@ -4,6 +4,8 @@ namespace backend\models;
 
 use Yii;
 use common\models\User;
+use common\models\UserConnection;
+use common\models\AuthItem;
 use common\models\caching\ModelCache;
 use components\Helper;
 
@@ -46,6 +48,7 @@ class UserForm extends \yii\base\Model
     {
         return [
             [['firstname', 'lastname', 'username', 'email', 'status'], 'required'],
+            //['role_id', 'each', 'rule' => ['string']],
             [['password', 'verifypassword','role_id' ], 'required', 'except' => self::SCENARIO_USER_UPDATE],
             [['password', 'verifypassword'], 'required', 'on' => self::SCENARIO_CHANGE_PASSWORD],
             [['id', 'exam_center_code','regional_code', 'role_id', 'study_center_id', 'public_exam_center_code', 'student_capacity', 'is_overflow'], 'integer'],
@@ -130,11 +133,11 @@ class UserForm extends \yii\base\Model
 
     public function save()
     {
-        
         $userId = (int) $this->id;
         $userGuid = $this->guid;
         $transaction = \Yii::$app->db->beginTransaction();
         try {
+            $role_id = null;
             if ($userId > 0) {
                 $model = User::findByGuid($userGuid, ['id' => $userId, 'resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
                 if ($model === NULL) {
@@ -145,8 +148,8 @@ class UserForm extends \yii\base\Model
                 $model = new User;
                 $model->loadDefaultValues(TRUE);
             }
-
-            if (!$model->saveUser($this->attributes)) {
+            $attributes = $this->attributes;
+            if (!$model->saveUser($attributes)) {
                 $this->addErrors($model->getErrors());
                 return FALSE;
             }
@@ -228,6 +231,20 @@ class UserForm extends \yii\base\Model
         $user->password = $this->password;
         $user->setPassword($this->password);
         return $user->save(true);
+    }
+
+    public function loadUserData(User $model)
+    {
+        $this->attributes = $model->attributes;
+        if ($model->id > 0) {
+            $auth = Yii::$app->authManager;
+            $userRoles = $auth->getRolesByUser($model->id);
+            if (!empty($userRoles)) {
+                //$this->role_id = array_shift($userRoles)->name;
+                $this->role_id = array_keys($userRoles);
+            }            
+        }
+
     }
     
 }

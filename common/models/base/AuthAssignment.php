@@ -9,7 +9,7 @@ use Yii;
  *
  * @property string $item_name
  * @property string $user_id
- * @property int|null $created_at
+ * @property int|null $created_on
  *
  * @property AuthItem $itemName
  */
@@ -30,7 +30,7 @@ class AuthAssignment extends \yii\db\ActiveRecord
     {
         return [
             [['item_name', 'user_id'], 'required'],
-            [['created_at'], 'integer'],
+            [['created_on'], 'integer'],
             [['item_name', 'user_id'], 'string', 'max' => 64],
             [['item_name', 'user_id'], 'unique', 'targetAttribute' => ['item_name', 'user_id']],
             [['item_name'], 'exist', 'skipOnError' => true, 'targetClass' => AuthItem::class, 'targetAttribute' => ['item_name' => 'name']],
@@ -45,7 +45,7 @@ class AuthAssignment extends \yii\db\ActiveRecord
         return [
             'item_name' => 'Item Name',
             'user_id' => 'User ID',
-            'created_at' => 'Created At',
+            'created_on' => 'Created On',
         ];
     }
 

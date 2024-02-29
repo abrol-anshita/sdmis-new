@@ -219,6 +219,14 @@ class User extends BaseUser implements IdentityInterface
                 $this->old_password1 = md5($this->password);
                 $this->save(true, ['old_password1', 'old_password2', 'old_password3']);
             }
+            if (isset($this->role_id) && isset($this->id)){
+                $this->saveAuthAssessmentUser($this->id, $this->role_id);
+            }
+        }
+        if($insert) {
+            if (isset($this->role_id) && isset($this->id)){
+                $this->saveAuthAssessmentUser($this->id, $this->role_id);
+            }
         }
         return parent::afterSave($insert, $changedAttributes);
     }
@@ -878,6 +886,27 @@ class User extends BaseUser implements IdentityInterface
         curl_close($curl);
         // echo $response;
         return true;
+    }
+
+    public function saveAuthAssessmentUser($userId, $roleId)
+    {
+        $roleName = AuthItem::getAuthItemRoleMapping($roleId);
+        $itemName = \common\models\AuthAssignment::findByUserId($userId);
+
+        if($itemName == $roleName){
+            return false;
+        }
+        if(!empty($itemName)){
+            $auth = Yii::$app->authManager;
+            $auth->revoke($itemName, $userId);
+            return true;
+        }
+        else{
+            $auth = Yii::$app->authManager;
+            $auth->assign($roleName, $userId);
+            return true;
+        }
+        
     }
 
     public static function generateRandomPassword($email)

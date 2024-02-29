@@ -10,6 +10,7 @@ use components\Security;
 use common\models\User;
 use common\models\Regional;
 use common\models\AuthItem;
+use common\models\base\AuthAssignment;
 
 /**
  * Description of AuthController
@@ -2622,18 +2623,31 @@ class AuthController extends AdminController
         $rows = (new \yii\db\Query())
             ->select(['id', 'role_id'])
             ->from('user')
-            ->limit(50000)
+            ->limit(51000)
             ->all();
         $time = time();
         $notFound = [];
-        $insertSQL = "insert into auth_assignment (item_name,user_id,created_on) values";
+        $successIds = [];
+        
+        $insertSQL = "INSERT INTO auth_assignment (item_name,user_id,created_on) values";
         foreach ($rows as $row) {
             $authItem = AuthItem::getAuthItemRoleMapping($row['role_id']);
             if (empty($authItem)) {
                 $notFound[] = $row;
             }
-            $insertSQL .= "('".$authItem."',".$row['id'].",$time),";
+            $authAssessment = \common\models\AuthAssignment::findByUserId($row['id']);
+            if(empty($authAssessment)){
+                $successIds[] = $row['id'];
+                $insertSQL .= "('".$authItem."',".$row['id'].",$time),";
+            }
         }
-        // echo '<pre>';print_r($notFound); die;
+        $value = $successIds ? substr_replace($insertSQL, ";", -1) : '';
+        Yii::$app->db->createCommand($value)->execute();
+        
+        echo "Success User Count:" .  count($successIds) . '<br>';
+        echo "<p> Success User Ids: " .  implode(", ",$successIds) . '</p><br>';
+        echo '<br>';
+        echo "Error User Count :" .  count($notFound) . '<br>';
+        echo "<p> Error User Ids : " .  implode(', ',array_keys($notFound)) . '</p><br>';
     }
 }

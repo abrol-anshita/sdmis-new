@@ -857,7 +857,7 @@ class DbManager extends BaseManager
 
         unset($this->checkAccessAssignments[(string) $userId]);
         return $this->db->createCommand()
-            ->delete($this->assignmentTable, ['user_id' => (string) $userId, 'item_name' => $role->name])
+            ->delete($this->assignmentTable, ['user_id' => (string) $userId, 'item_name' => $role])
             ->execute() > 0;
     }
 
