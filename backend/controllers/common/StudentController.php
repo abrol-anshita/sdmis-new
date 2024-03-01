@@ -1861,7 +1861,8 @@ class StudentController extends \backend\controllers\AdminController
         }
 
         if (!Yii::$app->user->hasAdminRole()
-                && !Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasNodalCenterRole()) {
+                && !Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasNodalCenterRole() 
+                && !Yii::$app->user->hasStudyCenterRole() ) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
         }
         $students = explode(',', $postParams['students']);
