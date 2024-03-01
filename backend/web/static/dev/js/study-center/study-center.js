@@ -57,12 +57,15 @@ var StudyCenterController = (function ($) {
                 var elem = $(this);
                 var guid = elem.data('guid');
                 var status = elem.data('status');
+                var reason = elem.data('reason');
+               
                 if(typeof guid === "undefined" || guid === "") {
                     return;
                 }
                
                 $('#statusModal').modal('show');
                 $('.notyMessage').html('Do you really want to change Status?');
+                $('.notyReason').html('Select Reason to Change?');
                 $(".chzn-select").chosen({width: '100%'});
 
                 var init = 0;
@@ -70,6 +73,7 @@ var StudyCenterController = (function ($) {
                 $('.confirmMessage').off().on('click', function () {
                     var message = $('.comments').val();
                     var sc_status = $('.sc-status').val();
+                    var sc_reason = $('.sc-reason').val();
                     
                     if (sc_status === "") {
                         $('.modal-body').append('<div class="alert alert-danger alert-dismissible fade in" role="alert">' +
@@ -100,7 +104,7 @@ var StudyCenterController = (function ($) {
                             type: 'POST',
                             url: url,
                             dataType: 'json',
-                            data: {guid: guid, message : message,sc_status:sc_status, _csrf: yii.getCsrfToken()},
+                            data: {guid: guid, message : message,sc_status:sc_status,sc_reason:sc_reason, _csrf: yii.getCsrfToken()},
                             success: function (data, textStatus, jqXHR) {
                                     if (data.success == "1") {
                                         window.location.reload();

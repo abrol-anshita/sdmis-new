@@ -329,6 +329,8 @@ class StudyCenterController extends AdminController
         }
         
         $status = Yii::$app->request->post('sc_status');
+        $reason = Yii::$app->request->post('sc_reason');
+        
         try {
            
             $model = StudyCenter::findByGuid($guid, [
@@ -345,7 +347,8 @@ class StudyCenterController extends AdminController
             if($result1 && $result2){
                 //$status = ($model->is_active == ModelCache::IS_ACTIVE_YES) ? ModelCache::IS_ACTIVE_NO : ModelCache::IS_ACTIVE_YES;
                 $model->is_active = $status;
-                $model->save(TRUE, ['is_active']);
+                $model ->status_reason_id = $reason;
+                $model->save(TRUE, ['is_active','status_reason_id']);
                 $log = new \common\models\StudyCenterLog;
                 $log->comments = $comments;
                 $log->status = $status;

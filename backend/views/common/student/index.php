@@ -16,7 +16,7 @@
     }
    
     $actionDropdown = '';
-    if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasOnDemandMakerRole()) {
+    if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasOnDemandMakerRole() ) {
    
        $role = Yii::$app->user->hasOnDemandMakerRole() ? 'maker' : '';
    
@@ -76,7 +76,8 @@
         . "<select class='chzn-select selectAction' data-role='$role'>"
         . "<option value=''>Select Action</option>"
         . "<option value='sendMessage'>Send Message</option>"
-        . "<option value='sendEmail'>Send Email</option>";
+        . "<option value='sendEmail'>Send Email</option>"
+        . "<option value='buldIdCard'>Bulk Id-Card</option>";
         
         // && Yii::$app->user->isForeignStudyCenter() - This conditon removed on Sep 28,2022
         if(!empty($searchModel->unpaid)){
