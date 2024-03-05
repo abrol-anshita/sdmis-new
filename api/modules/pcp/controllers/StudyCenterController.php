@@ -8,6 +8,7 @@
 
 namespace api\modules\pcp\controllers;
 
+use common\models\AcademicYear;
 use Yii;
 use common\models\StudyCenter;
 use common\models\caching\ModelCache;
@@ -46,8 +47,14 @@ class StudyCenterController extends BaseApiController
         $tmaRecievedNoOfSubjects = StudentSubject::findByStudyCenterId($studyCenterId, $tmaParams);
         $tmaParams['groupBy'] = 'student_subject.student_id';
         $tmaRecievedNoOfStudents = StudentSubject::findByStudyCenterId($studyCenterId, $tmaParams);
+        
+        $ongoingAcademicYear = AcademicYear::findOngoingAcademicYear();
+        $academicYearCode = date('Y');
+        if (!empty($ongoingAcademicYear)) {
+            $academicYearCode = $ongoingAcademicYear['code'];
+        }
 
-        $batches = PcpBatch::findByStudyCenterId($studyCenterId, ['resultCount' => ModelCache::RETURN_ALL]);
+        $batches = PcpBatch::findByStudyCenterId($studyCenterId, ['resultCount' => ModelCache::RETURN_ALL, 'academicYearCode' => $academicYearCode]);
 
         $batchData = [];
         foreach ($batches as $bk => $batch) {
