@@ -289,6 +289,16 @@ class RegistrationForm extends \yii\base\Model
             }, 'whenClient' => "function (attribute, value) {
                     return $('#registrationform-identity_type').val() === 'aadhar';
                 }"],
+            [['identity_no'], 'match', 'pattern' => '/\b6[0-9]{7}+$/', 'when' => function ($model) {
+                return $model->identity_type == 'angiveer_id_navy';
+            }, 'whenClient' => "function (attribute, value) {
+                    return $('#registrationform-identity_type').val() === 'angiveer_id_navy';
+                }"],
+            [['identity_no'], 'match', 'pattern' => '/\b6[0-9]{7}+$/', 'when' => function ($model) {
+                return $model->identity_type == 'angiveer_id_airforce';
+            }, 'whenClient' => "function (attribute, value) {
+                    return $('#registrationform-identity_type').val() === 'angiveer_id_airforce';
+                }"],
             // Second Step validation 'permanent_house_no', 'permanent_street', 'correspondence_house_no', 'correspondence_street', 
             [[
                 'name', 'father_name', 'mother_name', 'date_of_birth',  'gender', 'course_code',
