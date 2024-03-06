@@ -346,7 +346,6 @@ class RegistrationForm extends \yii\base\Model
             [['is_ai_register', 'is_api'], 'integer'],
             [['study_center_id'], 'integer'],
             [['mobile_no'], 'string', 'max' => 10],
-            [['identity_no'],'string','max' => 7],
             [['aadhaar_no', 'enrollment_no'], 'string', 'max' => 12],
             [['reference_no'], 'string'],
             [['date_of_birth'], 'date', 'format' => 'php:d-m-Y'],
