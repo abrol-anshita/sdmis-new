@@ -686,6 +686,13 @@ RegistrationController.CreateUpdate = (function ($) {
             }
             
             var identityType = $('#registrationform-identity_type').val();
+             if((identityType === 'angiveer_id_airforce') || (identityType === 'angiveer_id_navy') ){
+                  var uid = $('#registrationform-identity_no').val();
+                  if (uid.length != 7) {
+                    bootbox.alert('Identity No. is not invalid.');
+                    return;
+                }
+             }
             if(identityType === 'aadhar'){
                 var uid = $('#registrationform-identity_no').val();
                 if(!uid){
