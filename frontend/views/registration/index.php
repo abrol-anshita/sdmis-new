@@ -138,7 +138,7 @@ $form = ActiveForm::begin([
                                                     ->label('<span class="is__form__label--title">Other Identity Document Name</span>');
                                             ?>
                                         </div>
-                                        <?php if($model->is_special_category == Student::AGNIVEER_ID_NAVY || $model->is_special_category == Student::AGNIVEER_ID_AIRFORCE) { ?>
+                                        <?php if(($model->is_special_category == Student::AGNIVEER_ID_NAVY) || ($model->is_special_category == Student::AGNIVEER_ID_AIRFORCE)) { ?>
                                         <div class="col-12 col-md-4">
                                             <?=
                                                     $form->field($model, 'identity_no', [
