@@ -289,7 +289,7 @@ class RegistrationForm extends \yii\base\Model
             }, 'whenClient' => "function (attribute, value) {
                     return $('#registrationform-identity_type').val() === 'aadhar';
                 }"],
-            [['identity_no'],'match', 'pattern' => '/(6\d{6})/', 'when' => function ($model) {
+            [['identity_no'],'match', 'pattern' => '/^([6]\d{6})$/', 'when' => function ($model) {
                 return $model->identity_type == 'angiveer_id_navy';
             }, 'whenClient' => "function (attribute, value) {
                     return $('#registrationform-identity_type').val() === 'angiveer_id_navy';
@@ -300,7 +300,7 @@ class RegistrationForm extends \yii\base\Model
                     return $('#registrationform-identity_type').val() === 'angiveer_id_navy';
                 }"],
 
-            [['identity_no'], 'match', 'pattern' => '/(6\d{6})/', 'when' => function ($model) {
+            [['identity_no'], 'match', 'pattern' => '/^([6]\d{6})$/', 'when' => function ($model) {
                 return $model->identity_type == 'angiveer_id_airforce';
             }, 'whenClient' => "function (attribute, value) {
                     return $('#registrationform-identity_type').val() === 'angiveer_id_airforce';
