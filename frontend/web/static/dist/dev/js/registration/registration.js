@@ -691,6 +691,10 @@ RegistrationController.CreateUpdate = (function ($) {
                   if (uid.length != 7) {
                     bootbox.alert('Identity No. is not invalid.');
                     return;
+                    }
+                if(!uid){
+                    bootbox.alert('Please enter Identity number.');
+                    return;
                 }
              }
             if(identityType === 'aadhar'){
