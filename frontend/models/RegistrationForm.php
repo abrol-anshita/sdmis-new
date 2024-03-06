@@ -289,12 +289,12 @@ class RegistrationForm extends \yii\base\Model
             }, 'whenClient' => "function (attribute, value) {
                     return $('#registrationform-identity_type').val() === 'aadhar';
                 }"],
-            [['identity_no'], 'match', 'pattern' => '/\b6[0-9]{6}+$/', 'when' => function ($model) {
+            [['identity_no'],'match', 'pattern' => '/(6\d{6})/', 'when' => function ($model) {
                 return $model->identity_type == 'angiveer_id_navy';
             }, 'whenClient' => "function (attribute, value) {
                     return $('#registrationform-identity_type').val() === 'angiveer_id_navy';
                 }"],
-            [['identity_no'], 'match', 'pattern' => '/\b6[0-9]{6}+$/', 'when' => function ($model) {
+            [['identity_no'], 'match', 'pattern' => '/(6\d{6})/', 'when' => function ($model) {
                 return $model->identity_type == 'angiveer_id_airforce';
             }, 'whenClient' => "function (attribute, value) {
                     return $('#registrationform-identity_type').val() === 'angiveer_id_airforce';
@@ -346,6 +346,7 @@ class RegistrationForm extends \yii\base\Model
             [['is_ai_register', 'is_api'], 'integer'],
             [['study_center_id'], 'integer'],
             [['mobile_no'], 'string', 'max' => 10],
+            [['identity_no'],'string','max' => 7],
             [['aadhaar_no', 'enrollment_no'], 'string', 'max' => 12],
             [['reference_no'], 'string'],
             [['date_of_birth'], 'date', 'format' => 'php:d-m-Y'],
