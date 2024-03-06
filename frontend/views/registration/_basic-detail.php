@@ -667,13 +667,23 @@ $form = ActiveForm::begin([
                                     <div class="is__form white--bg">
                                         <div class="row">
                                             <div class="col-12 col-md-6">
-                                                <?=
+                                                <?php if($model->is_special_category == Student::AGNIVEER_ID_AIRFORCE || Student::AGNIVEER_ID_ARMY || Student::AGNIVEER_ID_NAVY) { ?>
+                                                <?=                                    
+                                                        $form->field($model, 'trade_id', [
+                                                            'template' => "{label}\n <div class=''>{input} </div> \n{hint}\n{error}",
+                                                            'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
+                                                        ->dropDownList(Trade::getTradeDropdown($model->course_code, ['tradeGroup'=> Trade::tradeMapping()[$model->is_special_category]]), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Stream'])
+                                                        ->label('<span class="is__form__label--title">Stream</span>');
+                                                ?>
+                                                    <?php } else { ?>
+                                                <?=                                    
                                                         $form->field($model, 'trade_id', [
                                                             'template' => "{label}\n <div class=''>{input} </div> \n{hint}\n{error}",
                                                             'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
                                                         ->dropDownList(Trade::getTradeDropdown($model->course_code, ['tradeGroup'=> Trade::tradeMapping()[$model->is_special_category]]), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Trade'])
                                                         ->label('<span class="is__form__label--title">Trade</span>');
                                                 ?>
+                                                <?php } ?>
                                             </div>
                                         </div>
                                     </div>
