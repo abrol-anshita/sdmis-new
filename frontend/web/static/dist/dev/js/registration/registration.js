@@ -700,6 +700,7 @@ RegistrationController.CreateUpdate = (function ($) {
                 }
             }
             
+            var identityType = $('#registrationform-identity_type').val();
             if(identityType === 'aadhar'){
                 var uid = $('#registrationform-identity_no').val();
                 if(!uid){
