@@ -178,7 +178,7 @@ return [
     'update.examai.password' => "https://examsapi.nios.ac.in/v1/user/update-password",
     'exam.centre.details' => "https://examsapi.nios.ac.in/v1/exam-center/get-name",
     'public.exam.label' => 'Apr/May 2024',
-    'public.exam.hallticketlabel' => 'Oct/Nov 2023',
+    'public.exam.hallticketlabel' => 'March 2024',
     'public.exam.year' => '2023',
     'public.exam.block' => '12',
     'hall.ticket.theory' => false,
