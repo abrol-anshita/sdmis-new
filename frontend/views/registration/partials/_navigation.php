@@ -516,7 +516,7 @@ use common\models\Student;
                                                 </li>
                                                <li>
                                                     <a href="<?= Url::toRoute(['/search']) ?>" target="_blank">
-                                                    Hall Ticket (Oct/Nov 2023) 
+                                                    Hall Ticket (March 2024) 
                                                     </a>
                                                 </li>  
                                                 <!-- <li>
