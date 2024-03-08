@@ -187,11 +187,20 @@ $ip_address = \components\Helper::GetUserIp();
                                         <tr>
                                             <td valign="top" colspan="3"><div style="height:3mm"></div></td>
                                         </tr>
-                                        <?php if($student['course'] == 'Senior Secondary'): ?>
+                                        <?php if($student['course'] == 'Senior Secondary'): 
+                                        if($passingMonth == 12){
+                                            $passingMonth = 'OCT';
+                                        }elseif($passingMonth == 11){
+                                            $passingMonth = 'APRIL';
+                                        }else{
+                                            $passingMonth;
+                                        }
+                                             
+                                            ?>
                                          <tr>
                                             <td valign="top" style="width:25%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt;">X Passing Month & Year</td>
                                             <td valign="top"  align="left" style="width:4%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt;"> :</td>
-                                            <td valign="top"  style="width:71%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt; text-transform:uppercase;"><?= $passingMonth ." ".$passingYear ?></td>
+                                            <td valign="top"  style="width:71%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt; text-transform:uppercase;"><?= $passingMonth ." - ".$passingYear ?></td>
                                         </tr> 
                                         <?php endif; ?>
                                         
@@ -262,7 +271,7 @@ $ip_address = \components\Helper::GetUserIp();
                     </td>
                 </tr>
                 <?php endif; ?>
-                <?php if (!empty($restrictedSubjects)): ?>
+                <!-- </?php if (!empty($restrictedSubjects)): ?>
                 <tr>
                     <td style="padding-top:5mm; padding-bottom:4mm"><table  cellspacing="0" style="width:100%;  border: solid 0.264583333mm #000000;">
                             <tr>
@@ -270,13 +279,13 @@ $ip_address = \components\Helper::GetUserIp();
                                 <td align="center" style="width:40%; text-align: left; border-left: solid 0.264583333mm #000000; font-size:9pt;  font-weight:bold; padding:2mm; font-weight:bold;">Subject Name</td>
                                 <td align="center" style="width:22%; text-align: left; border-left: solid 0.264583333mm #000000; font-size:9pt;  font-weight:bold; padding:2mm; font-weight:bold;">Restricted Category</td>
                             </tr>
-                                <?php foreach ($restrictedSubjects as $key => $val): ?>
+                                </?php foreach ($restrictedSubjects as $key => $val): ?>
                                     <tr>
-                                        <td align="center" style="  font-size:9pt; border-top: solid 0.264583333mm #000000; padding:2mm; text-align:center;"><?php $data = explode('-', $val['name']); echo $data[0] ?></td>
-                                        <td align="left" style="border-top: solid 0.264583333mm #000000; text-align: left; font-size:9pt; padding:2mm; border-left: solid 0.264583333mm #000000;"><?= $val['name'] ?></td>
-                                        <td align="left" style="border-top: solid 0.264583333mm #000000; text-align: left; font-size:9pt; padding:2mm; border-left: solid 0.264583333mm #000000;"><?= $val['restricted_category'] ?></td>
+                                        <td align="center" style="  font-size:9pt; border-top: solid 0.264583333mm #000000; padding:2mm; text-align:center;"></?php $data = explode('-', $val['name']); echo $data[0] ?></td>
+                                        <td align="left" style="border-top: solid 0.264583333mm #000000; text-align: left; font-size:9pt; padding:2mm; border-left: solid 0.264583333mm #000000;"></?= $val['name'] ?></td>
+                                        <td align="left" style="border-top: solid 0.264583333mm #000000; text-align: left; font-size:9pt; padding:2mm; border-left: solid 0.264583333mm #000000;"></?= $val['restricted_category'] ?></td>
                                     </tr>
-                                <?php endforeach;?>
+                                </?php endforeach;?>
                         </table>
                     </td>
                 </tr>
@@ -286,7 +295,7 @@ $ip_address = \components\Helper::GetUserIp();
                 <tr>
                     <td align="center" style="padding-bottom:1mm; text-align:left; font-size:9pt;">1-admission_expire, 2-less than 2 year gap, 3-subject not eligible in this exam session, 4-more than one subject on a day</td>
                 </tr>
-                <?php endif; ?>
+                </?php endif; ?> -->
                 <tr>
                     <td align="center" style="padding-bottom:1mm; text-align:left; font-size:10pt; font-weight:bold; color:#000">Important Instructions</td>
                 </tr>
