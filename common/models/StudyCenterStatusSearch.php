@@ -5,14 +5,14 @@ namespace common\models;
 use Yii;
 use yii\base\Model;
 use yii\data\ActiveDataProvider;
-use common\models\StudyCenterUpdateRequest;
+use common\models\StudyCenterStatus;
 
 /**
- * Description of StudyCenterUpdateRequestSearch
+ * Description of StudyCenterStatusSearch
  *
  * @author Jasbeer Singh
  */
-class StudyCenterUpdateRequestSearch extends StudyCenterUpdateRequest
+class StudyCenterStatusSearch extends StudyCenterStatus
 {
     /**
      * @inheritdoc

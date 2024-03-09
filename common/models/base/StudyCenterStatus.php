@@ -5,12 +5,12 @@ namespace common\models\base;
 use Yii;
 
 /**
- * This is the model class for table "study_center_update_request".
+ * This is the model class for table "study_center_status".
  *
  * @property int $id
  * @property string $guid
  * @property int $study_center_id
- * @property int $study_center_status
+ * @property int $status
  * @property int $status_reason_id
  * @property string|null $comments
  * @property int|null $is_approved
@@ -24,14 +24,14 @@ use Yii;
  * @property ListType $statusReason
  * @property StudyCenter $studyCenter
  */
-class StudyCenterUpdateRequest extends \yii\db\ActiveRecord
+class StudyCenterStatus extends \yii\db\ActiveRecord
 {
     /**
      * {@inheritdoc}
      */
     public static function tableName()
     {
-        return 'study_center_update_request';
+        return 'study_center_status';
     }
 
     /**
@@ -40,9 +40,9 @@ class StudyCenterUpdateRequest extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [['guid', 'study_center_id', 'study_center_status', 'status_reason_id', 'created_by'], 'required'],
-            [['study_center_id', 'study_center_status', 'status_reason_id', 'is_approved', 'created_by', 'modified_by', 'created_on', 'modified_on'], 'integer'],
-            [['guid'], 'string', 'max' => 40],
+            [['guid', 'study_center_id', 'status', 'status_reason_id', 'created_by'], 'required'],
+            [['study_center_id', 'status', 'status_reason_id', 'is_approved', 'created_by', 'modified_by', 'created_on', 'modified_on'], 'integer'],
+            [['guid'], 'string', 'max' => 36],
             [['comments'], 'string', 'max' => 1000],
             [['guid'], 'unique'],
             [['created_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::class, 'targetAttribute' => ['created_by' => 'id']],
@@ -61,7 +61,7 @@ class StudyCenterUpdateRequest extends \yii\db\ActiveRecord
             'id' => 'ID',
             'guid' => 'Guid',
             'study_center_id' => 'Study Center ID',
-            'study_center_status' => 'Study Center Status',
+            'status' => 'Status',
             'status_reason_id' => 'Status Reason ID',
             'comments' => 'Comments',
             'is_approved' => 'Is Approved',

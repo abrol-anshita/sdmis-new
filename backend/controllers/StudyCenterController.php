@@ -13,7 +13,7 @@ use common\models\StudyCenterNotification;
 use components\Security;
 use Exception;
 use common\models\AuthItem;
-use common\models\StudyCenterUpdateRequest;
+use common\models\StudyCenterStatus;
 
 /**
  * Description of RegionalCenterController
@@ -396,7 +396,7 @@ class StudyCenterController extends AdminController
                 throw new  \components\exceptions\AppException("Invalid Study Center!");
             }
             $this->__validateAccess($model);
-            $request = new StudyCenterUpdateRequest();
+            $request = new StudyCenterStatus();
             $request->comments = $comments;
             $request->study_center_id = $model->id;
             $request->study_center_status = $status;
@@ -420,7 +420,7 @@ class StudyCenterController extends AdminController
         if (!Yii::$app->user->can(AuthItem::STUDY_CENTRE_UPDATE_REQUEST)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
-        $searchModel = new \common\models\StudyCenterUpdateRequestSearch();
+        $searchModel = new \common\models\StudyCenterStatusSearch();
         $searchModel->regional_center_code = $this->regionalCode;
         $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
         return $this->render('status-update-request-summary', [
@@ -434,7 +434,7 @@ class StudyCenterController extends AdminController
         if (!Yii::$app->user->can(AuthItem::STUDY_CENTRE_UPDATE_REQUEST)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
-        $statusUpdateRequestModel = StudyCenterUpdateRequest::findByGuid($guid, ['resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
+        $statusUpdateRequestModel = StudyCenterStatus::findByGuid($guid, ['resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
         // print_r($statusUpdateRequestModel);die;
         return $this->render('view-status-update-request', [
             'model' => $statusUpdateRequestModel,
@@ -459,7 +459,7 @@ class StudyCenterController extends AdminController
         
         try {
            
-            $requestModel = StudyCenterUpdateRequest::findByGuid($guid, [
+            $requestModel = StudyCenterStatus::findByGuid($guid, [
                 'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
             ]);
             
@@ -467,7 +467,7 @@ class StudyCenterController extends AdminController
                 throw new  \components\exceptions\AppException("Invalid Study Center Request!");
             }
 
-            if ($action == StudyCenterUpdateRequest::REQUEST_APPROVED) {
+            if ($action == StudyCenterStatus::REQUEST_APPROVED) {
                 $model = StudyCenter::findById($requestModel->study_center_id, [
                     'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
                 ]);

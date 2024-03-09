@@ -2,14 +2,14 @@
 
 namespace common\models;
 use Yii;
-use common\models\base\StudyCenterUpdateRequest as BaseStudyCenterUpdateRequest;
+use common\models\base\StudyCenterStatus as BaseStudyCenterStatus;
 
 /**
- * Description of Study Center Update Request
+ * Description of Study Center Status
  *
  * @author Jasbeer Singh
  */
-class StudyCenterUpdateRequest extends BaseStudyCenterUpdateRequest
+class StudyCenterStatus extends BaseStudyCenterStatus
 {
     
     const STATUS_ACTIVE = 1;
