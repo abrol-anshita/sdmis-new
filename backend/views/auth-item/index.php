@@ -9,8 +9,9 @@ $this->title = 'User Role Manager';
 
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
 
-$this->params['breadcrumb'][] = ['label' => Yii::t('app', 'breadcrumb.dashboard'), 'url' => Url::toRoute(['home/index'])];
-$this->params['breadcrumb'][] = ['label' => 'Roles',  'class' => 'active'];
+$this->params['breadcrumb'][] = ['label' => 'Dashboard', 'url' => Url::toRoute(['home/index'])];
+$this->params['breadcrumb'][] = ['label' => 'User Roles',  'class' => 'active'];
+$this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-search', 'url' => "javascript:;", 'class' => 'js-searchBreadcrumb'];
 $this->params['breadcrumbMenu'][] = ['label' => 'Create', 'icon' => 'fa fa-plus', 'url' => Url::toRoute(['/auth-item/create'])];
 
 ?>
@@ -22,14 +23,15 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Create', 'icon' => 'fa fa-plus'
   <section class="adm-c-tableGrid  adm-c-tableGrid-xs design2">
     <div class="adm-c-tableGrid__wrapper">
       <div class="adm-c-tableGrid__wrapper__head">
-        <div class="adm-c-sectionHeader adm-c-sectionHeader-xs design3">
-          <div class="adm-c-sectionHeader__container">
-            <div class="adm-c-sectionHeader__label">
-              <div class="adm-c-sectionHeader__label__title fs16__medium"><?= $this->title ?></div>
-            </div>
+        <?= $this->render('partials/_search-form.php', ['model' => $searchModel]) ?>
+      </div>
+      <!-- <div class="adm-c-sectionHeader adm-c-sectionHeader-xs design3">
+        <div class="adm-c-sectionHeader__container">
+          <div class="adm-c-sectionHeader__label">
+            <div class="adm-c-sectionHeader__label__title fs16__medium"></?= $this->title ?></div>
           </div>
         </div>
-      </div>
+      </div> -->
       <div class="adm-c-tableGrid__container">
         <div class="adm-c-tableGrid__box table-responsive withScroll">
           <?php

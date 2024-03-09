@@ -16,7 +16,7 @@
     }
    
     $actionDropdown = '';
-    if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasOnDemandMakerRole()) {
+    if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasOnDemandMakerRole() ) {
    
        $role = Yii::$app->user->hasOnDemandMakerRole() ? 'maker' : '';
    
@@ -76,7 +76,8 @@
         . "<select class='chzn-select selectAction' data-role='$role'>"
         . "<option value=''>Select Action</option>"
         . "<option value='sendMessage'>Send Message</option>"
-        . "<option value='sendEmail'>Send Email</option>";
+        . "<option value='sendEmail'>Send Email</option>"
+        . "<option value='buldIdCard'>Bulk Id-Card</option>";
         
         // && Yii::$app->user->isForeignStudyCenter() - This conditon removed on Sep 28,2022
         if(!empty($searchModel->unpaid)){
@@ -117,7 +118,7 @@
         if(Yii::$app->session->has("_pageSize")) {
         $selectPages =  Yii::$app->session->get("_pageSize");
         }
-        $pages = [20,50,100,500];
+        $pages = [20,50,100,200,500];
     ?>
 <div class="adm-c-mainContainer">
     <section class="adm-c-tableGrid  adm-c-tableGrid-xs design2">
@@ -380,7 +381,7 @@
                                     'visible' => (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()),
                                     'sortLinkOptions' => ['class' => 'sort'],
                                     'value' => function ($model) {
-                                        return $model->mobile_no;
+                                        return \components\Helper::mask($model->mobile_no, 0, 7);
                                     },
                                 ],
                                 [

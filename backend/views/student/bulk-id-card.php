@@ -4,7 +4,7 @@ use yii\helpers\ArrayHelper;
 use common\models\Course;
 use components\Security;
 
-$academicYearList = common\models\AcademicYear::getAllAcademicYears();
+//$academicYearList = common\models\AcademicYear::getAllAcademicYears();
 $blockList = \common\models\Block::getBlockStreamDropdown();
 $mediumList = \common\models\Medium::getStudyMediumDropdown();
 $courseList = \common\models\Course::getCourseDropdown();
@@ -96,7 +96,7 @@ size:portrait;
                         <td style="width: 15%;" valign="middle" height="53" align="center"><img align="center" src="<?= Yii::$app->params['staticHttpPath']?>/dist/pdf/images/nios-logo.png" /></td>
                         <td style="width: 70%;" valign="middle" height="53" align="left"><div style="color:#32327f; font-size:10pt; text-align:center; font-weight:bold;">National Institute of Open Schooling</div>
                             <div style="color:#d92600; font-size:8.5pt; text-align:center; font-weight:bold;">
-                                Academic Year <?= (isset($academicYearList[$model['detail']['academic_year_code']])) ? $academicYearList[$model['detail']['academic_year_code']] : '' ?>
+                                Academic Year <?= (isset($model['detail']['academic_year_code'])) ? $model['detail']['academic_year_code'] : '' ?>
                                 <?php 
                                     if(ArrayHelper::isIn($model['detail']['stream_code'], [Stream::STREAM_3CODE,Stream::STREAM_4CODE])) {
                                         echo '(On-Demand)';
@@ -318,7 +318,7 @@ size:portrait;
                                         </td>
                                         <td style="width: 32%;  font-size:10pt;  color:#000" valign="top" align="left">
                                         <div style="width:120px; padding-top:2mm; text-align:center;">
-                                          <img align="center" src="<?= yii\helpers\Url::toRoute(['/student/qrcode', 'params' => $model['qrParams']]);?>"  width="100" height="100" class="code"/> 
+                                          <img align="center" src="../static/dist/images/new_qrcode.jpeg"  width="100" height="100" class="code"/> 
                                         </div>
                                         </td>
 

@@ -148,22 +148,22 @@ class PcpCalendar extends BasePcpCalendar
             throw new \components\exceptions\AppException('Hall ticket can not be printed as no photo found');
         }
        
-        $activeBlock = Block::getActiveBlockDate(Stream::STREAM_1CODE);
-        $activeBlockCode = isset($activeBlock['block_code']) ? $activeBlock['block_code'] : $activeBlock;
-        $blockCode = ($activeBlockCode == Block::STREAM_1BLOCK_2_CODE) ?  Block::STREAM_1BLOCK_1_CODE : Block::STREAM_1BLOCK_2_CODE;
-        if($blockCode == Block::STREAM_1BLOCK_2_CODE){
-            $academicYear = $activeBlock['academic_year_code'] - 1;
-        }else{
-            $academicYear = $activeBlock['academic_year_code'];
-        }
+        // $activeBlock = Block::getActiveBlockDate(Stream::STREAM_1CODE);
+        // $activeBlockCode = isset($activeBlock['block_code']) ? $activeBlock['block_code'] : $activeBlock;
+        // $blockCode = ($activeBlockCode == Block::STREAM_1BLOCK_2_CODE) ?  Block::STREAM_1BLOCK_1_CODE : Block::STREAM_1BLOCK_2_CODE;
+        // if($blockCode == Block::STREAM_1BLOCK_2_CODE){
+        //     $academicYear = $activeBlock['academic_year_code'] - 1;
+        // }else{
+        //     $academicYear = $activeBlock['academic_year_code'];
+        // }
         $queryParams = [
             'selectCols' => [
                 'pcp_calendar.*',
                 new \yii\db\Expression('GROUP_CONCAT( DATE_FORMAT(`date`, "%d-%m-%Y") SEPARATOR ", ") as batchDates ') 
             ],
             'joinPcpBatchStudent' => 'innerJoin',
-            'academicYearCode' => $academicYear,
-            'blockCode' => $blockCode,
+            'academicYearCode' => $model->academic_year_code,
+            'blockCode' => $model->block_code,
             'joinPcpBatch' => 'innerJoin',
             'pcpBatchStudentId' => $model->id,
             'sortBy' => [

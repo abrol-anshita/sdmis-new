@@ -289,6 +289,16 @@ class RegistrationForm extends \yii\base\Model
             }, 'whenClient' => "function (attribute, value) {
                     return $('#registrationform-identity_type').val() === 'aadhar';
                 }"],
+            [['identity_no'],'match', 'pattern' => '/^([6]\d{6})$/', 'when' => function ($model) {
+                return $model->identity_type == 'angiveer_id_navy';
+            }, 'whenClient' => "function (attribute, value) {
+                    return $('#registrationform-identity_type').val() === 'angiveer_id_navy';
+                }"],
+            [['identity_no'], 'match', 'pattern' => '/^([6]\d{6})$/', 'when' => function ($model) {
+                return $model->identity_type == 'angiveer_id_airforce';
+            }, 'whenClient' => "function (attribute, value) {
+                    return $('#registrationform-identity_type').val() === 'angiveer_id_airforce';
+                }"],
             // Second Step validation 'permanent_house_no', 'permanent_street', 'correspondence_house_no', 'correspondence_street', 
             [[
                 'name', 'father_name', 'mother_name', 'date_of_birth',  'gender', 'course_code',
@@ -312,6 +322,11 @@ class RegistrationForm extends \yii\base\Model
                     return $model->is_special_category == Student::SPECIAL_CATEGORY_ITI;
                 }, 'message' => 'Please select one trade', 'on' => self::SCENARIO_SECOND_STEP
             ],
+             [
+                'trade_id', 'required', 'when' => function ($model) {
+                    return (in_array($model->is_special_category,[ Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY, Student::SPECIAL_CATEGORY_AGNIVEER_ID_AIRFORCE, Student::SPECIAL_CATEGORY_AGNIVEER_ID_NAVY]) && $model->course_code == \common\models\Course::SENIOR_SECONDARY);
+                }, 'message' => 'Please select one trade', 'on' => self::SCENARIO_SECOND_STEP
+            ],
             [
                 'email', 'required', 'when' => function ($model) {
                     return $model->validate_otp == 1;
@@ -331,6 +346,7 @@ class RegistrationForm extends \yii\base\Model
             [['is_ai_register', 'is_api'], 'integer'],
             [['study_center_id'], 'integer'],
             [['mobile_no'], 'string', 'max' => 10],
+         //  [['identity_no'],'integer','max' => 7],
             [['aadhaar_no', 'enrollment_no'], 'string', 'max' => 12],
             [['reference_no'], 'string'],
             [['date_of_birth'], 'date', 'format' => 'php:d-m-Y'],
@@ -645,7 +661,7 @@ class RegistrationForm extends \yii\base\Model
     {
         if(isset($_GET['special_category']) && ($_GET['special_category'] == Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY)){
             return [
-                Student::AGNIVEER_ID_ARMY => 'Agniveer Id - Army',
+               'aadhar' => 'Aadhaar',
             ];
         }  
         elseif(isset($_GET['special_category']) && ($_GET['special_category'] == Student::SPECIAL_CATEGORY_AGNIVEER_ID_NAVY)){
@@ -702,7 +718,7 @@ class RegistrationForm extends \yii\base\Model
     public static function getAgniveerIdArmyType()
     {
         return [
-            Student::AGNIVEER_ID_ARMY => 'Agniveer Id Army'
+           'aadhar' => 'Aadhaar'
         ];
     }
     
@@ -1381,7 +1397,7 @@ class RegistrationForm extends \yii\base\Model
             }
         }
 
-        if($student->is_special_category == Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY){
+        if(in_array($student->is_special_category, [Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY, Student::SPECIAL_CATEGORY_AGNIVEER_ID_NAVY, Student::SPECIAL_CATEGORY_AGNIVEER_ID_AIRFORCE])){
            $student->form_step = 2;
         }
         if (date('Y-m-d H:i:s') < Stream::STREAM1_BLOCK1_ENDTIME_KERALA && $student->state_code == State::KERALA_STATE && $student->cros_state_code == State::KERALA_STATE && $student->stream_code == Stream::STREAM_1CODE && $student->block_code == 2) {
@@ -2484,10 +2500,10 @@ class RegistrationForm extends \yii\base\Model
         }
     }
     
-    public function loadAgniveerData()
+    public function loadAgniveerData($type)
     {
         $studyCenterData = \common\models\StudyCenter::find()->where([
-            'study_center_type' => \common\models\StudyCenter::TYPE_AGNIVEER_ARMY,
+            'study_center_type' => $type,
            // 'command_id' => Yii::$app->student->identity->command_id
         ])->andWhere('study_center.district_code is not NULL')->asArray()->one();
         if (!empty($studyCenterData)) {

@@ -5,6 +5,7 @@ use yii\base\Model;
 use yii\base\InvalidParamException;
 use common\models\User;
 use components\Helper;
+use Yii;
 
 /**
  * Password reset form
@@ -60,6 +61,7 @@ class ResetPasswordForm extends Model
     {
         return [
             [['password', 'confirm_password'], 'required'],
+            [['google_recapcha_response'], 'string'],
             ['password', 'match', 'pattern' => Helper::passwordRegex(), 'message' => 'Password must be 8 character long, contain at least one lower and upper case character, one special character and a digit.'],
             ['confirm_password', 'compare', 'compareAttribute' => 'password'],
         ];

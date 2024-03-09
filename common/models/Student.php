@@ -82,8 +82,8 @@ class Student extends BaseStudent implements IdentityInterface
     const SPECIAL_CATEGORY_CORRECTION_HOME = 16;
     const SPECIAL_CATEGORY_KARNATAKA_GRAM_PANCHAYAT_PROJECT = 17;
     const SPECIAL_CATEGORY_AGNIVEER_ID_ARMY = 18;
-    const SPECIAL_CATEGORY_AGNIVEER_ID_NAVY = 19;
-    const SPECIAL_CATEGORY_AGNIVEER_ID_AIRFORCE = 20;
+    const SPECIAL_CATEGORY_AGNIVEER_ID_NAVY = 20;
+    const SPECIAL_CATEGORY_AGNIVEER_ID_AIRFORCE = 19;
     const SPECIAL_CATEGORY_ITI_ODISHA = 21;
     const IS_TOC_YES = 1;
     const IS_TOC_NO = 0;
@@ -996,7 +996,7 @@ class Student extends BaseStudent implements IdentityInterface
         if (strpos($rawSql, $string) !== false) {
              throw new \components\exceptions\AppException('Student dob parameter empty case.');
         }
-         //print_R($rawSql);die;
+        // print_R($rawSql);die;
         // if (isset($params['printQ'])) {
         //     print_R($rawSql);die;
         // }

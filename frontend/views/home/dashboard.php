@@ -137,6 +137,10 @@ $this->title = 'Dashboard';
                                         </span>
                                         <span class="course-for"><?= common\models\Course::getNameByCode($studentModel->course_code) ?></span>
                                     </div>
+                                    <div>
+                                        <a href="https://sdmis.nios.ac.in/registration/home-notifications" target="_blank"><strong><span class="new--highlighterV2">Notifications</span></strong></a>
+                                    </div>&emsp;&emsp;&emsp;&emsp;
+                                    
                                     <div class="page__head-details">
                                         <?php if(!empty($studentModel->reference_no)): ?>
                                             <span class="ref-no">Ref No: <?= $studentModel->reference_no ?></span>
@@ -188,7 +192,7 @@ $this->title = 'Dashboard';
                                                                             <?= ' '.common\models\location\District::getName($studyCenterModel['district_code'])?>
                                                                             <?= ' - '.$studyCenterModel['pincode']?>
                                                                     </p>
-                                                                    <p><strong>Phone No:</strong> <?= $studyCenterModel['phone_no'] ?> <?= $studyCenterModel['mobile_no'] ?></p>
+                                                                    <p><strong>Phone No:</strong> <?= \components\Helper::mask($studyCenterModel['phone_no'],0,7) ?> <?= \components\Helper::mask($studyCenterModel['mobile_no'],0,7); ?></p>
                                                                     <p><strong>Email:</strong> <?= $studyCenterModel['email'] ?></p>
                                                                     <?php if(!empty($studentModel->tracking_no)): ?>
                                                                         <p><strong>Study Material Tracking Id:</strong> <?= $studentModel->tracking_no; ?></p>
@@ -507,7 +511,7 @@ $this->title = 'Dashboard';
                                         </div>
                                         <div class="counters__wrapper__main--tile__action">
                                             <ul>
-                                                <?php if($studentModel->stream_code == Stream::STREAM_1CODE && $studentModel->block_code == Block::BLOCK_2CODE && $studentModel->academic_year_code == AcademicYear::ACADEMIC_YEAR_2022): ?>
+                                                <?php if(!empty($studentModel->pcp_centre_id)): ?>
                                                     <li><a class="counters__wrapper__main--tile__action--item" href="<?= Url::toRoute(['/search/pcp-hall-ticket']) ?>" target="_blank"><span class="fa fa-eye"></span>Hall Ticket(PCP Batch)<span class="new--highlighterV2">New</span></a></li>
                                                 <?php endif; ?>
                                                     <li><a class="counters__wrapper__main--tile__action--item" target="_blank" href="<?= yii\helpers\Url::toRoute(['/home/view-pcp-detail'])?>"><span class="fa fa-eye"></span>View</a></li> 

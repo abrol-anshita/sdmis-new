@@ -141,8 +141,8 @@ class TmaController extends AppController
             'subjectCode' => $subjectCode, 
             'isToc' => StudentSubject::IS_TOC_NO,
             'resultFormat' => ModelCache::RETURN_TYPE_OBJECT, 
-            'inTmaAllocated' => [
-                StudentSubject::TMA_ALLOCATION_STATUS_PENDING,
+            'inTmaEvaluated' => [
+                StudentSubject::TMA_EVALUATION_STATUS_PENDING,
                 null
             ],
             'tmaReuploadCheckCondition' => [
@@ -157,7 +157,7 @@ class TmaController extends AppController
                     StudentSubject::TMA_UPLOADED_ONLINE_WITH_LATE_FEE, 
                 ]
             ],
-            'isTmaReUploadDateNull' => true
+            //'isTmaReUploadDateNull' => true
         ]); 
        
         if(empty($subjectModel)){
@@ -220,7 +220,8 @@ class TmaController extends AppController
         return $this->render('view-and-upload-tma',[
             'tmaPapers' => $tmaPapers,
             'model' => $model,
-            'tmaDueDate' => $blockData['tmaEndDate']
+            'tmaDueDate' => $blockData['tmaEndDate'],
+            'subjectModel' => $subjectModel
         ]);
         
     }
@@ -406,7 +407,7 @@ class TmaController extends AppController
                 ]
            ],
            'joinWithStudentSubject' => 'innerJoin' ,
-           'isTmaReUploadDateNull' => true
+           //'isTmaReUploadDateNull' => true
         ];
 
        $tmaPapers = \common\models\Tma::getAllTmaPapers($params);

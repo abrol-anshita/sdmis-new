@@ -12,6 +12,7 @@ use common\models\Trade;
 $this->title = 'Online Admission-NIOS';
 $this->registerJs('RegistrationController.createUpdate();');
 $filled_state = Yii::$app->session->get('filled_state');
+$agniveerCategories = [Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY, Student::SPECIAL_CATEGORY_AGNIVEER_ID_AIRFORCE, Student::SPECIAL_CATEGORY_AGNIVEER_ID_NAVY];
 $disableClassEl = '';
 $disableClass = '';
 $disableClassAddr = '';
@@ -48,6 +49,14 @@ if (!empty($model->nearest_post_office)) {
     }
 }
 
+$courseList = \common\models\Course::getCourseDropdown();
+
+if($model->is_special_category == Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY){
+    $courseList =  array(common\models\Course::SECONDARY => 'Secondary', common\models\Course::SENIOR_SECONDARY => 'Senior Secondary');
+} 
+if(in_array($model->is_special_category,[ Student::SPECIAL_CATEGORY_AGNIVEER_ID_NAVY, Student::SPECIAL_CATEGORY_AGNIVEER_ID_AIRFORCE])){
+     $courseList =  array(common\models\Course::SENIOR_SECONDARY => 'Senior Secondary');
+}
 
 ?>
 <?php
@@ -187,7 +196,7 @@ $form = ActiveForm::begin([
                                                         'template' => "{label}\n <div class=''>{input} </div> \n{hint}\n{error}",
                                                         'options' => ['class' => 'form-group'],
                                                         'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                                                    ->dropDownList(\common\models\Course::getCourseDropdown(), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Course'])
+                                                    ->dropDownList($courseList, ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Course'])
                                                     ->label('<span class="is__form__label--title">Course</span>');
                                                 ?>
                                             </div>
@@ -343,6 +352,7 @@ $form = ActiveForm::begin([
                                                             </div> 
                                                         </div>
                                                     </div>
+                                                    <?php if(!in_array($model->is_special_category, $agniveerCategories)):?>
                                                     <?php if ($postOfficeSelected) :
                                                      ?>
                                                     <div class="col-12 col-md-12">                                                        
@@ -358,6 +368,7 @@ $form = ActiveForm::begin([
                                                                 <button type="button" class="button button--small button--radius blue" name="button" onclick="$('#registrationform-permanent_pin_code').trigger('keyup')">Choose</button>
                                                             </span>
                                                         </label>
+                                                    <?php endif; ?>
                                                     <?php endif; ?>
                                                 </div>
                                             </div>
@@ -491,7 +502,7 @@ $form = ActiveForm::begin([
                                 </div>
                             </div>
                         </div>
-                    <?php if ($model->is_special_category != Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY) { ?>
+                    <?php if (!in_array($model->is_special_category, $agniveerCategories)) { ?>
                         <div class="card">
                             <div class="card-header is__accordion__header" id="headingThree">
                                 <h5 class="mb-0">
@@ -641,7 +652,7 @@ $form = ActiveForm::begin([
                             </div>
                         </div>  
                     <?php } ?>
-                    <?php if ($model->is_special_category == Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY && $model->course_code == Course::SENIOR_SECONDARY) { ?>
+                    <?php if (in_array($model->is_special_category, $agniveerCategories) && $model->course_code == Course::SENIOR_SECONDARY) { ?>
                         <div class="card">
                             <div class="card-header is__accordion__header" id="headingThree">
                                 <h5 class="mb-0">
@@ -656,12 +667,20 @@ $form = ActiveForm::begin([
                                     <div class="is__form white--bg">
                                         <div class="row">
                                             <div class="col-12 col-md-6">
-                                                <?=
+                                                <?php if($model->is_special_category == Student::AGNIVEER_ID_AIRFORCE || Student::AGNIVEER_ID_ARMY || Student::AGNIVEER_ID_NAVY) { 
+                                                        $prompt = 'Select Stream';
+                                                        $title = 'Stream';
+                                                    }else{
+                                                        $prompt = 'Select Trade';
+                                                        $title = 'Trade';
+                                                    }
+                                                ?>
+                                                <?=                                    
                                                         $form->field($model, 'trade_id', [
                                                             'template' => "{label}\n <div class=''>{input} </div> \n{hint}\n{error}",
                                                             'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                                                        ->dropDownList(Trade::getTradeDropdown($model->course_code, ['tradeGroup'=> Trade::TRADE_GROUP_ARMY]), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Trade'])
-                                                        ->label('<span class="is__form__label--title">Trade</span>');
+                                                        ->dropDownList(Trade::getTradeDropdown($model->course_code, ['tradeGroup'=> Trade::tradeMapping()[$model->is_special_category]]), ['class' => 'chzn-search chznSearchSingle', 'prompt' => $prompt])
+                                                        ->label('<span class="is__form__label--title">'.$title .'</span>');
                                                 ?>
                                             </div>
                                         </div>

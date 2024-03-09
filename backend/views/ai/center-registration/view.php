@@ -148,7 +148,7 @@ $this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
                         <li class="adm-c-readOnly__screen__container__list">
                             <div class="field-label">Mobile</div>
                         
-                            <div class="field-value"><?= $model->mobile_no ?></div>
+                            <div class="field-value"><?= \components\Helper::mask($model->mobile_no, 0, 7) ?></div>
                         </li>
                         <li class="adm-c-readOnly__screen__container__list">
                             <div class="field-label">STD Code</div>
@@ -158,7 +158,7 @@ $this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
                         <li class="adm-c-readOnly__screen__container__list">
                             <div class="field-label">Phone Number (School)</div>
                         
-                            <div class="field-value"><?= $model->phone_no ?></div>
+                            <div class="field-value"><?= \components\Helper::mask($model->phone_no,0,3) ?></div>
                         </li>
                     </ul>
                 </div>

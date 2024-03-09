@@ -21,7 +21,7 @@ $this->title = 'Regional Centers';
                                                                 <div class="center__content--leftblock">
                                                                     <h2><?= !empty($regionalCenter['head_name']) ? $regionalCenter['head_name'].',' : ''  ?><span><?= !empty($regionalCenter['designation']) ? $regionalCenter['designation'].',' : '' ?> <?= !empty($regionalCenter['area']) ? $regionalCenter['area'] : '' ?></span></h2>
                                                                     <p><?= !empty($regionalCenter['address']) ? $regionalCenter['address'] : '' ?></p>
-                                                                    <p><strong>Tel:M</strong> <?= $regionalCenter['mobile_no']. '/'. $regionalCenter['phone_no'] ?></p>
+                                                                    <p><strong>Tel:M</strong> <?= \components\Helper::mask($regionalCenter['mobile_no'],0,7). '/'. \components\Helper::mask($regionalCenter['phone_no'],0,7) ?></p>
                                                                     <p><strong>Fax:</strong> <?= $regionalCenter['fax_no'] ?></p>
                                                                     <p><strong>Email:</strong> <?= \components\Helper::emailMasking($regionalCenter['email']) ?> <?= !empty($regionalCenter['alternet_email']) ? '/'. \components\Helper::emailMasking($regionalCenter['alternet_email']) : ''?></p>
                                                                 </div>

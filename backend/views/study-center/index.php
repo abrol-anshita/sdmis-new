@@ -14,6 +14,7 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
 $this->registerJs('StudyCenterController.inactiveSC();');
 Yii::$app->session->set('backUrl', Url::current([], TRUE));
 $statusList = ['1' => 'Active', '0' =>'Inactive', '2' => 'Disaccrediated'];
+$aiReasonDropdown = common\models\ListType::getAiStatusReasonDropdown();
 $actions = '';
 if(Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()){
     $actions = '{update}{delete}{logs}{comment}{view}{password}';
@@ -74,14 +75,25 @@ $this->params['breadcrumbMenu'][] = ['label' => 'New', 'icon' => 'fa fa-plus', '
                                             ],
                                             [
                                                 'attribute' => 'is_active',
+                                                'label' => 'Change Status Request',
+                                                'format' => 'raw',
+                                                'filter' => false,
+                                                 'visible' => Yii::$app->user->hasRegionalCenterRole(),
+                                                'sortLinkOptions' => ['class' => 'sort'],
+                                                'value' => function ($model) {
+                                                    return Html::a("<span class='badge badge-info' ><span class='title'>Change Status Request</span> <i class='fa fa-spin fa-spinner spinner'></i></span>", "javascript:;", ['class' => 'updateStatusRequest', 'title' => 'Active','data-guid' => $model->guid, 'data-status' => $model->is_active, 'data-reason' => $model->status_reason_id]);
+                                                },
+                                            ],
+                                            [
+                                                'attribute' => 'is_active',
                                                 'label' => 'Change Status',
                                                 'format' => 'raw',
                                                 'filter' => false,
-                                                 'visible' => Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() ,
+                                                 'visible' => Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole(),
                                                 'sortLinkOptions' => ['class' => 'sort'],
                                                 'value' => function ($model) {
                                                     //if ($model->is_active == 1) {
-                                                        return Html::a("<span class='badge badge-info' ><span class='title'>Change Status</span> <i class='fa fa-spin fa-spinner spinner'></i></span>", "javascript:;", ['class' => 'updateStatus', 'title' => 'Active','data-guid' => $model->guid, 'data-status' => $model->is_active]);
+                                                        return Html::a("<span class='badge badge-info' ><span class='title'>Change Status</span> <i class='fa fa-spin fa-spinner spinner'></i></span>", "javascript:;", ['class' => 'updateStatus', 'title' => 'Active','data-guid' => $model->guid, 'data-status' => $model->is_active, 'data-reason' => $model->status_reason_id]);
 //                                                    }
 //                                                    elseif($model->is_active == 0) {
 //                                                        return Html::a("<span class='badge badge-danger'><span class='title'>Inactive</span> <i class='fa fa-spin fa-spinner spinner'></i></span>", 'javascript:;', ['class' => 'updateStatus', 'title' => 'Inactive','data-guid' => $model->guid]);
@@ -279,7 +291,10 @@ $this->params['breadcrumbMenu'][] = ['label' => 'New', 'icon' => 'fa fa-plus', '
                                                 },
                                             ],
                                             [
-                                                'attribute' => 'phone_no'
+                                                'attribute' => 'phone_no',
+                                                'value' => function ($model) {
+                                                    return \components\Helper::mask($model->phone_no, 0, 7);
+                                                },
                                             ],            
                                             [
                                                 'header' => 'ACTION',
@@ -364,7 +379,7 @@ $this->params['breadcrumbMenu'][] = ['label' => 'New', 'icon' => 'fa fa-plus', '
             </div>
         </div>
 </div>
-<div id="statusModal"  class="modal modal__wrapper fade" tabindex="-1" role="dialog"  aria-labelledby="gridSystemModalLabel">
+<div id="statusChangeRequestModal"  class="modal modal__wrapper fade" tabindex="-1" role="dialog"  aria-labelledby="gridSystemModalLabel">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">
@@ -386,6 +401,18 @@ $this->params['breadcrumbMenu'][] = ['label' => 'New', 'icon' => 'fa fa-plus', '
                         <?php endif; ?>
                     </select>
                 </div>
+                <p class="notyReason">Select Reason to Change</p>
+                <div class="form-group">
+                    <select class="chzn-select sc-reason">
+                        <option value="">Select Reason to Change</option>
+                        <?php if(!empty($aiReasonDropdown)): ?>
+                            <?php foreach ($aiReasonDropdown as $key => $val): ?>
+                               
+                                <option value="<?= $key ?>"><?= $val ?></option>
+                            <?php endforeach; ?>
+                        <?php endif; ?>
+                    </select>
+                </div>
                 <p class="notyMessage">Choose a reason to change the Status.</p>
                 <div class="form-group">
                     <textarea class="form-conrol comments" placeholder="Comments..."></textarea>
@@ -397,3 +424,4 @@ $this->params['breadcrumbMenu'][] = ['label' => 'New', 'icon' => 'fa fa-plus', '
             </div>
         </div>
     </div>
+</div>

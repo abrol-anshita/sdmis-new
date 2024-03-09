@@ -56,7 +56,7 @@
          <li class="adm-c-readOnly__screen__container__list">
             <div class="field-label">Mobile</div>
             <div class="field-value">   
-               <?= $model->student->mobile_no ?>
+               <?= \components\Helper::mask($model->student->mobile_no, 0, 7) ?>
             </div>
          </li>
           <li class="adm-c-readOnly__screen__container__list">

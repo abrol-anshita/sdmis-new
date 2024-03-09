@@ -460,7 +460,7 @@ use common\models\Student;
                                                        Agniveer - Army (<?= !empty($blockCode) && $blockCode == Block::BLOCK_1CODE ? 'APRIL' : 'OCT.' ?> <?= $academicYearCode + 1; ?>)
                                                     </a>
                                                 </li>
-<!--                                                <li>
+                                                <li>
                                                     <a href="<?=  Url::toRoute(['registration/index', 'stream_code' => Stream::STREAM_1CODE, 'block_code' => $blockCode, 'special_category' => Student::SPECIAL_CATEGORY_AGNIVEER_ID_NAVY]) ?>"> 
                                                        Agniveer - Navy (<?= !empty($blockCode) && $blockCode == Block::BLOCK_1CODE ? 'APRIL' : 'OCT.' ?> <?= $academicYearCode + 1; ?>)
                                                     </a>
@@ -469,7 +469,7 @@ use common\models\Student;
                                                     <a href="<?=  Url::toRoute(['registration/index', 'stream_code' => Stream::STREAM_1CODE, 'block_code' => $blockCode, 'special_category' => Student::SPECIAL_CATEGORY_AGNIVEER_ID_AIRFORCE]) ?>"> 
                                                        Agniveer - Airforce (<?= !empty($blockCode) && $blockCode == Block::BLOCK_1CODE ? 'APRIL' : 'OCT.' ?> <?= $academicYearCode + 1; ?>)
                                                     </a>
-                                                 </li>-->
+                                                 </li>
                                                     </ul> 
                                                 </li>
                                                
@@ -504,14 +504,19 @@ use common\models\Student;
                                                 <li class="">
                                                     <a href="<?= Url::toRoute(['/registration/exam-fa']); ?>"> Submit Exam Fee for Formative Assessment (FA)</a>
                                                 </li>
+                                                <li>
+                                                    <a href="<?= Url::toRoute(['/search/fa-hall-ticket']) ?>" target="_blank">
+                                                    Download Formative Assessment Hall Ticket
+                                                    </a>
+                                                </li> 
                                                 <li class="">
                                                     <a href="<?= Url::toRoute(['/registration/exam-fee-receipt']); ?>"> 
-                                                        Download Receipt
+                                                        Download Exam Fee Receipt
                                                     </a> 
                                                 </li>
                                                <li>
                                                     <a href="<?= Url::toRoute(['/search']) ?>" target="_blank">
-                                                    Hall Ticket (Oct/Nov 2023) 
+                                                    Practical Hall Ticket (March 2024) 
                                                     </a>
                                                 </li>  
                                                 <!-- <li>
@@ -747,11 +752,11 @@ use common\models\Student;
 
                                         </a> 
                                     </li>
-                                    <li class="">
-                                        <a href="<?= \Yii::$app->params['adminDomain'] ?>/auth/ai-uploaded-pcp-schedule-rc-wise-report" target="_blank" > 
+                                    <!-- <li class="">
+                                        <a href="</?= \Yii::$app->params['adminDomain'] ?>/auth/ai-uploaded-pcp-schedule-rc-wise-report" target="_blank" > 
                                             Study Centres Uploaded PCP Schedule
                                         </a> 
-                                    </li>
+                                    </li> -->
                                     <li class="">
 
                                         <a href="<?= \Yii::$app->params['adminDomain'] ?>/auth/rcwise-seats-allocated-and-utilized-report" target="_blank" > 

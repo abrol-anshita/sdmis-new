@@ -38,10 +38,11 @@ return [
     'email.fromEmail' => 'admin@nios.ac.in',
     
     'applicationEnv' => 'PROD',
-    'cacheBustingTimestamp' => '201912325', 
+    'cacheBustingTimestamp' => '2024030901', 
     'master.password' => 'ispl@nios!@12',
     
     'paginationLimit' => 100,
+    'paginationLimitStudent' => 20,
     
     'enabled.email.api' => 'awsSes', //sendGrid
     'aws.url.validity.minutes' => 10,
@@ -177,10 +178,10 @@ return [
     'update.examai.password' => "https://examsapi.nios.ac.in/v1/user/update-password",
     'exam.centre.details' => "https://examsapi.nios.ac.in/v1/exam-center/get-name",
     'public.exam.label' => 'Apr/May 2024',
-    'public.exam.hallticketlabel' => 'Oct/Nov 2023',
+    'public.exam.hallticketlabel' => 'March 2024',
     'public.exam.year' => '2023',
     'public.exam.block' => '12',
-    'hall.ticket.theory' => true,
+    'hall.ticket.theory' => false,
     'hall.ticket.practical' => true,
     'mime.type' => 'image/jpeg, image/png, image/x-png,image/gif, image/webp, image/tiff, image/svg+xml, application/pdf, application/octet-stream',
     'currencyApi' => 'https://api.exchangeratesapi.io/latest?base=USD',

@@ -26,11 +26,13 @@ class HallTicketForm extends \yii\base\Model
 
     const TYPE_THEORY = 1;
     const TYPE_PRACTICAL = 2;
+    const TYPE_FA = 3;
 
     public $enablePracticalHallTicket = TRUE;
     public $enableTheroyHallTicket = TRUE;
     
     const HALL_TICKET_URL = "https://examsapi.nios.ac.in/v1/student/index";
+    const FA_HALL_TICKET_URL = "https://examsapi.nios.ac.in/v1/student/fa-hall-ticket";
     const CENTER_DATA_URL = "https://examsapi.nios.ac.in/v1/exam-center/get";
 
     /**
@@ -78,6 +80,24 @@ class HallTicketForm extends \yii\base\Model
                 return false;
             }
             $queryData = \yii\helpers\Json::decode($queryData);
+            return $queryData['data'];
+        }
+    }
+
+    public function faSearch()
+    {
+        if ($this->type == self::TYPE_FA) {
+            $queryData = $this->actionGetFaData(self::FA_HALL_TICKET_URL, [
+                'enrollmentNo' => $this->roll_number,
+                'type' => $this->type,
+                'examYear' => '2024',
+                'examBlock' => '11',
+            ]);
+            if(empty($queryData)){
+                return false;
+            }
+            $queryData = \yii\helpers\Json::decode($queryData);
+            
             return $queryData['data'];
         }
     }
@@ -189,6 +209,38 @@ class HallTicketForm extends \yii\base\Model
             if(!empty($response)){
                 $queryData = \yii\helpers\Json::decode($response);
                 return $queryData['data'];
+            }
+            return false;
+        }
+    }
+
+    public function actionGetFaData($url, $params = [])
+    {
+        $curl = curl_init();
+
+        curl_setopt_array($curl, array(
+          CURLOPT_URL => $url,
+          CURLOPT_RETURNTRANSFER => true,
+          CURLOPT_SSL_VERIFYHOST => false,
+          CURLOPT_SSL_VERIFYPEER => false,
+          CURLOPT_ENCODING => "",
+          CURLOPT_MAXREDIRS => 10,
+          CURLOPT_TIMEOUT => 30,
+          CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+          CURLOPT_CUSTOMREQUEST => "POST",
+          CURLOPT_POSTFIELDS => "enrollmentNo={$params['enrollmentNo']}&type={$params['type']}&examYear={$params['examYear']}&examBlock={$params['examBlock']}",
+        ));
+
+        $response = curl_exec($curl);
+        $err = curl_error($curl);
+
+        curl_close($curl);
+
+        if ($err) {
+          echo "cURL Error #:" . $err;
+        } else {
+            if(!empty($response)){
+                return $response;
             }
             return false;
         }

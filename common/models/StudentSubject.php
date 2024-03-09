@@ -137,6 +137,10 @@ class StudentSubject extends BaseStudentSubject
         if (isset($params['isTmaEvaluated'])) {
             $modelAQ->andWhere($tableName . '.tma_evaluation_status =:isTmaEvaluated', [':isTmaEvaluated' => $params['isTmaEvaluated']]);
         }
+
+        if (isset($params['inTmaEvaluated'])) {
+            $modelAQ->andWhere(['IN', $tableName. '.tma_evaluation_status', $params['inTmaEvaluated']]);
+        }
         
         if (isset($params['isTmaAllocated'])) {
             $modelAQ->andWhere($tableName . '.tma_allocation_status =:isTmaAllocated', [':isTmaAllocated' => $params['isTmaAllocated']]);
@@ -320,7 +324,7 @@ class StudentSubject extends BaseStudentSubject
     
     public static function findByStudyCenterId($studyCentreId, $params = [])
     {
-        return self::findByParams(\yii\helpers\ArrayHelper::merge(['studyCentreId' => $studyCentreId], $params));
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['studyCenterId' => $studyCentreId], $params));
     }
     
     public static function findByPcpCentreId($studyCentreId, $params = [])

@@ -7,14 +7,14 @@ $permissions = AuthItem::getSubjectExpertPermissionArr();
 <div class="col-12">
     <div class="adm-basicBlock white">
         <div class="adm-c-accordion withIcon withArrow IconSize20 infoBg colorLight">
-            <div id="accordion8" class="according">
+            <div id="accordion11" class="according">
                 
                 <div class="card">
                     <div class="card-header">
-                    <a class="card-link" data-toggle="collapse" href="#accordionV81"><strong>Subject Expert(s)</strong>
+                    <a class="card-link" data-toggle="collapse" href="#accordionV11"><strong>Subject Expert(s)</strong>
                         </a>
                     </div>                        
-                    <div id="accordionV81" class="collapse" data-parent="#accordion8">
+                    <div id="accordionV11" class="collapse" data-parent="#accordion11">
                         <div class="card-body">
                             <div class="adm-c-form adm-c-form-xs">
                                 <div class="adm-u-flexed adm-u-justify-btw cmb-20">

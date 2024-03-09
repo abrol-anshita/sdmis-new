@@ -170,13 +170,13 @@ $otherFees = \common\models\OtherFee::getOtherFeesByReferenceId($model->id, ['mo
                                                             <td><strong>Name of the Second signatory (Vice Principal/PGT)</strong> <span>: <?= $model->coordinator_name ?> </span></td>
                                                         </tr>
                                                         <tr>
-                                                            <td><strong>Mobile</strong> <span>: <?= $model->mobile_no ?></span></td>
+                                                            <td><strong>Mobile</strong> <span>: <?= \components\Helper::mask($model->mobile_no, 0, 7) ?></span></td>
                                                         </tr>
                                                         <tr>
-                                                            <td><strong>Email</strong> <span>: <?= $model->email ?> </span></td>
+                                                            <td><strong>Email</strong> <span>: <?= \components\Helper::emailMasking($model->email); ?> </span></td>
                                                         </tr>
                                                         <tr>
-                                                            <td><strong>Phone Number (School)</strong> <span>: <?= $model->phone_no ?> </span></td>
+                                                            <td><strong>Phone Number (School)</strong> <span>: <?= \components\Helper::mask($model->phone_no, 0, 7) ?></span></td>
                                                         </tr>
                                                     </table>
                                                 </td>

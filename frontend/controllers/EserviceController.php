@@ -244,6 +244,10 @@ class EserviceController extends AppController
 
     public function actionDuplicateDocument($guid)
     {
+//                        \common\models\StudentEservice::processAfterEServicePayment([
+//                    'studentId' => 1814193,
+//                    'studentFeeId' => 8849416
+//                ]);exit;
         $eserviceModel = $this->_validateEservice($guid, [Eservice::IDENTITY_CARD,
             Eservice::PASS_CERTIFICATE,
             Eservice::MIGRATION_CERTIFICATE,
@@ -1222,7 +1226,10 @@ class EserviceController extends AppController
         $studentSubjectModal = \common\models\StudentSubject::findByStudentId(Yii::$app->student->identity->id,[
             'isTmaReceived' => \common\models\StudentSubject::TMA_UPLOADED_ONLINE,
             'tmaUploadGreaterThan7DaysCheck' => 7,
-            'isTmaAllocated' => \common\models\StudentSubject::TMA_ALLOCATION_STATUS_PENDING,
+            'inTmaEvaluated' => [
+                \common\models\StudentSubject::TMA_EVALUATION_STATUS_PENDING,
+                null
+            ],
             'resultCount' => ModelCache::RETURN_ALL,
         ]);
 

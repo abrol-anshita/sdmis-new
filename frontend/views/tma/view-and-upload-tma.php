@@ -229,7 +229,12 @@ if(!empty($model->tma_media_id)){
                           // $btnText = 'Next';
                           // $additionalClass = '';
                           //   if($model->is_tma_draft == 1){
+                            if(!empty($subjectModel->tma_media_id)){
+                              $btnText = 'ReUpload TMA';
+                            }else{
                               $btnText = 'Submit';
+                            }
+                              
                               $additionalClass = 'js-finalSubmit';
                             // }
                           ?>

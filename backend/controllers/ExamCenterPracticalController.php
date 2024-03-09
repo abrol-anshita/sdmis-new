@@ -7,15 +7,26 @@ use common\models\caching\ModelCache;
 use common\models\search\ExamCenterPracticalSearch;
 use backend\models\ExamCenterPracticalForm;
 use common\models\ExamCentrePractical;
+use common\models\AuthItem;
 
 class ExamCenterPracticalController extends AdminController
 {
+    public function beforeAction($action)
+    {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::EXAM_CENTER_PRACTICAL)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        return parent::beforeAction($action);
+    }
+
     public function actionIndex()
     {
         if (!Yii::$app->user->hasAdminRole() ) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
-        
+        if (!Yii::$app->user->can(AuthItem::EXAM_CENTER_PRACTICAL_VIEW)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $searchModel = new ExamCenterPracticalSearch();
         $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
         return $this->render('index', [
@@ -26,7 +37,10 @@ class ExamCenterPracticalController extends AdminController
     
     public function actionCreate()
     {
-        if (!Yii::$app->user->hasAdminRole()) {
+        // if (!Yii::$app->user->hasAdminRole()) {
+        //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        // }
+        if (!Yii::$app->user->can(AuthItem::EXAM_CENTER_PRACTICAL_CREATE_EDIT)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         
@@ -45,6 +59,13 @@ class ExamCenterPracticalController extends AdminController
 
     public function actionEdit($guid)
     {
+        // if (!Yii::$app->user->hasAdminRole()) {
+        //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        // }
+        if (!Yii::$app->user->can(AuthItem::EXAM_CENTER_PRACTICAL_CREATE_EDIT)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+
         $examCenterModel = $this->__validateExamCenterModel(['guid' => $guid], TRUE);
         $model = new ExamCenterPracticalForm;
         $model->attributes = $examCenterModel->attributes;
@@ -62,13 +83,20 @@ class ExamCenterPracticalController extends AdminController
 
     public function actionView($guid) 
     {
+        if (!Yii::$app->user->can(AuthItem::EXAM_CENTER_PRACTICAL_VIEW)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+
         $examCenterModel = $this->__validateExamCenterModel(['guid' => $guid], TRUE);
         return $this->render('view', ['model' => $examCenterModel]);
     }
 
     public function actionDelete($guid)
     {
-        if (!Yii::$app->user->hasAdminRole()) {
+        // if (!Yii::$app->user->hasAdminRole()) {
+        //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        // }
+        if (!Yii::$app->user->can(AuthItem::EXAM_CENTER_PRACTICAL_DELETE)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
 
@@ -85,8 +113,11 @@ class ExamCenterPracticalController extends AdminController
 
     public function actionExamSeats() {
         
-        if (!Yii::$app->user->hasAdminRole()) {
-            throw new \components\exceptions\AppException("Forbidden Access.");
+        // if (!Yii::$app->user->hasAdminRole()) {
+        //     throw new \components\exceptions\AppException("Forbidden Access.");
+        // }
+        if (!Yii::$app->user->can(AuthItem::EXAM_CENTER_PRACTICAL_EXAM_SEATS)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         
         $searchModel = new \common\models\search\ExamCenterCalendarSearch;
@@ -99,6 +130,9 @@ class ExamCenterPracticalController extends AdminController
 
     public function actionCreateCalendar($guid)
     {
+        if (!Yii::$app->user->can(AuthItem::EXAM_CENTER_PRACTICAL_CREATE_CALENDER)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $examCenterModel = $this->__validateExamCenterModel(['guid' => $guid]);
         $model = new \backend\models\PracticalCalenderForm;
         if (Yii::$app->request->isPost) {
@@ -112,6 +146,9 @@ class ExamCenterPracticalController extends AdminController
 
     public function actionCalendar($guid)
     {
+        if (!Yii::$app->user->can(AuthItem::EXAM_CENTER_PRACTICAL_VIEW_CALENDER)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $examCenterModel = $this->__validateExamCenterModel(['guid' => $guid]);
         $currentMonth = date('m-Y');
         $nextMonth = date('m-Y', strtotime('+1 month', time()));

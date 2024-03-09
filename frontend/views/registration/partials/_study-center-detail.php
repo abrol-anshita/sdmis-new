@@ -29,9 +29,9 @@ $genderList = StudyCenter::getGenderForList();
         <div class="ai-address">
             <p><?= $value['address1']?> <?= !empty($value['address2']) ? ' '.$value['address2'] : ''?>  <?= !empty($value['address3']) ? ' '. $value['address3'] : '' ?></p>
             <p><?= !empty($value['district_code']) ? ' '. District::getName($value['district_code']) : '' ?> <?= !empty($value['state_code']) ? ', '. State::getName($value['state_code']) : '' ?></p>
-            <p><?= !empty($value['mobile_no']) ? ' Mobile No: '.$value['mobile_no'] : ''?> <?= !empty($value['phone_no']) ? ' Phone No: '.$value['phone_no'] : ''?> <?= !empty($value['email']) ? ' Email: '.$value['email'] : ''?></p>
+            <p><?= !empty($value['mobile_no']) ? ' Mobile No: '.$value['mobile_no']: ''?> <?= !empty($value['phone_no']) ? ' Phone No: '.$value['phone_no'] : ''?> <?= !empty($value['email']) ? ' Email: '. $value['email'] : ''?></p>
             <p>Accreditation Date - <?= !empty($value['accreditation_date']) ? $value['accreditation_date'] : ''?> </p>
-            <p>Renewal Date - <?= !empty($value['renewal_date']) ? $value['renewal_date'] : ''?> 
+            <p>Renewal Date - <?= !empty($value['renewal_date']) ? date('d-m-Y', $value['renewal_date']) : ''?> 
                 <?php
                     if($value['renewal_required'] == 1){
                         ?>

@@ -52,6 +52,8 @@ class Transaction extends BaseTransaction
     const BOI_STATUS_SUCCESS_CODE = '0000';
     const BOI_STATUS_FAILED = 'FAILED';
     const BOI_STATUS_FAILED_CODE = '0300';
+    const BOI_STATUS_CHALLAN_GENERATED = 'CHALLAN_GENERATED';
+    const BOI_STATUS_CHALLAN_INITIATED = 'CHALLAN_INITIATED';
 
     const IS_CONSUMED_YES = 1;
     const IS_CONSUMED_NO = 0;

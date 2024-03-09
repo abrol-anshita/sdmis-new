@@ -62,7 +62,7 @@ class StudentController extends \backend\controllers\AdminController
         // $authorizedActions = ['posc-unpaid', 'notification', 'add-short-fee', 'update', 'update-student-basic-details', 'delete', 'document', 'reject-admission', 'un-reject-admission', 'reject-application', 'bulk-confirm-admission', 'verify-admission', 'allocate-center', 'hall-ticket', 'id-card', 'print-form', 'view-transaction', 'change-password', 'cancel-verification', 'qrcode', 'auto-login', 'queue-transaction', 'queue-reference', 'update-book-status', 'document-archive', 'change-block', 'bulk-id-card', 'delete-subject', 'get-user', 'assign-user', 'marksheet-status-update', 'delete-short-fee', 'approve-reject-video', 'secrecy', 'toc', 'admission-export', 'photo-export', 'export-student', 'load-study-center-modal', 'find-study-center', 'save-study-center', 'delete-study-center', 'preference', 'tma-list', 'tma-archived-list', 'tma-received-list', 'tma-archived-received-list', 'tma-late-ree-received-list', 'is-tma-checked', 'update-tma-marks', 'bulk-freeze-tma', 'bulk-receive-tma', 'export-previous-tma', 'export-late-tma', 'tma-report', 'tma-previous-report', 'tma-late-report', 'gma-marks', 'tma-student-re-allocation-subject-list', 'get-subject-expert-data', 'export-allocated-and-unevaluated-tma', 'result-details', 'obe-result-report', 'obe-result-export'];
         $allowActions = [];
         if (Yii::$app->user->hasMakerRole() || Yii::$app->user->hasVerifierRole()) {
-            $allowActions = ['approved', 'unpaid', 'paid', 'export', 'view-details', 'load-study-center-modal', 'find-study-center', 'save-study-center', 'delete-study-center', 'update-tma-marks','call-student','verify-student-digi-locker','rc-and-ai-wise-re-allocate-tma','tma-student-re-allocation-subject-list','re-allocation','re-allocate-tma','get-subject-expert-data','get-study-center','allocated-and-un-evaluated-tma','bulk-un-allocate-student-tma','queue-transaction','schedule', 'verify-admission', 'reject-application', 'allocate-center', 'attendance'];
+            $allowActions = ['approved', 'unpaid', 'paid', 'export', 'view-details', 'load-study-center-modal', 'find-study-center', 'save-study-center', 'delete-study-center', 'update-tma-marks','call-student','verify-student-digi-locker','rc-and-ai-wise-re-allocate-tma','tma-student-re-allocation-subject-list','re-allocation','re-allocate-tma','get-subject-expert-data','get-study-center','allocated-and-un-evaluated-tma','bulk-un-allocate-student-tma','queue-transaction','schedule', 'verify-admission', 'reject-application', 'allocate-center', 'attendance','add-short-fee','delete-short-fee'];
         }
 
         if (Yii::$app->user->hasRegionalCenterRole() ) {
@@ -113,7 +113,7 @@ class StudentController extends \backend\controllers\AdminController
         }
        
         if ( Yii::$app->user->hasStudyCenterRole()) {
-            array_push($allowActions, 'allocated-and-un-evaluated-tma', 'bulk-un-allocate-student-tma', 'payment-history', 'study-material-dispatch', 'study-center-list', 'pcp-schedule-student-count', 'batch', 'calendar', 'edit-profile', 'renewal', 'accreditation-save', 'tma-student-subject-list', 'tma-mapped-student-subject-list', 'bulk-payment', 'bulk-payment-select-student-subjects', 'bulk-payment-exam-fee', 'view-details');
+            array_push($allowActions, 'allocated-and-un-evaluated-tma', 'bulk-un-allocate-student-tma', 'payment-history', 'study-material-dispatch', 'study-center-list', 'pcp-schedule-student-count', 'batch', 'calendar', 'edit-profile', 'renewal', 'accreditation-save', 'tma-student-subject-list', 'tma-mapped-student-subject-list', 'bulk-payment', 'bulk-payment-select-student-subjects', 'bulk-payment-exam-fee', 'view-details','result-entry','result-summary','result-details','obe-result-report','index');
         }
 
         if (Yii::$app->user->hasNodalCenterRole() || Yii::$app->user->hasStudyCenterRole()) {
@@ -180,6 +180,9 @@ class StudentController extends \backend\controllers\AdminController
             $model->approved_by = $this->approverId;
             
             $requestParams = \Yii::$app->request->queryParams;
+            $requestParams['selectCols'] = array('student.id','student.guid','student.name','student.father_name','student.reference_no','enrollment_no',
+                                                'student.email','student.mobile_no','student.block_code','student.course_code','student.is_books_sent','student.created_on','student.is_special_category',
+                                                'student.stream_code','student.application_status','student.religion_id','student.medium_code','student.is_books_received','student.books_received_response_date','student.tracking_no');
             if (empty($requestParams['StudentSearch'])) {
                 $academicYearModel = \common\models\AcademicYear::findOngoingAcademicYear();
                 if (!empty($academicYearModel)) {
@@ -194,7 +197,7 @@ class StudentController extends \backend\controllers\AdminController
                     $requestParams['StudentSearch']['regional_code'] =  $model->regional_code;
                 }
             }
-               //print_r($requestParams);die;
+            //print_r($requestParams);die;
             $dataProvider = $model->search($requestParams); 
             
             return $this->render((!$this->approved ? 'index' : 'approved'), [
@@ -1402,7 +1405,24 @@ class StudentController extends \backend\controllers\AdminController
                     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
                 }
             }
-        } else {
+        } elseif(Yii::$app->user->hasSpotEvaluationCentreRole() 
+            || Yii::$app->user->hasRCellStaffRole() 
+            || Yii::$app->user->hasDdEvaluationRole()
+            || Yii::$app->user->hasResultCorrectionVeRole()
+            || Yii::$app->user->hasProjectManagerJEURole()
+            || Yii::$app->user->hasProjectManagerRole()
+            || Yii::$app->user->hasJDSSSRole()
+            || Yii::$app->user->hasSOSSSRole()
+            || Yii::$app->user->hasTocManagerRole()
+            || Yii::$app->user->hasStudentEserviceApproverRole()
+            || Yii::$app->user->hasStudentEserviceMakerRole()
+            || Yii::$app->user->hasStudentEserviceVerifierRole()
+            || Yii::$app->user->hasAccountantRole()
+            || Yii::$app->user->hasMPDDRole()
+            || Yii::$app->user->hasAsstSSSRole()
+        ) {
+            return true;
+        }else {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
        
@@ -1841,7 +1861,8 @@ class StudentController extends \backend\controllers\AdminController
         }
 
         if (!Yii::$app->user->hasAdminRole()
-                && !Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasNodalCenterRole()) {
+                && !Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasNodalCenterRole() 
+                && !Yii::$app->user->hasStudyCenterRole() ) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
         }
         $students = explode(',', $postParams['students']);
