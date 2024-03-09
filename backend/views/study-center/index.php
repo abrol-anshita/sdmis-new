@@ -75,10 +75,21 @@ $this->params['breadcrumbMenu'][] = ['label' => 'New', 'icon' => 'fa fa-plus', '
                                             ],
                                             [
                                                 'attribute' => 'is_active',
+                                                'label' => 'Change Status Request',
+                                                'format' => 'raw',
+                                                'filter' => false,
+                                                 'visible' => Yii::$app->user->hasRegionalCenterRole(),
+                                                'sortLinkOptions' => ['class' => 'sort'],
+                                                'value' => function ($model) {
+                                                    return Html::a("<span class='badge badge-info' ><span class='title'>Change Status Request</span> <i class='fa fa-spin fa-spinner spinner'></i></span>", "javascript:;", ['class' => 'updateStatusRequest', 'title' => 'Active','data-guid' => $model->guid, 'data-status' => $model->is_active, 'data-reason' => $model->status_reason_id]);
+                                                },
+                                            ],
+                                            [
+                                                'attribute' => 'is_active',
                                                 'label' => 'Change Status',
                                                 'format' => 'raw',
                                                 'filter' => false,
-                                                 'visible' => Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() ,
+                                                 'visible' => Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole(),
                                                 'sortLinkOptions' => ['class' => 'sort'],
                                                 'value' => function ($model) {
                                                     //if ($model->is_active == 1) {
@@ -368,7 +379,7 @@ $this->params['breadcrumbMenu'][] = ['label' => 'New', 'icon' => 'fa fa-plus', '
             </div>
         </div>
 </div>
-<div id="statusModal"  class="modal modal__wrapper fade" tabindex="-1" role="dialog"  aria-labelledby="gridSystemModalLabel">
+<div id="statusChangeRequestModal"  class="modal modal__wrapper fade" tabindex="-1" role="dialog"  aria-labelledby="gridSystemModalLabel">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">
@@ -413,3 +424,4 @@ $this->params['breadcrumbMenu'][] = ['label' => 'New', 'icon' => 'fa fa-plus', '
             </div>
         </div>
     </div>
+</div>

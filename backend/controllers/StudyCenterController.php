@@ -13,6 +13,7 @@ use common\models\StudyCenterNotification;
 use components\Security;
 use Exception;
 use common\models\AuthItem;
+use common\models\StudyCenterUpdateRequest;
 
 /**
  * Description of RegionalCenterController
@@ -181,14 +182,14 @@ class StudyCenterController extends AdminController
         if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasStudyCenterAccrediationRole()) {
             return true;
         }
-
+        
         if (Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole()) {
             $userConnection = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
-            if ($userConnection == NULL || empty($userConnection['regional_code']) || $model->regional_code != $userConnection['regional_code']) {
+            if ($userConnection == NULL || empty($userConnection['regional_code']) || $model->regional_center_code != $userConnection['regional_code']) {
                 throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
             }
         }
-
+        return true;
     }
     
     private function __validateStudyCenterModel($params = [], $isObject = FALSE)
@@ -369,6 +370,145 @@ class StudyCenterController extends AdminController
         }
     }
 
+    public function actionStatusChangeRequest()
+    {
+        if (!Yii::$app->user->can(AuthItem::STUDY_CENTRE_UPDATE_REQUEST)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        $guid = Yii::$app->request->post('guid');
+        if (empty($guid)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
+        }
+        $comments = Yii::$app->request->post('message');
+        if (empty($comments)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
+        }
+        
+        $status = Yii::$app->request->post('sc_status');
+        $reason = Yii::$app->request->post('sc_reason');
+        
+        try {
+           
+            $model = StudyCenter::findByGuid($guid, [
+                'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+            ]);
+            if ($model === NULL) {
+                throw new  \components\exceptions\AppException("Invalid Study Center!");
+            }
+            $this->__validateAccess($model);
+            $request = new StudyCenterUpdateRequest();
+            $request->comments = $comments;
+            $request->study_center_id = $model->id;
+            $request->study_center_status = $status;
+            $request->status_reason_id = $reason;
+            $request->created_by = Yii::$app->user->id;
+            $request->is_approved = 0;
+            $result =$request->save();
+            if(!$result){
+                return \components\Helper::outputJsonResponse(['success' => 0]);
+            }
+
+            return \components\Helper::outputJsonResponse(['success' => 1]);
+        }
+        catch (\Exception $ex) {
+            throw new  \components\exceptions\AppException("Invalid request." . $ex->getMessage());
+        }
+    }
+
+    public function actionStatusUpdateRequestSummary()
+    {
+        if (!Yii::$app->user->can(AuthItem::STUDY_CENTRE_UPDATE_REQUEST)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        $searchModel = new \common\models\StudyCenterUpdateRequestSearch();
+        $searchModel->regional_center_code = $this->regionalCode;
+        $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
+        return $this->render('status-update-request-summary', [
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider,
+        ]);
+    }
+
+    public function actionViewStatusUpdateRequest($guid)
+    {
+        if (!Yii::$app->user->can(AuthItem::STUDY_CENTRE_UPDATE_REQUEST)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        $statusUpdateRequestModel = StudyCenterUpdateRequest::findByGuid($guid, ['resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
+        // print_r($statusUpdateRequestModel);die;
+        return $this->render('view-status-update-request', [
+            'model' => $statusUpdateRequestModel,
+        ]);
+    }
+
+    public function actionConfirmStatusUpdateRequest()
+    {
+        if (!Yii::$app->user->can(AuthItem::STUDY_CENTRE_UPDATE_REQUEST_CONFIRM)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        $guid = Yii::$app->request->post('guid');
+        if (empty($guid)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
+        }
+        $comments = Yii::$app->request->post('message');
+        if (empty($comments)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
+        }
+        
+        $action = Yii::$app->request->post('action');
+        
+        try {
+           
+            $requestModel = StudyCenterUpdateRequest::findByGuid($guid, [
+                'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+            ]);
+            
+            if ($requestModel === NULL) {
+                throw new  \components\exceptions\AppException("Invalid Study Center Request!");
+            }
+
+            if ($action == StudyCenterUpdateRequest::REQUEST_APPROVED) {
+                $model = StudyCenter::findById($requestModel->study_center_id, [
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+                ]);
+                
+                if ($model === NULL) {
+                    throw new  \components\exceptions\AppException("Invalid Study Center!");
+                }
+                $this->__validateAccess($model);
+                $result1 = \common\models\StudyCenterSeat::changeStatus($model->id, \common\models\Stream::STREAM_1CODE, $model->is_active, $requestModel->study_center_status);
+                $result2 = \common\models\StudyCenterSeat::changeStatus($model->id, \common\models\Stream::STREAM_2CODE, $model->is_active, $requestModel->study_center_status);
+                
+                if($result1 && $result2){
+                    //$status = ($model->is_active == ModelCache::IS_ACTIVE_YES) ? ModelCache::IS_ACTIVE_NO : ModelCache::IS_ACTIVE_YES;
+                    $model->is_active = $requestModel->study_center_status;
+                    $model ->status_reason_id = $requestModel->status_reason_id;
+                    if (!$model->save(TRUE, ['is_active','status_reason_id'])) {
+                        return \components\Helper::outputJsonResponse(['success' => 0]);
+                    }
+                    //log
+                    $log = new \common\models\StudyCenterLog;
+                    $log->comments = $comments;
+                    $log->status = $requestModel->study_center_status;
+                    $log->study_center_id = $model->id;
+                    $log->created_by = Yii::$app->user->id;
+                    $log->save();
+                }
+                if(!$result1){
+                    return \components\Helper::outputJsonResponse(['success' => 0]);
+                }
+            }
+            //update requestModel
+            $requestModel->is_approved = $action;
+            $requestModel->modified_by = Yii::$app->user->id;
+            $requestModel->save();
+            
+            return \components\Helper::outputJsonResponse(['success' => 1]);
+        }
+        catch (\Exception $ex) {
+            throw new  \components\exceptions\AppException("Invalid request." . $ex->getMessage());
+        }
+    }
     
     public function actionFutureStatus()
     {
