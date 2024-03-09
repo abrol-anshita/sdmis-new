@@ -263,8 +263,6 @@ class RegistrationController extends AppController
             $model->setBasicDetailAttributes($indexList);
         }
         
-      
-        
         if ($model->existing_learner == Student::IS_EXISTING_LEARNER_YES) {
             $model->scenario = RegistrationForm::SCENARIO_EXISTING_LEARNER;
         }else {
