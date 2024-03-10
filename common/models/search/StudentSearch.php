@@ -590,7 +590,7 @@ class StudentSearch extends \common\models\Student
             $query->andWhere('student.is_deleted = :isDeleted', [':isDeleted' => $this->is_deleted ]); 
         }
 
-       // echo $query->createCommand()->getRawSql();die;
+       //echo $query->createCommand()->getRawSql();die;
 
         if(isset($isArray) && !empty($isArray)) {
             return $query->asArray()->all();

@@ -2740,6 +2740,11 @@ class AdminSidebarWidget extends Widget
                 ],
                 [
                     'icon' => 'fa fa-angle-double-right',
+                    'url' => Url::toRoute(['/modules/study-center/paid']),
+                    'name' => 'Paid',
+                ],
+                [
+                    'icon' => 'fa fa-angle-double-right',
                     'url' => Url::toRoute(['/modules/study-center/unpaid']),
                     'name' => 'Unpaid',
                 ],

@@ -101,7 +101,7 @@ class StudentController extends \backend\controllers\AdminController
 
         if (Yii::$app->user->hasStudyCenterRole() || Yii::$app->user->hasRcExaminationRole() ||
         Yii::$app->user->hasAllRcExaminationRole() || Yii::$app->user->hasProjectManagerRole()) {
-            $allowActions = ['approved', 'unpaid', 'oosc-unpaid', 'register-student','allocate-tma', 'update-tma-marks', 'bulk-freeze-tma', 'tma-report', 'export-tma', 'bulk-receive-tma','verify-student-digi-locker', 'call-student','is-tma-checked','queue-transaction', 'schedule', 'tma-received-list', 'tma-archived-received-list', 'tma-late-fee-received-list', 'tma-recieved-rc-ai', 'tma-list', 'tma-archived-list', 'tma-late-fee-list', 'result-summary',];
+            $allowActions = ['approved', 'paid','unpaid', 'oosc-unpaid', 'register-student','allocate-tma', 'update-tma-marks', 'bulk-freeze-tma', 'tma-report', 'export-tma', 'bulk-receive-tma','verify-student-digi-locker', 'call-student','is-tma-checked','queue-transaction', 'schedule', 'tma-received-list', 'tma-archived-received-list', 'tma-late-fee-received-list', 'tma-recieved-rc-ai', 'tma-list', 'tma-archived-list', 'tma-late-fee-list', 'result-summary',];
         }
         
         if (Yii::$app->user->hasNodalCenterRole()) {
