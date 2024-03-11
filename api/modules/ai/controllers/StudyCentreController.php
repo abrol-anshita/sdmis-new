@@ -8,6 +8,9 @@
 
 namespace api\modules\ai\controllers;
 
+use common\models\AcademicYear;
+use common\models\Block;
+use common\models\BlockDate;
 use Yii;
 // use common\models\StudyCentre;
 use common\models\caching\ModelCache;
@@ -42,8 +45,22 @@ class StudyCentreController extends BaseApiController
         $tmaRecievedNoOfSubjects = StudentSubject::findByStudyCenterId($studyCenterId, $tmaParams);
         $tmaParams['groupBy'] = 'student_subject.student_id';
         $tmaRecievedNoOfStudents = StudentSubject::findByStudyCenterId($studyCenterId, $tmaParams);
+        
+        $pcpActiveBlockDate = BlockDate::findByKeys([
+            'is_pcp_active' => 1
+        ]);
+        $academicYearCode = date('Y');
+        $blockCode = Block::BLOCK_1CODE;
+        if (!empty($pcpActiveBlockDate)) {
+            $academicYearCode = $pcpActiveBlockDate['academic_year_code'];
+            $blockCode = $pcpActiveBlockDate['block_code'];
+        }
 
-        $batches = PcpBatch::findByStudyCenterId($studyCenterId, ['resultCount' => ModelCache::RETURN_ALL]);
+        $batches = PcpBatch::findByStudyCenterId($studyCenterId, [
+            'resultCount' => ModelCache::RETURN_ALL, 
+            'academicYearCode' => $academicYearCode,
+            'blockCode' => $blockCode 
+        ]);
 
         $batchData = [];
         foreach ($batches as $bk => $batch) {
