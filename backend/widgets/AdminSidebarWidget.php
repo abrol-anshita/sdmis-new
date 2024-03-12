@@ -910,6 +910,25 @@ class AdminSidebarWidget extends Widget
                 'name' => 'Public Exam Attendance',
             ];
         }
+        if (Yii::$app->user->hasModulePermission(AuthItem::STUDY_CENTRE)) {
+            $this->menu['study-center'] = [
+                'icon' => 'fa fa-snowflake-o',
+                'url' => 'javascript:void(0);',
+                'name' => 'Study Center Manager',
+                'children' => [
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/study-center/index']),
+                        'name' => 'Summary',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/study-center/status-update-request-summary']),
+                        'name' => 'Status Update Request Summary',
+                    ],
+                ],
+            ];
+        }
         if (Yii::$app->user->hasModulePermission(AuthItem::TMA_REPORT)) {
             $this->menu['tma-received-not-marked'] = [
                 'icon' => 'fa fa-angle-double-right',
@@ -1406,6 +1425,11 @@ class AdminSidebarWidget extends Widget
                         'icon' => 'fa fa-users',
                         'url' => Url::toRoute(['/study-center/create-user']),
                         'name' => 'Create Users',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/study-center/status-update-request-summary']),
+                        'name' => 'Status Update Request Summary',
                     ],
                 ],
             ],

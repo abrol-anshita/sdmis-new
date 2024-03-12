@@ -212,6 +212,10 @@ class BlockDate extends BaseBlockDate
             $modelAQ->andWhere($tableName . '.block_code =:block_code', [':block_code' => $params['blockCode']]);
         }
 
+        if (isset($params['isPcpActive'])) {
+            $modelAQ->andWhere($tableName . '.is_pcp_active =:isPcpActive', [':isPcpActive' => $params['isPcpActive']]);
+        }
+
         if (isset($params['academicYearCode'])) {
             $modelAQ->andWhere($tableName . '.academic_year_code =:academic_year_code', [':academic_year_code' => $params['academicYearCode']]);
         }
