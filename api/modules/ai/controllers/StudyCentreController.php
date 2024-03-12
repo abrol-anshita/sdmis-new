@@ -47,7 +47,7 @@ class StudyCentreController extends BaseApiController
         $tmaRecievedNoOfStudents = StudentSubject::findByStudyCenterId($studyCenterId, $tmaParams);
         
         $pcpActiveBlockDate = BlockDate::findByKeys([
-            'is_pcp_active' => 1
+            'isPcpActive' => 1
         ]);
         $academicYearCode = date('Y');
         $blockCode = Block::BLOCK_1CODE;
