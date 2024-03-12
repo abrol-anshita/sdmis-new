@@ -17,7 +17,7 @@ class VerifierController extends StudentController
 //        if (!Yii::$app->user->hasVerifierRole()) {
 //            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
 //        }
-          if (!Yii::$app->user->hasModulePermission(AuthItem::MODULE_VERIFIER)) {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::MODULE_VERIFIER)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
 

@@ -76,6 +76,11 @@ class StudentController extends \backend\controllers\AdminController
         if (Yii::$app->user->hasAdmissionVerifierRole()) {
             array_push($allowActions, 'paid', 'approved', 'view-details');
         }
+       
+        if (Yii::$app->user->hasStudyCenterProjectRole()) {
+            array_push($allowActions,'notification','document', 'reject-application', 'verify-admission');
+        }
+        
 
         if (Yii::$app->user->hasAdmissionApproverRole()) {
             array_push($allowActions, 'paid', 'approved', 'admission-export', 'view-details');
@@ -428,7 +433,9 @@ class StudentController extends \backend\controllers\AdminController
                 && !Yii::$app->user->hasNepiaMakerRole()
                 && !Yii::$app->user->hasNepiaCheckerRole()
                 && !Yii::$app->user->hasAdmissionVerifierRole()
-                && !Yii::$app->user->hasAdmissionApproverRole()) {
+                && !Yii::$app->user->hasAdmissionApproverRole()
+                && !Yii::$app->user->hasStudyCenterProjectRole()
+                ) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
         }
 
@@ -918,7 +925,9 @@ class StudentController extends \backend\controllers\AdminController
                    && !Yii::$app->user->hasVerifierRole()
                    && !Yii::$app->user->hasOnDemandCheckerRole()
                    && !Yii::$app->user->hasNepiaMakerRole()
-                   && !Yii::$app->user->hasNepiaCheckerRole()) {
+                   && !Yii::$app->user->hasNepiaCheckerRole()
+                   && !Yii::$app->user->hasStudyCenterProjectRole()
+                ) {
            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request')); 
         }
         
@@ -1055,9 +1064,23 @@ class StudentController extends \backend\controllers\AdminController
                    && !Yii::$app->user->hasNepiaMakerRole()
                    && !Yii::$app->user->hasNepiaCheckerRole()
                    && !Yii::$app->user->hasAdmissionVerifierRole()
-                   && !Yii::$app->user->hasAdmissionApproverRole()) {
+                   && !Yii::$app->user->hasAdmissionApproverRole()
+                  && !Yii::$app->user->hasStudyCenterProjectRole()) {
            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request')); 
         }
+        
+//          if (!Yii::$app->user->hasStudyCenterRole() 
+//                   && !Yii::$app->user->hasOnDemandMakerRole()
+//                   && !Yii::$app->user->hasSubAdminRole()
+//                   && !Yii::$app->user->hasAdminRole()
+//                   && !Yii::$app->user->hasVerifierRole()
+//                   && !Yii::$app->user->hasOnDemandCheckerRole()
+//                   && !Yii::$app->user->hasNepiaMakerRole()
+//                   && !Yii::$app->user->hasNepiaCheckerRole()
+//                   && !Yii::$app->user->hasAdmissionVerifierRole()
+//                   && !Yii::$app->user->hasAdmissionApproverRole()) {
+//           throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request')); 
+//        }
 
         $model = $this->findByModel($postParams['studentGuid']);
         $this->__validateAccess($model);
@@ -1072,7 +1095,7 @@ class StudentController extends \backend\controllers\AdminController
         }
 
         $applicationStatus = '';
-        if (Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasAdmissionVerifierRole() || Yii::$app->user->hasOnDemandCheckerRole()|| Yii::$app->user->hasNepiaCheckerRole()) { 
+        if (Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasAdmissionVerifierRole() || Yii::$app->user->hasOnDemandCheckerRole()|| Yii::$app->user->hasNepiaCheckerRole() || Yii::$app->user->hasStudyCenterProjectRole()) { 
             if ($model->application_status == \common\models\Student::APPLICATION_STATUS_VERIFIED) {
                 throw new \components\exceptions\AppException('Oops! Student admission has been already verified.');
             }
