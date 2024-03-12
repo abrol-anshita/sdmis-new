@@ -431,7 +431,7 @@ class User extends \yii\web\User
 
          // check if superadmin
         if (ArrayHelper::isIn(AuthItem::ROLE_SUPERADMIN, $this->_userRoles)) {
-             return true;
+             //return true;
         }
         return ArrayHelper::isIn($role, $this->_userRoles);
     }
