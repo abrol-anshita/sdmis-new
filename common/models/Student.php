@@ -3397,11 +3397,15 @@ class Student extends BaseStudent implements IdentityInterface
         }
         
         $studentModel = self::findById($studentId,[
-            'selectCols' => ['application_status', 'is_result', 'course_code','date_of_birth']
+            'selectCols' => ['application_status', 'is_result', 'course_code','date_of_birth', 'x_passing_year','x_passing_month']
         ]);
 
         if($studentModel['course_code'] == Course::SENIOR_SECONDARY){
             $data['message'] = 'You are not allowed to perform this action as you are already registered in Sr. Secondary';
+        }
+        
+        if($studentModel['course_code'] == Course::SECONDARY && ($studentModel['x_passing_year'] == null || $studentModel['x_passing_year'] == '' || $studentModel['x_passing_month'] == null || $studentModel['x_passing_month'] == '')){
+            $data['message'] = 'You are not allowed to perform this action as your X passing year and month is not updated';
         }
         
         if (!in_array($studentModel['application_status'], [
