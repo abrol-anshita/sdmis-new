@@ -735,6 +735,9 @@ class PaymentController extends HomeController
                     ]);
                     $this->payuObj->acknowledgePayment($transactionId);
                 }
+                if ($responseParams['status'] == \common\models\Transaction::BOI_STATUS_CHALLAN_GENERATED || $responseParams['status'] == \common\models\Transaction::BOI_STATUS_CHALLAN_INITIATED) {
+                    $transStatus = \common\models\Transaction::TYPE_STATUS_PENDING;
+                }
             }
             if ($transactionModel !== null) {
                 $transactionModel->response = \yii\helpers\Json::encode($responseParams);
