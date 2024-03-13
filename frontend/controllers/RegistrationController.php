@@ -263,8 +263,6 @@ class RegistrationController extends AppController
             $model->setBasicDetailAttributes($indexList);
         }
         
-      
-        
         if ($model->existing_learner == Student::IS_EXISTING_LEARNER_YES) {
             $model->scenario = RegistrationForm::SCENARIO_EXISTING_LEARNER;
         }else {
@@ -2322,7 +2320,7 @@ class RegistrationController extends AppController
 
     public function actionRecheckReval()
     {
-       throw new \components\exceptions\AppException('Recheck/Re-evaluation is now closed!!');
+      // throw new \components\exceptions\AppException('Recheck/Re-evaluation is now closed!!');
         if(!Yii::$app->student->isGuest){
             return $this->redirect(['/home/pay-recheck-fee', 'guid' => $this->_studentModel->guid]);
         }

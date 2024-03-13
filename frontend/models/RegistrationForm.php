@@ -789,6 +789,10 @@ class RegistrationForm extends \yii\base\Model
             $stateList['is_special_category'] = Yii::$app->request->get('is_special_category');
             $this->is_special_category = Yii::$app->request->get('is_special_category');
         }
+        if(!empty(Yii::$app->request->get('special_category'))) {
+            $stateList['is_special_category'] = Yii::$app->request->get('special_category');
+            $this->is_special_category = Yii::$app->request->get('special_category');
+        }
         Yii::$app->session->set('stateList', $stateList);
     }
 
@@ -816,8 +820,9 @@ class RegistrationForm extends \yii\base\Model
         if ($this->identity_type == Student::IDENTITY_TYPE_TEJASVANI) {
             $this->is_special_category = Student::SPECIAL_CATEGORY_TEJASVINI;
         }
-        if ($this->identity_type == Student::AGNIVEER_ID_ARMY) {
-            $this->is_special_category = Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY;
+        
+        if (!empty($stateList['is_special_category']) && $stateList['is_special_category'] == Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY) {
+           $this->is_special_category = Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY;
         }
         
         if ($this->identity_type == Student::AGNIVEER_ID_NAVY) {
@@ -852,6 +857,7 @@ class RegistrationForm extends \yii\base\Model
         $indexList['is_special_category'] = $this->is_special_category;
         $indexList['command_id'] = $this->command_id;
         $indexList['other_identity_name'] = $this->other_identity_name;
+       // print_r($indexList);exit;
         Yii::$app->session->set('indexList', $indexList);
     }
 

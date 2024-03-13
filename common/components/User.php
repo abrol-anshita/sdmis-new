@@ -296,6 +296,11 @@ class User extends \yii\web\User
     {
         return $this->hasRole(AuthItem::ROLE_DEV);
     }
+    
+    public function hasStudyCenterProjectRole()
+    {
+        return $this->hasRole(AuthItem::ROLE_STUDY_CENTER_PROJECT);
+    }
 
     public function hasOoscManagerRole()
     {
@@ -424,11 +429,10 @@ class User extends \yii\web\User
             }
         }
 
-        // check if superadmin
+         // check if superadmin
         if (ArrayHelper::isIn(AuthItem::ROLE_SUPERADMIN, $this->_userRoles)) {
-            // return true;
+             //return true;
         }
-
         return ArrayHelper::isIn($role, $this->_userRoles);
     }
 
