@@ -305,6 +305,12 @@ class AuthController extends AppController
                 }elseif ($studyCenterModel['study_center_type'] == \common\models\StudyCenter::TYPE_AGNIVEER_ARMY) {
                     $redirectUrl = Yii::$app->params['domain'] . "/registration/index?stream_code=$streamCode&block_code=$blockCode&special_category=" . \common\models\Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY . "&token=$token";
                     return $this->redirect($redirectUrl);
+                }elseif ($studyCenterModel['study_center_type'] == \common\models\StudyCenter::TYPE_AGNIVEER_AIRFORCE) {
+                    $redirectUrl = Yii::$app->params['domain'] . "/registration/index?stream_code=$streamCode&block_code=$blockCode&special_category=" . \common\models\Student::SPECIAL_CATEGORY_AGNIVEER_ID_AIRFORCE . "&token=$token";
+                    return $this->redirect($redirectUrl);
+                }elseif ($studyCenterModel['study_center_type'] == \common\models\StudyCenter::TYPE_AGNIVEER_NAVY) {
+                    $redirectUrl = Yii::$app->params['domain'] . "/registration/index?stream_code=$streamCode&block_code=$blockCode&special_category=" . \common\models\Student::SPECIAL_CATEGORY_AGNIVEER_ID_NAVY . "&token=$token";
+                    return $this->redirect($redirectUrl);
                 }
                 else {
 
