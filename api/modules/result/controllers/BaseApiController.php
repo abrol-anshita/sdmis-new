@@ -41,7 +41,7 @@ class BaseApiController extends \yii\rest\Controller
         $behaviors = parent::behaviors();
         if ($this->authentication) {
             $behaviors['authenticator'] = [
-                'class' => \common\filters\auth\PcpHttpBearerAuth::className(),
+                'class' => \common\filters\auth\ResultHttpBearerAuth::className(),
                 'authenticate' => [
                     'basicAuthorization' => $this->basicAuthorization,
                     'languageAuthorization' => $this->languageAuthorization,
