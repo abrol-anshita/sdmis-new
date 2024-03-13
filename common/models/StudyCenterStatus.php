@@ -43,6 +43,7 @@ class StudyCenterStatus extends BaseStudyCenterStatus
                     ]
                 ]
             ],
+            \components\behaviors\GuidBehavior::className(),
         ];
     }
     

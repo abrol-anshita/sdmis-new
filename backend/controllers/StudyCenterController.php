@@ -399,11 +399,12 @@ class StudyCenterController extends AdminController
             $request = new StudyCenterStatus();
             $request->comments = $comments;
             $request->study_center_id = $model->id;
-            $request->study_center_status = $status;
+            $request->status = $status;
             $request->status_reason_id = $reason;
             $request->created_by = Yii::$app->user->id;
             $request->is_approved = 0;
             $result =$request->save();
+            
             if(!$result){
                 return \components\Helper::outputJsonResponse(['success' => 0]);
             }
@@ -476,12 +477,12 @@ class StudyCenterController extends AdminController
                     throw new  \components\exceptions\AppException("Invalid Study Center!");
                 }
                 $this->__validateAccess($model);
-                $result1 = \common\models\StudyCenterSeat::changeStatus($model->id, \common\models\Stream::STREAM_1CODE, $model->is_active, $requestModel->study_center_status);
-                $result2 = \common\models\StudyCenterSeat::changeStatus($model->id, \common\models\Stream::STREAM_2CODE, $model->is_active, $requestModel->study_center_status);
+                $result1 = \common\models\StudyCenterSeat::changeStatus($model->id, \common\models\Stream::STREAM_1CODE, $model->is_active, $requestModel->status);
+                $result2 = \common\models\StudyCenterSeat::changeStatus($model->id, \common\models\Stream::STREAM_2CODE, $model->is_active, $requestModel->status);
                 
                 if($result1 && $result2){
                     //$status = ($model->is_active == ModelCache::IS_ACTIVE_YES) ? ModelCache::IS_ACTIVE_NO : ModelCache::IS_ACTIVE_YES;
-                    $model->is_active = $requestModel->study_center_status;
+                    $model->is_active = $requestModel->status;
                     $model ->status_reason_id = $requestModel->status_reason_id;
                     if (!$model->save(TRUE, ['is_active','status_reason_id'])) {
                         return \components\Helper::outputJsonResponse(['success' => 0]);
@@ -489,7 +490,7 @@ class StudyCenterController extends AdminController
                     //log
                     $log = new \common\models\StudyCenterLog;
                     $log->comments = $comments;
-                    $log->status = $requestModel->study_center_status;
+                    $log->status = $requestModel->status;
                     $log->study_center_id = $model->id;
                     $log->created_by = Yii::$app->user->id;
                     $log->save();

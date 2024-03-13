@@ -60,7 +60,7 @@ class StudyCenterStatusSearch extends StudyCenterStatus
     public function search($params =[])
     {
        
-        $query = StudyCenterUpdateRequest::find()->innerJoin('study_center', 'study_center.id = study_center_update_request.study_center_id');
+        $query = StudyCenterStatus::find()->innerJoin('study_center', 'study_center.id = study_center_status.study_center_id');
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
             'pagination' => [

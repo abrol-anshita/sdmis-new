@@ -61,8 +61,8 @@ $this->params['breadcrumbMenu'][] = ['label' => 'New', 'icon' => 'fa fa-plus', '
                     <?php elseif ($model->is_approved == StudyCenterStatus::REQUEST_REJECTED): ?>
                         <button href="javascript:void(0);" class="btn btn-danger small pull-right">Request Rejected</button>
                     <?php else: ?>
-                        <button href="javascript:void(0);" class="btn btn-danger small pull-right updateStatusRequestAction has-margin-right-10" data-action="2" data-guid="<?=$model->guid?>" data-newstatus="<?=StudyCenterStatus::getStudyCenterStatusTitle($model->study_center_status)?>" data-statusreason="<?=$model->statusReason->name?>"> Reject Request</button>
-                        <button href="javascript:void(0);" class="btn btn-success small pull-right updateStatusRequestAction has-margin-right-10" data-action="1" data-guid="<?=$model->guid?>" data-newstatus="<?=StudyCenterStatus::getStudyCenterStatusTitle($model->study_center_status)?>" data-statusreason="<?=$model->statusReason->name?>"> Approve Request</button>
+                        <button href="javascript:void(0);" class="btn btn-danger small pull-right updateStatusRequestAction has-margin-right-10" data-action="2" data-guid="<?=$model->guid?>" data-newstatus="<?=StudyCenterStatus::getStudyCenterStatusTitle($model->status)?>" data-statusreason="<?=$model->statusReason->name?>"> Reject Request</button>
+                        <button href="javascript:void(0);" class="btn btn-success small pull-right updateStatusRequestAction has-margin-right-10" data-action="1" data-guid="<?=$model->guid?>" data-newstatus="<?=StudyCenterStatus::getStudyCenterStatusTitle($model->status)?>" data-statusreason="<?=$model->statusReason->name?>"> Approve Request</button>
                     <?php endif; ?>
                 </div>
                 <div class="clearfix"></div>
@@ -94,11 +94,11 @@ $this->params['breadcrumbMenu'][] = ['label' => 'New', 'icon' => 'fa fa-plus', '
                             <div class="field-label">New Study Center Status</div>
                             <div class="field-value">
                                 <?php 
-                                    if ($model->study_center_status == StudyCenterStatus::STATUS_ACTIVE) {
+                                    if ($model->status == StudyCenterStatus::STATUS_ACTIVE) {
                                         echo "<span class='badge badge-success' ><span class='title'>Active</span></span>";
-                                    } elseif($model->study_center_status == StudyCenterStatus::STATUS_INACTIVE) {
+                                    } elseif($model->status == StudyCenterStatus::STATUS_INACTIVE) {
                                         echo "<span class='badge badge-warning'><span class='title'>Inactive</span></span>";
-                                    } elseif($model->study_center_status == StudyCenterStatus::STATUS_DISACCREDIATED) {
+                                    } elseif($model->status == StudyCenterStatus::STATUS_DISACCREDIATED) {
                                         echo "<span class='badge badge-danger'><span class='title'>DisAccrediated</span></span>";
                                     }
                                 ?>

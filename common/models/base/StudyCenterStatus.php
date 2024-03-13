@@ -5,7 +5,7 @@ namespace common\models\base;
 use Yii;
 
 /**
- * This is the model class for table "study_center_status".
+ * This is the model class for table "status".
  *
  * @property int $id
  * @property string $guid
