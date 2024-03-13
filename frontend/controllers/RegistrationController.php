@@ -472,17 +472,19 @@ class RegistrationController extends AppController
     }
 
     //Saving Default Study Centre
-        private function _saveDefaultStudyCentrePreference(){
+       private function _saveDefaultStudyCentrePreference(){
         $studyCenterId = \common\models\StudentStudyCenter::findByStudentId(Yii::$app->student->identity->id);
         if(empty($studyCenterId)){
             $record = new \common\models\StudentStudyCenter();
             $record->student_id = $this->_studentModel->id;
             $record->study_center_id = \common\models\StudyCenter::AIRFORCE_STUDY_CENTER;
-           $record->perference = 1;
+            $record->perference = 1;
            if (!$record->save()) {
                 throw new \components\exceptions\AppException(\components\Helper::convertModelErrorsToString($record->errors));
             }
-            $student = \common\models\Student::findByGuid($this->_studentModel->guid, [
+            
+        }
+        $student = \common\models\Student::findByGuid($this->_studentModel->guid, [
                     'resultFormat' => 'object',
             ]);
             $student->regional_code = \common\models\Regional::REGION_CODE_107;
@@ -490,8 +492,6 @@ class RegistrationController extends AppController
             if (!$student->save()) {
                 throw new \components\exceptions\AppException(\components\Helper::convertModelErrorsToString($student->errors));
             }
-                
-        }
         return true;
     }
     
