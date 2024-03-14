@@ -1,7 +1,7 @@
 <?php
 
 use common\models\AuthItem;
-use common\models\StudyCenterUpdateRequest;
+use common\models\StudyCenterStatus;
 use yii\helpers\Html;
 use yii\grid\GridView;
 use \yii\helpers\Url;
@@ -93,18 +93,18 @@ $this->params['breadcrumbMenu'][] = ['label' => 'New', 'icon' => 'fa fa-plus', '
                                                 },
                                             ], 
                                             [
-                                                'attribute' => 'study_center_status',
+                                                'attribute' => 'status',
                                                 'label' => 'New Study Center Status',
                                                 'format' => 'raw',
                                                 'filter' => false,
                                                 //'visible' => Yii::$app->user->hasMakerRole() || Yii::$app->user->hasStudyCenterAccrediationRole(),
                                                 'sortLinkOptions' => ['class' => 'sort'],
                                                 'value' => function ($model) {
-                                                    if ($model->study_center_status == StudyCenterUpdateRequest::STATUS_ACTIVE) {
+                                                    if ($model->status == StudyCenterStatus::STATUS_ACTIVE) {
                                                         return "<span class='badge badge-success' ><span class='title'>Active</span></span>";
-                                                    } elseif($model->is_approved == StudyCenterUpdateRequest::STATUS_INACTIVE) {
+                                                    } elseif($model->is_approved == StudyCenterStatus::STATUS_INACTIVE) {
                                                         return "<span class='badge badge-warning'><span class='title'>Inactive</span></span>";
-                                                    } elseif($model->is_approved == StudyCenterUpdateRequest::STATUS_DISACCREDIATED) {
+                                                    } elseif($model->is_approved == StudyCenterStatus::STATUS_DISACCREDIATED) {
                                                         return "<span class='badge badge-danger'><span class='title'>DisAccrediated</span></span>";
                                                     }
                                                 },
@@ -149,10 +149,10 @@ $this->params['breadcrumbMenu'][] = ['label' => 'New', 'icon' => 'fa fa-plus', '
                                                 'template' => '<div class="action-bars dropdown show"><a data-toggle="dropdown" class="dropdown-toggle" href="javascript:;" aria-expanded="false"><div class="action-bars__label"> <span class="icon fa fa-cog"></span> Action</div></a><ul class="dropdown-menu dropdown-withArrow dropdown-menu-right">{approve}{reject}{view}</ul></div>',
                                                 'buttons' => [
                                                     'approve' => function ($url, $model, $key) {
-                                                        return '<li><a class="dropdown-item action-bars__link updateStatusRequestAction" href="javascript:void(0)" data-action="1" data-guid="' . $model->guid . '" data-newstatus="' .StudyCenterUpdateRequest::getStudyCenterStatusTitle($model->study_center_status). '" data-statusreason="'.$model->statusReason->name.'"><i class="fa fa-check"></i> Approve </a></li>'; 
+                                                        return '<li><a class="dropdown-item action-bars__link updateStatusRequestAction" href="javascript:void(0)" data-action="1" data-guid="' . $model->guid . '" data-newstatus="' .StudyCenterStatus::getStudyCenterStatusTitle($model->status). '" data-statusreason="'.$model->statusReason->name.'"><i class="fa fa-check"></i> Approve </a></li>'; 
                                                     },
                                                     'reject' => function ($url, $model, $key) {
-                                                        return '<li><a class="dropdown-item action-bars__link updateStatusRequestAction" href="javascript:void(0)" data-action="2" data-guid="' . $model->guid . '" data-newstatus="' .StudyCenterUpdateRequest::getStudyCenterStatusTitle($model->study_center_status). '" data-statusreason="'.$model->statusReason->name.'"><i class="fa fa-times"></i> Reject </a></li>'; 
+                                                        return '<li><a class="dropdown-item action-bars__link updateStatusRequestAction" href="javascript:void(0)" data-action="2" data-guid="' . $model->guid . '" data-newstatus="' .StudyCenterStatus::getStudyCenterStatusTitle($model->status). '" data-statusreason="'.$model->statusReason->name.'"><i class="fa fa-times"></i> Reject </a></li>'; 
                                                     },
                                                     'view' => function ($url, $model, $key) {
                                                         return '<li><a class="dropdown-item action-bars__link view" href="' . yii\helpers\Url::toRoute(['study-center/view-status-update-request', 'guid' => $model->guid]) . '" target="_blank"><i class="fa fa-eye"></i> View </a></li>';
