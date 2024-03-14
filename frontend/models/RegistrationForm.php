@@ -2441,6 +2441,10 @@ class RegistrationForm extends \yii\base\Model
         if($studentModel->is_special_category == Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY && count($mainSubjectCount) < 5){
                 throw new \components\exceptions\AppException('Need to choose minimum 5 subjects');
             }
+            
+        if($studentModel->is_special_category == Student::SPECIAL_CATEGORY_AGNIVEER_ID_AIRFORCE && count($mainSubjectCount) < 5){
+                throw new \components\exceptions\AppException('Need to choose minimum 5 subjects');
+        }
         return true;
     }
 
