@@ -112,6 +112,10 @@ class District extends BaseDistrict
             $modelAQ->innerJoin('exam_center', 'exam_center.district_code = district.code');
         }
 
+        if (isset($params['joinState'])) {
+            $modelAQ->{$params['joinState']}('state', 'state.code = district.state_code');
+        }
+
         return (new \common\models\caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
 

@@ -55,8 +55,8 @@ class BaseApiController extends \yii\rest\Controller
 
     public function beforeAction($action)
     {
-        Yii::$app->webserviceSecure->setIV(Yii::$app->params['security-iv-pcp']);
-        Yii::$app->webserviceSecure->setKey(Yii::$app->params['security-key-pcp']);
+        Yii::$app->webserviceSecure->setIV(Yii::$app->params['security-iv-result']);
+        Yii::$app->webserviceSecure->setKey(Yii::$app->params['security-key-result']);
         // die('sdf');
         //   echo $this->encryption(['username' => 'anshitaabrol@gmail.com', 'password' => 'Ansh@123']);die;
         //echo $this->encryption(['enrollment_no' => '0234569871', 'date_of_birth' => '2014-03-22']);die;
@@ -69,7 +69,7 @@ class BaseApiController extends \yii\rest\Controller
             $this->handleFailure('ERR120');
         }
         // secret key authorization header
-        if ($secretAuthToken !== \Yii::$app->params['secret-key-token-pcp']) {
+        if ($secretAuthToken !== \Yii::$app->params['auth-token-result']) {
             $this->handleFailure('ERR121');
         }
                

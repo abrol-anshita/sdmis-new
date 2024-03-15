@@ -24,12 +24,11 @@ class ResultHttpBearerAuth extends HttpBearerAuth
 
     public function authenticate($user, $request, $response)
     {
-        $authToken = $request->getHeaders()->get('auth-token-result');
-        die('ss');
+        $authToken = $request->getHeaders()->get('X-Secret-Token');
         if (!$authToken) {
             $this->handleFailure('ERR048', 'Auth token can not be empty');
         }
-        die('ss');
+        
         if ($authToken == Yii::$app->params['auth-token-result']) {
             \Yii::$app->webserviceSecure->setIV(Yii::$app->params['security-iv-result']);
             \Yii::$app->webserviceSecure->setKey(Yii::$app->params['security-key-result']);

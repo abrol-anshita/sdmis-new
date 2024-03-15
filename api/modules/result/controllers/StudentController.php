@@ -4,9 +4,14 @@ namespace api\modules\result\controllers;
 
 use Yii;
 use common\models\caching\ModelCache;
-use common\models\Student;
-use common\models\StudentSubject;
+use result\models\SearchModel;
+use result\models\SecondaryResult;
+use result\models\RecheckResultNotify;
+use result\models\PenaltyType;
+use result\models\PublicExamResult;
+use result\models\UnfairMeans;
 use Exception;
+use result\models\MarksheetSearchModel;
 
 class StudentController extends BaseApiController
 {
@@ -17,133 +22,152 @@ class StudentController extends BaseApiController
         ];
         if (in_array($action->id, $noAuthenticationActions)) {
             $this->roleDetails = FALSE;
-            $this->basicAuthorization = false;            
+            $this->basicAuthorization = false;
         }
         if (\Yii::$app->params['applicationEnv'] != 'PROD') {
             $this->encryption = false;
         }
+        $this->encryption = true;
         return parent::beforeAction($action);
     }
 
-    public function actionList() 
+    public function actionList()
     {
-        
+        try {
+            $postParams = Yii::$app->request->post();
+
+            if (empty($postParams['year']) || !isset($postParams['page']) || !isset($postParams['pageLimit']) || empty($postParams['month'])) {
+                // throw new \yii\web\HttpException(500, 'Roll number can not be blank.');
+            }
+
+            $model = new MarksheetSearchModel();
+            // $model->program_id = base64_decode($params['program_id']);
+            // echo base64_decode('Mg==');
+            $params = ['MarksheetSearchModel'=>[
+                'state' => $postParams['state'],
+                'distname' => $postParams['district'],
+                'exam_year' => (int) $postParams['year'],
+                'exam_month' => MarksheetSearchModel::getMonthCode($postParams['month']),
+                // 'exam_month' => 10,
+                // 'program_id' => 2
+            ]];
+
+        //     "serialNo”: "421002633",
+        // "rollNo": "21269001010001",
+        // "name": "JEMA MAJHI",
+        // "motherName": "NA",
+        // "fatherName": "KARMA MAJHI",
+        // "age": "49",
+        // "date": "24/01/2024",
+        // "marksReading": "33",
+        // "marksWriting": "28",
+        // "marksNumeracy": "40",
+        // "total": "101",
+        // "result": "उत्तीर्ण / Pass"
+
+            $model->scenario = MarksheetSearchModel::SCENARIO_RESULT_API;
+            $model->load($params);
+            $list = [];
+            // var_dump($a);
+            if ($model->load($params) && $model->validate()) {
+                $model->load($postParams);
+                // print_r($postParams);die;
+                $postParams['selectCols'] = [
+                    'result_pla.mhtno as serialNo', 
+                    'result_pla.roll as rollNo', 
+                    'result_pla.name', 
+                    'result_pla.mname as motherName', 
+                    'result_pla.fname as fatherName', 
+                    'result_pla.age', 
+                    'result_pla.date_dec as date', 
+                    'result_pla.mrk_read as marksReading', 
+                    'result_pla.mrk_write as marksWriting', 
+                    'result_pla.mrk_numer as marksNumeracy', 
+                    'result_pla.mrk_total as total', 
+                    'result_pla.result as result'
+                ];
+                $postParams['resultCount'] = \common\models\caching\ModelCache::RETURN_ALL;
+                $postParams['limit'] = $postParams['pageLimit'] ?? 10;
+                $postParams['offset'] = $postParams['page'] ?? 0;
+                $list = $model->getDataWithPagination($postParams);
+                // print_r($list);die;
+                if (empty($list)) {
+                    throw new \yii\web\HttpException(400, 'No Records Found');
+                }
+            }
+            
+            return $this->successResponse(
+                $this->statusCode,
+                [
+                    'list' => $list,
+                    'pageLimit' => $postParams['pageLimit'] ?? 10,
+                    'nextPage' => $postParams['page'] + 1,
+                    "message" => "Results found successfully"
+                ]
+            );
+        } catch (Exception $e) {
+            return $this->failedResponse('ERR002', $e->getMessage());
+        }
     }
 
-    public function actionAddItiStudent()
+    public function actionCertificate()
     {
-        if (!Yii::$app->request->isPost) {
-            return $this->failedResponse('ERR001', 'Invalid Request Method');
-        }
-        $transaction = Yii::$app->db->beginTransaction();
         try {
-            $postParams = \Yii::$app->request->post();
-            $postParams['date_of_birth'] = date('d-m-Y', strtotime($postParams['date_of_birth']));
-            $category = trim($postParams['category']);
-            if ($category == 'General') {
-                $postParams['category'] = \common\models\ListType::GENERAL_CATEGORY;
-            } elseif ($category == 'SC') {
-                $postParams['category'] = \common\models\ListType::SC_CATEGORY;
-            } elseif ($category == 'ST') {
-                $postParams['category'] = \common\models\ListType::ST_CATEGORY;
-            } elseif ($category == 'OBC') {
-                $postParams['category'] = \common\models\ListType::OBC_CATEGORY;
+            $postParams = Yii::$app->request->post();
+            //print_r($postParams['SearchModel']['roll_number']);die;
+            if (!isset($postParams['rollNo']) || empty($postParams['year']) || empty($postParams['month'])) {
+                throw new \yii\web\HttpException(500, 'Roll number can not be blank.');
             }
-            if ($postParams['previous_qualification_status'] == 'pass') {
-                $postParams['previous_qualification_status'] = 1;
-            } elseif ($postParams['previous_qualification_status'] == 'fail') {
-                $postParams['previous_qualification_status'] = 0;
-            }
-            $model = new \frontend\models\RegistrationForm;
-            $model->form_step = 0;
-            $model->academic_year = \common\models\AcademicYear::ACADEMIC_YEAR_2022;
-            $model->stream_code = \common\models\Stream::STREAM_1CODE;
-            $model->enrollment_no = null;
-            $streamCode = \common\models\Stream::STREAM_1CODE;
-            $blockCode = \common\models\Block::BLOCK_2CODE;
-            if ($postParams['course_code'] == 5) {
-                $streamCode = \common\models\Stream::STREAM_5CODE;
-                $blockCode = \common\models\Block::STREAM_5BLOCK_1_CODE;
-            }
-            $basicParams = [
-                "stream_code" => $streamCode,
-                "block_code" => $blockCode,
-                "regional_code" => $postParams['regional_code'] ?? null,
-                "academic_year" => \common\models\AcademicYear::ACADEMIC_YEAR_2023,
-                "course_code" => $postParams['course_code'],
-                'trade_id' => (isset($postParams['trade_id']) ? $postParams['trade_id']: null),
-                "existing_learner" => 0,
-                "enrolment_no" => null,
-                "reference_no" => null,
-                "command_id" => null,
-                "other_identity_name" => null,
-                "is_special_category" => Student::SPECIAL_CATEGORY_ITI_ODISHA,
-                "identity_type" => $postParams['identity_type'],
-                "identity_no" => $postParams['identity_no'],
-                "state_code" => $postParams['state_code'] ?? null,
-                "email_verified" => 1,
-                "mobile_verified" => 1,
-                "is_api" => 1,
-                // "permanent_telephone_code" => 011,
-                // "correspondence_telephone_code" => 011,
-            ];
-            if (!isset($postParams['permanent_telephone_code']) ||!is_numeric($postParams['permanent_telephone_code'])) {
-                $postParams['permanent_telephone_code'] = null;
-            }
-            if (!isset($postParams['permanent_telephone_no']) ||!is_numeric($postParams['permanent_telephone_no'])) {
-                $postParams['permanent_telephone_no'] = null;
-            }
-            if (!isset($postParams['correspondence_telephone_code']) || !is_numeric($postParams['correspondence_telephone_code'])) {
-                $postParams['correspondence_telephone_code'] = null;
-            }
-            if (!isset($postParams['correspondence_telephone_no']) || !is_numeric($postParams['correspondence_telephone_no'])) {
-                $postParams['correspondence_telephone_no'] = null;
-            }
-            if (!isset($postParams['permanent_pin_code']) || !is_numeric($postParams['permanent_pin_code'])) {
-                $postParams['permanent_pin_code'] = null;
-            }
-            if (!isset($postParams['correspondence_pin_code']) || !is_numeric($postParams['correspondence_pin_code'])) {
-                $postParams['correspondence_pin_code'] = null;
-            }
-            $model->setBasicDetailAttributes($basicParams);
-            if (Yii::$app->request->isPost) {
-                $regFormParams = [
-                    'RegistrationForm' => $postParams
-                ];
-                $model->load($regFormParams);
-                $model->gender = $postParams['gender'];
-                $previous_qualification = \components\Helper::integerToRoman($postParams['previous_qualification']);
-                if ($previous_qualification) {
-                    $preQualModel = \common\models\ListType::findByListType(\common\models\ListType::PREVIOUS_QUAL, [
-                        'name' => $previous_qualification,
-                        'resultCount' => ModelCache::RETURN_ONE
-                    ]);
-                    if ($preQualModel) {
-                        $model->previous_qualification = $preQualModel['id'];
-                    }
+            // print_r($postParams); die;
+            // $type = $postParams['SearchModel']['type'];
+            $type = 2;
+            $penaltyType = [];
+            $recheckNotification = [];
+            if ($type == SearchModel::TYPE_ONDEMAND) {
+                $resultModel = SecondaryResult::find()->where('OLROLL=:rollNo', [':rollNo' => $postParams['rollNo']])->one();
+                $recheckNotificationModels = RecheckResultNotify::find()->where('olroll=:rollNo', [':rollNo' => $postParams['rollNo']])->asArray()->all();
+                if (!empty($recheckNotificationModels)) {
+                    $recheckNotification = \yii\helpers\ArrayHelper::map($recheckNotificationModels, 'olsub1', 'res1');
                 }
-                
-                // print_r($regFormParams);die;
-                if ($model->validate() && $model->validateBasicDetail()) {
-                    $student = $model->postBasicDetails();
-                    if (empty($student) || !is_object($student)) {
-                        throw new Exception(\components\Helper::convertModelErrorsToString($model->getErrors()));
-                    }
-                    $transaction->commit();
-                    // print_r(Yii::$app->student->identity);die;
-                    return $this->successReponse(
-                        $this->statusCode,
-                        [
-                            "nios_student_guid" => $student->guid,
-                            "message" => "Student Registered Successfully"
-                        ]
-                    );
-                } else {
-                    throw new Exception(\components\Helper::convertModelErrorsToString($model->getErrors()));
+                if (!empty($resultModel)) {
+                    $penaltyType = PenaltyType::find()->where('code=:code', [':code' => $resultModel['PTAG']])->one();
                 }
             }
+            if ($type == SearchModel::TYPE_PUBLIC_EXAM) {
+                //commented for time being
+                // if ($type == SearchModel::TYPE_PUBLIC_EXAM || $type == SearchModel::TYPE_RW_LETTER) {
+                $resultModel = PublicExamResult::find()->where('OLROLL=:rollNo AND year=:year', [':rollNo' => $postParams['rollNo'], ':year' => $postParams['year']])->one();
+                if (!empty($resultModel)) {
+                    $penaltyType = PenaltyType::find()->where('code=:code', [':code' => $resultModel['PTAG']])->one();
+                }
+            }
+            // if ($resultModel !== NULL) {
+            if ($type == SearchModel::TYPE_RW_LETTER) {
+                $unfairMeansModel = UnfairMeans::find()->where('rollno_n=:rollNo', [':rollNo' => $postParams['rollNo']])->one();
+                if (empty($unfairMeansModel)) {
+                    throw new \yii\web\HttpException(400, 'Sorry, No unfair means record found with Roll Number: ' . $postParams['rollNo']);
+                }
+                return $this->render('_rw-letter', [
+                    //'result' => $resultModel,
+                    'type' => $type,
+                    'unfairMeansModel' => $unfairMeansModel
+                ]);
+            }
+            $htmlData = $this->renderPartial('@result/views/home/result_new', [
+                'result' => $resultModel,
+                'type' => $type,
+                'penaltyType' => $penaltyType,
+                'recheckNotification' => $recheckNotification,
+            ]);
+
+            return $this->successResponse(
+                $this->statusCode,
+                [
+                    'htmlData' => $htmlData,
+                    "message" => "Certificate found successfully"
+                ]
+            );
         } catch (Exception $e) {
-            $transaction->rollBack();
             return $this->failedResponse('ERR002', $e->getMessage());
         }
     }
