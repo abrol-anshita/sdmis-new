@@ -2930,7 +2930,7 @@ class AdminSidebarWidget extends Widget
             $this->menu['fa-entry'] = [
                 'icon' => 'fa fa-book',
                 'url' => $urlAdd,
-                'name' => 'FA Entry',
+                'name' => 'FA /SA Entry',
                 'target' => '_blank',
             ];
 
