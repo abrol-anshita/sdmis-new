@@ -41,6 +41,7 @@ class MarksheetSearchModel extends \yii\base\Model
         ->andWhere('exam_year=:exam_year',[':exam_year' => $this->exam_year])
         ->andWhere('exam_month=:exam_month',[':exam_month' => $this->exam_month])
         ->one();
+        // echo $resultPlaModel->createCommand()->getRawSql();;die;
         return $resultPlaModel;
     }
 

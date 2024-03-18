@@ -43,7 +43,7 @@ class StudentController extends BaseApiController
             $model = new MarksheetSearchModel();
             // $model->program_id = base64_decode($params['program_id']);
             // echo base64_decode('Mg==');
-            $params = ['MarksheetSearchModel'=>[
+            $params = ['MarksheetSearchModel' => [
                 'state' => $postParams['state'],
                 'distname' => $postParams['district'],
                 'exam_year' => (int) $postParams['year'],
@@ -52,18 +52,18 @@ class StudentController extends BaseApiController
                 // 'program_id' => 2
             ]];
 
-        //     "serialNo”: "421002633",
-        // "rollNo": "21269001010001",
-        // "name": "JEMA MAJHI",
-        // "motherName": "NA",
-        // "fatherName": "KARMA MAJHI",
-        // "age": "49",
-        // "date": "24/01/2024",
-        // "marksReading": "33",
-        // "marksWriting": "28",
-        // "marksNumeracy": "40",
-        // "total": "101",
-        // "result": "उत्तीर्ण / Pass"
+            //     "serialNo”: "421002633",
+            // "rollNo": "21269001010001",
+            // "name": "JEMA MAJHI",
+            // "motherName": "NA",
+            // "fatherName": "KARMA MAJHI",
+            // "age": "49",
+            // "date": "24/01/2024",
+            // "marksReading": "33",
+            // "marksWriting": "28",
+            // "marksNumeracy": "40",
+            // "total": "101",
+            // "result": "उत्तीर्ण / Pass"
 
             $model->scenario = MarksheetSearchModel::SCENARIO_RESULT_API;
             $model->load($params);
@@ -73,29 +73,29 @@ class StudentController extends BaseApiController
                 $model->load($postParams);
                 // print_r($postParams);die;
                 $postParams['selectCols'] = [
-                    'result_pla.mhtno as serialNo', 
-                    'result_pla.roll as rollNo', 
-                    'result_pla.name', 
-                    'result_pla.mname as motherName', 
-                    'result_pla.fname as fatherName', 
-                    'result_pla.age', 
-                    'result_pla.date_dec as date', 
-                    'result_pla.mrk_read as marksReading', 
-                    'result_pla.mrk_write as marksWriting', 
-                    'result_pla.mrk_numer as marksNumeracy', 
-                    'result_pla.mrk_total as total', 
+                    'result_pla.mhtno as serialNo',
+                    'result_pla.roll as rollNo',
+                    'result_pla.name',
+                    'result_pla.mname as motherName',
+                    'result_pla.fname as fatherName',
+                    'result_pla.age',
+                    'result_pla.date_dec as date',
+                    'result_pla.mrk_read as marksReading',
+                    'result_pla.mrk_write as marksWriting',
+                    'result_pla.mrk_numer as marksNumeracy',
+                    'result_pla.mrk_total as total',
                     'result_pla.result as result'
                 ];
                 $postParams['resultCount'] = \common\models\caching\ModelCache::RETURN_ALL;
                 $postParams['limit'] = $postParams['pageLimit'] ?? 10;
                 $postParams['offset'] = $postParams['page'] ?? 0;
                 $list = $model->getDataWithPagination($postParams);
-                // print_r($list);die;
+                print_r($list);die;
                 if (empty($list)) {
                     throw new \yii\web\HttpException(400, 'No Records Found');
                 }
             }
-            
+
             return $this->successResponse(
                 $this->statusCode,
                 [
@@ -111,6 +111,52 @@ class StudentController extends BaseApiController
     }
 
     public function actionCertificate()
+    {
+        try {
+            $model = new \result\models\MarksheetSearchModel;
+            $postParams = Yii::$app->request->post();
+            //print_r($postParams['SearchModel']['roll_number']);die;
+            if (!isset($postParams['rollNo']) || empty($postParams['year']) || empty($postParams['month'])) {
+                throw new \yii\web\HttpException(500, 'Roll number can not be blank.');
+            }
+            $params = ['MarksheetSearchModel' => [
+                'roll_number' => $postParams['rollNo'],
+                'exam_year' => (int) $postParams['year'],
+                'exam_month' => MarksheetSearchModel::getMonthCode($postParams['month']),
+                // 'exam_month' => 10,
+                'program_id' => 2
+            ]];
+            $model->scenario = MarksheetSearchModel::SCENARIO_RESULT_API;
+            // $model->load($params);
+            $htmlData = '';
+            // $model->program_id = base64_decode($params['program_id']);
+            // if (Yii::$app->request->isPost) {
+                if ($model->load($params) && $model->validate()) {
+                    $studentDataModel = $model->getData();
+                    // print_r($studentDataModel);die;
+
+                    if (empty($studentDataModel)) {
+                        return $this->failedResponse('ERR003', 'NO RECORD FOUND');
+                        //throw new \yii\web\HttpException(400, 'No Records Found');
+                    } else {
+                        $htmlData = $this->renderPartial('@result/views/home/nios-certificate', ['studentDataModel' => $studentDataModel]);
+                    }
+                }
+            // }
+
+            return $this->successResponse(
+                $this->statusCode,
+                [
+                    'htmlData' => $htmlData,
+                    "message" => "Certificate found successfully"
+                ]
+            );
+        } catch (Exception $e) {
+            return $this->failedResponse('ERR002', $e->getMessage());
+        }
+    }
+
+    public function actionCertificatePublicOnDemand()
     {
         try {
             $postParams = Yii::$app->request->post();
