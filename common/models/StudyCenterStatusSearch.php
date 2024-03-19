@@ -5,14 +5,14 @@ namespace common\models;
 use Yii;
 use yii\base\Model;
 use yii\data\ActiveDataProvider;
-use common\models\StudyCenterUpdateRequest;
+use common\models\StudyCenterStatus;
 
 /**
- * Description of StudyCenterUpdateRequestSearch
+ * Description of StudyCenterStatusSearch
  *
  * @author Jasbeer Singh
  */
-class StudyCenterUpdateRequestSearch extends StudyCenterUpdateRequest
+class StudyCenterStatusSearch extends StudyCenterStatus
 {
     /**
      * @inheritdoc
@@ -60,7 +60,7 @@ class StudyCenterUpdateRequestSearch extends StudyCenterUpdateRequest
     public function search($params =[])
     {
        
-        $query = StudyCenterUpdateRequest::find()->innerJoin('study_center', 'study_center.id = study_center_update_request.study_center_id');
+        $query = StudyCenterStatus::find()->innerJoin('study_center', 'study_center.id = study_center_status.study_center_id');
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
             'pagination' => [

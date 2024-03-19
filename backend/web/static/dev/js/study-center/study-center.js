@@ -240,55 +240,11 @@ var StudyCenterController = (function ($) {
                                             message: 'Study Center Status changed successfully'
                                         });
                                     } else {
-                                            // bootbox.confirm({
-                                            // title: "Confirm",
-                                            // message: 'Study Center cannot be made inactive, need to shift students. Do you want to shift the students right now?',
-                                            // className: "modal__wrapper",
-                                            // buttons: {
-                                            //     confirm: {
-                                            //         label: 'Yes',
-                                            //         className: 'button blue small'
-                                            //     },
-                                            //     cancel: {
-                                            //         label: 'Cancel',
-                                            //         className: 'button grey small'
-                                            //     }
-                                            // },
-                                            // callback: function (result) {
-                                            //     if (result == true) {
-                                            //         var url = baseHttpPath + '/study-center/shift-students?studyCenter='+guid
-                                            //         window.location.href = url;
-                                            //         }
-                                            //     }
-                                            // });
-
-                                            bootbox.dialog({
-                                                title: "Confirm",
-                                                message: 'Study Center cannot be made inactive, need to shift students. Do you want to shift the students right now?',
-                                                className: "modal__wrapper",
-                                                buttons: {
-                                                        ok: {
-                                                            label: 'No',
-                                                            className: 'button red small',
-                                                            callback: function(){
-                                                                var url = baseHttpPath + '/study-center/active-inactive-study-center?guid='+guid
-                                                                window.location.href = url;
-                                                            }
-                                                        },
-                                                        confirm: {
-                                                            label: 'Yes',
-                                                            className: 'button blue small',
-                                                            callback: function (result) {
-                                                                var url = baseHttpPath + '/study-center/shift-students?studyCenter='+guid
-                                                                window.location.href = url;
-                                                            }
-                                                        },
-                                                        cancel: {
-                                                            label: 'Cancel',
-                                                            className: 'button grey small'
-                                                        } 
-                                                    },
-                                                });
+                                        window.location.reload();
+                                        $.fn.ShowFlashMessages({
+                                            type: 'error',
+                                            message: 'Study Center Status can not be changed'
+                                        });
                                     }
                             },
                             error: function (jqXHR, textStatus, errorThrown) {

@@ -70,20 +70,20 @@ $reports = $command->queryAll();
                             </tr>
                             <tr>
                                 <!-- <th>Sr No</th> -->
-                                <th>Female</th>
                                 <th>Male</th>
+                                <th>Female</th>
                                 <th>Transgender</th>
-                                <th>Female</th>
                                 <th>Male</th>
+                                <th>Female</th>
                                 <th>Transgender</th>
-                                <th>Female</th>
                                 <th>Male</th>
+                                <th>Female</th>
                                 <th>Transgender</th>
-                                <th>Female</th>
                                 <th>Male</th>
+                                <th>Female</th>
                                 <th>Transgender</th>
-                                <th>Female</th>
                                 <th>Male</th>
+                                <th>Female</th>
                                 <th>Transgender</th>
                                 <th>Grand Total</th>
                             </tr>
