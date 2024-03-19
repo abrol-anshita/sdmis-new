@@ -30,7 +30,7 @@ class TaxonomyController extends BaseApiController
             $districts = District::getDitsrictList([
                 'selectCols' => ['district.*', 'state.name as state_name'],
                 'joinState' => 'innerJoin',
-                'stateCode' => 9107,
+                // 'stateCode' => 9107,
                 'orderBy' => 'district.state_code',
                 'resultCount' => ModelCache::RETURN_ALL
             ]);
