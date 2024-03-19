@@ -27,7 +27,7 @@ class StudentController extends BaseApiController
         if (\Yii::$app->params['applicationEnv'] != 'PROD') {
             $this->encryption = false;
         }
-        $this->encryption = true;
+        
         return parent::beforeAction($action);
     }
 

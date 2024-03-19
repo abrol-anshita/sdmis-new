@@ -73,6 +73,10 @@ class MarksheetSearchModel extends \yii\base\Model
             $modelAQ->andWhere('exam_month=:exam_month',[':exam_month' => $this->exam_month]); 
         }
 
+        if (isset($params['startWith'])) {
+            $modelAQ->andWhere('name like :startWith',[':startWith' => $params['startWith']. '%']); 
+        }
+
         // echo $modelAQ->createCommand()->getRawSql();;die;
         return (new \common\models\caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
      

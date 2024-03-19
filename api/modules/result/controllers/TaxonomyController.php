@@ -30,16 +30,33 @@ class TaxonomyController extends BaseApiController
             $districts = District::getDitsrictList([
                 'selectCols' => ['district.*', 'state.name as state_name'],
                 'joinState' => 'innerJoin',
+                'stateCode' => 9107,
+                'orderBy' => 'district.state_code',
                 'resultCount' => ModelCache::RETURN_ALL
             ]);
+            // print_r($districts);die;
             $stateList = [];
+            $prevStateCode = null;
+            $stateData = [];
             foreach ($districts as $district) {
-                if (isset($stateList[$district['state_name']])) {
-                    $stateList[$district['state_name']]['districts'][] = $district['name'];
+                $found = false;
+                if ($prevStateCode !== $district['state_code']) {
+                    if (isset($stateData['name'])) {
+                        $stateList[] = $stateData;
+                        $stateData = [];
+                    }
+                    $stateData = [
+                        'name' => $district['state_name'],
+                        'districts' => [$district['name']]
+                    ];
+                    $prevStateCode = $district['state_code'];
                     continue;
                 }
-                $stateList[$district['state_name']]['districts'] = [$district['name']];
+                $stateData['districts'][] = $district['name'];
             }
+            $stateList[] = $stateData;
+            // print_r($stateList);die;
+            
             return $this->successResponse(
                 $this->statusCode,
                 [
