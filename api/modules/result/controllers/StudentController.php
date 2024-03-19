@@ -90,7 +90,7 @@ class StudentController extends BaseApiController
                 $postParams['limit'] = $postParams['pageLimit'] ?? 10;
                 $postParams['offset'] = $postParams['page'] ?? 0;
                 $list = $model->getDataWithPagination($postParams);
-                print_r($list);die;
+                // print_r($list);die;
                 if (empty($list)) {
                     throw new \yii\web\HttpException(400, 'No Records Found');
                 }
@@ -124,7 +124,7 @@ class StudentController extends BaseApiController
                 'exam_year' => (int) $postParams['year'],
                 'exam_month' => MarksheetSearchModel::getMonthCode($postParams['month']),
                 // 'exam_month' => 10,
-                'program_id' => 2
+                // 'program_id' => 2
             ]];
             $model->scenario = MarksheetSearchModel::SCENARIO_RESULT_API;
             // $model->load($params);

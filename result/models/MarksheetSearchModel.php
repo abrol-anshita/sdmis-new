@@ -37,7 +37,7 @@ class MarksheetSearchModel extends \yii\base\Model
     public function getData()
     {
         $resultPlaModel = \result\models\ResultPla::find()->where('roll=:roll', [':roll' => $this->roll_number])
-        ->andWhere('program_id =:program_id',[':program_id' => $this->program_id])
+        // ->andWhere('program_id =:program_id',[':program_id' => $this->program_id])
         ->andWhere('exam_year=:exam_year',[':exam_year' => $this->exam_year])
         ->andWhere('exam_month=:exam_month',[':exam_month' => $this->exam_month])
         ->one();
