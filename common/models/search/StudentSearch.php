@@ -412,7 +412,7 @@ class StudentSearch extends \common\models\Student
             $query->andWhere('student.regional_code =:regionalCode AND student.regional_code IS NOT NULL', [':regionalCode' => $this->regional_code]);
             $query->andWhere(['IN', 'student.stream_code', [\common\models\Stream::STREAM_1CODE, \common\models\Stream::STREAM_2CODE, \common\models\Stream::STREAM_5CODE]]);
 
-            $query->andFilterWhere(['student.pay_status' => Student::PAY_STATUS_PAID]);
+          //  $query->andFilterWhere(['student.pay_status' => Student::PAY_STATUS_PAID]);
             $query->andFilterWhere(['student.existing_learner' => Student::IS_EXISTING_LEARNER_NO]);
             
             if(empty($this->admission_type) || ($this->admission_type != self::IS_NEPIA && $this->admission_type != self::IS_JAIL)) {
@@ -424,6 +424,13 @@ class StudentSearch extends \common\models\Student
             }
             else {
                 $query->andWhere(['NOT IN', 'student.application_status', [Student::APPLICATION_STATUS_APPROVED, Student::APPLICATION_STATUS_PROVISIONAL_APPROVED]]);
+            }
+          
+            if ($this->unpaid) {
+                $query->andWhere('student.pay_status = :payStatus', [':payStatus' => Student::PAY_STATUS_UNPAID]);
+            }
+            if ($this->paid) {
+                $query->andWhere('student.pay_status = :payStatus', [':payStatus' => Student::PAY_STATUS_PAID]);
             }
         }
         
@@ -590,7 +597,7 @@ class StudentSearch extends \common\models\Student
             $query->andWhere('student.is_deleted = :isDeleted', [':isDeleted' => $this->is_deleted ]); 
         }
 
-       //echo $query->createCommand()->getRawSql();die;
+      // echo $query->createCommand()->getRawSql();die;
 
         if(isset($isArray) && !empty($isArray)) {
             return $query->asArray()->all();
