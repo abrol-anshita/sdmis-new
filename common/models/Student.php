@@ -1735,14 +1735,18 @@ class Student extends BaseStudent implements IdentityInterface
         if (!Yii::$app->student->isGuest) {
             $payStatus = Yii::$app->student->identity->pay_status;
             $applicationStatus = Yii::$app->student->identity->application_status;
+            $submissionStatus = Yii::$app->student->identity->form_step;
         }
         else {
             $payStatus = $student['pay_status'];
             $applicationStatus = $student['application_status'];
+            $submissionStatus =  $student['form_step'];
         }
-
-        if ($payStatus == 0) {
+        if ($payStatus == 0 && $submissionStatus != Student::FORM_STEP_FINAL_SUBMITTED) {
             return 'Submission Pending';
+        }
+        else if ($payStatus == 0 && $submissionStatus == Student::FORM_STEP_FINAL_SUBMITTED) {
+            return 'Form Submitted';
         }
         else if ($applicationStatus == self::APPLICATION_STATUS_PENDING) {
             return 'Document verification in progress';
