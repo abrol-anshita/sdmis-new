@@ -127,18 +127,8 @@
                 <?= $this->render('partials/_search-form.php', ['model' => $searchModel, 'url' => isset($searchUrl) ? $searchUrl : '']) ?>
             </div>
         </div>
-    <?php if (Yii::$app->user->hasOnDemandMakerRole() || Yii::$app->user->hasMakerRole()): ?>
-    <div class="adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col2 col2--withButton p-2 pl-4">
-        <div class="form-grider cop-form design1">
-            <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
-                <select class="chzn-select selectAction moreActionPerform" data-url="<?= isset($exportUrl) ? $exportUrl.''.$queryString : Url::toRoute(['student/download']) ?>">
-                    <option value="">More Action</option>
-                    <option value="export">Export</option>
-                </select>                
-            </div>
-        </div>
-         <?php endif;?>
-        <div class="form-grider cop-form design1">
+        <div class="adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col2 col2--withButton p-2 pl-4">
+            <div class="form-grider cop-form design1">
             <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
                 <select class="chzn-select js-pageSelect" name="StudentSearch[page_size]">
                     <?php foreach ($pages as $page): ?>
@@ -147,7 +137,19 @@
                 </select>
             </div>  
         </div>
-    </div>
+            <?php if (Yii::$app->user->hasOnDemandMakerRole() || Yii::$app->user->hasMakerRole()): ?>
+                    <div class="form-grider cop-form design1">
+                    <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+                        <select class="chzn-select selectAction moreActionPerform" data-url="<?= isset($exportUrl) ? $exportUrl.''.$queryString : Url::toRoute(['student/download']) ?>">
+                            <option value="">More Action</option>
+                            <option value="export">Export</option>
+                        </select>
+                    </div>
+                </div>
+            
+            <?php endif;?>
+            
+    </div>        
     <div class="adm-c-tableGrid__container adm-c-tableGrid__container--scrolling">
         <div class="table__structure table__structure-scrollable">
             <div class="table__structure__head"></div>
