@@ -3335,10 +3335,178 @@ class AdminSidebarWidget extends Widget
                         'url' => Url::toRoute(['/report/recheck-reval/recheck-report-on-demand']),
                         'name' => 'Recheck/Re-eval Report On-Demand(New)',
                     ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/auth/subject-expert-subject-and-medium-wise']),
+                        'name' => 'Subject Expert Report',
+                        'target' => '_blank',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/auth/tma-report-subject-wise']),
+                        'name' => 'TMA Report Subject Wise',
+                        'target' => '_blank',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/auth/merged-pcp-centre-report']),
+                        'name' => 'Mapped Center Report',
+                        'target' => '_blank',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/auth/student-and-subject-expert-report']),
+                        'name' => 'Tma Uploaded And Subject Expert Report',
+                        'target' => '_blank',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/auth/aggregate-tma-upload-report-ai-wise']),
+                        'name' => 'Aggregate TMA upload report AI Wise',
+                        'target' => '_blank',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/auth/subject-expert-and-student-name-tma-report']),
+                        'name' => 'Subject Expert & Student Name Tma Report',
+                        'target' => '_blank',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/auth/subject-wise-number-of-students-report']),
+                        'name' => 'Subject Wise Number Of Students Report',
+                        'target' => '_blank',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/report/account']),
+                        'name' => 'Accounts',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/report/public-exam/tma']),
+                        'name' => 'TMA Report',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/report/public-exam/admission-course-wise']),
+                        'name' => 'Admission Report',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/report/public-exam/exam-fee-report']),
+                        'name' => 'Public Exam Report',
+                    ],
+                    
+                    
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/auth/tma-allocation-and-evaluation-status-report']),
+                        'name' => 'TMA Allocation and Evaluation Status',
+                        'target' => '_blank',
+                    ],
                     
                 ],
             ];
         }
+        $this->menu['master'] = [
+            'icon' => 'fa fa-server',
+            'url' => 'javascript:void()',
+            'name' => 'Masters',
+            'children' => [
+                [
+                    'icon' => 'fa fa-angle-double-right',
+                    'url' => Url::toRoute(['/course/index']),
+                    'name' => 'Course',
+                ],
+                [
+                    'icon' => 'fa fa-angle-double-right',
+                    'url' => Url::toRoute(['/course-group/index']),
+                    'name' => 'Course Group',
+                ],
+                [
+                    'icon' => 'fa fa-angle-double-right',
+                    'url' => Url::toRoute(['/subject/index']),
+                    'name' => 'Subject',
+                ],
+                [
+                    'icon' => 'fa fa-angle-double-right',
+                    'url' => Url::toRoute(['/course-group-subject/index']),
+                    'name' => 'Course Group Subject',
+                ],
+                [
+                    'icon' => 'fa fa-angle-double-right',
+                    'url' => Url::toRoute(['/course-medium/index']),
+                    'name' => 'Course Medium',
+                ],
+                [
+                    'icon' => 'fa fa-angle-double-right',
+                    'url' => Url::toRoute(['/board/index']),
+                    'name' => 'Board',
+                ],
+                [
+                    'icon' => 'fa fa-angle-double-right',
+                    'url' => Url::toRoute(['/medium/index']),
+                    'name' => 'Medium',
+                ],
+                [
+                    'icon' => 'fa fa-angle-double-right',
+                    'url' => Url::toRoute(['/block-date/index']),
+                    'name' => 'Block Date',
+                ],
+                [
+                    'icon' => 'fa fa-angle-double-right',
+                    'url' => Url::toRoute(['/banner/index']),
+                    'name' => 'Banner',
+                ],
+                [
+                    'icon' => 'fa fa-angle-double-right',
+                    'url' => Url::toRoute(['/event/index']),
+                    'name' => 'Event',
+                ],
+                [
+                    'icon' => 'fa fa-angle-double-right',
+                    'url' => Url::toRoute(['/video-gallery/index']),
+                    'name' => 'Video Gallery',
+                ],
+                [
+                    'icon' => 'fa fa-angle-double-right',
+                    'url' => Url::toRoute(['/lab-practical/index']),
+                    'name' => 'Lab Practical',
+                ],
+                [
+                    'icon' => 'fa fa-angle-double-right',
+                    'url' => Url::toRoute(['/result-correction/index']),
+                    'name' => 'Result Correction',
+                ]
+            ],
+        ];
+        
+        $this->menu['student'] = [
+            'icon' => 'fa fa-graduation-cap',
+            'url' => 'javascript:void()',
+            'name' => 'Student Manager',
+            'children' => [
+                [
+                    'icon' => 'fa fa-angle-double-right',
+                    'url' => Url::toRoute(['/student/index']),
+                    'name' => 'Summary',
+                ],
+                [
+                    'icon' => 'fa fa-angle-double-right',
+                    'url' => Url::toRoute(['/student/deleted-index']),
+                    'name' => 'Deleted Student',
+                ],
+            ],
+        ];
+        
+        $this->menu['study-center'] = [
+            'icon' => 'fas fa-tv',
+            'url' => Url::toRoute(['/study-center/index']),
+            'name' => 'Study Center',
+        ];
+        
+        
         return $this->menu;
     }
 }

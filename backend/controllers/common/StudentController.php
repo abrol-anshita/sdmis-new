@@ -156,6 +156,9 @@ class StudentController extends \backend\controllers\AdminController
         if (Yii::$app->user->hasMPDDRole()) {
             array_push($allowActions, 'index');
         }
+        if (Yii::$app->user->hasDevRole()){
+            $allowActions = ['index', 'view-details', 'deleted-index'];
+        }
         // echo $action->id;die;
         //  print_r($allowActions);die;
         if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole()) {
@@ -1444,6 +1447,7 @@ class StudentController extends \backend\controllers\AdminController
             || Yii::$app->user->hasAccountantRole()
             || Yii::$app->user->hasMPDDRole()
             || Yii::$app->user->hasAsstSSSRole()
+            || Yii::$app->user->hasDevRole()
         ) {
             return true;
         }else {
