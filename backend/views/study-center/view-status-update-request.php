@@ -1,6 +1,7 @@
 <?php
 
 use common\models\AuthItem;
+use common\models\Media;
 use common\models\StudyCenterStatus;
 use yii\helpers\Html;
 use yii\grid\GridView;
@@ -142,6 +143,7 @@ $this->params['breadcrumbMenu'][] = ['label' => 'New', 'icon' => 'fa fa-plus', '
                         </li>
                     </ul>
                 </div>
+                
             </div>
         </div>
     </div>

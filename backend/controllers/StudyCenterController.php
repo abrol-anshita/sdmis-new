@@ -14,6 +14,7 @@ use components\Security;
 use Exception;
 use common\models\AuthItem;
 use common\models\StudyCenterStatus;
+use yii\web\UploadedFile;
 
 /**
  * Description of RegionalCenterController
@@ -383,7 +384,12 @@ class StudyCenterController extends AdminController
         if (empty($comments)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
         }
-        
+        $model = new \backend\models\StudyCenterStatusForm();
+        $model->load(Yii::$app->request->post());
+        // print_r(Yii::$app->request->post('supporting_document')); die;
+
+        $file = UploadedFile::getInstance($model, 'supporting_document');
+        $mediaId = $model->uploadFile($file)['orig'];
         $status = Yii::$app->request->post('sc_status');
         $reason = Yii::$app->request->post('sc_reason');
         
@@ -401,6 +407,7 @@ class StudyCenterController extends AdminController
             $request->study_center_id = $model->id;
             $request->status = $status;
             $request->status_reason_id = $reason;
+            $request->media_id = $mediaId;
             $request->created_by = Yii::$app->user->id;
             $request->is_approved = 0;
             $result =$request->save();
