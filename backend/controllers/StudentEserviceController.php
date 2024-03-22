@@ -926,6 +926,14 @@ class StudentEserviceController extends AdminController
             }
             $this->_updateDocument($model, $studentId);
         }
+        if ($model->eservice_id == \common\models\Eservice::X_PASSING_MONTH_CHANGE) {
+            $studentModel->x_passing_month = $model->updated_details;
+            $studentModel->modified_by = Yii::$app->user->id;
+            if (!$studentModel->save()) {
+                throw new \components\exceptions\AppException('Oops! Unable to save ' . json_encode($studentModel->errors));
+            }
+            $this->_updateDocument($model, $studentId);
+        }
         if ($model->eservice_id == \common\models\Eservice::PHOTOGRAPH_CHANGE) {
             $this->_updateDocument($model, $studentId);
         }
@@ -1227,6 +1235,9 @@ class StudentEserviceController extends AdminController
             $type = \common\models\StudentDocument::CORRESPONDENCE_CERTIFICATE;
         }
         if ($model->eservice_id == \common\models\Eservice::X_PASSING_YEAR_CHANGE) {
+            $type = \common\models\StudentDocument::X_CERTIFICATE;
+        }
+        if ($model->eservice_id == \common\models\Eservice::X_PASSING_MONTH_CHANGE) {
             $type = \common\models\StudentDocument::X_CERTIFICATE;
         }
         $queryParams = [

@@ -59,6 +59,8 @@ $form = ActiveForm::begin([
                                                     $list = \frontend\models\RegistrationForm::getGender(); 
                                                 }elseif($type == common\models\Eservice::X_PASSING_YEAR_CHANGE){
                                                     $list = \frontend\models\RegistrationForm::getYear(); 
+                                                }elseif($type == common\models\Eservice::X_PASSING_MONTH_CHANGE){
+                                                    $list = \frontend\models\RegistrationForm::getExamMonth(); 
                                                 }
                                                 else{
                                                     $list = \common\models\ListType::getListTypeDropdown($type);

@@ -651,7 +651,8 @@ class EserviceController extends AppController
                                 Eservice::SOCIAL_CATEGORY_CHANGE,
                                 Eservice::DISABILITY_CHANGE,
                                 Eservice::GENDER_CHANGE,
-                                Eservice::X_PASSING_YEAR_CHANGE
+                                Eservice::X_PASSING_YEAR_CHANGE,
+                                Eservice::X_PASSING_MONTH_CHANGE
                             ] );
         
         // X Passing Year Eservice only one time allowed
@@ -752,6 +753,9 @@ class EserviceController extends AppController
         }
         if($eserviceModel['id'] == \common\models\Eservice::X_PASSING_YEAR_CHANGE){
             $type = Eservice::X_PASSING_YEAR_CHANGE;
+        }
+        if($eserviceModel['id'] == \common\models\Eservice::X_PASSING_MONTH_CHANGE){
+            $type = Eservice::X_PASSING_MONTH_CHANGE;
         }
         
         return $this->render('other_details_correction', [
@@ -902,8 +906,8 @@ class EserviceController extends AppController
         if($eserviceId == \common\models\Eservice::X_PASSING_YEAR_CHANGE){
            $previous_detail = Yii::$app->student->identity->x_passing_year;
         }
-         if($eserviceId == \common\models\Eservice::X_PASSING_YEAR_CHANGE){
-           $previous_detail = Yii::$app->student->identity->x_passing_year;
+         if($eserviceId == \common\models\Eservice::X_PASSING_MONTH_CHANGE){
+           $previous_detail = Yii::$app->student->identity->x_passing_month;
         }
         if($eserviceId == \common\models\Eservice::CHANGE_BOARD){
            $previous_detail = Yii::$app->student->identity->previous_board;

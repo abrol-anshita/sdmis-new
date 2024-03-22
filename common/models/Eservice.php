@@ -67,6 +67,7 @@ class Eservice extends BaseEservice {
     const RE_UPLOAD_TMA = 53;
     const REMOVE_TOC = 55;
     const CHANGE_COURSE = 54;
+    const X_PASSING_MONTH_CHANGE = 56;
     
     const VALIDATION_TYPE_DURATION = 1;
     const VALIDATION_TYPE_CHANGE = 2;
@@ -412,7 +413,8 @@ class Eservice extends BaseEservice {
             self::PREV_QUALIFICATION_CHANGE , 
             self::SOCIAL_CATEGORY_CHANGE,
             self::DISABILITY_CHANGE,
-            self::X_PASSING_YEAR_CHANGE
+            self::X_PASSING_YEAR_CHANGE,
+            self::X_PASSING_MONTH_CHANGE
         ];
     }
     
@@ -514,7 +516,8 @@ class Eservice extends BaseEservice {
             self::CHANGE_STUDENT_SIGNATURE => "/eservice/change-student-signature?guid=",
             self::RE_UPLOAD_TMA => "/eservice/re-upload-tma?guid=",
             self::REMOVE_TOC => "/eservice/remove-toc?guid=",
-            self::CHANGE_COURSE => "/eservice/change-course?guid="
+            self::CHANGE_COURSE => "/eservice/change-course?guid=",
+            self::X_PASSING_MONTH_CHANGE => "/eservice/other-details-change?guid=",
         ];
     }
     
