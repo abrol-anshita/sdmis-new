@@ -137,6 +137,9 @@
                             <p>Name: <?= $examCenter['name']; ?></p>
                             <p>Code: <?= !empty($examCenter['codes']) ? implode(' / ', $examCenter['codes']) : ''; ?></p>
                             <p>Address: <?= $examCenter['address1'].', '; ?><?= $examCenter['address2'].', '; ?><?= $examCenter['districtName'].', '; ?> <?= $examCenter['stateName'].', '; ?><?= $examCenter['pincode']; ?></p>
+                        <?php elseif($model->eservice_id == \common\models\Eservice::X_PASSING_MONTH_CHANGE): 
+                            echo $model->previous_details == \common\models\Block::STREAM_1BLOCK_1_CODE ? 'April' : 'October';
+                            ?>
                         <?php
                         else:
                             echo $model->previous_details;
@@ -165,6 +168,9 @@
                             <p>Name: <?= $examCenter['name']; ?></p>
                             <p>Code: <?= !empty($examCenter['codes']) ? implode(' / ', $examCenter['codes']) : ''; ?></p>
                             <p>Address: <?= $examCenter['address1'].', '; ?><?= $examCenter['address2'].', '; ?><?= $examCenter['districtName'].', '; ?> <?= $examCenter['stateName'].', '; ?><?= $examCenter['pincode']; ?></p>
+                         <?php elseif($model->eservice_id == \common\models\Eservice::X_PASSING_MONTH_CHANGE): 
+                            echo $model->updated_details == \common\models\Block::STREAM_1BLOCK_1_CODE ? 'April' : 'October';
+                            ?>
                         <?php
                         else :
                             echo $model->updated_details;
