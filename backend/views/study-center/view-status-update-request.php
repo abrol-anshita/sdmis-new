@@ -1,6 +1,7 @@
 <?php
 
 use common\models\AuthItem;
+use common\models\Media;
 use common\models\StudyCenterStatus;
 use yii\helpers\Html;
 use yii\grid\GridView;
@@ -141,7 +142,21 @@ $this->params['breadcrumbMenu'][] = ['label' => 'New', 'icon' => 'fa fa-plus', '
                             </div>
                         </li>
                     </ul>
+                        <?php if (!empty($model->media)): 
+                        $fileUrl = Yii::$app->amazons3->getPrivateMediaUrl($model->media->cdn_path);
+                        ?>
+                        <div>
+                            <?php if ($model->media->media_type == Media::TYPE_ATTACHMENT): ?>
+                            <object id="pdf-viewer" data="<?=$fileUrl?>" type="application/pdf" width="100%" height="500px">
+                                <p>Unable to display PDF file. <a id="pdf-link" href="<?=$fileUrl?>">Download</a> instead.</p>
+                            </object>
+                            <?php elseif ($model->media->media_type == Media::TYPE_IMAGE): ?>
+                            <img id="image-viewer" src="<?=$fileUrl?>" width="100%">
+                            <?php endif; ?>
+                        </div>
+                        <?php endif; ?>
                 </div>
+                
             </div>
         </div>
     </div>

@@ -413,6 +413,17 @@ $this->params['breadcrumbMenu'][] = ['label' => 'New', 'icon' => 'fa fa-plus', '
                         <?php endif; ?>
                     </select>
                 </div>
+                <p>Supporting Document <span style="color:red">*</span></p>
+                <div class="form-group field-subjectexpertform-profile_media has-success">
+                    <label class="control-label button blue" for="fileUploadInput"><p class="mb-0" aria-hidden="true">Upload</p></label>
+                    <span id="fileName"></span>
+                    <div class="fileuploadsection">
+                        <div class="file-upload-wrapper">
+                            <input style="display:none;" type="file" id="fileUploadInput" class="file-upload-field" aria-invalid="false">
+                        </div>
+                    </div>
+                    <p class="help-block help-block-error"></p>
+                </div>
                 <p class="notyMessage">Choose a reason to change the Status.</p>
                 <div class="form-group">
                     <textarea class="form-conrol comments" placeholder="Comments..."></textarea>

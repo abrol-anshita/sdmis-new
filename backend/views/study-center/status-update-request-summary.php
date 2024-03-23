@@ -140,7 +140,21 @@ $this->params['breadcrumbMenu'][] = ['label' => 'New', 'icon' => 'fa fa-plus', '
                                                 return isset($model->studyCenter->name) ? strtoupper($model->studyCenter->name) : '-';
                                              
                                                 }
-                                            ],          
+                                            ],  
+                                            [
+                                                'attribute' => 'media_id',
+                                                'label'=>'Supporting Document',
+                                                "format" => 'raw',
+                                                'value'=>function($model){
+                                                    // print_r($model->media);
+                                                    if (!empty($model->media)) {
+                                                        $fileUrl = Yii::$app->amazons3->getPrivateMediaUrl($model->media->cdn_path);
+                                                        return '<a class="dropdown-item" href="javascript:void(0)" onclick="viewDocument(\''.$fileUrl.'\', \''.$model->media->media_type.'\')"><i class="icon far fa-eye"></i></a>';
+                                                    }
+                                                    
+                                                    return isset($model->media) ? strtoupper($model->studyCenter->cdn_path) : '-';
+                                                }
+                                            ],        
                                             [
                                                 'header' => 'ACTION',
                                                 'class' => 'yii\grid\ActionColumn',
@@ -178,3 +192,4 @@ $this->params['breadcrumbMenu'][] = ['label' => 'New', 'icon' => 'fa fa-plus', '
         </div>
 </div>
 <?= $this->render('partials/_sc-status-update-request-action-modal.php') ?>
+<?= $this->render('partials/_study-center-status-document-modal.php')?>

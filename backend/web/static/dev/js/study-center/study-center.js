@@ -204,6 +204,10 @@ var StudyCenterController = (function ($) {
                     var message = $('#statusChangeRequestModal').find('.comments').val();
                     var sc_status = $('#statusChangeRequestModal').find('.sc-status').val();
                     var sc_reason = $('#statusChangeRequestModal').find('.sc-reason').val();
+
+                    var supporting_document = $('#statusChangeRequestModal').find('#fileUploadInput')[0].files[0];
+                    console.log(supporting_document);
+                    // return;
                     
                     if (sc_status === "") {
                         $('#statusChangeRequestModal').find('.modal-body').append('<div class="alert alert-danger alert-dismissible fade in" role="alert">' +
@@ -226,12 +230,21 @@ var StudyCenterController = (function ($) {
                                 '</div>');
                         return;
                     }
+                    var formData = new FormData()
+                    formData.append('StudyCenterStatusForm[supporting_document]', supporting_document);
+                    formData.append('guid', guid);
+                    formData.append('message', message);
+                    formData.append('sc_status', sc_status);
+                    formData.append('sc_reason', sc_reason);
+                    formData.append('_csrf', yii.getCsrfToken());
                       var url = baseHttpPath + '/study-center/status-change-request';
                         $.ajax({
                             type: 'POST',
                             url: url,
                             dataType: 'json',
-                            data: {guid: guid, message : message,sc_status:sc_status,sc_reason:sc_reason, _csrf: yii.getCsrfToken()},
+                            processData: false,
+                            contentType: false,
+                            data: formData,
                             success: function (data, textStatus, jqXHR) {
                                     if (data.success == "1") {
                                         window.location.reload();
