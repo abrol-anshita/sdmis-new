@@ -666,8 +666,9 @@ class EserviceController extends AppController
                 throw new \components\exceptions\AppException('You have already availed this eservice ', 403);
             }
         }
-         if(($eserviceModel['id'] == Eservice::X_PASSING_MONTH_CHANGE) && (Yii::$app->student->identity->stream_code == \common\models\Stream::STREAM_5CODE)){
-             throw new \components\exceptions\AppException('You have already availed this eservice ', 403);
+         if(($eserviceModel['id'] == Eservice::X_PASSING_MONTH_CHANGE) 
+                 && (Yii::$app->student->identity->stream_code == \common\models\Stream::STREAM_5CODE)){
+             throw new \components\exceptions\AppException('You are not eligible for this eservice ', 403);
          }
         //Fetching Previous Details
         $previous_detail = $this->fetchPreviousOtherDetails($eserviceModel['id']);
