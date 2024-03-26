@@ -40,6 +40,9 @@ $this->title = 'Student Eservices';
                                                                         if ($eservice['id'] == common\models\Eservice::ADD_SUBJECT) {
                                                                             $url = "/eservice/add-subject?guid=" . $eservice['guid'];
                                                                         }
+                                                                        if ($eservice['id'] == common\models\Eservice::REMOVE_SUBJECT) {
+                                                                            $url = "/eservice/remove-subject?guid=" . $eservice['guid'];
+                                                                        }
                                                                         if ($eservice['id'] == common\models\Eservice::CHANGE_SUBJECT) {
                                                                             $url = "/eservice/change-subject?guid=" . $eservice['guid'];
                                                                         }
