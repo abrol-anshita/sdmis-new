@@ -51,18 +51,14 @@ class EserviceController extends AppController
         $eserviceId = $eserviceModel['id'];
         $model = new \frontend\models\eservices\RemoveSubject;
         $registeredSubjects = \common\models\StudentSubject::getStudentSubject($this->studentId);
-         $result = \common\models\StudentSubject::findByStudentId($this->studentId);
       // echo "<pre>"; print_r($result);exit;
         $eligibleSubjects = \common\models\StudentSubject::getSubjectsEligibleForRemove($this->studentId);
-        $tocSubjects = [];
         if (Yii::$app->request->isPost) {
 
             $otpValidation = self::checkForOtpBypass();
             if($otpValidation == true){
-
                 $postParams = Yii::$app->request->post();
-                $newSubjectCode = $postParams['new_subject'];
-                $previousSubjectCode = $postParams['previous_subject'];
+                $eligibleSubjects = $postParams['remove_subject'];
                 $eserviceId = Eservice::REMOVE_SUBJECT;
                 $noOfUnits = 1;
                 $eserviceFees = Eservice::calculateEserviceFees($eserviceId, $noOfUnits, NULL, [
@@ -77,9 +73,8 @@ class EserviceController extends AppController
                 $arr = array();
                 $arr['eservice_id'] = $eserviceId;
                 $arr['student_id'] = $this->studentId;
-                $arr['updated_details'] = $newSubjectCode;
-                $arr['previous_details'] = $previousSubjectCode;
-                $arr['comments'] = $previousSubject['result'];
+                $arr['updated_details'] = $eligibleSubjects;
+                $arr['previous_details'] = $registeredSubjects;
                 $studentEservices[] = $arr;
                 
                 $feesData['otherDetails'] = json_encode($studentEservices);

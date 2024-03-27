@@ -151,7 +151,7 @@ $form = \yii\bootstrap\ActiveForm::begin([
                                                          <td> 
 
                                                       <?=
-                                                    yii\bootstrap\Html::dropDownList("remove_subject", NULL, $subjects, [
+                                                    yii\bootstrap\Html::dropDownList("remove_subject", NULL, $eligibleSubjects, [
                                                         'class' => 'main__subject_single chznSearchSingle chzn-search',
                                                         'prompt' => 'Select Subject',
                                                         'required' => TRUE
@@ -169,8 +169,6 @@ $form = \yii\bootstrap\ActiveForm::begin([
                             </div>
                         </div>
                         <?= $this->render('partials/_payment-gateway'); ?>
-                        <?= \yii\helpers\Html::submitButton('Add Subject', ['class' => 'button blue small pull-right', 'name' => 'button']) ?>
-
                     </div>
             </div>
         </div>

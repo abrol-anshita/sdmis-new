@@ -531,6 +531,26 @@ class StudentSubject extends BaseStudentSubject
         }
         return $list;
     }
+    public static function getSubjectsEligibleForRemove($studentId)
+    {
+        $studentSubject =  self::find()
+                ->select('student_subject.*, subject.name, student_id')
+                ->innerJoin('subject', 'subject.code = student_subject.subject_code')
+                ->where('student_subject.student_id=:studentId', [':studentId' => $studentId])
+                ->andWhere('student_subject.result != :result', [':result' =>  StudentSubject::IS_RESULT_PASS] )
+                ->andWhere('student_subject.is_appear=:notAppear', [':notAppear' => self::IS_APPEAR_NO] )
+                ->asArray()
+                ->all();
+        
+        $list = [];
+        if ($studentSubject !== NULL) {
+            foreach ($studentSubject as $value) {
+                $list[$value['subject_code']] = $value['name'].'-'.$value['subject_code'];
+            }
+        }
+       
+        return $list;
+    }
     
     public static function AddExistingSubjects($studentId, $subjectCode)
     {
