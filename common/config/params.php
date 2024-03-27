@@ -181,7 +181,7 @@ return [
     'public.exam.hallticketlabel' => 'March 2024',
     'public.exam.year' => '2023',
     'public.exam.block' => '12',
-    'hall.ticket.theory' => false,
+    'hall.ticket.theory' => true,
     'hall.ticket.practical' => true,
     'mime.type' => 'image/jpeg, image/png, image/x-png,image/gif, image/webp, image/tiff, image/svg+xml, application/pdf, application/octet-stream',
     'currencyApi' => 'https://api.exchangeratesapi.io/latest?base=USD',
