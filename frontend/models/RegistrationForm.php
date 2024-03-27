@@ -2609,6 +2609,9 @@ class RegistrationForm extends \yii\base\Model
         $studentId = Yii::$app->student->identity->id;
         $response = [];
         if (\Yii::$app->request->isPost) {
+            if (!in_array(Yii::$app->student->identity->application_status , [Student::APPLICATION_STATUS_DOC_REQUIRED, Student::APPLICATION_STATUS_PENDING])) {
+               return true;
+            }
             if (!empty($this->category_certificate)) {
                 $this->upload($this->category_certificate, \common\models\StudentDocument::CATEGORY_CERTIFICATE, $studentId);
             }
@@ -2776,6 +2779,10 @@ class RegistrationForm extends \yii\base\Model
 
     public function validateUploads()
     {
+        if (!in_array(Yii::$app->student->identity->application_status , [Student::APPLICATION_STATUS_DOC_REQUIRED, Student::APPLICATION_STATUS_PENDING])) {
+            return true;
+        }
+        
         $studentRejectedDocument = \common\models\StudentDocument::findByStudentId(Yii::$app->student->identity->id, [
             'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
             'rejectedOnly' => \common\models\StudentDocument::IS_REJECTED_YES
@@ -2848,7 +2855,7 @@ class RegistrationForm extends \yii\base\Model
     public function postDocumentUpload()
     {
         $StudentGuid = Yii::$app->student->identity->guid;
-        if (!empty($StudentGuid)) {
+        if (!empty($StudentGuid) && in_array(Yii::$app->student->identity->application_status , [\common\models\Student::APPLICATION_STATUS_DOC_REQUIRED,\common\models\Student::APPLICATION_STATUS_PENDING])) {
             $student = \common\models\Student::findByGuid($StudentGuid, [
                 'resultFormat' => 'object'
             ]);
