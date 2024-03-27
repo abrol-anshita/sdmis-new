@@ -41,7 +41,80 @@ class EserviceController extends AppController
         }
         return $parentAction;
     }
+    public function actionRemoveSubject($guid)
+    {
+        $mobileNo = Yii::$app->student->identity->mobile_no;
+        $email = Yii::$app->student->identity->email;
+        $streamCode = Yii::$app->student->identity->stream_code;
+        $payStatus = Yii::$app->student->identity->pay_status;
+        $eserviceModel = $this->_validateEservice($guid, [Eservice::REMOVE_SUBJECT]);
+        $eserviceId = $eserviceModel['id'];
+        $model = new \frontend\models\eservices\RemoveSubject;
+        $registeredSubjects = \common\models\StudentSubject::getStudentSubject($this->studentId);
+         $result = \common\models\StudentSubject::findByStudentId($this->studentId);
+      // echo "<pre>"; print_r($result);exit;
+        $eligibleSubjects = \common\models\StudentSubject::getSubjectsEligibleForRemove($this->studentId);
+        $tocSubjects = [];
+        if (Yii::$app->request->isPost) {
 
+            $otpValidation = self::checkForOtpBypass();
+            if($otpValidation == true){
+
+                $postParams = Yii::$app->request->post();
+                $newSubjectCode = $postParams['new_subject'];
+                $previousSubjectCode = $postParams['previous_subject'];
+                $eserviceId = Eservice::REMOVE_SUBJECT;
+                $noOfUnits = 1;
+                $eserviceFees = Eservice::calculateEserviceFees($eserviceId, $noOfUnits, NULL, [
+                            'studentModel' => $this->_studentModel
+                        ]);
+                
+                // Save Student Fee & Student Fee Detail
+                $feesData = array();
+                $feesData['totalFees'] = $eserviceFees['totalFees'];
+                $feesData[\common\models\FeeDetail::REMOVE_SUBJECT] = $eserviceFees['eservice_fee'];
+                // Saving in EserviceDetails in Session
+                $arr = array();
+                $arr['eservice_id'] = $eserviceId;
+                $arr['student_id'] = $this->studentId;
+                $arr['updated_details'] = $newSubjectCode;
+                $arr['previous_details'] = $previousSubjectCode;
+                $arr['comments'] = $previousSubject['result'];
+                $studentEservices[] = $arr;
+                
+                $feesData['otherDetails'] = json_encode($studentEservices);
+                $feesData['eserviceId'] = $eserviceId;
+                $studentFeeId = \common\models\StudentFee::addEserviceFees($feesData);
+                $params['student_fee_id'] = $studentFeeId;
+                $params['no_of_units'] = $noOfUnits;
+                $params['payment_method'] = $postParams['paymentMethod'];
+                $params['fees'] = $eserviceFees['totalFees'];
+                if (!Yii::$app->session->getIsActive()) {
+                    Yii::$app->session->open();
+                }
+                Yii::$app->session['eserviceParams'] = $params;
+                Yii::$app->session->close();
+                if($postParams['paymentMethod'] == \common\models\StudentFee::PAYMENT_MODE_ICICI){
+                    $this->redirect('/payment/icici/eservice');
+                } elseif ($postParams['paymentMethod'] == \common\models\StudentFee::PAYMENT_MODE_BOI){
+                    $this->redirect('/payment/sab-paisa/eservice');
+                } else{
+                    $this->redirect('/payment/payu/eservice');
+                }
+            }
+        }
+        return $this->render('remove-subject', [
+                    'subjects' => $registeredSubjects,
+                    'eligibleSubjects' => $eligibleSubjects,
+                    'model' => $model,
+                    'mobile_no' => $mobileNo,
+                    'email' => $email,
+                    'eserviceModel' => $eserviceModel,
+                    'studentId' =>$this->studentId
+        ]);
+    } 
+    
+    
     public function actionAddSubject($guid)
     {
         
