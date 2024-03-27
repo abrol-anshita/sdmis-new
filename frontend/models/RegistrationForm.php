@@ -2833,6 +2833,15 @@ class RegistrationForm extends \yii\base\Model
                 throw new \components\exceptions\AppException('Please upload all the rejected documents !!');
             }
         }
+        
+        if(Yii::$app->student->identity->application_status == Student::APPLICATION_STATUS_DOC_REQUIRED){
+            foreach ($uploadedDocs as $value) {
+                if (!in_array($value, $rejectedType)) {
+                    throw new \components\exceptions\AppException('You can up!oad only rejected document!');
+                }
+            }
+        }
+        
         return true;
     }
 

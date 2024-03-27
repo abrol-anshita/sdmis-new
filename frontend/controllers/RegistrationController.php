@@ -510,6 +510,10 @@ class RegistrationController extends AppController
             return $this->redirect(\components\Helper::buildUrl('subject', ['token' => $token]));
         }
 
+        if ($this->_studentModel->pay_status == \common\models\Student::PAY_STATUS_PAID && $this->_studentModel->application_status != \common\models\Student::APPLICATION_STATUS_DOC_REQUIRED) {
+            throw new Exception("You are not allowed to perform this action");
+        }
+        
         $model = new \frontend\models\RegistrationForm;
         $studentAddress = StudentAddress::getStudentAddress($this->studentId);
         if (empty($studentAddress)) {
