@@ -50,8 +50,12 @@ class EserviceController extends AppController
         $eserviceModel = $this->_validateEservice($guid, [Eservice::REMOVE_SUBJECT]);
         $eserviceId = $eserviceModel['id'];
         $model = new \frontend\models\eservices\RemoveSubject;
+        $subjectParams = [
+       'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT,
+       'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,     
+   ];
+        $studentSubjects = \common\models\StudentSubject::findByStudentId($this->studentId, $subjectParams);        
         $registeredSubjects = \common\models\StudentSubject::getStudentSubject($this->studentId);
-      // echo "<pre>"; print_r($result);exit;
         $eligibleSubjects = \common\models\StudentSubject::getSubjectsEligibleForRemove($this->studentId);
         if (Yii::$app->request->isPost) {
 
@@ -99,6 +103,7 @@ class EserviceController extends AppController
             }
         }
         return $this->render('remove-subject', [
+                    'studentSubjects' => $studentSubjects,
                     'subjects' => $registeredSubjects,
                     'eligibleSubjects' => $eligibleSubjects,
                     'model' => $model,

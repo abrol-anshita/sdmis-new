@@ -94,7 +94,7 @@ $form = \yii\bootstrap\ActiveForm::begin([
                             <h5 class="mb-0">
                                 <button class="btn btn-link" data-toggle="collapse" data-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
                                     <span class="is__accordion__header--icon"><i class="fa fa-bars"></i></span>
-                                    <span class="is__accordion__header--title">Eligible Subjects for Remove</span>
+                                    <span class="is__accordion__header--title">Student Subjects</span>
                                 </button>
                             </h5>
                         </div>
@@ -106,11 +106,19 @@ $form = \yii\bootstrap\ActiveForm::begin([
                                     <div class="data--table">
                                         <table class="table table-bordered table-responsive"> 
                                             <tbody>
+                                                <tr>
+                                                        <td>Subject Code</td>
+                                                        <td>Subject Name</td> 
+                                                        <td>Result Status</td>
+                                                    </tr>   
                                                 <?php $k = 1; ?>
-                                                <?php foreach ($subjects as $subject): ?>
+                                                <?php foreach($studentSubjects as $key => $subject): ?>
                                                     <tr>
-                                                        <td><?php echo $subject; ?></td> 
-                                                    </tr>
+                                                        <td><?php echo $subject->subject_code ?></td>
+                                                        <td><?php echo $subject->subjectCode->name ?></td> 
+                                                        <td><?php echo $subject->result ?>
+                                                        </td>
+                                                    </tr>                                                  
                                                     <?php $k++; ?>
                                                 <?php endforeach; ?>
                                             </tbody>
