@@ -134,7 +134,7 @@ $ip_address = \components\Helper::GetUserIp();
                     </td>
                 </tr>
                 <tr>
-                    <td width="100%"  valign="top" align="left" style="padding-top:15px; padding-bottom:22px;">
+                    <td width="100%"  valign="top" align="left" style="padding-top:11px; padding-bottom:18px;">
                         <table style="width:100%;" cellspacing="0" cellpadding="0">
                             <tr>
                                 <td style="width:25%; padding:12px; text-align:center; color:#fff; font-size:11pt; font-weight:bold; border-top: 1px solid #3e3e3e; border-bottom: 1px solid #3e3e3e; border-left: 1px solid #3e3e3e; background:#3e3e3e none repeat scroll 0 0 !important;" valign="middle"><span class="exam--type">Hall Ticket - Theory</span></td>
@@ -153,7 +153,7 @@ $ip_address = \components\Helper::GetUserIp();
                             <tr>
                                 <td style="width:50%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm;" valign="top" align="left"><table width="100%" border="0" cellspacing="0" cellpadding="0">
                                         <tr>
-                                            <td valign="top" style="width:25%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt;">Roll No</td>
+                                            <td valign="top" style="width:25%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt;">Enrollment No</td>
                                             <td valign="top"  align="left" style="width:4%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt;"> :</td>
                                             <td valign="top"  style="width:71%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt; font-weight:bold;"><?= strtoupper($student['enrollmentNo']); ?></td>
                                         </tr>
@@ -181,6 +181,25 @@ $ip_address = \components\Helper::GetUserIp();
                                             <td valign="top"  align="left" style="width:4%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt;"> :</td>
                                             <td valign="top"  style="width:71%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt; text-transform:uppercase;"><?= $student['motherName'] ?></td>
                                         </tr>  
+                                        <tr>
+                                            <td valign="top" colspan="3"><div style="height:3mm"></div></td>
+                                        </tr>
+                                        <?php if($student['course'] == 'Senior Secondary'): 
+                                        if($passingMonth == 12){
+                                            $passingMonth = 'OCT';
+                                        }elseif($passingMonth == 11){
+                                            $passingMonth = 'APRIL';
+                                        }else{
+                                            $passingMonth;
+                                        }
+                                             
+                                            ?>
+                                         <tr>
+                                            <td valign="top" style="width:25%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt;">X Passing Month & Year</td>
+                                            <td valign="top"  align="left" style="width:4%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt;"> :</td>
+                                            <td valign="top"  style="width:71%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt; text-transform:uppercase;"><?= $passingMonth ." - ".$passingYear ?></td>
+                                        </tr> 
+                                        <?php endif; ?>
                                     </table>
                                 </td>
                                 <td style="width: 18%; background:#fff; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm;" valign="top" align="left">
@@ -204,7 +223,7 @@ $ip_address = \components\Helper::GetUserIp();
                 </tr>
                 <tr>
                     <td>
-                        <table  cellspacing="0" style="width:100%; margin-top: 20px;  border: solid 0.264583333mm #000000;">
+                        <table  cellspacing="0" style="width:100%; margin-top: 15px;  border: solid 0.264583333mm #000000;">
                             <tr>
                                 <td align="center"  style="width:50%; border-right: 1px solid #000000; font-size:9pt; font-weight:bold; padding:1mm; text-align:left;">Hall Ticket Download Date/Time - (<?= $currentDateTime ?>)</td>
                                 <td align="center"  style="width:50%; font-size:9pt; font-weight:bold; padding:1mm; text-align:left;">IP Address - (<?= $ip_address ?>)</td>
@@ -230,12 +249,12 @@ $ip_address = \components\Helper::GetUserIp();
                 
                 <?php if (!empty($student['subjects'])): ?>
                     <tr>
-                        <td style="padding-top:5mm; padding-bottom:3mm">
+                        <td style="padding-top:2mm; padding-bottom:1mm">
                             <table  cellspacing="0" style="width:100%;  border: solid 0.264583333mm #000000;">
                                 <tr>
-                                    <td align="center"  style="width:14%; font-size:9pt; font-weight:bold; padding:2mm; text-align:center;">Subject Code</td>
-                                    <td align="center" style="width:39%; text-align: left; border-left: solid 0.264583333mm #000000; font-size:9pt;  font-weight:bold; padding:2mm; font-weight:bold;">Subject Name</td>
-                                    <td align="center" style="width:23%; text-align: left; border-left: solid 0.264583333mm #000000; font-size:9pt;  font-weight:bold; padding:2mm; font-weight:bold;">Date/Time of Exam</td>
+                                    <td align="center"  style="width:18%; font-size:9pt; font-weight:bold; padding:2mm; text-align:center;">Subject Code</td>
+                                    <td align="center" style="width:47%; text-align: left; border-left: solid 0.264583333mm #000000; font-size:9pt;  font-weight:bold; padding:2mm; font-weight:bold;">Subject Name</td>
+                                    <td align="center" style="width:35%; text-align: left; border-left: solid 0.264583333mm #000000; font-size:9pt;  font-weight:bold; padding:2mm; font-weight:bold;">Date/Time of Exam</td>
                                 </tr> 
                                 <?php foreach ($student['subjects'] as $key => $value): ?>
                                      <?php 
@@ -259,11 +278,11 @@ $ip_address = \components\Helper::GetUserIp();
                 
                 <?php if (!empty($restrictedSubjects)): ?>
                 <tr>
-                    <td style="padding-top:3mm; padding-bottom:4mm"><table  cellspacing="0" style="width:100%;  border: solid 0.264583333mm #000000;">
+                    <td style="padding-top:1mm; padding-bottom:3mm"><table  cellspacing="0" style="width:100%;  border: solid 0.264583333mm #000000;">
                             <tr>
-                                <td align="center"  style="width:14%; font-size:9pt; font-weight:bold; padding:2mm; text-align:center;">Subject Code</td>
-                                <td align="center" style="width:39%; text-align: left; border-left: solid 0.264583333mm #000000; font-size:9pt;  font-weight:bold; padding:2mm; font-weight:bold;">Subject Name</td>
-                                <td align="center" style="width:22%; text-align: left; border-left: solid 0.264583333mm #000000; font-size:9pt;  font-weight:bold; padding:2mm; font-weight:bold;">Restricted Category</td>
+                                <td align="center"  style="width:18%; font-size:9pt; font-weight:bold; padding:2mm; text-align:center;">Subject Code</td>
+                                <td align="center" style="width:47%; text-align: left; border-left: solid 0.264583333mm #000000; font-size:9pt;  font-weight:bold; padding:2mm; font-weight:bold;">Subject Name</td>
+                                <td align="center" style="width:35%; text-align: left; border-left: solid 0.264583333mm #000000; font-size:9pt;  font-weight:bold; padding:2mm; font-weight:bold;">Restricted Category</td>
                             </tr>
                                 <?php foreach ($restrictedSubjects as $key => $val): ?>
                                     <tr>
@@ -287,11 +306,11 @@ $ip_address = \components\Helper::GetUserIp();
                     <td align="center" style="padding-bottom:1mm; padding-top:2mm; text-align:left; font-size:11pt; font-weight:bold; color:#000">Important Instructions</td>
                 </tr>
                 <tr>
-                    <td align="center" style="padding-bottom:1mm; padding-top:2mm; text-align:left; font-size:9pt; font-weight:bold; color:#000"> Additional 15 minutes of reading time will be granted to the learners before the commencement of the theory exam</td>
+                    <td align="center" style="padding-bottom:1mm; padding-top:2mm; text-align:left; font-size:9pt; font-weight:bold; color:#000">Learners will be granted an additional 15 minutes of reading time before commencement of the examination. This reading time is provided to enable the learners to thoroughly review the question paper without writing any answers during this period.</td>
                 </tr>
                 <tr>
 
-                    <td style="padding-bottom:4mm;">
+                    <td style="padding-bottom:2mm;">
                         <table  cellspacing="0" style="width:100%;">
                             <tr> 
                                 <td valign="top" align="left" style="width:15px; font-size:9pt; padding:1mm; line-height:150%;">1.</td>
@@ -309,6 +328,10 @@ $ip_address = \components\Helper::GetUserIp();
                                 <td valign="top" align="left" style="width:15px; font-size:9pt; padding:1mm; line-height:150%;">4.</td>
                                 <td valign="top" align="left" style="font-size:9pt; padding:1mm; line-height:150%;">Candidate will not be allowed to appear in the exam if he/she reports after commencement of the exam</td>
                             </tr>
+                            <tr> 
+                                <td valign="top" align="left" style="width:15px; font-size:9pt; padding:1mm; line-height:150%;">5.</td>
+                                <td valign="top" align="left" style="font-size:9pt; padding:1mm; line-height:150%;">For any query / clarification, kindly contact your Regional Centre, NIOS</td>
+                            </tr>
                             <tr>
                                 <td colspan="2" style=""></td>
                             </tr>
@@ -319,7 +342,7 @@ $ip_address = \components\Helper::GetUserIp();
                     <td align="center" style="padding-bottom:1mm; text-align:left; font-size:11pt; font-weight:bold; color:#000">Disclaimer</td>
                 </tr>
                 <tr>
-                    <td style="padding-bottom:4mm;"><table  cellspacing="0" style="width:100%;">
+                    <td style="padding-bottom:2mm;"><table  cellspacing="0" style="width:100%;">
                             <tr> 
                                 <td valign="top" align="left" style="width:100%; font-size:9pt; padding:1mm; line-height:150%;">National Institute of Open Schooling (NIOS) is not responsible for any inadvertent error that may have crept in the Hall Ticket.</td>
                             </tr>

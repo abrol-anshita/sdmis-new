@@ -265,7 +265,9 @@ class SearchController extends AppController
                         $this->layout = FALSE;
                         return $this->render('hall-ticket', [
                                     'student' => $studentHallTicket,
-                                    'studentPhoto' => $studentPhoto
+                                    'studentPhoto' => $studentPhoto,
+                                    'passingYear' =>$studentModel['x_passing_year'],
+                                    'passingMonth' => $studentModel['x_passing_month']
                         ]);
                     }
                     else {
