@@ -241,6 +241,10 @@ class SearchController extends AppController
                     $this->setErrorMessage("Dear learner, your hall ticket will be downloaded only if you have paid exam fee for " . \Yii::$app->params['public.exam.label'] . " public examination. In case your hall ticket is not generated due to any reason, kindly contact your Regional Centre immediately.");
                     return $this->refresh();
                 }
+                if ($studentHallTicket['isActive'] == ModelCache::IS_ACTIVE_NO) {
+                    $this->setErrorMessage("Dear Learner, Your Examination Hall Ticket is restricted. Contact your Regional Centre for details.");
+                    return $this->refresh();
+                }
                 $studentPhoto = '';
                 $studentModel = Student::findByEnrollment($model->roll_number);
                 //print_r($studentModel);exit;
