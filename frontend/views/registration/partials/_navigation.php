@@ -516,7 +516,7 @@ use common\models\Student;
                                                 </li>
                                                <li>
                                                     <a href="<?= Url::toRoute(['/search']) ?>" target="_blank">
-                                                    Practical Hall Ticket (March 2024) 
+                                                    Hall Ticket <?= \Yii::$app->params['public.exam.hallticketlabel'] ?> 
                                                     </a>
                                                 </li>  
                                                 <!-- <li>
