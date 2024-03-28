@@ -303,7 +303,7 @@ $ip_address = \components\Helper::GetUserIp();
                             </tr>
                             <tr> 
                                 <td valign="top" align="left" style="width:15px; font-size:9pt; padding:1mm; line-height:150%;">3.</td>
-                                <td valign="top" align="left" style="font-size:9pt; padding:1mm; line-height:150%;">Teory Examination in India and Abroad will be as per the Indian Time Schedule given in the table above. The candidate must reach atleast one hour before the commencement of the exam.</td>
+                                <td valign="top" align="left" style="font-size:9pt; padding:1mm; line-height:150%;">Theory Examination in India and Abroad will be as per the Indian Time Schedule given in the table above. The candidate must reach atleast one hour before the commencement of the exam.</td>
                             </tr>
                             <tr> 
                                 <td valign="top" align="left" style="width:15px; font-size:9pt; padding:1mm; line-height:150%;">4.</td>
