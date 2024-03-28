@@ -124,7 +124,7 @@ $ip_address = \components\Helper::GetUserIp();
                         <table style="width:100%;" cellspacing="0" cellpadding="0">
                             <tr>
                                 <td style="width:70%;"  align="left">
-                                    <img align="left" src="<?= Yii::$app->params['staticHttpPath'] ?>/dist/pdf/images/nios-hall-ticket-logo.png" style="margin-left:0mm; height:90px"/>
+                                    <img align="left" src="<?= Yii::$app->params['staticHttpPath'] ?>/dist/pdf/images/NIOSlogo_MoE.png" style="margin-left:0mm; height:90px"/>
                                 </td>
                                 <td style="width:30%;" valign="middle" align="left">
                                     <img align="" src="<?= Yii::$app->params['staticHttpPath'] ?>/dist/pdf/images/ajadi_hall_ticket.JPG" style="margin-left:10mm; height:100px"/>
@@ -151,7 +151,7 @@ $ip_address = \components\Helper::GetUserIp();
                     <td>
                         <table style="width:100%;" cellspacing="0" cellpadding="0">
                             <tr>
-                                <td style="width:64%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm;" valign="top" align="left"><table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                <td style="width:50%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm;" valign="top" align="left"><table width="100%" border="0" cellspacing="0" cellpadding="0">
                                         <tr>
                                             <td valign="top" style="width:25%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt;">Roll No</td>
                                             <td valign="top"  align="left" style="width:4%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt;"> :</td>
@@ -185,6 +185,11 @@ $ip_address = \components\Helper::GetUserIp();
                                 </td>
                                 <td style="width: 18%; background:#fff; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm;" valign="top" align="left">
                                     <img align="center" src="<?= yii\helpers\Url::toRoute(['/search/qrcode', 'params' => $params]);?>"/>
+                                    <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                        <tr>
+                                            <td style="padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:9pt; font-weight:bold;">VPK : <?= $student['examStudentId'] ?>-<?= $student['studentId'] ?></td>
+                                        </tr>
+                                    </table>
                                 </td>
                                 <td style="width:18%;  padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; color:#000;" align="center" valign="top">
                                     <table width="100%" border="0" cellspacing="0" cellpadding="0">
@@ -282,6 +287,10 @@ $ip_address = \components\Helper::GetUserIp();
                     <td align="center" style="padding-bottom:1mm; padding-top:2mm; text-align:left; font-size:11pt; font-weight:bold; color:#000">Important Instructions</td>
                 </tr>
                 <tr>
+                    <td align="center" style="padding-bottom:1mm; padding-top:2mm; text-align:left; font-size:9pt; font-weight:bold; color:#000"> Additional 15 minutes of reading time will be granted to the learners before the commencement of the theory exam</td>
+                </tr>
+                <tr>
+
                     <td style="padding-bottom:4mm;">
                         <table  cellspacing="0" style="width:100%;">
                             <tr> 
@@ -294,7 +303,7 @@ $ip_address = \components\Helper::GetUserIp();
                             </tr>
                             <tr> 
                                 <td valign="top" align="left" style="width:15px; font-size:9pt; padding:1mm; line-height:150%;">3.</td>
-                                <td valign="top" align="left" style="font-size:9pt; padding:1mm; line-height:150%;">eory Examination in India and Abroad will be as per the Indian Time Schedule given in the table above. The candidate must reach atleast one hour before the commencement of the exam.</td>
+                                <td valign="top" align="left" style="font-size:9pt; padding:1mm; line-height:150%;">Teory Examination in India and Abroad will be as per the Indian Time Schedule given in the table above. The candidate must reach atleast one hour before the commencement of the exam.</td>
                             </tr>
                             <tr> 
                                 <td valign="top" align="left" style="width:15px; font-size:9pt; padding:1mm; line-height:150%;">4.</td>
