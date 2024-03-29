@@ -161,28 +161,19 @@ $form = \yii\bootstrap\ActiveForm::begin([
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="data--table">
-                                        <table class="table table-bordered table-responsive"> 
-                                            <tbody>
-                                                <tr>
-                                                    <td>Select Subject to Remove</td>
-                                                </tr>
-                                                    <tr>
-                                                         <td> 
-
+                                   
+                                   <div class="col-12">
                                                       <?=
                                                     yii\bootstrap\Html::dropDownList("remove_subject", NULL, $eligibleSubjects, [
                                                         'class' => 'main__subject_single chznSearchSingle chzn-search',
                                                         'prompt' => 'Select Subject',
-                                                        'required' => TRUE
+                                                        'required' => TRUE,
+                                                        'label' => '<span class="is__form__label--title">Select Subject to Remove</span>' 
 
                                                     ]);
                                                     ?>
                                                         
-                                                        </td>
-                                                    </tr>
-                                            </tbody>
-                                        </table>
+                                       
                                     </div>
 
                                 </div>

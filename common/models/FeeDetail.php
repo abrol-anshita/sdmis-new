@@ -64,7 +64,6 @@ class FeeDetail extends BaseFeeDetail
     const TRANSCRIPT_FEE = 39;
     const CHANGE_MOBILE_NUMBER = 40;
     const TOC_LATE_FEE = 41;
-     
     const PUBLIC_EXAM_LATE_FEE_PER_SUBJECT = 100;
     const PUBLIC_EXAM_LATE_FEE_PER_SUBJECT_FOREIGN = 10;
     const PUBLIC_EXAM_LATE_FEE_CONSOLIDATED = 1500;
@@ -107,7 +106,8 @@ class FeeDetail extends BaseFeeDetail
     const CHANGE_COURSE = 49;
     const CHANGE_PART_ADMISSION = 51;
     const RESULT_CORRECTION_FEE = 52;
-    const TYPE_AGNIVEER_REGISTRATION_FEE = 53;
+    const TYPE_AGNIVEER_REGISTRATION_FEE = 53;    
+    const REMOVE_SUBJECT = 54;
     //recheck : 300 : reval - 800
     
     /**
@@ -294,8 +294,8 @@ class FeeDetail extends BaseFeeDetail
             self::TOC_LATE_FEE => 'TOC Late Fee',
             self::CHANGE_SIGNATURE => 'Change Student Signature',
             self::REMOVE_TOC => 'Remove TOC',
-            self::CHANGE_COURSE => 'Change Course'
-            
+            self::CHANGE_COURSE => 'Change Course',
+            self::REMOVE_SUBJECT => 'Remove Subject'
         ];
     }
 }

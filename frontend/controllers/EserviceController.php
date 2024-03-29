@@ -43,6 +43,10 @@ class EserviceController extends AppController
     }
     public function actionRemoveSubject($guid)
     {
+//                \common\models\StudentEservice::processAfterEServicePayment([
+//                    'studentId' => 2051001,
+//                    'studentFeeId' => 8849436
+//                ]);exit;
         $mobileNo = Yii::$app->student->identity->mobile_no;
         $email = Yii::$app->student->identity->email;
         $streamCode = Yii::$app->student->identity->stream_code;
@@ -61,14 +65,14 @@ class EserviceController extends AppController
 
             $otpValidation = self::checkForOtpBypass();
             if($otpValidation == true){
-                $postParams = Yii::$app->request->post();
-                $eligibleSubjects = $postParams['remove_subject'];
+                $postParams = Yii::$app->request->post();            
+                $removeSubject = $postParams['remove_subject'];
                 $eserviceId = Eservice::REMOVE_SUBJECT;
                 $noOfUnits = 1;
                 $eserviceFees = Eservice::calculateEserviceFees($eserviceId, $noOfUnits, NULL, [
                             'studentModel' => $this->_studentModel
                         ]);
-                
+               
                 // Save Student Fee & Student Fee Detail
                 $feesData = array();
                 $feesData['totalFees'] = $eserviceFees['totalFees'];
@@ -77,13 +81,15 @@ class EserviceController extends AppController
                 $arr = array();
                 $arr['eservice_id'] = $eserviceId;
                 $arr['student_id'] = $this->studentId;
-                $arr['updated_details'] = $eligibleSubjects;
+                $arr['updated_details'] = $removeSubject;
                 $arr['previous_details'] = $registeredSubjects;
                 $studentEservices[] = $arr;
-                
+                 
                 $feesData['otherDetails'] = json_encode($studentEservices);
                 $feesData['eserviceId'] = $eserviceId;
+                
                 $studentFeeId = \common\models\StudentFee::addEserviceFees($feesData);
+                
                 $params['student_fee_id'] = $studentFeeId;
                 $params['no_of_units'] = $noOfUnits;
                 $params['payment_method'] = $postParams['paymentMethod'];
@@ -104,13 +110,10 @@ class EserviceController extends AppController
         }
         return $this->render('remove-subject', [
                     'studentSubjects' => $studentSubjects,
-                    'subjects' => $registeredSubjects,
                     'eligibleSubjects' => $eligibleSubjects,
-                    'model' => $model,
                     'mobile_no' => $mobileNo,
                     'email' => $email,
                     'eserviceModel' => $eserviceModel,
-                    'studentId' =>$this->studentId
         ]);
     } 
     

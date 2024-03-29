@@ -1153,6 +1153,11 @@ class StudentEserviceController extends AdminController
              $this->setSuccessMessage('Course changed successfully.');
 
         }
+        if ($model->eservice_id == \common\models\Eservice::REMOVE_SUBJECT) {
+            StudentEservice::removeSubject($model, $studentId);
+             $this->setSuccessMessage('Remove Subject Successfully.');
+        }
+        
         
     }
 
