@@ -326,7 +326,7 @@ $ip_address = \components\Helper::GetUserIp();
                             </tr>
                             <tr> 
                                 <td valign="top" align="left" style="width:15px; font-size:9pt; padding:1mm; line-height:150%;">4.</td>
-                                <td valign="top" align="left" style="font-size:9pt; padding:1mm; line-height:150%;">Candidate will not be allowed to appear in the exam if he/she reports after commencement of the exam</td>
+                                <td valign="top" align="left" style="font-size:9pt; padding:1mm; line-height:150%;">No Learner who is late by more than 30 minutes should be allowed to take the examination. No learner is allowed to leave the Examination Hall or take away the question paper before the expiry of half time allotted to a particular paper.</td>
                             </tr>
                             <tr> 
                                 <td valign="top" align="left" style="width:15px; font-size:9pt; padding:1mm; line-height:150%;">5.</td>
