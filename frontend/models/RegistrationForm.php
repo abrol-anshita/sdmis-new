@@ -1249,15 +1249,17 @@ class RegistrationForm extends \yii\base\Model
             $student->isNewRecord = TRUE;
         }
         $isCourseChanged = !empty($student->id) && $this->course_code != $student->course_code ? true : false;
-        $student->stream_code = $this->stream_code;
-        $student->block_code = $this->block_code;
-        $student->course_code = $this->course_code;
+       
         if (empty($student->guid)) {
             //            if($this->validate_otp == 0){
                             //$this->mobile_no = Student::generateMobileNumber($this->is_special_category);
             //                $this->mobile_no = '1111111111';
             //                $this->email = $this->mobile_no.'@nios.ac.in';
-            //            }
+            // 
+            $student->stream_code = $this->stream_code;
+            $student->block_code = $this->block_code;
+            $student->course_code = $this->course_code;    
+            
             $student->name = $this->name;
             $student->father_name = $this->father_name;
             $student->mother_name = $this->mother_name;
@@ -1277,6 +1279,9 @@ class RegistrationForm extends \yii\base\Model
             $student->name = Yii::$app->student->identity->name;
             $student->father_name = Yii::$app->student->identity->father_name;
             $student->mother_name = Yii::$app->student->identity->mother_name;
+            $student->stream_code =Yii::$app->student->identity->stream_code;
+            $student->block_code = Yii::$app->student->identity->block_code;
+            $student->course_code = Yii::$app->student->identity->course_code;  
             $student->date_of_birth = date('Y-m-d', strtotime(Yii::$app->student->identity->date_of_birth));
             $student->gender = Yii::$app->student->identity->gender;
             $student->aadhaar_number = Yii::$app->student->identity->aadhaar_number;
