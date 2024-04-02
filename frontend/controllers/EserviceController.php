@@ -1746,8 +1746,8 @@ class EserviceController extends AppController
         
     public function actionRemoveToc($guid){
 //        \common\models\StudentEservice::processAfterEServicePayment([
-//                    'studentId' => 2660841,
-//                    'studentFeeId' => 9219032
+//                    'studentId' => 547323,
+//                    'studentFeeId' => 8849443
 //                ]);exit;
         $streamCode = Yii::$app->student->identity->stream_code;
         $mobileNo = Yii::$app->student->identity->mobile_no;

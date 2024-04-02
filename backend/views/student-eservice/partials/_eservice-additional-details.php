@@ -138,6 +138,14 @@
                             <p>Code: <?= !empty($examCenter['codes']) ? implode(' / ', $examCenter['codes']) : ''; ?></p>
                             <p>Address: <?= $examCenter['address1'].', '; ?><?= $examCenter['address2'].', '; ?><?= $examCenter['districtName'].', '; ?> <?= $examCenter['stateName'].', '; ?><?= $examCenter['pincode']; ?></p>
                         <?php
+                        elseif ($model->eservice_id == \common\models\Eservice::REMOVE_TOC):
+                        $previousDetails = json_decode($model->previous_details, true);
+                            foreach($previousDetails as $code => $value ){
+                               // print_r($previousDetails);
+                                echo $value."<br>";
+                            }
+                        ?>
+                        <?php
                         else:
                             echo $model->previous_details;
                         endif;
