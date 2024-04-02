@@ -1766,8 +1766,8 @@ class EserviceController extends AppController
         if(empty($previous_subject)){
             throw new \components\exceptions\AppException('You are not allowed to perform this action', 404);
         }
-//        $subject = \common\models\StudentSubject::getStudentSubject(Yii::$app->student->identity->id, 
-//                ['notToc' => 1]);
+        $subject = \common\models\StudentSubject::getStudentSubject(Yii::$app->student->identity->id, 
+                ['notToc' => 1]);
         $temp = array();
         
         
@@ -1801,6 +1801,7 @@ class EserviceController extends AppController
             $temp = array();
             $temp['eservice_id'] = $eserviceId;
             $temp['student_id'] = Yii::$app->student->identity->id;
+            $temp['previous_details'] = $previous_subject;
             $temp['updated_details'] = $subject_code;   
             $studentEservices[] = $temp;
             $feesData['otherDetails'] = json_encode($studentEservices);
