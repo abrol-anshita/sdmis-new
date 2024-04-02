@@ -1259,7 +1259,7 @@ class RegistrationForm extends \yii\base\Model
             $student->stream_code = $this->stream_code;
             $student->block_code = $this->block_code;
             $student->course_code = $this->course_code;    
-            
+            $student->academic_year_code = $this->academic_year;
             $student->name = $this->name;
             $student->father_name = $this->father_name;
             $student->mother_name = $this->mother_name;
@@ -1276,12 +1276,13 @@ class RegistrationForm extends \yii\base\Model
                 'gender' => strtolower($this->gender),
             ]);
         } else {
+            $student->stream_code =Yii::$app->student->identity->stream_code;
+            $student->block_code = Yii::$app->student->identity->block_code;
+            $student->course_code = Yii::$app->student->identity->course_code;
+            $student->academic_year_code = Yii::$app->student->identity->academic_year;
             $student->name = Yii::$app->student->identity->name;
             $student->father_name = Yii::$app->student->identity->father_name;
             $student->mother_name = Yii::$app->student->identity->mother_name;
-            $student->stream_code =Yii::$app->student->identity->stream_code;
-            $student->block_code = Yii::$app->student->identity->block_code;
-            $student->course_code = Yii::$app->student->identity->course_code;  
             $student->date_of_birth = date('Y-m-d', strtotime(Yii::$app->student->identity->date_of_birth));
             $student->gender = Yii::$app->student->identity->gender;
             $student->aadhaar_number = Yii::$app->student->identity->aadhaar_number;
@@ -1316,7 +1317,7 @@ class RegistrationForm extends \yii\base\Model
         $student->is_army_ward = $this->is_army_ward;
         $student->other_docname = $this->other_identity_name;
         $student->is_self_certificate = $this->is_self_certificate;
-        $student->academic_year_code = $this->academic_year;
+       
         $student->study_center_id = $this->study_center_id;
         $student->trade_id = $this->trade_id;
         $student->is_ai_register = $this->is_ai_register ?? 0;

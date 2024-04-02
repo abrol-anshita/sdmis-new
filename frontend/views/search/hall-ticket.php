@@ -1,6 +1,12 @@
 <?php
 use common\models\Course;
 use components\Security;
+//1-admission_expire, 2-less than 2 year gap between 10th and 12th, 3-subject not eligible in this exam session, 4-more than one subject on a day
+$restrictedDescription = array(
+    '1' => 'admission_expire',
+    '2' => 'less than 2 year gap between 10th and 12th',
+    '3' =>'subject not eligible in this exam session',
+    '4' => 'more than one subject on a day');
 
 //$studentPhoto = frontend\models\HallTicketForm::findStudentPhoto($student['ROLLNO_N']);
 //if(!$studentPhoto) {
@@ -288,7 +294,7 @@ $ip_address = \components\Helper::GetUserIp();
                                     <tr>
                                         <td align="center" style="  font-size:9pt; border-top: solid 0.264583333mm #000000; padding:2mm; text-align:center;"><?php $data = explode('-', $val['name']); echo $data[0] ?></td>
                                         <td align="left" style="border-top: solid 0.264583333mm #000000; text-align: left; font-size:9pt; padding:2mm; border-left: solid 0.264583333mm #000000;"><?php $data = explode('-', $val['name']); echo $data[1] ?></td>
-                                        <td align="left" style="border-top: solid 0.264583333mm #000000; text-align: left; font-size:9pt; padding:2mm; border-left: solid 0.264583333mm #000000;"><?= $val['restricted_category'] ?> - (Not allowed to appear in this subject)</td>
+                                        <td align="left" style="border-top: solid 0.264583333mm #000000; text-align: left; font-size:9pt; padding:2mm; border-left: solid 0.264583333mm #000000;"><?= $val['restricted_category'] ?> - <?= $restrictedDescription[$val['restricted_category']] ?></td>
                                     </tr>
                                 <?php endforeach;?>
                         </table>
