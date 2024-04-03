@@ -245,8 +245,8 @@ class EserviceController extends AppController
     public function actionDuplicateDocument($guid)
     {
 //                        \common\models\StudentEservice::processAfterEServicePayment([
-//                    'studentId' => 1814193,
-//                    'studentFeeId' => 8849416
+//                    'studentId' => 3242883,
+//                    'studentFeeId' => 8849448
 //                ]);exit;
         $eserviceModel = $this->_validateEservice($guid, [Eservice::IDENTITY_CARD,
             Eservice::PASS_CERTIFICATE,
@@ -256,7 +256,8 @@ class EserviceController extends AppController
             Eservice::ORIGINAL_MARKSHEET_PART_ADMISSION,
             Eservice::REVISED_MARK_SHEET,
             Eservice::REVISED_PASSING_CERTIFICATE,
-            Eservice::REVISED_MIGRATION_CERTIFICATE
+            Eservice::REVISED_MIGRATION_CERTIFICATE,
+            Eservice::ORIGINAL_IMPROVEMENT_MARKSHEET
          
         ]);
 
@@ -277,7 +278,10 @@ class EserviceController extends AppController
             $postParams = Yii::$app->request->post();
             $postal_address = $postParams['DuplicateDocumentForm']['postal_address'];
 
-            if($eserviceModel['id'] == Eservice::MARK_SHEET){
+            if(in_array($eserviceModel['id'], array(
+                                    \common\models\Eservice::MARK_SHEET,
+                                    \common\models\Eservice::ORIGINAL_IMPROVEMENT_MARKSHEET
+                    ))){
             $model->supporting_document = UploadedFile::getInstance($model, 'supporting_document');
             $media_id = Eservice::uploadFile($model);
             }
