@@ -142,6 +142,7 @@ class RegistrationController extends AppController
         }
        
         $blockCode = \common\models\Block::getActiveBlock(Yii::$app->request->get('stream_code'));
+        
         $academic_year_code = \common\models\AcademicYear::getActiveAcademicYearCode(Yii::$app->request->get('stream_code'));
         
         if (empty($blockCode) || $blockCode != Yii::$app->request->get('block_code')) {

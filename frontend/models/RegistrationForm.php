@@ -799,7 +799,14 @@ class RegistrationForm extends \yii\base\Model
     public function setIndexData()
     {
         $stateList = Yii::$app->session->get('stateList');
-
+       
+        // Comparing session stored block with active block
+        $blockCode = \common\models\Block::getActiveBlock($stateList['stream_code']);
+        
+        if (empty($blockCode) || $blockCode != $stateList['block_code']) {
+            throw new \components\exceptions\AppException('Registration for Stream ' . $stateList['stream_code'] . ' Block ' . substr($stateList['block_code'], -1) . ' is closed now!!');
+        }
+        
         $indexList = [];
 
         $indexList['stream_code'] = $stateList['stream_code'];
@@ -863,7 +870,11 @@ class RegistrationForm extends \yii\base\Model
 
     public function setBasicDetailAttributes($list)
     {
-      //  echo "kk";exit;
+      
+        $blockCode = \common\models\Block::getActiveBlock($list['stream_code']);
+        if (empty($blockCode) || $blockCode != $list['block_code']) {
+            throw new \components\exceptions\AppException('Registration for Stream ' . $list['stream_code'] . ' Block ' . substr($list['block_code'], -1) . ' is closed now!!');
+        }
         $this->stream_code = $list['stream_code'];
         $this->block_code = $list['block_code'];
         $this->state_code = $list['state_code'];
