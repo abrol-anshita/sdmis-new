@@ -48,7 +48,7 @@ $this->params['breadcrumbMenu'][] = ['label' => 'New', 'icon' => 'fa fa-plus', '
         <div class="adm-c-tableGrid  adm-c-tableGrid-xs design2">
             <div class="adm-c-tableGrid__wrapper">
                 <div class="adm-c-tableGrid__wrapper__head">
-                    <?= $this->render('/study-center/partials/_search-form.php', ['model' => $searchModel]) ?>
+                    <?= $this->render('/study-center/partials/_search_status-update-request-form.php', ['model' => $searchModel]) ?>
                     <section class="adm-c-tableGrid__container">
                         <div class="table__structure table__structure-scrollable">
                             
@@ -77,7 +77,7 @@ $this->params['breadcrumbMenu'][] = ['label' => 'New', 'icon' => 'fa fa-plus', '
                                             ],
                                             [
                                                 'attribute' => 'is_approved',
-                                                'label' => 'Request Approved',
+                                                'label' => 'Request Status',
                                                 'format' => 'raw',
                                                 'filter' => false,
                                                 //'visible' => Yii::$app->user->hasMakerRole() || Yii::$app->user->hasStudyCenterAccrediationRole(),
@@ -94,17 +94,17 @@ $this->params['breadcrumbMenu'][] = ['label' => 'New', 'icon' => 'fa fa-plus', '
                                             ], 
                                             [
                                                 'attribute' => 'status',
-                                                'label' => 'New Study Center Status',
+                                                'label' => 'Study Center Status Proposed',
                                                 'format' => 'raw',
                                                 'filter' => false,
                                                 //'visible' => Yii::$app->user->hasMakerRole() || Yii::$app->user->hasStudyCenterAccrediationRole(),
                                                 'sortLinkOptions' => ['class' => 'sort'],
                                                 'value' => function ($model) {
-                                                    if ($model->status == StudyCenterStatus::STATUS_ACTIVE) {
+                                                    if ($model->studyCenter->is_active == StudyCenterStatus::STATUS_ACTIVE) {
                                                         return "<span class='badge badge-success' ><span class='title'>Active</span></span>";
-                                                    } elseif($model->is_approved == StudyCenterStatus::STATUS_INACTIVE) {
+                                                    } elseif($model->studyCenter->is_active == StudyCenterStatus::STATUS_INACTIVE) {
                                                         return "<span class='badge badge-warning'><span class='title'>Inactive</span></span>";
-                                                    } elseif($model->is_approved == StudyCenterStatus::STATUS_DISACCREDIATED) {
+                                                    } elseif($model->studyCenter->is_active == StudyCenterStatus::STATUS_DISACCREDIATED) {
                                                         return "<span class='badge badge-danger'><span class='title'>DisAccrediated</span></span>";
                                                     }
                                                 },
@@ -126,16 +126,16 @@ $this->params['breadcrumbMenu'][] = ['label' => 'New', 'icon' => 'fa fa-plus', '
                                                 }
                                             ], 
                                             [
-                                                'attribute' => 'Study Center Code',
-                                                'label'=>'State',
+                                                'attribute' => 'code',
+                                                'label'=>'Study Center Code',
                                                 'value'=>function($model){
                                                 return isset($model->studyCenter->code) ? $model->studyCenter->code : '-';
                                                 
                                                 }
                                             ],
                                             [
-                                                'attribute' => 'Study Center',
-                                                'label'=>'District',
+                                                'attribute' => 'name',
+                                                'label'=>'Study Center',
                                                 'value'=>function($model){
                                                 return isset($model->studyCenter->name) ? strtoupper($model->studyCenter->name) : '-';
                                              

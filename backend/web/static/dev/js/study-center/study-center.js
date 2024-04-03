@@ -45,6 +45,28 @@ var StudyCenterController = (function ($) {
 
         },
          inactiveSC: function () {
+            $("#fileUploadInput").change(function() {
+                filename = this.files[0].name + " (" + Math.round(this.files[0].size / 1024) + " KB" + ")";
+                $('#scFileName').html(filename);
+                console.log(filename);
+            });
+            $('#statusChangeRequestModal').find('.sc-status').change(function(){
+                var obj;
+                if ($(this).val() == 1) {
+                    obj = aiActiveStatusDropdown;
+                } else if ($(this).val() == 2) {
+                    obj = aiDissacreditStatusDropdown;
+                } else {
+                    obj = aiInactiveStatusDropdown;
+                }
+                var html = '<option value="">Select Reason</option>';
+                for (var key of Object.keys(obj)) {
+                    html += '<option value="'+key+'">'+obj[key]+'</option>';
+                }
+                $('#statusChangeRequestModal').find('.sc-reason').html(html);
+                $('#statusChangeRequestModal').find('.sc-reason').trigger("chosen:updated");
+            })
+            
             $('.updateStatus').on('click', function (e) {
                 e.preventDefault();
                 var elem = $(this);
@@ -189,6 +211,10 @@ var StudyCenterController = (function ($) {
                 var guid = elem.data('guid');
                 var status = elem.data('status');
                 var reason = elem.data('reason');
+                var sc_name = elem.data('name');
+                var ai_code = elem.data('code');
+
+                $('#titleMsg').html('Status update request for ' + sc_name + '(' + ai_code + ')')
                
                 if(typeof guid === "undefined" || guid === "") {
                     return;
@@ -647,6 +673,7 @@ StudyCenterController.CreateUpdate = (function ($) {
 }(jQuery));
 StudyCenterController.Listing = (function ($) {
     var attachEvents = function () {
+        alert('kkk');
         
         $('.triggerAction').on('click', function (e) {
             e.preventDefault();
