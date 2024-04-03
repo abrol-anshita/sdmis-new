@@ -67,7 +67,7 @@ class Eservice extends BaseEservice {
     const RE_UPLOAD_TMA = 53;
     const REMOVE_TOC = 55;
     const CHANGE_COURSE = 54;
-    
+    const ORIGINAL_IMPROVEMENT_MARKSHEET = 58;
     const VALIDATION_TYPE_DURATION = 1;
     const VALIDATION_TYPE_CHANGE = 2;
     const VALIDATION_TYPE_CORRECTION = 3;
@@ -238,7 +238,7 @@ class Eservice extends BaseEservice {
         $eserviceFeeDetails['eservice_fee']['noOfUnits'] = $noOfUnits;
         
         //Postal Fee
-        if($deliveryType == Eservice::DELIVERY_BY_POST){
+        if($deliveryType == Eservice::DELIVERY_BY_POST){          
             $eserviceFeeDetails[FeeDetail::POSTAL_FEE]['totalFee'] = Eservice::POSTAL_FEE;
             $eserviceFeeDetails[FeeDetail::POSTAL_FEE]['unitRate'] = Eservice::POSTAL_FEE;
             $eserviceFeeDetails[FeeDetail::POSTAL_FEE]['noOfUnits'] = 1;
@@ -247,6 +247,7 @@ class Eservice extends BaseEservice {
         
         // Transcript Postal Fee
         if($deliveryType == Eservice::DELIVERY_BY_POST && $eserviceId == Eservice::APPLY_TRANSCRIPT){
+             
             $eserviceFeeDetails[FeeDetail::POSTAL_FEE]['totalFee'] = Eservice::TRANSCRIPT_POSTAL_FEE;
             $eserviceFeeDetails[FeeDetail::POSTAL_FEE]['unitRate'] = Eservice::TRANSCRIPT_POSTAL_FEE;
             $eserviceFeeDetails[FeeDetail::POSTAL_FEE]['noOfUnits'] = 1;
@@ -260,7 +261,6 @@ class Eservice extends BaseEservice {
             $eserviceFeeDetails[FeeDetail::APPLICATION_FORM_FEE]['noOfUnits'] = 1;
             $totalFees = $totalFees + $applicationFee;
         }
-        
         $eserviceFeeDetails['totalFees'] = $totalFees;
         return $eserviceFeeDetails;
     }
@@ -458,7 +458,7 @@ class Eservice extends BaseEservice {
             self::REVISED_PASSING_CERTIFICATE,
             self::REVISED_MIGRATION_CERTIFICATE,
             self::CHANGE_STUDENT_SIGNATURE,
-            
+            self::ORIGINAL_IMPROVEMENT_MARKSHEET
         ];
     }
 
@@ -514,7 +514,8 @@ class Eservice extends BaseEservice {
             self::CHANGE_STUDENT_SIGNATURE => "/eservice/change-student-signature?guid=",
             self::RE_UPLOAD_TMA => "/eservice/re-upload-tma?guid=",
             self::REMOVE_TOC => "/eservice/remove-toc?guid=",
-            self::CHANGE_COURSE => "/eservice/change-course?guid="
+            self::CHANGE_COURSE => "/eservice/change-course?guid=",
+            self::ORIGINAL_IMPROVEMENT_MARKSHEET => "/eservice/duplicate-document?guid="
         ];
     }
     
