@@ -148,6 +148,9 @@ $form = ActiveForm::begin([
                                                     ->label('<label class="is__form__label">Enrollment No</label>');
                                             ?>
                                         </div>
+                                        <div class="col-12"> 
+                                        <?= $form->field($model, 'address')->textarea(['rows' => '6']) ?>
+                                            </div>
                                         <?php if($eserviceid ==  \common\models\Eservice::MARK_SHEET){ ?>
                                         <div class="col-12">
                                             <?=

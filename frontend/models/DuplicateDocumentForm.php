@@ -15,6 +15,7 @@ class DuplicateDocumentForm extends Model
     public $delivery_type;
     public $enrollment_no;
     public $supporting_document;
+    public $address;
     /**
      * @var \common\models\User
      */
