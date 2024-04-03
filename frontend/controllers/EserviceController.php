@@ -270,9 +270,13 @@ class EserviceController extends AppController
                 throw new \components\exceptions\AppException('Not Allowed!!', 403);
             }
         }
-        if(Yii::$app->student->identity->is_appear == 1 && $eserviceModel['id'] == Eservice::MARK_SHEET){
+        if(Yii::$app->student->identity->is_appear == 1 && array(
+                                    \common\models\Eservice::MARK_SHEET,
+                                    \common\models\Eservice::ORIGINAL_IMPROVEMENT_MARKSHEET
+                    )){
             throw new \components\exceptions\AppException('Not Allowed!!', 403);
         }
+        
         $model = new \frontend\models\DuplicateDocumentForm;
         if (Yii::$app->request->isPost && $model->load(Yii::$app->request->post()) && $model->validate()) {
             $postParams = Yii::$app->request->post();
