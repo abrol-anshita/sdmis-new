@@ -106,6 +106,25 @@
                  <div class="adm-c-tableGrid__box table-responsive withScroll">
                     <table class="table">
                         <thead>
+                            <?php 
+                                if (in_array($model->eservice_id, array(
+                                    \common\models\Eservice::IDENTITY_CARD,
+                                    \common\models\Eservice::PASS_CERTIFICATE,
+                                    \common\models\ Eservice::MIGRATION_CERTIFICATE,
+                                    \common\models\Eservice::MARK_SHEET,
+                                    \common\models\Eservice::PROVISIONAL_CERTIFICATE,
+                                    \common\models\Eservice::ORIGINAL_MARKSHEET_PART_ADMISSION,
+                                    \common\models\Eservice::REVISED_MARK_SHEET,
+                                    \common\models\Eservice::REVISED_PASSING_CERTIFICATE,
+                                    \common\models\Eservice::REVISED_MIGRATION_CERTIFICATE))):
+                                ?>
+                            <tr>
+                                <th>Address</th> 
+                            </tr>
+                            <tr>
+                                <td><?php echo $model->updated_details; ?></td>
+                            </tr>                               
+                            <?php else: ?>                          
                                 <tr>
                                     
                                     <th>Previous Details</th>
@@ -172,6 +191,7 @@
                     ?>
                     </td>
                 </tr>
+                <?php endif; ?>
                 <?php
                 if ($model->eservice_id == common\models\Eservice::PREV_QUALIFICATION_CHANGE): $comments = json_decode($model->comments);
                     $prevStatusList = common\models\Student::getPrevQualificationStatus();
