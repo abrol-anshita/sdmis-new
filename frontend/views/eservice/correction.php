@@ -182,5 +182,6 @@ $form = ActiveForm::begin([
         </div>
     </div>
 </div>
+</div>
 <div id="ShowModal" data-email="" data-mobile=""></div>
 <?php ActiveForm::end(); ?>
