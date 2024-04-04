@@ -281,7 +281,7 @@ class EserviceController extends AppController
         if (Yii::$app->request->isPost && $model->load(Yii::$app->request->post()) && $model->validate()) {
             $postParams = Yii::$app->request->post();
             $postal_address = $postParams['DuplicateDocumentForm']['postal_address'];
-
+            $address = $postParams['DuplicateDocumentForm']['address'];
             if(in_array($eserviceModel['id'], array(
                                     \common\models\Eservice::MARK_SHEET,
                                     \common\models\Eservice::ORIGINAL_IMPROVEMENT_MARKSHEET
@@ -319,6 +319,7 @@ class EserviceController extends AppController
             $temp['student_id'] = Yii::$app->student->identity->id;
             $temp['delivery_mode'] = $model->delivery_type;
             $temp['document'] = $model->document_type;
+            $temp['updated_details'] = $address;
             if(!empty($media_id)){
                 $temp['media_id'] = $media_id;
             }
