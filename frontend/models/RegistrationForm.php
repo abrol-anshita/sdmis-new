@@ -1290,7 +1290,7 @@ class RegistrationForm extends \yii\base\Model
             $student->stream_code =Yii::$app->student->identity->stream_code;
             $student->block_code = Yii::$app->student->identity->block_code;
             $student->course_code = Yii::$app->student->identity->course_code;
-            $student->academic_year_code = Yii::$app->student->identity->academic_year;
+            $student->academic_year_code = Yii::$app->student->identity->academic_year_code;
             $student->name = Yii::$app->student->identity->name;
             $student->father_name = Yii::$app->student->identity->father_name;
             $student->mother_name = Yii::$app->student->identity->mother_name;
