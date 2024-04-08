@@ -116,7 +116,19 @@ $form = \yii\bootstrap\ActiveForm::begin([
                                                     <tr>
                                                         <td><?php echo $subject->subject_code ?></td>
                                                         <td><?php echo $subject->subjectCode->name ?></td> 
-                                                        <td><?php echo $subject->result ?>
+                                                        <td><?php if(isset($subject->result)){
+                                                                    if($subject->result == \common\models\StudentSubject::IS_RESULT_PASS)
+                                                                        echo "Pass";
+                                                                    elseif($subject->result == \common\models\StudentSubject::IS_FAILED)
+                                                                        echo "Fail";
+                                                                    elseif($subject->result == \common\models\StudentSubject::IS_BLOCKED)
+                                                                        echo "Blocked";
+                                                                    elseif($subject->result == \common\models\StudentSubject::IS_ATTEMPTED)
+                                                                        echo "Attempted";
+                                                                    else 
+                                                                        echo "Pending";
+                                                                }
+                                                                ?>
                                                         </td>
                                                     </tr>                                                  
                                                     <?php $k++; ?>
@@ -149,28 +161,19 @@ $form = \yii\bootstrap\ActiveForm::begin([
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="data--table">
-                                        <table class="table table-bordered table-responsive"> 
-                                            <tbody>
-                                                <tr>
-                                                    <td>Select Subject to Remove</td>
-                                                </tr>
-                                                    <tr>
-                                                         <td> 
-
+                                   
+                                   <div class="col-12">
                                                       <?=
                                                     yii\bootstrap\Html::dropDownList("remove_subject", NULL, $eligibleSubjects, [
                                                         'class' => 'main__subject_single chznSearchSingle chzn-search',
                                                         'prompt' => 'Select Subject',
-                                                        'required' => TRUE
+                                                        'required' => TRUE,
+                                                        'label' => '<span class="is__form__label--title">Select Subject to Remove</span>' 
 
                                                     ]);
                                                     ?>
                                                         
-                                                        </td>
-                                                    </tr>
-                                            </tbody>
-                                        </table>
+                                       
                                     </div>
 
                                 </div>

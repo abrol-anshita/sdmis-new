@@ -43,12 +43,21 @@ class EserviceController extends AppController
     }
 
      public function actionRemoveSubject($guid)
-    {
-        
+    {   
+//                \common\models\StudentEservice::processAfterEServicePayment([
+//                    'studentId' => 265102,
+//                    'studentFeeId' => 8849456
+//                ]);exit;   
         $mobileNo = Yii::$app->student->identity->mobile_no;
         $email = Yii::$app->student->identity->email;
         $streamCode = Yii::$app->student->identity->stream_code;
         $payStatus = Yii::$app->student->identity->pay_status;
+        $isresult = Yii::$app->student->identity->is_result;
+        
+       if((Yii::$app->student->identity->is_appear == Student::IS_APPEAR_YES) || ($isresult == Student::IS_RESULT_PASS)){
+           throw new \components\exceptions\AppException('You are not allowed to apply this eservice');
+       }
+       
         $eserviceModel = $this->_validateEservice($guid, [Eservice::REMOVE_SUBJECT]);
         $eserviceId = $eserviceModel['id'];
         $model = new \frontend\models\eservices\RemoveSubject;
