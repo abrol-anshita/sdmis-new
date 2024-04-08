@@ -84,7 +84,7 @@ $this->params['breadcrumbMenu'][] = ['label' => 'New', 'icon' => 'fa fa-plus', '
                                                 'filter' => false,
                                                 'sortLinkOptions' => ['class' => 'sort'],
                                                 'value' => function ($model) {
-                                                   return $model->role->name;
+                                                //    return $model->role->name;
                                                 },
                                             ],
                                             [
