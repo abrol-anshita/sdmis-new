@@ -1764,7 +1764,7 @@ class EserviceController extends AppController
         $isresult = Yii::$app->student->identity->is_result;
         
        if((Yii::$app->student->identity->is_appear == Student::IS_APPEAR_YES) || ($isresult == Student::IS_RESULT_PASS)){
-           throw new \components\exceptions\AppException('You are not allowed to apply eservice');
+           throw new \components\exceptions\AppException('You are not allowed to apply this eservice');
        }
        
         $eserviceModel = $this->_validateEservice($guid, [Eservice::REMOVE_TOC]);
