@@ -1757,15 +1757,16 @@ class EserviceController extends AppController
 //        \common\models\StudentEservice::processAfterEServicePayment([
 //                    'studentId' => 2660841,
 //                    'studentFeeId' => 9219032
-//                ]);exit;
+//                ]);exit;       
         $streamCode = Yii::$app->student->identity->stream_code;
         $mobileNo = Yii::$app->student->identity->mobile_no;
         $email = Yii::$app->student->identity->email;
         $isresult = Yii::$app->student->identity->is_result;
-       if($isresult == Student::IS_RESULT_PASS){
+        
+       if((Yii::$app->student->identity->is_appear == Student::IS_APPEAR_YES) || ($isresult == Student::IS_RESULT_PASS)){
            throw new \components\exceptions\AppException('You are not allowed to apply eservice');
        }
-        
+       
         $eserviceModel = $this->_validateEservice($guid, [Eservice::REMOVE_TOC]);
         $eserviceId = $eserviceModel['id'];
         $model = new \frontend\models\eservices\RemoveToc;
@@ -1775,8 +1776,8 @@ class EserviceController extends AppController
         if(empty($previous_subject)){
             throw new \components\exceptions\AppException('You are not allowed to perform this action', 404);
         }
-//        $subject = \common\models\StudentSubject::getStudentSubject(Yii::$app->student->identity->id, 
-//                ['notToc' => 1]);
+        $subject = \common\models\StudentSubject::getStudentSubject(Yii::$app->student->identity->id, 
+                ['notToc' => 1]);
         $temp = array();
         
         
@@ -1810,6 +1811,7 @@ class EserviceController extends AppController
             $temp = array();
             $temp['eservice_id'] = $eserviceId;
             $temp['student_id'] = Yii::$app->student->identity->id;
+            $temp['previous_details'] = $previous_subject;
             $temp['updated_details'] = $subject_code;   
             $studentEservices[] = $temp;
             $feesData['otherDetails'] = json_encode($studentEservices);
