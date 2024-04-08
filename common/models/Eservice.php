@@ -68,6 +68,7 @@ class Eservice extends BaseEservice {
     const REMOVE_TOC = 55;
     const CHANGE_COURSE = 54;
     const ORIGINAL_IMPROVEMENT_MARKSHEET = 58;
+    const REMOVE_SUBJECT = 57;
     const VALIDATION_TYPE_DURATION = 1;
     const VALIDATION_TYPE_CHANGE = 2;
     const VALIDATION_TYPE_CORRECTION = 3;
@@ -440,7 +441,9 @@ class Eservice extends BaseEservice {
             self::ADD_SUBJECT , 
             self::ADD_TOC , 
             self::STUDY_CENTER_CHANGE,
-            self::TOC_LATE_FEE
+            self::TOC_LATE_FEE,
+            self::REMOVE_SUBJECT
+                
         ];
     }
     
@@ -515,7 +518,8 @@ class Eservice extends BaseEservice {
             self::RE_UPLOAD_TMA => "/eservice/re-upload-tma?guid=",
             self::REMOVE_TOC => "/eservice/remove-toc?guid=",
             self::CHANGE_COURSE => "/eservice/change-course?guid=",
-            self::ORIGINAL_IMPROVEMENT_MARKSHEET => "/eservice/duplicate-document?guid="
+            self::ORIGINAL_IMPROVEMENT_MARKSHEET => "/eservice/duplicate-document?guid=",
+            self::REMOVE_SUBJECT => "/eservice/remove-subject?guid="
         ];
     }
     

@@ -128,7 +128,8 @@
                             <?php else: ?>                          
                                 <tr>
                                     <?php if(in_array($model->eservice_id, array(
-                                    \common\models\Eservice::REMOVE_TOC,    
+                                    \common\models\Eservice::REMOVE_TOC, 
+                                    \common\models\Eservice::REMOVE_SUBJECT  
                                         ))): ?>
                                         <th>Previous Subjects</th>
                                         <th>Subjects to Remove</th>
@@ -164,7 +165,10 @@
                             <p>Code: <?= !empty($examCenter['codes']) ? implode(' / ', $examCenter['codes']) : ''; ?></p>
                             <p>Address: <?= $examCenter['address1'].', '; ?><?= $examCenter['address2'].', '; ?><?= $examCenter['districtName'].', '; ?> <?= $examCenter['stateName'].', '; ?><?= $examCenter['pincode']; ?></p>
                         <?php
-                        elseif ($model->eservice_id == \common\models\Eservice::REMOVE_TOC):
+                        elseif (in_array($model->eservice_id, array(
+                                    \common\models\Eservice::REMOVE_TOC, 
+                                    \common\models\Eservice::REMOVE_SUBJECT  
+                                        ))):
                         $previousDetails = json_decode($model->previous_details, true);
                             foreach($previousDetails as $code => $value ){
                                // print_r($previousDetails);
@@ -199,6 +203,11 @@
                             <p>Name: <?= $examCenter['name']; ?></p>
                             <p>Code: <?= !empty($examCenter['codes']) ? implode(' / ', $examCenter['codes']) : ''; ?></p>
                             <p>Address: <?= $examCenter['address1'].', '; ?><?= $examCenter['address2'].', '; ?><?= $examCenter['districtName'].', '; ?> <?= $examCenter['stateName'].', '; ?><?= $examCenter['pincode']; ?></p>
+                        <?php
+                        elseif ($model->eservice_id == \common\models\Eservice::REMOVE_SUBJECT):         
+                        $details =  \common\models\Subject::findByCode($model->updated_details);
+                            echo $details['name'].'-'.$details['code'];                         
+                        ?>
                         <?php
                         else :
                             echo $model->updated_details;

@@ -347,7 +347,6 @@ class StudentEservice extends BaseStudentEservice
             'subjectCode' => $model->updated_details
         ];
         $studentSubject = StudentSubject::findByStudentId($studentId, $params);
-       // print_r($model);exit;
         $model->comments = json_encode($studentSubject);
         $model->save();
         $params = [

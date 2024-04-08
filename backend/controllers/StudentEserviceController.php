@@ -1134,8 +1134,12 @@ class StudentEserviceController extends AdminController
             }
         }
         
-        if ($model->eservice_id == \common\models\Eservice::REMOVE_TOC) {
+        if (in_array($model->eservice_id, array(
+            \common\models\Eservice::REMOVE_TOC, 
+            \common\models\Eservice::REMOVE_SUBJECT  
+                ))) {
             StudentEservice::removeSubject($model, $studentId);
+             $this->setSuccessMessage('Remove Subject Successfully.');
         }
         
         if ($model->eservice_id == \common\models\Eservice::CHANGE_COURSE) {
