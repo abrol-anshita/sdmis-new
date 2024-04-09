@@ -186,7 +186,7 @@ return [
     'mime.type' => 'image/jpeg, image/png, image/x-png,image/gif, image/webp, image/tiff, image/svg+xml, application/pdf, application/octet-stream',
     'currencyApi' => 'https://api.exchangeratesapi.io/latest?base=USD',
     'currencyApiNew' => 'https://free.currconv.com/api/v7/convert?q=USD_INR&compact=ultra&apiKey=7e4d06d28143165018d0',
-    'exchangeRate'=> 75,
+    'exchangeRate'=> 83,
     // 'easygo_call_api' => [
     //     'gentoken_url' => 'https://client.easygoivr.com/masterapi/gentoken',
     //     'login_url' => 'https://client.easygoivr.com/easygoapi/request/dial',
