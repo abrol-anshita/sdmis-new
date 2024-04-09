@@ -24,8 +24,8 @@ use Yii;
  * @property string|null $sso_token
  * @property string $firstname
  * @property string|null $lastname
+ * @property int|null $mobile
  * @property string $email
- * @property string|null $mobile
  * @property int $status
  * @property int|null $student_capacity
  * @property int|null $student_count
@@ -44,6 +44,9 @@ use Yii;
  * @property AcademicYear[] $academicYears
  * @property AcademicYear[] $academicYears0
  * @property AccountHead[] $accountHeads
+ * @property ArchivePublicExamCentreChange[] $archivePublicExamCentreChanges
+ * @property ArchivePublicExamCentreChange[] $archivePublicExamCentreChanges0
+ * @property AuthAssignment[] $authAssignments
  * @property BleapStudentLog[] $bleapStudentLogs
  * @property BlockDate[] $blockDates
  * @property BlockDate[] $blockDates0
@@ -80,17 +83,21 @@ use Yii;
  * @property ExamCentrePracticalSubject[] $examCentrePracticalSubjects
  * @property ExamCentrePractical[] $examCentrePracticals
  * @property ExamCentrePractical[] $examCentrePracticals0
- * @property ExamDatesheet[] $examDatesheets
- * @property ExamDatesheet[] $examDatesheets0
+ * @property ExamOnDemandPractical[] $examOnDemandPracticals
+ * @property ExamOnDemandPractical[] $examOnDemandPracticals0
  * @property ExaminationPaper[] $examinationPapers
  * @property ExistingStudentSubjectTmaLog[] $existingStudentSubjectTmaLogs
  * @property FeeDetail[] $feeDetails
  * @property FeeDetail[] $feeDetails0
  * @property Fee[] $fees
  * @property Fee[] $fees0
+ * @property AuthItem[] $itemNames
+ * @property LabPractical[] $labPracticals
+ * @property LabPractical[] $labPracticals0
  * @property ListType[] $listTypes
  * @property ListType[] $listTypes0
  * @property LogStudentApi[] $logStudentApis
+ * @property LogStudentResultCorrection[] $logStudentResultCorrections
  * @property LogSubjectExpertAssignment[] $logSubjectExpertAssignments
  * @property LogUserActivity[] $logUserActivities
  * @property Medium[] $media
@@ -103,6 +110,8 @@ use Yii;
  * @property MstUniversity[] $mstUniversities0
  * @property Notification[] $notifications
  * @property Notification[] $notifications0
+ * @property OndemandAwardMedia[] $ondemandAwardMedia
+ * @property OndemandAwardMedia[] $ondemandAwardMedia0
  * @property OndemandAward[] $ondemandAwards
  * @property OndemandAward[] $ondemandAwards0
  * @property OtherFee[] $otherFees
@@ -118,10 +127,62 @@ use Yii;
  * @property PcpStudyCentreAllocation[] $pcpStudyCentreAllocations0
  * @property PublicExamAttendance[] $publicExamAttendances
  * @property PublicExamAttendance[] $publicExamAttendances0
+ * @property PublicExamCenterAttendanceSummary[] $publicExamCenterAttendanceSummaries
+ * @property PublicExamCenterAttendanceSummary[] $publicExamCenterAttendanceSummaries0
+ * @property PublicExamCenter[] $publicExamCenters
+ * @property PublicExamCenter[] $publicExamCenters0
+ * @property PublicExamCentreChange[] $publicExamCentreChanges
+ * @property PublicExamCentreChange[] $publicExamCentreChanges0
+ * @property PublicExamDatesheet[] $publicExamDatesheets
+ * @property PublicExamDatesheet[] $publicExamDatesheets0
+ * @property PublicSubExamCenter[] $publicSubExamCenters
+ * @property PublicSubExamCenter[] $publicSubExamCenters0
+ * @property Regional[] $regionals
+ * @property Regional[] $regionals0
+ * @property ResultArchieve[] $resultArchieves
+ * @property ResultCorrection[] $resultCorrections
+ * @property ResultCorrection[] $resultCorrections0
+ * @property Result[] $results
+ * @property Role $role
+ * @property State[] $states
+ * @property State[] $states0
+ * @property Stream[] $streams
+ * @property Stream[] $streams0
+ * @property StudentActivity[] $studentActivities
+ * @property StudentAddress[] $studentAddresses
+ * @property StudentConsent[] $studentConsents
+ * @property StudentDocumentArchive[] $studentDocumentArchives
+ * @property StudentDocument[] $studentDocuments
+ * @property StudentFee[] $studentFees
+ * @property StudentFee[] $studentFees0
+ * @property StudentResultCorrection[] $studentResultCorrections
+ * @property StudentSubjectTmaLog[] $studentSubjectTmaLogs
+ * @property StudentVideo[] $studentVideos
+ * @property Student[] $students
+ * @property Student[] $students0
  * @property StudyCenterDatesheet[] $studyCenterDatesheets
  * @property StudyCenterDatesheet[] $studyCenterDatesheets0
+ * @property StudyCenterLog[] $studyCenterLogs
+ * @property StudyCenterNotification[] $studyCenterNotifications
  * @property StudyCenterStatus[] $studyCenterStatuses
  * @property StudyCenterStatus[] $studyCenterStatuses0
+ * @property SubjectExpert $subjectExpert
+ * @property SubjectExpertDocument[] $subjectExpertDocuments
+ * @property SubjectExpertYear[] $subjectExpertYears
+ * @property SubjectExpert[] $subjectExperts
+ * @property SubjectExpert[] $subjectExperts0
+ * @property Subject[] $subjects
+ * @property Subject[] $subjects0
+ * @property TextbookAmount[] $textbookAmounts
+ * @property TextbookAmount[] $textbookAmounts0
+ * @property Tma[] $tmas
+ * @property Trade[] $trades
+ * @property TransactionRefundActivity[] $transactionRefundActivities
+ * @property UserConnection[] $userConnections
+ * @property UserPermission[] $userPermissions
+ * @property VideoGallery[] $videoGalleries
+ * @property VideoGallery[] $videoGalleries0
+ * @property VocationalTrade[] $vocationalTrades
  */
 class User extends \yii\db\ActiveRecord
 {
@@ -140,15 +201,15 @@ class User extends \yii\db\ActiveRecord
     {
         return [
             [['guid', 'username', 'auth_key', 'password_hash', 'firstname', 'email'], 'required'],
-            [['ref_id', 'role_id', 'status', 'student_capacity', 'student_count', 'verifier_clock', 'approver_clock', 'is_overflow', 'is_deleted', 'last_login', 'failed_attempt', 'failed_timestamp', 'created_by', 'modified_by', 'modified_on', 'created_on'], 'integer'],
+            [['ref_id', 'role_id', 'mobile', 'status', 'student_capacity', 'student_count', 'verifier_clock', 'approver_clock', 'is_overflow', 'is_deleted', 'last_login', 'failed_attempt', 'failed_timestamp', 'created_by', 'modified_by', 'modified_on', 'created_on'], 'integer'],
             [['guid'], 'string', 'max' => 36],
             [['username', 'password_hash', 'old_password1', 'old_password2', 'old_password3', 'password_reset_token', 'api_auth_token', 'api_auth_token_expiry', 'sso_token', 'firstname', 'lastname', 'email'], 'string', 'max' => 255],
             [['auth_key', 'access_token'], 'string', 'max' => 32],
-            [['mobile'], 'string', 'max' => 10],
             [['username'], 'unique'],
             [['email'], 'unique'],
             [['guid'], 'unique'],
             [['password_reset_token'], 'unique'],
+            [['role_id'], 'exist', 'skipOnError' => true, 'targetClass' => Role::class, 'targetAttribute' => ['role_id' => 'id']],
         ];
     }
 
@@ -175,8 +236,8 @@ class User extends \yii\db\ActiveRecord
             'sso_token' => 'Sso Token',
             'firstname' => 'Firstname',
             'lastname' => 'Lastname',
-            'email' => 'Email',
             'mobile' => 'Mobile',
+            'email' => 'Email',
             'status' => 'Status',
             'student_capacity' => 'Student Capacity',
             'student_count' => 'Student Count',
@@ -222,6 +283,36 @@ class User extends \yii\db\ActiveRecord
     public function getAccountHeads()
     {
         return $this->hasMany(AccountHead::class, ['created_by' => 'id']);
+    }
+
+    /**
+     * Gets query for [[ArchivePublicExamCentreChanges]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getArchivePublicExamCentreChanges()
+    {
+        return $this->hasMany(ArchivePublicExamCentreChange::class, ['created_by' => 'id']);
+    }
+
+    /**
+     * Gets query for [[ArchivePublicExamCentreChanges0]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getArchivePublicExamCentreChanges0()
+    {
+        return $this->hasMany(ArchivePublicExamCentreChange::class, ['modified_by' => 'id']);
+    }
+
+    /**
+     * Gets query for [[AuthAssignments]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getAuthAssignments()
+    {
+        return $this->hasMany(AuthAssignment::class, ['user_id' => 'id']);
     }
 
     /**
@@ -585,23 +676,23 @@ class User extends \yii\db\ActiveRecord
     }
 
     /**
-     * Gets query for [[ExamDatesheets]].
+     * Gets query for [[ExamOnDemandPracticals]].
      *
      * @return \yii\db\ActiveQuery
      */
-    public function getExamDatesheets()
+    public function getExamOnDemandPracticals()
     {
-        return $this->hasMany(ExamDatesheet::class, ['created_by' => 'id']);
+        return $this->hasMany(ExamOnDemandPractical::class, ['created_by' => 'id']);
     }
 
     /**
-     * Gets query for [[ExamDatesheets0]].
+     * Gets query for [[ExamOnDemandPracticals0]].
      *
      * @return \yii\db\ActiveQuery
      */
-    public function getExamDatesheets0()
+    public function getExamOnDemandPracticals0()
     {
-        return $this->hasMany(ExamDatesheet::class, ['modified_by' => 'id']);
+        return $this->hasMany(ExamOnDemandPractical::class, ['modified_by' => 'id']);
     }
 
     /**
@@ -665,6 +756,36 @@ class User extends \yii\db\ActiveRecord
     }
 
     /**
+     * Gets query for [[ItemNames]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getItemNames()
+    {
+        return $this->hasMany(AuthItem::class, ['name' => 'item_name'])->viaTable('auth_assignment', ['user_id' => 'id']);
+    }
+
+    /**
+     * Gets query for [[LabPracticals]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getLabPracticals()
+    {
+        return $this->hasMany(LabPractical::class, ['created_by' => 'id']);
+    }
+
+    /**
+     * Gets query for [[LabPracticals0]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getLabPracticals0()
+    {
+        return $this->hasMany(LabPractical::class, ['modified_by' => 'id']);
+    }
+
+    /**
      * Gets query for [[ListTypes]].
      *
      * @return \yii\db\ActiveQuery
@@ -692,6 +813,16 @@ class User extends \yii\db\ActiveRecord
     public function getLogStudentApis()
     {
         return $this->hasMany(LogStudentApi::class, ['created_by' => 'id']);
+    }
+
+    /**
+     * Gets query for [[LogStudentResultCorrections]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getLogStudentResultCorrections()
+    {
+        return $this->hasMany(LogStudentResultCorrection::class, ['user_by' => 'id']);
     }
 
     /**
@@ -812,6 +943,26 @@ class User extends \yii\db\ActiveRecord
     public function getNotifications0()
     {
         return $this->hasMany(Notification::class, ['user_id' => 'id']);
+    }
+
+    /**
+     * Gets query for [[OndemandAwardMedia]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getOndemandAwardMedia()
+    {
+        return $this->hasMany(OndemandAwardMedia::class, ['created_by' => 'id']);
+    }
+
+    /**
+     * Gets query for [[OndemandAwardMedia0]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getOndemandAwardMedia0()
+    {
+        return $this->hasMany(OndemandAwardMedia::class, ['modified_by' => 'id']);
     }
 
     /**
@@ -965,6 +1116,336 @@ class User extends \yii\db\ActiveRecord
     }
 
     /**
+     * Gets query for [[PublicExamCenterAttendanceSummaries]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getPublicExamCenterAttendanceSummaries()
+    {
+        return $this->hasMany(PublicExamCenterAttendanceSummary::class, ['created_by' => 'id']);
+    }
+
+    /**
+     * Gets query for [[PublicExamCenterAttendanceSummaries0]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getPublicExamCenterAttendanceSummaries0()
+    {
+        return $this->hasMany(PublicExamCenterAttendanceSummary::class, ['modified_by' => 'id']);
+    }
+
+    /**
+     * Gets query for [[PublicExamCenters]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getPublicExamCenters()
+    {
+        return $this->hasMany(PublicExamCenter::class, ['created_by' => 'id']);
+    }
+
+    /**
+     * Gets query for [[PublicExamCenters0]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getPublicExamCenters0()
+    {
+        return $this->hasMany(PublicExamCenter::class, ['modified_by' => 'id']);
+    }
+
+    /**
+     * Gets query for [[PublicExamCentreChanges]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getPublicExamCentreChanges()
+    {
+        return $this->hasMany(PublicExamCentreChange::class, ['created_by' => 'id']);
+    }
+
+    /**
+     * Gets query for [[PublicExamCentreChanges0]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getPublicExamCentreChanges0()
+    {
+        return $this->hasMany(PublicExamCentreChange::class, ['modified_by' => 'id']);
+    }
+
+    /**
+     * Gets query for [[PublicExamDatesheets]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getPublicExamDatesheets()
+    {
+        return $this->hasMany(PublicExamDatesheet::class, ['created_by' => 'id']);
+    }
+
+    /**
+     * Gets query for [[PublicExamDatesheets0]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getPublicExamDatesheets0()
+    {
+        return $this->hasMany(PublicExamDatesheet::class, ['modified_by' => 'id']);
+    }
+
+    /**
+     * Gets query for [[PublicSubExamCenters]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getPublicSubExamCenters()
+    {
+        return $this->hasMany(PublicSubExamCenter::class, ['created_by' => 'id']);
+    }
+
+    /**
+     * Gets query for [[PublicSubExamCenters0]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getPublicSubExamCenters0()
+    {
+        return $this->hasMany(PublicSubExamCenter::class, ['modified_by' => 'id']);
+    }
+
+    /**
+     * Gets query for [[Regionals]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getRegionals()
+    {
+        return $this->hasMany(Regional::class, ['created_by' => 'id']);
+    }
+
+    /**
+     * Gets query for [[Regionals0]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getRegionals0()
+    {
+        return $this->hasMany(Regional::class, ['modified_by' => 'id']);
+    }
+
+    /**
+     * Gets query for [[ResultArchieves]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getResultArchieves()
+    {
+        return $this->hasMany(ResultArchieve::class, ['modified_by' => 'id']);
+    }
+
+    /**
+     * Gets query for [[ResultCorrections]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getResultCorrections()
+    {
+        return $this->hasMany(ResultCorrection::class, ['created_by' => 'id']);
+    }
+
+    /**
+     * Gets query for [[ResultCorrections0]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getResultCorrections0()
+    {
+        return $this->hasMany(ResultCorrection::class, ['modified_by' => 'id']);
+    }
+
+    /**
+     * Gets query for [[Results]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getResults()
+    {
+        return $this->hasMany(Result::class, ['modified_by' => 'id']);
+    }
+
+    /**
+     * Gets query for [[Role]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getRole()
+    {
+        return $this->hasOne(Role::class, ['id' => 'role_id']);
+    }
+
+    /**
+     * Gets query for [[States]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getStates()
+    {
+        return $this->hasMany(State::class, ['modified_by' => 'id']);
+    }
+
+    /**
+     * Gets query for [[States0]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getStates0()
+    {
+        return $this->hasMany(State::class, ['created_by' => 'id']);
+    }
+
+    /**
+     * Gets query for [[Streams]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getStreams()
+    {
+        return $this->hasMany(Stream::class, ['created_by' => 'id']);
+    }
+
+    /**
+     * Gets query for [[Streams0]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getStreams0()
+    {
+        return $this->hasMany(Stream::class, ['modified_by' => 'id']);
+    }
+
+    /**
+     * Gets query for [[StudentActivities]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getStudentActivities()
+    {
+        return $this->hasMany(StudentActivity::class, ['user_by' => 'id']);
+    }
+
+    /**
+     * Gets query for [[StudentAddresses]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getStudentAddresses()
+    {
+        return $this->hasMany(StudentAddress::class, ['modified_by' => 'id']);
+    }
+
+    /**
+     * Gets query for [[StudentConsents]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getStudentConsents()
+    {
+        return $this->hasMany(StudentConsent::class, ['created_by' => 'id']);
+    }
+
+    /**
+     * Gets query for [[StudentDocumentArchives]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getStudentDocumentArchives()
+    {
+        return $this->hasMany(StudentDocumentArchive::class, ['modified_by' => 'id']);
+    }
+
+    /**
+     * Gets query for [[StudentDocuments]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getStudentDocuments()
+    {
+        return $this->hasMany(StudentDocument::class, ['modified_by' => 'id']);
+    }
+
+    /**
+     * Gets query for [[StudentFees]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getStudentFees()
+    {
+        return $this->hasMany(StudentFee::class, ['created_by' => 'id']);
+    }
+
+    /**
+     * Gets query for [[StudentFees0]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getStudentFees0()
+    {
+        return $this->hasMany(StudentFee::class, ['modified_by' => 'id']);
+    }
+
+    /**
+     * Gets query for [[StudentResultCorrections]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getStudentResultCorrections()
+    {
+        return $this->hasMany(StudentResultCorrection::class, ['assigned_user_id' => 'id']);
+    }
+
+    /**
+     * Gets query for [[StudentSubjectTmaLogs]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getStudentSubjectTmaLogs()
+    {
+        return $this->hasMany(StudentSubjectTmaLog::class, ['created_by' => 'id']);
+    }
+
+    /**
+     * Gets query for [[StudentVideos]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getStudentVideos()
+    {
+        return $this->hasMany(StudentVideo::class, ['modified_by' => 'id']);
+    }
+
+    /**
+     * Gets query for [[Students]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getStudents()
+    {
+        return $this->hasMany(Student::class, ['approved_by' => 'id']);
+    }
+
+    /**
+     * Gets query for [[Students0]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getStudents0()
+    {
+        return $this->hasMany(Student::class, ['verified_by' => 'id']);
+    }
+
+    /**
      * Gets query for [[StudyCenterDatesheets]].
      *
      * @return \yii\db\ActiveQuery
@@ -985,6 +1466,26 @@ class User extends \yii\db\ActiveRecord
     }
 
     /**
+     * Gets query for [[StudyCenterLogs]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getStudyCenterLogs()
+    {
+        return $this->hasMany(StudyCenterLog::class, ['created_by' => 'id']);
+    }
+
+    /**
+     * Gets query for [[StudyCenterNotifications]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getStudyCenterNotifications()
+    {
+        return $this->hasMany(StudyCenterNotification::class, ['created_by' => 'id']);
+    }
+
+    /**
      * Gets query for [[StudyCenterStatuses]].
      *
      * @return \yii\db\ActiveQuery
@@ -1002,5 +1503,175 @@ class User extends \yii\db\ActiveRecord
     public function getStudyCenterStatuses0()
     {
         return $this->hasMany(StudyCenterStatus::class, ['modified_by' => 'id']);
+    }
+
+    /**
+     * Gets query for [[SubjectExpert]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getSubjectExpert()
+    {
+        return $this->hasOne(SubjectExpert::class, ['user_id' => 'id']);
+    }
+
+    /**
+     * Gets query for [[SubjectExpertDocuments]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getSubjectExpertDocuments()
+    {
+        return $this->hasMany(SubjectExpertDocument::class, ['created_by' => 'id']);
+    }
+
+    /**
+     * Gets query for [[SubjectExpertYears]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getSubjectExpertYears()
+    {
+        return $this->hasMany(SubjectExpertYear::class, ['created_by' => 'id']);
+    }
+
+    /**
+     * Gets query for [[SubjectExperts]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getSubjectExperts()
+    {
+        return $this->hasMany(SubjectExpert::class, ['created_by' => 'id']);
+    }
+
+    /**
+     * Gets query for [[SubjectExperts0]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getSubjectExperts0()
+    {
+        return $this->hasMany(SubjectExpert::class, ['modified_by' => 'id']);
+    }
+
+    /**
+     * Gets query for [[Subjects]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getSubjects()
+    {
+        return $this->hasMany(Subject::class, ['created_by' => 'id']);
+    }
+
+    /**
+     * Gets query for [[Subjects0]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getSubjects0()
+    {
+        return $this->hasMany(Subject::class, ['modified_by' => 'id']);
+    }
+
+    /**
+     * Gets query for [[TextbookAmounts]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getTextbookAmounts()
+    {
+        return $this->hasMany(TextbookAmount::class, ['created_by' => 'id']);
+    }
+
+    /**
+     * Gets query for [[TextbookAmounts0]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getTextbookAmounts0()
+    {
+        return $this->hasMany(TextbookAmount::class, ['modified_by' => 'id']);
+    }
+
+    /**
+     * Gets query for [[Tmas]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getTmas()
+    {
+        return $this->hasMany(Tma::class, ['created_by' => 'id']);
+    }
+
+    /**
+     * Gets query for [[Trades]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getTrades()
+    {
+        return $this->hasMany(Trade::class, ['created_by' => 'id']);
+    }
+
+    /**
+     * Gets query for [[TransactionRefundActivities]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getTransactionRefundActivities()
+    {
+        return $this->hasMany(TransactionRefundActivity::class, ['user_by' => 'id']);
+    }
+
+    /**
+     * Gets query for [[UserConnections]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getUserConnections()
+    {
+        return $this->hasMany(UserConnection::class, ['user_id' => 'id']);
+    }
+
+    /**
+     * Gets query for [[UserPermissions]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getUserPermissions()
+    {
+        return $this->hasMany(UserPermission::class, ['user_id' => 'id']);
+    }
+
+    /**
+     * Gets query for [[VideoGalleries]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getVideoGalleries()
+    {
+        return $this->hasMany(VideoGallery::class, ['created_by' => 'id']);
+    }
+
+    /**
+     * Gets query for [[VideoGalleries0]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getVideoGalleries0()
+    {
+        return $this->hasMany(VideoGallery::class, ['modified_by' => 'id']);
+    }
+
+    /**
+     * Gets query for [[VocationalTrades]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getVocationalTrades()
+    {
+        return $this->hasMany(VocationalTrade::class, ['created_by' => 'id']);
     }
 }
