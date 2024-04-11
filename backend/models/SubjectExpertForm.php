@@ -124,7 +124,7 @@ class SubjectExpertForm extends Model
                 $subjectExpertModel->form_step = self::FORM_STEP_1;
                 $userModel = new User();
                 $userCreated = $userModel->saveUser([
-                    'role_id' => \common\models\AuthItem::ROLE_SUBJECT_EXPERT,
+                    'roles' => [\common\models\AuthItem::ROLE_SUBJECT_EXPERT],
                     'firstname' => $this->name,
                     'lastname' => '',
                     // 'username' => $this->email,

@@ -1,5 +1,6 @@
 <?php
 
+use common\models\AuthItem;
 use yii\helpers\Url;
 use yii\helpers\Html;
 use yii\bootstrap\ActiveForm;
@@ -90,6 +91,7 @@ $form = ActiveForm::begin([
         ])->textInput([
             'type' => 'text',
             'autofocus' => False,
+            'maxlength' => 10,
             'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 from__date',
             'autocomplete' => 'off',
             'disabled' => $disbled,
@@ -145,8 +147,8 @@ $form = ActiveForm::begin([
         )->label('Role');
     ?>
  <div class=" capacity <?=
-            (!empty($model->role_id) && in_array($model->role_id, [
-                \common\models\Role::ROLE_ADMISSION_VERIFIER, \common\models\Role::ROLE_ADMISSION_APPROVER])) ? '' : 'hide'
+            (!empty($model->role_id) && (in_array(
+                AuthItem::ROLE_ADMISSION_VERIFIER, $model->role_id) || in_array(AuthItem::ROLE_ADMISSION_APPROVER, $model->role_id))) ? '' : 'hide'
             ?>">
 
                 <?=
@@ -167,8 +169,8 @@ $form = ActiveForm::begin([
 
 
             <div class="stream <?=
-            (!empty($model->role_id) && in_array($model->role_id, [
-                \common\models\Role::ROLE_ADMISSION_VERIFIER, \common\models\Role::ROLE_ADMISSION_APPROVER])) ? '' : 'hide'
+            (!empty($model->role_id) && (in_array(
+                AuthItem::ROLE_ADMISSION_VERIFIER, $model->role_id) || in_array(AuthItem::ROLE_ADMISSION_APPROVER, $model->role_id))) ? '' : 'hide'
             ?>">
                 <div>
                     <?=
@@ -184,8 +186,8 @@ $form = ActiveForm::begin([
                 </div>
             </div>
             <div class="col-md-6 col-sm-6 col-xs-12 stream <?=
-            (!empty($model->role_id) && in_array($model->role_id, [
-                \common\models\Role::ROLE_ADMISSION_VERIFIER, \common\models\Role::ROLE_ADMISSION_APPROVER])) ? '' : 'hide'
+            (!empty($model->role_id) && (in_array(
+                AuthItem::ROLE_ADMISSION_VERIFIER, $model->role_id) || in_array(AuthItem::ROLE_ADMISSION_APPROVER, $model->role_id))) ? '' : 'hide'
             ?>">
                 <div>
                     <?=
@@ -257,7 +259,7 @@ $form = ActiveForm::begin([
                 ?>
             </div>
         </div>
-        <div class="col-md-6 col-sm-6 col-xs-12 co-ordinator <?= (isset($model->co_ordinator_rc) && !empty($model->co_ordinator_rc)) ? '' : 'hide' ?>"">
+        <div class="col-md-6 col-sm-6 col-xs-12 co-ordinator <?= (isset($model->co_ordinator_rc) && !empty($model->co_ordinator_rc)) ? '' : 'hide' ?>">
             <?=
                     $form->field($model, 'co_ordinator_rc', [
                         'options' => ['class' => 'form-grider cop-form design1'],
