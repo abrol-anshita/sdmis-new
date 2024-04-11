@@ -26,7 +26,7 @@ $this->title = 'Hall Ticket';
             </figure> 
             <h2 class="title">Hall Ticket for Secondary and Senior Secondary courses for  <?= \Yii::$app->params['public.exam.hallticketlabel'] ?>  Public Exams
 </h2>
-            <?=
+                <?=
                     $form->field($model, 'roll_number', [
                         'template' => "{label}\n <div>{input} </div> \n{hint}\n{error}",
                         'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
@@ -35,8 +35,8 @@ $this->title = 'Hall Ticket';
                         'placeholder' => 'Enrollment Number',
                         'class' => 'form-control is__form__field'])
                     ->label('<span class="is__form__label--title">Enrollment Number</span>');
-            ?> 
-            <?=
+                ?> 
+                <?=
                     $form->field($model, 'type', [
                         'template' => "{label}\n <div>{input} </div> \n{hint}\n{error}",
                         'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
@@ -45,8 +45,27 @@ $this->title = 'Hall Ticket';
                          frontend\models\HallTicketForm::TYPE_PRACTICAL => 'Hall Ticket for Practical Examination',
                             ], ['class' => 'chzn-search chznSearchSingle']
                     )->label('<span class="is__form__label--title">Hall Ticket Type</span>');
-            ?>
+                ?>
+                <?=
+                    $form->field($model, 'exam_year', [
+                        'template' => "{label}\n <div>{input} </div> \n{hint}\n{error}",
+                        'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
+                    ->dropDownList(\common\models\AcademicYear::getAcademicYearDropdown([
+                        'disallowStatus' => true,
+                        'isAllowFilter' => 1]), ['class' => 'chzn-search chznSearchSingle']
+                    )->label('<span class="is__form__label--title">Academic Year</span>');
+                ?>
 
+                <?=
+                    $form->field($model, 'block_code', [
+                        'template' => "{label}\n <div>{input} </div> \n{hint}\n{error}",
+                        'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
+                    ->dropDownList([
+                        Block::BLOCK_1CODE => 'Block 1',
+                        Block::BLOCK_2CODE => 'Block 2',
+                    ], ['class' => 'chzn-search chznSearchSingle']
+                    )->label('<span class="is__form__label--title">Block</span>');
+                ?>
             <?= Html::submitButton('Submit', ['class' => 'button blue button--small button--block button--radius', 'name' => 'search-button']) ?>
            
             <div class="check__element-content-note">

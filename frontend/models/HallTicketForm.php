@@ -21,8 +21,8 @@ class HallTicketForm extends \yii\base\Model
     public $roll_number;
     public $type;
     public $regional_center_code;
-    //public $academic_year_code;
-    //public $block_code;
+    public $exam_year;
+    public $block_code;
 
     const TYPE_THEORY = 1;
     const TYPE_PRACTICAL = 2;
@@ -41,7 +41,7 @@ class HallTicketForm extends \yii\base\Model
     public function rules()
     {
         return [
-            [['roll_number', 'type'], 'required'],
+            [['roll_number', 'type','exam_year','block_code'], 'required'],
             [['type', 'regional_center_code'], 'integer'],
         ];
     }
@@ -60,8 +60,8 @@ class HallTicketForm extends \yii\base\Model
             $queryData = $this->actionGetData(self::HALL_TICKET_URL, [
                 'enrollmentNo' => $this->roll_number,
                 'type' => $this->type,
-               // 'examYear' => $this->academic_year_code,
-              //  'examBlock' => $this->block_code
+                'examYear' => $this->exam_year,
+                'examBlock' => $this->block_code
             ]);
             if(empty($queryData)){
                 return false;
@@ -73,8 +73,8 @@ class HallTicketForm extends \yii\base\Model
             $queryData = $this->actionGetData(self::HALL_TICKET_URL, [
                 'enrollmentNo' => $this->roll_number,
                 'type' => $this->type,
-             //   'examYear' => $this->academic_year_code,
-              //  'examBlock' => $this->block_code
+                'examYear' => $this->exam_year,
+                'examBlock' => $this->block_code
             ]);
             if(empty($queryData)){
                 return false;
@@ -163,7 +163,7 @@ class HallTicketForm extends \yii\base\Model
           CURLOPT_TIMEOUT => 30,
           CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
           CURLOPT_CUSTOMREQUEST => "POST",
-          CURLOPT_POSTFIELDS => "enrollmentNo={$params['enrollmentNo']}&type={$params['type']}}",
+          CURLOPT_POSTFIELDS => "enrollmentNo={$params['enrollmentNo']}&type={$params['type']}&examYear={$params['examYear']}&examBlock={$params['examBlock']}",
         ));
 
         $response = curl_exec($curl);

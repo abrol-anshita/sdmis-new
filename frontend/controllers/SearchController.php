@@ -9,6 +9,8 @@ use common\models\Student;
 use common\models\StudentDocument;
 use common\models\StudentFee;
 use components\exceptions\AppException;
+use common\models\AcademicYear;
+use common\models\Block;
 
 /**
  * Description of SearchController
@@ -263,28 +265,48 @@ class SearchController extends AppController
                 }
                 if (!empty($studentHallTicket)) {
                     if ($model->type == \frontend\models\HallTicketForm::TYPE_THEORY) {
-                       if(!Yii::$app->params['hall.ticket.theory']){
+                        if(!Yii::$app->params['hall.ticket.theory']){
                             throw new \components\exceptions\AppException('Theory Hall Ticket is not yet released');
                         }
                         $this->layout = FALSE;
-                        return $this->render('hall-ticket', [
-                                    'student' => $studentHallTicket,
-                                    'studentPhoto' => $studentPhoto,
-                                    'passingYear' =>$studentModel['x_passing_year'],
-                                    'passingMonth' => $studentModel['x_passing_month']
-                        ]);
+                        if($model->exam_year <= AcademicYear::ACADEMIC_YEAR_2023){
+                            return $this->render('hall-ticket-previous-years', [
+                                'student' => $studentHallTicket,
+                                'studentPhoto' => $studentPhoto,
+                                'passingYear' =>$studentModel['x_passing_year'],
+                                'passingMonth' => $studentModel['x_passing_month']
+                            ]); 
+                        }
+                        if($model->exam_year <= AcademicYear::ACADEMIC_YEAR_2024 && $model->block_code <= Block::BLOCK_1CODE){
+                            return $this->render('hall-ticket-2024-11', [
+                                'student' => $studentHallTicket,
+                                'studentPhoto' => $studentPhoto,
+                                'passingYear' =>$studentModel['x_passing_year'],
+                                'passingMonth' => $studentModel['x_passing_month']
+                            ]); 
+                        }
                     }
                     else {
                         if(!Yii::$app->params['hall.ticket.practical']){
                             throw new \components\exceptions\AppException('Practical Hall Ticket is not yet released');
                         }
                         $this->layout = FALSE;
-                        return $this->render('practical-hall-ticket', [
-                                    'student' => $studentHallTicket,
-                                    'studentPhoto' => $studentPhoto,
-                                    'passingYear' =>$studentModel['x_passing_year'],
-                                    'passingMonth' => $studentModel['x_passing_month']
-                        ]);
+                        if($model->exam_year <= AcademicYear::ACADEMIC_YEAR_2023){
+                            return $this->render('practical-hall-ticket-previous-years', [
+                                        'student' => $studentHallTicket,
+                                        'studentPhoto' => $studentPhoto,
+                                        'passingYear' =>$studentModel['x_passing_year'],
+                                        'passingMonth' => $studentModel['x_passing_month']
+                            ]);
+                        }
+                        if($model->exam_year <= AcademicYear::ACADEMIC_YEAR_2024 && $model->block_code <= Block::BLOCK_1CODE){
+                            return $this->render('practical-hall-ticket-2024-11', [
+                                        'student' => $studentHallTicket,
+                                        'studentPhoto' => $studentPhoto,
+                                        'passingYear' =>$studentModel['x_passing_year'],
+                                        'passingMonth' => $studentModel['x_passing_month']
+                            ]);
+                        }
                     }
                 }
                 else {
