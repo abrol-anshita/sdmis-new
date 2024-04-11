@@ -29,10 +29,10 @@ $studentTransaction = Transaction::getAllSuccessfulTransaction($model->id);
             <th>Module</th>
             <th>Bank</th>
             <th>Amount</th>
-            <th>Mode</th>
             <th>Status</th>
             <th>Is Consumed</th>
             <th>Transaction Date</th>
+            <th>Transaction Updated Date</th>
             <th>Action</th>
           </tr>
         </thead>
@@ -48,10 +48,10 @@ $studentTransaction = Transaction::getAllSuccessfulTransaction($model->id);
               <?= !empty($value['eservice_id']) ? ' (' . common\models\Eservice::getName($value['eservice_id']) . ')' : '' ?></td>
             <td><?= $value['type'] ?></td>
             <td><?= common\models\Student::currencySign($model->admission_type) . $value['amount'] ?></td>
-            <td><?= $value['payment_mode'] ?></td>
             <td><?= $value['status'] ?></td>
             <td><?= !empty(Transaction::getIsconsumedStatus()[$value['is_consumed']]) ? Transaction::getIsconsumedStatus()[$value['is_consumed']] : ''; ?></td>
             <td><?= !empty($value['created_on']) ? date('d-m-Y H:i:s', $value['created_on']) : '' ?></td>
+            <td><?= !empty($value['modified_on']) ? date('d-m-Y H:i:s', $value['modified_on']) : '' ?></td>
             <td><?=
                                     $value['status'] == Transaction::TYPE_STATUS_FAILED || $value['status'] == Transaction::TYPE_STATUS_PENDING  ?
                                             Html::a('<i class="fa fa-reply"></i>', ['student/schedule', 
