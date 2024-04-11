@@ -667,6 +667,7 @@ $form = ActiveForm::begin([
                                                 <th>Amount</th>
                                                 <th>Status</th>
                                                 <th>Transaction Date</th>
+                                                <th>Transaction Updated Date</th>
                                             </tr>
                                         </thead>
                                         <tbody>
@@ -681,6 +682,7 @@ $form = ActiveForm::begin([
                                                         <td><?= Student::currencySign($studentModel->admission_type).$value['amount'] ?></td>
                                                         <td><?= $value['status'] ?></td>
                                                        <?php //!empty(Transaction::getIsconsumedStatus()[$value['is_consumed']]) ? Transaction::getIsconsumedStatus()[$value['is_consumed']] : ''; ?>
+                                                        <td><?= !empty($value['created_on']) ? date('d-m-Y H:i:s', $value['created_on']) : '' ?></td>
                                                         <td><?= !empty($value['modified_on']) ? date('d-m-Y H:i:s', $value['modified_on']) : '' ?></td>
                                                     </tr>
                                                 
