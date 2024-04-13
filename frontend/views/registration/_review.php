@@ -665,10 +665,9 @@ $form = ActiveForm::begin([
                                                 <th>Module</th>
                                                 <th>Bank</th>
                                                 <th>Amount</th>
-                                                <th>Mode</th>
                                                 <th>Status</th>
-                                                <th>Consumed</th>
                                                 <th>Transaction Date</th>
+                                                <th>Transaction Updated Date</th>
                                             </tr>
                                         </thead>
                                         <tbody>
@@ -681,9 +680,9 @@ $form = ActiveForm::begin([
                                                         <td><?= ($value['module'] == \common\models\StudentFee::MODULE_RECHECK_FEE) ? 'RECHECK/RE-EVALUATION' : $value['module']; ?> <?= !empty($value['eservice_id']) ? ' ('.common\models\Eservice::getName($value['eservice_id']).')' : ''?></td>
                                                         <td><?= $value['type'] ?></td>
                                                         <td><?= Student::currencySign($studentModel->admission_type).$value['amount'] ?></td>
-                                                        <td><?= $value['payment_mode'] ?></td>
                                                         <td><?= $value['status'] ?></td>
-                                                        <td><?= !empty(Transaction::getIsconsumedStatus()[$value['is_consumed']]) ? Transaction::getIsconsumedStatus()[$value['is_consumed']] : ''; ?></td>
+                                                       <?php //!empty(Transaction::getIsconsumedStatus()[$value['is_consumed']]) ? Transaction::getIsconsumedStatus()[$value['is_consumed']] : ''; ?>
+                                                        <td><?= !empty($value['created_on']) ? date('d-m-Y H:i:s', $value['created_on']) : '' ?></td>
                                                         <td><?= !empty($value['modified_on']) ? date('d-m-Y H:i:s', $value['modified_on']) : '' ?></td>
                                                     </tr>
                                                 
