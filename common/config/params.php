@@ -207,7 +207,7 @@ return [
         'adminPswd' => 'Admin@2201',
     ],
     'c2c_call_api' => [
-        'url' => 'http://103.73.188.150/C2CAPI/webresources/Click2CallPost?',
+        'url' => 'http://103.73.188.150/C2CAPI/webresources/Click2CallPost',
         'sourcetype' => '0',
         'customivr' => true,
         'credittype' => '2',
