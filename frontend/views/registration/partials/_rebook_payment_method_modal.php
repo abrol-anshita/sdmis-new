@@ -31,23 +31,28 @@ use yii\bootstrap\ActiveForm;
                                 ]);
                         ?>
                     <ul class="is__review-section__payment-mode">
+                        <?php 
+                            $shuffledPGArr = [\common\models\StudentFee::PAYMENT_MODE_UBI,\common\models\StudentFee::PAYMENT_MODE_IDBI,\common\models\StudentFee::PAYMENT_MODE_HDFC];
+                            shuffle($shuffledPGArr);
+                        ?>
+                        <?php foreach($shuffledPGArr as $sk=>$shuffledPG): ?> 
                         <li class="is__form is__form__check-inc">
                             <div class="radio pull-left">
                                 <label>
-                                    <input name="paymentMethod" id="exampleRadios1" value="<?= \common\models\StudentFee::PAYMENT_MODE_UBI ?>" type="radio" checked>
-                                    <span for="exampleRadios1">UBI</span>
+                                    <input name="paymentMethod" id="exampleRadios<?=$sk?>" value="<?=$shuffledPG?>" type="radio">
+                                    <span for="exampleRadios<?=$sk?>"><?=$shuffledPG?></span>
                                 </label>
                             </div>
                         </li>
-                        <li class="is__form is__form__check-inc">
+                        <?php endforeach; ?>
+<!--                        <li class="is__form is__form__check-inc">
                             <div class="radio pull-left">
                                 <label>
                                     <input name="paymentMethod" id="exampleRadios2" value="<?= \common\models\StudentFee::PAYMENT_MODE_IDBI ?>" type="radio">
                                     <span for="exampleRadios2">IDBI</span>
                                 </label>
                             </div>
-                        </li>
-                      
+                        </li>-->                      
                         <?php if(Yii::$app->student->identity->id == '588408'): ?>
                         <li class="is__form is__form__check-inc">
                             <div class="radio pull-left">
@@ -58,14 +63,14 @@ use yii\bootstrap\ActiveForm;
                             </div>
                         </li>
                         <?php endif; ?>
-                          <li class="is__form is__form__check-inc">
+<!--                          <li class="is__form is__form__check-inc">
                             <div class="radio pull-left">
                                 <label>
                                     <input name="paymentMethod" id="exampleRadios3" value="<?= \common\models\StudentFee::PAYMENT_MODE_HDFC ?>" type="radio">
                                     <span for="exampleRadios3">HDFC</span>
                                 </label>
                             </div>
-                        </li>
+                        </li>-->
                     </ul>
                         <p class="info-csc-wallet hide">NOTE: Rs. 55 would be paid by citizen as facilitation charge to VLE.</p>
                         <?= Html::submitButton('Pay Now', ['class' => 'button button--right-res-full button--small button--radius blue', 'id' => 'payNow']) ?>
