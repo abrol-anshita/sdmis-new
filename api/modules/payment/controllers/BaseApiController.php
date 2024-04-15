@@ -25,6 +25,7 @@ class BaseApiController extends \yii\rest\Controller
     protected $encryption = true;
     protected $authentication = TRUE;   // disable authentication for particular action
     protected $sabpaisaAuthorization = false;
+    protected $payuAuthorization = false;
     protected $postType = 'application/json';
     protected $roleDetails = TRUE;
     protected $userAuth = TRUE;
@@ -125,7 +126,11 @@ class BaseApiController extends \yii\rest\Controller
         // print_r($postParams);die;
         $responseTransactionId = null;
         try {
-            if ($this->integration === self::GATEWAY_SABPAISA) {
+            if ($this->integration == self::GATEWAY_PAYU) {
+                $transactionModel->response_amount = !empty($responseParams['amount']) ? $responseParams['amount'] : NULL;
+                $transactionModel->gateway_id = !empty($responseParams['mihpayid']) ? $responseParams['mihpayid'] : NULL;
+                $transactionModel->failed_msg = !empty($responseParams['error_Message']) ? $responseParams['error_Message'] : NULL;
+            } elseif ($this->integration === self::GATEWAY_SABPAISA) {
                 $responseTransactionId = isset($postParams["clientTxnId"]) ? $postParams["clientTxnId"] : null;
                 if (!$responseTransactionId) {
                     return $this->failedResponse("ERR304", "Oops! We are unable to process this payment due to invalid transactionId in response from payment gateway.");
