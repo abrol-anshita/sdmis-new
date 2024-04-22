@@ -146,12 +146,12 @@ $form = ActiveForm::begin([
                                                             'labelOptions' => ['class' => 'is__form__label is__form__label__with-info '. $isRequired]]
                                                         )
                                                         ->fileInput(['class' => 'd-none upload',])
-                                                        ->label('<span class="is__form__label--title">Signature Document</span>')
+                                                        ->label('<span class="is__form__label--title">Scanned Signature</span>')
                                                 ?>
                                                 <?php
                                             }
                                             else {
-                                                echo '<span class="is__form__label--title">Signature Document</span>';
+                                                echo '<span class="is__form__label--title">Scanned Signature</span>';
                                             }
                                             ?>
                                             <?php if (!empty($studentDocuments[\common\models\StudentDocument::SIGNATURE])) { ?>
@@ -200,12 +200,12 @@ $form = ActiveForm::begin([
                                                             'labelOptions' => ['class' => 'is__form__label is__form__label__with-info '. $isRequired]]
                                                         )
                                                         ->fileInput(['class' => 'd-none upload',])
-                                                        ->label('<span class="is__form__label--title">Identity Document</span>')
+                                                        ->label('<span class="is__form__label--title">Identity Proof</span>')
                                                 ?>
                                                 <?php
                                             }
                                             else {
-                                                echo '<span class="is__form__label--title">Identity Document</span>';
+                                                echo '<span class="is__form__label--title">Identity Proof</span>';
                                             }
                                             ?>
                                             <?php if (!empty($studentDocuments[\common\models\StudentDocument::IDENTITY_DOCUMENT])) { ?>
@@ -741,10 +741,10 @@ $form = ActiveForm::begin([
                                                     'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']]
                                                     )
                                                     ->fileInput(['class' => 'd-none upload',])
-                                                    ->label('<span class="is__form__label--title">Approval Letter from Force</span>')
+                                                    ->label('<span class="is__form__label--title">Permission Certificate from Commanding Officer</span>')
                                             ?>
                                             <?php  }else{
-                                                echo '<span class="is__form__label--title">Approval Letter from Force</span>';
+                                                echo '<span class="is__form__label--title">Permission Certificate from Commanding Officer</span>';
                                             } ?>
                                             <?php if(!empty($studentDocuments[\common\models\StudentDocument::APPROVAL_LETTER_FROM_FORCE])){ ?>
                                                 <div class="document__data">
@@ -779,7 +779,11 @@ $form = ActiveForm::begin([
                     </div>
                 </div>
                 <div class="is__accordion__paging white--bg">
+                    <?php if(Yii::$app->student->identity->is_special_category == Student::SPECIAL_CATEGORY_AGNIVEER_ID_AIRFORCE): ?>
+                     <?= Html::a('Previous', ['subject'], ['class' => 'is__accordion__paging--prev active ', 'name' => 'button']) ?>
+                    <?php else : ?>
                     <?= Html::a('Previous', ['resolve'], ['class' => 'is__accordion__paging--prev active ', 'name' => 'button']) ?>
+                    <?php endif; ?>
                     <?= Html::submitButton('Next', ['class' => 'is__accordion__paging--next active', 'id' => 'doc-submit']) ?>
                 </div>
             </div>

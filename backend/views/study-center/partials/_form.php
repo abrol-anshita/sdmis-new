@@ -10,7 +10,7 @@ $stateList = \common\models\location\State::getStateDropdown(['countryCode' => $
 $districtList = \common\models\location\District::getDistrictDropdown(['stateCode' => $model->state_code]);
 $courses = \common\models\StudyCenterCourse::find()->where(['study_center_id' => $model->id])->all();
 $mediums = \common\models\StudyCenterMedium::find()->where(['study_center_id' => $model->id])->all();
-
+$aiReasonDropdown = common\models\ListType::getAiStatusReasonDropdown();
 foreach ($courses as $course) {
   $course_groups_array[$course->course_code] = array("selected"=>true);
 }
@@ -321,6 +321,20 @@ $form = ActiveForm::begin([
                         [0 => 'No', 1 => 'Yes'], ['class' => 'chzn-select']
                 )->label('Is Renewal Required');
         ?>
+        <?php if(!empty($model->status_reason_id)): ?>
+        <?=
+                $form->field($model, 'status_reason_id', [
+                    'options' => ['class' => 'form-grider cop-form design1'],
+                    'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+                    'errorOptions' => ['class' => ' cop-form--help-block'],
+                    'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48'>{input}</div></div>{hint}\n{error}"
+                    ])
+                ->dropDownList(
+                        $aiReasonDropdown, ['class' => 'chzn-select','disabled' => true,],
+                )
+                ->label('Change Reason');
+        ?>   
+        <?php endif; ?>
 </div>
     <div class="adm-u-flexed adm-u-justify-start cmt-20">
         <?= Html::submitButton((!isset($model->id) || $model->id <= 0) ? 'Create' : 'Update', ['class' => 'btn btn-primary adm-u-pad10_30 theme-button mb-3', 'name' => 'button']) ?>

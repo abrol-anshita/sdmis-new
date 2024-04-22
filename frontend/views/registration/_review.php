@@ -13,6 +13,16 @@ $this->registerJs('RegistrationController.createUpdate();');
 $studentModel = Yii::$app->student->identity;
 $isExistingLearner = !Yii::$app->student->isGuest && $studentModel->existing_learner == Student::IS_EXISTING_LEARNER_YES ? true : false;
 $action = $studentModel->admission_type == Student::ADMISSION_TYPE_DOMESTIC ? [''] : '/payment/payu/registration';
+
+$exemptedCategories =  [
+                        Student::SPECIAL_CATEGORY_JAIL,   
+                        Student::SPECIAL_CATEGORY_TEJASVINI,
+                        Student::SPECIAL_CATEGORY_CORRECTION_HOME,
+                        ];
+
+$specialCategories =  [
+                        Student::SPECIAL_CATEGORY_OOSC
+                        ];
 ?>
 <?php
 $form = ActiveForm::begin([
@@ -495,8 +505,9 @@ $form = ActiveForm::begin([
                         </ul>
 
                     </div>
-                    <?php if ($studentModel->pay_status == Student::PAY_STATUS_UNPAID && $studentModel->is_special_category != Student::SPECIAL_CATEGORY_JAIL
-                            && $studentModel->is_special_category != Student::SPECIAL_CATEGORY_TEJASVINI && $studentModel->is_special_category != Student::SPECIAL_CATEGORY_CORRECTION_HOME) { ?>
+                    <?php if ($studentModel->pay_status == Student::PAY_STATUS_UNPAID && 
+                            (!in_array($studentModel->is_special_category, $exemptedCategories) &&
+                            !in_array($studentModel->is_special_category, $specialCategories ))) : ?>
                     <?php if($studentModel->admission_type == Student::ADMISSION_TYPE_FOREIGN ): ?>
                         <div class="is__review-section">
                             <div class="is__review-section--title"><span class="text">Payment Gateways</span></div>
@@ -602,6 +613,10 @@ $form = ActiveForm::begin([
                                                        
                             </ul>
                             <p class="info-csc-wallet hide">NOTE: Rs. 55 would be paid by citizen as facilitation charge to VLE.</p>
+                            <?php endif; ?>
+                          <?php endif; ?>
+                        </div>
+                              <div class="is__review-section">
                             <?php if(empty($studentModel->reference_no) 
                             && $studentModel->pay_status == Student::PAY_STATUS_UNPAID 
                             && $studentModel->form_step != Student::FORM_STEP_FINAL_SUBMITTED 
@@ -614,17 +629,27 @@ $form = ActiveForm::begin([
                             <?php elseif(empty($studentModel->reference_no) 
                             && $studentModel->pay_status == Student::PAY_STATUS_UNPAID 
                             && $studentModel->form_step != Student::FORM_STEP_FINAL_SUBMITTED 
-                            && ($studentModel->is_special_category == Student::SPECIAL_CATEGORY_SSSLSG || $studentModel->is_special_category == Student::SPECIAL_CATEGORY_OOSC )
+                            && ($studentModel->is_special_category == Student::SPECIAL_CATEGORY_SSSLSG)
                             ):?>
                             <span></span>
                                 <?= Html::a('Final Submit', ['/home/final-submit'], ['class' => 'button button--right-res-full button--small button--radius blue']) ?>
-                            <?php else: ?>
+                            <?php elseif(empty($studentModel->reference_no) 
+                            && (
+                                in_array($studentModel->is_special_category, $exemptedCategories )
+                          )): ?>
+                            <?= Html::a('Final Submit', ['/home/generate-referenc-no'], ['class' => 'button button--right-res-full button--small button--radius blue pull-right']) ?>
+                        <?php elseif(empty($studentModel->reference_no) 
+                            && (
+                                in_array($studentModel->is_special_category, $specialCategories )
+                          )):?>
+                            <?= Html::a('Final Submit', ['/home/final-submit-with-reference-no'], ['class' => 'button button--right-res-full button--small button--radius blue pull-right']) ?>
+                        <?php elseif(empty($studentModel->reference_no)) : ?>
                                 <?= Html::submitButton('Pay Now', ['class' => 'button button--right-res-full button--small button--radius blue', 'id' => 'payNow']) ?>
                             <?php endif;?>
                         </div>
-                        <?php endif; ?>
+                        
+                </div>
                     
-                    <?php }else{ ?>
                     
                         <?php if(!empty($studentTransaction)): ?>
                         <div class="is__review-section">
@@ -640,10 +665,9 @@ $form = ActiveForm::begin([
                                                 <th>Module</th>
                                                 <th>Bank</th>
                                                 <th>Amount</th>
-                                                <th>Mode</th>
                                                 <th>Status</th>
-                                                <th>Consumed</th>
                                                 <th>Transaction Date</th>
+                                                <th>Transaction Updated Date</th>
                                             </tr>
                                         </thead>
                                         <tbody>
@@ -656,9 +680,9 @@ $form = ActiveForm::begin([
                                                         <td><?= ($value['module'] == \common\models\StudentFee::MODULE_RECHECK_FEE) ? 'RECHECK/RE-EVALUATION' : $value['module']; ?> <?= !empty($value['eservice_id']) ? ' ('.common\models\Eservice::getName($value['eservice_id']).')' : ''?></td>
                                                         <td><?= $value['type'] ?></td>
                                                         <td><?= Student::currencySign($studentModel->admission_type).$value['amount'] ?></td>
-                                                        <td><?= $value['payment_mode'] ?></td>
                                                         <td><?= $value['status'] ?></td>
-                                                        <td><?= !empty(Transaction::getIsconsumedStatus()[$value['is_consumed']]) ? Transaction::getIsconsumedStatus()[$value['is_consumed']] : ''; ?></td>
+                                                       <?php //!empty(Transaction::getIsconsumedStatus()[$value['is_consumed']]) ? Transaction::getIsconsumedStatus()[$value['is_consumed']] : ''; ?>
+                                                        <td><?= !empty($value['created_on']) ? date('d-m-Y H:i:s', $value['created_on']) : '' ?></td>
                                                         <td><?= !empty($value['modified_on']) ? date('d-m-Y H:i:s', $value['modified_on']) : '' ?></td>
                                                     </tr>
                                                 
@@ -669,15 +693,6 @@ $form = ActiveForm::begin([
                             </div>   
                         </div>
                     <?php endif; ?>
-                    <?php } ?>
-                    <div class="is__review-section">
-                        <?php if(empty($studentModel->reference_no) 
-                            && ($studentModel->is_special_category == Student::SPECIAL_CATEGORY_JAIL
-                                    || $studentModel->is_special_category == Student::SPECIAL_CATEGORY_TEJASVINI
-                                    || $studentModel->is_special_category == Student::SPECIAL_CATEGORY_CORRECTION_HOME)):?>
-                            <?= Html::a('Final Submit', ['/home/generate-referenc-no'], ['class' => 'button button--right-res-full button--small button--radius blue pull-right']) ?>
-                        <?php endif;?>
-                    </div>
                     <br/>
                 </div>
             </div>

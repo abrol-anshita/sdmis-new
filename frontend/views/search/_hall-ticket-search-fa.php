@@ -24,7 +24,7 @@ $this->title = 'Hall Ticket - Formative Assessment (FA)';
             <figure>
                 <img align="center" src="<?= Yii::$app->params['staticHttpPath'] ?>/dist/pdf/images/nios-hall-ticket-logo.png" alt="Intimation / Hall Ticket For <?= \Yii::$app->params['public.exam.label'] ?> - Secondary & Sr. Secondary Examination" class="img-fluid" />
             </figure> 
-            <h2 class="title">Hall Ticket for Secondary and Senior Secondary courses for  <?= \Yii::$app->params['public.exam.hallticketlabel'] ?> Formative Assessment (FA)
+            <h2 class="title">Hall Ticket for Secondary and Senior Secondary courses for  March 2024 Formative Assessment (FA)
 </h2>
             <?=
                     $form->field($model, 'roll_number', [

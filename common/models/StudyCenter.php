@@ -86,6 +86,8 @@ class StudyCenter extends BaseStudyCenter {
     const AI_INCREASE_TRADE_SEATS = 29;
     const AI_ADD_SCIENCE = 30;
     
+    const AIRFORCE_STUDY_CENTER = 60188;
+    
     public function rules() {
         $baseRules = parent::rules();
         $myRules = [
@@ -462,10 +464,9 @@ class StudyCenter extends BaseStudyCenter {
             if (isset($params['notPayStatus'])) {
                 $modelAQ->andWhere('other_fee.status !=:notPayStatus', [':notPayStatus' => $params['notPayStatus']]);
             }
-
         }
-        
-       //var_dump($modelAQ->createCommand()->getRawSql());die;
+        $modelAQ->andWhere(self::tableName() . '.is_deleted =:isDeleted', [':isDeleted' => ModelCache::IS_DELETED_NO]);
+//       var_dump($modelAQ->createCommand()->getRawSql());die;
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
 

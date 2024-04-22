@@ -63,6 +63,7 @@ class AuthItem extends BaseAuthItem
     const ROLE_RCELL_STAFF = 'RCELL_STAFF';
     const ROLE_SPOT_EVALUATION_CENTRE = 'SPOT_EVALUATION_CENTRE';
     const ROLE_DEV = 'DEV';
+    const ROLE_STUDY_CENTER_PROJECT = 'STUDY_CENTER_PROJECT';
 
     const IS_SYSTEM_NO = 0;
     const IS_SYSTEM_YES = 1;
@@ -539,6 +540,8 @@ class AuthItem extends BaseAuthItem
     const OTHER_LOGIN = 'OTHER_LOGIN';
     const ADD_REMARK = 'ADD_REMARK';
     const INACTIVE_STUDY_CENTRE = 'INACTIVE_STUDY_CENTRE';
+    const STUDY_CENTRE_UPDATE_REQUEST = 'STUDY_CENTRE_UPDATE_REQUEST';
+    const STUDY_CENTRE_UPDATE_REQUEST_CONFIRM = 'STUDY_CENTRE_UPDATE_REQUEST_CONFIRM';
 
     const STUDY_CENTRE_DATESHEET = 'STUDY_CENTRE_DATESHEET';
     const STUDY_CENTRE_DATESHEET_VIEW = 'STUDY_CENTRE_DATESHEET_VIEW';
@@ -1157,6 +1160,8 @@ class AuthItem extends BaseAuthItem
             self::OTHER_LOGIN => 'OTHER LOGIN',
             self::ADD_REMARK => 'ADD REMARK',
             self::INACTIVE_STUDY_CENTRE => 'INACTIVE STUDY CENTRE',
+            self::STUDY_CENTRE_UPDATE_REQUEST => 'STUDY CENTRE CHANGE REQUEST',
+            self::STUDY_CENTRE_UPDATE_REQUEST_CONFIRM => 'STUDY CENTRE CHANGE REQUEST CONFIRM'
         ];
 
         return !empty($key) ? $permission[$key] : $permission;

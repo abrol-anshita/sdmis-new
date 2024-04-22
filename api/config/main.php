@@ -41,6 +41,10 @@ return [
         'pcp' => [
             'basePath' => '@app/modules/pcp',
             'class' => 'api\modules\pcp\Module'
+        ],
+        'result' => [
+            'basePath' => '@app/modules/result',
+            'class' => 'api\modules\result\Module'
         ]
     ],
     'components' => [

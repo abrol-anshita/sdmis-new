@@ -284,23 +284,25 @@ class StudyCenterSeat extends BaseStudyCenterSeat
             $params['academicYearCode'] = $activeAcademicYear;
             $params['resultFormat'] = caching\ModelCache::RETURN_TYPE_OBJECT;
             $studyCenterSeat = StudyCenterSeat::findByStudyCenterId($studyCenterId, $params);
-            $temp['streamCode'] = $streamCode;
-            $temp['studyCenterId'] = $studyCenterId;
-            $temp['activeBlock'] = $activeBlock;
-            $temp['activeAcademicYear'] = $activeAcademicYear;
-           // StudyCenterSeat::changeAllStatus($studyCenterId, $streamCode, $changeStatus);
-            if($status == ModelCache::IS_ACTIVE_YES){
-                if($studyCenterSeat->seats_consumed > 0 || $studyCenterSeat->preference1 > 0){
-                    return false;
+            if ($studyCenterSeat !== null) {
+                $temp['streamCode'] = $streamCode;
+                $temp['studyCenterId'] = $studyCenterId;
+                $temp['activeBlock'] = $activeBlock;
+                $temp['activeAcademicYear'] = $activeAcademicYear;
+                // StudyCenterSeat::changeAllStatus($studyCenterId, $streamCode, $changeStatus);
+                if($status == ModelCache::IS_ACTIVE_YES){
+                    if($studyCenterSeat->seats_consumed > 0 || $studyCenterSeat->preference1 > 0){
+                        return false;
+                    }else{
+                        $temp['status'] = $newStatus;
+                        StudyCenterSeat::changeAllStatus($temp);
+                        return true;
+                    } 
                 }else{
                     $temp['status'] = $newStatus;
                     StudyCenterSeat::changeAllStatus($temp);
                     return true;
-                } 
-            }else{
-                $temp['status'] = $newStatus;
-                StudyCenterSeat::changeAllStatus($temp);
-                return true;
+                }
             }
        }
         return true;

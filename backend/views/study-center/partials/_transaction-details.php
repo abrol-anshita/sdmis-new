@@ -27,10 +27,10 @@ if ($model['regional_center_code'] == Regional::REGION_CODE_FOREIGN && $model['c
                         <th>Module</th>
                         <th>Bank</th>
                         <th>Amount</th>
-                        <th>Mode</th>
                         <th>Status</th>
                         <th>Is Consumed</th>
                         <th>Transaction Date</th>
+                        <th>Transaction Updated Date</th>
                         <th>Action</th>
                     </tr>
                 </thead>
@@ -44,9 +44,9 @@ if ($model['regional_center_code'] == Regional::REGION_CODE_FOREIGN && $model['c
                                 <td><?= $value['module']; ?></td>
                                 <td><?= $value['type'] ?></td>
                                 <td><?= Student::currencySign($type) . $value['amount'] ?></td>
-                                <td><?= $value['payment_mode'] ?></td>
                                 <td><?= $value['status'] ?></td>
                                 <td><?= !empty(OtherTransaction::getIsconsumedStatus()[$value['is_consumed']]) ? OtherTransaction::getIsconsumedStatus()[$value['is_consumed']] : ''; ?></td>
+                                <td><?= !empty($value['created_on']) ? date('d-m-Y H:i:s', $value['created_on']) : '' ?></td>
                                 <td><?= !empty($value['modified_on']) ? date('d-m-Y H:i:s', $value['modified_on']) : '' ?></td>
                                 <td><?= $value['status'] !=  OtherTransaction::TYPE_STATUS_PAID ? 
                                         Html::a('<i class="fa fa-random"></i>', ['update-transaction', 'transactionId' => $value['id']], ['class' => 'update', 'title' => 'Update Transaction']) : 

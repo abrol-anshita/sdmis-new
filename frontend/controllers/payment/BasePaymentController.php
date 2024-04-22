@@ -414,12 +414,7 @@ class BasePaymentController extends \frontend\controllers\AppController
                 $this->setSuccessMessage('Payment has been recieved successfully.');
                 $transStatus = Transaction::TYPE_STATUS_PAID;
                 $transactionModel->is_consumed = Transaction::IS_CONSUMED_YES;
-            }
-            elseif($status == Transaction::PAYMENT_FAILURE){
-                $this->setSuccessMessage('Payment has been failed');
-                $transStatus = Transaction::TYPE_STATUS_FAILED;
-            }
-            else {
+            } else {
                 $this->setErrorMessage('Payment declined by gateway due to cancelation or some error. please try again.');
             }
 
@@ -446,7 +441,11 @@ class BasePaymentController extends \frontend\controllers\AppController
                 ]);
 
                 if ($transactionDetails !== null) {
-                    $transactionDetails->response_data = \yii\helpers\Json::encode($responseParams);
+                    $responseData = \yii\helpers\Json::encode($responseParams);
+                    if (empty($responseData)) {
+                        $responseData = serialize($responseParams);
+                    }
+                    $transactionDetails->response_data = $responseData;
                     $transactionDetails->save(true, ['response_data']);
                 }
 
@@ -479,7 +478,6 @@ class BasePaymentController extends \frontend\controllers\AppController
         }
 
         $transaction = \Yii::$app->db->beginTransaction();
-
         try {
 
             $transStatus = Transaction::TYPE_STATUS_FAILED;
@@ -487,12 +485,11 @@ class BasePaymentController extends \frontend\controllers\AppController
                 $this->setSuccessMessage('Payment has been recieved successfully.');
                 $transStatus = Transaction::TYPE_STATUS_PAID;
                 $transactionModel->is_consumed = Transaction::IS_CONSUMED_YES;
-            }
-            else {
+            } else {
                 $this->setErrorMessage('Payment declined by gateway due to cancelation or some error. please try again.');
             }
             
-            $transactionModel->status = $transStatus;
+            
             if ($this->integration == self::GATEWAY_PAYU) {
                 $transactionModel->response_amount = !empty($responseParams['amount']) ? $responseParams['amount'] : NULL;
                 $transactionModel->gateway_id = !empty($responseParams['mihpayid']) ? $responseParams['mihpayid'] : NULL;
@@ -520,14 +517,23 @@ class BasePaymentController extends \frontend\controllers\AppController
                     ]);
                     $this->obj->acknowledgePayment($transactionId);
                 }
+                if ($responseParams['status'] == Transaction::BOI_STATUS_CHALLAN_GENERATED || $responseParams['status'] == Transaction::BOI_STATUS_CHALLAN_INITIATED) {
+                    $transStatus = Transaction::TYPE_STATUS_PENDING;
+                }
             }
+
+            $transactionModel->status = $transStatus;
             if ($transactionModel->save()) {
                 $transactionDetails = \common\models\TransactionDetail::findByTransactionId($transactionModel->id, [
                             'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
                 ]);
 
                 if ($transactionDetails !== null) {
-                    $transactionDetails->response_data = \yii\helpers\Json::encode($responseParams);
+                    $responseData = \yii\helpers\Json::encode($responseParams);
+                    if (empty($responseData)) {
+                        $responseData = serialize($responseParams);
+                    }
+                    $transactionDetails->response_data = $responseData;
                     $transactionDetails->save(true, ['response_data']);
                 }
 
@@ -706,9 +712,18 @@ class BasePaymentController extends \frontend\controllers\AppController
 
     protected function getStudentFeeIdAndAmount($appModule)
     {
+        if($this->appModule == 'REGISTRATION'){
+            $student = Student::findById($this->studentId);
+            if($student['admission_type'] == Student::ADMISSION_TYPE_DOMESTIC){
+                $result = \common\models\StudentFee::calculateStudentFees($this->studentId);
+            }elseif($student['admission_type'] == Student::ADMISSION_TYPE_FOREIGN){
+                $result = \common\models\StudentFee::calculateInternationalStudentFees($this->studentId);
+            }
+        }
+        
         $model = StudentFee::findByStudentId($this->studentId, [
-                    'module' => $appModule,
-                    'payStatus' => StudentFee::STATUS_UNPAID
+            'module' => $appModule,
+            'payStatus' => StudentFee::STATUS_UNPAID
         ]);
 
         if (empty($model)) {
@@ -721,7 +736,7 @@ class BasePaymentController extends \frontend\controllers\AppController
     protected function setParametersForInr($totalFee)
     {
         $currencyRate = Yii::$app->params['exchangeRate'];
-       // $currencyRate = Helper::getCurrencyRate();
+        //$currencyRate = Helper::getCurrencyRate();
         
         if(empty($currencyRate)){
             throw new \components\exceptions\AppException('Oops!! currency conversion is not possible. Please pay in USD');

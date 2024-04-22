@@ -69,6 +69,7 @@ use Yii;
  * @property int|null $media_id2
  * @property int|null $old_rc
  * @property int|null $accreditation_media_id
+ * @property int|null $status_update_inprocess
  *
  * @property Media $accreditationMedia
  * @property BulkTransactionDetail[] $bulkTransactionDetails
@@ -115,7 +116,7 @@ class StudyCenter extends \yii\db\ActiveRecord
     {
         return [
             [['code', 'guid', 'state_code', 'district_code'], 'required'],
-            [['category', 'regional_center_code', 'country_code', 'state_code', 'district_code', 'is_nodal', 'is_science', 'jail', 'type', 'gender_for', 'is_disabled', 'is_army', 'command_id', 'is_email_verified', 'is_mobile_verified', 'is_active', 'is_deleted', 'is_spqem', 'is_practical_centre', 'study_center_type', 'renewal_required', 'accreditation_year', 'accreditation_upto', 'student_registration_enabled', 'created_by', 'modified_by', 'created_on', 'modified_on', 'media_id1', 'media_id2', 'old_rc', 'accreditation_media_id'], 'integer'],
+            [['category', 'regional_center_code', 'country_code', 'state_code', 'district_code', 'is_nodal', 'is_science', 'jail', 'type', 'gender_for', 'is_disabled', 'is_army', 'command_id', 'is_email_verified', 'is_mobile_verified', 'is_active', 'is_deleted', 'is_spqem', 'is_practical_centre', 'study_center_type', 'renewal_required', 'accreditation_year', 'accreditation_upto', 'student_registration_enabled', 'created_by', 'modified_by', 'created_on', 'modified_on', 'media_id1', 'media_id2', 'old_rc', 'accreditation_media_id', 'status_update_inprocess'], 'integer'],
             [['renewal_date', 'accreditation_date'], 'safe'],
             [['code', 'nodal_center_code', 'pincode'], 'string', 'max' => 6],
             [['ai_code'], 'string', 'max' => 9],
@@ -207,6 +208,7 @@ class StudyCenter extends \yii\db\ActiveRecord
             'media_id2' => 'Media Id 2',
             'old_rc' => 'Old Rc',
             'accreditation_media_id' => 'Accreditation Media ID',
+            'status_update_inprocess' => 'Status Update Inprocess'
         ];
     }
 

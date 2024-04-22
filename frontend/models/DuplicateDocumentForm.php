@@ -15,6 +15,7 @@ class DuplicateDocumentForm extends Model
     public $delivery_type;
     public $enrollment_no;
     public $supporting_document;
+    public $address;
     /**
      * @var \common\models\User
      */
@@ -27,7 +28,7 @@ class DuplicateDocumentForm extends Model
     public function rules()
     {
         return [
-            [['document_type', 'delivery_type', 'enrollment_no'], 'required'],
+            [['document_type', 'delivery_type', 'enrollment_no','address'], 'required'],
             ['enrollment_no', 'string'],
             ['enrollment_no', 'exist',
                 'targetClass' => '\common\models\Student',

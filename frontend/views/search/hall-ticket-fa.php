@@ -162,6 +162,37 @@ $ip_address = \components\Helper::GetUserIp();
                                             <td valign="top"  align="left" style="width:4%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt;"> :</td>
                                             <td valign="top"  style="width:71%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt; text-transform:uppercase;"><?= $otherStudentData['XpassingYear'] ?></td>
                                         </tr>
+                                        <tr>
+                                            <td valign="top" colspan="3"><div style="height:3mm"></div></td>
+                                        </tr>
+                                        <tr>
+                                            <td valign="top" style="width:25%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt;">Student Admission Year</td>
+                                            <td valign="top"  align="left" style="width:4%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt;"> :</td>
+                                            <td valign="top"  style="width:71%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt; text-transform:uppercase;"><?= $otherStudentData['admissionYear'] ?></td>
+                                        </tr>
+                                        <tr>
+                                            <td valign="top" colspan="3"><div style="height:3mm"></div></td>
+                                        </tr>
+                                        <?php
+                                        $stream = common\models\Stream::getStreamDropdown(); 
+                                        $streamName = array_key_exists($student['stream'], $stream) ? $stream[$student['stream']] : NULL;
+
+                                        $block = common\models\Block::getBlockStreamDropdown(); 
+                                        $blockName = array_key_exists($student['block'], $block) ? $block[$student['block']] : NULL;
+                                        ?>
+                                        <tr>
+                                            <td valign="top" style="width:25%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt;">Stream</td>
+                                            <td valign="top"  align="left" style="width:4%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt;"> :</td>
+                                            <td valign="top"  style="width:71%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt; text-transform:uppercase;"><?= $streamName ?></td>
+                                        </tr>
+                                        <tr>
+                                            <td valign="top" colspan="3"><div style="height:3mm"></div></td>
+                                        </tr>
+                                        <tr>
+                                            <td valign="top" style="width:25%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt;">Block </td>
+                                            <td valign="top"  align="left" style="width:4%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt;"> :</td>
+                                            <td valign="top"  style="width:71%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt; text-transform:uppercase;"><?= $blockName ?></td>
+                                        </tr>
                                     </table>
                                 </td>
                                 <td style="width: 18%; background:#fff; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm;" valign="top" align="left">
@@ -178,6 +209,20 @@ $ip_address = \components\Helper::GetUserIp();
                         </table>
                     </td>
                 </tr>
+                <?php if (!empty($student['studyCenter'])): ?>
+                <tr>
+                    <td>
+                        <table  cellspacing="0" style="width:100%; margin-top: 20px;  border: solid 0.264583333mm #000000;">
+                            <tr>
+                                <td align="center"  style="width:130px; border-right: 1px solid #000000;  font-size:9pt; font-weight:bold; padding:1mm; text-align:center;">Student’s Study Centre<br>Address</td>
+                                <td align="center"  style="width:81.5%; font-size:9pt; line-height:1.5;  padding:1mm; text-align:left;">
+                                    <span class="center-number"><strong><?=  $student['studyCenter']['code'] ?></strong></span><br><span class="address" style="font-weight: bold;"><?= $student['studyCenter']['name'] ?> <?= $student['studyCenter']['address1'].', ' ?> <?= (!empty($student['studyCenter']['address2'])) ? $student['studyCenter']['address2'].', ' : '' ?><?= (!empty($student['studyCenter']['address3'])) ? $student['studyCenter']['address3'].', ' : '' ?><?= (!empty($student['studyCenter']['districtName'])) ? $student['studyCenter']['districtName'].', ' : '' ?><?= (!empty($student['studyCenter']['stateName'])) ? $student['studyCenter']['stateName'].', ' : '' ?><?= (!empty($student['studyCenter']['pincode'])) ? '  ' . $student['studyCenter']['pincode'] : '' ?></span>
+                                </td>
+                            </tr> 
+                        </table>
+                    </td>
+                </tr>
+                <?php endif;?>
                 <tr>
                     <td>
                         <table  cellspacing="0" style="width:100%; margin-top: 20px;  border: solid 0.264583333mm #000000;">
@@ -189,14 +234,14 @@ $ip_address = \components\Helper::GetUserIp();
                         </table>
                     </td>
                 </tr>
-                <?php if (!empty($student['studyCenter'])): ?>
+                <?php if (!empty($student['examCenter'])): ?>
                 <tr>
                     <td>
                         <table  cellspacing="0" style="width:100%; margin-top: 20px;  border: solid 0.264583333mm #000000;">
                             <tr>
-                                <td align="center"  style="width:130px; border-right: 1px solid #000000;  font-size:9pt; font-weight:bold; padding:1mm; text-align:center;">Student’s Study Centre<br>Address</td>
+                                <td align="center"  style="width:130px; border-right: 1px solid #000000;  font-size:9pt; font-weight:bold; padding:1mm; text-align:center;">Student’s FA Centre<br>Address</td>
                                 <td align="center"  style="width:81.5%; font-size:9pt; line-height:1.5;  padding:1mm; text-align:left;">
-                                    <span class="center-number"><strong><?=  $student['studyCenter']['code'] ?></strong></span><br><span class="address" style="font-weight: bold;"><?= $student['studyCenter']['name'] ?> <?= $student['studyCenter']['address1'].', ' ?> <?= (!empty($student['studyCenter']['address2'])) ? $student['studyCenter']['address2'].', ' : '' ?><?= (!empty($student['studyCenter']['address3'])) ? $student['studyCenter']['address3'].', ' : '' ?><?= (!empty($student['studyCenter']['districtName'])) ? $student['studyCenter']['districtName'].', ' : '' ?><?= (!empty($student['studyCenter']['stateName'])) ? $student['studyCenter']['stateName'].', ' : '' ?><?= (!empty($student['studyCenter']['pincode'])) ? '  ' . $student['studyCenter']['pincode'] : '' ?></span>
+                                    <span class="center-number"><strong><?=  $student['examCenter']['code'] ?></strong></span><br><span class="address" style="font-weight: bold;"><?= $student['examCenter']['name'] ?> <?= $student['examCenter']['address1'].', ' ?> <?= (!empty($student['examCenter']['address2'])) ? $student['examCenter']['address2'].', ' : '' ?><?= (!empty($student['examCenter']['address3'])) ? $student['examCenter']['address3'].', ' : '' ?><?= (!empty($student['examCenter']['districtName'])) ? $student['examCenter']['districtName'].', ' : '' ?><?= (!empty($student['examCenter']['stateName'])) ? $student['examCenter']['stateName'].', ' : '' ?><?= (!empty($student['examCenter']['pincode'])) ? '  ' . $student['examCenter']['pincode'] : '' ?></span>
                                 </td>
                             </tr> 
                         </table>
@@ -242,7 +287,7 @@ $ip_address = \components\Helper::GetUserIp();
                             </tr> 
                             <tr> 
                                 <td valign="top" align="left" style="width:15px; font-size:9pt; padding:1mm; line-height:150%;">2.</td>
-                                <td valign="top" align="left" style="font-size:9pt; padding:1mm; line-height:150%;">Attending five (5) PCPs is mandatory for the learners. Learners must visit the Practical Centre (as mentioned above) to know the schedule of five (5) PCPs of Practical Subjects. </td>
+                                <td valign="top" align="left" style="font-size:9pt; padding:1mm; line-height:150%;">Attending five (5) Practical PCPs is mandatory for the learners. Learners must visit the FA Centre (as mentioned above) to know the schedule of five (5) PCPs of Practical Subjects. </td>
                             </tr>
                             
                             <tr>

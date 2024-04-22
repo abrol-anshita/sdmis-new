@@ -47,6 +47,8 @@ $examSubjectsArchive = common\models\StudentExamSubjectArchieve::findByStudentId
                 <tr>
                   <th>#</th>
                   <th>Subject Name</th>
+                  <th>Exam Year </th>
+                  <th>Exam block </th>
                 </tr>
               </thead>
               <tbody>
@@ -54,6 +56,8 @@ $examSubjectsArchive = common\models\StudentExamSubjectArchieve::findByStudentId
                 <tr>
                   <td><?= ++$key; ?></td>
                   <td><?= $subject['subjectName']."-".$subject['subject_code']; ?></td>
+                  <td><?= $subject['academic_year_code']; ?></td>
+                  <td><?= $subject['block_code']; ?></td>
                 </tr>
                 <?php endforeach; ?>
               </tbody>

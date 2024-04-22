@@ -199,33 +199,13 @@ class StudentSearch extends \common\models\Student
             }
         }
 
-        if (Yii::$app->user->hasMPDDRole() 
-                || Yii::$app->user->hasAdmissionVerifierRole() 
-                || Yii::$app->user->hasAdmissionApproverRole()) {
-            $query->andFilterWhere(['student.pay_status' => Student::PAY_STATUS_PAID]);
-            $query->andWhere('student.reference_no IS NOT NULL ');
+        if ($this->paid) {
+            $query->andWhere('student.pay_status = :payStatus', [':payStatus' => Student::PAY_STATUS_PAID]);
         }
-        
-        if (Yii::$app->user->hasAdmissionVerifierRole() 
-                || Yii::$app->user->hasAdmissionApproverRole()) {
-            
-            $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);            
-            if(empty($userConnectionModel) || empty($userConnectionModel['stream'])){
-                throw new \components\exceptions\AppException('No streams are assigned to you. Please contact the administrator');
-            }
-            $stream = explode(',', $userConnectionModel['stream']);
-            $query->andFilterWhere(['in', 'student.stream_code', $stream]);
+        if ($this->unpaid) {
+            $query->andWhere('student.pay_status = :payStatus', [':payStatus' => Student::PAY_STATUS_UNPAID]);
         }
-        
-        if (Yii::$app->user->hasAccountantRole()) {
-            if ($this->unpaid) {
-                $query->andWhere('student.pay_status = :payStatus', [':payStatus' => Student::PAY_STATUS_UNPAID]);
-            }
-            else {
-               $query->andFilterWhere(['student.pay_status' => Student::PAY_STATUS_PAID]);  
-            }  
-        }
-
+           
         if(isset($this->short_fee) && $this->short_fee == self::SHORT_FEE_PAID) {
             $query->innerJoin('student_fee', 'student_fee.student_id = student.id');
             $query->andWhere('student_fee.status != :feeStatus', [':feeStatus' => \common\models\StudentFee::STATUS_UNPAID]);
@@ -241,7 +221,7 @@ class StudentSearch extends \common\models\Student
             $query->andWhere('student_address.state_code = :stateCode', [':stateCode' => $this->state_code]);
         }
         
-        if(!empty($this->approved_by)) {
+          if(!empty($this->approved_by)) {
 //            $query->innerJoin('student_activity', 'student_activity.student_id = student.id');
 //            $query->andWhere('student_activity.user_by = :userBy', [':userBy' => $this->approved_by]); 
         }
@@ -272,6 +252,91 @@ class StudentSearch extends \common\models\Student
             $query->andWhere('student_fee.module = :feeModule', [':feeModule' => \common\models\StudentFee::MODULE_SHORT_FEE]);
         }
         
+        if ($this->approved) {
+                $query->andWhere(['IN', 'student.application_status', [Student::APPLICATION_STATUS_APPROVED, Student::APPLICATION_STATUS_PROVISIONAL_APPROVED]]);
+        }
+        if (!empty($this->admission_type) && $this->admission_type == self::IS_SPQEM) {
+                $query->andWhere('student.is_special_category = :isSpecialCategory', [':isSpecialCategory' => Student::SPECIAL_CATEGORY_SPQEM]);
+        }
+        if (!empty($this->admission_type) && $this->admission_type == self::IS_NEPIA) {
+            $query->andWhere('student.is_special_category = :isSpecialCategory', [':isSpecialCategory' => Student::SPECIAL_CATEGORY_NEPIA]);
+        }
+        if (!empty($this->admission_type) && $this->admission_type == self::IS_JAIL) {
+            $query->andWhere('student.is_special_category = :isSpecialCategory', [':isSpecialCategory' => Student::SPECIAL_CATEGORY_JAIL]);
+        }
+        if (!empty($this->admission_type) && $this->admission_type == self::IS_ITI) {
+            $query->andWhere('student.is_special_category = :isSpecialCategory', [':isSpecialCategory' => Student::SPECIAL_CATEGORY_ITI]);
+        }
+//            if (!empty($this->admission_type) && $this->admission_type == self::IS_OBE) {
+//                $query->andWhere('student.is_special_category = :isSpecialCategory', [':isSpecialCategory' => Student::SPECIAL_CATEGORY_OBE]);
+//            }
+        if (!empty($this->admission_type) && $this->admission_type == self::IS_GENERAL) {
+            $query->andWhere('student.is_special_category = :isSpecialCategory', [':isSpecialCategory' => Student::SPECIAL_CATEGORY_GENERAL]);
+        }
+        if(!empty($this->admission_type) && $this->admission_type == self::IS_ORMAS)    {
+            $query->andwhere('student.is_special_category = :isSpecialCategory', [':isSpecialCategory' => Student::SPECIAL_CATEGORY_ORMAS]);
+        }
+        if (!empty($this->admission_type) && $this->admission_type == self::IS_UN_WOMEN) {
+            $query->andWhere('student.is_special_category = :isSpecialCategory', [':isSpecialCategory' => Student::SPECIAL_CATEGORY_UN_WOMEN]);
+        }
+        if (!empty($this->admission_type) && $this->admission_type == self::IS_DELHI_GOVT) {
+            $query->andWhere('student.is_special_category = :isSpecialCategory', [':isSpecialCategory' => Student::SPECIAL_CATEGORY_DELHI_GOVT]);
+        }
+        if(!empty($this->admission_type) && $this->admission_type == self::IS_SSSLSG)    {
+            $query->andwhere('student.is_special_category = :isSpecialCategory', [':isSpecialCategory' => Student::SPECIAL_CATEGORY_SSSLSG]);
+        }
+        if(!empty($this->admission_type) && $this->admission_type == self::IS_TEJASWINI)    {
+            $query->andwhere('student.is_special_category = :isSpecialCategory', [':isSpecialCategory' => Student::SPECIAL_CATEGORY_TEJASVINI]);
+        }           
+        if(!empty($this->religion_id)){
+         $query->andWhere('student.religion_id = :isreligionId', [':isreligionId' => $this->religion_id]);    
+        }
+        if (isset($this->is_toc) && $this->is_toc != null) {
+            $query->andWhere('student.is_toc = :isToc', [':isToc' => $this->is_toc]);
+        }
+
+        if(isset($this->from_date) && !empty($this->from_date)) {
+            $query->andWhere('student.created_on >= :fromDate', [':fromDate' => strtotime(date('Y-m-d H:i:s', strtotime($this->from_date)))]); 
+        }
+
+        if(isset($this->to_date) && !empty($this->to_date)) {
+           $query->andWhere('student.created_on <= :toDate', [':toDate' => strtotime(date('Y-m-d 23:59:59', strtotime($this->to_date)))]);
+         }
+         
+        if(!empty($this->e_service_id)) {
+            $query->innerJoin('student_eservice', 'student_eservice.student_id = student.id');
+            $query->andWhere('student_eservice.eservice_id = :eServiceId', [':eServiceId' => $this->e_service_id]); 
+        }
+        if (Yii::$app->user->hasMPDDRole() 
+                || Yii::$app->user->hasAdmissionVerifierRole() 
+                || Yii::$app->user->hasAdmissionApproverRole()) {
+            $query->andFilterWhere(['student.pay_status' => Student::PAY_STATUS_PAID]);
+            $query->andWhere('student.reference_no IS NOT NULL ');
+        }
+        
+        if (Yii::$app->user->hasAdmissionVerifierRole() 
+                || Yii::$app->user->hasAdmissionApproverRole()) {
+            
+            $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);            
+            if(empty($userConnectionModel) || empty($userConnectionModel['stream'])){
+                throw new \components\exceptions\AppException('No streams are assigned to you. Please contact the administrator');
+            }
+            $stream = explode(',', $userConnectionModel['stream']);
+            $query->andFilterWhere(['in', 'student.stream_code', $stream]);
+        }
+        
+        if (Yii::$app->user->hasAccountantRole()) {
+            if ($this->unpaid) {
+                $query->andWhere('student.pay_status = :payStatus', [':payStatus' => Student::PAY_STATUS_UNPAID]);
+            }
+            else {
+               $query->andFilterWhere(['student.pay_status' => Student::PAY_STATUS_PAID]);  
+            }  
+        }
+
+        
+        
+      
         if (Yii::$app->user->hasAccountantRole() || Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()) {
             if (!empty($this->transaction_id) || !empty($this->transaction_date)) {
                 $query->innerJoin('transaction', 'transaction.student_id = student.id');
@@ -292,24 +357,19 @@ class StudentSearch extends \common\models\Student
                 $query->andWhere('student.regional_code =:regionalCode', [':regionalCode' => $this->regional_code]);
             }
 
-            if ($this->unpaid) {
-                $query->andWhere('student.pay_status = :payStatus', [':payStatus' => Student::PAY_STATUS_UNPAID]);
-            }
-            else {
-               $query->andFilterWhere(['student.pay_status' => Student::PAY_STATUS_PAID]);  
-            }
+//            if ($this->unpaid) {
+//                $query->andWhere('student.pay_status = :payStatus', [':payStatus' => Student::PAY_STATUS_UNPAID]);
+//            }
+//            else {
+//               $query->andFilterWhere(['student.pay_status' => Student::PAY_STATUS_PAID]);  
+//            }
         }
 
         if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()) {
             if (!empty($this->regional_code)) {
                 $query->andWhere('student.regional_code =:regionalCode', [':regionalCode' => $this->regional_code]);
             }
-            if ($this->paid) {
-                $query->andWhere('student.pay_status = :payStatus', [':payStatus' => Student::PAY_STATUS_PAID]);
-            }
-            if ($this->unpaid) {
-                $query->andWhere('student.pay_status = :payStatus', [':payStatus' => Student::PAY_STATUS_UNPAID]);
-            }
+            
            
             if (!empty($this->examFeePaid)) {
                 $query->innerJoin('student_fee', 'student.id = student_fee.student_id');
@@ -334,72 +394,20 @@ class StudentSearch extends \common\models\Student
                 $query->andWhere('student.course_code = :courseCode', [':courseCode' => \common\models\Course::SECONDARY]);
                 $query->andWhere('student.parent_child_id IS NOT NULL');
             }
-            if (!empty($this->admission_type) && $this->admission_type == self::IS_SPQEM) {
-                $query->andWhere('student.is_special_category = :isSpecialCategory', [':isSpecialCategory' => Student::SPECIAL_CATEGORY_SPQEM]);
-            }
-            if (!empty($this->admission_type) && $this->admission_type == self::IS_NEPIA) {
-                $query->andWhere('student.is_special_category = :isSpecialCategory', [':isSpecialCategory' => Student::SPECIAL_CATEGORY_NEPIA]);
-            }
-            if (!empty($this->admission_type) && $this->admission_type == self::IS_JAIL) {
-                $query->andWhere('student.is_special_category = :isSpecialCategory', [':isSpecialCategory' => Student::SPECIAL_CATEGORY_JAIL]);
-            }
-            if (!empty($this->admission_type) && $this->admission_type == self::IS_ITI) {
-                $query->andWhere('student.is_special_category = :isSpecialCategory', [':isSpecialCategory' => Student::SPECIAL_CATEGORY_ITI]);
-            }
-//            if (!empty($this->admission_type) && $this->admission_type == self::IS_OBE) {
-//                $query->andWhere('student.is_special_category = :isSpecialCategory', [':isSpecialCategory' => Student::SPECIAL_CATEGORY_OBE]);
-//            }
-            if (!empty($this->admission_type) && $this->admission_type == self::IS_GENERAL) {
-                $query->andWhere('student.is_special_category = :isSpecialCategory', [':isSpecialCategory' => Student::SPECIAL_CATEGORY_GENERAL]);
-            }
-            if(!empty($this->admission_type) && $this->admission_type == self::IS_ORMAS)    {
-                $query->andwhere('student.is_special_category = :isSpecialCategory', [':isSpecialCategory' => Student::SPECIAL_CATEGORY_ORMAS]);
-            }
-            if (!empty($this->admission_type) && $this->admission_type == self::IS_UN_WOMEN) {
-                $query->andWhere('student.is_special_category = :isSpecialCategory', [':isSpecialCategory' => Student::SPECIAL_CATEGORY_UN_WOMEN]);
-            }
-            if (!empty($this->admission_type) && $this->admission_type == self::IS_DELHI_GOVT) {
-                $query->andWhere('student.is_special_category = :isSpecialCategory', [':isSpecialCategory' => Student::SPECIAL_CATEGORY_DELHI_GOVT]);
-            }
-            if(!empty($this->admission_type) && $this->admission_type == self::IS_SSSLSG)    {
-                $query->andwhere('student.is_special_category = :isSpecialCategory', [':isSpecialCategory' => Student::SPECIAL_CATEGORY_SSSLSG]);
-            }
-            if(!empty($this->admission_type) && $this->admission_type == self::IS_TEJASWINI)    {
-                $query->andwhere('student.is_special_category = :isSpecialCategory', [':isSpecialCategory' => Student::SPECIAL_CATEGORY_TEJASVINI]);
-            }           
-            if(!empty($this->religion_id)){
-             $query->andWhere('student.religion_id = :isreligionId', [':isreligionId' => $this->religion_id]);    
-            }
+            
         }
 
         if (Yii::$app->user->hasProjectManagerRole()) {
             $query->andwhere('student.is_special_category = :isSpecialCategory', [':isSpecialCategory' => Student::SPECIAL_CATEGORY_SSSLSG]);
             // $query->andFilterWhere(['student.pay_status' => Student::PAY_STATUS_UNPAID]);
             $query->andFilterWhere(['student.form_step' => Student::FORM_STEP_FINAL_SUBMITTED]);
-            if ($this->paid) {
-                $query->andWhere('student.pay_status = :payStatus', [':payStatus' => Student::PAY_STATUS_PAID]);
-            }
-            if ($this->unpaid) {
-                $query->andWhere('student.pay_status = :payStatus', [':payStatus' => Student::PAY_STATUS_UNPAID]);
-            }
-            if ($this->approved) {
-                $query->andWhere(['IN', 'student.application_status', [Student::APPLICATION_STATUS_APPROVED, Student::APPLICATION_STATUS_PROVISIONAL_APPROVED]]);
-            }
+           
         }
 
         if (Yii::$app->user->hasProjectManagerJEURole()) {
             $query->andwhere('student.is_special_category = :isSpecialCategory', [':isSpecialCategory' => Student::SPECIAL_CATEGORY_JAMAAT_E_ULEMA]);
             // $query->andFilterWhere(['student.pay_status' => Student::PAY_STATUS_UNPAID]);
            // $query->andFilterWhere(['student.form_step' => Student::FORM_STEP_FINAL_SUBMITTED]);
-            if ($this->paid) {
-                $query->andWhere('student.pay_status = :payStatus', [':payStatus' => Student::PAY_STATUS_PAID]);
-            }
-            if ($this->unpaid) {
-                $query->andWhere('student.pay_status = :payStatus', [':payStatus' => Student::PAY_STATUS_UNPAID]);
-            }
-            if ($this->approved) {
-                $query->andWhere(['IN', 'student.application_status', [Student::APPLICATION_STATUS_APPROVED, Student::APPLICATION_STATUS_PROVISIONAL_APPROVED]]);
-            }
         }
 
         if ($this->ooscUnpaid == true) {
@@ -412,7 +420,7 @@ class StudentSearch extends \common\models\Student
             $query->andWhere('student.regional_code =:regionalCode AND student.regional_code IS NOT NULL', [':regionalCode' => $this->regional_code]);
             $query->andWhere(['IN', 'student.stream_code', [\common\models\Stream::STREAM_1CODE, \common\models\Stream::STREAM_2CODE, \common\models\Stream::STREAM_5CODE]]);
 
-            $query->andFilterWhere(['student.pay_status' => Student::PAY_STATUS_PAID]);
+          //  $query->andFilterWhere(['student.pay_status' => Student::PAY_STATUS_PAID]);
             $query->andFilterWhere(['student.existing_learner' => Student::IS_EXISTING_LEARNER_NO]);
             
             if(empty($this->admission_type) || ($this->admission_type != self::IS_NEPIA && $this->admission_type != self::IS_JAIL)) {
@@ -425,12 +433,10 @@ class StudentSearch extends \common\models\Student
             else {
                 $query->andWhere(['NOT IN', 'student.application_status', [Student::APPLICATION_STATUS_APPROVED, Student::APPLICATION_STATUS_PROVISIONAL_APPROVED]]);
             }
+          
         }
         
         if (Yii::$app->user->hasAdmissionVerifierRole() || Yii::$app->user->hasAdmissionApproverRole()) {
-            if ($this->approved) {
-                $query->andWhere(['IN', 'student.application_status', [Student::APPLICATION_STATUS_APPROVED, Student::APPLICATION_STATUS_PROVISIONAL_APPROVED]]);
-            }
         }
 
         if (Yii::$app->user->hasOnDemandMakerRole() || Yii::$app->user->hasOnDemandCheckerRole()) {
@@ -541,22 +547,7 @@ class StudentSearch extends \common\models\Student
             }
         }
             
-        if (isset($this->is_toc) && $this->is_toc != null) {
-            $query->andWhere('student.is_toc = :isToc', [':isToc' => $this->is_toc]);
-        }
-
-        if(isset($this->from_date) && !empty($this->from_date)) {
-            $query->andWhere('student.created_on >= :fromDate', [':fromDate' => strtotime(date('Y-m-d H:i:s', strtotime($this->from_date)))]); 
-        }
-
-        if(isset($this->to_date) && !empty($this->to_date)) {
-           $query->andWhere('student.created_on <= :toDate', [':toDate' => strtotime(date('Y-m-d 23:59:59', strtotime($this->to_date)))]);
-         }
-         
-        if(!empty($this->e_service_id)) {
-            $query->innerJoin('student_eservice', 'student_eservice.student_id = student.id');
-            $query->andWhere('student_eservice.eservice_id = :eServiceId', [':eServiceId' => $this->e_service_id]); 
-        }
+       
                 
         $query->andFilterWhere(['or',
             ['like', 'student.name', $this->name],
@@ -590,7 +581,7 @@ class StudentSearch extends \common\models\Student
             $query->andWhere('student.is_deleted = :isDeleted', [':isDeleted' => $this->is_deleted ]); 
         }
 
-       // echo $query->createCommand()->getRawSql();die;
+      // echo $query->createCommand()->getRawSql();die;
 
         if(isset($isArray) && !empty($isArray)) {
             return $query->asArray()->all();

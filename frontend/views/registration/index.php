@@ -142,7 +142,7 @@ $form = ActiveForm::begin([
                                             <?=
                                                     $form->field($model, 'identity_no', [
                                                         'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']])
-                                                    ->textInput(['class' => 'form-control is__form__field'])
+                                                    ->textInput(['maxlength' => true,'class' => 'form-control is__form__field js-identity_no'])
                                                     ->label('<span class="is__form__label--title">Identity No</span>');
                                             ?>
                                         </div>

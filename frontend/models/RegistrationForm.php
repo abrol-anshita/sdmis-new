@@ -289,6 +289,16 @@ class RegistrationForm extends \yii\base\Model
             }, 'whenClient' => "function (attribute, value) {
                     return $('#registrationform-identity_type').val() === 'aadhar';
                 }"],
+            [['identity_no'],'match', 'pattern' => '/^([6]\d{6})$/', 'when' => function ($model) {
+                return $model->identity_type == 'angiveer_id_navy';
+            }, 'whenClient' => "function (attribute, value) {
+                    return $('#registrationform-identity_type').val() === 'angiveer_id_navy';
+                }"],
+            [['identity_no'], 'match', 'pattern' => '/^([6]\d{6})$/', 'when' => function ($model) {
+                return $model->identity_type == 'angiveer_id_airforce';
+            }, 'whenClient' => "function (attribute, value) {
+                    return $('#registrationform-identity_type').val() === 'angiveer_id_airforce';
+                }"],
             // Second Step validation 'permanent_house_no', 'permanent_street', 'correspondence_house_no', 'correspondence_street', 
             [[
                 'name', 'father_name', 'mother_name', 'date_of_birth',  'gender', 'course_code',
@@ -312,6 +322,11 @@ class RegistrationForm extends \yii\base\Model
                     return $model->is_special_category == Student::SPECIAL_CATEGORY_ITI;
                 }, 'message' => 'Please select one trade', 'on' => self::SCENARIO_SECOND_STEP
             ],
+             [
+                'trade_id', 'required', 'when' => function ($model) {
+                    return (in_array($model->is_special_category,[ Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY, Student::SPECIAL_CATEGORY_AGNIVEER_ID_AIRFORCE, Student::SPECIAL_CATEGORY_AGNIVEER_ID_NAVY]) && $model->course_code == \common\models\Course::SENIOR_SECONDARY);
+                }, 'message' => 'Please select one trade', 'on' => self::SCENARIO_SECOND_STEP
+            ],
             [
                 'email', 'required', 'when' => function ($model) {
                     return $model->validate_otp == 1;
@@ -331,6 +346,7 @@ class RegistrationForm extends \yii\base\Model
             [['is_ai_register', 'is_api'], 'integer'],
             [['study_center_id'], 'integer'],
             [['mobile_no'], 'string', 'max' => 10],
+         //  [['identity_no'],'integer','max' => 7],
             [['aadhaar_no', 'enrollment_no'], 'string', 'max' => 12],
             [['reference_no'], 'string'],
             [['date_of_birth'], 'date', 'format' => 'php:d-m-Y'],
@@ -645,7 +661,7 @@ class RegistrationForm extends \yii\base\Model
     {
         if(isset($_GET['special_category']) && ($_GET['special_category'] == Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY)){
             return [
-                Student::AGNIVEER_ID_ARMY => 'Agniveer Id - Army',
+               'aadhar' => 'Aadhaar',
             ];
         }  
         elseif(isset($_GET['special_category']) && ($_GET['special_category'] == Student::SPECIAL_CATEGORY_AGNIVEER_ID_NAVY)){
@@ -702,7 +718,7 @@ class RegistrationForm extends \yii\base\Model
     public static function getAgniveerIdArmyType()
     {
         return [
-            Student::AGNIVEER_ID_ARMY => 'Agniveer Id Army'
+           'aadhar' => 'Aadhaar'
         ];
     }
     
@@ -773,13 +789,24 @@ class RegistrationForm extends \yii\base\Model
             $stateList['is_special_category'] = Yii::$app->request->get('is_special_category');
             $this->is_special_category = Yii::$app->request->get('is_special_category');
         }
+        if(!empty(Yii::$app->request->get('special_category'))) {
+            $stateList['is_special_category'] = Yii::$app->request->get('special_category');
+            $this->is_special_category = Yii::$app->request->get('special_category');
+        }
         Yii::$app->session->set('stateList', $stateList);
     }
 
     public function setIndexData()
     {
         $stateList = Yii::$app->session->get('stateList');
-
+       
+        // Comparing session stored block with active block
+        $blockCode = \common\models\Block::getActiveBlock($stateList['stream_code']);
+        
+        if (empty($blockCode) || $blockCode != $stateList['block_code']) {
+            throw new \components\exceptions\AppException('Registration for Stream ' . $stateList['stream_code'] . ' Block ' . substr($stateList['block_code'], -1) . ' is closed now!!');
+        }
+        
         $indexList = [];
 
         $indexList['stream_code'] = $stateList['stream_code'];
@@ -800,8 +827,9 @@ class RegistrationForm extends \yii\base\Model
         if ($this->identity_type == Student::IDENTITY_TYPE_TEJASVANI) {
             $this->is_special_category = Student::SPECIAL_CATEGORY_TEJASVINI;
         }
-        if ($this->identity_type == Student::AGNIVEER_ID_ARMY) {
-            $this->is_special_category = Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY;
+        
+        if (!empty($stateList['is_special_category']) && $stateList['is_special_category'] == Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY) {
+           $this->is_special_category = Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY;
         }
         
         if ($this->identity_type == Student::AGNIVEER_ID_NAVY) {
@@ -836,12 +864,17 @@ class RegistrationForm extends \yii\base\Model
         $indexList['is_special_category'] = $this->is_special_category;
         $indexList['command_id'] = $this->command_id;
         $indexList['other_identity_name'] = $this->other_identity_name;
+       // print_r($indexList);exit;
         Yii::$app->session->set('indexList', $indexList);
     }
 
     public function setBasicDetailAttributes($list)
     {
-      //  echo "kk";exit;
+      
+        $blockCode = \common\models\Block::getActiveBlock($list['stream_code']);
+        if (empty($blockCode) || $blockCode != $list['block_code']) {
+            throw new \components\exceptions\AppException('Registration for Stream ' . $list['stream_code'] . ' Block ' . substr($list['block_code'], -1) . ' is closed now!!');
+        }
         $this->stream_code = $list['stream_code'];
         $this->block_code = $list['block_code'];
         $this->state_code = $list['state_code'];
@@ -1227,15 +1260,17 @@ class RegistrationForm extends \yii\base\Model
             $student->isNewRecord = TRUE;
         }
         $isCourseChanged = !empty($student->id) && $this->course_code != $student->course_code ? true : false;
-        $student->stream_code = $this->stream_code;
-        $student->block_code = $this->block_code;
-        $student->course_code = $this->course_code;
+       
         if (empty($student->guid)) {
             //            if($this->validate_otp == 0){
                             //$this->mobile_no = Student::generateMobileNumber($this->is_special_category);
             //                $this->mobile_no = '1111111111';
             //                $this->email = $this->mobile_no.'@nios.ac.in';
-            //            }
+            // 
+            $student->stream_code = $this->stream_code;
+            $student->block_code = $this->block_code;
+            $student->course_code = $this->course_code;    
+            $student->academic_year_code = $this->academic_year;
             $student->name = $this->name;
             $student->father_name = $this->father_name;
             $student->mother_name = $this->mother_name;
@@ -1252,6 +1287,10 @@ class RegistrationForm extends \yii\base\Model
                 'gender' => strtolower($this->gender),
             ]);
         } else {
+            $student->stream_code =Yii::$app->student->identity->stream_code;
+            $student->block_code = Yii::$app->student->identity->block_code;
+            $student->course_code = Yii::$app->student->identity->course_code;
+            $student->academic_year_code = Yii::$app->student->identity->academic_year_code;
             $student->name = Yii::$app->student->identity->name;
             $student->father_name = Yii::$app->student->identity->father_name;
             $student->mother_name = Yii::$app->student->identity->mother_name;
@@ -1289,7 +1328,7 @@ class RegistrationForm extends \yii\base\Model
         $student->is_army_ward = $this->is_army_ward;
         $student->other_docname = $this->other_identity_name;
         $student->is_self_certificate = $this->is_self_certificate;
-        $student->academic_year_code = $this->academic_year;
+       
         $student->study_center_id = $this->study_center_id;
         $student->trade_id = $this->trade_id;
         $student->is_ai_register = $this->is_ai_register ?? 0;
@@ -2419,6 +2458,10 @@ class RegistrationForm extends \yii\base\Model
         if($studentModel->is_special_category == Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY && count($mainSubjectCount) < 5){
                 throw new \components\exceptions\AppException('Need to choose minimum 5 subjects');
             }
+            
+        if($studentModel->is_special_category == Student::SPECIAL_CATEGORY_AGNIVEER_ID_AIRFORCE && count($mainSubjectCount) < 5){
+                throw new \components\exceptions\AppException('Need to choose minimum 5 subjects');
+        }
         return true;
     }
 
@@ -2583,6 +2626,9 @@ class RegistrationForm extends \yii\base\Model
         $studentId = Yii::$app->student->identity->id;
         $response = [];
         if (\Yii::$app->request->isPost) {
+            if (!in_array(Yii::$app->student->identity->application_status , [Student::APPLICATION_STATUS_DOC_REQUIRED, Student::APPLICATION_STATUS_PENDING])) {
+               return true;
+            }
             if (!empty($this->category_certificate)) {
                 $this->upload($this->category_certificate, \common\models\StudentDocument::CATEGORY_CERTIFICATE, $studentId);
             }
@@ -2750,6 +2796,10 @@ class RegistrationForm extends \yii\base\Model
 
     public function validateUploads()
     {
+        if (!in_array(Yii::$app->student->identity->application_status , [Student::APPLICATION_STATUS_DOC_REQUIRED, Student::APPLICATION_STATUS_PENDING])) {
+            return true;
+        }
+        
         $studentRejectedDocument = \common\models\StudentDocument::findByStudentId(Yii::$app->student->identity->id, [
             'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
             'rejectedOnly' => \common\models\StudentDocument::IS_REJECTED_YES
@@ -2807,13 +2857,22 @@ class RegistrationForm extends \yii\base\Model
                 throw new \components\exceptions\AppException('Please upload all the rejected documents !!');
             }
         }
+        
+        if(Yii::$app->student->identity->application_status == Student::APPLICATION_STATUS_DOC_REQUIRED){
+            foreach ($uploadedDocs as $value) {
+                if (!in_array($value, $rejectedType)) {
+                    throw new \components\exceptions\AppException('You can up!oad only rejected document!');
+                }
+            }
+        }
+        
         return true;
     }
 
     public function postDocumentUpload()
     {
         $StudentGuid = Yii::$app->student->identity->guid;
-        if (!empty($StudentGuid)) {
+        if (!empty($StudentGuid) && in_array(Yii::$app->student->identity->application_status , [\common\models\Student::APPLICATION_STATUS_DOC_REQUIRED,\common\models\Student::APPLICATION_STATUS_PENDING])) {
             $student = \common\models\Student::findByGuid($StudentGuid, [
                 'resultFormat' => 'object'
             ]);

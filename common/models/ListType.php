@@ -33,6 +33,9 @@ class ListType extends BaseListType
     const DASH_NOTIFICATION = 'DASH_NOTIFICATION';
     const AGNIVEER_NAVY = 'AGNIVEER_NAVY';
     const AGNIVEER_AIRFORCE = 'AGNIVEER_AIRFORCE';
+    const AI_STATUS_INACTIVE_REASON = 'AI_STATUS_INACTIVE_REASON';
+    const AI_STATUS_ACTIVE_REASON = 'AI_STATUS_ACTIVE_REASON';
+    const AI_STATUS_DISACCREDIT_REASON = 'AI_STATUS_DISACCREDIT_REASON';
     const IS_DELETED_YES = 1;
     const IS_DELETED_NO = 0;
     
@@ -338,6 +341,35 @@ class ListType extends BaseListType
             'resultCount' => 'all',
             'forceCache' => true
         ];
+        $listModel = self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
+        $list = [];
+        if ($listModel !== NULL) {
+            foreach ($listModel as $value) {
+                $list[$value['id']] = $value['name'];
+            }
+        }
+       
+        return $list;
+    }
+    public static function getAiStatusReasonDropdown($params = [])
+    {
+        $queryParams = [
+            'selectCols' => [
+                'list_type.id', 'list_type.name'
+            ],
+            'status' => \common\models\caching\ModelCache::IS_ACTIVE_YES,
+            'isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO,
+            // 'type' => self::AI_STATUS_INACTIVE_REASON,
+            'resultCount' => 'all',
+            'forceCache' => true
+        ];
+        if (isset($params['type'])) {
+            $queryParams['type'] = $params['type'];
+        } elseif (isset($params['inType'])) {
+            $queryParams['inType'] = $params['inType'];
+        } else {
+            $queryParams['inType'] = [self::AI_STATUS_ACTIVE_REASON, self::AI_STATUS_INACTIVE_REASON, self::AI_STATUS_DISACCREDIT_REASON];
+        }
         $listModel = self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
         $list = [];
         if ($listModel !== NULL) {

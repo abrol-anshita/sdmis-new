@@ -27,6 +27,24 @@ $streamCodes = [
         <?php endif; ?>
     </div>
 <?php endif; ?>
+<?php if (Yii::$app->user->hasStudyCenterProjectRole()): ?>
+    <?php $url =  "modules/admission-verifier" ;  ?>
+    <div class="action-btn" data-url="<?=$url; ?>">
+        <?php if ($model->application_status == Student::APPLICATION_STATUS_VERIFIED): ?>
+            <button href="javascript:void(0);" class="btn btn-info small pull-right">Admission Verified</button>
+        <?php elseif ($model->application_status == Student::APPLICATION_STATUS_APPROVED): ?>
+            <button href="javascript:void(0);" class="btn btn-info small pull-right">Admission Confirmed</button>
+        <?php elseif ($model->application_status == Student::APPLICATION_STATUS_PROVISIONAL_APPROVED): ?>
+            <button href="javascript:void(0);" class="btn btn-info small pull-right">Provisional Admission Confirmed</button>
+        <?php elseif ($model->application_status == Student::APPLICATION_STATUS_REJECTED): ?>
+            <button href="javascript:void(0);" class="btn btn-danger small pull-right has-margin-right-10">Admission Rejected</button>
+        <?php else: ?>
+            <button href="javascript:void(0);" class="btn btn-info small pull-right verifyAdmission" data-guid='<?= $model->guid ?>'> Verify Admission</button>
+            <button href="javascript:void(0);" class="btn btn-danger small pull-right rejectAdmission has-margin-right-10" data-guid='<?= $model->guid ?>'>Reject Admission</button>
+            <button href="javascript:void(0);" class="btn btn-secondary small pull-right docRequiredAdmission has-margin-right-10" data-guid='<?= $model->guid ?>'>Document Required</button>
+        <?php endif; ?>
+    </div>
+<?php endif; ?>
 <?php if (Yii::$app->user->hasMakerRole() || Yii::$app->user->hasAdmissionApproverRole()): ?>
     <?php $url = Yii::$app->user->hasMakerRole() ?  "modules/maker" : "modules/admission-approver"; ?>
     <div class="action-btn" data-url="<?= $url; ?>">

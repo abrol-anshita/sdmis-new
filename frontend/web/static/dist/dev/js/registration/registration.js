@@ -470,6 +470,7 @@ RegistrationController.CreateUpdate = (function ($) {
         checkExistingStudent();
         chooseExamDate();
         checkAdmissionStatus();
+        checkItentityType();
         locateStudyCenter();
         updateReviewFormUrl();
         updateOnDemandFormUrl();
@@ -637,6 +638,20 @@ RegistrationController.CreateUpdate = (function ($) {
                     alert('Please fill atleast on of email, Reference No or Enrollment No');
                     return false;
                 }
+            return true;
+        });
+    }
+    function checkItentityType(){
+        $('.js-identity_no').on('blur', function(e){
+            e.preventDefault();
+            var identityType = $('#registrationform-identity_type').val();
+            if((identityType === 'angiveer_id_airforce') || (identityType === 'angiveer_id_navy') ){
+                var identityNumber = $('.js-identity_no').val();
+                if (identityNumber.length != 7) {
+                    bootbox.alert('Identity No. is not invalid.');
+                    return;
+                }
+            }
             return true;
         });
     }

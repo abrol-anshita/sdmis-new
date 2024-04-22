@@ -142,6 +142,7 @@ class RegistrationController extends AppController
         }
        
         $blockCode = \common\models\Block::getActiveBlock(Yii::$app->request->get('stream_code'));
+        
         $academic_year_code = \common\models\AcademicYear::getActiveAcademicYearCode(Yii::$app->request->get('stream_code'));
         
         if (empty($blockCode) || $blockCode != Yii::$app->request->get('block_code')) {
@@ -262,8 +263,6 @@ class RegistrationController extends AppController
             }
             $model->setBasicDetailAttributes($indexList);
         }
-        
-      
         
         if ($model->existing_learner == Student::IS_EXISTING_LEARNER_YES) {
             $model->scenario = RegistrationForm::SCENARIO_EXISTING_LEARNER;
@@ -399,7 +398,8 @@ class RegistrationController extends AppController
             $model->load(Yii::$app->request->post());
             $model->previous_marksheet = UploadedFile::getInstance($model, 'previous_marksheet');
             if ($model->validate() && $model->validateSubject($this->_studentModel)) {
-                $model->postSubjectDetail($this->studentId);               
+                $model->postSubjectDetail($this->studentId); 
+                
                 return $this->redirect(\components\Helper::buildUrl('resolve', ['token' => $token]));
             }
             $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
@@ -411,10 +411,15 @@ class RegistrationController extends AppController
     {
         $token = null;
         $aiUserInfo = $this->_validateAiRegistration();
+       
         if (!empty($aiUserInfo) && !empty($this->_studentModel)) {
             $token = $aiUserInfo['token'];
         }
-        if ($this->_studentModel->stream_code >= 3) {
+        if($this->_studentModel->is_special_category == Student::SPECIAL_CATEGORY_AGNIVEER_ID_AIRFORCE){
+            $this->_saveDefaultStudyCentrePreference();
+            return $this->redirect(\components\Helper::buildUrl('document-upload', ['token' => $token]));
+        }
+        else if ($this->_studentModel->stream_code >= 3) {
             return $this->redirect(['exam-center']);
         }
         else {
@@ -467,6 +472,30 @@ class RegistrationController extends AppController
         return $this->render('_exam-center', ['model' => $model, 'token' => $token]);
     }
 
+    //Saving Default Study Centre
+       private function _saveDefaultStudyCentrePreference(){
+        $studyCenterId = \common\models\StudentStudyCenter::findByStudentId(Yii::$app->student->identity->id);
+        if(empty($studyCenterId)){
+            $record = new \common\models\StudentStudyCenter();
+            $record->student_id = $this->_studentModel->id;
+            $record->study_center_id = \common\models\StudyCenter::AIRFORCE_STUDY_CENTER;
+            $record->perference = 1;
+           if (!$record->save()) {
+                throw new \components\exceptions\AppException(\components\Helper::convertModelErrorsToString($record->errors));
+            }
+            
+        }
+        $student = \common\models\Student::findByGuid($this->_studentModel->guid, [
+                    'resultFormat' => 'object',
+            ]);
+            $student->regional_code = \common\models\Regional::REGION_CODE_107;
+            $student->form_step = 4;
+            if (!$student->save()) {
+                throw new \components\exceptions\AppException(\components\Helper::convertModelErrorsToString($student->errors));
+            }
+        return true;
+    }
+    
     public function actionStudyCenter()
     {
         $token = null;
@@ -482,6 +511,10 @@ class RegistrationController extends AppController
             return $this->redirect(\components\Helper::buildUrl('subject', ['token' => $token]));
         }
 
+        if ($this->_studentModel->pay_status == \common\models\Student::PAY_STATUS_PAID && $this->_studentModel->application_status != \common\models\Student::APPLICATION_STATUS_DOC_REQUIRED) {
+            throw new Exception("You are not allowed to perform this action");
+        }
+        
         $model = new \frontend\models\RegistrationForm;
         $studentAddress = StudentAddress::getStudentAddress($this->studentId);
         if (empty($studentAddress)) {
@@ -2292,7 +2325,7 @@ class RegistrationController extends AppController
 
     public function actionRecheckReval()
     {
-       throw new \components\exceptions\AppException('Recheck/Re-evaluation is now closed!!');
+      // throw new \components\exceptions\AppException('Recheck/Re-evaluation is now closed!!');
         if(!Yii::$app->student->isGuest){
             return $this->redirect(['/home/pay-recheck-fee', 'guid' => $this->_studentModel->guid]);
         }

@@ -116,7 +116,7 @@ class PcpBatch extends BasePcpBatch
         if (isset($params['subjectCode'])) {
             $modelAQ->andWhere($tableName.'.subject_code =:subjectCode', [':subjectCode' => $params['subjectCode']]);
         }        
-
+        //echo $modelAQ->createCommand()->rawSql; die;
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
 
