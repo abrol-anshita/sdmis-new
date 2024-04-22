@@ -464,10 +464,9 @@ class StudyCenter extends BaseStudyCenter {
             if (isset($params['notPayStatus'])) {
                 $modelAQ->andWhere('other_fee.status !=:notPayStatus', [':notPayStatus' => $params['notPayStatus']]);
             }
-
         }
-        
-       //var_dump($modelAQ->createCommand()->getRawSql());die;
+        $modelAQ->andWhere(self::tableName() . '.is_deleted =:isDeleted', [':isDeleted' => ModelCache::IS_DELETED_NO]);
+//       var_dump($modelAQ->createCommand()->getRawSql());die;
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
 

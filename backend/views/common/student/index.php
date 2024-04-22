@@ -8,7 +8,7 @@
    $studyCenterIsNodal = (isset($isNodal)) ? true : false;
    Yii::$app->session->set('backUrl', Url::current([], TRUE));
    $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
-   
+   $identityTypes = \frontend\models\RegistrationForm::getIdentityType();
    $queryString = '';
    $role = '';
     if(!empty(\Yii::$app->request->queryParams)) {
@@ -114,7 +114,7 @@
     $searchUrl = Yii::$app->controller->id . '/' . Yii::$app->controller->action->id;
    ?>
     <?php
-        $selectPages = Yii::$app->params['paginationLimit'];
+        $selectPages = Yii::$app->params['paginationLimitStudent'];
         if(Yii::$app->session->has("_pageSize")) {
         $selectPages =  Yii::$app->session->get("_pageSize");
         }
@@ -127,20 +127,8 @@
                 <?= $this->render('partials/_search-form.php', ['model' => $searchModel, 'url' => isset($searchUrl) ? $searchUrl : '']) ?>
             </div>
         </div>
-    <?php if (Yii::$app->user->hasOnDemandMakerRole() || Yii::$app->user->hasMakerRole()): ?>
-    <div class="adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col2 col2--withButton p-2 pl-4">
-        <div class="form-grider cop-form design1">
-            <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
-                <select class="chzn-select selectAction moreActionPerform" data-url="<?= isset($exportUrl) ? $exportUrl.''.$queryString : Url::toRoute(['student/download']) ?>">
-                    <option value="">More Action</option>
-                    <option value="export">Export</option>
-                </select>
-            </div>
-        </div>
-    </div>
-    <?php endif;?>
-    <div class="adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col2 col2--withButton p-2">
-        <div class="form-grider cop-form design1">
+        <div class="adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col2 col2--withButton p-2 pl-4">
+            <div class="form-grider cop-form design1">
             <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
                 <select class="chzn-select js-pageSelect" name="StudentSearch[page_size]">
                     <?php foreach ($pages as $page): ?>
@@ -149,7 +137,19 @@
                 </select>
             </div>  
         </div>
-    </div>
+            <?php if (Yii::$app->user->hasOnDemandMakerRole() || Yii::$app->user->hasMakerRole()): ?>
+                    <div class="form-grider cop-form design1">
+                    <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+                        <select class="chzn-select selectAction moreActionPerform" data-url="<?= isset($exportUrl) ? $exportUrl.''.$queryString : Url::toRoute(['student/download']) ?>">
+                            <option value="">More Action</option>
+                            <option value="export">Export</option>
+                        </select>
+                    </div>
+                </div>
+            
+            <?php endif;?>
+            
+    </div>        
     <div class="adm-c-tableGrid__container adm-c-tableGrid__container--scrolling">
         <div class="table__structure table__structure-scrollable">
             <div class="table__structure__head"></div>
@@ -288,6 +288,7 @@
                                         return Student::getSpecialCategory($model);
                                     }
                                 ],
+                                
                                 [
                                     'attribute' => 'reference_no',
                                     'label' => 'Reference No',
@@ -330,7 +331,7 @@
                                         return isset($model->courseCode->name) ? $model->courseCode->name : '';
                                     }
                                 ],
-
+                                
                                 [
                                     'attribute' => 'state_code',
                                     'label' => 'State',
@@ -383,6 +384,34 @@
                                     'value' => function ($model) {
                                         return \components\Helper::mask($model->mobile_no, 0, 7);
                                     },
+                                ],
+                                [
+                                    'attribute' => 'trade_id',
+                                    'label' => 'Trade',
+                                    'filter' => false,
+                                    'sortLinkOptions' => ['class' => 'sort'],
+                                    'value' => function ($model) {
+                                        return isset($model->trade->name) ? $model->trade->name: '';
+                                    }
+                                ],
+                                [
+                                    'attribute' => 'identity_type',
+                                    'label' => 'Identity Type',
+                                    'filter' => false,
+                                    'sortLinkOptions' => ['class' => 'sort'],
+                                    'value' => function ($model,$identityTypes) {
+                                        //return isset($model->identity_type) ? $identityTypes[$model->identity_type]: 'no';
+                                    return $model->identity_type;
+                                    }
+                                ],
+                                [
+                                    'attribute' => 'identity_no',
+                                    'label' => 'Identity No',
+                                    'filter' => false,
+                                    'sortLinkOptions' => ['class' => 'sort'],
+                                    'value' => function ($model) {
+                                        return isset($model->identity_no) ? $model->identity_no : '-';
+                                    }
                                 ],
                                 [
                                     'attribute' => 'is_books_sent',

@@ -26,9 +26,7 @@ class ExamCenterController extends AdminController
 
     public function actionIndex()
     {
-        // if (!Yii::$app->user->hasAdminRole() ) {
-        //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
-        // }
+        
         if (!Yii::$app->user->can(AuthItem::EXAM_CENTER_VIEW)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
@@ -45,9 +43,7 @@ class ExamCenterController extends AdminController
         if (!Yii::$app->user->can(AuthItem::ADD_EDIT_EXAM_CENTER)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
-        // if (!Yii::$app->user->hasAdminRole()) {
-        //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
-        // }
+        
         
         $model = new ExamCenterForm;
         if (Yii::$app->request->isPost) {
@@ -93,9 +89,7 @@ class ExamCenterController extends AdminController
     
     public function actionDelete($guid)
     {
-        // if (!Yii::$app->user->hasAdminRole()) {
-        //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
-        // }
+        
         if (!Yii::$app->user->can(AuthItem::DELETE_EXAM_CENTER)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
@@ -207,9 +201,7 @@ class ExamCenterController extends AdminController
      */
     public function actionTodayExam()
     {
-        // if (!Yii::$app->user->hasAdminRole()) {
-        //     throw new \components\exceptions\AppException("Forbidden Access.");
-        // }
+        
         if (!Yii::$app->user->can(AuthItem::TODAY_EXAM)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
@@ -249,11 +241,9 @@ class ExamCenterController extends AdminController
      * @return type
      * @throws \components\exceptions\AppException
      */
-    public function actionExamSeats() {
+    public function actionExamSeats() 
+    {
         
-        // if (!Yii::$app->user->hasAdminRole()) {
-        //     throw new \components\exceptions\AppException("Forbidden Access.");
-        // }
         if (!Yii::$app->user->can(AuthItem::EXAM_SEATS)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }

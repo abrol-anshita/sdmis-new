@@ -1,0 +1,220 @@
+<?php
+
+namespace api\modules\result\controllers;
+
+use Yii;
+use common\models\caching\ModelCache;
+use result\models\SearchModel;
+use result\models\SecondaryResult;
+use result\models\RecheckResultNotify;
+use result\models\PenaltyType;
+use result\models\PublicExamResult;
+use result\models\UnfairMeans;
+use Exception;
+use result\models\MarksheetSearchModel;
+
+class StudentController extends BaseApiController
+{
+    public function beforeAction($action)
+    {
+        $noAuthenticationActions = [
+            'add-iti-student'
+        ];
+        if (in_array($action->id, $noAuthenticationActions)) {
+            $this->roleDetails = FALSE;
+            $this->basicAuthorization = false;
+        }
+        if (\Yii::$app->params['applicationEnv'] != 'PROD') {
+            $this->encryption = false;
+        }
+        
+        return parent::beforeAction($action);
+    }
+
+    public function actionList()
+    {
+        try {
+            $postParams = Yii::$app->request->post();
+
+            if (empty($postParams['year']) || !isset($postParams['page']) || !isset($postParams['pageLimit']) || empty($postParams['month'])) {
+                // throw new \yii\web\HttpException(500, 'Roll number can not be blank.');
+            }
+
+            $model = new MarksheetSearchModel();
+            // $model->program_id = base64_decode($params['program_id']);
+            // echo base64_decode('Mg==');
+            $params = ['MarksheetSearchModel' => [
+                'state' => $postParams['state'],
+                'distname' => $postParams['district'],
+                'exam_year' => (int) $postParams['year'],
+                'exam_month' => MarksheetSearchModel::getMonthCode($postParams['month']),
+                // 'exam_month' => 10,
+                // 'program_id' => 2
+            ]];
+
+            //     "serialNo”: "421002633",
+            // "rollNo": "21269001010001",
+            // "name": "JEMA MAJHI",
+            // "motherName": "NA",
+            // "fatherName": "KARMA MAJHI",
+            // "age": "49",
+            // "date": "24/01/2024",
+            // "marksReading": "33",
+            // "marksWriting": "28",
+            // "marksNumeracy": "40",
+            // "total": "101",
+            // "result": "उत्तीर्ण / Pass"
+
+            $model->scenario = MarksheetSearchModel::SCENARIO_RESULT_API;
+            $model->load($params);
+            $list = [];
+            // var_dump($a);
+            if ($model->load($params) && $model->validate()) {
+                $model->load($postParams);
+                // print_r($postParams);die;
+                $postParams['selectCols'] = [
+                    'result_pla.mhtno as serialNo',
+                    'result_pla.roll as rollNo',
+                    'result_pla.name',
+                    'result_pla.mname as motherName',
+                    'result_pla.fname as fatherName',
+                    'result_pla.age',
+                    'result_pla.date_dec as date',
+                    'result_pla.mrk_read as marksReading',
+                    'result_pla.mrk_write as marksWriting',
+                    'result_pla.mrk_numer as marksNumeracy',
+                    'result_pla.mrk_total as total',
+                    'result_pla.result as result'
+                ];
+                $postParams['resultCount'] = \common\models\caching\ModelCache::RETURN_ALL;
+                $postParams['limit'] = $postParams['pageLimit'] ?? 10;
+                $postParams['offset'] = $postParams['page'] ?? 0;
+                $list = $model->getDataWithPagination($postParams);
+                // print_r($list);die;
+                if (empty($list)) {
+                    throw new \yii\web\HttpException(400, 'No Records Found');
+                }
+            }
+
+            return $this->successResponse(
+                $this->statusCode,
+                [
+                    'list' => $list,
+                    'pageLimit' => $postParams['pageLimit'] ?? 10,
+                    'nextPage' => $postParams['page'] + 1,
+                    "message" => "Results found successfully"
+                ]
+            );
+        } catch (Exception $e) {
+            return $this->failedResponse('ERR002', $e->getMessage());
+        }
+    }
+
+    public function actionCertificate()
+    {
+        try {
+            $model = new \result\models\MarksheetSearchModel;
+            $postParams = Yii::$app->request->post();
+            //print_r($postParams['SearchModel']['roll_number']);die;
+            if (!isset($postParams['rollNo']) || empty($postParams['year']) || empty($postParams['month'])) {
+                throw new \yii\web\HttpException(500, 'Roll number can not be blank.');
+            }
+            $params = ['MarksheetSearchModel' => [
+                'roll_number' => $postParams['rollNo'],
+                'exam_year' => (int) $postParams['year'],
+                'exam_month' => MarksheetSearchModel::getMonthCode($postParams['month']),
+                // 'exam_month' => 10,
+                // 'program_id' => 2
+            ]];
+            $model->scenario = MarksheetSearchModel::SCENARIO_RESULT_API;
+            // $model->load($params);
+            $htmlData = '';
+            // $model->program_id = base64_decode($params['program_id']);
+            // if (Yii::$app->request->isPost) {
+                if ($model->load($params) && $model->validate()) {
+                    $studentDataModel = $model->getData();
+                    // print_r($studentDataModel);die;
+
+                    if (empty($studentDataModel)) {
+                        return $this->failedResponse('ERR003', 'NO RECORD FOUND');
+                        //throw new \yii\web\HttpException(400, 'No Records Found');
+                    } else {
+                        $htmlData = $this->renderPartial('@result/views/home/nios-certificate', ['studentDataModel' => $studentDataModel]);
+                    }
+                }
+            // }
+
+            return $this->successResponse(
+                $this->statusCode,
+                [
+                    'htmlData' => $htmlData,
+                    "message" => "Certificate found successfully"
+                ]
+            );
+        } catch (Exception $e) {
+            return $this->failedResponse('ERR002', $e->getMessage());
+        }
+    }
+
+    public function actionCertificatePublicOnDemand()
+    {
+        try {
+            $postParams = Yii::$app->request->post();
+            //print_r($postParams['SearchModel']['roll_number']);die;
+            if (!isset($postParams['rollNo']) || empty($postParams['year']) || empty($postParams['month'])) {
+                throw new \yii\web\HttpException(500, 'Roll number can not be blank.');
+            }
+            // print_r($postParams); die;
+            // $type = $postParams['SearchModel']['type'];
+            $type = 2;
+            $penaltyType = [];
+            $recheckNotification = [];
+            if ($type == SearchModel::TYPE_ONDEMAND) {
+                $resultModel = SecondaryResult::find()->where('OLROLL=:rollNo', [':rollNo' => $postParams['rollNo']])->one();
+                $recheckNotificationModels = RecheckResultNotify::find()->where('olroll=:rollNo', [':rollNo' => $postParams['rollNo']])->asArray()->all();
+                if (!empty($recheckNotificationModels)) {
+                    $recheckNotification = \yii\helpers\ArrayHelper::map($recheckNotificationModels, 'olsub1', 'res1');
+                }
+                if (!empty($resultModel)) {
+                    $penaltyType = PenaltyType::find()->where('code=:code', [':code' => $resultModel['PTAG']])->one();
+                }
+            }
+            if ($type == SearchModel::TYPE_PUBLIC_EXAM) {
+                //commented for time being
+                // if ($type == SearchModel::TYPE_PUBLIC_EXAM || $type == SearchModel::TYPE_RW_LETTER) {
+                $resultModel = PublicExamResult::find()->where('OLROLL=:rollNo AND year=:year', [':rollNo' => $postParams['rollNo'], ':year' => $postParams['year']])->one();
+                if (!empty($resultModel)) {
+                    $penaltyType = PenaltyType::find()->where('code=:code', [':code' => $resultModel['PTAG']])->one();
+                }
+            }
+            // if ($resultModel !== NULL) {
+            if ($type == SearchModel::TYPE_RW_LETTER) {
+                $unfairMeansModel = UnfairMeans::find()->where('rollno_n=:rollNo', [':rollNo' => $postParams['rollNo']])->one();
+                if (empty($unfairMeansModel)) {
+                    throw new \yii\web\HttpException(400, 'Sorry, No unfair means record found with Roll Number: ' . $postParams['rollNo']);
+                }
+                return $this->render('_rw-letter', [
+                    //'result' => $resultModel,
+                    'type' => $type,
+                    'unfairMeansModel' => $unfairMeansModel
+                ]);
+            }
+            $htmlData = $this->renderPartial('@result/views/home/result_new', [
+                'result' => $resultModel,
+                'type' => $type,
+                'penaltyType' => $penaltyType,
+                'recheckNotification' => $recheckNotification,
+            ]);
+
+            return $this->successResponse(
+                $this->statusCode,
+                [
+                    'htmlData' => $htmlData,
+                    "message" => "Certificate found successfully"
+                ]
+            );
+        } catch (Exception $e) {
+            return $this->failedResponse('ERR002', $e->getMessage());
+        }
+    }
+}

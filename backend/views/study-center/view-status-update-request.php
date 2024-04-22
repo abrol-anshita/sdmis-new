@@ -1,7 +1,8 @@
 <?php
 
 use common\models\AuthItem;
-use common\models\StudyCenterUpdateRequest;
+use common\models\Media;
+use common\models\StudyCenterStatus;
 use yii\helpers\Html;
 use yii\grid\GridView;
 use \yii\helpers\Url;
@@ -56,13 +57,13 @@ $this->params['breadcrumbMenu'][] = ['label' => 'New', 'icon' => 'fa fa-plus', '
                     </div>
                 </div>
                 <div class="action-btn has-margin-top-20">
-                    <?php if ($model->is_approved == StudyCenterUpdateRequest::REQUEST_APPROVED): ?>
+                    <?php if ($model->is_approved == StudyCenterStatus::REQUEST_APPROVED): ?>
                         <button href="javascript:void(0);" class="btn btn-success small pull-right">Request Approved</button>
-                    <?php elseif ($model->is_approved == StudyCenterUpdateRequest::REQUEST_REJECTED): ?>
+                    <?php elseif ($model->is_approved == StudyCenterStatus::REQUEST_REJECTED): ?>
                         <button href="javascript:void(0);" class="btn btn-danger small pull-right">Request Rejected</button>
                     <?php else: ?>
-                        <button href="javascript:void(0);" class="btn btn-danger small pull-right updateStatusRequestAction has-margin-right-10" data-action="2" data-guid="<?=$model->guid?>" data-newstatus="<?=StudyCenterUpdateRequest::getStudyCenterStatusTitle($model->study_center_status)?>" data-statusreason="<?=$model->statusReason->name?>"> Reject Request</button>
-                        <button href="javascript:void(0);" class="btn btn-success small pull-right updateStatusRequestAction has-margin-right-10" data-action="1" data-guid="<?=$model->guid?>" data-newstatus="<?=StudyCenterUpdateRequest::getStudyCenterStatusTitle($model->study_center_status)?>" data-statusreason="<?=$model->statusReason->name?>"> Approve Request</button>
+                        <button href="javascript:void(0);" class="btn btn-danger small pull-right updateStatusRequestAction has-margin-right-10" data-action="2" data-guid="<?=$model->guid?>" data-newstatus="<?=StudyCenterStatus::getStudyCenterStatusTitle($model->status)?>" data-statusreason="<?=$model->statusReason->name?>"> Reject Request</button>
+                        <button href="javascript:void(0);" class="btn btn-success small pull-right updateStatusRequestAction has-margin-right-10" data-action="1" data-guid="<?=$model->guid?>" data-newstatus="<?=StudyCenterStatus::getStudyCenterStatusTitle($model->status)?>" data-statusreason="<?=$model->statusReason->name?>"> Approve Request</button>
                     <?php endif; ?>
                 </div>
                 <div class="clearfix"></div>
@@ -94,11 +95,11 @@ $this->params['breadcrumbMenu'][] = ['label' => 'New', 'icon' => 'fa fa-plus', '
                             <div class="field-label">New Study Center Status</div>
                             <div class="field-value">
                                 <?php 
-                                    if ($model->study_center_status == StudyCenterUpdateRequest::STATUS_ACTIVE) {
+                                    if ($model->status == StudyCenterStatus::STATUS_ACTIVE) {
                                         echo "<span class='badge badge-success' ><span class='title'>Active</span></span>";
-                                    } elseif($model->study_center_status == StudyCenterUpdateRequest::STATUS_INACTIVE) {
+                                    } elseif($model->status == StudyCenterStatus::STATUS_INACTIVE) {
                                         echo "<span class='badge badge-warning'><span class='title'>Inactive</span></span>";
-                                    } elseif($model->study_center_status == StudyCenterUpdateRequest::STATUS_DISACCREDIATED) {
+                                    } elseif($model->status == StudyCenterStatus::STATUS_DISACCREDIATED) {
                                         echo "<span class='badge badge-danger'><span class='title'>DisAccrediated</span></span>";
                                     }
                                 ?>
@@ -141,7 +142,21 @@ $this->params['breadcrumbMenu'][] = ['label' => 'New', 'icon' => 'fa fa-plus', '
                             </div>
                         </li>
                     </ul>
+                        <?php if (!empty($model->media)): 
+                        $fileUrl = Yii::$app->amazons3->getPrivateMediaUrl($model->media->cdn_path);
+                        ?>
+                        <div>
+                            <?php if ($model->media->media_type == Media::TYPE_ATTACHMENT): ?>
+                            <object id="pdf-viewer" data="<?=$fileUrl?>" type="application/pdf" width="100%" height="500px">
+                                <p>Unable to display PDF file. <a id="pdf-link" href="<?=$fileUrl?>">Download</a> instead.</p>
+                            </object>
+                            <?php elseif ($model->media->media_type == Media::TYPE_IMAGE): ?>
+                            <img id="image-viewer" src="<?=$fileUrl?>" width="100%">
+                            <?php endif; ?>
+                        </div>
+                        <?php endif; ?>
                 </div>
+                
             </div>
         </div>
     </div>

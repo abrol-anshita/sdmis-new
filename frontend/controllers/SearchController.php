@@ -216,7 +216,7 @@ class SearchController extends AppController
     public function actionHallTicket()
     {
         //Hall titcket booking is Closed
-      // throw new AppException("Hall Ticket is not yet released");
+       //throw new AppException("Hall Ticket is not yet released");
 
         $model = new \frontend\models\HallTicketForm;
         if (!\Yii::$app->student->isGuest) {
@@ -239,6 +239,10 @@ class SearchController extends AppController
                 $studentHallTicket = $model->search();
                 if (empty($studentHallTicket)) {
                     $this->setErrorMessage("Dear learner, your hall ticket will be downloaded only if you have paid exam fee for " . \Yii::$app->params['public.exam.label'] . " public examination. In case your hall ticket is not generated due to any reason, kindly contact your Regional Centre immediately.");
+                    return $this->refresh();
+                }
+                if ($studentHallTicket['isActive'] == ModelCache::IS_ACTIVE_NO) {
+                    $this->setErrorMessage("Dear Learner, Your Examination Hall Ticket is restricted. Contact your Regional Centre for details.");
                     return $this->refresh();
                 }
                 $studentPhoto = '';
@@ -265,7 +269,9 @@ class SearchController extends AppController
                         $this->layout = FALSE;
                         return $this->render('hall-ticket', [
                                     'student' => $studentHallTicket,
-                                    'studentPhoto' => $studentPhoto
+                                    'studentPhoto' => $studentPhoto,
+                                    'passingYear' =>$studentModel['x_passing_year'],
+                                    'passingMonth' => $studentModel['x_passing_month']
                         ]);
                     }
                     else {

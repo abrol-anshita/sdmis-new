@@ -53,7 +53,7 @@ $form = ActiveForm::begin([
                                             Eservice::REVISED_MARK_SHEET,
                                             Eservice::REVISED_PASSING_CERTIFICATE,
                                             Eservice::REVISED_MIGRATION_CERTIFICATE,
-                                            
+                                            Eservice::ORIGINAL_IMPROVEMENT_MARKSHEET
                                         ])):?>
                                         <div class="col-12 ">
                                             <div class="is__form__sub-head">
@@ -113,7 +113,8 @@ $form = ActiveForm::begin([
                                                 Eservice::PROVISIONAL_CERTIFICATE,
                                                 Eservice::MIGRATION_CERTIFICATE,
                                                 Eservice::MARK_SHEET,
-                                                Eservice::IDENTITY_CARD
+                                                Eservice::IDENTITY_CARD,
+                                                Eservice::ORIGINAL_IMPROVEMENT_MARKSHEET
                                             ])){
                                         ?>
                                         <div class="col-12 ">
@@ -148,7 +149,15 @@ $form = ActiveForm::begin([
                                                     ->label('<label class="is__form__label">Enrollment No</label>');
                                             ?>
                                         </div>
-                                        <?php if($eserviceid ==  \common\models\Eservice::MARK_SHEET){ ?>
+                                        <div class="col-12"> 
+                                        <?= $form->field($model, 'address')->textarea(['rows' => '6']) ?>
+                                            </div>
+                                        <?php 
+                                        if(in_array($eserviceid,[
+                                                Eservice::ORIGINAL_IMPROVEMENT_MARKSHEET,
+                                                Eservice::MARK_SHEET,                                       
+                                            ])){                                       
+                                        ?>
                                         <div class="col-12">
                                             <?=
                                                     $form->field($model, 'supporting_document', [

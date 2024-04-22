@@ -779,7 +779,11 @@ $form = ActiveForm::begin([
                     </div>
                 </div>
                 <div class="is__accordion__paging white--bg">
+                    <?php if(Yii::$app->student->identity->is_special_category == Student::SPECIAL_CATEGORY_AGNIVEER_ID_AIRFORCE): ?>
+                     <?= Html::a('Previous', ['subject'], ['class' => 'is__accordion__paging--prev active ', 'name' => 'button']) ?>
+                    <?php else : ?>
                     <?= Html::a('Previous', ['resolve'], ['class' => 'is__accordion__paging--prev active ', 'name' => 'button']) ?>
+                    <?php endif; ?>
                     <?= Html::submitButton('Next', ['class' => 'is__accordion__paging--next active', 'id' => 'doc-submit']) ?>
                 </div>
             </div>

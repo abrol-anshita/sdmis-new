@@ -1,5 +1,6 @@
 <?php
 
+use common\models\ListType;
 use yii\helpers\Html;
 use yii\grid\GridView;
 use \yii\helpers\Url;
@@ -81,7 +82,17 @@ $this->params['breadcrumbMenu'][] = ['label' => 'New', 'icon' => 'fa fa-plus', '
                                                  'visible' => Yii::$app->user->hasRegionalCenterRole(),
                                                 'sortLinkOptions' => ['class' => 'sort'],
                                                 'value' => function ($model) {
-                                                    return Html::a("<span class='badge badge-info' ><span class='title'>Change Status Request</span> <i class='fa fa-spin fa-spinner spinner'></i></span>", "javascript:;", ['class' => 'updateStatusRequest', 'title' => 'Active','data-guid' => $model->guid, 'data-status' => $model->is_active, 'data-reason' => $model->status_reason_id]);
+                                                    if ($model->status_update_inprocess == 1) {
+                                                        return "<span class='badge badge-danger' ><span class='title'>Status Change Requested</span> <i class='fa fa-spin fa-spinner spinner'></i></span>";
+                                                    }
+                                                    return Html::a("<span class='badge badge-info' ><span class='title'>Status Change Request</span> <i class='fa fa-spin fa-spinner spinner'></i></span>", "javascript:;", [
+                                                        'class' => 'updateStatusRequest', 
+                                                        'title' => 'Active', 
+                                                        'data-guid' => $model->guid, 
+                                                        'data-status' => $model->is_active, 
+                                                        'data-reason' => $model->status_reason_id, 
+                                                        'data-name' => $model->name, 
+                                                        'data-code' => $model->code]);
                                                 },
                                             ],
                                             [
@@ -379,7 +390,7 @@ $this->params['breadcrumbMenu'][] = ['label' => 'New', 'icon' => 'fa fa-plus', '
             </div>
         </div>
 </div>
-<div id="statusChangeRequestModal"  class="modal modal__wrapper fade" tabindex="-1" role="dialog"  aria-labelledby="gridSystemModalLabel">
+<div id="statusModal"  class="modal modal__wrapper fade" tabindex="-1" role="dialog"  aria-labelledby="gridSystemModalLabel">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">
@@ -387,6 +398,40 @@ $this->params['breadcrumbMenu'][] = ['label' => 'New', 'icon' => 'fa fa-plus', '
                     <span aria-hidden="true">&times;</span>
                 </button>
                 <h4 class="modal-title"><i class="fa fa-bell"></i>Message</h4>
+            </div>
+            <div class="modal-body">
+                <p class="notyMessage">Choose the Status</p>
+                <div class="form-group">
+                    <select class="chzn-select sc-status">
+                        <option value="">Select Status</option>
+                        <?php if(!empty($statusList)): ?>
+                            <?php foreach ($statusList as $key => $val): ?>
+                               
+                                <option value="<?= $key ?>"><?= $val ?></option>
+                            <?php endforeach; ?>
+                        <?php endif; ?>
+                    </select>
+                </div>
+                <p class="notyMessage">Choose a reason to change the Status.</p>
+                <div class="form-group">
+                    <textarea class="form-conrol comments" placeholder="Comments..."></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="button grey small" data-dismiss="modal">Cancel</button>
+                <button type="button" class="button blue small confirmMessage">Confirm</button>
+            </div>
+        </div>
+    </div>
+</div>
+<div id="statusChangeRequestModal"  class="modal modal__wrapper fade" tabindex="-1" role="dialog"  aria-labelledby="gridSystemModalLabel">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header" style="max-height: inherit">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+                <h4 class="modal-title" style="width: 90%;"><i class="fa fa-bell"></i><span id="titleMsg"></span></h4>
             </div>
             <div class="modal-body">
                 <p class="notyMessage">Choose the Status</p>
@@ -413,6 +458,17 @@ $this->params['breadcrumbMenu'][] = ['label' => 'New', 'icon' => 'fa fa-plus', '
                         <?php endif; ?>
                     </select>
                 </div>
+                <p>Supporting Document <span style="color:red">*</span></p>
+                <div class="form-group field-subjectexpertform-profile_media has-success">
+                    <label class="control-label button blue" for="fileUploadInput"><p class="mb-0" aria-hidden="true">Upload</p></label>
+                    <span id="scFileName"></span>
+                    <div class="fileuploadsection">
+                        <div class="file-upload-wrapper">
+                            <input style="display:none;" type="file" id="fileUploadInput" class="file-upload-field" aria-invalid="false">
+                        </div>
+                    </div>
+                    <p class="help-block help-block-error"></p>
+                </div>
                 <p class="notyMessage">Choose a reason to change the Status.</p>
                 <div class="form-group">
                     <textarea class="form-conrol comments" placeholder="Comments..."></textarea>
@@ -425,3 +481,8 @@ $this->params['breadcrumbMenu'][] = ['label' => 'New', 'icon' => 'fa fa-plus', '
         </div>
     </div>
 </div>
+<script>
+    var aiActiveStatusDropdown = JSON.parse('<?=json_encode(ListType::getAiStatusReasonDropdown(['type' => ListType::AI_STATUS_ACTIVE_REASON]))?>')
+    var aiInactiveStatusDropdown = JSON.parse('<?=json_encode(ListType::getAiStatusReasonDropdown(['type' => ListType::AI_STATUS_INACTIVE_REASON]))?>')
+    var aiDissacreditStatusDropdown = JSON.parse('<?=json_encode(ListType::getAiStatusReasonDropdown(['type' => ListType::AI_STATUS_DISACCREDIT_REASON]))?>')
+</script>

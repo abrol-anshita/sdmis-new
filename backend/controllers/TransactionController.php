@@ -24,14 +24,6 @@ class TransactionController extends AdminController
 
     public function beforeAction($action)
     {
-        // if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasAccountantRole() 
-        //         && !Yii::$app->user->hasSubAdminRole()
-        //         && !Yii::$app->user->hasMakerRole()
-        //         && !Yii::$app->user->hasNepiaMakerRole()
-        //         && !Yii::$app->user->hasOnDemandMakerRole()) {
-        //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
-        // }
-
         if (!Yii::$app->user->hasModulePermission(AuthItem::TRANSACTION)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }

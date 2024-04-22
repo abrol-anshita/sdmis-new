@@ -26,4 +26,7 @@ return [
     'security-iv-iti-odisha' => 'bBRudE4jtPqAQ4K6',
     'security-key-iti-odisha' => '271rUmfyuCWnaK6T2lN983p3bs3D6h8g',
     'auth-token-iti-odisha' => 'L2Z4VbGxD96Xyv75C6zuw3gr8JpU3RNl',
+    'security-iv-result' => 'j49e78D3sP65dE6g',
+    'security-key-result' => 'TkQn8l7f5CbrN3x94Uhv1JVD6sR2LEB7',
+    'auth-token-result' => 'qlG17mafFBdwC69YMA58pvt3cR3xQeV1',
 ];

@@ -5,14 +5,14 @@ namespace common\models;
 use Yii;
 use yii\base\Model;
 use yii\data\ActiveDataProvider;
-use common\models\StudyCenterUpdateRequest;
+use common\models\StudyCenterStatus;
 
 /**
- * Description of StudyCenterUpdateRequestSearch
+ * Description of StudyCenterStatusSearch
  *
  * @author Jasbeer Singh
  */
-class StudyCenterUpdateRequestSearch extends StudyCenterUpdateRequest
+class StudyCenterStatusSearch extends StudyCenterStatus
 {
     /**
      * @inheritdoc
@@ -22,14 +22,8 @@ class StudyCenterUpdateRequestSearch extends StudyCenterUpdateRequest
     public $state_code;
     public $district_code;
     public $regional_center_code;
-    public $is_army;
-    public $jail;
-    public $is_science;
     public $search;
-    public $study_center_type;
-    public $category;
     public $status;
-    public $short_fee;
     
     const SHORT_FEE_PAID = 1;
     const SHORT_FEE_UNPAID = 2;
@@ -37,8 +31,8 @@ class StudyCenterUpdateRequestSearch extends StudyCenterUpdateRequest
     public function rules()
     {
         return [
-            [['country_code', 'state_code','district_code', 'regional_center_code', 'study_center_type', 'category', 'short_fee'], 'integer'],
-            [['search', 'code', 'is_science', 'status'], 'string'],
+            [['country_code', 'state_code','district_code', 'regional_center_code'], 'integer'],
+            [['search', 'code', 'status'], 'string'],
         ];
     }
 
@@ -60,7 +54,7 @@ class StudyCenterUpdateRequestSearch extends StudyCenterUpdateRequest
     public function search($params =[])
     {
        
-        $query = StudyCenterUpdateRequest::find()->innerJoin('study_center', 'study_center.id = study_center_update_request.study_center_id');
+        $query = StudyCenterStatus::find()->innerJoin('study_center', 'study_center.id = study_center_status.study_center_id');
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
             'pagination' => [
@@ -84,10 +78,7 @@ class StudyCenterUpdateRequestSearch extends StudyCenterUpdateRequest
             'study_center.state_code' => $this->state_code,
             'study_center.district_code' => $this->district_code,
             'regional_center_code' => $this->regional_center_code,
-            'is_science' => $this->is_science,
-            'study_center_type' => $this->study_center_type,
-            'category' => $this->category,
-            'study_center.is_active' => $this->status
+            'study_center_status.is_approved' => $this->status
         ]);
         
         $query->andFilterWhere(['like', 'study_center.code', $this->code]);
@@ -108,17 +99,6 @@ class StudyCenterUpdateRequestSearch extends StudyCenterUpdateRequest
             if (!empty($this->regional_code)) {
                 $query->andWhere('study_center.regional_center_code =:regionalCode', [':regionalCode' => $this->regional_center_code]);
             }
-        }
-        
-        if(!empty($this->short_fee)) {
-            $query->innerJoin('other_fee', 'other_fee.reference_id = study_center.id');
-            $query->andWhere('other_fee.module = :feeModule', [':feeModule' => \common\models\OtherFee::MODULE_SHORT_FEE]);
-            if($this->short_fee == self::SHORT_FEE_PAID){
-                $query->andWhere('other_fee.status = :feeStatus', [':feeStatus' => \common\models\OtherFee::STATUS_PAID]);
-            }
-            if($this->short_fee == self::SHORT_FEE_UNPAID){
-                $query->andWhere('other_fee.status = :feeStatus', [':feeStatus' => \common\models\OtherFee::STATUS_UNPAID]);
-            }  
         }
        
         return $dataProvider;

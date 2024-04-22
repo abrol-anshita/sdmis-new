@@ -712,9 +712,18 @@ class BasePaymentController extends \frontend\controllers\AppController
 
     protected function getStudentFeeIdAndAmount($appModule)
     {
+        if($this->appModule == 'REGISTRATION'){
+            $student = Student::findById($this->studentId);
+            if($student['admission_type'] == Student::ADMISSION_TYPE_DOMESTIC){
+                $result = \common\models\StudentFee::calculateStudentFees($this->studentId);
+            }elseif($student['admission_type'] == Student::ADMISSION_TYPE_FOREIGN){
+                $result = \common\models\StudentFee::calculateInternationalStudentFees($this->studentId);
+            }
+        }
+        
         $model = StudentFee::findByStudentId($this->studentId, [
-                    'module' => $appModule,
-                    'payStatus' => StudentFee::STATUS_UNPAID
+            'module' => $appModule,
+            'payStatus' => StudentFee::STATUS_UNPAID
         ]);
 
         if (empty($model)) {
@@ -727,7 +736,7 @@ class BasePaymentController extends \frontend\controllers\AppController
     protected function setParametersForInr($totalFee)
     {
         $currencyRate = Yii::$app->params['exchangeRate'];
-       // $currencyRate = Helper::getCurrencyRate();
+        //$currencyRate = Helper::getCurrencyRate();
         
         if(empty($currencyRate)){
             throw new \components\exceptions\AppException('Oops!! currency conversion is not possible. Please pay in USD');

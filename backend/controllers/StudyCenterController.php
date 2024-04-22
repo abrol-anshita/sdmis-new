@@ -13,7 +13,8 @@ use common\models\StudyCenterNotification;
 use components\Security;
 use Exception;
 use common\models\AuthItem;
-use common\models\StudyCenterUpdateRequest;
+use common\models\StudyCenterStatus;
+use yii\web\UploadedFile;
 
 /**
  * Description of RegionalCenterController
@@ -383,7 +384,12 @@ class StudyCenterController extends AdminController
         if (empty($comments)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
         }
-        
+        $model = new \backend\models\StudyCenterStatusForm();
+        $model->load(Yii::$app->request->post());
+        // print_r(Yii::$app->request->post('supporting_document')); die;
+
+        $file = UploadedFile::getInstance($model, 'supporting_document');
+        $mediaId = $model->uploadFile($file)['orig'];
         $status = Yii::$app->request->post('sc_status');
         $reason = Yii::$app->request->post('sc_reason');
         
@@ -396,15 +402,23 @@ class StudyCenterController extends AdminController
                 throw new  \components\exceptions\AppException("Invalid Study Center!");
             }
             $this->__validateAccess($model);
-            $request = new StudyCenterUpdateRequest();
+            $request = new StudyCenterStatus();
             $request->comments = $comments;
             $request->study_center_id = $model->id;
-            $request->study_center_status = $status;
+            $request->status = $status;
             $request->status_reason_id = $reason;
+            $request->media_id = $mediaId;
             $request->created_by = Yii::$app->user->id;
             $request->is_approved = 0;
             $result =$request->save();
+            
             if(!$result){
+                return \components\Helper::outputJsonResponse(['success' => 0]);
+            }
+
+            $model->status_update_inprocess = 1;
+            $studyCenterColumns = ['status_update_inprocess'];
+            if (!$model->save(TRUE, $studyCenterColumns)) {
                 return \components\Helper::outputJsonResponse(['success' => 0]);
             }
 
@@ -420,7 +434,7 @@ class StudyCenterController extends AdminController
         if (!Yii::$app->user->can(AuthItem::STUDY_CENTRE_UPDATE_REQUEST)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
-        $searchModel = new \common\models\StudyCenterUpdateRequestSearch();
+        $searchModel = new \common\models\StudyCenterStatusSearch();
         $searchModel->regional_center_code = $this->regionalCode;
         $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
         return $this->render('status-update-request-summary', [
@@ -434,7 +448,7 @@ class StudyCenterController extends AdminController
         if (!Yii::$app->user->can(AuthItem::STUDY_CENTRE_UPDATE_REQUEST)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
-        $statusUpdateRequestModel = StudyCenterUpdateRequest::findByGuid($guid, ['resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
+        $statusUpdateRequestModel = StudyCenterStatus::findByGuid($guid, ['resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
         // print_r($statusUpdateRequestModel);die;
         return $this->render('view-status-update-request', [
             'model' => $statusUpdateRequestModel,
@@ -459,7 +473,7 @@ class StudyCenterController extends AdminController
         
         try {
            
-            $requestModel = StudyCenterUpdateRequest::findByGuid($guid, [
+            $requestModel = StudyCenterStatus::findByGuid($guid, [
                 'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
             ]);
             
@@ -467,29 +481,31 @@ class StudyCenterController extends AdminController
                 throw new  \components\exceptions\AppException("Invalid Study Center Request!");
             }
 
-            if ($action == StudyCenterUpdateRequest::REQUEST_APPROVED) {
-                $model = StudyCenter::findById($requestModel->study_center_id, [
-                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
-                ]);
+            $model = StudyCenter::findById($requestModel->study_center_id, [
+                'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+            ]);
+            
+            if ($model === NULL) {
+                throw new  \components\exceptions\AppException("Invalid Study Center!");
+            }
+            $this->__validateAccess($model);
+
+            $studyCenterColumns = [];
+
+            if ($action == StudyCenterStatus::REQUEST_APPROVED) {
                 
-                if ($model === NULL) {
-                    throw new  \components\exceptions\AppException("Invalid Study Center!");
-                }
-                $this->__validateAccess($model);
-                $result1 = \common\models\StudyCenterSeat::changeStatus($model->id, \common\models\Stream::STREAM_1CODE, $model->is_active, $requestModel->study_center_status);
-                $result2 = \common\models\StudyCenterSeat::changeStatus($model->id, \common\models\Stream::STREAM_2CODE, $model->is_active, $requestModel->study_center_status);
+                $result1 = \common\models\StudyCenterSeat::changeStatus($model->id, \common\models\Stream::STREAM_1CODE, $model->is_active, $requestModel->status);
+                $result2 = \common\models\StudyCenterSeat::changeStatus($model->id, \common\models\Stream::STREAM_2CODE, $model->is_active, $requestModel->status);
                 
                 if($result1 && $result2){
                     //$status = ($model->is_active == ModelCache::IS_ACTIVE_YES) ? ModelCache::IS_ACTIVE_NO : ModelCache::IS_ACTIVE_YES;
-                    $model->is_active = $requestModel->study_center_status;
+                    $model->is_active = $requestModel->status;
                     $model ->status_reason_id = $requestModel->status_reason_id;
-                    if (!$model->save(TRUE, ['is_active','status_reason_id'])) {
-                        return \components\Helper::outputJsonResponse(['success' => 0]);
-                    }
+                    $studyCenterColumns = ['is_active','status_reason_id'];
                     //log
                     $log = new \common\models\StudyCenterLog;
                     $log->comments = $comments;
-                    $log->status = $requestModel->study_center_status;
+                    $log->status = $requestModel->status;
                     $log->study_center_id = $model->id;
                     $log->created_by = Yii::$app->user->id;
                     $log->save();
@@ -498,6 +514,13 @@ class StudyCenterController extends AdminController
                     return \components\Helper::outputJsonResponse(['success' => 0]);
                 }
             }
+
+            $model->status_update_inprocess = 0;
+            $studyCenterColumns[] = 'status_update_inprocess';
+            if (!$model->save(TRUE, $studyCenterColumns)) {
+                return \components\Helper::outputJsonResponse(['success' => 0]);
+            }
+
             //update requestModel
             $requestModel->is_approved = $action;
             $requestModel->modified_by = Yii::$app->user->id;

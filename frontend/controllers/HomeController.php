@@ -182,6 +182,24 @@ class HomeController extends AppController
         $this->setSuccessMessage('Reference No has been generated successfully.');
         return $this->redirect(['dashboard']);
     }
+    
+    public function actionFinalSubmitWithReferenceNo()
+    {
+        if (!empty($this->_studentModel->reference_no)) {
+            return false;
+        }
+        $studentModel = Student::findById($this->studentId, [
+            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+        ]);
+
+        $studentModel->form_step = Student::FORM_STEP_FINAL_SUBMITTED;
+        $studentModel->save(true, ['form_step']);
+
+        Student::generateReferenceNumber($this->studentId);
+        $this->setSuccessMessage('Form has been submitted successfully.');
+        return $this->redirect(['dashboard']);
+    }
+    
 
     public function actionFinalSubmit()
     {
@@ -192,7 +210,7 @@ class HomeController extends AppController
         $studentModel->form_step = Student::FORM_STEP_FINAL_SUBMITTED;
         $studentModel->save(true, ['form_step']);
 
-        $this->setSuccessMessage('Form has been has been submitted successfully.');
+        $this->setSuccessMessage('Form has been submitted successfully.');
         return $this->redirect(['dashboard']);
     }
 

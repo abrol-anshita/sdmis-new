@@ -45,6 +45,28 @@ var StudyCenterController = (function ($) {
 
         },
          inactiveSC: function () {
+            $("#fileUploadInput").change(function() {
+                filename = this.files[0].name + " (" + Math.round(this.files[0].size / 1024) + " KB" + ")";
+                $('#scFileName').html(filename);
+                console.log(filename);
+            });
+            $('#statusChangeRequestModal').find('.sc-status').change(function(){
+                var obj;
+                if ($(this).val() == 1) {
+                    obj = aiActiveStatusDropdown;
+                } else if ($(this).val() == 2) {
+                    obj = aiDissacreditStatusDropdown;
+                } else {
+                    obj = aiInactiveStatusDropdown;
+                }
+                var html = '<option value="">Select Reason</option>';
+                for (var key of Object.keys(obj)) {
+                    html += '<option value="'+key+'">'+obj[key]+'</option>';
+                }
+                $('#statusChangeRequestModal').find('.sc-reason').html(html);
+                $('#statusChangeRequestModal').find('.sc-reason').trigger("chosen:updated");
+            })
+            
             $('.updateStatus').on('click', function (e) {
                 e.preventDefault();
                 var elem = $(this);
@@ -189,6 +211,10 @@ var StudyCenterController = (function ($) {
                 var guid = elem.data('guid');
                 var status = elem.data('status');
                 var reason = elem.data('reason');
+                var sc_name = elem.data('name');
+                var ai_code = elem.data('code');
+
+                $('#titleMsg').html('Status update request for ' + sc_name + '(' + ai_code + ')')
                
                 if(typeof guid === "undefined" || guid === "") {
                     return;
@@ -204,6 +230,10 @@ var StudyCenterController = (function ($) {
                     var message = $('#statusChangeRequestModal').find('.comments').val();
                     var sc_status = $('#statusChangeRequestModal').find('.sc-status').val();
                     var sc_reason = $('#statusChangeRequestModal').find('.sc-reason').val();
+
+                    var supporting_document = $('#statusChangeRequestModal').find('#fileUploadInput')[0].files[0];
+                    console.log(supporting_document);
+                    // return;
                     
                     if (sc_status === "") {
                         $('#statusChangeRequestModal').find('.modal-body').append('<div class="alert alert-danger alert-dismissible fade in" role="alert">' +
@@ -226,12 +256,21 @@ var StudyCenterController = (function ($) {
                                 '</div>');
                         return;
                     }
+                    var formData = new FormData()
+                    formData.append('StudyCenterStatusForm[supporting_document]', supporting_document);
+                    formData.append('guid', guid);
+                    formData.append('message', message);
+                    formData.append('sc_status', sc_status);
+                    formData.append('sc_reason', sc_reason);
+                    formData.append('_csrf', yii.getCsrfToken());
                       var url = baseHttpPath + '/study-center/status-change-request';
                         $.ajax({
                             type: 'POST',
                             url: url,
                             dataType: 'json',
-                            data: {guid: guid, message : message,sc_status:sc_status,sc_reason:sc_reason, _csrf: yii.getCsrfToken()},
+                            processData: false,
+                            contentType: false,
+                            data: formData,
                             success: function (data, textStatus, jqXHR) {
                                     if (data.success == "1") {
                                         window.location.reload();
@@ -240,55 +279,11 @@ var StudyCenterController = (function ($) {
                                             message: 'Study Center Status changed successfully'
                                         });
                                     } else {
-                                            // bootbox.confirm({
-                                            // title: "Confirm",
-                                            // message: 'Study Center cannot be made inactive, need to shift students. Do you want to shift the students right now?',
-                                            // className: "modal__wrapper",
-                                            // buttons: {
-                                            //     confirm: {
-                                            //         label: 'Yes',
-                                            //         className: 'button blue small'
-                                            //     },
-                                            //     cancel: {
-                                            //         label: 'Cancel',
-                                            //         className: 'button grey small'
-                                            //     }
-                                            // },
-                                            // callback: function (result) {
-                                            //     if (result == true) {
-                                            //         var url = baseHttpPath + '/study-center/shift-students?studyCenter='+guid
-                                            //         window.location.href = url;
-                                            //         }
-                                            //     }
-                                            // });
-
-                                            bootbox.dialog({
-                                                title: "Confirm",
-                                                message: 'Study Center cannot be made inactive, need to shift students. Do you want to shift the students right now?',
-                                                className: "modal__wrapper",
-                                                buttons: {
-                                                        ok: {
-                                                            label: 'No',
-                                                            className: 'button red small',
-                                                            callback: function(){
-                                                                var url = baseHttpPath + '/study-center/active-inactive-study-center?guid='+guid
-                                                                window.location.href = url;
-                                                            }
-                                                        },
-                                                        confirm: {
-                                                            label: 'Yes',
-                                                            className: 'button blue small',
-                                                            callback: function (result) {
-                                                                var url = baseHttpPath + '/study-center/shift-students?studyCenter='+guid
-                                                                window.location.href = url;
-                                                            }
-                                                        },
-                                                        cancel: {
-                                                            label: 'Cancel',
-                                                            className: 'button grey small'
-                                                        } 
-                                                    },
-                                                });
+                                        window.location.reload();
+                                        $.fn.ShowFlashMessages({
+                                            type: 'error',
+                                            message: 'Study Center Status can not be changed'
+                                        });
                                     }
                             },
                             error: function (jqXHR, textStatus, errorThrown) {
@@ -678,6 +673,7 @@ StudyCenterController.CreateUpdate = (function ($) {
 }(jQuery));
 StudyCenterController.Listing = (function ($) {
     var attachEvents = function () {
+        alert('kkk');
         
         $('.triggerAction').on('click', function (e) {
             e.preventDefault();

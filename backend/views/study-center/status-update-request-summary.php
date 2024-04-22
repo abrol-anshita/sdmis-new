@@ -1,7 +1,7 @@
 <?php
 
 use common\models\AuthItem;
-use common\models\StudyCenterUpdateRequest;
+use common\models\StudyCenterStatus;
 use yii\helpers\Html;
 use yii\grid\GridView;
 use \yii\helpers\Url;
@@ -48,7 +48,7 @@ $this->params['breadcrumbMenu'][] = ['label' => 'New', 'icon' => 'fa fa-plus', '
         <div class="adm-c-tableGrid  adm-c-tableGrid-xs design2">
             <div class="adm-c-tableGrid__wrapper">
                 <div class="adm-c-tableGrid__wrapper__head">
-                    <?= $this->render('/study-center/partials/_search-form.php', ['model' => $searchModel]) ?>
+                    <?= $this->render('/study-center/partials/_search_status-update-request-form.php', ['model' => $searchModel]) ?>
                     <section class="adm-c-tableGrid__container">
                         <div class="table__structure table__structure-scrollable">
                             
@@ -77,7 +77,7 @@ $this->params['breadcrumbMenu'][] = ['label' => 'New', 'icon' => 'fa fa-plus', '
                                             ],
                                             [
                                                 'attribute' => 'is_approved',
-                                                'label' => 'Request Approved',
+                                                'label' => 'Request Status',
                                                 'format' => 'raw',
                                                 'filter' => false,
                                                 //'visible' => Yii::$app->user->hasMakerRole() || Yii::$app->user->hasStudyCenterAccrediationRole(),
@@ -93,18 +93,18 @@ $this->params['breadcrumbMenu'][] = ['label' => 'New', 'icon' => 'fa fa-plus', '
                                                 },
                                             ], 
                                             [
-                                                'attribute' => 'study_center_status',
-                                                'label' => 'New Study Center Status',
+                                                'attribute' => 'status',
+                                                'label' => 'Study Center Status Proposed',
                                                 'format' => 'raw',
                                                 'filter' => false,
                                                 //'visible' => Yii::$app->user->hasMakerRole() || Yii::$app->user->hasStudyCenterAccrediationRole(),
                                                 'sortLinkOptions' => ['class' => 'sort'],
                                                 'value' => function ($model) {
-                                                    if ($model->study_center_status == StudyCenterUpdateRequest::STATUS_ACTIVE) {
+                                                    if ($model->studyCenter->is_active == StudyCenterStatus::STATUS_ACTIVE) {
                                                         return "<span class='badge badge-success' ><span class='title'>Active</span></span>";
-                                                    } elseif($model->is_approved == StudyCenterUpdateRequest::STATUS_INACTIVE) {
+                                                    } elseif($model->studyCenter->is_active == StudyCenterStatus::STATUS_INACTIVE) {
                                                         return "<span class='badge badge-warning'><span class='title'>Inactive</span></span>";
-                                                    } elseif($model->is_approved == StudyCenterUpdateRequest::STATUS_DISACCREDIATED) {
+                                                    } elseif($model->studyCenter->is_active == StudyCenterStatus::STATUS_DISACCREDIATED) {
                                                         return "<span class='badge badge-danger'><span class='title'>DisAccrediated</span></span>";
                                                     }
                                                 },
@@ -126,21 +126,35 @@ $this->params['breadcrumbMenu'][] = ['label' => 'New', 'icon' => 'fa fa-plus', '
                                                 }
                                             ], 
                                             [
-                                                'attribute' => 'Study Center Code',
-                                                'label'=>'State',
+                                                'attribute' => 'code',
+                                                'label'=>'Study Center Code',
                                                 'value'=>function($model){
                                                 return isset($model->studyCenter->code) ? $model->studyCenter->code : '-';
                                                 
                                                 }
                                             ],
                                             [
-                                                'attribute' => 'Study Center',
-                                                'label'=>'District',
+                                                'attribute' => 'name',
+                                                'label'=>'Study Center',
                                                 'value'=>function($model){
                                                 return isset($model->studyCenter->name) ? strtoupper($model->studyCenter->name) : '-';
                                              
                                                 }
-                                            ],          
+                                            ],  
+                                            [
+                                                'attribute' => 'media_id',
+                                                'label'=>'Supporting Document',
+                                                "format" => 'raw',
+                                                'value'=>function($model){
+                                                    // print_r($model->media);
+                                                    if (!empty($model->media)) {
+                                                        $fileUrl = Yii::$app->amazons3->getPrivateMediaUrl($model->media->cdn_path);
+                                                        return '<a class="dropdown-item" href="javascript:void(0)" onclick="viewDocument(\''.$fileUrl.'\', \''.$model->media->media_type.'\')"><i class="icon far fa-eye"></i></a>';
+                                                    }
+                                                    
+                                                    return isset($model->media) ? strtoupper($model->studyCenter->cdn_path) : '-';
+                                                }
+                                            ],        
                                             [
                                                 'header' => 'ACTION',
                                                 'class' => 'yii\grid\ActionColumn',
@@ -149,10 +163,10 @@ $this->params['breadcrumbMenu'][] = ['label' => 'New', 'icon' => 'fa fa-plus', '
                                                 'template' => '<div class="action-bars dropdown show"><a data-toggle="dropdown" class="dropdown-toggle" href="javascript:;" aria-expanded="false"><div class="action-bars__label"> <span class="icon fa fa-cog"></span> Action</div></a><ul class="dropdown-menu dropdown-withArrow dropdown-menu-right">{approve}{reject}{view}</ul></div>',
                                                 'buttons' => [
                                                     'approve' => function ($url, $model, $key) {
-                                                        return '<li><a class="dropdown-item action-bars__link updateStatusRequestAction" href="javascript:void(0)" data-action="1" data-guid="' . $model->guid . '" data-newstatus="' .StudyCenterUpdateRequest::getStudyCenterStatusTitle($model->study_center_status). '" data-statusreason="'.$model->statusReason->name.'"><i class="fa fa-check"></i> Approve </a></li>'; 
+                                                        return '<li><a class="dropdown-item action-bars__link updateStatusRequestAction" href="javascript:void(0)" data-action="1" data-guid="' . $model->guid . '" data-newstatus="' .StudyCenterStatus::getStudyCenterStatusTitle($model->status). '" data-statusreason="'.$model->statusReason->name.'"><i class="fa fa-check"></i> Approve </a></li>'; 
                                                     },
                                                     'reject' => function ($url, $model, $key) {
-                                                        return '<li><a class="dropdown-item action-bars__link updateStatusRequestAction" href="javascript:void(0)" data-action="2" data-guid="' . $model->guid . '" data-newstatus="' .StudyCenterUpdateRequest::getStudyCenterStatusTitle($model->study_center_status). '" data-statusreason="'.$model->statusReason->name.'"><i class="fa fa-times"></i> Reject </a></li>'; 
+                                                        return '<li><a class="dropdown-item action-bars__link updateStatusRequestAction" href="javascript:void(0)" data-action="2" data-guid="' . $model->guid . '" data-newstatus="' .StudyCenterStatus::getStudyCenterStatusTitle($model->status). '" data-statusreason="'.$model->statusReason->name.'"><i class="fa fa-times"></i> Reject </a></li>'; 
                                                     },
                                                     'view' => function ($url, $model, $key) {
                                                         return '<li><a class="dropdown-item action-bars__link view" href="' . yii\helpers\Url::toRoute(['study-center/view-status-update-request', 'guid' => $model->guid]) . '" target="_blank"><i class="fa fa-eye"></i> View </a></li>';
@@ -178,3 +192,4 @@ $this->params['breadcrumbMenu'][] = ['label' => 'New', 'icon' => 'fa fa-plus', '
         </div>
 </div>
 <?= $this->render('partials/_sc-status-update-request-action-modal.php') ?>
+<?= $this->render('partials/_study-center-status-document-modal.php')?>

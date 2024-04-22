@@ -18,6 +18,7 @@ use common\models\StudentSubject;
 use frontend\controllers\AppController;
 use yii\helpers\Url;
 use components\Helper;
+use components\Security;
 
 /**
  * Description of ObeRegistrationController
@@ -460,8 +461,8 @@ class ObeRegistrationController extends AppController
 
         return [
             'status' => 1,
-            'emailOtpId' => !empty($otpLogModel->id) ? $otpLogModel->id : 0,
-            'mobileOtpId' => !empty($mobileOtpModel->id) ? $mobileOtpModel->id : 0
+            'emailOtpId' => !empty($otpLogModel->id) ? base64_encode($otpLogModel->id) : 0,
+            'mobileOtpId' => !empty($mobileOtpModel->id) ? base64_encode($mobileOtpModel->id) : 0,
         ];
     }
 
@@ -476,9 +477,10 @@ class ObeRegistrationController extends AppController
             Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             $data = [];
             if (!empty($postData['emailOtp'])) {
+               $emailOtpId = Security::cryptoAesDecrypt($postData['emailOtpId'],Yii::$app->params['hashKey']);
                 $params = [
-                    'id' => $postData['emailOtpId'],
-                    'otp' => $postData['emailOtp'],
+                    'id' => base64_decode($emailOtpId),
+                    'otp' => Security::cryptoAesDecrypt($postData['emailOtp'],Yii::$app->params['hashKey']),
                     'type' => \common\models\OtpLogs::EMAIL_OTP,
                     'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
                     'isVerified' => \common\models\OtpLogs::NOT_VERIFIED
@@ -493,9 +495,10 @@ class ObeRegistrationController extends AppController
             }
 
             if (!empty($postData['mobileOtp'])) {
+                $mobileOtpId = Security::cryptoAesDecrypt($postData['mobileOtpId'],Yii::$app->params['hashKey']);
                 $params = [
-                    'id' => $postData['mobileOtpId'],
-                    'otp' => $postData['mobileOtp'],
+                    'id' => base64_decode($mobileOtpId),
+                    'otp' => Security::cryptoAesDecrypt($postData['mobileOtp'],Yii::$app->params['hashKey']),
                     'type' => \common\models\OtpLogs::MOBILE_OTP,
                     'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
                     'isVerified' => \common\models\OtpLogs::NOT_VERIFIED
