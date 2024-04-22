@@ -22,4 +22,10 @@ class CronController extends Controller
 
         return $behaviors;
     }
+
+    public function actionTest()
+    {
+        echo json_encode(['a' => 'b']);die;
+        echo 'TEST';exit;
+    }
 }

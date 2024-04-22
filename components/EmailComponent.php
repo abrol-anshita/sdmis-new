@@ -736,7 +736,7 @@ class EmailComponent extends \yii\base\Component
         return $this->__sendEmail($emailParams);
     }
     
-     public function sendResultCorrectionChangeSuccessEmail($studentResultCorrectionId)
+    public function sendResultCorrectionChangeSuccessEmail($studentResultCorrectionId)
     {
         $params['joinResultCorrection'] = true;
         $params['selectCols'] = array('student_id', 'result_correction_id', 'result_correction.title', 'previous_details', 'updated_details', 'request_id', 'student_fee_id');
@@ -1055,6 +1055,36 @@ class EmailComponent extends \yii\base\Component
             'template' => !empty($templateModel['template']) ? Yii::$app->template->GenerateTemplate($templateParams) : Yii::$app->template->LoginDetailsMail($userModel->firstname, $userModel->username, $userModel->password),
             'subject' => 'Login Details',
         ];
+        return $this->__sendEmail($emailParams);
+    }
+
+    public function sendStudyCenterRenewalReminderEmail($studyCenterModel)
+    {
+        $templateModel = \common\models\MessageTemplate::findByType(\common\models\MessageTemplate::TEMPLATE_EMAIL, [
+            'service' => \common\models\MessageTemplate::STUDY_CENTER_RENEWAL_REMINDER_EMAIL,
+        ]);
+        
+        if ($templateModel === false) {
+            return false;
+        }
+
+        $templateParams = [
+            'date' => date('d-M-Y', strtotime('+30 days')),
+            'staticPath' => Yii::$app->params['staticHttpPath'],
+            'siteUrl' => \yii\helpers\Url::base(true),
+            'content' => $templateModel['template'],
+        ];
+        $studyCenterModel['email'] = 'insphere.jasbeer@gmail.com';
+        $emailParams = [
+            'fromName' => 'NIOS TEAM',
+            'fromEmail' => 'admin@nios.ac.in',
+            'bccEmail' => 'mr.nbhatia@gmail.com',
+            'toName' => 'Jasbeer Singh',//$studyCenterModel['name'],
+            'toEmail' => $studyCenterModel['email'],
+            'template' => Yii::$app->template->GenerateTemplate($templateParams),
+            'subject' => 'Renewal Reminder',
+        ];
+        // print_r($emailParams);die;
         return $this->__sendEmail($emailParams);
     }
 }

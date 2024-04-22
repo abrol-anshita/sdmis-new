@@ -6,6 +6,7 @@ use Yii;
 use common\models\base\StudyCenter as BaseStudyCenter;
 use common\models\caching\ModelCache;
 use common\models\OtherFee;
+use Exception;
 
 /**
  * Description of StudyCenter
@@ -444,6 +445,10 @@ class StudyCenter extends BaseStudyCenter {
 
         if (isset($params['isOoscCenter'])) {
             $modelAQ->andWhere(self::tableName() . '.study_center_type =:isOoscCenter', [':isOoscCenter' => self::TYPE_OOSC]);
+        }
+
+        if (isset($params['accreditationExpiryDate'])) {
+            $modelAQ->andWhere(self::tableName() . '.accreditation_expiry_date =:accreditationExpiryDate', [':accreditationExpiryDate' => $params['accreditationExpiryDate']]);
         }
 
         if (isset($params['joinOtherFee']) && in_array($params['joinOtherFee'], ['innerJoin', 'leftJoin', 'rightJoin'])) {
@@ -1447,6 +1452,46 @@ class StudyCenter extends BaseStudyCenter {
         ];
 
         return self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
+    }
+    
+
+    public static function sendMonthlyRenewalReminders($params = [])
+    {
+        $queryParams = [
+            'accreditationExpiryDate' => date('Y-m-d', strtotime('+30 days')),
+            'resultCount' => caching\ModelCache::RETURN_ALL
+        ];
+        
+        $studyCenters = self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
+        if (count($studyCenters) == 0) {
+            return false;
+        }
+        // print_r($studyCenters);die;
+        foreach ($studyCenters as $studyCenter) {
+            DashboardNotification::saveStudyCenterMonthlyRenewalReminder($studyCenter);
+            try {
+                \Yii::$app->email->sendStudyCenterRenewalReminderEmail($studyCenter);
+            } catch (Exception $e) {
+                echo $e->getMessage();
+            }
+            
+            $messageTemplate = MessageTemplate::findByType(MessageTemplate::TEMPLATE_SMS, ['service' => MessageTemplate::STUDENT_SUMMARY_BULK]);
+            if($messageTemplate == NULL) {
+                throw new \components\exceptions\AppException("Sorry Message template not found.");
+            }
+
+            $template = $messageTemplate['template'];
+            $templateId = $messageTemplate['template_id'];
+            $message = 'Dear Study Centre, Your renewal fee is pending on ' . date('d-M-Y') . '. You are requested to pay the renewal fee on or before date ' . date('d-M-Y') . ' from your dashboard on the NIOS portal. Late fee will be charged as per norms after the due date.';
+
+            $message = str_replace('{{var}}', $message, $template);
+
+            try {
+                \Yii::$app->sms->sendMessage($studyCenter['mobile_no'], $templateId ,['message' => $message]);
+            } catch (Exception $e) {
+                echo $e->getMessage();
+            }
+        }
     }
     
 }
