@@ -25,9 +25,7 @@ class StudentConnectionController extends AdminController
         if (!Yii::$app->user->hasModulePermission(AuthItem::STUDENT_CONNECTION)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
-        if (!Yii::$app->user->hasAdminRole()) {
-            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
-        }
+        
         return parent::beforeAction($action);
     }
     

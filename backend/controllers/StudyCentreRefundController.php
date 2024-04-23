@@ -14,9 +14,7 @@ class StudyCentreRefundController extends AdminController
 {
     public function beforeAction($action)
     {
-        // if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasAccountantRole() && !Yii::$app->user->hasAccountsMakerRole()) {
-        //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
-        // }
+        
         if (!Yii::$app->user->hasModulePermission(AuthItem::STUDY_CENTRE_REFUND)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
@@ -114,9 +112,7 @@ class StudyCentreRefundController extends AdminController
 
     public function actionSummary()
     {
-        // if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasAccountsMakerRole()) {
-        //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
-        // }
+        
         if (!Yii::$app->user->can(AuthItem::STUDY_CENTRE_REFUND_SUMMARY)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
@@ -153,9 +149,7 @@ class StudyCentreRefundController extends AdminController
 
     public function actionProcess()
     {
-        // if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasAccountsMakerRole()) {
-        //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
-        // }
+        
         if (!Yii::$app->user->can(AuthItem::STUDY_CENTRE_REFUND_PROCESS)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }

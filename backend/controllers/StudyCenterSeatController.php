@@ -17,9 +17,7 @@ class StudyCenterSeatController extends AdminController
     protected $regionalCode = NULL;
     public function beforeAction($action)
     {
-        // if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasMakerRole() && !Yii::$app->user->hasRegionalCenterRole() && !Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasStudyCenterAccrediationRole()){
-        //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
-        // }
+        
         if (!Yii::$app->user->hasModulePermission(AuthItem::STUDY_CENTRE_SEAT)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
@@ -34,14 +32,7 @@ class StudyCenterSeatController extends AdminController
         return parent::beforeAction($action);
     }
 
-    // public function beforeAction($action)
-    // {
-    //     if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasMakerRole()) {
-    //         throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
-    //     }
-
-    //     return parent::beforeAction($action);
-    // }
+    
 
     public function actionIndex($studyCenterId)
     {
@@ -111,9 +102,9 @@ class StudyCenterSeatController extends AdminController
 
     private function __validateAccess($model)
     {
-        if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasStudyCenterAccrediationRole()) {
-            return true;
-        }
+        // if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasStudyCenterAccrediationRole()) {
+        //     return true;
+        // }
 
         if (Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole()) {
             $userConnection = \common\models\UserConnection::findByUserId(Yii::$app->user->id);

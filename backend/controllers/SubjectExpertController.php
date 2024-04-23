@@ -19,9 +19,7 @@ class SubjectExpertController extends AdminController
     protected $studyCenterId;
     public function beforeAction($action)
     {      
-        // if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasRegionalCenterRole() && !Yii::$app->user->hasStudyCenterRole() && !Yii::$app->user->hasVerifierRole() && !Yii::$app->user->hasMakerRole()) {
-        //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
-        // }
+        
         if (!Yii::$app->user->hasModulePermission(AuthItem::SUBJECT_EXPERT)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }

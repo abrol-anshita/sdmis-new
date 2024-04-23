@@ -23,16 +23,16 @@ class StudentEserviceController extends AdminController
     public function beforeAction($action)
     {
         //This is use in ajax calls
-        $allowActions = [];
+        //$allowActions = [];
         if (!Yii::$app->user->hasModulePermission(AuthItem::STUDENT_ESERVICE)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
-        if (Yii::$app->user->hasStudentEserviceViewerRole()) {
-            $allowActions = ['call-student', 'index', 'view', 'history', 'export-eservice', 'print-form', 'export-address-eservice','send-message'];
-        }
-        if (count($allowActions) > 0 && !\yii\helpers\ArrayHelper::isIn($action->id, $allowActions)) {
-            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
-        }
+        // if (Yii::$app->user->hasStudentEserviceViewerRole()) {
+        //     $allowActions = ['call-student', 'index', 'view', 'history', 'export-eservice', 'print-form', 'export-address-eservice','send-message'];
+        // }
+        // if (count($allowActions) > 0 && !\yii\helpers\ArrayHelper::isIn($action->id, $allowActions)) {
+        //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        // }
         return parent::beforeAction($action);
     }
       
@@ -137,9 +137,9 @@ class StudentEserviceController extends AdminController
             throw new \components\exceptions\AppException("Eservice reject request reason can not be empty.");
         }
 
-        if (!Yii::$app->user->hasMakerRole() && !Yii::$app->user->hasOnDemandMakerRole() && !Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasVerifierRole() && !Yii::$app->user->hasOnDemandCheckerRole() && !Yii::$app->user->hasStudentEserviceMakerRole() && !Yii::$app->user->hasStudentEserviceVerifierRole() && !Yii::$app->user->hasStudentEserviceApproverRole() && !Yii::$app->user->hasAsstSSSRole() && !Yii::$app->user->hasSOSSSRole() && !Yii::$app->user->hasJDSSSRole()) {
-            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
-        }
+        // if (!Yii::$app->user->hasMakerRole() && !Yii::$app->user->hasOnDemandMakerRole() && !Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasVerifierRole() && !Yii::$app->user->hasOnDemandCheckerRole() && !Yii::$app->user->hasStudentEserviceMakerRole() && !Yii::$app->user->hasStudentEserviceVerifierRole() && !Yii::$app->user->hasStudentEserviceApproverRole() && !Yii::$app->user->hasAsstSSSRole() && !Yii::$app->user->hasSOSSSRole() && !Yii::$app->user->hasJDSSSRole()) {
+        //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
+        // }
 
         $model = $this->findByModel($postParams['requestGuid']);
         // $this->__validateAccess($model);
@@ -201,9 +201,9 @@ class StudentEserviceController extends AdminController
             throw new \components\exceptions\AppException("Eservice reject request reason can not be empty.");
         }
 
-        if (!Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasAdminRole()) {
-            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
-        }
+        // if (!Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasAdminRole()) {
+        //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
+        // }
 
         $model = $this->findByModel($postParams['requestGuid']);
         // $this->__validateAccess($model);
@@ -283,11 +283,11 @@ class StudentEserviceController extends AdminController
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
 
-       if (!Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasOnDemandMakerRole() && !Yii::$app->user->hasStudentEserviceMakerRole() && !Yii::$app->user->hasStudentEserviceApproverRole()
-       && !Yii::$app->user->hasEvalApproverRole()
-       ) {
-           throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
-       }
+    //    if (!Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasOnDemandMakerRole() && !Yii::$app->user->hasStudentEserviceMakerRole() && !Yii::$app->user->hasStudentEserviceApproverRole()
+    //    && !Yii::$app->user->hasEvalApproverRole()
+    //    ) {
+    //        throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
+    //    }
 
         $model = $this->findByModel($postParams['requestGuid']);
         if ($model->status == StudentEservice::STATUS_REJECTED) {
@@ -351,11 +351,11 @@ class StudentEserviceController extends AdminController
             }
         }
 
-        if (!Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasOnDemandMakerRole() && !Yii::$app->user->hasStudentEserviceMakerRole() && !Yii::$app->user->hasStudentEserviceApproverRole()
-        // && !Yii::$app->user->hasEvalApproverRole()
-        ) {
-            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
-        }
+        // if (!Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasOnDemandMakerRole() && !Yii::$app->user->hasStudentEserviceMakerRole() && !Yii::$app->user->hasStudentEserviceApproverRole()
+        // // && !Yii::$app->user->hasEvalApproverRole()
+        // ) {
+        //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
+        // }
 
         $studentModal= \common\models\Student::findById($model->student_id, [
                     'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
@@ -428,9 +428,9 @@ class StudentEserviceController extends AdminController
         $requestGuid = $postParams['requestGuid'];
 
         $status = StudentEservice::STATUS_VERIFIED;
-        if (!Yii::$app->user->hasMakerRole() && !Yii::$app->user->hasOnDemandMakerRole() && !Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasVerifierRole() && !Yii::$app->user->hasOnDemandCheckerRole() && !Yii::$app->user->hasStudentEserviceMakerRole() && !Yii::$app->user->hasStudentEserviceVerifierRole() && !Yii::$app->user->hasStudentEserviceApproverRole()) {
-            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
-        }
+        // if (!Yii::$app->user->hasMakerRole() && !Yii::$app->user->hasOnDemandMakerRole() && !Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasVerifierRole() && !Yii::$app->user->hasOnDemandCheckerRole() && !Yii::$app->user->hasStudentEserviceMakerRole() && !Yii::$app->user->hasStudentEserviceVerifierRole() && !Yii::$app->user->hasStudentEserviceApproverRole()) {
+        //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
+        // }
 
         $model = $this->findByModel($postParams['requestGuid']);
         $studentModal= \common\models\Student::findById($model->student_id);
@@ -536,10 +536,10 @@ class StudentEserviceController extends AdminController
         }
         $status = StudentEservice::STATUS_REVERIFIED;
         $comments = $postParams['comments'];
-        if (
-                !Yii::$app->user->hasAsstSSSRole() && !Yii::$app->user->hasStudentEserviceApproverRole() && !Yii::$app->user->hasAdminRole()) {
-            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
-        }
+        // if (
+        //         !Yii::$app->user->hasAsstSSSRole() && !Yii::$app->user->hasStudentEserviceApproverRole() && !Yii::$app->user->hasAdminRole()) {
+        //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
+        // }
 
         $model = $this->findByModel($postParams['requestGuid']);
         //$this->__validateAccess($model);
@@ -580,10 +580,10 @@ class StudentEserviceController extends AdminController
         $status = StudentEservice::STATUS_FINALVERIFIED;
         $comments = $postParams['comments'];
 
-        if (
-                !Yii::$app->user->hasSOSSSRole() && !Yii::$app->user->hasStudentEserviceApproverRole() && !Yii::$app->user->hasAdminRole()) {
-            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
-        }
+        // if (
+        //         !Yii::$app->user->hasSOSSSRole() && !Yii::$app->user->hasStudentEserviceApproverRole() && !Yii::$app->user->hasAdminRole()) {
+        //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
+        // }
 
         $model = $this->findByModel($postParams['requestGuid']);
         //$this->__validateAccess($model);
@@ -621,10 +621,10 @@ class StudentEserviceController extends AdminController
         $status = StudentEservice::STATUS_FORWARDED;
         $comments = $postParams['comments'];
 
-        if (
-                !Yii::$app->user->hasJDSSSRole() && !Yii::$app->user->hasStudentEserviceApproverRole() && !Yii::$app->user->hasAdminRole()) {
-            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
-        }
+        // if (
+        //         !Yii::$app->user->hasJDSSSRole() && !Yii::$app->user->hasStudentEserviceApproverRole() && !Yii::$app->user->hasAdminRole()) {
+        //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
+        // }
 
         $model = $this->findByModel($postParams['requestGuid']);
         //$this->__validateAccess($model);
@@ -1356,10 +1356,10 @@ class StudentEserviceController extends AdminController
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         
-       if (!Yii::$app->user->hasAdminRole()
-               && !Yii::$app->user->hasSubAdminRole()) {
-           throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
-       }
+        //    if (!Yii::$app->user->hasAdminRole()
+        //            && !Yii::$app->user->hasSubAdminRole()) {
+        //        throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
+        //    }
 
         ini_set('memory_limit', '-1');
         set_time_limit(-1);
@@ -1403,10 +1403,10 @@ class StudentEserviceController extends AdminController
         if (!Yii::$app->user->can(AuthItem::EXPORT_ADDRESS_ESERVICE)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
-        if (!Yii::$app->user->hasAdminRole()
-                && !Yii::$app->user->hasSubAdminRole() &&  !Yii::$app->user->hasStudentEserviceViewerRole()) {
-            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
-        }
+        // if (!Yii::$app->user->hasAdminRole()
+        //         && !Yii::$app->user->hasSubAdminRole() &&  !Yii::$app->user->hasStudentEserviceViewerRole()) {
+        //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
+        // }
 
         ini_set('memory_limit', '-1');
         set_time_limit(-1);
@@ -1458,10 +1458,10 @@ class StudentEserviceController extends AdminController
         }
         $postParams = Yii::$app->request->post();
 
-        if (!Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasStudentEserviceApproverRole()
-        ) {
-            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
-        }
+        // if (!Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasStudentEserviceApproverRole()
+        // ) {
+        //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
+        // }
         if (!isset($postParams['students']) || empty($postParams['students'])) {
             throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
         }
@@ -1545,9 +1545,9 @@ class StudentEserviceController extends AdminController
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         
-        if (!Yii::$app->user->hasMakerRole() && !Yii::$app->user->hasOnDemandMakerRole() && !Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasVerifierRole() && !Yii::$app->user->hasOnDemandCheckerRole() && !Yii::$app->user->hasStudentEserviceMakerRole() && !Yii::$app->user->hasStudentEserviceVerifierRole() && !Yii::$app->user->hasStudentEserviceApproverRole() && !Yii::$app->user->hasAsstSSSRole() && !Yii::$app->user->hasSOSSSRole()) {
-            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
-        }
+        // if (!Yii::$app->user->hasMakerRole() && !Yii::$app->user->hasOnDemandMakerRole() && !Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasVerifierRole() && !Yii::$app->user->hasOnDemandCheckerRole() && !Yii::$app->user->hasStudentEserviceMakerRole() && !Yii::$app->user->hasStudentEserviceVerifierRole() && !Yii::$app->user->hasStudentEserviceApproverRole() && !Yii::$app->user->hasAsstSSSRole() && !Yii::$app->user->hasSOSSSRole()) {
+        //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
+        // }
         $postParams = Yii::$app->request->post();
         if (!isset($postParams['students']) || empty($postParams['students'])) {
             throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
