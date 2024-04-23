@@ -143,7 +143,7 @@ $tocStatusList = common\models\StudentPreviousSubject::getTocStatusDropdown();
                                             </li>
                                         <?php else: ?>
                                             <?php 
-                                                $shuffledPGArr = [\common\models\StudentFee::PAYMENT_MODE_UBI,\common\models\StudentFee::PAYMENT_MODE_IDBI,\common\models\StudentFee::PAYMENT_MODE_HDFC, \common\models\StudentFee::PAYMENT_MODE_CSC_WALLET];
+                                                $shuffledPGArr = [\common\models\StudentFee::PAYMENT_MODE_UBI,\common\models\StudentFee::PAYMENT_MODE_IDBI,\common\models\StudentFee::PAYMENT_MODE_HDFC, \common\models\StudentFee::PAYMENT_MODE_ICICI];
                                                 shuffle($shuffledPGArr);
                                             ?>
                                             <?php foreach($shuffledPGArr as $sk=>$shuffledPG): ?>
