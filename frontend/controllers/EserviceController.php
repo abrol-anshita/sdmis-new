@@ -566,7 +566,13 @@ class EserviceController extends AppController
                         $eserviceFees = Eservice::calculateEserviceFees($eserviceId, $noOfUnits, NULL, [
                             'studentModel' => $this->_studentModel
                         ]);
-        
+
+                        // if foreign student and paying with INR, setting 'inr' flag in session for basePayment Eservice payment initTransaction
+                        // to sent the converted payment amount in INR
+                        if($this->_studentModel['admission_type'] == Student::ADMISSION_TYPE_FOREIGN && isset($postParams['inr'])){
+                            $params['inr'] = true;
+                        }
+
                         // Save Student Fee & Student Fee Detail
                         $feesData = $eserviceFees;
                         $feesData[\common\models\FeeDetail::CORRECTION_FEE] = $eserviceFees['eservice_fee'];
