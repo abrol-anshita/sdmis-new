@@ -92,6 +92,7 @@ class EserviceController extends AppController
             throw new \components\exceptions\AppException('Not Eligible to add more subjects');
         }
         $temp = array();
+        $noOfUnits = 1;
         if (Yii::$app->request->isPost) {
             
             $otpValidation = self::checkForOtpBypass();
@@ -131,7 +132,7 @@ class EserviceController extends AppController
     //                return $this->redirect(\yii\helpers\Url::toRoute(['eservice/add-subject?guid='.$guid]));
     //            }
                 
-                $noOfUnits = 1;
+                // $noOfUnits = 1; // commented as moved above
 
                 $eserviceFees = Eservice::calculateEserviceFees($eserviceId, $noOfUnits, NULL, [
                             'studentModel' => $this->_studentModel
@@ -158,10 +159,19 @@ class EserviceController extends AppController
                 $feesData['totalFees'] = $eserviceFees['totalFees'];
                 $feesData[\common\models\FeeDetail::ADD_SUBJECT] = $eserviceFees['eservice_fee'];
                 // Saving in EserviceDetails in Session
+                $params = [];
                 $temp = array();
                 $temp['eservice_id'] = $eserviceId;
                 $temp['student_id'] = Yii::$app->student->identity->id;
                 $temp['updated_details'] = $subject_code;
+
+                // if foreign student and paying with INR, setting 'inr' flag in session for basePayment Eservice payment initTransaction
+                // to sent the converted payment amount in INR
+                if($this->_studentModel['admission_type'] == Student::ADMISSION_TYPE_FOREIGN && !empty($postParams['inr'])){
+                    $this->addInParams($params,['inr' => 1]);
+                    // $this->addInParams($temp,['paid_in_inr' => 1]); // to mark if is paid in INR uncomment if required 
+                }
+
                 $studentEservices[] = $temp;
                 $feesData['otherDetails'] = json_encode($studentEservices);
                 $feesData['eserviceId'] = $eserviceId;
@@ -183,6 +193,11 @@ class EserviceController extends AppController
                     $this->redirect('/payment/payu/eservice');
                 }
             }
+        } else {
+            // to show value in INR for Foreign Student only before submit 
+            if(Yii::$app->student->identity->admission_type == Student::ADMISSION_TYPE_FOREIGN){
+                $eserviceFees = $this->getServiceFee($eserviceModel['id'], $noOfUnits);
+            }
         }
         return $this->render('add-subject', [
                     'previousSubjects' => $previousSubjects,
@@ -191,6 +206,7 @@ class EserviceController extends AppController
                     'registeredSubjects' => $registeredSubjects,
                     'mobile_no' => $mobileNo,
                     'email' => $email,
+                    'eserviceFees' => isset($eserviceFees) ? $eserviceFees : [],
                     'eserviceModel' => $eserviceModel
         ]);
     }
@@ -1895,6 +1911,7 @@ class EserviceController extends AppController
         }
         $tocSubjectsCount = count($previousSubjects);
         $existingSubjectsCount = count($alreadyRegisteredSubjects);
+        $noOfUnits = 1;
         if (Yii::$app->request->isPost) {
 
             $otpValidation = self::checkForOtpBypass();
@@ -1930,7 +1947,7 @@ class EserviceController extends AppController
                     return $this->redirect(\yii\helpers\Url::toRoute(['eservice/change-subject?guid='.$guid]));
                 }
                 
-                $noOfUnits = 1;
+                // $noOfUnits = 1; // commented as moved above 
                 $eserviceFees = Eservice::calculateEserviceFees($eserviceId, $noOfUnits, NULL, [
                             'studentModel' => $this->_studentModel
                         ]);
@@ -1945,12 +1962,21 @@ class EserviceController extends AppController
                     $this->setErrorMessage('Not Eligible for Change');
                     return $this->redirect(\yii\helpers\Url::toRoute(['eservice/change-subject?guid='.$guid]));
                 }
+                $params = [];
                 $arr = array();
                 $arr['eservice_id'] = $eserviceId;
                 $arr['student_id'] = $this->studentId;
                 $arr['updated_details'] = $newSubjectCode;
                 $arr['previous_details'] = $previousSubjectCode;
                 $arr['comments'] = $previousSubject['result'];
+
+                // if foreign student and paying with INR, setting 'inr' flag in session for basePayment Eservice payment initTransaction
+                // to sent the converted payment amount in INR
+                if($this->_studentModel['admission_type'] == Student::ADMISSION_TYPE_FOREIGN && !empty($postParams['inr'])){
+                    $this->addInParams($params,['inr' => 1]);
+                    // $this->addInParams($arr,['paid_in_inr' => 1]); // to mark if is paid in INR uncomment if required 
+                }
+                
                 $studentEservices[] = $arr;
                 
                 $feesData['otherDetails'] = json_encode($studentEservices);
@@ -1973,6 +1999,11 @@ class EserviceController extends AppController
                     $this->redirect('/payment/payu/eservice');
                 }
             }
+        } else {
+            // to show value in INR for Foreign Student only before submit 
+            if(Yii::$app->student->identity->admission_type == Student::ADMISSION_TYPE_FOREIGN){
+                $eserviceFees = $this->getServiceFee($eserviceModel['id'], $noOfUnits);
+            }
         }
         return $this->render('change-subject', [
                     'subjects' => $alreadyRegisteredSubjects,
@@ -1983,6 +2014,7 @@ class EserviceController extends AppController
                     'mobile_no' => $mobileNo,
                     'email' => $email,
                     'eserviceModel' => $eserviceModel,
+                    'eserviceFees' => isset($eserviceFees) ? $eserviceFees : [],
                     'studentId' =>$this->studentId
         ]);
     }
