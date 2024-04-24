@@ -521,6 +521,7 @@ class EserviceController extends AppController
             $label = "Valid Document issued by concerned authority as per Notification";
         }
         $model = new \frontend\models\eservices\CorrectionForm;
+        $noOfUnits = 1;
         if (Yii::$app->request->isPost && $model->load(Yii::$app->request->post()) && $model->validate() && $model->validateCorrection()) {
             
             $otpValidation = self::checkForOtpBypass();
@@ -541,7 +542,7 @@ class EserviceController extends AppController
                         $document3  = $model->uploadPhotoIdentity();
                     }
                     
-                if(in_array($eserviceModel['id'], [Eservice::NAME_CORRECTION, Eservice::FATHER_NAME_CORRECTION, Eservice::MOTHER_NAME_CORRECTION])){
+                    if(in_array($eserviceModel['id'], [Eservice::NAME_CORRECTION, Eservice::FATHER_NAME_CORRECTION, Eservice::MOTHER_NAME_CORRECTION])){
                         $model->supporting_document_2 = UploadedFile::getInstance($model, 'supporting_document_2');
                         $document2 = $model->uploadNewspaper();
                     }
@@ -549,7 +550,7 @@ class EserviceController extends AppController
                 
                     if($media_id > 0){
                         $eserviceId = $model->correction_type;
-                        $noOfUnits = 1;
+                        // $noOfUnits = 1; // commented as already defined above
                         $params = [];
                         $comments = '';
                         if($eserviceId == Eservice::NAME_CHANGE){
@@ -603,6 +604,13 @@ class EserviceController extends AppController
             }
             
             $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
+        } else {
+            // to show value in INR for Foreign Student only before submit 
+            if(Yii::$app->student->identity->admission_type == Student::ADMISSION_TYPE_FOREIGN){
+                $eserviceFees = Eservice::calculateEserviceFees($eserviceModel['id'], $noOfUnits, NULL, [
+                    'studentModel' => $this->_studentModel
+                ]);
+            }
         }
         return $this->render('correction', [
                     'model' => $model,
@@ -613,6 +621,7 @@ class EserviceController extends AppController
                     'documentLabel' => $label,
                     'mobile_no' => $mobile_no,
                     'email' => $email,
+                    'eserviceFees' => isset($eserviceFees) ? $eserviceFees : [],
                     'eserviceModel' => $eserviceModel
                     
         ]);
