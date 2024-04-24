@@ -14,18 +14,22 @@ class Eservice extends BaseEservice {
 
     const ADMISSION = 1;
     const EXAMINATION = 2;
+
     const ADD_SUBJECT = 1;
     const PASS_CERTIFICATE = 2;
     const PROVISIONAL_CERTIFICATE = 3;
     const MIGRATION_CERTIFICATE = 4;
     const MARK_SHEET = 5;
     const IDENTITY_CARD = 6;
+
     const DELIVERY_BY_HAND = 1;
     const DELIVERY_BY_POST = 2;
+    
     const POSTAL_FEE = 50;
     const TRANSCRIPT_POSTAL_FEE = 1250;
     const APPLICATION_FEE = 50;
     const INTERNATIONAL_APPLICATION_FEE = 20;
+    
     const NAME_CORRECTION = 7;
     const NAME_CHANGE = 8;
     const FATHER_NAME_CORRECTION = 9;
@@ -737,6 +741,18 @@ class Eservice extends BaseEservice {
             Eservice::MARK_SHEET,
             Eservice::CHANGE_MOBILE_NUMBER
         ];
+    }
+
+    public static function eservicePaymentMethods()
+    {
+        $paymentOptions = [
+            \common\models\StudentFee::PAYMENT_MODE_UBI,
+            \common\models\StudentFee::PAYMENT_MODE_BOI,
+            \common\models\StudentFee::PAYMENT_MODE_HDFC,
+            \common\models\StudentFee::PAYMENT_MODE_ICICI
+        ];
+        shuffle($paymentOptions);
+        return $paymentOptions;
     }
     
 }

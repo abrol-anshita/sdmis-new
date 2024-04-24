@@ -567,12 +567,6 @@ class EserviceController extends AppController
                             'studentModel' => $this->_studentModel
                         ]);
 
-                        // if foreign student and paying with INR, setting 'inr' flag in session for basePayment Eservice payment initTransaction
-                        // to sent the converted payment amount in INR
-                        if($this->_studentModel['admission_type'] == Student::ADMISSION_TYPE_FOREIGN && isset($postParams['inr'])){
-                            $params['inr'] = true;
-                        }
-
                         // Save Student Fee & Student Fee Detail
                         $feesData = $eserviceFees;
                         $feesData[\common\models\FeeDetail::CORRECTION_FEE] = $eserviceFees['eservice_fee'];
@@ -584,6 +578,14 @@ class EserviceController extends AppController
                         $temp['media_id'] = $media_id;
                         $temp['previous_details'] = $postParams['CorrectionForm']['previous_details'];
                         $temp['updated_details'] = $postParams['CorrectionForm']['new_details'];
+
+                        // if foreign student and paying with INR, setting 'inr' flag in session for basePayment Eservice payment initTransaction
+                        // to sent the converted payment amount in INR
+                        if($this->_studentModel['admission_type'] == Student::ADMISSION_TYPE_FOREIGN && !empty($postParams['inr'])){
+                            $this->addInParams($params,['inr' => 1]);
+                            // $this->addInParams($temp,['paid_in_inr' => 1]); // to mark if is paid in INR uncomment if required 
+                        }
+
                         $studentEservices[] = $temp;
                         
                         $feesData['otherDetails'] = json_encode($studentEservices);
@@ -613,9 +615,7 @@ class EserviceController extends AppController
         } else {
             // to show value in INR for Foreign Student only before submit 
             if(Yii::$app->student->identity->admission_type == Student::ADMISSION_TYPE_FOREIGN){
-                $eserviceFees = Eservice::calculateEserviceFees($eserviceModel['id'], $noOfUnits, NULL, [
-                    'studentModel' => $this->_studentModel
-                ]);
+                $eserviceFees = $this->getServiceFee($eserviceModel['id'], $noOfUnits);
             }
         }
         return $this->render('correction', [
@@ -1139,6 +1139,7 @@ class EserviceController extends AppController
         $label2 = 'Sworn Affidavit on a non-judicial stamp paper'; 
         
         $model = new \frontend\models\eservices\DobCorrectionForm;
+        $noOfUnits = 1;
         if (Yii::$app->request->isPost && $model->load(Yii::$app->request->post()) && $model->validate() && $model->validateCorrection()) {
             $otpValidation = self::checkForOtpBypass();
             if($otpValidation == true){
@@ -1156,7 +1157,7 @@ class EserviceController extends AppController
                         $postParams['CorrectionForm']['supporting_document_2'] = $document2;
                         $comments = json_encode($postParams['CorrectionForm']);
                         $eserviceId = $model->correction_type;
-                        $noOfUnits = 1;
+                        // $noOfUnits = 1;// commented as variable moved above 
                         $params = [];
                         $studentData = [];
 
@@ -1175,6 +1176,14 @@ class EserviceController extends AppController
                         $temp['comments'] = $comments;
                         $temp['previous_details'] = $postParams['DobCorrectionForm']['previous_details'];
                         $temp['updated_details'] = $postParams['DobCorrectionForm']['new_details'];
+
+                        // if foreign student and paying with INR, setting 'inr' flag in session for basePayment Eservice payment initTransaction
+                        // to sent the converted payment amount in INR
+                        if($this->_studentModel['admission_type'] == Student::ADMISSION_TYPE_FOREIGN && !empty($postParams['inr'])){
+                            $this->addInParams($params,['inr' => 1]);
+                            // $this->addInParams($temp,['paid_in_inr' => 1]); // to mark if is paid in INR uncomment if required 
+                        }
+                        
                         $studentEservices[] = $temp;
                         
                         $feesData['otherDetails'] = json_encode($studentEservices);
@@ -1199,7 +1208,13 @@ class EserviceController extends AppController
                 }
             }
             $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
+        } else {
+            // to show value in INR for Foreign Student only before submit 
+            if(Yii::$app->student->identity->admission_type == Student::ADMISSION_TYPE_FOREIGN){
+                $eserviceFees = $this->getServiceFee($eserviceModel['id'], $noOfUnits);
+            }
         }
+
         return $this->render('dob_correction', [
                     'model' => $model,
                     'guid' => $guid, 
@@ -1211,6 +1226,7 @@ class EserviceController extends AppController
                     'documentLabel2' => $label2,
                     'mobile_no' => $mobileNo,
                     'email'=> $email,
+                    'eserviceFees' => isset($eserviceFees) ? $eserviceFees : [],
                     'eserviceModel' => $eserviceModel
         ]);
     }
@@ -2918,6 +2934,18 @@ class EserviceController extends AppController
             return true;
         }
         return false;
+    }
+
+    private function getServiceFee($eserviceId, $noOfUnits, $deliveryType = null, $studentModel = null)
+    {
+        return Eservice::calculateEserviceFees($eserviceId, $noOfUnits, NULL,[
+            'studentModel' => !empty($studentModel) ? $studentModel : $this->_studentModel
+        ]);
+    }
+
+    private function addInParams(&$paramsArray, $dataToAdd = [])
+    {
+        $paramsArray = array_merge($paramsArray,$dataToAdd);
     }
 
 }

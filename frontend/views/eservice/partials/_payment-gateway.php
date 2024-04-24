@@ -33,8 +33,7 @@ use yii\helpers\Html;
                                             </li>
                                         <?php else: ?>
                                             <?php 
-                                                $shuffledPGArr = [\common\models\StudentFee::PAYMENT_MODE_UBI,\common\models\StudentFee::PAYMENT_MODE_BOI,\common\models\StudentFee::PAYMENT_MODE_HDFC,\common\models\StudentFee::PAYMENT_MODE_ICICI];
-                                                shuffle($shuffledPGArr);
+                                                $shuffledPGArr = \common\models\Eservice::eservicePaymentMethods();
                                             ?>
                                             <?php foreach($shuffledPGArr as $sk=>$shuffledPG): ?>
                                             <li class="is__form is__form__check-inc">

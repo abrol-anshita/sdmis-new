@@ -36,8 +36,7 @@ if ($studentModel->admission_type == Student::ADMISSION_TYPE_FOREIGN) {
                             
                             <ul class="is__review-section__payment-mode">
                                 <?php
-                                $shuffledPGArr = [\common\models\StudentFee::PAYMENT_MODE_UBI, \common\models\StudentFee::PAYMENT_MODE_IDBI, \common\models\StudentFee::PAYMENT_MODE_HDFC];
-                                shuffle($shuffledPGArr);
+                                $shuffledPGArr = \common\models\Eservice::eservicePaymentMethods();
                                 ?>
                                 <?php foreach ($shuffledPGArr as $sk => $shuffledPG) : ?>
                                     <li class="is__form is__form__check-inc">
@@ -50,8 +49,7 @@ if ($studentModel->admission_type == Student::ADMISSION_TYPE_FOREIGN) {
                                     </li>
                                 <?php endforeach; ?>
                             </ul>
-                            <?= Html::hiddenInput('inr', 'Pay in INR', ['class' => 'button button--right-res-full button--small button--radius blue', 'id' => 'payNow']) ?>
-                            <?= Html::submitButton('Pay Now', ['class' => 'button button--right-res-full button--small button--radius blue', 'id' => 'payNow']) ?>
+                            <?= Html::submitButton('Pay Now', ['class' => 'button button--right-res-full button--small button--radius blue', 'id' => 'payNow','name'=> 'inr', 'value' => 1]) ?>
                         </div>
                     <?php endif; ?>
 
