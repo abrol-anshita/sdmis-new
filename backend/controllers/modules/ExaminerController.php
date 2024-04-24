@@ -147,9 +147,7 @@ class ExaminerController extends \backend\controllers\AdminController
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         try {
-            /*if (!Yii::$app->user->hasAdminRole()) {
-                throw new \components\exceptions\AppException("Forbidden Access.");
-            }*/
+            
             $model = $this->__ExamPaperModel($guid);
             $status = ($model->is_verified == ExaminationPaper::IS_VERIFIED_YES) ? ExaminationPaper::IS_VERIFIED_NO : ExaminationPaper::IS_VERIFIED_YES;
             $model->is_verified = $status;
@@ -310,9 +308,7 @@ class ExaminerController extends \backend\controllers\AdminController
         if (!Yii::$app->user->can(AuthItem::VERIFY_ALL_PAPER)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
-        /*if (!Yii::$app->user->hasAdminRole()) {
-            throw new \components\exceptions\AppException("Forbidden Access.");
-        }*/
+        
 
         $examPaperIds = Yii::$app->request->post('ids');
         if (!isset($examPaperIds) || empty($examPaperIds)) {

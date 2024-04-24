@@ -17,9 +17,9 @@ class AttendanceSheetController extends \backend\controllers\AdminController
 
     public function beforeAction($action)
     {
-        if (!Yii::$app->user->hasMakerRole() && !Yii::$app->user->hasStudyCenterRole() && !Yii::$app->user->hasAdminRole()) {
-            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
-        }
+        // if (!Yii::$app->user->hasMakerRole() && !Yii::$app->user->hasStudyCenterRole() && !Yii::$app->user->hasAdminRole()) {
+        //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        // }
 
         if (Yii::$app->user->hasMakerRole()) {
             $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
