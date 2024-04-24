@@ -624,7 +624,28 @@ RegistrationController.CreateUpdate = (function ($) {
 //                userInteracted = true;
 //                document.getElementById('audioplayer1').play();
 //            }                
-//        });        
+//        });       
+   
+            $(".from__date").datepicker({
+                format: 'dd-mm-yyyy',
+                autoclose: true
+            }).on('changeDate', function(selected) {
+                var startDate = new Date(selected.date.valueOf());
+                $('.to__date').datepicker('setStartDate', startDate);
+            }).on('clearDate', function(selected) {
+                $('.to__date').datepicker('setStartDate', null);
+            });
+       
+        
+            $(".to__date").datepicker({
+                format: 'dd-mm-yyyy',
+                autoclose: true
+            }).on('changeDate', function(selected) {
+                var endDate = new Date(selected.date.valueOf());
+                $('.from__date').datepicker('setEndDate', endDate);
+            }).on('clearDate', function(selected) {
+                $('.from__date').datepicker('setEndDate', null);
+            });      
     };
     
     function checkAdmissionStatus()
@@ -817,6 +838,7 @@ RegistrationController.CreateUpdate = (function ($) {
         if($('#locatestudycenter-state_code').val()){
             $('#locatestudycenter-state_code').trigger('change');
         }
+        
     }
     function chooseExamDate() {
         
@@ -2587,7 +2609,7 @@ RegistrationController.CreateUpdate = (function ($) {
             RegistrationController.deleteStudyCenters();
             RegistrationController.showAlerts();
             RegistrationController.getStateByCountry();
-            RegistrationController.getDistrictByState();
+            RegistrationController.getDistrictByState();            
         }
     };
 }(jQuery));
