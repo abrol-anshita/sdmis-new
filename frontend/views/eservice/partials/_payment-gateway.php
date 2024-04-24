@@ -87,7 +87,7 @@ use yii\helpers\Html;
                         </div>
 
 <?= $this->render('_inr_payment_modal.php', [
-    'studentFees' => $eserviceFees
+    'studentFees' => isset($eserviceFees) ? $eserviceFees : []
 ]);
 // NOTE:: view already has internal condition to only render for student ADMISSION_TYPE_FOREIGN
 ?>
