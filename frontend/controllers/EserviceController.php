@@ -2126,6 +2126,7 @@ class EserviceController extends AppController
         if (!$this->_checkMaximumSubjectValidation($existingSubjectsCount, $pendingRequestsCount)) {
            throw new \components\exceptions\AppException('You are not eligible for TOC');
         }
+        $noOfUnits = 1;
         if (Yii::$app->request->isPost) {
             $model->load(Yii::$app->request->post());
             $postParams = Yii::$app->request->post();
@@ -2162,7 +2163,7 @@ class EserviceController extends AppController
                             return $this->redirect(\yii\helpers\Url::toRoute(['eservice/add-toc?guid='.$guid]));
                         }
 
-                        $noOfUnits = 1;
+                        // $noOfUnits = 1; // commented as already defined above
                         $eserviceFees = Eservice::calculateEserviceFees($eserviceId, $noOfUnits, NULL, [
                             'studentModel' => $this->_studentModel
                         ]);
@@ -2179,6 +2180,14 @@ class EserviceController extends AppController
                         $arr['updated_details'] = $previousSubjectCode;
                         $arr['comments'] = $comments;
                         $arr['media_id'] = $media_id;
+                        
+                        // if foreign student and paying with INR, setting 'inr' flag in session for basePayment Eservice payment initTransaction
+                        // to sent the converted payment amount in INR
+                        if($this->_studentModel['admission_type'] == Student::ADMISSION_TYPE_FOREIGN && !empty($postParams['inr'])){
+                            $this->addInParams($params,['inr' => 1]);
+                            // $this->addInParams($arr,['paid_in_inr' => 1]); // to mark if is paid in INR uncomment if required 
+                        }
+
                         $studentEservices[] = $arr;
 
 
@@ -2206,6 +2215,11 @@ class EserviceController extends AppController
             }else{
                 $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
             }
+        } else {
+            // to show value in INR for Foreign Student only before submit 
+            if(Yii::$app->student->identity->admission_type == Student::ADMISSION_TYPE_FOREIGN){
+                $eserviceFees = $this->getServiceFee($eserviceModel['id'], $noOfUnits);
+            }
         }
         return $this->render('add-toc', [
                     'subjects' => $alreadyRegisteredSubjects,
@@ -2217,6 +2231,7 @@ class EserviceController extends AppController
                     'mobile_no' => $mobileNo,
                     'email' => $email,
                     'rejectedToc' => $rejectedToc,
+                    'eserviceFees' => isset($eserviceFees) ? $eserviceFees : [],
                     'eserviceModel' => $eserviceModel
         ]);
     }
