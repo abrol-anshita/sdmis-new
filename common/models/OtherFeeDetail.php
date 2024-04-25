@@ -9,8 +9,13 @@ class OtherFeeDetail extends BaseOtherFeeDetail
 {
     const RENEWAL_FEE = 1;
     const APPLICATION_FORM_FEE = 2;
+    const RENEWAL_LATE_FEE = 3;
     
     const STUDY_CENTER_RENEWAL_FEES = 15000;
+    const STUDY_CENTER_RENEWAL_LATE_FEES_30_DAYS = 1000;
+    const STUDY_CENTER_RENEWAL_LATE_FEES_60_DAYS = 2000;
+    const STUDY_CENTER_RENEWAL_LATE_FEES_90_DAYS = 4000;
+    const STUDY_CENTER_RENEWAL_LATE_FEES_180_DAYS = 8000;
     const ACCREDITATION_REGISTRATION_FEES = 20000;
     const ONLINE_FEES = 50;
     
@@ -89,7 +94,8 @@ class OtherFeeDetail extends BaseOtherFeeDetail
     public static function getOtherFeeType()
     {
         return [ 
-            self::RENEWAL_FEE => 'Renewal Fee', 
+            self::RENEWAL_FEE => 'Renewal Fee',
+            self::RENEWAL_LATE_FEE => 'Renewal Late Fee',
             self::APPLICATION_FORM_FEE => 'Application form fees',
         ];
     }
