@@ -22,16 +22,18 @@ if ($studentModel->admission_type == Student::ADMISSION_TYPE_FOREIGN) {
                     </button>
                 </div>
                 <div class="modal-body">
-                    <div class="is__review-section">
-                        <div class="is__review-section--title"><span class="text">Fee Details</span></div>
-                        <ul class="is__review-section__list">
-                            <li class="third">
-                                <span class="is__review-section__list--field">Total Fees</span>
-                                <span class="is__review-section__list--detail"><?= !empty($inrFee) ? Student::currencySign(Student::ADMISSION_TYPE_DOMESTIC) . ' ' . round($inrFee, 2) : '' ?></span>
-                            </li>
-                        </ul>
-                    </div>
                     <?php if (!empty($inrFee)) : ?>
+                        <div class="is__review-section">
+                            <div class="is__review-section--title"><span class="text">Fee Details</span></div>
+                            <ul class="is__review-section__list">
+                                <li class="third">
+                                    <span class="is__review-section__list--field">Total Fees</span>
+                                    <span class="is__review-section__list--detail"><?= !empty($inrFee) ? Student::currencySign(Student::ADMISSION_TYPE_DOMESTIC) . ' ' . round($inrFee, 2) : '' ?></span>
+                                </li>
+                            </ul>
+                        </div>
+                    <?php endif; ?>
+                    <?php // if (!empty($inrFee)) : ?>
                         <div class="is__review-section">
                             
                             <ul class="is__review-section__payment-mode">
@@ -51,7 +53,7 @@ if ($studentModel->admission_type == Student::ADMISSION_TYPE_FOREIGN) {
                             </ul>
                             <?= Html::submitButton('Pay Now', ['class' => 'button button--right-res-full button--small button--radius blue', 'id' => 'payNow','name'=> 'inr', 'value' => 1]) ?>
                         </div>
-                    <?php endif; ?>
+                    <?php // endif; // if fee cannot be calculated before form submit then ?>
 
                 </div>
             </div>

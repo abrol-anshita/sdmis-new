@@ -368,12 +368,6 @@ class EserviceController extends AppController
             } else{
                 $this->redirect('/payment/payu/eservice');
             }
-           
-        } else {
-            // to show value in INR for Foreign Student only before submit 
-            if(Yii::$app->student->identity->admission_type == Student::ADMISSION_TYPE_FOREIGN){
-                $eserviceFees = $this->getServiceFee($eserviceModel['id'], $noOfUnits);
-            }
         }
         return $this->render('duplicate-document', [
                     'model' => $model,
