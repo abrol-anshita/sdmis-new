@@ -1003,12 +1003,14 @@ class EserviceController extends AppController
                     $temp['student_id'] = Yii::$app->student->identity->id;
                     $temp['media_id'] = $media_id;
                     $temp['previous_media_id'] = $photograph_id;
+
                     // if foreign student and paying with INR, setting 'inr' flag in session for basePayment Eservice payment initTransaction
                     // to sent the converted payment amount in INR
                     if($this->_studentModel['admission_type'] == Student::ADMISSION_TYPE_FOREIGN && !empty($postParams['inr'])){
                         $this->addInParams($params,['inr' => 1]);
                         // $this->addInParams($temp,['paid_in_inr' => 1]); // to mark if is paid in INR uncomment if required 
                     }
+
                     $studentEservices[] = $temp;
                     
                     $feesData['otherDetails'] = json_encode($studentEservices);
@@ -1058,6 +1060,7 @@ class EserviceController extends AppController
         }
         $model = new \frontend\models\eservices\SignatureCorrectionForm;
         $title = 'Change Student Signature';
+        $noOfUnits = 1;
         if (Yii::$app->request->isPost) {
 
 
@@ -1076,16 +1079,13 @@ class EserviceController extends AppController
                 $photograph_id = $model->uploadPhotograph();
                 if($media_id > 0 && $photograph_id > 0){
                     $eserviceId = $model->correction_type;
-                    $noOfUnits = 1;
+                    // $noOfUnits = 1;// commented as moved above
                     $eserviceFees = Eservice::calculateEserviceFees($eserviceId, $noOfUnits, NULL, [
                         'studentModel' => $this->_studentModel
                     ]);
                     $params = [];
                     $studentData = [];
 
-                    $eserviceFees = Eservice::calculateEserviceFees($eserviceId, $noOfUnits, NULL, [
-                        'studentModel' => $this->_studentModel
-                    ]);
                     // Save Student Fee & Student Fee Detail
                     $feesData = array();
                     $feesData = $eserviceFees;
@@ -1097,6 +1097,14 @@ class EserviceController extends AppController
                     $temp['student_id'] = Yii::$app->student->identity->id;
                     $temp['media_id'] = $media_id;
                     $temp['previous_media_id'] = $photograph_id;
+
+                    // if foreign student and paying with INR, setting 'inr' flag in session for basePayment Eservice payment initTransaction
+                    // to sent the converted payment amount in INR
+                    if($this->_studentModel['admission_type'] == Student::ADMISSION_TYPE_FOREIGN && !empty($postParams['inr'])){
+                        $this->addInParams($params,['inr' => 1]);
+                        // $this->addInParams($temp,['paid_in_inr' => 1]); // to mark if is paid in INR uncomment if required 
+                    }
+
                     $studentEservices[] = $temp;
                     
                     $feesData['otherDetails'] = json_encode($studentEservices);
@@ -1120,6 +1128,11 @@ class EserviceController extends AppController
             }
 
           
+        } else {
+            // to show value in INR for Foreign Student only before submit 
+            if(Yii::$app->student->identity->admission_type == Student::ADMISSION_TYPE_FOREIGN){
+                $eserviceFees = $this->getServiceFee($eserviceModel['id'], $noOfUnits);
+            }
         }
         
         return $this->render('change-student-signature', [
@@ -1127,6 +1140,7 @@ class EserviceController extends AppController
                     'guid' => $guid, 
                     'title' => $title,
                     'studentDocuments' => $studentDocuments,
+                    'eserviceFees' => isset($eserviceFees) ? $eserviceFees : [],
                     'eserviceModel' => $eserviceModel
         ]);
     }
