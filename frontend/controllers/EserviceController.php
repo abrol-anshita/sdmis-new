@@ -294,6 +294,7 @@ class EserviceController extends AppController
         }
         
         $model = new \frontend\models\DuplicateDocumentForm;
+        $noOfUnits = 1;
         if (Yii::$app->request->isPost && $model->load(Yii::$app->request->post()) && $model->validate()) {
             $postParams = Yii::$app->request->post();
             $postal_address = $postParams['DuplicateDocumentForm']['postal_address'];
@@ -307,7 +308,7 @@ class EserviceController extends AppController
             }
             $paymentType = $postParams['paymentMethod'];
             $eserviceId = $model->document_type;
-            $noOfUnits = 1;
+            // $noOfUnits = 1; // commented as moved above
             $params = [];
             $studentData = [];
 
@@ -342,6 +343,14 @@ class EserviceController extends AppController
             if(isset($postal_address) && !empty($postal_address)){
                 $temp['comments'] = $postal_address;   
             }
+
+            // if foreign student and paying with INR, setting 'inr' flag in session for basePayment Eservice payment initTransaction
+            // to sent the converted payment amount in INR
+            if($this->_studentModel['admission_type'] == Student::ADMISSION_TYPE_FOREIGN && !empty($postParams['inr'])){
+                $this->addInParams($params,['inr' => 1]);
+                // $this->addInParams($temp,['paid_in_inr' => 1]); // to mark if is paid in INR uncomment if required 
+            }
+
             $studentEservices[] = $temp;
 
             $feesData['otherDetails'] = json_encode($studentEservices);
@@ -360,11 +369,17 @@ class EserviceController extends AppController
                 $this->redirect('/payment/payu/eservice');
             }
            
+        } else {
+            // to show value in INR for Foreign Student only before submit 
+            if(Yii::$app->student->identity->admission_type == Student::ADMISSION_TYPE_FOREIGN){
+                $eserviceFees = $this->getServiceFee($eserviceModel['id'], $noOfUnits);
+            }
         }
         return $this->render('duplicate-document', [
                     'model' => $model,
                     'guid' => $guid,
                     'eserviceid' => $eserviceModel['id'],
+                    'eserviceFees' => isset($eserviceFees) ? $eserviceFees : [],
                     'eserviceModel' => $eserviceModel
         ]);
     }
