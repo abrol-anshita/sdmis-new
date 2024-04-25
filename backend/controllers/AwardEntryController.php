@@ -20,10 +20,7 @@ class AwardEntryController extends AdminController
     
     public function beforeAction($action)
     {
-        // if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasMakerRole() && !Yii::$app->user->hasVerifierRole()) {
-        //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
-        // }
-
+        
         if (!Yii::$app->user->hasModulePermission(AuthItem::AWARD_ENTRY)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
@@ -99,10 +96,6 @@ class AwardEntryController extends AdminController
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
 
-        // if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole()) {
-        //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
-        // }
-        
         if($guid !== NULL) {
             $model = OndemandAward::findByGuid($guid, [
                 'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
@@ -134,9 +127,7 @@ class AwardEntryController extends AdminController
 
     public function actionDelete($guid)
     {
-        // if (!Yii::$app->user->hasModulePermission(Permission::ACADEMIC_YEAR)) {
-        //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
-        // }
+        
         if (!Yii::$app->user->can(AuthItem::AWARD_ENTRY_DELETE)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
@@ -163,9 +154,7 @@ class AwardEntryController extends AdminController
 
     public function actionStatus($guid)
     {
-        // if (!Yii::$app->user->hasModulePermission(Permission::ACADEMIC_YEAR)) {
-        //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
-        // }
+        
         if (!Yii::$app->user->can(AuthItem::AWARD_ENTRY_STATUS)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
