@@ -1534,6 +1534,7 @@ class EserviceController extends AppController
         if(!empty($this->_studentModel->study_center_country)){
             $model->study_center_country = $this->_studentModel->study_center_country;
         }
+        $noOfUnits = 1;
         if (Yii::$app->request->isPost && $model->load(Yii::$app->request->post()) && $model->validate()) {
             $otpValidation = self::checkForOtpBypass();
             if($otpValidation == true){
@@ -1552,7 +1553,7 @@ class EserviceController extends AppController
                     }
                     
                     $eserviceId = $model->correction_type;
-                    $noOfUnits = 1;
+                    // $noOfUnits = 1; // commented as moved above
                     $params = [];
                     $studentData = [];
 
@@ -1570,6 +1571,14 @@ class EserviceController extends AppController
                     $temp['media_id'] = $media_id;
                     $temp['previous_details'] = (string)Yii::$app->student->identity->study_center_id;
                     $temp['updated_details'] = $postParams['study_center_id'];
+                    
+                    // if foreign student and paying with INR, setting 'inr' flag in session for basePayment Eservice payment initTransaction
+                    // to sent the converted payment amount in INR
+                    if($this->_studentModel['admission_type'] == Student::ADMISSION_TYPE_FOREIGN && !empty($postParams['inr'])){
+                        $this->addInParams($params,['inr' => 1]);
+                        // $this->addInParams($temp,['paid_in_inr' => 1]); // to mark if is paid in INR uncomment if required 
+                    }
+
                     $studentEservices[] = $temp;
                     
                     $feesData['otherDetails'] = json_encode($studentEservices);
@@ -1592,6 +1601,11 @@ class EserviceController extends AppController
                 }
             }
             $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
+        } else {
+            // to show value in INR for Foreign Student only before submit 
+            if(Yii::$app->student->identity->admission_type == Student::ADMISSION_TYPE_FOREIGN){
+                $eserviceFees = $this->getServiceFee($eserviceModel['id'], $noOfUnits);
+            }
         }
         return $this->render('change_study_center', [
                     'model' => $model,
@@ -1599,6 +1613,7 @@ class EserviceController extends AppController
                     'title' => $title,
                     'mobile_no' => $mobile_no,
                     'email'=> $email,
+                    'eserviceFees' => isset($eserviceFees) ? $eserviceFees : [],
                     'eserviceModel' => $eserviceModel
         ]);
     }
