@@ -37,6 +37,7 @@ class HomeController extends AdminController
         }
 
         $params = [];
+        $studyCenterModel = null;
         if (Yii::$app->user->hasRegionalCenterRole() ||
             Yii::$app->user->hasMakerRole() ||
             Yii::$app->user->hasVerifierRole() ||
@@ -61,10 +62,15 @@ class HomeController extends AdminController
             if ($userConnectionModel == null || empty($userConnectionModel['study_center_id'])) {
                 throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
             }
-
+            $studyCenterModel = \common\models\StudyCenter::findById($userConnectionModel['study_center_id']);
+            if ($studyCenterModel == null || empty($studyCenterModel['nodal_center_code'])) {
+                throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+            }
+            
             $params['studyCenterId'] = $userConnectionModel['study_center_id'];
             $params['isNotNullStudyCenter'] = true;
             Yii::$app->session->set('ai_logged_in_dashboard_notification', true);
+            
         }
 
         if (Yii::$app->user->hasNodalCenterRole()) {
@@ -140,6 +146,10 @@ class HomeController extends AdminController
 
         $params['payStatus'] = \common\models\Student::PAY_STATUS_UNPAID;
         $totalSrUnpaidStudents = \common\models\Student::getTotalStudents($params);
+
+        if (!empty($studyCenterModel) && $studyCenterModel['accreditation_expiry_date'] < date('Y-m-d')) {
+            Yii::$app->session->set('ai_logged_in_renewal_notification', true);
+        }
 
         $dashboardArr = [
             'totalStudents' => $totalStudents['total'],

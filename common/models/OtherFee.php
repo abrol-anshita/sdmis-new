@@ -335,8 +335,9 @@ class OtherFee extends BaseOtherFee
         
         if (!empty($studyCenterModel) && $otherFeesModel->module != OtherFee::MODULE_SHORT_FEE) {
             $studyCenterModel->renewal_required = 0;
-            $studyCenterModel->renewal_required = 0;
-            $studyCenterModel->save(TRUE, ['renewal_required']);
+            $studyCenterModel->accreditation_date = date('Y-m-d');$studyCenterModel->accreditation_year = date('Y');
+            $studyCenterModel->accreditation_expiry_date = date('Y-m-d', strtotime('+5 years'));
+            $studyCenterModel->save(TRUE, ['renewal_required', 'accreditation_date', 'accreditation_year', 'accreditation_expiry_date']);
         }
         
         return TRUE;
@@ -362,13 +363,13 @@ class OtherFee extends BaseOtherFee
         $lateFee = 0;
         if (!empty($studyCenterModel->accreditation_expiry_date) && date('Y-m-d') > $studyCenterModel->accreditation_expiry_date) {
             $daysDifference = Helper::getDaysBetweenTwoDates($studyCenterModel->accreditation_expiry_date, date('Y-m-d'));
-            $lateFee = OtherFeeDetail::STUDY_CENTER_RENEWAL_LATE_FEES_30_DAYS; 
+            $lateFee = ($isForeignAI) ? OtherFeeDetail::FOREIGN_STUDY_CENTER_RENEWAL_LATE_FEES_30_DAYS : OtherFeeDetail::STUDY_CENTER_RENEWAL_LATE_FEES_30_DAYS; 
             if ($daysDifference > 90) {
-                $lateFee = OtherFeeDetail::STUDY_CENTER_RENEWAL_LATE_FEES_180_DAYS; 
+                $lateFee = ($isForeignAI) ? OtherFeeDetail::FOREIGN_STUDY_CENTER_RENEWAL_LATE_FEES_180_DAYS :OtherFeeDetail::STUDY_CENTER_RENEWAL_LATE_FEES_180_DAYS; 
             } elseif ($daysDifference > 60) {
-                $lateFee = OtherFeeDetail::STUDY_CENTER_RENEWAL_LATE_FEES_90_DAYS;  
+                $lateFee = ($isForeignAI) ? OtherFeeDetail::FOREIGN_STUDY_CENTER_RENEWAL_LATE_FEES_90_DAYS :OtherFeeDetail::STUDY_CENTER_RENEWAL_LATE_FEES_90_DAYS;  
             } elseif ($daysDifference > 30) {
-                $lateFee = OtherFeeDetail::STUDY_CENTER_RENEWAL_LATE_FEES_60_DAYS; 
+                $lateFee = ($isForeignAI) ? OtherFeeDetail::FOREIGN_STUDY_CENTER_RENEWAL_LATE_FEES_60_DAYS :OtherFeeDetail::STUDY_CENTER_RENEWAL_LATE_FEES_60_DAYS; 
             }
             $otherFeeDetails[OtherFeeDetail::RENEWAL_LATE_FEE]['totalFee'] = $lateFee;
             $otherFeeDetails[OtherFeeDetail::RENEWAL_LATE_FEE]['unitRate'] = $lateFee;
