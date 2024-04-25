@@ -17,9 +17,13 @@ class SubjectExpertController extends StudentController
     public function beforeAction($action)
     {
         
-        if (!Yii::$app->user->hasSubjectExpertRole() && !Yii::$app->user->hasModulePermission(AuthItem::MODULE_SUBJECT_EXPERT)) {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::MODULE_SUBJECT_EXPERT)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
+
+        // if (!Yii::$app->user->hasSubjectExpertRole()) {
+        //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        // }
 
         $subjectExpertModel = \common\models\SubjectExpert::findByUserId(Yii::$app->user->id);
         if ($subjectExpertModel == NULL) {

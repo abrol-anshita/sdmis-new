@@ -17,10 +17,10 @@ class ResultCorrectionController extends StudentResultCorrectionController
         if (!Yii::$app->user->hasModulePermission(AuthItem::STUDENT_RESULT_CORRECTION)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
-        if (!Yii::$app->user->hasResultCorrectionVeRole() && !Yii::$app->user->hasRCellStaffRole()
-                && !Yii::$app->user->hasDdEvaluationRole() && !Yii::$app->user->hasSpotEvaluationCentreRole()) {
-            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
-        }
+        // if (!Yii::$app->user->hasResultCorrectionVeRole() && !Yii::$app->user->hasRCellStaffRole()
+        //         && !Yii::$app->user->hasDdEvaluationRole() && !Yii::$app->user->hasSpotEvaluationCentreRole()) {
+        //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        // }
 
         if(Yii::$app->user->hasResultCorrectionVeRole()){
            $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id); 

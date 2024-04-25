@@ -14,9 +14,12 @@ class MakerController extends StudentController
 {
     public function beforeAction($action)
     {
-        if (!Yii::$app->user->hasOnDemandMakerRole() && !Yii::$app->user->hasModulePermission(AuthItem::MODULE_ONDEMAND_MAKER)) {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::MODULE_ONDEMAND_MAKER)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
+        // if (!Yii::$app->user->hasOnDemandMakerRole()) {
+        //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        // }
         return parent::beforeAction($action);
     }
     
