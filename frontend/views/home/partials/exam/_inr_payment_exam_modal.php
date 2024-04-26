@@ -43,15 +43,21 @@ $inrFee = !empty($feeDetails['totalFees']) && $currencyRate ? $currencyRate * $f
                                     ]);
                             ?>
                         <ul class="is__review-section__payment-mode">
+                            <?php 
+                                $shuffledPGArr = [\common\models\StudentFee::PAYMENT_MODE_UBI,\common\models\StudentFee::PAYMENT_MODE_HDFC,\common\models\StudentFee::PAYMENT_MODE_IDBI];
+                                shuffle($shuffledPGArr);
+                                ?>
+                            <?php foreach($shuffledPGArr as $sk=>$shuffledPG): ?>
                             <li class="is__form is__form__check-inc">
                                 <div class="radio pull-left">
                                     <label>
-                                        <input name="paymentMethod" id="exampleRadios1" value="<?= \common\models\StudentFee::PAYMENT_MODE_UBI ?>" type="radio" checked>
-                                        <span for="exampleRadios1">UBI</span>
+                                        <input name="paymentMethod" id="exampleRadios<?=$sk?>" value="<?=$shuffledPG?>" type="radio">
+                                        <span for="exampleRadios<?=$sk?>"><?=$shuffledPG?></span>
                                     </label>
                                 </div>
                             </li>
-                            <li class="is__form is__form__check-inc">
+                            <?php endforeach; ?>
+<!--                            <li class="is__form is__form__check-inc">
                                 <div class="radio pull-left">
                                     <label>
                                         <input name="paymentMethod" id="exampleRadios2" value="<?= \common\models\StudentFee::PAYMENT_MODE_IDBI ?>" type="radio">
@@ -66,7 +72,7 @@ $inrFee = !empty($feeDetails['totalFees']) && $currencyRate ? $currencyRate * $f
                                         <span for="exampleRadios3">HDFC</span>
                                     </label>
                                 </div>
-                            </li>
+                            </li>-->
                         </ul>
                         <input type="hidden" id="guid" name="guid" value="<?= $studentModel->guid; ?>">
                         <input type="hidden" id="guid" name="feeId" value="<?= $studentFeeModel['id']; ?>">

@@ -12,9 +12,7 @@ class LabPracticalController extends AdminController
 {
     public function beforeAction($action)
     {
-        // if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole()&& !Yii::$app->user->hasOnDemandMakerRole()) {
-        //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
-        // }
+        
         if (!Yii::$app->user->hasModulePermission(AuthItem::LAB_PRACTICAL)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
