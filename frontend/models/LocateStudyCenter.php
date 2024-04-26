@@ -19,7 +19,10 @@ class LocateStudyCenter extends Model
     public $study_center_type;
     public $category;
     public $status;
-
+    public $renewal_from_date;
+    public $renewal_to_date;
+    public $accreditation_from_date;
+    public $accreditation_to_date;
 
     /**
      * {@inheritdoc}
@@ -29,6 +32,45 @@ class LocateStudyCenter extends Model
         return [
             [['country_code', 'state_code', 'regional_code','district_code', 'stream_code', 'study_center_type', 'category', 'status'], 'integer'],
             [['code'], 'string', 'max' => 6],
+            [['renewal_from_date','renewal_to_date','accreditation_from_date','accreditation_to_date'], 'safe']
+
+        ];
+    }
+    
+    public function behaviors()
+    {
+        return [
+            [
+                'class' => \yii\behaviors\TimestampBehavior::className(),
+                'attributes' => [
+                    \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => ['modified_on', 'created_on'],
+                    \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => ['modified_on'],
+                ],
+            ],
+            [
+                'class' => \components\behaviors\PurifyStringBehavior::className(),
+                'attributes' => ['code','renewal_from_date','renewal_to_date','accreditation_from_date','accreditation_to_date']
+            ],
+            [
+                'class' => \components\behaviors\PurifyValidateBehavior::className(),
+                'attributes' => [
+                    \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => [
+                        'code' => 'cleanEncodeUTF8',
+                        'renewal_from_date' => 'cleanEncodeUTF8',
+                        'renewal_to_date' => 'cleanEncodeUTF8',
+                        'accreditation_from_date' => 'cleanEncodeUTF8',
+                        'accreditation_to_date' => 'cleanEncodeUTF8'
+                    ],
+                    \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => [
+                        'code' => 'cleanEncodeUTF8',
+                        'renewal_from_date' => 'cleanEncodeUTF8',
+                        'renewal_to_date' => 'cleanEncodeUTF8',
+                        'accreditation_from_date' => 'cleanEncodeUTF8',
+                        'accreditation_to_date' => 'cleanEncodeUTF8'
+                    ]
+                ]
+            ],
+            \components\behaviors\GuidBehavior::className()
         ];
     }
     

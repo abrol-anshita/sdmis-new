@@ -1514,6 +1514,20 @@ class RegistrationController extends AppController
                 $params['isDisaccredited'] = $model->status;
             }
             
+            if ($model->renewal_from_date) {
+                $params['renewalFromDate'] = $model->renewal_from_date;
+                
+            }
+            if ($model->renewal_to_date) {
+                $params['renewalToDate'] = $model->renewal_to_date;
+            }
+            if ($model->accreditation_from_date) {
+                $params['accreditationFromDate'] = $model->accreditation_from_date;
+            }
+            if ($model->accreditation_to_date) {
+                $params['accreditationToDate'] = $model->accreditation_to_date;
+            }
+            
             if (!empty($model->stream_code)) {
                 if (strlen($model->stream_code) > 1) {
                     $arr = str_split($model->stream_code);
