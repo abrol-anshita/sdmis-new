@@ -301,10 +301,11 @@ class RegistrationForm extends \yii\base\Model
                 }"],
             // Second Step validation 'permanent_house_no', 'permanent_street', 'correspondence_house_no', 'correspondence_street', 
             [[
-                'name', 'father_name', 'mother_name', 'date_of_birth',  'gender', 'course_code',
+                'name', 'father_name', 'mother_name', 'date_of_birth', 'course_code',
                 'permanent_village', 'permanent_state', 'permanent_district', 'permanent_pin_code',
                 'correspondence_village', 'correspondence_state', 'correspondence_district', 'correspondence_pin_code'
             ], 'required', 'on' => self::SCENARIO_SECOND_STEP],
+            [['gender'], 'required', 'on' => self::SCENARIO_SECOND_STEP,'message'=> 'Please select Gender'], // added to give different message for gender attribute
             [[
                 'name', 'father_name', 'mother_name', 'date_of_birth',  'gender',
                 'permanent_village', 'permanent_state', 'permanent_district', 'permanent_pin_code',
@@ -331,14 +332,14 @@ class RegistrationForm extends \yii\base\Model
                 'email', 'required', 'when' => function ($model) {
                     return $model->validate_otp == 1;
                 }, 'whenClient' => "function (attribute, value) {
-                return $('#registrationform-validate-otp').val() == '1';
+                return $('#registrationform-validate_otp').val() == '1';
                 }", 'message' => 'Email cannot be blank', 'on' => self::SCENARIO_SECOND_STEP
             ],
             [
                 'mobile_no', 'required', 'when' => function ($model) {
                     return $model->validate_otp == 1;
                 }, 'whenClient' => "function (attribute, value) {
-                return $('#registrationform-validate-otp').val() == '1';
+                return $('#registrationform-validate_otp').val() == '1';
                 }", 'message' => 'Mobile No cannot be blank', 'on' => self::SCENARIO_SECOND_STEP
             ],
             [['name', 'father_name', 'mother_name', 'date_of_birth', 'email', 'mobile_no', 'gender'], 'required', 'on' => self::SCENARIO_EXISTING_LEARNER],
@@ -358,7 +359,7 @@ class RegistrationForm extends \yii\base\Model
                 ['mobile_no'], 'match', 'pattern' => '/[6789][0-9]{9}/', 'when' => function ($model) {
                     return $model->validate_otp == 1;
                 }, 'whenClient' => "function (attribute, value) {
-                return $('#registrationform-validate-otp').val() == '1';
+                return $('#registrationform-validate_otp').val() == '1';
                 }", 'message' => 'Mobile No is invalid', 'on' => self::SCENARIO_SECOND_STEP
             ],
             [['aadhaar_no'], 'match', 'pattern' => '/^[2-9]\d{11}$/'],
