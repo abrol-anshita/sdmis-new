@@ -973,7 +973,7 @@ RegistrationController.CreateUpdate = (function ($) {
     }
     $.fn.getTextValue = function(){
         var value = new DOMParser().parseFromString(this.val(), 'text/html');
-        value = value.body.textContent || "";
+        value = (value.body.textContent || "").trim();
         this.val(value);
         return value;
     }
