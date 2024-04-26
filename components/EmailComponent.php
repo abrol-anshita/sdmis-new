@@ -1074,12 +1074,12 @@ class EmailComponent extends \yii\base\Component
             'siteUrl' => \yii\helpers\Url::base(true),
             'content' => $templateModel['template'],
         ];
-        $studyCenterModel['email'] = 'insphere.jasbeer@gmail.com';
+
         $emailParams = [
             'fromName' => 'NIOS TEAM',
             'fromEmail' => 'admin@nios.ac.in',
             'bccEmail' => 'mr.nbhatia@gmail.com',
-            'toName' => 'Jasbeer Singh',//$studyCenterModel['name'],
+            'toName' => $studyCenterModel['name'],
             'toEmail' => $studyCenterModel['email'],
             'template' => Yii::$app->template->GenerateTemplate($templateParams),
             'subject' => 'Renewal Reminder',

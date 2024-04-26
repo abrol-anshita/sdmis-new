@@ -1482,9 +1482,7 @@ class StudyCenter extends BaseStudyCenter {
 
             $template = $messageTemplate['template'];
             $templateId = $messageTemplate['template_id'];
-            $message = 'Dear Study Centre, Your renewal fee is pending on ' . date('d-M-Y') . '. You are requested to pay the renewal fee on or before date ' . date('d-M-Y') . ' from your dashboard on the NIOS portal. Late fee will be charged as per norms after the due date.';
-
-            $message = str_replace('{{var}}', $message, $template);
+            $message = str_replace('{{var}}', date('Y-m-d'), $template);
 
             try {
                 \Yii::$app->sms->sendMessage($studyCenter['mobile_no'], $templateId ,['message' => $message]);
