@@ -133,7 +133,7 @@ class UserForm extends \yii\base\Model
         
         $userId = (int) $this->id;
         $userGuid = $this->guid;
-        $transaction = \Yii::$app->db->beginTransaction();
+        // $transaction = \Yii::$app->db->beginTransaction();
         try {
             $role_id = null;
             if ($userId > 0) {
@@ -204,11 +204,11 @@ class UserForm extends \yii\base\Model
                 }
             }
 
-            $transaction->commit();
+            // $transaction->commit();
             return TRUE;
         }
         catch (\Exception $ex) {
-            $transaction->rollBack();
+            // $transaction->rollBack();
             throw $ex;
         }
     }
