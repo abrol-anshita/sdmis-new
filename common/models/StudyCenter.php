@@ -1504,7 +1504,7 @@ class StudyCenter extends BaseStudyCenter {
 
             $template = $messageTemplate['template'];
             $templateId = $messageTemplate['template_id'];
-            $message = str_replace('{{var}}', date('d-M-Y', '+30 days'), $template);
+            $message = str_replace('{{var}}', date('d-M-Y', strtotime('+30 days')), $template);
             try {
                 \Yii::$app->sms->sendMessage($studyCenter['mobile_no'], $templateId ,['message' => $message]);
             } catch (Exception $ex) {
