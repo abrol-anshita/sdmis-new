@@ -1074,7 +1074,7 @@ class EmailComponent extends \yii\base\Component
             'siteUrl' => \yii\helpers\Url::base(true),
             'content' => $templateModel['template'],
         ];
-
+        
         $emailParams = [
             'fromName' => 'NIOS TEAM',
             'fromEmail' => 'admin@nios.ac.in',
@@ -1084,7 +1084,7 @@ class EmailComponent extends \yii\base\Component
             'template' => Yii::$app->template->GenerateTemplate($templateParams),
             'subject' => 'Renewal Reminder',
         ];
-        // print_r($emailParams);die;
+        
         return $this->__sendEmail($emailParams);
     }
 }

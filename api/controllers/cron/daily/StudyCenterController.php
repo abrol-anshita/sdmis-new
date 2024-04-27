@@ -15,7 +15,7 @@ class StudyCenterController extends \api\controllers\cron\CronController
     public function actionIndex()
     {
         StudyCenter::sendMonthlyRenewalReminders();  
-        // return "SUCCESS";
+        return "SUCCESS";
     }
 
 }

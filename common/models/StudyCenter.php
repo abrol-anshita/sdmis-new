@@ -1457,6 +1457,7 @@ class StudyCenter extends BaseStudyCenter {
 
     public static function sendMonthlyRenewalReminders($params = [])
     {
+        
         $queryParams = [
             'accreditationExpiryDate' => date('Y-m-d', strtotime('+30 days')),
             'resultCount' => caching\ModelCache::RETURN_ALL
@@ -1471,25 +1472,25 @@ class StudyCenter extends BaseStudyCenter {
             DashboardNotification::saveStudyCenterMonthlyRenewalReminder($studyCenter);
             try {
                 \Yii::$app->email->sendStudyCenterRenewalReminderEmail($studyCenter);
-            } catch (Exception $e) {
-                echo $e->getMessage();
+            } catch (Exception $ex) {
+                \Yii::error('Failed Study Center Renewal Reminder Scheduler Job Error - ' . $ex->getMessage());
             }
             
-            $messageTemplate = MessageTemplate::findByType(MessageTemplate::TEMPLATE_SMS, ['service' => MessageTemplate::STUDENT_SUMMARY_BULK]);
+            $messageTemplate = MessageTemplate::findByType(MessageTemplate::TEMPLATE_SMS, ['service' => MessageTemplate::STUDY_CENTER_RENEWAL_REMINDER_SMS]);
             if($messageTemplate == NULL) {
-                throw new \components\exceptions\AppException("Sorry Message template not found.");
+                \Yii::error('Failed Study Center Renewal Reminder Scheduler Job Error - Sorry! Message template not found.');
             }
 
             $template = $messageTemplate['template'];
             $templateId = $messageTemplate['template_id'];
-            $message = str_replace('{{var}}', date('Y-m-d'), $template);
-
+            $message = str_replace('{{var}}', date('d-M-Y', '+30 days'), $template);
             try {
                 \Yii::$app->sms->sendMessage($studyCenter['mobile_no'], $templateId ,['message' => $message]);
-            } catch (Exception $e) {
-                echo $e->getMessage();
+            } catch (Exception $ex) {
+                \Yii::error('Failed Study Center Renewal Reminder Scheduler Job Error - ' . $ex->getMessage());
             }
         }
+        
     }
     
 }
