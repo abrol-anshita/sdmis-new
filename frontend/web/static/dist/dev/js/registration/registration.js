@@ -662,6 +662,20 @@ RegistrationController.CreateUpdate = (function ($) {
     {
         $('#stateButton').on('click', function(e){
             e.preventDefault();
+            var validAadhaar = false;
+            $formValidation = $("#StateSelection").yiiValidateForm({
+                onSuccess: function(elem, form){
+                    var identityType = $('#registrationform-identity_type').getTextValue();
+                    if(identityType === 'aadhar'){
+                        validAadhaar = RegistrationController.validateAadhaar($('#registrationform-identity_no').getTextValue());
+                    }
+                }
+            });
+            if(!$formValidation.result){
+                bootbox.alert({message:'Please fill all the valid details.'});
+                return;
+            }
+
             var form = $(this);
             var existingLearner = $('#registrationform-existing_learner').val();
             var enrollmentNo = $('#registrationform-enrolment_no').val();
@@ -703,28 +717,28 @@ RegistrationController.CreateUpdate = (function ($) {
                 }
             }
             
-            var identityType = $('#registrationform-identity_type').val();
+            var identityType = $('#registrationform-identity_type').getTextValue();
             if(identityType === 'aadhar'){
-                var uid = $('#registrationform-identity_no').val();
+                var uid = $('#registrationform-identity_no').getTextValue();
                 if(!uid){
-                    bootbox.alert('Please enter aadhar number.');
+                    bootbox.alert('Please enter aadhaar number.');
                     return;
                 }
                 if (uid.length != 12) {
-                    bootbox.alert('Aadhaar No- '+ uid +' is not invalid.');
+                    bootbox.alert('Aadhaar No- '+ uid +' is not valid.');
                     return;
                 }
-                var result = RegistrationController.validateAadhaar(uid);
-                if(result === false){
-                    bootbox.alert('Aadhaar No- '+ uid +' is not invalid.');
+                // var result = RegistrationController.validateAadhaar(uid);
+                if(validAadhaar === false){
+                    bootbox.alert('Aadhaar No- '+ uid +' is not valid.');
                     $('#registrationform-identity_no').val('');
                     return;
                 }
             }
-            if ($("#StateSelection").find(".has-error").length) {
-                bootbox.alert('Please fill the details properly.');
-                return false;
-            }
+            // if ($("#StateSelection").find(".has-error").length) {
+            //     bootbox.alert('Please fill the details properly.');
+            //     return false;
+            // }
             var message = $('#consentMessage').html();
             message += '.';
             message += '<br> Are you sure you want to continue ?'
@@ -970,12 +984,6 @@ RegistrationController.CreateUpdate = (function ($) {
                 month: prevMonth
             });
         });
-    }
-    $.fn.getTextValue = function(){
-        var value = new DOMParser().parseFromString(this.val(), 'text/html');
-        value = (value.body.textContent || "").trim();
-        this.val(value);
-        return value;
     }
     function nameHint() {
         $('#registrationform-name').on('change', function () {

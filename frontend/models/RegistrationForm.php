@@ -283,22 +283,22 @@ class RegistrationForm extends \yii\base\Model
                 return $model->identity_type == 'passport';
             }, 'whenClient' => "function (attribute, value) {
                     return $('#registrationform-identity_type').val() === 'passport';
-                }"],
+                }", 'message' => 'Please enter valid Passport No.'],
             [['identity_no'], 'match', 'pattern' => '/^[2-9]\d{11}$/', 'when' => function ($model) {
                 return $model->identity_type == 'aadhar';
             }, 'whenClient' => "function (attribute, value) {
                     return $('#registrationform-identity_type').val() === 'aadhar';
-                }"],
+                }", 'message' => 'Please enter valid Aadhaar'],
             [['identity_no'],'match', 'pattern' => '/^([6]\d{6})$/', 'when' => function ($model) {
                 return $model->identity_type == 'angiveer_id_navy';
             }, 'whenClient' => "function (attribute, value) {
                     return $('#registrationform-identity_type').val() === 'angiveer_id_navy';
-                }"],
+                }", 'message' => 'Please enter valid Agniveer Id'],
             [['identity_no'], 'match', 'pattern' => '/^([6]\d{6})$/', 'when' => function ($model) {
                 return $model->identity_type == 'angiveer_id_airforce';
             }, 'whenClient' => "function (attribute, value) {
                     return $('#registrationform-identity_type').val() === 'angiveer_id_airforce';
-                }"],
+                }", 'message' => 'Please enter valid Agniveer Id'],
             // Second Step validation 'permanent_house_no', 'permanent_street', 'correspondence_house_no', 'correspondence_street', 
             [[
                 'name', 'father_name', 'mother_name', 'date_of_birth', 'course_code',

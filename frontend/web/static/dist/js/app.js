@@ -321,6 +321,12 @@ $(accordianSubMenu).on('click', function (e) {
 });
 
 (function ($) {
+    $.fn.getTextValue = function(){
+        var value = new DOMParser().parseFromString(this.val(), 'text/html');
+        value = (value.body.textContent || "").trim();
+        this.val(value);
+        return value;
+    }
     $.fn.yiiValidateForm = function (options) {
         var defaults = {
             onlyAttributes: [], // overrides excluded Attributes
@@ -343,7 +349,9 @@ $(accordianSubMenu).on('click', function (e) {
         }
         $.each(data.attributes, function(index,attribute) {
             if( (!forExclusion && onlyAttributes.includes(attribute.name)) 
-            || (forExclusion && !excludedAttributes.includes(attribute.name)) ){
+            || (forExclusion && !excludedAttributes.includes(attribute.name))
+            || !(onlyAttributes.length || excludedAttributes.length)
+            ){
                 this.status = 3;
             }
         });
