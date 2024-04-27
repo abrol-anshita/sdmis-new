@@ -51,10 +51,10 @@ class AuthItemSearch extends AuthItem
         ]);
 
         $this->load($params);
-        if (!$this->validate()) {
-            print_r($this->errors);die;
-            // return $dataProvider;
-        }
+        // if (!$this->validate()) {
+        //     print_r($this->errors);die;
+        //     // return $dataProvider;
+        // }
 
         $query->andFilterWhere([
             'auth_item.type' => AuthItem::TYPE_ROLE

@@ -28,12 +28,12 @@ class DashboardNotificationController extends \backend\controllers\AdminControll
         
             $userConnection = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
             if (($userConnection == NULL || empty($userConnection['regional_code']))) {
-                throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+                // throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
             }
 
             $this->regionalCenterCode = $userConnection['regional_code'];
         } elseif(!Yii::$app->user->hasAdminRole()) {
-            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+            // throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         return parent::beforeAction($action);
     }
@@ -41,7 +41,7 @@ class DashboardNotificationController extends \backend\controllers\AdminControll
     public function actionIndex()
     {
         if (!Yii::$app->user->can(AuthItem::DASHBOARD_NOTIFICATION_VIEW)) {
-            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+            // throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         $searchModel = new DashboardNotificationSearch();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
