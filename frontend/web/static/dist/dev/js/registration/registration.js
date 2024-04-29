@@ -602,6 +602,7 @@ RegistrationController.CreateUpdate = (function ($) {
         
         $('#registrationform-identity_type').on('change', function () {
             var val = $(this).val();
+            $('#registrationform-identity_no').val('');
             if (val == 'other_govt_identity') {
                 $('#other-identity-name').removeClass('d-none');
             } else {
