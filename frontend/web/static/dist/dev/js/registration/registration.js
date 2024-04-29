@@ -741,7 +741,7 @@ RegistrationController.CreateUpdate = (function ($) {
             // }
             var message = $('#consentMessage').html();
             message += '.';
-            message += '<br> Are you sure you want to continue ?'
+            message += '<br> Are you sure you want to continue?'
             bootbox.confirm({
                 title: "Confirm",
                 message: message,
