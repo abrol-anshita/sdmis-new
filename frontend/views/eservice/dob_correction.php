@@ -1,4 +1,5 @@
 <?php
+
 use yii\helpers\Url;
 use yii\helpers\Html;
 use yii\bootstrap\ActiveForm;
@@ -9,23 +10,23 @@ $this->title = $title;
 ?>
 <?php
 $form = ActiveForm::begin([
-            'id' => 'CorrectionForm',
-            'options' => [
-                'class' => 'widget__wrapper-searchFilter',
-                'autocomplete' => 'off',
-                'enctype' => 'multipart/form-data'
-            ],
-        ]);
+    'id' => 'CorrectionForm',
+    'options' => [
+        'class' => 'widget__wrapper-searchFilter',
+        'autocomplete' => 'off',
+        'enctype' => 'multipart/form-data'
+    ],
+]);
 ?>
 <div class="container">
     <div class="row">
         <div class="col-12">
-            <div class="is__section-head"><?php echo $title ?> Screen for Stream <?= Yii::$app->student->identity->stream_code ?> | 
+            <div class="is__section-head"><?php echo $title ?> Screen for Stream <?= Yii::$app->student->identity->stream_code ?> |
                 <?= \common\models\Course::getNameByCode(Yii::$app->student->identity->course_code) ?></div>
             <div class="is__accordion">
                 <div id="accordion">
                     <div class="card">
-                         <div class="card-header is__accordion__header" id="headingZero">
+                        <div class="card-header is__accordion__header" id="headingZero">
                             <h5 class="mb-0">
                                 <button class="btn btn-link" data-toggle="collapse" data-target="#collapseZero" aria-expanded="true" aria-controls="collapseZero">
                                     <span class="is__accordion__header--icon"><i class="fa fa-mobile"></i></span>
@@ -33,142 +34,160 @@ $form = ActiveForm::begin([
                                 </button>
                             </h5>
                         </div>
-                          <div id="collapseZero" class="collapse show" aria-labelledby="headingZero" data-parent="#accordion">
+                        <div id="collapseZero" class="collapse show" aria-labelledby="headingZero" data-parent="#accordion">
                             <div class="card-body">
                                 <div class="is__form white--bg">
-                                    
+
                                     <div class="row">
-                                         <?php if(Yii::$app->student->identity->admission_type == Student::ADMISSION_TYPE_DOMESTIC): ?>
-                                        <div class="col-12">
-                                            <?=
+                                        <?php if (Yii::$app->student->identity->admission_type == Student::ADMISSION_TYPE_DOMESTIC) : ?>
+                                            <div class="col-12">
+                                                <?=
                                                 $form->field($model, 'mobile_no', [
                                                     'template' => "{label}\n <div class='input-icon'>{input} </div> \n{hint}\n{error}",
-                                                    'labelOptions' => ['class' => 'is__form__label is__form__label__required',]])
-                                                ->textInput(['autofocus' => true, 'placeholder' => 'Enter Mobile No', 'class' => 'form-control is__form__field entry-field', 'value' => \components\Helper::mask($mobile_no, 0, 7), 'readOnly' => true])
-                                                ->label('<label class="is__form__label">Registered Mobile No</label>');
-                                            ?>
-                                             <?= $form->field($model, 'otp_verified')->hiddenInput(['class' => 'otp-verified'])->label(false); ?>
-                                        </div>
-                                         <?php else: ?>
-                                         <div class="col-12">
-                                            <?=
+                                                    'labelOptions' => ['class' => 'is__form__label is__form__label__required',]
+                                                ])
+                                                    ->textInput(['autofocus' => true, 'placeholder' => 'Enter Mobile No', 'class' => 'form-control is__form__field entry-field', 'value' => \components\Helper::mask($mobile_no, 0, 7), 'readOnly' => true])
+                                                    ->label('<label class="is__form__label">Registered Mobile No</label>');
+                                                ?>
+                                                <?= $form->field($model, 'otp_verified')->hiddenInput(['class' => 'otp-verified'])->label(false); ?>
+                                            </div>
+                                        <?php else : ?>
+                                            <div class="col-12">
+                                                <?=
                                                 $form->field($model, 'email', [
                                                     'template' => "{label}\n <div class='input-icon'>{input} </div> \n{hint}\n{error}",
-                                                    'labelOptions' => ['class' => 'is__form__label is__form__label__required',]])
-                                                ->textInput(['autofocus' => true, 'placeholder' => 'Enter Email', 'class' => 'form-control is__form__field entry-field', 'value' => $email, 'readOnly' => true])
-                                                ->label('<label class="is__form__label">Registered Email</label>');
-                                            ?>
-                                             <?= $form->field($model, 'otp_verified')->hiddenInput(['class' => 'otp-verified'])->label(false); ?>
-                                        </div>
+                                                    'labelOptions' => ['class' => 'is__form__label is__form__label__required',]
+                                                ])
+                                                    ->textInput(['autofocus' => true, 'placeholder' => 'Enter Email', 'class' => 'form-control is__form__field entry-field', 'value' => $email, 'readOnly' => true])
+                                                    ->label('<label class="is__form__label">Registered Email</label>');
+                                                ?>
+                                                <?= $form->field($model, 'otp_verified')->hiddenInput(['class' => 'otp-verified'])->label(false); ?>
+                                            </div>
                                         <?php endif ?>
-                                         <div class="row vocalBtnAdjust">
-                                                <div class="col-12">
-                                                    <?= Html::button('Generate OTP', ['class' => 'button button--right-res-full button--small button--radius blue', 'id' => 'GenerateOTP']) ?>
-                                                    <div class="clearfix"></div> 
-                                                </div>
-                                            </div>  
-                                    </div>
-                                    
-                                </div>
-                            </div>
-                        </div>
-                        <div class ="scLocation hide">
-                        <div class="card-header is__accordion__header" id="headingOne">
-                            <h5 class="mb-0">
-                                <button class="btn btn-link" data-toggle="collapse" data-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
-                                    <span class="is__accordion__header--icon"><i class="fa fa-files-o"></i></span>
-                                    <span class="is__accordion__header--title"> Details</span>
-                                </button>
-                            </h5>
-                        </div>
-
-                        <div id="collapseOne" class="collapse show" aria-labelledby="headingOne" data-parent="#accordion">
-                            <div class="card-body">
-                                <div class="is__form white--bg">
-                                    <div class="row"> 
-                                        <div class="col-12 ">
-                                            <div class="is__form__sub-head">
-                                                <div class="is__form__sub-head--title">
-                                                    <?php if(!empty($eserviceModel['description'])):?>
-                                                        (Note: <?= ($eserviceModel['description']); ?>)
-                                                    <?php endif;?>
-                                                </div>
+                                        <div class="row vocalBtnAdjust">
+                                            <div class="col-12">
+                                                <?= Html::button('Generate OTP', ['class' => 'button button--right-res-full button--small button--radius blue', 'id' => 'GenerateOTP']) ?>
+                                                <div class="clearfix"></div>
                                             </div>
                                         </div>
-                                        <div class="col-12">
-                                            <?=
-                                                    $form->field($model, 'correction_type', [
-                                                        'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
-                                                        'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                                                    ->dropDownList(\common\models\Eservice::getCorrectionType($guid), ['class' => 'chzn-search chznSearchSingle'])
-                                                    ->label('<span class="is__form__label--title">E-Service Type</span>');
-                                            ?>
-                                        </div>
-                                        <div class="col-12">                 
-                                            <?=
-                                                    $form->field($model, 'previous_details', [
-                                                        'template' => "{label}\n <div class='input-icon'>{input} </div> \n{hint}\n{error}",
-                                                        'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                                                    ->textInput(['autofocus' => true, 'placeholder' => 'dd-mm-yyyy', 'class' => 'previous_dob form-control is__form__field','value' => date('d-m-Y',strtotime($previous_dob)), 'readOnly'=>true])
-                                                    ->label('<label class="is__form__label">Previous DOB</label>');
-                                            ?>
-                                            <?php 
-//                                                $startDate =  date("01-m-Y", strtotime($previous_dob));
-//                                                $endDate =  date("t-m-Y", strtotime($previous_dob));
-                                            ?>
-                                            <?=
-                                                $form->field($model, 'start_date') 
-                                                ->hiddenInput(['class' => 'start_date form-control is__form__field','value' => $startDate, 'readOnly'=>true])
-                                                ->label(false)
-                                                ;
-                                            ?>
-                                            <?=
-                                                $form->field($model, 'end_date') 
-                                                ->hiddenInput(['class' => 'end_date form-control is__form__field','value' => $endDate, 'readOnly'=>true])
-                                                ->label(false)
-                                                ;
-                                            ?>
-                                                    
-                                        </div>
-                                         <div class="col-12">                 
-                                            <?=
-                                                    $form->field($model, 'new_details', [
-                                                        'template' => "{label}\n <div class='input-icon'>{input} </div> \n{hint}\n{error}",
-                                                        'labelOptions' => ['class' => ' is__form__label is__form__label__required']])
-                                                    ->textInput(['autofocus' => true, 'placeholder' => 'dd-mm-yyyy', 'class' => 'date_of_birth form-control is__form__field'])
-                                                    ->label('<label class="is__form__label">New DOB</label>');
-                                            ?>
-                                        </div>
-                                        <div class="col-12">
-                                            <?=
-                                                    $form->field($model, 'supporting_document', [
-                                                    'template' => "{label}\n <div class='custom-upload'><input id='supportDocument' type='text' class='form-control is__form__field inputUpload' placeholder='Upload your file' /><label><span class='custom-upload--button'><i class='fa fa-upload'></i> Browse…{input}</span></label></div> <span class='upload-info'>(Type: JPG/JPEG/PNG/GIF, Max Size : 1MB)</span> \n{hint}\n{error}",
-                                                    'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']]
-                                                    )
-                                                    ->fileInput(['class' => 'd-none upload',])
-                                                    ->label("<span class='is__form__label--title'>$documentLabel1</span>")
-                                            ?>
-                                        </div>
-                                        <div class="col-12">
-                                            <?=
-                                                $form->field($model, 'supporting_document_2', [
-                                                'template' => "{label}\n <div class='custom-upload'><input id='supportDocument2' type='text' class='form-control is__form__field inputUpload' placeholder='Upload your file' /><label><span class='custom-upload--button'><i class='fa fa-upload'></i> Browse…{input}</span></label></div> <span class='upload-info'>(Type: JPG/JPEG/PNG/GIF, Max Size : 1MB)</span> \n{hint}\n{error}",
-                                                'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']]
-                                                )
-                                                ->fileInput(['class' => 'd-none newspaper-upload',])
-                                                ->label("<span class='is__form__label--title'>$documentLabel2</span>")
-                                            ?>
-                                        </div>
-                                    </div>  
+                                    </div>
+
                                 </div>
                             </div>
                         </div>
-                            <?= $this->render('partials/_payment-gateway'); ?>
-                    <div class="is__accordion__paging white--bg ">
-                        <?= Html::submitButton('Pay Now', ['class' => 'button button--right-res-full button--small button--radius blue duplicate-document-submit', 'id' => 'payNow', 'confirm'=> 'Are you Sure']) ?>
-                    </div>
-                    </div>
+                        <div class="scLocation hide">
+                            <div class="card-header is__accordion__header" id="headingOne">
+                                <h5 class="mb-0">
+                                    <button class="btn btn-link" data-toggle="collapse" data-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                                        <span class="is__accordion__header--icon"><i class="fa fa-files-o"></i></span>
+                                        <span class="is__accordion__header--title"> Details</span>
+                                    </button>
+                                </h5>
+                            </div>
+
+                            <div id="collapseOne" class="collapse show" aria-labelledby="headingOne" data-parent="#accordion">
+                                <div class="card-body">
+                                    <div class="is__form white--bg">
+                                        <div class="row">
+                                            <div class="col-12 ">
+                                                <div class="is__form__sub-head">
+                                                    <div class="is__form__sub-head--title">
+                                                        <?php if (!empty($eserviceModel['description'])) : ?>
+                                                            (Note: <?= ($eserviceModel['description']); ?>)
+                                                        <?php endif; ?>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-12">
+                                                <?=
+                                                $form->field($model, 'correction_type', [
+                                                    'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
+                                                    'labelOptions' => ['class' => 'is__form__label is__form__label__required']
+                                                ])
+                                                    ->dropDownList(\common\models\Eservice::getCorrectionType($guid), ['class' => 'chzn-search chznSearchSingle'])
+                                                    ->label('<span class="is__form__label--title">E-Service Type</span>');
+                                                ?>
+                                            </div>
+                                            <div class="col-12">
+                                                <?=
+                                                $form->field($model, 'previous_details', [
+                                                    'template' => "{label}\n <div class='input-icon'>{input} </div> \n{hint}\n{error}",
+                                                    'labelOptions' => ['class' => 'is__form__label is__form__label__required']
+                                                ])
+                                                    ->textInput(['autofocus' => true, 'placeholder' => 'dd-mm-yyyy', 'class' => 'previous_dob form-control is__form__field', 'value' => date('d-m-Y', strtotime($previous_dob)), 'readOnly' => true])
+                                                    ->label('<label class="is__form__label">Previous DOB</label>');
+                                                ?>
+                                                <?php
+                                                //                                                $startDate =  date("01-m-Y", strtotime($previous_dob));
+                                                //                                                $endDate =  date("t-m-Y", strtotime($previous_dob));
+                                                ?>
+                                                <?=
+                                                $form->field($model, 'start_date')
+                                                    ->hiddenInput(['class' => 'start_date form-control is__form__field', 'value' => $startDate, 'readOnly' => true])
+                                                    ->label(false);
+                                                ?>
+                                                <?=
+                                                $form->field($model, 'end_date')
+                                                    ->hiddenInput(['class' => 'end_date form-control is__form__field', 'value' => $endDate, 'readOnly' => true])
+                                                    ->label(false);
+                                                ?>
+
+                                            </div>
+                                            <div class="col-12">
+                                                <?=
+                                                $form->field($model, 'new_details', [
+                                                    'template' => "{label}\n <div class='input-icon'>{input} </div> \n{hint}\n{error}",
+                                                    'labelOptions' => ['class' => ' is__form__label is__form__label__required']
+                                                ])
+                                                    ->textInput(['autofocus' => true, 'placeholder' => 'dd-mm-yyyy', 'class' => 'date_of_birth form-control is__form__field'])
+                                                    ->label('<label class="is__form__label">New DOB</label>');
+                                                ?>
+                                            </div>
+                                            <div class="col-12">
+                                                <?=
+                                                $form->field(
+                                                    $model,
+                                                    'supporting_document',
+                                                    [
+                                                        'template' => "{label}\n <div class='custom-upload'><input id='supportDocument' type='text' class='form-control is__form__field inputUpload' placeholder='Upload your file' /><label><span class='custom-upload--button'><i class='fa fa-upload'></i> Browse…{input}</span></label></div> <span class='upload-info'>(Type: JPG/JPEG/PNG/GIF, Max Size : 1MB)</span> \n{hint}\n{error}",
+                                                        'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']
+                                                    ]
+                                                )
+                                                    ->fileInput(['class' => 'd-none upload',])
+                                                    ->label("<span class='is__form__label--title'>$documentLabel1</span>")
+                                                ?>
+                                            </div>
+                                            <div class="col-12">
+                                                <?=
+                                                $form->field(
+                                                    $model,
+                                                    'supporting_document_2',
+                                                    [
+                                                        'template' => "{label}\n <div class='custom-upload'><input id='supportDocument2' type='text' class='form-control is__form__field inputUpload' placeholder='Upload your file' /><label><span class='custom-upload--button'><i class='fa fa-upload'></i> Browse…{input}</span></label></div> <span class='upload-info'>(Type: JPG/JPEG/PNG/GIF, Max Size : 1MB)</span> \n{hint}\n{error}",
+                                                        'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']
+                                                    ]
+                                                )
+                                                    ->fileInput(['class' => 'd-none newspaper-upload',])
+                                                    ->label("<span class='is__form__label--title'>$documentLabel2</span>")
+                                                ?>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <?= $this->render('partials/_payment-gateway', ['eserviceFees' => isset($eserviceFees) ? $eserviceFees : []]); ?>
+                            <div class="is__accordion__paging white--bg">
+                                <div>
+                                    <?= Html::submitButton('Pay Now', ['class' => 'button button--small button--radius blue duplicate-document-submit', 'id' => 'payNow', 'confirm' => 'Are you Sure']) ?>
+                                    <?php if (Yii::$app->student->identity->admission_type == Student::ADMISSION_TYPE_FOREIGN) : ?>
+                                        <a href="javascript:;" class="button button--right-res-full button--small button--radius blue ml-1" data-toggle="modal" data-target="#inrPaymentModal">
+                                            Pay in INR
+                                        </a>
+                                    <?php endif; ?>
+                                </div>
+                            </div>
                         </div>
+                    </div>
                 </div>
             </div>
         </div>

@@ -76,7 +76,11 @@ class BasePaymentController extends \frontend\controllers\AppController
         }
         elseif ($this->appModule === StudentFee::MODULE_E_SERVICES) {
             $eserviceData = $this->getEserviceFeeData();
-            return $this->__initTransaction($eserviceData['student_fee_id'], $eserviceData['fees'], $this->appModule, ['csc' => $csc]);
+            $eserviceFee = $eserviceData['fees'];
+            if(!empty($eserviceData['inr'])){
+                $eserviceFee = $this->setParametersForInr($eserviceFee);
+            }
+            return $this->__initTransaction($eserviceData['student_fee_id'], $eserviceFee, $this->appModule, ['csc' => $csc]);
         }
         elseif ($this->appModule === StudentFee::MODULE_RESULT_CORRECTION) {
             $correctionData = $this->getCorrectionFeeData();

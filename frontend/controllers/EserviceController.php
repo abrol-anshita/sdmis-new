@@ -92,6 +92,7 @@ class EserviceController extends AppController
             throw new \components\exceptions\AppException('Not Eligible to add more subjects');
         }
         $temp = array();
+        $noOfUnits = 1;
         if (Yii::$app->request->isPost) {
             
             $otpValidation = self::checkForOtpBypass();
@@ -131,7 +132,7 @@ class EserviceController extends AppController
     //                return $this->redirect(\yii\helpers\Url::toRoute(['eservice/add-subject?guid='.$guid]));
     //            }
                 
-                $noOfUnits = 1;
+                // $noOfUnits = 1; // commented as moved above
 
                 $eserviceFees = Eservice::calculateEserviceFees($eserviceId, $noOfUnits, NULL, [
                             'studentModel' => $this->_studentModel
@@ -158,10 +159,19 @@ class EserviceController extends AppController
                 $feesData['totalFees'] = $eserviceFees['totalFees'];
                 $feesData[\common\models\FeeDetail::ADD_SUBJECT] = $eserviceFees['eservice_fee'];
                 // Saving in EserviceDetails in Session
+                $params = [];
                 $temp = array();
                 $temp['eservice_id'] = $eserviceId;
                 $temp['student_id'] = Yii::$app->student->identity->id;
                 $temp['updated_details'] = $subject_code;
+
+                // if foreign student and paying with INR, setting 'inr' flag in session for basePayment Eservice payment initTransaction
+                // to sent the converted payment amount in INR
+                if($this->_studentModel['admission_type'] == Student::ADMISSION_TYPE_FOREIGN && !empty($postParams['inr'])){
+                    $this->addInParams($params,['inr' => 1]);
+                    // $this->addInParams($temp,['paid_in_inr' => 1]); // to mark if is paid in INR uncomment if required 
+                }
+
                 $studentEservices[] = $temp;
                 $feesData['otherDetails'] = json_encode($studentEservices);
                 $feesData['eserviceId'] = $eserviceId;
@@ -183,6 +193,11 @@ class EserviceController extends AppController
                     $this->redirect('/payment/payu/eservice');
                 }
             }
+        } else {
+            // to show value in INR for Foreign Student only before submit 
+            if(Yii::$app->student->identity->admission_type == Student::ADMISSION_TYPE_FOREIGN){
+                $eserviceFees = $this->getServiceFee($eserviceModel['id'], $noOfUnits);
+            }
         }
         return $this->render('add-subject', [
                     'previousSubjects' => $previousSubjects,
@@ -191,6 +206,7 @@ class EserviceController extends AppController
                     'registeredSubjects' => $registeredSubjects,
                     'mobile_no' => $mobileNo,
                     'email' => $email,
+                    'eserviceFees' => isset($eserviceFees) ? $eserviceFees : [],
                     'eserviceModel' => $eserviceModel
         ]);
     }
@@ -278,6 +294,7 @@ class EserviceController extends AppController
         }
         
         $model = new \frontend\models\DuplicateDocumentForm;
+        $noOfUnits = 1;
         if (Yii::$app->request->isPost && $model->load(Yii::$app->request->post()) && $model->validate()) {
             $postParams = Yii::$app->request->post();
             $postal_address = $postParams['DuplicateDocumentForm']['postal_address'];
@@ -291,7 +308,7 @@ class EserviceController extends AppController
             }
             $paymentType = $postParams['paymentMethod'];
             $eserviceId = $model->document_type;
-            $noOfUnits = 1;
+            // $noOfUnits = 1; // commented as moved above
             $params = [];
             $studentData = [];
 
@@ -326,6 +343,14 @@ class EserviceController extends AppController
             if(isset($postal_address) && !empty($postal_address)){
                 $temp['comments'] = $postal_address;   
             }
+
+            // if foreign student and paying with INR, setting 'inr' flag in session for basePayment Eservice payment initTransaction
+            // to sent the converted payment amount in INR
+            if($this->_studentModel['admission_type'] == Student::ADMISSION_TYPE_FOREIGN && !empty($postParams['inr'])){
+                $this->addInParams($params,['inr' => 1]);
+                // $this->addInParams($temp,['paid_in_inr' => 1]); // to mark if is paid in INR uncomment if required 
+            }
+
             $studentEservices[] = $temp;
 
             $feesData['otherDetails'] = json_encode($studentEservices);
@@ -343,12 +368,12 @@ class EserviceController extends AppController
             } else{
                 $this->redirect('/payment/payu/eservice');
             }
-           
         }
         return $this->render('duplicate-document', [
                     'model' => $model,
                     'guid' => $guid,
                     'eserviceid' => $eserviceModel['id'],
+                    'eserviceFees' => isset($eserviceFees) ? $eserviceFees : [],
                     'eserviceModel' => $eserviceModel
         ]);
     }
@@ -521,6 +546,7 @@ class EserviceController extends AppController
             $label = "Valid Document issued by concerned authority as per Notification";
         }
         $model = new \frontend\models\eservices\CorrectionForm;
+        $noOfUnits = 1;
         if (Yii::$app->request->isPost && $model->load(Yii::$app->request->post()) && $model->validate() && $model->validateCorrection()) {
             
             $otpValidation = self::checkForOtpBypass();
@@ -541,7 +567,7 @@ class EserviceController extends AppController
                         $document3  = $model->uploadPhotoIdentity();
                     }
                     
-                if(in_array($eserviceModel['id'], [Eservice::NAME_CORRECTION, Eservice::FATHER_NAME_CORRECTION, Eservice::MOTHER_NAME_CORRECTION])){
+                    if(in_array($eserviceModel['id'], [Eservice::NAME_CORRECTION, Eservice::FATHER_NAME_CORRECTION, Eservice::MOTHER_NAME_CORRECTION])){
                         $model->supporting_document_2 = UploadedFile::getInstance($model, 'supporting_document_2');
                         $document2 = $model->uploadNewspaper();
                     }
@@ -549,7 +575,7 @@ class EserviceController extends AppController
                 
                     if($media_id > 0){
                         $eserviceId = $model->correction_type;
-                        $noOfUnits = 1;
+                        // $noOfUnits = 1; // commented as already defined above
                         $params = [];
                         $comments = '';
                         if($eserviceId == Eservice::NAME_CHANGE){
@@ -565,7 +591,7 @@ class EserviceController extends AppController
                         $eserviceFees = Eservice::calculateEserviceFees($eserviceId, $noOfUnits, NULL, [
                             'studentModel' => $this->_studentModel
                         ]);
-        
+
                         // Save Student Fee & Student Fee Detail
                         $feesData = $eserviceFees;
                         $feesData[\common\models\FeeDetail::CORRECTION_FEE] = $eserviceFees['eservice_fee'];
@@ -577,6 +603,14 @@ class EserviceController extends AppController
                         $temp['media_id'] = $media_id;
                         $temp['previous_details'] = $postParams['CorrectionForm']['previous_details'];
                         $temp['updated_details'] = $postParams['CorrectionForm']['new_details'];
+
+                        // if foreign student and paying with INR, setting 'inr' flag in session for basePayment Eservice payment initTransaction
+                        // to sent the converted payment amount in INR
+                        if($this->_studentModel['admission_type'] == Student::ADMISSION_TYPE_FOREIGN && !empty($postParams['inr'])){
+                            $this->addInParams($params,['inr' => 1]);
+                            // $this->addInParams($temp,['paid_in_inr' => 1]); // to mark if is paid in INR uncomment if required 
+                        }
+
                         $studentEservices[] = $temp;
                         
                         $feesData['otherDetails'] = json_encode($studentEservices);
@@ -603,6 +637,11 @@ class EserviceController extends AppController
             }
             
             $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
+        } else {
+            // to show value in INR for Foreign Student only before submit 
+            if(Yii::$app->student->identity->admission_type == Student::ADMISSION_TYPE_FOREIGN){
+                $eserviceFees = $this->getServiceFee($eserviceModel['id'], $noOfUnits);
+            }
         }
         return $this->render('correction', [
                     'model' => $model,
@@ -613,6 +652,7 @@ class EserviceController extends AppController
                     'documentLabel' => $label,
                     'mobile_no' => $mobile_no,
                     'email' => $email,
+                    'eserviceFees' => isset($eserviceFees) ? $eserviceFees : [],
                     'eserviceModel' => $eserviceModel
                     
         ]);
@@ -930,6 +970,7 @@ class EserviceController extends AppController
         }
         $model = new \frontend\models\eservices\PhotographCorrectionForm;
         $title = 'Photograph Change';
+        $noOfUnits = 1;
         if (Yii::$app->request->isPost && $model->load(Yii::$app->request->post()) && $model->validate()) {
             $postParams = Yii::$app->request->post();
             $model->load(Yii::$app->request->post());
@@ -941,7 +982,7 @@ class EserviceController extends AppController
                 $photograph_id = $model->uploadPhotograph();
                 if($media_id > 0 && $photograph_id > 0){
                     $eserviceId = $model->correction_type;
-                    $noOfUnits = 1;
+                    // $noOfUnits = 1; // commented as moved above 
                     $eserviceFees = Eservice::calculateEserviceFees($eserviceId, $noOfUnits, NULL, [
                         'studentModel' => $this->_studentModel
                     ]);
@@ -962,6 +1003,14 @@ class EserviceController extends AppController
                     $temp['student_id'] = Yii::$app->student->identity->id;
                     $temp['media_id'] = $media_id;
                     $temp['previous_media_id'] = $photograph_id;
+
+                    // if foreign student and paying with INR, setting 'inr' flag in session for basePayment Eservice payment initTransaction
+                    // to sent the converted payment amount in INR
+                    if($this->_studentModel['admission_type'] == Student::ADMISSION_TYPE_FOREIGN && !empty($postParams['inr'])){
+                        $this->addInParams($params,['inr' => 1]);
+                        // $this->addInParams($temp,['paid_in_inr' => 1]); // to mark if is paid in INR uncomment if required 
+                    }
+
                     $studentEservices[] = $temp;
                     
                     $feesData['otherDetails'] = json_encode($studentEservices);
@@ -985,12 +1034,18 @@ class EserviceController extends AppController
                 
             }
             $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
+        } else {
+            // to show value in INR for Foreign Student only before submit 
+            if(Yii::$app->student->identity->admission_type == Student::ADMISSION_TYPE_FOREIGN){
+                $eserviceFees = $this->getServiceFee($eserviceModel['id'], $noOfUnits);
+            }
         }
         return $this->render('photograph_correction', [
                     'model' => $model,
                     'guid' => $guid, 
                     'title' => $title,
                     'studentDocuments' => $studentDocuments,
+                    'eserviceFees' => isset($eserviceFees) ? $eserviceFees : [],
                     'eserviceModel' => $eserviceModel
         ]);
     }
@@ -1005,6 +1060,7 @@ class EserviceController extends AppController
         }
         $model = new \frontend\models\eservices\SignatureCorrectionForm;
         $title = 'Change Student Signature';
+        $noOfUnits = 1;
         if (Yii::$app->request->isPost) {
 
 
@@ -1023,16 +1079,13 @@ class EserviceController extends AppController
                 $photograph_id = $model->uploadPhotograph();
                 if($media_id > 0 && $photograph_id > 0){
                     $eserviceId = $model->correction_type;
-                    $noOfUnits = 1;
+                    // $noOfUnits = 1;// commented as moved above
                     $eserviceFees = Eservice::calculateEserviceFees($eserviceId, $noOfUnits, NULL, [
                         'studentModel' => $this->_studentModel
                     ]);
                     $params = [];
                     $studentData = [];
 
-                    $eserviceFees = Eservice::calculateEserviceFees($eserviceId, $noOfUnits, NULL, [
-                        'studentModel' => $this->_studentModel
-                    ]);
                     // Save Student Fee & Student Fee Detail
                     $feesData = array();
                     $feesData = $eserviceFees;
@@ -1044,6 +1097,14 @@ class EserviceController extends AppController
                     $temp['student_id'] = Yii::$app->student->identity->id;
                     $temp['media_id'] = $media_id;
                     $temp['previous_media_id'] = $photograph_id;
+
+                    // if foreign student and paying with INR, setting 'inr' flag in session for basePayment Eservice payment initTransaction
+                    // to sent the converted payment amount in INR
+                    if($this->_studentModel['admission_type'] == Student::ADMISSION_TYPE_FOREIGN && !empty($postParams['inr'])){
+                        $this->addInParams($params,['inr' => 1]);
+                        // $this->addInParams($temp,['paid_in_inr' => 1]); // to mark if is paid in INR uncomment if required 
+                    }
+
                     $studentEservices[] = $temp;
                     
                     $feesData['otherDetails'] = json_encode($studentEservices);
@@ -1067,6 +1128,11 @@ class EserviceController extends AppController
             }
 
           
+        } else {
+            // to show value in INR for Foreign Student only before submit 
+            if(Yii::$app->student->identity->admission_type == Student::ADMISSION_TYPE_FOREIGN){
+                $eserviceFees = $this->getServiceFee($eserviceModel['id'], $noOfUnits);
+            }
         }
         
         return $this->render('change-student-signature', [
@@ -1074,6 +1140,7 @@ class EserviceController extends AppController
                     'guid' => $guid, 
                     'title' => $title,
                     'studentDocuments' => $studentDocuments,
+                    'eserviceFees' => isset($eserviceFees) ? $eserviceFees : [],
                     'eserviceModel' => $eserviceModel
         ]);
     }
@@ -1124,6 +1191,7 @@ class EserviceController extends AppController
         $label2 = 'Sworn Affidavit on a non-judicial stamp paper'; 
         
         $model = new \frontend\models\eservices\DobCorrectionForm;
+        $noOfUnits = 1;
         if (Yii::$app->request->isPost && $model->load(Yii::$app->request->post()) && $model->validate() && $model->validateCorrection()) {
             $otpValidation = self::checkForOtpBypass();
             if($otpValidation == true){
@@ -1141,7 +1209,7 @@ class EserviceController extends AppController
                         $postParams['CorrectionForm']['supporting_document_2'] = $document2;
                         $comments = json_encode($postParams['CorrectionForm']);
                         $eserviceId = $model->correction_type;
-                        $noOfUnits = 1;
+                        // $noOfUnits = 1;// commented as variable moved above 
                         $params = [];
                         $studentData = [];
 
@@ -1160,6 +1228,14 @@ class EserviceController extends AppController
                         $temp['comments'] = $comments;
                         $temp['previous_details'] = $postParams['DobCorrectionForm']['previous_details'];
                         $temp['updated_details'] = $postParams['DobCorrectionForm']['new_details'];
+
+                        // if foreign student and paying with INR, setting 'inr' flag in session for basePayment Eservice payment initTransaction
+                        // to sent the converted payment amount in INR
+                        if($this->_studentModel['admission_type'] == Student::ADMISSION_TYPE_FOREIGN && !empty($postParams['inr'])){
+                            $this->addInParams($params,['inr' => 1]);
+                            // $this->addInParams($temp,['paid_in_inr' => 1]); // to mark if is paid in INR uncomment if required 
+                        }
+                        
                         $studentEservices[] = $temp;
                         
                         $feesData['otherDetails'] = json_encode($studentEservices);
@@ -1184,7 +1260,13 @@ class EserviceController extends AppController
                 }
             }
             $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
+        } else {
+            // to show value in INR for Foreign Student only before submit 
+            if(Yii::$app->student->identity->admission_type == Student::ADMISSION_TYPE_FOREIGN){
+                $eserviceFees = $this->getServiceFee($eserviceModel['id'], $noOfUnits);
+            }
         }
+
         return $this->render('dob_correction', [
                     'model' => $model,
                     'guid' => $guid, 
@@ -1196,6 +1278,7 @@ class EserviceController extends AppController
                     'documentLabel2' => $label2,
                     'mobile_no' => $mobileNo,
                     'email'=> $email,
+                    'eserviceFees' => isset($eserviceFees) ? $eserviceFees : [],
                     'eserviceModel' => $eserviceModel
         ]);
     }
@@ -1474,6 +1557,7 @@ class EserviceController extends AppController
         if(!empty($this->_studentModel->study_center_country)){
             $model->study_center_country = $this->_studentModel->study_center_country;
         }
+        $noOfUnits = 1;
         if (Yii::$app->request->isPost && $model->load(Yii::$app->request->post()) && $model->validate()) {
             $otpValidation = self::checkForOtpBypass();
             if($otpValidation == true){
@@ -1492,7 +1576,7 @@ class EserviceController extends AppController
                     }
                     
                     $eserviceId = $model->correction_type;
-                    $noOfUnits = 1;
+                    // $noOfUnits = 1; // commented as moved above
                     $params = [];
                     $studentData = [];
 
@@ -1510,6 +1594,14 @@ class EserviceController extends AppController
                     $temp['media_id'] = $media_id;
                     $temp['previous_details'] = (string)Yii::$app->student->identity->study_center_id;
                     $temp['updated_details'] = $postParams['study_center_id'];
+                    
+                    // if foreign student and paying with INR, setting 'inr' flag in session for basePayment Eservice payment initTransaction
+                    // to sent the converted payment amount in INR
+                    if($this->_studentModel['admission_type'] == Student::ADMISSION_TYPE_FOREIGN && !empty($postParams['inr'])){
+                        $this->addInParams($params,['inr' => 1]);
+                        // $this->addInParams($temp,['paid_in_inr' => 1]); // to mark if is paid in INR uncomment if required 
+                    }
+
                     $studentEservices[] = $temp;
                     
                     $feesData['otherDetails'] = json_encode($studentEservices);
@@ -1532,6 +1624,11 @@ class EserviceController extends AppController
                 }
             }
             $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
+        } else {
+            // to show value in INR for Foreign Student only before submit 
+            if(Yii::$app->student->identity->admission_type == Student::ADMISSION_TYPE_FOREIGN){
+                $eserviceFees = $this->getServiceFee($eserviceModel['id'], $noOfUnits);
+            }
         }
         return $this->render('change_study_center', [
                     'model' => $model,
@@ -1539,6 +1636,7 @@ class EserviceController extends AppController
                     'title' => $title,
                     'mobile_no' => $mobile_no,
                     'email'=> $email,
+                    'eserviceFees' => isset($eserviceFees) ? $eserviceFees : [],
                     'eserviceModel' => $eserviceModel
         ]);
     }
@@ -1864,6 +1962,7 @@ class EserviceController extends AppController
         }
         $tocSubjectsCount = count($previousSubjects);
         $existingSubjectsCount = count($alreadyRegisteredSubjects);
+        $noOfUnits = 1;
         if (Yii::$app->request->isPost) {
 
             $otpValidation = self::checkForOtpBypass();
@@ -1899,7 +1998,7 @@ class EserviceController extends AppController
                     return $this->redirect(\yii\helpers\Url::toRoute(['eservice/change-subject?guid='.$guid]));
                 }
                 
-                $noOfUnits = 1;
+                // $noOfUnits = 1; // commented as moved above 
                 $eserviceFees = Eservice::calculateEserviceFees($eserviceId, $noOfUnits, NULL, [
                             'studentModel' => $this->_studentModel
                         ]);
@@ -1914,12 +2013,21 @@ class EserviceController extends AppController
                     $this->setErrorMessage('Not Eligible for Change');
                     return $this->redirect(\yii\helpers\Url::toRoute(['eservice/change-subject?guid='.$guid]));
                 }
+                $params = [];
                 $arr = array();
                 $arr['eservice_id'] = $eserviceId;
                 $arr['student_id'] = $this->studentId;
                 $arr['updated_details'] = $newSubjectCode;
                 $arr['previous_details'] = $previousSubjectCode;
                 $arr['comments'] = $previousSubject['result'];
+
+                // if foreign student and paying with INR, setting 'inr' flag in session for basePayment Eservice payment initTransaction
+                // to sent the converted payment amount in INR
+                if($this->_studentModel['admission_type'] == Student::ADMISSION_TYPE_FOREIGN && !empty($postParams['inr'])){
+                    $this->addInParams($params,['inr' => 1]);
+                    // $this->addInParams($arr,['paid_in_inr' => 1]); // to mark if is paid in INR uncomment if required 
+                }
+                
                 $studentEservices[] = $arr;
                 
                 $feesData['otherDetails'] = json_encode($studentEservices);
@@ -1942,6 +2050,11 @@ class EserviceController extends AppController
                     $this->redirect('/payment/payu/eservice');
                 }
             }
+        } else {
+            // to show value in INR for Foreign Student only before submit 
+            if(Yii::$app->student->identity->admission_type == Student::ADMISSION_TYPE_FOREIGN){
+                $eserviceFees = $this->getServiceFee($eserviceModel['id'], $noOfUnits);
+            }
         }
         return $this->render('change-subject', [
                     'subjects' => $alreadyRegisteredSubjects,
@@ -1952,6 +2065,7 @@ class EserviceController extends AppController
                     'mobile_no' => $mobileNo,
                     'email' => $email,
                     'eserviceModel' => $eserviceModel,
+                    'eserviceFees' => isset($eserviceFees) ? $eserviceFees : [],
                     'studentId' =>$this->studentId
         ]);
     }
@@ -2035,6 +2149,7 @@ class EserviceController extends AppController
         if (!$this->_checkMaximumSubjectValidation($existingSubjectsCount, $pendingRequestsCount)) {
            throw new \components\exceptions\AppException('You are not eligible for TOC');
         }
+        $noOfUnits = 1;
         if (Yii::$app->request->isPost) {
             $model->load(Yii::$app->request->post());
             $postParams = Yii::$app->request->post();
@@ -2071,7 +2186,7 @@ class EserviceController extends AppController
                             return $this->redirect(\yii\helpers\Url::toRoute(['eservice/add-toc?guid='.$guid]));
                         }
 
-                        $noOfUnits = 1;
+                        // $noOfUnits = 1; // commented as already defined above
                         $eserviceFees = Eservice::calculateEserviceFees($eserviceId, $noOfUnits, NULL, [
                             'studentModel' => $this->_studentModel
                         ]);
@@ -2088,6 +2203,14 @@ class EserviceController extends AppController
                         $arr['updated_details'] = $previousSubjectCode;
                         $arr['comments'] = $comments;
                         $arr['media_id'] = $media_id;
+                        
+                        // if foreign student and paying with INR, setting 'inr' flag in session for basePayment Eservice payment initTransaction
+                        // to sent the converted payment amount in INR
+                        if($this->_studentModel['admission_type'] == Student::ADMISSION_TYPE_FOREIGN && !empty($postParams['inr'])){
+                            $this->addInParams($params,['inr' => 1]);
+                            // $this->addInParams($arr,['paid_in_inr' => 1]); // to mark if is paid in INR uncomment if required 
+                        }
+
                         $studentEservices[] = $arr;
 
 
@@ -2115,6 +2238,11 @@ class EserviceController extends AppController
             }else{
                 $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
             }
+        } else {
+            // to show value in INR for Foreign Student only before submit 
+            if(Yii::$app->student->identity->admission_type == Student::ADMISSION_TYPE_FOREIGN){
+                $eserviceFees = $this->getServiceFee($eserviceModel['id'], $noOfUnits);
+            }
         }
         return $this->render('add-toc', [
                     'subjects' => $alreadyRegisteredSubjects,
@@ -2126,6 +2254,7 @@ class EserviceController extends AppController
                     'mobile_no' => $mobileNo,
                     'email' => $email,
                     'rejectedToc' => $rejectedToc,
+                    'eserviceFees' => isset($eserviceFees) ? $eserviceFees : [],
                     'eserviceModel' => $eserviceModel
         ]);
     }
@@ -2141,6 +2270,7 @@ class EserviceController extends AppController
         }
         
         $model = new \frontend\models\eservices\DuplicateIdCardForm;
+        $noOfUnits = 1;
         if (Yii::$app->request->isPost && $model->load(Yii::$app->request->post()) && $model->validate()) {
             $postParams = Yii::$app->request->post();
             $model->supporting_document = UploadedFile::getInstance($model, 'supporting_document');
@@ -2148,7 +2278,7 @@ class EserviceController extends AppController
                 if($media_id > 0){
                     $paymentType = $postParams['paymentMethod'];
                     $eserviceId = $model->document_type;
-                    $noOfUnits = 1;
+                    // $noOfUnits = 1; // commented as moved above
                     $params = [];
                     $studentData = [];
 
@@ -2176,6 +2306,14 @@ class EserviceController extends AppController
                     $temp['student_id'] = Yii::$app->student->identity->id;
                     $temp['document'] = $model->document_type;
                     $temp['media_id'] = $media_id;
+
+                    // if foreign student and paying with INR, setting 'inr' flag in session for basePayment Eservice payment initTransaction
+                    // to sent the converted payment amount in INR
+                    if($this->_studentModel['admission_type'] == Student::ADMISSION_TYPE_FOREIGN && !empty($postParams['inr'])){
+                        $this->addInParams($params,['inr' => 1]);
+                        // $this->addInParams($temp,['paid_in_inr' => 1]); // to mark if is paid in INR uncomment if required 
+                    }
+
                     $studentEservices[] = $temp;
 
                     $feesData['otherDetails'] = json_encode($studentEservices);
@@ -2197,10 +2335,16 @@ class EserviceController extends AppController
             }else{
                 $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
             }
+        } else {
+            // to show value in INR for Foreign Student only before submit 
+            if(Yii::$app->student->identity->admission_type == Student::ADMISSION_TYPE_FOREIGN){
+                $eserviceFees = $this->getServiceFee($eserviceModel['id'], $noOfUnits);
+            }
         }
         return $this->render('duplicate-id-card', [
                     'model' => $model,
                     'guid' => $guid,
+                    'eserviceFees' => isset($eserviceFees) ? $eserviceFees : [],
                     'eserviceModel' => $eserviceModel
         ]);
     }
@@ -2272,6 +2416,7 @@ class EserviceController extends AppController
         $prevAddress['std_code'] = $model->std_code;
         $prevAddress['telephone'] = $model->telephone;
         $prevAddress = json_encode($prevAddress);
+        $noOfUnits = 1;
         if (Yii::$app->request->isPost && $model->load(Yii::$app->request->post()) && $model->validate()) {
             $postParams = Yii::$app->request->post();
             $newAddress = json_encode($postParams['ChangeAddress']);
@@ -2280,7 +2425,7 @@ class EserviceController extends AppController
             if($media_id > 0){
                 $paymentType = $postParams['paymentMethod'];
                 $eserviceId = $eserviceModel['id'];
-                $noOfUnits = 1;
+                // $noOfUnits = 1; // commented here as moved above 
                 $studentData = [];
                 $eserviceFees = Eservice::calculateEserviceFees($eserviceId, $noOfUnits, NULL, [
                         'studentModel' => $this->_studentModel
@@ -2297,12 +2442,21 @@ class EserviceController extends AppController
                 }
                 unset($feesData['eservice_fee']);
 
+                $params = []; 
                 $temp = array();
                 $temp['eservice_id'] = $eserviceId;
                 $temp['student_id'] = Yii::$app->student->identity->id;
                 $temp['media_id'] = $media_id;
                 $temp['updated_details'] = $newAddress;
                 $temp['previous_details'] = $prevAddress;
+
+                // if foreign student and paying with INR, setting 'inr' flag in session for basePayment Eservice payment initTransaction
+                // to sent the converted payment amount in INR
+                if($this->_studentModel['admission_type'] == Student::ADMISSION_TYPE_FOREIGN && !empty($postParams['inr'])){
+                    $this->addInParams($params,['inr' => 1]);
+                    // $this->addInParams($temp,['paid_in_inr' => 1]); // to mark if is paid in INR uncomment if required 
+                }
+
                 $studentEservices[] = $temp;
 
                 $feesData['otherDetails'] = json_encode($studentEservices);
@@ -2324,11 +2478,17 @@ class EserviceController extends AppController
                 $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
             }
             
+        } else {
+            // to show value in INR for Foreign Student only before submit 
+            if(Yii::$app->student->identity->admission_type == Student::ADMISSION_TYPE_FOREIGN){
+                $eserviceFees = $this->getServiceFee($eserviceModel['id'], $noOfUnits);
+            }
         }
         return $this->render('change-address', [
                     'model' => $model,
                     'guid' => $guid,
                     'title' => $title,
+                    'eserviceFees' => isset($eserviceFees) ? $eserviceFees : [],
                     'eserviceModel' => $eserviceModel
         ]);
     }
@@ -2903,6 +3063,21 @@ class EserviceController extends AppController
             return true;
         }
         return false;
+    }
+
+    private function getServiceFee($eserviceId, $noOfUnits, $deliveryType = null, $studentModel = null)
+    {
+        return Eservice::calculateEserviceFees($eserviceId, $noOfUnits, NULL,[
+            'studentModel' => !empty($studentModel) ? $studentModel : $this->_studentModel
+        ]);
+    }
+
+    private function addInParams(&$paramsArray, $dataToAdd = [])
+    {
+        $paramsArray = array_merge(
+            $paramsArray,
+            $dataToAdd
+        );
     }
 
 }

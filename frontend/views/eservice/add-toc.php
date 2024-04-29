@@ -298,7 +298,7 @@ if($model->is_toc == 1){
                                 </div>	 
                             </div>
                         </div>
-                        <?= $this->render('partials/_payment-gateway'); ?>
+                        <?= $this->render('partials/_payment-gateway', ['eserviceFees' => isset($eserviceFees) ? $eserviceFees : []]); ?>
                     </div>
                     </div>
                 </div>
@@ -307,7 +307,14 @@ if($model->is_toc == 1){
             <div class="row" style='margin:10px'>
                 <div class="col-12">
                     <div class="is__form white--bg">
-                        <?= Html::submitButton('Pay Now', ['class' => 'button button--right-res-full button--small button--radius blue', 'id' => 'payNow', 'confirm'=> 'Are you Sure']) ?>
+                        <div>
+                            <?php if (Yii::$app->student->identity->admission_type == Student::ADMISSION_TYPE_FOREIGN) : ?>
+                                <a href="javascript:;" class="button button--right-res-full button--small button--radius blue ml-1" data-toggle="modal" data-target="#inrPaymentModal">
+                                    Pay in INR
+                                </a>
+                            <?php endif; ?>
+                            <?= Html::submitButton('Pay Now', ['class' => 'button button--right-res-full button--small button--radius blue', 'id' => 'payNow', 'confirm'=> 'Are you Sure']) ?>
+                        </div>
                     </div>
                 </div>
             </div>
