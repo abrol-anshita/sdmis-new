@@ -57,6 +57,15 @@ class ListType extends BaseListType
     const PREV_QUAL_XII = 134;
     const PREV_QUAL_MORE_XII = 135;
     const PREV_QUAL_XI = 133;
+    const PREV_QUAL_NO_SCHOOLING = 122;
+    const PREV_QUAL_NO_V = 123;
+    const PREV_QUAL_NO_VI = 124;
+    const PREV_QUAL_NO_VII = 125;
+    const PREV_QUAL_NO_VIII = 126;
+    const PREV_QUAL_I = 181;
+    const PREV_QUAL_II = 182;
+    const PREV_QUAL_III = 183;
+    const PREV_QUAL_IV = 184;
     
     const DISABILITY_VISUAL_IMPAIRMENT = 34;
     const DISABILITY_HEARING_IMPAIRMENT = 35; 
@@ -218,6 +227,42 @@ class ListType extends BaseListType
         $listModel = self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
         $list = \yii\helpers\ArrayHelper::map($listModel, 'id', 'name');
         if($type == \common\models\ListType::PREVIOUS_QUAL && isset($params['courseCode']) && !empty($params['courseCode'])){
+            
+            if($params['streamCode'] == \common\models\Stream::STREAM_2CODE)
+            {
+                //check for stream 2 in course secondary only 10th fail can apply
+                if($params['courseCode'] == \common\models\Course::SECONDARY ){
+                    unset($list[self::PREV_QUAL_I]);
+                    unset($list[self::PREV_QUAL_II]);
+                    unset($list[self::PREV_QUAL_III]);
+                    unset($list[self::PREV_QUAL_IV]);
+                    unset($list[self::PREV_QUAL_NO_V]);
+                    unset($list[self::PREV_QUAL_NO_VI]);
+                    unset($list[self::PREV_QUAL_NO_VII]);
+                    unset($list[self::PREV_QUAL_NO_VIII]);
+                    unset($list[self::PREV_QUAL_IX]);
+                    unset($list[self::PREV_QUAL_XI]);
+                    unset($list[self::PREV_QUAL_XII]);
+                    unset($list[self::PREV_QUAL_MORE_XII]);
+                    unset($list[self::PREV_QUAL_NO_SCHOOLING]);
+                }
+                //check for stream 2 in course seniour-secondary only 12th fail can apply
+                if($params['courseCode'] == \common\models\Course::SENIOR_SECONDARY){
+                    unset($list[self::PREV_QUAL_I]);
+                    unset($list[self::PREV_QUAL_II]);
+                    unset($list[self::PREV_QUAL_III]);
+                    unset($list[self::PREV_QUAL_IV]);
+                    unset($list[self::PREV_QUAL_NO_V]);
+                    unset($list[self::PREV_QUAL_NO_VI]);
+                    unset($list[self::PREV_QUAL_NO_VII]);
+                    unset($list[self::PREV_QUAL_NO_VIII]);
+                    unset($list[self::PREV_QUAL_IX]);
+                    unset($list[self::PREV_QUAL_X]);
+                    unset($list[self::PREV_QUAL_XI]);
+                    unset($list[self::PREV_QUAL_MORE_XII]);
+                    unset($list[self::PREV_QUAL_NO_SCHOOLING]);
+                }
+            }
             if($params['courseCode'] != \common\models\Course::SENIOR_SECONDARY){
 //                unset($list[132]);
                 unset($list[133]);

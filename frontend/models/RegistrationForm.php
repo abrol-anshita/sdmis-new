@@ -762,6 +762,13 @@ class RegistrationForm extends \yii\base\Model
         ];
     }
 
+    public static function getPreviousQualificationStatusStream2()
+    {
+        return [
+            0 => 'Failed/Compartment',
+        ];
+    }
+
     public static function getCommandCenter()
     {
         return [
@@ -2198,6 +2205,7 @@ class RegistrationForm extends \yii\base\Model
         $board = \common\models\Board::findByCode($this->previous_board);
         $eligibleForToc = false;
         $tocCount = [];
+        $previousSubjectCount = [];
         $mainSubjectCount = [];
         $maxToc = 0;
         if (!empty($board)) {
@@ -2419,6 +2427,35 @@ class RegistrationForm extends \yii\base\Model
             if ($result && empty($this->previous_practical7)) {
                 throw new \components\exceptions\AppException('Please fill Practical marks for Practical TOC Subject '
                     . \common\models\Subject::getName($this->previous_subject7));
+            }
+        }
+        
+        // check for stream 2 students for previous subjects cant be less than 5
+        if($studentModel->stream_code == Stream::STREAM_2CODE){
+            if (!empty($this->previous_subject1)) {
+                $previousSubjectCount[] = $this->previous_subject1;
+            }
+            if (!empty($this->previous_subject2)) {
+                $previousSubjectCount[] = $this->previous_subject2;
+            }
+            if (!empty($this->previous_subject3)) {
+                $previousSubjectCount[] = $this->previous_subject3;
+            }
+            if (!empty($this->previous_subject4)) {
+                $previousSubjectCount[] = $this->previous_subject4;
+            }
+            if (!empty($this->previous_subject5)) {
+                $previousSubjectCount[] = $this->previous_subject5;
+            }
+            if (!empty($this->previous_subject6)) {
+                $previousSubjectCount[] = $this->previous_subject6;
+            }
+            if (!empty($this->previous_subject7)) {
+                $previousSubjectCount[] = $this->previous_subject7;
+            }
+
+            if(count($previousSubjectCount) < 5){
+                throw new \components\exceptions\AppException('Please select atleast 5 previous subjects');
             }
         }
         if ($this->is_toc == Student::IS_TOC_YES) {
