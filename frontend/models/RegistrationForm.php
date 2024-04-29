@@ -13,6 +13,8 @@ use common\models\ExistingStudent;
 use common\models\location\Country;
 use components\Helper;
 use Exception;
+use common\models\Course;
+use common\models\ListType;
 
 /**
  * Description of RegistrationForm
@@ -1300,6 +1302,22 @@ class RegistrationForm extends \yii\base\Model
             $student->mobile_no = Yii::$app->student->identity->mobile_no;
             $student->email = Yii::$app->student->identity->email;
         }
+
+        //check applied for 10th and 12th previous qualification
+        if(($student->course_code == Course::SECONDARY) && (($this->previous_qualification == ListType::PREV_QUAL_XI) || ($this->previous_qualification == ListType::PREV_QUAL_XII) || ($this->previous_qualification == ListType::PREV_QUAL_MORE_XII))){
+            throw new \components\exceptions\AppException("You are not allowed to apply for this course");
+        }else if(($student->course_code == Course::SENIOR_SECONDARY) && (($this->previous_qualification != ListType::PREV_QUAL_X) || ($this->previous_qualification != ListType::PREV_QUAL_XI) || ($this->previous_qualification != ListType::PREV_QUAL_XII))){
+            throw new \components\exceptions\AppException("You are not allowed to apply for this course");
+        }
+
+        //check applied for part admission 
+        if(($this->previous_qualification_status == Student::PREV_QUAL_STATUS_FAIL_COMP) && 
+            (($student->course_code == Course::SECONDARY && $this->previous_qualification == ListType::PREV_QUAL_X)
+            || ($student->course_code == Course::SENIOR_SECONDARY && $this->previous_qualification == ListType::PREV_QUAL_XII)))
+        {
+            $this->part_admission = Student::IS_PART_ADMISSION_NO;
+        }
+        
         $student->social_class_id = $this->category;
         $student->is_exserviceman = $this->ex_serviceman;
         $student->disability_id = $this->disability;

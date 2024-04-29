@@ -54,6 +54,10 @@ if(in_array($studentModel->is_special_category,$agniveerCategories)){
     $courseGroups = CourseGroup::getCourseGroupDropDown($studentModel->course_code, $cgparams);
 }
 
+if($studentModel->part_admission == Student::IS_PART_ADMISSION_YES || $studentModel->persuing_pilot_licence == Student::IS_PILOT_YES){
+    unset($yesNo[1]);
+}
+
 ?>
 <?php
 $form = ActiveForm::begin([

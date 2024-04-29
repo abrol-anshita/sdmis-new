@@ -52,6 +52,15 @@ class ListType extends BaseListType
     const DISADVANTAGE_GROUP_RURAL_WOMEN = 28;
     const DISADVANTAGE_GROUP_SLUM_DWELLERS = 29;
     
+    const NO_SCHOOLING = 122;
+    const PREV_QUAL_I = 181;
+    const PREV_QUAL_II = 182;
+    const PREV_QUAL_III = 183;
+    const PREV_QUAL_IV = 184;
+    const PREV_QUAL_V = 123;
+    const PREV_QUAL_VI = 124;
+    const PREV_QUAL_VII = 125;
+    const PREV_QUAL_VIII = 126;
     const PREV_QUAL_IX = 127;
     const PREV_QUAL_X = 132;
     const PREV_QUAL_XII = 134;
@@ -218,10 +227,23 @@ class ListType extends BaseListType
         $listModel = self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
         $list = \yii\helpers\ArrayHelper::map($listModel, 'id', 'name');
         if($type == \common\models\ListType::PREVIOUS_QUAL && isset($params['courseCode']) && !empty($params['courseCode'])){
-            if($params['courseCode'] != \common\models\Course::SENIOR_SECONDARY){
+            if($params['courseCode'] == \common\models\Course::SECONDARY){
 //                unset($list[132]);
-                unset($list[133]);
-                unset($list[134]);
+                unset($list[self::PREV_QUAL_XI]);
+                unset($list[self::PREV_QUAL_XII]);
+                unset($list[self::PREV_QUAL_MORE_XII]);
+            }else if($params['courseCode'] == \common\models\Course::SENIOR_SECONDARY){
+                unset($list[self::NO_SCHOOLING]);
+                unset($list[self::PREV_QUAL_I]);
+                unset($list[self::PREV_QUAL_II]);
+                unset($list[self::PREV_QUAL_III]);
+                unset($list[self::PREV_QUAL_IV]);
+                unset($list[self::PREV_QUAL_V]);
+                unset($list[self::PREV_QUAL_VI]);
+                unset($list[self::PREV_QUAL_VII]);
+                unset($list[self::PREV_QUAL_VIII]);
+                unset($list[self::PREV_QUAL_IX]);
+                unset($list[self::PREV_QUAL_MORE_XII]);
             }
         }
         return $list;
