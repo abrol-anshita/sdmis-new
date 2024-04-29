@@ -248,7 +248,47 @@ class ListType extends BaseListType
         }
         return $list;
     }
+    public static function getListTypeDropdownStream2Secondary($type = NULL, $params = [])
+    {
+        $queryParams = [
+            'selectCols' => [
+                'list_type.id', 'list_type.name'
+            ],
+            'status' => \common\models\caching\ModelCache::IS_ACTIVE_YES,
+            'isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO,
+            'type' => $type,
+            'id' => self::PREV_QUAL_X,
+            'forceCache' => TRUE,
+            'resultCount' => caching\ModelCache::RETURN_ALL,
+            'orderBy' => ['list_type.display_order' => SORT_ASC],
+            'forceCache' => true
+        ];
+        $listModel = self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
+        $list = \yii\helpers\ArrayHelper::map($listModel, 'id', 'name');
+        
+        return $list;
+    }
 
+    public static function getListTypeDropdownStream2SrSecondary($type = NULL, $params = [])
+    {
+        $queryParams = [
+            'selectCols' => [
+                'list_type.id', 'list_type.name'
+            ],
+            'status' => \common\models\caching\ModelCache::IS_ACTIVE_YES,
+            'isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO,
+            'type' => $type,
+            'id' => self::PREV_QUAL_XII,
+            'forceCache' => TRUE,
+            'resultCount' => caching\ModelCache::RETURN_ALL,
+            'orderBy' => ['list_type.display_order' => SORT_ASC],
+            'forceCache' => true
+        ];
+        $listModel = self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
+        $list = \yii\helpers\ArrayHelper::map($listModel, 'id', 'name');
+        
+        return $list;
+    }
     public static function getDisabilityDropdown($params = [])
     {
         $queryParams = [

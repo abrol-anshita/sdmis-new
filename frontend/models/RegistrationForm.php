@@ -1324,6 +1324,25 @@ class RegistrationForm extends \yii\base\Model
         {
             $this->part_admission = Student::IS_PART_ADMISSION_NO;
         }
+
+        //check for Strean 2 registration 
+        if($student->stream_code == Stream::STREAM_2CODE){
+
+            //check for only fail/compartment students can register in stream 2
+            if($this->previous_qualification_status != Student::PREV_QUAL_STATUS_FAIL_COMP){
+                throw new \components\exceptions\AppException("You are not allowed to apply for this course");
+            }
+
+            //check for secondary registration can only apply in 10th in case for stream 2
+            if($student->course_code == Course::SECONDARY && $this->previous_qualification != ListType::PREV_QUAL_X){
+                throw new \components\exceptions\AppException("You are not allowed to apply for this course");
+            }
+
+            //check for seniour secondary registration can only apply in 12th in case for stream 2
+            if($student->course_code == Course::SENIOR_SECONDARY && $this->previous_qualification != ListType::PREV_QUAL_XII){
+                throw new \components\exceptions\AppException("You are not allowed to apply for this course");
+            }
+        }
         
         $student->social_class_id = $this->category;
         $student->is_exserviceman = $this->ex_serviceman;
