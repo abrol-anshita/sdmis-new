@@ -2491,9 +2491,10 @@ class RegistrationForm extends \yii\base\Model
                 $previousSubjectCount[] = $this->previous_subject7;
             }
 
-            if(count($previousSubjectCount) < 5){
-                throw new \components\exceptions\AppException('Please select atleast 5 previous subjects');
-            }
+            //check removed for sometime
+            // if(count($previousSubjectCount) < 5){
+            //     throw new \components\exceptions\AppException('Please select atleast 5 previous subjects');
+            // }
         }
         if ($this->is_toc == Student::IS_TOC_YES) {
             $tocSubjectLimit = $maxToc;
