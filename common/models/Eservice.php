@@ -352,7 +352,8 @@ class Eservice extends BaseEservice {
             self::REVISED_PASSING_CERTIFICATE => 'Revised Pass Certicate',
             self::REVISED_MIGRATION_CERTIFICATE => 'Revised Migration Certificate',
             self::APPLY_TRANSCRIPT => 'Apply Transcript',
-            self::ORIGINAL_MARKSHEET_PART_ADMISSION => 'Original Marksheet for Part Admission'    
+            self::ORIGINAL_MARKSHEET_PART_ADMISSION => 'Original Marksheet for Part Admission',
+            self::ORIGINAL_IMPROVEMENT_MARKSHEET => 'Original Improvement Marksheet'
         ];
     }
     
