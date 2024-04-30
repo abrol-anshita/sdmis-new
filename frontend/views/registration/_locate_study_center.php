@@ -131,7 +131,54 @@ $this->registerJs('RegistrationController.createUpdate();');
                                             ?>
           
                                         </div>
-                                    </div>
+                                        <div class="col-md-4 col-12">
+                                                    <?=
+                                                        $form->field($model, 'renewal_from_date', [
+                                                            'labelOptions' => ['class' => 'is__form__label']
+                                                            ])->textInput([
+                                                            'autofocus' => true,
+                                                            'class' => 'form-control is__form__field from__date',
+                                                            'placeholder' => 'Renewal From Date'
+                                                        ])->label('Renewal From Date');
+                                                    ?>
+                                                </div>
+
+                                            <div class="col-md-4 col-12">
+                                                    <?=
+                                                        $form->field($model, 'renewal_to_date', [
+                                                            'labelOptions' => ['class' => 'is__form__label']
+                                                            ])->textInput([
+                                                            'autofocus' => true,
+                                                            'class' => 'form-control is__form__field to__date',
+                                                            'placeholder' => 'Renewal To Date'
+                                                        ])->label('Renewal To Date');
+                                                    ?>
+                                                </div>
+
+                                            <div class="col-md-4 col-12">
+                                                    <?=
+                                                        $form->field($model, 'accreditation_from_date', [
+                                                            'labelOptions' => ['class' => 'is__form__label']
+                                                            ])->textInput([
+                                                            'autofocus' => true,
+                                                            'class' => 'form-control is__form__field from__date',
+                                                            'placeholder' => 'Accreditation From Date'
+                                                        ])->label('Accreditation From Date');
+                                                    ?>
+                                                </div>
+
+                                            <div class="col-md-4 col-12">
+                                                    <?=
+                                                        $form->field($model, 'accreditation_to_date', [
+                                                            'labelOptions' => ['class' => 'is__form__label']
+                                                            ])->textInput([
+                                                            'autofocus' => true,
+                                                            'class' => 'form-control is__form__field to__date',
+                                                            'placeholder' => 'Accreditation To Date'
+                                                        ])->label('Accreditation To Date');
+                                                    ?>
+                                                </div>
+                                                </div>
                                     <div class="row">
                                         <div class="col-12"> 
                                             <div class="is__button__container is__button__container--right">

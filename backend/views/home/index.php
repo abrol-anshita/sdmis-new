@@ -16,6 +16,15 @@ if (Yii::$app->user->hasStudyCenterRole()) {
         $this->registerJs($js, $this::POS_END);
         Yii::$app->session->remove('ai_logged_in_dashboard_notification');
     }
+    if( Yii::$app->session->has('ai_logged_in_renewal_notification') && (Yii::$app->session['ai_logged_in_renewal_notification'])){
+        $js =<<<JS
+            $(document).ready(function(){
+                $('#AIRenewalModal').modal('show');
+        });
+        JS;
+        $this->registerJs($js, $this::POS_END);
+        Yii::$app->session->remove('ai_logged_in_renewal_notification');
+    }
 }
 //Dashboard Popup shown to all AI end
 if (!Yii::$app->user->hasStudyCenterRole()) {

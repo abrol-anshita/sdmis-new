@@ -247,7 +247,7 @@ class PaymentController extends HomeController
 
             // $session->setFlash($message['type'], $message['message']);
             // $session->remove($payuSessionKey);
-        } catch (Exception $ex) {
+        } catch (\Exception $ex) {
             $transaction->rollBack();
             // $session->remove($payuSessionKey);
             throw new \components\exceptions\AppException("Oops! During payment gateway raise error. Please find below error :<br/><br/>" . $ex->getMessage());

@@ -575,13 +575,34 @@ $form = ActiveForm::begin([
                                                 ?>
                                             </div>
                                             <div class="col-12 col-md-6">
-                                                <?=
+                                                <?php if ($model->stream_code == Stream::STREAM_2CODE) { ?>
+                                                    <?php if ($model->course_code == \common\models\Course::SECONDARY) { ?>
+                                                        <?=
+                                                            $form->field($model, 'previous_qualification', [
+                                                                'template' => "{label}\n <div class=''>{input} </div> \n{hint}\n{error}",
+                                                                'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
+                                                            ->dropDownList(\common\models\ListType::getListTypeDropdownStream2Secondary(\common\models\ListType::PREVIOUS_QUAL, ['courseCode' => $model->course_code]), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Previous Qualification'])
+                                                            ->label('<span class="is__form__label--title">Your Previous Qualification</span>');
+                                                        ?>
+                                                    <?php } ?>
+                                                    <?php if ($model->course_code == \common\models\Course::SENIOR_SECONDARY) { ?>
+                                                        <?=
+                                                            $form->field($model, 'previous_qualification', [
+                                                                'template' => "{label}\n <div class=''>{input} </div> \n{hint}\n{error}",
+                                                                'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
+                                                            ->dropDownList(\common\models\ListType::getListTypeDropdownStream2SrSecondary(\common\models\ListType::PREVIOUS_QUAL, ['courseCode' => $model->course_code]), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Previous Qualification'])
+                                                            ->label('<span class="is__form__label--title">Your Previous Qualification</span>');
+                                                        ?>
+                                                    <?php } ?>
+                                                <?php } else { ?>
+                                                    <?=
                                                         $form->field($model, 'previous_qualification', [
                                                             'template' => "{label}\n <div class=''>{input} </div> \n{hint}\n{error}",
                                                             'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
                                                         ->dropDownList(\common\models\ListType::getListTypeDropdown(\common\models\ListType::PREVIOUS_QUAL, ['courseCode' => $model->course_code]), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Previous Qualification'])
                                                         ->label('<span class="is__form__label--title">Your Previous Qualification</span>');
-                                                ?>
+                                                    ?>
+                                                <?php } ?>
                                                 <div id="self-certificate">
                                                     <div class="is__form__sub-head--optionSet">
                                                         <div class="checkbox pull-left field-RememberMe">
@@ -607,7 +628,9 @@ $form = ActiveForm::begin([
                                                 </div>
                                             <?php $previousQualStatus = RegistrationForm::getPreviousQualificationStatusITI(); ?>
                                             <?php } ?>
-                                            
+                                            <?php if ($model->stream_code == Stream::STREAM_2CODE) { ?>
+                                                <?php $previousQualStatus = RegistrationForm::getPreviousQualificationStatusStream2(); ?>
+                                            <?php } ?>
                                             <div class="col-12 col-md-6">
                                                 <?=
                                                         $form->field($model, 'previous_qualification_status', [
@@ -633,7 +656,7 @@ $form = ActiveForm::begin([
                                                         $form->field($model, 'part_admission', [
                                                             'template' => "{label}\n <div class=''>{input} </div> \n{hint}\n{error}",
                                                             'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                                                        ->dropDownList(RegistrationForm::getYesNO(), ['class' => 'chzn-search chznSearchSingle'])
+                                                        ->dropDownList(RegistrationForm::getYesNO(), ['class' => 'chzn-search chznSearchSingle js-partAdmission'])
                                                         ->label('<span class="is__form__label--title">Part Admission or Dual Enrollment</span>');
                                                 ?>
                                             </div>

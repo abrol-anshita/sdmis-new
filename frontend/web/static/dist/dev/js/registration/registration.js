@@ -511,6 +511,25 @@ RegistrationController.CreateUpdate = (function ($) {
             }
         });
         $('#registrationform-previous_qualification').trigger('change');
+
+        $('#registrationform-previous_qualification_status, #registrationform-previous_qualification').on('change', function(e){
+            var preQualStatus = $('#registrationform-previous_qualification_status').val();
+            var preQual = $('#registrationform-previous_qualification').val();
+            var courseCode = $('#registrationform-course_code').val();
+            
+            if((preQualStatus === 'undefined' || preQualStatus === '') || (courseCode === 'undefined' || courseCode === '') || (preQual === 'undefined' || preQual === '')){
+                return false;
+            }
+            if(preQualStatus == 0 && ((courseCode == 2 && preQual == 132) || (courseCode == 3 && preQual == 134))){
+                $('#registrationform-part_admission').find('option[value=1]').remove();
+                $('#registrationform-part_admission').removeClass('js-partAdmission');
+                $('#registrationform-part_admission').trigger('chosen:updated');
+            }else if(preQualStatus == 1 && !$('#registrationform-part_admission').hasClass('js-partAdmission')){
+                $('#registrationform-part_admission').append('<option value="1">Yes</option>')
+                $('#registrationform-part_admission').trigger('chosen:updated');
+                $('#registrationform-part_admission').addClass('js-partAdmission');
+            }
+        });
         
         $('#registrationform-x_board').on('change', function(){
             var val = $(this).val();
@@ -628,7 +647,28 @@ RegistrationController.CreateUpdate = (function ($) {
 //                userInteracted = true;
 //                document.getElementById('audioplayer1').play();
 //            }                
-//        });        
+//        });       
+   
+            $(".from__date").datepicker({
+                format: 'dd-mm-yyyy',
+                autoclose: true
+            }).on('changeDate', function(selected) {
+                var startDate = new Date(selected.date.valueOf());
+                $('.to__date').datepicker('setStartDate', startDate);
+            }).on('clearDate', function(selected) {
+                $('.to__date').datepicker('setStartDate', null);
+            });
+       
+        
+            $(".to__date").datepicker({
+                format: 'dd-mm-yyyy',
+                autoclose: true
+            }).on('changeDate', function(selected) {
+                var endDate = new Date(selected.date.valueOf());
+                $('.from__date').datepicker('setEndDate', endDate);
+            }).on('clearDate', function(selected) {
+                $('.from__date').datepicker('setEndDate', null);
+            });      
     };
     
     function checkAdmissionStatus()
@@ -835,6 +875,7 @@ RegistrationController.CreateUpdate = (function ($) {
         if($('#locatestudycenter-state_code').val()){
             $('#locatestudycenter-state_code').trigger('change');
         }
+        
     }
     function chooseExamDate() {
         
@@ -2620,7 +2661,7 @@ RegistrationController.CreateUpdate = (function ($) {
             RegistrationController.deleteStudyCenters();
             RegistrationController.showAlerts();
             RegistrationController.getStateByCountry();
-            RegistrationController.getDistrictByState();
+            RegistrationController.getDistrictByState();            
         }
     };
 }(jQuery));

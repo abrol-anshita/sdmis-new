@@ -64,6 +64,7 @@ class AuthItem extends BaseAuthItem
     const ROLE_SPOT_EVALUATION_CENTRE = 'SPOT_EVALUATION_CENTRE';
     const ROLE_DEV = 'DEV';
     const ROLE_STUDY_CENTER_PROJECT = 'STUDY_CENTER_PROJECT';
+    const ROLE_RESULT_MANAGER = 'ROLE_RESULT_MANAGER';
 
     const IS_SYSTEM_NO = 0;
     const IS_SYSTEM_YES = 1;

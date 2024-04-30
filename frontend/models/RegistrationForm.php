@@ -13,6 +13,8 @@ use common\models\ExistingStudent;
 use common\models\location\Country;
 use components\Helper;
 use Exception;
+use common\models\Course;
+use common\models\ListType;
 
 /**
  * Description of RegistrationForm
@@ -763,6 +765,13 @@ class RegistrationForm extends \yii\base\Model
         ];
     }
 
+    public static function getPreviousQualificationStatusStream2()
+    {
+        return [
+            0 => 'Failed/Compartment',
+        ];
+    }
+
     public static function getCommandCenter()
     {
         return [
@@ -1301,6 +1310,41 @@ class RegistrationForm extends \yii\base\Model
             $student->mobile_no = Yii::$app->student->identity->mobile_no;
             $student->email = Yii::$app->student->identity->email;
         }
+
+        //check applied for 10th and 12th previous qualification
+        if(($student->course_code == Course::SECONDARY) && (($this->previous_qualification == ListType::PREV_QUAL_XI) || ($this->previous_qualification == ListType::PREV_QUAL_XII) || ($this->previous_qualification == ListType::PREV_QUAL_MORE_XII))){
+            throw new \components\exceptions\AppException("You are not allowed to apply for this course");
+        }else if(($student->course_code == Course::SENIOR_SECONDARY) && (($this->previous_qualification != ListType::PREV_QUAL_X) || ($this->previous_qualification != ListType::PREV_QUAL_XI) || ($this->previous_qualification != ListType::PREV_QUAL_XII))){
+            throw new \components\exceptions\AppException("You are not allowed to apply for this course");
+        }
+
+        //check applied for part admission 
+        if(($this->previous_qualification_status == Student::PREV_QUAL_STATUS_FAIL_COMP) && 
+            (($student->course_code == Course::SECONDARY && $this->previous_qualification == ListType::PREV_QUAL_X)
+            || ($student->course_code == Course::SENIOR_SECONDARY && $this->previous_qualification == ListType::PREV_QUAL_XII)))
+        {
+            $this->part_admission = Student::IS_PART_ADMISSION_NO;
+        }
+
+        //check for Strean 2 registration 
+        if($student->stream_code == Stream::STREAM_2CODE){
+
+            //check for only fail/compartment students can register in stream 2
+            if($this->previous_qualification_status != Student::PREV_QUAL_STATUS_FAIL_COMP){
+                throw new \components\exceptions\AppException("You are not allowed to apply for this course");
+            }
+
+            //check for secondary registration can only apply in 10th in case for stream 2
+            if($student->course_code == Course::SECONDARY && $this->previous_qualification != ListType::PREV_QUAL_X){
+                throw new \components\exceptions\AppException("You are not allowed to apply for this course");
+            }
+
+            //check for seniour secondary registration can only apply in 12th in case for stream 2
+            if($student->course_code == Course::SENIOR_SECONDARY && $this->previous_qualification != ListType::PREV_QUAL_XII){
+                throw new \components\exceptions\AppException("You are not allowed to apply for this course");
+            }
+        }
+        
         $student->social_class_id = $this->category;
         $student->is_exserviceman = $this->ex_serviceman;
         $student->disability_id = $this->disability;
@@ -2199,6 +2243,7 @@ class RegistrationForm extends \yii\base\Model
         $board = \common\models\Board::findByCode($this->previous_board);
         $eligibleForToc = false;
         $tocCount = [];
+        $previousSubjectCount = [];
         $mainSubjectCount = [];
         $maxToc = 0;
         if (!empty($board)) {
@@ -2421,6 +2466,36 @@ class RegistrationForm extends \yii\base\Model
                 throw new \components\exceptions\AppException('Please fill Practical marks for Practical TOC Subject '
                     . \common\models\Subject::getName($this->previous_subject7));
             }
+        }
+        
+        // check for stream 2 students for previous subjects cant be less than 5
+        if($studentModel->stream_code == Stream::STREAM_2CODE){
+            if (!empty($this->previous_subject1)) {
+                $previousSubjectCount[] = $this->previous_subject1;
+            }
+            if (!empty($this->previous_subject2)) {
+                $previousSubjectCount[] = $this->previous_subject2;
+            }
+            if (!empty($this->previous_subject3)) {
+                $previousSubjectCount[] = $this->previous_subject3;
+            }
+            if (!empty($this->previous_subject4)) {
+                $previousSubjectCount[] = $this->previous_subject4;
+            }
+            if (!empty($this->previous_subject5)) {
+                $previousSubjectCount[] = $this->previous_subject5;
+            }
+            if (!empty($this->previous_subject6)) {
+                $previousSubjectCount[] = $this->previous_subject6;
+            }
+            if (!empty($this->previous_subject7)) {
+                $previousSubjectCount[] = $this->previous_subject7;
+            }
+
+            //check removed for sometime
+            // if(count($previousSubjectCount) < 5){
+            //     throw new \components\exceptions\AppException('Please select atleast 5 previous subjects');
+            // }
         }
         if ($this->is_toc == Student::IS_TOC_YES) {
             $tocSubjectLimit = $maxToc;

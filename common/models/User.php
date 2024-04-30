@@ -674,11 +674,29 @@ class User extends BaseUser implements IdentityInterface
             }
         }
        
-        if($this->validate() && $this->save()) {
-            return $this;
+        if(!$this->validate() || !$this->save()) {
+            return false;
+        }
+
+        if (!empty($attributes['roles'])) {
+
+            $auth = Yii::$app->authManager;
+            $userRoles = $auth->getRolesByUser($this->id);
+            $assignedRoles = (array_keys($userRoles));
+
+            $rolesToRevoke = array_diff($assignedRoles, $attributes['roles']);
+            $rolesToAdd = array_diff($attributes['roles'], $assignedRoles);
+
+            foreach ($rolesToRevoke as $key => $val) {
+                $auth->revoke($auth->getRole($val), $this->id);
+            }
+            foreach ($rolesToAdd as $key => $val) {
+                $auth->assign($val, $this->id);
+            }
+
         }
         
-        return FALSE;
+        return $this;
     }
     
     public static function getUserNameById($userId = NULL)
