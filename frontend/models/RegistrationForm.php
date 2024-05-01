@@ -1314,7 +1314,7 @@ class RegistrationForm extends \yii\base\Model
         if(($student->course_code == Course::SECONDARY) && (($this->previous_qualification == ListType::PREV_QUAL_XI) && ($this->previous_qualification == ListType::PREV_QUAL_XII) && ($this->previous_qualification == ListType::PREV_QUAL_MORE_XII))){
             throw new \components\exceptions\AppException("You are not allowed to apply for this course");
         }else if(($student->course_code == Course::SENIOR_SECONDARY) && (($this->previous_qualification != ListType::PREV_QUAL_X) && ($this->previous_qualification != ListType::PREV_QUAL_XI) && ($this->previous_qualification != ListType::PREV_QUAL_XII))){
-            throw new \components\exceptions\AppException("You are not allowed to apply for this course");
+            throw new \components\exceptions\AppException("You are not allowed to apply for this course"); 
         }
 
         //check applied for part admission 
