@@ -31,8 +31,8 @@ class UserSearch extends User
     public function rules()
     {
         return [
-            [['search', 'email'], 'string'],
-            [['role_id', 'status'], 'integer'],
+            [['role_id', 'search', 'email'], 'string'],
+            [['status'], 'integer'],
         ];
     }
 
@@ -47,7 +47,7 @@ class UserSearch extends User
     {
         $query = User::find()
                 // ->innerJoin('role', 'role.id = user.role_id')
-                // ->innerJoin('auth_assignment', 'auth_assignment.user_id = user.id')
+                ->innerJoin('auth_assignment', 'auth_assignment.user_id = user.id')
                 // ->select(['user.*', 'group_concat(auth_assignment.item_name) as roles'])
                 ->where('user.is_deleted = :isDeleted', [':isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO]);
 
@@ -69,7 +69,7 @@ class UserSearch extends User
         $this->load($params);
         $query->andFilterWhere([
             'status' => $this->status,
-            'item_name' => $this->role_id,
+            'auth_assignment.item_name' => $this->role_id,
             'email' => $this->email
         ]);
 
