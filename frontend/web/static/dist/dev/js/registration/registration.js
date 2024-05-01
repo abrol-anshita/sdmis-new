@@ -516,18 +516,31 @@ RegistrationController.CreateUpdate = (function ($) {
             var preQualStatus = $('#registrationform-previous_qualification_status').val();
             var preQual = $('#registrationform-previous_qualification').val();
             var courseCode = $('#registrationform-course_code').val();
+            var streamCode = $('#registrationform-stream_code').val();
             
             if((preQualStatus === 'undefined' || preQualStatus === '') || (courseCode === 'undefined' || courseCode === '') || (preQual === 'undefined' || preQual === '')){
                 return false;
             }
-            if(preQualStatus == 0 && ((courseCode == 2 && preQual == 132) || (courseCode == 3 && preQual == 134))){
+            if(preQualStatus == 0 && ((courseCode == 2 && preQual == 132) || (courseCode == 3 && preQual == 134)) && !$('#registrationform-part_admission').hasClass('js-partAdmission')){
                 $('#registrationform-part_admission').find('option[value=1]').remove();
-                $('#registrationform-part_admission').removeClass('js-partAdmission');
                 $('#registrationform-part_admission').trigger('chosen:updated');
-            }else if(preQualStatus == 1 && !$('#registrationform-part_admission').hasClass('js-partAdmission')){
+                $('#registrationform-part_admission').removeClass('js-partAdmission');
+            }else if((streamCode != 2) && (preQualStatus == 1) && !$('#registrationform-part_admission').hasClass('js-partAdmission')){
                 $('#registrationform-part_admission').append('<option value="1">Yes</option>')
                 $('#registrationform-part_admission').trigger('chosen:updated');
                 $('#registrationform-part_admission').addClass('js-partAdmission');
+            }else if((streamCode == 2) && (preQualStatus == 1) && !$('#registrationform-part_admission').hasClass('js-partAdmission')){
+                $('#registrationform-part_admission').append('<option value="1">Yes</option>')
+                $('#registrationform-part_admission').find('option[value=0]').remove();
+                $('#registrationform-part_admission').trigger('chosen:updated');
+                $('#registrationform-part_admission').addClass('js-partAdmission');
+            }else if((streamCode == 2) && (preQualStatus == 0) && $('#registrationform-part_admission').hasClass('js-partAdmission')){
+                if(!$('#registrationform-part_admission').find('option[value=0]').length){
+                    $('#registrationform-part_admission').append('<option value="0">No</option>')
+                }
+                $('#registrationform-part_admission').find('option[value=1]').remove();
+                $('#registrationform-part_admission').trigger('chosen:updated');
+                $('#registrationform-part_admission').removeClass('js-partAdmission');
             }
         });
         
