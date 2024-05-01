@@ -45,7 +45,7 @@ $showSearchCls = (isset($searchParams['UserSearch']) && array_filter($searchPara
                 $form->field($model, 'role_id', [
                     'template' => "{label}\n{input}\n{hint}\n{error}",
                 ])
-                ->dropDownList(common\models\Role::rolesArr(), ['class' => 'chzn-select', 'prompt' => 'Select Role']
+                ->dropDownList(common\models\AuthItem::rolesArr(), ['class' => 'chzn-select', 'prompt' => 'Select Role']
                 )->label(FALSE);
             ?>
                 </div>
