@@ -1312,10 +1312,10 @@ class RegistrationForm extends \yii\base\Model
         }
 
         //check applied for 10th and 12th previous qualification
-        if(($student->course_code == Course::SECONDARY) && (($this->previous_qualification == ListType::PREV_QUAL_XI) || ($this->previous_qualification == ListType::PREV_QUAL_XII) || ($this->previous_qualification == ListType::PREV_QUAL_MORE_XII))){
-            throw new \components\exceptions\AppException("You are not allowed to apply for this course");
-        }else if(($student->course_code == Course::SENIOR_SECONDARY) && (($this->previous_qualification != ListType::PREV_QUAL_X) || ($this->previous_qualification != ListType::PREV_QUAL_XI) || ($this->previous_qualification != ListType::PREV_QUAL_XII))){
-            throw new \components\exceptions\AppException("You are not allowed to apply for this course");
+        if(($student->course_code == Course::SECONDARY) && (($this->previous_qualification == ListType::PREV_QUAL_XI) && ($this->previous_qualification == ListType::PREV_QUAL_XII) && ($this->previous_qualification == ListType::PREV_QUAL_MORE_XII))){
+            throw new \components\exceptions\AppException("You are not elegible to apply for this course");
+        }else if(($student->course_code == Course::SENIOR_SECONDARY) && (($this->previous_qualification != ListType::PREV_QUAL_X) && ($this->previous_qualification != ListType::PREV_QUAL_XI) && ($this->previous_qualification != ListType::PREV_QUAL_XII))){
+            throw new \components\exceptions\AppException("You are not elegible to apply for this course"); 
         }
 
         //check applied for part admission 
@@ -1331,17 +1331,17 @@ class RegistrationForm extends \yii\base\Model
 
             //check for only fail/compartment students can register in stream 2
             if($this->previous_qualification_status != Student::PREV_QUAL_STATUS_FAIL_COMP){
-                throw new \components\exceptions\AppException("You are not allowed to apply for this course");
+                throw new \components\exceptions\AppException("You are not elegible to apply for this course");
             }
 
             //check for secondary registration can only apply in 10th in case for stream 2
             if($student->course_code == Course::SECONDARY && $this->previous_qualification != ListType::PREV_QUAL_X){
-                throw new \components\exceptions\AppException("You are not allowed to apply for this course");
+                throw new \components\exceptions\AppException("You are not elegible to apply for this course");
             }
 
             //check for seniour secondary registration can only apply in 12th in case for stream 2
             if($student->course_code == Course::SENIOR_SECONDARY && $this->previous_qualification != ListType::PREV_QUAL_XII){
-                throw new \components\exceptions\AppException("You are not allowed to apply for this course");
+                throw new \components\exceptions\AppException("You are not elegible to apply for this course");
             }
         }
         
