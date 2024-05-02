@@ -1030,18 +1030,28 @@ RegistrationController.CreateUpdate = (function ($) {
     function nameHint() {
         $('#registrationform-name').on('change', function () {
             var name = $('#registrationform-name').getTextValue();
-            name = name.split(" ");
-            $('#first-name').text(name[0]);
-            $('#middle-name').text(name[1]);
-            $('#last-name').text(name.splice(2).join(' '));
+            $('#first-name').text('');
+            $('#middle-name').text('');
+            $('#last-name').text('');
+            if(name){
+                name = name.split(" ");
+                $('#first-name').text(name[0]);
+                $('#middle-name').text(name[1]);
+                $('#last-name').text(name.splice(2).join(' '));
+            }
         });
 
         $('#registrationform-father_name').on('change', function () {
             var fatherName = $('#registrationform-father_name').getTextValue();
-            fatherName = fatherName.split(" ");
-            $('#father-first-name').text(fatherName[0]);
-            $('#father-middle-name').text(fatherName[1]);
-            $('#father-last-name').text(fatherName.splice(2).join(' '));
+            $('#father-first-name').text('');
+            $('#father-middle-name').text('');
+            $('#father-last-name').text('');
+            if(fatherName){
+                fatherName = fatherName.split(" ");
+                $('#father-first-name').text(fatherName[0]);
+                $('#father-middle-name').text(fatherName[1]);
+                $('#father-last-name').text(fatherName.splice(2).join(' '));
+            }
         });
         
         $('#registrationform-father_name').on('blur', function () {
@@ -1059,10 +1069,15 @@ RegistrationController.CreateUpdate = (function ($) {
 
         $('#registrationform-mother_name').on('change', function () {
             var motherName = $('#registrationform-mother_name').getTextValue();
-            motherName = motherName.split(" ");
-            $('#mother-first-name').text(motherName[0]);
-            $('#mother-middle-name').text(motherName[1]);
-            $('#mother-last-name').text(motherName.splice(2).join(' '));
+            $('#mother-first-name').text('');
+            $('#mother-middle-name').text('');
+            $('#mother-last-name').text('');
+            if(motherName){
+                motherName = motherName.split(" ");
+                $('#mother-first-name').text(motherName[0]);
+                $('#mother-middle-name').text(motherName[1]);
+                $('#mother-last-name').text(motherName.splice(2).join(' '));
+            }
         });
         
         $('#registrationform-mother_name').on('blur', function () {
