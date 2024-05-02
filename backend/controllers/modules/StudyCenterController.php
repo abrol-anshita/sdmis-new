@@ -874,7 +874,7 @@ class StudyCenterController extends StudentController
         $studyCenterModel = StudyCenter::findById($this->studyCenterId, $scParams);
         $isRequired = $studyCenterModel->renewal_required;
         if(!$isRequired){
-            throw new \components\exceptions\AppException("You are not eligible for this action");
+            // throw new \components\exceptions\AppException("You are not eligible for this action");
         }
         
    // \common\models\OtherFee::processAfterSuccessfullPayment();exit;
@@ -906,7 +906,8 @@ class StudyCenterController extends StudentController
         }
         return $this->render('renewal-form', [
                     'model' => $model,
-                    'renewalFees' => $renewalFees
+                    'renewalFees' => $renewalFees,
+                    'studyCenterModel' => $studyCenterModel
         ]);
     }
     

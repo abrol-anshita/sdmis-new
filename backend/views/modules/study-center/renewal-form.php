@@ -97,7 +97,8 @@ use yii\bootstrap\ActiveForm;
                     <div class="col-md-12 col-xs-12">
                         <div class="form-group">
                             <div class="grouping equal-button grouping__leftAligned">
-                                <?= Html::submitButton('Pay Now', ['class' => 'button button--right-res-full button--small button--radius blue duplicate-document-submit', 'id' => 'payNow', 'confirm'=> 'Are you Sure']) ?>
+                                <!-- <?= Html::submitButton('Pay Now', ['class' => 'button button--right-res-full button--small button--radius blue duplicate-document-submit', 'id' => 'payNow', 'confirm'=> 'Are you Sure']) ?> -->
+                                <a href="<?= '/study-center/other-login?guid=' . $studyCenterModel->guid ?>" class="button button--right-res-full button--small button--radius blue duplicate-document-submit">Renew Now</a>
                                 <a href="<?= Url::toRoute(['study-center/index']) ?>" class="button grey small">Cancel</a>            
                             </div>
                         </div>
