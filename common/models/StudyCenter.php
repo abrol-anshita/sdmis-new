@@ -48,7 +48,7 @@ class StudyCenter extends BaseStudyCenter {
     const TYPE_AGNIVEER_ARMY = 12;
     const TYPE_AGNIVEER_AIRFORCE = 13;
     const TYPE_AGNIVEER_NAVY = 14;
-    const TYPE_JAIN_SHWETABER = 17;
+    const TYPE_JAIN_SHWETABER = 18;
 
     
     const IS_DISABLED_YES = 1;
