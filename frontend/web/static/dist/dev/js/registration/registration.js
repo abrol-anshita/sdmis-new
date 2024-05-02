@@ -1567,6 +1567,19 @@ RegistrationController.CreateUpdate = (function ($) {
                         //$("#mobileOtp").val(data.mobileOtp);
                         //$(".smsOtp").hide();
                         $("#otpModal").modal();
+                        $("#otpModal").on("shown.bs.modal", function (e) {
+                            $('#emailOtp,#mobileOtp').off('blur').on('blur', function (e) {
+                                var emailOtp = $('#emailOtp').val().trim();
+                                var mobileOtp = $('#mobileOtp').val().trim();
+                                if (e.target.id == 'mobileOtp' && mobileOtp) {
+                                    $("#mobileMessage").closest('.form-group').removeClass('has-error');
+                                } 
+                                if (e.target.id =='emailOtp' && emailOtp) {
+                                    $("#emailMessage").closest('.form-group').removeClass('has-error');
+                                } 
+                            });
+                        });
+
                         var time_in_minutes = $('#collapseOne').data('time');
                         var time_in_miliseconds = time_in_minutes*60*1000;
                         setTimeout(function() {
@@ -1601,7 +1614,19 @@ RegistrationController.CreateUpdate = (function ($) {
             var mobileOtp = $('#mobileOtp').val().trim();
             var emailOtpId = $('#ShowModal').data('email');
             var mobileOtpId = $('#ShowModal').data('mobile');
-            if (!emailOtp && !mobileOtp) {
+            var failed = false;
+            if (!emailOtp) {
+                $("#emailMessage").text("Enter Email OTP");
+                $("#emailMessage").closest('.form-group').addClass('has-error');
+                failed = true;
+            }
+            if (!mobileOtp) {
+                $("#mobileMessage").closest('.form-group').addClass('has-error');
+                $("#mobileMessage").text("Enter Mobile OTP");
+                failed = true;
+            }
+
+            if (failed) {
                 return false;
             }
             if(validateOTPCounter >= 5) {
