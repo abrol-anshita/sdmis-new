@@ -152,6 +152,32 @@ else {
                                             </div>  
                                         </div>
                                     </div>
+                                    <div class="col-12 col-sm-6 col-md-4">
+                                        <div class="adm-c-counter__wrapper-item u-green adm-u-radius30">
+                                            <div class="adm-c-counter__wrapper-item__top">
+                                                <div class="adm-c-counter__wrapper-item__image">
+                                                    <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/icons/icon.svg" alt="image">
+                                                </div>
+                                                <div class="adm-c-counter__wrapper-item__title">Accreditation Details</div>
+                                                
+                                            </div>
+                                            <div class="adm-c-counter__wrapper-item__bottom">
+                                                <aside class="adm-c-counter__wrapper-item__bottom-ls">
+                                                    <div class="adm-c-counter__wrapper-item__count" style="font-size:16px">Accreditation Date: <?=date('d-M-Y',strtotime($studyCenterModel['accreditation_date']))?></div>
+                                                </aside>
+                                            </div>
+                                            <div class="adm-c-counter__wrapper-item__bottom">
+                                                <aside class="adm-c-counter__wrapper-item__bottom-ls">
+                                                <div class="adm-c-counter__wrapper-item__count" style="font-size:16px">Accreditation Expiry Date: <?=date('d-M-Y',strtotime($studyCenterModel['accreditation_expiry_date']))?></div>
+                                                </aside>
+                                            </div>
+                                            <div class="adm-c-counter__wrapper-item__bottom">
+                                                <aside class="adm-c-counter__wrapper-item__bottom-ls">
+                                                    <a href="<?='/study-center/other-login?guid=' . $studyCenterModel['guid']?>" class="adm-c-counter__wrapper-item__cat-txt" style="font-size: 16px; color: #2dad83">Click Here to Renew</a>
+                                                </aside>
+                                            </div>
+                                        </div>
+                                    </div>
                                 <?php endif; ?>
 
                                 <?php if (Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasStudyCenterRole()): ?>
