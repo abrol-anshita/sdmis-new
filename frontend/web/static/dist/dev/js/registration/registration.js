@@ -279,6 +279,45 @@ var RegistrationController = (function ($) {
                 });
             });
         },
+        basicDetailCourseCodeChange: function (){
+            $('#registrationform-course_code').on('change', function (){
+                var elem = $(this);
+                var courseCode = elem.val();
+                if (typeof courseCode == "undefined" || courseCode == "") {
+                    return;
+                }
+
+                var dobElem = $('#registrationform-date_of_birth');
+
+                var blockCode = dobElem.data('block');
+                var stream = dobElem.data('stream');
+                var academicYear = parseInt(dobElem.data('year'));
+                var endDate = new Date( RegistrationController.getMaxDate(academicYear,courseCode,stream,blockCode) );
+                endDate.setDate(endDate.getDate());
+
+                // reset date picker
+                $("#registrationform-date_of_birth").val('');
+                $("#registrationform-date_of_birth").datepicker('destroy');
+                $(".date_of_birth").datepicker({
+                    format: 'dd-mm-yyyy',
+                    autoclose: true,
+                    endDate: endDate
+                });
+
+                $('[class*=js-show-course-]').not('.js-show-course-' + courseCode).addClass('hide');
+                $('[class*=js-show-course-]').each(function (index, element) {
+                    var elem = $(this);
+                    if(elem.is('.js-show-course-' + courseCode)){
+                        elem.find('[name*=RegistrationForm]').prop('disabled', false);
+                    } else {
+                        elem.find('[name*=RegistrationForm]').prop('disabled', true);
+                    }
+                    
+                });
+
+                $('.js-show-course-' + courseCode).removeClass('hide');
+            });
+        },
         deleteStudyCenters: function() {
             $('.delete-ai').on('click', function (e){
                 e.preventDefault()
@@ -453,6 +492,19 @@ var RegistrationController = (function ($) {
                 return false;
             } 
             return true; 
+        },
+        getMaxDate: function (academicYear,courseCode, streamCode, blockCode ){
+            if(courseCode == 2){
+                if(streamCode == 1 && blockCode == 12 ){
+                    return  (academicYear - 13)  + '-01-31';
+                }
+                return (academicYear - 14)  + '-07-31'; 
+            } else {
+                if(streamCode == 1 && blockCode == 12 ){
+                    return (academicYear - 14)  + '-01-31';
+                }
+                return  (academicYear - 15) + '-07-31';
+            }
         }
     };
 }(jQuery));
@@ -474,6 +526,8 @@ RegistrationController.CreateUpdate = (function ($) {
         locateStudyCenter();
         updateReviewFormUrl();
         updateOnDemandFormUrl();
+        
+        RegistrationController.basicDetailCourseCodeChange();
 
         var studentData;
         

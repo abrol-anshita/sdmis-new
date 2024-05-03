@@ -141,11 +141,24 @@ $form = ActiveForm::begin([
                                             ?>
                                         </div>
                                         <div class="col-12 col-md-4">
+                                            <?php
+                                                $dobTextInputOptions = [
+                                                    'maxlength' => true, 'class' => 'date_of_birth form-control is__form__field', 
+                                                    'placeholder' => 'dd-mm-yyyy', 
+                                                    'data-course' => $courseCode, 
+                                                    'data-block' => $blockCode, 
+                                                    'data-stream' => $model->stream_code, 
+                                                    'data-year' => $model->academic_year, 
+                                                    'data-initial' => date('d-m-Y', strtotime($initialDate))
+                                                ];
+                                            ?>
                                             <?=
                                                     $form->field($model, 'date_of_birth', [
-                                                        'options' => ['class' => 'form-group ' . $disableClassEl . $disableClass],
+                                                        'options' => [
+                                                            'class' => 'form-group ' . $disableClassEl //. $disableClass
+                                                        ],
                                                         'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']])
-                                                    ->textInput(['maxlength' => true, 'class' => 'date_of_birth form-control is__form__field', 'placeholder' => 'dd-mm-yyyy', 'data-course' => $courseCode, 'data-block' => $blockCode, 'data-initial' => date('d-m-Y', strtotime($initialDate))])
+                                                    ->textInput($dobTextInputOptions)
                                                     ->label('<span class="is__form__label--title">Date of Birth</span>
                                                 <span class="is__form__label--info" data-toggle="tooltip" title="For Secondary Course, You should be minimim 14 years of age. For Senior Seconday, You should be minimun 15 years of age"><i class="fa fa-question-circle-o"></i></span>');
                                             ?>
@@ -196,7 +209,12 @@ $form = ActiveForm::begin([
                                                         'template' => "{label}\n <div class=''>{input} </div> \n{hint}\n{error}",
                                                         'options' => ['class' => 'form-group'],
                                                         'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                                                    ->dropDownList($courseList, ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Course'])
+                                                    ->dropDownList($courseList, [
+                                                        'class' => 'chzn-search chznSearchSingle', 
+                                                        'prompt' => 'Select Course',
+                                                        'data-is_special_category' => $model->is_special_category,
+                                                        'data-agniveerCategories' => $agniveerCategories,
+                                                        ])
                                                     ->label('<span class="is__form__label--title">Course</span>');
                                                 ?>
                                             </div>
@@ -355,22 +373,21 @@ $form = ActiveForm::begin([
                                                         </div>
                                                     </div>
                                                     <?php if(!in_array($model->is_special_category, $agniveerCategories)):?>
-                                                    <?php if ($postOfficeSelected) :
-                                                     ?>
-                                                    <div class="col-12 col-md-12">                                                        
-                                                        <label class="is__form__label">
-                                                            <span class="is__form__label--title">Nearest Post Office - <?=$postOfficeDetail['Name']?>, <?=$postOfficeDetail['District']?> &nbsp;
-                                                            <button type="button" class="button button--small button--radius blue" name="button" onclick="$('#registrationform-permanent_pin_code').trigger('keyup')">Change</button>
-                                                            </span>
-                                                        </label>
-                                                    </div>
-                                                    <?php else: ?>
-                                                        <label class="is__form__label">
-                                                            <span class="is__form__label--title">Nearest Post Office - &nbsp;
-                                                                <button type="button" class="button button--small button--radius blue" name="button" onclick="$('#registrationform-permanent_pin_code').trigger('keyup')">Choose</button>
-                                                            </span>
-                                                        </label>
-                                                    <?php endif; ?>
+                                                        <?php if ($postOfficeSelected) : ?>
+                                                            <div class="col-12 col-md-12">                                                        
+                                                                <label class="is__form__label">
+                                                                    <span class="is__form__label--title">Nearest Post Office - <?=$postOfficeDetail['Name']?>, <?=$postOfficeDetail['District']?> &nbsp;
+                                                                    <button type="button" class="button button--small button--radius blue" name="button" onclick="$('#registrationform-permanent_pin_code').trigger('keyup')">Change</button>
+                                                                    </span>
+                                                                </label>
+                                                            </div>
+                                                        <?php else: ?>
+                                                            <label class="is__form__label">
+                                                                <span class="is__form__label--title">Nearest Post Office - &nbsp;
+                                                                    <button type="button" class="button button--small button--radius blue" name="button" onclick="$('#registrationform-permanent_pin_code').trigger('keyup')">Choose</button>
+                                                                </span>
+                                                            </label>
+                                                        <?php endif; ?>
                                                     <?php endif; ?>
                                                 </div>
                                             </div>
@@ -504,218 +521,221 @@ $form = ActiveForm::begin([
                                 </div>
                             </div>
                         </div>
-                    <?php if (!in_array($model->is_special_category, $agniveerCategories)) { ?>
-                        <div class="card">
-                            <div class="card-header is__accordion__header" id="headingThree">
-                                <h5 class="mb-0">
-                                    <button id="otherBlock" class="btn btn-link collapsed" data-toggle="collapse" data-target="#collapseThree" aria-expanded="true" aria-controls="collapseThree">
-                                        <span class="is__accordion__header--icon"><i class="fa fa-info-circle"></i></span>
-                                        <span class="is__accordion__header--title">Other Information</span>
-                                    </button>
-                                </h5>
-                            </div>
-                            <div id="collapseThree" class="collapse" aria-labelledby="headingTwo" data-parent="#accordion">
-                                <div class="card-body">
-                                    <div class="is__form white--bg">
-                                        <div class="row">
-                                            <div class="col-12 col-md-6">
-                                                <?=
-                                                        $form->field($model, 'category', [
-                                                            'template' => "{label}\n <div class=''>{input} </div> \n{hint}\n{error}",
-                                                            'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                                                        ->dropDownList(\common\models\ListType::getListTypeDropdown(\common\models\ListType::CATEGORY), ['class' => 'chzn-search chznSearchSingle'])
-                                                        ->label('<span class="is__form__label--title">Social Category/Caste</span>');
-                                                ?>
-                                            </div>
-                                            <div class="col-12 col-md-6">
-                                                <?=
-                                                        $form->field($model, 'disability', [
-                                                            'template' => "{label}\n <div class=''>{input} </div> \n{hint}\n{error}",
-                                                            'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                                                        ->dropDownList(\common\models\ListType::getListTypeDropdown(\common\models\ListType::DISABILITY), ['class' => 'chzn-search chznSearchSingle'])
-                                                        ->label('<span class="is__form__label--title">Type of Disability (If any)</span>');
-                                                ?>
-                                            </div>
-                                            <?php // if ($model->is_special_category != Student::SPECIAL_CATEGORY_NEPIA) { ?>
+                        <?php if (!in_array($model->is_special_category, $agniveerCategories)) { ?>
+                            <div class="card">
+                                <div class="card-header is__accordion__header" id="headingThree">
+                                    <h5 class="mb-0">
+                                        <button id="otherBlock" class="btn btn-link collapsed" data-toggle="collapse" data-target="#collapseThree" aria-expanded="true" aria-controls="collapseThree">
+                                            <span class="is__accordion__header--icon"><i class="fa fa-info-circle"></i></span>
+                                            <span class="is__accordion__header--title">Other Information</span>
+                                        </button>
+                                    </h5>
+                                </div>
+                                <div id="collapseThree" class="collapse" aria-labelledby="headingTwo" data-parent="#accordion">
+                                    <div class="card-body">
+                                        <div class="is__form white--bg">
+                                            <div class="row">
                                                 <div class="col-12 col-md-6">
                                                     <?=
-                                                            $form->field($model, 'ex_serviceman', [
+                                                            $form->field($model, 'category', [
                                                                 'template' => "{label}\n <div class=''>{input} </div> \n{hint}\n{error}",
                                                                 'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                                                            ->dropDownList(RegistrationForm::getYesNO(), ['class' => 'chzn-search chznSearchSingle'])
-                                                            ->label('<span class="is__form__label--title">Ex-Serviceman</span>');
+                                                            ->dropDownList(\common\models\ListType::getListTypeDropdown(\common\models\ListType::CATEGORY), ['class' => 'chzn-search chznSearchSingle'])
+                                                            ->label('<span class="is__form__label--title">Social Category/Caste</span>');
                                                     ?>
                                                 </div>
-                                            <?php // } ?>
-                                            <div class="col-12 col-md-6">
-                                                <?=
-                                                        $form->field($model, 'study_medium', [
-                                                            'template' => "{label}\n <div class=''>{input} </div> \n{hint}\n{error}",
-                                                            'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                                                        ->dropDownList(\common\models\CourseMedium::getMediumDropdown($model->course_code), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Study Medium'])
-                                                        ->label('<span class="is__form__label--title">Medium of Study</span>');
-                                                ?>
-                                            </div>
-                                            <div class="col-12 col-md-6">
-                                                <?=
-                                                        $form->field($model, 'orphan', [
-                                                            'template' => "{label}\n <div class=''>{input} </div> \n{hint}\n{error}",
-                                                            'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                                                        ->dropDownList(\common\models\ListType::getListTypeDropdown(\common\models\ListType::ORPHAN), ['class' => 'chzn-search chznSearchSingle'])
-                                                        ->label('<span class="is__form__label--title">Orphan</span>');
-                                                ?>
-                                            </div>
-                                            <div class="col-12 col-md-6">
-                                                <?=
-                                                        $form->field($model, 'guardian_name', [
-                                                            'labelOptions' => ['class' => 'is__form__label is__form__label__with-info']])
-                                                        ->textInput(['maxlength' => true, 'class' => 'form-control is__form__field', 'placeholder' => 'Guardian\'s/Institution\'s Name'])
-                                                        ->label('<span class="is__form__label--title">Guardian\'s/Institution\'s Name</span>
-                                                <span class="is__form__label--info" data-toggle="tooltip" title="in CAPITAL Letters for Orphan"><i class="fa fa-question-circle-o"></i></span>');
-                                                ?>
-                                            </div>
-                                            <div class="col-12 col-md-6">
-                                                <?php if ($model->stream_code == Stream::STREAM_2CODE) { ?>
-                                                    <?php if ($model->course_code == \common\models\Course::SECONDARY) { ?>
-                                                        <?=
-                                                            $form->field($model, 'previous_qualification', [
-                                                                'template' => "{label}\n <div class=''>{input} </div> \n{hint}\n{error}",
-                                                                'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                                                            ->dropDownList(\common\models\ListType::getListTypeDropdownStream2Secondary(\common\models\ListType::PREVIOUS_QUAL, ['courseCode' => $model->course_code]), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Previous Qualification'])
-                                                            ->label('<span class="is__form__label--title">Your Previous Qualification</span>');
-                                                        ?>
-                                                    <?php } ?>
-                                                    <?php if ($model->course_code == \common\models\Course::SENIOR_SECONDARY) { ?>
-                                                        <?=
-                                                            $form->field($model, 'previous_qualification', [
-                                                                'template' => "{label}\n <div class=''>{input} </div> \n{hint}\n{error}",
-                                                                'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                                                            ->dropDownList(\common\models\ListType::getListTypeDropdownStream2SrSecondary(\common\models\ListType::PREVIOUS_QUAL, ['courseCode' => $model->course_code]), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Previous Qualification'])
-                                                            ->label('<span class="is__form__label--title">Your Previous Qualification</span>');
-                                                        ?>
-                                                    <?php } ?>
-                                                <?php } else { ?>
+                                                <div class="col-12 col-md-6">
                                                     <?=
-                                                        $form->field($model, 'previous_qualification', [
-                                                            'template' => "{label}\n <div class=''>{input} </div> \n{hint}\n{error}",
-                                                            'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                                                        ->dropDownList(\common\models\ListType::getListTypeDropdown(\common\models\ListType::PREVIOUS_QUAL, ['courseCode' => $model->course_code]), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Previous Qualification'])
-                                                        ->label('<span class="is__form__label--title">Your Previous Qualification</span>');
+                                                            $form->field($model, 'disability', [
+                                                                'template' => "{label}\n <div class=''>{input} </div> \n{hint}\n{error}",
+                                                                'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
+                                                            ->dropDownList(\common\models\ListType::getListTypeDropdown(\common\models\ListType::DISABILITY), ['class' => 'chzn-search chznSearchSingle'])
+                                                            ->label('<span class="is__form__label--title">Type of Disability (If any)</span>');
                                                     ?>
-                                                <?php } ?>
-                                                <div id="self-certificate">
-                                                    <div class="is__form__sub-head--optionSet">
-                                                        <div class="checkbox pull-left field-RememberMe">
-                                                            <label>
-                                                                <input id="is_self_certificate" name="registrationform_is_self_certificate" value="1" type="checkbox">
-                                                                <span for="RememberMe">Certified that I have studied enough to be able to pursue the secondary level course.</span>
-                                                            </label>
-                                                        </div>
+                                                </div>
+                                                <?php // if ($model->is_special_category != Student::SPECIAL_CATEGORY_NEPIA) { ?>
+                                                    <div class="col-12 col-md-6">
+                                                        <?=
+                                                                $form->field($model, 'ex_serviceman', [
+                                                                    'template' => "{label}\n <div class=''>{input} </div> \n{hint}\n{error}",
+                                                                    'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
+                                                                ->dropDownList(RegistrationForm::getYesNO(), ['class' => 'chzn-search chznSearchSingle'])
+                                                                ->label('<span class="is__form__label--title">Ex-Serviceman</span>');
+                                                        ?>
                                                     </div>
-                                                    <?= $form->field($model, 'is_self_certificate')->hiddenInput()->label(false); ?>
-                                                </div>
-                                            </div>
-                                            <?php $previousQualStatus = RegistrationForm::getPreviousQualificationStatus(); ?>
-                                            <?php if ($model->is_special_category == Student::SPECIAL_CATEGORY_ITI) { ?>
+                                                <?php // } ?>
                                                 <div class="col-12 col-md-6">
                                                     <?=
+                                                            $form->field($model, 'study_medium', [
+                                                                'template' => "{label}\n <div class=''>{input} </div> \n{hint}\n{error}",
+                                                                'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
+                                                            ->dropDownList(\common\models\CourseMedium::getMediumDropdown($model->course_code), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Study Medium'])
+                                                            ->label('<span class="is__form__label--title">Medium of Study</span>');
+                                                    ?>
+                                                </div>
+                                                <div class="col-12 col-md-6">
+                                                    <?=
+                                                            $form->field($model, 'orphan', [
+                                                                'template' => "{label}\n <div class=''>{input} </div> \n{hint}\n{error}",
+                                                                'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
+                                                            ->dropDownList(\common\models\ListType::getListTypeDropdown(\common\models\ListType::ORPHAN), ['class' => 'chzn-search chznSearchSingle'])
+                                                            ->label('<span class="is__form__label--title">Orphan</span>');
+                                                    ?>
+                                                </div>
+                                                <div class="col-12 col-md-6">
+                                                    <?=
+                                                            $form->field($model, 'guardian_name', [
+                                                                'labelOptions' => ['class' => 'is__form__label is__form__label__with-info']])
+                                                            ->textInput(['maxlength' => true, 'class' => 'form-control is__form__field', 'placeholder' => 'Guardian\'s/Institution\'s Name'])
+                                                            ->label('<span class="is__form__label--title">Guardian\'s/Institution\'s Name</span>
+                                                    <span class="is__form__label--info" data-toggle="tooltip" title="in CAPITAL Letters for Orphan"><i class="fa fa-question-circle-o"></i></span>');
+                                                    ?>
+                                                </div>
+                                                <div class="col-12 col-md-6">
+                                                    <?php if ($model->stream_code == Stream::STREAM_2CODE) { ?>
+                                                        <?php $hideClass = ($model->course_code == \common\models\Course::SECONDARY) ? '' : ' hide '; ?>
+                                                            <?=
+                                                                $form->field($model, 'previous_qualification', [
+                                                                    'template' => "{label}\n <div class=''>{input} </div> \n{hint}\n{error}",
+                                                                    'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
+                                                                ->dropDownList(\common\models\ListType::getListTypeDropdownStream2Secondary(\common\models\ListType::PREVIOUS_QUAL, ['courseCode' => $model->course_code]), ['class' => 'chzn-search chznSearchSingle js-show-course-2 ' . $hideClass, 'prompt' => 'Select Previous Qualification'])
+                                                                ->label('<span class="is__form__label--title">Your Previous Qualification</span>');
+                                                            ?>
+                                                        <?php $hideClass = ($model->course_code == \common\models\Course::SENIOR_SECONDARY)? '' : ' hide '; ?>
+                                                            <?=
+                                                                $form->field($model, 'previous_qualification', [
+                                                                    'template' => "{label}\n <div class=''>{input} </div> \n{hint}\n{error}",
+                                                                    'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
+                                                                ->dropDownList(\common\models\ListType::getListTypeDropdownStream2SrSecondary(\common\models\ListType::PREVIOUS_QUAL, ['courseCode' => $model->course_code]), ['class' => 'chzn-search chznSearchSingle js-show-course-3 ' . $hideClass, 'prompt' => 'Select Previous Qualification'])
+                                                                ->label('<span class="is__form__label--title">Your Previous Qualification</span>');
+                                                            ?>
+                                                    <?php } else { ?>
+                                                        <?=
+                                                            $form->field($model, 'previous_qualification', [
+                                                                'template' => "{label}\n <div class=''>{input} </div> \n{hint}\n{error}",
+                                                                'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
+                                                            ->dropDownList(
+                                                                \common\models\ListType::getListTypeDropdown(\common\models\ListType::PREVIOUS_QUAL, [
+                                                                    'courseCode' => $model->course_code
+                                                                    ]
+                                                                ), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Previous Qualification'])
+                                                            ->label('<span class="is__form__label--title">Your Previous Qualification</span>');
+                                                        ?>
+                                                    <?php } ?>
+                                                    <div id="self-certificate">
+                                                        <div class="is__form__sub-head--optionSet">
+                                                            <div class="checkbox pull-left field-RememberMe">
+                                                                <label>
+                                                                    <input id="is_self_certificate" name="registrationform_is_self_certificate" value="1" type="checkbox">
+                                                                    <span for="RememberMe">Certified that I have studied enough to be able to pursue the secondary level course.</span>
+                                                                </label>
+                                                            </div>
+                                                        </div>
+                                                        <?= $form->field($model, 'is_self_certificate')->hiddenInput()->label(false); ?>
+                                                    </div>
+                                                </div>
+                                                <?php $previousQualStatus = RegistrationForm::getPreviousQualificationStatus(); ?>
+                                                <?php if ($model->is_special_category == Student::SPECIAL_CATEGORY_ITI) { ?>
+                                                    <div class="col-12 col-md-6">
+                                                        <?=
+                                                                $form->field($model, 'trade_id', [
+                                                                    'template' => "{label}\n <div class=''>{input} </div> \n{hint}\n{error}",
+                                                                    'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
+                                                                ->dropDownList(Trade::getTradeDropdown($model->course_code, ['tradeGroup' => Trade::TRADE_GROUP_ITI]), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Trade'])
+                                                                ->label('<span class="is__form__label--title">Trade</span>');
+                                                        ?>
+                                                    </div>
+                                                <?php $previousQualStatus = RegistrationForm::getPreviousQualificationStatusITI(); ?>
+                                                <?php } ?>
+                                                <?php if ($model->stream_code == Stream::STREAM_2CODE) { ?>
+                                                    <?php $previousQualStatus = RegistrationForm::getPreviousQualificationStatusStream2(); ?>
+                                                <?php } ?>
+                                                <div class="col-12 col-md-6">
+                                                    <?=
+                                                            $form->field($model, 'previous_qualification_status', [
+                                                                'template' => "{label}\n <div class=''>{input} </div> \n{hint}\n{error}",
+                                                                'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
+                                                            ->dropDownList($previousQualStatus, ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Previous Qualification Status'])
+                                                            ->label('<span class="is__form__label--title">Your Previous Qualification Status</span>');
+                                                    ?>
+                                                </div>
+                                                <?php $hideClass = ($model->course_code == \common\models\Course::SENIOR_SECONDARY) ? '' : ' hide '; ?>
+                                                    <div class="col-12 col-md-6 js-show-course-<?=\common\models\Course::SENIOR_SECONDARY?> <?=$hideClass?>">
+                                                        <?=
+                                                                $form->field($model, 'pursuing_pilot_licence', [
+                                                                    'template' => "{label}\n <div class=''>{input} </div> \n{hint}\n{error}",
+                                                                    'labelOptions' => ['class' => 'is__form__label']])
+                                                                ->dropDownList($yesNo, ['class' => 'chzn-search chznSearchSingle'])
+                                                                ->label('<span class="is__form__label--title">Pursuing Pilot Licence</span>');
+                                                        ?>
+                                                    </div>
+                                                <?php //} ?>
+                                                <div class="col-12 col-md-6">
+                                                    <?=
+                                                            $form->field($model, 'part_admission', [
+                                                                'template' => "{label}\n <div class=''>{input} </div> \n{hint}\n{error}",
+                                                                'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
+                                                            ->dropDownList(RegistrationForm::getYesNO(), ['class' => 'chzn-search chznSearchSingle js-partAdmission'])
+                                                            ->label('<span class="is__form__label--title">Part Admission or Dual Enrollment</span>');
+                                                    ?>
+                                                </div>
+                                                <?php if ($model->is_special_category == Student::SPECIAL_CATEGORY_NEPIA) { ?>
+                                                    <div class="col-12 col-md-6">
+                                                        <?=
+                                                                $form->field($model, 'is_army_ward', [
+                                                                    'template' => "{label}\n <div class=''>{input} </div> \n{hint}\n{error}",
+                                                                    'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
+                                                                ->dropDownList(RegistrationForm::getYesNO(), ['class' => 'chzn-search chznSearchSingle'])
+                                                                ->label('<span class="is__form__label--title">Is Army Ward</span>');
+                                                        ?>
+                                                    </div>
+                                                <?php } ?>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>  
+                        <?php } ?>
+                        <?php if (in_array($model->is_special_category, $agniveerCategories)) { ?>
+                            <?php $hideClass = ($model->course_code == Course::SENIOR_SECONDARY) ? '' : ' hide ' ?>
+                            <div class="card <?=$hideClass?> <?= 'js-show-course-'.Course::SENIOR_SECONDARY?>">
+                                <div class="card-header is__accordion__header" id="headingThree">
+                                    <h5 class="mb-0">
+                                        <button id="otherBlock" class="btn btn-link collapsed" data-toggle="collapse" data-target="#collapseThree" aria-expanded="true" aria-controls="collapseThree">
+                                            <span class="is__accordion__header--icon"><i class="fa fa-info-circle"></i></span>
+                                            <span class="is__accordion__header--title">Other Information</span>
+                                        </button>
+                                    </h5>
+                                </div>
+                                <div id="collapseThree" class="collapse" aria-labelledby="headingTwo" data-parent="#accordion">
+                                    <div class="card-body">
+                                        <div class="is__form white--bg">
+                                            <div class="row">
+                                                <div class="col-12 col-md-6">
+                                                    <?php if($model->is_special_category == Student::AGNIVEER_ID_AIRFORCE || Student::AGNIVEER_ID_ARMY || Student::AGNIVEER_ID_NAVY) { 
+                                                            $prompt = 'Select Stream';
+                                                            $title = 'Stream';
+                                                        }else{
+                                                            $prompt = 'Select Trade';
+                                                            $title = 'Trade';
+                                                        }
+                                                    ?>
+                                                    <?=                                    
                                                             $form->field($model, 'trade_id', [
                                                                 'template' => "{label}\n <div class=''>{input} </div> \n{hint}\n{error}",
                                                                 'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                                                            ->dropDownList(Trade::getTradeDropdown($model->course_code, ['tradeGroup' => Trade::TRADE_GROUP_ITI]), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Trade'])
-                                                            ->label('<span class="is__form__label--title">Trade</span>');
+                                                            ->dropDownList(Trade::getTradeDropdown($model->course_code, ['tradeGroup'=> Trade::tradeMapping()[$model->is_special_category]]), ['class' => 'chzn-search chznSearchSingle', 'prompt' => $prompt])
+                                                            ->label('<span class="is__form__label--title">'.$title .'</span>');
                                                     ?>
                                                 </div>
-                                            <?php $previousQualStatus = RegistrationForm::getPreviousQualificationStatusITI(); ?>
-                                            <?php } ?>
-                                            <?php if ($model->stream_code == Stream::STREAM_2CODE) { ?>
-                                                <?php $previousQualStatus = RegistrationForm::getPreviousQualificationStatusStream2(); ?>
-                                            <?php } ?>
-                                            <div class="col-12 col-md-6">
-                                                <?=
-                                                        $form->field($model, 'previous_qualification_status', [
-                                                            'template' => "{label}\n <div class=''>{input} </div> \n{hint}\n{error}",
-                                                            'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                                                        ->dropDownList($previousQualStatus, ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Previous Qualification Status'])
-                                                        ->label('<span class="is__form__label--title">Your Previous Qualification Status</span>');
-                                                ?>
-                                            </div>
-                                            <?php if ($model->course_code == \common\models\Course::SENIOR_SECONDARY) { ?>
-                                                <div class="col-12 col-md-6">
-                                                    <?=
-                                                            $form->field($model, 'pursuing_pilot_licence', [
-                                                                'template' => "{label}\n <div class=''>{input} </div> \n{hint}\n{error}",
-                                                                'labelOptions' => ['class' => 'is__form__label']])
-                                                            ->dropDownList($yesNo, ['class' => 'chzn-search chznSearchSingle'])
-                                                            ->label('<span class="is__form__label--title">Pursuing Pilot Licence</span>');
-                                                    ?>
-                                                </div>
-                                            <?php } ?>
-                                            <div class="col-12 col-md-6">
-                                                <?=
-                                                        $form->field($model, 'part_admission', [
-                                                            'template' => "{label}\n <div class=''>{input} </div> \n{hint}\n{error}",
-                                                            'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                                                        ->dropDownList(RegistrationForm::getYesNO(), ['class' => 'chzn-search chznSearchSingle js-partAdmission'])
-                                                        ->label('<span class="is__form__label--title">Part Admission or Dual Enrollment</span>');
-                                                ?>
-                                            </div>
-                                            <?php if ($model->is_special_category == Student::SPECIAL_CATEGORY_NEPIA) { ?>
-                                                <div class="col-12 col-md-6">
-                                                    <?=
-                                                            $form->field($model, 'is_army_ward', [
-                                                                'template' => "{label}\n <div class=''>{input} </div> \n{hint}\n{error}",
-                                                                'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                                                            ->dropDownList(RegistrationForm::getYesNO(), ['class' => 'chzn-search chznSearchSingle'])
-                                                            ->label('<span class="is__form__label--title">Is Army Ward</span>');
-                                                    ?>
-                                                </div>
-                                            <?php } ?>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>  
-                    <?php } ?>
-                    <?php if (in_array($model->is_special_category, $agniveerCategories) && $model->course_code == Course::SENIOR_SECONDARY) { ?>
-                        <div class="card">
-                            <div class="card-header is__accordion__header" id="headingThree">
-                                <h5 class="mb-0">
-                                    <button id="otherBlock" class="btn btn-link collapsed" data-toggle="collapse" data-target="#collapseThree" aria-expanded="true" aria-controls="collapseThree">
-                                        <span class="is__accordion__header--icon"><i class="fa fa-info-circle"></i></span>
-                                        <span class="is__accordion__header--title">Other Information</span>
-                                    </button>
-                                </h5>
-                            </div>
-                            <div id="collapseThree" class="collapse" aria-labelledby="headingTwo" data-parent="#accordion">
-                                <div class="card-body">
-                                    <div class="is__form white--bg">
-                                        <div class="row">
-                                            <div class="col-12 col-md-6">
-                                                <?php if($model->is_special_category == Student::AGNIVEER_ID_AIRFORCE || Student::AGNIVEER_ID_ARMY || Student::AGNIVEER_ID_NAVY) { 
-                                                        $prompt = 'Select Stream';
-                                                        $title = 'Stream';
-                                                    }else{
-                                                        $prompt = 'Select Trade';
-                                                        $title = 'Trade';
-                                                    }
-                                                ?>
-                                                <?=                                    
-                                                        $form->field($model, 'trade_id', [
-                                                            'template' => "{label}\n <div class=''>{input} </div> \n{hint}\n{error}",
-                                                            'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                                                        ->dropDownList(Trade::getTradeDropdown($model->course_code, ['tradeGroup'=> Trade::tradeMapping()[$model->is_special_category]]), ['class' => 'chzn-search chznSearchSingle', 'prompt' => $prompt])
-                                                        ->label('<span class="is__form__label--title">'.$title .'</span>');
-                                                ?>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
-                            </div>
-                        </div>  
-                    <?php } ?>
-                        <?php if ($model->course_code == \common\models\Course::SENIOR_SECONDARY) { ?>
-                            <div class="card">
+                            </div>  
+                        <?php } ?>
+                        <?php $hideClass = ($model->course_code == \common\models\Course::SENIOR_SECONDARY) ? '' : ' hide ' ?>
+                            <div class="card <?=$hideClass?> <?= 'js-show-course-'.Course::SENIOR_SECONDARY?>">
                                 <div class="card-header is__accordion__header" id="headingFour">
                                     <h5 class="mb-0">
                                         <button id="xBlock" class="btn btn-link collapsed" data-toggle="collapse" data-target="#collapseFour" aria-expanded="true" aria-controls="collapseFour">
@@ -768,7 +788,7 @@ $form = ActiveForm::begin([
                                     </div>
                                 </div>
                             </div>
-                        <?php } ?>
+                        <?php // } ?>
                     <?php } ?>
                     <div class="card">
                         <div class="card-header is__accordion__header" id="headingFive">
