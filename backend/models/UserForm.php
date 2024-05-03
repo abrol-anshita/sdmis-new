@@ -55,9 +55,9 @@ class UserForm extends \yii\base\Model
                     return (count(array_intersect($model->role_id, [AuthItem::ROLE_REGIONALCENTER, AuthItem::ROLE_VERIFIER, AuthItem::ROLE_MAKER]))>0) ? TRUE : FALSE;
             },
             'whenClient' => "function (attribute, value) {
-                return ($('#userform-role_id').val().indexOf('REGIONALCENTER') !== false  
-                || $('#userform-role_id').val() == 'VERIFIER'
-                || $('#userform-role_id').val() == 'MAKER') ? true : false;
+                return ($('#userform-role_id').val().indexOf('REGIONALCENTER') != -1
+                || $('#userform-role_id').val().indexOf('VERIFIER')!= -1
+                || $('#userform-role_id').val().indexOf('MAKER') != -1 ) ? true : false;
             }"
             , 'except' => self::SCENARIO_USER_UPDATE],
                     
@@ -65,7 +65,7 @@ class UserForm extends \yii\base\Model
                     return (in_array(AuthItem::ROLE_COORDINATOR, $model->role_id)) ? TRUE : FALSE;
             },
             'whenClient' => "function (attribute, value) {
-                return ($('#userform-role_id').val() == 'COORDINATOR') ? true : false;
+                return ($('#userform-role_id').val().indexOf('COORDINATOR') != -1 ) ? true : false;
             }", 
                 'except' => self::SCENARIO_USER_UPDATE],
                     
@@ -73,28 +73,29 @@ class UserForm extends \yii\base\Model
                 return (in_array(AuthItem::ROLE_EXAMCENTER, $model->role_id)) ? TRUE : FALSE;
             }, 
             'whenClient' => "function (attribute, value) {
-                return ($('#userform-role_id').val().indexOf('EXAMCENTER') !== false);
+                return ($('#userform-role_id').val().indexOf('EXAMCENTER') != -1);
             }",'except' => self::SCENARIO_USER_UPDATE],
                     
             ['public_exam_center_code', 'required', 'when' => function ($model) {
                 return (in_array(AuthItem::ROLE_PUBLIC_EXAM_CENTER, $model->role_id)) ? TRUE : FALSE;
             }, 
             'whenClient' => "function (attribute, value) {
-                return ($('#userform-role_id').val().indexOf('PUBLIC_EXAM_CENTER') !== false);
+                return ($('#userform-role_id').val().indexOf('PUBLIC_EXAM_CENTER') != -1);
             }",'except' => self::SCENARIO_USER_UPDATE],
                     
             ['study_center_id', 'required', 'when' => function ($model) {
                 return (in_array(AuthItem::ROLE_STUDYCENTER, $model->role_id)) ? TRUE : FALSE;
             }, 
             'whenClient' => "function (attribute, value) {
-                return ($('#userform-role_id').val().indexOf('STUDYCENTER') !== false);
+                return ($('#userform-role_id').val().indexOf('STUDYCENTER') != -1);
             }",'except' => self::SCENARIO_USER_UPDATE],
             
             [['student_capacity', 'stream', 'is_overflow'], 'required', 'when' => function ($model) {
                 return (in_array(AuthItem::ROLE_ADMISSION_VERIFIER, $model->role_id) || in_array(AuthItem::ROLE_ADMISSION_APPROVER, $model->role_id)) ? TRUE : FALSE;
             }, 
             'whenClient' => "function (attribute, value) {
-                return ($('#userform-role_id').val().indexOf('ADMISSION_VERIFIER') !== false || $('#userform-role_id').val().indexOf('ADMISSION_APPROVER') !== false);
+                return ($('#userform-role_id').val().indexOf('ADMISSION_VERIFIER') != -1
+                || $('#userform-role_id').val().indexOf('ADMISSION_APPROVER') != -1);
             }",'except' => self::SCENARIO_USER_UPDATE],
                     
             [['guid'], 'string', 'max' => 39],
