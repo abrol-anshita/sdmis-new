@@ -232,6 +232,7 @@ class RegistrationForm extends \yii\base\Model
     {
         return [
             [['email', 'name', 'father_name', 'mother_name'], 'filter', 'filter' => 'trim'],
+            [['name', 'father_name', 'mother_name','guardian_name'],'string', 'min' => 2,'max' => 255], // for reg test cases point tc_106/tc_107 
             [['state_code', 'course_code', 'identity_type', 'stream_code', 'identity_no'], 'required', 'on' => self::SCENARIO_FIRST_STEP],
             //            ['study_center_country', 'required', 'when' => function ($model) {
             //                    return $model->stream_code == Stream::STREAM_1CODE;
