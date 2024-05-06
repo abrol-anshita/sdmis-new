@@ -2347,6 +2347,11 @@ class RegistrationForm extends \yii\base\Model
                         }
                     }
                 }
+
+                // vocational subjects are only for stream 1 students
+                if($studentModel->stream_code != Stream::STREAM_1CODE && in_array($courseGroupId, [\common\models\CourseGroup::SEC_VOCATIONAL_GROUP, \common\models\CourseGroup::SR_SEC_VOCATIONAL_GROUP])){
+                    throw new \components\exceptions\AppException('Invalid Subjects Selected');
+                }
                 if($studentModel->course_code == \common\models\Course::OBE_LEVEL_A || $studentModel->course_code == \common\models\Course::OBE_LEVEL_B) {
                     if(in_array($courseGroupId, [\common\models\CourseGroup::LEVEL_A_ACADEMIC, \common\models\CourseGroup::LEVEL_B_ACADEMIC])){
                         if(count($subjects) < 2){
