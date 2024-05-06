@@ -4,6 +4,8 @@ use yii\helpers\Url;
 use yii\helpers\Html;
 use yii\bootstrap\ActiveForm;
 use common\models\Student;
+use common\models\Subject;
+use common\models\Stream;
 
 $this->registerJs('EserviceController.createUpdate();');
 $this->title = 'Eservice - Change Subject';
@@ -16,17 +18,24 @@ $form = \yii\bootstrap\ActiveForm::begin([
         'autocomplete' => 'off'
     ],
 ]);
-
-$newSubjects = \common\models\Subject::getSubjectDropdown(Yii::$app->student->identity->course_code, [
-    'tradeIsNull' => TRUE
-]);
+if (Yii::$app->student->identity->stream_code == Stream::STREAM_1CODE) {
+    $newSubjects = \common\models\Subject::getSubjectDropdown(Yii::$app->student->identity->course_code, [
+        'tradeIsNull' => TRUE
+    ]);
+}else{
+    $newSubjects = \common\models\Subject::getSubjectDropdown(Yii::$app->student->identity->course_code, [
+        'tradeIsNull' => TRUE,
+        'isvocational' => Subject::IS_VOCATIONAL_NO
+    ]);
+}
 $tocStatusList = common\models\StudentPreviousSubject::getTocStatusDropdown();
 if ((Yii::$app->student->identity->existing_learner == 1 && Yii::$app->student->identity->stream_code >= 3)
     || in_array(Yii::$app->student->identity->stream_code, [3, 4])
 ) {
     $newSubjects = \common\models\Subject::getSubjectDropdown(Yii::$app->student->identity->course_code, [
         'onDemand' => 1,
-        'tradeIsNull' => TRUE
+        'tradeIsNull' => TRUE,
+        'isvocational' => Subject::IS_VOCATIONAL_NO
     ]);
 }
 foreach ($subjects as $key => $val) {
