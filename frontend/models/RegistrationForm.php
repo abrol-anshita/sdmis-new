@@ -526,6 +526,7 @@ class RegistrationForm extends \yii\base\Model
                 }", 'on' => self::SCENARIO_FOURTH_STEP
             ],
             [['previous_marksheet'], 'file', 'extensions' => ['png', 'jpg', 'jpeg', 'gif'], 'maxSize' => 1024 * 1024],
+            [['previous_theory1','previous_theory2','previous_theory3','previous_theory4','previous_theory5'],'number','min'=>0, 'on' => self::SCENARIO_FOURTH_STEP ],
             [
                 'previous_theory1', 'required', 'when' => function ($model) {
                     return $model->previous_toc1 == 1;

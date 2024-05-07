@@ -64,6 +64,16 @@ if($studentModel->part_admission == Student::IS_PART_ADMISSION_YES || $studentMo
     unset($yesNo[1]);
 }
 
+$board = \common\models\Board::findByCode($model->previous_board,[
+    'selectCols' => [
+        'code',
+        'name',
+        'is_active',
+        'toc_min_year_limit',
+        'toc_max_year_limit',
+        'toc_subjects_limit',
+    ],
+]);
 ?>
 <?php
 $form = ActiveForm::begin([
@@ -71,7 +81,8 @@ $form = ActiveForm::begin([
             'action' => components\Helper::buildUrl("registration/subject", ['token' => $token]),
             'options' => [
                 'class' => 'widget__wrapper-searchFilter',
-                'autocomplete' => 'off'
+                'autocomplete' => 'off',
+                'data-board' => !empty($board) ? $board : []
             ],
         ]);
 ?>

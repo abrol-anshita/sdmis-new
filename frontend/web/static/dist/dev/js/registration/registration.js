@@ -1833,7 +1833,7 @@ RegistrationController.CreateUpdate = (function ($) {
         var board = null;
         var eligibleForToc;
         var isToc = $('#registrationform-is_toc').val();
-        $('#registrationform-previous_passing_year').on('change', function () {
+        $('#registrationform-previous_passing_year,#registrationform-previous_board').on('change', function () {
             var boardVal = $('#registrationform-previous_board').val();
             var passingYear = $('#registrationform-previous_passing_year').val();
             if (!passingYear) {
@@ -1859,6 +1859,7 @@ RegistrationController.CreateUpdate = (function ($) {
                 success: function (data) {
                     if (data.status == "1") {
                         board = data.boardDetail;
+                        $('#SubjectDetailForm').data('board',board);
                         var currentYear = $('#previous_passing_year').data('academic-year');
                         var passingYear = $('#registrationform-previous_passing_year').val();
                         var diff = currentYear - passingYear;
@@ -2165,6 +2166,12 @@ RegistrationController.CreateUpdate = (function ($) {
                 }
             }
 
+            var board = $('#SubjectDetailForm').data('board');
+            if(typeof board == 'undefined' || board == ''){
+                bootbox.alert('Invalid data. Please Reload');
+                return false;
+            }
+
             var tocCount = 0;
             var subjectCount = 0;
             var subjectCountsingle = 0;
@@ -2254,7 +2261,11 @@ RegistrationController.CreateUpdate = (function ($) {
             });
 //            console.log(subjectCountsingle);
             if (subjectCountsingle + subjectCount + tocCount > 7) {
-                bootbox.alert('You can apply in maximum of 7 subjects including TOC subjects');
+                if (isToc == 1) {
+                    bootbox.alert('You can apply in maximum of 7 subjects including TOC subjects');
+                } else {
+                    bootbox.alert("You cannot apply in more than 7 subjects");
+                }
                 return false;
             }
 //            console.log(subjectCount + tocCount);
