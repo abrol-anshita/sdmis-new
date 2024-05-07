@@ -5,6 +5,7 @@ use yii\helpers\Html;
 use yii\bootstrap\ActiveForm;
 use common\models\Student;
 use common\models\Stream;
+use common\models\Subject;
 
 $this->registerJs('EserviceController.createUpdate();');
 $this->title = 'Eservice - Add Subject';
@@ -194,9 +195,15 @@ $tocStatusList = common\models\StudentPreviousSubject::getTocStatusDropdown();
                                             ]);
                                             ?>
                                             <?php
-                                            if (in_array(Yii::$app->student->identity->stream_code, [Stream::STREAM_1CODE, Stream::STREAM_2CODE, Stream::STREAM_5CODE])) { ?>
-                                            <?php $newSubjects = \common\models\Subject::getSubjectDropdown(Yii::$app->student->identity->course_code, [
+                                            if (Yii::$app->student->identity->stream_code == Stream::STREAM_1CODE) { ?>
+                                                <?php $newSubjects = Subject::getSubjectDropdown(Yii::$app->student->identity->course_code, [
                                                     'tradeIsNull' => TRUE
+                                                ]);
+                                            }
+                                            else if (in_array(Yii::$app->student->identity->stream_code, [Stream::STREAM_2CODE, Stream::STREAM_5CODE])) { ?>
+                                                <?php $newSubjects = Subject::getSubjectDropdown(Yii::$app->student->identity->course_code, [
+                                                    'tradeIsNull' => TRUE,
+                                                    'isvocational' => Subject::IS_VOCATIONAL_NO
                                                 ]);
                                             }
                                             //                                        if (Yii::$app->student->identity->existing_learner == 1 && Yii::$app->student->identity->stream_code >= 3) {
@@ -205,10 +212,11 @@ $tocStatusList = common\models\StudentPreviousSubject::getTocStatusDropdown();
                                             //                                                            'enrollmentNo' => Yii::$app->student->identity->enrollment_no
                                             //                                                ]);
                                             //                                        }
-                                            else {
+                                            else if (in_array(Yii::$app->student->identity->stream_code, [Stream::STREAM_3CODE, Stream::STREAM_4CODE])){
                                                 $newSubjects = \common\models\Subject::getSubjectDropdown(Yii::$app->student->identity->course_code, [
                                                     'onDemand' => 1,
-                                                    'tradeIsNull' => TRUE
+                                                    'tradeIsNull' => TRUE,
+                                                    'isvocational' => Subject::IS_VOCATIONAL_NO
                                                 ]);
                                             }
 
