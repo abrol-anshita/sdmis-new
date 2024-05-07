@@ -203,6 +203,7 @@ $form = ActiveForm::begin([
                                             ?>
                                         </div>
                                         <?php if (!Yii::$app->student->isGuest): ?>
+                                            <?= $form->field($model, 'stream_code')->hiddenInput()->label(false); ?>
                                             <div class="col-12 col-md-4">
                                                 <?=
                                                     $form->field($model, 'course_code', [
@@ -646,9 +647,6 @@ $form = ActiveForm::begin([
                                                         ?>
                                                     </div>
                                                 <?php $previousQualStatus = RegistrationForm::getPreviousQualificationStatusITI(); ?>
-                                                <?php } ?>
-                                                <?php if ($model->stream_code == Stream::STREAM_2CODE) { ?>
-                                                    <?php $previousQualStatus = RegistrationForm::getPreviousQualificationStatusStream2(); ?>
                                                 <?php } ?>
                                                 <div class="col-12 col-md-6">
                                                     <?=

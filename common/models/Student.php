@@ -85,6 +85,8 @@ class Student extends BaseStudent implements IdentityInterface
     const SPECIAL_CATEGORY_AGNIVEER_ID_NAVY = 20;
     const SPECIAL_CATEGORY_AGNIVEER_ID_AIRFORCE = 19;
     const SPECIAL_CATEGORY_ITI_ODISHA = 21;
+    const SPECIAL_CATEGORY_JAIN_SHWETAMBER = 22;
+     
     const IS_TOC_YES = 1;
     const IS_TOC_NO = 0;
     const PREVIOS_QUAL_STATUS_PASS = 1;
@@ -3889,7 +3891,8 @@ class Student extends BaseStudent implements IdentityInterface
             self::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY => 'AGNIVEER - ARMY',
             self::SPECIAL_CATEGORY_AGNIVEER_ID_NAVY => 'AGNIVEER - NAVY',
             self::SPECIAL_CATEGORY_AGNIVEER_ID_AIRFORCE => 'AGNIVEER - AIRFORCE',
-            self::SPECIAL_CATEGORY_ITI_ODISHA => 'ITI - ODISHA'
+            self::SPECIAL_CATEGORY_ITI_ODISHA => 'ITI - ODISHA',
+            self::SPECIAL_CATEGORY_JAIN_SHWETAMBER => 'JAIN SHWETAMBER'
         ];
     }
 

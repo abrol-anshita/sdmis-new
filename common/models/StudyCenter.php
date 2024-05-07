@@ -48,6 +48,7 @@ class StudyCenter extends BaseStudyCenter {
     const TYPE_AGNIVEER_ARMY = 12;
     const TYPE_AGNIVEER_AIRFORCE = 13;
     const TYPE_AGNIVEER_NAVY = 14;
+    const TYPE_JAIN_SHWETABER = 18;
 
     
     const IS_DISABLED_YES = 1;
@@ -1037,6 +1038,11 @@ class StudyCenter extends BaseStudyCenter {
         
          if($studentModel->is_special_category == Student::SPECIAL_CATEGORY_AGNIVEER_ID_NAVY){
             $params['studyCenterType'] = self::TYPE_AGNIVEER_NAVY;
+            unset($params['districtCode']);
+        }
+        
+        if($studentModel->is_special_category == Student::SPECIAL_CATEGORY_JAIN_SHWETAMBER){
+            $params['studyCenterType'] = self::TYPE_JAIN_SHWETABER;
             unset($params['districtCode']);
         }
         

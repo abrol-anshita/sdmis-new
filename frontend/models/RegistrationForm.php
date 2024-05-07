@@ -766,13 +766,6 @@ class RegistrationForm extends \yii\base\Model
         ];
     }
 
-    public static function getPreviousQualificationStatusStream2()
-    {
-        return [
-            0 => 'Failed/Compartment',
-        ];
-    }
-
     public static function getCommandCenter()
     {
         return [
@@ -1313,10 +1306,10 @@ class RegistrationForm extends \yii\base\Model
         }
 
         //check applied for 10th and 12th previous qualification
-        if(($student->course_code == Course::SECONDARY) && (($this->previous_qualification == ListType::PREV_QUAL_XI) || ($this->previous_qualification == ListType::PREV_QUAL_XII) || ($this->previous_qualification == ListType::PREV_QUAL_MORE_XII))){
-            throw new \components\exceptions\AppException("You are not allowed to apply for this course");
-        }else if(($student->course_code == Course::SENIOR_SECONDARY) && (($this->previous_qualification != ListType::PREV_QUAL_X) || ($this->previous_qualification != ListType::PREV_QUAL_XI) || ($this->previous_qualification != ListType::PREV_QUAL_XII))){
-            throw new \components\exceptions\AppException("You are not allowed to apply for this course");
+        if(($student->course_code == Course::SECONDARY) && (($this->previous_qualification == ListType::PREV_QUAL_XI) && ($this->previous_qualification == ListType::PREV_QUAL_XII) && ($this->previous_qualification == ListType::PREV_QUAL_MORE_XII))){
+            throw new \components\exceptions\AppException("You are not elegible to apply for this course");
+        }else if(($student->course_code == Course::SENIOR_SECONDARY) && (($this->previous_qualification != ListType::PREV_QUAL_X) && ($this->previous_qualification != ListType::PREV_QUAL_XI) && ($this->previous_qualification != ListType::PREV_QUAL_XII))){
+            throw new \components\exceptions\AppException("You are not elegible to apply for this course"); 
         }
 
         //check applied for part admission 
@@ -1330,19 +1323,19 @@ class RegistrationForm extends \yii\base\Model
         //check for Strean 2 registration 
         if($student->stream_code == Stream::STREAM_2CODE){
 
-            //check for only fail/compartment students can register in stream 2
-            if($this->previous_qualification_status != Student::PREV_QUAL_STATUS_FAIL_COMP){
-                throw new \components\exceptions\AppException("You are not allowed to apply for this course");
-            }
-
             //check for secondary registration can only apply in 10th in case for stream 2
             if($student->course_code == Course::SECONDARY && $this->previous_qualification != ListType::PREV_QUAL_X){
-                throw new \components\exceptions\AppException("You are not allowed to apply for this course");
+                throw new \components\exceptions\AppException("You are not elegible to apply for this course");
             }
 
             //check for seniour secondary registration can only apply in 12th in case for stream 2
             if($student->course_code == Course::SENIOR_SECONDARY && $this->previous_qualification != ListType::PREV_QUAL_XII){
-                throw new \components\exceptions\AppException("You are not allowed to apply for this course");
+                throw new \components\exceptions\AppException("You are not elegible to apply for this course");
+            }
+
+            //check for previous qualification status = pass can only register as part admission yes in stream 2
+            if($this->previous_qualification_status == Student::PREVIOS_QUAL_STATUS_PASS){
+                $this->part_admission = Student::IS_PART_ADMISSION_YES;
             }
         }
         
@@ -2355,6 +2348,11 @@ class RegistrationForm extends \yii\base\Model
                         }
                     }
                 }
+
+                // vocational subjects are only for stream 1 students
+                if($studentModel->stream_code != Stream::STREAM_1CODE && in_array($courseGroupId, [\common\models\CourseGroup::SEC_VOCATIONAL_GROUP, \common\models\CourseGroup::SR_SEC_VOCATIONAL_GROUP])){
+                    throw new \components\exceptions\AppException('Invalid Subjects Selected');
+                }
                 if($studentModel->course_code == \common\models\Course::OBE_LEVEL_A || $studentModel->course_code == \common\models\Course::OBE_LEVEL_B) {
                     if(in_array($courseGroupId, [\common\models\CourseGroup::LEVEL_A_ACADEMIC, \common\models\CourseGroup::LEVEL_B_ACADEMIC])){
                         if(count($subjects) < 2){
@@ -2415,6 +2413,7 @@ class RegistrationForm extends \yii\base\Model
             }
         }
 
+        // check for part admission yes can only apply in maximum 4 subjects
         if ($studentModel->part_admission == Student::IS_PART_ADMISSION_YES && (count($mainSubjectCount) + count($tocCount)) > $courseModel['part_admission_maximum_subjects']) {
             throw new \components\exceptions\AppException('You can apply in maximum of 4 subjects in Part Admission');
         }

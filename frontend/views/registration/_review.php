@@ -18,6 +18,7 @@ $exemptedCategories =  [
                         Student::SPECIAL_CATEGORY_JAIL,   
                         Student::SPECIAL_CATEGORY_TEJASVINI,
                         Student::SPECIAL_CATEGORY_CORRECTION_HOME,
+                        Student::SPECIAL_CATEGORY_JAIN_SHWETAMBER,
                         ];
 
 $specialCategories =  [
