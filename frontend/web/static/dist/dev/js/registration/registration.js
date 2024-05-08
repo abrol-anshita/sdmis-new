@@ -2222,23 +2222,34 @@ RegistrationController.CreateUpdate = (function ($) {
                 return false;
             }
             var isPractical = false;
+            // clearing classes 
+            $('[id*=registrationform-previous_practical]').closest('.form-group').removeClass('has-error');
+            $('[id*=registrationform-previous_practical]').closest('.form-group').removeClass('has-success');
+            // checking prev subjects for practical marks requirement
             $('.prev__subject').each(function (index) {
                 index += 1;
                 var subjectCode = $(this).val();
                 var subjectName = $(this).find(":selected").text();
                 var id = $(this).attr('id');
                 
-                if(subjectCode === 'undefined' || subjectCode === ''){
+                if(subjectCode == 'undefined' || subjectCode == ''){
                     return;
                 }
-                if($('#registrationform-previous_toc' + id.match(/\d+/)).val() !== 1){
+                if($('#registrationform-previous_toc' + (id.match(/\d+/))).val() != 1){
                     return;
                 }
                 
                 var result = checkSubject(subjectCode);
-                if(result === true && $('#registrationform-previous_practical' + id.match(/\d+/)).val() == ''){
-                    bootbox.alert('Please fill practical marks for ' + subjectName);
-                    isPractical = result;
+                var practical = $('#registrationform-previous_practical' + id.match(/\d+/));
+                // practical.closest('.form-group').removeClass('has-error');
+                if(result && (typeof practical.val() == 'undefined' || practical.val() == '')){
+                    practical.closest('.form-group').addClass('has-error');
+                    bootbox.alert('Please fill practical marks for ' + subjectName, function(){
+                        $('html,body').animate({
+                            scrollTop: $('#registrationform-previous_practical' + id.match(/\d+/)).offset().top - 60
+                        }, 600);
+                    });
+                    isPractical = true;
                 }
                 if (isPractical) {
                     return false;
