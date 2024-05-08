@@ -1,6 +1,7 @@
 <?php
 use common\models\CenterRegistration;
 use yii\helpers\Url;
+use common\models\AuthItem;
 
 $this->title = 'View Center Registration';
 
@@ -33,7 +34,7 @@ $this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
                             <div class="adm-c-sectionHeader__label__title fs16__medium">Basic Details</div>
                         
                         </div>
-                        <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole()): ?>
+                        <?php if (Yii::$app->user->can(AuthItem::CHANGE_PASSWORD_STUDENT)): ?>
                             <a class="icon has-margin-right-20" href="<?= \yii\helpers\Url::toRoute(['change-password', 'guid' => $model->guid]) ?>" ><span class="fa fa-key"></span></a>
                         <?php endif; ?>
                     </div>

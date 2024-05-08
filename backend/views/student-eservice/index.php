@@ -4,6 +4,7 @@ use yii\helpers\Html;
 use yii\grid\GridView;
 use \yii\helpers\Url;
 use common\models\StudentEservice;
+use common\models\AuthItem;
 
 if(Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasStudyCenterAccrediationRole()){
 
@@ -255,8 +256,13 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
                                     'header' => 'Action',
                                     'class' => 'yii\grid\ActionColumn',
                                     'visibleButtons'=>[
-                                        'approveRequest' => (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasStudentEserviceApproverRole()),
-                                        'rejectRequest' => (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasStudentEserviceApproverRole() ),
+                                        'approveRequest' => Yii::$app->user->can(AuthItem::APPROVE_ESERVICE_REQUEST),
+                                        'rejectRequest' => Yii::$app->user->can(AuthItem::REJECT_ESERVICE_REQUEST),
+                                        'view' => Yii::$app->user->can(AuthItem::STUDENT_ESERVICE_VIEW),
+                                        'print' => Yii::$app->user->can(AuthItem::PRINT_FORM_STUDENT_ESERVICE),
+                                        'viewEservices' => Yii::$app->user->can(AuthItem::STUDENT_ESERVICE_HISTORY),
+                                        'call' => Yii::$app->user->can(AuthItem::CALL_STUDENT_ESERVICEC),
+
                                     ],
                                     'template' => '<div class="action-bars dropdown show">'
                                . '<a data-toggle="dropdown" class="dropdown-toggle" href="javascript:;" aria-expanded="false"><div class="action-bars__label"> <span class="icon fa fa-cog"></span> Action</div></a>'
@@ -273,24 +279,19 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
                                             return '<li><a  class="dropdown-item" href="'.(isset($printUrl)? yii\helpers\Url::toRoute(['print-form', 'guid' => $model->guid]): 'javascript:void(0);') . '" target ="_blank"><i class="icon fa fa-print"></i> Print</a></li>';
                                         },
  
-                                        'view-eservices' => function ($url, $model, $key) use($historyUrl) {
+                                        'viewEservices' => function ($url, $model, $key) use($historyUrl) {
                                             return '<li><a  class="dropdown-item" href="'.(isset($historyUrl) ? yii\helpers\Url::toRoute([$historyUrl, 'guid' => $model->student->guid]) : 'javascript:void(0);' ) . '" target ="_blank"><i class="icon fa fa-eye"></i> View History</a></li>';
                                         },
  
-                                     
                                         'approveRequest' => function ($url, $model, $key) {
-                                            if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()  
-                                                    ||  Yii::$app->user->hasStudentEserviceApproverRole()): 
                                             if ($model->status != StudentEservice::STATUS_APPROVED && $model->status != StudentEservice::STATUS_REJECTED):
                                                 return '<li><a class="dropdown-item" href="javascript:;" class="confirmEservice" data-guid="'.$model->guid.'"><i class="fa fa fa-diamond"></i>Approve Request</a></li>';
-                                         endif; endif;  return ''; } ,
+                                            endif;  return ''; } ,
 
                                         'rejectRequest' => function ($url, $model, $key) {
-                                            if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()  
-                                                    ||  Yii::$app->user->hasStudentEserviceApproverRole()): 
                                             if ($model->status != StudentEservice::STATUS_APPROVED && $model->status != StudentEservice::STATUS_REJECTED):
                                                 return '<li><a href="javascript:;" class="rejectEservice" data-guid="'.$model->guid.'"><i class="fa fa fa-thumbs-o-down"></i>Reject Request</a></li>';
-                                         endif; endif;   return ''; } ,
+                                             endif;   return ''; } ,
                                          'result' => function ($url, $model, $key) {
                                             return '<li><a href="https://results.nios.ac.in/" target ="_blank"><i class="icon fa fa-eye"></i> View Result</a></li>';
                                         },

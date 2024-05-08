@@ -4,6 +4,7 @@
    use \yii\helpers\Url;
    use common\models\Student;
    use yii\bootstrap\ActiveForm;
+   use common\models\AuthItem;
    
    $studyCenterIsNodal = (isset($isNodal)) ? true : false;
    Yii::$app->session->set('backUrl', Url::current([], TRUE));
@@ -477,18 +478,17 @@
                                     'header' => 'Action',
                                     'class' => 'yii\grid\ActionColumn',
                                     'visibleButtons'=>[
-                                        //'view' => !Yii::$app->user->hasAccountantRole(),
-                                        'delete' => (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()),
-                                        'hall-ticket' => (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasOnDemandMakerRole() || Yii::$app->user->hasOnDemandCheckerRole()),
-                                        'id-card' => Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasOnDemandMakerRole() || Yii::$app->user->hasOnDemandCheckerRole(),
-                                        'print' => Yii::$app->user->hasSuperAdminRole() || Yii::$app->user->hasAdminRole() ||
-                                                    Yii::$app->user->hasOnDemandMakerRole() || Yii::$app->user->hasNepiaMakerRole() || Yii::$app->user->hasOnDemandCheckerRole(),
-                                        'transaction' => Yii::$app->user->hasAccountantRole(),
-                                        'login' => (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasProjectManagerRole() || Yii::$app->user->hasStudyCenterRole() || Yii::$app->user->hasProjectManagerJEURole()),
-                                        'processPayment' => (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() ||Yii::$app->user->hasMakerRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasStudyCenterRole()),
-                                        'processReference' => (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasMakerRole() ||  Yii::$app->user->hasOnDemandMakerRole()),
-                                            'result_entry' => (Yii::$app->user->hasAdminRole() ||Yii::$app->user->hasStudyCenterRole()) ,
-                                        //'call' =>  Yii::$app->user->hasAdminRole() ||Yii::$app->user->hasMakerRole() || Yii::$app->user->hasVerifierRole(),
+                                        'view' => Yii::$app->user->can(AuthItem::VIEW_STUDENT_DETAILS),
+                                        'delete' => Yii::$app->user->can(AuthItem::DELETE_STUDENT),
+                                        'hall-ticket' => Yii::$app->user->can(AuthItem::VIEW_HALL_TICKET),
+                                        'id-card' => Yii::$app->user->can(AuthItem::VIEW_ID_CARD),
+                                        'print' => Yii::$app->user->can(AuthItem::PRINT_FORM),
+                                        'transaction' => Yii::$app->user->can(AuthItem::VIEW_TRANSACTION_DETAIL),
+                                        'login' => Yii::$app->user->can(AuthItem::AUTO_LOGIN_STUDENT),
+                                        'processPayment' => Yii::$app->user->can(AuthItem::QUEUE_TRANSACTION),
+                                        'processReference' => Yii::$app->user->can(AuthItem::QUEUE_REFERANCE),
+                                        'result_entry' => Yii::$app->user->can(AuthItem::STUDENT_RESULT_ENTRY) ,
+                                        'call' =>  Yii::$app->user->can(AuthItem::CALL_STUDENT),
                                     ],
                                     'template' => '<div class="action-bars dropdown show">'
                                     . '<a data-toggle="dropdown" class="dropdown-toggle" href="javascript:;" aria-expanded="false"><div class="action-bars__label"> <span class="icon fa fa-cog"></span> Action</div></a>'

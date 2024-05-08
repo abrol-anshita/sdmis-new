@@ -283,11 +283,11 @@ class StudentEserviceController extends AdminController
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
 
-       if (!Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasOnDemandMakerRole() && !Yii::$app->user->hasStudentEserviceMakerRole() && !Yii::$app->user->hasStudentEserviceApproverRole()
-       && !Yii::$app->user->hasEvalApproverRole()
-       ) {
-           throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
-       }
+        // if (!Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasOnDemandMakerRole() && !Yii::$app->user->hasStudentEserviceMakerRole() && !Yii::$app->user->hasStudentEserviceApproverRole()
+        // && !Yii::$app->user->hasEvalApproverRole()
+        // ) {
+        //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
+        // }
 
         $model = $this->findByModel($postParams['requestGuid']);
         if ($model->status == StudentEservice::STATUS_REJECTED) {

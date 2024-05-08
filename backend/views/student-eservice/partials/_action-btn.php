@@ -2,36 +2,18 @@
 
 use common\models\StudentEservice;
 use common\models\Student;
+use common\models\AuthItem;
 
 $params['selectCols'] = array('id', 'guid');
 $studentModel = \common\models\Student::findById($model->student_id, $params);
 ?>
-<?php if (
-    Yii::$app->user->hasAdminRole()
-    || Yii::$app->user->hasSubAdminRole()
-    || Yii::$app->user->hasOnDemandMakerRole()
-    || Yii::$app->user->hasMakerRole()
-    || Yii::$app->user->hasVerifierRole()
-    || Yii::$app->user->hasOnDemandCheckerRole()
-    || Yii::$app->user->hasStudentEserviceMakerRole()
-    || Yii::$app->user->hasStudentEserviceVerifierRole()
-    || Yii::$app->user->hasStudentEserviceApproverRole()
-    || Yii::$app->user->hasAsstSSSRole()
-    || Yii::$app->user->hasSoSSSRole()
-    || Yii::$app->user->hasJDSSSRole()
-) : ?>
+
     <div class="dropdown pull-right">
         <a class="btn btn-flat mb-3 btn-warning mb-3 text-light adm-u-pad19_14 small pull-right has-margin-right-10 small dropdown-toggle" href="javascript:;" data-toggle="dropdown">Action </a>
         <ul class="dropdown-menu" data-guid='<?= $model->guid ?>'>
 
 
-            <?php if (
-                !Yii::$app->user->hasAsstSSSRole()
-                && !Yii::$app->user->hasSoSSSRole()
-                && !Yii::$app->user->hasJDSSSRole()
-                && $model->status == StudentEservice::IS_NOT_PROCESS
-            ) :
-            ?>
+            <?php if (Yii::$app->user->can(AuthItem::VERIFY_ESERVICE_REQUEST) && $model->status == StudentEservice::IS_NOT_PROCESS ) :?>
 
                 <li>
                     <a class="dropdown-item verifyEservice" href="javascript:;">
@@ -39,10 +21,7 @@ $studentModel = \common\models\Student::findById($model->student_id, $params);
                     </a>
                 </li>
             <?php endif; ?>
-            <?php if ((Yii::$app->user->hasAdminRole() || Yii::$app->user->hasAsstSSSRole())
-                && ($model->status == StudentEservice::IS_NOT_PROCESS || $model->status == StudentEservice::STATUS_VERIFIED)
-            ) :
-            ?>
+            <?php if (Yii::$app->user->can(AuthItem::REVERIFY_ESERVICE_REQUEST) && ($model->status == StudentEservice::IS_NOT_PROCESS || $model->status == StudentEservice::STATUS_VERIFIED)) :?>
                 <li>
                     <a class="dropdown-item reverifyEservice" href="javascript:;">
                         <i class="fa fa-share-square"></i>&nbsp;&nbsp;Re-Verify Request
@@ -50,12 +29,9 @@ $studentModel = \common\models\Student::findById($model->student_id, $params);
                 </li>
             <?php endif; ?>
 
-            <?php if ((Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSOSSSRole())
-                && ($model->status == StudentEservice::IS_NOT_PROCESS
+            <?php if (Yii::$app->user->can(AuthItem::FINAL_VERIFY_ESERVICE_REQUEST) && ($model->status == StudentEservice::IS_NOT_PROCESS
                     || $model->status == StudentEservice::STATUS_VERIFIED
-                    || $model->status == StudentEservice::STATUS_REVERIFIED)
-            ) :
-            ?>
+                    || $model->status == StudentEservice::STATUS_REVERIFIED)) :?>
                 <li>
                     <a class="dropdown-item finalVerifyEservice" href="javascript:;">
                         <i class="fa fa-share-square"></i>&nbsp;&nbsp;Final Verify Request
@@ -63,14 +39,12 @@ $studentModel = \common\models\Student::findById($model->student_id, $params);
                 </li>
             <?php endif; ?>
 
-            <?php if ((Yii::$app->user->hasAdminRole() || Yii::$app->user->hasJDSSSRole())
-                && $model->status != StudentEservice::STATUS_APPROVED
+            <?php if (Yii::$app->user->can(AuthItem::FORWARD_ESERVICE_REQUEST) &&
+                ($model->status != StudentEservice::STATUS_APPROVED
                 && $model->status != StudentEservice::STATUS_REJECTED
                 && $model->status != StudentEservice::STATUS_FORWARDED
                 && $model->status != StudentEservice::STATUS_HIGHLIGHTED
-                && $model->status != StudentEservice::STATUS_FORWARD_TO_COMPUTER_UNIT
-            ) :
-            ?>
+                && $model->status != StudentEservice::STATUS_FORWARD_TO_COMPUTER_UNIT)) :?>
                 <li>
                     <a class="dropdown-item forwardEservice" href="javascript:;">
                         <i class="fa fa-share"></i>&nbsp;&nbsp;Forward to DIR
@@ -78,41 +52,26 @@ $studentModel = \common\models\Student::findById($model->student_id, $params);
                 </li>
             <?php endif; ?>
 
-            
-            <?php if (
-                $model->status != StudentEservice::STATUS_FORWARD_TO_COMPUTER_UNIT
-                && $model->status != StudentEservice::STATUS_APPROVED
-            ) :
-            ?>
+            <?php if (Yii::$app->user->can(AuthItem::FORWARD_TO_COMPUTER_UNIT_ESERVICE_REQUEST) &&
+                ($model->status != StudentEservice::STATUS_FORWARD_TO_COMPUTER_UNIT
+                && $model->status != StudentEservice::STATUS_APPROVED)) :?>
                 <li>
                     <a class="dropdown-item forwardToComputerUnit" href="javascript:;">
                         <i class="fa fa-share"></i>&nbsp;&nbsp;Forward to Computer Unit
                     </a>
                 </li>
             <?php endif; ?>   
-            <?php
-            if (
-                Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()
-                || Yii::$app->user->hasOnDemandMakerRole()
-                ||  Yii::$app->user->hasStudentEserviceApproverRole()
-            ) :
-                if ($model->status != StudentEservice::STATUS_APPROVED && $model->status != StudentEservice::STATUS_REJECTED && !$existMastername) :
-            ?>
-                <?php
-                    if(((Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasOnDemandMakerRole() ||  Yii::$app->user->hasStudentEserviceApproverRole()) && $model->status != StudentEservice::IS_NOT_PROCESS) || Yii::$app->user->hasAdminRole()) :
-                ?>
+            <?php if (Yii::$app->user->can(AuthItem::APPROVE_ESERVICE_REQUEST) && ($model->status != StudentEservice::STATUS_APPROVED && $model->status != StudentEservice::STATUS_REJECTED && !$existMastername)) :?>
+                <?php if(($model->status != StudentEservice::IS_NOT_PROCESS) || Yii::$app->user->hasAdminRole()) : ?>
                     <li>
                         <a class="dropdown-item confirmEservice" href="javascript:;">
                             <i class="fa fa-check"></i>&nbsp;&nbsp;Confirm Request
                         </a>
                     </li>
                 <?php endif; ?>
-            <?php endif;
-            endif; ?>
+            <?php endif; ?>
 
-
-
-            <?php if ($model->status != common\models\StudentEservice::IS_NOT_PROCESS) : ?>
+            <?php if (Yii::$app->user->can(AuthItem::STUDENT_ESERVICE_COMMENT) && $model->status != common\models\StudentEservice::IS_NOT_PROCESS) : ?>
                 <li>
                     <a class="dropdown-item" href="<?= \yii\helpers\Url::toRoute(['comment', 'guid' => $model->guid]) ?>" target="_blank">
                         <i class="fa fa-comment"></i>&nbsp;&nbsp;Comments
@@ -122,8 +81,7 @@ $studentModel = \common\models\Student::findById($model->student_id, $params);
 
 
             <?php if (
-                ((Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()
-                    || Yii::$app->user->hasSoSSSRole() || Yii::$app->user->hasStudentEserviceApproverRole()) && $model->status != StudentEservice::STATUS_APPROVED && $model->status != StudentEservice::STATUS_REJECTED)
+                ((Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasSoSSSRole() || Yii::$app->user->hasStudentEserviceApproverRole()) && $model->status != StudentEservice::STATUS_APPROVED && $model->status != StudentEservice::STATUS_REJECTED)
                 || (Yii::$app->user->hasJDSSSRole() && $model->status != StudentEservice::STATUS_APPROVED && $model->status != StudentEservice::STATUS_REJECTED && $model->status != StudentEservice::STATUS_FORWARDED  && $model->status != StudentEservice::STATUS_FORWARD_TO_COMPUTER_UNIT)
                 || (Yii::$app->user->hasSoSSSRole() && $model->status != StudentEservice::STATUS_APPROVED && $model->status != StudentEservice::STATUS_REJECTED && $model->status != StudentEservice::STATUS_FORWARDED && $model->status != StudentEservice::STATUS_FINALVERIFIED  && $model->status != StudentEservice::STATUS_FORWARD_TO_COMPUTER_UNIT)
                 || (Yii::$app->user->hasAsstSSSRole() && $model->status != StudentEservice::STATUS_APPROVED
@@ -136,7 +94,8 @@ $studentModel = \common\models\Student::findById($model->student_id, $params);
                     || Yii::$app->user->hasOnDemandCheckerRole()
                     || Yii::$app->user->hasStudentEserviceMakerRole()
                     || Yii::$app->user->hasStudentEserviceVerifierRole())
-                &&  $model->status == StudentEservice::IS_NOT_PROCESS
+                &&  $model->status == StudentEservice::IS_NOT_PROCESS 
+                && Yii::$app->user->can(AuthItem::REJECT_ESERVICE_REQUEST)
             ) : ?>
                 <li class="red">
                     <a class="dropdown-item rejectEservice" href="javascript:;">
@@ -145,8 +104,7 @@ $studentModel = \common\models\Student::findById($model->student_id, $params);
                 </li>
 
             <?php endif; ?>
-            <?php if ((Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole())
-                && in_array($model->status, [StudentEservice::STATUS_REJECTED, StudentEservice::STATUS_SUSPENDED])
+            <?php if (Yii::$app->user->can(AuthItem::MOVE_TO_PENDING_REQUEST) && in_array($model->status, [StudentEservice::STATUS_REJECTED, StudentEservice::STATUS_SUSPENDED])
             ) :
             ?>
                 <li>
@@ -155,7 +113,7 @@ $studentModel = \common\models\Student::findById($model->student_id, $params);
                     </a>
                 </li>
             <?php endif; ?>
-            <?php if ($existMastername && $model->status != StudentEservice::STATUS_HIGHLIGHTED) :
+            <?php if (Yii::$app->user->can(AuthItem::MARK_MASTERNAME) && ($existMastername && $model->status != StudentEservice::STATUS_HIGHLIGHTED)) :
             ?>
                 <li>
                     <a class="dropdown-item markMastername" href="javascript:;" data-name="<?= $existMastername ?>">
@@ -181,7 +139,7 @@ $studentModel = \common\models\Student::findById($model->student_id, $params);
             <?php endif; ?>
         </ul>
     </div>
-<?php endif; ?>
+
 <?php if (!Yii::$app->user->hasStudentEserviceViewerRole()) : ?>
     <a href="<?php echo isset($actionUrl) ? yii\helpers\Url::toRoute([$actionUrl, 'guid' => $studentModel['guid']]) : 'javascript:void(0);'; ?>" class="btn btn-flat mb-3 btn-primary mb-3 text-light adm-u-pad19_14  small pull-right has-margin-right-10" data-guid='<?= $studentModel['guid'] ?>'> View Student</a>
 <?php endif; ?>

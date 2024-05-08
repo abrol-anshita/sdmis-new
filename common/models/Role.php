@@ -229,9 +229,7 @@ class Role extends BaseRole
             self::ROLE_DD_EVALUATION => "DD Evaluation",
             self::ROLE_RCELL_STAFF => "RCell Staff",
             self::ROLE_SPOT_EVALUATION_CENTRE => "Spot Evaluation Centre",
-
             self::ROLE_DEV => "Dev",
-
             self::ROLE_RESULT_MANAGER => 'Result Manager'
 
         ];

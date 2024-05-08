@@ -1,5 +1,7 @@
 <?php
 use common\models\StudentResultCorrection;
+use common\models\AuthItem;
+
 $params['selectCols'] = array('id', 'guid');
 $studentModel = \common\models\Student::findById($model->student_id, $params);
 $resultCorrectionModel = \common\models\ResultCorrection::findById($model->result_correction_id);
@@ -8,10 +10,7 @@ $resultCorrectionModel = \common\models\ResultCorrection::findById($model->resul
         <a class="btn btn-flat mb-3 btn-warning mb-3 text-light adm-u-pad19_14 small pull-right has-margin-right-10 small dropdown-toggle" href="javascript:;" data-toggle="dropdown">Action </a>
         <ul class="dropdown-menu" data-guid='<?= $model->guid; ?>'>
           
-        <?php if ((Yii::$app->user->hasResultCorrectionVeRole()
-                ||  Yii::$app->user->hasAdminRole() 
-                || Yii::$app->user->hasSpotEvaluationCentreRole()
-                )
+        <?php if (Yii::$app->user->can(AuthItem::STUDENT_RESULT_CORRECTION_VERIFY)
                 && ($model->status == StudentResultCorrection::IS_NOT_PROCESS
                 || $model->status == StudentResultCorrection::STATUS_FORWARDED)
                 
@@ -25,7 +24,7 @@ $resultCorrectionModel = \common\models\ResultCorrection::findById($model->resul
         
         <?php endif; ?>
             
-        <?php if ((Yii::$app->user->hasDdEvaluationRole()|| (Yii::$app->user->hasAdminRole())
+        <?php if ((Yii::$app->user->can(AuthItem::STUDENT_RESULT_CORRECTION_ASSIGN_TO_USER)
                 && ($model->status == StudentResultCorrection::STATUS_VERIFIED_BY_SE
                     || $model->status == StudentResultCorrection::STATUS_VERIFIED)
                     )
@@ -42,8 +41,7 @@ $resultCorrectionModel = \common\models\ResultCorrection::findById($model->resul
                     <i class="icon fa fa-print"></i> 
                     Print</a>
             </li>
-            <?php if((Yii::$app->user->hasRCellStaffRole()  
-                    ||  Yii::$app->user->hasAdminRole()) 
+            <?php if(Yii::$app->user->can(AuthItem::STUDENT_RESULT_CORRECTION_FINAL_COMMENTS)
                     && $model->status == StudentResultCorrection::STATUS_ASSIGNED )
                 :?>
 <!--                  <li class="red">
@@ -58,18 +56,14 @@ $resultCorrectionModel = \common\models\ResultCorrection::findById($model->resul
                   </li>
                     
              <?php endif; ?>
-            <?php if(Yii::$app->user->hasResultCorrectionVeRole() && $resultCorrectionModel['is_forward'] ==\common\models\ResultCorrection::IS_FORWARD_YES): ?>
+            <?php if(Yii::$app->user->can(AuthItem::STUDENT_RESULT_CORRECTION_FORWARD_TO_SPOT_EVALUATION) && $resultCorrectionModel['is_forward'] ==\common\models\ResultCorrection::IS_FORWARD_YES): ?>
              <li class="red">
                 <a class="dropdown-item spotEvaluation" href="javascript:;" data-guid='<?= $model->guid ?>' >
                     <i class="fa fa-share"></i>&nbsp;&nbsp;Forward To Spot Evaluation
                 </a>
             </li>
             <?php endif; ?>
-            <?php if(Yii::$app->user->hasResultCorrectionVeRole()
-                || Yii::$app->user->hasDdEvaluationRole()
-                || Yii::$app->user->hasRCellStaffRole()
-                ||  Yii::$app->user->hasAdminRole()        
-                ):?>
+            <?php if( Yii::$app->user->can(AuthItem::STUDENT_RESULT_CORRECTION_REJECT)):?>
                 <li class="red">
                     <a class="dropdown-item rejectRequest" href="javascript:;">
                         <i class="fa fa-times"></i>&nbsp;&nbsp;Reject Request

@@ -1,6 +1,7 @@
 <?php
 
 use common\models\Student;
+use common\models\AuthItem;
 
 $docParams = [
     'selectCols' => ['student_document.*', 'media.cdn_path', 'media.id AS mediaId', 'media.created_on'],
@@ -69,7 +70,7 @@ $this->registerJs('CropController.crop();');
                         <div class="adm-c-sectionHeader__label">
                             <div class="adm-c-sectionHeader__label__title fs16__medium">Documents</div>
                         </div>
-                        <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole() || \Yii::$app->user->hasRegionalCenterRole() || \Yii::$app->user->hasOnDemandMakerRole() || \Yii::$app->user->hasOnDemandCheckerRole() || Yii::$app->user->hasNepiaMakerRole() || Yii::$app->user->hasNepiaCheckerRole() || Yii::$app->user->hasMakerRole()): ?>
+                        <?php if (Yii::$app->user->can(AuthItem::VIEW_DOCUMENT_ARCHIVE)): ?>
                         <a class="icon text-success" href="<?= \yii\helpers\Url::toRoute(['document-archive', 'guid' => $model->guid]) ?>"> <span class="fa fa-archive"></span> Document Archive </a>
                         <?php endif; ?>
                     </div>
@@ -188,7 +189,7 @@ $this->registerJs('CropController.crop();');
                         <a class="dropdown-item" href="javascript:;"  class="rejectApprovedAdmission">Permanently  Reject Admission</a> 
                         <a class="dropdown-item" href="<?= \yii\helpers\Url::toRoute(['comment', 'guid' => $model->guid]) ?>"  target="_blank">User Activity</a>
 
-                        <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasVerifierRole() || \Yii::$app->user->hasMakerRole()): ?>
+                        <?php if (Yii::$app->user->can(AuthItem::STUDENT_ESERVICE_HISTORY)): ?>
                             <a class="dropdown-item" href="<?= \yii\helpers\Url::toRoute(['student-eservice/history', 'guid' => $model->guid]) ?>">Student Eservices</a>
                         <?php endif; ?>
                         <?php if($model->x_board == \common\models\Board::CBSE_BOARD_CODE || $model->previous_board == \common\models\Board::CBSE_BOARD_CODE): ?>
@@ -199,7 +200,7 @@ $this->registerJs('CropController.crop();');
             </div>
         </div>
     <?php endif; ?>
-    <?php if ((Yii::$app->user->hasStudyCenterRole() || Yii::$app->user->hasAdminRole()) && $model->stream_code == common\models\Stream::STREAM_5CODE): ?>
+    <?php if (Yii::$app->user->can(AuthItem::STUDENT_RESULT_ENTRY) && $model->stream_code == common\models\Stream::STREAM_5CODE): ?>
         <div class="action-btn"> 
             <a  class="button blue small pull-right" href="<?= yii\helpers\Url::toRoute(['result-entry', 'guid' => $model->guid] )?>"> Result Entry</a> 
         </div>
@@ -220,15 +221,17 @@ $this->registerJs('CropController.crop();');
                             <a class="icon text-primary " href="javascript:void(0)" onclick="$('#updateBasicDetailsModal').modal('show')"><i class="far fa-edit"></i></a>
                         <?php endif; ?>
                         <?php if ($model->pay_status == \common\models\Student::PAY_STATUS_PAID && $model->existing_learner !== 1): ?>
-                            <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole() || \Yii::$app->user->hasOnDemandMakerRole() || \Yii::$app->user->hasNodalCenterRole() || \Yii::$app->user->hasProjectManagerRole()): ?>
+                            <!-- </?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole() || \Yii::$app->user->hasOnDemandMakerRole() || \Yii::$app->user->hasNodalCenterRole() || \Yii::$app->user->hasProjectManagerRole()): ?> -->
+                            <?php if (Yii::$app->user->can(AuthItem::UPDATE_STUDENT)): ?>
                                 <a class="icon text-primary " href="<?= \yii\helpers\Url::toRoute(['update', 'guid' => $model->guid]) ?>"><i class="far fa-edit"></i></a>
                             <?php endif; ?>
                         <?php else: ?>
-                            <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole()): ?>
+                            <!-- </?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole()): ?>
+                            <?php if (Yii::$app->user->can(AuthItem::UPDATE_STUDENT)): ?> -->
                                 <a class="icon text-primary " href="<?= \yii\helpers\Url::toRoute(['update', 'guid' => $model->guid]) ?>"><i class="far fa-edit"></i></a>
                             <?php endif; ?>
                         <?php endif; ?>
-                        <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole()): ?>
+                        <?php if (Yii::$app->user->can(AuthItem::CHANGE_PASSWORD_STUDENT)): ?>
                             <a class="icon text-success" href="<?= \yii\helpers\Url::toRoute(['change-password', 'guid' => $model->guid]) ?>"><span class="fa fa-key"></span></a>
                         <?php endif; ?>
                     </div>
