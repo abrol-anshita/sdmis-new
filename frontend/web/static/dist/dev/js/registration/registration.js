@@ -2260,10 +2260,61 @@ RegistrationController.CreateUpdate = (function ($) {
                 }
             });
 
+            var courseCode = $('#SubjectDetailForm').data('course_code');
+            // alert(courseCode);
             $('.js-subjects').each(function () {
-                // if ($(this).val()) {
-                //     subjectCountsingle += 1;
-                // }
+                var coursegroupid = $(this).data('coursegroupid');
+                // alert(coursegroupid);
+                // OBE_LEVEL_A || OBE_LEVEL_B
+                if (courseCode == 11 || courseCode == 21 ) {
+                    // course group id
+
+                    // CourseGroup::LEVEL_A_ACADEMIC, CourseGroup::LEVEL_B_ACADEMIC
+                    if([13, 17].indexOf(coursegroupid) >= 0){
+                        if(!$(this).val() || ($(this).val()).length < 2){
+                            bootbox.alert('2 Academic subjects are required.');
+                            return false;
+                        }
+                    }
+
+                    // CourseGroup::LEVEL_A_LANGUAGE, CourseGroup::LEVEL_B_LANGUAGE
+                    if([14, 18].indexOf(coursegroupid) >= 0){
+                        if( !$(this).val() ){
+                            bootbox.alert('1 Language subject is required.');
+                            return false;
+                        }
+                    }
+
+                    // CourseGroup::LEVEL_A_PRE_VOCATIONAL, CourseGroup::LEVEL_B_PRE_VOCATIONAL
+                    if([16, 19].indexOf(coursegroupid) >= 0){
+                        if( !$(this).val() ){
+                            bootbox.alert('1 Pre-Vocational subject is required.');
+                            return false;
+                        }
+                    }
+                }
+
+                // OBE_LEVEL_C
+                if (courseCode == 31 ) {
+                    if(coursegroupid == 21){
+                        if((subjectCountsingle + subjectCount) < 1){
+                            bootbox.alert('1 Language subject is required.');
+                            return false;
+                        }
+                    }
+                    if(coursegroupid == 20){
+                        if((subjectCountsingle + subjectCount) < 1){
+                            bootbox.alert('3 Academic subjects are required.');
+                            return false;
+                        }
+                    }
+                    if(coursegroupid == 22){
+                        if((subjectCountsingle + subjectCount) < 1){
+                            bootbox.alert('1 Pre-Vocational subject is required.');
+                            return false;
+                        }
+                    }
+                }
             });
 
 //            console.log(subjectCountsingle);

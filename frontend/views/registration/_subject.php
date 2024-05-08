@@ -83,7 +83,8 @@ $form = ActiveForm::begin([
                 'class' => 'widget__wrapper-searchFilter',
                 'autocomplete' => 'off',
                 'data-board' => !empty($board) ? $board : [],
-                'data-is_special_category' => $studentModel->is_special_category
+                'data-is_special_category' => $studentModel->is_special_category,
+                'data-course_code' => $studentModel->course_code,
             ],
         ]);
 ?>
@@ -549,6 +550,7 @@ $form = ActiveForm::begin([
                                                             'class' => 'main__subject_single chzn-search js-subjects',
                                                             'data-maxLimit' => $courseGroup['maxLimit'],
                                                             'prompt' => 'Select Subject',
+                                                            'data-courseGroupId' => $CourseGroupId
                                                             
                                                         ];
                                                         if ($courseGroup['maxLimit'] > 1) {
@@ -556,6 +558,7 @@ $form = ActiveForm::begin([
                                                                 'class' => 'main__subject chzn-search js-subjects',
                                                                 'data-maxLimit' => $courseGroup['maxLimit'],
                                                                 'multiple' => 'multiple',
+                                                                'data-courseGroupId' => $CourseGroupId
                                                             ];
                                                         }
                                                         ?>
@@ -642,6 +645,7 @@ $form = ActiveForm::begin([
                                                         $htmlParams = [
                                                             'class' => 'main__subject_single chzn-search js-subjects',
                                                             'data-maxLimit' => $courseGroup['maxLimit'],
+                                                            'data-courseGroupId' => $CourseGroupId
                                                             //'prompt' => 'Select Subject',
                                                            // 'required'=>'required'
                                                             
@@ -651,6 +655,7 @@ $form = ActiveForm::begin([
                                                                 'class' => 'main__subject chzn-search js-subjects',
                                                                 'data-maxLimit' => $courseGroup['maxLimit'],
                                                                 'multiple' => 'multiple',
+                                                                'data-courseGroupId' => $CourseGroupId
                                                                // 'required'  => 'required'
                                                             ];
                                                         }
