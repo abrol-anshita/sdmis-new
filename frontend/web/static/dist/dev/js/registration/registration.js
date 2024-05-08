@@ -1829,6 +1829,34 @@ RegistrationController.CreateUpdate = (function ($) {
             }
         });
     }
+
+    function validateTocEligible(){
+        var board = $('#SubjectDetailForm').data('board');
+        if(typeof board == 'undefined' || board == ''){
+            bootbox.alert('Invalid data. Please Reload');
+            return false;
+        }
+        var currentYear = $('#previous_passing_year').data('academic-year');
+        var passingYear = $('#registrationform-previous_passing_year').val();
+        var diff = currentYear - passingYear;
+        var eligibleForToc = false;
+        if (diff == "0") {
+            eligibleForToc = true;
+        } else if (diff < board.toc_min_year_limit) {
+            eligibleForToc = true;
+        } else if (diff >= board.toc_min_year_limit && diff < board.toc_max_year_limit) {
+            eligibleForToc = true;
+        } 
+        for (var i = 1; i <= 7; i++) {
+            if (eligibleForToc) {
+                $('#registrationform-previous_toc' + i).closest('div.form-group').removeClass('disabled');
+            } else {
+                $('#registrationform-previous_toc' + i).closest('div.form-group').addClass('disabled');
+            }
+        }
+        return eligibleForToc;
+    }
+
     function validateSubject() {
         var board = null;
         var eligibleForToc;
@@ -1860,30 +1888,31 @@ RegistrationController.CreateUpdate = (function ($) {
                     if (data.status == "1") {
                         board = data.boardDetail;
                         $('#SubjectDetailForm').data('board',board);
-                        var currentYear = $('#previous_passing_year').data('academic-year');
-                        var passingYear = $('#registrationform-previous_passing_year').val();
-                        var diff = currentYear - passingYear;
-                        if (diff == "0") {
-                            eligibleForToc = true;
-                        } else if (diff < board.toc_min_year_limit) {
-                            eligibleForToc = true;
-                        } else if (diff >= board.toc_min_year_limit && diff < board.toc_max_year_limit) {
-                            eligibleForToc = true;
-                        } else {
-                            eligibleForToc = false;
-                        }
-                        for (var i = 1; i <= 7; i++) {
-                            if (eligibleForToc) {
-//                                if ($('#registrationform-previous_toc' + i).closest('div.form-group').hasClass('disabled')) {
-                                $('#registrationform-previous_toc' + i).closest('div.form-group').removeClass('disabled');
-//                                }
-//                                if (i > tocLimit) {
-//                                    $('#registrationform-previous_toc' + i).closest('div.form-group').addClass('disabled');
-//                                }
-                            } else {
-                                $('#registrationform-previous_toc' + i).closest('div.form-group').addClass('disabled');
-                            }
-                        }
+                        validateTocEligible();
+//                         var currentYear = $('#previous_passing_year').data('academic-year');
+//                         var passingYear = $('#registrationform-previous_passing_year').val();
+//                         var diff = currentYear - passingYear;
+//                         if (diff == "0") {
+//                             eligibleForToc = true;
+//                         } else if (diff < board.toc_min_year_limit) {
+//                             eligibleForToc = true;
+//                         } else if (diff >= board.toc_min_year_limit && diff < board.toc_max_year_limit) {
+//                             eligibleForToc = true;
+//                         } else {
+//                             eligibleForToc = false;
+//                         }
+//                         for (var i = 1; i <= 7; i++) {
+//                             if (eligibleForToc) {
+// //                                if ($('#registrationform-previous_toc' + i).closest('div.form-group').hasClass('disabled')) {
+//                                 $('#registrationform-previous_toc' + i).closest('div.form-group').removeClass('disabled');
+// //                                }
+// //                                if (i > tocLimit) {
+// //                                    $('#registrationform-previous_toc' + i).closest('div.form-group').addClass('disabled');
+// //                                }
+//                             } else {
+//                                 $('#registrationform-previous_toc' + i).closest('div.form-group').addClass('disabled');
+//                             }
+//                         }
                     }
                 }
             });
@@ -2178,9 +2207,12 @@ RegistrationController.CreateUpdate = (function ($) {
             var isToc = $('#registrationform-is_toc').val();
             var isIti = $('#iti-admission').data('itiadmission');
             var tocLimit = board.toc_subjects_limit;
+            var eligibleForToc = false;
             if(isIti){
-               tocLimit = 4;
-               eligibleForToc = true; 
+                tocLimit = 4;
+                eligibleForToc = true; 
+            } else if(isToc){
+                eligibleForToc = validateTocEligible();
             }
             if (!eligibleForToc) {
                 $('.prev_toc').each(function () {
@@ -2355,7 +2387,7 @@ RegistrationController.CreateUpdate = (function ($) {
                 return false;
             }
             if (pilot && !$('#registrationform-ss_pilot').val()) {
-                bootbox.alert('Please Select one pilot subject');
+                bootbox.alert('You have to apply in atleast one pilot subject');
                 return false;
             }
         });
