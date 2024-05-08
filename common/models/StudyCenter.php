@@ -105,7 +105,7 @@ class StudyCenter extends BaseStudyCenter {
             [['file'], 'file', 'extensions' => ['png', 'jpg', 'jpeg', 'gif','pdf'], 'maxSize' => 1024 * 1024],
             [['country_code', 'state_code', 'district_code', 'code'], 'required', 'on' => self::SCENARIO_LOCATE_AI],
             [['course_code','study_medium_code'], 'required','except' => self::SCENARIO_ACCREDITATION],
-            [['renewal_date','accreditation_date','accreditation_media_id'], 'safe'],
+            [['accreditation_date','accreditation_media_id'], 'safe'], // 'renewal_date',
             [['accreditation_media_id'], 'file', 'extensions' => ['png', 'jpg', 'jpeg', 'gif','pdf'], 'maxSize' => 1024 * 1024],            
             [['seat'], 'integer'],
             ['email', 'uniqueEmail', 'when' => function($model){
@@ -152,7 +152,7 @@ class StudyCenter extends BaseStudyCenter {
             ],
             [
                 'class' => \components\behaviors\PurifyStringBehavior::className(),
-                'attributes' => ['code', 'nodal_center_code', 'pincode', 'ai_code', 'name', 'town_name', 'temp', 'school', 'address1', 'address2', 'address3', 'bank_account_holder_name', 'bank_name', 'bank_account_number', 'ifsc_code', 'phone_no', 'std_code', 'email', 'head_name', 'designation', 'mobile_no','renewal_date']
+                'attributes' => ['code', 'nodal_center_code', 'pincode', 'ai_code', 'name', 'town_name', 'temp', 'school', 'address1', 'address2', 'address3', 'bank_account_holder_name', 'bank_name', 'bank_account_number', 'ifsc_code', 'phone_no', 'std_code', 'email', 'head_name', 'designation', 'mobile_no'] // ,'renewal_date'
             ],
             [
                 'class' => \components\behaviors\PurifyValidateBehavior::className(),
@@ -181,7 +181,7 @@ class StudyCenter extends BaseStudyCenter {
                         'mobile_no' => 'cleanEncodeUTF8',
                         'accreditation_date' => 'cleanEncodeUTF8',
                         'accreditation_media_id' => 'cleanEncodeUTF8',
-                        'renewal_date' => 'cleanEncodeUTF8',
+                        // 'renewal_date' => 'cleanEncodeUTF8',
                         
                     ],
                     \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => [
@@ -208,7 +208,7 @@ class StudyCenter extends BaseStudyCenter {
                         'mobile_no' => 'cleanEncodeUTF8',
                         'accreditation_date' => 'cleanEncodeUTF8',
                         'accreditation_media_id' => 'cleanEncodeUTF8',
-                        'renewal_date' => 'cleanEncodeUTF8',
+                        // 'renewal_date' => 'cleanEncodeUTF8',
                     ]
                 ]
             ],
