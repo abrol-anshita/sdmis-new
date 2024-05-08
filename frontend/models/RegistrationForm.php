@@ -519,6 +519,22 @@ class RegistrationForm extends \yii\base\Model
                 }", 'on' => self::SCENARIO_FOURTH_STEP
             ],
             [
+                ['itl_subject'], 'required', 'when' => function ($model) {
+                    return $model->is_special_category == Student::SPECIAL_CATEGORY_ITI;
+                }, 'whenClient' => "function (attribute, value) {
+                    return $('#SubjectDetailForm').data('is_special_category').val() == '4';
+                }", 'on' => self::SCENARIO_FOURTH_STEP,
+                "message" => "Other subject can not be empty."
+            ],
+            [
+                ['itl_language'], 'required', 'when' => function ($model) {
+                    return $model->is_special_category == Student::SPECIAL_CATEGORY_ITI;
+                }, 'whenClient' => "function (attribute, value) {
+                    return $('#SubjectDetailForm').data('is_special_category').val() == '4';
+                }", 'on' => self::SCENARIO_FOURTH_STEP,
+                "message" => "Language subject can not be empty."
+            ],
+            [
                 ['previous_board', 'previous_passing_year', 'previous_roll_number'], 'required', 'when' => function ($model) {
                     return $model->not_stream_one == 1 and $model->is_toc == 1;
                 }, 'whenClient' => "function (attribute, value) {

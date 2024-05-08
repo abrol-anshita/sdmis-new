@@ -2259,6 +2259,13 @@ RegistrationController.CreateUpdate = (function ($) {
                     subjectCountsingle += 1;
                 }
             });
+
+            $('.js-subjects').each(function () {
+                // if ($(this).val()) {
+                //     subjectCountsingle += 1;
+                // }
+            });
+
 //            console.log(subjectCountsingle);
             if (subjectCountsingle + subjectCount + tocCount > 7) {
                 if (isToc == 1) {
@@ -2269,8 +2276,15 @@ RegistrationController.CreateUpdate = (function ($) {
                 return false;
             }
 //            console.log(subjectCount + tocCount);
-            if (subjectCountsingle + subjectCount < 2  && $('#part-admission').data('partadmission') == 0) {
-                bootbox.alert('You have to apply in atleast one language and one subject');
+            // if (subjectCountsingle + subjectCount < 2  && $('#part-admission').data('partadmission') == 0) {
+            //     bootbox.alert('You have to apply in atleast one language and one subject');
+            //     return false;
+            // }
+
+            if (isIti) {
+                if(!$('registrationform-itl_language').val() || !$('registrationform-itl_subject').val()){
+                    bootbox.alert('You have to apply in atleast one language and one subject');
+                }
                 return false;
             }
             
