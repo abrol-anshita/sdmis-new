@@ -26,7 +26,11 @@ $genderList = common\models\StudyCenter::getGenderForList();
                     <li><?= $vacantSeats > 0 ? $vacantSeats : 0 ?></li>
                     <li class="multi">
                         <span class="label">Address</span>
-                        <span><?= $value['address1'] ?>, <?= $value['address2'] ?>, <?= $value['address3'] ?>.</span>
+                        <?php $address=[];  ?>
+                        <?php if(!empty($value['address1'])) { array_push($address,$value['address1']);} ?>
+                        <?php if(!empty($value['address2'])) { array_push($address,$value['address2']);} ?>
+                        <?php if(!empty($value['address3'])) { array_push($address,$value['address3']);} ?>
+                        <span><?= !empty($address) ? implode(', ',$address).'.' : ''  ?></span>
                     </li>
                 </ul>
             </div>
