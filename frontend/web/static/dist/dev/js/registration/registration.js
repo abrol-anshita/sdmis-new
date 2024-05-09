@@ -2765,6 +2765,8 @@ RegistrationController.CreateUpdate = (function ($) {
                         if(commandId != 'undefined' && commandId != '' && commandId == 1){
                             getNepiaStudyCenter()
                         }
+                    } else if(data.status == 0){
+                        bootbox.alert("<span class='text-danger'>"+data.message+'</span>');
                     }
                 }
             });
