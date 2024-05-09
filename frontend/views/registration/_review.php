@@ -43,7 +43,13 @@ $form = ActiveForm::begin([
                 <div class="is__section-head d2"><span class="fa fa-eye"></span>Review</div>
                 <div class="is__review-container">
                     <div class="is__review-section">
-                        <div class="is__review-section--title"><span class="text">Please Confirm The Details Entered By You: (Basic Details)</span> <a class="icon" href="<?= Url::toRoute(['basic-detail']) ?>"><span class="fa fa-pencil"></span></a></div> 
+                        <?php
+                            $showHideBasicDetailClass = '';
+                            if($studentModel->pay_status == Student::PAY_STATUS_PAID && !Student::isAppliedForChange($studentModel->id)){
+                                $showHideBasicDetailClass = ' hide ';
+                            }
+                        ?>
+                        <div class="is__review-section--title"><span class="text">Please Confirm The Details Entered By You: (Basic Details)</span> <a class="icon <?=$showHideBasicDetailClass?>" href="<?= Url::toRoute(['basic-detail']) ?>" title='Edit'><span class="fa fa-pencil"></span></a></div> 
                         <ul class="is__review-section__list">
                             <li>
                                 <span class="is__review-section__list--field">Name of Candidate</span>
@@ -82,7 +88,7 @@ $form = ActiveForm::begin([
                     <?php if ($studentModel->existing_learner != Student::IS_EXISTING_LEARNER_YES) { ?>
                     <?php if(!empty($studentAddress) && !empty($studentAddress['permanentAddress'])): ?>
                         <div class="is__review-section multi">
-                            <div class="is__review-section--title"><span class="text">Permanent Address Details</span> <a class="icon" href="<?= Url::toRoute(['basic-detail']) ?>"><span class="fa fa-pencil"></span></a></div>
+                            <div class="is__review-section--title"><span class="text">Permanent Address Details</span> <a class="icon <?=$showHideBasicDetailClass?>" href="<?= Url::toRoute(['basic-detail']) ?>" title='Edit'><span class="fa fa-pencil"></span></a></div>
                             <ul class="is__review-section__list">
                                 <li class="single">
                                     <span class="is__review-section__list--field">House / Flat No</span>
@@ -123,7 +129,7 @@ $form = ActiveForm::begin([
                     <?php endif; ?>
                     <?php if(!empty($studentAddress) && !empty($studentAddress['correspondenceAddress'])): ?>
                         <div class="is__review-section multi">
-                            <div class="is__review-section--title"><span class="text">Correspondence Address Details</span> <a class="icon" href="<?= Url::toRoute(['basic-detail']) ?>"><span class="fa fa-pencil"></span></a></div>
+                            <div class="is__review-section--title"><span class="text">Correspondence Address Details</span> <a class="icon <?=$showHideBasicDetailClass?>" href="<?= Url::toRoute(['basic-detail']) ?>" title='Edit'><span class="fa fa-pencil"></span></a></div>
                             <ul class="is__review-section__list">
                                 <li class="single">
                                     <span class="is__review-section__list--field">House / Flat No</span>
@@ -153,7 +159,7 @@ $form = ActiveForm::begin([
                         </div>
                     <?php endif; ?>
                     <div class="is__review-section">
-                        <div class="is__review-section--title"><span class="text">Other Details</span> <a class="icon" href="<?= Url::toRoute(['basic-detail']) ?>"><span class="fa fa-pencil"></span></a></div>
+                        <div class="is__review-section--title"><span class="text">Other Details</span> <a class="icon <?=$showHideBasicDetailClass?>" href="<?= Url::toRoute(['basic-detail']) ?>" title='Edit'><span class="fa fa-pencil"></span></a></div>
                         <ul class="is__review-section__list">
                             <li class="third">
                                 <span class="is__review-section__list--field">Email</span>
@@ -257,7 +263,7 @@ $form = ActiveForm::begin([
                     </div>
                     <?php if ($studentModel->course_code == \common\models\Course::SENIOR_SECONDARY) { ?>
                         <div class="is__review-section">
-                            <div class="is__review-section--title"><span class="text">Xth Board Exam Details</span> <a class="icon" href="<?= Url::toRoute(['basic-detail']) ?>"><span class="fa fa-pencil"></span></a></div>
+                            <div class="is__review-section--title"><span class="text">Xth Board Exam Details</span> <a class="icon <?=$showHideBasicDetailClass?>" href="<?= Url::toRoute(['basic-detail']) ?>" title='Edit'><span class="fa fa-pencil"></span></a></div>
                             <ul class="is__review-section__list">
                                 <li>
                                     <span class="is__review-section__list--field">Year of Passing</span>
@@ -283,7 +289,13 @@ $form = ActiveForm::begin([
                     <?php } ?>
                     <?php if($studentModel->is_special_category != Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY):?>
                     <div class="is__review-section">
-                        <div class="is__review-section--title"><span class="text">Optional Details</span> <a class="icon" href="<?= Url::toRoute(['optional-detail']) ?>"><span class="fa fa-pencil"></span></a></div>
+                        <?php
+                            $showHideOptionalDetailClass = '';
+                            if($studentModel->pay_status == Student::PAY_STATUS_PAID){
+                                $showHideOptionalDetailClass = ' hide ';
+                            } 
+                        ?>
+                        <div class="is__review-section--title"><span class="text">Optional Details</span> <a class="icon <?=$showHideOptionalDetailClass?>" href="<?= Url::toRoute(['optional-detail']) ?>" title='Edit'><span class="fa fa-pencil"></span></a></div>
                         <ul class="is__review-section__list">
                             <li class="third">
                                 <span class="is__review-section__list--field">Disadvantaged Group</span>
@@ -339,7 +351,13 @@ $form = ActiveForm::begin([
                     <?php } ?>
                     <?php if(!empty($studentModel->is_toc)): ?>
                         <div class="is__review-section">
-                            <div class="is__review-section--title"><span class="text">Previous Qualification Details</span> <a class="icon" href="<?= Url::toRoute(['subject']) ?>"><span class="fa fa-pencil"></span></a></div>
+                            <?php
+                                $showHideSubjectClass = '';
+                                if ($studentModel->pay_status == Student::PAY_STATUS_PAID) {
+                                    $showHideSubjectClass = ' hide ';
+                                }
+                            ?>
+                            <div class="is__review-section--title"><span class="text">Previous Qualification Details</span> <a class="icon <?=$showHideSubjectClass?>" href="<?= Url::toRoute(['subject']) ?>" title='Edit'><span class="fa fa-pencil"></span></a></div>
                             <ul class="is__review-section__list">
                                 <li>
                                     <span class="is__review-section__list--field">Roll No</span>
@@ -392,7 +410,7 @@ $form = ActiveForm::begin([
                         </div>
                     <?php endif; ?>
                     <div class="is__review-section">
-                        <div class="is__review-section--title"><span class="text">Subjects</span> <a class="icon" href="<?= !$isExistingLearner ? Url::toRoute(['subject']) : '' ?>"><span class="<?= !$isExistingLearner ? 'fa fa-pencil' : ''?>"></span></a></div>
+                        <div class="is__review-section--title"><span class="text">Subjects</span> <a class="icon <?=$showHideSubjectClass?>" href="<?= !$isExistingLearner ? Url::toRoute(['subject']) : '' ?>" title='Edit'><span class="<?= !$isExistingLearner ? 'fa fa-pencil' : ''?>"></span></a></div>
                         <?php
                         if (!empty($subjects)) {
                             $i = 0
@@ -408,8 +426,14 @@ $form = ActiveForm::begin([
                         <?php } ?>
                     </div>
                     <?php if ($studentModel->stream_code <= 2 && !$isExistingLearner) { ?>
+                        <?php
+                            $showHideStudyCenterClass = '';
+                            if ($studentModel->pay_status == Student::PAY_STATUS_PAID) {
+                                $showHideStudyCenterClass = ' hide ';
+                            }
+                        ?>
                         <div class="is__review-section">
-                            <div class="is__review-section--title"><span class="text">Study Centers</span> <a class="icon" href="<?= Url::toRoute(['study-center']) ?>"><span class="fa fa-pencil"></span></a></div>
+                            <div class="is__review-section--title"><span class="text">Study Centers</span> <a class="icon <?=$showHideStudyCenterClass?>" href="<?= Url::toRoute(['study-center']) ?>" title='Edit'><span class="fa fa-pencil"></span></a></div>
                             <?php if (!empty($studentStudyCentes)) { ?>
                                 <?php foreach ($studentStudyCentes as $studyCenter): ?>
                                     <ul class="is__review-section__list">
@@ -432,8 +456,14 @@ $form = ActiveForm::begin([
                     <?php } ?>
 
                     <?php if (in_array($studentModel->stream_code, [Stream::STREAM_3CODE, Stream::STREAM_4CODE])) { ?>
+                        <?php
+                            $showHideExamCenterClass = '';
+                            if ($studentModel->pay_status == \common\models\Student::PAY_STATUS_PAID || !Student::isOndemandEligible($studentModel->id) || !Student::isEligibleForExam($studentModel->id)) {
+                                $showHideExamCenterClass = ' hide ';
+                            }
+                        ?>
                         <div class="is__review-section">
-                            <div class="is__review-section--title"><span class="text">Exam Centers</span> <a class="icon" href="<?= Url::toRoute(['exam-center']) ?>"><span class="fa fa-pencil"></span></a></div>
+                            <div class="is__review-section--title"><span class="text">Exam Centers</span> <a class="icon" href="<?= Url::toRoute(['exam-center']) ?>" title='Edit'><span class="fa fa-pencil"></span></a></div>
                             <?php if (!empty($studentExamCentes)) { ?>
                                 <?php foreach ($studentExamCentes as $examCenter): ?>
                                     <ul class="is__review-section__list">
@@ -456,7 +486,13 @@ $form = ActiveForm::begin([
                     <?php } ?>
                     <?php if ($studentModel->existing_learner != 1) { ?>
                     <div class="is__review-section">
-                        <div class="is__review-section--title"><span class="text">Documents</span> <a class="icon" href="<?= Url::toRoute(['document-upload']) ?>"><span class="fa fa-pencil"></span></a></div> 
+                        <?php
+                            $showHideDocumentUploadClass = '';
+                            if ($studentModel->pay_status == \common\models\Student::PAY_STATUS_PAID ) {
+                                $showHideDocumentUploadClass = ' hide ';
+                            }
+                        ?>
+                        <div class="is__review-section--title"><span class="text">Documents</span> <a class="icon <?=$showHideDocumentUploadClass?>" href="<?= Url::toRoute(['document-upload']) ?>" title='Edit'><span class="fa fa-pencil"></span></a></div> 
                         <ul class="is__review-section__img-wrap">
                             <?php if (!empty($studentDocuments)): ?>
                                 <?php foreach ($studentDocuments as $value): ?>
