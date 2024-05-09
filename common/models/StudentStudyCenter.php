@@ -163,9 +163,9 @@ class StudentStudyCenter extends BaseStudentStudyCenter
     
     public static function checkStudyCenterData()
     {
-        if(empty(Yii::$app->student->identity->study_center_district)){
-            return true;
-        }
+        // if(empty(Yii::$app->student->identity->study_center_district)){
+        //     return true;
+        // }
         
         $studentData = self::findByStudentId(Yii::$app->student->identity->id, [
             'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
@@ -176,7 +176,10 @@ class StudentStudyCenter extends BaseStudentStudyCenter
             $studyCenter = \common\models\StudyCenter::findBySpecialCategory(Yii::$app->student->identity->is_special_category);
         }
         else{
-            $studyCenter = \common\models\StudyCenter::findByDistrictCode(Yii::$app->student->identity->study_center_district);
+            $studentModel = \common\models\Student::findById(Yii::$app->student->identity->id,[
+                'selectCols' => ['study_center_district']
+            ]);
+            $studyCenter = \common\models\StudyCenter::findByDistrictCode($studentModel['study_center_district']);
         }
         
         $studyCenterIds = \yii\helpers\ArrayHelper::getColumn($studyCenter, 'id');
