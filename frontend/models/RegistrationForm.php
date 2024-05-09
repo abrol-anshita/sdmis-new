@@ -470,6 +470,7 @@ class RegistrationForm extends \yii\base\Model
                 }", 'on' => self::SCENARIO_SECOND_STEP
             ],
             [['x_roll_number'], 'string'],
+            [['x_roll_number','previous_roll_number'], 'match', 'pattern' => '/^([A-Z0-9-]{1,}[A-Z0-9])*$/','message' => 'Roll Number should be Alphanumeric(A-Z,0-9) and may contain but not end in hyphen(-)'],
             [['pursuing_pilot_licence', 'x_board', 'x_passing_year', 'x_passing_month'], 'integer'],
             [
                 ['x_passing_year', 'x_roll_number', 'x_board'], 'required', 'when' => function ($model) {
