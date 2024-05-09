@@ -185,6 +185,14 @@ var RegistrationController = (function ($) {
                 run_clock('clockdiv',deadline);
             }
         },
+        imagePreviewRevertUploaded: function(id){
+            var img = $('#' + id).data('src');
+            console.log(img);
+            if(!img){
+                img = $('#DocumentUploadForm').data('avatar');
+            }
+            $('#' + id).attr('src', img);
+        },
         previewImage: function(input, targetImage){
             if (input.files && input.files[0]) {
                 var reader = new FileReader();
@@ -1340,6 +1348,7 @@ RegistrationController.CreateUpdate = (function ($) {
             var filename = $("#registrationform-category_certificate").val();
             if (/^\s*$/.test(filename)) {
                 $("#categoryUpload").val('No files selected !!');
+                RegistrationController.imagePreviewRevertUploaded('category-certificate-image');
             } else {
                 $("#categoryUpload").val(filename.replace("C:\\fakepath\\", ""));
             }
@@ -1349,6 +1358,7 @@ RegistrationController.CreateUpdate = (function ($) {
             var filename = $("#registrationform-disability_certificate").val();
             if (/^\s*$/.test(filename)) {
                 $("#disabilityUpload").val('No files selected !!');
+                RegistrationController.imagePreviewRevertUploaded('disability-certificate-image');
             } else {
                 $("#disabilityUpload").val(filename.replace("C:\\fakepath\\", ""));
             }
@@ -1358,6 +1368,7 @@ RegistrationController.CreateUpdate = (function ($) {
             var filename = $("#registrationform-ex_serviceman_certificate").val();
             if (/^\s*$/.test(filename)) {
                 $("#ex_servicemanUpload").val('No files selected !!');
+                RegistrationController.imagePreviewRevertUploaded('exserviceman-certificate-image');
             } else {
                 $("#ex_servicemanUpload").val(filename.replace("C:\\fakepath\\", ""));
             }
@@ -1367,6 +1378,7 @@ RegistrationController.CreateUpdate = (function ($) {
             var filename = $("#registrationform-photo").val();
             if (/^\s*$/.test(filename)) {
                 $("#photoUpload").val('No files selected !!');
+                RegistrationController.imagePreviewRevertUploaded('photo-image');
             } else {
                 $("#photoUpload").val(filename.replace("C:\\fakepath\\", ""));
             }
@@ -1376,6 +1388,7 @@ RegistrationController.CreateUpdate = (function ($) {
             var filename = $("#registrationform-identity_document").val();
             if (/^\s*$/.test(filename)) {
                 $("#identityUpload").val('No files selected !!');
+                RegistrationController.imagePreviewRevertUploaded('identity-document-image');
             } else {
                 $("#identityUpload").val(filename.replace("C:\\fakepath\\", ""));
             }
@@ -1385,6 +1398,7 @@ RegistrationController.CreateUpdate = (function ($) {
             var filename = $("#registrationform-signature").val();
             if (/^\s*$/.test(filename)) {
                 $("#signatureUpload").val('No files selected !!');
+                RegistrationController.imagePreviewRevertUploaded('signature-image');
             } else {
                 $("#signatureUpload").val(filename.replace("C:\\fakepath\\", ""));
             }
@@ -1394,6 +1408,7 @@ RegistrationController.CreateUpdate = (function ($) {
             var filename = $("#registrationform-birth_certificate").val();
             if (/^\s*$/.test(filename)) {
                 $("#birthUpload").val('No files selected !!');
+                RegistrationController.imagePreviewRevertUploaded('birth-certificate-image');
             } else {
                 $("#birthUpload").val(filename.replace("C:\\fakepath\\", ""));
             }
@@ -1403,6 +1418,7 @@ RegistrationController.CreateUpdate = (function ($) {
             var filename = $("#registrationform-previous_qualification_certificate").val();
             if (/^\s*$/.test(filename)) {
                 $("#previous_qualificationUpload").val('No files selected !!');
+                RegistrationController.imagePreviewRevertUploaded('previous-qual-certificate');
             } else {
                 $("#previous_qualificationUpload").val(filename.replace("C:\\fakepath\\", ""));
             }
@@ -1412,6 +1428,7 @@ RegistrationController.CreateUpdate = (function ($) {
             var filename = $("#registrationform-correspondence_certificate").val();
             if (/^\s*$/.test(filename)) {
                 $("#correspondenceUpload").val('No files selected !!');
+                RegistrationController.imagePreviewRevertUploaded('correspondence-certificate-image');
             } else {
                 $("#correspondenceUpload").val(filename.replace("C:\\fakepath\\", ""));
             }
@@ -1421,6 +1438,7 @@ RegistrationController.CreateUpdate = (function ($) {
             var filename = $("#registrationform-other_certificate").val();
             if (/^\s*$/.test(filename)) {
                 $("#otherUpload").val('No files selected !!');
+                RegistrationController.imagePreviewRevertUploaded('other-certificate-image');
             } else {
                 $("#otherUpload").val(filename.replace("C:\\fakepath\\", ""));
             }
@@ -1430,6 +1448,7 @@ RegistrationController.CreateUpdate = (function ($) {
             var filename = $("#registrationform-x_certificate").val();
             if (/^\s*$/.test(filename)) {
                 $("#xUpload").val('No files selected !!');
+                RegistrationController.imagePreviewRevertUploaded('xcertificate-image');
             } else {
                 $("#xUpload").val(filename.replace("C:\\fakepath\\", ""));
             }
@@ -1439,6 +1458,7 @@ RegistrationController.CreateUpdate = (function ($) {
             var filename = $("#registrationform-previous_marksheet").val();
             if (/^\s*$/.test(filename)) {
                 $("#previous_marksheet").val('No files selected !!');
+                RegistrationController.imagePreviewRevertUploaded('previous-marksheet-image');
             } else {
                 $("#previous_marksheet").val(filename.replace("C:\\fakepath\\", ""));
             }
@@ -1459,6 +1479,7 @@ RegistrationController.CreateUpdate = (function ($) {
             var filename = $("#registrationform-approval_letter_from_force").val();
             if (/^\s*$/.test(filename)) {
                 $("#approvalLetterFromForceUpload").val('No files selected !!');
+                RegistrationController.imagePreviewRevertUploaded('approval-letter-from-force-document-image');
             } else {
                 $("#approvalLetterFromForceUpload").val(filename.replace("C:\\fakepath\\", ""));
             }

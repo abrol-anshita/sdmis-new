@@ -37,7 +37,8 @@ $form = ActiveForm::begin([
             'options' => [
                 'class' => 'widget__wrapper-searchFilter',
                 'autocomplete' => 'off',
-                'enctype' => 'multipart/form-data'
+                'enctype' => 'multipart/form-data',
+                'data-avatar' => Yii::$app->params['staticHttpPath'] . '/dist/images/avatar.png' 
             ],
         ]);
 ?>
@@ -109,7 +110,7 @@ $form = ActiveForm::begin([
                                                     <div class="document__data--image">
                                                         <h4>Document</h4>
                                                         <figure data-fancybox="gallery" href="<?= Yii::$app->amazons3->getPrivateMediaUrl($studentDocuments[\common\models\StudentDocument::PHOTO]) ?>">
-                                                            <img src="<?= Yii::$app->amazons3->getPrivateMediaUrl($studentDocuments[\common\models\StudentDocument::PHOTO]) ?>">
+                                                            <img id="photo-image" src="<?= Yii::$app->amazons3->getPrivateMediaUrl($studentDocuments[\common\models\StudentDocument::PHOTO]) ?>" data-src="<?= Yii::$app->amazons3->getPrivateMediaUrl($studentDocuments[\common\models\StudentDocument::PHOTO]) ?>">
                                                         </figure>
                                                     </div>
                                                     <div class="document__data--content">
@@ -159,7 +160,7 @@ $form = ActiveForm::begin([
                                                     <div class="document__data--image">
                                                         <h4>Document</h4>
                                                         <figure data-fancybox="gallery" href="<?= Yii::$app->amazons3->getPrivateMediaUrl($studentDocuments[\common\models\StudentDocument::SIGNATURE]) ?>">
-                                                            <img src="<?= Yii::$app->amazons3->getPrivateMediaUrl($studentDocuments[\common\models\StudentDocument::SIGNATURE]) ?>">
+                                                            <img id="signature-image" src="<?= Yii::$app->amazons3->getPrivateMediaUrl($studentDocuments[\common\models\StudentDocument::SIGNATURE]) ?>" data-src="<?= Yii::$app->amazons3->getPrivateMediaUrl($studentDocuments[\common\models\StudentDocument::SIGNATURE]) ?>">
                                                         </figure>
                                                     </div>
                                                     <div class="document__data--content">
@@ -213,7 +214,7 @@ $form = ActiveForm::begin([
                                                     <div class="document__data--image">
                                                         <h4>Document</h4>
                                                         <figure data-fancybox="gallery" href="<?= Yii::$app->amazons3->getPrivateMediaUrl($studentDocuments[\common\models\StudentDocument::IDENTITY_DOCUMENT]) ?>">
-                                                            <img src="<?= Yii::$app->amazons3->getPrivateMediaUrl($studentDocuments[\common\models\StudentDocument::IDENTITY_DOCUMENT]) ?>">
+                                                            <img id="identity-document-image" src="<?= Yii::$app->amazons3->getPrivateMediaUrl($studentDocuments[\common\models\StudentDocument::IDENTITY_DOCUMENT]) ?>" data-src="<?= Yii::$app->amazons3->getPrivateMediaUrl($studentDocuments[\common\models\StudentDocument::IDENTITY_DOCUMENT]) ?>">
                                                         </figure>
                                                     </div>
                                                     <div class="document__data--content">
@@ -272,7 +273,7 @@ $form = ActiveForm::begin([
                                                     <div class="document__data--image">
                                                         <h4>Document</h4>
                                                         <figure data-fancybox="gallery" href="<?= Yii::$app->amazons3->getPrivateMediaUrl($studentDocuments[\common\models\StudentDocument::BIRTH_CERTIFICATE]) ?>">
-                                                            <img src="<?= Yii::$app->amazons3->getPrivateMediaUrl($studentDocuments[\common\models\StudentDocument::BIRTH_CERTIFICATE]) ?>">
+                                                            <img id="birth-certificate-image" src="<?= Yii::$app->amazons3->getPrivateMediaUrl($studentDocuments[\common\models\StudentDocument::BIRTH_CERTIFICATE]) ?>" data-src="<?= Yii::$app->amazons3->getPrivateMediaUrl($studentDocuments[\common\models\StudentDocument::PHOTO]) ?>">
                                                         </figure>
                                                     </div>
                                                     <div class="document__data--content">
@@ -327,7 +328,7 @@ $form = ActiveForm::begin([
                                                         <div class="document__data--image">
                                                             <h4>Document</h4>
                                                             <figure data-fancybox="gallery" href="<?= Yii::$app->amazons3->getPrivateMediaUrl($studentDocuments[\common\models\StudentDocument::PREV_CERTIFICATE]) ?>">
-                                                                <img src="<?= Yii::$app->amazons3->getPrivateMediaUrl($studentDocuments[\common\models\StudentDocument::PREV_CERTIFICATE]) ?>">
+                                                                <img id="previous-marksheet-image" src="<?= Yii::$app->amazons3->getPrivateMediaUrl($studentDocuments[\common\models\StudentDocument::PREV_CERTIFICATE]) ?>" data-src="<?= Yii::$app->amazons3->getPrivateMediaUrl($studentDocuments[\common\models\StudentDocument::PREV_CERTIFICATE]) ?>">
                                                             </figure>
                                                         </div>
                                                         <div class="document__data--content">
@@ -382,7 +383,7 @@ $form = ActiveForm::begin([
                                                     <div class="document__data--image">
                                                         <h4>Document</h4>
                                                         <figure data-fancybox="gallery" href="<?= Yii::$app->amazons3->getPrivateMediaUrl($studentDocuments[\common\models\StudentDocument::PREVIOUS_QUAL_CERTIFICATE]) ?>">
-                                                            <img src="<?= Yii::$app->amazons3->getPrivateMediaUrl($studentDocuments[\common\models\StudentDocument::PREVIOUS_QUAL_CERTIFICATE]) ?>">
+                                                            <img id="previous-qual-certificate" src="<?= Yii::$app->amazons3->getPrivateMediaUrl($studentDocuments[\common\models\StudentDocument::PREVIOUS_QUAL_CERTIFICATE]) ?>" data-src="<?= Yii::$app->amazons3->getPrivateMediaUrl($studentDocuments[\common\models\StudentDocument::PREVIOUS_QUAL_CERTIFICATE]) ?>">
                                                         </figure>
                                                     </div>
                                                     <div class="document__data--content">
@@ -436,7 +437,7 @@ $form = ActiveForm::begin([
                                                     <div class="document__data--image">
                                                         <h4>Document</h4>
                                                         <figure data-fancybox="gallery" href="<?= Yii::$app->amazons3->getPrivateMediaUrl($studentDocuments[\common\models\StudentDocument::CORRESPONDENCE_CERTIFICATE]) ?>">
-                                                            <img src="<?= Yii::$app->amazons3->getPrivateMediaUrl($studentDocuments[\common\models\StudentDocument::CORRESPONDENCE_CERTIFICATE]) ?>">
+                                                            <img id="correspondence-certificate-image" src="<?= Yii::$app->amazons3->getPrivateMediaUrl($studentDocuments[\common\models\StudentDocument::CORRESPONDENCE_CERTIFICATE]) ?>" data-src="<?= Yii::$app->amazons3->getPrivateMediaUrl($studentDocuments[\common\models\StudentDocument::CORRESPONDENCE_CERTIFICATE]) ?>">
                                                         </figure>
                                                     </div>
                                                     <div class="document__data--content">
@@ -491,7 +492,7 @@ $form = ActiveForm::begin([
                                                     <div class="document__data--image">
                                                         <h4>Document</h4>
                                                         <figure data-fancybox="gallery" href="<?= Yii::$app->amazons3->getPrivateMediaUrl($studentDocuments[\common\models\StudentDocument::CATEGORY_CERTIFICATE]) ?>">
-                                                            <img src="<?= Yii::$app->amazons3->getPrivateMediaUrl($studentDocuments[\common\models\StudentDocument::CATEGORY_CERTIFICATE]) ?>">
+                                                            <img id="category-certificate-image" src="<?= Yii::$app->amazons3->getPrivateMediaUrl($studentDocuments[\common\models\StudentDocument::CATEGORY_CERTIFICATE]) ?>" data-src="<?= Yii::$app->amazons3->getPrivateMediaUrl($studentDocuments[\common\models\StudentDocument::CATEGORY_CERTIFICATE]) ?>">
                                                         </figure>
                                                     </div>
                                                     <div class="document__data--content">
@@ -544,7 +545,7 @@ $form = ActiveForm::begin([
                                                     <div class="document__data--image">
                                                         <h4>Document</h4>
                                                         <figure data-fancybox="gallery" href="<?= Yii::$app->amazons3->getPrivateMediaUrl($studentDocuments[\common\models\StudentDocument::DISABILITY_CERTIFICATE]) ?>">
-                                                            <img src="<?= Yii::$app->amazons3->getPrivateMediaUrl($studentDocuments[\common\models\StudentDocument::DISABILITY_CERTIFICATE]) ?>">
+                                                            <img id="disability-certificate-image"  src="<?= Yii::$app->amazons3->getPrivateMediaUrl($studentDocuments[\common\models\StudentDocument::DISABILITY_CERTIFICATE]) ?>"  data-src="<?= Yii::$app->amazons3->getPrivateMediaUrl($studentDocuments[\common\models\StudentDocument::DISABILITY_CERTIFICATE]) ?>">
                                                         </figure>
                                                     </div>
                                                     <div class="document__data--content">
@@ -596,7 +597,7 @@ $form = ActiveForm::begin([
                                                     <div class="document__data--image">
                                                         <h4>Document</h4>
                                                         <figure data-fancybox="gallery" href="<?= Yii::$app->amazons3->getPrivateMediaUrl($studentDocuments[\common\models\StudentDocument::EX_SERVICEMAN_CERTIFICATE]) ?>">
-                                                            <img src="<?= Yii::$app->amazons3->getPrivateMediaUrl($studentDocuments[\common\models\StudentDocument::EX_SERVICEMAN_CERTIFICATE]) ?>">
+                                                            <img id="exserviceman-certificate-image" src="<?= Yii::$app->amazons3->getPrivateMediaUrl($studentDocuments[\common\models\StudentDocument::EX_SERVICEMAN_CERTIFICATE]) ?>" data-src="<?= Yii::$app->amazons3->getPrivateMediaUrl($studentDocuments[\common\models\StudentDocument::EX_SERVICEMAN_CERTIFICATE]) ?>">
                                                         </figure>
                                                     </div>
                                                     <div class="document__data--content">
@@ -647,7 +648,7 @@ $form = ActiveForm::begin([
                                                     <div class="document__data--image">
                                                         <h4>Document</h4>
                                                         <figure data-fancybox="gallery" href="<?= Yii::$app->amazons3->getPrivateMediaUrl($studentDocuments[\common\models\StudentDocument::OTHER_CERTIFICATE]) ?>">
-                                                            <img src="<?= Yii::$app->amazons3->getPrivateMediaUrl($studentDocuments[\common\models\StudentDocument::OTHER_CERTIFICATE]) ?>">
+                                                            <img id="other-certificate-image" src="<?= Yii::$app->amazons3->getPrivateMediaUrl($studentDocuments[\common\models\StudentDocument::OTHER_CERTIFICATE]) ?>" data-src="<?= Yii::$app->amazons3->getPrivateMediaUrl($studentDocuments[\common\models\StudentDocument::OTHER_CERTIFICATE]) ?>">
                                                         </figure>
                                                     </div>
                                                     <div class="document__data--content">
@@ -701,7 +702,7 @@ $form = ActiveForm::begin([
                                                         <div class="document__data--image">
                                                             <h4>Document</h4>
                                                             <figure data-fancybox="gallery" href="<?= Yii::$app->amazons3->getPrivateMediaUrl($studentDocuments[\common\models\StudentDocument::X_CERTIFICATE]) ?>">
-                                                                <img src="<?= Yii::$app->amazons3->getPrivateMediaUrl($studentDocuments[\common\models\StudentDocument::X_CERTIFICATE]) ?>">
+                                                                <img id="xcertificate-image" src="<?= Yii::$app->amazons3->getPrivateMediaUrl($studentDocuments[\common\models\StudentDocument::X_CERTIFICATE]) ?>" data-src="<?= Yii::$app->amazons3->getPrivateMediaUrl($studentDocuments[\common\models\StudentDocument::X_CERTIFICATE]) ?>">
                                                             </figure>
                                                         </div>
                                                         <div class="document__data--content">
@@ -751,7 +752,7 @@ $form = ActiveForm::begin([
                                                     <div class="document__data--image">
                                                         <h4>Document</h4>
                                                         <figure data-fancybox="gallery" href="<?= Yii::$app->amazons3->getPrivateMediaUrl($studentDocuments[\common\models\StudentDocument::APPROVAL_LETTER_FROM_FORCE]) ?>">
-                                                            <img src="<?= Yii::$app->amazons3->getPrivateMediaUrl($studentDocuments[\common\models\StudentDocument::APPROVAL_LETTER_FROM_FORCE]) ?>">
+                                                            <img id="approval-letter-from-force-document-image" src="<?= Yii::$app->amazons3->getPrivateMediaUrl($studentDocuments[\common\models\StudentDocument::APPROVAL_LETTER_FROM_FORCE]) ?>" data-src="<?= Yii::$app->amazons3->getPrivateMediaUrl($studentDocuments[\common\models\StudentDocument::APPROVAL_LETTER_FROM_FORCE]) ?>">
                                                         </figure>
                                                     </div>
                                                     <div class="document__data--content">
