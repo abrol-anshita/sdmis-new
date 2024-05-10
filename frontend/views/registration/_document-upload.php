@@ -74,7 +74,7 @@ $form = ActiveForm::begin([
                                                 $photoGuidlines = MessageTemplate::SERVICE_PHOTO_GUIDLINES;
                                                 $guideLineTag = "<a data-service={$photoGuidlines} href='javascript:;' class='guidlines'>Guidelines</a>";
                                                 ?>
-                                                <?php $isRequired = $model->isPhotoUpload === 0 ? 'is__form__label__required' : ''; ?>
+                                                <?php $isRequired = $model->isRequired(StudentDocument::PHOTO) ? 'is__form__label__required' : ''; ?>
                                                 <?=
                                                         $form->field($model, 'photo', [
                                                             'template' => "{label}\n <div class='custom-upload'><input id='photoUpload' type='text' class='form-control is__form__field inputUpload' placeholder='Upload your file' /><label><span class='custom-upload--button'><i class='fa fa-upload'></i> Browse…{input}</span></label></div> <span class='upload-info'>(Type: JPG/JPEG/PNG/GIF, Max Size : 1MB)</span> {$guideLineTag} \n{hint}\n{error}",
@@ -140,7 +140,7 @@ $form = ActiveForm::begin([
                                                 $signatureGuidlines = MessageTemplate::SERVICE_SIGNATURE_GUIDLINES;
                                                 $guideLineTag = "<a data-service={$signatureGuidlines} href='javascript:;' class='guidlines'>Guidelines</a>";
                                                 ?>
-                                                <?php $isRequired = $model->isSignatureUpload === 0 ? 'is__form__label__required' : ''; ?>
+                                                <?php $isRequired = $model->isRequired(StudentDocument::SIGNATURE) ? 'is__form__label__required' : ''; ?>
                                                 <?=
                                                         $form->field($model, 'signature', [
                                                             'template' => "{label}\n <div class='custom-upload'><input id='signatureUpload' type='text' class='form-control is__form__field inputUpload' placeholder='Upload your file' /><label><span class='custom-upload--button'><i class='fa fa-upload'></i> Browse…{input}</span></label></div> <span class='upload-info'>(Type: JPG/JPEG/PNG/GIF, Max Size : 1MB)</span> {$guideLineTag} \n{hint}\n{error}",
@@ -194,7 +194,7 @@ $form = ActiveForm::begin([
                                                 $identityDocGuidlines = MessageTemplate::SERVICE_IDENTITY_DOCUMENT_GUIDLINES;
                                                 $guideLineTag = "<a data-service={$identityDocGuidlines} href='javascript:;' class='guidlines'>Guidelines</a>";
                                                 ?>
-                                                <?php $isRequired = $model->isIdentityUpload === 0 ? 'is__form__label__required' : ''; ?>
+                                                <?php $isRequired = $model->isRequired(StudentDocument::IDENTITY_DOCUMENT) ? 'is__form__label__required' : ''; ?>
                                                 <?=
                                                         $form->field($model, 'identity_document', [
                                                             'template' => "{label}\n <div class='custom-upload'><input id='identityUpload' type='text' class='form-control is__form__field inputUpload' placeholder='Upload your file' /><label><span class='custom-upload--button'><i class='fa fa-upload'></i> Browse…{input}</span></label></div> <span class='upload-info'>(Type: JPG/JPEG/PNG/GIF, Max Size : 1MB)</span> {$guideLineTag} \n{hint}\n{error}",
@@ -253,7 +253,7 @@ $form = ActiveForm::begin([
                                                 $birthCertificateGuidlines = MessageTemplate::SERVICE_BIRTH_CERTIFICATE_GUIDLINES;
                                                 $guideLineTag = "<a data-service={$birthCertificateGuidlines} href='javascript:;' class='guidlines'>Guidelines</a>";
                                                 ?>
-                                                <?php $isRequired = $model->isBirthCertificateUpload === 0 ? 'is__form__label__required' : ''; ?>
+                                                <?php $isRequired = $model->isRequired(StudentDocument::BIRTH_CERTIFICATE) ? 'is__form__label__required' : ''; ?>
                                                 <?=
                                                         $form->field($model, 'birth_certificate', [
                                                             'template' => "{label}\n <div class='custom-upload'><input id='birthUpload' type='text' class='form-control is__form__field inputUpload' placeholder='Upload your file' /><label><span class='custom-upload--button'><i class='fa fa-upload'></i> Browse…{input}</span></label></div> <span class='upload-info'>(Type: JPG/JPEG/PNG/GIF, Max Size : 1MB)</span> {$guideLineTag} \n{hint}\n{error}",
@@ -308,7 +308,7 @@ $form = ActiveForm::begin([
                                                     $prevCertificateGuidlines = MessageTemplate::SERVICE_PREV_CERTIFICATE_GUIDLINES;
                                                     $guideLineTag = "<a data-service={$prevCertificateGuidlines} href='javascript:;' class='guidlines'>Guidelines</a>";
                                                     ?>
-                                                    <?php $isRequired = $model->isPrevMarksheetUpload === 0 ? 'is__form__label__required' : ''; ?>
+                                                    <?php $isRequired = $model->isRequired(StudentDocument::PREV_CERTIFICATE) ? 'is__form__label__required' : ''; ?>
                                                     <?=
                                                             $form->field($model, 'previous_marksheet', [
                                                                 'template' => "{label}\n <div class='custom-upload'><input id='previous_marksheet' type='text' class='form-control is__form__field inputUpload' placeholder='Upload your file' /><label><span class='custom-upload--button'><i class='fa fa-upload'></i> Browse…{input}</span></label></div> <span class='upload-info'>(Type: JPG/JPEG/PNG/GIF, Max Size : 1MB)</span> {$guideLineTag} \n{hint}\n{error}",
@@ -363,7 +363,7 @@ $form = ActiveForm::begin([
                                                 $prevQualGuidlines = MessageTemplate::SERVICE_PREVIOUS_QUAL_CERTIFICATE_GUIDLINES;
                                                 $guideLineTag = "<a data-service={$prevQualGuidlines} href='javascript:;' class='guidlines'>Guidelines</a>";
                                                 ?>
-                                                <?php $isRequired = $model->isPreviousQualUpload === 0 ? 'is__form__label__required' : ''; ?>
+                                                <?php $isRequired = $model->isRequired(StudentDocument::PREVIOUS_QUAL_CERTIFICATE) ? 'is__form__label__required' : ''; ?>
                                                 <?=
                                                         $form->field($model, 'previous_qualification_certificate', [
                                                             'template' => "{label}\n <div class='custom-upload'><input id='previous_qualificationUpload' type='text' class='form-control is__form__field inputUpload' placeholder='Upload your file' /><label><span class='custom-upload--button'><i class='fa fa-upload'></i> Browse…{input}</span></label></div> <span class='upload-info'>(Type: JPG/JPEG/PNG/GIF, Max Size : 1MB)</span> {$guideLineTag} \n{hint}\n{error}",
@@ -417,7 +417,7 @@ $form = ActiveForm::begin([
                                                 $correspondenceGuidlines = MessageTemplate::SERVICE_CORRESPONDENCE_CERTIFICATE_GUIDLINES;
                                                 $guideLineTag = "<a data-service={$correspondenceGuidlines} href='javascript:;' class='guidlines'>Guidelines</a>";
                                                 ?>
-                                                <?php $isRequired = $model->isCorrespondenceCertiUpload === 0 ? 'is__form__label__required' : ''; ?>
+                                                <?php $isRequired = $model->isRequired(StudentDocument::CORRESPONDENCE_CERTIFICATE) ? 'is__form__label__required' : ''; ?>
                                                 <?=
                                                         $form->field($model, 'correspondence_certificate', [
                                                             'template' => "{label}\n <div class='custom-upload'><input id='correspondenceUpload' type='text' class='form-control is__form__field inputUpload' placeholder='Upload your file' /><label><span class='custom-upload--button'><i class='fa fa-upload'></i> Browse…{input}</span></label></div> <span class='upload-info'>(Type: JPG/JPEG/PNG/GIF, Max Size : 1MB)</span> {$guideLineTag} \n{hint}\n{error}",
@@ -471,7 +471,7 @@ $form = ActiveForm::begin([
                                                 $categoryGuidlines = MessageTemplate::SERVICE_CATEGORY_CERTIFICATE_GUIDLINES;
                                                 $guideLineTag = "<a data-service={$categoryGuidlines} href='javascript:;' class='guidlines'>Guidelines</a>";
                                                 ?>
-                                                <?php $isRequired = $model->isCategoryUpload === 0 ? 'is__form__label__required' : ''; ?>
+                                                <?php $isRequired = $model->isRequired(StudentDocument::CATEGORY_CERTIFICATE) ? 'is__form__label__required' : ''; ?>
                                                 <?=
                                                         $form->field($model, 'category_certificate', [
                                                             'template' => "{label}\n <div class='custom-upload'><input id='categoryUpload' type='text' class='form-control is__form__field inputUpload' placeholder='Upload your file' /><label><span class='custom-upload--button'><i class='fa fa-upload'></i> Browse…{input}</span></label></div> <span class='upload-info'>(Type: JPG/JPEG/PNG/GIF, Max Size : 1MB)</span> {$guideLineTag} \n{hint}\n{error}",
@@ -525,7 +525,7 @@ $form = ActiveForm::begin([
                                                 $disabilityGuidlines = MessageTemplate::SERVICE_DISABILITY_CERTIFICATE_GUIDLINES;
                                                 $guideLineTag = "<a data-service={$disabilityGuidlines} href='javascript:;' class='guidlines'>Guidelines</a>";
                                                 ?>
-                                                <?php $isRequired = $model->isDisabilityUpload === 0 ? 'is__form__label__required' : ''; ?>
+                                                <?php $isRequired = $model->isRequired(StudentDocument::DISABILITY_CERTIFICATE) ? 'is__form__label__required' : ''; ?>
                                                 <?=
                                                         $form->field($model, 'disability_certificate', [
                                                             'template' => "{label}\n <div class='custom-upload'><input id='disabilityUpload' type='text' class='form-control is__form__field inputUpload' placeholder='Upload your file' /><label><span class='custom-upload--button'><i class='fa fa-upload'></i> Browse…{input}</span></label></div> <span class='upload-info'>(Type: JPG/JPEG/PNG/GIF, Max Size : 1MB)</span> {$guideLineTag} \n{hint}\n{error}",
@@ -577,7 +577,7 @@ $form = ActiveForm::begin([
                                                 $exservicemanGuidlines = MessageTemplate::SERVICE_EX_SERVICEMAN_CERTIFICATE_GUIDLINES;
                                                 $guideLineTag = "<a data-service={$exservicemanGuidlines} href='javascript:;' class='guidlines'>Guidelines</a>";
                                                 ?>
-                                                <?php $isRequired = $model->isExServicemanUpload === 0 ? 'is__form__label__required' : ''; ?>
+                                                <?php $isRequired = $model->isRequired(StudentDocument::EX_SERVICEMAN_CERTIFICATE) ? 'is__form__label__required' : ''; ?>
                                                 <?=
                                                         $form->field($model, 'ex_serviceman_certificate', [
                                                             'template' => "{label}\n <div class='custom-upload'><input id='ex_servicemanUpload' type='text' class='form-control is__form__field inputUpload' placeholder='Upload your file' /><label><span class='custom-upload--button'><i class='fa fa-upload'></i> Browse…{input}</span></label></div> <span class='upload-info'>(Type: JPG/JPEG/PNG/GIF, Max Size : 1MB)</span> {$guideLineTag} \n{hint}\n{error}",
@@ -628,7 +628,7 @@ $form = ActiveForm::begin([
                                                 $otherCertificateGuidlines = MessageTemplate::SERVICE_OTHER_CERTIFICATE_GUIDLINES;
                                                 $guideLineTag = "<a data-service={$otherCertificateGuidlines} href='javascript:;' class='guidlines'>Guidelines</a>";
                                                 ?>
-                                                <?php $isRequired = $model->isOtherCertiUpload === 0 ? 'is__form__label__required' : ''; ?>
+                                                <?php $isRequired = $model->isRequired(StudentDocument::OTHER_CERTIFICATE) ? 'is__form__label__required' : ''; ?>
                                                 <?=
                                                         $form->field($model, 'other_certificate', [
                                                             'template' => "{label}\n <div class='custom-upload'><input id='otherUpload' type='text' class='form-control is__form__field inputUpload' placeholder='Upload your file' /><label><span class='custom-upload--button'><i class='fa fa-upload'></i> Browse…{input}</span></label></div> <span class='upload-info'>(Type: JPG/JPEG/PNG/GIF, Max Size : 1MB)</span> {$guideLineTag} \n{hint}\n{error}",
@@ -682,7 +682,7 @@ $form = ActiveForm::begin([
                                                     $xCertificateGuidlines = MessageTemplate::SERVICE_X_CERTIFICATE_GUIDLINES;
                                                     $guideLineTag = "<a data-service={$xCertificateGuidlines} href='javascript:;' class='guidlines'>Guidelines</a>";
                                                     ?>
-                                                    <?php $isRequired = $model->isXCertiUpload === 0 ? 'is__form__label__required' : ''; ?>
+                                                    <?php $isRequired = $model->isRequired(StudentDocument::X_CERTIFICATE) ? 'is__form__label__required' : ''; ?>
                                                     <?=
                                                             $form->field($model, 'x_certificate', [
                                                                 'template' => "{label}\n <div class='custom-upload'><input id='xUpload' type='text' class='form-control is__form__field inputUpload' placeholder='Upload your file' /><label><span class='custom-upload--button'><i class='fa fa-upload'></i> Browse…{input}</span></label></div> <span class='upload-info'>(Type: JPG/JPEG/PNG/GIF, Max Size : 1MB)</span> {$guideLineTag} \n{hint}\n{error}",
@@ -736,10 +736,11 @@ $form = ActiveForm::begin([
                                                 $forceDocGuidlines = MessageTemplate::SERVICE_APPROVAL_LETTER_FROM_FORCE_GUIDLINES;
                                                 $guideLineTag = "<a data-service={$forceDocGuidlines} href='javascript:;' class='guidlines'>Guidelines</a>";
                                                 ?>
+                                                <?php $isRequired = $model->isRequired(StudentDocument::APPROVAL_LETTER_FROM_FORCE) ? 'is__form__label__required' : ''; ?>
                                             <?=
                                                     $form->field($model, 'approval_letter_from_force', [
                                                     'template' => "{label}\n <div class='custom-upload'><input id='approvalLetterFromForceUpload' type='text' class='form-control is__form__field inputUpload' placeholder='Upload your file' /><label><span class='custom-upload--button'><i class='fa fa-upload'></i> Browse…{input}</span></label></div> <span class='upload-info'>(Type: JPG/JPEG/PNG/GIF, Max Size : 1MB)</span> {$guideLineTag} \n{hint}\n{error}",
-                                                    'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']]
+                                                    'labelOptions' => ['class' => 'is__form__label '.$isRequired.' is__form__label__with-info']]
                                                     )
                                                     ->fileInput(['class' => 'd-none upload',])
                                                     ->label('<span class="is__form__label--title">Permission Certificate from Commanding Officer</span>')

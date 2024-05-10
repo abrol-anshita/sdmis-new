@@ -15,6 +15,7 @@ use components\Helper;
 use Exception;
 use common\models\Course;
 use common\models\ListType;
+use common\models\StudentDocument;
 
 /**
  * Description of RegistrationForm
@@ -2886,6 +2887,91 @@ class RegistrationForm extends \yii\base\Model
         } else {
             $this->isPrevMarksheetUpload = 1;
         }
+    }
+
+    /**
+     * For use in view to show which document is required
+     * 
+     * Added for :-
+     * CATEGORY_CERTIFICATE | DISABILITY_CERTIFICATE | EX_SERVICEMAN_CERTIFICATE 
+     * PHOTO | IDENTITY_DOCUMENT | APPROVAL_LETTER_FROM_FORCE 
+     * SIGNATURE | X_CERTIFICATE | PREV_CERTIFICATE
+     */
+    public function isRequired($document)
+    {
+        // CATEGORY_CERTIFICATE
+        if ($document == StudentDocument::CATEGORY_CERTIFICATE){
+            if (Yii::$app->student->identity->social_class_id != 1) {
+                return true;
+            }
+            return false;
+        }
+
+        // DISABILITY_CERTIFICATE
+        if ($document == StudentDocument::DISABILITY_CERTIFICATE){
+            if (Yii::$app->student->identity->disability_id != 33) {
+                return true;
+            }
+            return false;
+        }
+
+        // EX_SERVICEMAN_CERTIFICATE
+        if ($document == StudentDocument::EX_SERVICEMAN_CERTIFICATE){
+            if (Yii::$app->student->identity->is_exserviceman == Student::IS_EX_SERVICEMAN_YES) {
+                return true;
+            }
+            return false;
+        }
+        
+        // PHOTO
+        if ($document == StudentDocument::PHOTO){
+            // required by default
+            return true;
+        }
+
+        // IDENTITY_DOCUMENT
+        if ($document == StudentDocument::IDENTITY_DOCUMENT){
+            // required by default
+            return true;
+        }
+
+        // SIGNATURE
+        if ($document == StudentDocument::SIGNATURE){
+            // required by default
+            return true;
+        }
+
+        // APPROVAL_LETTER_FROM_FORCE
+        if ($document == StudentDocument::APPROVAL_LETTER_FROM_FORCE){
+            $specialCategoriesForDocRequied = [
+                Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY,
+                Student::SPECIAL_CATEGORY_AGNIVEER_ID_NAVY,
+                Student::SPECIAL_CATEGORY_AGNIVEER_ID_AIRFORCE
+            ];
+            if (in_array(Yii::$app->student->identity->is_special_category, $specialCategoriesForDocRequied)) {
+                return true;
+            }
+            return false;
+        }
+
+        // X_CERTIFICATE
+        if ($document == StudentDocument::X_CERTIFICATE){
+            if (Yii::$app->student->identity->course_code == \common\models\Course::SENIOR_SECONDARY) {
+                return true;
+            }
+            return false;
+        }
+
+        // PREV_CERTIFICATE
+        if ($document == StudentDocument::PREV_CERTIFICATE){
+            $studentPrevToc = \common\models\StudentPreviousSubject::findByStudentId(Yii::$app->student->identity->id, [
+                'isToc' => 1,
+                'existOnly' => 1
+            ]);
+            return !empty($studentPrevToc) ? true : false;
+        }
+
+        return false;
     }
 
     public function validateUploads()
