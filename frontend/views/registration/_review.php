@@ -349,14 +349,14 @@ $form = ActiveForm::begin([
                     </div>
                     <?php endif; ?>
                     <?php } ?>
+                    <?php
+                        $showHideSubjectClass = '';
+                        if ($studentModel->pay_status == Student::PAY_STATUS_PAID) {
+                            $showHideSubjectClass = ' hide ';
+                        }
+                    ?>
                     <?php if(!empty($studentModel->is_toc)): ?>
                         <div class="is__review-section">
-                            <?php
-                                $showHideSubjectClass = '';
-                                if ($studentModel->pay_status == Student::PAY_STATUS_PAID) {
-                                    $showHideSubjectClass = ' hide ';
-                                }
-                            ?>
                             <div class="is__review-section--title"><span class="text">Previous Qualification Details</span> <a class="icon <?=$showHideSubjectClass?>" href="<?= Url::toRoute(['subject']) ?>" title='Edit'><span class="fa fa-pencil"></span></a></div>
                             <ul class="is__review-section__list">
                                 <li>
@@ -463,7 +463,7 @@ $form = ActiveForm::begin([
                             }
                         ?>
                         <div class="is__review-section">
-                            <div class="is__review-section--title"><span class="text">Exam Centers</span> <a class="icon" href="<?= Url::toRoute(['exam-center']) ?>" title='Edit'><span class="fa fa-pencil"></span></a></div>
+                            <div class="is__review-section--title"><span class="text">Exam Centers</span> <a class="icon <?=$showHideExamCenterClass?>" href="<?= Url::toRoute(['exam-center']) ?>" title='Edit'><span class="fa fa-pencil"></span></a></div>
                             <?php if (!empty($studentExamCentes)) { ?>
                                 <?php foreach ($studentExamCentes as $examCenter): ?>
                                     <ul class="is__review-section__list">
