@@ -15,9 +15,13 @@ class StudentResultController extends BaseStudentResultController
 {
     public function beforeAction($action)
     {
-        if (!Yii::$app->user->hasStudyCenterRole() && !Yii::$app->user->hasModulePermission(AuthItem::STUDENT_RESULT)) {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::STUDENT_RESULT)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
+
+        // if (!Yii::$app->user->hasStudyCenterRole()) {
+        //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        // }
 
         $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
         if ($userConnectionModel == NULL || empty($userConnectionModel['study_center_id'])) {

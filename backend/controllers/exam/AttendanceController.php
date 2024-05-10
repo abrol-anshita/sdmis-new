@@ -23,9 +23,9 @@ class AttendanceController extends \backend\controllers\AdminController
         if(!Yii::$app->user->hasModulePermission(AuthItem::MODULE_ATTENDANCE)){
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access')); 
         }
-       if (!Yii::$app->user->hasPublicExamCenterRole() && !Yii::$app->user->hasAdminRole()) {
-           throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
-       }
+    //    if (!Yii::$app->user->hasPublicExamCenterRole() && !Yii::$app->user->hasAdminRole()) {
+    //        throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+    //    }
 
         if (Yii::$app->user->hasPublicExamCenterRole()) {
             $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
@@ -51,9 +51,9 @@ class AttendanceController extends \backend\controllers\AdminController
         if (!Yii::$app->user->can(AuthItem::ATTENDANCE_VIEW)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
-        if (!Yii::$app->user->hasPublicExamCenterRole()) {
-            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
-        }
+        // if (!Yii::$app->user->hasPublicExamCenterRole()) {
+        //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        // }
 
         $searchModel = new \common\models\search\StudentExamAttendanceSearch;
         $searchModel->public_exam_center_code = $this->publicExamCenterCode;
@@ -71,9 +71,9 @@ class AttendanceController extends \backend\controllers\AdminController
         if (!Yii::$app->user->can(AuthItem::ATTENDANCE_MARKED)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
-        if (!Yii::$app->user->hasPublicExamCenterRole()) {
-            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
-        }
+        // if (!Yii::$app->user->hasPublicExamCenterRole()) {
+        //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        // }
 
         if (!Yii::$app->request->isPost) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
@@ -122,9 +122,9 @@ class AttendanceController extends \backend\controllers\AdminController
         if (!Yii::$app->user->can(AuthItem::ATTENDANCE_DOWNLOAD)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
-        if (!Yii::$app->user->hasPublicExamCenterRole() && !Yii::$app->user->hasAdminRole()) {
-            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
-        }
+        // if (!Yii::$app->user->hasPublicExamCenterRole() && !Yii::$app->user->hasAdminRole()) {
+        //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        // }
         if (Yii::$app->request->isPost) {
             $this->layout = false;
             $postParams = Yii::$app->request->post();
@@ -164,9 +164,9 @@ class AttendanceController extends \backend\controllers\AdminController
         if (!Yii::$app->user->can(AuthItem::DOWNLOAD_ATTENDANCE)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
-        if (!Yii::$app->user->hasAdminRole()) {
-            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
-        }
+        // if (!Yii::$app->user->hasAdminRole()) {
+        //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        // }
 
         if (Yii::$app->request->isPost) {
             $this->layout = false;
@@ -189,9 +189,9 @@ class AttendanceController extends \backend\controllers\AdminController
      */
     public function actionAttendanceGetData($page = NULL, $subExamCenter, $gender = NULL)
     {
-        if (!Yii::$app->user->hasPublicExamCenterRole() && !Yii::$app->user->hasAdminRole()) {
-            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
-        }
+        // if (!Yii::$app->user->hasPublicExamCenterRole() && !Yii::$app->user->hasAdminRole()) {
+        //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        // }
         if (Yii::$app->request->isAjax) {
             $offset = ($page == 0) ? $page : ($page * PublicExamAttendance::ATTENDANCE_RECORD_LIMIT);
 
@@ -233,9 +233,9 @@ class AttendanceController extends \backend\controllers\AdminController
      */
     public function actionGetSubExamCenter()
     {
-        if (!Yii::$app->user->hasPublicExamCenterRole() && !Yii::$app->user->hasAdminRole()) {
-            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
-        }
+        // if (!Yii::$app->user->hasPublicExamCenterRole() && !Yii::$app->user->hasAdminRole()) {
+        //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        // }
         if (Yii::$app->request->isAjax) {
             $postData = Yii::$app->request->post();
             if (empty($postData['regionalCode'])) {
@@ -269,9 +269,9 @@ class AttendanceController extends \backend\controllers\AdminController
         if (!Yii::$app->user->can(AuthItem::ATTENDANCE_EXPORT)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
-        if (!Yii::$app->user->hasPublicExamCenterRole() && !Yii::$app->user->hasAdminRole()) {
-            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
-        }
+        // if (!Yii::$app->user->hasPublicExamCenterRole() && !Yii::$app->user->hasAdminRole()) {
+        //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        // }
         $model = new \common\models\search\StudentExamAttendanceSearch;
         $searchParams = \Yii::$app->request->queryParams;
         $code = $searchParams['StudentExamAttendanceSearch']['code'];

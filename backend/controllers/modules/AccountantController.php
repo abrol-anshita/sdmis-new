@@ -16,9 +16,12 @@ class AccountantController extends StudentController
 
     public function beforeAction($action)
     {
-        if (!Yii::$app->user->hasAccountantRole() && !Yii::$app->user->hasModulePermission(AuthItem::MODULE_ACCOUNTANT)) {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::MODULE_ACCOUNTANT)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
+        // if (!Yii::$app->user->hasAccountantRole()) {
+        //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        // }
         return parent::beforeAction($action);
     }
 

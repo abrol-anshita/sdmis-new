@@ -16,9 +16,7 @@ class TemplateController extends AdminController
 {
     public function beforeAction($action)
     {
-        // if (!Yii::$app->user->hasAdminRole()) {
-        //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
-        // }
+        
         if (!Yii::$app->user->hasModulePermission(AuthItem::TEMPLATE)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
