@@ -30,9 +30,12 @@ class StudentReportsController extends \backend\controllers\AdminController
 
 	public function beforeAction($action)
 	{
-	    if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasModulePermission(AuthItem::STUDENT_REPORT)) {
+	    if (!Yii::$app->user->hasModulePermission(AuthItem::STUDENT_REPORT)) {
 	        throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
 	    }
+        // if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole()) {
+	    //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+	    // }
 
 	    return parent::beforeAction($action);
 	}

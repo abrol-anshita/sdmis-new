@@ -56,7 +56,7 @@ class RenewalForm extends \yii\base\Model
             $studentFeeModel->modified_by = Yii::$app->user->id;
             
             if(!$studentFeeModel->save()) {
-                throw $ex;
+                throw new \components\exceptions\AppException('Oops! Unable to save ' . json_encode($studentFeeModel->errors));
             }
 
             if (!empty($this->comment)) {

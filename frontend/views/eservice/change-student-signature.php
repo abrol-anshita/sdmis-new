@@ -60,13 +60,13 @@ $form = ActiveForm::begin([
                                             ?>
                                         </div>
                                        <div class="col-12">                 
-                                             <?php if(!empty($studentDocuments[\common\models\StudentDocument::CHANGE_SIGNATURE])): ?>
+                                             <?php if(!empty($studentDocuments[\common\models\StudentDocument::SIGNATURE])): ?>
                                             <div class="is__review-section--title"><span class="text">Previous Photograph</span></div>
                                                 <ul class="is__review-section__img-wrap">
                                                      <li>
                                                         <a href="javascript:;">
-                                                            <figure data-fancybox="gallery" href="<?= Yii::$app->amazons3->getPrivateMediaUrl($studentDocuments[\common\models\StudentDocument::CHANGE_SIGNATURE]) ?>">
-                                                                <img src="<?= Yii::$app->amazons3->getPrivateMediaUrl($studentDocuments[\common\models\StudentDocument::CHANGE_SIGNATURE]) ?>" alt="image" />
+                                                            <figure data-fancybox="gallery" href="<?= Yii::$app->amazons3->getPrivateMediaUrl($studentDocuments[\common\models\StudentDocument::SIGNATURE]) ?>">
+                                                                <img src="<?= Yii::$app->amazons3->getPrivateMediaUrl($studentDocuments[\common\models\StudentDocument::SIGNATURE]) ?>" alt="image" />
                                                             </figure>
                                                         </a>
                                                     </li>
@@ -98,11 +98,18 @@ $form = ActiveForm::begin([
                                 </div>
                             </div>
                         </div>
-                        <?= $this->render('partials/_payment-gateway'); ?>
+                        <?= $this->render('partials/_payment-gateway', ['eserviceFees' => isset($eserviceFees) ? $eserviceFees : []]); ?>
                     </div>
 
                     <div class="is__accordion__paging white--bg">
-                        <?= Html::submitButton('Pay Now', ['class' => 'button button--right-res-full button--small button--radius blue duplicate-document-submit', 'id' => 'payNow', 'confirm'=> 'Are you Sure']) ?>
+                        <div>
+                            <?= Html::submitButton('Pay Now', ['class' => 'button button--small button--radius blue duplicate-document-submit', 'id' => 'payNow', 'confirm'=> 'Are you Sure']) ?>
+                            <?php if (Yii::$app->student->identity->admission_type == Student::ADMISSION_TYPE_FOREIGN) : ?>
+                                <a href="javascript:;" class="button button--right-res-full button--small button--radius blue ml-1" data-toggle="modal" data-target="#inrPaymentModal">
+                                    Pay in INR
+                                </a>
+                            <?php endif; ?>
+                        </div>
                     </div>
                 </div>
             </div>

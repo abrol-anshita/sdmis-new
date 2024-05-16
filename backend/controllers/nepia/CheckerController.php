@@ -14,9 +14,12 @@ class CheckerController extends StudentController
 {
     public function beforeAction($action)
     {
-        if (!Yii::$app->user->hasNepiaMakerRole() && !Yii::$app->user->hasNepiaCheckerRole() && !Yii::$app->user->hasModulePermission(AuthItem::MODULE_NEPIA_CHECKER)) {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::MODULE_NEPIA_CHECKER)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
+        // if (!Yii::$app->user->hasNepiaMakerRole() && !Yii::$app->user->hasNepiaCheckerRole()) {
+        //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        // }
         return parent::beforeAction($action);
     }
         

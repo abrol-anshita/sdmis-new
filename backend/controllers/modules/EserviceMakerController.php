@@ -17,16 +17,16 @@ class EserviceMakerController extends StudentEserviceController
         if(!Yii::$app->user->hasModulePermission(AuthItem::MODULE_ESERVICE_MAKER)){
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access')); 
         }
-        if (!Yii::$app->user->hasMakerRole() 
-                && !Yii::$app->user->hasStudentEserviceMakerRole()
-                && !Yii::$app->user->hasStudentEserviceApproverRole()
-                && !Yii::$app->user->hasAsstSSSRole()
-                && !Yii::$app->user->hasSOSSSRole()
-                && !Yii::$app->user->hasJDSSSRole()
-                && !Yii::$app->user->hasEvalVerifierRole()
-                && !Yii::$app->user->hasEvalApproverRole()) {
-            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
-        }
+        // if (!Yii::$app->user->hasMakerRole() 
+        //         && !Yii::$app->user->hasStudentEserviceMakerRole()
+        //         && !Yii::$app->user->hasStudentEserviceApproverRole()
+        //         && !Yii::$app->user->hasAsstSSSRole()
+        //         && !Yii::$app->user->hasSOSSSRole()
+        //         && !Yii::$app->user->hasJDSSSRole()
+        //         && !Yii::$app->user->hasEvalVerifierRole()
+        //         && !Yii::$app->user->hasEvalApproverRole()) {
+        //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        // }
 
         if(Yii::$app->user->hasStudentEserviceApproverRole()|| Yii::$app->user->hasSOSSSRole()
                 || Yii::$app->user->hasAsstSSSRole() || Yii::$app->user->hasJDSSSRole()

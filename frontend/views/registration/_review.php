@@ -18,6 +18,7 @@ $exemptedCategories =  [
                         Student::SPECIAL_CATEGORY_JAIL,   
                         Student::SPECIAL_CATEGORY_TEJASVINI,
                         Student::SPECIAL_CATEGORY_CORRECTION_HOME,
+                        Student::SPECIAL_CATEGORY_JAIN_SHWETAMBER,
                         ];
 
 $specialCategories =  [
@@ -556,18 +557,24 @@ $form = ActiveForm::begin([
                                     </div>
                                 </div>
                             </div>
-                            
+                            <?php 
+                                $shuffledPGArr = [\common\models\StudentFee::PAYMENT_MODE_UBI,\common\models\StudentFee::PAYMENT_MODE_BOI,\common\models\StudentFee::PAYMENT_MODE_HDFC,\common\models\StudentFee::PAYMENT_MODE_ICICI,\common\models\StudentFee::PAYMENT_MODE_IDBI,   \common\models\StudentFee::PAYMENT_MODE_CSC_WALLET];
+                                shuffle($shuffledPGArr);
+                            ?>
+                            <p id="paymentMethodError" class="help-block help-block-error" style="color:red"></p>
                             <ul class="is__review-section__payment-mode">
-                                 
+                                <?php foreach($shuffledPGArr as $sk=>$shuffledPG): ?> 
                                 <li class="is__form is__form__check-inc">
                                     <div class="radio pull-left">
                                         <label>
-                                            <input class="payu" name="paymentMethod" id="exampleRadios1" value="<?= \common\models\StudentFee::PAYMENT_MODE_UBI ?>" type="radio" checked>
-                                            <span for="exampleRadios1">UBI</span>
+                                            <input name="paymentMethod" id="exampleRadios<?=$sk?>" value="<?=$shuffledPG?>" type="radio">
+                                            <span for="exampleRadios<?=$sk?>"><?=$shuffledPG?></span>
                                         </label>
+                                        <input class="payu" name="appModule" value="<?= \common\models\StudentFee::MODULE_REGISTRATION; ?>" type="hidden">
                                     </div>
                                 </li>
-                                <li class="is__form is__form__check-inc">
+                                <?php endforeach; ?>
+<!--                                <li class="is__form is__form__check-inc">
                                     <div class="radio pull-left">
                                         <label>
                                             <input class="boi" name="paymentMethod" id="exampleRadios4" value="<?= \common\models\StudentFee::PAYMENT_MODE_BOI ?>" type="radio">
@@ -609,7 +616,7 @@ $form = ActiveForm::begin([
                                         </label>
                                     </div>
                                     <input class="payu" name="appModule" value="<?= \common\models\StudentFee::MODULE_REGISTRATION; ?>" type="hidden">
-                                </li>
+                                </li>-->
                                                        
                             </ul>
                             <p class="info-csc-wallet hide">NOTE: Rs. 55 would be paid by citizen as facilitation charge to VLE.</p>
@@ -665,10 +672,9 @@ $form = ActiveForm::begin([
                                                 <th>Module</th>
                                                 <th>Bank</th>
                                                 <th>Amount</th>
-                                                <th>Mode</th>
                                                 <th>Status</th>
-                                                <th>Consumed</th>
                                                 <th>Transaction Date</th>
+                                                <th>Transaction Updated Date</th>
                                             </tr>
                                         </thead>
                                         <tbody>
@@ -681,9 +687,9 @@ $form = ActiveForm::begin([
                                                         <td><?= ($value['module'] == \common\models\StudentFee::MODULE_RECHECK_FEE) ? 'RECHECK/RE-EVALUATION' : $value['module']; ?> <?= !empty($value['eservice_id']) ? ' ('.common\models\Eservice::getName($value['eservice_id']).')' : ''?></td>
                                                         <td><?= $value['type'] ?></td>
                                                         <td><?= Student::currencySign($studentModel->admission_type).$value['amount'] ?></td>
-                                                        <td><?= $value['payment_mode'] ?></td>
                                                         <td><?= $value['status'] ?></td>
-                                                        <td><?= !empty(Transaction::getIsconsumedStatus()[$value['is_consumed']]) ? Transaction::getIsconsumedStatus()[$value['is_consumed']] : ''; ?></td>
+                                                       <?php //!empty(Transaction::getIsconsumedStatus()[$value['is_consumed']]) ? Transaction::getIsconsumedStatus()[$value['is_consumed']] : ''; ?>
+                                                        <td><?= !empty($value['created_on']) ? date('d-m-Y H:i:s', $value['created_on']) : '' ?></td>
                                                         <td><?= !empty($value['modified_on']) ? date('d-m-Y H:i:s', $value['modified_on']) : '' ?></td>
                                                     </tr>
                                                 

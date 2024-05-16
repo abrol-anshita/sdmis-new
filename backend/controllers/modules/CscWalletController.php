@@ -20,9 +20,12 @@ class CscWalletController extends \backend\controllers\AdminController
 
     public function beforeAction($action)
     {
-        if (!Yii::$app->user->hasCSCWalletMisRole() && !Yii::$app->user->hasModulePermission(AuthItem::MODULE_CSC_WALLET)) {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::MODULE_CSC_WALLET)) {
             throw new \components\exceptions\AppException("Forbidden Access.");
         }
+        // if (!Yii::$app->user->hasCSCWalletMisRole()) {
+        //     throw new \components\exceptions\AppException("Forbidden Access.");
+        // }
 
         return parent::beforeAction($action);
     }

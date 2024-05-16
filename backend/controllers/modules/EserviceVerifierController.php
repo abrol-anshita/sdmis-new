@@ -14,9 +14,12 @@ class EserviceVerifierController extends StudentEserviceController
 {
     public function beforeAction($action)
     {
-        if (!Yii::$app->user->hasVerifierRole() && !Yii::$app->user->hasStudentEserviceVerifierRole() && !Yii::$app->user->hasStudentEserviceViewerRole() && !Yii::$app->user->hasModulePermission(AuthItem::ESERVICE_VERIFIER)) {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::ESERVICE_VERIFIER)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
+        // if (!Yii::$app->user->hasVerifierRole() && !Yii::$app->user->hasStudentEserviceVerifierRole() && !Yii::$app->user->hasStudentEserviceViewerRole()) {
+        //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        // }
 
         if(Yii::$app->user->hasStudentEserviceViewerRole()){
            $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id); 

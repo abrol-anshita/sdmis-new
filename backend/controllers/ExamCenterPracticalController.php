@@ -37,9 +37,7 @@ class ExamCenterPracticalController extends AdminController
     
     public function actionCreate()
     {
-        // if (!Yii::$app->user->hasAdminRole()) {
-        //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
-        // }
+    
         if (!Yii::$app->user->can(AuthItem::EXAM_CENTER_PRACTICAL_CREATE_EDIT)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
@@ -59,9 +57,7 @@ class ExamCenterPracticalController extends AdminController
 
     public function actionEdit($guid)
     {
-        // if (!Yii::$app->user->hasAdminRole()) {
-        //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
-        // }
+        
         if (!Yii::$app->user->can(AuthItem::EXAM_CENTER_PRACTICAL_CREATE_EDIT)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
@@ -93,9 +89,7 @@ class ExamCenterPracticalController extends AdminController
 
     public function actionDelete($guid)
     {
-        // if (!Yii::$app->user->hasAdminRole()) {
-        //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
-        // }
+        
         if (!Yii::$app->user->can(AuthItem::EXAM_CENTER_PRACTICAL_DELETE)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
@@ -113,9 +107,7 @@ class ExamCenterPracticalController extends AdminController
 
     public function actionExamSeats() {
         
-        // if (!Yii::$app->user->hasAdminRole()) {
-        //     throw new \components\exceptions\AppException("Forbidden Access.");
-        // }
+        
         if (!Yii::$app->user->can(AuthItem::EXAM_CENTER_PRACTICAL_EXAM_SEATS)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }

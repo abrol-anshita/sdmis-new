@@ -12,9 +12,13 @@ class TmaReportController extends AdminController
 
     public function beforeAction($action)
 	{
-	    if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasRegionalCenterRole() && !Yii::$app->user->hasRcExaminationRole() && !Yii::$app->user->hasModulePermission(AuthItem::TMA_REPORT)) {
+	    if (!Yii::$app->user->hasModulePermission(AuthItem::TMA_REPORT)) {
 	        throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
 	    }
+
+        // if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasRegionalCenterRole() && !Yii::$app->user->hasRcExaminationRole()) {
+	    //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+	    // }
 
 	    return parent::beforeAction($action);
 	}

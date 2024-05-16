@@ -9,9 +9,7 @@ class ExamOnDemandController extends AdminController
 {
     public function beforeAction($action)
     {
-        // if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole()) {
-        //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
-        // }
+        
         if (!Yii::$app->user->hasModulePermission(AuthItem::EXAM_ON_DEMAND)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }

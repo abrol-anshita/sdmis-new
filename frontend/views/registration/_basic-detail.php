@@ -190,6 +190,7 @@ $form = ActiveForm::begin([
                                             ?>
                                         </div>
                                         <?php if (!Yii::$app->student->isGuest): ?>
+                                            <?= $form->field($model, 'stream_code')->hiddenInput()->label(false); ?>
                                             <div class="col-12 col-md-4">
                                                 <?=
                                                     $form->field($model, 'course_code', [
@@ -215,32 +216,34 @@ $form = ActiveForm::begin([
                                                     </div>
                                                 </div>  
                                         <?php } ?>
-                                        <?= $form->field($model, 'email_verified')->hiddenInput()->label(false); ?>
-                                        <?= $form->field($model, 'mobile_verified')->hiddenInput()->label(false); ?>
-                                        <?= $form->field($model, 'validate_otp')->hiddenInput()->label(false); ?>
-                                        <?php if (Yii::$app->student->isGuest): ?>
-                                            <?= $form->field($model, 'stream_code')->hiddenInput()->label(false); ?>
-                                            <?= $form->field($model, 'block_code')->hiddenInput()->label(false); ?>
-                                            <?= $form->field($model, 'regional_code')->hiddenInput()->label(false); ?>
-                                            <?= $form->field($model, 'academic_year')->hiddenInput()->label(false); ?>
-                                            <?= $form->field($model, 'study_center_id')->hiddenInput()->label(false); ?>
-                                            <?= $form->field($model, 'state_code')->hiddenInput()->label(false); ?>
-                                            <?= $form->field($model, 'course_code')->hiddenInput()->label(false); ?>
-                                            <?= $form->field($model, 'existing_learner')->hiddenInput()->label(false); ?>
-                                            <?= $form->field($model, 'enrolment_no')->hiddenInput()->label(false); ?>
-                                            <?= $form->field($model, 'reference_no')->hiddenInput()->label(false); ?>
-                                            <?= $form->field($model, 'identity_type')->hiddenInput()->label(false); ?>
-                                            <?= $form->field($model, 'identity_no')->hiddenInput()->label(false); ?>
-                                            <?= $form->field($model, 'is_special_category')->hiddenInput()->label(false); ?>
-                                            <?= $form->field($model, 'command_id')->hiddenInput()->label(false); ?>
-                                            <?= $form->field($model, 'other_identity_name')->hiddenInput()->label(false); ?>
-                                            <?php if($model->identity_type == \frontend\models\RegistrationForm::IDENTITY_TYPE_ITI_REG_NO): ?>
-                                                <?= $form->field($model, 'is_api')->hiddenInput()->label(false); ?>
-                                            <?php endif; ?>                                            
-                                            <?php if ($model->existing_learner == Student::IS_EXISTING_LEARNER_YES): ?>
-                                                <?= $form->field($model, 'permanent_state')->hiddenInput()->label(false); ?>
+                                        <div class="hide"> 
+                                            <?= $form->field($model, 'email_verified')->hiddenInput()->label(false); ?>
+                                            <?= $form->field($model, 'mobile_verified')->hiddenInput()->label(false); ?>
+                                            <?= $form->field($model, 'validate_otp')->hiddenInput()->label(false); ?>
+                                            <?php if (Yii::$app->student->isGuest): ?>
+                                                <?= $form->field($model, 'stream_code')->hiddenInput()->label(false); ?>
+                                                <?= $form->field($model, 'block_code')->hiddenInput()->label(false); ?>
+                                                <?= $form->field($model, 'regional_code')->hiddenInput()->label(false); ?>
+                                                <?= $form->field($model, 'academic_year')->hiddenInput()->label(false); ?>
+                                                <?= $form->field($model, 'study_center_id')->hiddenInput()->label(false); ?>
+                                                <?= $form->field($model, 'state_code')->hiddenInput()->label(false); ?>
+                                                <?= $form->field($model, 'course_code')->hiddenInput()->label(false); ?>
+                                                <?= $form->field($model, 'existing_learner')->hiddenInput()->label(false); ?>
+                                                <?= $form->field($model, 'enrolment_no')->hiddenInput()->label(false); ?>
+                                                <?= $form->field($model, 'reference_no')->hiddenInput()->label(false); ?>
+                                                <?= $form->field($model, 'identity_type')->hiddenInput()->label(false); ?>
+                                                <?= $form->field($model, 'identity_no')->hiddenInput()->label(false); ?>
+                                                <?= $form->field($model, 'is_special_category')->hiddenInput()->label(false); ?>
+                                                <?= $form->field($model, 'command_id')->hiddenInput()->label(false); ?>
+                                                <?= $form->field($model, 'other_identity_name')->hiddenInput()->label(false); ?>
+                                                <?php if($model->identity_type == \frontend\models\RegistrationForm::IDENTITY_TYPE_ITI_REG_NO): ?>
+                                                    <?= $form->field($model, 'is_api')->hiddenInput()->label(false); ?>
+                                                <?php endif; ?>                                            
+                                                <?php if ($model->existing_learner == Student::IS_EXISTING_LEARNER_YES): ?>
+                                                    <?= $form->field($model, 'permanent_state')->hiddenInput()->label(false); ?>
+                                                <?php endif; ?>
                                             <?php endif; ?>
-                                        <?php endif; ?>
+                                        </div>
 
                                     </div>
 
@@ -572,14 +575,28 @@ $form = ActiveForm::begin([
                                                 <span class="is__form__label--info" data-toggle="tooltip" title="in CAPITAL Letters for Orphan"><i class="fa fa-question-circle-o"></i></span>');
                                                 ?>
                                             </div>
-                                            <div class="col-12 col-md-6">
-                                                <?=
-                                                        $form->field($model, 'previous_qualification', [
-                                                            'template' => "{label}\n <div class=''>{input} </div> \n{hint}\n{error}",
-                                                            'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                                                        ->dropDownList(\common\models\ListType::getListTypeDropdown(\common\models\ListType::PREVIOUS_QUAL, ['courseCode' => $model->course_code]), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Previous Qualification'])
-                                                        ->label('<span class="is__form__label--title">Your Previous Qualification</span>');
+                                            <?php if ($model->stream_code == Stream::STREAM_2CODE) { ?>
+                                                <?php if ($model->course_code == \common\models\Course::SECONDARY) { 
+                                                    $listTypeDropdown = \common\models\ListType::getListTypeDropdownStream2Secondary(\common\models\ListType::PREVIOUS_QUAL, ['courseCode' => $model->course_code]);
                                                 ?>
+                                                <?php } else if ($model->course_code == \common\models\Course::SENIOR_SECONDARY) { 
+                                                    $listTypeDropdown = \common\models\ListType::getListTypeDropdownStream2SrSecondary(\common\models\ListType::PREVIOUS_QUAL, ['courseCode' => $model->course_code]);
+                                                ?>
+                                                <?php } ?>
+                                            <?php } else { 
+                                                    $listTypeDropdown = \common\models\ListType::getListTypeDropdown(\common\models\ListType::PREVIOUS_QUAL, ['courseCode' => $model->course_code]);
+                                                ?>
+                                            <?php } ?>
+                                            <div class="col-12 col-md-6">
+                                                
+                                                <?=
+                                                    $form->field($model, 'previous_qualification', [
+                                                        'template' => "{label}\n <div class=''>{input} </div> \n{hint}\n{error}",
+                                                        'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
+                                                    ->dropDownList($listTypeDropdown, ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Previous Qualification'])
+                                                    ->label('<span class="is__form__label--title">Your Previous Qualification</span>');
+                                                ?>
+                                                
                                                 <div id="self-certificate">
                                                     <div class="is__form__sub-head--optionSet">
                                                         <div class="checkbox pull-left field-RememberMe">
@@ -631,7 +648,7 @@ $form = ActiveForm::begin([
                                                         $form->field($model, 'part_admission', [
                                                             'template' => "{label}\n <div class=''>{input} </div> \n{hint}\n{error}",
                                                             'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                                                        ->dropDownList(RegistrationForm::getYesNO(), ['class' => 'chzn-search chznSearchSingle'])
+                                                        ->dropDownList(RegistrationForm::getYesNO(), ['class' => 'chzn-search chznSearchSingle js-partAdmission'])
                                                         ->label('<span class="is__form__label--title">Part Admission or Dual Enrollment</span>');
                                                 ?>
                                             </div>

@@ -8,10 +8,11 @@ use Yii;
  * This is the model class for table "auth_assignment".
  *
  * @property string $item_name
- * @property string $user_id
- * @property int|null $created_at
+ * @property int $user_id
+ * @property int|null $created_on
  *
  * @property AuthItem $itemName
+ * @property User $user
  */
 class AuthAssignment extends \yii\db\ActiveRecord
 {
@@ -30,10 +31,11 @@ class AuthAssignment extends \yii\db\ActiveRecord
     {
         return [
             [['item_name', 'user_id'], 'required'],
-            [['created_at'], 'integer'],
-            [['item_name', 'user_id'], 'string', 'max' => 64],
+            [['user_id', 'created_on'], 'integer'],
+            [['item_name'], 'string', 'max' => 64],
             [['item_name', 'user_id'], 'unique', 'targetAttribute' => ['item_name', 'user_id']],
             [['item_name'], 'exist', 'skipOnError' => true, 'targetClass' => AuthItem::class, 'targetAttribute' => ['item_name' => 'name']],
+            [['user_id'], 'exist', 'skipOnError' => true, 'targetClass' => User::class, 'targetAttribute' => ['user_id' => 'id']],
         ];
     }
 
@@ -45,7 +47,7 @@ class AuthAssignment extends \yii\db\ActiveRecord
         return [
             'item_name' => 'Item Name',
             'user_id' => 'User ID',
-            'created_at' => 'Created At',
+            'created_on' => 'Created On',
         ];
     }
 
@@ -57,5 +59,15 @@ class AuthAssignment extends \yii\db\ActiveRecord
     public function getItemName()
     {
         return $this->hasOne(AuthItem::class, ['name' => 'item_name']);
+    }
+
+    /**
+     * Gets query for [[User]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getUser()
+    {
+        return $this->hasOne(User::class, ['id' => 'user_id']);
     }
 }
