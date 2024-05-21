@@ -109,15 +109,21 @@ class BaseApiController extends \yii\rest\Controller
     {
         $responseTransactionId = null;
         try {
-            if ($this->integration === self::GATEWAY_SABPAISA) {
+            if ($this->integration === self::GATEWAY_PAYU) {
+                $responseTransactionId = isset($postParams["txnid"]) ? $postParams["txnid"] : null;
+                if (empty($responseTransactionId)) {
+                    throw new Exception("Oops! We are unable to process this payment due to invalid response from payment gateway.");
+                }
+                $this->__responseTransaction($responseTransactionId, $postParams['status'], $postParams);
+            } elseif ($this->integration === self::GATEWAY_SABPAISA) {
                 $responseTransactionId = isset($postParams["clientTxnId"]) ? $postParams["clientTxnId"] : null;
                 if (!$responseTransactionId) {
-                    return $this->failedResponse("ERR304", "Oops! We are unable to process this payment due to invalid transactionId in response from payment gateway.");
+                    throw new Exception("Oops! We are unable to process this payment due to invalid transactionId in response from payment gateway.");
                 }
                 return $this->__responseTransaction($responseTransactionId, strtolower($postParams['status']), $postParams);
             }
         } catch (\Exception $ex) {
-            return $this->failedResponse("ERR305", "Oops! We are unable to process this payment due to invalid response from payment gateway.");
+            \Yii::error("ERR305: Oops! We are unable to process this payment due to invalid response from payment gateway." . $ex->getMessage());
         }
     }
 
@@ -126,10 +132,12 @@ class BaseApiController extends \yii\rest\Controller
         // print_r($postParams);die;
         $responseTransactionId = null;
         try {
-            if ($this->integration == self::GATEWAY_PAYU) {
-                $transactionModel->response_amount = !empty($responseParams['amount']) ? $responseParams['amount'] : NULL;
-                $transactionModel->gateway_id = !empty($responseParams['mihpayid']) ? $responseParams['mihpayid'] : NULL;
-                $transactionModel->failed_msg = !empty($responseParams['error_Message']) ? $responseParams['error_Message'] : NULL;
+            if ($this->integration === self::GATEWAY_PAYU) {
+                $responseTransactionId = isset($postParams["txnid"]) ? $postParams["txnid"] : null;
+                if (!empty($responseTransactionId)) {
+                    throw new Exception("Oops! We are unable to process this payment due to invalid response from payment gateway.");
+                }
+                $this->__responseTransaction($responseTransactionId, $postParams['status'], $postParams);
             } elseif ($this->integration === self::GATEWAY_SABPAISA) {
                 $responseTransactionId = isset($postParams["clientTxnId"]) ? $postParams["clientTxnId"] : null;
                 if (!$responseTransactionId) {
@@ -169,6 +177,12 @@ class BaseApiController extends \yii\rest\Controller
             }
 
             $transactionModel->status = $transStatus;
+            if ($this->integration == self::GATEWAY_PAYU) {
+                $transactionModel->response_amount = !empty($responseParams['amount']) ? $responseParams['amount'] : NULL;
+                $transactionModel->gateway_id = !empty($responseParams['mihpayid']) ? $responseParams['mihpayid'] : NULL;
+                $transactionModel->failed_msg = !empty($responseParams['error_Message']) ? $responseParams['error_Message'] : NULL;
+            }
+
             if ($this->integration == self::GATEWAY_SABPAISA) {
                 $transactionModel->response_amount = !empty($responseParams['amount']) ? $responseParams['amount'] : NULL;
                 $transactionModel->gateway_id = !empty($responseParams['sabpaisaTxnId']) ? $responseParams['sabpaisaTxnId'] : NULL;
@@ -181,7 +195,11 @@ class BaseApiController extends \yii\rest\Controller
                 ]);
 
                 if ($transactionDetails !== null) {
-                    $transactionDetails->response_data = \yii\helpers\Json::encode($responseParams);
+                    $responseData = \yii\helpers\Json::encode($responseParams);
+                    if (empty($responseData)) {
+                        $responseData = serialize($responseParams);
+                    }
+                    $transactionDetails->response_data = $responseData;
                     $transactionDetails->save(true, ['response_data']);
                 }
 
