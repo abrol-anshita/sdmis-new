@@ -672,9 +672,7 @@ StudyCenterController.CreateUpdate = (function ($) {
     };
 }(jQuery));
 StudyCenterController.Listing = (function ($) {
-    var attachEvents = function () {
-        alert('kkk');
-        
+    var attachEvents = function () {        
         $('.triggerAction').on('click', function (e) {
             e.preventDefault();
             var elem = $(this);
