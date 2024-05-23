@@ -247,7 +247,7 @@ class BasePaymentController extends \frontend\controllers\AppController
                 'udf3' => $this->_studentModel->father_name,
                 'udf4' => $this->_studentModel->academic_year_code,
                 'udf5' => $this->_studentModel->block_code,
-                'udf6' => Transaction::PORTAL_SDMIS
+                'udf8' => Transaction::PORTAL_SDMIS
             ];
         }
         
@@ -261,7 +261,7 @@ class BasePaymentController extends \frontend\controllers\AppController
                 'param_1' => $this->_studentModel->stream_code,
                 'param_2' => $this->_studentModel->course_code,
                 'param_3' => $this->_studentModel->father_name,
-                'param_6' => Transaction::PORTAL_SDMIS
+                'param_8' => Transaction::PORTAL_SDMIS
             ];
         }
 
@@ -282,7 +282,7 @@ class BasePaymentController extends \frontend\controllers\AppController
                 'param_2' => $this->_studentModel->stream_code,
                 'param_3' => $this->_studentModel->course_code,
                 'param_4' => $this->_studentModel->father_name,
-                'param_6' => Transaction::PORTAL_SDMIS
+                'param_8' => Transaction::PORTAL_SDMIS
             ];
         }
 

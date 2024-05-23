@@ -140,7 +140,7 @@ class BasePaymentController extends \backend\controllers\HomeController
                 'firstname' => $this->_userModel->username,
                 'udf1' => $this->_userModel->role_id,
                 'udf2' => implode(',', $this->students),
-                'udf6' => Transaction::PORTAL_SDMIS
+                'udf8' => Transaction::PORTAL_SDMIS
             ];
         }
 

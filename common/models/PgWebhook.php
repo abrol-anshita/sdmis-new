@@ -314,6 +314,24 @@ class PgWebhook extends BasePgWebhook
                 $transactionModel->gateway_id = !empty($responseParams['mihpayid']) ? $responseParams['mihpayid'] : NULL;
                 $transactionModel->failed_msg = !empty($responseParams['error_Message']) ? $responseParams['error_Message'] : NULL;
             }
+
+            if ($webhookResponse->pg_type === Transaction::PAYMENT_TYPE_BOI) {
+                $transactionModel->response_amount = !empty($pgResponse['amount']) ? $pgResponse['amount'] : NULL;
+                $transactionModel->gateway_id = !empty($pgResponse['sabpaisaTxnId']) ? $pgResponse['sabpaisaTxnId'] : NULL;
+                $transactionModel->failed_msg = !empty($pgResponse['status']) ? $pgResponse['status'] : NULL;
+                if (isset($pgResponse['statusCode']) && isset($pgResponse['status']) && in_array($pgResponse['statusCode'], [Transaction::BOI_STATUS_FAILED_CODE, Transaction::BOI_STATUS_SUCCESS_CODE]) && in_array($pgResponse['status'], [Transaction::BOI_STATUS_FAILED, Transaction::BOI_STATUS_SUCCESS])) {
+                    $appModule = $pgResponse['udf6'] ?? StudentFee::MODULE_REGISTRATION;
+                    $paymentMethod = $pgResponse['udf7'] ?? StudentFee::PAYMENT_MODE_BOI;
+                    $dataParams = ['paymentMethod' => $paymentMethod];
+                    $dataParams['appModule'] = $appModule;
+                    $obj = new \components\SabPaisa($dataParams);
+                    $obj->acknowledgePayment($transactionModel->transaction_id);
+
+                }
+                if ($pgResponse['status'] == Transaction::BOI_STATUS_CHALLAN_GENERATED || $pgResponse['status'] == Transaction::BOI_STATUS_CHALLAN_INITIATED) {
+                    $transStatus = Transaction::TYPE_STATUS_PENDING;
+                }
+            }
             
             if ($transactionModel->save()) {
                 if ($transactionModel->status == BulkTransaction::TYPE_STATUS_PAID) {
