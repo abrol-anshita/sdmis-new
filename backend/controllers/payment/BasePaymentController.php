@@ -11,6 +11,7 @@ use common\models\caching\ModelCache;
 use common\models\AccountHead;
 use common\models\UserConnection;
 use common\models\BulkTransactionDetail;
+use common\models\Student;
 use common\models\Transaction;
 
 /**
@@ -138,7 +139,8 @@ class BasePaymentController extends \backend\controllers\HomeController
                 'productinfo' => $this->appModule,
                 'firstname' => $this->_userModel->username,
                 'udf1' => $this->_userModel->role_id,
-                'udf2' => implode(',', $this->students)
+                'udf2' => implode(',', $this->students),
+                'udf6' => Transaction::PORTAL_SDMIS
             ];
         }
 
@@ -228,7 +230,7 @@ class BasePaymentController extends \backend\controllers\HomeController
 
             $this->clearTransaction();
         }
-        catch (Exception $ex) {
+        catch (\Exception $ex) {
             $transaction->rollBack();
             $this->clearTransaction();
             throw new AppException("Oops! During payment gateway raise error. Please find below error :<br/><br/>" . $ex->getMessage());

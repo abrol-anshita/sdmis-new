@@ -67,6 +67,8 @@ class Transaction extends BaseTransaction
 
     const LIMIT = 200;
 
+    const PORTAL_SDMIS = 'sdmis';
+
     public $error;
 
     private $payuPrefix = 'PU-';
