@@ -189,7 +189,7 @@ class PgWebhook extends BasePgWebhook
                 $status = $pgResponse['status'];
             }
             // echo $responseTransactionId.$status;die;
-            if (!empty($responseTransactionId)) {
+            if (empty($responseTransactionId)) {
                 \Yii::error("Oops! We are unable to process this payment due to invalid transaction id from payment gateway.");
                 $webhookResponse->is_processed = self::IS_PROCESSED_FAILED;
                 $webhookResponse->save(true, ['is_processed', 'modified_on']);
