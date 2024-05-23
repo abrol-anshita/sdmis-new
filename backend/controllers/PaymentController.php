@@ -519,7 +519,7 @@ class PaymentController extends HomeController
                 "udf4" => "",
                 "udf5" => "",
                 "udf6" => $this->appModule,
-                "udf7" => "",
+                "udf7" => $this->paymentMethod,
                 "udf8" => Transaction::PORTAL_SDMIS,
                 "udf9" => "",
                 "udf10" => "",
