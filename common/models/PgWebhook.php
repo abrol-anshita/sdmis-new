@@ -204,7 +204,7 @@ class PgWebhook extends BasePgWebhook
                 'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
             ]);
     
-            if (empty($transactionModel) && $bulkTransactionModel) {
+            if (empty($transactionModel) && empty($bulkTransactionModel)) {
                 \Yii::error("Oops! We are unable to find transaction data for this transaction id from payment gateway.");
                 $webhookResponse->is_processed = self::IS_PROCESSED_FAILED;
                 $webhookResponse->save(true, ['is_processed', 'modified_on']);
