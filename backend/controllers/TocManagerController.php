@@ -28,10 +28,7 @@ class TocManagerController extends AdminController
     
     public function beforeAction($action)
     {
-        // if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasMakerRole() 
-        //         && !Yii::$app->user->hasJDSSSRole() && !Yii::$app->user->hasOnDemandMakerRole()) {
-        //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
-        // }
+        
 
         if (!Yii::$app->user->hasModulePermission(AuthItem::TOC_MANAGER)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
@@ -492,10 +489,7 @@ class TocManagerController extends AdminController
 
     public function actionExportRaw()
     {
-        // if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole() 
-        //         && !Yii::$app->user->hasOnDemandMakerRole() && !Yii:: $app->user->hasMakerRole()) {
-        //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
-        // }
+        
         if (!Yii::$app->user->can(AuthItem::TOC_EXPORT_RAW)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }

@@ -15,9 +15,12 @@ class MakerController extends StudentController
 {
     public function beforeAction($action)
     {
-        if (!Yii::$app->user->hasNepiaMakerRole() && !Yii::$app->user->hasModulePermission(AuthItem::MODULE_NEPIA_MAKER)) {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::MODULE_NEPIA_MAKER)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
+        // if (!Yii::$app->user->hasNepiaMakerRole()) {
+        //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        // }
         return parent::beforeAction($action);
     }
     

@@ -16,9 +16,9 @@ trait StudentTrait
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         } 
         
-        if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole()) {
-            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
-        }
+        // if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole()) {
+        //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        // }
 
         $validate = TRUE;
         if (Yii::$app->request->isPost) {

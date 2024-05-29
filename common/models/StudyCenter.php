@@ -1041,6 +1041,11 @@ class StudyCenter extends BaseStudyCenter {
             unset($params['districtCode']);
         }
         
+        if($studentModel->is_special_category == Student::SPECIAL_CATEGORY_JAIN_SHWETAMBER){
+            $params['studyCenterType'] = self::TYPE_JAIN_SHWETABER;
+            unset($params['districtCode']);
+        }
+        
         if($studentModel->stream_code == Stream::STREAM_5CODE){
             $params['studyCenterCategory'] = self::CATEGORY_OBE;
         }

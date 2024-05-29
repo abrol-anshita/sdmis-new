@@ -18,9 +18,13 @@ class MpddController extends StudentController
 {
     public function beforeAction($action)
     {
-        if (!Yii::$app->user->hasMPDDRole() && !Yii::$app->user->hasModulePermission(AuthItem::MODULE_MPDD)) {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::MODULE_MPDD)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
+
+        // if (!Yii::$app->user->hasMPDDRole()) {
+        //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        // }
         
         return parent::beforeAction($action);
     }

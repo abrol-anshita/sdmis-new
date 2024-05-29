@@ -110,12 +110,18 @@ class EserviceController extends AppController
                     $this->setErrorMessage('Please Subject atleast one subject');
                     return $this->redirect(\yii\helpers\Url::toRoute(['eservice/add-subject?guid='.$guid]));
                 }
+
+                $courseGroupCode = \common\models\CourseGroupSubject::getCode($subject_code);
+                
+                //check for vocational subjects are only for stream 1 students
+                if($this->_studentModel['stream_code'] != \common\models\Stream::STREAM_1CODE && in_array($courseGroupCode, [\common\models\CourseGroup::SEC_VOCATIONAL_GROUP, \common\models\CourseGroup::SR_SEC_VOCATIONAL_GROUP])){
+                    throw new \components\exceptions\AppException('Invalid Subjects Selected');
+                }
                 
                 if( Yii::$app->student->identity->stream_code == \common\models\Stream::STREAM_1CODE){
-                $courseGroupCode = \common\models\CourseGroupSubject::getCode($subject_code);
-                $maxLimit = $courseGroups[$courseGroupCode];
+                    $maxLimit = $courseGroups[$courseGroupCode];
                     // Checking Maximum Limit of the Group
-                    if($maxLimit = 0){
+                    if($maxLimit == 0){
                         $this->setErrorMessage("Already taken maximum subjects of the Course Group");
                         return $this->redirect(\yii\helpers\Url::toRoute(['eservice/add-subject?guid='.$guid]));
                     }
@@ -1971,9 +1977,15 @@ class EserviceController extends AppController
                 $postParams = Yii::$app->request->post();
                 $newSubjectCode = $postParams['new_subject'];
                 $previousSubjectCode = $postParams['previous_subject'];
+                $courseGroupNewSubject = \common\models\CourseGroupSubject::getCode($newSubjectCode);
+        
+                //check for vocational subjects are only for stream 1 students
+                if($streamCode != \common\models\Stream::STREAM_1CODE && in_array($courseGroupNewSubject, [\common\models\CourseGroup::SEC_VOCATIONAL_GROUP, \common\models\CourseGroup::SR_SEC_VOCATIONAL_GROUP])){
+                    throw new \components\exceptions\AppException('Invalid Subjects Selected');
+                }
                 
                 if ($streamCode == \common\models\Stream::STREAM_1CODE){
-                    $this->_checkCourseGroupValidation($newSubjectCode, $previousSubjectCode);
+                    $this->_checkCourseGroupValidation($previousSubjectCode, $courseGroupNewSubject);
                 }
                 $eserviceId = Eservice::CHANGE_SUBJECT;
                 if (empty($postParams['paymentMethod'])) {
@@ -2070,8 +2082,7 @@ class EserviceController extends AppController
         ]);
     }
     
-    private function _checkCourseGroupValidation($newSubjectCode, $previousSubjectCode){
-        $courseGroupNewSubject = \common\models\CourseGroupSubject::getCode($newSubjectCode);
+    private function _checkCourseGroupValidation($previousSubjectCode, $courseGroupNewSubject){
         $courseGroupPrevSubject = \common\models\CourseGroupSubject::getCode($previousSubjectCode);
         $studentSubjectsByCourseGroup = \common\models\StudentSubject::getStudentSubjectByCourseGroup($this->studentId);
         $courseGroup = \common\models\CourseGroup::findById($courseGroupNewSubject);
