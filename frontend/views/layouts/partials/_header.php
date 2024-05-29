@@ -28,7 +28,7 @@ use yii\helpers\Url;
                         </div>
                         <div class="header__main__rs__login <?= !Yii::$app->student->isGuest ? 'loggedIn' : '' ?>"> 
                             <?php if (Yii::$app->student->isGuest) { ?>
-                            <a href="https://sdmisadmin.nios.ac.in/auth/login" target="_blank" class="user-info">
+                            <a href="<?= \Yii::$app->params['adminDomain'] ?>auth/login" target="_blank" class="user-info">
                                 <span class="icon fa fa-user"></span>
                                 <div class="title">AI / Official Login</div>
                             </a>

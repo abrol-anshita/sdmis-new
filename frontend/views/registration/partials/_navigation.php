@@ -612,10 +612,10 @@ use common\models\Student;
                                         </a> 
                                     </li>
                                     <li class="">
-                                        <a href="https://sdmisadmin.nios.ac.in/auth/non-functional?type=1">Pay Renewal Fee</a> 
+                                        <a href="<?= \Yii::$app->params['adminDomain'] ?>auth/non-functional?type=1">Pay Renewal Fee</a> 
                                     </li> 
                                     <li class="">
-                                        <a href="https://sdmisadmin.nios.ac.in/auth/non-functional?type=2">Paid Renewal Fee</a> 
+                                        <a href="<?= \Yii::$app->params['adminDomain'] ?>auth/non-functional?type=2">Paid Renewal Fee</a> 
                                     </li>
                                 </ul>
                             </li>
@@ -765,7 +765,7 @@ use common\models\Student;
                                         </a> 
                                     </li>
 <!--                                    <li class="">
-                                        <a href="https://sdmisadmin.nios.ac.in/auth/rc-wise-tma-report" target="_blank" > 
+                                        <a href="<?= \Yii::$app->params['adminDomain'] ?>auth/rc-wise-tma-report" target="_blank" > 
                                             TMA Submission Report
                                         </a> 
                                     </li>-->
