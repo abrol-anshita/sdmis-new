@@ -1,0 +1,349 @@
+<?php
+
+namespace common\models;
+
+use common\models\base\PgWebhook as BasePgWebhook;
+use common\models\caching\ModelCache;
+use components\exceptions\AppException;
+use Yii;
+
+/**
+ * Description of PgWebhook
+ *
+ * @author Ravi
+ */
+class PgWebhook extends BasePgWebhook
+{
+
+    const IS_PROCESSED_YES = 1;
+    const IS_PROCESSED_NO = 0;
+    const IS_PROCESSED_FAILED = 2;
+
+    /**
+     * @inheritdoc
+     */
+    public function behaviors()
+    {
+        return [
+            [
+                'class' => \yii\behaviors\TimestampBehavior::className(),
+                'attributes' => [
+                    \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => ['modified_on', 'created_on'],
+                    \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => ['modified_on'],
+                ],
+            ],
+            [
+                'class' => \components\behaviors\PurifyStringBehavior::className(),
+                'attributes' => ['pg_type', 'response', 'failed_msg', 'transaction_id', 'is_processed'],
+            ],
+            [
+                'class' => \components\behaviors\PurifyValidateBehavior::className(),
+                'attributes' => [
+                    \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => [
+                        'pg_type' => 'cleanEncodeUTF8',
+                        'response' => 'cleanEncodeUTF8',
+                        'failed_msg' => 'cleanEncodeUTF8',
+                        'transaction_id' => 'cleanEncodeUTF8',
+                        'is_processed' => 'cleanEncodeUTF8',
+                    ],
+                    \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => [
+                        'pg_type' => 'cleanEncodeUTF8',
+                        'response' => 'cleanEncodeUTF8',
+                        'failed_msg' => 'cleanEncodeUTF8',
+                        'transaction_id' => 'cleanEncodeUTF8',
+                        'is_processed' => 'cleanEncodeUTF8',
+                    ],
+                ],
+            ],
+        ];
+    }
+
+    private static function findByParams($params = [])
+    {
+        $modelAQ = self::find();
+        $tableName = self::tableName();
+
+        if (isset($params['selectCols']) && !empty($params['selectCols'])) {
+            $modelAQ->select($params['selectCols']);
+        } else {
+            $modelAQ->select($tableName . '.*');
+        }
+
+        if (isset($params['id'])) {
+            $modelAQ->andWhere($tableName . '.id =:id', [':id' => $params['id']]);
+        }
+
+        if (isset($params['pgType'])) {
+            $modelAQ->andWhere($tableName . '.pg_type =:pgType', [':pgType' => $params['pgType']]);
+        }
+
+        if (isset($params['notPgType'])) {
+            $modelAQ->andWhere($tableName . '.pg_type != :notPgType', [':notPgType' => $params['notPgType']]);
+        }
+
+        if (isset($params['isProcessed'])) {
+            if (is_array($params['isProcessed'])) {
+                $modelAQ->andWhere(['in', $tableName . '.is_processed', $params['isProcessed']]);
+            } else {
+                $modelAQ->andWhere($tableName . '.is_processed =:isProcessed', [':isProcessed' => $params['isProcessed']]);
+            }
+        }
+
+        if (isset($params['inIds'])) {
+            $modelAQ->andWhere(['IN', $tableName . '.id', $params['inIds']]);
+        }
+
+        if (isset($params['likeTransactionId'])) {
+            $modelAQ->andFilterWhere(['like', $tableName . '.transaction_id', $params['likeTransactionId']]);
+        }
+
+        if (isset($params['transactionId'])) {
+            $modelAQ->andWhere($tableName . '.transaction_id =:transactionId', [':transactionId' => $params['transactionId']]);
+        }
+
+        if (isset($params['fromDate'])) {
+            $modelAQ->andWhere(['>=', $tableName . '.created_on', strtotime(date('Y-m-d H:i:s', strtotime($params['fromDate'])))]);
+        }
+
+        if (isset($params['toDate'])) {
+            $modelAQ->andWhere(['<=', $tableName . '.created_on', strtotime(date('Y-m-d 23:59:59', strtotime($params['toDate'])))]);
+        }
+
+        if (isset($params['lessCreatedOn'])) {
+            $modelAQ->andWhere(['<=', $tableName . '.created_on', $params['lessCreatedOn']]);
+        }
+
+        if (isset($params['greaterCreatedOn'])) {
+            $modelAQ->andWhere(['>=', $tableName . '.created_on', $params['greaterCreatedOn']]);
+        }
+
+        if (isset($params['inEqualCreatedOn'])) {
+            $modelAQ->andWhere(['IN', $tableName . '.created_on', $params['inEqualCreatedOn']]);
+        }
+
+        if (isset($params['equalCreatedOn'])) {
+            $modelAQ->andWhere(['=', $tableName . '.created_on', $params['equalCreatedOn']]);
+        }
+
+        $rawSql = $modelAQ->createCommand()->getRawSql();
+        if ($rawSql == 'SELECT `pg_webhook`.* FROM `pg_webhook`') {
+            throw new \components\exceptions\AppException('PgWebhook Model parameter empty case.');
+        }
+
+        return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
+
+    }
+
+    public static function findById($id, $params = [])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['id' => $id], $params));
+    }
+
+    public static function findByTransactionId($transactionId, $params = [])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['transactionId' => $transactionId], $params));
+    }
+
+    public static function findByPgType($type, $params = [])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['pgType' => $type], $params));
+    }
+
+    public static function findByIsProcessed($isProcessed, $params = [])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['isProcessed' => $isProcessed], $params));
+    }
+
+    public static function processWebhook()
+    {
+
+        $webhookResponses = self::findByParams([
+                'isProcessed' => self::IS_PROCESSED_NO,
+                'resultCount' => ModelCache::RETURN_ALL,
+                'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+            ]
+        );
+
+        // print_r($webhookResponses);die;
+
+        foreach ($webhookResponses as $webhookResponse) {
+            if (!is_object($webhookResponse) || empty($webhookResponse->response)) {
+                $webhookResponse->is_processed = self::IS_PROCESSED_FAILED;
+                $webhookResponse->save(true, ['is_processed', 'modified_on']);
+                continue;
+            }
+            $pgResponse = json_decode($webhookResponse->response, true);
+            // print_r($pgResponse);die;
+            $status = '';
+            if (in_array($webhookResponse->pg_type, [Transaction::PAYMENT_TYPE_UBI, Transaction::PAYMENT_TYPE_HDFC, Transaction::PAYMENT_TYPE_IHDFC])) {
+                $responseTransactionId = isset($pgResponse["txnid"]) ? $pgResponse["txnid"] : null;
+                $status = $pgResponse['status'];
+            } elseif ($webhookResponse->pg_type === Transaction::PAYMENT_TYPE_CSC) {
+                $responseTransactionId = isset($pgResponse["merchant_txn"]) ? $pgResponse["merchant_txn"] : null;
+                $status = $pgResponse['txn_status_message'];
+            } elseif ($webhookResponse->pg_type === Transaction::PAYMENT_TYPE_ICICI) {
+                $responseTransactionId = isset($pgResponse["ReferenceNo"]) ? $pgResponse["ReferenceNo"] : null;
+                $status = $pgResponse['status'];
+            } elseif ($webhookResponse->pg_type === Transaction::PAYMENT_TYPE_BOI) {
+                $responseTransactionId = isset($pgResponse["clientTxnId"]) ? $pgResponse["clientTxnId"] : null;
+                $status = $pgResponse['status'];
+            }
+            // echo $responseTransactionId.$status;die;
+            if (empty($responseTransactionId)) {
+                \Yii::error("Oops! We are unable to process this payment due to invalid transaction id from payment gateway.");
+                $webhookResponse->is_processed = self::IS_PROCESSED_FAILED;
+                $webhookResponse->save(true, ['is_processed', 'modified_on']);
+                continue;
+            }
+
+            $transactionModel = Transaction::findByTransactionId($responseTransactionId, [
+                'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
+            ]);
+
+            $bulkTransactionModel = BulkTransaction::findByTransactionId($responseTransactionId, [
+                'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
+            ]);
+    
+            if (empty($transactionModel) && empty($bulkTransactionModel)) {
+                \Yii::error("Oops! We are unable to find transaction data for this transaction id from payment gateway.");
+                $webhookResponse->is_processed = self::IS_PROCESSED_FAILED;
+                $webhookResponse->save(true, ['is_processed', 'modified_on']);
+                continue;
+            }
+
+            if (!empty($transactionModel)) {
+                self::updateTransaction($webhookResponse, $transactionModel, $pgResponse, $status);
+            }
+
+            if (!empty($bulkTransactionModel)) {
+                self::updateTransaction($webhookResponse, $bulkTransactionModel, $pgResponse, $status);
+            }
+
+            $webhookResponse->is_processed = self::IS_PROCESSED_YES;
+            $webhookResponse->save(true, ['is_processed', 'modified_on']);
+    
+        }
+    }
+
+    public static function updateTransaction($webhookResponse, $transactionModel, $pgResponse, $status) 
+    {
+        try {
+    
+            $transStatus = Transaction::TYPE_STATUS_PENDING;
+            if ($status == Transaction::PAYMENT_SUCCESS) {
+                $transStatus = Transaction::TYPE_STATUS_PAID;
+                $transactionModel->is_consumed = Transaction::IS_CONSUMED_YES;
+            }
+            
+            $transactionModel->status = $transStatus;
+            if (in_array($webhookResponse->pg_type,[Transaction::PAYMENT_TYPE_UBI, Transaction::PAYMENT_TYPE_HDFC, Transaction::PAYMENT_TYPE_IHDFC])) {
+                $transactionModel->response_amount = !empty($pgResponse['amount']) ? $pgResponse['amount'] : NULL;
+                $transactionModel->gateway_id = !empty($pgResponse['mihpayid']) ? $pgResponse['mihpayid'] : NULL;
+                $transactionModel->failed_msg = !empty($pgResponse['error_Message']) ? $pgResponse['error_Message'] : NULL;
+            }
+            
+            if ($webhookResponse->pg_type === Transaction::PAYMENT_TYPE_CSC) {
+                $transactionModel->response_amount = !empty($pgResponse['txn_amount']) ? $pgResponse['txn_amount'] : NULL;
+                $transactionModel->gateway_id = !empty($pgResponse['csc_txn']) ? $pgResponse['csc_txn'] : NULL;
+                $transactionModel->failed_msg = !empty($pgResponse['status_message']) ? $pgResponse['status_message'] : NULL;
+            }
+            if ($webhookResponse->pg_type === Transaction::PAYMENT_TYPE_ICICI) {
+                $transactionModel->response_amount = !empty($pgResponse['Total_Amount']) ? $pgResponse['Total_Amount'] : NULL;
+                $transactionModel->gateway_id = !empty($pgResponse['Unique_Ref_Number']) ? $pgResponse['Unique_Ref_Number'] : NULL;
+                $transactionModel->failed_msg = !empty($pgResponse['status']) ? $pgResponse['status'] : NULL;
+            }
+
+            if ($webhookResponse->pg_type === Transaction::PAYMENT_TYPE_BOI) {
+                $transactionModel->response_amount = !empty($pgResponse['amount']) ? $pgResponse['amount'] : NULL;
+                $transactionModel->gateway_id = !empty($pgResponse['sabpaisaTxnId']) ? $pgResponse['sabpaisaTxnId'] : NULL;
+                $transactionModel->failed_msg = !empty($pgResponse['status']) ? $pgResponse['status'] : NULL;
+                if (isset($pgResponse['statusCode']) && isset($pgResponse['status']) && in_array($pgResponse['statusCode'], [Transaction::BOI_STATUS_FAILED_CODE, Transaction::BOI_STATUS_SUCCESS_CODE]) && in_array($pgResponse['status'], [Transaction::BOI_STATUS_FAILED, Transaction::BOI_STATUS_SUCCESS])) {
+                    $appModule = $pgResponse['udf6'] ?? StudentFee::MODULE_REGISTRATION;
+                    $paymentMethod = $pgResponse['udf7'] ?? StudentFee::PAYMENT_MODE_BOI;
+                    $dataParams = ['paymentMethod' => $paymentMethod];
+                    $dataParams['appModule'] = $appModule;
+                    $obj = new \components\SabPaisa($dataParams);
+                    $obj->acknowledgePayment($transactionModel->transaction_id);
+
+                }
+                if ($pgResponse['status'] == Transaction::BOI_STATUS_CHALLAN_GENERATED || $pgResponse['status'] == Transaction::BOI_STATUS_CHALLAN_INITIATED) {
+                    $transStatus = Transaction::TYPE_STATUS_PENDING;
+                }
+            }
+            if ($transactionModel->save()) {
+                $transactionDetails = \common\models\TransactionDetail::findByTransactionId($transactionModel->id, [
+                            'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
+                ]);
+
+                if ($transactionDetails !== null) {
+                    $responseData = \yii\helpers\Json::encode($pgResponse);
+                    if (empty($responseData)) {
+                        $responseData = serialize($pgResponse);
+                    }
+                    $transactionDetails->response_data = $responseData;
+                    $transactionDetails->save(true, ['response_data']);
+                }
+
+                // $transaction->commit();
+                if ($transactionModel->status == Transaction::TYPE_STATUS_PAID) {
+                    //After Success Payment Perform some action
+                    Transaction::processAfterTransaction($transactionModel->student_id, $transactionModel->id);
+                }
+            }
+
+        }
+        catch (\Exception $ex) {
+            // $transaction->rollBack();
+            \Yii::error("Oops! During payment gateway raise error. Please find below error :" . $ex->getMessage());
+        }
+    }
+
+    public static function updateBulkTransaction($webhookResponse, $transactionModel, $pgResponse, $status) 
+    {
+        try {
+
+            $transStatus = BulkTransaction::TYPE_STATUS_FAILED;
+            if ($status == BulkTransaction::PAYMENT_SUCCESS) {
+                $transStatus = BulkTransaction::TYPE_STATUS_PAID;
+                $transactionModel->is_consumed = BulkTransaction::IS_CONSUMED_YES;
+            }
+            
+            $transactionModel->status = $transStatus;
+            if (in_array($webhookResponse->pg_type,[Transaction::PAYMENT_TYPE_UBI, Transaction::PAYMENT_TYPE_HDFC, Transaction::PAYMENT_TYPE_IHDFC])) {
+                $transactionModel->response_amount = !empty($responseParams['amount']) ? $responseParams['amount'] : NULL;
+                $transactionModel->gateway_id = !empty($responseParams['mihpayid']) ? $responseParams['mihpayid'] : NULL;
+                $transactionModel->failed_msg = !empty($responseParams['error_Message']) ? $responseParams['error_Message'] : NULL;
+            }
+
+            if ($webhookResponse->pg_type === Transaction::PAYMENT_TYPE_BOI) {
+                $transactionModel->response_amount = !empty($pgResponse['amount']) ? $pgResponse['amount'] : NULL;
+                $transactionModel->gateway_id = !empty($pgResponse['sabpaisaTxnId']) ? $pgResponse['sabpaisaTxnId'] : NULL;
+                $transactionModel->failed_msg = !empty($pgResponse['status']) ? $pgResponse['status'] : NULL;
+                if (isset($pgResponse['statusCode']) && isset($pgResponse['status']) && in_array($pgResponse['statusCode'], [Transaction::BOI_STATUS_FAILED_CODE, Transaction::BOI_STATUS_SUCCESS_CODE]) && in_array($pgResponse['status'], [Transaction::BOI_STATUS_FAILED, Transaction::BOI_STATUS_SUCCESS])) {
+                    $appModule = $pgResponse['udf6'] ?? StudentFee::MODULE_REGISTRATION;
+                    $paymentMethod = $pgResponse['udf7'] ?? StudentFee::PAYMENT_MODE_BOI;
+                    $dataParams = ['paymentMethod' => $paymentMethod];
+                    $dataParams['appModule'] = $appModule;
+                    $obj = new \components\SabPaisa($dataParams);
+                    $obj->acknowledgePayment($transactionModel->transaction_id);
+
+                }
+                if ($pgResponse['status'] == Transaction::BOI_STATUS_CHALLAN_GENERATED || $pgResponse['status'] == Transaction::BOI_STATUS_CHALLAN_INITIATED) {
+                    $transStatus = Transaction::TYPE_STATUS_PENDING;
+                }
+            }
+            
+            if ($transactionModel->save()) {
+                if ($transactionModel->status == BulkTransaction::TYPE_STATUS_PAID) {
+                    //After Success Payment Perform some action
+                    BulkTransaction::updateAfterPaymentSuccess($transactionModel);
+                }
+            }
+
+        }
+        catch (\Exception $ex) {
+            \Yii::error("Oops! During payment gateway raise error. Please find below error : " . $ex->getMessage());
+        }
+    }
+  
+}
