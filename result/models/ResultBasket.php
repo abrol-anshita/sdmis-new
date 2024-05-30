@@ -457,8 +457,15 @@ class ResultBasket extends BaseResultBasket
                 $model->is_result = $flag;
 
                 $isSubExamAttempt = 1;
-                if (isset($resultBasket["olach$i"]) && !empty($resultBasket["olach$i"]) && ArrayHelper::isIn($resultBasket["olach$i"], $prevAttempt)) {
-                    $isSubExamAttempt = 0;
+                // if (isset($resultBasket["olach$i"]) && !empty($resultBasket["olach$i"]) && ArrayHelper::isIn($resultBasket["olach$i"], $prevAttempt)) {
+                //     $isSubExamAttempt = 0;
+                // }
+                // check if it is 1 or null in exam_on_demand table
+                // if TH 1 to 7 is AB then is_sub_exam_attempt should be 0
+
+                $resp = $this->updateStudentSubjectResult($resultModel, $model->subject_code, $result_category);
+                if ($resultModel->type == Result::RESULT_TYPE_ONDEMAND) {
+                    
                 }
 
                 $model->is_sub_exam_attempt = $isSubExamAttempt;
@@ -466,7 +473,7 @@ class ResultBasket extends BaseResultBasket
                     throw new \components\exceptions\AppException(\components\Helper::convertModelErrorsToString($model->errors));
                 }
                 
-                $this->updateStudentSubjectResult($resultModel, $model->subject_code, $result_category);
+                // $this->updateStudentSubjectResult($resultModel, $model->subject_code, $result_category);
             
             }
             catch (\Exception $ex) {
@@ -531,6 +538,9 @@ class ResultBasket extends BaseResultBasket
                 $studentExamSubject->is_appear = 1;
                 $studentExamSubject->save();
             }
+
+            return $studentExamSubject;
+
         } elseif ($resultModel->type == Result::RESULT_TYPE_ONDEMAND) {
             if ($resultModel->exam_month == \common\models\Block::EXAM_BLOCK_1CODE) {
                 $blockCode = \common\models\Block::BLOCK_1CODE;
@@ -539,12 +549,16 @@ class ResultBasket extends BaseResultBasket
             }
             list($confirmFromDate, $confirmToDate) = self::getOnDemandDateRange($resultModel->exam_year, $resultModel->exam_month);
             
+            // attendance column should be 1 or null
             $examOnDemand = \common\models\ExamOnDemand::findByStudentId($student['id'], ['subjectCode' => $subjectCode, 'academicYearCode' => $resultModel->exam_year, 'confirmFromDate' => $confirmFromDate, 'confirmToDate' => $confirmToDate, 'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT]);
 
             if ($examOnDemand) {
                 $examOnDemand->is_appear = 1;
                 $examOnDemand->save();
             }
+
+            return $examOnDemand;
+            
         }
 
     }
