@@ -26,7 +26,16 @@
                                             </li>
                                         </ul>
                                 </li>
-                                <li><a href="editorial-board.php">Editorial Board</a></li>
+                                <li class="dropdown"><a href="javascript:;">Editorial Board</a>
+                                    <ul class="sub-menu"> 
+                                        <li>
+                                             <a href="advisory-board.php">Advisory Board</a>
+                                        </li>
+                                        <li>
+                                             <a href="editorial-board.php">Editorial Board</a>
+                                        </li>
+                                    </ul>
+                                </li>
                                 <li><a href="guidelines-authors.php">Authors’ Guidelines</a></li>
                                 <li><a href="issues.php">Issues</a></li>
                                 <li><a href="announcement.php">Announcement</a></li>
