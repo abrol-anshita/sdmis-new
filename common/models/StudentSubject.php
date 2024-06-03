@@ -310,7 +310,7 @@ class StudentSubject extends BaseStudentSubject
         }
         
         $rawSql = $modelAQ->createCommand()->getRawSql();
-       // echo $rawSql;exit;
+       //echo $rawSql;exit;
         if($rawSql == 'SELECT `student_subject`.* FROM `student_subject`'){
             throw new \components\exceptions\AppException('Student Subject Model parameter empty case.');
         }
