@@ -23,6 +23,7 @@ class LocateStudyCenter extends Model
     public $renewal_to_date;
     public $accreditation_from_date;
     public $accreditation_to_date;
+    public $study_medium_code;
 
     /**
      * {@inheritdoc}
@@ -30,7 +31,7 @@ class LocateStudyCenter extends Model
     public function rules()
     {
         return [
-            [['country_code', 'state_code', 'regional_code','district_code', 'stream_code', 'study_center_type', 'category', 'status'], 'integer'],
+            [['country_code', 'state_code', 'regional_code','district_code', 'stream_code', 'study_center_type', 'category', 'status','study_medium_code'], 'integer'],
             [['code'], 'string', 'max' => 6],
             [['renewal_from_date','renewal_to_date','accreditation_from_date','accreditation_to_date'], 'safe']
 
