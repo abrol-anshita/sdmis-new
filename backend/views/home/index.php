@@ -146,10 +146,14 @@ else {
                                             </div>
                                             <div class="adm-c-counter__wrapper-item__bottom">
                                                 <aside class="adm-c-counter__wrapper-item__bottom-ls">
-                                                    <a href="<?=  '/study-center/other-login?guid=' . $studyCenterModel['guid']?>" class="adm-c-counter__wrapper-item__cat-txt">Click Here</a>
-                                                    <div class="adm-c-counter__wrapper-item__count"><?= $totalPaidStudents ?></div>
+                                                    <a href="<?='/study-center/other-login?guid=' . $studyCenterModel['guid'].'&link=1'?>" class="adm-c-counter__wrapper-item__cat-txt" style="font-size: 16px; color: #2dad83">Apply</a>
                                                 </aside>
                                             </div>  
+                                            <div class="adm-c-counter__wrapper-item__bottom">
+                                                <aside class="adm-c-counter__wrapper-item__bottom-ls">
+                                                    <a href="<?='/study-center/other-login?guid=' . $studyCenterModel['guid'].'&link=2'?>" class="adm-c-counter__wrapper-item__cat-txt" style="font-size: 16px; color: #2dad83">Eservice History</a>
+                                                </aside>
+                                            </div> 
                                         </div>
                                     </div>
                                     <div class="col-12 col-sm-6 col-md-4">
@@ -174,7 +178,7 @@ else {
                                             <?php if ($studyCenterModel['is_fee_required'] == 1 && date('Y-m-d', strtotime('+90 days')) > $studyCenterModel['accreditation_expiry_date']): ?>
                                             <div class="adm-c-counter__wrapper-item__bottom">
                                                 <aside class="adm-c-counter__wrapper-item__bottom-ls">
-                                                    <a href="<?='/study-center/other-login?guid=' . $studyCenterModel['guid']?>" class="adm-c-counter__wrapper-item__cat-txt" style="font-size: 16px; color: #2dad83">Click Here to Renew</a>
+                                                    <a href="<?='/study-center/other-login?guid=' . $studyCenterModel['guid'].'&link=1'?>" class="adm-c-counter__wrapper-item__cat-txt" style="font-size: 16px; color: #2dad83">Click Here to Renew</a>
                                                 </aside>
                                             </div>
                                             <?php endif; ?>

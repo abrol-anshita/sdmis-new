@@ -966,12 +966,18 @@ class StudyCenterController extends AdminController
         ]);
     }
     
-    public function actionOtherLogin($guid)
+    public function actionOtherLogin($guid, $link)
     {
         if (!Yii::$app->user->can(AuthItem::OTHER_LOGIN)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         try {
+            if($link == 1){
+                $url = 'home/eservices';
+            }
+            if($link == 2){
+                $url = 'home/eservice-history';
+            }
             $studyCentreModel = $this->findByModel($guid);
             $valid = time() + (5 * 60); //5 min
             $token = md5(Yii::$app->security->generateRandomString(32)) . '_' . $valid;
@@ -983,7 +989,8 @@ class StudyCenterController extends AdminController
             $code = $secObj->getData();
             // $code = urlencode($code);
             $code = strtr($code, '+/=', '._-');
-            $redirectUrl =  Yii::$app->params['examDomain'] . '/auth/sso-login?otp=' . $token.'&code='.$code;
+            $redirectUrl =  Yii::$app->params['examDomain'] . '/auth/sso-login?otp=' . $token.'&code='.$code.'&url='.$url;
+            echo $redirectUrl;exit;
             //$redirectUrl =  'http://dev.exam-portal-admin.com' . '/auth/sso-login?otp=' . $token.'&code='.$studyCentreModel ->code;
             return $this->redirect($redirectUrl);
         } catch (Exception $e) {
