@@ -57,7 +57,7 @@ class RegistrationController extends AppController
                 'only' => ['home', 'basic-detail', 'study-center', 'document-upload', 'review', 'exam-dates', 'book-exam-date', 'exam', 'exam-registration'],
                 'rules' => [
                     [
-                        'actions' => ['home', 'basic-detail', 'exam', 'exam-registration'],
+                        'actions' => ['home', 'basic-detail', 'exam', 'exam-registration','get-study-medium'],
                         'allow' => true,
                         'roles' => ['?'],
                     ],
@@ -1527,6 +1527,11 @@ class RegistrationController extends AppController
             if ($model->accreditation_to_date) {
                 $params['accreditationToDate'] = $model->accreditation_to_date;
             }
+
+            if ($model->study_medium_code) {
+                $params['joinWithStudyCenterMedium'] = 'innerJoin';
+                $params['medium'] = $model->study_medium_code;
+            }
             
             if (!empty($model->stream_code)) {
                 if (strlen($model->stream_code) > 1) {
@@ -2664,6 +2669,38 @@ class RegistrationController extends AppController
     private function bruteForceCheck()
     {           
         return Yii::$app->session->get('bruteForce') >= $this->attempts;
+    }
+
+    public function actionGetStudyMedium()
+    {
+        if (!Yii::$app->request->isAjax) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
+        }
+
+        $aiCodeEnc = Yii::$app->request->post('code');
+        if (!isset($aiCodeEnc) || empty($aiCodeEnc)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
+        }
+        $aiCode = Security::cryptoAesDecrypt($aiCodeEnc, Yii::$app->params['hashKey']);
+
+        $studyCentreModel = StudyCenter::findByCode($aiCode,[
+            'isActive' => ModelCache::IS_ACTIVE_YES,
+        ]);
+
+        $studyMediums = \common\models\StudyCenterMedium::findByStudyCenterId($studyCentreModel['id'], [
+            'forceCache' => TRUE,
+            'resultCount' => ModelCache::RETURN_ALL,
+            'mediumName' => true,
+            'selectCols' =>array('study_center_id', 'study_medium_code', 'medium.name')
+        ]);
+        $list = [];
+        foreach ($studyMediums as $key => $medium) {
+            $list[$medium['study_medium_code']] = $medium['name'];
+        }
+        
+        $template = $this->renderPartial('/api/_dropdown.php', ['dropdownArr' => $list, 'prompt' => 'Select Study Medium']);
+        return \components\Helper::outputJsonResponse(['success' => 1, 'template' => $template]);
+        
     }
 
 }

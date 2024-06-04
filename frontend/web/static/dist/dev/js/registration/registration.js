@@ -474,6 +474,7 @@ RegistrationController.CreateUpdate = (function ($) {
         locateStudyCenter();
         updateReviewFormUrl();
         updateOnDemandFormUrl();
+        getStudyMedium();
 
         var studentData;
         
@@ -815,6 +816,32 @@ RegistrationController.CreateUpdate = (function ($) {
                         form.submit();
                     }
                 }
+            });
+        });
+    }
+
+    function getStudyMedium()
+    {
+        $('.js-ai-code').on('blur', function (e){
+            e.preventDefault();
+            var elem = $(this);
+            var code = ($('.js-ai-code').val()).toString();;
+            
+            var encryptedCode = CryptoJS.AES.encrypt(code, encriptionKey).toString();
+            
+            $.ajax({type: 'post',
+                url: '/registration/get-study-medium',
+                data: {
+                    code: encryptedCode, 
+                    _csrf: yii.getCsrfToken()
+                },
+                success: function (data) {
+                    if (data != "") {
+                        $('.js-study-medium').html(data.template);
+                        $(".js-study-medium").trigger("chosen:updated");
+                    }
+                },
+                
             });
         });
     }
