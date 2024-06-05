@@ -475,6 +475,9 @@ RegistrationController.CreateUpdate = (function ($) {
         updateReviewFormUrl();
         updateOnDemandFormUrl();
         getStudyMedium();
+        examFeeInstructions();
+        changeInstructionsLanguage();
+        instructionsCheckBox();
 
         var studentData;
         
@@ -843,6 +846,43 @@ RegistrationController.CreateUpdate = (function ($) {
                 },
                 
             });
+        });
+    }
+    function examFeeInstructions()
+    {
+        $('.js-exam-fee').on('click', function (e){
+            e.preventDefault();
+            $('#feeImageModal').modal('show');
+        });
+    }
+
+    function changeInstructionsLanguage()
+    {
+        $('.js-view-hindi').on('click', function (e){
+            e.preventDefault();
+            $('.js-view-english-file').addClass('hide');
+            $('.js-view-hindi-file').removeClass('hide');
+            $('.js-view-hindi').addClass('hide');
+            $('.js-view-english').removeClass('hide');
+        });
+
+        $('.js-view-english').on('click', function (e){
+            e.preventDefault();
+            $('.js-view-english-file').removeClass('hide');
+            $('.js-view-hindi-file').addClass('hide');
+            $('.js-view-hindi').removeClass('hide');
+            $('.js-view-english').addClass('hide');
+        });
+    }
+
+    function instructionsCheckBox(){
+        $(".js-readInstructions").on('click', function (e) {
+            var elem = $(".js-readInstructionsContainer");
+            if(this.checked) {
+                elem.removeClass('hide');
+            }else{
+                elem.addClass('hide');
+            }
         });
     }
     

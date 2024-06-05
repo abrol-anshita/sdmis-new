@@ -2174,8 +2174,12 @@ class RegistrationController extends AppController
 
     public function actionExam()
     {
+        if(!Yii::$app->session->has('exam_fee_notification') && (!Yii::$app->session['exam_fee_notification'])){
+            throw new \components\exceptions\AppException('Oops!! Invalid Request');
+        }
         $activeExamBlock = BlockDate::getActiveExamBlock(Stream::STREAM_1CODE);
         if (empty($activeExamBlock)) {
+            Yii::$app->session->remove('exam_fee_notification');
             throw new \components\exceptions\AppException('Oops!! Exam Fee is closed');
         }
         
@@ -2186,6 +2190,8 @@ class RegistrationController extends AppController
         $model->scenario = RegistrationForm::SCENARIO_EXAM_REGISTRATION;
         Yii::$app->session->remove('enrollmentNo');
         if (Yii::$app->request->isPost) {
+            Yii::$app->session->remove('exam_fee_notification');
+            
             $model->load(Yii::$app->request->post());
 //            $publicExamResult = \common\models\StudentSubjectRecheck::getResult($model->enrolment_no, true, false);
 //            if (empty($publicExamResult['data'])) {
