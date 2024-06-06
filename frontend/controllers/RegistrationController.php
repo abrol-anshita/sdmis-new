@@ -2190,7 +2190,7 @@ class RegistrationController extends AppController
         $model->scenario = RegistrationForm::SCENARIO_EXAM_REGISTRATION;
         Yii::$app->session->remove('enrollmentNo');
         if (Yii::$app->request->isPost) {
-            Yii::$app->session->remove('exam_fee_notification');
+            
             
             $model->load(Yii::$app->request->post());
 //            $publicExamResult = \common\models\StudentSubjectRecheck::getResult($model->enrolment_no, true, false);
@@ -2202,9 +2202,11 @@ class RegistrationController extends AppController
             ]);
 
             if ($result['status'] == 0 && !empty($result['studentGuid'])) {
+                Yii::$app->session->remove('exam_fee_notification');
                 return $this->redirect(['/home/pay-exam-fee', 'guid' => $result['studentGuid']]);
             }
             if ($result['status'] == 1) {
+                Yii::$app->session->remove('exam_fee_notification');
                 Yii::$app->session->set('enrollmentNo', $model->enrolment_no);
                 return $this->redirect(['exam-registration', 'type' => Student::EXAM_REGISRTATION]);
             }
