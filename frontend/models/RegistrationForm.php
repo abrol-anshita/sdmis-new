@@ -2335,15 +2335,17 @@ class RegistrationForm extends \yii\base\Model
                 //     // }
                 //     continue;
                 // }
-                if (empty($subjects)) {
-                    continue;
-                }
-                if (!is_array($subjects)) {
-                    $mainSubjectCount[] = $subjects;
-                } else {
-                    foreach ($subjects as $subjectCode) {
-                        if (!empty($subjectCode)) {
-                            $mainSubjectCount[] = $subjectCode;
+                // if (empty($subjects)) {
+                //     continue;
+                // }
+                if (!empty($subjects)) {
+                    if (!is_array($subjects)) {
+                        $mainSubjectCount[] = $subjects;
+                    } else {
+                        foreach ($subjects as $subjectCode) {
+                            if (!empty($subjectCode)) {
+                                $mainSubjectCount[] = $subjectCode;
+                            }
                         }
                     }
                 }

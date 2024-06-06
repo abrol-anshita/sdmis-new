@@ -241,6 +241,7 @@ class CourseGroup extends BaseCourseGroup
         foreach ($courseGroupModels as $key => $courseGroupModel) {
             $list[$courseGroupModel['id']]['name'] = $courseGroupModel['name'];
             $list[$courseGroupModel['id']]['maxLimit'] = $courseGroupModel['max_limit'];
+            $list[$courseGroupModel['id']]['minLimit'] = $courseGroupModel['min_limit'];
             $list[$courseGroupModel['id']]['is_trade'] = $courseGroupModel['is_trade'];
             if(isset($courseGroupModel['courseName'])){
                 $list[$courseGroupModel['id']]['courseName'] = $courseGroupModel['courseName'];
