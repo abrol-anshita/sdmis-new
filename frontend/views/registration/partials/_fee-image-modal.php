@@ -133,14 +133,13 @@ use yii\helpers\Url;
             <div class="modal-header" style="padding: 27px;"> 
                 <label>
                     <input id="declaration" class="js-readInstructions" name="inst_read_checkbox" value="1" type="checkbox">
-                    <span for="RememberMe">I agree, I have read whole Instructions.</span>
+                    <span for="RememberMe">By clicking here, I state that I have read and understood the criteria.</span>
                 </label>
             </div>
             <div class="modal-footer hide js-readInstructionsContainer">
                 <?php Yii::$app->session->set('exam_fee_notification', true); ?>
-                <a href="<?= Url::toRoute(['/registration/exam']); ?>" class="button grey small">ok</a>
                 <button type="button" class="button grey small" data-dismiss="modal">Cancel</button>
-                
+                <a href="<?= Url::toRoute(['/registration/exam']); ?>" class="button grey small">Proceed</a>
             </div>
         </div>
     </div>
