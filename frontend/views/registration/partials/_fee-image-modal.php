@@ -132,7 +132,7 @@ use yii\helpers\Url;
             
             <div class="modal-header" style="padding: 27px;"> 
                 <label>
-                    <input id="declaration" class="js-readInstructions" name="inst_read_checkbox" value="1" type="checkbox">
+                    <input id="declaration" class="js-readInstructions" name="inst_read_checkbox" value="1" type="checkbox" autocomplete="off">
                     <span for="RememberMe">By clicking here, I state that I have read and understood the criteria.</span>
                 </label>
             </div>
