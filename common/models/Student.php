@@ -5651,9 +5651,9 @@ class Student extends BaseStudent implements IdentityInterface
         if($studentModel->is_exam_fee == Student::EXAM_FEE_DURATION_EXPIRED){
             throw new \components\exceptions\AppException($msg . 'Duration Expired');
         }
-        if($studentModel->is_exam_fee == Student::EXAM_FEE_MCASE){
-            throw new \components\exceptions\AppException($msg . "You don't have minimum 2 years gap between passing 10th and 12th. You can apply only for maximum 4 subjects");
-        }
+//        if($studentModel->is_exam_fee == Student::EXAM_FEE_MCASE){
+//            throw new \components\exceptions\AppException($msg . "You don't have minimum 2 years gap between passing 10th and 12th. You can apply only for maximum 4 subjects");
+//        }
         if($studentModel->is_exam_fee == Student::EXAM_FEE_STREAM){
             throw new \components\exceptions\AppException($msg .'Stream 3, 4: You are not registered for Public Exams');
         }
