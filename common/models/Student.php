@@ -3218,9 +3218,9 @@ class Student extends BaseStudent implements IdentityInterface
         }
         
         // Temporariy added for RW Result Declared students
-        if ($studentModel['is_exam_fee'] == Student::EXAM_FEE_WO_LATE) {
-            return false;
-        }
+//        if ($studentModel['is_exam_fee'] == Student::EXAM_FEE_WO_LATE) {
+//            return false;
+//        }
         
         elseif (self::isEligibleForExam($studentId)) {
             return true;
@@ -4125,19 +4125,19 @@ class Student extends BaseStudent implements IdentityInterface
                     'blockCode' => $studentModel['block_code'],
                     'academicYearCode' => $studentModel['academic_year_code'],
         ]);
-        
+
         $currentDate = date('Y-m-d');
         if (empty($blockDateModel)) {
             return false;
         }
         // echo '<pre>'; print_r($blockDateModel);die('ssd');
         if(!empty($params) && $params['publicExam'] == true){
-//            $activeExamBlock = \common\models\BlockDate::getActiveExamBlock(\common\models\Stream::STREAM_1CODE);
-//            if(empty($activeExamBlock)){
-//                return false;
-//            }
-            $activeExamBlock['academicYearCode'] = 2024;
-            $activeExamBlock['blockCode'] = 11;
+            $activeExamBlock = \common\models\BlockDate::getActiveExamBlock(\common\models\Stream::STREAM_1CODE);
+            if(empty($activeExamBlock)){
+                return false;
+            }
+//            $activeExamBlock['academicYearCode'] = 2024;
+//            $activeExamBlock['blockCode'] = 11;
             $yearfrom = substr($blockDateModel['exam_valid_from'], 0, 4);
             $dateMonthfrom = substr($blockDateModel['exam_valid_from'], -5);
             $yearUpto = substr($blockDateModel['exam_valid_upto'], 0, 4);

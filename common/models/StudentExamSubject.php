@@ -119,7 +119,6 @@ class StudentExamSubject extends BaseStudentExamSubject
                     Stream::STREAM_2CODE])) {
             return false;
         }
-       
         if ($studentModel['is_result'] == Student::IS_RESULT_BLOCKED_YES) {
             return false;
         }
