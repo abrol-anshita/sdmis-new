@@ -7,6 +7,8 @@ use common\models\Block;
 use common\models\AcademicYear;
 use common\models\StudentExamSubject;
 use common\models\Student;
+
+$this->registerJs('RegistrationController.createUpdate();');
 ?>
 
 <nav class="navigation__wrapper">
@@ -496,7 +498,7 @@ use common\models\Student;
                                                                                         </li> -->
                                             <?php if (Yii::$app->student->isGuest): ?>
                                                 <li class="">
-                                                    <a href="<?= Url::toRoute(['/registration/exam']); ?>"> 
+                                                    <a href="javascript:;" class="js-exam-fee"> 
                                                         Pay Exam Fee - <?= \Yii::$app->params['public.exam.label'] ?> 
 <!--                                                         Pay Exam Fee - Oct/Nov 2023 (RL Cases)-->
                                                     </a>
@@ -840,3 +842,4 @@ use common\models\Student;
         </div>
     </div>
 </div>
+<?= $this->render('_fee-image-modal.php'); ?>
