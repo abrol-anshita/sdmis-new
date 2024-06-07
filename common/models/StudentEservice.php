@@ -196,7 +196,7 @@ class StudentEservice extends BaseStudentEservice
                     $model->eservice_id = $val->eservice_id;
                     $model->student_id = $val->student_id;
                     $model->updated_details = isset($val->updated_details) ? $val->updated_details : '';
-                    $model->previous_details = isset($val->previous_details) ?  json_encode($val->previous_details) : '';
+                    $model->previous_details = isset($val->previous_details) ?  $val->previous_details : '';
                     $model->media_id = isset($val->media_id) ? $val->media_id : '';
                     $model->previous_media_id = isset($val->previous_media_id) ? $val->previous_media_id : '';
                     $model->comments = isset($val->comments) ? $val->comments : '';
@@ -361,27 +361,30 @@ class StudentEservice extends BaseStudentEservice
 
     public static function changeSubjects($model, $studentId)
     {
+       
         //Find Previous Subject and Update, if eligible for Change otherwise throws error
         $params = [
             'resultCount' => ModelCache::RETURN_ONE,
             'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
             'subjectCode' => $model->previous_details
         ];
-
-        if ($model->comments == StudentSubject::IS_RESULT_PASS) {
+        $studentSubject = StudentSubject::findByStudentId($studentId, $params);
+        
+        if (empty($studentSubject)) {
+             throw new \components\exceptions\AppException("Previous Subject Details not exist!!", 403);
+        }
+        
+        if ($studentSubject->result == StudentSubject::IS_RESULT_PASS) {
             throw new \components\exceptions\AppException("Not Eligible, Already passed the subject!!", 403);
         }
 
-        if ($model->comments == StudentSubject::IS_ATTEMPTED) {
+        if ($studentSubject->result == StudentSubject::IS_ATTEMPTED) {
             throw new \components\exceptions\AppException("Not Eligible, Applied for Exam!!", 403);
         }
 
-        if ($model->comments == StudentSubject::IS_BLOCKED) {
+        if ($studentSubject->result == StudentSubject::IS_BLOCKED) {
             throw new \components\exceptions\AppException("Not Eligible, Result Withheld!!", 403);
         }
-
-        $studentSubject = StudentSubject::findByStudentId($studentId, $params);
-        
         
         if ($studentSubject->result == StudentSubject::IS_RESULT_PASS || $studentSubject->result == StudentSubject::IS_ATTEMPTED) {
             throw new \components\exceptions\AppException("Not Eligible for change of Subject!!", 403);

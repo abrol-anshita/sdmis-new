@@ -12,6 +12,12 @@ $this->title = 'Online Admission-NIOS';
 $this->registerJs('RegistrationController.createUpdate();');
 $studentModel = Yii::$app->student->identity;
 $courseGroups = CourseGroup::getCourseGroupDropDown($studentModel->course_code);
+
+//vocational subjects are only for stream 1 students
+if($studentModel->stream_code != Stream::STREAM_1CODE){
+    unset($courseGroups[CourseGroup::SEC_VOCATIONAL_GROUP]);
+    unset($courseGroups[CourseGroup::SR_SEC_VOCATIONAL_GROUP]);
+}
 $yesNo = frontend\models\RegistrationForm::getYesNO();
 $specialCategories = [Student::SPECIAL_CATEGORY_ITI,
                      Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY,
@@ -52,6 +58,10 @@ if(in_array($studentModel->is_special_category,$agniveerCategories)){
     }
    // print_r($cgparams);exit;
     $courseGroups = CourseGroup::getCourseGroupDropDown($studentModel->course_code, $cgparams);
+}
+
+if($studentModel->part_admission == Student::IS_PART_ADMISSION_YES || $studentModel->persuing_pilot_licence == Student::IS_PILOT_YES){
+    unset($yesNo[1]);
 }
 
 ?>

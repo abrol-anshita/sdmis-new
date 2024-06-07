@@ -5,6 +5,9 @@ namespace common\models;
 use Yii;
 use common\models\base\DashboardNotification as BaseDashboardNotification;
 use common\models\base\DashboardNotificationDetail;
+use common\models\caching\ModelCache;
+use Exception;
+use yii\console\ExitCode;
 
 /**
  * Description of DashboardNotification
@@ -297,5 +300,44 @@ class DashboardNotification extends BaseDashboardNotification
                 $this->payStatus = $dashboardNotificationDetail->pay_status;
             }
         }
+    }
+
+    public static function saveStudyCenterMonthlyRenewalReminder($studyCenter) 
+    {
+        try {
+            $listType = ListType::findByListType(ListType::DASH_NOTIFICATION, ['resultCount' => ModelCache::RETURN_ONE]);
+        
+            $dashboardNotification = new DashboardNotification();
+            $dashboardNotification->category_id = $listType['id'];
+
+            if ($studyCenter['category'] == StudyCenter::CATEGORY_ACADEMIC) {
+                $dashboardNotification->type = self::TYPE_AI;
+                $dashboardNotification->ai = [$studyCenter['id']];
+            } elseif ($studyCenter['category'] == StudyCenter::CATEGORY_VOCATIONAL) {
+                $dashboardNotification->type = self::TYPE_AVI;
+            } elseif ($studyCenter['category'] == StudyCenter::CATEGORY_OBE) {
+                $dashboardNotification->type = self::TYPE_AA;
+            }
+            $dashboardNotification->title = 'Dear Study Centre, Your renewal fee is pending on ' . date('d-M-Y') . '. You are requested to pay the renewal fee on or before date ' . date('d-M-Y') . ' from your dashboard on the NIOS portal. Late fee will be charged as per norms after the due date.';
+            $dashboardNotification->start_date = date('Y-m-d');
+            $dashboardNotification->end_date = date('Y-m-d', strtotime('+30 days'));
+            $dashboardNotification->external_link = Yii::$app->params['adminDomain'].'/modules/study-center/renewal';
+            // print_r($dashboardNotification); die;
+            if ($dashboardNotification->save()) {
+                $dashboardNotificationDetailModel = new DashboardNotificationDetail();
+                $dashboardNotificationDetailModel->notification_id = $dashboardNotification->id;
+                $dashboardNotificationDetailModel->reference_type = $dashboardNotification->type;
+                $dashboardNotificationDetailModel->reference_id = $studyCenter['id'];
+                $dashboardNotificationDetailModel->created_by = Yii::$app->user->id;
+                if(!$dashboardNotificationDetailModel->save()) {
+                    return false;
+                }
+                return true;
+            }
+            return false;
+        } catch (Exception $e) {
+            echo $e->getMessage();
+        }
+        
     }
 }

@@ -64,6 +64,7 @@ class AuthItem extends BaseAuthItem
     const ROLE_SPOT_EVALUATION_CENTRE = 'SPOT_EVALUATION_CENTRE';
     const ROLE_DEV = 'DEV';
     const ROLE_STUDY_CENTER_PROJECT = 'STUDY_CENTER_PROJECT';
+    const ROLE_RESULT_MANAGER = 'ROLE_RESULT_MANAGER';
 
     const IS_SYSTEM_NO = 0;
     const IS_SYSTEM_YES = 1;
@@ -2013,6 +2014,60 @@ class AuthItem extends BaseAuthItem
         }
 
         return $roleAuthMapping;
+    }
+
+    public static function rolesArr()
+    {
+        return [
+            self::ROLE_EXAMCENTER => 'Exam Center',
+            self::ROLE_REGIONALCENTER =>'Regional Center',
+            self::ROLE_SUBADMIN => 'Sub Admin',
+            self::ROLE_EXAMINER =>  'Examiner',
+            self::ROLE_ACCOUNTANT => 'Accountant',
+            self::ROLE_MPDD => 'MPDD',
+            self::ROLE_VERIFIER => 'RC Checker',
+            self::ROLE_MAKER => 'RC Maker',
+            self::ROLE_ONDEMAND_MAKER => 'On Demand Maker',
+            self::ROLE_ONDEMAND_CHECKER => 'On Demand Checker',
+            self::ROLE_CSCWALLETMIS => 'CSC WALLET MIS',
+            self::ROLE_STUDYCENTER => 'Study Center',
+            self::ROLE_NEPIA_MAKER => 'Nepia Maker',
+            self::ROLE_NEPIA_CHECKER => 'Nepia Checker',
+            self::ROLE_PUBLIC_EXAM_CENTER => 'Public Exam Center',
+            self::ROLE_RC_EXAM_CENTER => 'RC Exam Center',
+            self::ROLE_EDP_VIEW => 'EDP View',
+            self::ROLE_STUDY_CENTER_ACCREDIATION => 'Study Center Accrediation',
+            self::ROLE_STUDENT_ESERVICE_MAKER => 'Student Eservice Maker',
+            self::ROLE_STUDENT_ESERVICE_VERIFIER => 'Student Eservice Verifier',
+            self::ROLE_RC_EXAMINATION => 'RC Examination',
+            self::ROLE_NODAL_CENTER => 'Nodal Center',
+            self::ROLE_TOC_MANAGER => 'TOC Manager',
+            self::ROLE_STUDENT_ESERVICE_VIEWER => 'Eservice Viewer',
+            self::ROLE_STUDENT_ESERVICE_APPROVER => 'Eservice Approver',
+            self::ROLE_ALL_RC_EXAMINATION => 'ALL RC Examination',
+            self::ROLE_ASST_SSS => 'Assistant SSS',
+            self::ROLE_SO_SSS => 'Section Officer SSS',
+            self::ROLE_JD_SSS => "JD SSS",
+            self::ROLE_ESVerifier_Eval => "Eval Verifier",
+            self::ROLE_ESApprover_Eval => "Eval Approver",
+            self::ROLE_ADMISSION_VERIFIER => "Admission Verifier",
+            self::ROLE_ADMISSION_APPROVER => "Admission Approver",
+            self::ROLE_COORDINATOR => "Co-ordinator",
+            self::ROLE_ACCOUNTS_MAKER => "Accounts Maker",
+            self::ROLE_PROJECT_MANAGER => "Project Manager",
+            self::ROLE_SUBJECT_EXPERT => "Subject Expert",
+            self::ROLE_MEDIA_USER => 'Media User',
+            self::ROLE_PROJECT_MANAGER_JEU => "Project Manager JEU",
+            self::ROLE_RESULT_CORRECTION_VE => "Result Correction Ve",
+            self::ROLE_DD_EVALUATION => "DD Evaluation",
+            self::ROLE_RCELL_STAFF => "RCell Staff",
+            self::ROLE_SPOT_EVALUATION_CENTRE => "Spot Evaluation Centre",
+
+            self::ROLE_DEV => "Dev",
+
+            self::ROLE_RESULT_MANAGER => 'Result Manager'
+
+        ];
     }
    
 }

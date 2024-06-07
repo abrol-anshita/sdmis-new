@@ -474,10 +474,14 @@ RegistrationController.CreateUpdate = (function ($) {
         locateStudyCenter();
         updateReviewFormUrl();
         updateOnDemandFormUrl();
+        getStudyMedium();
 
         var studentData;
         
         $(document).ready(function(){
+            // prevent click on disabled previous link tag 
+            $('a.disabled').on('click', function(e){e.preventDefault()});
+            
            var validateOtp = $('#collapseOne').data('validate-otp');
            if(!validateOtp){
                 // $('.field-registrationform-email').addClass('d-none');
@@ -508,6 +512,38 @@ RegistrationController.CreateUpdate = (function ($) {
             }
         });
         $('#registrationform-previous_qualification').trigger('change');
+
+        $('#registrationform-previous_qualification_status, #registrationform-previous_qualification').on('change', function(e){
+            var preQualStatus = $('#registrationform-previous_qualification_status').val();
+            var preQual = $('#registrationform-previous_qualification').val();
+            var courseCode = $('#registrationform-course_code').val();
+            var streamCode = $('#registrationform-stream_code').val();
+            
+            if((preQualStatus === 'undefined' || preQualStatus === '') || (courseCode === 'undefined' || courseCode === '') || (preQual === 'undefined' || preQual === '')){
+                return false;
+            }
+            if(preQualStatus == 0 && ((courseCode == 2 && preQual == 132) || (courseCode == 3 && preQual == 134)) && !$('#registrationform-part_admission').hasClass('js-partAdmission')){
+                $('#registrationform-part_admission').find('option[value=1]').remove();
+                $('#registrationform-part_admission').trigger('chosen:updated');
+                $('#registrationform-part_admission').removeClass('js-partAdmission');
+            }else if((streamCode != 2) && (preQualStatus == 1) && !$('#registrationform-part_admission').hasClass('js-partAdmission')){
+                $('#registrationform-part_admission').append('<option value="1">Yes</option>')
+                $('#registrationform-part_admission').trigger('chosen:updated');
+                $('#registrationform-part_admission').addClass('js-partAdmission');
+            }else if((streamCode == 2) && (preQualStatus == 1) && !$('#registrationform-part_admission').hasClass('js-partAdmission')){
+                $('#registrationform-part_admission').append('<option value="1">Yes</option>')
+                $('#registrationform-part_admission').find('option[value=0]').remove();
+                $('#registrationform-part_admission').trigger('chosen:updated');
+                $('#registrationform-part_admission').addClass('js-partAdmission');
+            }else if((streamCode == 2) && (preQualStatus == 0) && $('#registrationform-part_admission').hasClass('js-partAdmission')){
+                if(!$('#registrationform-part_admission').find('option[value=0]').length){
+                    $('#registrationform-part_admission').append('<option value="0">No</option>')
+                }
+                $('#registrationform-part_admission').find('option[value=1]').remove();
+                $('#registrationform-part_admission').trigger('chosen:updated');
+                $('#registrationform-part_admission').removeClass('js-partAdmission');
+            }
+        });
         
         $('#registrationform-x_board').on('change', function(){
             var val = $(this).val();
@@ -599,6 +635,7 @@ RegistrationController.CreateUpdate = (function ($) {
         
         $('#registrationform-identity_type').on('change', function () {
             var val = $(this).val();
+            $('#registrationform-identity_no').val('');
             if (val == 'other_govt_identity') {
                 $('#other-identity-name').removeClass('d-none');
             } else {
@@ -624,7 +661,28 @@ RegistrationController.CreateUpdate = (function ($) {
 //                userInteracted = true;
 //                document.getElementById('audioplayer1').play();
 //            }                
-//        });        
+//        });       
+   
+            $(".from__date").datepicker({
+                format: 'dd-mm-yyyy',
+                autoclose: true
+            }).on('changeDate', function(selected) {
+                var startDate = new Date(selected.date.valueOf());
+                $('.to__date').datepicker('setStartDate', startDate);
+            }).on('clearDate', function(selected) {
+                $('.to__date').datepicker('setStartDate', null);
+            });
+       
+        
+            $(".to__date").datepicker({
+                format: 'dd-mm-yyyy',
+                autoclose: true
+            }).on('changeDate', function(selected) {
+                var endDate = new Date(selected.date.valueOf());
+                $('.from__date').datepicker('setEndDate', endDate);
+            }).on('clearDate', function(selected) {
+                $('.from__date').datepicker('setEndDate', null);
+            });      
     };
     
     function checkAdmissionStatus()
@@ -659,6 +717,20 @@ RegistrationController.CreateUpdate = (function ($) {
     {
         $('#stateButton').on('click', function(e){
             e.preventDefault();
+            var validAadhaar = false;
+            $formValidation = $("#StateSelection").yiiValidateForm({
+                onSuccess: function(elem, form){
+                    var identityType = $('#registrationform-identity_type').getTextValue();
+                    if(identityType === 'aadhar'){
+                        validAadhaar = RegistrationController.validateAadhaar($('#registrationform-identity_no').getTextValue());
+                    }
+                }
+            });
+            if(!$formValidation.result){
+                bootbox.alert({message:'Please fill all the valid details.'});
+                return;
+            }
+
             var form = $(this);
             var existingLearner = $('#registrationform-existing_learner').val();
             var enrollmentNo = $('#registrationform-enrolment_no').val();
@@ -700,31 +772,31 @@ RegistrationController.CreateUpdate = (function ($) {
                 }
             }
             
-            var identityType = $('#registrationform-identity_type').val();
+            var identityType = $('#registrationform-identity_type').getTextValue();
             if(identityType === 'aadhar'){
-                var uid = $('#registrationform-identity_no').val();
+                var uid = $('#registrationform-identity_no').getTextValue();
                 if(!uid){
-                    bootbox.alert('Please enter aadhar number.');
+                    bootbox.alert('Please enter aadhaar number.');
                     return;
                 }
                 if (uid.length != 12) {
-                    bootbox.alert('Aadhaar No- '+ uid +' is not invalid.');
+                    bootbox.alert('Aadhaar No- '+ uid +' is not valid.');
                     return;
                 }
-                var result = RegistrationController.validateAadhaar(uid);
-                if(result === false){
-                    bootbox.alert('Aadhaar No- '+ uid +' is not invalid.');
+                // var result = RegistrationController.validateAadhaar(uid);
+                if(validAadhaar === false){
+                    bootbox.alert('Aadhaar No- '+ uid +' is not valid.');
                     $('#registrationform-identity_no').val('');
                     return;
                 }
             }
-            if ($("#StateSelection").find(".has-error").length) {
-                bootbox.alert('Please fill the details properly.');
-                return false;
-            }
+            // if ($("#StateSelection").find(".has-error").length) {
+            //     bootbox.alert('Please fill the details properly.');
+            //     return false;
+            // }
             var message = $('#consentMessage').html();
             message += '.';
-            message += '<br> Are you sure you want to continue ?'
+            message += '<br> Are you sure you want to continue?'
             bootbox.confirm({
                 title: "Confirm",
                 message: message,
@@ -744,6 +816,32 @@ RegistrationController.CreateUpdate = (function ($) {
                         form.submit();
                     }
                 }
+            });
+        });
+    }
+
+    function getStudyMedium()
+    {
+        $('.js-ai-code').on('blur', function (e){
+            e.preventDefault();
+            var elem = $(this);
+            var code = ($('.js-ai-code').val()).toString();;
+            
+            var encryptedCode = CryptoJS.AES.encrypt(code, encriptionKey).toString();
+            
+            $.ajax({type: 'post',
+                url: '/registration/get-study-medium',
+                data: {
+                    code: encryptedCode, 
+                    _csrf: yii.getCsrfToken()
+                },
+                success: function (data) {
+                    if (data != "") {
+                        $('.js-study-medium').html(data.template);
+                        $(".js-study-medium").trigger("chosen:updated");
+                    }
+                },
+                
             });
         });
     }
@@ -817,6 +915,7 @@ RegistrationController.CreateUpdate = (function ($) {
         if($('#locatestudycenter-state_code').val()){
             $('#locatestudycenter-state_code').trigger('change');
         }
+        
     }
     function chooseExamDate() {
         
@@ -970,58 +1069,58 @@ RegistrationController.CreateUpdate = (function ($) {
     }
     function nameHint() {
         $('#registrationform-name').on('change', function () {
-            var name = $('#registrationform-name').val();
+            var name = $('#registrationform-name').getTextValue();
             name = name.split(" ");
-            $('#first-name').html(name[0]);
-            $('#middle-name').html(name[1]);
-            $('#last-name').html(name.splice(2).join(' '));
+            $('#first-name').text(name[0]);
+            $('#middle-name').text(name[1]);
+            $('#last-name').text(name.splice(2).join(' '));
         });
 
         $('#registrationform-father_name').on('change', function () {
-            var fatherName = $('#registrationform-father_name').val();
+            var fatherName = $('#registrationform-father_name').getTextValue();
             fatherName = fatherName.split(" ");
-            $('#father-first-name').html(fatherName[0]);
-            $('#father-middle-name').html(fatherName[1]);
-            $('#father-last-name').html(fatherName.splice(2).join(' '));
+            $('#father-first-name').text(fatherName[0]);
+            $('#father-middle-name').text(fatherName[1]);
+            $('#father-last-name').text(fatherName.splice(2).join(' '));
         });
         
         $('#registrationform-father_name').on('blur', function () {
-            var name = $('#registrationform-name').val();
-            var motherName = $('#registrationform-mother_name').val();
-            if(name && name.toLowerCase() == $(this).val().toLowerCase()){
+            var name = $('#registrationform-name').getTextValue();
+            var motherName = $('#registrationform-mother_name').getTextValue();
+            if(name && name.toLowerCase() == $(this).getTextValue().toLowerCase()){
                 alert('Father\'s Name can not be same as name');
                 $(this).val('');
             }
-            if(motherName && motherName.toLowerCase() == $(this).val().toLowerCase()){
+            if(motherName && motherName.toLowerCase() == $(this).getTextValue().toLowerCase()){
                 alert('Father\'s Name can not be same as Mother\'s Name');
                 $(this).val('');
             }
         });
 
         $('#registrationform-mother_name').on('change', function () {
-            var motherName = $('#registrationform-mother_name').val();
+            var motherName = $('#registrationform-mother_name').getTextValue();
             motherName = motherName.split(" ");
-            $('#mother-first-name').html(motherName[0]);
-            $('#mother-middle-name').html(motherName[1]);
-            $('#mother-last-name').html(motherName.splice(2).join(' '));
+            $('#mother-first-name').text(motherName[0]);
+            $('#mother-middle-name').text(motherName[1]);
+            $('#mother-last-name').text(motherName.splice(2).join(' '));
         });
         
         $('#registrationform-mother_name').on('blur', function () {
-            var name = $('#registrationform-name').val();
-            var fatherName = $('#registrationform-father_name').val();
-            if(name && name.toLowerCase() == $(this).val().toLowerCase()){
+            var name = $('#registrationform-name').getTextValue();
+            var fatherName = $('#registrationform-father_name').getTextValue();
+            if(name && name.toLowerCase() == $(this).getTextValue().toLowerCase()){
                 alert('Mother\'s Name can not be same as name');
                 $(this).val('');
             }
-            if(fatherName && fatherName.toLowerCase() == $(this).val().toLowerCase()){
+            if(fatherName && fatherName.toLowerCase() == $(this).getTextValue().toLowerCase()){
                 alert('Mother\'s Name can not be same as Father\'s Name');
                 $(this).val('');
             }
         });
         
         $('#registrationform-guardian_name').on('blur', function () {
-            var name = $('#registrationform-name').val();
-            if(name && name.toLowerCase() == $(this).val().toLowerCase()){
+            var name = $('#registrationform-name').getTextValue();
+            if(name && name.toLowerCase() == $(this).getTextValue().toLowerCase()){
                 alert('Guardian\'s Name can not be same as name');
                 $(this).val('');
             }
@@ -1036,30 +1135,30 @@ RegistrationController.CreateUpdate = (function ($) {
             $("#registrationform-same_as_permanent_address").val(value ? 1 : 0);
             $(this).val(value);
             if (value) {
-                $('#registrationform-correspondence_house_no').val($('#registrationform-permanent_house_no').val());
+                $('#registrationform-correspondence_house_no').val($('#registrationform-permanent_house_no').getTextValue());
                 $('#registrationform-correspondence_house_no').parent('div.form-group').addClass('disabled');
 
-                $('#registrationform-correspondence_street').val($('#registrationform-permanent_street').val());
+                $('#registrationform-correspondence_street').val($('#registrationform-permanent_street').getTextValue());
                 $('#registrationform-correspondence_street').parent('div.form-group').addClass('disabled');
 
-                $('#registrationform-correspondence_village').val($('#registrationform-permanent_village').val());
+                $('#registrationform-correspondence_village').val($('#registrationform-permanent_village').getTextValue());
                 $('#registrationform-correspondence_village').parent('div.form-group').addClass('disabled');
 
-                $('#registrationform-correspondence_state').val($('#registrationform-permanent_state').val());
+                $('#registrationform-correspondence_state').val($('#registrationform-permanent_state').getTextValue());
                 $('#registrationform-correspondence_state').closest('div.form-group').addClass('disabled');
                 $("#registrationform-correspondence_state").trigger("chosen:updated");
 
-                $('#registrationform-correspondence_district').val($('#registrationform-permanent_district').val());
+                $('#registrationform-correspondence_district').val($('#registrationform-permanent_district').getTextValue());
                 $('#registrationform-correspondence_district').closest('div.form-group').addClass('disabled');
                 $("#registrationform-correspondence_district").trigger("chosen:updated");
 
-                $('#registrationform-correspondence_pin_code').val($('#registrationform-permanent_pin_code').val());
+                $('#registrationform-correspondence_pin_code').val($('#registrationform-permanent_pin_code').getTextValue());
                 $('#registrationform-correspondence_pin_code').parent('div.form-group').addClass('disabled');
 
-                $('#registrationform-correspondence_telephone_code').val($('#registrationform-permanent_telephone_code').val());
+                $('#registrationform-correspondence_telephone_code').val($('#registrationform-permanent_telephone_code').getTextValue());
                 $('#registrationform-correspondence_telephone_code').parent('div.form-group').addClass('disabled');
 
-                $('#registrationform-correspondence_telephone_no').val($('#registrationform-permanent_telephone_no').val());
+                $('#registrationform-correspondence_telephone_no').val($('#registrationform-permanent_telephone_no').getTextValue());
                 $('#registrationform-correspondence_telephone_no').parent('div.form-group').addClass('disabled');
 
             } else {
@@ -1370,6 +1469,21 @@ RegistrationController.CreateUpdate = (function ($) {
     
     function getSendOtp() {
         $('#GenerateOTP').on('click', function () {
+            $formValidation = $('#BasicDetailForm').yiiValidateForm({
+                onlyAttributes:[
+                    'name',
+                    'father_name',
+                    'mother_name',
+                    'date_of_birth',
+                    'gender',
+                    'mobile_no',
+                    'email'
+                ],
+            });
+            if(!$formValidation.result){
+                bootbox.alert({message:'Please fill all the valid details.'});
+                return;
+            }
             
             if(genrerateOTPCounter >= 5) {
                 $.fn.General_ShowNotification({message: 'Please try again after sometime.'});
@@ -1387,15 +1501,15 @@ RegistrationController.CreateUpdate = (function ($) {
             var specialCategory = $('#registrationform-is_special_category').val();
             
             if (!name.trim() || $('#registrationform-name').closest('div.form-group').hasClass('has-error')) {
-                alert('Enter a valid Name');
+                alert('Enter valid Name');
                 return false;
             }
             if (!fname.trim() || $('#registrationform-father_name').closest('div.form-group').hasClass('has-error')) {
-                alert('Enter a valid Father\'s Name');
+                alert('Enter valid Father\'s Name');
                 return false;
             }
             if (!mname.trim() || $('#registrationform-mother_name').closest('div.form-group').hasClass('has-error')) {
-                alert('Enter a valid Mother\'s Name');
+                alert('Enter valid Mother\'s Name');
                 return false;
             }
             if (!dob.trim() || $('#registrationform-date_of_birth').closest('div.form-group').hasClass('has-error')) {
@@ -1403,17 +1517,17 @@ RegistrationController.CreateUpdate = (function ($) {
                 return false;
             }
             if (!gender.trim() || $('#registrationform-gender').closest('div.form-group').hasClass('has-error')) {
-                alert('Select Gender');
+                alert('Please select Gender');
                 return false;
             }
 
             if (!mobile.trim() || $('#registrationform-mobile_no').closest('div.form-group').hasClass('has-error')) {
-                alert('Enter a valid Mobile No');
+                alert('Enter valid Mobile No');
                 return false;
             }
 
             if (!email.trim() || $('#registrationform-email').closest('div.form-group').hasClass('has-error')) {
-                alert('Enter a valid Email');
+                alert('Enter valid Email');
                 return false;
             }
             studentData = {
@@ -2587,7 +2701,7 @@ RegistrationController.CreateUpdate = (function ($) {
             RegistrationController.deleteStudyCenters();
             RegistrationController.showAlerts();
             RegistrationController.getStateByCountry();
-            RegistrationController.getDistrictByState();
+            RegistrationController.getDistrictByState();            
         }
     };
 }(jQuery));

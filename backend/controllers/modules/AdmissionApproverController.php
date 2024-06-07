@@ -15,9 +15,12 @@ class AdmissionApproverController extends StudentController
 {
     public function beforeAction($action)
     {
-        if (!Yii::$app->user->hasAdmissionApproverRole() && !Yii::$app->user->hasModulePermission(AuthItem::MODULE_ADMISSION_APPROVER)) {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::MODULE_ADMISSION_APPROVER)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
+        // if (!Yii::$app->user->hasAdmissionApproverRole()) {
+        //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        // }
         $this->approverId = Yii::$app->user->id;
         
         return parent::beforeAction($action);

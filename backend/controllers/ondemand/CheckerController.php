@@ -15,9 +15,12 @@ class CheckerController extends StudentController
 {
     public function beforeAction($action)
     {
-        if (!Yii::$app->user->hasOnDemandMakerRole() && !Yii::$app->user->hasOnDemandCheckerRole() && !Yii::$app->user->hasModulePermission(AuthItem::MODULE_ONDEMAND_CHECKER)) {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::MODULE_ONDEMAND_CHECKER)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
+        // if (!Yii::$app->user->hasOnDemandMakerRole() && !Yii::$app->user->hasOnDemandCheckerRole()) {
+        //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        // }
         return parent::beforeAction($action);
     }
         

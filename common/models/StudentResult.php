@@ -20,11 +20,11 @@ class StudentResult extends BaseStudentResult
     const GRADE_E = 5;
     const GRADE_ABSENT = 6;
     
-    const TALENT1_CODE = 3144;
-    const TALENT2_CODE = 3148;
-    const VIRTUE1_CODE = 3146;
-    const VIRTUE2_CODE = 3147;
-    const VIRTUE3_CODE = 3145;
+    const TALENT1_CODE = 3195;
+    const TALENT2_CODE = 3199;
+    const VIRTUE1_CODE = 3197;
+    const VIRTUE2_CODE = 3198;
+    const VIRTUE3_CODE = 3196;
 
     const TALENT_POETRY = 1;
     const TALENT_SINGING = 2;

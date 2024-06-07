@@ -31,8 +31,8 @@ class UserSearch extends User
     public function rules()
     {
         return [
-            [['search', 'email'], 'string'],
-            [['role_id', 'status'], 'integer'],
+            [['role_id', 'search', 'email'], 'string'],
+            [['status'], 'integer'],
         ];
     }
 
@@ -46,8 +46,9 @@ class UserSearch extends User
     public function search($params)
     {
         $query = User::find()
-                ->innerJoin('role', 'role.id = user.role_id')
-                ->select(['user.*'])
+                // ->innerJoin('role', 'role.id = user.role_id')
+                ->innerJoin('auth_assignment', 'auth_assignment.user_id = user.id')
+                // ->select(['user.*', 'group_concat(auth_assignment.item_name) as roles'])
                 ->where('user.is_deleted = :isDeleted', [':isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO]);
 
         $dataProvider = new ActiveDataProvider([
@@ -59,8 +60,8 @@ class UserSearch extends User
                 'attributes' => [
                     'email', 'firstname','username', 'role','status',
                     'role_id' => [
-                        'asc' => ['role.name' => SORT_ASC],
-                        'desc' => ['role.name' => SORT_DESC],
+                        'asc' => ['auth_assignment.item_name' => SORT_ASC],
+                        'desc' => ['auth_assignment.item_name' => SORT_DESC],
                     ], 
             ]]
         ]);
@@ -68,7 +69,7 @@ class UserSearch extends User
         $this->load($params);
         $query->andFilterWhere([
             'status' => $this->status,
-            'role_id' => $this->role_id,
+            'auth_assignment.item_name' => $this->role_id,
             'email' => $this->email
         ]);
 
@@ -77,6 +78,8 @@ class UserSearch extends User
             ['like', 'user.lastname', $this->search],
             ['like', 'user.username', $this->search]
         ]);
+
+        // $query->groupBy(['user.id']);
 
         return $dataProvider;
     }

@@ -1,0 +1,62 @@
+<?php
+
+use yii\helpers\Url;
+use yii\helpers\Html;
+use yii\bootstrap\ActiveForm;
+use common\models\Student;
+use components\Helper;
+
+$studentModel = Yii::$app->student->identity;
+if ($studentModel->admission_type == Student::ADMISSION_TYPE_FOREIGN) {
+    $currencyRate = Yii::$app->params['exchangeRate'];
+    //$currencyRate = Helper::getCurrencyRate();
+    $inrFee = !empty($studentFees['totalFees']) && $currencyRate ? $currencyRate * $studentFees['totalFees'] : 0;
+?>
+    <div class="modal fade" id="inrPaymentModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="exampleModalLabel">Select INR Payment Gateway</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <?php if (!empty($inrFee)) : ?>
+                        <div class="is__review-section">
+                            <div class="is__review-section--title"><span class="text">Fee Details</span></div>
+                            <ul class="is__review-section__list">
+                                <li class="third">
+                                    <span class="is__review-section__list--field">Total Fees</span>
+                                    <span class="is__review-section__list--detail"><?= !empty($inrFee) ? Student::currencySign(Student::ADMISSION_TYPE_DOMESTIC) . ' ' . round($inrFee, 2) : '' ?></span>
+                                </li>
+                            </ul>
+                        </div>
+                    <?php endif; ?>
+                    <?php // if (!empty($inrFee)) : ?>
+                        <div class="is__review-section">
+                            
+                            <ul class="is__review-section__payment-mode">
+                                <?php
+                                $shuffledPGArr = \common\models\Eservice::eservicePaymentMethods();
+                                ?>
+                                <?php foreach ($shuffledPGArr as $sk => $shuffledPG) : ?>
+                                    <li class="is__form is__form__check-inc">
+                                        <div class="radio pull-left">
+                                            <label>
+                                                <input name="paymentMethod" id="exampleRadios<?= $sk ?>" value="<?= $shuffledPG ?>" type="radio">
+                                                <span for="exampleRadios<?= $sk ?>"><?= $shuffledPG ?></span>
+                                            </label>
+                                        </div>
+                                    </li>
+                                <?php endforeach; ?>
+                            </ul>
+                            <?= Html::submitButton('Pay Now', ['class' => 'button button--right-res-full button--small button--radius blue', 'id' => 'payNow','name'=> 'inr', 'value' => 1]) ?>
+                        </div>
+                    <?php // endif; // if fee cannot be calculated before form submit then ?>
+
+                </div>
+            </div>
+        </div>
+    </div>
+<?php } ?>

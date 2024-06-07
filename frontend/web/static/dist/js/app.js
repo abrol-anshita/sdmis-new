@@ -319,3 +319,53 @@ $(accordianSubMenu).on('click', function (e) {
         $(this).addClass('active').prev('.sub-sub-sub-sub-sub-sub-menu').slideToggle();
     };
 });
+
+(function ($) {
+    $.fn.getTextValue = function(){
+        var value = new DOMParser().parseFromString(this.val(), 'text/html');
+        value = (value.body.textContent || "").trim();
+        this.val(value);
+        return value;
+    }
+    $.fn.yiiValidateForm = function (options) {
+        var defaults = {
+            onlyAttributes: [], // overrides excluded Attributes
+            excludedAttributes: [],
+            onSuccess: function () {},
+            onError: function () {}
+        };
+        var $form = $(this);
+        var result = false;
+
+        var opts = $.extend({}, defaults, options);
+        var onlyAttributes = opts.onlyAttributes;
+        var excludedAttributes = opts.excludedAttributes;
+
+        var data = $form.data("yiiActiveForm");
+        var forExclusion = false;
+
+        if((!onlyAttributes.length) && excludedAttributes.length) {
+            forExclusion = true;
+        }
+        $.each(data.attributes, function(index,attribute) {
+            if( (!forExclusion && onlyAttributes.includes(attribute.name)) 
+            || (forExclusion && !excludedAttributes.includes(attribute.name))
+            || !(onlyAttributes.length || excludedAttributes.length)
+            ){
+                this.status = 3;
+            }
+        });
+        $form.yiiActiveForm("validate");
+
+        if($form.find('.has-error').length > 0){
+            if (opts.onError && typeof opts.onError === 'function') {
+                opts.onError($form);
+            }
+        } else if (opts.onSuccess && typeof opts.onSuccess === 'function') {
+            result = true;
+            opts.onSuccess($form);
+        }
+        this.result = result;
+        return this;
+    };
+}(jQuery));

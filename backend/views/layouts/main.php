@@ -47,7 +47,11 @@ use yii\helpers\Html;
             
            
     <?php endif; ?>
-
+        <style>
+            .modal.modal-overflow {
+                z-index: 9999 !important;
+            }
+        </style>
         <?php $this->head() ?>
     </head>
     <body class="themeClr-1 <?= isset($this->params['bodyClass']) ? $this->params['bodyClass'] : '' ?>">

@@ -28,10 +28,12 @@ use yii\helpers\Url;
                   <div class="field-label">Type</div>
                   <div class="field-value"><?= !empty($model->category_id) ? \common\models\ListType::getListTypeName($model->category_id) : "-"; ?></div>
                 </li>
+                <?php if (!empty($model->media)): ?>
                 <li class="adm-c-readOnly__screen__container__list">
                   <div class="field-label">Media</div>
                   <div class="field-value"><?= Html::a("<span class='fa fa-image'><span class='title'></span>", Yii::$app->amazons3->getPrivateMediaUrl($model->media->cdn_path), ['class' => 'media', 'title' => $model->media->filename, 'data-fancybox' => '']); ?></div>
                 </li>
+                <?php endif; ?>
                 <li class="adm-c-readOnly__screen__container__list">
                   <div class="field-label">Start Date</div>
                   <div class="field-value"> <?= (!empty($model->start_date)) ? date("d-m-Y", strtotime($model->start_date)) : ""; ?></div>

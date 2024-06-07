@@ -32,16 +32,20 @@ use yii\helpers\Html;
                                                 </div>
                                             </li>
                                         <?php else: ?>
-                                            
+                                            <?php 
+                                                $shuffledPGArr = \common\models\Eservice::eservicePaymentMethods();
+                                            ?>
+                                            <?php foreach($shuffledPGArr as $sk=>$shuffledPG): ?>
                                             <li class="is__form is__form__check-inc">
                                                 <div class="radio pull-left">
                                                     <label>
-                                                        <input name="paymentMethod" id="exampleRadios1" value="<?= \common\models\StudentFee::PAYMENT_MODE_UBI ?>" type="radio" checked>
-                                                        <span for="exampleRadios1">UBI</span>
+                                                        <input name="paymentMethod" id="exampleRadios<?=$sk?>" value="<?=$shuffledPG?>" type="radio">
+                                                    <span for="exampleRadios<?=$sk?>"><?=$shuffledPG?></span>
                                                     </label>
                                                 </div>
                                             </li>
-                                            <li class="is__form is__form__check-inc">
+                                            <?php endforeach; ?>
+<!--                                            <li class="is__form is__form__check-inc">
                                                 <div class="radio pull-left">
                                                     <label>
                                                         <input name="paymentMethod" id="exampleRadios4" value="<?= \common\models\StudentFee::PAYMENT_MODE_BOI ?>" type="radio">
@@ -72,7 +76,7 @@ use yii\helpers\Html;
                                                         <span for="exampleRadios2">IDBI</span>
                                                     </label>
                                                 </div>
-                                            </li>
+                                            </li>-->
                                             
                                             
                                         <?php endif;?>
@@ -80,3 +84,9 @@ use yii\helpers\Html;
                                 </div>
                             </div>
                         </div>
+
+<?= $this->render('_inr_payment_modal.php', [
+    'studentFees' => isset($eserviceFees) ? $eserviceFees : []
+]);
+// NOTE:: view already has internal condition to only render for student ADMISSION_TYPE_FOREIGN
+?>

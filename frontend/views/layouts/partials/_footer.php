@@ -37,7 +37,7 @@ use yii\helpers\Url;
             <div class="col-12">
                 <div class="footer__top">
                     <span>Headquarter :</span>
-                    National Institute of Open Schooling, A-24/25, Institutional Area, Sector - 62, NOIDA, District Gautam Budh Nagar, Uttar Pradesh - 201 309
+                    National Institute of Open Schooling, A-24/25, Institutional Area, Sector - 62, NOIDA, District Gautam Budh Nagar, Uttar Pradesh - 201309
                 </div>
             </div>
         </div>

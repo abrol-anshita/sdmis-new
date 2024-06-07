@@ -109,15 +109,24 @@ class StudyCenterController extends AdminController
             $model->school = $model->name;
             $postData = Yii::$app->request->post();
             if ($model->load($postData) && $model->validate()) {
-                $model->command_id = empty($model->command_id) ? 0 : $model->command_id;
-                $model->is_disabled = empty($model->is_disabled) ? 0 : $model->is_disabled;
-                $model->study_center_type = empty($model->study_center_type) ? 0 : $model->study_center_type;
-                $model->accreditation_date = date('Y-m-d', strtotime($model->accreditation_date));
-                if($model->save()){
-                    $this->__saveUser($model);
-                    $this->setSuccessMessage('Study center saved successfully.');
-                    return $this->redirect(\yii\helpers\Url::toRoute(['study-center/index']));
+                // $transaction = Yii::$app->db->beginTransaction();
+                try {
+                    $model->command_id = empty($model->command_id) ? 0 : $model->command_id;
+                    $model->is_disabled = empty($model->is_disabled) ? 0 : $model->is_disabled;
+                    $model->study_center_type = empty($model->study_center_type) ? 0 : $model->study_center_type;
+                    $model->accreditation_date = date('Y-m-d', strtotime($model->accreditation_date));
+                    if($model->save()){
+                        ($this->__saveUser($model));
+                        $this->setSuccessMessage('Study center saved successfully.');
+                        return $this->redirect(\yii\helpers\Url::toRoute(['study-center/index']));
+                    }
+                    // $transaction->commit();
+                } catch (Exception $e) {
+                    // $transaction->rollBack();
+                    echo $e->getMessage();
+                    throw new \components\exceptions\AppException($e->getMessage());
                 }
+                
             }
             $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
         }
@@ -132,40 +141,48 @@ class StudyCenterController extends AdminController
      */
     private function __saveUser($studyCenter)
     {
-        $userConnectionExist = \common\models\UserConnection::find()
+        try {
+            $userConnectionExist = \common\models\UserConnection::find()
                 ->where(['study_center_id' => $studyCenter->id])
                 ->asArray()
                 ->one();
 
-        if (!empty($userConnectionExist)) {
+            if (!empty($userConnectionExist)) {
+                return false;
+            }
+                
+            $prefix = 'AI';
+            if($studyCenter->category == StudyCenter::CATEGORY_OBE)
+            {
+                $prefix = 'AA';
+            }
+            else if($studyCenter->category == StudyCenter::CATEGORY_VOCATIONAL)
+            {
+                $prefix = 'AVI';
+            }
+            // $model = new \frontend\modules\admin\models\UserForm;
+            $model = new \backend\models\UserForm;
+            $model->username = $prefix . $studyCenter->code;
+            $model->firstname = (!empty($studyCenter->name)) ? $studyCenter->name : 'N/A';
+            $model->lastname = 'N/A';
+            $model->email = $studyCenter->email;
+            $model->status = \common\models\caching\ModelCache::IS_ACTIVE_YES;
+            $model->password = ucfirst(strtolower($prefix)) . $studyCenter->id . '@2019';
+            $model->verifypassword = $model->password;
+            // $model->role_id = \common\models\Role::ROLE_STUDYCENTER;
+            $model->role_id = [\common\models\AuthItem::ROLE_STUDYCENTER];
+            $model->study_center_id = $studyCenter->id;
+
+            if ($model->validate() && $model->save()) {
+                Yii::$app->email->sendStudyCenterRegistrationSuccessEmail($model);
+                return true;
+            }
+            return false;
+        } catch (Exception $e) {
+            echo $e->getMessage();
             return false;
         }
-            
-        $prefix = 'AI';
-        if($studyCenter->category == StudyCenter::CATEGORY_OBE)
-        {
-            $prefix = 'AA';
-        }
-        else if($studyCenter->category == StudyCenter::CATEGORY_VOCATIONAL)
-        {
-            $prefix = 'AVI';
-        }
-        $model = new \frontend\modules\admin\models\UserForm;
-        $model->username = $prefix . $studyCenter->code;
-        $model->firstname = (!empty($studyCenter->name)) ? $studyCenter->name : 'N/A';
-        $model->lastname = 'N/A';
-        $model->email = $studyCenter->email;
-        $model->status = \common\models\caching\ModelCache::IS_ACTIVE_YES;
-        $model->password = $prefix . $studyCenter->id . '@2019';
-        $model->verifypassword = $model->password;
-        $model->role_id = \common\models\Role::ROLE_STUDYCENTER;
-        $model->study_center_id = $studyCenter->id;
-
-        if ($model->validate() && $model->save()) {
-            Yii::$app->email->sendStudyCenterRegistrationSuccessEmail($model);
-            return true;
-        }
-        return false;
+        
     }
 
     public function findByModel($guid)
@@ -779,15 +796,17 @@ class StudyCenterController extends AdminController
                         continue;
                     }
 
-                    $userModel = new \frontend\modules\admin\models\UserForm;
+                    // $userModel = new \frontend\modules\admin\models\UserForm;
+                    $userModel = new \backend\models\UserForm;
                     $userModel->username = strtolower($post['user_prefix'] . $studyCenter['code']);
                     $userModel->firstname = (!empty($studyCenter['name'])) ? $studyCenter['name'] : 'N/A';
                     $userModel->lastname = 'N/A';
                     $userModel->email = ($this->_validEmail($studyCenter['email'])) ? $studyCenter['email'] : 'ai' . strtolower($studyCenter['code']) . '@nios.ac.in';
                     $userModel->status = \common\models\caching\ModelCache::IS_ACTIVE_YES;
-                    $userModel->password = strtolower($post['user_prefix']) . $studyCenter['id'] . $post['password_postfix'];
+                    $userModel->password = ucfirst(strtolower($post['user_prefix'])) . $studyCenter['id'] . $post['password_postfix']. '@' . date('Y');
                     $userModel->verifypassword = $userModel->password;
-                    $userModel->role_id = \common\models\Role::ROLE_STUDYCENTER;
+                    // $userModel->role_id = \common\models\Role::ROLE_STUDYCENTER;
+                    $userModel->role_id = [AuthItem::ROLE_STUDYCENTER];
                     $userModel->study_center_id = $studyCenter['id'];
 
                     if ($userModel->validate() && $userModel->save()) {
@@ -801,6 +820,7 @@ class StudyCenterController extends AdminController
                         $errors[] = 'CODE--' . $studyCenter['code'] . '--' . \components\Helper::convertModelErrorsToString($userModel->getErrors());
                         $failedRecords++;
                     }
+                    
                 }
 
             }
@@ -946,12 +966,18 @@ class StudyCenterController extends AdminController
         ]);
     }
     
-    public function actionOtherLogin($guid)
+    public function actionOtherLogin($guid, $link)
     {
         if (!Yii::$app->user->can(AuthItem::OTHER_LOGIN)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         try {
+            if($link == 1){
+                $url = 'home/eservices';
+            }
+            if($link == 2){
+                $url = 'home/eservice-history';
+            }
             $studyCentreModel = $this->findByModel($guid);
             $valid = time() + (5 * 60); //5 min
             $token = md5(Yii::$app->security->generateRandomString(32)) . '_' . $valid;
@@ -963,7 +989,7 @@ class StudyCenterController extends AdminController
             $code = $secObj->getData();
             // $code = urlencode($code);
             $code = strtr($code, '+/=', '._-');
-            $redirectUrl =  Yii::$app->params['examDomain'] . '/auth/sso-login?otp=' . $token.'&code='.$code;
+            $redirectUrl =  Yii::$app->params['examDomain'] . '/auth/sso-login?otp=' . $token.'&code='.$code.'&url='.$url;
             //$redirectUrl =  'http://dev.exam-portal-admin.com' . '/auth/sso-login?otp=' . $token.'&code='.$studyCentreModel ->code;
             return $this->redirect($redirectUrl);
         } catch (Exception $e) {

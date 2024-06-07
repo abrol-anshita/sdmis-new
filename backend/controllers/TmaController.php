@@ -24,9 +24,7 @@ class TmaController extends AdminController
     
     public function beforeAction($action)
     {
-        // if (!Yii::$app->user->hasAdminRole()) {
-        //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
-        // }
+        
 
         if (!Yii::$app->user->hasModulePermission(AuthItem::TMA)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
@@ -55,9 +53,7 @@ class TmaController extends AdminController
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         try {
-            /*if (!Yii::$app->user->hasAdminRole()) {
-                throw new \components\exceptions\AppException("Forbidden Access.");
-            }*/
+            
             $model = $this->__TmaModel($guid);
             $status = ($model->is_verified == Tma::IS_VERIFIED_YES) ? Tma::IS_VERIFIED_NO : Tma::IS_VERIFIED_YES;
             $model->is_verified = $status;

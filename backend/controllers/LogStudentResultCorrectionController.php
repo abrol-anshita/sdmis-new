@@ -18,9 +18,7 @@ class LogStudentResultCorrectionController extends AdminController
 
     public function beforeAction($action)
     {
-        // if (!Yii::$app->user->hasAdminRole()) {
-        //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
-        // }
+        
         if (!Yii::$app->user->hasModulePermission(AuthItem::LOG_STUDENT_RESULT_CORRECTION)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }

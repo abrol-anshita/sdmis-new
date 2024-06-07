@@ -6,6 +6,7 @@ use Yii;
 use common\models\base\StudyCenter as BaseStudyCenter;
 use common\models\caching\ModelCache;
 use common\models\OtherFee;
+use Exception;
 
 /**
  * Description of StudyCenter
@@ -47,6 +48,7 @@ class StudyCenter extends BaseStudyCenter {
     const TYPE_AGNIVEER_ARMY = 12;
     const TYPE_AGNIVEER_AIRFORCE = 13;
     const TYPE_AGNIVEER_NAVY = 14;
+    const TYPE_JAIN_SHWETABER = 18;
 
     
     const IS_DISABLED_YES = 1;
@@ -103,7 +105,7 @@ class StudyCenter extends BaseStudyCenter {
             [['file'], 'file', 'extensions' => ['png', 'jpg', 'jpeg', 'gif','pdf'], 'maxSize' => 1024 * 1024],
             [['country_code', 'state_code', 'district_code', 'code'], 'required', 'on' => self::SCENARIO_LOCATE_AI],
             [['course_code','study_medium_code'], 'required','except' => self::SCENARIO_ACCREDITATION],
-            [['accreditation_date,accreditation_media_id'], 'safe'],
+            [['accreditation_date','accreditation_media_id'], 'safe'], // 'renewal_date',
             [['accreditation_media_id'], 'file', 'extensions' => ['png', 'jpg', 'jpeg', 'gif','pdf'], 'maxSize' => 1024 * 1024],            
             [['seat'], 'integer'],
             ['email', 'uniqueEmail', 'when' => function($model){
@@ -150,7 +152,7 @@ class StudyCenter extends BaseStudyCenter {
             ],
             [
                 'class' => \components\behaviors\PurifyStringBehavior::className(),
-                'attributes' => ['code', 'nodal_center_code', 'pincode', 'ai_code', 'name', 'town_name', 'temp', 'school', 'address1', 'address2', 'address3', 'bank_account_holder_name', 'bank_name', 'bank_account_number', 'ifsc_code', 'phone_no', 'std_code', 'email', 'head_name', 'designation', 'mobile_no']
+                'attributes' => ['code', 'nodal_center_code', 'pincode', 'ai_code', 'name', 'town_name', 'temp', 'school', 'address1', 'address2', 'address3', 'bank_account_holder_name', 'bank_name', 'bank_account_number', 'ifsc_code', 'phone_no', 'std_code', 'email', 'head_name', 'designation', 'mobile_no'] // ,'renewal_date'
             ],
             [
                 'class' => \components\behaviors\PurifyValidateBehavior::className(),
@@ -179,6 +181,8 @@ class StudyCenter extends BaseStudyCenter {
                         'mobile_no' => 'cleanEncodeUTF8',
                         'accreditation_date' => 'cleanEncodeUTF8',
                         'accreditation_media_id' => 'cleanEncodeUTF8',
+                        // 'renewal_date' => 'cleanEncodeUTF8',
+                        
                     ],
                     \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => [
                         'code' => 'cleanEncodeUTF8',
@@ -204,6 +208,7 @@ class StudyCenter extends BaseStudyCenter {
                         'mobile_no' => 'cleanEncodeUTF8',
                         'accreditation_date' => 'cleanEncodeUTF8',
                         'accreditation_media_id' => 'cleanEncodeUTF8',
+                        // 'renewal_date' => 'cleanEncodeUTF8',
                     ]
                 ]
             ],
@@ -445,6 +450,27 @@ class StudyCenter extends BaseStudyCenter {
         if (isset($params['isOoscCenter'])) {
             $modelAQ->andWhere(self::tableName() . '.study_center_type =:isOoscCenter', [':isOoscCenter' => self::TYPE_OOSC]);
         }
+           
+        if (isset($params['renewalFromDate'])) {
+            $modelAQ->andWhere(self::tableName() . '.renewal_date >= :renewalFromDate', [':renewalFromDate' => $params['renewalFromDate']]);
+        }
+
+        if (isset($params['renewalToDate'])) {
+            $modelAQ->andWhere(self::tableName() . '.renewal_date <= :renewalToDate', [':renewalToDate' => $params['renewalToDate']]);
+        }
+
+         if (isset($params['accreditationFromDate'])) {           
+            $modelAQ->andWhere(self::tableName() . '.accreditation_date >= :accreditationFromDate', [':accreditationFromDate' => $params['accreditationFromDate']]);
+        }
+
+         if (isset($params['accreditationToDate'])) {          
+            $modelAQ->andWhere(self::tableName() . '.accreditation_date <= :accreditationToDate', [':accreditationToDate' => $params['accreditationToDate']]);
+        }
+
+        if (isset($params['accreditationExpiryDate'])) {
+            $modelAQ->andWhere(self::tableName() . '.accreditation_expiry_date =:accreditationExpiryDate', [':accreditationExpiryDate' => $params['accreditationExpiryDate']]);
+        }
+
 
         if (isset($params['joinOtherFee']) && in_array($params['joinOtherFee'], ['innerJoin', 'leftJoin', 'rightJoin'])) {
             $modelAQ->{$params['joinOtherFee']}('other_fee', 'other_fee.reference_id = study_center.id');
@@ -464,9 +490,10 @@ class StudyCenter extends BaseStudyCenter {
             if (isset($params['notPayStatus'])) {
                 $modelAQ->andWhere('other_fee.status !=:notPayStatus', [':notPayStatus' => $params['notPayStatus']]);
             }
+         
         }
         $modelAQ->andWhere(self::tableName() . '.is_deleted =:isDeleted', [':isDeleted' => ModelCache::IS_DELETED_NO]);
-//       var_dump($modelAQ->createCommand()->getRawSql());die;
+      //var_dump($modelAQ->createCommand()->getRawSql());die;
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
 
@@ -526,7 +553,7 @@ class StudyCenter extends BaseStudyCenter {
             $streamCode = Stream::STREAM_1CODE;
             $activeBlock = Block::getActiveBlock($streamCode);
         }
-       //print_r($params);exit;
+       //echo "<pre>";print_r($params);exit;
         $activeAcademicYear = AcademicYear::getActiveAcademicYearCode($streamCode);
         
         foreach ($data as $key => $value) {
@@ -1014,6 +1041,11 @@ class StudyCenter extends BaseStudyCenter {
             unset($params['districtCode']);
         }
         
+        if($studentModel->is_special_category == Student::SPECIAL_CATEGORY_JAIN_SHWETAMBER){
+            $params['studyCenterType'] = self::TYPE_JAIN_SHWETABER;
+            unset($params['districtCode']);
+        }
+        
         if($studentModel->stream_code == Stream::STREAM_5CODE){
             $params['studyCenterCategory'] = self::CATEGORY_OBE;
         }
@@ -1447,6 +1479,45 @@ class StudyCenter extends BaseStudyCenter {
         ];
 
         return self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
+    }
+    
+
+    public static function sendMonthlyRenewalReminders($params = [])
+    {
+        
+        $queryParams = [
+            'accreditationExpiryDate' => date('Y-m-d', strtotime('+30 days')),
+            'resultCount' => caching\ModelCache::RETURN_ALL
+        ];
+        
+        $studyCenters = self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
+        if (count($studyCenters) == 0) {
+            return false;
+        }
+        // print_r($studyCenters);die;
+        foreach ($studyCenters as $studyCenter) {
+            DashboardNotification::saveStudyCenterMonthlyRenewalReminder($studyCenter);
+            try {
+                \Yii::$app->email->sendStudyCenterRenewalReminderEmail($studyCenter);
+            } catch (Exception $ex) {
+                \Yii::error('Failed Study Center Renewal Reminder Scheduler Job Error - ' . $ex->getMessage());
+            }
+            
+            $messageTemplate = MessageTemplate::findByType(MessageTemplate::TEMPLATE_SMS, ['service' => MessageTemplate::STUDY_CENTER_RENEWAL_REMINDER_SMS]);
+            if($messageTemplate == NULL) {
+                \Yii::error('Failed Study Center Renewal Reminder Scheduler Job Error - Sorry! Message template not found.');
+            }
+
+            $template = $messageTemplate['template'];
+            $templateId = $messageTemplate['template_id'];
+            $message = str_replace('{{var}}', date('d-M-Y', '+30 days'), $template);
+            try {
+                \Yii::$app->sms->sendMessage($studyCenter['mobile_no'], $templateId ,['message' => $message]);
+            } catch (Exception $ex) {
+                \Yii::error('Failed Study Center Renewal Reminder Scheduler Job Error - ' . $ex->getMessage());
+            }
+        }
+        
     }
     
 }

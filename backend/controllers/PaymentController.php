@@ -10,6 +10,7 @@ use common\models\OtherFee;
 use common\models\OtherTransaction;
 use common\models\StudentFee;
 use common\models\StudyCenter;
+use common\models\Transaction;
 use common\models\User;
 use common\models\UserConnection;
 use components\exceptions\AppException;
@@ -247,7 +248,7 @@ class PaymentController extends HomeController
 
             // $session->setFlash($message['type'], $message['message']);
             // $session->remove($payuSessionKey);
-        } catch (Exception $ex) {
+        } catch (\Exception $ex) {
             $transaction->rollBack();
             // $session->remove($payuSessionKey);
             throw new \components\exceptions\AppException("Oops! During payment gateway raise error. Please find below error :<br/><br/>" . $ex->getMessage());
@@ -497,6 +498,7 @@ class PaymentController extends HomeController
                 'udf1' => $this->_userModel->role_id,
                 'udf2' => implode(',', $this->students),
                 'udf3' => $this->paymentMethod,
+                'udf8' => Transaction::PORTAL_SDMIS
             ];
         }
 
@@ -517,8 +519,8 @@ class PaymentController extends HomeController
                 "udf4" => "",
                 "udf5" => "",
                 "udf6" => $this->appModule,
-                "udf7" => "",
-                "udf8" => "",
+                "udf7" => $this->paymentMethod,
+                "udf8" => Transaction::PORTAL_SDMIS,
                 "udf9" => "",
                 "udf10" => "",
                 "udf11" => "",

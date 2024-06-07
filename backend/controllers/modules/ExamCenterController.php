@@ -26,9 +26,9 @@ class ExamCenterController extends \backend\controllers\AdminController
             throw new \components\exceptions\AppException("Forbidden Access.");
         }
 
-        if (!Yii::$app->user->hasExamCenterRole()) {
-            throw new \components\exceptions\AppException("Forbidden Access.");
-        }
+        // if (!Yii::$app->user->hasExamCenterRole()) {
+        //     throw new \components\exceptions\AppException("Forbidden Access.");
+        // }
 
         $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id, ['notNullExamCenterCode' => TRUE]);
         if ($userConnectionModel === NULL || empty($userConnectionModel['exam_center_code'])) {
@@ -98,9 +98,9 @@ class ExamCenterController extends \backend\controllers\AdminController
 
     public function actionTodayExam()
     {
-        if (!Yii::$app->user->hasExamCenterRole()) {
-            throw new \components\exceptions\AppException("Forbidden Access.");
-        }
+        // if (!Yii::$app->user->hasExamCenterRole()) {
+        //     throw new \components\exceptions\AppException("Forbidden Access.");
+        // }
 
         $postParams = Yii::$app->request->post();
         if (!isset($postParams['date']) || $postParams['date'] <= 0) {
@@ -311,9 +311,9 @@ class ExamCenterController extends \backend\controllers\AdminController
     private function _attendance(){
         $this->layout = false;
 
-        if (!Yii::$app->user->hasExamCenterRole()) {
-            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
-        }
+        // if (!Yii::$app->user->hasExamCenterRole()) {
+        //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        // }
         
         $params['joinUserConnection'] = true;
         $params['resultFormat'] = ModelCache::RETURN_TYPE_OBJECT;
@@ -355,9 +355,9 @@ class ExamCenterController extends \backend\controllers\AdminController
         if (!Yii::$app->user->can(AuthItem::EXAM_CENTER_PRACTICAL_ATTENDANCE)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
-        if (!Yii::$app->user->hasExamCenterRole()) {
-            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
-        }
+        // if (!Yii::$app->user->hasExamCenterRole()) {
+        //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        // }
 
         if(isset($pdf) && !empty($pdf)) {
 
@@ -494,9 +494,9 @@ class ExamCenterController extends \backend\controllers\AdminController
         if (!Yii::$app->user->can(AuthItem::EXAM_CENTER_CSV_ATTENDANCE)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
-        if (!Yii::$app->user->hasExamCenterRole()) {
-            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
-        }
+        // if (!Yii::$app->user->hasExamCenterRole()) {
+        //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        // }
         
         try {
             
@@ -529,9 +529,9 @@ class ExamCenterController extends \backend\controllers\AdminController
         if (!Yii::$app->user->can(AuthItem::EXAM_CENTER_CSV_UNSORTED_ATTENDANCE)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
-        if (!Yii::$app->user->hasExamCenterRole()) {
-            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
-        }
+        // if (!Yii::$app->user->hasExamCenterRole()) {
+        //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        // }
         
         try {
             

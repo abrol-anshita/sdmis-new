@@ -76,7 +76,11 @@ class BasePaymentController extends \frontend\controllers\AppController
         }
         elseif ($this->appModule === StudentFee::MODULE_E_SERVICES) {
             $eserviceData = $this->getEserviceFeeData();
-            return $this->__initTransaction($eserviceData['student_fee_id'], $eserviceData['fees'], $this->appModule, ['csc' => $csc]);
+            $eserviceFee = $eserviceData['fees'];
+            if(!empty($eserviceData['inr'])){
+                $eserviceFee = $this->setParametersForInr($eserviceFee);
+            }
+            return $this->__initTransaction($eserviceData['student_fee_id'], $eserviceFee, $this->appModule, ['csc' => $csc]);
         }
         elseif ($this->appModule === StudentFee::MODULE_RESULT_CORRECTION) {
             $correctionData = $this->getCorrectionFeeData();
@@ -242,7 +246,8 @@ class BasePaymentController extends \frontend\controllers\AppController
                 'udf2' => $this->_studentModel->course_code,
                 'udf3' => $this->_studentModel->father_name,
                 'udf4' => $this->_studentModel->academic_year_code,
-                'udf5' => $this->_studentModel->block_code
+                'udf5' => $this->_studentModel->block_code,
+                'udf8' => Transaction::PORTAL_SDMIS
             ];
         }
         
@@ -255,7 +260,8 @@ class BasePaymentController extends \frontend\controllers\AppController
                 'firstname' => $this->_studentModel->name,
                 'param_1' => $this->_studentModel->stream_code,
                 'param_2' => $this->_studentModel->course_code,
-                'param_3' => $this->_studentModel->father_name
+                'param_3' => $this->_studentModel->father_name,
+                'param_8' => Transaction::PORTAL_SDMIS
             ];
         }
 
@@ -275,7 +281,8 @@ class BasePaymentController extends \frontend\controllers\AppController
                 'param_1' => $this->_studentModel->name,
                 'param_2' => $this->_studentModel->stream_code,
                 'param_3' => $this->_studentModel->course_code,
-                'param_4' => $this->_studentModel->father_name
+                'param_4' => $this->_studentModel->father_name,
+                'param_8' => Transaction::PORTAL_SDMIS
             ];
         }
 
@@ -297,7 +304,7 @@ class BasePaymentController extends \frontend\controllers\AppController
                 'udf5' => $this->_studentModel->block_code,
                 "udf6" => $this->appModule,
                 "udf7" => $this->paymentMethod,
-                "udf8" => "",
+                "udf8" => Transaction::PORTAL_SDMIS,
                 "udf9" => "",
                 "udf10" => "",
                 "udf11" => "",

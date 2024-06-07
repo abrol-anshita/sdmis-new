@@ -13,6 +13,8 @@ use common\models\ExistingStudent;
 use common\models\location\Country;
 use components\Helper;
 use Exception;
+use common\models\Course;
+use common\models\ListType;
 
 /**
  * Description of RegistrationForm
@@ -283,28 +285,29 @@ class RegistrationForm extends \yii\base\Model
                 return $model->identity_type == 'passport';
             }, 'whenClient' => "function (attribute, value) {
                     return $('#registrationform-identity_type').val() === 'passport';
-                }"],
+                }", 'message' => 'Please enter valid Passport No.'],
             [['identity_no'], 'match', 'pattern' => '/^[2-9]\d{11}$/', 'when' => function ($model) {
                 return $model->identity_type == 'aadhar';
             }, 'whenClient' => "function (attribute, value) {
                     return $('#registrationform-identity_type').val() === 'aadhar';
-                }"],
+                }", 'message' => 'Please enter valid Aadhaar'],
             [['identity_no'],'match', 'pattern' => '/^([6]\d{6})$/', 'when' => function ($model) {
                 return $model->identity_type == 'angiveer_id_navy';
             }, 'whenClient' => "function (attribute, value) {
                     return $('#registrationform-identity_type').val() === 'angiveer_id_navy';
-                }"],
+                }", 'message' => 'Please enter valid Agniveer Id'],
             [['identity_no'], 'match', 'pattern' => '/^([6]\d{6})$/', 'when' => function ($model) {
                 return $model->identity_type == 'angiveer_id_airforce';
             }, 'whenClient' => "function (attribute, value) {
                     return $('#registrationform-identity_type').val() === 'angiveer_id_airforce';
-                }"],
+                }", 'message' => 'Please enter valid Agniveer Id'],
             // Second Step validation 'permanent_house_no', 'permanent_street', 'correspondence_house_no', 'correspondence_street', 
             [[
-                'name', 'father_name', 'mother_name', 'date_of_birth',  'gender', 'course_code',
+                'name', 'father_name', 'mother_name', 'date_of_birth', 'course_code',
                 'permanent_village', 'permanent_state', 'permanent_district', 'permanent_pin_code',
                 'correspondence_village', 'correspondence_state', 'correspondence_district', 'correspondence_pin_code'
             ], 'required', 'on' => self::SCENARIO_SECOND_STEP],
+            [['gender'], 'required', 'on' => self::SCENARIO_SECOND_STEP,'message'=> 'Please select Gender'], // added to give different message for gender attribute
             [[
                 'name', 'father_name', 'mother_name', 'date_of_birth',  'gender',
                 'permanent_village', 'permanent_state', 'permanent_district', 'permanent_pin_code',
@@ -331,14 +334,14 @@ class RegistrationForm extends \yii\base\Model
                 'email', 'required', 'when' => function ($model) {
                     return $model->validate_otp == 1;
                 }, 'whenClient' => "function (attribute, value) {
-                return $('#registrationform-validate-otp').val() == '1';
+                return $('#registrationform-validate_otp').val() == '1';
                 }", 'message' => 'Email cannot be blank', 'on' => self::SCENARIO_SECOND_STEP
             ],
             [
                 'mobile_no', 'required', 'when' => function ($model) {
                     return $model->validate_otp == 1;
                 }, 'whenClient' => "function (attribute, value) {
-                return $('#registrationform-validate-otp').val() == '1';
+                return $('#registrationform-validate_otp').val() == '1';
                 }", 'message' => 'Mobile No cannot be blank', 'on' => self::SCENARIO_SECOND_STEP
             ],
             [['name', 'father_name', 'mother_name', 'date_of_birth', 'email', 'mobile_no', 'gender'], 'required', 'on' => self::SCENARIO_EXISTING_LEARNER],
@@ -358,7 +361,7 @@ class RegistrationForm extends \yii\base\Model
                 ['mobile_no'], 'match', 'pattern' => '/[6789][0-9]{9}/', 'when' => function ($model) {
                     return $model->validate_otp == 1;
                 }, 'whenClient' => "function (attribute, value) {
-                return $('#registrationform-validate-otp').val() == '1';
+                return $('#registrationform-validate_otp').val() == '1';
                 }", 'message' => 'Mobile No is invalid', 'on' => self::SCENARIO_SECOND_STEP
             ],
             [['aadhaar_no'], 'match', 'pattern' => '/^[2-9]\d{11}$/'],
@@ -1300,6 +1303,41 @@ class RegistrationForm extends \yii\base\Model
             $student->mobile_no = Yii::$app->student->identity->mobile_no;
             $student->email = Yii::$app->student->identity->email;
         }
+
+        //check applied for 10th and 12th previous qualification
+        if(($student->course_code == Course::SECONDARY) && (($this->previous_qualification == ListType::PREV_QUAL_XI) && ($this->previous_qualification == ListType::PREV_QUAL_XII) && ($this->previous_qualification == ListType::PREV_QUAL_MORE_XII))){
+            throw new \components\exceptions\AppException("You are not elegible to apply for this course");
+        }else if(($student->course_code == Course::SENIOR_SECONDARY) && (($this->previous_qualification != ListType::PREV_QUAL_X) && ($this->previous_qualification != ListType::PREV_QUAL_XI) && ($this->previous_qualification != ListType::PREV_QUAL_XII))){
+            throw new \components\exceptions\AppException("You are not elegible to apply for this course"); 
+        }
+
+        //check applied for part admission 
+        if(($this->previous_qualification_status == Student::PREV_QUAL_STATUS_FAIL_COMP) && 
+            (($student->course_code == Course::SECONDARY && $this->previous_qualification == ListType::PREV_QUAL_X)
+            || ($student->course_code == Course::SENIOR_SECONDARY && $this->previous_qualification == ListType::PREV_QUAL_XII)))
+        {
+            $this->part_admission = Student::IS_PART_ADMISSION_NO;
+        }
+
+        //check for Strean 2 registration 
+        if($student->stream_code == Stream::STREAM_2CODE){
+
+            //check for secondary registration can only apply in 10th in case for stream 2
+            if($student->course_code == Course::SECONDARY && $this->previous_qualification != ListType::PREV_QUAL_X){
+                throw new \components\exceptions\AppException("You are not elegible to apply for this course");
+            }
+
+            //check for seniour secondary registration can only apply in 12th in case for stream 2
+            if($student->course_code == Course::SENIOR_SECONDARY && $this->previous_qualification != ListType::PREV_QUAL_XII){
+                throw new \components\exceptions\AppException("You are not elegible to apply for this course");
+            }
+
+            //check for previous qualification status = pass can only register as part admission yes in stream 2
+            if($this->previous_qualification_status == Student::PREVIOS_QUAL_STATUS_PASS){
+                $this->part_admission = Student::IS_PART_ADMISSION_YES;
+            }
+        }
+        
         $student->social_class_id = $this->category;
         $student->is_exserviceman = $this->ex_serviceman;
         $student->disability_id = $this->disability;
@@ -2198,6 +2236,7 @@ class RegistrationForm extends \yii\base\Model
         $board = \common\models\Board::findByCode($this->previous_board);
         $eligibleForToc = false;
         $tocCount = [];
+        $previousSubjectCount = [];
         $mainSubjectCount = [];
         $maxToc = 0;
         if (!empty($board)) {
@@ -2296,17 +2335,24 @@ class RegistrationForm extends \yii\base\Model
                 //     // }
                 //     continue;
                 // }
-                if (empty($subjects)) {
-                    continue;
-                }
-                if (!is_array($subjects)) {
-                    $mainSubjectCount[] = $subjects;
-                } else {
-                    foreach ($subjects as $subjectCode) {
-                        if (!empty($subjectCode)) {
-                            $mainSubjectCount[] = $subjectCode;
+                // if (empty($subjects)) {
+                //     continue;
+                // }
+                if (!empty($subjects)) {
+                    if (!is_array($subjects)) {
+                        $mainSubjectCount[] = $subjects;
+                    } else {
+                        foreach ($subjects as $subjectCode) {
+                            if (!empty($subjectCode)) {
+                                $mainSubjectCount[] = $subjectCode;
+                            }
                         }
                     }
+                }
+
+                // vocational subjects are only for stream 1 students
+                if($studentModel->stream_code != Stream::STREAM_1CODE && in_array($courseGroupId, [\common\models\CourseGroup::SEC_VOCATIONAL_GROUP, \common\models\CourseGroup::SR_SEC_VOCATIONAL_GROUP])){
+                    throw new \components\exceptions\AppException('Invalid Subjects Selected');
                 }
                 if($studentModel->course_code == \common\models\Course::OBE_LEVEL_A || $studentModel->course_code == \common\models\Course::OBE_LEVEL_B) {
                     if(in_array($courseGroupId, [\common\models\CourseGroup::LEVEL_A_ACADEMIC, \common\models\CourseGroup::LEVEL_B_ACADEMIC])){
@@ -2328,17 +2374,17 @@ class RegistrationForm extends \yii\base\Model
                 }
                 if($studentModel->course_code == \common\models\Course::OBE_LEVEL_C ) {
                     if($courseGroupId == \common\models\CourseGroup::LEVEL_C_LANGUAGE){
-                        if(count($mainSubjectCount) < 1){
+                        if(empty($subjects)){
                             throw new \components\exceptions\AppException('1 Language subject is required.');
                         }
                     }
                     if($courseGroupId == \common\models\CourseGroup::LEVEL_C_ACADEMIC){
-                        if(count($mainSubjectCount) < 1){
+                        if(count($subjects) < 3){
                             throw new \components\exceptions\AppException('3 Academic subjects are required.');
                         }
                     }
                     if($courseGroupId == \common\models\CourseGroup::LEVEL_C_PRE_VOCATIONAL){
-                        if(count($mainSubjectCount) < 1){
+                        if(empty($subjects)){
                             throw new \components\exceptions\AppException('1 Pre-Vocational subject is required.');
                         }
                     }
@@ -2368,6 +2414,7 @@ class RegistrationForm extends \yii\base\Model
             }
         }
 
+        // check for part admission yes can only apply in maximum 4 subjects
         if ($studentModel->part_admission == Student::IS_PART_ADMISSION_YES && (count($mainSubjectCount) + count($tocCount)) > $courseModel['part_admission_maximum_subjects']) {
             throw new \components\exceptions\AppException('You can apply in maximum of 4 subjects in Part Admission');
         }
@@ -2420,6 +2467,36 @@ class RegistrationForm extends \yii\base\Model
                 throw new \components\exceptions\AppException('Please fill Practical marks for Practical TOC Subject '
                     . \common\models\Subject::getName($this->previous_subject7));
             }
+        }
+        
+        // check for stream 2 students for previous subjects cant be less than 5
+        if($studentModel->stream_code == Stream::STREAM_2CODE){
+            if (!empty($this->previous_subject1)) {
+                $previousSubjectCount[] = $this->previous_subject1;
+            }
+            if (!empty($this->previous_subject2)) {
+                $previousSubjectCount[] = $this->previous_subject2;
+            }
+            if (!empty($this->previous_subject3)) {
+                $previousSubjectCount[] = $this->previous_subject3;
+            }
+            if (!empty($this->previous_subject4)) {
+                $previousSubjectCount[] = $this->previous_subject4;
+            }
+            if (!empty($this->previous_subject5)) {
+                $previousSubjectCount[] = $this->previous_subject5;
+            }
+            if (!empty($this->previous_subject6)) {
+                $previousSubjectCount[] = $this->previous_subject6;
+            }
+            if (!empty($this->previous_subject7)) {
+                $previousSubjectCount[] = $this->previous_subject7;
+            }
+
+            //check removed for sometime
+            // if(count($previousSubjectCount) < 5){
+            //     throw new \components\exceptions\AppException('Please select atleast 5 previous subjects');
+            // }
         }
         if ($this->is_toc == Student::IS_TOC_YES) {
             $tocSubjectLimit = $maxToc;
