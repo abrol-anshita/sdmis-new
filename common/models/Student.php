@@ -5666,7 +5666,8 @@ class Student extends BaseStudent implements IdentityInterface
         if($studentModel->is_exam_fee == Student::EXAM_FEE_RW){
          throw new \components\exceptions\AppException($msg .'RW: Result withheld');
         }
-        if($studentModel->is_exam_fee != Student::EXAM_FEE_ELIGIBLE){
+        if($studentModel->is_exam_fee != Student::EXAM_FEE_ELIGIBLE && $studentModel->is_exam_fee != Student::EXAM_FEE_MCASE ){
+         echo "jj";exit;
          throw new \components\exceptions\AppException('You are not allowed to pay Exam Fee');
         }
         

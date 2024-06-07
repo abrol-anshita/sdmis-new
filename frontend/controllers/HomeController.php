@@ -541,10 +541,6 @@ class HomeController extends AppController
         
         Student::checkPublicExamEligibilty($studentModel);
         
-        if($studentModel->is_exam_fee != Student::EXAM_FEE_ELIGIBLE){
-            throw new \components\exceptions\AppException('You are not elgible to pay Exam Fee');
-        }
-        
 //        if ($isFaExam != 1 && $studentModel->is_exam_fee == Student::EXAM_FEE_BLOCKED) {
 //            throw new \components\exceptions\AppException('You are not eligible to pay exam fee');
 //        }
