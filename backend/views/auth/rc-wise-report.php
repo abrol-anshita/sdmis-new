@@ -86,29 +86,6 @@ $this->title = "Regional centre wise admission data status";
                                 <div class="form-group dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
                                     <div class="form-group ">
 
-                                        <select class="chzn-select" name="column">
-                                            <option value="">Select Column</option>
-                                            <option value="<?= 'regional' ?>" <?= (isset($queryParam['column']) && $queryParam['column'] == 'regional') ? 'selected' : '' ?>>REGIONAL CENTRE</option>
-                                            <option value="<?= 'total' ?>" <?= (isset($queryParam['column']) && $queryParam['column'] == 'total') ? 'selected' : '' ?>>TOTAL</option>
-                                            <option value="<?= 'paid' ?>" <?= (isset($queryParam['column']) && $queryParam['column'] == 'paid') ? 'selected' : '' ?>>PAID</option>
-                                            <option value="<?= 'unpaid' ?>" <?= (isset($queryParam['column']) && $queryParam['column'] == 'unpaid') ? 'selected' : '' ?>>UNPAID</option>
-                                            <option value="<?= 'approved' ?>" <?= (isset($queryParam['column']) && $queryParam['column'] == 'approved') ? 'selected' : '' ?>>APPROVED</option>
-                                            <option value="<?= 'verified' ?>" <?= (isset($queryParam['column']) && $queryParam['column'] == 'verified') ? 'selected' : '' ?>>VERIFIED</option>                  
-                                            <option value="<?= 'doc_required' ?>" <?= (isset($queryParam['column']) && $queryParam['column'] == 'doc_required') ? 'selected' : '' ?>>DOCUMENT REQUIRED</option>
-                                            <option value="<?= 'provisional_approved' ?>" <?= (isset($queryParam['column']) && $queryParam['column'] == 'provisional_approved') ? 'selected' : '' ?>>PROVISIONAL APPROVED</option>
-                                            <option value="<?= 'approved_percentage' ?>" <?= (isset($queryParam['column']) && $queryParam['column'] == 'approved_percentage') ? 'selected' : '' ?>>APPROVED(%)</option>
-                                            <option value="<?= 'verified_percentage' ?>" <?= (isset($queryParam['column']) && $queryParam['column'] == 'verified_percentage') ? 'selected' : '' ?>>VERIFIED(%)</option>
-                                            <option value="<?= 'pending' ?>" <?= (isset($queryParam['column']) && $queryParam['column'] == 'pending') ? 'selected' : '' ?>>PENDING</option>
-                                            <option value="<?= 'rejected' ?>" <?= (isset($queryParam['column']) && $queryParam['column'] == 'rejected') ? 'selected' : '' ?>>REJECTED</option>
-                                        </select>
-                                        
-                                    </div>            
-                                </div>
-                            </div>
-                            <div class="form-grider design1">
-                                <div class="form-group dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
-                                    <div class="form-group ">
-
                                         <select class="chzn-select" name="existingLearner">
                                             <option value="">All Registration</option>
                                             <option value="<?= Student::IS_EXISTING_LEARNER_YES ?>" <?= (isset($queryParam['existingLearner']) && $queryParam['existingLearner'] == Student::IS_EXISTING_LEARNER_YES) ? 'selected' : '' ?>>Old Registration</option>
@@ -137,7 +114,7 @@ $this->title = "Regional centre wise admission data status";
                                     <div class="form-group ">
 
                                         <select class="chzn-select" name="gender">
-                                        <option value="">Gender</option>
+                                        <option value="">Select Gender</option>
                                         <?php foreach ($genderList as $type => $text):?>
                                             <option value="<?= $type ?>" <?= (isset($queryParam['gender']) && $queryParam['gender'] == $type) ? 'selected' : '' ?>><?= $text ?></option>
                                         <?php endforeach; ?>
@@ -165,7 +142,7 @@ $this->title = "Regional centre wise admission data status";
                                     <div class="form-group ">
 
                                         <select class="chzn-select" name="socialClass">
-                                        <option value="">Social Category</option>
+                                        <option value="">Select Social Category</option>
                                         <?php foreach ($socialCategory as $type => $text):?>
                                             <option value="<?= $type ?>" <?= (isset($queryParam['socialClass']) && $queryParam['socialClass'] == $type) ? 'selected' : '' ?>><?= $text ?></option>
                                         <?php endforeach; ?>
@@ -181,6 +158,29 @@ $this->title = "Regional centre wise admission data status";
                                         <select class="chzn-select" name="order">
                                             <option value="<?= 'SORT_ASC' ?>" <?= (isset($queryParam['order']) && $queryParam['order'] == 'SORT_ASC') ? 'selected' : '' ?>>SORT_ASC</option>
                                             <option value="<?= 'SORT_DESC' ?>" <?= (isset($queryParam['order']) && $queryParam['order'] == 'SORT_DESC') ? 'selected' : '' ?>>SORT_DESC</option>
+                                        </select>
+                                        
+                                    </div>            
+                                </div>
+                            </div>
+                            <div class="form-grider design1">
+                                <div class="form-group dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+                                    <div class="form-group ">
+
+                                        <select class="chzn-select" name="column">
+                                            <option value="">Select Column</option>
+                                            <option value="<?= 'regional' ?>" <?= (isset($queryParam['column']) && $queryParam['column'] == 'regional') ? 'selected' : '' ?>>REGIONAL CENTRE</option>
+                                            <option value="<?= 'total' ?>" <?= (isset($queryParam['column']) && $queryParam['column'] == 'total') ? 'selected' : '' ?>>TOTAL</option>
+                                            <option value="<?= 'paid' ?>" <?= (isset($queryParam['column']) && $queryParam['column'] == 'paid') ? 'selected' : '' ?>>PAID</option>
+                                            <option value="<?= 'unpaid' ?>" <?= (isset($queryParam['column']) && $queryParam['column'] == 'unpaid') ? 'selected' : '' ?>>UNPAID</option>
+                                            <option value="<?= 'approved' ?>" <?= (isset($queryParam['column']) && $queryParam['column'] == 'approved') ? 'selected' : '' ?>>APPROVED</option>
+                                            <option value="<?= 'verified' ?>" <?= (isset($queryParam['column']) && $queryParam['column'] == 'verified') ? 'selected' : '' ?>>VERIFIED</option>                  
+                                            <option value="<?= 'doc_required' ?>" <?= (isset($queryParam['column']) && $queryParam['column'] == 'doc_required') ? 'selected' : '' ?>>DOCUMENT REQUIRED</option>
+                                            <option value="<?= 'provisional_approved' ?>" <?= (isset($queryParam['column']) && $queryParam['column'] == 'provisional_approved') ? 'selected' : '' ?>>PROVISIONAL APPROVED</option>
+                                            <option value="<?= 'approved_percentage' ?>" <?= (isset($queryParam['column']) && $queryParam['column'] == 'approved_percentage') ? 'selected' : '' ?>>APPROVED(%)</option>
+                                            <option value="<?= 'verified_percentage' ?>" <?= (isset($queryParam['column']) && $queryParam['column'] == 'verified_percentage') ? 'selected' : '' ?>>VERIFIED(%)</option>
+                                            <option value="<?= 'pending' ?>" <?= (isset($queryParam['column']) && $queryParam['column'] == 'pending') ? 'selected' : '' ?>>PENDING</option>
+                                            <option value="<?= 'rejected' ?>" <?= (isset($queryParam['column']) && $queryParam['column'] == 'rejected') ? 'selected' : '' ?>>REJECTED</option>
                                         </select>
                                         
                                     </div>            
