@@ -123,7 +123,7 @@ $form = ActiveForm::begin([
                                                 </div> 
                                             </div> -->
                                             <div class="data--table">
-                                            <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/ExamFee_Payment_Schedule_12Jan2024.png" class="img-fluid">
+                                            <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/ExamFeeSchedule_04June2024.png" class="img-fluid">
                                                
 <!--                                                <table class="table table-bordered table-responsive"> 
                                                     <tbody>  
