@@ -474,9 +474,10 @@ class HomeController extends AppController
             throw new \components\exceptions\AppException('No student found!!');
         }
 
-        if ($studentModel->is_exam_fee == Student::EXAM_FEE_BLOCKED) {
-            throw new \components\exceptions\AppException('You are not eligible to pay exam fee');
-        }
+        Student::checkPublicExamEligibilty($studentModel);
+//        if ($studentModel->is_exam_fee == Student::EXAM_FEE_BLOCKED) {
+//            throw new \components\exceptions\AppException('You are not eligible to pay exam fee');
+//        }
 
         $studentId = $studentModel->id;
 //        $result = StudentRecheckSubject::getResult($studentModel->enrollment_no, true, false);
@@ -537,10 +538,16 @@ class HomeController extends AppController
         if (empty($studentModel)) {
             throw new \components\exceptions\AppException('No student found!!');
         }
-
-        if ($isFaExam != 1 && $studentModel->is_exam_fee == Student::EXAM_FEE_BLOCKED) {
-            throw new \components\exceptions\AppException('You are not eligible to pay exam fee');
+        
+        Student::checkPublicExamEligibilty($studentModel);
+        
+        if($studentModel->is_exam_fee != Student::EXAM_FEE_ELIGIBLE){
+            throw new \components\exceptions\AppException('You are not elgible to pay Exam Fee');
         }
+        
+//        if ($isFaExam != 1 && $studentModel->is_exam_fee == Student::EXAM_FEE_BLOCKED) {
+//            throw new \components\exceptions\AppException('You are not eligible to pay exam fee');
+//        }
 
 //        if ($studentModel->is_exam_fee != Student::EXAM_FEE_RW) {
 //            throw new \components\exceptions\AppException('You are not eligible to pay exam fee');
@@ -704,6 +711,8 @@ class HomeController extends AppController
         ]);
     }
 
+    
+   
     public function actionViewRecheckFee($guid, $feeId)
     {
 //        throw new \components\exceptions\AppException('Recheck/Re-evaluation process is Now Closed');

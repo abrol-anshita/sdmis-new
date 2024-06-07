@@ -116,10 +116,10 @@ class Student extends BaseStudent implements IdentityInterface
     const MARSHEET_RECEIVED_NO = 0;
     const MARSHEET_RECEIVED_YES = 1;
     
-    const EXAM_FEE_ELIGIBLE = 0;
-    const EXAM_FEE_WO_LATE = 2;
-    const EXAM_FEE_BLOCKED = 1;
-    const EXAM_FEE_RW = 3;
+//    const EXAM_FEE_ELIGIBLE = 0;
+//    const EXAM_FEE_WO_LATE = 2;
+//    const EXAM_FEE_BLOCKED = 1;
+//    const EXAM_FEE_RW = 3;
     
     const FORM_STEP_FINAL_SUBMITTED = 7;
     const IS_AI_REGISTER_YES = 1;
@@ -140,6 +140,15 @@ class Student extends BaseStudent implements IdentityInterface
     const AGNIVEER_ID_ARMY = 'angiveer_id_army';
     const AGNIVEER_ID_NAVY = 'angiveer_id_navy';
     const AGNIVEER_ID_AIRFORCE = 'angiveer_id_airforce';
+    
+    const EXAM_FEE_ELIGIBLE = 9;
+    const EXAM_FEE_RECENT_PAID = 1;
+    const EXAM_FEE_DURATION_EXPIRED = 2;
+    const EXAM_FEE_MCASE = 3;
+    const EXAM_FEE_RECENT_ADMISSION = 4;
+    const EXAM_FEE_NOT_ELIGIBLE = 0;
+    const EXAM_FEE_STREAM  = 6;
+    const EXAM_FEE_RW = 5;
     
     public $jobError;
     public $data = '';
@@ -4123,12 +4132,12 @@ class Student extends BaseStudent implements IdentityInterface
         }
         // echo '<pre>'; print_r($blockDateModel);die('ssd');
         if(!empty($params) && $params['publicExam'] == true){
-            $activeExamBlock = \common\models\BlockDate::getActiveExamBlock(\common\models\Stream::STREAM_1CODE);
-            if(empty($activeExamBlock)){
-                return false;
-            }
-//            $activeExamBlock['academicYearCode'] = 2023;
-//            $activeExamBlock['blockCode'] = 12;
+//            $activeExamBlock = \common\models\BlockDate::getActiveExamBlock(\common\models\Stream::STREAM_1CODE);
+//            if(empty($activeExamBlock)){
+//                return false;
+//            }
+            $activeExamBlock['academicYearCode'] = 2024;
+            $activeExamBlock['blockCode'] = 11;
             $yearfrom = substr($blockDateModel['exam_valid_from'], 0, 4);
             $dateMonthfrom = substr($blockDateModel['exam_valid_from'], -5);
             $yearUpto = substr($blockDateModel['exam_valid_upto'], 0, 4);
@@ -5632,6 +5641,35 @@ class Student extends BaseStudent implements IdentityInterface
        
        // echo "<pre>";print_r($data);exit;
         return $data;
+    }
+    
+     public static function checkPublicExamEligibilty($studentModel){
+        $msg = 'Not Eligible - ';
+        if($studentModel->is_exam_fee == Student::EXAM_FEE_NOT_ELIGIBLE){
+            throw new \components\exceptions\AppException($msg . 'Current admission block 1: You are registered for next admission session');
+        }
+        if($studentModel->is_exam_fee == Student::EXAM_FEE_DURATION_EXPIRED){
+            throw new \components\exceptions\AppException($msg . 'Duration Expired');
+        }
+        if($studentModel->is_exam_fee == Student::EXAM_FEE_MCASE){
+            throw new \components\exceptions\AppException($msg . "You don't have minimum 2 years gap between passing 10th and 12th. You can apply only for maximum 4 subjects");
+        }
+        if($studentModel->is_exam_fee == Student::EXAM_FEE_STREAM){
+            throw new \components\exceptions\AppException($msg .'Stream 3, 4: You are not registered for Public Exams');
+        }
+        if($studentModel->is_exam_fee == Student::EXAM_FEE_RECENT_PAID){
+            throw new \components\exceptions\AppException($msg . 'You were registered for April 2024 exam. You will be able to pay the exam fee after the declaration of the result');
+        }
+        if($studentModel->is_exam_fee == Student::EXAM_FEE_RECENT_ADMISSION){
+         throw new \components\exceptions\AppException($msg .'Current admission block 1: You are registered for next admission session');
+        }
+        if($studentModel->is_exam_fee == Student::EXAM_FEE_RW){
+         throw new \components\exceptions\AppException($msg .'RW: Result withheld');
+        }
+        if($studentModel->is_exam_fee != Student::EXAM_FEE_ELIGIBLE){
+         throw new \components\exceptions\AppException('You are not allowed to pay Exam Fee');
+        }
+        
     }
 }
 

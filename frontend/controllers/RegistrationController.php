@@ -2191,10 +2191,20 @@ class RegistrationController extends AppController
 //            if (empty($publicExamResult['data'])) {
 //                throw new \components\exceptions\AppException("No Public Exam Result for RW found with enrollment no {$model->enrolment_no} !!");
 //            }
+            
+            
+            $studentModel = \common\models\Student::findByKeys([
+                        'enrolmentNo' => $model->enrolment_no,
+                        'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+                        ]);
+            if (empty($studentModel)) {
+                throw new \components\exceptions\AppException('No student found!!');
+            }
+            $result = Student::checkPublicExamEligibilty($studentModel);
+            
             $result = \common\models\ExistingStudent::checkValidityExam([
                         'enrollmentNo' => $model->enrolment_no
             ]);
-
             if ($result['status'] == 0 && !empty($result['studentGuid'])) {
                 return $this->redirect(['/home/pay-exam-fee', 'guid' => $result['studentGuid']]);
             }
