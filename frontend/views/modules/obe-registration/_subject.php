@@ -107,7 +107,7 @@ $form = ActiveForm::begin([
                                                                                 'courseCode' => $studentModel->course_code,
                                                                                 'isPilot' => $studentModel->persuing_pilot_licence
                                                                             ]), $htmlParams)
-                                                                    ->label('<span class="is__form__label--title">' . $courseGroup['name'] . ' - Maximum Subjects ' . $courseGroup['maxLimit'] . '</span>');
+                                                                    ->label('<span class="is__form__label--title">' . $courseGroup['name'] . ' - Minimum Subjects ' . $courseGroup['minLimit'] . '</span>');
                                                             ?>
                                                         </div>
                                                         <?php

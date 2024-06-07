@@ -2335,15 +2335,17 @@ class RegistrationForm extends \yii\base\Model
                 //     // }
                 //     continue;
                 // }
-                if (empty($subjects)) {
-                    continue;
-                }
-                if (!is_array($subjects)) {
-                    $mainSubjectCount[] = $subjects;
-                } else {
-                    foreach ($subjects as $subjectCode) {
-                        if (!empty($subjectCode)) {
-                            $mainSubjectCount[] = $subjectCode;
+                // if (empty($subjects)) {
+                //     continue;
+                // }
+                if (!empty($subjects)) {
+                    if (!is_array($subjects)) {
+                        $mainSubjectCount[] = $subjects;
+                    } else {
+                        foreach ($subjects as $subjectCode) {
+                            if (!empty($subjectCode)) {
+                                $mainSubjectCount[] = $subjectCode;
+                            }
                         }
                     }
                 }
@@ -2372,17 +2374,17 @@ class RegistrationForm extends \yii\base\Model
                 }
                 if($studentModel->course_code == \common\models\Course::OBE_LEVEL_C ) {
                     if($courseGroupId == \common\models\CourseGroup::LEVEL_C_LANGUAGE){
-                        if(count($mainSubjectCount) < 1){
+                        if(empty($subjects)){
                             throw new \components\exceptions\AppException('1 Language subject is required.');
                         }
                     }
                     if($courseGroupId == \common\models\CourseGroup::LEVEL_C_ACADEMIC){
-                        if(count($mainSubjectCount) < 1){
+                        if(count($subjects) < 3){
                             throw new \components\exceptions\AppException('3 Academic subjects are required.');
                         }
                     }
                     if($courseGroupId == \common\models\CourseGroup::LEVEL_C_PRE_VOCATIONAL){
-                        if(count($mainSubjectCount) < 1){
+                        if(empty($subjects)){
                             throw new \components\exceptions\AppException('1 Pre-Vocational subject is required.');
                         }
                     }
