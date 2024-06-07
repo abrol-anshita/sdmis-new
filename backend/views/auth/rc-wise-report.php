@@ -17,6 +17,9 @@ $queryString =  substr($queryString, 0, -1);
 
 $academicList = common\models\AcademicYear::getAcademicYearsForFilter();
 $specialCategory = \common\models\Student::getSpecialCategoryDropDown();
+$genderList = \common\models\Student::getGenderDropDown();
+$disabilityList = \common\models\ListType::getListTypeDropdown(\common\models\ListType::DISABILITY);
+$socialCategory = \common\models\ListType::getListTypeDropdown(\common\models\ListType::CATEGORY);
 $this->title = "Regional centre wise admission data status";
 
 // $this->registerJs("$(document).ready(function () {
@@ -71,6 +74,9 @@ $this->title = "Regional centre wise admission data status";
                                             <option value="">Select Course</option>
                                             <option value="<?= Course::SECONDARY ?>" <?= (isset($queryParam['course']) && $queryParam['course'] == Course::SECONDARY) ? 'selected' : '' ?>>Secondary</option>
                                             <option value="<?= Course::SENIOR_SECONDARY ?>" <?= (isset($queryParam['course']) && $queryParam['course'] == Course::SENIOR_SECONDARY) ? 'selected' : '' ?>>Senior Secondary</option>
+                                            <option value="<?= Course::OBE_LEVEL_A ?>" <?= (isset($queryParam['course']) && $queryParam['course'] == Course::OBE_LEVEL_A) ? 'selected' : '' ?>>Level A</option>
+                                            <option value="<?= Course::OBE_LEVEL_B ?>" <?= (isset($queryParam['course']) && $queryParam['course'] == Course::OBE_LEVEL_B) ? 'selected' : '' ?>>Level B</option>
+                                            <option value="<?= Course::OBE_LEVEL_C ?>" <?= (isset($queryParam['course']) && $queryParam['course'] == Course::OBE_LEVEL_C) ? 'selected' : '' ?>>Level C</option>
                                         </select>
                                         
                                     </div>            
@@ -117,9 +123,51 @@ $this->title = "Regional centre wise admission data status";
                                     <div class="form-group ">
 
                                         <select class="chzn-select" name="isSpecialCategory">
-                                        <option value="">Select Category</option>
+                                        <option value="">Admission Type</option>
                                         <?php foreach ($specialCategory as $type => $text): ?>
                                             <option value="<?= $type ?>" <?= (isset($queryParam['isSpecialCategory']) && $queryParam['isSpecialCategory'] == $type) ? 'selected' : '' ?>><?= $text ?></option>
+                                        <?php endforeach; ?>
+                                        </select>
+                                        
+                                    </div>            
+                                </div>
+                            </div>
+                            <div class="form-grider design1">
+                                <div class="form-group dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+                                    <div class="form-group ">
+
+                                        <select class="chzn-select" name="gender">
+                                        <option value="">Gender</option>
+                                        <?php foreach ($genderList as $type => $text):?>
+                                            <option value="<?= $type ?>" <?= (isset($queryParam['gender']) && $queryParam['gender'] == $type) ? 'selected' : '' ?>><?= $text ?></option>
+                                        <?php endforeach; ?>
+                                        </select>
+                                        
+                                    </div>            
+                                </div>
+                            </div>
+                            <div class="form-grider design1">
+                                <div class="form-group dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+                                    <div class="form-group ">
+
+                                        <select class="chzn-select" name="disabilityType">
+                                        <option value="">Select Disability</option>
+                                        <?php foreach ($disabilityList as $type => $text):?>
+                                            <option value="<?= $type ?>" <?= (isset($queryParam['disabilityType']) && $queryParam['disabilityType'] == $type) ? 'selected' : '' ?>><?= $text ?></option>
+                                        <?php endforeach; ?>
+                                        </select>
+                                        
+                                    </div>            
+                                </div>
+                            </div>
+                            <div class="form-grider design1">
+                                <div class="form-group dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+                                    <div class="form-group ">
+
+                                        <select class="chzn-select" name="socialClass">
+                                        <option value="">Social Category</option>
+                                        <?php foreach ($socialCategory as $type => $text):?>
+                                            <option value="<?= $type ?>" <?= (isset($queryParam['socialClass']) && $queryParam['socialClass'] == $type) ? 'selected' : '' ?>><?= $text ?></option>
                                         <?php endforeach; ?>
                                         </select>
                                         
@@ -162,21 +210,6 @@ $this->title = "Regional centre wise admission data status";
                                 <th>VERIFIED</th>
                                 <th>DOCUMENT REQUIRED</th>
                                 <th>PROVISIONAL APPROVED</th>
-                                <th>GENERAL</th>
-                                <th>Jail</th>
-                                <th>NEPIA</th>
-                                <th>SPQEM</th>
-                                <th>ITI</th>
-                                <th>OBE</th>
-                                <th>ORMAS</th>
-                                <th>UN Women</th>
-                                <th>Delhi Govt</th>
-                                <th>SSSLSG</th>
-                                <th>OOSC</th>
-                                <th>TEJASVINI</th>
-                                <th>JAMAAT-E-ULEMA</th>
-                                <th>INDIA</th>
-                                <th>CCI</th>
                                 <th>APPROVED(%)</th>                                        
                                 <th>VERIFIED(%)</th>                                        
                                 <th>PENDING</th>                                        
@@ -199,21 +232,7 @@ $this->title = "Regional centre wise admission data status";
                                     $grandTotal['doc_required'] = (isset($grandTotal['doc_required'])) ? $grandTotal['doc_required'] + $record['doc_required'] : $record['doc_required'];
                                     $grandTotal['pending'] = (isset($grandTotal['pending'])) ? $grandTotal['pending'] + $record['pending'] : $record['pending'];
                                     $grandTotal['provisional_approved'] = (isset($grandTotal['provisional_approved'])) ? $grandTotal['provisional_approved'] + $record['provisional_approved'] : $record['provisional_approved'];
-                                    $grandTotal['General'] = (isset($grandTotal['General'])) ? $grandTotal['General'] + $record['General'] : $record['General'];
-                                    $grandTotal['Jail'] = (isset($grandTotal['Jail'])) ? $grandTotal['Jail'] + $record['Jail'] : $record['Jail'];
-                                    $grandTotal['Nepia'] = (isset($grandTotal['Nepia'])) ? $grandTotal['Nepia'] + $record['Nepia'] : $record['Nepia'];
-                                    $grandTotal['Spqem'] = (isset($grandTotal['Spqem'])) ? $grandTotal['Spqem'] + $record['Spqem'] : $record['Spqem'];
-                                    $grandTotal['iti'] = (isset($grandTotal['iti'])) ? $grandTotal['iti'] + $record['iti'] : $record['iti'];
-                                    $grandTotal['obe'] = (isset($grandTotal['obe'])) ? $grandTotal['obe'] + $record['obe'] : $record['obe'];
-                                    $grandTotal['ormas'] = (isset($grandTotal['ormas'])) ? $grandTotal['ormas'] + $record['ormas'] : $record['ormas'];
-                                    $grandTotal['unWomen'] = (isset($grandTotal['unWomen'])) ? $grandTotal['unWomen'] + $record['unWomen'] : $record['unWomen'];
-                                    $grandTotal['delhiGovt'] = (isset($grandTotal['delhiGovt'])) ? $grandTotal['delhiGovt'] + $record['delhiGovt'] : $record['delhiGovt'];
-                                    $grandTotal['SSSLSG'] = (isset($grandTotal['SSSLSG'])) ? $grandTotal['SSSLSG'] + $record['SSSLSG'] : $record['SSSLSG'];
-                                    $grandTotal['OOSC'] = (isset($grandTotal['OOSC'])) ? $grandTotal['OOSC'] + $record['OOSC'] : $record['OOSC'];
-                                    $grandTotal['TEJASVINI'] = (isset($grandTotal['TEJASVINI'])) ? $grandTotal['TEJASVINI'] + $record['TEJASVINI'] : $record['TEJASVINI'];
-                                    $grandTotal['JAMAATEULEMA'] = (isset($grandTotal['JAMAATEULEMA'])) ? $grandTotal['JAMAATEULEMA'] + $record['JAMAATEULEMA'] : $record['JAMAATEULEMA'];
-                                    $grandTotal['PLANINDIA'] = (isset($grandTotal['PLANINDIA'])) ? $grandTotal['PLANINDIA'] + $record['PLANINDIA'] : $record['PLANINDIA'];
-                                    $grandTotal['CCI'] = (isset($grandTotal['CCI'])) ? $grandTotal['CCI'] + $record['CCI'] : $record['CCI'];
+                                    
                                     ?>
                                     <tr>
                                         <td align="right"><?= $count++; ?></td>
@@ -225,21 +244,6 @@ $this->title = "Regional centre wise admission data status";
                                         <td align="right"><?= $record['verified']; ?></td>
                                         <td align="right"><?= $record['doc_required']; ?></td>
                                         <td align="right"><?= $record['provisional_approved']; ?></td>
-                                        <td align="right"><?= $record['General']; ?></td>
-                                        <td align="right"><?= $record['Jail']; ?></td>
-                                        <td align="right"><?= $record['Nepia']; ?></td>
-                                        <td align="right"><?= $record['Spqem']; ?></td>
-                                        <td align="right"><?= $record['iti']; ?></td>
-                                        <td align="right"><?= $record['obe']; ?></td>
-                                        <td align="right"><?= $record['ormas']; ?></td>
-                                        <td align="right"><?= $record['unWomen']; ?></td>
-                                        <td align="right"><?= $record['delhiGovt']; ?></td>
-                                        <td align="right"><?= $record['SSSLSG']; ?></td>
-                                        <td align="right"><?= $record['OOSC']; ?></td>
-                                        <td align="right"><?= $record['TEJASVINI']; ?></td>
-                                        <td align="right"><?= $record['JAMAATEULEMA']; ?></td>
-                                        <td align="right"><?= $record['PLANINDIA']; ?></td>
-                                        <td align="right"><?= $record['CCI']; ?></td>
                                         <td align="right" bgcolor="#e6fff3"><?= $record['approved_percentage'] . '%'; ?></td>
                                         <td align="right" bgcolor="#e6fff3"><?= $record['verified_percentage'] . '%'; ?></td>
                                         <td align="right"><?= $record['pending']; ?></td>
@@ -254,21 +258,6 @@ $this->title = "Regional centre wise admission data status";
                                         <td align="right"><?= $nonAllocated['total'] ?></td>
                                         <td align="right">0</td>
                                         <td align="right"><?= $nonAllocated['total'] ?></td>
-                                        <td align="right">0</td>
-                                        <td align="right">0</td>
-                                        <td align="right">0</td>
-                                        <td align="right">0</td>
-                                        <td align="right">0</td>
-                                        <td align="right">0</td>
-                                        <td align="right">0</td>
-                                        <td align="right">0</td>
-                                        <td align="right">0</td>
-                                        <td align="right">0</td>
-                                        <td align="right">0</td>
-                                        <td align="right">0</td>
-                                        <td align="right">0</td>
-                                        <td align="right">0</td>
-                                        <td align="right">0</td>
                                         <td align="right">0</td>
                                         <td align="right">0</td>
                                         <td align="right">0</td>
@@ -292,21 +281,6 @@ $this->title = "Regional centre wise admission data status";
                                     <td align="right" class="total-highlight"><?= $grandTotal['verified'] ?></td>
                                     <td align="right" class="total-highlight"><?= $grandTotal['doc_required'] ?></td>
                                     <td align="right" class="total-highlight"><?= $grandTotal['provisional_approved'] ?></td>
-                                    <td align="right" class="total-highlight"><?= $grandTotal['General'] ?></td>
-                                    <td align="right" class="total-highlight"><?= $grandTotal['Jail'] ?></td>
-                                    <td align="right" class="total-highlight"><?= $grandTotal['Nepia'] ?></td>
-                                    <td align="right" class="total-highlight"><?= $grandTotal['Spqem'] ?></td>
-                                    <td align="right" class="total-highlight"><?= $grandTotal['iti'] ?></td>
-                                    <td align="right" class="total-highlight"><?= $grandTotal['obe'] ?></td>
-                                    <td align="right" class="total-highlight"><?= $grandTotal['ormas'] ?></td>
-                                    <td align="right" class="total-highlight"><?= $grandTotal['unWomen'] ?></td>
-                                    <td align="right" class="total-highlight"><?= $grandTotal['delhiGovt'] ?></td>
-                                    <td align="right" class="total-highlight"><?= $grandTotal['SSSLSG'] ?></td>
-                                    <td align="right" class="total-highlight"><?= $grandTotal['OOSC'] ?></td>
-                                    <td align="right" class="total-highlight"><?= $grandTotal['TEJASVINI'] ?></td>
-                                    <td align="right" class="total-highlight"><?= $grandTotal['JAMAATEULEMA'] ?></td>
-                                    <td align="right" class="total-highlight"><?= $grandTotal['PLANINDIA'] ?></td>
-                                    <td align="right" class="total-highlight"><?= $grandTotal['CCI'] ?></td>
                                     <td align="right" class="total-highlight"><?= (!empty($grandTotal['paid'])) ? round(sprintf('%0.2f', (($grandTotal['approved'] / $grandTotal['paid']) * 100))) . '%' : 0 . '%'; ?></td>
                                     <td align="right" class="total-highlight"><?= (!empty($grandTotal['paid'])) ? round(sprintf('%0.2f', (($grandTotal['verified'] / $grandTotal['paid']) * 100))) . '%' : 0 . '%'; ?></td>
                                     <td align="right" class="total-highlight"><?= $grandTotal['pending'] ?></td>
