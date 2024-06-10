@@ -508,6 +508,18 @@ class Student extends BaseStudent implements IdentityInterface
             $modelAQ->andWhere(['IN', 'student.block_code', $params['inBlockCode']]);
         }
 
+        if (!empty($params['gender'])) {
+            $modelAQ->andWhere($tableName . '.gender =:gender', [':gender' => $params['gender']]);
+        }
+
+        if (!empty($params['disabilityType'])) {
+            $modelAQ->andWhere($tableName . '.disability_id =:disabilityType', [':disabilityType' => $params['disabilityType']]);
+        }
+
+        if (!empty($params['socialClass'])) {
+            $modelAQ->andWhere($tableName . '.social_class_id =:socialClass', [':socialClass' => $params['socialClass']]);
+        }
+
         if (!empty($params['courseCode'])) {
             if(is_array($params['courseCode'])){
                 $modelAQ->andWhere(['IN', $tableName . '.course_code', $params['courseCode']]);
@@ -1833,22 +1845,7 @@ class Student extends BaseStudent implements IdentityInterface
                         . ", round(( SUM(CASE WHEN application_status = " . self::APPLICATION_STATUS_APPROVED . " THEN 1 ELSE 0 END)/SUM(CASE WHEN pay_status = " . self::PAY_STATUS_PAID . " THEN 1 ELSE 0 END) * 100 ),0) AS approved_percentage, round(( SUM(CASE WHEN application_status = " . self::APPLICATION_STATUS_VERIFIED . " THEN 1 ELSE 0 END)/SUM(CASE WHEN pay_status = " . self::PAY_STATUS_PAID . " THEN 1 ELSE 0 END) * 100 ),0) AS verified_percentage"
                         . ", SUM(CASE WHEN pay_status = " . self::PAY_STATUS_PAID . " and application_status = " . self::APPLICATION_STATUS_DOC_REQUIRED . " THEN 1 ELSE 0 END) as doc_required"
                         . ", SUM(CASE WHEN pay_status = " . self::PAY_STATUS_PAID . " and application_status = " . self::APPLICATION_STATUS_PENDING . " THEN 1 ELSE 0 END) as pending"
-                        . ", SUM(CASE WHEN pay_status = " . self::PAY_STATUS_PAID . " and application_status = " . self::APPLICATION_STATUS_PROVISIONAL_APPROVED . " THEN 1 ELSE 0 END) as provisional_approved"
-                        .", COUNT(CASE WHEN student.is_special_category = ".self::SPECIAL_CATEGORY_GENERAL." THEN student.id END) General"
-                        .", COUNT(CASE WHEN student.is_special_category = ".self::SPECIAL_CATEGORY_JAIL." THEN student.id END) Jail"
-                        .", COUNT(CASE WHEN student.is_special_category = ".self::SPECIAL_CATEGORY_NEPIA." THEN student.id END) Nepia"
-                        .", COUNT(CASE WHEN student.is_special_category = ".self::SPECIAL_CATEGORY_SPQEM." THEN student.id END) Spqem"
-                        .", COUNT(CASE WHEN student.is_special_category = ".self::SPECIAL_CATEGORY_ITI." THEN student.id END) iti"
-                        .", COUNT(CASE WHEN student.is_special_category = ".self::SPECIAL_CATEGORY_OBE." THEN student.id END) obe"
-                        .", COUNT(CASE WHEN student.is_special_category = ".self::SPECIAL_CATEGORY_ORMAS." THEN student.id END) ormas"
-                        .", COUNT(CASE WHEN student.is_special_category = ".self::SPECIAL_CATEGORY_UN_WOMEN." THEN student.id END) unWomen"
-                        .", COUNT(CASE WHEN student.is_special_category = ".self::SPECIAL_CATEGORY_DELHI_GOVT." THEN student.id END) delhiGovt"
-                        .", COUNT(CASE WHEN student.is_special_category = ".self::SPECIAL_CATEGORY_SSSLSG." THEN student.id END) SSSLSG"
-                        .", COUNT(CASE WHEN student.is_special_category = ".self::SPECIAL_CATEGORY_OOSC." THEN student.id END) OOSC"
-                        .", COUNT(CASE WHEN student.is_special_category = ".self::SPECIAL_CATEGORY_TEJASVINI." THEN student.id END) TEJASVINI"
-                        .", COUNT(CASE WHEN student.is_special_category = ".self::SPECIAL_CATEGORY_JAMAAT_E_ULEMA." THEN student.id END) JAMAATEULEMA"
-                        .", COUNT(CASE WHEN student.is_special_category = ".self::SPECIAL_CATEGORY_PLAN_INDIA." THEN student.id END) PLANINDIA"
-                        .", COUNT(CASE WHEN student.is_special_category = ".self::SPECIAL_CATEGORY_CORRECTION_HOME." THEN student.id END) CCI")],
+                        . ", SUM(CASE WHEN pay_status = " . self::PAY_STATUS_PAID . " and application_status = " . self::APPLICATION_STATUS_PROVISIONAL_APPROVED . " THEN 1 ELSE 0 END) as provisional_approved")],
             'joinRegional' => 'innerJoin',
             'groupBy' => 'regional_code',
             'resultCount' => caching\ModelCache::RETURN_ALL
@@ -3911,6 +3908,15 @@ class Student extends BaseStudent implements IdentityInterface
             self::SPECIAL_CATEGORY_GENERAL => 'GENERAL',
             self::SPECIAL_CATEGORY_ITI => 'ITI',
             self::SPECIAL_CATEGORY_SPQEM => 'SPQEM',
+        ];
+    }
+
+    public static function getGenderDropDown()
+    {
+        return [
+            self::GENDER_MALE => 'male',
+            self::GENDER_FEMALE => 'female',
+            self::GENDER_TRANSGENDER => 'transgender',
         ];
     }
 
