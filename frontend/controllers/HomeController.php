@@ -19,6 +19,7 @@ use common\models\StudentSubject;
 use common\models\Subject;
 use common\models\Transaction;
 use components\AbcApi;
+use components\exceptions\AppException;
 use frontend\models\ExamFeeForm;
 use Yii;
 use yii\web\UploadedFile;
@@ -1601,16 +1602,24 @@ class HomeController extends AppController
         ]);
     }
 
-    public function actionCreateAbcAparId()
+    public function actionCreateAbcAparId($guid)
     {
         $model = new \frontend\models\CreateAbcAparIdForm();
+        $studentModel = Student::findByGuid($guid, ['resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
+        if (empty($studentModel)) {
+            throw new AppException('Oops! not a valid student id');
+        }
 
         if (Yii::$app->request->isPost) {
             $postParams = Yii::$app->request->post();
             $model->load($postParams);
             if ($model->validate()) {
-                $abcApiObj = new AbcApi();
-                $abcApiObj->init();
+                // echo '<pre>'; print_r($studentModel);die;
+                $params = ['studentModel' => $studentModel];
+                $abcApiObj = new AbcApi($params);
+                $abcApiObj->studentModel = $studentModel;
+                
+                // $abcApiObj->init($params);
                 if ($abcApiObj->createABCIDByAadhaar($postParams)) {
                     // die('sss');
                     $this->setSuccessMessage('ABC APAR ID created successfully.');
@@ -1623,11 +1632,11 @@ class HomeController extends AppController
                 $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
             }
         } else {
-            $model->aadhaar_name = \Yii::$app->student->identity->name;
-            $model->aadhaar_number = \Yii::$app->student->identity->aadhaar_number;
-            $model->dob = date('d-m-Y', strtotime(\Yii::$app->student->identity->date_of_birth));
-            $model->gender = (\Yii::$app->student->identity->gender == 'male' ? 'M' : 'F');
-            $model->mobile = \Yii::$app->student->identity->mobile_no;
+            $model->aadhaar_name = $studentModel->name;
+            $model->aadhaar_number = $studentModel->aadhaar_number;
+            $model->dob = date('d-m-Y', strtotime($studentModel->date_of_birth));
+            $model->gender = ($studentModel->gender == 'male' ? 'M' : 'F');
+            $model->mobile = $studentModel->mobile_no;
         }
 
         return $this->render('create-abc-apar-id', [

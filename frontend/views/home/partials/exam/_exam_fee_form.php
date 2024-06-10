@@ -36,8 +36,17 @@ $form = ActiveForm::begin([
                                     <div class="inner__wrapper__main">
                                         <div class="page__head m-0 mb-4">
                                             <div class="page__head-detail">
-                                                <span>Enrollment No: <strong><?= !empty($studentModel->enrollment_no) ? $studentModel->enrollment_no : '' ?></strong></span> 
+                                                <span>Enrollment No: <strong><?= !empty($studentModel->enrollment_no) ? $studentModel->enrollment_no : '' ?></strong></span>
                                             </div>
+                                            <?php if (isset($studentModel->abc_apar_id) && !empty($studentModel->abc_apar_id)): ?>
+                                                <div class="page__head-detail">
+                                                    <span style="float:right">ABC/APAAR ID: <strong><?= !empty($studentModel->abc_apar_id) ? $studentModel->abc_apar_id : '' ?></strong></span> 
+                                                </div>
+                                            <?php else: ?>
+                                                <div class="page__head-detail">
+                                                    <span style="float:right"><a id="state-reset" class="button button--right-res-full button--small button--radius blue" name="button" href="<?= yii\helpers\Url::toRoute(['/home/create-abc-apar-id', 'guid' => $studentModel->guid])?>">Create ABC/APAAR ID</a></span> 
+                                                </div>
+                                            <?php endif; ?>
                                         </div> 
                                         <div class="data--table">
                                             <table class="table table-bordered table-responsive"> 

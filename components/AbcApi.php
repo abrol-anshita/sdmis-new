@@ -23,6 +23,7 @@ class AbcApi extends \yii\base\Component
     private $abcApiToken = 'abcApiToken';
     private $aiNadId = 'NAD000099';
     public $error = '';
+    public $studentModel;
     
     private static $instance = null;
 
@@ -46,7 +47,7 @@ class AbcApi extends \yii\base\Component
             $token = \Yii::$app->session->get($this->abcApiToken);
             $tokenArr = json_decode($token, true);
             if (time() < $tokenArr['expires_in']) {
-                // return $token;
+                return $token;
             }
         }
         $headers = [
@@ -123,14 +124,12 @@ class AbcApi extends \yii\base\Component
         }
 
         $newApiLog = new ApiLog();
-        if (Yii::$app->student->id)
-            $newApiLog->student_id = Yii::$app->student->id;
+        if ($this->studentModel->id)
+            $newApiLog->student_id = $this->studentModel->id;
         $newApiLog->type = ApiLog::TYPE_ABC;
         $newApiLog->endpoint = $apiUrl;
         $newApiLog->request = (is_array($body) ? json_encode($body) : $body);
         $newApiLog->response = json_encode($resp);
-        // $newApiLog->created_by = Yii::$app->student->id;
-        // $newApiLog->created_on = date('Y-m-d H:i:s');
         if (!$newApiLog->save()) {
             // print_r($newApiLog->errors);
         }
@@ -190,9 +189,8 @@ class AbcApi extends \yii\base\Component
 
         if (is_array($resp)) {
             if (isset($resp['ABC_ACCOUNT_ID'])) {
-                $studentModel = Student::findById(\Yii::$app->student->id, ['resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
-                $studentModel->abc_apar_id = $resp['ABC_ACCOUNT_ID'];
-                $studentModel->save(false, ['abc_apar_id']);
+                $this->studentModel->abc_apar_id = $resp['ABC_ACCOUNT_ID'];
+                $this->studentModel->save(false, ['abc_apar_id']);
                 return true;
             } elseif (isset($resp['message'])) {
                 $this->error = $resp['message'];
