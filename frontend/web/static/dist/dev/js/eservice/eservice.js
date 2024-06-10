@@ -48,7 +48,7 @@ var EserviceController = (function ($) {
                 $.ajax({
                     url: staticPath + '/registration/get-state',
                     method: 'post',
-                    data: {country: country, showStudyCenter: showStudyCenter},
+                    data: {country: country, showStudyCenter: showStudyCenter, _csrf: yii.getCsrfToken()},
                     success: function (data) {
                         $('select#changestudycenter-study_center_state').html(data);
                         $('#changestudycenter-study_center_state').trigger('chosen:updated');
@@ -67,7 +67,7 @@ var EserviceController = (function ($) {
                 $.ajax({
                     url: staticPath + '/registration/get-district',
                     method: 'post',
-                    data: {state: state},
+                    data: {state: state, _csrf: yii.getCsrfToken()},
                     success: function (data) {
                         $('select#changestudycenter-study_center_district').html(data);
                         if(district){
@@ -185,7 +185,7 @@ EserviceController.CreateUpdate = (function ($) {
                 $.ajax({
                     url: '/registration/get-district',
                     method: 'post',
-                    data: {state: state},
+                    data: {state: state, _csrf: yii.getCsrfToken()},
                     success: function (data) {
                         $("select#changeaddress-district").html(data);
                         $("#changeaddress-district").trigger("chosen:updated");
@@ -254,7 +254,7 @@ EserviceController.CreateUpdate = (function ($) {
             $.ajax({
                url: '/registration/get-pincode',
                method: 'post',
-               data: {stateCode: stateCode},
+               data: {stateCode: stateCode, _csrf: yii.getCsrfToken()},
                success: function(data){
                    if(data){
                         var array = data.split(",");
@@ -284,7 +284,7 @@ EserviceController.CreateUpdate = (function ($) {
                 $.ajax({
                     url: '/eservice/get-tma-data',
                     method: 'post',
-                    data: {subjectCode: subjectCode},
+                    data: {subjectCode: subjectCode, _csrf: yii.getCsrfToken()},
                     success: function(data){
                         if(data){
                             bootbox.confirm({
@@ -355,7 +355,7 @@ EserviceController.CreateUpdate = (function ($) {
                 $.ajax({
                     url: 'get-address',
                     method: 'post',
-                    data: {enrollmentNo: enrollmentNo},
+                    data: {enrollmentNo: enrollmentNo, _csrf: yii.getCsrfToken()},
                     success: function(data){
                         if(data.existEnrollment == 0){
                             alert("No correspondence address  exist. Please upadte your correspondence address first");
@@ -403,7 +403,7 @@ EserviceController.CreateUpdate = (function ($) {
                 $.ajax({
                     url: 'change-fees',
                     method: 'post',
-                    data: {new_details: detail_id, eservice_id : eservice_id},
+                    data: {new_details: detail_id, eservice_id : eservice_id, _csrf: yii.getCsrfToken()},
                     success: function(data){
                         if(data.differenceFees > 0){
                             $(".change-fee").show();
@@ -431,7 +431,7 @@ EserviceController.CreateUpdate = (function ($) {
             $.ajax({
                 url: '/registration/get-state',
                 method: 'post',
-                data: {country: country, showStudyCenter: 1},
+                data: {country: country, showStudyCenter: 1, _csrf: yii.getCsrfToken()},
                 success: function (data) {
                     $('select.study_center_state').html(data);
                     $('.study_center_state').trigger('chosen:updated');
@@ -449,7 +449,7 @@ EserviceController.CreateUpdate = (function ($) {
             $.ajax({
                 url: '/registration/get-district',
                 method: 'post',
-                data: {state: state},
+                data: {state: state, _csrf: yii.getCsrfToken()},
                 success: function (data) {
                     $('select.study_center_district').html(data);
                     $('.study_center_district').trigger('chosen:updated');
@@ -598,7 +598,8 @@ EserviceController.CreateUpdate = (function ($) {
                     mobileOtp: CryptoJS.AES.encrypt(mobileOtp, encriptionKey).toString(),
                     mobileOtpId: CryptoJS.AES.encrypt(mobileOtpId, encriptionKey).toString(),
                     emailOtp: CryptoJS.AES.encrypt(emailOtp, encriptionKey).toString(),
-                    emailOtpId: CryptoJS.AES.encrypt(emailOtpId, encriptionKey).toString()
+                    emailOtpId: CryptoJS.AES.encrypt(emailOtpId, encriptionKey).toString(),
+                    _csrf: yii.getCsrfToken()
                 },
                 success: function (data) {
                     if (data.mobileValidated == 1) {

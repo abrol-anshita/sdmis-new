@@ -26,7 +26,7 @@ var SummativeAssessmentController = (function($) {
                     type: 'POST',
                     url: baseHttpPath + '/summative-assessment/get-exam-centre-subject',
                     dataType: 'json',
-                    data: {examCentreCode: studyCentre,courseCode: courseCode,assessmenttype: assessmenttype},
+                    data: {examCentreCode: studyCentre,courseCode: courseCode,assessmenttype: assessmenttype, _csrf: yii.getCsrfToken()},
                     success: function (data, textStatus, jqXHR) {
                         if (data.success == "1") {
                             $('#subjectCode').html(data.template);
@@ -67,7 +67,7 @@ SummativeAssessmentController.Summary = (function($) {
                 type: 'POST',
                 url: baseHttpPath + '/summative-assessment/get-study-centre-by-regional-code',
                 dataType: 'json',
-                data: {regionalcode: regionalCode,assessmenttype: assessmenttype},
+                data: {regionalcode: regionalCode,assessmenttype: assessmenttype, _csrf: yii.getCsrfToken()},
                 success: function (data, textStatus, jqXHR) {
                     if (data.success == "1") {
                         $('#studyCentreId').html(data.template);
@@ -126,7 +126,7 @@ SummativeAssessmentController.Summary = (function($) {
             $.ajax({type: 'post',
                 url: baseHttpPath + '/summative-assessment/update',
                 dataType: 'json',
-                data: {guid:guid,sumMarks:sumMarks,attendanceType:attendanceType,examinerId:examinerId},
+                data: {guid:guid,sumMarks:sumMarks,attendanceType:attendanceType,examinerId:examinerId, _csrf: yii.getCsrfToken()},
                 success: function (data, textStatus, jqXHR) {
                     if (data.success == "1") {
                         if (data.attendanceType == 'Absent') {

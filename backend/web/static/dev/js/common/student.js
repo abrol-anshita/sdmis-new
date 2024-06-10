@@ -1730,7 +1730,7 @@ var CommonStudentController = (function ($) {
                 type: 'POST',
                 url: baseHttpPath + '/address-export/get-block-code-arr',
                 dataType: 'json',
-                data: {type: elem.val()},
+                data: {type: elem.val(), _csrf: yii.getCsrfToken()},
                 success: function (data, textStatus, jqXHR) {
                     if (data.success == "1") {
                         $('.blockCode').html(data.template);

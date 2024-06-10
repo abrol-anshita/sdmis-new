@@ -204,7 +204,7 @@ var RegistrationController = (function ($) {
                 $.ajax({
                     url: '/registration/get-guidlines',
                     method: 'post',
-                    data: {service: service},
+                    data: {service: service, _csrf: yii.getCsrfToken()},
                     success: function (data) {
                         if(data.status == 1){
                             $('#ShowGuidelinesModal').html(data.modal);
@@ -756,7 +756,7 @@ RegistrationController.CreateUpdate = (function ($) {
                 $.ajax({
                     url: 'check-existing-student',
                     method: 'post',
-                    data: {enrollmentNo: enrollmentNo, courseCode: courseCode},
+                    data: {enrollmentNo: enrollmentNo, courseCode: courseCode, _csrf: yii.getCsrfToken()},
                     success: function(data){
                         if(data.status == 1){
                             result = true;
@@ -903,7 +903,7 @@ RegistrationController.CreateUpdate = (function ($) {
             $.ajax({
                 url: 'get-state',
                 method: 'post',
-                data: {country: country, showStudyCenter: 1},
+                data: {country: country, showStudyCenter: 1, _csrf: yii.getCsrfToken()},
                 success: function (data) {
                     $('select#locatestudycenter-state_code').html(data);
                     if(state){
@@ -930,7 +930,7 @@ RegistrationController.CreateUpdate = (function ($) {
             $.ajax({
                 url: 'get-regional',
                 method: 'post',
-                data: {state: state},
+                data: {state: state, _csrf: yii.getCsrfToken()},
                 success: function (data) {
                     $('select#locatestudycenter-regional_code').html(data);
                     if(regional){
@@ -942,7 +942,7 @@ RegistrationController.CreateUpdate = (function ($) {
             $.ajax({
                 url: 'get-district',
                 method: 'post',
-                data: {state: state},
+                data: {state: state, _csrf: yii.getCsrfToken()},
                 success: function (data) {
                     $('select#locatestudycenter-district_code').html(data);
                     if(district){
@@ -975,7 +975,7 @@ RegistrationController.CreateUpdate = (function ($) {
             $.ajax({
                 url: 'get-state',
                 method: 'post',
-                data: {country: country},
+                data: {country: country, _csrf: yii.getCsrfToken()},
                 success: function (data) {
                     $('select#bookexamdate-exam_center_state').html(data);
                     $('#bookexamdate-exam_center_state').trigger('chosen:updated');
@@ -996,7 +996,7 @@ RegistrationController.CreateUpdate = (function ($) {
             $.ajax({
                 url: 'get-district',
                 method: 'post',
-                data: {state: state},
+                data: {state: state, _csrf: yii.getCsrfToken()},
                 success: function (data) {
                     $('select#bookexamdate-exam_center_district').html(data);
                     $('#bookexamdate-exam_center_district').trigger('chosen:updated');
@@ -1014,7 +1014,7 @@ RegistrationController.CreateUpdate = (function ($) {
             $.ajax({
                 url: 'get-exam-center',
                 method: 'post',
-                data: {district: district},
+                data: {district: district, _csrf: yii.getCsrfToken()},
                 success: function (data) {
                     $('select#bookexamdate-exam_center').html(data);
                     $('#bookexamdate-exam_center').trigger('chosen:updated');
@@ -1025,7 +1025,8 @@ RegistrationController.CreateUpdate = (function ($) {
         function getCalendar(options) {
             var examCenter = $('#bookexamdate-exam_center').val();
             var params = {
-                examCenterId: examCenter
+                examCenterId: examCenter,
+                _csrf: yii.getCsrfToken()
             };
             Object.assign(params, options);
             $.ajax({
@@ -1068,7 +1069,7 @@ RegistrationController.CreateUpdate = (function ($) {
                 $.ajax({
                     url: 'submit-subject-confirm-date',
                     method: 'post',
-                    data: {subjectCode: subject, centerId: centerId, date: date},
+                    data: {subjectCode: subject, centerId: centerId, date: date, _csrf: yii.getCsrfToken()},
                     success: function (data) {
                         if (data.status == 1) {
                             
@@ -1248,7 +1249,7 @@ RegistrationController.CreateUpdate = (function ($) {
             $.ajax({
                url: 'get-pincode',
                method: 'post',
-               data: {stateCode: stateCode},
+               data: {stateCode: stateCode, _csrf: yii.getCsrfToken()},
                success: function(data){
                    if(data){
                         var array = data.split(",");
@@ -1279,7 +1280,7 @@ RegistrationController.CreateUpdate = (function ($) {
             $.ajax({
                url: 'get-pincode',
                method: 'post',
-               data: {stateCode: stateCode},
+               data: {stateCode: stateCode, _csrf: yii.getCsrfToken()},
                success: function(data){
                    if(data){
                         var array = data.split(",");
@@ -1307,7 +1308,7 @@ RegistrationController.CreateUpdate = (function ($) {
                 $.ajax({
                     url: 'get-district',
                     method: 'post',
-                    data: {state: corresState},
+                    data: {state: corresState, _csrf: yii.getCsrfToken()},
                     success: function (data) {
                         $("select#registrationform-correspondence_district").html(data);
                         $("#registrationform-correspondence_district").trigger("chosen:updated");
@@ -1322,7 +1323,7 @@ RegistrationController.CreateUpdate = (function ($) {
                 $.ajax({
                     url: 'get-district',
                     method: 'post',
-                    data: {state: permanentState},
+                    data: {state: permanentState, _csrf: yii.getCsrfToken()},
                     success: function (data) {
                         $("select#registrationform-permanent_district").html(data);
                         $("#registrationform-permanent_district").trigger("chosen:updated");
@@ -1471,7 +1472,7 @@ RegistrationController.CreateUpdate = (function ($) {
             $.ajax({
                 url: 'get-district',
                 method: 'post',
-                data: {state: state},
+                data: {state: state, _csrf: yii.getCsrfToken()},
                 success: function (data) {
                     $("select#registrationform-permanent_district").html(data);
                     $("#registrationform-permanent_district").trigger("chosen:updated");
@@ -1598,7 +1599,7 @@ RegistrationController.CreateUpdate = (function ($) {
             $.ajax({
                 url: 'check-student-data',
                 method: 'post',
-                data: {email: email, mobile: mobile},
+                data: {email: email, mobile: mobile, _csrf: yii.getCsrfToken()},
                 success: function(data){
                     if(data.existEmail == 1){
                         existStudentEmail = true;
@@ -1621,7 +1622,7 @@ RegistrationController.CreateUpdate = (function ($) {
             $.ajax({
                 url: 'send-otp',
                 method: 'post',
-                data: {name: name, email: email, mobile: mobile},
+                data: {name: name, email: email, mobile: mobile, _csrf: yii.getCsrfToken()},
                 success: function (data) {
                     if (data.status == 1) {
                         genrerateOTPCounter = genrerateOTPCounter + 1;
@@ -1680,7 +1681,8 @@ RegistrationController.CreateUpdate = (function ($) {
                     emailOtp: CryptoJS.AES.encrypt(emailOtp, encriptionKey).toString(), 
                     emailOtpId: CryptoJS.AES.encrypt(emailOtpId, encriptionKey).toString(),
                     mobileOtp: CryptoJS.AES.encrypt(mobileOtp, encriptionKey).toString(),
-                    mobileOtpId: CryptoJS.AES.encrypt(mobileOtpId, encriptionKey).toString()
+                    mobileOtpId: CryptoJS.AES.encrypt(mobileOtpId, encriptionKey).toString(),
+                    _csrf: yii.getCsrfToken()
                 },
                 // data: {
                 //     emailOtp: emailOtp, 
@@ -1828,7 +1830,7 @@ RegistrationController.CreateUpdate = (function ($) {
             $.ajax({
                 url: 'get-board-detail',
                 method: 'post',
-                data: {board: boardVal},
+                data: {board: boardVal, _csrf: yii.getCsrfToken()},
                 success: function (data) {
                     if (data.status == "1") {
                         board = data.boardDetail;
@@ -2087,7 +2089,7 @@ RegistrationController.CreateUpdate = (function ($) {
             $.ajax({
                 url:'check-subject',
                 method: 'post',
-                data: {subjectCode: subjectCode},
+                data: {subjectCode: subjectCode, _csrf: yii.getCsrfToken()},
                 async: false,  
                 success:function(data) {
                     if(data.status === 1){
@@ -2266,7 +2268,7 @@ RegistrationController.CreateUpdate = (function ($) {
             $.ajax({
                 url: 'get-state',
                 method: 'post',
-                data: {country: country},
+                data: {country: country, _csrf: yii.getCsrfToken()},
                 success: function (data) {
                     $('select#registrationform-exam_center_state').html(data);
                     $('#registrationform-exam_center_state').trigger('chosen:updated');
@@ -2287,7 +2289,7 @@ RegistrationController.CreateUpdate = (function ($) {
             $.ajax({
                 url: 'get-district-for-calendar',
                 method: 'post',
-                data: {state: state},
+                data: {state: state, _csrf: yii.getCsrfToken()},
                 success: function (data) {
                     $('select#registrationform-exam_center_district').html(data);
                     $('#registrationform-exam_center_district').trigger('chosen:updated');
@@ -2305,7 +2307,7 @@ RegistrationController.CreateUpdate = (function ($) {
             $.ajax({
                 url: 'get-exam-center',
                 method: 'post',
-                data: {district: district},
+                data: {district: district, _csrf: yii.getCsrfToken()},
                 success: function (data) {
                     $('select#registrationform-exam_center').html(data);
                     $('#registrationform-exam_center').trigger('chosen:updated');
@@ -2315,7 +2317,8 @@ RegistrationController.CreateUpdate = (function ($) {
         function getCalendar(options) {
             var examCenter = $('#registrationform-exam_center').val();
             var params = {
-                examCenterId: examCenter
+                examCenterId: examCenter,
+                _csrf: yii.getCsrfToken()
             };
             Object.assign(params, options);
             $.ajax({
@@ -2373,7 +2376,7 @@ RegistrationController.CreateUpdate = (function ($) {
             $.ajax({
                 url: 'submit-main-subject',
                 method: 'post',
-                data: {subjectCode: subject, centerId: centerId, date: date},
+                data: {subjectCode: subject, centerId: centerId, date: date, _csrf: yii.getCsrfToken()},
                 success: function (data) {
                     if (data.status == 1) {
                         $('#subjectModal').modal('hide');
@@ -2397,7 +2400,7 @@ RegistrationController.CreateUpdate = (function ($) {
                 $.ajax({
                     url: 'delete-main-subject',
                     method: 'post',
-                    data: {id: id},
+                    data: {id: id, _csrf: yii.getCsrfToken()},
                     success: function (data) {
                         if (data.status == 1) {
                             $('#subjectModal').modal('hide');
@@ -2463,7 +2466,7 @@ RegistrationController.CreateUpdate = (function ($) {
             $.ajax({
                 url: 'get-state',
                 method: 'post',
-                data: {country: country, showStudyCenter: showStudyCenter},
+                data: {country: country, showStudyCenter: showStudyCenter, _csrf: yii.getCsrfToken()},
                 success: function (data) {
                     $('select#registrationform-study_center_state').html(data);
                     $('#registrationform-study_center_state').trigger('chosen:updated');
@@ -2485,7 +2488,7 @@ RegistrationController.CreateUpdate = (function ($) {
             $.ajax({
                 url: 'get-district',
                 method: 'post',
-                data: {state: state},
+                data: {state: state, _csrf: yii.getCsrfToken()},
                 success: function (data) {
                     $('select#registrationform-study_center_district').html(data);
                     if(district){
@@ -2502,7 +2505,8 @@ RegistrationController.CreateUpdate = (function ($) {
                 return false;
             }
             var params = {
-                district: district
+                district: district,
+                _csrf: yii.getCsrfToken()
             }
             Object.assign(params, options);
             $.ajax({
@@ -2581,7 +2585,7 @@ RegistrationController.CreateUpdate = (function ($) {
                     $.ajax({
                         url: 'remove-study-center',
                         method: 'post',
-                        data: {code: code, pref: pref},
+                        data: {code: code, pref: pref, _csrf: yii.getCsrfToken()},
                         success: function (data) {
                             if (data.status == 1) {
                                 alert(data.message);
@@ -2611,7 +2615,7 @@ RegistrationController.CreateUpdate = (function ($) {
             $.ajax({
                 url: 'submit-study-center',
                 method: 'post',
-                data: {code: code, pref: pref},
+                data: {code: code, pref: pref, _csrf: yii.getCsrfToken()},
                 success: function (data) {
                     if (data.status == 1) {
                         alert(data.message);
