@@ -570,7 +570,7 @@ RegistrationController.CreateUpdate = (function ($) {
             $("#registrationform-declaration").val(value ? 1 : '');
         });
         
-        $('#registrationform-aadhaar_no').on('blur', function(){
+        $('#registrationform-aadhaar_no,#aadhaar_number').on('blur', function(){
             var uid = $(this).val();
             if(!uid){
                 return false;
@@ -582,7 +582,7 @@ RegistrationController.CreateUpdate = (function ($) {
             var result = RegistrationController.validateAadhaar(uid);
             if(result === false){
                 bootbox.alert('Aadhaar No- '+ uid +' is not invalid.');
-                $('#registrationform-aadhaar_no').val('');
+                $('#registrationform-aadhaar_no,#aadhaar_number').val('');
             }
         });
 
