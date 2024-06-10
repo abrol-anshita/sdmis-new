@@ -1,4 +1,14 @@
 <?php
+function emailMasking($email)
+    {
+        $maskEmail = '';
+        if (!empty($email)) {      
+            $splitEmail = explode('@', trim($email));
+            $emailDomain = preg_replace('/\./', '[dot]', isset($splitEmail[1])?$splitEmail[1]:null, 1);
+            $maskEmail = $splitEmail[0] . '[at]' . $emailDomain;
+        }
+        return $maskEmail;
+    }
     $pageTitle = isset($pageTitle) ? $pageTitle : '';
 ?>
 <!doctype html>

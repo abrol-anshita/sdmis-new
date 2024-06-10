@@ -23,7 +23,7 @@ $this->title = 'pro-detail';
                                                 <p class="desi"><strong>Designation:</strong> Assistant Director (Academic)</p>
                                                 <p class="department"><strong>Department:</strong> Vocational Education Department</p>
                                                 <p class="phone"><strong>Off. Phone:</strong> 0120-4089852</p>
-                                                <a class="email" href="mailto:praveen.nios@yahoo.com"><strong>Email:</strong> praveen.nios@yahoo.com</a>
+                                                <a class="email" href="mailto:praveen.nios@yahoo.com"><strong>Email:</strong><?= \components\Helper::emailMasking('praveen.nios@yahoo.com');?></a>
                                             </div>
                                             <div class="profiles__wrapper-content">
                                                 <h4 class="head">Qualifications: </h4>

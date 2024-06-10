@@ -299,7 +299,7 @@ include("includes/core/_global-header.php");
 
     <div style='background-color:#0355b8;color:white;text-align:center;font-size:0.8125rem;line-height: 1.5;font-family: "NunitoRegular",Arial,sans-serif; '>
         <span>To submit your Article send an email:</span>
-        ijos@nios.ac.in    
+       <?= emailMasking(' ijos@nios.ac.in')?>    
     </div>
            
 <?php
