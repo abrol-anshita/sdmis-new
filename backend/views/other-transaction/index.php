@@ -1,5 +1,7 @@
 <?php
-   use yii\grid\GridView;
+
+use common\models\OtherTransaction;
+use yii\grid\GridView;
    use yii\helpers\Html;
    use yii\helpers\Url;
    $this->title = 'Other Transaction Summary';
@@ -9,6 +11,8 @@
    $this->params['breadcrumb'][] = ['label' => 'Dashboard ', 'url' => Url::toRoute(['home/index'])];
    $this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
    $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-search', 'url' => "javascript:;", 'class' => 'js-searchBreadcrumb'];
+
+   $this->registerJs('TransactionController.summary();');
    
    ?>
 <?= \backend\widgets\breadcrumb\BreadcrumbWidget::widget() ?>
@@ -94,13 +98,22 @@
                                                     [
                                                         'header' => 'Action',
                                                         'class' => 'yii\grid\ActionColumn',
-                                                        'template' => '{print}',
+                                                        'template' => '{print}{update}',
                                                         'buttons' => [
                                                             'print' => function ($url, $model, $key) {
                                                                 return Html::a('<i class="fa fa-print"></i>', yii\helpers\Url::toRoute(['payment/payment-receipt', 'transactionId' => $model->id]), [
                                                                     'title' => Yii::t('yii', 'Receipt'),
                                                                     'class' => 'update',
                                                                     'target' => '_blank'
+                                                                ]);
+                                                            },
+                                                            'update' => function ($url, $model, $key) {
+                                                            return Html::a('<i class="fa fa-undo"></i>', 'javascript:void(0);', [
+                                                                            'title' => Yii::t('yii', 'Check Payment'),
+                                                                            'data-url' => Url::toRoute(['other-transaction/check-status']),
+                                                                            'class' => 'view checkOtherTransactionStatus',
+                                                                            'data-id' => $model->id,
+                                                                            'type' => 'POST',
                                                                 ]);
                                                             },
                                                         ],
@@ -110,6 +123,11 @@
                                                         ],
                                                         'contentOptions' => [
                                                             'class' => 'scrolling__element'
+                                                        ],
+                                                        'visibleButtons' => [
+                                                            'update' => function ($model) {
+                                                                return ($model->status == OtherTransaction::TYPE_STATUS_FAILED || $model->status == OtherTransaction::TYPE_STATUS_FOR_CREATED);
+                                                            },
                                                         ]
                                                     ],
                                     
