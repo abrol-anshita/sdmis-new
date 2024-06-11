@@ -606,6 +606,26 @@ $this->title = 'Dashboard';
                                             </ul> 
                                         </div>
                                     </div>
+                                    <div class="counters__wrapper__main--tile clr11">  
+                                        <div class="counters__wrapper__main--tile--icon"><span class="fa fa-graduation-cap"></span></div>
+                                        <div class="counters__wrapper__main--tile--title">
+                                        ACADEMIC BANK OF CREDITS
+                                        </div>
+                                        <div class="counters__wrapper__main--tile__action">
+                                            <ul>
+                                                <?php if (!empty($studentModel->abc_apar_id)): ?>
+                                                    <li>
+                                                        <a class="counters__wrapper__main--tile__action--item" href="javascript:void(0)">APAAR/ABC ID</a>
+                                                    </li>
+                                                    <li>
+                                                        <h3 style='font-size: 20px'><?=rtrim(chunk_split($studentModel->abc_apar_id, 4, '-'), '-')?></h3>
+                                                    </li> 
+                                                <?php else: ?>
+                                                    <li><a class="counters__wrapper__main--tile__action--item" target='_blank' href="<?= yii\helpers\Url::toRoute(['/home/create-abc-apar-id'])?>">Create APAAR/ABC ID <span class="new--highlighterV2">New</span></a></li> 
+                                                <?php endif; ?>
+                                            </ul> 
+                                        </div>
+                                    </div>
                                     <div class="counters__wrapper__main--tile swayam">  
                                         <div class="counters__wrapper__main--tile--title">
                                             E-Library/E-Resources
