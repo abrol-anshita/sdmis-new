@@ -621,7 +621,7 @@ $this->title = 'Dashboard';
                                                         <h3 style='font-size: 20px'><?=rtrim(chunk_split($studentModel->abc_apar_id, 4, '-'), '-')?></h3>
                                                     </li> 
                                                 <?php else: ?>
-                                                    <li><a class="counters__wrapper__main--tile__action--item" target='_blank' href="<?= yii\helpers\Url::toRoute(['/home/create-abc-apar-id'])?>">Create APAAR/ABC ID <span class="new--highlighterV2">New</span></a></li> 
+                                                    <li><a class="counters__wrapper__main--tile__action--item" target='_blank' href="<?= yii\helpers\Url::toRoute(['/home/create-abc-apar-id', ['guid' => $studentModel->guid]])?>">Create APAAR/ABC ID <span class="new--highlighterV2">New</span></a></li> 
                                                 <?php endif; ?>
                                             </ul> 
                                         </div>
