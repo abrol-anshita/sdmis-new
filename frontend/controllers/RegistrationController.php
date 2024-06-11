@@ -80,6 +80,9 @@ class RegistrationController extends AppController
         if (!Yii::$app->student->isGuest) {
             $this->studentId = Yii::$app->student->identity->id;
             $this->_studentModel = Yii::$app->student->identity;
+            if (Student::isStudentTransactionPending($this->studentId) && in_array($action->id, ['basic-detail', 'optional-detail', 'subject', 'study-center', 'document-upload'])) {
+                throw new \components\exceptions\AppException('You are not allowed to perform this action  due to pending payment', 403);
+            }
         }
         if (!Yii::$app->student->isGuest && Yii::$app->student->identity->pay_status == Student::PAY_STATUS_PAID && $this->_studentModel->existing_learner == Student::IS_EXISTING_LEARNER_YES && in_array($action->id, ['basic-detail'])) {
             return $this->redirect(['/registration/exam-dates']);
@@ -367,6 +370,9 @@ class RegistrationController extends AppController
 
     public function actionSubject()
     {
+        if (Student::isStudentTransactionPending(Yii::$app->student->identity->id)) {
+            throw new \components\exceptions\AppException('You are not allowed to perform this action  due to pending payment', 403);
+        }
         $token = null;
         $aiUserInfo = $this->_validateAiRegistration();
         if (!empty($aiUserInfo) && !empty($this->_studentModel)) {

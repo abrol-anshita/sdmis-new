@@ -5678,5 +5678,26 @@ class Student extends BaseStudent implements IdentityInterface
         }
         
     }
+
+    public static function isStudentTransactionPending($studentId) {
+        $transaction = Transaction::findByStudentId($studentId, [
+            'payStatus' => [Transaction::TYPE_STATUS_PENDING, Transaction::TYPE_STATUS_FOR_CREATED],
+            'greaterCreatedOn' => time() - 48 * 60 * 60
+        ]);
+        
+        if ($transaction) {
+            return true;
+        }
+        $bulkTransaction = BulkTransactionDetail::findByStudentId($studentId, [
+            'joinBulkTransaction' => 'innerJoin',
+            'payStatus' => [BulkTransaction::TYPE_STATUS_PENDING, BulkTransaction::TYPE_STATUS_FOR_CREATED],
+            'greaterCreatedOn' => time() - 48 * 60 * 60
+        ]);
+        
+        if ($bulkTransaction) {
+            return true;
+        }
+        return false;
+    }
 }
 
