@@ -116,10 +116,10 @@ class Student extends BaseStudent implements IdentityInterface
     const MARSHEET_RECEIVED_NO = 0;
     const MARSHEET_RECEIVED_YES = 1;
     
-    const EXAM_FEE_ELIGIBLE = 0;
-    const EXAM_FEE_WO_LATE = 2;
-    const EXAM_FEE_BLOCKED = 1;
-    const EXAM_FEE_RW = 3;
+//    const EXAM_FEE_ELIGIBLE = 0;
+//    const EXAM_FEE_WO_LATE = 2;
+//    const EXAM_FEE_BLOCKED = 1;
+//    const EXAM_FEE_RW = 3;
     
     const FORM_STEP_FINAL_SUBMITTED = 7;
     const IS_AI_REGISTER_YES = 1;
@@ -140,6 +140,15 @@ class Student extends BaseStudent implements IdentityInterface
     const AGNIVEER_ID_ARMY = 'angiveer_id_army';
     const AGNIVEER_ID_NAVY = 'angiveer_id_navy';
     const AGNIVEER_ID_AIRFORCE = 'angiveer_id_airforce';
+    
+    const EXAM_FEE_ELIGIBLE = 9;
+    const EXAM_FEE_RECENT_PAID = 1;
+    const EXAM_FEE_DURATION_EXPIRED = 2;
+    const EXAM_FEE_MCASE = 3;
+    const EXAM_FEE_RECENT_ADMISSION = 4;
+    const EXAM_FEE_NOT_ELIGIBLE = 0;
+    const EXAM_FEE_STREAM  = 6;
+    const EXAM_FEE_RW = 5;
     
     public $jobError;
     public $data = '';
@@ -497,6 +506,18 @@ class Student extends BaseStudent implements IdentityInterface
 
         if (isset($params['inBlockCode'])) {
             $modelAQ->andWhere(['IN', 'student.block_code', $params['inBlockCode']]);
+        }
+
+        if (!empty($params['gender'])) {
+            $modelAQ->andWhere($tableName . '.gender =:gender', [':gender' => $params['gender']]);
+        }
+
+        if (!empty($params['disabilityType'])) {
+            $modelAQ->andWhere($tableName . '.disability_id =:disabilityType', [':disabilityType' => $params['disabilityType']]);
+        }
+
+        if (!empty($params['socialClass'])) {
+            $modelAQ->andWhere($tableName . '.social_class_id =:socialClass', [':socialClass' => $params['socialClass']]);
         }
 
         if (!empty($params['courseCode'])) {
@@ -1824,22 +1845,7 @@ class Student extends BaseStudent implements IdentityInterface
                         . ", round(( SUM(CASE WHEN application_status = " . self::APPLICATION_STATUS_APPROVED . " THEN 1 ELSE 0 END)/SUM(CASE WHEN pay_status = " . self::PAY_STATUS_PAID . " THEN 1 ELSE 0 END) * 100 ),0) AS approved_percentage, round(( SUM(CASE WHEN application_status = " . self::APPLICATION_STATUS_VERIFIED . " THEN 1 ELSE 0 END)/SUM(CASE WHEN pay_status = " . self::PAY_STATUS_PAID . " THEN 1 ELSE 0 END) * 100 ),0) AS verified_percentage"
                         . ", SUM(CASE WHEN pay_status = " . self::PAY_STATUS_PAID . " and application_status = " . self::APPLICATION_STATUS_DOC_REQUIRED . " THEN 1 ELSE 0 END) as doc_required"
                         . ", SUM(CASE WHEN pay_status = " . self::PAY_STATUS_PAID . " and application_status = " . self::APPLICATION_STATUS_PENDING . " THEN 1 ELSE 0 END) as pending"
-                        . ", SUM(CASE WHEN pay_status = " . self::PAY_STATUS_PAID . " and application_status = " . self::APPLICATION_STATUS_PROVISIONAL_APPROVED . " THEN 1 ELSE 0 END) as provisional_approved"
-                        .", COUNT(CASE WHEN student.is_special_category = ".self::SPECIAL_CATEGORY_GENERAL." THEN student.id END) General"
-                        .", COUNT(CASE WHEN student.is_special_category = ".self::SPECIAL_CATEGORY_JAIL." THEN student.id END) Jail"
-                        .", COUNT(CASE WHEN student.is_special_category = ".self::SPECIAL_CATEGORY_NEPIA." THEN student.id END) Nepia"
-                        .", COUNT(CASE WHEN student.is_special_category = ".self::SPECIAL_CATEGORY_SPQEM." THEN student.id END) Spqem"
-                        .", COUNT(CASE WHEN student.is_special_category = ".self::SPECIAL_CATEGORY_ITI." THEN student.id END) iti"
-                        .", COUNT(CASE WHEN student.is_special_category = ".self::SPECIAL_CATEGORY_OBE." THEN student.id END) obe"
-                        .", COUNT(CASE WHEN student.is_special_category = ".self::SPECIAL_CATEGORY_ORMAS." THEN student.id END) ormas"
-                        .", COUNT(CASE WHEN student.is_special_category = ".self::SPECIAL_CATEGORY_UN_WOMEN." THEN student.id END) unWomen"
-                        .", COUNT(CASE WHEN student.is_special_category = ".self::SPECIAL_CATEGORY_DELHI_GOVT." THEN student.id END) delhiGovt"
-                        .", COUNT(CASE WHEN student.is_special_category = ".self::SPECIAL_CATEGORY_SSSLSG." THEN student.id END) SSSLSG"
-                        .", COUNT(CASE WHEN student.is_special_category = ".self::SPECIAL_CATEGORY_OOSC." THEN student.id END) OOSC"
-                        .", COUNT(CASE WHEN student.is_special_category = ".self::SPECIAL_CATEGORY_TEJASVINI." THEN student.id END) TEJASVINI"
-                        .", COUNT(CASE WHEN student.is_special_category = ".self::SPECIAL_CATEGORY_JAMAAT_E_ULEMA." THEN student.id END) JAMAATEULEMA"
-                        .", COUNT(CASE WHEN student.is_special_category = ".self::SPECIAL_CATEGORY_PLAN_INDIA." THEN student.id END) PLANINDIA"
-                        .", COUNT(CASE WHEN student.is_special_category = ".self::SPECIAL_CATEGORY_CORRECTION_HOME." THEN student.id END) CCI")],
+                        . ", SUM(CASE WHEN pay_status = " . self::PAY_STATUS_PAID . " and application_status = " . self::APPLICATION_STATUS_PROVISIONAL_APPROVED . " THEN 1 ELSE 0 END) as provisional_approved")],
             'joinRegional' => 'innerJoin',
             'groupBy' => 'regional_code',
             'resultCount' => caching\ModelCache::RETURN_ALL
@@ -3209,9 +3215,9 @@ class Student extends BaseStudent implements IdentityInterface
         }
         
         // Temporariy added for RW Result Declared students
-        if ($studentModel['is_exam_fee'] == Student::EXAM_FEE_WO_LATE) {
-            return false;
-        }
+//        if ($studentModel['is_exam_fee'] == Student::EXAM_FEE_WO_LATE) {
+//            return false;
+//        }
         
         elseif (self::isEligibleForExam($studentId)) {
             return true;
@@ -3905,6 +3911,15 @@ class Student extends BaseStudent implements IdentityInterface
         ];
     }
 
+    public static function getGenderDropDown()
+    {
+        return [
+            self::GENDER_MALE => 'male',
+            self::GENDER_FEMALE => 'female',
+            self::GENDER_TRANSGENDER => 'transgender',
+        ];
+    }
+
     public static function isAppliedForChange($studentId, $params = [])
     {
         $studentModel = self::findById($studentId);
@@ -4116,7 +4131,7 @@ class Student extends BaseStudent implements IdentityInterface
                     'blockCode' => $studentModel['block_code'],
                     'academicYearCode' => $studentModel['academic_year_code'],
         ]);
-        
+
         $currentDate = date('Y-m-d');
         if (empty($blockDateModel)) {
             return false;
@@ -4127,8 +4142,8 @@ class Student extends BaseStudent implements IdentityInterface
             if(empty($activeExamBlock)){
                 return false;
             }
-//            $activeExamBlock['academicYearCode'] = 2023;
-//            $activeExamBlock['blockCode'] = 12;
+//            $activeExamBlock['academicYearCode'] = 2024;
+//            $activeExamBlock['blockCode'] = 11;
             $yearfrom = substr($blockDateModel['exam_valid_from'], 0, 4);
             $dateMonthfrom = substr($blockDateModel['exam_valid_from'], -5);
             $yearUpto = substr($blockDateModel['exam_valid_upto'], 0, 4);
@@ -5632,6 +5647,36 @@ class Student extends BaseStudent implements IdentityInterface
        
        // echo "<pre>";print_r($data);exit;
         return $data;
+    }
+    
+     public static function checkPublicExamEligibilty($studentModel){
+        $msg = 'Not Eligible - ';
+        if($studentModel->is_exam_fee == Student::EXAM_FEE_NOT_ELIGIBLE){
+            throw new \components\exceptions\AppException($msg . 'Current admission block 1: You are registered for next admission session');
+        }
+        if($studentModel->is_exam_fee == Student::EXAM_FEE_DURATION_EXPIRED){
+            throw new \components\exceptions\AppException($msg . 'Duration Expired');
+        }
+//        if($studentModel->is_exam_fee == Student::EXAM_FEE_MCASE){
+//            throw new \components\exceptions\AppException($msg . "You don't have minimum 2 years gap between passing 10th and 12th. You can apply only for maximum 4 subjects");
+//        }
+        if($studentModel->is_exam_fee == Student::EXAM_FEE_STREAM){
+            throw new \components\exceptions\AppException($msg .'Stream 3, 4: You are not registered for Public Exams');
+        }
+        if($studentModel->is_exam_fee == Student::EXAM_FEE_RECENT_PAID){
+            throw new \components\exceptions\AppException($msg . 'You were registered for April 2024 exam. You will be able to pay the exam fee after the declaration of the result');
+        }
+        if($studentModel->is_exam_fee == Student::EXAM_FEE_RECENT_ADMISSION){
+         throw new \components\exceptions\AppException($msg .'Current admission block 1: You are registered for next admission session');
+        }
+        if($studentModel->is_exam_fee == Student::EXAM_FEE_RW){
+         throw new \components\exceptions\AppException($msg .'RW: Result withheld');
+        }
+        if($studentModel->is_exam_fee != Student::EXAM_FEE_ELIGIBLE && $studentModel->is_exam_fee != Student::EXAM_FEE_MCASE ){
+        
+         throw new \components\exceptions\AppException('You are not allowed to pay Exam Fee');
+        }
+        
     }
 }
 

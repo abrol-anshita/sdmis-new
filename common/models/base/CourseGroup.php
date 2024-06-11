@@ -12,6 +12,7 @@ use Yii;
  * @property int|null $course_code
  * @property int|null $parent_id
  * @property string $name
+ * @property int|null $min_limit
  * @property int|null $max_limit
  * @property int $special_category_id
  * @property int|null $is_trade
@@ -50,13 +51,13 @@ class CourseGroup extends \yii\db\ActiveRecord
     {
         return [
             [['guid', 'name'], 'required'],
-            [['course_code', 'parent_id', 'max_limit', 'special_category_id', 'is_trade', 'is_active', 'is_deleted', 'created_on', 'created_by', 'modified_on', 'modified_by'], 'integer'],
+            [['course_code', 'parent_id', 'min_limit', 'max_limit', 'special_category_id', 'is_trade', 'is_active', 'is_deleted', 'created_on', 'created_by', 'modified_on', 'modified_by'], 'integer'],
             [['guid'], 'string', 'max' => 36],
             [['name'], 'string', 'max' => 100],
             [['guid'], 'unique'],
-            [['course_code'], 'exist', 'skipOnError' => true, 'targetClass' => Course::className(), 'targetAttribute' => ['course_code' => 'code']],
-            [['modified_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['modified_by' => 'id']],
-            [['parent_id'], 'exist', 'skipOnError' => true, 'targetClass' => CourseGroup::className(), 'targetAttribute' => ['parent_id' => 'id']],
+            [['course_code'], 'exist', 'skipOnError' => true, 'targetClass' => Course::class, 'targetAttribute' => ['course_code' => 'code']],
+            [['modified_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::class, 'targetAttribute' => ['modified_by' => 'id']],
+            [['parent_id'], 'exist', 'skipOnError' => true, 'targetClass' => CourseGroup::class, 'targetAttribute' => ['parent_id' => 'id']],
         ];
     }
 
@@ -71,6 +72,7 @@ class CourseGroup extends \yii\db\ActiveRecord
             'course_code' => 'Course Code',
             'parent_id' => 'Parent ID',
             'name' => 'Name',
+            'min_limit' => 'Min Limit',
             'max_limit' => 'Max Limit',
             'special_category_id' => 'Special Category ID',
             'is_trade' => 'Is Trade',
@@ -90,7 +92,7 @@ class CourseGroup extends \yii\db\ActiveRecord
      */
     public function getCourseCode()
     {
-        return $this->hasOne(Course::className(), ['code' => 'course_code']);
+        return $this->hasOne(Course::class, ['code' => 'course_code']);
     }
 
     /**
@@ -100,7 +102,7 @@ class CourseGroup extends \yii\db\ActiveRecord
      */
     public function getCourseExamGroupSubjects()
     {
-        return $this->hasMany(CourseExamGroupSubject::className(), ['course_group_id' => 'id']);
+        return $this->hasMany(CourseExamGroupSubject::class, ['course_group_id' => 'id']);
     }
 
     /**
@@ -110,7 +112,7 @@ class CourseGroup extends \yii\db\ActiveRecord
      */
     public function getCourseExamGroups()
     {
-        return $this->hasMany(CourseExamGroup::className(), ['parent_id' => 'id']);
+        return $this->hasMany(CourseExamGroup::class, ['parent_id' => 'id']);
     }
 
     /**
@@ -120,7 +122,7 @@ class CourseGroup extends \yii\db\ActiveRecord
      */
     public function getCourseGroupSubjects()
     {
-        return $this->hasMany(CourseGroupSubject::className(), ['course_group_id' => 'id']);
+        return $this->hasMany(CourseGroupSubject::class, ['course_group_id' => 'id']);
     }
 
     /**
@@ -130,7 +132,7 @@ class CourseGroup extends \yii\db\ActiveRecord
      */
     public function getCourseGroups()
     {
-        return $this->hasMany(CourseGroup::className(), ['parent_id' => 'id']);
+        return $this->hasMany(CourseGroup::class, ['parent_id' => 'id']);
     }
 
     /**
@@ -140,7 +142,7 @@ class CourseGroup extends \yii\db\ActiveRecord
      */
     public function getExistingStudentSubjects()
     {
-        return $this->hasMany(ExistingStudentSubject::className(), ['course_group_id' => 'id']);
+        return $this->hasMany(ExistingStudentSubject::class, ['course_group_id' => 'id']);
     }
 
     /**
@@ -150,7 +152,7 @@ class CourseGroup extends \yii\db\ActiveRecord
      */
     public function getModifiedBy()
     {
-        return $this->hasOne(User::className(), ['id' => 'modified_by']);
+        return $this->hasOne(User::class, ['id' => 'modified_by']);
     }
 
     /**
@@ -160,7 +162,7 @@ class CourseGroup extends \yii\db\ActiveRecord
      */
     public function getParent()
     {
-        return $this->hasOne(CourseGroup::className(), ['id' => 'parent_id']);
+        return $this->hasOne(CourseGroup::class, ['id' => 'parent_id']);
     }
 
     /**
@@ -170,7 +172,7 @@ class CourseGroup extends \yii\db\ActiveRecord
      */
     public function getStudentSubjects()
     {
-        return $this->hasMany(StudentSubject::className(), ['course_group_id' => 'id']);
+        return $this->hasMany(StudentSubject::class, ['course_group_id' => 'id']);
     }
 
     /**
@@ -180,6 +182,6 @@ class CourseGroup extends \yii\db\ActiveRecord
      */
     public function getSubjectCodes()
     {
-        return $this->hasMany(Subject::className(), ['code' => 'subject_code'])->viaTable('course_exam_group_subject', ['course_group_id' => 'id']);
+        return $this->hasMany(Subject::class, ['code' => 'subject_code'])->viaTable('course_exam_group_subject', ['course_group_id' => 'id']);
     }
 }

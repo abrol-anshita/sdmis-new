@@ -57,7 +57,7 @@ class RegistrationController extends AppController
                 'only' => ['home', 'basic-detail', 'study-center', 'document-upload', 'review', 'exam-dates', 'book-exam-date', 'exam', 'exam-registration'],
                 'rules' => [
                     [
-                        'actions' => ['home', 'basic-detail', 'exam', 'exam-registration'],
+                        'actions' => ['home', 'basic-detail', 'exam', 'exam-registration','get-study-medium'],
                         'allow' => true,
                         'roles' => ['?'],
                     ],
@@ -1527,6 +1527,11 @@ class RegistrationController extends AppController
             if ($model->accreditation_to_date) {
                 $params['accreditationToDate'] = $model->accreditation_to_date;
             }
+
+            if ($model->study_medium_code) {
+                $params['joinWithStudyCenterMedium'] = 'innerJoin';
+                $params['medium'] = $model->study_medium_code;
+            }
             
             if (!empty($model->stream_code)) {
                 if (strlen($model->stream_code) > 1) {
@@ -2169,8 +2174,12 @@ class RegistrationController extends AppController
 
     public function actionExam()
     {
+        if(!Yii::$app->session->has('exam_fee_notification') && (!Yii::$app->session['exam_fee_notification'])){
+            throw new \components\exceptions\AppException('Oops!! Invalid Request');
+        }
         $activeExamBlock = BlockDate::getActiveExamBlock(Stream::STREAM_1CODE);
         if (empty($activeExamBlock)) {
+            Yii::$app->session->remove('exam_fee_notification');
             throw new \components\exceptions\AppException('Oops!! Exam Fee is closed');
         }
         
@@ -2181,19 +2190,33 @@ class RegistrationController extends AppController
         $model->scenario = RegistrationForm::SCENARIO_EXAM_REGISTRATION;
         Yii::$app->session->remove('enrollmentNo');
         if (Yii::$app->request->isPost) {
+            
+            
             $model->load(Yii::$app->request->post());
 //            $publicExamResult = \common\models\StudentSubjectRecheck::getResult($model->enrolment_no, true, false);
 //            if (empty($publicExamResult['data'])) {
 //                throw new \components\exceptions\AppException("No Public Exam Result for RW found with enrollment no {$model->enrolment_no} !!");
 //            }
+            
+            
+            $studentModel = \common\models\Student::findByKeys([
+                        'enrolmentNo' => $model->enrolment_no,
+                        'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+                        ]);
+            if (empty($studentModel)) {
+                throw new \components\exceptions\AppException('No student found!!');
+            }
+            $result = Student::checkPublicExamEligibilty($studentModel);
+            
             $result = \common\models\ExistingStudent::checkValidityExam([
                         'enrollmentNo' => $model->enrolment_no
             ]);
-
             if ($result['status'] == 0 && !empty($result['studentGuid'])) {
+                Yii::$app->session->remove('exam_fee_notification');
                 return $this->redirect(['/home/pay-exam-fee', 'guid' => $result['studentGuid']]);
             }
             if ($result['status'] == 1) {
+                Yii::$app->session->remove('exam_fee_notification');
                 Yii::$app->session->set('enrollmentNo', $model->enrolment_no);
                 return $this->redirect(['exam-registration', 'type' => Student::EXAM_REGISRTATION]);
             }
@@ -2664,6 +2687,38 @@ class RegistrationController extends AppController
     private function bruteForceCheck()
     {           
         return Yii::$app->session->get('bruteForce') >= $this->attempts;
+    }
+
+    public function actionGetStudyMedium()
+    {
+        if (!Yii::$app->request->isAjax) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
+        }
+
+        $aiCodeEnc = Yii::$app->request->post('code');
+        if (!isset($aiCodeEnc) || empty($aiCodeEnc)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
+        }
+        $aiCode = Security::cryptoAesDecrypt($aiCodeEnc, Yii::$app->params['hashKey']);
+
+        $studyCentreModel = StudyCenter::findByCode($aiCode,[
+            'isActive' => ModelCache::IS_ACTIVE_YES,
+        ]);
+
+        $studyMediums = \common\models\StudyCenterMedium::findByStudyCenterId($studyCentreModel['id'], [
+            'forceCache' => TRUE,
+            'resultCount' => ModelCache::RETURN_ALL,
+            'mediumName' => true,
+            'selectCols' =>array('study_center_id', 'study_medium_code', 'medium.name')
+        ]);
+        $list = [];
+        foreach ($studyMediums as $key => $medium) {
+            $list[$medium['study_medium_code']] = $medium['name'];
+        }
+        
+        $template = $this->renderPartial('/api/_dropdown.php', ['dropdownArr' => $list, 'prompt' => 'Select Study Medium']);
+        return \components\Helper::outputJsonResponse(['success' => 1, 'template' => $template]);
+        
     }
 
 }
