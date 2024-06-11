@@ -253,6 +253,18 @@ class AuthController extends AdminController
             $params['academicYearCode'] = $queryParams['academicYearCode'];
         }
 
+        if (isset($queryParams['gender']) && !empty($queryParams['gender'])) {
+            $params['gender'] = $queryParams['gender'];
+        }
+
+        if (isset($queryParams['disabilityType']) && !empty($queryParams['disabilityType'])) {
+            $params['disabilityType'] = $queryParams['disabilityType'];
+        }
+
+        if (isset($queryParams['socialClass']) && !empty($queryParams['socialClass'])) {
+            $params['socialClass'] = $queryParams['socialClass'];
+        }
+
         if (isset($queryParams['existingLearner']) && !empty($queryParams['existingLearner'])) {
             $params['existingLearner'] = ($queryParams['existingLearner'] == 2) ? \common\models\Student::IS_EXISTING_LEARNER_NO : $queryParams['existingLearner'];
         }

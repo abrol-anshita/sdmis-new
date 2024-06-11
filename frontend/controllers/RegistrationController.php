@@ -2174,8 +2174,12 @@ class RegistrationController extends AppController
 
     public function actionExam()
     {
+        if(!Yii::$app->session->has('exam_fee_notification') && (!Yii::$app->session['exam_fee_notification'])){
+            throw new \components\exceptions\AppException('Oops!! Invalid Request');
+        }
         $activeExamBlock = BlockDate::getActiveExamBlock(Stream::STREAM_1CODE);
         if (empty($activeExamBlock)) {
+            Yii::$app->session->remove('exam_fee_notification');
             throw new \components\exceptions\AppException('Oops!! Exam Fee is closed');
         }
         
@@ -2186,19 +2190,33 @@ class RegistrationController extends AppController
         $model->scenario = RegistrationForm::SCENARIO_EXAM_REGISTRATION;
         Yii::$app->session->remove('enrollmentNo');
         if (Yii::$app->request->isPost) {
+            
+            
             $model->load(Yii::$app->request->post());
 //            $publicExamResult = \common\models\StudentSubjectRecheck::getResult($model->enrolment_no, true, false);
 //            if (empty($publicExamResult['data'])) {
 //                throw new \components\exceptions\AppException("No Public Exam Result for RW found with enrollment no {$model->enrolment_no} !!");
 //            }
+            
+            
+            $studentModel = \common\models\Student::findByKeys([
+                        'enrolmentNo' => $model->enrolment_no,
+                        'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+                        ]);
+            if (empty($studentModel)) {
+                throw new \components\exceptions\AppException('No student found!!');
+            }
+            $result = Student::checkPublicExamEligibilty($studentModel);
+            
             $result = \common\models\ExistingStudent::checkValidityExam([
                         'enrollmentNo' => $model->enrolment_no
             ]);
-
             if ($result['status'] == 0 && !empty($result['studentGuid'])) {
+                Yii::$app->session->remove('exam_fee_notification');
                 return $this->redirect(['/home/pay-exam-fee', 'guid' => $result['studentGuid']]);
             }
             if ($result['status'] == 1) {
+                Yii::$app->session->remove('exam_fee_notification');
                 Yii::$app->session->set('enrollmentNo', $model->enrolment_no);
                 return $this->redirect(['exam-registration', 'type' => Student::EXAM_REGISRTATION]);
             }
