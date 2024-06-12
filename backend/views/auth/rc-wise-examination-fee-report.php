@@ -5,6 +5,7 @@
 use yii\helpers\Html;
 use common\models\Stream;
 use common\models\Course;
+use common\models\AcademicYear;
 
 $this->registerJs("ExamCenterController.getState()");
 $this->registerJs("ExamCenterController.getDistrict()");
@@ -193,7 +194,7 @@ $accountHead = common\models\AccountHead::getAccountHeadTitleDropdown(['parentCo
                                         <div class="form-group">
                                             <select name="academicYearCode" class="form-control" required="required">
                                                 <option value="">Select Column</option>
-                                                <?php foreach (\common\models\StudentExamSubject::getAcademicYearArr(2023) as $code => $name): ?>
+                                                <?php foreach (\common\models\StudentExamSubject::getAcademicYearArr(AcademicYear::ACADEMIC_YEAR_2024) as $code => $name): ?>
                                                     <option value="<?= $code ?>" <?= (isset($queryParam['academicYearCode']) && $queryParam['academicYearCode'] == $code) ? 'selected' : '' ?>><?= $name ?></option>
                                                 <?php endforeach; ?>
 
