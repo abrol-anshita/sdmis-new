@@ -629,10 +629,10 @@ class HomeController extends AppController
                 if (!empty($value)) {
                     
                     //check for vocational subjects are only for stream 1 students
-                    $courseGroupSubject = \common\models\CourseGroupSubject::getCode($value);
-                    if($studentModel->stream_code != \common\models\Stream::STREAM_1CODE && in_array($courseGroupSubject, [\common\models\CourseGroup::SEC_VOCATIONAL_GROUP, \common\models\CourseGroup::SR_SEC_VOCATIONAL_GROUP])){
-                        throw new \components\exceptions\AppException('Invalid Subjects Selected');
-                    }
+                    // $courseGroupSubject = \common\models\CourseGroupSubject::getCode($value);
+                    // if($studentModel->stream_code != \common\models\Stream::STREAM_1CODE && in_array($courseGroupSubject, [\common\models\CourseGroup::SEC_VOCATIONAL_GROUP, \common\models\CourseGroup::SR_SEC_VOCATIONAL_GROUP])){
+                    //     throw new \components\exceptions\AppException('Invalid Subjects Selected');
+                    // }
 
                     if (!isset($studentSubjects[$value])) {
                         throw new \components\exceptions\AppException('Please select from registred subjects.');
