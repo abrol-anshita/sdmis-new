@@ -349,6 +349,28 @@ var TmaController = (function ($) {
             });
         },
 
+        tmaAddQusetions: function (){
+            $('.add-question').off('click', '.add-question').on('click', function (e) {
+                e.stopPropagation();
+                e.preventDefault();
+                e.stopImmediatePropagation();
+
+                var divClone = $("#template-question").clone();
+                divClone.find('.row').append('<div class="form-grider cop-form design1" style="padding-top: 45px;"><span class="button grey small deleteRow" onclick="$(this).closest(\'.row\').remove();">Delete</span></div>');
+                var divData = divClone.html();
+                var formNo = $("#template-question").clone().data("form");
+                var newFormNo = formNo + 1;
+                $("#template-question").attr("data-form", newFormNo);
+                $(".question-data").append(divData);
+                $(".question-data").children("#row_1").attr("id", "rowQues" + newFormNo);
+                $("#rowQues" + newFormNo).find("#question_no-input").attr("name", "TmaDetailForm[question]["+ newFormNo  +"][question_no]");
+                $("#rowQues" + newFormNo).find("#max_marks-input").attr("name", "TmaDetailForm[question]["+ newFormNo  +"][max_marks]");
+                
+                return;
+            });
+
+        },
+
         tmaMarksTotal: function () {
             var maxMarks = $(".js-tmaMarkingContainer").data('max-marks');
             $(".js-calc").on('keyup', function (e) {
@@ -380,7 +402,12 @@ var TmaController = (function ($) {
                     $(".js-calc").trigger('keyup');
                     return;
                 }
+                var subMaxMarks = $('.js-weightageMarks').data('sub-max-marks');
+                var weightageMarks = $('.js-weightageMarks').data('weightage-marks');
+                var yourWeightageMarks = (totalSum/subMaxMarks)*weightageMarks;
+                
                 $('.js-totalTmaMarks').val(totalSum);
+                $('.js-weightageMarks').val(yourWeightageMarks);
                 
             });
         },
@@ -829,6 +856,7 @@ TmaController.CreateUpdate = (function ($) {
         TmaController.tmaCommentRequired();
         TmaController.unallocateStudent();
         TmaController.bulkunallocateStudent();
+        TmaController.tmaAddQusetions();
     };
     return {
         init: function () {

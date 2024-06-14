@@ -1289,6 +1289,11 @@ class AdminSidebarWidget extends Widget
                     ],
                     [
                         'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/tma-detail/index']),
+                        'name' => 'Tma Questions & Marks',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/student-subject-tma-log/index']),
                         'name' => 'Tma Uploaded By Student Activity',
                     ],

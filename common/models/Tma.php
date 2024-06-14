@@ -189,5 +189,33 @@ class Tma extends BaseTma
             'resultFormat' => caching\ModelCache::RETURN_TYPE_OBJECT
         ], $params));
     }
+
+    public static function getWeightageMarks($subjectCode)
+    {
+        $academicYear = \common\models\AcademicYear::getAcademicYears([
+            'isActive' => 1
+        ]);
+
+        $tmaModel = self::findBySubjectCode($subjectCode, [
+            'isActive' => \common\models\caching\ModelCache::IS_ACTIVE_YES,
+            'academicYearCode' => array_values($academicYear)[0],
+            'isVerified' => \common\models\caching\ModelCache::IS_ACTIVE_YES,
+        ]);
+        if(!empty($tmaModel)){
+           $returnData = $tmaModel['weightage_marks'];
+        }
+        if(empty($returnData)){
+            return;
+        }
+
+        return $returnData;
+    }
+
+    public static function calculateWeightageMarks($tmaTotalMarks, $maxMarks, $weightageMarks)
+    {
+        $returnData = ($tmaTotalMarks/$maxMarks)*$weightageMarks;
+
+        return $returnData;
+    }
     
 }

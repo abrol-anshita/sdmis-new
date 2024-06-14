@@ -77,6 +77,15 @@ $this->params['breadcrumbMenu'][] = ['label' => 'New', 'icon' => 'fa fa-plus', '
                                     }
                                 ],
                                 [
+                                    'attribute' => 'weightage_marks',
+                                    'label' => 'Weightage Marks',
+                                    'filter' => false,
+                                    'sortLinkOptions' => ['class' => 'sort'],
+                                    'value' => function ($model) {
+                                        return isset($model->weightage_marks) ? $model->weightage_marks: '';
+                                    }
+                                ],
+                                [
                                     'attribute' => 'media_id',
                                     'label' => 'View TMA',
                                     'format' => 'raw',

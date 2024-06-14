@@ -3,7 +3,7 @@
 namespace common\models;
 
 use Yii;
-use common\models\base\StudentSubject As BaseStudentSubject;
+use common\models\base\StudentSubject as BaseStudentSubject;
 use common\models\caching\ModelCache;
 
 /**
@@ -246,7 +246,7 @@ class StudentSubject extends BaseStudentSubject
 
         if (isset($params['tmaUploadGreaterThan7DaysCheck']) && !empty($params['tmaUploadGreaterThan7DaysCheck'])) {
             // tma_upload_date  >= DATE(NOW() - INTERVAL 7 DAY)
-            $modelAQ->andWhere($tableName .'.tma_upload_date < DATE(NOW() -INTERVAL :tmaUploadGreaterThan7DaysCheck DAY)', [':tmaUploadGreaterThan7DaysCheck' => $params['tmaUploadGreaterThan7DaysCheck']]);
+            $modelAQ->andWhere($tableName . '.tma_upload_date < DATE(NOW() -INTERVAL :tmaUploadGreaterThan7DaysCheck DAY)', [':tmaUploadGreaterThan7DaysCheck' => $params['tmaUploadGreaterThan7DaysCheck']]);
         }
 
         if (isset($params['isNullTMAMarks'])) {
@@ -1178,42 +1178,22 @@ class StudentSubject extends BaseStudentSubject
     
     public function validateMarks($model)
     {
-       if($model->tma_q1_mark == '') {
-            $this->addError('tma_q1_mark', 'TMA Que 1 Marks required or enter 0'); 
+        $tmaDetailModel = TmaDetail::getQuestionsMarks($model->subject_code);
+
+        $marksError = false;
+        foreach ($tmaDetailModel as $questionNo => $maxMarks) {
+            $field = "tma_q" . $questionNo . "_mark";
+            if ($model->$field == '' || $model->$field > $maxMarks) {
+                $marksError = true;
+                $this->addError($field, 'TMA Que ' . $questionNo . ' Marks required or enter 0 and marks can\'t be greater than ' . $maxMarks);
+            }
+        }
+
+        if ($model->tma_comments == '' || empty($model->tma_comments)) {
+            $this->addError('tma_comments', 'Comments cannot be empty');
             return FALSE;
         }
-        if($model->tma_q2_mark == '' ){
-            $this->addError('tma_q2_mark', 'TMA Que 2 Marks required or enter 0'); 
-            return FALSE;
-        }
-        
-        if($model->tma_q3_mark == '' ){
-            $this->addError('tma_q3_mark', 'TMA Que 3 Marks required or enter 0'); 
-            return FALSE;
-        }
-        
-        if($model->tma_q4_mark == ''){
-            $this->addError('tma_q4_mark', 'TMA Que 4 Marks required or enter 0'); 
-            return FALSE;
-        }
-        
-        if($model->tma_q5_mark == '' ){
-            $this->addError('tma_q5_mark', 'TMA Que 5 Marks required or enter 0'); 
-            return FALSE;
-        }
-        
-        if( $model->tma_q6_mark == '') {
-            $this->addError('tma_q6_mark', 'TMA Que 6 Marks required or enter 0'); 
-            return FALSE;
-        }
-        
-        if( $model->tma_comments == '' || empty($model->tma_comments)) {
-            $this->addError('tma_comments', 'Comments cannot be empty'); 
-            return FALSE;
-        }
-       
-         return true;
-      }
-        
-       
+
+        return (true && !$marksError);
     }
+}
