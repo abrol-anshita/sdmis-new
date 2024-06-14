@@ -67,6 +67,21 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
                                                         ->label("<p class='mb-0' aria-hidden='true'>Upload In $name</p>");
                                                     ?>
                                                 </div>
+                                                <div class="col-sm-12 col-md-6 col-lg-4 mb-3 ">
+                                                    <?= 
+                                                        $form->field($model, "weightage_marks[$tmaPaperId]", [
+                                                            'options' => ['class' => 'form-grider cop-form design1'],
+                                                            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+                                                            'errorOptions' => ['class' => ' cop-form--help-block'],
+                                                            'template' => "<div class='head-wrapper'><div class='head-wrapper__title'>{label}</div></div><div class='cop-form--container'>{input}</div>{hint}\n{error}"
+                                                        ])->textInput([
+                                                            'type' => 'number',
+                                                            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+                                                            'autocomplete' => 'off',
+                                                            'placeholder' => 'Weightage Marks'
+                                                        ])->label('Weightage Marks');
+                                                    ?>
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
@@ -82,6 +97,23 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
                                     <div id="collapse-4" class="collapse show" data-parent="#accordion2" aria-labelledby="heading-1">
                                         <div class="c-accordion__panelbody"> 
                                             
+                                            <div class="row">
+                                                <div class="col-sm-12 col-md-6 col-lg-4 mb-3 ">
+                                                    <?= 
+                                                        $form->field($model, "weightage_marks[$tmaPaperId]", [
+                                                            'options' => ['class' => 'form-grider cop-form design1'],
+                                                            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+                                                            'errorOptions' => ['class' => ' cop-form--help-block'],
+                                                            'template' => "<div class='head-wrapper'><div class='head-wrapper__title'>{label}</div></div><div class='cop-form--container'>{input}</div>{hint}\n{error}"
+                                                        ])->textInput([
+                                                            'type' => 'number',
+                                                            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+                                                            'autocomplete' => 'off',
+                                                            'placeholder' => 'Weightage Marks'
+                                                        ])->label('Weightage Marks');
+                                                    ?>
+                                                </div>
+                                            </div>
                                             <div class="row">
                                             
                                                 <?php foreach($mediums as $code => $name) :?>
