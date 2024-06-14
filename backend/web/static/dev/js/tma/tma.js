@@ -407,7 +407,7 @@ var TmaController = (function ($) {
                 var yourWeightageMarks = (totalSum/subMaxMarks)*weightageMarks;
                 
                 $('.js-totalTmaMarks').val(totalSum);
-                $('.js-weightageMarks').val(yourWeightageMarks);
+                $('.js-weightageMarks').val(yourWeightageMarks.toFixed(1));
                 
             });
         },

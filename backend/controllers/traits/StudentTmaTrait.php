@@ -643,20 +643,30 @@ trait StudentTmaTrait
         } else {
             $this->__validateAccess($studentModel);
         }
-
+        $weightageMarks = \common\models\Tma::getWeightageMarks($subjectCode);
+        $tmaMaxMarks = $model->subjectCode->tma_max_marks;
+        
         if (Yii::$app->request->isPost) {
             $postData = Yii::$app->request->post();
             $model->created_by = Yii::$app->user->id;
             $model->modified_by = Yii::$app->user->id;
             if ($model->load($postData) && $model->validate() && $model->validateMarks($model)) {
                 
+                //check for valid weightage marks
+                $tmaWeightageMarks = \common\models\Tma::calculateWeightageMarks($model->tma_marks, $tmaMaxMarks, $weightageMarks);
+                if(round($tmaWeightageMarks, 1) != $model->tma_weightage_marks)
+                {
+                    throw new \components\exceptions\AppException('Weightage Marks Invalid..!!');
+                }
+
                 $model->tma_q1_mark =  $model->tma_q1_mark;
                 $model->tma_q2_mark =  $model->tma_q2_mark;
                 $model->tma_q3_mark =  $model->tma_q3_mark;
                 $model->tma_q4_mark =  $model->tma_q4_mark;
                 $model->tma_q5_mark =  $model->tma_q5_mark;
-                $model->tma_q6_mark =   $model->tma_q6_mark;
-                $model->tma_marks =     $model->tma_marks;
+                $model->tma_q6_mark =  $model->tma_q6_mark;
+                $model->tma_marks   =  $model->tma_marks;
+                $model->tma_weightage_marks = $model->tma_weightage_marks;
                 $model->tma_comments = $model->tma_comments;
                 $model->tma_evaluation_date = date('Y-m-d');
 //                if(empty($model->tma_comments)){

@@ -7,6 +7,7 @@ use Yii;
 /**
  * This is the model class for table "student_subject".
  *
+ * @property int $id
  * @property int $student_id
  * @property int $subject_code
  * @property int $result
@@ -20,6 +21,7 @@ use Yii;
  * @property int|null $tma_media_id
  * @property int|null $tma_marks
  * @property int|null $tma_revised_marks
+ * @property float|null $tma_weightage_marks
  * @property int|null $is_tma_checked
  * @property int $tma_status
  * @property int|null $tma_received
@@ -71,17 +73,17 @@ class StudentSubject extends \yii\db\ActiveRecord
         return [
             [['student_id', 'subject_code', 'course_group_id'], 'required'],
             [['student_id', 'subject_code', 'result', 'is_appear', 'course_group_id', 'is_tma', 'is_transfer_of_credit', 'transfer_of_credit_status', 'tma_media_id', 'tma_marks', 'tma_revised_marks', 'is_tma_checked', 'tma_status', 'tma_received', 'tma_medium_code', 'tma_q1_mark', 'tma_q2_mark', 'tma_q3_mark', 'tma_q4_mark', 'tma_q5_mark', 'tma_q6_mark', 'tma_allocation_status', 'tma_evaluation_status', 'subject_expert_id', 'subject_expert_detail_id', 'is_tma_draft', 'created_on', 'modified_on', 'created_by', 'modified_by'], 'integer'],
-            [['transfer_of_credit_theory_mark', 'transfer_of_credit_practical_mark'], 'number'],
+            [['transfer_of_credit_theory_mark', 'transfer_of_credit_practical_mark', 'tma_weightage_marks'], 'number'],
             [['tma_upload_date', 'tma_reupload_date', 'tma_allocated_date', 'tma_evaluation_date'], 'safe'],
             [['tma_comments'], 'string', 'max' => 500],
             [['student_id', 'subject_code'], 'unique', 'targetAttribute' => ['student_id', 'subject_code']],
-            [['course_group_id'], 'exist', 'skipOnError' => true, 'targetClass' => CourseGroup::className(), 'targetAttribute' => ['course_group_id' => 'id']],
-            [['student_id'], 'exist', 'skipOnError' => true, 'targetClass' => Student::className(), 'targetAttribute' => ['student_id' => 'id']],
-            [['subject_code'], 'exist', 'skipOnError' => true, 'targetClass' => Subject::className(), 'targetAttribute' => ['subject_code' => 'code']],
-            [['subject_expert_detail_id'], 'exist', 'skipOnError' => true, 'targetClass' => SubjectExpertDetail::className(), 'targetAttribute' => ['subject_expert_detail_id' => 'id']],
-            [['subject_expert_id'], 'exist', 'skipOnError' => true, 'targetClass' => SubjectExpert::className(), 'targetAttribute' => ['subject_expert_id' => 'id']],
-            [['tma_media_id'], 'exist', 'skipOnError' => true, 'targetClass' => Media::className(), 'targetAttribute' => ['tma_media_id' => 'id']],
-            [['tma_medium_code'], 'exist', 'skipOnError' => true, 'targetClass' => Medium::className(), 'targetAttribute' => ['tma_medium_code' => 'code']],
+            [['course_group_id'], 'exist', 'skipOnError' => true, 'targetClass' => CourseGroup::class, 'targetAttribute' => ['course_group_id' => 'id']],
+            [['student_id'], 'exist', 'skipOnError' => true, 'targetClass' => Student::class, 'targetAttribute' => ['student_id' => 'id']],
+            [['subject_code'], 'exist', 'skipOnError' => true, 'targetClass' => Subject::class, 'targetAttribute' => ['subject_code' => 'code']],
+            [['subject_expert_detail_id'], 'exist', 'skipOnError' => true, 'targetClass' => SubjectExpertDetail::class, 'targetAttribute' => ['subject_expert_detail_id' => 'id']],
+            [['subject_expert_id'], 'exist', 'skipOnError' => true, 'targetClass' => SubjectExpert::class, 'targetAttribute' => ['subject_expert_id' => 'id']],
+            [['tma_media_id'], 'exist', 'skipOnError' => true, 'targetClass' => Media::class, 'targetAttribute' => ['tma_media_id' => 'id']],
+            [['tma_medium_code'], 'exist', 'skipOnError' => true, 'targetClass' => Medium::class, 'targetAttribute' => ['tma_medium_code' => 'code']],
         ];
     }
 
@@ -91,6 +93,7 @@ class StudentSubject extends \yii\db\ActiveRecord
     public function attributeLabels()
     {
         return [
+            'id' => 'ID',
             'student_id' => 'Student ID',
             'subject_code' => 'Subject Code',
             'result' => 'Result',
@@ -104,16 +107,17 @@ class StudentSubject extends \yii\db\ActiveRecord
             'tma_media_id' => 'Tma Media ID',
             'tma_marks' => 'Tma Marks',
             'tma_revised_marks' => 'Tma Revised Marks',
+            'tma_weightage_marks' => 'Tma Weightage Marks',
             'is_tma_checked' => 'Is Tma Checked',
             'tma_status' => 'Tma Status',
             'tma_received' => 'Tma Received',
             'tma_medium_code' => 'Tma Medium Code',
-            'tma_q1_mark' => 'Tma Q1 Mark',
-            'tma_q2_mark' => 'Tma Q2 Mark',
-            'tma_q3_mark' => 'Tma Q3 Mark',
-            'tma_q4_mark' => 'Tma Q4 Mark',
-            'tma_q5_mark' => 'Tma Q5 Mark',
-            'tma_q6_mark' => 'Tma Q6 Mark',
+            'tma_q1_mark' => 'Tma Q 1 Mark',
+            'tma_q2_mark' => 'Tma Q 2 Mark',
+            'tma_q3_mark' => 'Tma Q 3 Mark',
+            'tma_q4_mark' => 'Tma Q 4 Mark',
+            'tma_q5_mark' => 'Tma Q 5 Mark',
+            'tma_q6_mark' => 'Tma Q 6 Mark',
             'tma_allocation_status' => 'Tma Allocation Status',
             'tma_evaluation_status' => 'Tma Evaluation Status',
             'subject_expert_id' => 'Subject Expert ID',
@@ -138,7 +142,7 @@ class StudentSubject extends \yii\db\ActiveRecord
      */
     public function getCourseGroup()
     {
-        return $this->hasOne(CourseGroup::className(), ['id' => 'course_group_id']);
+        return $this->hasOne(CourseGroup::class, ['id' => 'course_group_id']);
     }
 
     /**
@@ -148,7 +152,7 @@ class StudentSubject extends \yii\db\ActiveRecord
      */
     public function getStudent()
     {
-        return $this->hasOne(Student::className(), ['id' => 'student_id']);
+        return $this->hasOne(Student::class, ['id' => 'student_id']);
     }
 
     /**
@@ -158,7 +162,7 @@ class StudentSubject extends \yii\db\ActiveRecord
      */
     public function getSubjectCode()
     {
-        return $this->hasOne(Subject::className(), ['code' => 'subject_code']);
+        return $this->hasOne(Subject::class, ['code' => 'subject_code']);
     }
 
     /**
@@ -168,7 +172,7 @@ class StudentSubject extends \yii\db\ActiveRecord
      */
     public function getSubjectExpert()
     {
-        return $this->hasOne(SubjectExpert::className(), ['id' => 'subject_expert_id']);
+        return $this->hasOne(SubjectExpert::class, ['id' => 'subject_expert_id']);
     }
 
     /**
@@ -178,7 +182,7 @@ class StudentSubject extends \yii\db\ActiveRecord
      */
     public function getSubjectExpertDetail()
     {
-        return $this->hasOne(SubjectExpertDetail::className(), ['id' => 'subject_expert_detail_id']);
+        return $this->hasOne(SubjectExpertDetail::class, ['id' => 'subject_expert_detail_id']);
     }
 
     /**
@@ -188,7 +192,7 @@ class StudentSubject extends \yii\db\ActiveRecord
      */
     public function getTmaMedia()
     {
-        return $this->hasOne(Media::className(), ['id' => 'tma_media_id']);
+        return $this->hasOne(Media::class, ['id' => 'tma_media_id']);
     }
 
     /**
@@ -198,6 +202,6 @@ class StudentSubject extends \yii\db\ActiveRecord
      */
     public function getTmaMediumCode()
     {
-        return $this->hasOne(Medium::className(), ['code' => 'tma_medium_code']);
+        return $this->hasOne(Medium::class, ['code' => 'tma_medium_code']);
     }
 }
