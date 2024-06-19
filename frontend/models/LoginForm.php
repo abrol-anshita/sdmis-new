@@ -262,8 +262,15 @@ class LoginForm extends Model
             $this->addError('username', 'Incorrect Login details.');
             return false;
         }
+        $loginDetail = $this->login(TRUE);
+        if ($loginDetail) {
+            $this->hasStudentLogin = true;
+            $this->hasStudent = true;
+            $this->user = $this->studentModel;
+            $this->saveLoginHistory(LogUserActivity::SUCCESS);
+        }
         
-        return $this->login(TRUE);
+        return $loginDetail;
     }
 
     public function validateGoogleReCaptcha($token)

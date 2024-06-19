@@ -22,7 +22,7 @@ class LoginBehavior extends \yii\base\Behavior
     public $passwordAttribute = 'password';
     public $minutes = LogUserActivity::ACCOUNT_LOCKING_MINUTES;
     public $user;
-    private $hasStudent = false;
+    public $hasStudent = false;
 
     /**
      * @inheritdoc
