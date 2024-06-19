@@ -56,7 +56,7 @@ return [
         ],
         'session' => [
             'name' => 'sdmis-frontend',
-            'class' => 'yii\web\Session',
+            'class' => 'yii\redis\Session',
             'cookieParams' => ['secure' => false,'httponly' => false, 'lifetime' => 3600 * 24 * 3],
             'timeout' => 3600 * 24 * 3,
             'useCookies' => true,  
