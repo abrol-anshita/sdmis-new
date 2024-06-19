@@ -109,9 +109,9 @@ class LoginBehavior extends \yii\base\Behavior
 
     public function validateUserSession() {
         if (!Yii::$app->student->isGuest) {
-            $loginUserActivity = LogUserActivity::find()->where([
+            $loginUserActivity = LogUserActivity::find()->select(['id', 'created_on'])->where([
                 'student_id' => Yii::$app->student->identity->id,'type' => LogUserActivity::USER_LOGIN])->orderBy(['id' => SORT_DESC])->limit(1)->one();
-            if ($loginUserActivity && $loginUserActivity->created_on > Yii::$app->session->get('lastLoginTime')) {
+            if (!$loginUserActivity || $loginUserActivity->created_on > Yii::$app->session->get('lastLoginTime')) {
                 Yii::$app->student->logout();
                 Yii::$app->response->redirect(['auth/login'])->send();
                 Yii::$app->end();
