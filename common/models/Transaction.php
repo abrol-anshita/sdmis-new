@@ -131,6 +131,7 @@ class Transaction extends BaseTransaction
                     $logTransaction = new \common\models\LogTransaction();
                     $logTransaction->gateway_id = (string)$this->gateway_id;
                     $logTransaction->transaction_id = $this->id;
+                    $logTransaction->request = $changedAttributes['request'] ?? $this->request;
                     $logTransaction->response_amount = $changedAttributes['response_amount'] ?? $this->response_amount;
                     $logTransaction->status = $changedAttributes['status'] ?? $this->status;
                     $logTransaction->response = $changedAttributes['response'] ?? $this->response;
@@ -337,7 +338,7 @@ class Transaction extends BaseTransaction
                 return false;
             }
         } catch (\Exception$ex) {
-            echo $ex->getMessage();die;die;
+            echo $ex->getMessage();die;
             return false;
         }
         return $model->id;

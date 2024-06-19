@@ -1620,6 +1620,7 @@ class StudentFee extends BaseStudentFee
         }
         $list['examFees'] = $total;
         $list['id'] = $data['id'];
+        $list['account_sub_head'] = $data['account_sub_head'];
         return $list;
     }
 
@@ -1905,6 +1906,7 @@ class StudentFee extends BaseStudentFee
         }
         $list['examFees'] = $total;
         $list['id'] = $data['id'];
+        $list['account_sub_head'] = $data['account_sub_head'];
         return $list;
     }
 
@@ -2028,6 +2030,7 @@ class StudentFee extends BaseStudentFee
         }
         $list['tmaFees'] = $total;
         $list['id'] = $data['id'];
+        $list['account_sub_head'] = $data['account_sub_head'];
         return $list;
     }
 
