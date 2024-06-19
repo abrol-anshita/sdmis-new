@@ -25,7 +25,8 @@ return [
           \Yii::$app->catchAll = [
                 'maintenance/index',
             ];  
-       }   
+        }   
+        (new \components\behaviors\LoginBehavior())->validateUserSession();
     },
     'components' => [
          'request' => [
@@ -45,11 +46,20 @@ return [
                 ],
             ],
         ],
-        'user' => [
-            'class' => 'common\components\User',
-            'identityClass' => 'common\models\User',
+        'student' => [
+            'class' => 'yii\web\User',
+            'identityClass' => 'common\models\Student',
             'enableAutoLogin' => false,
-            'loginUrl' => ['admin/auth/login'],
+            'enableSession' => true,
+            'loginUrl' => ['auth/login'],
+            'identityCookie' => ['name' => 'NIOSSTUDENTSID'],
+        ],
+        'session' => [
+            'name' => 'sdmis-frontend',
+            'class' => 'yii\web\Session',
+            'cookieParams' => ['secure' => false,'httponly' => false, 'lifetime' => 3600 * 24 * 3],
+            'timeout' => 3600 * 24 * 3,
+            'useCookies' => true,  
         ],
         'errorHandler' => [
             'errorAction' => 'app/error',

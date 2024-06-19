@@ -45,8 +45,9 @@ return [
             'identityCookie' => ['name' => 'NIOSSTUDENTSID'],
         ],
         'session' => [
+            'name' => 'advanced-common',
             'class' => 'yii\web\Session',
-            'cookieParams' => ['httponly' => true, 'lifetime' => 3600 * 24 * 3],
+            'cookieParams' => ['secure' => false,'httponly' => false, 'lifetime' => 3600 * 24 * 3],
             'timeout' => 3600 * 24 * 3,
             'useCookies' => true,  
         ],

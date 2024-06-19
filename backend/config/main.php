@@ -47,6 +47,13 @@ return [
             'loginUrl' => ['auth/login'],
             'identityCookie' => ['name' => 'NIOSUSERSID']
         ],
+        'session' => [
+            'name' => 'sdmis-backend',
+            'class' => 'yii\web\Session',
+            'cookieParams' => ['secure' => false,'httponly' => false, 'lifetime' => 3600 * 24 * 3],
+            'timeout' => 3600 * 24 * 3,
+            'useCookies' => true,  
+        ],
         'errorHandler' => [
             'errorAction' => 'error/error',
         ],
