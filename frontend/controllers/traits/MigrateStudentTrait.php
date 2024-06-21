@@ -293,13 +293,16 @@ trait MigrateStudentTrait
                 $parentChild =  $studentParentChild['parent_id'];
             }
         }
-        $loginModel = Student::findById($parentChild, [
+        
+        $studentModel = Student::findById($parentChild, [
             'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
         ]);
-        if (empty($loginModel)) {
+        if (empty($studentModel)) {
             throw new \components\exceptions\AppException('Oops!! Something went wrong while loggin in');
         }
-        Yii::$app->student->login($loginModel, 3600 * 60 * 60);
+        $loginModel = new \frontend\models\LoginForm();
+        $loginModel->loginWithStudentModel($studentModel);
+        // Yii::$app->student->login($loginModel, 3600 * 60 * 60);
         return $this->redirect(['/home/dashboard']);
     }
 
