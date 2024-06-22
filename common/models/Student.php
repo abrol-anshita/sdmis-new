@@ -2999,7 +2999,9 @@ class Student extends BaseStudent implements IdentityInterface
                 \frontend\models\RegistrationForm::AddAddress($studentModel->enrollment_no);
             }
             Yii::$app->email->sendRegistrationSuccessEmail($studentModel->id, $password);
-            Yii::$app->student->login($studentModel, 3600 * 60 * 60);
+            // Yii::$app->student->login($studentModel, 3600 * 60 * 60);
+            $loginModel = new \frontend\models\LoginForm();
+            $loginModel->loginWithStudentModel($studentModel);
             StudentAddress::addPermanentAddress($studentModel->id, $studentData['stateCode']);
         }
 

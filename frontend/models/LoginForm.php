@@ -273,6 +273,25 @@ class LoginForm extends Model
         return $loginDetail;
     }
 
+    public function loginWithStudentModel($studentModel)
+    {  
+        $this->studentModel = $studentModel;
+        $user = $this->getStudent();
+        if (!$user) {
+            $this->addError('username', 'Incorrect Login details.');
+            return false;
+        }
+        $loginDetail = $this->login(TRUE);
+        if ($loginDetail) {
+            $this->hasStudentLogin = true;
+            $this->hasStudent = true;
+            $this->user = $this->studentModel;
+            $this->saveLoginHistory(LogUserActivity::SUCCESS);
+        }
+        
+        return $loginDetail;
+    }
+
     public function validateGoogleReCaptcha($token)
     {
         $response =  Yii::$app->googleReCaptcha->verify($token);
