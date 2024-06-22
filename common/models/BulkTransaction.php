@@ -574,6 +574,7 @@ class BulkTransaction extends BaseBulkTransaction
         }
         
         try {
+            LogSchedular::saveLogScheduler($transactionIds, true);
             if ($paymentApi == \common\models\Transaction::PAYMENT_TYPE_BOI) {
                 $this->processBoiScheduler($transactionIds, $paymentApi);
             } else {

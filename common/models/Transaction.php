@@ -3,6 +3,7 @@
 namespace common\models;
 
 use common\models\base\Transaction as BaseTransaction;
+use common\models\LogSchedular;
 use Yii;
 
 /**
@@ -817,6 +818,8 @@ class Transaction extends BaseTransaction
         }
 
         try {
+            // log transaction scheduler
+            LogSchedular::saveLogScheduler($transactionIds, false);
             if ($paymentApi == self::PAYMENT_TYPE_ICICI) {
                 $this->processIciciScheduler($transactionIds, $paymentApi);
             } elseif ($paymentApi == self::PAYMENT_TYPE_CSC) {
@@ -858,7 +861,7 @@ class Transaction extends BaseTransaction
         if ($transactionModel == null || empty($transactionModel)) {
             throw new \components\exceptions\AppException('Sorry, Transaction Model cannot be null');
         }
-
+        
 
         $payuObj = new \components\PayuMoney(['paymentMethod' => $paymentApi]);
         $pendingTransactionIds = \yii\helpers\ArrayHelper::getColumn($transactionModel, 'transaction_id');
@@ -880,6 +883,8 @@ class Transaction extends BaseTransaction
 //            $transactionDetails = \common\models\TransactionDetail::findByTransactionId($model['id'], [
 //                    'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT,
 //            ]);
+            
+            
             
             if (isset($response['status']) && $response['status'] == self::PAYMENT_SUCCESS) {
 
