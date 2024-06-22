@@ -548,7 +548,7 @@ $this->registerJs('RegistrationController.createUpdate();');
                                         <ul class="sub-sub-menu"> 
                                             <li class="">
                                                 <a href="https://results.nios.ac.in/" target="_blank"> 
-                                                    Check Result (Oct /Nov - 2023)
+                                                    Check Result (April /May - 2024)
                                                 </a> 
                                             </li>
                                             <li class="">
