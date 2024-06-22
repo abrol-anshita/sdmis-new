@@ -256,8 +256,7 @@ class AuthController extends AppController
                 throw new \components\exceptions\AppException("Invalid Request.");
             }
             // Yii::$app->student->login($model, 3600 * 60 * 60);
-            $loginModel = new \frontend\models\LoginForm();
-            $loginModel->loginWithStudentModel($model);
+            (new \frontend\models\LoginForm())->loginWithStudentModel($model);
         }
         
         $userConnectionModel = \common\models\UserConnection::findByUserId($user['id']);

@@ -1495,8 +1495,7 @@ class RegistrationForm extends \yii\base\Model
             }
             Yii::$app->email->sendRegistrationSuccessEmail($student->id, $password);
             if (!$this->is_api) {
-                $loginModel = new \frontend\models\LoginForm();
-                return $loginModel->loginWithStudentModel($student);
+                return (new \frontend\models\LoginForm())->loginWithStudentModel($student);
                 // return Yii::$app->student->login($student, 3600 * 60 * 60);
             }
             return $student;
@@ -1628,8 +1627,7 @@ class RegistrationForm extends \yii\base\Model
             self::AddAddress($student->enrollment_no);
             self::AddTmaSubject($student->enrollment_no);
             Yii::$app->email->sendRegistrationSuccessEmail($student->id, $password);
-            $loginModel = new \frontend\models\LoginForm();
-            return $loginModel->loginWithStudentModel($student);
+            return (new \frontend\models\LoginForm())->loginWithStudentModel($student);
             // return Yii::$app->student->login($student, 3600 * 60 * 60);
         }
         return true;

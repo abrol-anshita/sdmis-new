@@ -300,8 +300,8 @@ trait MigrateStudentTrait
         if (empty($studentModel)) {
             throw new \components\exceptions\AppException('Oops!! Something went wrong while loggin in');
         }
-        $loginModel = new \frontend\models\LoginForm();
-        $loginModel->loginWithStudentModel($studentModel);
+        
+        (new \frontend\models\LoginForm())->loginWithStudentModel($studentModel);
         // Yii::$app->student->login($loginModel, 3600 * 60 * 60);
         return $this->redirect(['/home/dashboard']);
     }
