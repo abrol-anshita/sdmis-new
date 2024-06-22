@@ -108,6 +108,7 @@ class LoginBehavior extends \yii\base\Behavior
     }
 
     public function validateUserSession() {
+        // return;
         if (!Yii::$app->student->isGuest) {
             $loginUserActivity = LogUserActivity::find()->select(['id', 'created_on'])->where([
                 'student_id' => Yii::$app->student->identity->id,'type' => LogUserActivity::USER_LOGIN])->orderBy(['id' => SORT_DESC])->limit(1)->one();
