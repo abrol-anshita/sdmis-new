@@ -77,6 +77,14 @@ $weightageMarks = \common\models\Tma::getWeightageMarks($model->subject_code);
     if(Yii::$app->user->hasSubjectExpertRole() && $model->tma_evaluation_status == \common\models\StudentSubject::IS_TMA_EVALUATED_NO){
         $readonly = false; $openDefault = false;
     }
+    
+    $maxMarksVal1 = !empty($tmaDetailModel) ? $tmaDetailModel[1] : null;
+    $maxMarksVal2 = !empty($tmaDetailModel) ? $tmaDetailModel[2] : null;
+    $maxMarksVal3 = !empty($tmaDetailModel) ? $tmaDetailModel[3] : null;
+    $maxMarksVal4 = !empty($tmaDetailModel) ? $tmaDetailModel[4] : null;
+    $maxMarksVal5 = !empty($tmaDetailModel) ? $tmaDetailModel[5] : null;
+    $maxMarksVal6 = !empty($tmaDetailModel) ? $tmaDetailModel[6] : null;
+    
 ?>
 <div class="row">
     <div class="checkbox pull-left field-RememberMe">
@@ -103,33 +111,33 @@ $weightageMarks = \common\models\Tma::getWeightageMarks($model->subject_code);
             <?=
             $form->field($model, 'tma_q1_mark')->textInput([
                 'type' => 'number',
-                'data-max-marks' => !empty($tmaDetailModel[1]) ? $tmaDetailModel[1] : '',
+                'data-max-quest-marks' => $maxMarksVal1,
                 'readonly' => $readonly,
                 'class' => 'c9n-ippt js-calc',
                 'placeholder' => 'Tma Question 1' 
-            ])->label('Tma Q1 Mark (Max: '.$tmaDetailModel[1].')');
+            ])->label('Tma Q1 Marks (Max: '.$maxMarksVal1 .')');
             ?>
         </div>
         <div class="col-md-4 col-sm-4 col-xs-12">
             <?=
                 $form->field($model, 'tma_q2_mark')->textInput([
                     'type' => 'number',
-                    'data-max-marks' => !empty($tmaDetailModel[2]) ? $tmaDetailModel[2] : '',
+                    'data-max-quest-marks' => $maxMarksVal2,
                     'readonly' => $readonly,
                     'class' => 'c9n-ippt js-calc',
                     'placeholder' => 'Tma Question 2'
-                ])->label('Tma Q2 Mark (Max: '.$tmaDetailModel[2].')');;
+                ])->label('Tma Q2 Marks (Max: '.$maxMarksVal2 .')');
             ?>
         </div>
         <div class="col-md-4 col-sm-4 col-xs-12">
             <?=
                 $form->field($model, 'tma_q3_mark')->textInput([
                     'type' => 'number',
-                    'data-max-marks' => !empty($tmaDetailModel[3]) ? $tmaDetailModel[3] : '',
+                    'data-max-quest-marks' => $maxMarksVal3,
                     'readonly' => $readonly,
                     'class' => 'c9n-ippt js-calc',
                     'placeholder' => 'Tma Question 3'
-                ])->label('Tma Q3 Mark (Max: '.$tmaDetailModel[3].')');;
+                ])->label('Tma Q3 Marks (Max: '.$maxMarksVal3 .')');
             ?>
         </div>
     </div>
@@ -138,33 +146,33 @@ $weightageMarks = \common\models\Tma::getWeightageMarks($model->subject_code);
             <?=
             $form->field($model, 'tma_q4_mark')->textInput([
                 'type' => 'number',
-                'data-max-marks' => !empty($tmaDetailModel[4]) ? $tmaDetailModel[4] : '',
+                'data-max-quest-marks' => $maxMarksVal4,
                 'readonly' => $readonly,
                 'class' => 'c9n-ippt js-calc',
                 'placeholder' => 'Tma Question 4'
-            ])->label('Tma Q4 Mark (Max: '.$tmaDetailModel[4].')');;
+            ])->label('Tma Q4 Marks (Max: '.$maxMarksVal4 .')');
             ?>
         </div>
         <div class="col-md-4 col-sm-4 col-xs-12">
             <?=
                 $form->field($model, 'tma_q5_mark')->textInput([
                     'type' => 'number',
-                    'data-max-marks' => !empty($tmaDetailModel[5]) ? $tmaDetailModel[5] : '',
+                    'data-max-quest-marks' => $maxMarksVal5,
                     'readonly' => $readonly,
                     'class' => 'c9n-ippt js-calc',
                     'placeholder' => 'Tma Question 5'
-                ])->label('Tma Q5 Mark (Max: '.$tmaDetailModel[5].')');;
+                ])->label('Tma Q5 Marks (Max: '.$maxMarksVal5 .')');
             ?>
         </div>
         <div class="col-md-4 col-sm-4 col-xs-12">
             <?=
                 $form->field($model, 'tma_q6_mark')->textInput([
                     'type' => 'number',
-                    'data-max-marks' => !empty($tmaDetailModel[6]) ? $tmaDetailModel[6] : '',
+                    'data-max-quest-marks' => $maxMarksVal6,
                     'readonly' => $readonly,
                     'class' => 'c9n-ippt js-calc',
                     'placeholder' => 'Tma Question 6'
-                ])->label('Tma Q6 Mark (Max: '.$tmaDetailModel[6].')');;
+                ])->label('Tma Q6 Marks (Max: '.$maxMarksVal6 .')');
             ?>
         </div>
     </div>

@@ -385,6 +385,21 @@ var TmaController = (function ($) {
                     $(".js-calc").trigger('keyup');
                     return;
                 }
+
+                $(".js-calc").each(function(index,item) {
+                    var maxQuestMarks = $(this).data('max-quest-marks');
+                    var questMarks = $(this);
+                    var questMarksValue = questMarks.val();
+                    if(questMarksValue > maxQuestMarks){
+                        $.fn.General_ShowErrorMessage({
+                            title: 'Alert',
+                            message: "Marks cannot be greater than Max Marks"
+                        });
+                        questMarks.val('');
+                        $(".js-calc").trigger('keyup');
+                        return;
+                    }
+                });
                
                 $(".js-calc").each(function(index,item) {
                     var item = $(this);
