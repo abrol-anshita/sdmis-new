@@ -904,6 +904,7 @@ $this->title = 'Dashboard';
                                 <th scope="col">Evaluation Status</th>
                                 <th scope="col">TMA Status</th>
                                 <th scope="col">Marks</th>
+                                <th scope="col">Weightage Marks</th>
                                 <th scope="col">View Tma</th>
                                 <th scope="col">Evaluator's feedback about TMA</th>
                               </tr>
@@ -967,6 +968,11 @@ $this->title = 'Dashboard';
                                             <?php 
                                             
                                             echo !empty($subject['tma_marks']) ? $subject['tma_marks'] :'-';  ?>
+                                        </td>
+                                        <td>
+                                            <?php 
+                                            
+                                            echo !empty($subject['tma_weightage_marks']) ? round($subject['tma_weightage_marks'], 1) :'-';  ?>
                                         </td>
                                         <?php
                                             $urlTma = Html::a('<i class="fa fa-eye"></i>', yii\helpers\Url::toRoute(['/home/tma-marks', 'studentId' => Yii::$app->student->identity->id, 'subjectCode' => $subject['subject_code']]),['class' => 'media',
