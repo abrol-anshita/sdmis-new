@@ -607,10 +607,7 @@ trait StudentTmaTrait
 
     public function actionTmaMarks($guid, $subjectCode)
     {
-        throw new \components\exceptions\AppException("TMA Evaluation Will Start After 10 days.");
-        // if (!Yii::$app->user->hasSubjectExpertRole()) {
-        //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
-        // }
+        
         
         // $studentModel = \common\models\Student::findByGuid($guid);
         if (!Yii::$app->user->can(AuthItem::STUDENT_TRAIT_TMA_MARKS)) {
