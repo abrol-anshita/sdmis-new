@@ -200,7 +200,10 @@ class Tma extends BaseTma
             'isVerified' => \common\models\caching\ModelCache::IS_ACTIVE_YES,
         ]);
         if(!empty($tmaModel)){
-           $returnData = $tmaModel['weightage_marks'];
+           $returnData = [
+            'weightageMarks' => $tmaModel['weightage_marks'],
+            'tmaMaxMarks' => $tmaModel['max_marks'],
+            ];
         }
         if(empty($returnData)){
             return;

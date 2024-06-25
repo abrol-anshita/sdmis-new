@@ -10,7 +10,6 @@ $this->params['breadcrumb'][] = ['label' => 'Dashboard / Listing', 'url' => Url:
 $this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
 
 $tmaDetailModel = \common\models\TmaDetail::getQuestionsMarks($model->subject_code);
-$weightageMarks = \common\models\Tma::getWeightageMarks($model->subject_code);
 ?>
 <?= \backend\widgets\breadcrumb\BreadcrumbWidget::widget() ?>
 <div class="row">
@@ -98,11 +97,11 @@ $weightageMarks = \common\models\Tma::getWeightageMarks($model->subject_code);
         </label>
     </div>
 </div>
-<div class="js-tmaMarkingContainer <?=$openDefault ? '' : 'hide' ?> " data-max-marks=<?= $model->subjectCode->tma_max_marks;?>>
+<div class="js-tmaMarkingContainer <?=$openDefault ? '' : 'hide' ?> " data-max-marks=<?= $marks['tmaMaxMarks'];?>>
 <div class="row">
     <div class="checkbox pull-left field-RememberMe">
         <label>
-            <span for="RememberMe">Note : (Total Marks Cannot Be Greater Than Max Marks - <?= $model->subjectCode->tma_max_marks;?>)</span>
+            <span for="RememberMe">Note : (Total Marks Cannot Be Greater Than Max Marks - <?= $marks['tmaMaxMarks'];?>)</span>
         </label>
     </div>
 </div>
@@ -193,8 +192,8 @@ $weightageMarks = \common\models\Tma::getWeightageMarks($model->subject_code);
                     'type' => 'number',
                     'readonly' => true,
                     'class' => 'c9n-ippt js-weightageMarks',
-                    'data-sub-max-marks' => $model->subjectCode->tma_max_marks,
-                    'data-weightage-marks' => $weightageMarks,
+                    'data-sub-max-marks' => $marks['tmaMaxMarks'],
+                    'data-weightage-marks' => $marks['weightageMarks'],
                     'placeholder' => 'Tma Weightage Marks',
                 ])->label("Tma Weightage Marks");
             ?>
