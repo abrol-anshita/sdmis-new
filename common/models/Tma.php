@@ -192,13 +192,11 @@ class Tma extends BaseTma
 
     public static function getWeightageMarks($subjectCode)
     {
-        $academicYear = \common\models\AcademicYear::getAcademicYears([
-            'isActive' => 1
-        ]);
+        $activeTmaBlock = \common\models\BlockDate::getActiveTmaBlock();
 
         $tmaModel = self::findBySubjectCode($subjectCode, [
             'isActive' => \common\models\caching\ModelCache::IS_ACTIVE_YES,
-            'academicYearCode' => array_values($academicYear)[0],
+            'academicYearCode' => $activeTmaBlock['academicYearCode'],
             'isVerified' => \common\models\caching\ModelCache::IS_ACTIVE_YES,
         ]);
         if(!empty($tmaModel)){
