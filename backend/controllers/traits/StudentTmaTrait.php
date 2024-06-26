@@ -640,7 +640,7 @@ trait StudentTmaTrait
             $this->__validateAccess($studentModel);
         }
         $marks = \common\models\Tma::getWeightageMarks($subjectCode);
-        $tmaMaxMarks = $model->subjectCode->tma_max_marks;
+        $tmaMaxMarks = $marks['tmaMaxMarks'];
         
         if (Yii::$app->request->isPost) {
             $postData = Yii::$app->request->post();
