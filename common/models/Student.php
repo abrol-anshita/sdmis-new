@@ -9,6 +9,7 @@ use common\models\caching\ModelCache;
 use common\models\StudentAddress;
 use yii\helpers\ArrayHelper;
 use DateTime;
+use Exception;
 
 /**
  * Description of Student
@@ -5651,32 +5652,47 @@ class Student extends BaseStudent implements IdentityInterface
         return $data;
     }
     
-     public static function checkPublicExamEligibilty($studentModel){
-        $msg = 'Not Eligible - ';
+     public static function checkPublicExamEligibilty($studentModel, $returnMsg = false){
+        // $msg = 'Not Eligible - ';
         if($studentModel->is_exam_fee == Student::EXAM_FEE_NOT_ELIGIBLE){
-            throw new \components\exceptions\AppException($msg . 'Current admission block 1: You are registered for next admission session');
+            // throw new \components\exceptions\AppException($msg . 'Current admission block 1: You are registered for next admission session');
+            $msg = 'Current admission block 1: You are registered for next admission session';
         }
         if($studentModel->is_exam_fee == Student::EXAM_FEE_DURATION_EXPIRED){
-            throw new \components\exceptions\AppException($msg . 'Duration Expired');
+            // throw new \components\exceptions\AppException($msg . 'Duration Expired');
+            $msg = 'Duration Expired';
         }
 //        if($studentModel->is_exam_fee == Student::EXAM_FEE_MCASE){
 //            throw new \components\exceptions\AppException($msg . "You don't have minimum 2 years gap between passing 10th and 12th. You can apply only for maximum 4 subjects");
 //        }
         if($studentModel->is_exam_fee == Student::EXAM_FEE_STREAM){
-            throw new \components\exceptions\AppException($msg .'Stream 3, 4: You are not registered for Public Exams');
+            // throw new \components\exceptions\AppException($msg .'Stream 3, 4: You are not registered for Public Exams');
+            $msg = 'Stream 3, 4: You are not registered for Public Exams';
         }
         if($studentModel->is_exam_fee == Student::EXAM_FEE_RECENT_PAID){
-            throw new \components\exceptions\AppException($msg . 'You were registered for April 2024 exam. You will be able to pay the exam fee after the declaration of the result');
+            // throw new \components\exceptions\AppException($msg . 'You were registered for April 2024 exam. You will be able to pay the exam fee after the declaration of the result');
+            $msg = 'You were registered for April 2024 exam. You will be able to pay the exam fee after the declaration of the result';
         }
         if($studentModel->is_exam_fee == Student::EXAM_FEE_RECENT_ADMISSION){
-         throw new \components\exceptions\AppException($msg .'Current admission block 1: You are registered for next admission session');
+        //  throw new \components\exceptions\AppException($msg .'Current admission block 1: You are registered for next admission session');
+            $msg = 'Current admission block 1: You are registered for next admission session';
         }
         if($studentModel->is_exam_fee == Student::EXAM_FEE_RW){
-         throw new \components\exceptions\AppException($msg .'RW: Result withheld');
+        //  throw new \components\exceptions\AppException($msg .'RW: Result withheld');
+            $msg = 'RW: Result withheld';
         }
         if($studentModel->is_exam_fee != Student::EXAM_FEE_ELIGIBLE && $studentModel->is_exam_fee != Student::EXAM_FEE_MCASE ){
-        
-         throw new \components\exceptions\AppException('You are not allowed to pay Exam Fee');
+        //  throw new \components\exceptions\AppException('You are not allowed to pay Exam Fee');
+            $msg = 'You are not allowed to pay Exam Fee';
+        }
+
+        if ($returnMsg) {
+            if (!empty($msg)) {
+                return $studentModel->name . ' Not Eligible - ' . $msg;
+            }
+            return false;
+        } elseif(!empty($msg)) {
+            throw new \components\exceptions\AppException('Not Eligible - ' . $msg);
         }
         
     }
