@@ -1411,13 +1411,14 @@ class Transaction extends BaseTransaction
                     $odeData = !empty($requestedData['onDemandData']) ? $requestedData['onDemandData'] : [];
                 } elseif (!empty($studentFeesModel->other_details)) {
                     $odeData = \yii\helpers\Json::decode($studentFeesModel->other_details);
-                } else {
-                    $transactionDetailModel = TransactionDetail::findByTransactionId($transactionId);
-                    if (!empty($transactionDetailModel)) {
-                        $transactionData = \yii\helpers\Json::decode($transactionDetailModel['request_data'], true);
-                        $odeData = !empty($transactionData['onDemandData']) ? $transactionData['onDemandData'] : [];
-                    }
-                }
+                } 
+//                else {
+//                    $transactionDetailModel = TransactionDetail::findByTransactionId($transactionId);
+//                    if (!empty($transactionDetailModel)) {
+//                        $transactionData = \yii\helpers\Json::decode($transactionDetailModel['request_data'], true);
+//                        $odeData = !empty($transactionData['onDemandData']) ? $transactionData['onDemandData'] : [];
+//                    }
+//                }
                 if (!empty($odeData)) {
                     // add record in examOnDemand
                     \common\models\ExamOnDemand::addReappearRecord($studentId, $odeData);

@@ -726,20 +726,20 @@ class BasePaymentController extends \frontend\controllers\AppController
 
             $transactionModel->status = $transStatus;
             if ($transactionModel->save()) {
-                $transactionDetails = \common\models\TransactionDetail::findByTransactionId($transactionModel->id, [
-                            'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
-                ]);
-
-                if ($transactionDetails !== null) {
-                    $responseData = \yii\helpers\Json::encode($responseParams);
-                    if (empty($responseData)) {
-                        $responseData = serialize($responseParams);
-                    }
-                    $transactionDetails->response_data = $responseData;
-                    $transactionDetails->save(true, ['response_data']);
-                }
-
-                $transaction->commit();
+//                $transactionDetails = \common\models\TransactionDetail::findByTransactionId($transactionModel->id, [
+//                            'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
+//                ]);
+//
+//                if ($transactionDetails !== null) {
+//                    $responseData = \yii\helpers\Json::encode($responseParams);
+//                    if (empty($responseData)) {
+//                        $responseData = serialize($responseParams);
+//                    }
+//                    $transactionDetails->response_data = $responseData;
+//                    $transactionDetails->save(true, ['response_data']);
+//                }
+//
+//                $transaction->commit();
                 if ($transactionModel->status == Transaction::TYPE_STATUS_PAID) {
                     //After Success Payment Perform some action
                     Transaction::processAfterTransaction($transactionModel->student_id, $transactionModel->id);
