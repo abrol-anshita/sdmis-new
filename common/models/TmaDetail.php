@@ -92,13 +92,11 @@ class TmaDetail extends BaseTmaDetail
 
     public static function getQuestionsMarks($subjectCode)
     {
-        $academicYear = \common\models\AcademicYear::getAcademicYears([
-            'isActive' => 1
-        ]);
+        $activeTmaBlock = \common\models\BlockDate::getActiveTmaBlock();
 
         $tmaDetailModel = TmaDetail::findBySubjectCode($subjectCode, [
             'statusColumn' => \common\models\caching\ModelCache::IS_ACTIVE_YES,
-            'academicYearCode' => array_values($academicYear)[0],
+            'academicYearCode' => $activeTmaBlock['academicYearCode'],
             'resultCount' => \common\models\caching\ModelCache::RETURN_ALL
         ]);
 

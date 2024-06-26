@@ -607,7 +607,6 @@ trait StudentTmaTrait
 
     public function actionTmaMarks($guid, $subjectCode)
     {
-        throw new \components\exceptions\AppException("TMA Evaluation Will Start After 10 days.");
         
         // $studentModel = \common\models\Student::findByGuid($guid);
         if (!Yii::$app->user->can(AuthItem::STUDENT_TRAIT_TMA_MARKS)) {
@@ -640,7 +639,7 @@ trait StudentTmaTrait
         } else {
             $this->__validateAccess($studentModel);
         }
-        $weightageMarks = \common\models\Tma::getWeightageMarks($subjectCode);
+        $marks = \common\models\Tma::getWeightageMarks($subjectCode);
         $tmaMaxMarks = $model->subjectCode->tma_max_marks;
         
         if (Yii::$app->request->isPost) {
@@ -650,7 +649,7 @@ trait StudentTmaTrait
             if ($model->load($postData) && $model->validate() && $model->validateMarks($model)) {
                 
                 //check for valid weightage marks
-                $tmaWeightageMarks = \common\models\Tma::calculateWeightageMarks($model->tma_marks, $tmaMaxMarks, $weightageMarks);
+                $tmaWeightageMarks = \common\models\Tma::calculateWeightageMarks($model->tma_marks, $tmaMaxMarks, $marks['weightageMarks']);
                 if(round($tmaWeightageMarks, 1) != $model->tma_weightage_marks)
                 {
                     throw new \components\exceptions\AppException('Weightage Marks Invalid..!!');
@@ -691,7 +690,10 @@ trait StudentTmaTrait
             
         }
         
-        return $this->render('tma-marks', ['model' => $model]);
+        return $this->render('tma-marks', [
+            'model' => $model,
+            'marks' => $marks,
+        ]);
                     
         
     }
