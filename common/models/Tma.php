@@ -190,7 +190,7 @@ class Tma extends BaseTma
         ], $params));
     }
 
-    public static function getWeightageMarks($subjectCode)
+    public static function getTmaMarks($subjectCode)
     {
         $activeTmaBlock = \common\models\BlockDate::getActiveTmaBlock();
 

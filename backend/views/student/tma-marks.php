@@ -97,11 +97,11 @@ $tmaDetailModel = \common\models\TmaDetail::getQuestionsMarks($model->subject_co
         </label>
     </div>
 </div>
-<div class="js-tmaMarkingContainer <?=$openDefault ? '' : 'hide' ?> " data-max-marks=<?= $marks['tmaMaxMarks'];?>>
+<div class="js-tmaMarkingContainer <?=$openDefault ? '' : 'hide' ?> " data-max-marks=<?= $result['tmaMaxMarks'];?>>
 <div class="row">
     <div class="checkbox pull-left field-RememberMe">
         <label>
-            <span for="RememberMe">Note : (Total Marks Cannot Be Greater Than Max Marks - <?= $marks['tmaMaxMarks'];?>)</span>
+            <span for="RememberMe">Note : (Total Marks Cannot Be Greater Than Max Marks - <?= $result['tmaMaxMarks'];?>)</span>
         </label>
     </div>
 </div>
@@ -192,8 +192,8 @@ $tmaDetailModel = \common\models\TmaDetail::getQuestionsMarks($model->subject_co
                     'type' => 'number',
                     'readonly' => true,
                     'class' => 'c9n-ippt js-weightageMarks',
-                    'data-sub-max-marks' => $marks['tmaMaxMarks'],
-                    'data-weightage-marks' => $marks['weightageMarks'],
+                    'data-sub-max-marks' => $result['tmaMaxMarks'],
+                    'data-weightage-marks' => $result['weightageMarks'],
                     'placeholder' => 'Tma Weightage Marks',
                 ])->label("Tma Weightage Marks");
             ?>

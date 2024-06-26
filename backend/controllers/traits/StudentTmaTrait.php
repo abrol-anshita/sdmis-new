@@ -607,8 +607,6 @@ trait StudentTmaTrait
 
     public function actionTmaMarks($guid, $subjectCode)
     {
-        
-        // $studentModel = \common\models\Student::findByGuid($guid);
         if (!Yii::$app->user->can(AuthItem::STUDENT_TRAIT_TMA_MARKS)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
@@ -639,8 +637,8 @@ trait StudentTmaTrait
         } else {
             $this->__validateAccess($studentModel);
         }
-        $marks = \common\models\Tma::getWeightageMarks($subjectCode);
-        $tmaMaxMarks = $marks['tmaMaxMarks'];
+        $result = \common\models\Tma::getTmaMarks($subjectCode);
+        $tmaMaxMarks = $result['tmaMaxMarks'];
         
         if (Yii::$app->request->isPost) {
             $postData = Yii::$app->request->post();
@@ -649,7 +647,7 @@ trait StudentTmaTrait
             if ($model->load($postData) && $model->validate() && $model->validateMarks($model)) {
                 
                 //check for valid weightage marks
-                $tmaWeightageMarks = \common\models\Tma::calculateWeightageMarks($model->tma_marks, $tmaMaxMarks, $marks['weightageMarks']);
+                $tmaWeightageMarks = \common\models\Tma::calculateWeightageMarks($model->tma_marks, $tmaMaxMarks, $result['weightageMarks']);
                 if(round($tmaWeightageMarks, 1) != $model->tma_weightage_marks)
                 {
                     throw new \components\exceptions\AppException('Weightage Marks Invalid..!!');
@@ -665,9 +663,7 @@ trait StudentTmaTrait
                 $model->tma_weightage_marks = $model->tma_weightage_marks;
                 $model->tma_comments = $model->tma_comments;
                 $model->tma_evaluation_date = date('Y-m-d');
-//                if(empty($model->tma_comments)){
-//                    throw new \components\exceptions\AppException('TMA Comments Required');
-//                }
+
                 $model->tma_evaluation_status = \common\models\StudentSubject::IS_TMA_EVALUATED_YES;
                 if($model->save()){
                     $loggingParams = [
@@ -680,8 +676,6 @@ trait StudentTmaTrait
                         'block_code' => \common\models\Block::getActiveBlock(\common\models\Stream::STREAM_1CODE),
                         
                     ];
-                    //print_r($loggingParams);die;
-                    // \common\models\StudentSubjectTmaLog::saveLog($loggingParams);
                     (new \common\models\StudentSubjectTmaLog())->saveLog($loggingParams);
 
                     $this->setSuccessMessage('Tma Marks Saved Successfully.');
@@ -692,7 +686,7 @@ trait StudentTmaTrait
         
         return $this->render('tma-marks', [
             'model' => $model,
-            'marks' => $marks,
+            'result' => $result,
         ]);
                     
         
