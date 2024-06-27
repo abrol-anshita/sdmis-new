@@ -2704,7 +2704,7 @@ class Student extends BaseStudent implements IdentityInterface
                 $query->andWhere('reference_no IS NULL');
                 $query ->andWhere(['application_status' => 0]);
                // $query ->andWhere(['is_processed' => self::IS_NOT_PROCESS]);
-                $query->andWhere(new \yii\db\Expression("from_unixtime(created_on) < (now() - INTERVAL 500 DAY)")) ;
+                $query->andWhere(new \yii\db\Expression("from_unixtime(created_on) < (now() - INTERVAL 300 DAY)")) ;
                 $query->limit(500);
                 $students =  $query ->asArray()->all();
                 if (empty($students)) {
@@ -2774,6 +2774,7 @@ class Student extends BaseStudent implements IdentityInterface
                 $deletedStudent->name = $model->name;
                 $deletedStudent->email = $model->email;
                 $deletedStudent->mobile_no = $model->mobile_no;
+                $deletedStudent->academic_year_code = $model->academic_year_code;
                 $deletedStudent->stream_code = $model->stream_code;
                 $deletedStudent->block_code =$model->block_code;
                 $deletedStudent->course_code = $model->course_code;
