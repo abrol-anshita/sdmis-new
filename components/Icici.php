@@ -8,6 +8,8 @@
 
 namespace components;
 
+use common\models\MstConfiguration;
+
 /**
  * Description of Icici
  *
@@ -16,9 +18,9 @@ namespace components;
 class Icici extends \yii\base\Component
 {
 
-    public $merchantKey = '242198';
-    public $aesKey = '2415800721901001';
-    public $submerchantKey = '45';
+    public $merchantKey = '';
+    public $aesKey = '';
+    public $submerchantKey = '';
     public $returnUrl;
     public $environment = 'PROD'; //PROD
     public $payMode;
@@ -46,9 +48,22 @@ class Icici extends \yii\base\Component
         //$this->merchantKey = \Yii::$app->params['icici']['merchantKey'];
         //$this->submerchantKey = \Yii::$app->params['icici']['submerchantKey'];
 //        $this->aesKey = \Yii::$app->params['icici'][\Yii::$app->params['icici.enabled.payment.gateway']]['aesKey'];
-        $this->url = \Yii::$app->params['icici']['url'];
-        $this->payMode = \Yii::$app->params['icici']['paymentMode'];
-        $this->defaultStatus = \Yii::$app->params['icici']['defaultStatus'];
+        $configuration = MstConfiguration::findByType(MstConfiguration::PAYMENT_ICICI, [
+            'resultCount' => \common\models\caching\ModelCache::RETURN_ONE
+        ]);
+        if (empty($configuration)) {
+            throw new \yii\base\InvalidConfigException("Invalid payu configuration.");
+        }
+        // $this->url = \Yii::$app->params['icici']['url'];
+        // $this->payMode = \Yii::$app->params['icici']['paymentMode'];
+        // $this->defaultStatus = \Yii::$app->params['icici']['defaultStatus'];
+        $this->merchantKey = $configuration['config_val1'];
+        $this->submerchantKey = $configuration['config_val2'];
+        $this->aesKey = $configuration['config_val3'];
+        $this->url = $configuration['config_val4'];
+        $this->payMode = $configuration['config_val6'];
+        $this->defaultStatus = $configuration['config_val7'];
+
         $this->response = \Yii::$app->params['rootHttpPath'] . '/payment/icici/response';
     }
     

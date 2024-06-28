@@ -2,6 +2,7 @@
 
 namespace components;
 
+use common\models\MstConfiguration;
 use Exception;
 use Yii;
 
@@ -18,6 +19,8 @@ class SabPaisa extends \yii\base\Component
     public $password;
     public $authKey;
     public $authIV;
+    public $url;
+    public $callbackUrl;
     public $defaultParams;
     public $paymentMethod;
     private $appendAuthIV = true;
@@ -34,6 +37,7 @@ class SabPaisa extends \yii\base\Component
     public $getTxnStatusUrl = "https://txnenquiry.sabpaisa.in/SPTxtnEnquiry/getTxnStatusByClientxnId";
     public $txnRefundUrl = "https://refundapi.sabpaisa.in/SabPaisaRefundApi/refund";
 
+    public $_config;
     public $response;
 
     public function __construct($config = [])
@@ -48,12 +52,31 @@ class SabPaisa extends \yii\base\Component
             throw new exceptions\AppException("Invalid Payu Payment Method.");
         }
 
+        $configuration = MstConfiguration::findByType(MstConfiguration::PAYMENT_SABPAISA, [
+            'resultCount' => \common\models\caching\ModelCache::RETURN_ALL
+        ]);
+        if (empty($configuration)) {
+            throw new \yii\base\InvalidConfigException("Invalid payu configuration.");
+        }
+
+        foreach ($configuration as $val) {
+            $this->_config[strtoupper($val['config_val1'])] = $val;
+        }
+
         $this->paymentMethod = $config['paymentMethod'];
-        $this->clientCode = Yii::$app->params['sabpaisa'][$this->paymentMethod]['clientCode'];
-        $this->username = Yii::$app->params['sabpaisa'][$this->paymentMethod]['username'];
-        $this->password = Yii::$app->params['sabpaisa'][$this->paymentMethod]['password'];
-        $this->authKey = Yii::$app->params['sabpaisa'][$this->paymentMethod]['authKey'];
-        $this->authIV = Yii::$app->params['sabpaisa'][$this->paymentMethod]['authIV'];
+        // $this->clientCode = Yii::$app->params['sabpaisa'][$this->paymentMethod]['clientCode'];
+        // $this->username = Yii::$app->params['sabpaisa'][$this->paymentMethod]['username'];
+        // $this->password = Yii::$app->params['sabpaisa'][$this->paymentMethod]['password'];
+        // $this->authKey = Yii::$app->params['sabpaisa'][$this->paymentMethod]['authKey'];
+        // $this->authIV = Yii::$app->params['sabpaisa'][$this->paymentMethod]['authIV'];
+
+        $this->url = $this->_config[$this->paymentMethod]['config_val2'];
+        $this->callbackUrl = $this->_config[$this->paymentMethod]['config_val3'];
+        $this->clientCode = $this->_config[$this->paymentMethod]['config_val5'];
+        $this->username = $this->_config[$this->paymentMethod]['config_val6'];
+        $this->password = $this->_config[$this->paymentMethod]['config_val7'];
+        $this->authKey = $this->_config[$this->paymentMethod]['config_val8'];
+        $this->authIV = $this->_config[$this->paymentMethod]['config_val9'];
 
         $this->defaultParams = [
             "payerName" => "",
@@ -63,10 +86,10 @@ class SabPaisa extends \yii\base\Component
             "clientTxnId" => "",
             "payerAddress" => "",
             "amount" => "",
-            "clientCode" => Yii::$app->params['sabpaisa'][$this->paymentMethod]['clientCode'],
-            "transUserName" => Yii::$app->params['sabpaisa'][$this->paymentMethod]['username'],
-            "transUserPassword" => Yii::$app->params['sabpaisa'][$this->paymentMethod]['password'],
-            "callbackUrl" => Yii::$app->params['sabpaisa']['callbackUrl'],
+            "clientCode" => $this->clientCode,
+            "transUserName" => $this->username,
+            "transUserPassword" => $this->password,
+            "callbackUrl" => $this->callbackUrl,
             "amountType" => "INR",
             "udf1" => "",
             "udf2" => "",

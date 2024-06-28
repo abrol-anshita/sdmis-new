@@ -2,6 +2,7 @@
 
 namespace components;
 
+use common\models\MstConfiguration;
 use Yii;
 
 /**
@@ -20,6 +21,8 @@ class PayuMoney extends \yii\base\Component
     public $childMerchantId;
     public $childSplitPercent;
     public $parentSplitPercent;
+    public $actionUrl;
+    private $_config = [];
 
     public $verifyPaymentUrl = "https://info.payu.in/merchant/postservice?form=2";
 
@@ -31,6 +34,33 @@ class PayuMoney extends \yii\base\Component
     }
 
     public function initParams($config)
+    {
+        if(!isset($config['paymentMethod']) || empty($config['paymentMethod'])) {
+            throw new exceptions\AppException("Invalid Payu Payment Method.");
+        }
+        
+        $configuration = MstConfiguration::findByType(MstConfiguration::PAYMENT_PAYU, [
+                    'selectCols' => [
+                        'mst_configuration.config_val1', 'mst_configuration.config_val2', 'mst_configuration.config_val3', 'mst_configuration.config_val4'
+                    ],
+                    'resultCount' => \common\models\caching\ModelCache::RETURN_ALL
+        ]);
+        if (empty($configuration)) {
+            throw new \yii\base\InvalidConfigException("Invalid payu configuration.");
+        }
+        
+        foreach ($configuration as $val) {
+            $this->_config[strtoupper($val['config_val1'])] = $val;
+        }
+        
+        $this->paymentMethod = $config['paymentMethod'];
+        $this->merchantKey = $this->_config[$config['paymentMethod']]['config_val2'];
+        $this->merchantSalt = $this->_config[$config['paymentMethod']]['config_val3'];
+        $this->actionUrl = $this->_config[$config['paymentMethod']]['config_val4'];
+        
+    }
+
+    public function initParams2($config)
     {
         if (!isset($config['paymentMethod']) || empty($config['paymentMethod'])) {
             throw new exceptions\AppException("Invalid Payu Payment Method.");

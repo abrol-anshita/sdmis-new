@@ -589,8 +589,8 @@ class PaymentController extends HomeController
             $encData = $this->payuObj->get_parameter_string();
             return $this->renderPartial('sab-paisa-redirect', [
                 'encData' => $encData,
-                'clientCode' => Yii::$app->params['sabpaisa'][$this->paymentMethod]['clientCode'],
-                'action' => Yii::$app->params['sabpaisa']['url']
+                'clientCode' => $this->payuObj->clientCode,
+                'action' => $this->payuObj->url
             ]);
         }
     }

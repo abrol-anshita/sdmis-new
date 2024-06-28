@@ -39,6 +39,9 @@ class BasePaymentController extends \frontend\controllers\AppController
 
     public function beforeAction($action)
     {
+        \Yii::$app->db->createCommand("SET SESSION sql_mode=(SELECT REPLACE(@@sql_mode,'ONLY_FULL_GROUP_BY',''));
+
+")->execute();
         $this->enableCsrfValidation = FALSE;
         $parentAction = parent::beforeAction($action);
         if (!Yii::$app->student->isGuest) {
@@ -396,8 +399,8 @@ class BasePaymentController extends \frontend\controllers\AppController
             $encData = $this->obj->get_parameter_string();
             return $this->renderPartial('sab-paisa-redirect', [
                 'encData' => $encData,
-                'clientCode' => Yii::$app->params['sabpaisa'][$this->paymentMethod]['clientCode'],
-                'action' => Yii::$app->params['sabpaisa']['url']
+                'clientCode' => $this->obj->clientCode,
+                'action' => $this->obj->url
             ]);
         }
     }

@@ -15,6 +15,8 @@ class MstConfiguration extends BaseMstConfiguration {
     const PAYMENT_PAYU = 'PAYU';
     const PAYMENT_ICICI = 'ICICI';
     const PAYMENT_CSC = "CSC";
+    const PAYMENT_SABPAISA = "SABPAISA";
+    const PAYMENT_SABPAISA_BOI = "BOI";
     
     const EMAIL_AES = 'AES';
     const SMS = 'SMS';

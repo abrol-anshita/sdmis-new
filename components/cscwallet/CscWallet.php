@@ -2,6 +2,7 @@
 
 namespace components\cscwallet;
 
+use common\models\MstConfiguration;
 use Yii;
 use yii\base\Component;
 
@@ -29,7 +30,7 @@ class CscWallet extends Component
     public function __construct($config = [])
     {
         if (!isset($config['paymentMethod']) || empty($config['paymentMethod'])) {
-            throw new exceptions\AppException("Invalid Payu Payment Method.");
+            throw new \components\exceptions\AppException("Invalid Payu Payment Method.");
         }
 
         $this->cscObj = new CscBridge([
@@ -37,17 +38,32 @@ class CscWallet extends Component
             'privateKey' => $this->privateKey
         ]);
 
+        $configuration = MstConfiguration::findByType(MstConfiguration::PAYMENT_CSC, [
+            'resultCount' => \common\models\caching\ModelCache::RETURN_ONE
+        ]);
+        if (empty($configuration)) {
+            throw new \yii\base\InvalidConfigException("Invalid payu configuration.");
+        }
+
         $this->paymentMethod = $config['paymentMethod'];
-        $this->clientId = Yii::$app->params['csc.wallet']['clientId'];
-        $this->clientSecret = Yii::$app->params['csc.wallet']['clientSecret'];
-        $this->clientToken = Yii::$app->params['csc.wallet']['clientToken'];
-        $this->cscConnectRedirectUrl = Yii::$app->params['csc.wallet']['redirectUrl'];
-        $this->surlFee = Yii::$app->params['csc.wallet']['surlFee'];
-        $this->furlFee = Yii::$app->params['csc.wallet']['furlFee'];
-        $this->productId = Yii::$app->params['csc.wallet']['productId'];
+        // $this->clientId = Yii::$app->params['csc.wallet']['clientId'];
+        // $this->clientSecret = Yii::$app->params['csc.wallet']['clientSecret'];
+        // $this->clientToken = Yii::$app->params['csc.wallet']['clientToken'];
+        // $this->cscConnectRedirectUrl = Yii::$app->params['csc.wallet']['redirectUrl'];
+        // $this->surlFee = Yii::$app->params['csc.wallet']['surlFee'];
+        // $this->furlFee = Yii::$app->params['csc.wallet']['furlFee'];
+        // $this->productId = Yii::$app->params['csc.wallet']['productId'];
+        $this->clientId = $configuration['config_val1'];
+        $this->clientSecret = $configuration['config_val2'];
+        $this->clientToken = $configuration['config_val3'];
+        $this->cscConnectRedirectUrl = $configuration['config_val8'];
+        $this->surlFee = $configuration['config_val9'];
+        $this->furlFee = $configuration['config_val10'];
+        $this->productId = $configuration['config_val6'];
 
         if (!empty($config['appModule']) && $config['appModule'] == \common\models\StudentFee::MODULE_EXAM_FEE) {
-            $this->productId = Yii::$app->params['csc.wallet']['productIdExam'];
+            // $this->productId = Yii::$app->params['csc.wallet']['productIdExam'];
+            $this->productId = $configuration['config_val7'];
         }
 
         $this->defaultParameters = $this->initParams();
