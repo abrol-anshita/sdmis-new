@@ -2760,6 +2760,16 @@ class Student extends BaseStudent implements IdentityInterface
                     $childStudentModel->parent_child_id = NULL;
                     $childStudentModel->save(true, ['parent_child_id']);
                 }
+
+                $parentChildModel = StudentParentChild::findByStudentId($model->id, [
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+                ]);
+                if(!empty($parentChildModel)){
+                    if(!empty($parentChildModel->parent_id) && empty($parentChildModel->child_id)){
+                        $parentChildModel->delete();
+                    }
+                    
+                }
                 
                 $dummyData = $model->getAllStudentChildData($model);
                 
@@ -5403,7 +5413,7 @@ class Student extends BaseStudent implements IdentityInterface
         return $query->all();
     }
     
-    public static function getAllStudentChildData($model = [])
+    public static function getAllStudentChildData($model)
     {
         if (empty($model)) {
             return;
