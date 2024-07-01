@@ -201,12 +201,13 @@ class AuthController extends AppController
                 //print_r($postParams['ResetStudyCenterPassword']['password']);die;
                 $postParams['ResetPasswordForm']['password'] = Security::cryptoAesDecrypt($postParams['ResetPasswordForm']['password'], Yii::$app->params['hashKey']);
                 $postParams['ResetPasswordForm']['confirm_password'] = Security::cryptoAesDecrypt($postParams['ResetPasswordForm']['confirm_password'], Yii::$app->params['hashKey']);
-            }
-               
+            }     
         if ($model->load($postParams) && $model->validate() && $model->resetPassword()) {
             Yii::$app->session->setFlash('success', 'Your Password has been updated successfully.');
             return $this->redirect(['login']);
-        }
+        }else {
+               Yii::$app->session->setFlash('failed', 'System cannot be allowed to use last 3 password again');
+            }
        
         return $this->render('resetPassword', [
             'model' => $model,

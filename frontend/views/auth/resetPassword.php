@@ -11,6 +11,7 @@ $this->params['breadcrumbs'][] = $this->title;
 $this->registerJs("AuthController.resetpasswordencrypt();");
 ?>
 <?= $this->render('@common/views/google-re-captcha/google-re-captcha.php') ?>
+<?= $this->render('/layouts/partials/flash-message.php') ?>
 <?php $form = ActiveForm::begin([
     'id' => 'reset-password-form',
     'options'=>[
