@@ -30,6 +30,7 @@ class LogTransaction extends BaseLogTransaction
         $logTransation = new \common\models\LogTransaction();
         $logTransation->gateway_id = (string)$params['gateway_id'];
         $logTransation->transaction_id = $params['transaction_id'];
+        $logTransation->request = $params['request'];
         $logTransation->response_amount = $params['response_amount'];
         $logTransation->status = $params['status'];
         $logTransation->response = $params['response'];

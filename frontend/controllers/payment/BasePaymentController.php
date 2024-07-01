@@ -486,6 +486,7 @@ class BasePaymentController extends \frontend\controllers\AppController
         // Requested Data dump on transaction details Table
         $logParams = [
             'transaction_id' => $transactionId,
+            'status' => Transaction::TYPE_STATUS_FOR_CREATED,
             'request' => \yii\helpers\Json::encode($requestedParams)
         ];
         (new \common\models\LogTransaction)->createLogTransaction($logParams);
@@ -748,6 +749,19 @@ class BasePaymentController extends \frontend\controllers\AppController
 
             $transactionModel->status = $transStatus;
             if ($transactionModel->save()) {
+                $logTransaction = \common\models\LogTransaction::findByTransactionId($transactionModel->id, [
+                            'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
+                ]);
+                 if ($logTransaction !== null) {
+                    $responseData = \yii\helpers\Json::encode($responseParams);
+                    if (empty($responseData)) {
+                        $responseData = serialize($responseParams);
+                    }
+                    $logTransaction->response_amount = $transactionModel->response_amount;
+                    $logTransaction->response = $responseData;
+                    $logTransaction->gateway_id = $transactionModel->gateway_id;
+                    $logTransaction->save();
+                }
 //                $transactionDetails = \common\models\TransactionDetail::findByTransactionId($transactionModel->id, [
 //                            'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
 //                ]);
