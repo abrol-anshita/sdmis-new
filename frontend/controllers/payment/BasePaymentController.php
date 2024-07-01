@@ -250,6 +250,7 @@ class BasePaymentController extends \frontend\controllers\AppController
             throw new AppException("Sorry, While processing payment has been raise error. Please try again.");
         }
         
+       
          // clear session information
         $this->clearTransaction();
         
@@ -273,6 +274,7 @@ class BasePaymentController extends \frontend\controllers\AppController
         $accountSubHead = $params['accountSubHead'];
         if($this->integration === self::GATEWAY_PAYU){
            $requestedParams =  $this->_setPayURequestedParams($orderId, $amount,$accountSubHead);
+           $this->_saveLogTransaction($transactionId, $requestedParams);
            return $this->renderPartial('payu-redirect', [
                         'action' => Yii::$app->params['payu']['url'] . '/_payment',
                          'paramList' => $requestedParams
@@ -324,7 +326,7 @@ class BasePaymentController extends \frontend\controllers\AppController
 //            $this->obj->referenceNo = $orderId;
 //            $this->obj->amount = (int)$amount;
 //            $this->_encryptIciciRequest();
-                
+            $this->_saveLogTransaction($transactionId, $requestedParams);    
             return $this->renderPartial('icici-redirect', [
                         'action' => Yii::$app->params['icici']['url'],
                         'paramList' => $this->obj->postData
@@ -363,6 +365,7 @@ class BasePaymentController extends \frontend\controllers\AppController
 //            $this->obj->set_params($requestedParams);
 //            $encText = $this->obj->get_parameter_string();
 //            $frac = $this->obj->get_fraction();
+            $this->_saveLogTransaction($transactionId, $requestedParams);
             return $this->renderPartial('csc-redirect', [
                 'encText' => $encText,
                 'frac' => $frac
@@ -409,18 +412,14 @@ class BasePaymentController extends \frontend\controllers\AppController
 //            
 //            $this->obj->set_params($requestedParams);
 //            $encData = $this->obj->get_parameter_string();
+            $this->_saveLogTransaction($transactionId, $requestedParams);
             return $this->renderPartial('sab-paisa-redirect', [
                 'encData' => $encData,
                 'clientCode' => Yii::$app->params['sabpaisa'][$this->paymentMethod]['clientCode'],
                 'action' => Yii::$app->params['sabpaisa']['url']
             ]);
         }
-               // Requested Data dump on transaction details Table
-//        $detailParams = [
-//            'transaction_id' => $transactionId,
-//            'request_data' => \yii\helpers\Json::encode($requestedParams)
-//        ];
-//        (new \common\models\TransactionDetail)->createTransactionDetails($detailParams);
+       
 
         // clear session information
 //        $this->clearTransaction();
@@ -483,6 +482,14 @@ class BasePaymentController extends \frontend\controllers\AppController
 //        }
     }
     
+    private function _saveLogTransaction($transactionId, $requestedParams){
+        // Requested Data dump on transaction details Table
+        $logParams = [
+            'transaction_id' => $transactionId,
+            'request' => \yii\helpers\Json::encode($requestedParams)
+        ];
+        (new \common\models\LogTransaction)->createLogTransaction($logParams);
+    }
     
     private function _setPayURequestedParams($orderId, $amount, $accountSubHead){
          $requestedParams = [
@@ -638,6 +645,21 @@ class BasePaymentController extends \frontend\controllers\AppController
                 $transactionModel->failed_msg = !empty($responseParams['status']) ? $responseParams['status'] : NULL;
             }
             if ($transactionModel->save()) {
+                $logTransaction = \common\models\LogTransaction::findByTransactionId($transactionModel->id, [
+                            'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
+                ]);
+                 if ($logTransaction !== null) {
+                    $responseData = \yii\helpers\Json::encode($responseParams);
+                    if (empty($responseData)) {
+                        $responseData = serialize($responseParams);
+                    }
+                    $logTransaction->response_amount = $transactionModel->response_amount;
+                    $logTransaction->response = $responseData;
+                    $logTransaction->gateway_id = $transactionModel->gateway_id;
+                    $logTransaction->save();
+                }
+
+               // $transaction->commit()
 //                $transactionDetails = \common\models\TransactionDetail::findByTransactionId($transactionModel->id, [
 //                            'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
 //                ]);

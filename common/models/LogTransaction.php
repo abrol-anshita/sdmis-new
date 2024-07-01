@@ -35,4 +35,20 @@ class LogTransaction extends BaseLogTransaction
         $logTransation->response = $params['response'];
         $logTransation->save();
     }
+    
+     public function createLogTransaction($data)
+    {
+        try {
+            $model = new LogTransaction;
+            $model->isNewRecord = TRUE;
+            $model->setAttributes($data);
+            if (!$model->save()) {
+                return FALSE;
+            }
+        }
+        catch (\Exception $ex) {
+            return FALSE;
+        }
+        return $model->id;
+    }
 }
