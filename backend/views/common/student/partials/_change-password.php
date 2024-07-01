@@ -2,6 +2,7 @@
 
 use yii\helpers\Html;
 use yii\bootstrap\ActiveForm;
+$this->registerJs("AuthController.stdencrypt();");
 ?>
 <?php $form = ActiveForm::begin([
     'id' => 'reset-password-form',

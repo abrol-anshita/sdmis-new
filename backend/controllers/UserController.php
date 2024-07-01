@@ -6,6 +6,7 @@ use common\models\User;
 use common\models\caching\ModelCache;
 use common\models\Permission;
 use common\models\AuthItem;
+use components\Security;
 /**
  * Description of UserController
  *
@@ -106,13 +107,15 @@ class UserController extends AdminController
         $model->setScenario(\backend\models\UserForm::SCENARIO_CHANGE_PASSWORD);
         $userModel = $this->findByModel($guid);
         if (Yii::$app->request->isPost) {
-            $postParams = Yii::$app->request->post();
+            
+            $postParams = Yii::$app->request->post();            
+            $postParams['UserForm']['password'] = Security::cryptoAesDecrypt($postParams['UserForm']['password'], Yii::$app->params['hashKey']);
+            $postParams['UserForm']['verifypassword'] = Security::cryptoAesDecrypt($postParams['UserForm']['verifypassword'], Yii::$app->params['hashKey']);           
             if ($model->load($postParams) && $model->resetPassword($guid)) {
                 Yii::$app->session->setFlash('success', 'User Password has been changed successfully.');
                 return $this->redirect(\yii\helpers\Url::toRoute(['user/index']));
             }else {
-                Yii::$app->session->setFlash('failed', 'Sorry, System cannot be allowed to use last 3 password again.');
-               
+                $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));               
             }
         }
         return $this->render('_change-password', ['model' => $model]);
@@ -125,7 +128,10 @@ class UserController extends AdminController
         $model->attributes = $userModel->attributes;
         $model->setScenario(\backend\models\UserForm::SCENARIO_USER_UPDATE);
         if (Yii::$app->request->isPost) {
-            if ($model->load(Yii::$app->request->post()) && $model->validate() && $model->save()) {
+            $postParams['UserForm']['password'] = Security::cryptoAesDecrypt($postParams['UserForm']['password'], Yii::$app->params['hashKey']);
+            $postParams['UserForm']['verifypassword'] = Security::cryptoAesDecrypt($postParams['UserForm']['verifypassword'], Yii::$app->params['hashKey']);
+
+            if ($model->load($postParams) && $model->validate() && $model->save()) {
                 $this->setSuccessMessage('User has been updated successfully.');
                 return $this->redirect(\yii\helpers\Url::toRoute(['user/profile']));
             }
@@ -215,7 +221,15 @@ class UserController extends AdminController
         }
         $model = new \backend\models\ResetStudyCenterPassword();
         if (Yii::$app->request->isPost) {
-            if ($model->load(Yii::$app->request->post()) && $model->validate() && $model->save()) {
+            $postParams = Yii::$app->request->post();
+            //print_r($postParams);die;
+            if (!empty($postParams['ResetStudyCenterPassword']['new_password'])) {
+                //print_r($postParams['ResetStudyCenterPassword']['password']);die;
+                $postParams['ResetStudyCenterPassword']['new_password'] = Security::cryptoAesDecrypt($postParams['ResetStudyCenterPassword']['new_password'], Yii::$app->params['hashKey']);
+                $postParams['ResetStudyCenterPassword']['confirm_new_password'] = Security::cryptoAesDecrypt($postParams['ResetStudyCenterPassword']['confirm_new_password'], Yii::$app->params['hashKey']);
+            }
+            
+            if ($model->load($postParams) && $model->validate() && $model->save()) {
                 $this->setSuccessMessage('AI password been updated successfully.');
                 return $this->redirect(\yii\helpers\Url::toRoute(['home/index']));
             }
@@ -257,7 +271,14 @@ class UserController extends AdminController
         $model->user_id = $user->id;
 
         if (Yii::$app->request->isPost) {
-            if ($model->load(Yii::$app->request->post()) && $model->validate() && $model->save()) {
+            $postParams = Yii::$app->request->post();
+            //print_r($postParams);die;
+            if (!empty($postParams['UserForm']['new_password'])) {
+                $postParams['UserForm']['new_password'] = Security::cryptoAesDecrypt($postParams['UserForm']['new_password'], Yii::$app->params['hashKey']);
+                $postParams['UserForm']['confirm_new_password'] = Security::cryptoAesDecrypt($postParams['UserForm']['confirm_new_password'], Yii::$app->params['hashKey']);
+            }
+            
+            if ($model->load($postParams) && $model->validate() && $model->save()) {
                 $this->setSuccessMessage('Subject Expert password updated successfully.');
                 return $this->redirect(\yii\helpers\Url::toRoute(['home/index']));
             }

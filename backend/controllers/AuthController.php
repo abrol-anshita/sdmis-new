@@ -196,8 +196,13 @@ class AuthController extends AdminController
         } catch (InvalidParamException $e) {
             throw new BadRequestHttpException($e->getMessage());
         }
-
-        if ($model->load(Yii::$app->request->post()) && $model->validate() && $model->resetPassword()) {
+            $postParams = Yii::$app->request->post();
+            if (!empty($postParams['ResetPasswordForm']['password'])) {
+                //print_r($postParams['ResetStudyCenterPassword']['password']);die;
+                $postParams['ResetPasswordForm']['password'] = Security::cryptoAesDecrypt($postParams['ResetPasswordForm']['password'], Yii::$app->params['hashKey']);
+                $postParams['ResetPasswordForm']['confirm_password'] = Security::cryptoAesDecrypt($postParams['ResetPasswordForm']['confirm_password'], Yii::$app->params['hashKey']);
+            }
+        if ($model->load($postParams) &&  $model->validate() && $model->resetPassword()) {
             Yii::$app->session->setFlash('success', 'Your Password has been updated successfully.');
             return $this->redirect(['login']);
         }

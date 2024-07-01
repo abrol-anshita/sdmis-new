@@ -9,7 +9,7 @@ $url =  Url::toRoute(['/subject-expert/basic-details']);
 
 $this->params['breadcrumb'][] = ['label' => 'Dashboard / Subject Expert', 'url' => Url::toRoute(['home/index'])];
 $this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
-
+$this->registerJs("UserController.summary();");
 
 $form = ActiveForm::begin([
             'id' => 'userForm',
