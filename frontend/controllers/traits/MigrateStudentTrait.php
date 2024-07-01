@@ -55,7 +55,7 @@ trait MigrateStudentTrait
             // 'existOnly' => true,
             'isDeleted' => false,
         ]);
-
+        $queryParams = Yii::$app->request->queryParams;
         if ($existStudentModel) {
             return $this->render('/registration/partials/_duplicate-student-modal', ['studentModel' => $existStudentModel, 'showBackBtn' => true]);
         }
@@ -64,7 +64,7 @@ trait MigrateStudentTrait
         try {
             $studentModel = new Student;
             $this->_copyBasicDetails($studentModel, $this->_studentModel);
-            $this->_copyOtherDetails($studentModel, $this->_studentModel);
+            $this->_copyOtherDetails($studentModel, $this->_studentModel, $queryParams);
             if (!$studentModel->validate()) {
                 throw new \components\exceptions\AppException(\components\Helper::convertModelErrorsToString($studentModel->getErrors()));
                 $transaction->rollBack();
@@ -161,7 +161,7 @@ trait MigrateStudentTrait
         return true;
     }
 
-    private function _copyOtherDetails($studentModel, $studentExistingData)
+    private function _copyOtherDetails($studentModel, $studentExistingData, $params = [])
     {
         $studentModel->medium_code = $studentExistingData->medium_code;
         $studentModel->social_class_id = $studentExistingData->social_class_id;
@@ -173,7 +173,7 @@ trait MigrateStudentTrait
         $studentModel->mother_tongue_id = $studentExistingData->mother_tongue_id;
         $studentModel->nationality_id = $studentExistingData->nationality_id;
         $studentModel->religion_id = $studentExistingData->religion_id;
-        $studentModel->previous_qualification_id = $studentExistingData->previous_qualification_id;
+        $studentModel->previous_qualification_id = isset($params) ? $params['prevQual'] : $studentExistingData->previous_qualification_id;
         $studentModel->part_admission = Student::IS_PART_ADMISSION_NO;
         $studentModel->father_educational_qualification_id = $studentExistingData->father_educational_qualification_id;
         $studentModel->mother_educational_qualification_id = $studentExistingData->mother_educational_qualification_id;
@@ -190,7 +190,8 @@ trait MigrateStudentTrait
         $studentModel->previous_year_of_passing = NULL; //(string)$studentExistingData->academic_year_code;
         $studentModel->previous_roll_number = $studentExistingData->enrollment_no;
         if($studentExistingData->course_code == Course::SECONDARY){
-            $studentModel->x_passing_year = NULL; //(string)$studentExistingData->academic_year_code;
+            $studentModel->x_passing_year = $params['xPassingYear']; //(string)$studentExistingData->academic_year_code;
+            $studentModel->x_passing_month = $params['xPassingMonth'];
             $studentModel->x_roll_number = $studentExistingData->enrollment_no;
             $studentModel->x_board = \common\models\Board::NIOS_BOARD_CODE;
         }

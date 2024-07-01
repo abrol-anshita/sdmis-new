@@ -478,6 +478,7 @@ RegistrationController.CreateUpdate = (function ($) {
         examFeeInstructions();
         changeInstructionsLanguage();
         instructionsCheckBox();
+        enterUpdatedDetails();
 
         var studentData;
         
@@ -853,6 +854,14 @@ RegistrationController.CreateUpdate = (function ($) {
         $('.js-exam-fee').on('click', function (e){
             e.preventDefault();
             $('#feeImageModal').modal('show');
+        });
+    }
+
+    function enterUpdatedDetails()
+    {
+        $('.js-updated-data').on('click', function (e){
+            e.preventDefault();
+            $('#updatedDetailsModal').modal('show');
         });
     }
 

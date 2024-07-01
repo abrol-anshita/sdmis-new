@@ -24,6 +24,7 @@ if($controller === 'home' && $action === 'e-services') {
 }
 
 $studentData = Yii::$app->student->identity;
+$this->registerJs('RegistrationController.createUpdate();');
 ?>
 <div class="student-dashboard__content__header">
     <ul class="menu-section">
@@ -50,7 +51,7 @@ $studentData = Yii::$app->student->identity;
                 $nextCourse = Student::getNextCourse()[$studentData->course_code];    
             ?>
                 <li>
-                    <a href="<?= \yii\helpers\Url::toRoute(['/home/migrate-student']) ?>"><span class="fa fa-book"></span> Apply for <?= Course::getNameByCode($nextCourse); ?></a>
+                    <a href="javascript:;" class="js-updated-data"><span class="fa fa-book"></span> Apply for <?= Course::getNameByCode($nextCourse); ?></a>
                 </li>
             <?php endif; ?>
         <?php endif; ?>
@@ -97,3 +98,4 @@ $studentData = Yii::$app->student->identity;
         </li>
     </ul>
 </div>
+<?= $this->render('_updated-details-modal.php', ['nextCourse' => $nextCourse]); ?>

@@ -706,7 +706,7 @@ $form = ActiveForm::begin([
                             </div>
                         </div>  
                     <?php } ?>
-                        <?php if ($model->course_code == \common\models\Course::SENIOR_SECONDARY) { ?>
+                        <?php if ($model->course_code == \common\models\Course::SENIOR_SECONDARY || ($model->stream_code == Stream::STREAM_2CODE && $model->course_code == \common\models\Course::SECONDARY)) { ?>
                             <div class="card">
                                 <div class="card-header is__accordion__header" id="headingFour">
                                     <h5 class="mb-0">
@@ -721,12 +721,20 @@ $form = ActiveForm::begin([
                                         <div class="is__form white--bg">
                                             <div class="row">
                                                 <div class="col-12 col-md-6">
+                                                    <?php if($model->stream_code == Stream::STREAM_2CODE && $model->course_code == \common\models\Course::SECONDARY){
+                                                        $yearOfPassing = 'Year of Passing/Fail';
+                                                        $monthOfPassing = 'Month of Passing/Fail';
+                                                    }else{
+                                                        $yearOfPassing = 'Year of Passing';
+                                                        $monthOfPassing = 'Month of Passing';
+                                                    }
+                                                    ?>
                                                     <?=
                                                             $form->field($model, 'x_passing_year', [
                                                                 'template' => "{label}\n <div class=''>{input} </div> \n{hint}\n{error}",
                                                                 'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
                                                             ->dropDownList(RegistrationForm::getYear(), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Year'])
-                                                            ->label('<span class="is__form__label--title">Year of Passing</span>');
+                                                            ->label('<span class="is__form__label--title">'.$yearOfPassing.'</span>');
                                                     ?>
                                                 </div>
                                                 <div class="col-12 col-md-6">
@@ -752,7 +760,7 @@ $form = ActiveForm::begin([
                                                                 'template' => "{label}\n <div class=''>{input} </div> \n{hint}\n{error}",
                                                                 'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
                                                             ->dropDownList(RegistrationForm::getExamMonth(), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Month'])
-                                                            ->label('<span class="is__form__label--title">Month of Passing</span>');
+                                                            ->label('<span class="is__form__label--title">'.$monthOfPassing.'</span>');
                                                     ?>
                                                 </div>
                                             </div>
