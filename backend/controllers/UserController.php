@@ -1,6 +1,7 @@
 <?php
 namespace backend\controllers;
 
+use backend\models\LoginForm;
 use Yii;
 use common\models\User;
 use common\models\caching\ModelCache;
@@ -234,10 +235,13 @@ class UserController extends AdminController
         if(empty($user)){
             throw new \components\exceptions\AppException("Sorry, You are trying to access user doesn't exists or deleted.");
         }
+       
         if((Yii::$app->user->hasSubAdminRole()) && ($user->role_id == \common\models\Role::ROLE_SUBADMIN || $user->role_id == \common\models\Role::ROLE_SUPERADMIN)){
             throw new \components\exceptions\AppException("Sorry, you are not allowed to auto login into other Sub-Admin/Admin.");
         }
-        Yii::$app->user->login($user, 3600 * 24 * 30);
+        
+        (new LoginForm())->loginWithUserModel($user);
+        // Yii::$app->user->login($user, 3600 * 24 * 30);
         return $this->redirect(\Yii::$app->homeUrl);
     }
 

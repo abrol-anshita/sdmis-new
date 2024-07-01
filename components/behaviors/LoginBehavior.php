@@ -9,6 +9,7 @@ use yii\db\ActiveRecord;
 use common\models\User;
 use common\models\Student;
 use common\models\LogUserActivity;
+use common\models\StudentProfile;
 
 /**
  * Description of LoginBehavior
@@ -103,16 +104,29 @@ class LoginBehavior extends \yii\base\Behavior
         $loginModel->useragent = Yii::$app->mobileDetect->getUserAgent();
         $loginModel->status = $status;
         $loginModel->save();
-        Yii::$app->session->set('lastLoginTime', $loginModel->created_on);
+        // Yii::$app->session->set('lastLoginTime', $loginModel->created_on);
         $this->owner->ip_address = $loginModel->ip_address;
     }
 
     public function validateUserSession() {
         // return;
+        if (!Yii::$app->user->isGuest) {
+            // $loginUserActivity = LogUserActivity::find()->select(['id', 'created_on'])->where([
+            //     'student_id' => Yii::$app->student->identity->id,'type' => LogUserActivity::USER_LOGIN])->orderBy(['id' => SORT_DESC])->limit(1)->one();
+            if (Yii::$app->user->identity->last_login > Yii::$app->session->get('lastLoginTime')) {
+                Yii::$app->user->logout();
+                Yii::$app->response->redirect(['auth/login'])->send();
+                Yii::$app->end();
+            }
+        }
+    }
+
+    public function validateStudentSession() {
+        // return;
         if (!Yii::$app->student->isGuest) {
-            $loginUserActivity = LogUserActivity::find()->select(['id', 'created_on'])->where([
-                'student_id' => Yii::$app->student->identity->id,'type' => LogUserActivity::USER_LOGIN])->orderBy(['id' => SORT_DESC])->limit(1)->one();
-            if (!$loginUserActivity || $loginUserActivity->created_on > Yii::$app->session->get('lastLoginTime')) {
+            $studentProfile = StudentProfile::find()->select(['id', 'last_login'])->where([
+                'student_id' => Yii::$app->student->identity->id])->orderBy(['id' => SORT_DESC])->limit(1)->one();
+            if (!$studentProfile || $studentProfile->last_login > Yii::$app->session->get('lastLoginTime')) {
                 Yii::$app->student->logout();
                 Yii::$app->response->redirect(['auth/login'])->send();
                 Yii::$app->end();
