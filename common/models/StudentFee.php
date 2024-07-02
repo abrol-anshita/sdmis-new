@@ -1613,7 +1613,7 @@ class StudentFee extends BaseStudentFee
         $feeDetails = StudentFeeDetail::findByStudentFeesId($data['id'], [
             'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
         ]);
-        $list['totalFees'] = $data['total_fee'];
+        $list['total_fee'] = $data['total_fee'];
         $total = 0;
         foreach ($feeDetails as $key => $value) {
             if ($value['component_type'] == FeeDetail::APPLICATION_FORM_FEE) {

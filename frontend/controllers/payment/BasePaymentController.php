@@ -1038,6 +1038,10 @@ class BasePaymentController extends \frontend\controllers\AppController
         if (!empty(Yii::$app->session['eserviceParams']) && empty($this->postParams)) {
             $params = Yii::$app->session['eserviceParams'];
             $this->paymentMethod = $params['payment_method'];
+            $studentFeeModel = StudentFee::findById($params['student_fee_id']);
+            $params['total_fee'] = $params['fees'];
+            $params['id'] = $params['student_fee_id'];
+            $params['account_sub_head'] = $studentFeeModel['account_sub_head'];
             return $params;
         }
         else {
@@ -1046,10 +1050,9 @@ class BasePaymentController extends \frontend\controllers\AppController
                 throw new AppException('Oops someting went wrong while processing change detail fee.');
             }
             return [
-                'student_fee_id' => $studentFeeModel['id'],
-                'fees' => $studentFeeModel['total_fee'],
+                'id' => $studentFeeModel['id'],
+                'total_fee' => $studentFeeModel['total_fee'],
                 'account_sub_head' => $studentFeeModel['account_sub_head'],
-                
             ];
         }
     }
@@ -1059,6 +1062,10 @@ class BasePaymentController extends \frontend\controllers\AppController
         if (!empty(Yii::$app->session['resultCorrectionParams']) && empty($this->postParams)) {
             $params = Yii::$app->session['resultCorrectionParams'];
             $this->paymentMethod = $params['payment_method'];
+           $studentFeeModel = StudentFee::findById($params['student_fee_id']);
+            $params['total_fee'] = $params['fees'];
+            $params['id'] = $params['student_fee_id'];
+            $params['account_sub_head'] = $studentFeeModel['account_sub_head'];
             return $params;
         }
         else {
@@ -1067,9 +1074,9 @@ class BasePaymentController extends \frontend\controllers\AppController
                 throw new AppException('Oops someting went wrong while processing change detail fee.');
             }
             return [
-                'student_fee_id' => $studentFeeModel['id'],
-                'fees' => $studentFeeModel['total_fee'],
-                 'account_sub_head' => $studentFeeModel['account_sub_head'],
+                'id' => $studentFeeModel['id'],
+                'total_fee' => $studentFeeModel['total_fee'],
+                'account_sub_head' => $studentFeeModel['account_sub_head'],
             ];
         }
     }
