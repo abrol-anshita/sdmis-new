@@ -2,6 +2,7 @@
 
 namespace frontend\models;
 
+use common\models\StudentProfile;
 use Yii;
 use yii\base\Model;
 use common\models\Student;
@@ -149,6 +150,7 @@ class LoginForm extends Model
             if(!empty($this->ip_address)){
                 Yii::$app->session->set('ip_address', $this->ip_address);
             }
+            StudentProfile::updateLastLogin($this->getStudent()->id);
             return $loginDetail;
         }
         else {
@@ -263,12 +265,12 @@ class LoginForm extends Model
             return false;
         }
         $loginDetail = $this->login(TRUE);
-        if ($loginDetail) {
-            $this->hasStudentLogin = true;
-            $this->hasStudent = true;
-            $this->user = $this->studentModel;
-            $this->saveLoginHistory(LogUserActivity::SUCCESS);
-        }
+        // if ($loginDetail) {
+        //     $this->hasStudentLogin = true;
+        //     $this->hasStudent = true;
+        //     $this->user = $this->studentModel;
+        //     $this->saveLoginHistory(LogUserActivity::SUCCESS);
+        // }
         
         return $loginDetail;
     }
@@ -282,12 +284,12 @@ class LoginForm extends Model
             return false;
         }
         $loginDetail = $this->login(TRUE);
-        if ($loginDetail) {
-            $this->hasStudentLogin = true;
-            $this->hasStudent = true;
-            $this->user = $this->studentModel;
-            $this->saveLoginHistory(LogUserActivity::SUCCESS);
-        }
+        // if ($loginDetail) {
+        //     $this->hasStudentLogin = true;
+        //     $this->hasStudent = true;
+        //     $this->user = $this->studentModel;
+        //     $this->saveLoginHistory(LogUserActivity::SUCCESS);
+        // }
         
         return $loginDetail;
     }

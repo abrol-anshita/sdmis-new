@@ -122,14 +122,18 @@ class LoginForm extends Model
      *
      * @return bool whether the user is logged in successfully
      */
-    public function login()
+    public function login($otpLogin = false)
     {
-        if ($this->validate()) {
+        if ($this->validate() || $otpLogin) {
             \Yii::$app->session->set('niosAdmin', 1);
-            $loginDetail = Yii::$app->user->login($this->getUser(), $this->rememberMe ? 1800 : 1800);
+            $userModel = $this->getUser();
+            $userModel->last_login = time();
+            $userModel->save(true, ['last_login']);
+            $loginDetail = Yii::$app->user->login($userModel, $this->rememberMe ? 1800 : 1800);
             if(!empty($this->ip_address)){
                 Yii::$app->session->set('ip_address', $this->ip_address);
             }
+            Yii::$app->session->set('lastLoginTime', $userModel->last_login);
             return $loginDetail;
         } else {
             return false;
@@ -148,5 +152,23 @@ class LoginForm extends Model
             $this->_user = User::getUserByEmailOrUsername($this->username, $searchColumn);
         }
         return $this->_user;
+    }
+
+    public function loginWithUserModel($userModel)
+    {  
+        if (!$userModel) {
+            $this->addError('username', 'Incorrect Login details.');
+            return false;
+        }
+        $this->_user = $userModel;
+        $loginDetail = $this->login(TRUE);
+        // if ($loginDetail) {
+        //     $this->hasStudentLogin = false;
+        //     $this->hasStudent = false;
+        //     $this->user = $userModel;
+        //     $this->saveLoginHistory(LogUserActivity::SUCCESS);
+        // }
+        
+        return $loginDetail;
     }
 }

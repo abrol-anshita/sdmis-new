@@ -156,7 +156,8 @@ class AuthController extends AdminController
     {
         $user = User::findById(2, ['resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
         \Yii::$app->session->set('__niosVoc', true);
-        return Yii::$app->user->login($user, true ? 1800 : 1800);
+        return (new LoginForm())->loginWithUserModel($user);
+        // return Yii::$app->user->login($user, true ? 1800 : 1800);
     }
 
     /**
