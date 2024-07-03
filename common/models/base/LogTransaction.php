@@ -12,6 +12,7 @@ use Yii;
  * @property int $transaction_id
  * @property float|null $response_amount
  * @property string|null $status
+ * @property string|null $request
  * @property string|null $response
  * @property int|null $created_on
  *
@@ -36,7 +37,7 @@ class LogTransaction extends \yii\db\ActiveRecord
             [['transaction_id'], 'required'],
             [['transaction_id', 'created_on'], 'integer'],
             [['response_amount'], 'number'],
-            [['response'], 'string'],
+            [['request', 'response'], 'string'],
             [['gateway_id'], 'string', 'max' => 100],
             [['status'], 'string', 'max' => 50],
             [['transaction_id'], 'exist', 'skipOnError' => true, 'targetClass' => Transaction::className(), 'targetAttribute' => ['transaction_id' => 'id']],
@@ -54,6 +55,7 @@ class LogTransaction extends \yii\db\ActiveRecord
             'transaction_id' => 'Transaction ID',
             'response_amount' => 'Response Amount',
             'status' => 'Status',
+            'request' => 'Request',
             'response' => 'Response',
             'created_on' => 'Created On',
         ];

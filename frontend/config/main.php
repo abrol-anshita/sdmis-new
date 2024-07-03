@@ -26,7 +26,7 @@ return [
                 'maintenance/index',
             ];  
         }   
-        (new \components\behaviors\LoginBehavior())->validateUserSession();
+        (new \components\behaviors\LoginBehavior())->validateStudentSession();
     },
     'components' => [
          'request' => [

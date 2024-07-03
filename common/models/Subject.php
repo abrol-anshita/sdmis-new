@@ -27,6 +27,7 @@ class Subject extends BaseSubject
     const ITI_TOC_LIMIT = 4;
 
     const SUBJECT_INDIAN_SIGN_LANGUAGE = 230;
+    const SUBJECT_FABRICATION_MODULING_AND_WELDING = 900;
 
     public function rules()
     {
@@ -149,6 +150,10 @@ class Subject extends BaseSubject
             $modelAQ->andWhere($tableName . '.code between 201 and 399');
         }
 
+        if (isset($params['isSelectedSubjectOnly'])) {
+            $modelAQ->andWhere($tableName . '.code between 201 and 899');
+        }
+
         if (isset($params['isSubjectExpertSubjectOnly'])) {
             $modelAQ->{$params['isSubjectExpertSubjectOnly']}('subject_expert_detail', 'subject_expert_detail.subject_code = subject.code');
 
@@ -238,6 +243,10 @@ class Subject extends BaseSubject
 
         if (isset($options['joinWithCourse'])) {
             $params['joinWithCourse'] = $options['joinWithCourse'];
+        }
+
+        if (isset($options['isSelectedSubjectOnly'])) {
+            $params['isSelectedSubjectOnly'] = $options['isSelectedSubjectOnly'];
         }
 
         $subjects = self::findByParams($params);
