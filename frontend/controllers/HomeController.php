@@ -541,7 +541,10 @@ class HomeController extends AppController
             throw new \components\exceptions\AppException('No student found!!');
         }
         
-        Student::checkPublicExamEligibilty($studentModel);
+        if ($isFaExam != 1) {
+            Student::checkPublicExamEligibilty($studentModel);
+        }
+        
         
 //        if ($isFaExam != 1 && $studentModel->is_exam_fee == Student::EXAM_FEE_BLOCKED) {
 //            throw new \components\exceptions\AppException('You are not eligible to pay exam fee');
