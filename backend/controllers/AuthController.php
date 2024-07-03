@@ -2649,4 +2649,60 @@ class AuthController extends AdminController
         }
         // echo '<pre>';print_r($notFound); die;
     }
+
+    public function actionSubjectWiseMediumWiseAdmissionsReport()
+    {
+        $queryParams = Yii::$app->request->queryParams;
+        $params = [];
+
+        if (isset($queryParams['regionalCode']) && !empty($queryParams['regionalCode'])) {
+            $params['regionalCode'] = $queryParams['regionalCode'];
+        }
+
+        if (isset($queryParams['subjectCode']) && !empty($queryParams['subjectCode'])) {
+            $params['subjectCode'] = $queryParams['subjectCode'];
+        }
+
+        if (isset($queryParams['mediumCode']) && !empty($queryParams['mediumCode'])) {
+            $params['mediumCode'] = $queryParams['mediumCode'];
+        }
+        if (!isset($queryParams['streamCode'])) {
+            $params['streamCode'] = \common\models\Stream::STREAM_1CODE;
+        }elseif (isset($queryParams['streamCode']) && !empty($queryParams['streamCode'])) {
+            $params['streamCode'] = $queryParams['streamCode'];
+        }
+
+        if (!isset($queryParams['blockCode'])) {
+            $params['blockCode'] = \common\models\Block::getActiveBlock(\common\models\Stream::STREAM_1CODE);
+        } elseif (isset($queryParams['blockCode']) && !empty($queryParams['blockCode'])) {
+            $params['blockCode'] = $queryParams['blockCode'];
+        }
+
+        if (!isset($queryParams['academicYearCode'])) {
+            $params['academicYearCode'] = \common\models\AcademicYear::getActiveAcademicYearCode(\common\models\Stream::STREAM_1CODE);
+        } elseif (isset($queryParams['academicYearCode']) && !empty($queryParams['academicYearCode'])) {
+            $params['academicYearCode'] = $queryParams['academicYearCode'];
+        }
+
+        $params['forceCache'] = true;
+        $params['cacheTime'] = \common\components\caching\base\Cache::CACHE_FOR_1HR;
+
+        $records = [];
+
+        $recordCountParams = $params;
+        $recordCountParams['countOnly'] = true;
+        $recordCountAll = \common\models\Student::getSubjectWiseMediumWiseAdmissionsData($recordCountParams);
+        $pages = new \yii\data\Pagination(['totalCount' => $recordCountAll, 'pageSize' => \Yii::$app->params['paginationLimit']]);
+
+        $params['offset'] = $pages->offset; 
+        $params['limit'] = $pages->limit;
+
+        $records = \common\models\Student::getSubjectWiseMediumWiseAdmissionsData($params);
+        return $this->render('subject-wise-medium-wise-admissions-report.php', [
+            'records' =>  $records,
+            'pages' =>  $pages,
+            'srNo' => empty($params['offset']) ? 1 : ($params['offset'] + 1),
+            'params' => $params
+        ]);
+    }
 }
