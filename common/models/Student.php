@@ -752,6 +752,10 @@ class Student extends BaseStudent implements IdentityInterface
         if (isset($params['pcpCentreId'])) {
             $modelAQ->andWhere($tableName . '.pcp_centre_id =:pcpCentreId', [':pcpCentreId' => $params['pcpCentreId']]);
         }
+
+        if (isset($params['mediumCode'])) {
+            $modelAQ->andWhere($tableName . '.medium_code =:mediumCode', [':mediumCode' => $params['mediumCode']]);
+        }
         
         if (isset($params['inStudyCentreIds'])) {
             $modelAQ->andWhere(['IN', $tableName . '.study_center_id', $params['inStudyCentreIds']]);
@@ -786,6 +790,18 @@ class Student extends BaseStudent implements IdentityInterface
                 if (isset($params['SubjectExpertName'])) {
                     $modelAQ->andWhere(['like', 'subject_expert.name', $params['SubjectExpertName']]);
                 }
+            }
+
+            if (isset($params['isTransferOfCredit'])) {
+                $modelAQ->andWhere('student_subject.is_transfer_of_credit = :isTransferOfCredit', [':isTransferOfCredit' => $params['isTransferOfCredit']]);
+            }
+
+            if (isset($params['isGreaterThanSubjectCode'])) {
+                $modelAQ->andWhere('student_subject.subject_code > :isGreaterThanSubjectCode', [':isGreaterThanSubjectCode' => $params['isGreaterThanSubjectCode']]);
+            }
+
+            if (isset($params['isLessThanSubjectCode'])) {
+                $modelAQ->andWhere('student_subject.subject_code < :isLessThanSubjectCode', [':isLessThanSubjectCode' => $params['isLessThanSubjectCode']]);
             }
 
             if (isset($params['isNotNullTmaUploadDate'])) {
@@ -5718,5 +5734,52 @@ class Student extends BaseStudent implements IdentityInterface
         }
         return false;
     }
+
+    public static function getSubjectWiseMediumWiseAdmissionsData($params = [])
+    {
+        $queryParams = [
+            'selectCols' => [
+                new \yii\db\Expression('DISTINCT student.academic_year_code'),
+                'student.regional_code rcCode',
+                'regional.name rcName',
+                'stream.name streamName',
+                'block.name blockName',
+                new \yii\db\Expression('(CASE WHEN student.course_code = 2 THEN "Secondary" WHEN student.course_code = 3 THEN "Sr Secondary" END) course'),
+                'subject.code subjectCode',
+                'subject.name subjectName',
+                'medium.name medium',
+                new \yii\db\Expression('COUNT(student_subject.student_id) Totalstudents')
+            ],
+            'joinStudentSubject' => 'innerJoin',
+            'joinSubject' => 'innerJoin',
+            'joinMedium' => 'innerJoin',
+            'joinRegional' => 'innerJoin',
+            'joinBlock' => 'innerJoin',
+            'joinStream' => 'innerJoin',
+            'payStatus' => Student::PAY_STATUS_PAID,
+            'isTransferOfCredit' => StudentSubject::IS_TOC_NO,
+            'isGreaterThanSubjectCode' => 200,
+            'isLessThanSubjectCode' => Subject::SUBJECT_FABRICATION_MODULING_AND_WELDING,
+            'groupBy' => [
+                'student.academic_year_code',
+                'student.stream_code',
+                'student.block_code',
+                new \yii\db\Expression('CASE WHEN student.course_code = 2 THEN "Secondary" WHEN student.course_code = 3 THEN "Sr Secondary" END'),
+                'subject.code',
+                'medium.name',
+            ],
+            'orderBy' => [
+               'student.stream_code' => SORT_ASC,
+               'student.block_code' => SORT_ASC,
+               'subject.code' => SORT_ASC
+            ],
+            'resultCount' => caching\ModelCache::RETURN_ALL
+        ];
+
+        $records = self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
+        
+        return $records;
+    }
+
 }
 

@@ -1813,6 +1813,11 @@ class AdminSidebarWidget extends Widget
                         'name' => 'Study Centre Wise',
                         'target' => '_blank',
                     ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/auth/subject-wise-medium-wise-admissions-report']),
+                        'name' => 'Subject And Medium Wise Admission Report',
+                    ],
                     // [
                     //     'icon' => 'fa fa-angle-double-right',
                         //     'url' => Url::toRoute(['/report/public-exam/recheck-report-public-exam']),
