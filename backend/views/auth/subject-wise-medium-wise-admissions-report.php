@@ -124,7 +124,6 @@ $stream = \common\models\Stream::getStreamDropdown();
                                 <tr>
                                     <th>SR NO.</th>
                                     <th>ACADEMIC YEAR</th>
-                                    <th>REGIONAL CENTRE</th>
                                     <th>STREAM</th>
                                     <th>BLOCK</th>
                                     <th>COURSE</th>
@@ -143,7 +142,6 @@ $stream = \common\models\Stream::getStreamDropdown();
                                 <tr>
                                     <td align="right"><?= $count++; ?></td>
                                     <td><?= $record['academic_year_code']; ?></td>
-                                    <td><?= $record['rcCode'].'-'.$record['rcName']; ?></td>
                                     <td><?= $record['streamName']; ?></td>
                                     <td><?= $record['blockName']; ?></td>
                                     <td><?= $record['course']; ?></td>
