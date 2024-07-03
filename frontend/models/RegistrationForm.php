@@ -367,7 +367,7 @@ class RegistrationForm extends \yii\base\Model
                 }", 'message' => 'Mobile No is invalid', 'on' => self::SCENARIO_SECOND_STEP
             ],
             [['aadhaar_no'], 'match', 'pattern' => '/^[2-9]\d{11}$/'],
-            [['name', 'father_name', 'mother_name'], 'match', 'pattern' => '/^[a-zA-Z][a-zA-Z_\s-]+$/', 'when' => function($model) {
+            [['name', 'father_name', 'mother_name'], 'match', 'pattern' => '/^[a-zA-Z][a-zA-Z ]+$/', 'when' => function($model) {
                 return $model->is_api != 1;
             }],
             [['permanent_house_no', 'permanent_street', 'permanent_village', 'correspondence_house_no', 'correspondence_street', 'correspondence_village'], 'string', 'max' => 255],
