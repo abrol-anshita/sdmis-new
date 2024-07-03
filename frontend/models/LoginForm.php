@@ -169,7 +169,10 @@ class LoginForm extends Model
         if(empty($studentModel)){
             return false;
         }
-        return Yii::$app->student->login($studentModel, $this->rememberMe ? 3600 * 24 * 30 : 0);
+
+        return $this->login(true);
+
+        // return Yii::$app->student->login($studentModel, $this->rememberMe ? 3600 * 24 * 30 : 0);
     }
     
     public function validateOtp() 
