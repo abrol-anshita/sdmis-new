@@ -143,7 +143,7 @@ $form = ActiveForm::begin([
                                                                                                             <span for="<?= "recheck{$result['OLSUB2']}" ?>"></span>
                                                                                                         </label>
                                                                                                     </td>
-                                                                                                    <?php if ($studentModel->course_code == common\models\Course::SENIOR_SECONDARY): ?>
+                                                                                                    <!-- </?php if ($studentModel->course_code == common\models\Course::SENIOR_SECONDARY): ?> -->
                                                                                                         <td>
                                                                                                             <label class="custom-radio pull-left">
                                                                                                                 <input class="reval" id="<?= "reval{$result['OLSUB2']}" ?>" name="<?= "type[{$result['OLSUB2']}]" ?>" value="<?= common\models\StudentRecheckSubject::TYPE_REVALUATE ?>" type="radio" 
@@ -151,7 +151,7 @@ $form = ActiveForm::begin([
                                                                                                                 <span for="<?= "reval{$result['OLSUB2']}" ?>"></span>
                                                                                                             </label>
                                                                                                         </td>
-                                                                                                    <?php endif; ?>
+                                                                                                    <!-- </?php endif; ?> -->
                                                                                                 <?php endif; ?>
 
                                                                                             </tr>
@@ -173,7 +173,7 @@ $form = ActiveForm::begin([
                                                                                                             <span for="<?= "recheck{$result['OLSUB3']}" ?>"></span>
                                                                                                         </label>
                                                                                                     </td>
-                                                                                                    <?php if ($studentModel->course_code == common\models\Course::SENIOR_SECONDARY): ?>
+                                                                                                    <!-- </?php if ($studentModel->course_code == common\models\Course::SENIOR_SECONDARY): ?> -->
                                                                                                         <td>
                                                                                                             <label class="custom-radio pull-left">
                                                                                                                 <input class="reval" id="<?= "reval{$result['OLSUB3']}" ?>" name="<?= "type[{$result['OLSUB3']}]" ?>" value="<?= common\models\StudentRecheckSubject::TYPE_REVALUATE ?>" type="radio" 
@@ -181,7 +181,7 @@ $form = ActiveForm::begin([
                                                                                                                 <span for="<?= "reval{$result['OLSUB3']}" ?>"></span>
                                                                                                             </label>
                                                                                                         </td>
-                                                                                                    <?php endif; ?>
+                                                                                                    <!-- </?php endif; ?> -->
                                                                                                 <?php endif; ?>
 
                                                                                             </tr>
@@ -203,7 +203,7 @@ $form = ActiveForm::begin([
                                                                                                             <span for="<?= "recheck{$result['OLSUB4']}" ?>"></span>
                                                                                                         </label>
                                                                                                     </td>
-                                                                                                    <?php if ($studentModel->course_code == common\models\Course::SENIOR_SECONDARY): ?>
+                                                                                                    <!-- </?php if ($studentModel->course_code == common\models\Course::SENIOR_SECONDARY): ?> -->
                                                                                                         <td>
                                                                                                             <label class="custom-radio pull-left">
                                                                                                                 <input class="reval" id="<?= "reval{$result['OLSUB4']}" ?>" name="<?= "type[{$result['OLSUB4']}]" ?>" value="<?= common\models\StudentRecheckSubject::TYPE_REVALUATE ?>" type="radio" 
@@ -211,7 +211,7 @@ $form = ActiveForm::begin([
                                                                                                                 <span for="<?= "reval{$result['OLSUB4']}" ?>"></span>
                                                                                                             </label>
                                                                                                         </td>
-                                                                                                    <?php endif; ?>
+                                                                                                    <!-- </?php endif; ?> -->
                                                                                                 <?php endif; ?>
 
                                                                                             </tr>
@@ -233,7 +233,7 @@ $form = ActiveForm::begin([
                                                                                                             <span for="<?= "recheck{$result['OLSUB5']}" ?>"></span>
                                                                                                         </label>
                                                                                                     </td>
-                                                                                                    <?php if ($studentModel->course_code == common\models\Course::SENIOR_SECONDARY): ?>
+                                                                                                    <!-- </?php if ($studentModel->course_code == common\models\Course::SENIOR_SECONDARY): ?> -->
                                                                                                         <td>
                                                                                                             <label class="custom-radio pull-left">
                                                                                                                 <input class="reval" id="<?= "reval{$result['OLSUB5']}" ?>" name="<?= "type[{$result['OLSUB5']}]" ?>" value="<?= common\models\StudentRecheckSubject::TYPE_REVALUATE ?>" type="radio" 
@@ -241,7 +241,7 @@ $form = ActiveForm::begin([
                                                                                                                 <span for="<?= "reval{$result['OLSUB5']}" ?>"></span>
                                                                                                             </label>
                                                                                                         </td>
-                                                                                                    <?php endif; ?>
+                                                                                                    <!-- </?php endif; ?> -->
                                                                                                 <?php endif; ?>
 
                                                                                             </tr>
@@ -263,7 +263,7 @@ $form = ActiveForm::begin([
                                                                                                             <span for="<?= "recheck{$result['OLSUB6']}" ?>"></span>
                                                                                                         </label>
                                                                                                     </td>
-                                                                                                    <?php if ($studentModel->course_code == common\models\Course::SENIOR_SECONDARY): ?>
+                                                                                                    <!-- </?php if ($studentModel->course_code == common\models\Course::SENIOR_SECONDARY): ?> -->
                                                                                                         <td>
                                                                                                             <label class="custom-radio pull-left">
                                                                                                                 <input class="reval" id="<?= "reval{$result['OLSUB6']}" ?>" name="<?= "type[{$result['OLSUB6']}]" ?>" value="<?= common\models\StudentRecheckSubject::TYPE_REVALUATE ?>" type="radio" 
@@ -271,7 +271,7 @@ $form = ActiveForm::begin([
                                                                                                                 <span for="<?= "reval{$result['OLSUB6']}" ?>"></span>
                                                                                                             </label>
                                                                                                         </td>
-                                                                                                    <?php endif; ?>
+                                                                                                    <!-- </?php endif; ?> -->
                                                                                                 <?php endif; ?>
 
                                                                                             </tr>
@@ -293,7 +293,7 @@ $form = ActiveForm::begin([
                                                                                                             <span for="<?= "recheck{$result['OLSUB7']}" ?>"></span>
                                                                                                         </label>
                                                                                                     </td>
-                                                                                                    <?php if ($studentModel->course_code == common\models\Course::SENIOR_SECONDARY): ?>
+                                                                                                    <!-- </?php if ($studentModel->course_code == common\models\Course::SENIOR_SECONDARY): ?> -->
                                                                                                         <td>
                                                                                                             <label class="custom-radio pull-left">
                                                                                                                 <input class="reval" id="<?= "reval{$result['OLSUB7']}" ?>" name="<?= "type[{$result['OLSUB7']}]" ?>" value="<?= common\models\StudentRecheckSubject::TYPE_REVALUATE ?>" type="radio" 
@@ -301,7 +301,7 @@ $form = ActiveForm::begin([
                                                                                                                 <span for="<?= "reval{$result['OLSUB7']}" ?>"></span>
                                                                                                             </label>
                                                                                                         </td>
-                                                                                                    <?php endif; ?>
+                                                                                                    <!-- </?php endif; ?> -->
                                                                                                 <?php endif; ?>
 
                                                                                             </tr>
