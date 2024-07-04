@@ -194,13 +194,13 @@ for April 2023 and unsuccessful eligible learners of previous examinations  </td
                                                         </tr> 
                                                         <tr>
                                                             <td>Secondary</td>
-                                                            <td>300</td>
-                                                            <td>Not Applicable</td> 
+                                                            <td>400</td>
+                                                            <td>1000</td> 
                                                         </tr> 
                                                         <tr>
                                                             <td>Sr. Secondary</td> 
-                                                            <td>300</td>
-                                                            <td>800</td>
+                                                            <td>400</td>
+                                                            <td>1000</td>
                                                         </tr>   
                                                     </tbody>
                                                 </table>
@@ -219,13 +219,13 @@ for April 2023 and unsuccessful eligible learners of previous examinations  </td
                                                     </tr> 
                                                     <tr>
                                                         <td>Secondary</td>
-                                                        <td>300</td>
-                                                        <td>Not Applicable</td> 
+                                                        <td>400</td>
+                                                        <td>1200</td> 
                                                     </tr> 
                                                     <tr>
                                                         <td>Sr. Secondary</td> 
-                                                        <td>300</td>
-                                                        <td>1000</td>
+                                                        <td>400</td>
+                                                        <td>1200</td>
                                                     </tr>   
                                                 </tbody>
                                             </table>
