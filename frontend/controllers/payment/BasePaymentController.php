@@ -96,7 +96,11 @@ class BasePaymentController extends \frontend\controllers\AppController
         }
         elseif ($this->appModule === StudentFee::MODULE_RECHECK_FEE) {
             $recheckFeeData = $this->getRecheckFeeData();
-            return $this->__initTransaction($recheckFeeData['id'], $recheckFeeData['totalFees'], $this->appModule, ['csc' => $csc]);
+            $totalFee = $recheckFeeData['totalFees'];
+            if(!empty($this->postParams['inr'])){
+                $totalFee = $this->setParametersForInr($totalFee);
+            }
+            return $this->__initTransaction($recheckFeeData['id'], $totalFee, $this->appModule, ['csc' => $csc]);
         }
         elseif ($this->appModule === StudentFee::MODULE_TMA_FEE) {
             $tmaData = $this->getTmaFeeData();
