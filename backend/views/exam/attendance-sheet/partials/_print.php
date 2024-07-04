@@ -93,7 +93,7 @@ use common\models\search\AttendanceSheetSearch;
     </table>
     <table style="width: 100%;">
         <tr>
-            <td style="text-align: center;    width: 100%"><img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/pdf/images/nios-logo-hall-ticket.png"  /></td>
+            <td style="text-align: center;    width: 100%"><img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/pdf/images/nios-logo-hall-ticket-2024.png"  /></td>
         </tr>
     </table>
     <?php  foreach ($records as $examCenterCode => $record): ?>

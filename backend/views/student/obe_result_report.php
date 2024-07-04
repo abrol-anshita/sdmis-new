@@ -131,7 +131,7 @@ $results = common\models\StudentResult::getResultDropDown();
                             <tr>
 
                                 <td style="text-align: center; padding-bottom: 2mm;  width: 100%">
-                                    <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/nios-logo-main.png" class="img-fluid" style="margin-bottom:2mm;"><br>
+                                    <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/nios-logo-main-2024.png" class="img-fluid" style="margin-bottom:2mm;"><br>
                                     <span style="width:28%; text-align:center; color:#fff; font-size:11pt; font-weight:bold; background:#3e3e3e;">OBE Result</span>
                                 </td>
 

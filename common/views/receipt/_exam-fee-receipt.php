@@ -66,7 +66,7 @@ if ($type == Student::TMA_REGISRTATION) {
                                 <div class="col-12">
                                     <div class="logo__print d-none d-print-block">
                                         <figure>
-                                            <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/nios-logo-main.png" alt="National Institute of Open Learning" class="img-responsive">
+                                            <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/nios-logo-main-2024.png" alt="National Institute of Open Learning" class="img-responsive">
                                         </figure>
                                         <p>A 24/25,INSTITUTIONAL AREA, SECTOR-62,NOIDA-201309,(U.P)</p>
                                     </div>

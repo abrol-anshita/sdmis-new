@@ -128,7 +128,7 @@ table.dataview th.dataview-head span.edit-bt {
         <td width="100%"  valign="top" align="left"><table style="width:100%;" cellspacing="0" cellpadding="0">
             <tr>
               <td style="width:20%;" valign="middle" align="left"></td>
-              <td style="width:50%;" valign="middle" align="left"><img align="center" src="<?= Yii::$app->params['staticHttpPath'] ?>/dist/images/logo.png" style="margin-left:10mm;"/></td>
+              <td style="width:50%;" valign="middle" align="left"><img align="center" src="<?= Yii::$app->params['staticHttpPath'] ?>/dist/images/logo-2024.png" style="margin-left:10mm;"/></td>
               <td style="width:30%;" valign="middle" align="left"><img align="center" src="<?= Yii::$app->params['staticHttpPath'] ?>/dist/images/ajadi_hall_ticket.jpg" style="margin-left:10mm; height: 100px;"/></td>
             </tr>
           </table></td>
