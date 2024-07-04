@@ -272,7 +272,7 @@ li {
                                         </tr>
                                     </table>
                                     </td>
-                                    <td style="width:56%; text-align:center; vertical-align:middle" ><img src="logo.jpg" width="402" height="25" alt=""></td>
+                                    <td style="width:56%; text-align:center; vertical-align:middle" ><img src="logo-2024.jpg" width="402" height="25" alt=""></td>
                                     <td style="width:22%; text-align:right; vertical-align:middle">
                                         <table cellpadding="0" cellspacing="0" width="100%" class="border-table">
                                             <tr>
@@ -417,7 +417,7 @@ li {
                                         </tr>
                                     </table>
                                     </td>
-                                    <td style="width:56%; text-align:center; vertical-align:middle" ><img src="logo.jpg" width="402" height="25" alt=""></td>
+                                    <td style="width:56%; text-align:center; vertical-align:middle" ><img src="logo-2024.jpg" width="402" height="25" alt=""></td>
                                     <td style="width:22%; text-align:right; vertical-align:middle">
                                         <table cellpadding="0" cellspacing="0" width="100%" class="border-table">
                                             <tr>

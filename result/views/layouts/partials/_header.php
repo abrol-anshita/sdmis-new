@@ -7,7 +7,7 @@
                     <div class="mainHead__wrapper">
                         <div class="mainHead__wrapper-logo">
                             <figure>
-                                <img src="<?= Yii::$app->params['staticHttpPath']?>/dist/images/logo.png" alt="National Institute of Open Learning" class="img-responsive">
+                                <img src="<?= Yii::$app->params['staticHttpPath']?>/dist/images/logo-2024.png" alt="National Institute of Open Learning" class="img-responsive">
                             </figure>
                         </div>
                         <div class="mainHead__wrapper-navigation hidden-print"> 
