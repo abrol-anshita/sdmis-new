@@ -233,6 +233,7 @@ class RegistrationForm extends \yii\base\Model
     {
         return [
             [['email', 'name', 'father_name', 'mother_name'], 'filter', 'filter' => 'trim'],
+            [['name', 'father_name', 'mother_name'], 'string', 'max' => 75],
             [['state_code', 'course_code', 'identity_type', 'stream_code', 'identity_no'], 'required', 'on' => self::SCENARIO_FIRST_STEP],
             //            ['study_center_country', 'required', 'when' => function ($model) {
             //                    return $model->stream_code == Stream::STREAM_1CODE;
@@ -366,7 +367,7 @@ class RegistrationForm extends \yii\base\Model
                 }", 'message' => 'Mobile No is invalid', 'on' => self::SCENARIO_SECOND_STEP
             ],
             [['aadhaar_no'], 'match', 'pattern' => '/^[2-9]\d{11}$/'],
-            [['name', 'father_name', 'mother_name'], 'match', 'pattern' => '/^[^-\s][a-zA-Z_\s-]+$/', 'when' => function($model) {
+            [['name', 'father_name', 'mother_name'], 'match', 'pattern' => '/^[a-zA-Z][a-zA-Z ]+$/', 'when' => function($model) {
                 return $model->is_api != 1;
             }],
             [['permanent_house_no', 'permanent_street', 'permanent_village', 'correspondence_house_no', 'correspondence_street', 'correspondence_village'], 'string', 'max' => 255],
@@ -1271,6 +1272,12 @@ class RegistrationForm extends \yii\base\Model
             //                $this->mobile_no = '1111111111';
             //                $this->email = $this->mobile_no.'@nios.ac.in';
             // 
+
+            // clearing double spaces
+            $this->name = preg_replace('/[ ]{2,}',' ',$this->name);
+            $this->father_name = preg_replace('/[ ]{2,}',' ',$this->father_name);
+            $this->mother_name = preg_replace('/[ ]{2,}',' ',$this->mother_name);
+
             $student->stream_code = $this->stream_code;
             $student->block_code = $this->block_code;
             $student->course_code = $this->course_code;    

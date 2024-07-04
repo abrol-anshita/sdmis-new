@@ -1108,12 +1108,28 @@ RegistrationController.CreateUpdate = (function ($) {
         });
     }
     function nameHint() {
+        // use of getTextValue() [plugin function] - it gets text from element and trims it before returning
         $('#registrationform-name').on('change', function () {
             var name = $('#registrationform-name').getTextValue();
             name = name.split(" ");
             $('#first-name').text(name[0]);
             $('#middle-name').text(name[1]);
             $('#last-name').text(name.splice(2).join(' '));
+        });
+
+        $('#registrationform-name').on('blur', function () {
+            var name = $('#registrationform-name').getTextValue();
+            var motherName = $('#registrationform-mother_name').getTextValue();
+            var fatherName = $('#registrationform-father_name').getTextValue();
+
+            if(fatherName && fatherName.toLowerCase() == $(this).getTextValue().toLowerCase()){
+                alert('Name can not be same as Father\'s name');
+                $(this).val('');
+            }
+            if(motherName && motherName.toLowerCase() == $(this).getTextValue().toLowerCase()){
+                alert('Name can not be same as Mother\'s Name');
+                $(this).val('');
+            }
         });
 
         $('#registrationform-father_name').on('change', function () {

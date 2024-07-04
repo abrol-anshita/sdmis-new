@@ -324,7 +324,8 @@ $(accordianSubMenu).on('click', function (e) {
     $.fn.getTextValue = function(){
         var value = new DOMParser().parseFromString(this.val(), 'text/html');
         value = (value.body.textContent || "").trim();
-        this.val(value);
+        value = value.replace(/[ ]{2,}/g, ' '); // remove multiple spaces
+        this.val(value); // replacing the new value in element
         return value;
     }
     $.fn.yiiValidateForm = function (options) {
