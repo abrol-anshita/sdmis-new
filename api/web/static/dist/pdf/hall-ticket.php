@@ -39,7 +39,7 @@ img.sign {
       <td width="100%"  valign="top" align="left"><table style="width:100%;" cellspacing="0" cellpadding="0">
           <tr>
             <td style="width:20%;" valign="middle" align="left"><img align="center" src="images/qr-code-big.png" /></td>
-            <td style="width:80%;" valign="middle" align="left"><img align="center" src="images/nios-logo-hall-ticket.png" style="margin-left:10mm;"
+            <td style="width:80%;" valign="middle" align="left"><img align="center" src="images/nios-logo-hall-ticket-2024.png" style="margin-left:10mm;"
               /></td>
           </tr>
         </table></td>

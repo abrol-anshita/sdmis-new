@@ -188,7 +188,7 @@ tfoot {
         <tr>
           <td valign="top"><table style="width: 100%;">
               <tr>
-                <td style="text-align: center;    width: 100%"><img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/nios-logo-main.png" class="logotop" ></td>
+                <td style="text-align: center;    width: 100%"><img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/nios-logo-main-2024.png" class="logotop" ></td>
               </tr>
             </table>
             <table width="100%" cellspacing="0" cellpadding="0" style="width:100%">

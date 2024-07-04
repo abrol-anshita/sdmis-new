@@ -723,6 +723,11 @@ $this->registerJs('RegistrationController.createUpdate();');
                                         </a> 
                                     </li>
                                     <li class="">
+                                        <a href="<?= \Yii::$app->params['adminDomain'] ?>/auth/subject-wise-medium-wise-admissions-report" target="_blank"> 
+                                            Subject And Medium Wise Admission Report
+                                        </a> 
+                                    </li>
+                                    <li class="">
                                         <a href="<?= \Yii::$app->params['adminDomain'] ?>/auth/pcp-batch" target="_blank"> 
                                             PCP Schedule
                                         </a> 

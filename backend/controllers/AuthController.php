@@ -2652,6 +2652,7 @@ class AuthController extends AdminController
 
     public function actionSubjectWiseMediumWiseAdmissionsReport()
     {
+        $this->layout = "public-report";
         $queryParams = Yii::$app->request->queryParams;
         $params = [];
 

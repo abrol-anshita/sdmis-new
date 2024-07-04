@@ -56,7 +56,7 @@
                         <table style="width:100%;" cellspacing="0" cellpadding="0">
                             <tr> 
                                 <td style="width:100%; text-align: center;" valign="middle" >
-                                    <img align="center" src="https://dq4kzxd7fbbni.cloudfront.net/static/backend/dist/images/nios-logo-main.png" style="margin-left:10mm;"/>
+                                    <img align="center" src="https://dq4kzxd7fbbni.cloudfront.net/static/backend/dist/images/nios-logo-main-2024.png" style="margin-left:10mm;"/>
                                 </td>
                             </tr>
                         </table>

@@ -2918,6 +2918,11 @@ class Student extends BaseStudent implements IdentityInterface
         if (!empty($studentModel)) {
             return 1;
         }
+
+        // clearing double spaces
+        $studentData['name'] = preg_replace('/[ ]{2,}',' ',$studentData['name']);
+        $studentData['fname'] = preg_replace('/[ ]{2,}',' ',$studentData['fname']);
+        $studentData['mname'] = preg_replace('/[ ]{2,}',' ',$studentData['mname']);
         
         $nameParams = [
             'name' => strtolower($studentData['name']),

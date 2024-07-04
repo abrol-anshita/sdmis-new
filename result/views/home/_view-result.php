@@ -49,7 +49,7 @@ $params = serialize($params);
                             <tbody>
                                 <tr>
                                     <td style="width:20%;" valign="middle" align="left"></td>
-                                    <td style="width:80%;" valign="middle" align="left"><img src="<?= Yii::$app->params['staticHttpPath'] ?>/dist/images/logo.png" style="margin-left:10mm;" align="middle"></td>
+                                    <td style="width:80%;" valign="middle" align="left"><img src="<?= Yii::$app->params['staticHttpPath'] ?>/dist/images/logo-2024.png" style="margin-left:10mm;" align="middle"></td>
                                 </tr>
                             </tbody>
                         </table>

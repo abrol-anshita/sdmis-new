@@ -187,7 +187,7 @@
                         <div class="header-info avoid--pagebreak">
                             <table style="width: 100%;">
                                 <tr>
-                                    <td style="text-align: center;  width: 100%"><img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/pdf/images/nios-logo-hall-ticket.png" /></td>
+                                    <td style="text-align: center;  width: 100%"><img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/pdf/images/nios-logo-hall-ticket-2024.png" /></td>
                                 </tr>
                             </table>
                             <table width="100%" cellspacing="0" cellpadding="0" style="width:100%" class="">
