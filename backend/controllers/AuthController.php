@@ -1241,17 +1241,31 @@ class AuthController extends AdminController
         //     $pages = new \yii\data\Pagination(['totalCount' => 0, 'pageSize' => 1]);
         // }
 
+        $records = [];
         $recordCountParams = $params;
         $recordCountParams['countOnly'] = true;
-        $recordCountAll = \common\models\Student::getTmaReportSubjectWise($studyCenterCode, $regionalCenterCode, $recordCountParams);
-        $pages = new \yii\data\Pagination(['totalCount' => $recordCountAll, 'pageSize' => \Yii::$app->params['paginationLimit']]);
+        
+        if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasDevRole()){
+            if (isset($queryParams['regionalCode']) && !empty($queryParams['regionalCode'])) {
+                $regionalCenterCode = $queryParams['regionalCode'];
+                $recordCountAll = \common\models\Student::getTmaReportSubjectWise($studyCenterCode, $regionalCenterCode, $recordCountParams);
+                $pages = new \yii\data\Pagination(['totalCount' => $recordCountAll, 'pageSize' => \Yii::$app->params['paginationLimit']]);
 
-        $params['offset'] = $pages->offset;
-        $params['limit'] = $pages->limit;
+                $params['offset'] = $pages->offset;
+                $params['limit'] = $pages->limit;
 
-        $records = \common\models\Student::getTmaReportSubjectWise($studyCenterCode, $regionalCenterCode, $params);
-        // echo "<pre>";
-        // print_r($records);die;
+                $records = \common\models\Student::getTmaReportSubjectWise($studyCenterCode, $regionalCenterCode, $params);
+            }
+        }else{
+            $recordCountAll = \common\models\Student::getTmaReportSubjectWise($studyCenterCode, $regionalCenterCode, $recordCountParams);
+            $pages = new \yii\data\Pagination(['totalCount' => $recordCountAll, 'pageSize' => \Yii::$app->params['paginationLimit']]);
+
+            $params['offset'] = $pages->offset;
+            $params['limit'] = $pages->limit;
+
+            $records = \common\models\Student::getTmaReportSubjectWise($studyCenterCode, $regionalCenterCode, $params);
+        }
+
         return $this->render('subject-wise-tma-report.php', [
             'records' =>  $records,
             'pages' =>  $pages
@@ -1573,7 +1587,7 @@ class AuthController extends AdminController
     public function actionStudentAndSubjectExpertReportRegionalWise($regionalCenterCode = null)
     {
         
-        if (!Yii::$app->user->hasAdminRole()) {
+        if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasDevRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
 
@@ -1712,7 +1726,7 @@ class AuthController extends AdminController
     public function actionAggregateTmaUploadReport()
     {
 
-        if (!Yii::$app->user->hasAdminRole()) {
+        if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasDevRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
 
@@ -1938,7 +1952,7 @@ class AuthController extends AdminController
         set_time_limit(0);
 
         $regionalCenterCode = null;
-        if (!empty(Yii::$app->user->id)) {
+        if ((!Yii::$app->user->isGuest) && !empty(Yii::$app->user->id)) {
             $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
 
             if (Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole()) {
@@ -2705,5 +2719,83 @@ class AuthController extends AdminController
             'srNo' => empty($params['offset']) ? 1 : ($params['offset'] + 1),
             'params' => $params
         ]);
+    }
+
+    public function actionExportCsvSubjectWiseMediumWiseAdmissions()
+    {
+        try {
+            $queryParams = Yii::$app->request->queryParams;
+            $params = [];
+
+            if (isset($queryParams['regionalCode']) && !empty($queryParams['regionalCode'])) {
+                $params['regionalCode'] = $queryParams['regionalCode'];
+            }
+    
+            if (isset($queryParams['subjectCode']) && !empty($queryParams['subjectCode'])) {
+                $params['subjectCode'] = $queryParams['subjectCode'];
+            }
+    
+            if (isset($queryParams['mediumCode']) && !empty($queryParams['mediumCode'])) {
+                $params['mediumCode'] = $queryParams['mediumCode'];
+            }
+            if (!isset($queryParams['streamCode'])) {
+                $params['streamCode'] = \common\models\Stream::STREAM_1CODE;
+            }elseif (isset($queryParams['streamCode']) && !empty($queryParams['streamCode'])) {
+                $params['streamCode'] = $queryParams['streamCode'];
+            }
+    
+            if (!isset($queryParams['blockCode'])) {
+                $params['blockCode'] = \common\models\Block::getActiveBlock(\common\models\Stream::STREAM_1CODE);
+            } elseif (isset($queryParams['blockCode']) && !empty($queryParams['blockCode'])) {
+                $params['blockCode'] = $queryParams['blockCode'];
+            }
+    
+            if (!isset($queryParams['academicYearCode'])) {
+                $params['academicYearCode'] = \common\models\AcademicYear::getActiveAcademicYearCode(\common\models\Stream::STREAM_1CODE);
+            } elseif (isset($queryParams['academicYearCode']) && !empty($queryParams['academicYearCode'])) {
+                $params['academicYearCode'] = $queryParams['academicYearCode'];
+            }
+            
+            $dataReport = \common\models\Student::getSubjectWiseMediumWiseAdmissionsData($params);
+            $filename = "Subject_Wise_Medium_Wise_Admissions_Report" . time() . ".csv";
+            $headerFields = [
+                0 => 'SR NO.',
+                1 => 'ACADEMIC YEAR',
+                2 => 'STREAM',
+                3 => 'BLOCK',
+                4 => 'COURSE',
+                5 => 'SUBJECT',
+                6 => 'MEDIUM',
+                7 => 'TOTAL STUDENTS',
+            ];
+           
+            $output = "";
+            for ($f = 0; $f < count($headerFields); $f++) {
+                $output .= '"' . $headerFields[$f] . '",';
+            }
+
+            $output .= "\r\n";
+            if (!empty($dataReport)) {
+                $count = 1;
+                foreach ($dataReport as $data) {
+                    $output .= '"' . $count++ . '",';
+                    $output .= '"' . $data['academic_year_code'] . '",';
+                    $output .= '"' . $data['streamName'] . '",';
+                    $output .= '"' . $data['blockName'] . '",';
+                    $output .= '"' . $data['course'] . '",';
+                    $output .= '"' . $data['subjectCode'].'-'.$data['subjectName'] . '",';
+                    $output .= '"' . $data['medium'] . '",';
+                    $output .= '"' . $data['Totalstudents'] . '",';
+                    $output .= "\r\n";
+                }
+            }
+
+            $output .= "\r\n";
+            $response = Yii::$app->getResponse();
+            $response->setDownloadHeaders($filename);
+            $response->content = $output;
+        } catch (\Exception $ex) {
+            throw new \components\exceptions\AppException($ex->getMessage());
+        }
     }
 }
