@@ -1274,9 +1274,9 @@ class RegistrationForm extends \yii\base\Model
             // 
 
             // clearing double spaces
-            $this->name = preg_replace('/[ ]{2,}',' ',$this->name);
-            $this->father_name = preg_replace('/[ ]{2,}',' ',$this->father_name);
-            $this->mother_name = preg_replace('/[ ]{2,}',' ',$this->mother_name);
+            $this->name = preg_replace('/[ ]{2,}/',' ',$this->name);
+            $this->father_name = preg_replace('/[ ]{2,}/',' ',$this->father_name);
+            $this->mother_name = preg_replace('/[ ]{2,}/',' ',$this->mother_name);
 
             $student->stream_code = $this->stream_code;
             $student->block_code = $this->block_code;
