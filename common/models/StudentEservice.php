@@ -993,7 +993,7 @@ class StudentEservice extends BaseStudentEservice
         }
 
         if ($params['eserviceId'] == Eservice::CHANGE_MOBILE_NUMBER) {
-            $mobileType = $params['comments'];
+            //$mobileType = $params['comments'];
             StudentEservice::checkMobileValidation($params['updatedDetails']);
             $oldMobile = $studentModel->mobile_no;
             $newMobile = $params['updatedDetails'];
