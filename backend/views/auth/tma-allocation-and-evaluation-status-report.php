@@ -29,7 +29,7 @@ $this->registerJs('CommonStudentController.listing();');
                     <div class="filters-wrapper  adm-u-pad7_10">
                         <form action="<?= \yii\helpers\Url::toRoute(['/auth/tma-allocation-and-evaluation-status-report']) ?>" method="get" id="student-and-subject-expert-report">
                             <div class="adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col4 col4--withButton">                               
-                                    <?php if (!Yii::$app->user->id || Yii::$app->user->hasAdminRole()) { ?>
+                                    <?php if ((Yii::$app->user->isGuest) || Yii::$app->user->hasAdminRole() || Yii::$app->user->hasDevRole()) { ?>
                                         <div class="form-grider design1">
                                             <div class="form-group dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">    
                                                 <div class="form-group">
@@ -49,7 +49,7 @@ $this->registerJs('CommonStudentController.listing();');
                                                 <select name="academicYearCode" class="chzn-select">
                                                     <option value="">Academic Year</option>
                                                     <?php foreach ($academicList as $year => $text): ?>
-                                                        <option value="<?= $year ?>" <?= (isset($queryParam['academicYearCode']) && $queryParam['academicYearCode'] == $year) ? 'selected' : '' ?>><?= $text ?></option>
+                                                        <option value="<?= $year ?>" <?= (isset($queryParams['academicYearCode']) && $queryParams['academicYearCode'] == $year) ? 'selected' : '' ?>><?= $text ?></option>
                                                     <?php endforeach; ?>
                                                 </select>                
                                             </div>
@@ -61,7 +61,7 @@ $this->registerJs('CommonStudentController.listing();');
                                                 <select name="blockCode" class="form-control chzn-select">
                                                     <option value="">Block</option>
                                                     <?php foreach ($blockCodeList as $key => $val): ?>
-                                                        <option value="<?= $key ?>" <?= (isset($queryParam['blockCode']) && $queryParam['blockCode'] == $key) ? 'selected' : '' ?>><?= $val ?></option>
+                                                        <option value="<?= $key ?>" <?= (isset($queryParams['blockCode']) && $queryParams['blockCode'] == $key) ? 'selected' : '' ?>><?= $val ?></option>
                                                     <?php endforeach; ?>
                                                 </select>                
                                             </div>

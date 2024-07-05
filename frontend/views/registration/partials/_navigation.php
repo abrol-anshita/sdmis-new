@@ -747,11 +747,11 @@ $this->registerJs('RegistrationController.createUpdate();');
                                             Study Centre Counter List
                                         </a> 
                                     </li>
-                                    <li class="">
-                                        <a href="<?= \Yii::$app->params['adminDomain'] ?>/auth/sc-wise-dril-down-report" target="_blank" > 
+                                    <!-- <li class="">
+                                        <a href="</?= \Yii::$app->params['adminDomain'] ?>/auth/sc-wise-dril-down-report" target="_blank" > 
                                             AI Wise Students
                                         </a> 
-                                    </li>
+                                    </li> -->
                                     <li class="">
 
                                         <a href="<?= \Yii::$app->params['adminDomain'] ?>/auth/obe-centres-uploaded-datesheet-report" target="_blank" > 

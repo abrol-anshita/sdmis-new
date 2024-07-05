@@ -85,7 +85,7 @@ if($examType == \common\models\StudentSubjectRecheck::EXAM_TYPE_ONDEMAND){
                                         <tr>
                                                     <td><?= $i++; ?></td>
                                                     <td><?= $report['exam_year'] ?></td>
-                                                    <td><?= $examMonths[$report['exam_block']] ?></td>
+                                                    <td><?= isset($examMonths[$report['exam_block']]) ? $examMonths[$report['exam_block']] : '' ?></td>
                                                     <td><?= $report['region_code'].' - '.$report['region_name'] ?></td>
                                                     <td><?= $report['courseName'] ?></td>
                                                     <td><?= $report['enrollment_no'] ?></td>

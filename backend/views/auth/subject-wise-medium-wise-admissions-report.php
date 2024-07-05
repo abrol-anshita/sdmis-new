@@ -12,6 +12,8 @@ foreach ($queryParams as $key => $value) {
 }
 $queryString =  substr($queryString, 0, -1);
 
+array_unshift($queryParams,'/auth/export-csv-subject-wise-medium-wise-admissions');
+
 $rcList = \common\models\Regional::getRegionalCenterDropdown();
 $subject = \common\models\Subject::getSubjectDropdown(null,['isSelectedSubjectOnly'=>true]);
 $medium = \common\models\Medium::getStudyMediumDropdown();
@@ -113,6 +115,7 @@ $stream = \common\models\Stream::getStreamDropdown();
                                     <div class="adm-c-button cml-10">
                                         <?= \yii\helpers\Html::submitButton('Search', ['class' => 'btn theme-button adm-u-pad15_22 text-light mb-1', 'style'=>"background: #193170;", 'type' => 'submit']) ?>
                                         <a href="<?= \yii\helpers\Url::toRoute(['auth/subject-wise-medium-wise-admissions-report']) ?>" class="btn btn-dark  adm-u-pad15_22 mb-1" style="color: #fff;">Reset</a>
+                                        <a href="<?= \yii\helpers\Url::to($queryParams) ?>" class="btn btn-dark  adm-u-pad15_22 mb-1" style="color: #fff;">Export CSV</a></li>
                                     </div>
                                 </div>
                             </div>
