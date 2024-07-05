@@ -2920,9 +2920,9 @@ class Student extends BaseStudent implements IdentityInterface
         }
 
         // clearing double spaces
-        $studentData['name'] = preg_replace('/[ ]{2,}',' ',$studentData['name']);
-        $studentData['fname'] = preg_replace('/[ ]{2,}',' ',$studentData['fname']);
-        $studentData['mname'] = preg_replace('/[ ]{2,}',' ',$studentData['mname']);
+        $studentData['name'] = preg_replace('/[ ]{2,}/',' ',$studentData['name']);
+        $studentData['fname'] = preg_replace('/[ ]{2,}/',' ',$studentData['fname']);
+        $studentData['mname'] = preg_replace('/[ ]{2,}/',' ',$studentData['mname']);
         
         $nameParams = [
             'name' => strtolower($studentData['name']),
