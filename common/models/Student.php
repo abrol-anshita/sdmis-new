@@ -4227,18 +4227,22 @@ class Student extends BaseStudent implements IdentityInterface
         $activeBlockCode = Block::getActiveBlock($studentModel['stream_code']);
         $studentYearCode = $studentModel['academic_year_code'];
         $studentBlockCode = $studentModel['block_code'];
+
         if ($studentYearCode == ($activeYearCode - 1)) {
             if ($activeBlockCode == Block::BLOCK_2CODE || $studentBlockCode == Block::BLOCK_1CODE) {
                 $studentYearBlockStatus = true;
+            } else {
+                return false;
             }
-            return false;
         }
         
         if ($studentYearCode == ($activeYearCode - 5)) {
-            if ($activeBlockCode == Block::BLOCK_1CODE || $studentBlockCode == Block::BLOCK_2CODE) {
+            if (($activeBlockCode == Block::BLOCK_1CODE && $studentBlockCode == Block::BLOCK_2CODE)) {
                 $studentYearBlockStatus = true;
+            } else {
+                return false;
             }
-            return false;
+            
         }
         if ($studentYearCode > ($activeYearCode - 5) && $studentYearCode <= ($activeYearCode - 2)) {
             $studentYearBlockStatus = true;
@@ -4248,7 +4252,8 @@ class Student extends BaseStudent implements IdentityInterface
         }
         
         $blockDateModel = BlockDate::findByStreamCode($studentModel['stream_code'], [
-                    'blockCode' => (($activeBlockCode == Block::BLOCK_2CODE) ? Block::BLOCK_1CODE : Block::BLOCK_2CODE),
+                    // 'blockCode' => (($activeBlockCode == Block::BLOCK_2CODE) ? Block::BLOCK_1CODE : Block::BLOCK_2CODE),
+                    'blockCode' => $activeBlockCode,
                     'academicYearCode' => $activeYearCode,
         ]);
         
