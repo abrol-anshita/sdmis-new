@@ -42,7 +42,7 @@ img.sign {
     <tr>
       <td align="center"><table width="100%" cellspacing="0" cellpadding="0" style="width:100%">
           <tr>
-            <td  align="center"  style="width:100%; text-align:center;" ><img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/nios-logo-main-2024.png" width="400" height="81" alt="" /></td>
+            <td  align="center"  style="width:100%; text-align:center;" ><img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/nios-logo-main-2024-new.png" width="400" height="81" alt="" /></td>
           </tr>
           <tr>
             <td width="100%" style="height:5mm;"></td>
