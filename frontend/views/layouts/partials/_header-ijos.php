@@ -11,7 +11,7 @@ use yii\helpers\Url;
             <div class="col-12">
                 <div class="header__main">
                     <a href="<?= Yii::$app->homeUrl; ?>" class="header__main--logo">
-                        <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/logo-2024.png" alt="NIOS logo" class="img-fluid" />
+                        <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/logo-2024-new.png" alt="NIOS logo" class="img-fluid" />
                     </a>
                     
                     <div class="header__main__rs">

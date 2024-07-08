@@ -167,7 +167,7 @@ $accountHead = common\models\AccountHead::getAccountHeadTitleDropdown(['parentCo
             <div class="row">
                 <div class="col-12 p-0">
                     <div class="header">
-                        <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/nios-logo-main-2024.png" alt="NIOS-logo" class="img-fluid logo" />
+                        <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/nios-logo-main-2024-new.png" alt="NIOS-logo" class="img-fluid logo" />
                     </div>
                 </div>
             </div>

@@ -37,7 +37,7 @@ margin:10mm 5mm;
         <table style="width: 100%;">
             <tr>
                 
-                <td style="text-align: center;    width: 100%"><img src="/static/pdf/images/nios-logo-hall-ticket-2024.png"  /></td>
+                <td style="text-align: center;    width: 100%"><img src="/static/pdf/images/nios-logo-hall-ticket-2024-new.png"  /></td>
                 
             </tr>
         </table>

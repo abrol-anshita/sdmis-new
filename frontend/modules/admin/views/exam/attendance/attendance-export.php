@@ -89,7 +89,7 @@ margin:2mm 0 0 0;
         <table style="width: 100%; margin-bottom: 5px;">
             <tr>
 
-                <td style="text-align: center;    width: 100%"><img src="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dist/images/nios-logo-main-2024.png" alt="NIOS"></td>
+                <td style="text-align: center;    width: 100%"><img src="<?= \Yii::$app->params['staticHttpPath'] ?>/admin/dist/images/nios-logo-main-2024-new.png" alt="NIOS"></td>
 
             </tr>
         </table>
