@@ -187,13 +187,13 @@ $form = ActiveForm::begin([
                                         <?php if(!empty($feeId)): ?>
                                             <input type="hidden" id="feeId" name="feeId" value="<?= $feeId; ?>">
                                         <?php endif; ?>
-                                        <!-- <div class="row">
+                                        <div class="row">
                                             <div class="col-12"> 
                                                 <div class="is__button__container is__button__container--right">
                                                     <button type="submit" class="button button--right-res-full button--small button--radius blue" name="button">Make Payment</button>                                            
                                                 </div>
                                             </div>
-                                        </div>  -->
+                                        </div> 
                                     </div> 
                                 </div>
                             </div>
