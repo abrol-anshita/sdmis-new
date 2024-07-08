@@ -1444,12 +1444,12 @@ class EserviceController extends AppController
         $current_course = Yii::$app->student->identity->course_code;
         
         // Change Part Admission not allowed in 10th if already 10th Passed
-        if($part_admission == \common\models\Student::IS_PART_ADMISSION_YES && $previous_qual_status_pass == \common\models\Student::PREVIOS_QUAL_STATUS_PASS && $previous_qualification_id >= \common\models\ListType::PREV_QUAL_X && $current_course == \common\model\course::SECONDARY){   
+        if($part_admission == \common\models\Student::IS_PART_ADMISSION_YES && $previous_qual_status_pass == \common\models\Student::PREVIOS_QUAL_STATUS_PASS && $previous_qualification_id >= \common\models\ListType::PREV_QUAL_X && $current_course == \common\models\Course::SECONDARY){   
             throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
         }    
         
         //  Change Part Admission not allowed in 10th if already 12th Passed
-        if($part_admission == \common\models\Student::IS_PART_ADMISSION_YES && $previous_qual_status_pass == \common\models\Student::PREVIOS_QUAL_STATUS_PASS && $previous_qualification_id >= \common\models\ListType::PREV_QUAL_XII &&$current_course == \common\model\course::SENIOR_SECONDARY){   
+        if($part_admission == \common\models\Student::IS_PART_ADMISSION_YES && $previous_qual_status_pass == \common\models\Student::PREVIOS_QUAL_STATUS_PASS && $previous_qualification_id >= \common\models\ListType::PREV_QUAL_XII &&$current_course == \common\models\Course::SENIOR_SECONDARY){   
             throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
         }
         

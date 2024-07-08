@@ -2572,9 +2572,12 @@ class RegistrationForm extends \yii\base\Model
         if (empty($studentAddress)) {
             throw new \components\exceptions\AppException('Please fill the address details');
         }
-        $stateModel = State::findByCode($studentAddress['correspondenceAddress']['state_code']);
+
+        !empty($studentAddress['correspondenceAddress']) ? $stateCode = $studentAddress['correspondenceAddress']['state_code'] : $stateCode = $studentAddress['permanentAddress']['state_code'];
+        
+        $stateModel = State::findByCode($stateCode);
         $this->study_center_country = !empty($stateModel) ? $stateModel['country_code'] : NULL;
-        $this->study_center_state = !empty($studentModel['study_center_state']) ? $studentModel['study_center_state'] : $studentAddress['correspondenceAddress']['state_code'];
+        $this->study_center_state = !empty($studentModel['study_center_state']) ? $studentModel['study_center_state'] : $stateCode;
         $this->study_center_district = $studentModel['study_center_district'];
     }
 
