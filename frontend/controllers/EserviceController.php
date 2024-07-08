@@ -1960,6 +1960,9 @@ class EserviceController extends AppController
         $alreadyRegisteredSubjects = \common\models\StudentSubject::getStudentSubject($this->studentId);
         $previousSubjects = \common\models\StudentPreviousSubject::findStudentPreviousSubjects($this->studentId);
         $eligibleSubjects = \common\models\StudentSubject::getSubjectsEligibleForChange($this->studentId);
+        if(empty($eligibleSubjects)){
+            throw new \components\exceptions\AppException('You are not elegible to avail this E-Service !!', 404);
+        }
         $tocSubjects = [];
         if ($previousSubjects !== NULL) {
             foreach ($previousSubjects as $value) {
