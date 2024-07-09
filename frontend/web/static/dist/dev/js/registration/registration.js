@@ -459,6 +459,9 @@ var RegistrationController = (function ($) {
                 e.preventDefault();
                 $('#examCenterInstructions').modal('show');
             });
+            if($('#instruction-pop').length){
+                $('.js-exam-center-instructions').trigger('click');
+            }
         }
     };
 }(jQuery));

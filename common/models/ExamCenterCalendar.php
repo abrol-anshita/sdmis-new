@@ -47,6 +47,10 @@ class ExamCenterCalendar extends BaseExamCenterCalendar {
         if (isset($params['date'])) {
             $modelAQ->andWhere($tableName . '.date =:date', [':date' => date('Y-m-d',strtotime($params['date']) )]);
         }
+
+        if (isset($params['notInDate'])) {
+            $modelAQ->andWhere(['NOT IN', 'exam_center_calendar.date', $params['notInDate']]);
+        }
         
         if (isset($params['inMonthYearDates'])) {
             $modelAQ->andWhere(['IN', new \yii\db\Expression('DATE_FORMAT(`date`,"%m-%Y")'), $params['inMonthYearDates']]);

@@ -426,6 +426,7 @@ class RegistrationController extends AppController
             return $this->redirect(\components\Helper::buildUrl('document-upload', ['token' => $token]));
         }
         else if ($this->_studentModel->stream_code >= 3) {
+            Yii::$app->session->set('exam_center_on_demand_calendar_notification',true); 
             return $this->redirect(['exam-center']);
         }
         else {
@@ -1011,6 +1012,18 @@ class RegistrationController extends AppController
                 $studentSubjects = array_keys($studentSubjects);
                 $examCenterDatesParams['examCenterCalendarDetailSubjectCode'] = array_diff($studentSubjects, $appliedSubjects);
             }
+
+            // getting already set exam dates 
+            $examOnDemandDates = \common\models\ExamOnDemand::findByStudentId($this->studentId, [
+                'selectCols' => ['proposed_date'],
+                'resultCount' => 'all'
+            ]);
+            
+            if(!empty($examOnDemandDates)){
+                $examOnDemandDates =  \yii\helpers\ArrayHelper::getColumn($examOnDemandDates,'proposed_date',false) ;
+                $examCenterDatesParams['notInDate'] = $examOnDemandDates;
+            }
+            
             $examCenterDates = \common\models\ExamCenterCalendar::getExamDates($postData['examCenterId'], $examCenterDatesParams);
 
             $studentExamDates = [];
@@ -1156,7 +1169,7 @@ class RegistrationController extends AppController
         if ($proposeDate < $currentDate) {
             return [
                 'status' => 0,
-                'message' => 'You can not select this date'
+                'message' => 'Selected date could not be less then current date !!'
             ];
         }
 
@@ -1814,6 +1827,8 @@ class RegistrationController extends AppController
             }
         }
 
+        Yii::$app->session->set('exam_center_on_demand_calendar_notification',true); 
+
         return $this->render('exam-dates', [
                     'existingSubject' => $existingSubject,
                     'studentSubject' => $studentSubject,
@@ -1878,6 +1893,7 @@ class RegistrationController extends AppController
 
         $model = new \frontend\models\RegistrationForm;
         $model->loadExamCenter($this->studentId);
+        // Yii::$app->session->set('exam_center_on_demand_calendar_notification',true); 
         return $this->render('book-exam-date', ['model' => $model, 'subjectCode' => $subjectCode]);
     }
 

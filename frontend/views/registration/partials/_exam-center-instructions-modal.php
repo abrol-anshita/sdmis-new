@@ -7,7 +7,7 @@ use yii\helpers\Url;
         <div class="modal-content" style="width: 1000px;">
             <div class="modal-body">
                 <a href="javascript:;" class="js-view-english-file">
-                    <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/exam-center-instructions.jpg" title="" style=" height:1300px;width: 1000px;">
+                    <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/exam-center-instructions.jpg" title="" style=" height:772px;width: 1000px;">
                 </a>
             </div>
             <div class="modal-footer center">

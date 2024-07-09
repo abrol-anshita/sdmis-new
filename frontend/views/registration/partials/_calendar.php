@@ -115,3 +115,7 @@ $currentDatePlusDays = '';
         </div>
     </div>
 </div>
+<?php if(Yii::$app->session->get('exam_center_on_demand_calendar_notification')):?>
+    <input type="hidden" id='instruction-pop'/>
+    <?php Yii::$app->session->remove('exam_center_on_demand_calendar_notification'); ?>
+<?php endif;?>
