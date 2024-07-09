@@ -336,22 +336,26 @@ class StudentExamOndemand extends BaseStudentExamOndemand
                 throw new \components\exceptions\AppException(Subject::getName($examSubjectCode).' is not in main subject list. Please select the subject from subject selection screen!!');
             }
         }
-        if ($studentModel->existing_learner === Student::IS_EXISTING_LEARNER_YES) {
-            $currentDatePlusDays = date('Y-m-d', strtotime(Yii::$app->params['existing.learner.exam.date']));
-        }
-        else {
-            $currentDatePlusDays = date('Y-m-d', strtotime(Yii::$app->params['nonexisting.learner.exam.date']));
-        }
 
-        $formattedCurrentDatePlusSixDays = date('d-m-Y', strtotime($currentDatePlusDays));
+        // NOTE::  CurrentDatePlusSixDays logic is commented as dates will be mapped to subjects 
+        // if ($studentModel->existing_learner === Student::IS_EXISTING_LEARNER_YES) {
+        //     $currentDatePlusDays = date('Y-m-d', strtotime(Yii::$app->params['existing.learner.exam.date']));
+        // }
+        // else {
+        //     $currentDatePlusDays = date('Y-m-d', strtotime(Yii::$app->params['nonexisting.learner.exam.date']));
+        // }
+
+        // $formattedCurrentDatePlusSixDays = date('d-m-Y', strtotime($currentDatePlusDays));
         foreach ($examSubjects as $key => $examSubject) {
-            if ($examSubject['proposed_date'] < $currentDatePlusDays) {
-                throw new \components\exceptions\AppException("Please change your exam dates. You can take dates after "
-                . "{$formattedCurrentDatePlusSixDays}");
-            }
+            // if ($examSubject['proposed_date'] < $currentDatePlusDays) {
+            //     throw new \components\exceptions\AppException("Please change your exam dates. You can take dates after "
+            //     . "{$formattedCurrentDatePlusSixDays}");
+            // }
 
             $examCenterCalendarModel = ExamCenterCalendar::findByExamCenterCode($examSubject['exam_center_code'], [
-                        'date' => $examSubject['proposed_date']
+                'joinExamCenterCalendarDetail' => 'innerJoin',
+                'examCenterCalendarDetailSubjectCode' => $examSubject['subject_code'],
+                'date' => $examSubject['proposed_date']
             ]);
 
             if (empty($examCenterCalendarModel)) {

@@ -509,19 +509,20 @@ class ExamOnDemand extends BaseExamOnDemand
         $examSubjectCodes = \yii\helpers\ArrayHelper::getColumn($examSubjects, 'subject_code');
         $result = array_diff($mainSubjectCodes, $examSubjectCodes);
 
-        if ($studentModel->existing_learner === Student::IS_EXISTING_LEARNER_YES) {
-            $currentDatePlusDays = date('Y-m-d', strtotime(Yii::$app->params['existing.learner.exam.date']));
-        }
-        else {
-            $currentDatePlusDays = date('Y-m-d', strtotime(Yii::$app->params['nonexisting.learner.exam.date']));
-        }
+        // NOTE::  CurrentDatePlusSixDays logic is commented as dates will be mapped to subjects 
+        // if ($studentModel->existing_learner === Student::IS_EXISTING_LEARNER_YES) {
+        //     $currentDatePlusDays = date('Y-m-d', strtotime(Yii::$app->params['existing.learner.exam.date']));
+        // }
+        // else {
+        //     $currentDatePlusDays = date('Y-m-d', strtotime(Yii::$app->params['nonexisting.learner.exam.date']));
+        // }
 
-        $formattedCurrentDatePlusSixDays = date('d-m-Y', strtotime($currentDatePlusDays));
+        // $formattedCurrentDatePlusSixDays = date('d-m-Y', strtotime($currentDatePlusDays));
         foreach ($examSubjects as $key => $examSubject) {
-            if ($examSubject['proposed_date'] < $currentDatePlusDays) {
-                throw new \components\exceptions\AppException("Please change your exam dates. You can take dates after "
-                . "{$formattedCurrentDatePlusSixDays}");
-            }
+            // if ($examSubject['proposed_date'] < $currentDatePlusDays) {
+            //     throw new \components\exceptions\AppException("Please change your exam dates. You can take dates after "
+            //     . "{$formattedCurrentDatePlusSixDays}");
+            // }
 
             $examCenterCalendarModel = ExamCenterCalendar::findByExamCenterCode($examSubject['exam_center_code'], [
                         'date' => $examSubject['proposed_date']
@@ -568,6 +569,16 @@ class ExamOnDemand extends BaseExamOnDemand
             // if existing subject add in studentSubject model
             if (!array_key_exists($params['subjectCode'], $studentSubjects)) {
                 (new StudentSubject)->saveRecord($params);
+            }
+
+            $examCenterCalendarData = \common\models\ExamCenterCalendar::findByExamCenterCode($params['examCenterCode'], [
+                'joinExamCenterCalendarDetail' => 'innerJoin',
+                'date' => $params['proposeDate'],
+                'examCenterCalendarDetailSubjectCode' => $params['subjectCode'],
+            ]);
+            
+            if (empty($examCenterCalendarData)) {
+                throw new \components\exceptions\AppException("Oops! Date is not valid for the selected subject code.");
             }
 
             (new ExamOnDemand)->saveRecord($params);

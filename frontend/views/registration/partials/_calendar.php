@@ -5,15 +5,23 @@ use common\models\BlockDate;
 
 $currentMonth = date("n", strtotime(Date('Y-m-d')));
 $currentDatePlusDays = '';
-if(!empty($studentModel)){
-    if($studentModel->existing_learner === Student::IS_EXISTING_LEARNER_YES){
-        $currentDatePlusDays = date('Y-m-d', strtotime(Yii::$app->params['existing.learner.exam.date']));
-    }else{
-        $currentDatePlusDays = date('Y-m-d', strtotime(Yii::$app->params['nonexisting.learner.exam.date']));
-    }
-}
+// NOTE::  CurrentDatePlusSixDays logic is commented as dates will be mapped to subjects 
+// if(!empty($studentModel)){
+//     if($studentModel->existing_learner === Student::IS_EXISTING_LEARNER_YES){
+//         $currentDatePlusDays = date('Y-m-d', strtotime(Yii::$app->params['existing.learner.exam.date']));
+//     }else{
+//         $currentDatePlusDays = date('Y-m-d', strtotime(Yii::$app->params['nonexisting.learner.exam.date']));
+//     }
+// }
 ?>
-
+<div class="row">
+    <div class="col-12 text-center">
+        <span>
+            <strong class="text-warning">Important:</strong>
+            <a class="js-exam-center-instructions text-primary" href="javascript:;">Click Here for Examination Instructions</a>
+        </span>
+    </div>
+</div>
 <div class="is__calendar-view p-0">
     <div class="is__calendar-view__header">
         <div class="is__calendar-view__header--ls"><?= date('F', mktime(0, 0, 0, (int)$month, 1, $year)); ?>, <?= $year ?></div>

@@ -111,3 +111,4 @@ $form = ActiveForm::begin([
 </div>
 <div id="selectDatePaymentMethod"></div>
 <?php ActiveForm::end(); ?>
+<?= $this->render('partials/_exam-center-instructions-modal.php'); ?>

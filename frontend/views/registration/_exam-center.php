@@ -117,3 +117,4 @@ $form = ActiveForm::begin([
 </div>
 <div id="subjectModalId"></div>
 <?php ActiveForm::end(); ?>
+<?= $this->render('partials/_exam-center-instructions-modal.php'); ?>
