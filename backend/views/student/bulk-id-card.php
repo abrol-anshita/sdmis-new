@@ -225,12 +225,12 @@ size:portrait;
                               
                                 <tr>
                                     <td align="center" style="font-size:8pt; padding-top:1.2mm;  padding-bottom:2px; font-weight:bold; color:#000;">
-                                        <img class="sign" src="<?= Yii::$app->params['staticHttpPath']?>/dist/pdf/images/RachnaBhatia_Signature.jpg">
+                                        <img class="sign" src="<?= Yii::$app->params['staticHttpPath']?>/dist/pdf/images/i-card-sign-2024.jpg">
                                     </td>
                                 </tr>
                               
                               <tr>
-                                <td align="center" style="font-size:8pt;  padding-bottom:2px; font-weight:bold; color:#000;">DD (SSS)</td>
+                                <td align="center" style="font-size:8pt;  padding-bottom:2px; font-weight:bold; color:#000;">AD (SSS)</td>
                               </tr>
                               
                             </table>
