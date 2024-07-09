@@ -47,6 +47,7 @@ $form = ActiveForm::begin([
                                             <?=
                                                 $form->field($model, 'subject_code')->hiddenInput(['value'=> $subjectCode, 'id' => 'bookexamdate-subject_code'])->label(false);
                                             ?>
+                                            <input type="hidden" id="bookexamdate-date" name="RegistrationForm[proposeDate]" >
                                         </div>                                        
                                         
                                         <div class="col-12 col-md-4">
@@ -111,3 +112,4 @@ $form = ActiveForm::begin([
 </div>
 <div id="selectDatePaymentMethod"></div>
 <?php ActiveForm::end(); ?>
+<?= $this->render('partials/_exam-center-instructions-modal.php'); ?>

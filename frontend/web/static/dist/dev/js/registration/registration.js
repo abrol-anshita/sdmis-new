@@ -453,6 +453,15 @@ var RegistrationController = (function ($) {
                 return false;
             } 
             return true; 
+        },
+        examCenterInstructions : function(){
+            $('.js-exam-center-instructions').off('click').on('click', function (e){
+                e.preventDefault();
+                $('#examCenterInstructions').modal('show');
+            });
+            if($('#instruction-pop').length){
+                $('.js-exam-center-instructions').trigger('click');
+            }
         }
     };
 }(jQuery));
@@ -1024,9 +1033,13 @@ RegistrationController.CreateUpdate = (function ($) {
         
         function getCalendar(options) {
             var examCenter = $('#bookexamdate-exam_center').val();
+            var subjectCode = $('#bookexamdate-subject_code').val();
             var params = {
-                examCenterId: examCenter
+                examCenterId: examCenter,
             };
+            if(typeof subjectCode != 'undefined' && subjectCode != ''){
+                Object.assign(params, {subjectCode: subjectCode});
+            }
             Object.assign(params, options);
             $.ajax({
                 url: 'get-exam-center-calendar',
@@ -1035,6 +1048,7 @@ RegistrationController.CreateUpdate = (function ($) {
                 success: function (data) {
                     if (data.status == 1) {
                         $('.bookdate-calendar__view').html(data.calendar);
+                        RegistrationController.examCenterInstructions();
                     }
                 }
             });
@@ -1055,6 +1069,7 @@ RegistrationController.CreateUpdate = (function ($) {
         });
         $('#bookexamdate-exam_center').trigger('change');
         var date;
+        // This one on book/rebook on demand
         $('.bookdate-calendar__view').on('click', '.show__subject', function () {
             date = $(this).data('date');
             var subject = $('#bookexamdate-subject_code').val();
@@ -1073,8 +1088,10 @@ RegistrationController.CreateUpdate = (function ($) {
                         if (data.status == 1) {
                             
                             if (data.type == 'RE_APPEAR') {
+                                $('#bookexamdate-date').val(date);
                                 $('#selectDatePaymentMethod').html(data.modal);
                                 $('#subjectModal').modal();
+                                RegistrationController.examCenterInstructions();
                             }
                             if (data.type == 'confirmed') {
                                 alert(data.message);
@@ -2342,7 +2359,12 @@ RegistrationController.CreateUpdate = (function ($) {
                     if (data.status == 1) {
                         $('.calendar__view').html(data.calendar);
                         $('.selected__exam__dates').html(data.selectedExamDates);
+                    } else {
+                        alert('No Dates available for this Exam Center. Please Select anohter.')
+                        $('.calendar__view').html('');
+                        $('.selected__exam__dates').html('');
                     }
+                    RegistrationController.examCenterInstructions();
                 }
             });
         }
@@ -2364,10 +2386,16 @@ RegistrationController.CreateUpdate = (function ($) {
         var date;
         $('.calendar__view').on('click', '.show__subject', function () {
             date = $(this).data('date');
+            date = $(this).data('date');
+            var examCenterId = $('#registrationform-exam_center').val();
             $.ajax({
                 url: 'get-main-subject',
                 method: 'post',
-                data: {},
+                data: {
+                    date:date,
+                    examCenterId:examCenterId,
+                    _csrf: yii.getCsrfToken()
+                },
                 success: function (data) {
                     if (data.status == 1) {
                         $('#subjectModalId').html(data.modal);
@@ -2380,6 +2408,7 @@ RegistrationController.CreateUpdate = (function ($) {
             });
         });
 
+        // This one works on registration 
         $('#subjectModalId').on('click', '#submitSubjectModal', function () {
             var subject = $('#studentMainSubject').val();
             var centerId = $('#registrationform-exam_center').val();

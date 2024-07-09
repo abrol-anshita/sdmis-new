@@ -45,7 +45,11 @@ class ExamCenterCalendar extends BaseExamCenterCalendar {
         }
 
         if (isset($params['date'])) {
-            $modelAQ->andWhere($tableName . '.date =:date', [':date' => $params['date']]);
+            $modelAQ->andWhere($tableName . '.date =:date', [':date' => date('Y-m-d',strtotime($params['date']) )]);
+        }
+
+        if (isset($params['notInDate'])) {
+            $modelAQ->andWhere(['NOT IN', 'exam_center_calendar.date', $params['notInDate']]);
         }
         
         if (isset($params['inMonthYearDates'])) {
@@ -55,6 +59,22 @@ class ExamCenterCalendar extends BaseExamCenterCalendar {
        
         if (isset($params['monthlyDate'])) {
             $modelAQ->andWhere(new \yii\db\Expression('MONTH('.$tableName.'.date)').'='.new \yii\db\Expression('MONTH("'.$params['date'].'")'));
+        }
+
+        if(isset($params['joinExamCenterCalendarDetail']) && in_array($params['joinExamCenterCalendarDetail'],['innerJoin','leftJoin','rightJoin'])){
+            $modelAQ->{$params['joinExamCenterCalendarDetail']}('exam_center_calendar_detail', 'exam_center_calendar_detail.exam_center_calendar_id = exam_center_calendar.id');
+
+            if (isset($params['examCenterCalendarDetailSubjectCode'])) {
+                if(is_array($params['examCenterCalendarDetailSubjectCode'])){
+                    $modelAQ->andWhere(['IN', 'exam_center_calendar_detail.subject_code', $params['examCenterCalendarDetailSubjectCode']]);
+                } else {
+                    $modelAQ->andWhere('exam_center_calendar_detail.subject_code =:examCenterCalendarDetailSubjectCode', [':examCenterCalendarDetailSubjectCode' => $params['examCenterCalendarDetailSubjectCode']]);
+                }
+            }
+
+            if (isset($params['notInExamCenterCalendarDetailSubjectCode'])) {
+                $modelAQ->andWhere(['NOT IN', 'exam_center_calendar_detail.subject_code', $params['notInExamCenterCalendarDetailSubjectCode']]);
+            }
         }
 
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
@@ -80,10 +100,13 @@ class ExamCenterCalendar extends BaseExamCenterCalendar {
         return self::findByParams($params);
     }
 
-    public static function getExamDates($code, $params = []) {
-        $data = self::findByExamCenterCode($code, [
+    public static function getExamDates($code, $params = []) 
+    {
+        $queryParams = [
             'resultCount' => \common\models\caching\ModelCache::RETURN_ALL
-        ]);
+        ];
+        $queryParams = \yii\helpers\ArrayHelper::merge($queryParams,$params);
+        $data = self::findByExamCenterCode($code, $queryParams);
         $list = [];
         if(empty($data)){
             return $list;
@@ -91,6 +114,54 @@ class ExamCenterCalendar extends BaseExamCenterCalendar {
         if (!empty($data)) {
             foreach ($data as $key => $value) {
                 $list[ $value['date']] =  $value['seats_available'] - $value['seats_consume'];
+            }
+        }
+        return $list;
+    }
+
+    public static function getAllMappedDates($centerId, $params = [])
+    {
+        $mappedToSubjectCheck = [
+            'selectCols' => [
+                'exam_center_calendar.date'
+            ],
+            'joinExamCenterCalendarDetail' => 'innerJoin',
+            'resultCount' => \common\models\caching\ModelCache::RETURN_ALL
+        ];
+        $mappedToSubjectCheck = \yii\helpers\ArrayHelper::merge($mappedToSubjectCheck,$params);
+        $mappedDates = \common\models\ExamCenterCalendar::findByExamCenterCode($centerId, $mappedToSubjectCheck);
+        return !empty($mappedDates) ? \yii\helpers\ArrayHelper::getColumn($mappedDates,'date', false) : [];
+    }
+
+    /**
+     * returns an array of date & subject mapped in two arrays in keys 'byDate', 'bySubject' 
+     * @return array ['byDate' => array ,'bySubject' => array ]
+     */
+    public static function getDateSubjectsMappedList($centerId)
+    {
+        $params = [
+            'selectCols' => [
+                'exam_center_calendar.date',
+                new \yii\db\Expression('GROUP_CONCAT(exam_center_calendar_detail.subject_code) as subjectCodes'),
+            ],
+            'joinExamCenterCalendarDetail' => 'innerJoin',
+            'groupBy' => ['exam_center_calendar.date'],
+            'resultCount' => \common\models\caching\ModelCache::RETURN_ALL
+        ];
+        
+        $list = [
+            'byDate' => [],
+            'bySubject' => []
+        ];
+        $data = \common\models\ExamCenterCalendar::findByExamCenterCode($centerId, $params);
+        if(!empty($data)){
+            $data = \yii\helpers\ArrayHelper::map($data,'date', 'subjectCodes');
+            foreach($data as $date => $subjects){
+                $subjects = explode(',',$subjects);
+                $list['byDate'][$date] = $subjects;
+                foreach($subjects as $code){
+                    $list['bySubject'][$code][] = $date;
+                }
             }
         }
         return $list;
