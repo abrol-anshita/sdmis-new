@@ -64,15 +64,14 @@ class ExamCenterCalendar extends BaseExamCenterCalendar {
         if(isset($params['joinExamCenterCalendarDetail']) && in_array($params['joinExamCenterCalendarDetail'],['innerJoin','leftJoin','rightJoin'])){
             $modelAQ->{$params['joinExamCenterCalendarDetail']}('exam_center_calendar_detail', 'exam_center_calendar_detail.exam_center_calendar_id = exam_center_calendar.id');
 
-            if (isset($params['examCenterCalendarDetailSubjectCode'])) {
+            if (!empty($params['examCenterCalendarDetailSubjectCode'])) {
                 if(is_array($params['examCenterCalendarDetailSubjectCode'])){
                     $modelAQ->andWhere(['IN', 'exam_center_calendar_detail.subject_code', $params['examCenterCalendarDetailSubjectCode']]);
                 } else {
                     $modelAQ->andWhere('exam_center_calendar_detail.subject_code =:examCenterCalendarDetailSubjectCode', [':examCenterCalendarDetailSubjectCode' => $params['examCenterCalendarDetailSubjectCode']]);
                 }
             }
-
-            if (isset($params['notInExamCenterCalendarDetailSubjectCode'])) {
+            if (!empty($params['notInExamCenterCalendarDetailSubjectCode'])) {
                 $modelAQ->andWhere(['NOT IN', 'exam_center_calendar_detail.subject_code', $params['notInExamCenterCalendarDetailSubjectCode']]);
             }
         }
