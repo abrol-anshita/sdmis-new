@@ -2250,6 +2250,7 @@ class RegistrationController extends AppController
     {
 
         $model = new \frontend\models\RegistrationForm;
+        Yii::$app->session->set('exam_center_on_demand_calendar_notification',true); 
         return $this->render('_exam-center-seats', ['model' => $model]);
     }
 
