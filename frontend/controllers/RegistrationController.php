@@ -990,46 +990,43 @@ class RegistrationController extends AppController
             //             // 'seat' => $examCenterDetail['seats_available'] //  NOTE:: params were not used inside getExamDates(), seat param passed had no use
             // ]);
             
-            $examCenterDatesParams = [];
-            // $singleSubjectSelection = false;
+            $studentExamDates = [];
             // NOTE:: to show calendar dates on which the subject is permitted to
             // IMPORTANT:: INNER JOIN as only dates for Exam Center which have subject mapped will show 
             $examCenterDatesParams['joinExamCenterCalendarDetail'] = 'innerJoin';
-            if(!empty($postData['subjectCode'])){
-                // subject specific - used at the time of rebook 
-                // $singleSubjectSelection = true;
-               
-                $examCenterDatesParams['examCenterCalendarDetailSubjectCode'] = $postData['subjectCode'];
-            } else {
-
-                // removing dates of applied subject so they don't show  
-                $appliedSubjects = \yii\helpers\ArrayHelper::getColumn(\common\models\StudentExamOndemand::findByStudentId($this->studentId, [
-                    'resultCount' => 'all'
-                ]), 'subject_code');
-                $studentSubjects = \common\models\StudentSubject::getStudentSubject($this->studentId, [
-                        'notToc' => true
-                ]);
-                $studentSubjects = array_keys($studentSubjects);
-                $examCenterDatesParams['examCenterCalendarDetailSubjectCode'] = array_diff($studentSubjects, $appliedSubjects);
-            }
-
-            // getting already set exam dates 
-            $examOnDemandDates = \common\models\ExamOnDemand::findByStudentId($this->studentId, [
-                'selectCols' => ['proposed_date'],
-                'resultCount' => 'all'
-            ]);
-            
-            if(!empty($examOnDemandDates)){
-                $examOnDemandDates =  \yii\helpers\ArrayHelper::getColumn($examOnDemandDates,'proposed_date',false) ;
-                $examCenterDatesParams['notInDate'] = $examOnDemandDates;
-            }
-            
-            $examCenterDates = \common\models\ExamCenterCalendar::getExamDates($postData['examCenterId'], $examCenterDatesParams);
-
-            $studentExamDates = [];
             if (!empty($this->_studentModel->id)) {
                 $studentExamDates = \common\models\StudentExamOndemand::getStudentExamDates($postData['examCenterId']);
+
+                if(!empty($postData['subjectCode'])){
+                    // subject specific - used at the time of rebook                 
+                    $examCenterDatesParams['examCenterCalendarDetailSubjectCode'] = $postData['subjectCode'];
+
+                } else {
+
+                    // removing dates of all applied subject so they don't show  
+                    $appliedSubjects = \yii\helpers\ArrayHelper::getColumn(\common\models\StudentExamOndemand::findByStudentId($this->studentId, [
+                        'resultCount' => 'all'
+                    ]), 'subject_code');
+                    $studentSubjects = \common\models\StudentSubject::getStudentSubject($this->studentId, [
+                            'notToc' => true
+                    ]);
+                    $studentSubjects = array_keys($studentSubjects);
+                    $examCenterDatesParams['examCenterCalendarDetailSubjectCode'] = array_diff($studentSubjects, $appliedSubjects);
+                }
+    
+                // getting already set exam dates 
+                $examOnDemandDates = \common\models\ExamOnDemand::findByStudentId($this->studentId, [
+                    'selectCols' => ['proposed_date'],
+                    'resultCount' => 'all'
+                ]);
+                
+                if(!empty($examOnDemandDates)){
+                    $examOnDemandDates =  \yii\helpers\ArrayHelper::getColumn($examOnDemandDates,'proposed_date',false) ;
+                    $examCenterDatesParams['notInDate'] = $examOnDemandDates;
+                }
             }
+
+            $examCenterDates = \common\models\ExamCenterCalendar::getExamDates($postData['examCenterId'], $examCenterDatesParams);
 
             Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             if (!empty($examCenterDates)) {
