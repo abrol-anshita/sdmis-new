@@ -196,13 +196,17 @@ class AuthController extends AppController
         } catch (InvalidParamException $e) {
             throw new BadRequestHttpException($e->getMessage());
         }
-        if(Yii::$app->request->post()){
-          $postParams =  Yii::$app->request->post();
+        $postParams = Yii::$app->request->post();
+            if (!empty($postParams['ResetPasswordForm']['password'])) {
+                //print_r($postParams['ResetStudyCenterPassword']['password']);die;
+                $postParams['ResetPasswordForm']['password'] = Security::cryptoAesDecrypt($postParams['ResetPasswordForm']['password'], Yii::$app->params['hashKey']);
+                $postParams['ResetPasswordForm']['confirm_password'] = Security::cryptoAesDecrypt($postParams['ResetPasswordForm']['confirm_password'], Yii::$app->params['hashKey']);
+            }
         if ($model->load($postParams) && $model->validate() && $model->resetPassword()) {
             Yii::$app->session->setFlash('success', 'Your Password has been updated successfully.');
             return $this->redirect(['login']);
         }
-        }
+        
         return $this->render('resetPassword', [
             'model' => $model,
         ]);
@@ -211,13 +215,20 @@ class AuthController extends AppController
     public function actionChangePassword()
     {
         $model = new \frontend\models\ChangePasswordForm();
-        if (Yii::$app->request->isPost) {
-            $model->load(Yii::$app->request->post());
+        $postParams = Yii::$app->request->post();
+            if (!empty($postParams['ChangePasswordForm']['new_password'])) {
+                //echo "<pre>";print_r($postParams);die;
+                //$postParams['ChangePasswordForm']['current_password'] = Security::cryptoAesDecrypt($postParams['ChangePasswordForm']['current_password'], Yii::$app->params['hashKey']);
+                $postParams['ChangePasswordForm']['new_password'] = Security::cryptoAesDecrypt($postParams['ChangePasswordForm']['new_password'], Yii::$app->params['hashKey']);
+                $postParams['ChangePasswordForm']['confirm_new_password'] = Security::cryptoAesDecrypt($postParams['ChangePasswordForm']['confirm_new_password'], Yii::$app->params['hashKey']);
+            }
+        if ($postParams) {
+            $model->load($postParams);
             if ($model->validate() && $model->resetPassword()) {
                 Yii::$app->session->setFlash('success', 'Your Password has been changed successfully.');
                 return $this->redirect(['/home/dashboard']);
             } else {
-                Yii::$app->session->setFlash('failed', 'System not allowed to use last 3 password again.');
+                $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
             }
         }
         return $this->render('_change-password', [

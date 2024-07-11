@@ -18,6 +18,7 @@ $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->us
 $studyCenters = \common\models\StudyCenter::getStudyCenterDropdown([
             'regionalCenterCode' => $userConnectionModel['regional_code']
         ]);
+$this->registerJs("UserController.summary();");
 ?>
 <?= \backend\widgets\breadcrumb\BreadcrumbWidget::widget() ?>
 <div class="adm-c-alert__customized">

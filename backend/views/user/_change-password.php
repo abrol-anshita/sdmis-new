@@ -5,6 +5,7 @@ use yii\bootstrap\ActiveForm;
 
 $this->title = "Change Password";
 $this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
+$this->registerJs("UserController.summary();");
 ?>
 <?php
 $form = ActiveForm::begin([

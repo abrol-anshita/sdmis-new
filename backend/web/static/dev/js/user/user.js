@@ -3,6 +3,51 @@ var UserController = (function ($) {
         permission: function () {
             UserController.Permission.init();
         },
+        summary: function () {
+            UserController.Summary.init();
+        },
+        encrypt: function() {
+            $('#userForm').on('beforeSubmit', function(e){
+                //console.log('sss');
+                var password = $('#userform-password').val();
+                var verifyPassword = $('#userform-verifypassword').val();
+                var encryptedPassword = CryptoJS.AES.encrypt(password, encriptionKey).toString();
+                var encryptedVerifyPassword = CryptoJS.AES.encrypt(verifyPassword, encriptionKey).toString();
+                
+                $('#userform-verifypassword').val(encryptedVerifyPassword);
+                $('#userform-password').val(encryptedPassword);
+                
+                return true;
+            });
+        },
+        aiEncrypt: function() {
+            
+            $('#TransactionSearchForm').on('beforeSubmit', function(e){
+                var password = $('#resetstudycenterpassword-new_password').val();
+                var verifyPassword = $('#resetstudycenterpassword-confirm_new_password').val();
+                var encryptedPassword = CryptoJS.AES.encrypt(password, encriptionKey).toString();
+                var encryptedVerifyPassword = CryptoJS.AES.encrypt(verifyPassword, encriptionKey).toString();
+                
+                $('#resetstudycenterpassword-confirm_new_password').val(encryptedVerifyPassword);
+                $('#resetstudycenterpassword-new_password').val(encryptedPassword);
+                
+                return true;
+            });
+        },
+        seEncrypt: function() {
+            
+            $('#userForm').on('beforeSubmit', function(e){
+                var password = $('#userform-new_password').val();
+                var verifyPassword = $('#userform-confirm_new_password').val();
+                var encryptedPassword = CryptoJS.AES.encrypt(password, encriptionKey).toString();
+                var encryptedVerifyPassword = CryptoJS.AES.encrypt(verifyPassword, encriptionKey).toString();
+                
+                $('#userform-confirm_new_password').val(encryptedVerifyPassword);
+                $('#userform-password').val(encryptedPassword);
+                
+                return true;
+            });
+        },
         getRole: function () {
             $('#userform-role_id').on('change', function (e) {
                 e.preventDefault();
@@ -72,7 +117,18 @@ var UserController = (function ($) {
         },
     };
 }(jQuery));
-
+UserController.Summary = (function ($) {
+    var attachEvents = function () {
+         UserController.encrypt();  
+         UserController.aiEncrypt();
+         UserController.seEncrypt();
+    };
+    return {
+        init: function () {
+            attachEvents();
+        }
+    };
+}(jQuery));
 UserController.Permission = (function ($) {
     var attachEvents = function () {
         $('.permission').on('change', function () {
