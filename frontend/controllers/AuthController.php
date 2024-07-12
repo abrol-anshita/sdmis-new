@@ -217,8 +217,8 @@ class AuthController extends AppController
         $model = new \frontend\models\ChangePasswordForm();
         $postParams = Yii::$app->request->post();
             if (!empty($postParams['ChangePasswordForm']['new_password'])) {
-                //echo "<pre>";print_r($postParams);die;
-                //$postParams['ChangePasswordForm']['current_password'] = Security::cryptoAesDecrypt($postParams['ChangePasswordForm']['current_password'], Yii::$app->params['hashKey']);
+               //echo "<pre>";print_r($postParams);die;
+                $postParams['ChangePasswordForm']['current_password'] = Security::cryptoAesDecrypt($postParams['ChangePasswordForm']['current_password'], Yii::$app->params['hashKey']);
                 $postParams['ChangePasswordForm']['new_password'] = Security::cryptoAesDecrypt($postParams['ChangePasswordForm']['new_password'], Yii::$app->params['hashKey']);
                 $postParams['ChangePasswordForm']['confirm_new_password'] = Security::cryptoAesDecrypt($postParams['ChangePasswordForm']['confirm_new_password'], Yii::$app->params['hashKey']);
             }

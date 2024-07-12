@@ -19,11 +19,10 @@ var AuthController = (function ($) {
             },
         stdencrypt: function(){
             $('#change-password-form').on('beforeSubmit', function(e){
-              //  var currentpassword = $('#changepasswordform-current_password').val();
+                var currentpassword = $('#changepasswordform-current_password').val();
                 var newpassword = $('#changepasswordform-new_password').val();
                 var confirnewpassword = $('#changepasswordform-confirm_new_password').val();
-               
-              //  var encryptedCurrentPassword = CryptoJS.AES.encrypt(currentpassword, encriptionKey).toString();
+                var encryptedCurrentPassword = CryptoJS.AES.encrypt(currentpassword, encriptionKey).toString();
                 var encryptedNewPassword = CryptoJS.AES.encrypt(newpassword, encriptionKey).toString();
                 var encryptedConfirNewPassword = CryptoJS.AES.encrypt(confirnewpassword, encriptionKey).toString();
                 $('#changepasswordform-current_password').val(encryptedCurrentPassword);
