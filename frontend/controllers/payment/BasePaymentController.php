@@ -325,9 +325,9 @@ class BasePaymentController extends \frontend\controllers\AppController
 //                'param_8' => Transaction::PORTAL_SDMIS
 //            ];
 //            
-//            $this->obj->referenceNo = $orderId;
-//            $this->obj->amount = (int)$amount;
-//            $this->_encryptIciciRequest();
+           $this->obj->referenceNo = $orderId;
+           $this->obj->amount = (int)$amount;
+           $this->_encryptIciciRequest();
             $this->_saveLogTransaction($transactionId, $requestedParams);    
             return $this->renderPartial('icici-redirect', [
                         'action' => Yii::$app->params['icici']['url'],
@@ -340,7 +340,7 @@ class BasePaymentController extends \frontend\controllers\AppController
                 throw new AppException("Oops CSC Id can not be blank.");
             }
             
-            $requestedParams = $this->_setCSCRequestedParams($orderId, $amount, $accountSubHead);
+            $requestedParams = $this->_setCSCRequestedParams($orderId, $amount, $accountSubHead, $params);
 //            $requestedParams = [
 //                'csc_id' => $params['csc'],
 //                'merchant_receipt_no' => $orderId,
@@ -364,9 +364,9 @@ class BasePaymentController extends \frontend\controllers\AppController
 //            if (!empty($requestedParams['productinfo'])) {
 //                unset($requestedParams['productinfo']);
 //            }
-//            $this->obj->set_params($requestedParams);
-//            $encText = $this->obj->get_parameter_string();
-//            $frac = $this->obj->get_fraction();
+           $this->obj->set_params($requestedParams);
+           $encText = $this->obj->get_parameter_string();
+           $frac = $this->obj->get_fraction();
             $this->_saveLogTransaction($transactionId, $requestedParams);
             return $this->renderPartial('csc-redirect', [
                 'encText' => $encText,
@@ -412,8 +412,8 @@ class BasePaymentController extends \frontend\controllers\AppController
 //                "transDate" => date('Y-m-d H:i:s')
 //            ];
 //            
-//            $this->obj->set_params($requestedParams);
-//            $encData = $this->obj->get_parameter_string();
+           $this->obj->set_params($requestedParams);
+           $encData = $this->obj->get_parameter_string();
             $this->_saveLogTransaction($transactionId, $requestedParams);
             return $this->renderPartial('sab-paisa-redirect', [
                 'encData' => $encData,
@@ -531,13 +531,10 @@ class BasePaymentController extends \frontend\controllers\AppController
                 'param_4' => $this->_studentModel->father_name,
                 'param_5' => Transaction::PORTAL_SDMIS
             ];
-            
-            $this->obj->referenceNo = $orderId;
-            $this->obj->amount = (int)$amount;
-            $this->_encryptIciciRequest();
+            return $requestedParams;
     }
     
-    private function _setCSCRequestedParams($orderId, $amount, $accountSubHead){
+    private function _setCSCRequestedParams($orderId, $amount, $accountSubHead, $params){
         $requestedParams = [
                 'csc_id' => $params['csc'],
                 'merchant_receipt_no' => $orderId,
@@ -560,9 +557,7 @@ class BasePaymentController extends \frontend\controllers\AppController
             if (!empty($requestedParams['productinfo'])) {
                 unset($requestedParams['productinfo']);
             }
-            $this->obj->set_params($requestedParams);
-            $encText = $this->obj->get_parameter_string();
-            $frac = $this->obj->get_fraction();
+            return $requestedParams;
     }
     
     private function _setBOIRequestedParams($orderId, $amount, $accountSubHead){
@@ -579,7 +574,7 @@ class BasePaymentController extends \frontend\controllers\AppController
                 'udf2' => $accountSubHead,
                 'udf3' => $this->_studentModel->course_code,
                 'udf4' => $this->_studentModel->father_name,
-                 "udf5" => Transaction::PORTAL_SDMIS,
+                "udf5" => Transaction::PORTAL_SDMIS,
                 "udf6" => $this->appModule,
                 "udf7" => $this->paymentMethod,
                 "udf9" => "",
@@ -598,9 +593,7 @@ class BasePaymentController extends \frontend\controllers\AppController
                 "mcc" => "",
                 "transDate" => date('Y-m-d H:i:s')
             ];
-            
-            $this->obj->set_params($requestedParams);
-            $encData = $this->obj->get_parameter_string();
+            return $requestedParams;
     }
 
     private function __responseTransaction($transactionId, $status, $responseParams = [])
@@ -773,7 +766,7 @@ class BasePaymentController extends \frontend\controllers\AppController
 //                    $transactionDetails->save(true, ['response_data']);
 //                }
 //
-//                $transaction->commit();
+               $transaction->commit();
                 if ($transactionModel->status == Transaction::TYPE_STATUS_PAID) {
                     //After Success Payment Perform some action
                     Transaction::processAfterTransaction($transactionModel->student_id, $transactionModel->id);
