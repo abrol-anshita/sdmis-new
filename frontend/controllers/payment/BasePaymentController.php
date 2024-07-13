@@ -27,6 +27,7 @@ class BasePaymentController extends \frontend\controllers\AppController
     protected $paymentMethod = null;
     protected $postParams = null;
     protected $currencyRate = 1;
+    protected $logTransactionId = null;
     private $obj;
     private $sessionKey = '_payment';
 
@@ -57,55 +58,59 @@ class BasePaymentController extends \frontend\controllers\AppController
 
     public function actionRequest($csc = NULL)
     {
-        if ($this->appModule === StudentFee::MODULE_REGISTRATION) {
-            $this->_validateAdmission();
-            $data = $this->getStudentFeeIdAndAmount($this->appModule);
-            $totalFee = $data['total_fee'];
-            if(!empty($this->postParams['inr'])){
-                $totalFee = $this->setParametersForInr($totalFee);
-            }
-            return $this->__initTransaction($data['id'], $totalFee, $this->appModule, ['csc' => $csc]);
+        $data = $this->getFeesData();
+        
+        $totalFee = $data['total_fee'];
+        if(!empty($this->postParams['inr'])){
+            $totalFee = $this->setParametersForInr($totalFee);
         }
-        elseif ($this->appModule === StudentFee::MODULE_SHORT_FEE) {
-            $data = $this->getStudentFeeIdAndAmount($this->appModule);
-            return $this->__initTransaction($data['id'], $data['total_fee'], $this->appModule, ['csc' => $csc]);
-        }
-        elseif ($this->appModule === StudentFee::MODULE_ONDEMAND_BOOK) {
-            $OndemandData = $this->getOndemandFeeData();
-            return $this->__initTransaction($OndemandData['id'], $OndemandData['total_fee'], $this->appModule, ['csc' => $csc]);
-        }
-        elseif ($this->appModule === StudentFee::MODULE_E_SERVICES) {
-            $eserviceData = $this->getEserviceFeeData();
-            $eserviceFee = $eserviceData['fees'];
-            if(!empty($eserviceData['inr'])){
-                $eserviceFee = $this->setParametersForInr($eserviceFee);
-            }
-            return $this->__initTransaction($eserviceData['student_fee_id'], $eserviceFee, $this->appModule, ['csc' => $csc]);
-        }
-        elseif ($this->appModule === StudentFee::MODULE_RESULT_CORRECTION) {
-            $correctionData = $this->getCorrectionFeeData();
-            return $this->__initTransaction($correctionData['student_fee_id'], $correctionData['fees'], $this->appModule, ['csc' => $csc]);
-        }
-        elseif ($this->appModule === StudentFee::MODULE_EXAM_FEE) {
-            $publicExamData = $this->getPublicExmaFeeData();
-            $totalFees = $publicExamData['totalFees'];
-            if(!empty($this->postParams['inr'])){
-                $totalFees = $this->setParametersForInr($totalFees);
-            }
-            return $this->__initTransaction($publicExamData['id'], $totalFees, $this->appModule, ['csc' => $csc]);
-        }
-        elseif ($this->appModule === StudentFee::MODULE_RECHECK_FEE) {
-            $recheckFeeData = $this->getRecheckFeeData();
-            $totalFee = $recheckFeeData['totalFees'];
-            if(!empty($this->postParams['inr'])){
-                $totalFee = $this->setParametersForInr($totalFee);
-            }
-            return $this->__initTransaction($recheckFeeData['id'], $totalFee, $this->appModule, ['csc' => $csc]);
-        }
-        elseif ($this->appModule === StudentFee::MODULE_TMA_FEE) {
-            $tmaData = $this->getTmaFeeData();
-            return $this->__initTransaction($tmaData['id'], $tmaData['totalFees'], $this->appModule, ['csc' => $csc]);
-        }
+        return $this->__initTransaction($data['id'], $totalFee, $this->appModule, ['csc' => $csc, 'accountSubHead' => $data['account_sub_head']]);
+            
+//        if ($this->appModule === StudentFee::MODULE_REGISTRATION) {
+//            $this->_validateAdmission();
+//            $data = $this->getStudentFeeIdAndAmount($this->appModule);
+//            $totalFee = $data['total_fee'];
+//            if(!empty($this->postParams['inr'])){
+//                $totalFee = $this->setParametersForInr($totalFee);
+//            }
+//            return $this->__initTransaction($data['id'], $totalFee, $this->appModule, ['csc' => $csc, 'accountSubHead' => $data['account_sub_head']]);
+//        }
+//        elseif ($this->appModule === StudentFee::MODULE_SHORT_FEE) {
+//            $data = $this->getStudentFeeIdAndAmount($this->appModule);
+//            return $this->__initTransaction($data['id'], $data['total_fee'], $this->appModule, ['csc' => $csc,'accountSubHead' => $data['account_sub_head']]);
+//        }
+//        elseif ($this->appModule === StudentFee::MODULE_ONDEMAND_BOOK) {
+//            $OndemandData = $this->getOndemandFeeData();
+//            return $this->__initTransaction($OndemandData['id'], $OndemandData['total_fee'], $this->appModule, ['csc' => $csc,'accountSubHead' => $data['account_sub_head']]);
+//        }
+//        elseif ($this->appModule === StudentFee::MODULE_E_SERVICES) {
+//            $eserviceData = $this->getEserviceFeeData();
+//            $eserviceFee = $eserviceData['fees'];
+//            if(!empty($eserviceData['inr'])){
+//                $eserviceFee = $this->setParametersForInr($eserviceFee);
+//            }
+//            return $this->__initTransaction($eserviceData['student_fee_id'], $eserviceFee, $this->appModule, ['csc' => $csc,'accountSubHead' => $data['account_sub_head']]);
+//        }
+//        elseif ($this->appModule === StudentFee::MODULE_RESULT_CORRECTION) {
+//            $correctionData = $this->getCorrectionFeeData();
+//            return $this->__initTransaction($correctionData['student_fee_id'], $correctionData['fees'], $this->appModule, ['csc' => $csc, 'accountSubHead' => $data['account_sub_head']]);
+//        }
+//        elseif ($this->appModule === StudentFee::MODULE_EXAM_FEE) {
+//            $publicExamData = $this->getPublicExmaFeeData();
+//            $totalFees = $publicExamData['totalFees'];
+//            if(!empty($this->postParams['inr'])){
+//                $totalFees = $this->setParametersForInr($totalFees);
+//            }
+//            return $this->__initTransaction($publicExamData['id'], $totalFees, $this->appModule, ['csc' => $csc, 'accountSubHead' => $data['account_sub_head']]);
+//        }
+//        elseif ($this->appModule === StudentFee::MODULE_RECHECK_FEE) {
+//            $recheckFeeData = $this->getRecheckFeeData();
+//            return $this->__initTransaction($recheckFeeData['id'], $recheckFeeData['totalFees'], $this->appModule, ['csc' => $csc, 'accountSubHead' => $data['account_sub_head']]);
+//        }
+//        elseif ($this->appModule === StudentFee::MODULE_TMA_FEE) {
+//            $tmaData = $this->getTmaFeeData();
+//            return $this->__initTransaction($tmaData['id'], $tmaData['totalFees'], $this->appModule, ['csc' => $csc, 'accountSubHead' => $data['account_sub_head']]);
+//        }
     }
 
     public function actionSuccess($postParams = null)
@@ -113,29 +118,17 @@ class BasePaymentController extends \frontend\controllers\AppController
         $responseTransactionId = null;
         $sessionTransaction = $this->getTransaction();
         try {
-            if ($this->integration === self::GATEWAY_PAYU) {
-                $responseTransactionId = isset($postParams["txnid"]) ? $postParams["txnid"] : null;
-                if (!empty($sessionTransaction) && $responseTransactionId !== $sessionTransaction['transactionId']) {
+            $responseTransactionId = $this->_setResponseTransactionId();
+            if (!empty($sessionTransaction) && $responseTransactionId !== $sessionTransaction['transactionId']) {
                     throw new AppException("Oops! We are unable to process this payment due to invalid response from payment gateway.");
-                }
+            }
+            if ($this->integration === self::GATEWAY_PAYU) {
                 $this->__responseTransaction($responseTransactionId, $postParams['status'], $postParams);
             } elseif ($this->integration === self::GATEWAY_CSC) {
-                $responseTransactionId = isset($postParams["merchant_txn"]) ? $postParams["merchant_txn"] : null;
-                if (!empty($sessionTransaction) && $responseTransactionId !== $sessionTransaction['transactionId']) {
-                    throw new AppException("Oops! We are unable to process this payment due to invalid response from payment gateway.");
-                }
                 $this->__responseTransactionOther($responseTransactionId, strtolower($postParams['txn_status_message']), $postParams);
             } elseif ($this->integration === self::GATEWAY_ICICI) {
-                $responseTransactionId = isset($postParams["ReferenceNo"]) ? $postParams["ReferenceNo"] : null;
-                if (!empty($sessionTransaction) && $responseTransactionId !== $sessionTransaction['transactionId']) {
-                    throw new AppException("Oops! We are unable to process this payment due to invalid response from payment gateway.");
-                }
                 $this->__responseTransactionOther($responseTransactionId, $postParams['status'], $postParams);
             } elseif ($this->integration === self::GATEWAY_SABPAISA) {
-                $responseTransactionId = isset($postParams["clientTxnId"]) ? $postParams["clientTxnId"] : null;
-                if (!empty($sessionTransaction) && $responseTransactionId !== $sessionTransaction['transactionId']) {
-                    throw new AppException("Oops! We are unable to process this payment due to invalid response from payment gateway.");
-                }
                 $this->__responseTransactionOther($responseTransactionId, strtolower($postParams['status']), $postParams);
             }
         }
@@ -148,6 +141,20 @@ class BasePaymentController extends \frontend\controllers\AppController
                     'studentModel' => $this->_studentModel
         ]);
     }
+    
+    
+    private function _setResponseTransactionId(){
+        if ($this->integration === self::GATEWAY_PAYU) {
+            $responseTransactionId = isset($postParams["txnid"]) ? $postParams["txnid"] : null;
+        } elseif ($this->integration === self::GATEWAY_CSC) {
+            $responseTransactionId = isset($postParams["merchant_txn"]) ? $postParams["merchant_txn"] : null;
+        } elseif ($this->integration === self::GATEWAY_ICICI) {
+            $responseTransactionId = isset($postParams["ReferenceNo"]) ? $postParams["ReferenceNo"] : null;
+        } elseif ($this->integration === self::GATEWAY_SABPAISA) {
+            $responseTransactionId = isset($postParams["clientTxnId"]) ? $postParams["clientTxnId"] : null;
+        }
+        return $responseTransactionId;
+    }
 
     public function actionFailed($postParams = null)
     {
@@ -155,29 +162,33 @@ class BasePaymentController extends \frontend\controllers\AppController
         $responseTransactionId = null;
         $sessionTransaction = $this->getTransaction();
         try {
+            $responseTransactionId = $this->_setResponseTransactionId();
+            if (!empty($sessionTransaction) && $responseTransactionId !== $sessionTransaction['transactionId']) {
+                throw new AppException("Oops! We are unable to process this payment due to invalid response from payment gateway.");
+            }
             if ($this->integration === self::GATEWAY_PAYU) {
-                $responseTransactionId = isset($postParams["txnid"]) ? $postParams["txnid"] : null;
-                if (!empty($sessionTransaction) && $responseTransactionId !== $sessionTransaction['transactionId']) {
-                    throw new AppException("Oops! We are unable to process this payment due to invalid response from payment gateway.");
-                }
+//                $responseTransactionId = isset($postParams["txnid"]) ? $postParams["txnid"] : null;
+//                if (!empty($sessionTransaction) && $responseTransactionId !== $sessionTransaction['transactionId']) {
+//                    throw new AppException("Oops! We are unable to process this payment due to invalid response from payment gateway.");
+//                }
                 $this->__responseTransaction($responseTransactionId, $postParams['status'], $postParams);
             } elseif ($this->integration === self::GATEWAY_CSC) {
-                $responseTransactionId = isset($postParams["merchant_txn"]) ? $postParams["merchant_txn"] : null;
-                if (!empty($sessionTransaction) && $responseTransactionId !== $sessionTransaction['transactionId']) {
-                    throw new AppException("Oops! We are unable to process this payment due to invalid response from payment gateway.");
-                }
+//                $responseTransactionId = isset($postParams["merchant_txn"]) ? $postParams["merchant_txn"] : null;
+//                if (!empty($sessionTransaction) && $responseTransactionId !== $sessionTransaction['transactionId']) {
+//                    throw new AppException("Oops! We are unable to process this payment due to invalid response from payment gateway.");
+//                }
                 $this->__responseTransactionOther($responseTransactionId, 'failure', $postParams);
             } elseif ($this->integration === self::GATEWAY_ICICI) {
-                $responseTransactionId = isset($postParams["ReferenceNo"]) ? $postParams["ReferenceNo"] : null;
-                if (!empty($sessionTransaction) && $responseTransactionId !== $sessionTransaction['transactionId']) {
-                    throw new AppException("Oops! We are unable to process this payment due to invalid response from payment gateway.");
-                }
+//                $responseTransactionId = isset($postParams["ReferenceNo"]) ? $postParams["ReferenceNo"] : null;
+//                if (!empty($sessionTransaction) && $responseTransactionId !== $sessionTransaction['transactionId']) {
+//                    throw new AppException("Oops! We are unable to process this payment due to invalid response from payment gateway.");
+//                }
                 $this->__responseTransactionOther($responseTransactionId, $postParams['status'], $postParams);
             } elseif ($this->integration === self::GATEWAY_SABPAISA) {
-                $responseTransactionId = isset($postParams["clientTxnId"]) ? $postParams["clientTxnId"] : null;
-                if (!empty($sessionTransaction) && $responseTransactionId !== $sessionTransaction['transactionId']) {
-                    throw new AppException("Oops! We are unable to process this payment due to invalid response from payment gateway.");
-                }
+//                $responseTransactionId = isset($postParams["clientTxnId"]) ? $postParams["clientTxnId"] : null;
+//                if (!empty($sessionTransaction) && $responseTransactionId !== $sessionTransaction['transactionId']) {
+//                    throw new AppException("Oops! We are unable to process this payment due to invalid response from payment gateway.");
+//                }
                 $this->__responseTransactionOther($responseTransactionId, strtolower($postParams['status']), $postParams);
             }
         }
@@ -240,40 +251,294 @@ class BasePaymentController extends \frontend\controllers\AppController
         if (!$transactionId) {
             throw new AppException("Sorry, While processing payment has been raise error. Please try again.");
         }
+        
+       
+         // clear session information
+        $this->clearTransaction();
+        
+        // Set new Transaction ID in session
+        $this->setTransaction([
+            'transactionId' => $orderId
+        ]);
+
+         // echo '<pre>'; print_r($requestedParams);//die;
+        if ($this->appModule === StudentFee::MODULE_ONDEMAND_BOOK) {
+            $studentFeeModel = StudentFee::findById($studentFeeId, [
+                'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+            ]);
+            $ondemandData = Yii::$app->session->get($this->studentId . '-' . \common\models\ExamOnDemand::TYPE_ONDEMAND_BOOK . '-data');
+            if(empty($ondemandData)){
+                throw new AppException('Sorry, No On Demand subject data found please re-apply.');
+            }
+            $studentFeeModel->other_details = \yii\helpers\Json::encode($ondemandData);
+            $studentFeeModel->save(true, ['other_details']);
+        }
+        $accountSubHead = $params['accountSubHead'];
         if($this->integration === self::GATEWAY_PAYU){
-            $requestedParams = [
-                'txnid' => $orderId,
-                'amount' => $amount,
-                'productinfo' => $this->appModule,
-                'firstname' => $this->_studentModel->name,
-                'udf1' => $this->_studentModel->stream_code,
-                'udf2' => $this->_studentModel->course_code,
-                'udf3' => $this->_studentModel->father_name,
-                'udf4' => $this->_studentModel->academic_year_code,
-                'udf5' => $this->_studentModel->block_code,
-                'udf8' => Transaction::PORTAL_SDMIS
-            ];
+           $requestedParams =  $this->_setPayURequestedParams($orderId, $amount,$accountSubHead);
+           $this->_saveLogTransaction($transactionId, $requestedParams);
+           return $this->renderPartial('payu-redirect', [
+                        'action' => Yii::$app->params['payu']['url'] . '/_payment',
+                         'paramList' => $requestedParams
+            ]);
+//            $requestedParams = [
+//                'txnid' => $orderId,
+//                'amount' => $amount,
+//                'productinfo' => $this->appModule,
+//                'firstname' => $this->_studentModel->name,
+//                'udf1' => $this->_studentModel->academic_year_code,
+//                'udf2' => $this->_studentModel->block_code,
+//                'udf3' => $params['accountSubHead'],
+//                'udf4' => $this->_studentModel->course_code,
+//                'udf5' => $this->_studentModel->father_name,
+//                'udf8' => Transaction::PORTAL_SDMIS
+//            ];
+//            
+//            $requestedParams['key'] = $this->obj->merchantKey;
+//            $hash = $this->obj->hashSalt($requestedParams);
+//            $requestedParams['hash'] = $hash;
+//            $requestedParams['surl'] = Yii::$app->params['rootHttpPath'] . '/payment/payu/success';
+//            $requestedParams['furl'] = Yii::$app->params['rootHttpPath'] . '/payment/payu/failed';
+//            if (!empty($requestedParams['onDemandData'])) {
+//                unset($requestedParams['onDemandData']);
+//            }
+//
+//            return $this->renderPartial('payu-redirect', [
+//                        'action' => Yii::$app->params['payu']['url'] . '/_payment',
+//                        'paramList' => $requestedParams
+//            ]);
         }
         
         if($this->integration === self::GATEWAY_ICICI){
-            $requestedParams = [
-                'referenceno' => $orderId,
-                'txn_amount' => $amount,
-                'returnurl' => $this->obj->response,
-                'productinfo' => $this->appModule,
-                'firstname' => $this->_studentModel->name,
-                'param_1' => $this->_studentModel->stream_code,
-                'param_2' => $this->_studentModel->course_code,
-                'param_3' => $this->_studentModel->father_name,
-                'param_8' => Transaction::PORTAL_SDMIS
-            ];
+            $requestedParams = $this->_setICICIRequestedParams($orderId, $amount, $accountSubHead);
+//            $requestedParams = [
+//                'referenceno' => $orderId,
+//                'txn_amount' => $amount,
+//                'returnurl' => $this->obj->response,
+//                'productinfo' => $this->appModule,
+//                'firstname' => $this->_studentModel->name,
+//                'param_1' => $this->_studentModel->academic_year_code,
+//                'param_2' => $this->_studentModel->block_code,
+//                'param_3' => $params['accountSubHead'],
+//                'param_4' => $this->_studentModel->course_code,
+//                'param_5' => $this->_studentModel->father_name,
+//                'param_8' => Transaction::PORTAL_SDMIS
+//            ];
+//            
+//            $this->obj->referenceNo = $orderId;
+//            $this->obj->amount = (int)$amount;
+//            $this->_encryptIciciRequest();
+            $this->_saveLogTransaction($transactionId, $requestedParams);    
+            return $this->renderPartial('icici-redirect', [
+                        'action' => Yii::$app->params['icici']['url'],
+                        'paramList' => $this->obj->postData
+		]);
         }
 
         if($this->integration === self::GATEWAY_CSC){
             if (empty($params['csc'])) {
                 throw new AppException("Oops CSC Id can not be blank.");
             }
-            $requestedParams = [
+            
+            $requestedParams = $this->_setCSCRequestedParams($orderId, $amount, $accountSubHead);
+//            $requestedParams = [
+//                'csc_id' => $params['csc'],
+//                'merchant_receipt_no' => $orderId,
+//                'txn_amount' => $amount,
+//                'return_url' => $this->obj->surlFee,
+//                'cancel_url' => $this->obj->furlFee,
+//                'product_id' => $this->obj->productId,
+//                'merchant_txn' => $orderId,
+//                'productinfo' => $this->appModule,
+//                'param_1' => $this->_studentModel->academic_year_code,
+//                'param_2' => $this->_studentModel->block_code,
+//                'param_3' => $params['accountSubHead'],
+//                'param_4' => $this->_studentModel->course_code,
+//                'param_5' => $this->_studentModel->father_name,
+//                'param_8' => Transaction::PORTAL_SDMIS
+//            ];
+//            
+//            if (!empty($requestedParams['onDemandData'])) {
+//                unset($requestedParams['onDemandData']);
+//            }
+//            if (!empty($requestedParams['productinfo'])) {
+//                unset($requestedParams['productinfo']);
+//            }
+//            $this->obj->set_params($requestedParams);
+//            $encText = $this->obj->get_parameter_string();
+//            $frac = $this->obj->get_fraction();
+            $this->_saveLogTransaction($transactionId, $requestedParams);
+            return $this->renderPartial('csc-redirect', [
+                'encText' => $encText,
+                'frac' => $frac
+            ]);
+
+        }
+
+        // echo $this->integration;die;
+        if($this->integration === self::GATEWAY_SABPAISA) {
+            $requestedParams = $this->_setBOIRequestedParams($orderId, $amount, $accountSubHead);
+//            $requestedParams = [
+//                "payerName" => $this->_studentModel->name,
+//                // "payerEmail" => $this->_studentModel->email,
+//                // "payerMobile" => $this->_studentModel->mobile_no,
+//                "payerEmail" => "",
+//                "payerMobile" => "",
+//                "clientTxnId" => $orderId,
+//                "amount" => $amount,
+//                "amountType" => "INR",
+//                'udf1' => $this->_studentModel->academic_year_code,
+//                'udf2' => $this->_studentModel->block_code,
+//                'udf3' => $params['accountSubHead'],
+//                'udf4' => $this->_studentModel->course_code,
+//                'udf5' => $this->_studentModel->father_name,
+//                "udf6" => $this->appModule,
+//                "udf7" => $this->paymentMethod,
+//                "udf8" => Transaction::PORTAL_SDMIS,
+//                "udf9" => "",
+//                "udf10" => "",
+//                "udf11" => "",
+//                "udf12" => "",
+//                "udf13" => "",
+//                "udf14" => "",
+//                "udf15" => "",
+//                "udf16" => "",
+//                "udf18" => "",
+//                "udf19" => "",
+//                "udf20" => "",
+//                "channelId" => "W",
+//                "programId" => "",
+//                "mcc" => "",
+//                "transDate" => date('Y-m-d H:i:s')
+//            ];
+//            
+//            $this->obj->set_params($requestedParams);
+//            $encData = $this->obj->get_parameter_string();
+            $this->_saveLogTransaction($transactionId, $requestedParams);
+            return $this->renderPartial('sab-paisa-redirect', [
+                'encData' => $encData,
+                'clientCode' => Yii::$app->params['sabpaisa'][$this->paymentMethod]['clientCode'],
+                'action' => Yii::$app->params['sabpaisa']['url']
+            ]);
+        }
+       
+
+        // clear session information
+//        $this->clearTransaction();
+//        $this->setTransaction([
+//            'transactionId' => $orderId
+//        ]);
+
+
+//        if ($this->integration === self::GATEWAY_PAYU) {
+//            $requestedParams['key'] = $this->obj->merchantKey;
+//            $hash = $this->obj->hashSalt($requestedParams);
+//            $requestedParams['hash'] = $hash;
+//            $requestedParams['surl'] = Yii::$app->params['rootHttpPath'] . '/payment/payu/success';
+//            $requestedParams['furl'] = Yii::$app->params['rootHttpPath'] . '/payment/payu/failed';
+//            if (!empty($requestedParams['onDemandData'])) {
+//                unset($requestedParams['onDemandData']);
+//            }
+//
+//            return $this->renderPartial('payu-redirect', [
+//                        'action' => Yii::$app->params['payu']['url'] . '/_payment',
+//                        'paramList' => $requestedParams
+//            ]);
+//        }        
+//
+//        if ($this->integration === self::GATEWAY_ICICI) {
+//                $this->obj->referenceNo = $orderId;
+//                $this->obj->amount = (int)$amount;
+//                $this->_encryptIciciRequest();
+//                
+//            return $this->renderPartial('icici-redirect', [
+//                        'action' => Yii::$app->params['icici']['url'],
+//                        'paramList' => $this->obj->postData
+//		]);
+//                    
+//        }
+//        if ($this->integration === self::GATEWAY_CSC) {
+//            if (!empty($requestedParams['onDemandData'])) {
+//                unset($requestedParams['onDemandData']);
+//            }
+//            if (!empty($requestedParams['productinfo'])) {
+//                unset($requestedParams['productinfo']);
+//            }
+//            $this->obj->set_params($requestedParams);
+//            $encText = $this->obj->get_parameter_string();
+//            $frac = $this->obj->get_fraction();
+//            return $this->renderPartial('csc-redirect', [
+//                'encText' => $encText,
+//                'frac' => $frac
+//            ]);
+//        }
+//
+//        if ($this->integration === self::GATEWAY_SABPAISA) {     
+//            $this->obj->set_params($requestedParams);
+//            $encData = $this->obj->get_parameter_string();
+//            return $this->renderPartial('sab-paisa-redirect', [
+//                'encData' => $encData,
+//                'clientCode' => Yii::$app->params['sabpaisa'][$this->paymentMethod]['clientCode'],
+//                'action' => Yii::$app->params['sabpaisa']['url']
+//            ]);
+//        }
+    }
+    
+    private function _saveLogTransaction($transactionId, $requestedParams){
+        // Requested Data dump on transaction details Table
+        $logParams = [
+            'transaction_id' => $transactionId,
+            'status' => Transaction::TYPE_STATUS_FOR_CREATED,
+            'request' => \yii\helpers\Json::encode($requestedParams)
+        ];
+       $this->logTransactionId = (new \common\models\LogTransaction)->createLogTransaction($logParams);
+    }
+    
+    private function _setPayURequestedParams($orderId, $amount, $accountSubHead){
+         $requestedParams = [
+                'txnid' => $orderId,
+                'amount' => $amount,
+                'productinfo' => $this->appModule,
+                'firstname' => $this->_studentModel->name,
+                'udf1' => $this->_studentModel->academic_year_code . '-'. $this->_studentModel->block_code,
+                'udf2' => $accountSubHead,
+                'udf3' => $this->_studentModel->course_code,
+                'udf4' => $this->_studentModel->father_name,
+                'udf5' => Transaction::PORTAL_SDMIS
+            ];
+            
+            $requestedParams['key'] = $this->obj->merchantKey;
+            $hash = $this->obj->hashSalt($requestedParams);
+            $requestedParams['hash'] = $hash;
+            $requestedParams['surl'] = Yii::$app->params['rootHttpPath'] . '/payment/payu/success';
+            $requestedParams['furl'] = Yii::$app->params['rootHttpPath'] . '/payment/payu/failed';
+            if (!empty($requestedParams['onDemandData'])) {
+                unset($requestedParams['onDemandData']);
+            }
+            return $requestedParams;
+    }
+    
+    private function _setICICIRequestedParams($orderId, $amount, $accountSubHead){
+        $requestedParams = [
+                'referenceno' => $orderId,
+                'txn_amount' => $amount,
+                'returnurl' => $this->obj->response,
+                'productinfo' => $this->appModule,
+                'firstname' => $this->_studentModel->name,
+                'param_1' => $this->_studentModel->academic_year_code.'-'.$this->_studentModel->block_code,
+                'param_2' => $accountSubHead,
+                'param_3' => $this->_studentModel->course_code,
+                'param_4' => $this->_studentModel->father_name,
+                'param_5' => Transaction::PORTAL_SDMIS
+            ];
+            
+            $this->obj->referenceNo = $orderId;
+            $this->obj->amount = (int)$amount;
+            $this->_encryptIciciRequest();
+    }
+    
+    private function _setCSCRequestedParams($orderId, $amount, $accountSubHead){
+        $requestedParams = [
                 'csc_id' => $params['csc'],
                 'merchant_receipt_no' => $orderId,
                 'txn_amount' => $amount,
@@ -282,17 +547,26 @@ class BasePaymentController extends \frontend\controllers\AppController
                 'product_id' => $this->obj->productId,
                 'merchant_txn' => $orderId,
                 'productinfo' => $this->appModule,
-                'param_1' => $this->_studentModel->name,
-                'param_2' => $this->_studentModel->stream_code,
+                'param_1' => $this->_studentModel->academic_year_code .'-'.$this->_studentModel->block_code,
+                'param_2' => $accountSubHead,
                 'param_3' => $this->_studentModel->course_code,
                 'param_4' => $this->_studentModel->father_name,
-                'param_8' => Transaction::PORTAL_SDMIS
+                'param_5' => Transaction::PORTAL_SDMIS
             ];
-        }
-
-        // echo $this->integration;die;
-        if($this->integration === self::GATEWAY_SABPAISA) {
-            $requestedParams = [
+            
+            if (!empty($requestedParams['onDemandData'])) {
+                unset($requestedParams['onDemandData']);
+            }
+            if (!empty($requestedParams['productinfo'])) {
+                unset($requestedParams['productinfo']);
+            }
+            $this->obj->set_params($requestedParams);
+            $encText = $this->obj->get_parameter_string();
+            $frac = $this->obj->get_fraction();
+    }
+    
+    private function _setBOIRequestedParams($orderId, $amount, $accountSubHead){
+        $requestedParams = [
                 "payerName" => $this->_studentModel->name,
                 // "payerEmail" => $this->_studentModel->email,
                 // "payerMobile" => $this->_studentModel->mobile_no,
@@ -301,14 +575,13 @@ class BasePaymentController extends \frontend\controllers\AppController
                 "clientTxnId" => $orderId,
                 "amount" => $amount,
                 "amountType" => "INR",
-                'udf1' => $this->_studentModel->stream_code,
-                'udf2' => $this->_studentModel->course_code,
-                'udf3' => $this->_studentModel->father_name,
-                'udf4' => $this->_studentModel->academic_year_code,
-                'udf5' => $this->_studentModel->block_code,
+                'udf1' => $this->_studentModel->academic_year_code .'-'.$this->_studentModel->block_code,
+                'udf2' => $accountSubHead,
+                'udf3' => $this->_studentModel->course_code,
+                'udf4' => $this->_studentModel->father_name,
+                 "udf5" => Transaction::PORTAL_SDMIS,
                 "udf6" => $this->appModule,
                 "udf7" => $this->paymentMethod,
-                "udf8" => Transaction::PORTAL_SDMIS,
                 "udf9" => "",
                 "udf10" => "",
                 "udf11" => "",
@@ -325,85 +598,9 @@ class BasePaymentController extends \frontend\controllers\AppController
                 "mcc" => "",
                 "transDate" => date('Y-m-d H:i:s')
             ];
-        }
-        // echo '<pre>'; print_r($requestedParams);//die;
-        if ($this->appModule === StudentFee::MODULE_ONDEMAND_BOOK) {
-            $studentFeeModel = StudentFee::findById($studentFeeId, [
-                'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
-            ]);
-            $ondemandData = Yii::$app->session->get($this->studentId . '-' . \common\models\ExamOnDemand::TYPE_ONDEMAND_BOOK . '-data');
-            if(empty($ondemandData)){
-                throw new AppException('Sorry, No On Demand subject data found please re-apply.');
-            }
-            $studentFeeModel->other_details = \yii\helpers\Json::encode($ondemandData);
-            $studentFeeModel->save(true, ['other_details']);
-        }
-        // Requested Data dump on transaction details Table
-        $detailParams = [
-            'transaction_id' => $transactionId,
-            'request_data' => \yii\helpers\Json::encode($requestedParams)
-        ];
-        (new \common\models\TransactionDetail)->createTransactionDetails($detailParams);
-
-        // clear session information
-        $this->clearTransaction();
-        $this->setTransaction([
-            'transactionId' => $orderId
-        ]);
-
-
-        if ($this->integration === self::GATEWAY_PAYU) {
-            $requestedParams['key'] = $this->obj->merchantKey;
-            $hash = $this->obj->hashSalt($requestedParams);
-            $requestedParams['hash'] = $hash;
-            $requestedParams['surl'] = Yii::$app->params['rootHttpPath'] . '/payment/payu/success';
-            $requestedParams['furl'] = Yii::$app->params['rootHttpPath'] . '/payment/payu/failed';
-            if (!empty($requestedParams['onDemandData'])) {
-                unset($requestedParams['onDemandData']);
-            }
-
-            return $this->renderPartial('payu-redirect', [
-                        'action' => Yii::$app->params['payu']['url'] . '/_payment',
-                        'paramList' => $requestedParams
-            ]);
-        }        
-
-        if ($this->integration === self::GATEWAY_ICICI) {
-                $this->obj->referenceNo = $orderId;
-                $this->obj->amount = (int)$amount;
-                $this->_encryptIciciRequest();
-                
-            return $this->renderPartial('icici-redirect', [
-                        'action' => Yii::$app->params['icici']['url'],
-                        'paramList' => $this->obj->postData
-		]);
-                    
-        }
-        if ($this->integration === self::GATEWAY_CSC) {
-            if (!empty($requestedParams['onDemandData'])) {
-                unset($requestedParams['onDemandData']);
-            }
-            if (!empty($requestedParams['productinfo'])) {
-                unset($requestedParams['productinfo']);
-            }
-            $this->obj->set_params($requestedParams);
-            $encText = $this->obj->get_parameter_string();
-            $frac = $this->obj->get_fraction();
-            return $this->renderPartial('csc-redirect', [
-                'encText' => $encText,
-                'frac' => $frac
-            ]);
-        }
-
-        if ($this->integration === self::GATEWAY_SABPAISA) {     
+            
             $this->obj->set_params($requestedParams);
             $encData = $this->obj->get_parameter_string();
-            return $this->renderPartial('sab-paisa-redirect', [
-                'encData' => $encData,
-                'clientCode' => Yii::$app->params['sabpaisa'][$this->paymentMethod]['clientCode'],
-                'action' => Yii::$app->params['sabpaisa']['url']
-            ]);
-        }
     }
 
     private function __responseTransaction($transactionId, $status, $responseParams = [])
@@ -416,7 +613,7 @@ class BasePaymentController extends \frontend\controllers\AppController
             throw new AppException("Oops! We are unable to process this payment due to invalid response from payment gateway.");
         }
 
-        $transaction = \Yii::$app->db->beginTransaction();
+       // $transaction = \Yii::$app->db->beginTransaction();
 
         try {
 
@@ -447,20 +644,35 @@ class BasePaymentController extends \frontend\controllers\AppController
                 $transactionModel->failed_msg = !empty($responseParams['status']) ? $responseParams['status'] : NULL;
             }
             if ($transactionModel->save()) {
-                $transactionDetails = \common\models\TransactionDetail::findByTransactionId($transactionModel->id, [
+                $logTransaction = \common\models\LogTransaction::findByTransactionId($this->logTransactionId, [
                             'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
                 ]);
-
-                if ($transactionDetails !== null) {
+                 if ($logTransaction !== null) {
                     $responseData = \yii\helpers\Json::encode($responseParams);
                     if (empty($responseData)) {
                         $responseData = serialize($responseParams);
                     }
-                    $transactionDetails->response_data = $responseData;
-                    $transactionDetails->save(true, ['response_data']);
+                    $logTransaction->response_amount = $transactionModel->response_amount;
+                    $logTransaction->response = $responseData;
+                    $logTransaction->gateway_id = $transactionModel->gateway_id;
+                    $logTransaction->save();
                 }
 
-                $transaction->commit();
+               // $transaction->commit()
+//                $transactionDetails = \common\models\TransactionDetail::findByTransactionId($transactionModel->id, [
+//                            'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
+//                ]);
+//
+//                if ($transactionDetails !== null) {
+//                    $responseData = \yii\helpers\Json::encode($responseParams);
+//                    if (empty($responseData)) {
+//                        $responseData = serialize($responseParams);
+//                    }
+//                    $transactionDetails->response_data = $responseData;
+//                    $transactionDetails->save(true, ['response_data']);
+//                }
+
+               // $transaction->commit();
                 if ($transactionModel->status == Transaction::TYPE_STATUS_PAID) {
                     //After Success Payment Perform some action
                     Transaction::processAfterTransaction($transactionModel->student_id, $transactionModel->id);
@@ -470,7 +682,7 @@ class BasePaymentController extends \frontend\controllers\AppController
             $this->clearTransaction();
         }
         catch (Exception $ex) {
-            $transaction->rollBack();
+           // $transaction->rollBack();
             $this->clearTransaction();
             throw new AppException("Oops! During payment gateway raise error. Please find below error :<br/><br/>" . $ex->getMessage());
         }
@@ -535,20 +747,33 @@ class BasePaymentController extends \frontend\controllers\AppController
 
             $transactionModel->status = $transStatus;
             if ($transactionModel->save()) {
-                $transactionDetails = \common\models\TransactionDetail::findByTransactionId($transactionModel->id, [
+                $logTransaction = \common\models\LogTransaction::findByTransactionId($this->logTransactionId, [
                             'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
                 ]);
-
-                if ($transactionDetails !== null) {
+                 if ($logTransaction !== null) {
                     $responseData = \yii\helpers\Json::encode($responseParams);
                     if (empty($responseData)) {
                         $responseData = serialize($responseParams);
                     }
-                    $transactionDetails->response_data = $responseData;
-                    $transactionDetails->save(true, ['response_data']);
+                    $logTransaction->response_amount = $transactionModel->response_amount;
+                    $logTransaction->response = $responseData;
+                    $logTransaction->gateway_id = $transactionModel->gateway_id;
+                    $logTransaction->save();
                 }
-
-                $transaction->commit();
+//                $transactionDetails = \common\models\TransactionDetail::findByTransactionId($transactionModel->id, [
+//                            'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
+//                ]);
+//
+//                if ($transactionDetails !== null) {
+//                    $responseData = \yii\helpers\Json::encode($responseParams);
+//                    if (empty($responseData)) {
+//                        $responseData = serialize($responseParams);
+//                    }
+//                    $transactionDetails->response_data = $responseData;
+//                    $transactionDetails->save(true, ['response_data']);
+//                }
+//
+//                $transaction->commit();
                 if ($transactionModel->status == Transaction::TYPE_STATUS_PAID) {
                     //After Success Payment Perform some action
                     Transaction::processAfterTransaction($transactionModel->student_id, $transactionModel->id);
@@ -566,6 +791,10 @@ class BasePaymentController extends \frontend\controllers\AppController
 
     protected function _validateAdmission()
     {
+        if (empty($this->_studentModel->regional_code)) {
+            throw new AppException('Oops!! Regional Center can\'t be blank, kindly fill the form correctly');
+        }
+
         if (in_array($this->_studentModel->stream_code, [Stream::STREAM_1CODE, Stream::STREAM_2CODE, Stream::STREAM_5CODE])) {
             \common\models\StudentStudyCenter::checkStudyCenterSeats($this->studentId, $this->_studentModel->stream_code, $this->_studentModel->block_code, $this->_studentModel->academic_year_code);
         }
@@ -573,11 +802,7 @@ class BasePaymentController extends \frontend\controllers\AppController
         if (in_array($this->_studentModel->stream_code, [Stream::STREAM_3CODE, Stream::STREAM_4CODE])) {
             \common\models\StudentExamOndemand::checkStudentExamSubjects($this->studentId);
         }
-
-        if (empty($this->_studentModel->regional_code)) {
-            throw new AppException('Oops!! Regional Center can\'t be blank, kindly fill the form correctly');
-        }
-
+       
         if (in_array($this->_studentModel->stream_code, [Stream::STREAM_1CODE, Stream::STREAM_2CODE, Stream::STREAM_5CODE]) && $this->_studentModel->is_special_category !== Student::SPECIAL_CATEGORY_NEPIA) {
             \common\models\StudentStudyCenter::checkStudyCenterData();
         }
@@ -721,16 +946,50 @@ class BasePaymentController extends \frontend\controllers\AppController
         return [];
     }
 
+    protected function getFeesData(){
+         if ($this->appModule === StudentFee::MODULE_REGISTRATION) {
+            $this->_validateAdmission();
+            $data = $this->getStudentFeeIdAndAmount($this->appModule);
+        }
+        elseif ($this->appModule === StudentFee::MODULE_SHORT_FEE) {
+            $data = $this->getStudentFeeIdAndAmount($this->appModule);
+        }
+        elseif ($this->appModule === StudentFee::MODULE_ONDEMAND_BOOK) {
+            $data = $this->getOndemandFeeData();
+        }
+        elseif ($this->appModule === StudentFee::MODULE_E_SERVICES) {
+            $data = $this->getEserviceFeeData();
+//            $data = $eserviceData['fees'];
+//            if(!empty($eserviceData['inr'])){
+//                $data = $this->setParametersForInr($eserviceFee);
+//            }
+            //return $this->__initTransaction($eserviceData['student_fee_id'], $eserviceFee, $this->appModule, ['csc' => $csc,'accountSubHead' => $data['account_sub_head']]);
+        }
+        elseif ($this->appModule === StudentFee::MODULE_RESULT_CORRECTION) {
+            $data = $this->getCorrectionFeeData();
+        }
+        elseif ($this->appModule === StudentFee::MODULE_EXAM_FEE) {
+            $data = $this->getPublicExmaFeeData();
+        }
+        elseif ($this->appModule === StudentFee::MODULE_RECHECK_FEE) {
+            $data = $this->getRecheckFeeData();
+        }
+        elseif ($this->appModule === StudentFee::MODULE_TMA_FEE) {
+            $data = $this->getTmaFeeData();
+        }
+        return $data;
+    }
+    
     protected function getStudentFeeIdAndAmount($appModule)
     {
-        if($this->appModule == 'REGISTRATION'){
-            $student = Student::findById($this->studentId);
-            if($student['admission_type'] == Student::ADMISSION_TYPE_DOMESTIC){
-                $result = \common\models\StudentFee::calculateStudentFees($this->studentId);
-            }elseif($student['admission_type'] == Student::ADMISSION_TYPE_FOREIGN){
-                $result = \common\models\StudentFee::calculateInternationalStudentFees($this->studentId);
-            }
-        }
+//        if($this->appModule == 'REGISTRATION'){
+//            $student = Student::findById($this->studentId);
+//            if($student['admission_type'] == Student::ADMISSION_TYPE_DOMESTIC){
+//                $result = \common\models\StudentFee::calculateStudentFees($this->studentId);
+//            }elseif($student['admission_type'] == Student::ADMISSION_TYPE_FOREIGN){
+//                $result = \common\models\StudentFee::calculateInternationalStudentFees($this->studentId);
+//            }
+//        }
         
         $model = StudentFee::findByStudentId($this->studentId, [
             'module' => $appModule,
@@ -777,6 +1036,10 @@ class BasePaymentController extends \frontend\controllers\AppController
         if (!empty(Yii::$app->session['eserviceParams']) && empty($this->postParams)) {
             $params = Yii::$app->session['eserviceParams'];
             $this->paymentMethod = $params['payment_method'];
+            $studentFeeModel = StudentFee::findById($params['student_fee_id']);
+            $params['total_fee'] = $params['fees'];
+            $params['id'] = $params['student_fee_id'];
+            $params['account_sub_head'] = $studentFeeModel['account_sub_head'];
             return $params;
         }
         else {
@@ -785,8 +1048,9 @@ class BasePaymentController extends \frontend\controllers\AppController
                 throw new AppException('Oops someting went wrong while processing change detail fee.');
             }
             return [
-                'student_fee_id' => $studentFeeModel['id'],
-                'fees' => $studentFeeModel['total_fee']
+                'id' => $studentFeeModel['id'],
+                'total_fee' => $studentFeeModel['total_fee'],
+                'account_sub_head' => $studentFeeModel['account_sub_head'],
             ];
         }
     }
@@ -796,6 +1060,10 @@ class BasePaymentController extends \frontend\controllers\AppController
         if (!empty(Yii::$app->session['resultCorrectionParams']) && empty($this->postParams)) {
             $params = Yii::$app->session['resultCorrectionParams'];
             $this->paymentMethod = $params['payment_method'];
+           $studentFeeModel = StudentFee::findById($params['student_fee_id']);
+            $params['total_fee'] = $params['fees'];
+            $params['id'] = $params['student_fee_id'];
+            $params['account_sub_head'] = $studentFeeModel['account_sub_head'];
             return $params;
         }
         else {
@@ -804,8 +1072,9 @@ class BasePaymentController extends \frontend\controllers\AppController
                 throw new AppException('Oops someting went wrong while processing change detail fee.');
             }
             return [
-                'student_fee_id' => $studentFeeModel['id'],
-                'fees' => $studentFeeModel['total_fee']
+                'id' => $studentFeeModel['id'],
+                'total_fee' => $studentFeeModel['total_fee'],
+                'account_sub_head' => $studentFeeModel['account_sub_head'],
             ];
         }
     }
