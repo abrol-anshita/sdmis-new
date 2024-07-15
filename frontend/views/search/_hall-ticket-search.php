@@ -9,12 +9,13 @@ $this->title = 'Hall Ticket';
 
 //$activeExamBlock = \common\models\BlockDate::getActiveExamBlock(Stream::STREAM_1CODE);
 ?>
-
+<?= $this->render('@common/views/google-re-captcha/google-re-captcha.php') ?>
 <div class="page-bodySection">   
     <?= $this->render('/layouts/partials/flash-message.php') ?>
     <?php
     $form = ActiveForm::begin([
                 'id' => 'hallticket-form',
+                'class'=>'js-google-re-captcha',
                 'options' => [
                     'autocomplete' => 'off'
     ]]);
@@ -46,6 +47,8 @@ $this->title = 'Hall Ticket';
                             ], ['class' => 'chzn-search chznSearchSingle']
                     )->label('<span class="is__form__label--title">Hall Ticket Type</span>');
             ?>
+            <!-- recaptcha-token -->
+            <?php echo Html::activeHiddenInput($model, 'google_recapcha_response',['id' => 'google_recapcha_response']) ?>
 
             <?= Html::submitButton('Submit', ['class' => 'button blue button--small button--block button--radius', 'name' => 'search-button']) ?>
            

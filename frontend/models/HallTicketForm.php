@@ -34,7 +34,23 @@ class HallTicketForm extends \yii\base\Model
     const HALL_TICKET_URL = "https://examsapi.nios.ac.in/v1/student/index";
     const FA_HALL_TICKET_URL = "https://examsapi.nios.ac.in/v1/student/fa-hall-ticket";
     const CENTER_DATA_URL = "https://examsapi.nios.ac.in/v1/exam-center/get";
+    public $google_recapcha_response;
+    
+    /**
+     * {@inheritdoc}
+     */
+     public function beforeValidate()
+    {
+        //Verify Re-Captcha only for Production Environments
+        if (!\components\Helper::isDevlopmentApplication()) {
+            $googleValidation = $this->validateGoogleReCaptcha($this->google_recapcha_response);
+            if(!$googleValidation){
+                return false;
+            }
+        }
 
+        return parent::beforeValidate();
+    }
     /**
      * {@inheritdoc}
      */
