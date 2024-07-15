@@ -118,9 +118,19 @@ class Stream extends BaseStream
                    continue;
                }
             }
-            if (isset($params['showBlock']) && $params['showBlock'] && $list['code'] == self::STREAM_1CODE) {
-                $stream[Block::STREAM_1BLOCK_1_CODE] = $list['name'] . '- Block 1';
-                $stream[Block::STREAM_1BLOCK_2_CODE] = $list['name'] . '- Block 2';
+            if (isset($params['showBlock']) && $params['showBlock'] && in_array($list['code'],[self::STREAM_1CODE, self::STREAM_3CODE, self::STREAM_4CODE])) {
+                if($list['code'] == self::STREAM_1CODE){
+                    $stream[Block::STREAM_1BLOCK_1_CODE] = $list['name'] . '- Block 1';
+                    $stream[Block::STREAM_1BLOCK_2_CODE] = $list['name'] . '- Block 2';
+                }
+                if ($list['code'] == self::STREAM_3CODE) {
+                    $stream[Block::STREAM_3BLOCK_1_CODE] = $list['name'] . '- Block 1';
+                    $stream[Block::STREAM_3BLOCK_2_CODE] = $list['name'] . '- Block 2';
+                }
+                if ($list['code'] == self::STREAM_4CODE) {
+                    $stream[Block::STREAM_4BLOCK_1_CODE] = $list['name'] . '- Block 1';
+                    $stream[Block::STREAM_4BLOCK_2_CODE] = $list['name'] . '- Block 2';
+                }
             }
             else {
                 $stream[$list['code']] = $list['name'];
