@@ -197,11 +197,13 @@ class PgWebhook extends BasePgWebhook
             }
 
             $transactionModel = Transaction::findByTransactionId($responseTransactionId, [
-                'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
+                'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT,
+                'notPayStatus' => Transaction::TYPE_STATUS_PAID
             ]);
 
             $bulkTransactionModel = BulkTransaction::findByTransactionId($responseTransactionId, [
-                'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
+                'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT,
+                'notPayStatus' => Transaction::TYPE_STATUS_PAID
             ]);
     
             if (empty($transactionModel) && empty($bulkTransactionModel)) {
