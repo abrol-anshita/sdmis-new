@@ -118,7 +118,7 @@ class BasePaymentController extends \frontend\controllers\AppController
         $responseTransactionId = null;
         $sessionTransaction = $this->getTransaction();
         try {
-            $responseTransactionId = $this->_setResponseTransactionId();
+            $responseTransactionId = $this->_setResponseTransactionId($postParams);
             if (!empty($sessionTransaction) && $responseTransactionId !== $sessionTransaction['transactionId']) {
                     throw new AppException("Oops! We are unable to process this payment due to invalid response from payment gateway.");
             }
@@ -143,7 +143,7 @@ class BasePaymentController extends \frontend\controllers\AppController
     }
     
     
-    private function _setResponseTransactionId(){
+    private function _setResponseTransactionId($postParams){
         if ($this->integration === self::GATEWAY_PAYU) {
             $responseTransactionId = isset($postParams["txnid"]) ? $postParams["txnid"] : null;
         } elseif ($this->integration === self::GATEWAY_CSC) {
@@ -162,7 +162,7 @@ class BasePaymentController extends \frontend\controllers\AppController
         $responseTransactionId = null;
         $sessionTransaction = $this->getTransaction();
         try {
-            $responseTransactionId = $this->_setResponseTransactionId();
+            $responseTransactionId = $this->_setResponseTransactionId($postParams);
             if (!empty($sessionTransaction) && $responseTransactionId !== $sessionTransaction['transactionId']) {
                 throw new AppException("Oops! We are unable to process this payment due to invalid response from payment gateway.");
             }
