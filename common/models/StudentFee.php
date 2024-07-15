@@ -1623,7 +1623,9 @@ class StudentFee extends BaseStudentFee
             }
         }
         $list['examFees'] = $total;
+        $list['total_fee'] = $data['total_fee'];
         $list['id'] = $data['id'];
+        $list['account_sub_head'] = $data['account_sub_head'];
         return $list;
     }
 
@@ -1909,6 +1911,8 @@ class StudentFee extends BaseStudentFee
         }
         $list['examFees'] = $total;
         $list['id'] = $data['id'];
+        $list['account_sub_head'] = $data['account_sub_head'];
+        $list['total_fee'] = $data['total_fee'];
         return $list;
     }
 
@@ -1924,7 +1928,7 @@ class StudentFee extends BaseStudentFee
         $feeDetails = StudentFeeDetail::findByStudentFeesId($data['id'], [
             'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
         ]);
-        $list['totalFees'] = $data['total_fee'];
+        $list['total_fee'] = $data['total_fee'];
         $total = 0;
         foreach ($feeDetails as $key => $value) {
             if ($value['component_type'] == FeeDetail::APPLICATION_FORM_FEE) {
@@ -1935,6 +1939,7 @@ class StudentFee extends BaseStudentFee
         }
         $list['examFees'] = $total;
         $list['id'] = $data['id'];
+        $list['account_sub_head'] = $data['acccount_sub_head'];
         return $list;
     }
 
@@ -2031,6 +2036,8 @@ class StudentFee extends BaseStudentFee
             }
         }
         $list['tmaFees'] = $total;
+        $list['total_fee'] = $data['total_fee'];;
+        $list['account_sub_head'] = $data['account_sub_head'];
         $list['id'] = $data['id'];
         return $list;
     }

@@ -132,6 +132,7 @@ class Transaction extends BaseTransaction
                     $logTransaction = new \common\models\LogTransaction();
                     $logTransaction->gateway_id = (string)$this->gateway_id;
                     $logTransaction->transaction_id = $this->id;
+                    $logTransaction->request = $changedAttributes['request'] ?? $this->request;
                     $logTransaction->response_amount = $changedAttributes['response_amount'] ?? $this->response_amount;
                     $logTransaction->status = $changedAttributes['status'] ?? $this->status;
                     $logTransaction->response = $changedAttributes['response'] ?? $this->response;
@@ -338,7 +339,7 @@ class Transaction extends BaseTransaction
                 return false;
             }
         } catch (\Exception$ex) {
-            echo $ex->getMessage();die;die;
+            echo $ex->getMessage();die;
             return false;
         }
         return $model->id;
@@ -1415,13 +1416,14 @@ class Transaction extends BaseTransaction
                     $odeData = !empty($requestedData['onDemandData']) ? $requestedData['onDemandData'] : [];
                 } elseif (!empty($studentFeesModel->other_details)) {
                     $odeData = \yii\helpers\Json::decode($studentFeesModel->other_details);
-                } else {
-                    $transactionDetailModel = TransactionDetail::findByTransactionId($transactionId);
-                    if (!empty($transactionDetailModel)) {
-                        $transactionData = \yii\helpers\Json::decode($transactionDetailModel['request_data'], true);
-                        $odeData = !empty($transactionData['onDemandData']) ? $transactionData['onDemandData'] : [];
-                    }
-                }
+                 } 
+//                else {
+//                    $transactionDetailModel = TransactionDetail::findByTransactionId($transactionId);
+//                    if (!empty($transactionDetailModel)) {
+//                        $transactionData = \yii\helpers\Json::decode($transactionDetailModel['request_data'], true);
+//                        $odeData = !empty($transactionData['onDemandData']) ? $transactionData['onDemandData'] : [];
+//                    }
+//                }
                 if (!empty($odeData)) {
                     // add record in examOnDemand
                     \common\models\ExamOnDemand::addReappearRecord($studentId, $odeData);
