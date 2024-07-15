@@ -233,6 +233,9 @@ $params = $encrypt->getData();
                 <tr>
                     <td align="center" style="padding-bottom:2mm; text-align:center; font-size:13pt; font-weight:bold; color:#000">Important Instructions</td>
                 </tr>
+                <tr>
+                    <td align="center" style="padding-bottom:2mm; font-size:8pt; font-weight:bold; color:#000">NOTE:- PLEASE CONTACT YOUR THEORY EXAM CENTRE FOR YOUR PRACTICAL EXAM DATE AND TIME ON THE DAY OF THEORY EXAM. NO SEPARATE HALL TICKET WILL BE ISSUED FOR PRACTICAL EXAM.</td>
+                </tr>
             <!--    <tr>
                   <td style="padding-bottom:4mm;"><table  cellspacing="0" style="width:100%;">
                       <tr>
