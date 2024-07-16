@@ -13,8 +13,8 @@ use common\models\base\ResultStats as BaseResultStats;
 class ResultStats extends BaseResultStats
 {
 
-    const EXAM_TYPE_PUBLIC = 1;
-    const EXAM_TYPE_ONDEMAND = 2;
+    const EXAM_TYPE_PUBLIC = 2;
+    const EXAM_TYPE_ONDEMAND = 1;
 
     /**
      * @inheritdoc
