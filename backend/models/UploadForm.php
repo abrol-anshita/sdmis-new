@@ -35,7 +35,7 @@ class UploadForm extends \yii\base\Model
     {
         return [
             [['course_code','hash_password'], 'required'],
-            [['file'], 'file', 'extensions' => 'pdf', 'maxSize' => 5242880, 'tooBig'=>'The file size is too big. its size cannot exceed 5 mb.'],
+            [['file'], 'file', 'extensions' => 'pdf', 'maxSize' => 31457280, 'tooBig'=>'The file size is too big. its size cannot exceed 30 mb.'],
             [['subject_id', 'course_code'], 'integer'],
             [['subjects','hash_password'], 'safe']
         ];
