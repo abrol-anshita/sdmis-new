@@ -2106,7 +2106,7 @@ class StudentController extends \backend\controllers\AdminController
     
     public function actionBulkPayment()
     {
-        throw new \components\exceptions\AppException('Temporarily closed');
+        // throw new \components\exceptions\AppException('Temporarily closed');
         if (!Yii::$app->user->can(AuthItem::BULK_PAYMENT)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
