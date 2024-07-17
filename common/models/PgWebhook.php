@@ -126,7 +126,7 @@ class PgWebhook extends BasePgWebhook
         }
 
         if (isset($params['joinTransaction'])) {
-            $modelAQ->{$params['joinTransaction']}('transaction', 'transaction.id = pg_webhook.transaction_id');
+            $modelAQ->{$params['joinTransaction']}('transaction', 'transaction.transaction_id = pg_webhook.transaction_id');
             if (isset($params['inPayStatus'])) {
                 $modelAQ->andWhere(['IN', 'transaction.status', $params['inPayStatus']]);
             }
