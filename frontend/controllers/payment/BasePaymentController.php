@@ -975,14 +975,14 @@ class BasePaymentController extends \frontend\controllers\AppController
     
     protected function getStudentFeeIdAndAmount($appModule)
     {
-//        if($this->appModule == 'REGISTRATION'){
-//            $student = Student::findById($this->studentId);
-//            if($student['admission_type'] == Student::ADMISSION_TYPE_DOMESTIC){
-//                $result = \common\models\StudentFee::calculateStudentFees($this->studentId);
-//            }elseif($student['admission_type'] == Student::ADMISSION_TYPE_FOREIGN){
-//                $result = \common\models\StudentFee::calculateInternationalStudentFees($this->studentId);
-//            }
-//        }
+        if($this->appModule == 'REGISTRATION'){
+            $student = Student::findById($this->studentId);
+            if($student['admission_type'] == Student::ADMISSION_TYPE_DOMESTIC){
+                $result = \common\models\StudentFee::calculateStudentFees($this->studentId);
+            }elseif($student['admission_type'] == Student::ADMISSION_TYPE_FOREIGN){
+                $result = \common\models\StudentFee::calculateInternationalStudentFees($this->studentId);
+            }
+        }
         
         $model = StudentFee::findByStudentId($this->studentId, [
             'module' => $appModule,
