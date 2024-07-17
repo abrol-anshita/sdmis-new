@@ -175,7 +175,7 @@ class PgWebhook extends BasePgWebhook
                 'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
                 'joinTransaction' => 'innerJoin',
                 'notPayStatus' => Transaction::TYPE_STATUS_PAID,
-                'limit' => 20
+                'limit' => 50
             ]
         );
 
