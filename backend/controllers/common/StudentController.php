@@ -2116,7 +2116,19 @@ class StudentController extends \backend\controllers\AdminController
             throw new \components\exceptions\AppException('You have not selected any students for bulk payment');
         }
         $students = explode(',', $postParams['students']);
-      // print_r($students);exit;
+        if (is_array($students) && count($students) > 0) {
+            $studentModels = Student::findByKeys(['selectCols' => ['id', 'academic_year_code', 'block_code', 'admission_type', 'pay_status'], 'inIds' => $students, 'resultCount' => ModelCache::RETURN_ALL]);
+            // echo '<pre>'; print_r($studentModels);die;
+            foreach($studentModels as $studentModel) {
+                if ($studentModel['pay_status'] != 1) {
+                    if($studentModel['admission_type'] == Student::ADMISSION_TYPE_DOMESTIC){
+                        \common\models\StudentFee::calculateStudentFees($studentModel['id']);
+                    }elseif($studentModel['admission_type'] == Student::ADMISSION_TYPE_FOREIGN){
+                        \common\models\StudentFee::calculateInternationalStudentFees($studentModel['id']);
+                    }
+                }
+            }
+        }
         return $this->render('bulk-payment', ['students' => $students]);
     }
 
