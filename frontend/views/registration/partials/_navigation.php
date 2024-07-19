@@ -27,6 +27,11 @@ $this->registerJs('RegistrationController.createUpdate();');
                                         <a href="javascript:;">Academic Prospectus</a>
                                         <ul class="sub-sub-menu"> 
                                             <li class="">
+                                                <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/academic_prospectus/AcademicProspectus-2024Website.pdf" target="_blank"> 
+                                                    2024-25
+                                                </a> 
+                                            </li>
+                                            <li class="">
                                                 <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/academic_prospectus/Acad_Prospectus_2023-24_17Nov2023.pdf" target="_blank"> 
                                                     2023-24
                                                 </a> 
