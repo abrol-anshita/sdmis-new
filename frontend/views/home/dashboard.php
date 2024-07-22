@@ -113,6 +113,26 @@ $this->registerJs("RegistrationController.studentResponse()");
 //}
 //Dashboard Popup shown to all students end
 
+// Dashboard APAAR/ABC Popup shown to all students start
+if(empty($studentModel->abc_apar_id)){
+    if (!Yii::$app->session->has('student_logged_in_apaar_notification')) {
+        Yii::$app->session->set('student_logged_in_apaar_notification', 1);
+    }
+    $popupDispCount = Yii::$app->session->get('student_logged_in_apaar_notification');
+    
+    if ($popupDispCount <= 3) {
+        $popupDispCount++;
+        Yii::$app->session->set('student_logged_in_apaar_notification', $popupDispCount);
+        $js =<<<JS
+            $(document).ready(function(){
+                $('#ApaarRegistrationModal').modal('show');
+        });
+        JS;
+        $this->registerJs($js, $this::POS_END);
+    }
+}
+// Dashboard APAAR/ABC Popup shown to all students end
+
 $this->title = 'Dashboard';
 ?>
 <div class="student-dashboard">
@@ -1077,5 +1097,5 @@ $this->title = 'Dashboard';
         </div>
     </div>
 </div>
-<?= $this->render('partials/image_modal.php') ?>
+<?= $this->render('partials/image_modal.php', ['studentModel' => $studentModel]) ?>
 <?= $this->render('partials/_vos-consent-modal.php') ?>
