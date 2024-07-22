@@ -27,6 +27,7 @@ class ListType extends BaseListType
     const RESIDENCE_PLACE = 'RESIDENCE_PLACE';
     const PASSING_YEAR = 'PASSING_YEAR';
     const ORPHAN = 'ORPHAN';
+    const AGNIVEER_BATCH_NUMBER = 'AGNIVEER_BATCH';
     const EX_SERVICEMAN = 'EX_SERVICEMAN';
     const PART_ADMISSION = 'PART_ADMISSION';
     const PREVIOUS_QUAL = 'PREVIOUS_QUAL';

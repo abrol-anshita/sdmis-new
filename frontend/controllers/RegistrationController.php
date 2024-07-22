@@ -258,6 +258,7 @@ class RegistrationController extends AppController
             $courseCode = $this->_studentModel->course_code;
             $model->loadBasicDetails();
             $model->loadAddressDetails($this->studentId);
+            $model->loadAgniveerBatchId($this->studentId);
         } else {
             //echo "kkk";exit;
             $courseCode = $indexList['course_code'];

@@ -669,7 +669,7 @@ $form = ActiveForm::begin([
                             </div>
                         </div>  
                     <?php } ?>
-                    <?php if (in_array($model->is_special_category, $agniveerCategories) && $model->course_code == Course::SENIOR_SECONDARY) { ?>
+                    <?php if (in_array($model->is_special_category, $agniveerCategories)) { ?>
                         <div class="card">
                             <div class="card-header is__accordion__header" id="headingThree">
                                 <h5 class="mb-0">
@@ -683,6 +683,7 @@ $form = ActiveForm::begin([
                                 <div class="card-body">
                                     <div class="is__form white--bg">
                                         <div class="row">
+                                        <?php if ($model->course_code == Course::SENIOR_SECONDARY) { ?>
                                             <div class="col-12 col-md-6">
                                                 <?php if($model->is_special_category == Student::AGNIVEER_ID_AIRFORCE || Student::AGNIVEER_ID_ARMY || Student::AGNIVEER_ID_NAVY) { 
                                                         $prompt = 'Select Stream';
@@ -700,6 +701,16 @@ $form = ActiveForm::begin([
                                                         ->label('<span class="is__form__label--title">'.$title .'</span>');
                                                 ?>
                                             </div>
+                                        <?php } ?>
+                                        <div class="col-12 col-md-6">
+                                            <?=                                    
+                                                    $form->field($model, 'agniveer_batch_id', [
+                                                        'template' => "{label}\n <div class=''>{input} </div> \n{hint}\n{error}",
+                                                        'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
+                                                    ->dropDownList(\common\models\ListType::getListTypeDropdown(\common\models\ListType::AGNIVEER_BATCH_NUMBER), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Batch Number'])
+                                                    ->label('<span class="is__form__label--title">Batch Number</span>');
+                                            ?>
+                                        </div>
                                         </div>
                                     </div>
                                 </div>
