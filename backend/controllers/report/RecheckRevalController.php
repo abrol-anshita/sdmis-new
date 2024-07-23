@@ -71,7 +71,8 @@ class RecheckRevalController extends \backend\controllers\AdminController
                     'isRecheckReval' => \common\models\StudentSubjectRecheck::TYPE_RECHECK,
                     'exportCheck' => \common\models\StudentSubjectRecheck::EXPORT_RECHECK_PUBLIC_EXAM, 
                     'examType' => StudentSubjectRecheck::EXAM_TYPE_PUBLIC,
-                    'tab' => 'RCP'
+                    'tab' => 'RCP',
+                    'srNo' => empty($params['offset']) ? 1 : ($params['offset'] + 1),
         ]);
          
     }
@@ -106,7 +107,8 @@ class RecheckRevalController extends \backend\controllers\AdminController
                     'isRecheckReval' => \common\models\StudentSubjectRecheck::TYPE_REVALUATE,
                     'exportCheck' => \common\models\StudentSubjectRecheck::EXPORT_RE_EVAL_PUBLIC_EXAM, 
                     'examType' => StudentSubjectRecheck::EXAM_TYPE_PUBLIC  ,
-                    'tab' => 'RVP'
+                    'tab' => 'RVP',
+                    'srNo' => empty($params['offset']) ? 1 : ($params['offset'] + 1),
         ]);
     }
 
@@ -140,7 +142,8 @@ class RecheckRevalController extends \backend\controllers\AdminController
                     'isRecheckReval' => \common\models\StudentSubjectRecheck::TYPE_RECHECK,
                     'exportCheck' => \common\models\StudentSubjectRecheck::EXPORT_RECHECK_ON_DEMAND, 
                     'examType' => StudentSubjectRecheck::EXAM_TYPE_ONDEMAND,
-                     'tab' => 'RCD'
+                    'tab' => 'RCD',
+                    'srNo' => empty($params['offset']) ? 1 : ($params['offset'] + 1),
         ]);
          
     }
@@ -175,7 +178,8 @@ class RecheckRevalController extends \backend\controllers\AdminController
                     'isRecheckReval' => \common\models\StudentSubjectRecheck::TYPE_REVALUATE,
                     'exportCheck' => \common\models\StudentSubjectRecheck::EXPORT_RE_EVAL_ON_DEMAND,
                      'examType' => StudentSubjectRecheck::EXAM_TYPE_ONDEMAND,
-                     'tab' => 'RVD'
+                    'tab' => 'RVD',
+                    'srNo' => empty($params['offset']) ? 1 : ($params['offset'] + 1),
                 ]);
     }
     
@@ -218,7 +222,7 @@ class RecheckRevalController extends \backend\controllers\AdminController
             if (!empty($studentData)) {
                 foreach ($studentData as $student) {
                     $output .= '"' . $student['exam_year'] . '",';
-                    $output .= '"' . $examMonths[$student['exam_block']] . '",';
+                    $output .= '"' . (isset($examMonths[$student['exam_block']]) ? $examMonths[$student['exam_block']] : '')  . '",';
                     $output .= '"' . $student['region_code'].' - '. $student['region_name'] . '",';
                     $output .= '"' . $student['courseName'] . '",';
                     $output .= '"' . $student['enrollment_no'] . '",';
