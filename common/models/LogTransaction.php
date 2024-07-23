@@ -44,6 +44,10 @@ class LogTransaction extends BaseLogTransaction
             $modelAQ->andWhere($tableName . '.id =:id', [':id' => $params['id']]);
         }
 
+        if (isset($params['type'])) {
+            $modelAQ->andWhere($tableName . '.type =:type', [':type' => $params['type']]);
+        }
+
         if (isset($params['transactionId'])) {
             $modelAQ->andWhere($tableName . '.transaction_id =:transactionId', [':transactionId' => $params['transactionId']]);
         }

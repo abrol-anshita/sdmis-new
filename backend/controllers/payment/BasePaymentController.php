@@ -11,6 +11,7 @@ use common\models\caching\ModelCache;
 use common\models\AccountHead;
 use common\models\UserConnection;
 use common\models\BulkTransactionDetail;
+use common\models\LogTransaction;
 use common\models\Student;
 use common\models\Transaction;
 
@@ -186,7 +187,7 @@ class BasePaymentController extends \backend\controllers\HomeController
             // $requestedParams['hash'] = $hash;
             // $requestedParams['surl'] = Yii::$app->params['rootHttpPath'] . '/payment/payu/success';
             // $requestedParams['furl'] = Yii::$app->params['rootHttpPath'] . '/payment/payu/failed';
-
+            $this->_saveLogTransaction($transactionId, $requestedParams);
             return $this->renderPartial('payu-redirect', [
                 'action' => Yii::$app->params['payu']['url'],
                 'paramList' => $requestedParams
@@ -246,6 +247,20 @@ class BasePaymentController extends \backend\controllers\HomeController
             }
             
             if ($transactionModel->save()) {
+                $logTransaction = LogTransaction::findByTransactionId($transactionModel->id, [
+                    'type' => LogTransaction::TYPE_BULK_TRANSACTION,
+                    'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
+                ]);
+                if ($logTransaction !== null) {
+                    $responseData = \yii\helpers\Json::encode($responseParams);
+                    if (empty($responseData)) {
+                        $responseData = serialize($responseParams);
+                    }
+                    $logTransaction->response_amount = $transactionModel->response_amount;
+                    $logTransaction->response = $responseData;
+                    $logTransaction->gateway_id = $transactionModel->gateway_id;
+                    $logTransaction->save();
+                }
                 $transaction->commit();
                 if ($transactionModel->status == BulkTransaction::TYPE_STATUS_PAID) {
                     //After Success Payment Perform some action
@@ -360,6 +375,22 @@ class BasePaymentController extends \backend\controllers\HomeController
             return \Yii::$app->session->get($this->sessionKey);
         }
         return [];
+    }
+
+    /**
+     * 
+     * @param type $transactionId
+     * @param type $requestedParams
+     * save requested data into log_transaction table
+     */
+    private function _saveLogTransaction($transactionId, $requestedParams){
+        $logParams = [
+            'type' => LogTransaction::TYPE_BULK_TRANSACTION,
+            'transaction_id' => $transactionId,
+            'status' => Transaction::TYPE_STATUS_FOR_CREATED,
+            'request' => \yii\helpers\Json::encode($requestedParams)
+        ];
+       $this->logTransactionId = (new \common\models\LogTransaction)->createLogTransaction($logParams);
     }
 
     protected function getStudentFeeAmount()

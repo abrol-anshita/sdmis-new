@@ -52,9 +52,9 @@
             <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/apaar-img.png" class="imagepreview"> 
         </a>
       </div>
-      <div class="modal-footer">
+      <div class="modal-footer" style="justify-content: left;">
           <button type="button" class="button button--small grey" data-dismiss="modal">Skip</button>
-          <a href="<?= yii\helpers\Url::toRoute(['/home/create-abc-apar-id', 'guid' => $studentModel->guid])?>" type="button" class="button button--small blue">Proceed</a>
+          <a style="margin-left: 5%" href="<?= yii\helpers\Url::toRoute(['/home/create-abc-apar-id', 'guid' => $studentModel->guid])?>" type="button" class="button button--small blue">Proceed</a>
       </div>
     </div>
   </div>
