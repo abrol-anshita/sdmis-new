@@ -63,26 +63,18 @@ class LogSchedular extends BaseLogSchedular
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['transactionId' => $transactionId], $params));
     }
 
-    public static function saveLogScheduler($transactionId = null, $bulkTransaction = false) {
+    public static function saveLogScheduler($transactionId = null, $type = null) {
         if (is_array($transactionId)) {
             foreach($transactionId as $transId) {
                 $logScheduler = new LogSchedular();
-                if ($bulkTransaction) {
-                    $logScheduler->type = self::TYPE_BULK_TRANSACTION;
-                } else {
-                    $logScheduler->type = self::TYPE_TRANSACTION;
-                }
+                $logScheduler->type = $type;
                 $logScheduler->transaction_id = $transId;
                 $logScheduler->created_on = time();
                 $logScheduler->save();
             }
         } elseif(is_numeric($transactionId)) {
             $logScheduler = new LogSchedular();
-            if ($bulkTransaction) {
-                $logScheduler->type = self::TYPE_BULK_TRANSACTION;
-            } else {
-                $logScheduler->type = self::TYPE_TRANSACTION;
-            }
+            $logScheduler->type = $type;
             $logScheduler->transaction_id = $transactionId;
             $logScheduler->created_on = time();
             $logScheduler->save();

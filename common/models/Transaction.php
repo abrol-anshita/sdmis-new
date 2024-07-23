@@ -821,7 +821,7 @@ class Transaction extends BaseTransaction
 
         try {
             // log transaction scheduler
-            LogSchedular::saveLogScheduler($transactionIds, false);
+            LogSchedular::saveLogScheduler($transactionIds, LogSchedular::TYPE_TRANSACTION);
             if ($paymentApi == self::PAYMENT_TYPE_ICICI) {
                 $this->processIciciScheduler($transactionIds, $paymentApi);
             } elseif ($paymentApi == self::PAYMENT_TYPE_CSC) {
