@@ -9,6 +9,7 @@ use common\models\Stream;
 use common\models\Student;
 use components\exceptions\AppException;
 use common\models\caching\ModelCache;
+use common\models\LogTransaction;
 use components\Helper;
 use Exception;
 
@@ -652,8 +653,9 @@ class BasePaymentController extends \frontend\controllers\AppController
                 $transactionModel->failed_msg = !empty($responseParams['status']) ? $responseParams['status'] : NULL;
             }
             if ($transactionModel->save()) {
-                $logTransaction = \common\models\LogTransaction::findByTransactionId($this->logTransactionId, [
-                            'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
+                $logTransaction = \common\models\LogTransaction::findByTransactionId($transactionModel->id, [
+                    'type' => LogTransaction::TYPE_TRANSACTION,
+                    'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
                 ]);
                  if ($logTransaction !== null) {
                     $responseData = \yii\helpers\Json::encode($responseParams);
