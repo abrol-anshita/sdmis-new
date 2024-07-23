@@ -487,6 +487,7 @@ class BasePaymentController extends \frontend\controllers\AppController
     private function _saveLogTransaction($transactionId, $requestedParams){
         // Requested Data dump on transaction details Table
         $logParams = [
+            'type' => \common\models\LogTransaction::TYPE_TRANSACTION,
             'transaction_id' => $transactionId,
             'status' => Transaction::TYPE_STATUS_FOR_CREATED,
             'request' => \yii\helpers\Json::encode($requestedParams)

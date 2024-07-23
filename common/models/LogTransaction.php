@@ -10,6 +10,9 @@ use common\models\base\LogTransaction as BaseLogTransaction;
  */
 class LogTransaction extends BaseLogTransaction
 {
+    const TYPE_TRANSACTION = 1;
+    const TYPE_BULK_TRANSACTION = 2;
+    const TYPE_OTHER_TRANSACTION = 3;
     /**
      * @inheritdoc
      */
