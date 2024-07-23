@@ -130,6 +130,7 @@ class Transaction extends BaseTransaction
             if(!$insert) {
                 if(!empty($this->response) && !empty($changedAttributes)) {
                     $logTransaction = new \common\models\LogTransaction();
+                    $logTransaction->type = LogTransaction::TYPE_TRANSACTION;
                     $logTransaction->gateway_id = (string)$this->gateway_id;
                     $logTransaction->transaction_id = $this->id;
                     $logTransaction->request = $changedAttributes['request'] ?? $this->request;

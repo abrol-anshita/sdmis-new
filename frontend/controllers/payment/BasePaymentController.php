@@ -484,8 +484,13 @@ class BasePaymentController extends \frontend\controllers\AppController
 //        }
     }
     
+    /**
+     * 
+     * @param type $transactionId
+     * @param type $requestedParams
+     * save requested data into log_transaction table
+     */
     private function _saveLogTransaction($transactionId, $requestedParams){
-        // Requested Data dump on transaction details Table
         $logParams = [
             'type' => \common\models\LogTransaction::TYPE_TRANSACTION,
             'transaction_id' => $transactionId,
@@ -495,6 +500,15 @@ class BasePaymentController extends \frontend\controllers\AppController
        $this->logTransactionId = (new \common\models\LogTransaction)->createLogTransaction($logParams);
     }
     
+    
+    /**
+     * 
+     * @param type $orderId
+     * @param type $amount
+     * @param type $accountSubHead
+     * @return string
+     * Set PayU requested params
+     */
     private function _setPayURequestedParams($orderId, $amount, $accountSubHead){
          $requestedParams = [
                 'txnid' => $orderId,
