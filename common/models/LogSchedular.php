@@ -17,6 +17,9 @@ use common\models\base\LogSchedular as BaseLogSchedular;
  */
 class LogSchedular extends BaseLogSchedular
 {
+    const TYPE_TRANSACTION = 1;
+    const TYPE_BULK_TRANSACTION = 2;
+    const TYPE_OTHER_TRANSACTION = 3;
      /**
      * @inheritdoc
      */
@@ -65,20 +68,22 @@ class LogSchedular extends BaseLogSchedular
             foreach($transactionId as $transId) {
                 $logScheduler = new LogSchedular();
                 if ($bulkTransaction) {
-                    $logScheduler->bulk_transaction_id = $transId;
+                    $logScheduler->type = self::TYPE_BULK_TRANSACTION;
                 } else {
-                    $logScheduler->transaction_id = $transId;
+                    $logScheduler->type = self::TYPE_TRANSACTION;
                 }
+                $logScheduler->transaction_id = $transId;
                 $logScheduler->created_on = time();
                 $logScheduler->save();
             }
         } elseif(is_numeric($transactionId)) {
             $logScheduler = new LogSchedular();
             if ($bulkTransaction) {
-                $logScheduler->bulk_transaction_id = $transactionId;
+                $logScheduler->type = self::TYPE_BULK_TRANSACTION;
             } else {
-                $logScheduler->transaction_id = $transactionId;
+                $logScheduler->type = self::TYPE_TRANSACTION;
             }
+            $logScheduler->transaction_id = $transactionId;
             $logScheduler->created_on = time();
             $logScheduler->save();
         }
