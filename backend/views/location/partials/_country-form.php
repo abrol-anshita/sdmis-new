@@ -48,20 +48,6 @@ $form = ActiveForm::begin([
             'placeholder' => 'Code'
         ])->label('Country Code');
     ?>
-      <?=
-        $form->field($model, 'code', [
-            'options' => ['class' => 'form-grider cop-form design1'],
-            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
-            'errorOptions' => ['class' => ' cop-form--help-block'],
-            'template' => "<div class='head-wrapper'><div class='head-wrapper__title'>{label}</div></div><div class='cop-form--container'>{input}</div>{hint}\n{error}"
-        ])->textInput([
-            'type' => 'text',
-            'autofocus' => true,
-            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
-            'autocomplete' => 'off',
-            'placeholder' => 'Code'
-        ])->label('Country Code');
-    ?>
 
 
     <?=
