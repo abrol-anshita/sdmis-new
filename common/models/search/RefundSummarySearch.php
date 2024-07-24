@@ -73,6 +73,9 @@ class RefundSummarySearch extends Model
         ]);
 
         $this->load($params);
+        if (!$this->validate()) {
+            return $dataProvider;
+        }
         $query->orderBy(['id' => SORT_DESC]);
         $query->andFilterWhere([
             'csc_refund_transaction.transaction_id' => $this->transaction_id,

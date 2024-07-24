@@ -32,7 +32,34 @@ class BulkTransactionSearch extends BulkTransaction
             [['type', 'bank_type', 'from_date', 'to_date', 'status'], 'string'],
         ];
     }
-
+    
+    public function behaviors()
+    {
+        return [
+            [
+                'class' => \components\behaviors\PurifyStringBehavior::className(),
+                'attributes' => ['transaction_id','gateway_id','from_date', 'to_date']
+            ],
+            [
+                'class' => \components\behaviors\PurifyValidateBehavior::className(),
+                'attributes' => [
+                    \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => [
+                        'transaction_id'  => 'cleanEncodeUTF8',                       
+                        'gateway_id'  => 'cleanEncodeUTF8',
+                        'transaction_id'  => 'cleanEncodeUTF8',                       
+                        'gateway_id'  => 'cleanEncodeUTF8'
+                    ],
+                    \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => [
+                        'transaction_id'  => 'cleanEncodeUTF8',                       
+                        'gateway_id'  => 'cleanEncodeUTF8',
+                        'transaction_id'  => 'cleanEncodeUTF8',                       
+                        'gateway_id'  => 'cleanEncodeUTF8'                        
+                    ]
+                ]
+            ]
+        ];
+    }
+    
     public function scenarios()
     {
         return Model::scenarios();
@@ -54,6 +81,11 @@ class BulkTransactionSearch extends BulkTransaction
                         ]
                     ]);
         $this->load($params);
+        
+        if (!$this->validate()) {
+            return $dataProvider;
+        }
+        
         $query->andFilterWhere([
             'transaction_id' => $this->transaction_id,
             'gateway_id' => $this->gateway_id,

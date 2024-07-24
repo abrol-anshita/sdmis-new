@@ -31,6 +31,28 @@ class OtherTransactionSearch extends OtherTransaction
     /**
      * @inheritdoc
      */
+    public function behaviors()
+    {
+        return [
+            [
+                'class' => \components\behaviors\PurifyStringBehavior::className(),
+                'attributes' => ['transaction_id','amount']
+            ],
+            [
+                'class' => \components\behaviors\PurifyValidateBehavior::className(),
+                'attributes' => [
+                    \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => [
+                        'transaction_id'  => 'cleanEncodeUTF8',                       
+                        'amount'  => 'cleanEncodeUTF8'
+                    ],
+                    \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => [
+                        'transaction_id'  => 'cleanEncodeUTF8',                       
+                        'amount'  => 'cleanEncodeUTF8'                        
+                    ]
+                ]
+            ]
+        ];
+    }
     public function scenarios()
     {
         // bypass scenarios() implementation in the parent class
@@ -65,7 +87,9 @@ class OtherTransactionSearch extends OtherTransaction
         ]);
         
         $this->load($params);
-        
+        if (!$this->validate()) {
+            return $dataProvider;
+        }
         $query->andFilterWhere([
             'reference_id' => $this->reference_id,
             'type' => $this->type,

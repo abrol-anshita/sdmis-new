@@ -36,6 +36,40 @@ class TransactionSearch extends Transaction
     /**
      * @inheritdoc
      */
+    public function behaviors()
+    {
+        return [
+            [
+                'class' => \components\behaviors\PurifyStringBehavior::className(),
+                'attributes' => ['reference_no','enrollment_no','email','transaction_id','gateway_id','amount','from_date', 'to_date']
+            ],
+            [
+                'class' => \components\behaviors\PurifyValidateBehavior::className(),
+                'attributes' => [
+                    \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => [
+                        'reference_no' => 'cleanEncodeUTF8',
+                        'enrollment_no'  => 'cleanEncodeUTF8',
+                        'email'  => 'cleanEncodeUTF8',
+                        'transaction_id'  => 'cleanEncodeUTF8',
+                        'gateway_id'  => 'cleanEncodeUTF8',
+                        'amount'  => 'cleanEncodeUTF8',
+                        'from_date'  => 'cleanEncodeUTF8',
+                        'to_date'  => 'cleanEncodeUTF8'
+                    ],
+                    \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => [
+                        'reference_no' => 'cleanEncodeUTF8',
+                        'enrollment_no'  => 'cleanEncodeUTF8',
+                        'email'  => 'cleanEncodeUTF8',
+                        'transaction_id'  => 'cleanEncodeUTF8',
+                        'gateway_id'  => 'cleanEncodeUTF8',
+                        'amount'  => 'cleanEncodeUTF8',
+                        'from_date'  => 'cleanEncodeUTF8',
+                        'to_date'  => 'cleanEncodeUTF8'
+                    ]
+                ]
+            ]
+        ];
+    }
     public function scenarios()
     {
         // bypass scenarios() implementation in the parent class
@@ -75,7 +109,9 @@ class TransactionSearch extends Transaction
         ]);
 
         $this->load($params);
-        
+        if (!$this->validate()) {
+            return $dataProvider;
+        }
         $query->andFilterWhere([
             'student_id' => $this->student_id,
             'type' => $this->type,
