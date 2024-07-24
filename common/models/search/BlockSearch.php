@@ -23,6 +23,28 @@ class BlockSearch extends Block
         ];
     }
 
+    public function behaviors()
+    {
+        return [
+            [
+                'class' => \components\behaviors\PurifyStringBehavior::className(),
+                'attributes' => ['code','name']
+            ],
+            [
+                'class' => \components\behaviors\PurifyValidateBehavior::className(),
+                'attributes' => [
+                    \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => [
+                        'code' => 'cleanEncodeUTF8',
+                        'name' => 'cleanEncodeUTF8',
+                    ],
+                    \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => [
+                        'code' => 'cleanEncodeUTF8',
+                        'name' => 'cleanEncodeUTF8',
+                    ]
+                ]
+            ]
+        ];
+    }
     /**
      * @inheritdoc
      */
@@ -53,7 +75,9 @@ class BlockSearch extends Block
         ]);
 
         $this->load($params);
-
+        
+        
+        
         if (!$this->validate()) {
             // uncomment the following line if you do not want to return any records when validation fails
             // $query->where('0=1');

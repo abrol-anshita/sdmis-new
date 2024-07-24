@@ -45,6 +45,26 @@ class VideoGallerySearch extends Model
         ];
     }
 
+    public function behaviors()
+    {
+        return [
+            [
+                'class' => \components\behaviors\PurifyStringBehavior::className(),
+                'attributes' => ['title']
+            ],
+            [
+                'class' => \components\behaviors\PurifyValidateBehavior::className(),
+                'attributes' => [
+                    \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => [
+                        'title' => 'cleanEncodeUTF8',
+                    ],
+                    \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => [
+                        'title' => 'cleanEncodeUTF8',
+                    ]
+                ]
+            ]
+        ];
+    }
     /**
      * @inheritdoc
      */
@@ -73,7 +93,11 @@ class VideoGallerySearch extends Model
         ]);
 
         $this->load($params);
-
+        
+        if (!$this->validate()) {
+            return $dataProvider;
+        }
+        
         $query->andFilterWhere([
             'is_active' => $this->status,
             'course_code' => $this->course_code,

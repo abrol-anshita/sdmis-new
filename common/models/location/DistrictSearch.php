@@ -21,12 +21,32 @@ class DistrictSearch extends District
     public function rules()
     {
         return [
-            [['id'], 'integer'],
-            [['name', 'guid', 'search'], 'string'],
+            [['name', 'guid'], 'string'],
             [['status', 'state'], 'safe'],
         ];
     }
-
+    
+    public function behaviors()
+    {
+        return [
+            [
+                'class' => \components\behaviors\PurifyStringBehavior::className(),
+                'attributes' => ['name']
+            ],
+            [
+                'class' => \components\behaviors\PurifyValidateBehavior::className(),
+                'attributes' => [
+                    \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => [
+                        'name' => 'cleanEncodeUTF8'
+                    ],
+                    \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => [
+                        'name' => 'cleanEncodeUTF8'
+                    ]
+                ]
+            ]
+        ];
+    }
+    
     /**
      * @inheritdoc
      */
@@ -58,6 +78,11 @@ class DistrictSearch extends District
         ]);
 
         $this->load($params);
+        
+        if (!$this->validate()) {
+            return $dataProvider;
+        }
+        
         if (isset($this->status) && $this->status !== '') {
             $query->andWhere('district.is_active=:status', [':status' => $this->status]);
         }

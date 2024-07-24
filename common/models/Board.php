@@ -32,16 +32,24 @@ class Board extends BaseBoard
             ],
             [
                 'class' => \components\behaviors\PurifyStringBehavior::className(),
-                'attributes' => ['name']
+                'attributes' => ['code','name','toc_min_year_limit', 'toc_max_year_limit', 'toc_subjects_limit']
             ],
             [
                 'class' => \components\behaviors\PurifyValidateBehavior::className(),
                 'attributes' => [
                     \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => [
                         'name' => 'cleanEncodeUTF8',
+                        'code' => 'cleanEncodeUTF8',
+                        'toc_min_year_limit' => 'cleanEncodeUTF8', 
+                        'toc_max_year_limit' => 'cleanEncodeUTF8', 
+                        'toc_subjects_limit' => 'cleanEncodeUTF8'
                     ],
                     \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => [
                         'name' => 'cleanEncodeUTF8',
+                        'code' => 'cleanEncodeUTF8',
+                        'toc_min_year_limit' => 'cleanEncodeUTF8', 
+                        'toc_max_year_limit' => 'cleanEncodeUTF8', 
+                        'toc_subjects_limit' => 'cleanEncodeUTF8'
                     ]
                 ]
             ],

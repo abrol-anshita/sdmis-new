@@ -28,12 +28,28 @@ class District extends BaseDistrict
             [
                 'class' => \yii\behaviors\TimestampBehavior::className(),
                 'attributes' => [
-                    \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => ['created_on', 'modified_on'],
+                    \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => ['modified_on', 'created_on'],
                     \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => ['modified_on'],
                 ],
             ],
-            \components\behaviors\GuidBehavior::className(),
-            \components\behaviors\ModelCacheBehavior::className()
+            [
+                'class' => \components\behaviors\PurifyStringBehavior::className(),
+                'attributes' => ['name','code']
+            ],
+            [
+                'class' => \components\behaviors\PurifyValidateBehavior::className(),
+                'attributes' => [
+                    \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => [
+                        'name' => 'cleanEncodeUTF8',
+                        'code' => 'cleanEncodeUTF8',
+                    ],
+                    \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => [
+                        'name' => 'cleanEncodeUTF8',
+                        'code' => 'cleanEncodeUTF8',
+                    ]
+                ]
+            ],
+            \components\behaviors\GuidBehavior::className()
         ];
     }
     

@@ -29,6 +29,31 @@ class EventSearch extends Model
             [['created_on','start_date', 'end_date'], 'safe']
         ];
     }
+    
+    public function behaviors()
+    {
+        return [
+            [
+                'class' => \components\behaviors\PurifyStringBehavior::className(),
+                'attributes' => ['name','start_date', 'end_date']
+            ],
+            [
+                'class' => \components\behaviors\PurifyValidateBehavior::className(),
+                'attributes' => [
+                    \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => [
+                        'name' => 'cleanEncodeUTF8',
+                        'start_date'  => 'cleanEncodeUTF8',
+                        'end_date'  => 'cleanEncodeUTF8'
+                    ],
+                    \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => [
+                        'name' => 'cleanEncodeUTF8',
+                        'start_date'  => 'cleanEncodeUTF8',
+                        'end_date'  => 'cleanEncodeUTF8'
+                    ]
+                ]
+            ]
+        ];
+    }
     /**
      * @inheritdoc
      */
@@ -58,6 +83,10 @@ class EventSearch extends Model
         
         
         $this->load($params);
+        
+        if (!$this->validate()) {
+            return $dataProvider;
+        }
         
         $query->andFilterWhere([
             'is_active' => $this->status

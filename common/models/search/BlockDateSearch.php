@@ -53,6 +53,10 @@ class BlockDateSearch extends BlockDate
 
         $this->load($params);
         
+        if (!$this->validate()) {
+            return $dataProvider;
+        }
+        
         $query->andFilterWhere([
             'stream_code' => $this->stream_code,
             'academic_year_code' => $this->academic_year_code,

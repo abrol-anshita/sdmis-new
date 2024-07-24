@@ -33,6 +33,27 @@ class ListTypeSearch extends ListType
         ];
     }
 
+    public function behaviors()
+    {
+        return [
+            [
+                'class' => \components\behaviors\PurifyStringBehavior::className(),
+                'attributes' => ['name']
+            ],
+            [
+                'class' => \components\behaviors\PurifyValidateBehavior::className(),
+                'attributes' => [
+                    \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => [
+                        'name' => 'cleanEncodeUTF8',
+                    ],
+                    \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => [
+                        'name' => 'cleanEncodeUTF8',
+                    ]
+                ]
+            ]
+        ];
+    }
+    
     /**
      * Creates data provider instance with search query applied
      *
@@ -58,7 +79,11 @@ class ListTypeSearch extends ListType
         
 
         $this->load($params);
-
+        
+        if (!$this->validate()) {
+            return $dataProvider;
+        }
+        
         $query->andFilterWhere(['like', 'list_type.name', $this->name]);
         $query->andFilterWhere(['list_type.type' => $this->type]);
 

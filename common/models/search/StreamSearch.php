@@ -22,6 +22,29 @@ class StreamSearch extends Stream
             [['name', 'enrolment_code'], 'safe'],
         ];
     }
+    
+    public function behaviors()
+    {
+        return [
+            [
+                'class' => \components\behaviors\PurifyStringBehavior::className(),
+                'attributes' => ['code','name',]
+            ],
+            [
+                'class' => \components\behaviors\PurifyValidateBehavior::className(),
+                'attributes' => [
+                    \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => [
+                        'code' => 'cleanEncodeUTF8',
+                        'name' => 'cleanEncodeUTF8',
+                    ],
+                    \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => [
+                        'code' => 'cleanEncodeUTF8',
+                        'name' => 'cleanEncodeUTF8',
+                    ]
+                ]
+            ]
+        ];
+    }
     /**
      * @inheritdoc
      */
@@ -51,6 +74,10 @@ class StreamSearch extends Stream
         ]);
 
         $this->load($params);
+        
+        if (!$this->validate()) {
+            return $dataProvider;
+        }
         
         $query->andFilterWhere([
             'code' => $this->code

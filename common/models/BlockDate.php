@@ -112,7 +112,7 @@ class BlockDate extends BaseBlockDate
             ],
             [
                 'class' => \components\behaviors\PurifyStringBehavior::className(),
-                'attributes' => ['stream_code', 'block_code', 'academic_year_code', 'start_date', 'end_date', 'extension_date', 'last_confirm_date', 'last_payment_date', 'last_verification_date', 'ondemand_start_date', 'ondemand_end_date', 'exam_fee_start_date', 'exam_fee_end_date', 'exam_fee_extended_date', 'exam_data_download_date', 'last_document_upload_date', 'tma_fee_start_date', 'tma_fee_end_date', 'tma_fee_extended_date', 'exam_year', 'exam_month','exam_valid_from', 'exam_valid_upto', 'is_active', 'is_deleted', 'created_on','created_by', 'modified_on','modified_by', 'tma_start_date_ai', 'tma_end_date_ai', 'tma_start_date_rc', 'tma_end_date_rc']
+                'attributes' => ['stream_code', 'block_code', 'academic_year_code', 'start_date', 'end_date', 'extension_date', 'last_confirm_date', 'last_payment_date', 'last_verification_date', 'ondemand_start_date', 'ondemand_end_date', 'exam_fee_start_date', 'exam_fee_end_date', 'exam_fee_extended_date', 'exam_data_download_date', 'last_document_upload_date', 'tma_fee_start_date', 'tma_fee_end_date', 'tma_fee_extended_date', 'exam_year', 'exam_month','exam_valid_from', 'exam_valid_upto', 'is_active', 'is_deleted', 'created_on','created_by', 'modified_on','modified_by', 'tma_start_date_ai', 'tma_end_date_ai', 'tma_start_date_rc', 'tma_end_date_rc','tma_receiving_start_date','tma_receiving_end_date','tma_receiving_start_date_rc','tma_receiving_end_date_rc','datesheet_upload_start_date','datesheet_upload_end_date']
             ],
             [
                 'class' => \components\behaviors\PurifyValidateBehavior::className(),
@@ -151,6 +151,12 @@ class BlockDate extends BaseBlockDate
                         'tma_end_date_ai' => 'cleanEncodeUTF8',
                         'tma_start_date_rc' => 'cleanEncodeUTF8',
                         'tma_end_date_rc' => 'cleanEncodeUTF8',
+                        'tma_receiving_start_date' => 'cleanEncodeUTF8',
+                        'tma_receiving_end_date' => 'cleanEncodeUTF8',
+                        'tma_receiving_start_date_rc' => 'cleanEncodeUTF8',
+                        'tma_receiving_end_date_rc' => 'cleanEncodeUTF8',
+                        'datesheet_upload_start_date' => 'cleanEncodeUTF8',
+                        'datesheet_upload_end_date' => 'cleanEncodeUTF8',
                     ],
                     \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => [
                         'stream_code' => 'cleanEncodeUTF8',
@@ -186,6 +192,12 @@ class BlockDate extends BaseBlockDate
                         'tma_end_date_ai' => 'cleanEncodeUTF8',
                         'tma_start_date_rc' => 'cleanEncodeUTF8',
                         'tma_end_date_rc' => 'cleanEncodeUTF8',
+                        'tma_receiving_start_date' => 'cleanEncodeUTF8',
+                        'tma_receiving_end_date' => 'cleanEncodeUTF8',
+                        'tma_receiving_start_date_rc' => 'cleanEncodeUTF8',
+                        'tma_receiving_end_date_rc' => 'cleanEncodeUTF8',
+                        'datesheet_upload_start_date' => 'cleanEncodeUTF8',
+                        'datesheet_upload_end_date' => 'cleanEncodeUTF8',
                     ]
                 ]
             ],

@@ -23,7 +23,30 @@ class CourseSearch extends Course {
             [['name'], 'safe'],
         ];
     }
-
+    
+    public function behaviors()
+    {
+        return [
+            [
+                'class' => \components\behaviors\PurifyStringBehavior::className(),
+                'attributes' => ['code', 'name']
+            ],
+            [
+                'class' => \components\behaviors\PurifyValidateBehavior::className(),
+                'attributes' => [
+                    \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => [
+                        'code' => 'cleanEncodeUTF8',
+                        'name' => 'cleanEncodeUTF8',
+                        
+                    ],
+                    \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => [
+                        'code' => 'cleanEncodeUTF8',
+                        'name' => 'cleanEncodeUTF8',
+                    ]
+                ]
+            ]
+        ];
+    }
     /**
      * @inheritdoc
      */
@@ -51,7 +74,11 @@ class CourseSearch extends Course {
         ]);
 
         $this->load($params);
-
+        
+        if (!$this->validate()) {
+            return $dataProvider;
+        }
+        
         $query->andFilterWhere([
             'code' => $this->code
         ]);

@@ -39,16 +39,20 @@ class MstBanner extends BaseMstBanner
             ],
             [
                 'class' => \components\behaviors\PurifyStringBehavior::className(),
-                'attributes' => ['name']
+                'attributes' => ['name','external_link','display_order']
             ],
             [
                 'class' => \components\behaviors\PurifyValidateBehavior::className(),
                 'attributes' => [
                     \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => [
                         'name' => 'cleanEncodeUTF8',
+                        'external_link' => 'cleanEncodeUTF8',
+                        'display_order' => 'cleanEncodeUTF8'
                     ],
                     \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => [
                         'name' => 'cleanEncodeUTF8',
+                        'external_link' => 'cleanEncodeUTF8',
+                        'display_order' => 'cleanEncodeUTF8'
                     ]
                 ]
             ],

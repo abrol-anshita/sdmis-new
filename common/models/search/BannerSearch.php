@@ -1,5 +1,4 @@
 <?php
-
 namespace common\models\search;
 
 use Yii;
@@ -22,6 +21,28 @@ class BannerSearch extends Model
         return [
             ['status', 'integer'],
             ['name', 'integer']
+        ];
+    }
+    
+    public function behaviors()
+    {
+        return [
+            [
+                'class' => \components\behaviors\PurifyStringBehavior::className(),
+                'attributes' => ['name']
+            ],
+            [
+                'class' => \components\behaviors\PurifyValidateBehavior::className(),
+                'attributes' => [
+                    \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => [
+                        'name' => 'cleanEncodeUTF8'
+                        
+                    ],
+                    \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => [
+                        'name' => 'cleanEncodeUTF8'
+                    ]
+                ]
+            ]
         ];
     }
     /**
@@ -52,6 +73,10 @@ class BannerSearch extends Model
         ]);
 
         $this->load($params);
+        
+        if (!$this->validate()) {
+            return $dataProvider;
+        }
         
         $query->andFilterWhere([
             'is_active' => $this->status

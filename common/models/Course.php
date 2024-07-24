@@ -39,16 +39,22 @@ class Course extends BaseCourse
             ],
             [
                 'class' => \components\behaviors\PurifyStringBehavior::className(),
-                'attributes' => ['name']
+                'attributes' => ['name','code','maximum_subjects', 'part_admission_maximum_subjects']
             ],
             [
                 'class' => \components\behaviors\PurifyValidateBehavior::className(),
                 'attributes' => [
                     \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => [
                         'name' => 'cleanEncodeUTF8',
+                        'code' => 'cleanEncodeUTF8',
+                        'maximum_subjects' => 'cleanEncodeUTF8',
+                        'part_admission_maximum_subjects' => 'cleanEncodeUTF8'                       
                     ],
                     \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => [
                         'name' => 'cleanEncodeUTF8',
+                        'code' => 'cleanEncodeUTF8',
+                        'maximum_subjects' => 'cleanEncodeUTF8',
+                        'part_admission_maximum_subjects' => 'cleanEncodeUTF8'
                     ]
                 ]
             ],

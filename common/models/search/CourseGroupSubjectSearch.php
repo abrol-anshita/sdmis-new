@@ -50,6 +50,10 @@ class CourseGroupSubjectSearch extends CourseGroupSubject
 
         $this->load($params);
         
+        if (!$this->validate()) {
+            return $dataProvider;
+        }
+        
         $query->andFilterWhere([
             'course_group_id' => $this->course_group_id,
             'subject_code' => $this->subject_code

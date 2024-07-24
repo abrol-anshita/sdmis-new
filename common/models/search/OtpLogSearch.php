@@ -28,6 +28,26 @@ class OtpLogSearch extends OtpLogs
         ];
     }
     
+    public function behaviors()
+    {
+        return [
+            [
+                'class' => \components\behaviors\PurifyStringBehavior::className(),
+                'attributes' => ['sent_to']
+            ],
+            [
+                'class' => \components\behaviors\PurifyValidateBehavior::className(),
+                'attributes' => [
+                    \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => [
+                        'sent_to' => 'cleanEncodeUTF8'
+                    ],
+                    \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => [
+                        'sent_to' => 'cleanEncodeUTF8'
+                    ]
+                ]
+            ]
+        ];
+    }
     public function scenarios()
     {
         // bypass scenarios() implementation in the parent class
@@ -47,6 +67,10 @@ class OtpLogSearch extends OtpLogs
             ],
         ]);
         $query->orderBy(['id' => SORT_DESC]);
+        
+        if (!$this->validate()) {
+            return $dataProvider;
+        }
         
         $this->load($params);
         if(isset($this->sent_to) && !empty($this->sent_to)){

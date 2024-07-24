@@ -23,12 +23,31 @@ class CountrySearch extends Country
     public function rules()
     {
         return [
-            [['id'], 'integer'],
-            [['name', 'guid','search'], 'string'],
+            [['name', 'guid'], 'string'],
             [['status'], 'safe'],
         ];
     }
-
+    
+    public function behaviors()
+    {
+        return [
+            [
+                'class' => \components\behaviors\PurifyStringBehavior::className(),
+                'attributes' => ['name']
+            ],
+            [
+                'class' => \components\behaviors\PurifyValidateBehavior::className(),
+                'attributes' => [
+                    \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => [
+                        'name' => 'cleanEncodeUTF8',
+                    ],
+                    \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => [
+                        'name' => 'cleanEncodeUTF8',
+                    ]
+                ]
+            ]
+        ];
+    }
     /**
      * @inheritdoc
      */
@@ -60,7 +79,11 @@ class CountrySearch extends Country
         ]);
 
         $this->load($params);
-
+        
+        if (!$this->validate()) {
+            return $dataProvider;
+        }
+        
         if (isset($this->status) && $this->status !== '') {
             $query->andWhere('country.is_active=:status', [':status' => $this->status]);
         }
