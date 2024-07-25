@@ -669,7 +669,7 @@ $form = ActiveForm::begin([
                             </div>
                         </div>  
                     <?php } ?>
-                    <?php if (in_array($model->is_special_category, $agniveerCategories)) { ?>
+                    <?php if ((in_array($model->is_special_category, $agniveerCategories) && $model->course_code == Course::SENIOR_SECONDARY) || $model->is_special_category == Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY) { ?>
                         <div class="card">
                             <div class="card-header is__accordion__header" id="headingThree">
                                 <h5 class="mb-0">
@@ -702,6 +702,7 @@ $form = ActiveForm::begin([
                                                 ?>
                                             </div>
                                         <?php } ?>
+                                        <?php if($model->is_special_category == Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY) { ?>
                                         <div class="col-12 col-md-6">
                                             <?=                                    
                                                     $form->field($model, 'agniveer_batch_id', [
@@ -711,6 +712,7 @@ $form = ActiveForm::begin([
                                                     ->label('<span class="is__form__label--title">Batch Number</span>');
                                             ?>
                                         </div>
+                                        <?php } ?>
                                         </div>
                                     </div>
                                 </div>

@@ -325,7 +325,7 @@ class RegistrationForm extends \yii\base\Model
             ],
             [
                 'agniveer_batch_id', 'required', 'when' => function ($model) {
-                    return (in_array($model->is_special_category,[ Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY, Student::SPECIAL_CATEGORY_AGNIVEER_ID_AIRFORCE, Student::SPECIAL_CATEGORY_AGNIVEER_ID_NAVY]));
+                    return (in_array($model->is_special_category,[ Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY]));
                 }, 'message' => 'Please select Batch Number', 'on' => self::SCENARIO_SECOND_STEP
             ],
             [
@@ -1524,25 +1524,12 @@ class RegistrationForm extends \yii\base\Model
     public function postAgniveerBatchId($studentId)
     {
         $studentProfile = \common\models\StudentProfile::findByStudentId($studentId, [
-            'isNotNullAgniveerBatchId' => true,
             'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
         ]);
 
         if(!empty($studentProfile)){
             $studentProfile->agniveer_batch_id = $this->agniveer_batch_id;
             $studentProfile->save(true, ['agniveer_batch_id',  'modified_on']);
-            
-        }else{
-            $modal = new \common\models\StudentProfile;
-            $modal->isNewRecord = TRUE;
-            $modal->student_id = $studentId;
-            $modal->last_login = time();
-            $modal->agniveer_batch_id = $this->agniveer_batch_id;
-            
-            if(!$modal->save()){
-                print_r($modal->errors);die;
-            }
-            
         }
         
     }
