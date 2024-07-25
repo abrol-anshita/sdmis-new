@@ -90,6 +90,7 @@ class RegistrationForm extends \yii\base\Model
     public $x_board;
     public $x_certificate;
     public $approval_letter_from_force;
+    public $agniveer_batch_id;
     //Step 3
     public $disadvanteged_group;
     public $mother_tongue;
@@ -321,6 +322,11 @@ class RegistrationForm extends \yii\base\Model
                 }, 'whenClient' => "function (attribute, value) {
                 return $('#registrationform-previous_qualification').val() == '122';
                 }", 'on' => self::SCENARIO_SECOND_STEP
+            ],
+            [
+                'agniveer_batch_id', 'required', 'when' => function ($model) {
+                    return (in_array($model->is_special_category,[ Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY]));
+                }, 'message' => 'Please select Batch Number', 'on' => self::SCENARIO_SECOND_STEP
             ],
             [
                 'trade_id', 'required', 'when' => function ($model) {
@@ -608,7 +614,7 @@ class RegistrationForm extends \yii\base\Model
             'mobile_no', 'gender', 'aadhaar_no', 'permanent_house_no', 'permanent_street', 'permanent_village', 'permanent_state', 'permanent_district', 'permanent_pin_code', 'permanent_telephone_code', 'permanent_telephone_no',
             'correspondence_house_no', 'correspondence_street', 'correspondence_village', 'correspondence_state', 'correspondence_district', 'correspondence_pin_code', 'correspondence_telephone_code', 'correspondence_telephone_no',
             'category', 'disability', 'ex_serviceman', 'orphan', 'study_medium', 'previous_qualification', 'previous_qualification_status', 'part_admission', 'email_verified', 'mobile_verified', 'same_as_permanent_address',
-            'x_passing_year', 'x_passing_month', 'x_roll_number', 'x_board', 'pursuing_pilot_licence', 'is_army_ward', 'guardian_name', 'is_self_certificate', 'declaration', 'form_step', 'enrolment_no', 'trade_id', 'parent_child_id','is_special_category'
+            'x_passing_year', 'x_passing_month', 'x_roll_number', 'x_board', 'pursuing_pilot_licence', 'is_army_ward', 'guardian_name', 'is_self_certificate', 'declaration', 'form_step', 'enrolment_no', 'trade_id', 'parent_child_id','is_special_category', 'agniveer_batch_id',
         ];
         $scenarios[self::SCENARIO_EXISTING_LEARNER] = [
             'state_code', 'course_code', 'identity_type', 'associated_program', 'identity_no', 'stream_code', 'block_code', 'existing_learner', 'enrolment_no', 'name', 'father_name', 'mother_name', 'date_of_birth', 'email',
@@ -1492,6 +1498,11 @@ class RegistrationForm extends \yii\base\Model
         $result = $student->save();
         if ($result) {
             $this->postAddressDetails($student->id);
+
+            if(in_array($student->is_special_category, [Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY, Student::SPECIAL_CATEGORY_AGNIVEER_ID_NAVY, Student::SPECIAL_CATEGORY_AGNIVEER_ID_AIRFORCE])){
+                $this->postAgniveerBatchId($student->id);
+            }
+            
         } else {
             $this->addError('error', \components\Helper::convertModelErrorsToString($student->getErrors()));
             return false;
@@ -1508,6 +1519,31 @@ class RegistrationForm extends \yii\base\Model
             return $student;
         }
         return true;
+    }
+
+    public function postAgniveerBatchId($studentId)
+    {
+        $studentProfile = \common\models\StudentProfile::findByStudentId($studentId, [
+            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+        ]);
+
+        if(!empty($studentProfile)){
+            $studentProfile->agniveer_batch_id = $this->agniveer_batch_id;
+            $studentProfile->save(true, ['agniveer_batch_id',  'modified_on']);
+        }
+        
+    }
+
+    public function loadAgniveerBatchId($studentId)
+    {
+        $studentProfile = \common\models\StudentProfile::findByStudentId($studentId, [
+            'isNotNullAgniveerBatchId' => true,
+            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+        ]);
+
+        if (!empty($studentProfile)) {
+            $this->agniveer_batch_id = $studentProfile->agniveer_batch_id;
+        }
     }
 
     public function postBasicDetailsExam()

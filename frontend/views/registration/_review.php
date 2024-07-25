@@ -6,6 +6,7 @@ use yii\bootstrap\ActiveForm;
 use common\models\Student;
 use common\models\Stream;
 use common\models\Transaction;
+use common\models\caching\ModelCache;
 
 $this->title = 'Online Admission-NIOS';
 $this->registerJs('RegistrationController.createUpdate();');
@@ -24,6 +25,13 @@ $exemptedCategories =  [
 $specialCategories =  [
                         Student::SPECIAL_CATEGORY_OOSC
                         ];
+
+if($studentModel->is_special_category == Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY){
+    $studentProfile = \common\models\StudentProfile::findByStudentId($studentModel->id, [
+        'isNotNullAgniveerBatchId' => true,
+        'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+    ]);
+}
 ?>
 <?php
 $form = ActiveForm::begin([
@@ -332,6 +340,17 @@ $form = ActiveForm::begin([
                             <li class="third">
                                 <span class="is__review-section__list--field">Economically Backward Class</span>
                                 <span class="is__review-section__list--detail"><?= \common\models\ListType::getListTypeName($studentModel->economically_backward_class_id); ?></span>
+                            </li>
+                        </ul>    
+                    </div>
+                    <?php endif; ?>
+                    <?php if($studentModel->is_special_category == Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY):?>
+                    <div class="is__review-section">
+                        <div class="is__review-section--title"><span class="text">Other Information</span> <a class="icon" href="<?= Url::toRoute(['basic-detail']) ?>"><span class="fa fa-pencil"></span></a></div>
+                        <ul class="is__review-section__list">
+                            <li class="third">
+                                <span class="is__review-section__list--field">Batch Number</span>
+                                <span class="is__review-section__list--detail"><?= \common\models\ListType::getListTypeName($studentProfile->agniveer_batch_id); ?></span>
                             </li>
                         </ul>    
                     </div>

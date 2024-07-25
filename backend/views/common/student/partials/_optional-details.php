@@ -1,8 +1,16 @@
 <?php
+use common\models\Student;
+use common\models\caching\ModelCache;
 
 $listTypeModel = common\models\ListType::find()->asArray()->all();
 $list = yii\helpers\ArrayHelper::map($listTypeModel, 'id', 'name');
 
+if($model->is_special_category == Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY){
+  $studentProfile = \common\models\StudentProfile::findByStudentId($model->id, [
+      'isNotNullAgniveerBatchId' => true,
+      'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+  ]);
+}
 ?>
 
 <div class="u-generic__box design2">
@@ -112,6 +120,14 @@ $list = yii\helpers\ArrayHelper::map($listTypeModel, 'id', 'name');
             <?= !empty($model->previous_qualification_status) ? 'Passed' : 'Failed/Compartment' ?>
           </div>
         </li>
+        <?php if($model->is_special_category == Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY):?>
+        <li class="adm-c-readOnly__screen__container__list">
+          <div class="field-label">Batch Number</div>
+          <div class="field-value">
+            <?= isset($list[$studentProfile->agniveer_batch_id]) ? $list[$studentProfile->agniveer_batch_id] : '' ?>
+          </div>
+        </li>
+        <?php endif; ?>
       </ul>
     </div>
   </div>

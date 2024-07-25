@@ -55,6 +55,10 @@ class StudentProfile extends BaseStudentProfile
             $modelAQ->andWhere(['>=', $tableName . '.created_on', $params['createdOn']]);
         }
 
+        if (isset($params['isNotNullAgniveerBatchId'])) {
+            $modelAQ->andWhere($tableName . '.agniveer_batch_id IS NOT NULL');
+        }
+
         $rawSql = $modelAQ->createCommand()->getRawSql();
         if ($rawSql == 'SELECT `student_profile`.* FROM `student_profile`') {
             throw new \components\exceptions\AppException('Student Profile Model parameter empty case.');
