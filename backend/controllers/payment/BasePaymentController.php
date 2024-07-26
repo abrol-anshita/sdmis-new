@@ -32,6 +32,7 @@ class BasePaymentController extends \backend\controllers\HomeController
     protected $students = null;
     protected $studentFeeIds = null;
     protected $studyCentreId = null;
+    protected $logTransactionId = null;
     private $obj;
     private $sessionKey = '_payment';
 
