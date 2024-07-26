@@ -39,6 +39,7 @@ class PaymentController extends HomeController
     protected $students = null;
     protected $studentFeeIds = null;
     protected $studyCentreId = null;
+    protected $logTransactionId = null;
     private $obj;
     private $sessionKey = '_payment';
 
@@ -764,7 +765,7 @@ class PaymentController extends HomeController
             }
             if ($transactionModel->save()) {
                 $logTransaction = LogTransaction::findByTransactionId($transactionModel->id, [
-                    'type' => LogTransaction::TYPE_TRANSACTION,
+                    'type' => LogTransaction::TYPE_BULK_TRANSACTION,
                     'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
                 ]);
                 if ($logTransaction !== null) {

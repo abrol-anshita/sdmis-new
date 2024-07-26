@@ -757,8 +757,9 @@ class BasePaymentController extends \frontend\controllers\AppController
 
             $transactionModel->status = $transStatus;
             if ($transactionModel->save()) {
-                $logTransaction = \common\models\LogTransaction::findByTransactionId($this->logTransactionId, [
-                            'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
+                $logTransaction = LogTransaction::findByTransactionId($transactionModel->id, [
+                    'type' => LogTransaction::TYPE_TRANSACTION,
+                    'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
                 ]);
                  if ($logTransaction !== null) {
                     $responseData = \yii\helpers\Json::encode($responseParams);
