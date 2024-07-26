@@ -1214,8 +1214,13 @@ class HomeController extends AppController
             'isTma' => StudentSubject::IS_TMA_NO,
             'notToc' => true,
             'isVocational' => Subject::IS_VOCATIONAL_NO,
+            'inTmaReceived' => [StudentSubject::TMA_NOT_RECEIVE, null],
             'resultCount' => ModelCache::RETURN_ALL,
         ]);
+        
+        if(empty($studentSubjects)){
+            throw new \components\exceptions\AppException('Not Allowed To Pay Tma Late Fee.');
+        }
 
         if (Yii::$app->request->isPost) {
             $postData = Yii::$app->request->post();
