@@ -116,7 +116,7 @@ class AwardEntryController extends AdminController
         if (Yii::$app->request->isPost) {
             $postParms = Yii::$app->request->post();
             if ($model->load($postParms) && $model->validate() && $model->save()) {
-                $this->setSuccessMessage('Academic Year saved successfully.');
+                $this->setSuccessMessage('On Demand Award Entry saved successfully.');
                 return $this->redirect(\yii\helpers\Url::toRoute(['award-entry/index']));
             }
             $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
