@@ -64,6 +64,8 @@ class StudentSearch extends \common\models\Student
     public $is_deleted;
     public $religion_id;
     public $is_special_category;
+    public $trade_id;
+    public $subject_code;
     
     public $paid = FALSE;    
     public $approved = FALSE;
@@ -73,6 +75,7 @@ class StudentSearch extends \common\models\Student
     public $recheckFeePaid = FALSE;
     public $ooscUnpaid = FALSE;
     public $vos_pay_status = FALSE;
+    public $agniveer = FALSE;
 
     public $page_size;
     
@@ -109,7 +112,7 @@ class StudentSearch extends \common\models\Student
             [['course_code', 'stream_code', 'state_code', 'medium_code', 'is_existing_learner', 'is_toc', 'is_deleted', 'status', 
                 'regional_code', 'study_center_id', 'is_books_sent', 'application_status', 'pay_status', 
                 'previous_board', 'short_fee','part_admission', 'doc_status', 'admission_type', 'academic_year_code', 
-                'verified_by', 'approved_by', 'applied_eservice', 'result_status', 'e_service_id', 'marksheet_received', 'form_step', 'admission_category', 'vos_pay_status','religion_id','is_special_category','page_size'], 'integer']
+                'verified_by', 'approved_by', 'applied_eservice', 'result_status', 'e_service_id', 'marksheet_received', 'form_step', 'admission_category', 'vos_pay_status','religion_id','is_special_category','page_size','trade_id','subject_code'], 'integer']
         ];
     }
 
@@ -489,7 +492,7 @@ class StudentSearch extends \common\models\Student
             }
         }
         
-        if (Yii::$app->user->hasStudyCenterRole() || Yii::$app->user->hasNodalCenterRole()) {
+        if ((Yii::$app->user->hasStudyCenterRole() || Yii::$app->user->hasNodalCenterRole()) && !$this->agniveer) {
             if(!empty($this->unpaid) && Yii::$app->user->hasStudyCenterRole()){
                 $query->andFilterWhere(['student.pay_status' => Student::PAY_STATUS_UNPAID]);
             }else{
@@ -581,7 +584,38 @@ class StudentSearch extends \common\models\Student
             $query->andWhere('student.is_deleted = :isDeleted', [':isDeleted' => $this->is_deleted ]); 
         }
 
-      // echo $query->createCommand()->getRawSql();die;
+        if ($this->agniveer) {
+            $selectParams = [
+                
+                'student.guid',
+                'student.name',
+                'enrollment_no',
+                'student.email',
+                'student.created_on',
+                'student_subject.subject_code', 
+                'student_subject.tma_marks',
+                'subject.name subjectName',
+                'subject.tma_max_marks tmaMaxMarks',
+                'subject.theory_max_marks theoryMaxMarks',
+                'subject.practical_max_marks practMaxMarks',
+            ];
+
+            $query->select($selectParams);
+            $query->innerJoin('student_subject', 'student_subject.student_id = student.id');
+            $query->innerJoin('subject', 'subject.code = student_subject.subject_code');
+            $query->andWhere(['IN', 'student.is_special_category', [Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY, Student::SPECIAL_CATEGORY_AGNIVEER_ID_NAVY, Student::SPECIAL_CATEGORY_AGNIVEER_ID_AIRFORCE]]);
+            $query->andWhere('student.application_status = :applicationStatus', [':applicationStatus' => Student::APPLICATION_STATUS_APPROVED]);
+            $query->andFilterWhere(['student.pay_status' => Student::PAY_STATUS_PAID]);
+
+            $query->andFilterWhere([
+                'student.trade_id' => $this->trade_id,
+                'student.study_center_id' => $this->study_center_id,
+                'student_subject.subject_code' => $this->subject_code,
+            ]);
+            
+        }
+
+        // echo $query->createCommand()->getRawSql();die;
 
         if(isset($isArray) && !empty($isArray)) {
             return $query->asArray()->all();

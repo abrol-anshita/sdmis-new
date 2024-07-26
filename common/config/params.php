@@ -234,5 +234,11 @@ return [
             'childSplitPercent' => .25,
             'transactionFee' => 50,
         ]
-    ]
+    ],
+    'awardEntryAgniveer' => [
+        'entry' => [
+            'startDate' => '2024-07-25',
+            'endDate' => '2024-07-27'
+        ],
+    ],
 ];
