@@ -2279,7 +2279,7 @@ class Student extends BaseStudent implements IdentityInterface
         $result = Yii::$app->sendgrid->sendEmail($emailParams);
     }
 
-    public static function getAllStudentRelatedData($model = [])
+    public static function getAllStudentRelatedData($model)
     {
 
         if (empty($model)) {
@@ -2377,6 +2377,15 @@ class Student extends BaseStudent implements IdentityInterface
         if (!empty($studentEservice)) {
             $data['student_eservice'] = \yii\helpers\ArrayHelper::toArray($studentEservice);
             \common\models\StudentEservice::deleteAll('student_id =:studentId', [':studentId' => $model->id]);
+        }
+
+        //Delete Student From Student Profile
+        $profileModel = StudentProfile::findByStudentId($model->id, [
+            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+        ]);
+        $data['student_profile'] = [];
+        if(!empty($profileModel)){
+            \common\models\StudentProfile::deleteAll('student_id =:studentId', [':studentId' => $model->id]);
         }
 
         $studentTransactions = \common\models\Transaction::findByStudentId($model->id, [
@@ -2720,7 +2729,7 @@ class Student extends BaseStudent implements IdentityInterface
                 $query->andWhere('reference_no IS NULL');
                 $query ->andWhere(['application_status' => 0]);
                // $query ->andWhere(['is_processed' => self::IS_NOT_PROCESS]);
-                $query->andWhere(new \yii\db\Expression("from_unixtime(created_on) < (now() - INTERVAL 500 DAY)")) ;
+                $query->andWhere(new \yii\db\Expression("from_unixtime(created_on) < (now() - INTERVAL 180 DAY)")) ;
                 $query->limit(500);
                 $students =  $query ->asArray()->all();
                 if (empty($students)) {
@@ -2776,6 +2785,24 @@ class Student extends BaseStudent implements IdentityInterface
                     $childStudentModel->parent_child_id = NULL;
                     $childStudentModel->save(true, ['parent_child_id']);
                 }
+
+                //Detele student from Student Parent Child
+                $parentChildModel = StudentParentChild::findByStudentId($model->id, [
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+                ]);
+                if(!empty($parentChildModel)){
+                    if(!empty($parentChildModel->parent_id) && empty($parentChildModel->child_id)){
+                        \common\models\StudentParentChild::deleteAll('student_id =:studentId', [':studentId' => $model->id]);
+                    }
+                }
+
+                //Detele student from Student Profile
+                $profileModel = StudentProfile::findByStudentId($model->id, [
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+                ]);
+                if(!empty($profileModel)){
+                    \common\models\StudentProfile::deleteAll('student_id =:studentId', [':studentId' => $model->id]);
+                }
                 
                 $dummyData = $model->getAllStudentChildData($model);
                 
@@ -2790,6 +2817,7 @@ class Student extends BaseStudent implements IdentityInterface
                 $deletedStudent->name = $model->name;
                 $deletedStudent->email = $model->email;
                 $deletedStudent->mobile_no = $model->mobile_no;
+                $deletedStudent->academic_year_code = $model->academic_year_code;
                 $deletedStudent->stream_code = $model->stream_code;
                 $deletedStudent->block_code =$model->block_code;
                 $deletedStudent->course_code = $model->course_code;
