@@ -30,6 +30,7 @@ class SubjectExpertSearch extends SubjectExpert
     /**
      * @inheritdoc
      */
+  
     public function scenarios()
     {
         // bypass scenarios() implementation in the parent class
@@ -45,6 +46,33 @@ class SubjectExpertSearch extends SubjectExpert
         ];
     }
 
+    
+    public function behaviors()
+    {
+        return [
+            [
+                'class' => \components\behaviors\PurifyStringBehavior::className(),
+                'attributes' => ['search','application_no','email','mobile']
+            ],
+            [
+                'class' => \components\behaviors\PurifyValidateBehavior::className(),
+                'attributes' => [
+                    \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => [
+                        'search' => 'cleanEncodeUTF8',
+                        'application_no' => 'cleanEncodeUTF8',
+                        'email' => 'cleanEncodeUTF8',
+                        'mobile' => 'cleanEncodeUTF8'
+                    ],
+                    \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => [
+                        'search' => 'cleanEncodeUTF8',
+                        'application_no' => 'cleanEncodeUTF8',
+                        'email' => 'cleanEncodeUTF8',
+                        'mobile' => 'cleanEncodeUTF8'
+                    ]
+                ]
+            ]
+        ];
+    }
     /**
      * Creates data provider instance with search query applied
      *
@@ -70,7 +98,13 @@ class SubjectExpertSearch extends SubjectExpert
             ]]
         ]);
         $this->load($params);
-
+        
+        if (!$this->validate()) {
+            // uncomment the following line if you do not want to return any records when validation fails
+            // $query->where('0=1');
+            return $dataProvider;
+        }
+        
         $query->innerJoin('user', 'user.id = subject_expert.user_id')
                 ->innerJoin('role', 'role.id = user.role_id')
                 ->leftJoin('regional', 'regional.code = subject_expert.regional_code')

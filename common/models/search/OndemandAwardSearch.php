@@ -33,6 +33,29 @@ class OndemandAwardSearch extends Model
         ];
     }
     
+    public function behaviors()
+    {
+        return [
+            [
+                'class' => \components\behaviors\PurifyStringBehavior::className(),
+                'attributes' => ['fictitious_rollno','exam_date']
+            ],
+            [
+                'class' => \components\behaviors\PurifyValidateBehavior::className(),
+                'attributes' => [
+                    \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => [
+                        'fictitious_rollno' => 'cleanEncodeUTF8',
+                        'exam_date' => 'cleanEncodeUTF8'
+                    ],
+                    \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => [
+                        'fictitious_rollno' => 'cleanEncodeUTF8',
+                        'exam_date' => 'cleanEncodeUTF8'
+                    ]
+                ]
+            ]
+        ];
+    }
+    
     public function scenarios()
     {
         // bypass scenarios() implementation in the parent class
@@ -51,6 +74,11 @@ class OndemandAwardSearch extends Model
         ]);
         
         $this->load($params);
+        
+        if (!$this->validate()) {
+            return $dataProvider;
+        }
+        
         $query->andFilterWhere([
             'ondemand_award.academic_year_code'=> $this->academic_year_code,
             'ondemand_award.block_code'=> $this->block_code,

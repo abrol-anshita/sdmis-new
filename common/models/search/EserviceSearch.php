@@ -25,6 +25,26 @@ class EserviceSearch extends Eservice
     /**
      * @inheritdoc
      */
+    public function behaviors()
+    {
+        return [
+            [
+                'class' => \components\behaviors\PurifyStringBehavior::className(),
+                'attributes' => ['title']
+            ],
+            [
+                'class' => \components\behaviors\PurifyValidateBehavior::className(),
+                'attributes' => [
+                    \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => [
+                        'title' => 'cleanEncodeUTF8'
+                    ],
+                    \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => [
+                        'title' => 'cleanEncodeUTF8'
+                    ]
+                ]
+            ]
+        ];
+    }
     public function scenarios()
     {
         // bypass scenarios() implementation in the parent class
@@ -53,7 +73,9 @@ class EserviceSearch extends Eservice
         ]);
 
         $this->load($params);
-
+        if (!$this->validate()) {
+            return $dataProvider;
+        }
         // grid filtering conditions
         $query->andFilterWhere([
             'id' => $this->id,

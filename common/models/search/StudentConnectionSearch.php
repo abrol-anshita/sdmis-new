@@ -30,6 +30,32 @@ class StudentConnectionSearch extends StudentConnection
     /**
      * {@inheritdoc}
      */
+    
+    public function behaviors()
+    {
+        return [
+            [
+                'class' => \components\behaviors\PurifyStringBehavior::className(),
+                'attributes' => ['student_name','from_date','to_date']
+            ],
+            [
+                'class' => \components\behaviors\PurifyValidateBehavior::className(),
+                'attributes' => [
+                    \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => [
+                        'student_name' => 'cleanEncodeUTF8',
+                        'from_date' => 'cleanEncodeUTF8',
+                        'to_date' => 'cleanEncodeUTF8'
+                    ],
+                    \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => [
+                        'student_name' => 'cleanEncodeUTF8',
+                        'from_date' => 'cleanEncodeUTF8',
+                        'to_date' => 'cleanEncodeUTF8'
+                    ]
+                ]
+            ]
+        ];
+    }
+    
     public function scenarios()
     {
         // bypass scenarios() implementation in the parent class

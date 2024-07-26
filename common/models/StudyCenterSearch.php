@@ -45,6 +45,29 @@ class StudyCenterSearch extends StudyCenter
     /**
      * @inheritdoc
      */
+    public function behaviors()
+    {
+        return [
+            [
+                'class' => \components\behaviors\PurifyStringBehavior::className(),
+                'attributes' => ['code','search']
+            ],
+            [
+                'class' => \components\behaviors\PurifyValidateBehavior::className(),
+                'attributes' => [
+                    \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => [
+                        'code' => 'cleanEncodeUTF8',
+                        'search' => 'cleanEncodeUTF8',
+                    ],
+                    \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => [
+                        'code' => 'cleanEncodeUTF8',
+                        'search' => 'cleanEncodeUTF8',
+                    ]
+                ]
+            ]
+        ];
+    }
+    
     public function scenarios()
     {
         return Model::scenarios();
@@ -77,6 +100,11 @@ class StudyCenterSearch extends StudyCenter
         ]);
 
         $this->load($params);
+        
+        $this->load($params);
+        if (!$this->validate()) {
+            return $dataProvider;
+        }
         
         $query ->andWhere(['study_center.is_deleted' => \common\models\caching\ModelCache::IS_DELETED_NO]);
         $query->andFilterWhere([

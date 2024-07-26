@@ -23,6 +23,25 @@ class OndemandAward extends BaseOndemandAward
                     \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => ['modified_on'],
                 ],
             ],
+            [
+                'class' => \components\behaviors\PurifyStringBehavior::className(),
+                'attributes' => ['sheet_serial_no', 'fictitious_rollno','marks']
+            ],
+            [
+                'class' => \components\behaviors\PurifyValidateBehavior::className(),
+                'attributes' => [
+                    \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => [
+                        'sheet_serial_no' => 'cleanEncodeUTF8',
+                        'fictitious_rollno' => 'cleanEncodeUTF8',
+                        'marks' => 'cleanEncodeUTF8',
+                    ],
+                    \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => [
+                        'sheet_serial_no' => 'cleanEncodeUTF8',
+                        'fictitious_rollno' => 'cleanEncodeUTF8',
+                        'marks' => 'cleanEncodeUTF8',
+                    ]
+                ]
+            ],
             \components\behaviors\GuidBehavior::className()
         ];
     }

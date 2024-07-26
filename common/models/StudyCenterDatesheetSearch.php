@@ -39,6 +39,26 @@ class StudyCenterDatesheetSearch extends StudyCenter
     /**
      * @inheritdoc
      */
+    public function behaviors()
+    {
+        return [
+            [
+                'class' => \components\behaviors\PurifyStringBehavior::className(),
+                'attributes' => ['search']
+            ],
+            [
+                'class' => \components\behaviors\PurifyValidateBehavior::className(),
+                'attributes' => [
+                    \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => [
+                        'search' => 'cleanEncodeUTF8'
+                    ],
+                    \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => [
+                        'search' => 'cleanEncodeUTF8'
+                    ]
+                ]
+            ]
+        ];
+    }
     public function scenarios()
     {
         return Model::scenarios();

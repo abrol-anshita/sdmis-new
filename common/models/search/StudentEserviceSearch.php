@@ -54,6 +54,40 @@ class StudentEserviceSearch extends StudentEservice {
     /**
      * @inheritdoc
      */
+    public function behaviors()
+    {
+        return [
+            [
+                'class' => \components\behaviors\PurifyStringBehavior::className(),
+                'attributes' => ['request_id','from_date','to_date','approved_from_date','approved_to_date','student_name','reference_no','enrollment_no']
+            ],
+            [
+                'class' => \components\behaviors\PurifyValidateBehavior::className(),
+                'attributes' => [
+                    \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => [
+                        'request_id' => 'cleanEncodeUTF8',
+                        'from_date'  => 'cleanEncodeUTF8',
+                        'to_date'  => 'cleanEncodeUTF8',
+                        'approved_from_date'  => 'cleanEncodeUTF8',
+                        'approved_to_date'  => 'cleanEncodeUTF8',
+                        'student_name'  => 'cleanEncodeUTF8',
+                        'reference_no'  => 'cleanEncodeUTF8',
+                        'enrollment_no'  => 'cleanEncodeUTF8'
+                    ],
+                    \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => [
+                        'request_id' => 'cleanEncodeUTF8',
+                        'from_date'  => 'cleanEncodeUTF8',
+                        'to_date'  => 'cleanEncodeUTF8',
+                        'approved_from_date'  => 'cleanEncodeUTF8',
+                        'approved_to_date'  => 'cleanEncodeUTF8',
+                        'student_name'  => 'cleanEncodeUTF8',
+                        'reference_no'  => 'cleanEncodeUTF8',
+                        'enrollment_no'  => 'cleanEncodeUTF8'
+                    ]
+                ]
+            ]
+        ];
+    }
     public function scenarios() {
         // bypass scenarios() implementation in the parent class
         return Model::scenarios();
@@ -110,7 +144,9 @@ class StudentEserviceSearch extends StudentEservice {
         ]);
 
         $this->load($params);
-       
+        if (!$this->validate()) {
+            return $dataProvider;
+        }
         $query->innerJoin('student', 'student_eservice.student_id = student.id');
         
         if($dataArr || $addressArr){

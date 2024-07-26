@@ -92,16 +92,20 @@ class Eservice extends BaseEservice {
             ],
             [
                 'class' => \components\behaviors\PurifyStringBehavior::className(),
-                'attributes' => ['title']
+                'attributes' => ['title','valid_upto','description']
             ],
             [
                 'class' => \components\behaviors\PurifyValidateBehavior::className(),
                 'attributes' => [
                     \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => [
                         'title' => 'cleanEncodeUTF8',
+                        'valid_upto' => 'cleanEncodeUTF8',
+                        'description' => 'cleanEncodeUTF8'
                     ],
                     \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => [
                         'title' => 'cleanEncodeUTF8',
+                        'valid_upto' => 'cleanEncodeUTF8',
+                        'description' => 'cleanEncodeUTF8'
                     ]
                 ]
             ],

@@ -29,10 +29,31 @@ class AllocatedAndUnEvaluatedSearch extends StudentSubject
             [['RCCode', 'AiCode','tma_medium_code', 'subjCode', 'stuEnroll', 'subject_expert_id','no_of_days'], 'integer']
         ];
     }
-
+    
     /**
      * @inheritdoc
      */
+    public function behaviors()
+    {
+        return [
+            [
+                'class' => \components\behaviors\PurifyStringBehavior::className(),
+                'attributes' => ['stuEnroll']
+            ],
+            [
+                'class' => \components\behaviors\PurifyValidateBehavior::className(),
+                'attributes' => [
+                    \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => [
+                        'stuEnroll' => 'cleanEncodeUTF8',
+                        
+                    ],
+                    \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => [
+                        'stuEnroll' => 'cleanEncodeUTF8',
+                    ]
+                ]
+            ]
+        ];
+    }
     public function scenarios()
     {
         // bypass scenarios() implementation in the parent class
@@ -48,7 +69,7 @@ class AllocatedAndUnEvaluatedSearch extends StudentSubject
      */
     public function search($params)
     {
-        $this->load($params);
+        
         $selectParams = [
             new \yii\db\Expression('student.enrollment_no AS stuEnroll'),
             'student_subject.student_id',
@@ -136,7 +157,10 @@ class AllocatedAndUnEvaluatedSearch extends StudentSubject
         
         $query->select($selectParams);
 
-        
+        $this->load($params);
+        if (!$this->validate()) {
+            return $dataProvider;
+        }
         if (isset($this->RCCode) && !empty($this->RCCode)) {
             $query->andWhere('student.regional_code =:regionalCode', [':regionalCode' => $this->RCCode]);
         }

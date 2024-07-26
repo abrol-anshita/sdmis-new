@@ -41,11 +41,31 @@ class TocSearch extends Model
             [['enrollment_no', 'reference_no'], 'string']
         ];
     }
-
+    
+     public function behaviors()
+    {
+        return [
+            [
+                'class' => \components\behaviors\PurifyStringBehavior::className(),
+                'attributes' => ['reference_no']
+            ],
+            [
+                'class' => \components\behaviors\PurifyValidateBehavior::className(),
+                'attributes' => [
+                    \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => [
+                        'reference_no' => 'cleanEncodeUTF8'
+                    ],
+                    \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => [
+                        'reference_no' => 'cleanEncodeUTF8'
+                    ]
+                ]
+            ]
+        ];
+    }
+    
     public function search($params = [], $print = false)
     {
-        $this->load($params);
-        
+               
         $query = StudentPreviousSubject::find()
                 ->select([
                     'student_previous_subject.*',
@@ -79,6 +99,11 @@ class TocSearch extends Model
                 ]
             ]
         ]);
+        $this->load($params);
+        
+        if (!$this->validate()) {
+            return $dataProvider;
+        }
         
         if(!empty($this->block_code)){
             $this->stream_code = substr($this->block_code, 0, 1);

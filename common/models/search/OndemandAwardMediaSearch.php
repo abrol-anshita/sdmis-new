@@ -23,6 +23,28 @@ class OndemandAwardMediaSearch extends Model
             [['filename'], 'string'],
         ];
     }
+    
+    public function behaviors()
+    {
+        return [
+            [
+                'class' => \components\behaviors\PurifyStringBehavior::className(),
+                'attributes' => ['filename']
+            ],
+            [
+                'class' => \components\behaviors\PurifyValidateBehavior::className(),
+                'attributes' => [
+                    \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => [
+                        'filename' => 'cleanEncodeUTF8'
+                    ],
+                    \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => [
+                        'filename' => 'cleanEncodeUTF8'
+                    ]
+                ]
+            ]
+        ];
+    }
+    
     public function scenarios()
     {
         // bypass scenarios() implementation in the parent class
@@ -41,6 +63,11 @@ class OndemandAwardMediaSearch extends Model
         ]);
         
         $this->load($params);
+        
+        if (!$this->validate()) {
+            return $dataProvider;
+        }
+        
         $query->andFilterWhere(['like', 'ondemand_award_media.filename' , $this->filename]);
         $query->orderBy(['id' => SORT_DESC]);        
         return $dataProvider;
