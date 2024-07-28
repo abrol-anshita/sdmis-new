@@ -1650,7 +1650,7 @@ class HomeController extends AppController
             $model->aadhaar_number = $studentModel->aadhaar_number;
             $model->dob = date('d-m-Y', strtotime($studentModel->date_of_birth));
             $model->gender = ($studentModel->gender == 'male' ? 'M' : 'F');
-            $model->mobile = $studentModel->mobile_no;
+            // $model->mobile = $studentModel->mobile_no; // auto-fill stopped as per request on 28-07-2024
         }
 
         return $this->render('create-abc-apar-id', [
