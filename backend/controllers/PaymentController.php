@@ -173,7 +173,7 @@ class PaymentController extends HomeController
         }
 
         // Yii::$app->session->set($orderId, $transactionId);
-
+        $this->_saveLogTransaction($transactionId, $requestedParams, LogTransaction::TYPE_OTHER_TRANSACTION);
         return $this->renderPartial('payu-redirect', [
             'action' => Yii::$app->params['payu']['url'] . '/_payment',
             'paramList' => $requestedParams,
@@ -377,7 +377,7 @@ class PaymentController extends HomeController
                     'paymentApi' => $type,
                 ]);
 
-                Transaction::updateAll([
+                OtherTransaction::updateAll([
                     'is_processed' => Transaction::IS_READY_TO_PROCESS,
                     'beanstalk_job_id' => $beanstalkJobId], 'id IN(' . implode(',', $ids) . ')');
             }
@@ -580,7 +580,7 @@ class PaymentController extends HomeController
             $requestedParams['hash'] = $hash;
             $requestedParams['surl'] = Yii::$app->params['rootHttpPath'] . '/payment/bulk-payment-success';
             $requestedParams['furl'] = Yii::$app->params['rootHttpPath'] . '/payment/bulk-payment-failed';
-            $this->_saveLogTransaction($transactionId, $requestedParams);
+            $this->_saveLogTransaction($transactionId, $requestedParams, LogTransaction::TYPE_BULK_TRANSACTION);
             return $this->renderPartial('payu-redirect', [
                 'action' => Yii::$app->params['payu']['url'],
                 'paramList' => $requestedParams,
@@ -590,7 +590,7 @@ class PaymentController extends HomeController
         if ($this->integration === self::GATEWAY_SABPAISA) {
             $this->payuObj->set_params($requestedParams);
             $encData = $this->payuObj->get_parameter_string();
-            $this->_saveLogTransaction($transactionId, $requestedParams);
+            $this->_saveLogTransaction($transactionId, $requestedParams, LogTransaction::TYPE_BULK_TRANSACTION);
             return $this->renderPartial('sab-paisa-redirect', [
                 'encData' => $encData,
                 'clientCode' => Yii::$app->params['sabpaisa'][$this->paymentMethod]['clientCode'],
@@ -605,9 +605,9 @@ class PaymentController extends HomeController
      * @param type $requestedParams
      * save requested data into log_transaction table
      */
-    private function _saveLogTransaction($transactionId, $requestedParams){
+    private function _saveLogTransaction($transactionId, $requestedParams, $type = null){
         $logParams = [
-            'type' => LogTransaction::TYPE_TRANSACTION,
+            'type' => $type,
             'transaction_id' => $transactionId,
             'status' => Transaction::TYPE_STATUS_FOR_CREATED,
             'request' => \yii\helpers\Json::encode($requestedParams)
