@@ -46,6 +46,36 @@ class ExistingStudentTmaSearch extends ExistingStudentSubject
     /**
      * @inheritdoc
      */
+    
+    public function behaviors()
+    {
+        return [
+            [
+                'class' => \components\behaviors\PurifyStringBehavior::className(),
+                'attributes' => ['enrollment_no', 'reference_no','name','father_name','mother_name']
+            ],
+            [
+                'class' => \components\behaviors\PurifyValidateBehavior::className(),
+                'attributes' => [
+                    \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => [
+                        'enrollment_no' => 'cleanEncodeUTF8',
+                        'reference_no' => 'cleanEncodeUTF8',
+                        'name' => 'cleanEncodeUTF8',
+                        'father_name' => 'cleanEncodeUTF8',
+                        'mother_name' => 'cleanEncodeUTF8',
+                    ],
+                    \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => [
+                        'enrollment_no' => 'cleanEncodeUTF8',
+                        'reference_no' => 'cleanEncodeUTF8',
+                        'name' => 'cleanEncodeUTF8',
+                        'father_name' => 'cleanEncodeUTF8',
+                        'mother_name' => 'cleanEncodeUTF8',
+                    ]
+                ]
+            ]
+        ];
+    }
+    
     public function scenarios()
     {
         // bypass scenarios() implementation in the parent class
@@ -102,7 +132,9 @@ class ExistingStudentTmaSearch extends ExistingStudentSubject
 
         $this->load($params);
         // grid filtering conditions
-
+        if (!$this->validate()) {
+            return $dataProvider;
+        }
         $query->andFilterWhere(['existing_student.COURSE' => $this->course_code])
                 ->andFilterWhere(['existing_student.ENROL_N' => $this->enrollment_no])
                 ->andFilterWhere(['existing_student.ENROL' => $this->reference_no])

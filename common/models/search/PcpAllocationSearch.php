@@ -32,7 +32,31 @@ class PcpAllocationSearch extends Model
             [['name', 'code'], 'string']
         ];
     }
-
+    
+    public function behaviors()
+    {
+        return [
+            [
+                'class' => \components\behaviors\PurifyStringBehavior::className(),
+                'attributes' => ['code', 'name']
+            ],
+            [
+                'class' => \components\behaviors\PurifyValidateBehavior::className(),
+                'attributes' => [
+                    \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => [
+                        'code' => 'cleanEncodeUTF8',
+                        'name' => 'cleanEncodeUTF8',
+                        
+                    ],
+                    \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => [
+                        'code' => 'cleanEncodeUTF8',
+                        'name' => 'cleanEncodeUTF8',
+                    ]
+                ]
+            ]
+        ];
+    }
+    
     public function search($params, $report = false)
     {
         if(empty($this->academic_year_code)){
@@ -67,6 +91,11 @@ class PcpAllocationSearch extends Model
         ]);
 
         $this->load($params);
+        
+        if (!$this->validate()) {
+            return $dataProvider;
+        }
+        
         $selectCols = [
             'study_center.id', 
             'study_center.guid', 

@@ -39,6 +39,30 @@ class StudyCenterStatusSearch extends StudyCenterStatus
     /**
      * @inheritdoc
      */
+    public function behaviors()
+    {
+        return [
+            [
+                'class' => \components\behaviors\PurifyStringBehavior::className(),
+                'attributes' => ['code', 'search']
+            ],
+            [
+                'class' => \components\behaviors\PurifyValidateBehavior::className(),
+                'attributes' => [
+                    \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => [
+                        'code' => 'cleanEncodeUTF8',
+                        'search' => 'cleanEncodeUTF8',
+                        
+                    ],
+                    \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => [
+                        'code' => 'cleanEncodeUTF8',
+                        'search' => 'cleanEncodeUTF8',
+                    ]
+                ]
+            ]
+        ];
+    }
+    
     public function scenarios()
     {
         return Model::scenarios();
@@ -71,6 +95,12 @@ class StudyCenterStatusSearch extends StudyCenterStatus
         ]);
 
         $this->load($params);
+        
+        if (!$this->validate()) {
+            // uncomment the following line if you do not want to return any records when validation fails
+            // $query->where('0=1');
+            return $dataProvider;
+        }
         
         $query ->andWhere(['study_center.is_deleted' => \common\models\caching\ModelCache::IS_DELETED_NO]);
         $query->andFilterWhere([

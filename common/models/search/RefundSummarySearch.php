@@ -35,6 +35,32 @@ class RefundSummarySearch extends Model
      *
      * @return ActiveDataProvider
      */
+    
+    public function behaviors()
+    {
+        return [
+            [
+                'class' => \components\behaviors\PurifyStringBehavior::className(),
+                'attributes' => ['transaction_id', 'gateway_id','refund_date']
+            ],
+            [
+                'class' => \components\behaviors\PurifyValidateBehavior::className(),
+                'attributes' => [
+                    \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => [
+                        'transaction_id' => 'cleanEncodeUTF8',
+                        'gateway_id' => 'cleanEncodeUTF8',
+                        'refund_date' => 'cleanEncodeUTF8',
+                    ],
+                    \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => [
+                        'transaction_id' => 'cleanEncodeUTF8',
+                        'gateway_id' => 'cleanEncodeUTF8',
+                        'refund_date' => 'cleanEncodeUTF8',
+                    ]
+                ]
+            ]
+        ];
+    }
+    
     public function search($params)
     {
         $query = Transaction::find()
@@ -48,6 +74,11 @@ class RefundSummarySearch extends Model
             ]
         ]);
         $this->load($params);
+        
+        if (!$this->validate()) {
+            return $dataProvider;
+        }
+        
         $query->orderBy(['id' => SORT_DESC]);
         $query->andFilterWhere([
             'transaction.transaction_id' => $this->transaction_id,
