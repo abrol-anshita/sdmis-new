@@ -167,6 +167,14 @@ class Student extends BaseStudent implements IdentityInterface
     public $tma_medium_code;
     public $password;
     public $prevData = null;
+    public $tma_marks;
+    public $theory_marks;
+    public $practical_marks;
+    public $tmaMaxMarks;
+    public $theoryMaxMarks;
+    public $practMaxMarks;
+    public $is_appear;
+    
     /**
      * @inheritdoc
      */

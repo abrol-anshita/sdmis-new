@@ -19,6 +19,8 @@ use Yii;
  * @property float|null $transfer_of_credit_practical_mark
  * @property int|null $transfer_of_credit_status
  * @property int|null $tma_media_id
+ * @property int|null $theory_marks
+ * @property int|null $practical_marks
  * @property int|null $tma_marks
  * @property int|null $tma_revised_marks
  * @property float|null $tma_weightage_marks
@@ -72,7 +74,7 @@ class StudentSubject extends \yii\db\ActiveRecord
     {
         return [
             [['student_id', 'subject_code', 'course_group_id'], 'required'],
-            [['student_id', 'subject_code', 'result', 'is_appear', 'course_group_id', 'is_tma', 'is_transfer_of_credit', 'transfer_of_credit_status', 'tma_media_id', 'tma_marks', 'tma_revised_marks', 'is_tma_checked', 'tma_status', 'tma_received', 'tma_medium_code', 'tma_q1_mark', 'tma_q2_mark', 'tma_q3_mark', 'tma_q4_mark', 'tma_q5_mark', 'tma_q6_mark', 'tma_allocation_status', 'tma_evaluation_status', 'subject_expert_id', 'subject_expert_detail_id', 'is_tma_draft', 'created_on', 'modified_on', 'created_by', 'modified_by'], 'integer'],
+            [['student_id', 'subject_code', 'result', 'is_appear', 'course_group_id', 'is_tma', 'is_transfer_of_credit', 'transfer_of_credit_status', 'tma_media_id', 'theory_marks', 'practical_marks', 'tma_marks', 'tma_revised_marks', 'is_tma_checked', 'tma_status', 'tma_received', 'tma_medium_code', 'tma_q1_mark', 'tma_q2_mark', 'tma_q3_mark', 'tma_q4_mark', 'tma_q5_mark', 'tma_q6_mark', 'tma_allocation_status', 'tma_evaluation_status', 'subject_expert_id', 'subject_expert_detail_id', 'is_tma_draft', 'created_on', 'modified_on', 'created_by', 'modified_by'], 'integer'],
             [['transfer_of_credit_theory_mark', 'transfer_of_credit_practical_mark', 'tma_weightage_marks'], 'number'],
             [['tma_upload_date', 'tma_reupload_date', 'tma_allocated_date', 'tma_evaluation_date'], 'safe'],
             [['tma_comments'], 'string', 'max' => 500],
@@ -105,6 +107,8 @@ class StudentSubject extends \yii\db\ActiveRecord
             'transfer_of_credit_practical_mark' => 'Transfer Of Credit Practical Mark',
             'transfer_of_credit_status' => 'Transfer Of Credit Status',
             'tma_media_id' => 'Tma Media ID',
+            'theory_marks' => 'Theory Marks',
+            'practical_marks' => 'Practical Marks',
             'tma_marks' => 'Tma Marks',
             'tma_revised_marks' => 'Tma Revised Marks',
             'tma_weightage_marks' => 'Tma Weightage Marks',
