@@ -174,6 +174,8 @@ class Student extends BaseStudent implements IdentityInterface
     public $theoryMaxMarks;
     public $practMaxMarks;
     public $is_appear;
+    public $is_vocational;
+    public $is_practical;
     
     /**
      * @inheritdoc
