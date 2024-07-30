@@ -75,6 +75,7 @@ class Transaction extends BaseTransaction
     private $payuPrefix = 'PU-';
 
     public $schedulerJobError;
+    public $responseData;
 
     /**
      * @inheritdoc
@@ -128,15 +129,16 @@ class Transaction extends BaseTransaction
         
         try {
             if(!$insert) {
-                if(!empty($this->response) && !empty($changedAttributes)) {
+                //print_r($changedAttributes);exit;
+                if(!empty($changedAttributes)) {
                     $logTransaction = new \common\models\LogTransaction();
                     $logTransaction->type = LogTransaction::TYPE_TRANSACTION;
                     $logTransaction->gateway_id = (string)$this->gateway_id;
                     $logTransaction->transaction_id = $this->id;
-                    $logTransaction->request = $changedAttributes['request'] ?? $this->request;
+                    $logTransaction->request = $changedAttributes['requested_data'] ?? $this->requested_data;
                     $logTransaction->response_amount = $changedAttributes['response_amount'] ?? $this->response_amount;
                     $logTransaction->status = $changedAttributes['status'] ?? $this->status;
-                    $logTransaction->response = $changedAttributes['response'] ?? $this->response;
+                    $logTransaction->response = $changedAttributes['responseData'] ?? $this->responseData;
                     if(!$logTransaction->save()){
                         print_r($logTransaction->errors);exit;
                     }
@@ -1098,12 +1100,12 @@ class Transaction extends BaseTransaction
 //
 //                Transaction::updateAll($updateAttr, 'id=:id', [':id' => $model['id']]);
                 $this->_updateSuccessfulTransaction($params);
-                $transactionDetails = \common\models\TransactionDetail::findByTransactionId($model['id'], [
+                $logTransaction = \common\models\LogTransaction::findByTransactionId($model['id'], [
                     'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT,
                 ]);
 
                 if (!empty($transactionDetails)) {
-                    $requestedData = \yii\helpers\Json::decode($transactionDetails->request_data);
+                    $requestedData = \yii\helpers\Json::decode($logTransaction->request);
 
                     if (!empty($requestedData['merchant_receipt_no'])) {
                         $params = [
@@ -1120,8 +1122,8 @@ class Transaction extends BaseTransaction
                         $Obj->recon_log($params);
                     }
 
-                    $transactionDetails->response_data = \yii\helpers\Json::encode($response);
-                    $transactionDetails->save(true, ['response_data']);
+//                    $transactionDetails->response_data = \yii\helpers\Json::encode($response);
+//                    $transactionDetails->save(true, ['response_data']);
                 }
 
                 try {
@@ -1180,33 +1182,43 @@ class Transaction extends BaseTransaction
             if (isset($response['statusCode']) && isset($response['status']) && in_array($response['statusCode'], [self::BOI_STATUS_FAILED_CODE, self::BOI_STATUS_SUCCESS_CODE]) && in_array($response['status'], [self::BOI_STATUS_FAILED, self::BOI_STATUS_SUCCESS])) {
                 $Obj->acknowledgePayment($pendingTransactionId);
             }
+            
+            
+            $model = Transaction::findByParams(['transactionId' => $response['clientTxnId']]);
+            if ($model === null) {
+                continue;
+            }
+            $params = array();
+            $params['id'] =  $model['id'];
+            $params['gateway_id'] = !empty($response['sabpaisaTxnId']) ? $response['sabpaisaTxnId'] : null;
+            $params['amt'] = $response['amount'];
+            $params['response'] = $response;
             if (isset($response['statusCode']) && $response['statusCode'] == self::BOI_STATUS_SUCCESS_CODE && isset($response['status']) && $response['status'] == self::BOI_STATUS_SUCCESS) {
-                $model = Transaction::findByParams(['transactionId' => $response['clientTxnId']]);
-                if ($model === null) {
-                    continue;
-                }
-
-                $updateAttr = [
-                    'gateway_id' => $response['sabpaisaTxnId'],
-                    'response_amount' => $response['amount'],
-                    'status' => self::TYPE_STATUS_PAID,
-                    'is_processed' => self::IS_PROCESSED,
-                    'is_consumed' => self::IS_CONSUMED_YES,
-                ];
-
-                Transaction::updateAll($updateAttr, 'id=:id', [':id' => $model['id']]);
-
-                $transactionDetails = \common\models\TransactionDetail::findByTransactionId($model['id'], [
-                    'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT,
-                ]);
-
-                if (!empty($transactionDetails)) {
-                    $transactionDetails->response_data = \yii\helpers\Json::encode($response);
-                    $transactionDetails->save(true, ['response_data']);
-                }
-
+//                $model = Transaction::findByParams(['transactionId' => $response['clientTxnId']]);
+//                if ($model === null) {
+//                    continue;
+//                }
+//
+//                $updateAttr = [
+//                    'gateway_id' => $response['sabpaisaTxnId'],
+//                    'response_amount' => $response['amount'],
+//                    'status' => self::TYPE_STATUS_PAID,
+//                    'is_processed' => self::IS_PROCESSED,
+//                    'is_consumed' => self::IS_CONSUMED_YES,
+//                ];
+//
+//                Transaction::updateAll($updateAttr, 'id=:id', [':id' => $model['id']]);
+//
+//                $transactionDetails = \common\models\TransactionDetail::findByTransactionId($model['id'], [
+//                    'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT,
+//                ]);
+//
+//                if (!empty($transactionDetails)) {
+//                    $transactionDetails->response_data = \yii\helpers\Json::encode($response);
+//                    $transactionDetails->save(true, ['response_data']);
+//                }
+                 $this->_updateSuccessfulTransaction($params);    
                 try {
-
                     self::processAfterTransaction($model['student_id'], $model['id']);
                 } catch (\Exception$ex) {
                     \Yii::error('SQS Transaction Error - ' . $model['id'] . ':' . $ex->getMessage());
@@ -1214,11 +1226,13 @@ class Transaction extends BaseTransaction
                     continue;
                 }
             } else {
-                Transaction::updateAll([
-                    'status' => self::TYPE_STATUS_FAILED,
-                    'is_processed' => self::IS_PROCESSED,
-                    'gateway_id' => !empty($response['sabpaisaTxnId']) ? $response['sabpaisaTxnId'] : null,
-                ], 'transaction_id =:transactionId', [':transactionId' => $pendingTransactionId]);
+                 $params['status'] = self::TYPE_STATUS_FAILED;
+                $this->_updateFailedTransaction($params);
+//                Transaction::updateAll([
+//                    'status' => self::TYPE_STATUS_FAILED,
+//                    'is_processed' => self::IS_PROCESSED,
+//                    'gateway_id' => !empty($response['sabpaisaTxnId']) ? $response['sabpaisaTxnId'] : null,
+//                ], 'transaction_id =:transactionId', [':transactionId' => $pendingTransactionId]);
             }
         }
         return true;

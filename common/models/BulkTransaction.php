@@ -38,6 +38,7 @@ class BulkTransaction extends BaseBulkTransaction
     
     public $schedulerJobError;
     public $prevData = null;
+    public $responseData = '';
     
     /**
      * @inheritdoc
@@ -88,7 +89,7 @@ class BulkTransaction extends BaseBulkTransaction
     {
         try {
             if(!$insert) {
-                if(!empty($this->response) && !empty($changedAttributes)) {
+                if(!empty($changedAttributes)) {
                     $logTransaction = new \common\models\LogTransaction();
                     $logTransaction->type = LogTransaction::TYPE_BULK_TRANSACTION;
                     $logTransaction->gateway_id = (string)$this->gateway_id;
@@ -96,7 +97,7 @@ class BulkTransaction extends BaseBulkTransaction
                     $logTransaction->request = $changedAttributes['request'] ?? $this->request;
                     $logTransaction->response_amount = $changedAttributes['response_amount'] ?? $this->response_amount;
                     $logTransaction->status = $changedAttributes['status'] ?? $this->status;
-                    $logTransaction->response = $changedAttributes['response'] ?? $this->response;
+                    $logTransaction->response = $changedAttributes['responseData'] ?? $this->responseData;
                     if(!$logTransaction->save()){
                         return FALSE;
                     }

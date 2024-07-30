@@ -246,7 +246,11 @@ class BasePaymentController extends \backend\controllers\HomeController
                 $transactionModel->gateway_id = !empty($responseParams['mihpayid']) ? $responseParams['mihpayid'] : NULL;
                 $transactionModel->failed_msg = !empty($responseParams['error_Message']) ? $responseParams['error_Message'] : NULL;
             }
-            
+            $responseData = \yii\helpers\Json::encode($responseParams);
+            if (empty($responseData)) {
+                $responseData = serialize($responseParams);
+            }
+            $transactionModel->responseData = $responseData;
             if ($transactionModel->save()) {
 //                $logTransaction = LogTransaction::findByTransactionId($transactionModel->id, [
 //                    'type' => LogTransaction::TYPE_BULK_TRANSACTION,
