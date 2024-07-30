@@ -481,8 +481,8 @@ class BulkTransaction extends BaseBulkTransaction
                 'isProcessed' => self::IS_NOT_PROCESS,
                 'inPayStatus' => [
                     self::TYPE_STATUS_FOR_CREATED,
-//                    self::TYPE_STATUS_PENDING,
-//                    self::TYPE_STATUS_FAILED,
+                    self::TYPE_STATUS_PENDING,
+                    self::TYPE_STATUS_FAILED,
 //                    self::TYPE_STATUS_FOR_APPROVAL
                 ],
                 'bankType' => $paymentGateway,

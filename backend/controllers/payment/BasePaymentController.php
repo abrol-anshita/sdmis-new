@@ -248,20 +248,21 @@ class BasePaymentController extends \backend\controllers\HomeController
             }
             
             if ($transactionModel->save()) {
-                $logTransaction = LogTransaction::findByTransactionId($transactionModel->id, [
-                    'type' => LogTransaction::TYPE_BULK_TRANSACTION,
-                    'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
-                ]);
-                if ($logTransaction !== null) {
-                    $responseData = \yii\helpers\Json::encode($responseParams);
-                    if (empty($responseData)) {
-                        $responseData = serialize($responseParams);
-                    }
-                    $logTransaction->response_amount = $transactionModel->response_amount;
-                    $logTransaction->response = $responseData;
-                    $logTransaction->gateway_id = $transactionModel->gateway_id;
-                    $logTransaction->save();
-                }
+//                $logTransaction = LogTransaction::findByTransactionId($transactionModel->id, [
+//                    'type' => LogTransaction::TYPE_BULK_TRANSACTION,
+//                    'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
+//                ]);
+               //if ($logTransaction !== null) {
+//                    $logTransaction = new LogTransaction();
+//                    $responseData = \yii\helpers\Json::encode($responseParams);
+//                    if (empty($responseData)) {
+//                        $responseData = serialize($responseParams);
+//                    }
+//                    $logTransaction->response_amount = $transactionModel->response_amount;
+//                    $logTransaction->response = $responseData;
+//                    $logTransaction->gateway_id = $transactionModel->gateway_id;
+//                    $logTransaction->save();
+               // }
                 $transaction->commit();
                 if ($transactionModel->status == BulkTransaction::TYPE_STATUS_PAID) {
                     //After Success Payment Perform some action

@@ -653,20 +653,21 @@ class BasePaymentController extends \frontend\controllers\AppController
                 $transactionModel->failed_msg = !empty($responseParams['status']) ? $responseParams['status'] : NULL;
             }
             if ($transactionModel->save()) {
-                $logTransaction = \common\models\LogTransaction::findByTransactionId($transactionModel->id, [
-                    'type' => LogTransaction::TYPE_TRANSACTION,
-                    'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
-                ]);
-                 if ($logTransaction !== null) {
-                    $responseData = \yii\helpers\Json::encode($responseParams);
-                    if (empty($responseData)) {
-                        $responseData = serialize($responseParams);
-                    }
-                    $logTransaction->response_amount = $transactionModel->response_amount;
-                    $logTransaction->response = $responseData;
-                    $logTransaction->gateway_id = $transactionModel->gateway_id;
-                    $logTransaction->save();
-                }
+//                $logTransaction = \common\models\LogTransaction::findByTransactionId($transactionModel->id, [
+//                    'type' => LogTransaction::TYPE_TRANSACTION,
+//                    'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
+//                ]);
+                 //if ($logTransaction !== null) {
+//                    $logTransaction = new LogTransaction();
+//                    $responseData = \yii\helpers\Json::encode($responseParams);
+//                    if (empty($responseData)) {
+//                        $responseData = serialize($responseParams);
+//                    }
+//                    $logTransaction->response_amount = $transactionModel->response_amount;
+//                    $logTransaction->response = $responseData;
+//                    $logTransaction->gateway_id = $transactionModel->gateway_id;
+//                    $logTransaction->save();
+                //}
 
                // $transaction->commit()
 //                $transactionDetails = \common\models\TransactionDetail::findByTransactionId($transactionModel->id, [
