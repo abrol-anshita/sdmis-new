@@ -213,7 +213,7 @@ $this->title = 'Dashboard';
                                                                             <?= ' - '.$studyCenterModel['pincode']?>
                                                                     </p>
                                                                     <p><strong>Phone No:</strong> <?= \components\Helper::mask($studyCenterModel['phone_no'],0,7) ?> <?= \components\Helper::mask($studyCenterModel['mobile_no'],0,7); ?></p>
-                                                                    <p><strong>Email:</strong> <?= $studyCenterModel['email'] ?></p>
+                                                                    <p><strong>Email:</strong> <?= \components\Helper::emailMasking($studyCenterModel['email']); ?></p>
                                                                     <?php if(!empty($studentModel->tracking_no)): ?>
                                                                         <p><strong>Study Material Tracking Id:</strong> <?= $studentModel->tracking_no; ?></p>
                                                                     <?php endif; ?>

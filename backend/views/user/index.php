@@ -75,7 +75,7 @@ $this->params['breadcrumbMenu'][] = ['label' => 'New', 'icon' => 'fa fa-plus', '
                                                     if(empty($model->mobile)){
                                                         return '-';
                                                     }
-                                                    return $model->mobile;
+                                                    return \components\Helper::mobileMasking($model->mobile);
                                                 }
                                             ],
                                             [

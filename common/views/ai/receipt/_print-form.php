@@ -158,7 +158,7 @@ $otherFees = \common\models\OtherFee::getOtherFeesByReferenceId($model->id, ['mo
                                                             <td><strong>Name of the Vice Principal (as coordinator)</strong> <span>: <?= $model->viceprincipal_name ?> </span></td>
                                                         </tr>
                                                         <tr>
-                                                            <td><strong>Email</strong> <span>: <?= $model->email ?> </span></td>
+                                                            <td><strong>Email</strong> <span>: <?= \components\Helper::emailMasking( $model->email) ?> </span></td>
                                                         </tr>
                                                         <tr>
                                                             <td><strong>STD Code</strong> <span>: <?= $model->std_code ?> </span></td>
@@ -390,16 +390,20 @@ $otherFees = \common\models\OtherFee::getOtherFeesByReferenceId($model->id, ['mo
                                                 <td style="width:100%">
                                                     <table width="100%" cellpadding="0" cellspacing="0" class="detailTable">
                                                         <tr>
-                                                            <td><strong>Bank Account Holder Name</strong> <span>: <?= \ai\models\form\RegistrationForm::decrypt($model->bank_account_holder_name) ?> </span></td>
+                                                            <?php \ai\models\form\RegistrationForm::decrypt($model->bank_account_holder_name); ?>
+                                                            <td><strong>Bank Account Holder Name</strong> <span>: <?= \ai\models\form\RegistrationForm::mask($model->bank_account_holder_name); ?> </span></td>
                                                         </tr>
                                                         <tr>
-                                                            <td><strong>Bank Account Number</strong> <span>: <?= \ai\models\form\RegistrationForm::decrypt($model->bank_account_number) ?> </span></td>
+                                                             <?php \ai\models\form\RegistrationForm::decrypt($model->bank_account_number); ?>
+                                                            <td><strong>Bank Account Number</strong> <span>: <?= \ai\models\form\RegistrationForm::mask($model->bank_account_number) ?> </span></td>
                                                         </tr>
                                                         <tr>
-                                                            <td><strong>Bank Name</strong> <span>: <?= \ai\models\form\RegistrationForm::decrypt($model->bank_name) ?> </span></td>
+                                                             <?php \ai\models\form\RegistrationForm::decrypt($model->bank_name); ?>
+                                                            <td><strong>Bank Name</strong> <span>: <?= \ai\models\form\RegistrationForm::mask($model->bank_name) ?> </span></td>
                                                         </tr>
                                                         <tr>
-                                                            <td><strong>IFSC Code</strong> <span>: <?= \ai\models\form\RegistrationForm::decrypt($model->ifsc_code) ?> </span></td>
+                                                             <?php \ai\models\form\RegistrationForm::decrypt($model->ifsc_code); ?>
+                                                            <td><strong>IFSC Code</strong> <span>: <?= \ai\models\form\RegistrationForm::mask($model->ifsc_code) ?> </span></td>
                                                         </tr>
                                                     </table>
                                                 </td>

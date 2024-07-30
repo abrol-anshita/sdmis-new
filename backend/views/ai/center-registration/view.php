@@ -378,23 +378,23 @@ $this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
                         
                         <li class="adm-c-readOnly__screen__container__list">
                             <div class="field-label">Bank Account Holder Name</div>
-                        
-                            <div class="field-value"><?= \ai\models\form\RegistrationForm::decrypt($model->bank_account_holder_name) ?></div>
+                            <?php \ai\models\form\RegistrationForm::decrypt($model->bank_account_holder_name); ?>
+                            <div class="field-value"><?= \ai\models\form\RegistrationForm::mask($model->bank_account_holder_name) ?></div>
                         </li>
                         <li class="adm-c-readOnly__screen__container__list">
                             <div class="field-label">Bank Name</div>
-                        
-                            <div class="field-value"><?= \ai\models\form\RegistrationForm::decrypt($model->bank_name) ?></div>
+                            <?php \ai\models\form\RegistrationForm::decrypt($model->bank_name); ?>
+                            <div class="field-value"><?= \ai\models\form\RegistrationForm::mask($model->bank_name) ?></div>
                         </li>
                         <li class="adm-c-readOnly__screen__container__list">
                             <div class="field-label">Bank Account Number</div>
-                        
-                            <div class="field-value"><?= \ai\models\form\RegistrationForm::decrypt($model->bank_account_number) ?></div>
+                            <?php \ai\models\form\RegistrationForm::decrypt($model->bank_account_number); ?>
+                            <div class="field-value"><?= \ai\models\form\RegistrationForm::mask($model->bank_account_number) ?></div>
                         </li>
                         <li class="adm-c-readOnly__screen__container__list">
                             <div class="field-label">IFSC Code</div>
-                        
-                            <div class="field-value"><?= \ai\models\form\RegistrationForm::decrypt($model->ifsc_code) ?></div>
+                            <?php \ai\models\form\RegistrationForm::decrypt($model->ifsc_code); ?>
+                            <div class="field-value"><?= \ai\models\form\RegistrationForm::mask($model->ifsc_code) ?></div>
                         </li>
                     </ul>
                 </div>

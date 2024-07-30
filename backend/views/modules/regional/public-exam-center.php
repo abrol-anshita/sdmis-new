@@ -68,6 +68,9 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
                                         'attribute' => 'mobile',
                                         'filter' => false,
                                         'sortLinkOptions' => ['class' => 'sort'],
+                                        'value' => function ($model) {
+                                            return \components\Helper::mobileMasking($model->mobile);
+                                        }
                                     ],
                                     [
                                         'attribute' => 'email',
