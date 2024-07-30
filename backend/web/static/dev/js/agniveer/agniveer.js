@@ -176,6 +176,61 @@ var AgniveerController = (function ($) {
                 });
             });
         },
+        markAttendance: function() {
+            $('.markAttendance').on('change', function(e) {
+                e.preventDefault();
+                var elem = $(this);
+            
+                var subjectCode = elem.data('subject-code');
+                var studentGuid = elem.data('student-guid');
+                var attendance = elem.val();
+                
+                if(typeof subjectCode === "undefined" || subjectCode === "") {
+                    return;
+                }
+                var url = baseHttpPath + '/student/mark-agniveer-attendance';
+                bootbox.confirm({
+                    title: "Un-Allocate Student TMA",
+                    message: 'Are you sure you want to mark this student Absent? The marks which you have entered for this will be deleted',
+                    className: "modal__wrapper",
+                    buttons: {
+                        confirm: {
+                            label: 'Yes',
+                            className: 'button blue small'
+                        },
+                        cancel: {
+                            label: 'No',
+                            className: 'button grey small'
+                        }
+                    },
+                    callback: function (result) {
+                        if (result == true) {
+                            $.ajax({
+                                type: 'POST',
+                                url: url,
+                                dataType: 'json',
+                                data: {subjectCode: subjectCode, studentGuid: studentGuid, attendance: attendance,_csrf: yii.getCsrfToken()},
+                                success: function (data, textStatus, jqXHR) {
+                                    if (data.success == "1") {
+                                        window.location.reload();
+                                    } 
+                                },
+                                error: function (jqXHR, textStatus, errorThrown) {
+                                    elem.find('.badge').removeClass('badge--spins');
+                                    $().General_ShowErrorMessage({message: jqXHR.responseText});
+                                },
+                                beforeSend: function (jqXHR, settings) {
+                                    elem.find('.badge').addClass('badge--spins');
+                                },
+                                complete: function (jqXHR, textStatus) {
+                                    elem.find('.badge').removeClass('badge--spins');
+                                }
+                            });
+                        }
+                    }
+                });
+            });
+        },
     };
 }(jQuery));
 
@@ -186,6 +241,7 @@ AgniveerController.CreateUpdate = (function ($) {
         AgniveerController.updatePracticalMarks();
         AgniveerController.checkNumber();
         AgniveerController.changeStudyCenter();
+        AgniveerController.markAttendance();
         
     };
     return {

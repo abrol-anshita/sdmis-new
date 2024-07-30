@@ -71,6 +71,7 @@ $form = yii\bootstrap\ActiveForm::begin([
                 </div>
             </div>
         </div>
+        <?php if (\Yii::$app->user->hasVerifierRole() || \Yii::$app->user->hasMakerRole() || Yii::$app->user->hasRegionalCenterRole() || \Yii::$app->user->hasAdminRole()): ?>
         <div class="form-grider design1">
             <div class="cop-form--container">
                 <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
@@ -105,6 +106,7 @@ $form = yii\bootstrap\ActiveForm::begin([
                 </div>
             </div>
         </div>
+        <?php endif; ?>
         <div class="form-grider design1">
             <div class="cop-form--container">
                 <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
@@ -133,7 +135,7 @@ $form = yii\bootstrap\ActiveForm::begin([
                 </div>
             </div>
         </div>
-
+        <?php if (Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasAdminRole()): ?>
         <div class="form-grider design1">
             <div class="cop-form--container">
                 <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
@@ -147,6 +149,7 @@ $form = yii\bootstrap\ActiveForm::begin([
                 </div>
             </div>
         </div>
+        <?php endif; ?>
         <div class="form-grider design1">
             <div class="cop-form--container">
                 <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
@@ -178,6 +181,45 @@ $form = yii\bootstrap\ActiveForm::begin([
                         )->label(FALSE);
                         ?>
                     </div>
+                </div>
+            </div>
+        </div>
+        <div class="form-grider design1">
+            <div class="cop-form--container">
+                <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+
+                    <?=
+                        $form->field($model, 'tmaMarksAwarded', [
+                            'template' => "{label}\n{input}\n{hint}\n{error}",
+                        ])->dropDownList([0 => 'TMA Not Marked', 1 => 'TMA Marked',], ['class' => 'chzn-select', 'prompt' => 'Select TMA Marked']
+                        )->label(FALSE);
+                    ?>
+                </div>
+            </div>
+        </div>
+        <div class="form-grider design1">
+            <div class="cop-form--container">
+                <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+
+                    <?=
+                        $form->field($model, 'theoryMarksAwarded', [
+                            'template' => "{label}\n{input}\n{hint}\n{error}",
+                        ])->dropDownList([0 => 'Theory Not Marked', 1 => 'Theory Marked',], ['class' => 'chzn-select', 'prompt' => 'Select Theory Marked']
+                        )->label(FALSE);
+                    ?>
+                </div>
+            </div>
+        </div>
+        <div class="form-grider design1">
+            <div class="cop-form--container">
+                <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+
+                    <?=
+                        $form->field($model, 'practicalMarksAwarded', [
+                            'template' => "{label}\n{input}\n{hint}\n{error}",
+                        ])->dropDownList([0 => 'Practical Not Marked', 1 => 'Practical Marked',], ['class' => 'chzn-select', 'prompt' => 'Select Practical Marked']
+                        )->label(FALSE);
+                    ?>
                 </div>
             </div>
         </div>

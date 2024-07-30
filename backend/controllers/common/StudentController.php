@@ -18,6 +18,7 @@ use common\models\StudentSubject;
 use common\models\Transaction;
 use yii\data\ActiveDataProvider;
 use common\models\AuthItem;
+use common\models\StudyCenter;
 
 /**
  * Description of StudentController
@@ -2578,6 +2579,31 @@ class StudentController extends \backend\controllers\AdminController
         if (!Yii::$app->user->can(AuthItem::AGNIVEER_STUDENT)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
+
+        if (!Yii::$app->user->hasAdminRole()){
+            $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
+            if(Yii::$app->user->hasStudyCenterRole()){
+                if ($userConnectionModel == NULL || empty($userConnectionModel['study_center_id'])) {
+                    throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+                }
+
+                $studyCentreModal = StudyCenter::findById($userConnectionModel['study_center_id']);
+                if($studyCentreModal['study_center_type'] != StudyCenter::TYPE_AGNIVEER_ARMY){
+                    throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+                }
+        
+                $this->study_center_id = $userConnectionModel['study_center_id'];
+            }
+
+            if (Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasVerifierRole()) {
+                if ($userConnectionModel == NULL || empty($userConnectionModel['regional_code'])) {
+                    throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+                }
+
+                $this->regionalCenterCode = $userConnectionModel['regional_code'];
+            }
+        }
+        
 
         $awardEntryFormat = Yii::$app->params['awardEntryAgniveer'];
         $currentDate = date('Y-m-d');

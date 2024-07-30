@@ -1439,4 +1439,51 @@ trait StudentTmaTrait
         }
         return \components\Helper::outputJsonResponse(['success' => 1]);
     }
+
+    public function actionMarkAgniveerAttendance()
+    {
+        if (!Yii::$app->user->can(AuthItem::MARK_AGNIVEER_ATTENDANCE)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+
+        $postParams = Yii::$app->request->post();
+        if (!isset($postParams['subjectCode']) || empty($postParams['subjectCode'])) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
+        }
+        if (!isset($postParams['studentGuid']) || empty($postParams['studentGuid'])) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
+        }
+        if (!isset($postParams['attendance']) || empty($postParams['attendance'])) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
+        }
+        
+        $attendance = $postParams['attendance'];
+        $studentGuid = $postParams['studentGuid'];
+        $subjectCode = $postParams['subjectCode'];
+        
+        $params = [
+            'resultCount' => ModelCache::RETURN_ONE,
+            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+            'subjectCode' => $subjectCode
+        ];
+
+        $studentModel = \common\models\Student::findByGuid($studentGuid, $params);
+         
+        $studentSubject = \common\models\StudentSubject::findByStudentId($studentModel->id, $params);
+        if(!empty($studentSubject)){
+
+            if($attendance == StudentSubject::ABSENT_IN_THEORY){
+                $studentSubject->theory_marks = NULL;
+            }else if($attendance == StudentSubject::ABSENT_IN_PRACTICAL){
+                $studentSubject->practical_marks = NULL;
+            }else if($attendance == StudentSubject::ABSENT_IN_BOTH){
+                $studentSubject->practical_marks = NULL;
+                $studentSubject->theory_marks = NULL;
+            }
+            $studentSubject->is_appear = $attendance;
+            $studentSubject->modified_by = Yii::$app->user->id;
+            $studentSubject->save();
+        }
+        return \components\Helper::outputJsonResponse(['success' => 1]);
+    }
 }

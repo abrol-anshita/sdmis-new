@@ -261,6 +261,7 @@ class AuthItem extends BaseAuthItem
     const UPDATE_TMA_MARKS_AGNIVEER = 'UPDATE_TMA_MARKS_AGNIVEER';
     const UPDATE_THEORY_MARKS_AGNIVEER = 'UPDATE_THEORY_MARKS_AGNIVEER';
     const UPDATE_PRACTICAL_MARKS_AGNIVEER = 'UPDATE_PRACTICAL_MARKS_AGNIVEER';
+    const MARK_AGNIVEER_ATTENDANCE = 'MARK_AGNIVEER_ATTENDANCE';
 
     const STUDENT_CONNECTION = 'STUDENT_CONNECTION';
     const STUDENT_CONNECTION_VIEW = 'STUDENT_CONNECTION_VIEW';
@@ -1378,6 +1379,7 @@ class AuthItem extends BaseAuthItem
             self::UPDATE_TMA_MARKS_AGNIVEER => 'Add TMA Marks (Agniveer)',
             self::UPDATE_THEORY_MARKS_AGNIVEER => 'Add Theory Marks (Agniveer)',
             self::UPDATE_PRACTICAL_MARKS_AGNIVEER => 'Add Practical Marks (Agniveer)',
+            self::MARK_AGNIVEER_ATTENDANCE => 'Mark Agniveer Attendance',
         ];
 
         return !empty($key) ? $permission[$key] : $permission;
